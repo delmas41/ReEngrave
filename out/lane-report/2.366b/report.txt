@@ -1,0 +1,18 @@
+LANE REPORT  OMR_BEAM_INK_FALSE_HEAD (OFF=0 ON=1), OMR_BEAM_INK_NOT_HELD (OFF=1 ON=1)  --from adjudicate
+  OMR_BEAM_INK_FALSE_HEAD: read in staged/adjudicators/stroke_owner.py, staged/stroke_owner.py -> ADJUDICATE..EXPORT
+  OMR_BEAM_INK_NOT_HELD: read in staged/adjudicators/stroke_owner.py, staged/page_ledger.py, staged/stroke_owner.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/l366/sample_b.json (a development control)
+
+litolff  pages [2]  (757 notes+rests OFF, 761 ON, 757 paired)
+  file:   notes +4 | flags +2 | beams +2 | blue marks -1 | words -1
+  red bars 48 -> 48 | notes not written 735 -> 731
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 5 / ON 9 of 1196 (e.g. glyph/2/0/0/1/0, glyph/2/0/0/1/1, glyph/2/0/0/1/15)
+  Sean's judged answers (223 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 1 | invented->removed 0 (good)
+  judged tiles found by place 8 (at another id than asked 2) | by id key, no position 393 | position but no mark here 19
+  NOT JUDGED: 7 changed places no tile of Sean's covers (2 are covered; 1 have no page place): beam 1, blue 1, flag 2, note 3 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 1; wrong->right 0)
+
+tiles: 8 (5 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 121 s

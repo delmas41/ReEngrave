@@ -1,0 +1,163 @@
+{
+ "flags": [
+  [
+   "OMR_BEAM_INK_FALSE_HEAD",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_BEAM_INK_NOT_HELD",
+   "1",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2
+   ],
+   "counts": {
+    "note": {
+     "gained": 4,
+     "lost": 0,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 2,
+     "lost": 0,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 2,
+     "lost": 0,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    },
+    "words": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    757,
+    761
+   ],
+   "paired": 757,
+   "red_bars": [
+    48,
+    48
+   ],
+   "notes_not_written": [
+    735,
+    731
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 1196,
+     "same": 1191,
+     "differ": 5,
+     "first_differ": [
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4"
+     ]
+    },
+    "on": {
+     "stored": 1196,
+     "same": 1187,
+     "differ": 9,
+     "first_differ": [
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [
+     {
+      "item": "rhythm-leftovers-3",
+      "tile": "3",
+      "subject": "glyph/2/1/5/13/1",
+      "answer": "8",
+      "off": "narrowed"
+     }
+    ],
+    "still_wrong": [],
+    "scored": 223,
+    "matched": {
+     "off": {
+      "key": 393,
+      "place": 8,
+      "place_moved_id": 2,
+      "place_no_mark": 19
+     },
+     "on": {
+      "key": 393,
+      "place": 8,
+      "place_moved_id": 2,
+      "place_no_mark": 19
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    109.1,
+    109.3
+   ],
+   "unjudged": {
+    "n": 7,
+    "judged": 2,
+    "no_place": 1,
+    "by_kind": {
+     "note": 3,
+     "beam": 1,
+     "flag": 2,
+     "blue": 1
+    },
+    "places": [
+     "litolff p2 2/1/5/13  beam gained begin",
+     "litolff p2 2/1/5/13  blue lost guessed",
+     "litolff p2 2/1/5/13  flag gained eighth",
+     "litolff p2 2/1/5/13  flag gained eighth",
+     "litolff p2 2/1/5/13  note gained eighth",
+     "litolff p2 2/1/5/13  note gained eighth",
+     "litolff p2 2/1/5/13  note gained eighth"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_BEAM_INK_FALSE_HEAD: read in staged/adjudicators/stroke_owner.py, staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "OMR_BEAM_INK_NOT_HELD: read in staged/adjudicators/stroke_owner.py, staged/page_ledger.py, staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/l366/sample_b.json (a development control)"
+ ],
+ "tiles": {
+  "n": 8,
+  "cases": 5,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 121.2
+}

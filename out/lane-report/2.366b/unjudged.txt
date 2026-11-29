@@ -1,0 +1,7 @@
+litolff p2 2/1/5/13  beam gained begin
+litolff p2 2/1/5/13  blue lost guessed
+litolff p2 2/1/5/13  flag gained eighth
+litolff p2 2/1/5/13  flag gained eighth
+litolff p2 2/1/5/13  note gained eighth
+litolff p2 2/1/5/13  note gained eighth
+litolff p2 2/1/5/13  note gained eighth
