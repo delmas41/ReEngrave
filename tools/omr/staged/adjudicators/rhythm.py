@@ -3118,12 +3118,18 @@ def _stroke_views(ev: Evidence, cell) -> list:
     owner_v = ev.verdict(Q.STROKE_OWNER, subject=cell) if _owner_on() else None
     mask = _owner_mask(owner_v) if _owner_on() else {}
     fam = {}                       # 2.318 r4: which family owns each claimed stroke (the verdict's detail: {ordinal: [state, family, ...]})
+    owner_rows = {}                # 2.367: the verdict's whole row per stroke (read only with `OMR_TIP_INK_IS_ITS_MARK` on)
     for o, rowv in ((getattr(owner_v, "detail", None) or {}).get("strokes") or {}).items():
         if isinstance(rowv, (list, tuple)) and len(rowv) > 1 and isinstance(rowv[1], str):
             try:
                 fam[int(o)] = rowv[1]
+                owner_rows[int(o)] = rowv
             except (TypeError, ValueError):
                 pass
+    # ROADMAP 2.367: a stroke the page-wide pass settled as a hairpin / word / dynamic (`beam_strokes.settled_mark`). It rests on 2.365's beam test
+    # having been asked (its `beam_ink` candidate is how a beam shows), so it acts only with `OMR_BEAM_INK_NOT_HELD` on too.
+    from .. import stroke_owner as _SO_
+    settle_on = bool(mask) and _BS.tip_ink_is_its_mark_enabled() and _SO_.beam_ink_enabled()
     for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         g = getattr(r.subject, "glyph", None)
         d = r.detail or {}
@@ -3133,6 +3139,8 @@ def _stroke_views(ev: Evidence, cell) -> list:
         out.append(_BS.StrokeView(
             cut=(str(d.get("cut") or "") if os.environ.get(STROKE_CUT_FACT_ENV, "").strip().lower() not in ("0", "false", "no", "off") else ""),
             family=(fam.get(g - STROKE_GLYPH_BASE, "") if (g - STROKE_GLYPH_BASE) in mask else ""),
+            settled=(_BS.settled_mark(owner_rows.get(g - STROKE_GLYPH_BASE) or (), str(r.value))
+                     if settle_on and (g - STROKE_GLYPH_BASE) in mask else ""),
             ordinal=g - STROKE_GLYPH_BASE, kind=mask.get(g - STROKE_GLYPH_BASE, str(r.value)), box=tuple(float(v) for v in box[:4]),
             length=float(d.get("length_spaces") or 0.0), thickness=float(d.get("thickness_spaces") or 0.0),
             sagitta=d.get("sagitta_spaces"), angle=float(d.get("angle_deg") or 0.0),

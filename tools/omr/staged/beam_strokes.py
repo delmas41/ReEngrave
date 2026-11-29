@@ -103,6 +103,9 @@ class StrokeView:
     end_steps: Tuple[float, ...] = ()            # 2.318 r3: where the two `ends` stand against the staff, half-spaces from the top line (0) to the bottom line (8), at their own x (empty: not filed)
     cut: str = ""                                # 2.318 r4: the cell-crop edges the ink reaches, letters "tblr" (`Q.STROKE` detail `cut`; "" = none / not filed)
     family: str = ""                             # 2.318 r4: the family of the mark that owns this stroke ("dynamic", "arc", "head" ...; the stroke owner's verdict), "" = unclaimed
+    #: ROADMAP 2.367 (`OMR_TIP_INK_IS_ITS_MARK`, default OFF): the page-wide mark this stroke is SETTLED as (`settled_mark`: "hairpin_trace", "word",
+    #: "dynamic"), "" = not settled / flag off. Only the cell consumer (`rhythm._stroke_views`) fills it.
+    settled: str = ""
     #: 2.349: the ink beside each beamed end of a vertical, full resolution (`Q.STROKE` detail `tip_columns`, GATHER `OMR_STEM_TIP_COLUMNS`; () = not filed)
     tip_columns: Tuple[Dict[str, object], ...] = field(default=(), compare=False, hash=False)
 
@@ -1099,6 +1102,63 @@ def claimed_ink_at_tip(strokes: Sequence[StrokeView], stem: StrokeView, side: st
     return sorted(out)
 
 
+# ── ROADMAP 2.367 (flag `OMR_TIP_INK_IS_ITS_MARK`, default OFF): ink at a stem tip that belongs to another mark is not a beam ─────────────────────
+#: CAUSE (lane 2.367, the 20261127-night ledger, `out/print/tip-ink-2/`): 24 Brahms notes narrowed dotted quarter | dotted eighth because the
+#: stem's end meets ink a hairpin's trace (17), a word (3) or a dynamic (3) or an arc's trace (1) holds, and `claimed_ink_at_tip` refuses "no
+#: beam" over ANY claimed ink (rule 8) -- right while a claim could be a mislabelled beam. Sean judged 18 of the 24: all dotted quarters (no beam).
+#: Since 2.365 a beam is released from other marks' claims by what a beam IS (one thick stroke joining two or more stems' far ends; its
+#: `BEAM_MARK` candidate on the stroke says the test passed), and since 2.366 a hairpin's trace exists only where its open end is two arms.
+#: Sean 2026-11-29: "Hairpins should be read first on the page-wide level and then already be claimed, so they could not be reclaimed as a flag
+#: or anything on the tip of a stem." OUR READING (not his words): a mark read and claimed on the page-wide pass is settled; a stem tip that meets
+#: it has met that mark, so that ink is not a beam and not a flag.
+#: THE RULE, as a musician says it: where a stem ends on a hairpin's arms, or on a letter of a word or a dynamic, the stem has no beam there.
+#: The ink must be that mark by its own reading, never by a box: a hairpin's traced arms (two arms at its open end, GATHER 2.366), a word's or a
+#: dynamic's READ area on the page-wide pass AND a letter's own round or curved ink (a stroke map `blob` / `curve`), and 2.365's beam test must
+#: not have called the stroke a beam in any view.
+#: NEVER: a detector box's claim (the f of sf on Litolff p14 is held by a `dynamicF` box: stays narrowed); a straight piece under a word or a
+#: dynamic's area (Sean's beam corners, tiles 9 and 23, Litolff p8 1/1/0 and p13 1/8/8: a `dynamic_letters` area holds a short flat corner of
+#: a real beam -- the case `claimed_ink_at_tip`'s fused-run rule was built for); a stroke any view saw join stems' ends (2.365); an ARC's
+#: trace: NOT INCLUDED -- an arc's trace has run along real beams (Sean's tiles 4, 8, 14, Brahms p1) and the stroke it holds at a tip is flat and
+#: beam-shaped by construction (`claimed_ink_at_tip` counts no other), so the record cannot show it is the arc's curve.
+#: Every other doubt at the tip stands: a thin line (`thin_line_at_tip`), a cut stem, a stub, a hook.
+TIP_INK_IS_ITS_MARK_ENV = "OMR_TIP_INK_IS_ITS_MARK"
+#: the page-wide marks whose settled ink a stem tip may meet (arc traces left out: above)
+SETTLED_FAMILIES = ("hairpin_trace", "word", "dynamic")
+#: the families whose ink must also have a letter's shape (a stroke-map kind that is round or curved, never a straight piece)
+LETTER_FAMILIES = ("word", "dynamic")
+LETTER_KINDS = ("blob", "curve")
+
+
+def tip_ink_is_its_mark_enabled() -> bool:
+    """`OMR_TIP_INK_IS_ITS_MARK` (ROADMAP 2.367), default OFF; on with 1/true/yes/on. ADJUDICATE only."""
+    return os.environ.get(TIP_INK_IS_ITS_MARK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def settled_mark(row: Sequence[object], raw_kind: str) -> str:
+    """2.367: the page-wide mark a stroke is settled as, from its row in the cell's `Q.STROKE_OWNER` verdict (`[state, family, owners, by,
+    [[key, family, cls, fit, why, how], ...]]`) and the stroke's own kind as GATHER filed it; "" = not settled. Pure.
+
+    Settled: ONE owner, decided (never contested or merged); its family in `SETTLED_FAMILIES`; every candidate of that family that holds the
+    stroke is an `area` claim (the page-wide pass's: a hairpin's trace, a READ word / dynamic area), never a box; no candidate says 2.365's
+    beam test passed (`how` "beam_ink"); a word's or a dynamic's stroke is a letter's round or curved ink (`LETTER_KINDS`)."""
+    if not isinstance(row, (list, tuple)) or len(row) < 5:
+        return ""
+    state, fam, cands = row[0], row[1], row[4] or ()
+    if state != "decided" or fam not in SETTLED_FAMILIES:
+        return ""
+    cs = [c for c in cands if isinstance(c, (list, tuple)) and len(c) >= 6]
+    if any(c[5] == "beam_ink" for c in cs):
+        return ""
+    mine = [c for c in cs if c[1] == fam and c[3] != "no"]
+    if not mine or any(c[5] != "area" for c in mine):
+        return ""
+    if fam in LETTER_FAMILIES and raw_kind not in LETTER_KINDS:
+        return ""
+    if fam == "hairpin_trace" and raw_kind == "vertical":
+        return ""
+    return str(fam)
+
+
 def beam_over_the_column(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, object]], head_box: Sequence[float]) -> List[int]:
     """Beam-shaped strokes (a beam, a stub, a trough stroke) that run over the head's own column within a stem's reach of it: where a head has no
     stem at all, these are why the map still cannot say "no beam" (a beam with no stem under it is a stem the scan lost)."""
@@ -1459,10 +1519,16 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
         if n == 0 and tip["stubs"] and MARK_AT_BARE_TIP and any(_may_be_flag_or_broken_beam(strokes, by_o[o], tip["tip_y"], sd) for o in tip["stubs"]):
             causes.append("mark_at_bare_tip")
             extra += 1
+        met: List[List[object]] = []
         if n == 0 and not tip["stubs"] and not tip["doubt"] and not tip["hooks"]:
             # Where the tip counts no beam, "none" is only as good as what the map saw at the tip (rule 8): claimed ink the stem's end touches may have a
             # beam in it (`claimed_ink_at_tip`); a stem that runs into the cell crop's edge has its tip out of sight. Neither is "no beam".
-            if claimed_ink_at_tip(strokes, stem, sd):
+            held = claimed_ink_at_tip(strokes, stem, sd)
+            # 2.367 (`OMR_TIP_INK_IS_ITS_MARK`; `settled` is "" with it off, so `held` is unchanged): ink a page-wide mark is settled as is
+            # that mark, not a beam (module note above `settled_mark`); only the rest of the claimed ink can hide a beam
+            met = [[o, by_o[o].settled] for o in held if by_o[o].settled]
+            held = [o for o in held if not by_o[o].settled]
+            if held:
                 causes.append("claimed_ink_at_tip")
                 extra += 1
             elif THIN_LINE_TIP and thin_line_at_tip(strokes, role_by_ord, stem, sd, head_box):
@@ -1520,6 +1586,7 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
                 extra -= len(thick)
         per.append({"stem": stem.ordinal, "stem_row": stem.row_id, "side": sd, "certain": n, "possible": n + extra, "causes": causes,
                     **({"two_bars": two_bars} if two_bars is not None else {}),
+                    **({"tip_ink_is": met} if met else {}),          # 2.367: the settled marks the tip met (flag off: never present)
                     "beam_ink": beam_ink_at_stem(strokes, role_by_ord, stem, tip),
                     # 2.319 r2: the stem's own ink as the count followed it (crossings joined), and what that ink touches -- the flag reader joins a
                     # flag to the stem by these where the stem finder found none (`rhythm._flags_on_ink_stem`)
