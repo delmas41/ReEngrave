@@ -71,7 +71,8 @@ def _rows():
 @functools.lru_cache(maxsize=4)
 def _owner(plate: str, flag: str):
     from tools.omr.staged import claim_readout as CR
-    return CR.owner_verdicts(_rows()[plate], {FLAG: flag})
+    # 2.365's own behaviour: 2.366's false-head flag (landed ON 2026-11-29) is pinned OFF here
+    return CR.owner_verdicts(_rows()[plate], {FLAG: flag, "OMR_BEAM_INK_FALSE_HEAD": "0"})
 
 
 def _state(plate, key, flag):
