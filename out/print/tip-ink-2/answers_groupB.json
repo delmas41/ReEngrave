@@ -1,0 +1,177 @@
+{
+ "set": "group B: Brahms dotted quarter or dotted eighth; 24 unjudged at random (20261127-night)",
+ "date": "2026-11-29",
+ "question": "What is the value of the boxed note?",
+ "answered_by": "Sean",
+ "verbatim": "Tile 1 is a dotted quarter. Tile 2 is a dotted quarter. Tile 3 is a dotted quarter. Tile 4 is a dotted quarter. Tile 5 is a dotted quarter. Tile 6 is a dotted quarter. Tile 7 is a dotted quarter. Tile 8 is a dotted quarter. Tile 9 is a dotted quarter. Tile 10 is a dotted quarter. Tile 11 is a dotted quarter. Tile 12 is a dotted quarter. Actually, they are all dotted quarters. In some cases, the tips hit a hairpin. Or have a tremolo slash. And I'm guessing that that can make things confusing. Hairpins should be read first on the page-wide level and then already be claimed, so they could not be reclaimed as a flag or anything on the tip of a stem.",
+ "answers": {
+  "1": {
+   "value": "dotted quarter",
+   "cause": "silent:no_vertical_touches_the_head",
+   "sub_group": "no stem found in the stroke map (silent): no_vertical_touches_the_head",
+   "glyph": "glyph/7/1/9/6/3",
+   "place": "p7 sys1 staff9 cell6"
+  },
+  "2": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/13/1/2/4/0",
+   "place": "p13 sys1 staff2 cell4"
+  },
+  "3": {
+   "value": "dotted quarter",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.3-0.4 sp",
+   "glyph": "glyph/2/0/1/2/1",
+   "place": "p2 sys0 staff1 cell2"
+  },
+  "4": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/7/1/2/10/14",
+   "place": "p7 sys1 staff2 cell10"
+  },
+  "5": {
+   "value": "dotted quarter",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.1-0.2 sp",
+   "glyph": "glyph/20/1/2/4/9",
+   "place": "p20 sys1 staff2 cell4"
+  },
+  "6": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/13/1/10/5/0",
+   "place": "p13 sys1 staff10 cell5"
+  },
+  "7": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/21/1/3/1/1",
+   "place": "p21 sys1 staff3 cell1"
+  },
+  "8": {
+   "value": "dotted quarter",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/22/0/1/6/6",
+   "place": "p22 sys0 staff1 cell6"
+  },
+  "9": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: dynamic",
+   "glyph": "glyph/26/0/1/5/8",
+   "place": "p26 sys0 staff1 cell5"
+  },
+  "10": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/21/0/4/2/2",
+   "place": "p21 sys0 staff4 cell2"
+  },
+  "11": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/13/1/10/9/2",
+   "place": "p13 sys1 staff10 cell9"
+  },
+  "12": {
+   "value": "dotted quarter",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.3-0.4 sp",
+   "glyph": "glyph/2/0/1/2/5",
+   "place": "p2 sys0 staff1 cell2"
+  },
+  "13": {
+   "value": "dotted quarter",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/18/0/2/6/6",
+   "place": "p18 sys0 staff2 cell6"
+  },
+  "14": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/26/0/9/6/1",
+   "place": "p26 sys0 staff9 cell6"
+  },
+  "15": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/13/1/2/4/3",
+   "place": "p13 sys1 staff2 cell4"
+  },
+  "16": {
+   "value": "dotted quarter",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/7/0/2/5/3",
+   "place": "p7 sys0 staff2 cell5"
+  },
+  "17": {
+   "value": "dotted quarter",
+   "cause": "silent:no_vertical_touches_the_head",
+   "sub_group": "no stem found in the stroke map (silent): no_vertical_touches_the_head",
+   "glyph": "glyph/16/1/11/1/0",
+   "place": "p16 sys1 staff11 cell1"
+  },
+  "18": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/4/1/13/1/1",
+   "place": "p4 sys1 staff13 cell1"
+  },
+  "19": {
+   "value": "dotted quarter",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/18/1/1/6/7",
+   "place": "p18 sys1 staff1 cell6"
+  },
+  "20": {
+   "value": "dotted quarter",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.1-0.2 sp",
+   "glyph": "glyph/14/1/9/0/6",
+   "place": "p14 sys1 staff9 cell0"
+  },
+  "21": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: word",
+   "glyph": "glyph/17/0/6/5/0",
+   "place": "p17 sys0 staff6 cell5"
+  },
+  "22": {
+   "value": "dotted quarter",
+   "cause": "claimed_ink_at_tip",
+   "sub_group": "tip stroke claimed by another mark: hairpin_trace",
+   "glyph": "glyph/7/1/2/3/5",
+   "place": "p7 sys1 staff2 cell3"
+  },
+  "23": {
+   "value": "dotted quarter",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/11/0/10/6/6",
+   "place": "p11 sys0 staff10 cell6"
+  },
+  "24": {
+   "value": "dotted quarter",
+   "cause": "silent:no_vertical_touches_the_head",
+   "sub_group": "no stem found in the stroke map (silent): no_vertical_touches_the_head",
+   "glyph": "glyph/18/1/12/4/2",
+   "place": "p18 sys1 staff12 cell4"
+  }
+ }
+}
