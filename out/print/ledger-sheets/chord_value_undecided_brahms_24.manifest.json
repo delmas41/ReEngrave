@@ -1,0 +1,2226 @@
+{
+ "sheet": "/private/tmp/claude-501/ledger-sheets/chord_value_undecided_brahms_24.png",
+ "group": "G2",
+ "group_name": "chord_value_undecided",
+ "plate": "brahms",
+ "seed": 20261205,
+ "population": 84,
+ "unjudged": 80,
+ "n_tiles": 24,
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
+ "raster_dpi": 600,
+ "tile_scale_note": "page raster scaled so one staff space = 40 px",
+ "tiles": [
+  {
+   "tile": 1,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/10/0/7",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 10,
+    "cell": 0
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.764783501625061,
+   "box_page_px": [
+    965.922,
+    6283.679,
+    1002.668,
+    6316.031
+   ],
+   "box_w_px": 36.75,
+   "box_h_px": 32.35,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.336,
+   "box_h_sp": 1.176,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.994,
+    0.183
+   ],
+   "crop_page_px": [
+    709,
+    6091,
+    1149,
+    6509
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    374,
+    280,
+    427,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1596,
+   "orange_pixels_found": 1596,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    76.3,
+    150.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke",
+     "stem"
+    ],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke,stem",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:101297"
+      ]
+     },
+     "declined": [
+      "stem"
+     ],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 2,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/15/1/9/5/7",
+   "place": {
+    "page": 15,
+    "system": 1,
+    "staff": 9,
+    "cell": 5
+   },
+   "sub_reason": "decided | stem_value_follows",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.4683760106563568,
+   "box_page_px": [
+    2833.15,
+    6171.575,
+    2873.85,
+    6196.875
+   ],
+   "box_w_px": 40.7,
+   "box_h_px": 25.3,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.48,
+   "box_h_sp": 0.92,
+   "box_top_left_from_staff_top_line_sp": [
+    2.13,
+    3.05
+   ],
+   "crop_page_px": [
+    2578,
+    5979,
+    3018,
+    6389
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    371,
+    280,
+    430,
+    317
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1540,
+   "orange_pixels_found": 1540,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    1.0,
+    169.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=None; beam_count=None; beam_evidence=None; flags_attached=None",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/15/1/9/5/4",
+      1.5,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:919456",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:919456",
+      "stem_rows": [
+       "obs:919456"
+      ],
+      "stem_box": [
+       808.0,
+       631.0,
+       21.0,
+       312.0
+      ],
+      "x_frac": 0.49,
+      "flush": "through"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 3,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/10/0/8",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 10,
+    "cell": 0
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7594195604324341,
+   "box_page_px": [
+    966.321,
+    6352.378,
+    1003.067,
+    6386.328
+   ],
+   "box_w_px": 36.75,
+   "box_h_px": 33.95,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.336,
+   "box_h_sp": 1.235,
+   "box_top_left_from_staff_top_line_sp": [
+    1.505,
+    2.739
+   ],
+   "crop_page_px": [
+    710,
+    6160,
+    1150,
+    6579
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    373,
+    280,
+    426,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1624,
+   "orange_pixels_found": 1624,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    76.6,
+    150.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke",
+     "stem"
+    ],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke,stem",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:101300"
+      ]
+     },
+     "declined": [
+      "stem"
+     ],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 4,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/24/1/0/8/8",
+   "place": {
+    "page": 24,
+    "system": 1,
+    "staff": 0,
+    "cell": 8
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7051969170570374,
+   "box_page_px": [
+    5045.74,
+    4088.823,
+    5085.7,
+    4123.788
+   ],
+   "box_w_px": 39.96,
+   "box_h_px": 34.97,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.44,
+   "box_h_sp": 1.26,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.592,
+    -0.332
+   ],
+   "crop_page_px": [
+    4788,
+    3895,
+    5232,
+    4327
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    372,
+    279,
+    429,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    81.0,
+    163.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=2; beam_count=read; beam_evidence=flag; flags_attached=1; declined=head_ink",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:1479162",
+     "reason": "stem_by_side",
+     "detail": {
+      "stem": "obs:1479162",
+      "stem_rows": [
+       "obs:1479162"
+      ],
+      "stem_box": [
+       137.0,
+       286.0,
+       26.0,
+       573.0
+      ],
+      "x_frac": 0.097,
+      "flush": "left",
+      "rivals": [
+       "obs:1479163"
+      ],
+      "direction": "down"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 5,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/12/1/0/0/15",
+   "place": {
+    "page": 12,
+    "system": 1,
+    "staff": 0,
+    "cell": 0
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.510947585105896,
+   "box_page_px": [
+    1177.243,
+    3958.998,
+    1219.011,
+    3994.852
+   ],
+   "box_w_px": 41.77,
+   "box_h_px": 35.85,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.519,
+   "box_h_sp": 1.304,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.927,
+    -0.624
+   ],
+   "crop_page_px": [
+    923,
+    3766,
+    1363,
+    4204
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    370,
+    281,
+    431,
+    333
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1778,
+   "orange_pixels_found": 1778,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    235.4,
+    171.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; dots_attached=1",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/12/1/0/0/6",
+      1.5,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:739440",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:739440",
+      "stem_rows": [
+       "obs:739440"
+      ],
+      "stem_box": [
+       1429.0,
+       252.0,
+       16.0,
+       376.0
+      ],
+      "x_frac": 0.142,
+      "flush": "left"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 6,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/16/0/11/1/1",
+   "place": {
+    "page": 16,
+    "system": 0,
+    "staff": 11,
+    "cell": 1
+   },
+   "sub_reason": "decided | stem_value_follows",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7585610151290894,
+   "box_page_px": [
+    1505.2,
+    3005.775,
+    1540.95,
+    3039.05
+   ],
+   "box_w_px": 35.75,
+   "box_h_px": 33.28,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.3,
+   "box_h_sp": 1.21,
+   "box_top_left_from_staff_top_line_sp": [
+    1.41,
+    2.62
+   ],
+   "crop_page_px": [
+    1248,
+    2813,
+    1688,
+    3232
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    374,
+    280,
+    426,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    23.4,
+    161.4
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=None; beam_count=None; beam_evidence=None; flags_attached=None",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/16/0/11/1/6",
+      2.0,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:984464",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:984464",
+      "stem_rows": [
+       "obs:984464"
+      ],
+      "stem_box": [
+       797.0,
+       565.0,
+       29.0,
+       371.0
+      ],
+      "x_frac": 0.027,
+      "flush": "left"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 7,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/22/0/3/1/3",
+   "place": {
+    "page": 22,
+    "system": 0,
+    "staff": 3,
+    "cell": 1
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8088197708129883,
+   "box_page_px": [
+    1365.85,
+    1420.9,
+    1403.8,
+    1456.65
+   ],
+   "box_w_px": 37.95,
+   "box_h_px": 35.75,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.38,
+   "box_h_sp": 1.3,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.24,
+    0.06
+   ],
+   "crop_page_px": [
+    1110,
+    1228,
+    1550,
+    1649
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    372,
+    281,
+    427,
+    333
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1694,
+   "orange_pixels_found": 1694,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.0,
+    161.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink; dots_attached=1",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:1343553",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:1343553",
+      "stem_rows": [
+       "obs:1343553"
+      ],
+      "stem_box": [
+       448.0,
+       256.0,
+       29.0,
+       360.0
+      ],
+      "x_frac": 0.931,
+      "flush": "right"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 8,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/5/1/9/6/8",
+   "place": {
+    "page": 5,
+    "system": 1,
+    "staff": 9,
+    "cell": 6
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7207382321357727,
+   "box_page_px": [
+    3946.588,
+    6027.493,
+    3986.645,
+    6062.645
+   ],
+   "box_w_px": 40.06,
+   "box_h_px": 35.15,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.47,
+   "box_h_sp": 1.29,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.67,
+    -0.38
+   ],
+   "crop_page_px": [
+    3694,
+    5837,
+    4130,
+    6264
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    430,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    15.0,
+    162.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke",
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke,head_ink; dots_attached=1",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:294651"
+      ]
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 9,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/3/0/12/9/21",
+   "place": {
+    "page": 3,
+    "system": 0,
+    "staff": 12,
+    "cell": 9
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "yolo_rescue_stem_head",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.2200036197900772,
+   "box_page_px": [
+    4797.9,
+    3437.95,
+    4841.9,
+    3483.875
+   ],
+   "box_w_px": 44.0,
+   "box_h_px": 45.93,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.6,
+   "box_h_sp": 1.67,
+   "box_top_left_from_staff_top_line_sp": [
+    0.98,
+    2.65
+   ],
+   "crop_page_px": [
+    4545,
+    3245,
+    4985,
+    3676
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    368,
+    281,
+    432,
+    347
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 2016,
+   "orange_pixels_found": 2016,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    1.6,
+    166.0
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=2; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink",
+    "chord_pattern": "own decided; a mate's value differs",
+    "chord_mates": [
+     [
+      "glyph/3/0/12/9/14",
+      0.5,
+      "decided",
+      "not_a_notehead:is_a_beam_piece"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:196165",
+     "reason": "stem_by_one_per_head",
+     "detail": {
+      "stem": "obs:196165",
+      "stem_rows": [
+       "obs:196165"
+      ],
+      "stem_box": [
+       1000.0,
+       329.0,
+       29.0,
+       345.0
+      ],
+      "x_frac": 0.116,
+      "flush": "left",
+      "rivals": [
+       "obs:196164"
+      ],
+      "claimed_by": {
+       "obs:196164": [
+        "glyph/3/0/12/9/6"
+       ]
+      }
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 10,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/21/0/4/3/7",
+   "place": {
+    "page": 21,
+    "system": 0,
+    "staff": 4,
+    "cell": 3
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7960554361343384,
+   "box_page_px": [
+    2661.175,
+    1725.075,
+    2698.85,
+    1760.275
+   ],
+   "box_w_px": 37.67,
+   "box_h_px": 35.2,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.37,
+   "box_h_sp": 1.28,
+   "box_top_left_from_staff_top_line_sp": [
+    2.33,
+    3.61
+   ],
+   "crop_page_px": [
+    2405,
+    1533,
+    2845,
+    1953
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    373,
+    279,
+    427,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1680,
+   "orange_pixels_found": 1680,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    1.1,
+    172.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; dots_attached=1",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/21/0/4/3/8",
+      1.5,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:1294179",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:1294179",
+      "stem_rows": [
+       "obs:1294179"
+      ],
+      "stem_box": [
+       1153.0,
+       361.0,
+       25.0,
+       735.0
+      ],
+      "x_frac": 0.938,
+      "flush": "right"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 11,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/3/0/9/4/8",
+   "place": {
+    "page": 3,
+    "system": 0,
+    "staff": 9,
+    "cell": 4
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7624970078468323,
+   "box_page_px": [
+    2268.102,
+    2644.74,
+    2303.345,
+    2679.983
+   ],
+   "box_w_px": 35.24,
+   "box_h_px": 35.24,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.27,
+   "box_h_sp": 1.27,
+   "box_top_left_from_staff_top_line_sp": [
+    1.36,
+    2.63
+   ],
+   "crop_page_px": [
+    2008,
+    2450,
+    2452,
+    2874
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    375,
+    281,
+    426,
+    332
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1624,
+   "orange_pixels_found": 1624,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    2.1,
+    167.2
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; dots_attached=1",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:148382"
+      ]
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 12,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/6/1/9/5/17",
+   "place": {
+    "page": 6,
+    "system": 1,
+    "staff": 9,
+    "cell": 5
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.3782801628112793,
+   "box_page_px": [
+    3978.677,
+    6715.13,
+    4015.03,
+    6746.21
+   ],
+   "box_w_px": 36.35,
+   "box_h_px": 31.08,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.31,
+   "box_h_sp": 1.12,
+   "box_top_left_from_staff_top_line_sp": [
+    3.32,
+    4.44
+   ],
+   "crop_page_px": [
+    3719,
+    6521,
+    4163,
+    6940
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    374,
+    280,
+    427,
+    325
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1568,
+   "orange_pixels_found": 1568,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    83.3,
+    130.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink",
+    "chord_pattern": "own decided; a mate's value differs",
+    "chord_mates": [
+     [
+      "glyph/6/1/9/5/1",
+      0.5,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:408268",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:408268",
+      "stem_rows": [
+       "obs:408268"
+      ],
+      "stem_box": [
+       969.0,
+       484.0,
+       26.0,
+       368.0
+      ],
+      "x_frac": 0.16,
+      "flush": "left"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 13,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/4/0/9/9/7",
+   "place": {
+    "page": 4,
+    "system": 0,
+    "staff": 9,
+    "cell": 9
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7454922199249268,
+   "box_page_px": [
+    4852.975,
+    2686.7,
+    4889.0,
+    2720.525
+   ],
+   "box_w_px": 36.02,
+   "box_h_px": 33.83,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.31,
+   "box_h_sp": 1.23,
+   "box_top_left_from_staff_top_line_sp": [
+    1.48,
+    2.71
+   ],
+   "crop_page_px": [
+    4596,
+    2494,
+    5036,
+    2913
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    374,
+    280,
+    426,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    99.9,
+    182.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; dots_attached=1",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:217768"
+      ]
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 14,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/10/0/9",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 10,
+    "cell": 0
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7582735419273376,
+   "box_page_px": [
+    965.522,
+    6423.873,
+    1006.263,
+    6456.625
+   ],
+   "box_w_px": 40.74,
+   "box_h_px": 32.75,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.481,
+   "box_h_sp": 1.191,
+   "box_top_left_from_staff_top_line_sp": [
+    4.104,
+    5.295
+   ],
+   "crop_page_px": [
+    711,
+    6228,
+    1151,
+    6649
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    370,
+    285,
+    429,
+    333
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1694,
+   "orange_pixels_found": 1694,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    76.8,
+    151.0
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke",
+     "stem"
+    ],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke,stem",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:101303"
+      ]
+     },
+     "declined": [
+      "stem"
+     ],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 15,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/15/1/9/5/4",
+   "place": {
+    "page": 15,
+    "system": 1,
+    "staff": 9,
+    "cell": 5
+   },
+   "sub_reason": "decided | stem_value_follows",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7851663827896118,
+   "box_page_px": [
+    2816.65,
+    6232.075,
+    2862.3,
+    6265.075
+   ],
+   "box_w_px": 45.65,
+   "box_h_px": 33.0,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.66,
+   "box_h_sp": 1.2,
+   "box_top_left_from_staff_top_line_sp": [
+    4.33,
+    5.53
+   ],
+   "crop_page_px": [
+    2564,
+    6030,
+    3004,
+    6458
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    367,
+    294,
+    434,
+    342
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1806,
+   "orange_pixels_found": 1806,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    1.0,
+    168.5
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=None; beam_count=None; beam_evidence=None; flags_attached=None",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/15/1/9/5/7",
+      1.5,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:919456",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:919456",
+      "stem_rows": [
+       "obs:919456"
+      ],
+      "stem_box": [
+       808.0,
+       631.0,
+       21.0,
+       312.0
+      ],
+      "x_frac": 0.798,
+      "flush": "right"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 16,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/15/1/10/7/9",
+   "place": {
+    "page": 15,
+    "system": 1,
+    "staff": 10,
+    "cell": 7
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.38342803716659546,
+   "box_page_px": [
+    3735.25,
+    6432.275,
+    3771.825,
+    6449.05
+   ],
+   "box_w_px": 36.57,
+   "box_h_px": 16.78,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.33,
+   "box_h_sp": 0.61,
+   "box_top_left_from_staff_top_line_sp": [
+    2.01,
+    2.62
+   ],
+   "crop_page_px": [
+    3479,
+    6240,
+    3919,
+    6642
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    373,
+    280,
+    426,
+    304
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1274,
+   "orange_pixels_found": 1274,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    13.4,
+    157.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke",
+     "head_ink",
+     "stem_tip_ink"
+    ],
+    "witness_text": "stems_attached=2; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke,head_ink,stem_tip_ink",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/15/1/10/7/12",
+      null,
+      "abstained",
+      "not_a_notehead:tremolo_slash_crosses_stem"
+     ],
+     [
+      "glyph/15/1/10/7/13",
+      1.0,
+      "decided",
+      "not_a_notehead:too_narrow"
+     ],
+     [
+      "glyph/15/1/10/7/16",
+      null,
+      "abstained",
+      "not_a_notehead:tremolo_slash_crosses_stem"
+     ],
+     [
+      "glyph/15/1/10/7/17",
+      1.0,
+      "decided",
+      "not_a_notehead:notehead_is_a_duplicate_box"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:919639",
+     "reason": "stem_by_one_per_head",
+     "detail": {
+      "stem": "obs:919639",
+      "stem_rows": [
+       "obs:919639"
+      ],
+      "stem_box": [
+       985.0,
+       481.0,
+       11.0,
+       233.0
+      ],
+      "x_frac": 0.605,
+      "flush": "through",
+      "rivals": [
+       "obs:919638"
+      ],
+      "claimed_by": {
+       "obs:919638": [
+        "glyph/15/1/10/7/0"
+       ]
+      }
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 17,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/23/1/3/3/24",
+   "place": {
+    "page": 23,
+    "system": 1,
+    "staff": 3,
+    "cell": 3
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.5613697171211243,
+   "box_page_px": [
+    2440.778,
+    4706.368,
+    2479.073,
+    4740.222
+   ],
+   "box_w_px": 38.3,
+   "box_h_px": 33.85,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.38,
+   "box_h_sp": 1.22,
+   "box_top_left_from_staff_top_line_sp": [
+    0.77,
+    1.99
+   ],
+   "crop_page_px": [
+    2182,
+    4512,
+    2626,
+    4934
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    373,
+    280,
+    428,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1652,
+   "orange_pixels_found": 1652,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    1.8,
+    145.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=2; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:1405860",
+     "reason": "stem_by_side",
+     "detail": {
+      "stem": "obs:1405860",
+      "stem_rows": [
+       "obs:1405860"
+      ],
+      "stem_box": [
+       1002.0,
+       488.0,
+       18.0,
+       411.0
+      ],
+      "x_frac": 0.072,
+      "flush": "left",
+      "rivals": [
+       "obs:1405858"
+      ],
+      "direction": "down"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 18,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/16/0/11/1/6",
+   "place": {
+    "page": 16,
+    "system": 0,
+    "staff": 11,
+    "cell": 1
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.5064380168914795,
+   "box_page_px": [
+    1497.225,
+    3086.625,
+    1525.275,
+    3109.725
+   ],
+   "box_w_px": 28.05,
+   "box_h_px": 23.1,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.02,
+   "box_h_sp": 0.84,
+   "box_top_left_from_staff_top_line_sp": [
+    4.35,
+    5.19
+   ],
+   "crop_page_px": [
+    1236,
+    2884,
+    1676,
+    3302
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    380,
+    295,
+    421,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1232,
+   "orange_pixels_found": 1232,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    26.4,
+    162.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/16/0/11/1/1",
+      2.0,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:984464",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:984464",
+      "stem_rows": [
+       "obs:984464"
+      ],
+      "stem_box": [
+       797.0,
+       565.0,
+       29.0,
+       371.0
+      ],
+      "x_frac": 0.319,
+      "flush": "through"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 19,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/5/1/9/7/7",
+   "place": {
+    "page": 5,
+    "system": 1,
+    "staff": 9,
+    "cell": 7
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.6343788504600525,
+   "box_page_px": [
+    4368.55,
+    6177.64,
+    4408.062,
+    6211.975
+   ],
+   "box_w_px": 39.51,
+   "box_h_px": 34.34,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.45,
+   "box_h_sp": 1.26,
+   "box_top_left_from_staff_top_line_sp": [
+    3.84,
+    5.1
+   ],
+   "crop_page_px": [
+    4116,
+    5987,
+    4552,
+    6403
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    429,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    36.2,
+    155.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "stem_tip_ink"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=stem_tip_ink",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/5/1/9/7/12",
+      1.0,
+      "decided",
+      "chord_value_undecided"
+     ],
+     [
+      "glyph/5/1/9/7/14",
+      1.0,
+      "decided",
+      "mark_group_duplicate"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:345376",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:345376",
+      "stem_rows": [
+       "obs:345376"
+      ],
+      "stem_box": [
+       782.0,
+       368.0,
+       33.0,
+       650.0
+      ],
+      "x_frac": 0.128,
+      "flush": "left"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 20,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/12/5/17",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 12,
+    "cell": 5
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "yolo_rescue_stem_head",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.24077723920345306,
+   "box_page_px": [
+    3811.985,
+    6878.925,
+    3843.05,
+    6913.805
+   ],
+   "box_w_px": 31.07,
+   "box_h_px": 34.88,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.14,
+   "box_h_sp": 1.28,
+   "box_top_left_from_staff_top_line_sp": [
+    3.3,
+    4.58
+   ],
+   "crop_page_px": [
+    3555,
+    6688,
+    3991,
+    7105
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    377,
+    280,
+    423,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1554,
+   "orange_pixels_found": 1554,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    23.9,
+    146.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0",
+    "chord_pattern": "own decided; a mate's value differs",
+    "chord_mates": [
+     [
+      "glyph/4/1/12/5/4",
+      0.25,
+      "decided",
+      "written"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:269851",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:269851",
+      "stem_rows": [
+       "obs:269851"
+      ],
+      "stem_box": [
+       1743.0,
+       394.0,
+       40.0,
+       470.0
+      ],
+      "x_frac": 0.851,
+      "flush": "right"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 21,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/19/1/2/2/9",
+   "place": {
+    "page": 19,
+    "system": 1,
+    "staff": 2,
+    "cell": 2
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7072026133537292,
+   "box_page_px": [
+    2031.668,
+    4616.405,
+    2070.517,
+    4651.925
+   ],
+   "box_w_px": 38.85,
+   "box_h_px": 35.52,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.4,
+   "box_h_sp": 1.28,
+   "box_top_left_from_staff_top_line_sp": [
+    1.42,
+    2.7
+   ],
+   "crop_page_px": [
+    1774,
+    4422,
+    2218,
+    4846
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    371,
+    280,
+    427,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1694,
+   "orange_pixels_found": 1694,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    8.7,
+    164.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke; dots_attached=1",
+    "chord_pattern": "own decided; a mate's value differs",
+    "chord_mates": [
+     [
+      "glyph/19/1/2/2/4",
+      1.75,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:1197767",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:1197767",
+      "stem_rows": [
+       "obs:1197767"
+      ],
+      "stem_box": [
+       1117.0,
+       290.0,
+       25.0,
+       645.0
+      ],
+      "x_frac": 0.946,
+      "flush": "right"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 22,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/4/0/1/10/10",
+   "place": {
+    "page": 4,
+    "system": 0,
+    "staff": 1,
+    "cell": 10
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.5728431344032288,
+   "box_page_px": [
+    5125.873,
+    737.905,
+    5170.273,
+    770.372
+   ],
+   "box_w_px": 44.4,
+   "box_h_px": 32.47,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.6,
+   "box_h_sp": 1.17,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.58,
+    0.59
+   ],
+   "crop_page_px": [
+    4871,
+    544,
+    5315,
+    965
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    367,
+    280,
+    431,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    31.4,
+    178.2
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "beam_stroke"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=reader_declined; flags_attached=0; declined=beam_stroke; dots_attached=1",
+    "chord_pattern": "own and mates decided, same value",
+    "chord_mates": [
+     [
+      "glyph/4/0/1/10/12",
+      3.0,
+      "decided",
+      "chord_value_undecided"
+     ]
+    ],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:266126",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:266126",
+      "stem_rows": [
+       "obs:266126"
+      ],
+      "stem_box": [
+       256.0,
+       265.0,
+       18.0,
+       400.0
+      ],
+      "x_frac": 0.037,
+      "flush": "left"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 23,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/18/1/9/6/9",
+   "place": {
+    "page": 18,
+    "system": 1,
+    "staff": 9,
+    "cell": 6
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7350504994392395,
+   "box_page_px": [
+    4535.021,
+    5858.032,
+    4573.958,
+    5890.885
+   ],
+   "box_w_px": 38.94,
+   "box_h_px": 32.85,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.416,
+   "box_h_sp": 1.195,
+   "box_top_left_from_staff_top_line_sp": [
+    -5.126,
+    -3.931
+   ],
+   "crop_page_px": [
+    4279,
+    5666,
+    4719,
+    6192
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    372,
+    279,
+    429,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1666,
+   "orange_pixels_found": 1666,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    5.9,
+    178.4
+   ],
+   "flags": [
+    "box_centre_more_than_4sp_outside_staff"
+   ],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=1; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink; dots_attached=1",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "decided",
+     "value": "obs:1126179",
+     "reason": "one_stem",
+     "detail": {
+      "stem": "obs:1126179",
+      "stem_rows": [
+       "obs:1126179"
+      ],
+      "stem_box": [
+       1029.0,
+       109.0,
+       20.0,
+       631.0
+      ],
+      "x_frac": 0.078,
+      "flush": "left"
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 24,
+   "group": "G2",
+   "group_name": "chord_value_undecided",
+   "plate": "brahms",
+   "glyph": "glyph/3/0/1/3/6",
+   "place": {
+    "page": 3,
+    "system": 0,
+    "staff": 1,
+    "cell": 3
+   },
+   "sub_reason": "decided | head_and_marks",
+   "reason_word": "chord_value_undecided",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.6881031394004822,
+   "box_page_px": [
+    1758.305,
+    700.53,
+    1797.273,
+    730.778
+   ],
+   "box_w_px": 38.97,
+   "box_h_px": 30.25,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.43,
+   "box_h_sp": 1.11,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.32,
+    -2.21
+   ],
+   "crop_page_px": [
+    1505,
+    510,
+    1941,
+    982
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    280,
+    429,
+    324
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    7.4,
+    171.5
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_candidates": [],
+    "dur_declined": [
+     "head_ink"
+    ],
+    "witness_text": "stems_attached=0; beam_count=read; beam_evidence=none_over_this_note; flags_attached=0; declined=head_ink; dots_attached=1",
+    "chord_pattern": "no other head on the stem in the record",
+    "chord_mates": [],
+    "head_stem": {
+     "outcome": "abstained",
+     "value": null,
+     "reason": "no_stem",
+     "detail": {
+      "used": [
+       "obs:146166"
+      ]
+     },
+     "declined": [],
+     "missing": []
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  }
+ ]
+}

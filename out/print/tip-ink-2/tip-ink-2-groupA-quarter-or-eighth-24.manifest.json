@@ -1,0 +1,2063 @@
+{
+ "set": "group A: 24 unjudged of 70 (judged 11 excluded)",
+ "seed": 20261201,
+ "question": "What is the value of the boxed note?",
+ "sheet": "/private/tmp/claude-501/tip-ink-2/tip-ink-2-groupA-quarter-or-eighth-24.png",
+ "records": [
+  "beethoven5-litolff-mvt1-whole-20261127-night.record.json",
+  "brahms1-breitkopf-mvt1-whole-20261127-night.record.json"
+ ],
+ "tiles": [
+  {
+   "tile": 1,
+   "place": "p13 sys1 staff6 cell7",
+   "plate": "brahms",
+   "page": 13,
+   "glyph": "glyph/13/1/6/7/5",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1916328",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    3693.5025,
+    5408.665,
+    3733.4625,
+    5438.3575
+   ],
+   "head_box_tile_px": [
+    273,
+    82,
+    331,
+    124
+   ],
+   "head_box_size_tile_px": [
+    58,
+    42
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    3697.8,
+    5524.9
+   ],
+   "centred_on": "stem tip of stem row obs:780131",
+   "crop_page_px": [
+    3504,
+    5352,
+    3892,
+    5574
+   ],
+   "staff": "staff/13/1/6",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    559,
+    320
+   ],
+   "orange_pixels": 1344,
+   "orange_expected_pixels": 1344,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1344,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1344
+  },
+  {
+   "tile": 2,
+   "place": "p15 sys0 staff1 cell14",
+   "plate": "litolff",
+   "page": 15,
+   "glyph": "glyph/15/0/1/14/8",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict abstained no_stem",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:787907",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    1884.655,
+    565.8125,
+    1905.13,
+    584.5550000000001
+   ],
+   "head_box_tile_px": [
+    273,
+    182,
+    325,
+    230
+   ],
+   "head_box_size_tile_px": [
+    52,
+    48
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1887.2,
+    509.7
+   ],
+   "centred_on": "stem tip of stem row obs:579246",
+   "crop_page_px": [
+    1777,
+    494,
+    1997,
+    648
+   ],
+   "staff": "staff/15/0/1",
+   "staff_space_page_px": 15.75,
+   "scale": 2.54,
+   "tile_px": [
+    559,
+    391
+   ],
+   "orange_pixels": 1344,
+   "orange_expected_pixels": 1344,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1344,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1344
+  },
+  {
+   "tile": 3,
+   "place": "p23 sys1 staff8 cell6",
+   "plate": "brahms",
+   "page": 23,
+   "glyph": "glyph/23/1/8/6/5",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.3-0.4 sp",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1928750",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1380295",
+     "stroke_kind": "curve",
+     "role": "hook_or_stub",
+     "owner_family": "",
+     "thickness_sp": 0.298,
+     "thickness_at_stem_sp": 0.688,
+     "length_sp": 1.937,
+     "angle_deg": 52.6,
+     "fill": 0.349,
+     "bbox_page_px": [
+      3767.8,
+      6116.5,
+      3800.8,
+      6159.8
+     ],
+     "outer_edge_inward_of_tip_sp": 0.44
+    }
+   ],
+   "head_box_page_px": [
+    3760.835,
+    5971.9625,
+    3798.2975,
+    6006.3725
+   ],
+   "head_box_tile_px": [
+    275,
+    40,
+    329,
+    90
+   ],
+   "head_box_size_tile_px": [
+    54,
+    50
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    3764.3,
+    6172.0
+   ],
+   "centred_on": "stem tip of stem row obs:1380293",
+   "crop_page_px": [
+    3570,
+    5944,
+    3959,
+    6212
+   ],
+   "staff": "staff/23/1/8",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    386
+   ],
+   "orange_pixels": 1392,
+   "orange_expected_pixels": 1392,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1392,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1392
+  },
+  {
+   "tile": 4,
+   "place": "p15 sys1 staff4 cell5",
+   "plate": "litolff",
+   "page": 15,
+   "glyph": "glyph/15/1/4/5/4",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:788724",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:583080",
+     "stroke_kind": "horizontal",
+     "role": "beam_stub",
+     "owner_family": "",
+     "thickness_sp": 0.624,
+     "thickness_at_stem_sp": 0.625,
+     "length_sp": 1.529,
+     "angle_deg": 3.2,
+     "fill": 0.904,
+     "bbox_page_px": [
+      1051.8,
+      2830.9,
+      1075.1,
+      2840.6
+     ],
+     "outer_edge_inward_of_tip_sp": 0.19
+    }
+   ],
+   "head_box_page_px": [
+    1066.08,
+    2767.085,
+    1090.725,
+    2802.58
+   ],
+   "head_box_tile_px": [
+    269,
+    83,
+    332,
+    174
+   ],
+   "head_box_size_tile_px": [
+    63,
+    91
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1070.3,
+    2843.5
+   ],
+   "centred_on": "stem tip of stem row obs:583086",
+   "crop_page_px": [
+    962,
+    2735,
+    1179,
+    2859
+   ],
+   "staff": "staff/15/1/4",
+   "staff_space_page_px": 15.5,
+   "scale": 2.581,
+   "tile_px": [
+    560,
+    320
+   ],
+   "orange_pixels": 1992,
+   "orange_expected_pixels": 1992,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1992,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1992
+  },
+  {
+   "tile": 5,
+   "place": "p23 sys1 staff8 cell6",
+   "plate": "brahms",
+   "page": 23,
+   "glyph": "glyph/23/1/8/6/16",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.3-0.4 sp",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1928751",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1380295",
+     "stroke_kind": "curve",
+     "role": "hook_or_stub",
+     "owner_family": "",
+     "thickness_sp": 0.298,
+     "thickness_at_stem_sp": 0.688,
+     "length_sp": 1.937,
+     "angle_deg": 52.6,
+     "fill": 0.349,
+     "bbox_page_px": [
+      3767.8,
+      6116.5,
+      3800.8,
+      6159.8
+     ],
+     "outer_edge_inward_of_tip_sp": 0.44
+    }
+   ],
+   "head_box_page_px": [
+    3759.4475,
+    6068.255,
+    3797.7425,
+    6100.1675
+   ],
+   "head_box_tile_px": [
+    273,
+    113,
+    328,
+    159
+   ],
+   "head_box_size_tile_px": [
+    55,
+    46
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    3764.3,
+    6172.0
+   ],
+   "centred_on": "stem tip of stem row obs:1380293",
+   "crop_page_px": [
+    3570,
+    5990,
+    3959,
+    6212
+   ],
+   "staff": "staff/23/1/8",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    320
+   ],
+   "orange_pixels": 1356,
+   "orange_expected_pixels": 1356,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1356,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1356
+  },
+  {
+   "tile": 6,
+   "place": "p18 sys1 staff5 cell0",
+   "plate": "brahms",
+   "page": 18,
+   "glyph": "glyph/18/1/5/0/3",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1922974",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1095768",
+     "stroke_kind": "horizontal",
+     "role": "beam_stub",
+     "owner_family": "",
+     "thickness_sp": 0.593,
+     "thickness_at_stem_sp": 0.562,
+     "length_sp": 1.895,
+     "angle_deg": -2.1,
+     "fill": 0.93,
+     "bbox_page_px": [
+      1229.3,
+      5203.1,
+      1281.2,
+      5220.3
+     ],
+     "outer_edge_inward_of_tip_sp": 0.077
+    }
+   ],
+   "head_box_page_px": [
+    1228.85595703125,
+    5073.18017578125,
+    1267.646484375,
+    5108.771484375
+   ],
+   "head_box_tile_px": [
+    275,
+    41,
+    331,
+    92
+   ],
+   "head_box_size_tile_px": [
+    56,
+    51
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1232.0,
+    5222.3
+   ],
+   "centred_on": "stem tip of stem row obs:1095766",
+   "crop_page_px": [
+    1038,
+    5045,
+    1426,
+    5270
+   ],
+   "staff": "staff/18/1/5",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    559,
+    324
+   ],
+   "orange_pixels": 1428,
+   "orange_expected_pixels": 1428,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1428,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1428
+  },
+  {
+   "tile": 7,
+   "place": "p14 sys0 staff5 cell8",
+   "plate": "brahms",
+   "page": 14,
+   "glyph": "glyph/14/0/5/8/3",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1917111",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:845213",
+     "stroke_kind": "horizontal",
+     "role": "beam_stub",
+     "owner_family": "",
+     "thickness_sp": 0.5,
+     "thickness_at_stem_sp": 0.438,
+     "length_sp": 1.813,
+     "angle_deg": -0.5,
+     "fill": 0.862,
+     "bbox_page_px": [
+      4877.4,
+      1908.9,
+      4928.5,
+      1923.0
+     ],
+     "outer_edge_inward_of_tip_sp": 0.0
+    }
+   ],
+   "head_box_page_px": [
+    4877.39,
+    1813.6725,
+    4920.895,
+    1845.03
+   ],
+   "head_box_tile_px": [
+    223,
+    246,
+    284,
+    290
+   ],
+   "head_box_size_tile_px": [
+    61,
+    44
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    4917.4,
+    1923.0
+   ],
+   "centred_on": "stem tip of stem row obs:845215",
+   "crop_page_px": [
+    4720,
+    1640,
+    5115,
+    1951
+   ],
+   "staff": "staff/14/0/5",
+   "staff_space_page_px": 28.25,
+   "scale": 1.416,
+   "tile_px": [
+    559,
+    440
+   ],
+   "orange_pixels": 1404,
+   "orange_expected_pixels": 1404,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1404,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1404
+  },
+  {
+   "tile": 8,
+   "place": "p7 sys1 staff8 cell1",
+   "plate": "brahms",
+   "page": 7,
+   "glyph": "glyph/7/1/8/1/5",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1909680",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:439270",
+     "stroke_kind": "horizontal",
+     "role": "beam_doubt",
+     "owner_family": "",
+     "thickness_sp": 0.495,
+     "thickness_at_stem_sp": 0.344,
+     "length_sp": 2.318,
+     "angle_deg": 8.4,
+     "fill": 0.758,
+     "bbox_page_px": [
+      1370.0,
+      6466.6,
+      1432.4,
+      6485.8
+     ],
+     "outer_edge_inward_of_tip_sp": -0.262
+    }
+   ],
+   "head_box_page_px": [
+    1424.905,
+    6337.3325,
+    1461.2575,
+    6365.6375
+   ],
+   "head_box_tile_px": [
+    272,
+    83,
+    325,
+    123
+   ],
+   "head_box_size_tile_px": [
+    53,
+    40
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1429.8,
+    6478.6
+   ],
+   "centred_on": "stem tip of stem row obs:439275",
+   "crop_page_px": [
+    1236,
+    6280,
+    1624,
+    6506
+   ],
+   "staff": "staff/7/1/8",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    559,
+    326
+   ],
+   "orange_pixels": 1260,
+   "orange_expected_pixels": 1260,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1260,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1260
+  },
+  {
+   "tile": 9,
+   "place": "p11 sys0 staff10 cell8",
+   "plate": "brahms",
+   "page": 11,
+   "glyph": "glyph/11/0/10/8/9",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1913491",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:648779",
+     "stroke_kind": "horizontal",
+     "role": "beam_stub",
+     "owner_family": "",
+     "thickness_sp": 0.557,
+     "thickness_at_stem_sp": 0.625,
+     "length_sp": 1.564,
+     "angle_deg": 8.0,
+     "fill": 0.858,
+     "bbox_page_px": [
+      4414.1,
+      2916.7,
+      4455.0,
+      2933.6
+     ],
+     "outer_edge_inward_of_tip_sp": 0.129
+    }
+   ],
+   "head_box_page_px": [
+    4425.2975,
+    2938.215,
+    4453.6375,
+    2960.8325
+   ],
+   "head_box_tile_px": [
+    271,
+    182,
+    312,
+    216
+   ],
+   "head_box_size_tile_px": [
+    41,
+    34
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    4432.0,
+    2913.1
+   ],
+   "centred_on": "stem tip of stem row obs:648781",
+   "crop_page_px": [
+    4241,
+    2814,
+    4623,
+    3032
+   ],
+   "staff": "staff/11/0/10",
+   "staff_space_page_px": 27.25,
+   "scale": 1.468,
+   "tile_px": [
+    561,
+    320
+   ],
+   "orange_pixels": 1044,
+   "orange_expected_pixels": 1044,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1044,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1044
+  },
+  {
+   "tile": 10,
+   "place": "p13 sys0 staff1 cell8",
+   "plate": "litolff",
+   "page": 13,
+   "glyph": "glyph/13/0/1/8/10",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.1-0.2 sp",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:785604",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:479534",
+     "stroke_kind": "curve",
+     "role": "hook_or_stub",
+     "owner_family": "",
+     "thickness_sp": 0.184,
+     "thickness_at_stem_sp": 0.375,
+     "length_sp": 1.729,
+     "angle_deg": 79.0,
+     "fill": 0.497,
+     "bbox_page_px": [
+      1670.1,
+      610.6,
+      1676.9,
+      636.8
+     ],
+     "outer_edge_inward_of_tip_sp": 0.189
+    }
+   ],
+   "head_box_page_px": [
+    1663.305,
+    561.885,
+    1685.625,
+    584.825
+   ],
+   "head_box_tile_px": [
+    272,
+    67,
+    329,
+    126
+   ],
+   "head_box_size_tile_px": [
+    57,
+    59
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1666.2,
+    639.7
+   ],
+   "centred_on": "stem tip of stem row obs:479533",
+   "crop_page_px": [
+    1558,
+    536,
+    1775,
+    660
+   ],
+   "staff": "staff/13/0/1",
+   "staff_space_page_px": 15.5,
+   "scale": 2.581,
+   "tile_px": [
+    560,
+    320
+   ],
+   "orange_pixels": 1536,
+   "orange_expected_pixels": 1536,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1536,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1536
+  },
+  {
+   "tile": 11,
+   "place": "p13 sys1 staff2 cell2",
+   "plate": "brahms",
+   "page": 13,
+   "glyph": "glyph/13/1/2/2/8",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.0-0.1 sp",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1916103",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:778919",
+     "stroke_kind": "horizontal",
+     "role": "span_thin",
+     "owner_family": "",
+     "thickness_sp": 0.437,
+     "thickness_at_stem_sp": 0.219,
+     "length_sp": 6.808,
+     "angle_deg": -1.2,
+     "fill": 0.505,
+     "bbox_page_px": [
+      1742.2,
+      4584.5,
+      1931.1,
+      4607.0
+     ],
+     "outer_edge_inward_of_tip_sp": 0.071
+    }
+   ],
+   "head_box_page_px": [
+    1919.4875,
+    4512.945,
+    1956.95,
+    4541.25
+   ],
+   "head_box_tile_px": [
+    273,
+    160,
+    327,
+    201
+   ],
+   "head_box_size_tile_px": [
+    54,
+    41
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1924.4,
+    4609.0
+   ],
+   "centred_on": "stem tip of stem row obs:778932",
+   "crop_page_px": [
+    1730,
+    4402,
+    2119,
+    4637
+   ],
+   "staff": "staff/13/1/2",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    339
+   ],
+   "orange_pixels": 1284,
+   "orange_expected_pixels": 1284,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1284,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1284
+  },
+  {
+   "tile": 12,
+   "place": "p24 sys1 staff11 cell8",
+   "plate": "brahms",
+   "page": 24,
+   "glyph": "glyph/24/1/11/8/5",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1930624",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1451523",
+     "stroke_kind": "horizontal",
+     "role": "beam_doubt",
+     "owner_family": "",
+     "thickness_sp": 0.454,
+     "thickness_at_stem_sp": 0.312,
+     "length_sp": 2.524,
+     "angle_deg": -24.7,
+     "fill": 0.509,
+     "bbox_page_px": [
+      5314.9,
+      6816.3,
+      5379.0,
+      6845.8
+     ],
+     "outer_edge_inward_of_tip_sp": -0.625
+    }
+   ],
+   "head_box_page_px": [
+    5315.7475,
+    6694.235,
+    5354.32,
+    6727.2575
+   ],
+   "head_box_tile_px": [
+    278,
+    61,
+    333,
+    108
+   ],
+   "head_box_size_tile_px": [
+    55,
+    47
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    5317.6,
+    6828.5
+   ],
+   "centred_on": "stem tip of stem row obs:1451522",
+   "crop_page_px": [
+    5123,
+    6652,
+    5512,
+    6874
+   ],
+   "staff": "staff/24/1/11",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    320
+   ],
+   "orange_pixels": 1368,
+   "orange_expected_pixels": 1368,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1368,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1368
+  },
+  {
+   "tile": 13,
+   "place": "p2 sys0 staff11 cell5",
+   "plate": "brahms",
+   "page": 2,
+   "glyph": "glyph/2/0/11/5/9",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.2-0.3 sp",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1902121",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:111116",
+     "stroke_kind": "horizontal",
+     "role": "span_thin",
+     "owner_family": "",
+     "thickness_sp": 0.25,
+     "thickness_at_stem_sp": 0.375,
+     "length_sp": 5.695,
+     "angle_deg": -1.8,
+     "fill": 0.628,
+     "bbox_page_px": [
+      5234.4,
+      3027.0,
+      5395.3,
+      3037.7
+     ],
+     "outer_edge_inward_of_tip_sp": 0.0
+    }
+   ],
+   "head_box_page_px": [
+    5355.943359375,
+    3109.1005859375,
+    5393.8642578125,
+    3138.921875
+   ],
+   "head_box_tile_px": [
+    231,
+    156,
+    284,
+    198
+   ],
+   "head_box_size_tile_px": [
+    53,
+    42
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    5390.6,
+    3027.0
+   ],
+   "centred_on": "stem tip of stem row obs:111129",
+   "crop_page_px": [
+    5193,
+    2999,
+    5588,
+    3310
+   ],
+   "staff": "staff/2/0/11",
+   "staff_space_page_px": 28.25,
+   "scale": 1.416,
+   "tile_px": [
+    559,
+    440
+   ],
+   "orange_pixels": 1284,
+   "orange_expected_pixels": 1284,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1284,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1284
+  },
+  {
+   "tile": 14,
+   "place": "p4 sys1 staff8 cell0",
+   "plate": "litolff",
+   "page": 4,
+   "glyph": "glyph/4/1/8/0/3",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict decided stem_by_flush",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:778128",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    566.76,
+    3285.28,
+    591.72,
+    3308.48
+   ],
+   "head_box_tile_px": [
+    272,
+    143,
+    334,
+    201
+   ],
+   "head_box_size_tile_px": [
+    62,
+    58
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    570.5,
+    3356.0
+   ],
+   "centred_on": "stem tip of stem row obs:107363",
+   "crop_page_px": [
+    458,
+    3228,
+    682,
+    3372
+   ],
+   "staff": "staff/4/1/8",
+   "staff_space_page_px": 16.0,
+   "scale": 2.5,
+   "tile_px": [
+    560,
+    360
+   ],
+   "orange_pixels": 1584,
+   "orange_expected_pixels": 1584,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1584,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1584
+  },
+  {
+   "tile": 15,
+   "place": "p18 sys1 staff5 cell0",
+   "plate": "brahms",
+   "page": 18,
+   "glyph": "glyph/18/1/5/0/14",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1922980",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1095768",
+     "stroke_kind": "horizontal",
+     "role": "beam_stub",
+     "owner_family": "",
+     "thickness_sp": 0.593,
+     "thickness_at_stem_sp": 0.562,
+     "length_sp": 1.895,
+     "angle_deg": -2.1,
+     "fill": 0.93,
+     "bbox_page_px": [
+      1229.3,
+      5203.1,
+      1281.2,
+      5220.3
+     ],
+     "outer_edge_inward_of_tip_sp": 0.077
+    }
+   ],
+   "head_box_page_px": [
+    1229.65576171875,
+    5103.1728515625,
+    1267.646484375,
+    5133.96533203125
+   ],
+   "head_box_tile_px": [
+    276,
+    80,
+    331,
+    124
+   ],
+   "head_box_size_tile_px": [
+    55,
+    44
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1232.0,
+    5222.3
+   ],
+   "centred_on": "stem tip of stem row obs:1095766",
+   "crop_page_px": [
+    1038,
+    5048,
+    1426,
+    5270
+   ],
+   "staff": "staff/18/1/5",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    559,
+    320
+   ],
+   "orange_pixels": 1332,
+   "orange_expected_pixels": 1332,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1332,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1332
+  },
+  {
+   "tile": 16,
+   "place": "p7 sys0 staff3 cell12",
+   "plate": "litolff",
+   "page": 7,
+   "glyph": "glyph/7/0/3/12/1",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:780312",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    1996.2,
+    799.84,
+    2017.0,
+    821.76
+   ],
+   "head_box_tile_px": [
+    273,
+    40,
+    325,
+    94
+   ],
+   "head_box_size_tile_px": [
+    52,
+    54
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1999.1,
+    887.0
+   ],
+   "centred_on": "stem tip of stem row obs:224577",
+   "crop_page_px": [
+    1887,
+    784,
+    2111,
+    944
+   ],
+   "staff": "staff/7/0/3",
+   "staff_space_page_px": 16.0,
+   "scale": 2.5,
+   "tile_px": [
+    560,
+    400
+   ],
+   "orange_pixels": 1416,
+   "orange_expected_pixels": 1416,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1416,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1416
+  },
+  {
+   "tile": 17,
+   "place": "p7 sys1 staff5 cell12",
+   "plate": "litolff",
+   "page": 7,
+   "glyph": "glyph/7/1/5/12/2",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:780927",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:228085",
+     "stroke_kind": "horizontal",
+     "role": "beam_doubt",
+     "owner_family": "",
+     "thickness_sp": 0.499,
+     "thickness_at_stem_sp": 0.5,
+     "length_sp": 1.208,
+     "angle_deg": 2.9,
+     "fill": 0.901,
+     "bbox_page_px": [
+      2084.5,
+      2866.0,
+      2103.2,
+      2873.9
+     ],
+     "outer_edge_inward_of_tip_sp": 2.56
+    }
+   ],
+   "head_box_page_px": [
+    2076.1375,
+    2870.1025,
+    2098.1875,
+    2890.8925
+   ],
+   "head_box_tile_px": [
+    221,
+    244,
+    277,
+    297
+   ],
+   "head_box_size_tile_px": [
+    56,
+    53
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    2099.2,
+    2825.7
+   ],
+   "centred_on": "stem tip of stem row obs:228087",
+   "crop_page_px": [
+    1989,
+    2774,
+    2209,
+    2907
+   ],
+   "staff": "staff/7/1/5",
+   "staff_space_page_px": 15.75,
+   "scale": 2.54,
+   "tile_px": [
+    559,
+    338
+   ],
+   "orange_pixels": 1452,
+   "orange_expected_pixels": 1452,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1452,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1452
+  },
+  {
+   "tile": 18,
+   "place": "p12 sys0 staff12 cell12",
+   "plate": "brahms",
+   "page": 12,
+   "glyph": "glyph/12/0/12/12/6",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1914661",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:711440",
+     "stroke_kind": "horizontal",
+     "role": "beam_doubt",
+     "owner_family": "",
+     "thickness_sp": 0.493,
+     "thickness_at_stem_sp": 0.354,
+     "length_sp": 2.261,
+     "angle_deg": -9.4,
+     "fill": 0.725,
+     "bbox_page_px": [
+      4982.5,
+      3203.6,
+      5043.3,
+      3222.8
+     ],
+     "outer_edge_inward_of_tip_sp": -0.371
+    }
+   ],
+   "head_box_page_px": [
+    5001.965,
+    3289.95,
+    5039.9825,
+    3321.585
+   ],
+   "head_box_tile_px": [
+    229,
+    153,
+    284,
+    198
+   ],
+   "head_box_size_tile_px": [
+    55,
+    45
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    5037.3,
+    3213.9
+   ],
+   "centred_on": "stem tip of stem row obs:711443",
+   "crop_page_px": [
+    4843,
+    3184,
+    5232,
+    3406
+   ],
+   "staff": "staff/12/0/12",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    320
+   ],
+   "orange_pixels": 1344,
+   "orange_expected_pixels": 1344,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1344,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1344
+  },
+  {
+   "tile": 19,
+   "place": "p24 sys1 staff11 cell8",
+   "plate": "brahms",
+   "page": 24,
+   "glyph": "glyph/24/1/11/8/4",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1930623",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1451523",
+     "stroke_kind": "horizontal",
+     "role": "beam_doubt",
+     "owner_family": "",
+     "thickness_sp": 0.454,
+     "thickness_at_stem_sp": 0.396,
+     "length_sp": 2.524,
+     "angle_deg": -24.7,
+     "fill": 0.509,
+     "bbox_page_px": [
+      5314.9,
+      6816.3,
+      5379.0,
+      6845.8
+     ],
+     "outer_edge_inward_of_tip_sp": 0.695
+    }
+   ],
+   "head_box_page_px": [
+    5373.745,
+    6749.18,
+    5411.2075,
+    6783.59
+   ],
+   "head_box_tile_px": [
+    278,
+    140,
+    332,
+    190
+   ],
+   "head_box_size_tile_px": [
+    54,
+    50
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    5375.6,
+    6864.9
+   ],
+   "centred_on": "stem tip of stem row obs:1451528",
+   "crop_page_px": [
+    5181,
+    6652,
+    5570,
+    6893
+   ],
+   "staff": "staff/24/1/11",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    347
+   ],
+   "orange_pixels": 1392,
+   "orange_expected_pixels": 1392,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1392,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1392
+  },
+  {
+   "tile": 20,
+   "place": "p12 sys1 staff0 cell9",
+   "plate": "litolff",
+   "page": 12,
+   "glyph": "glyph/12/1/0/9/5",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:784919",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    2057.805,
+    2138.5075,
+    2082.5325,
+    2161.975
+   ],
+   "head_box_tile_px": [
+    269,
+    39,
+    332,
+    99
+   ],
+   "head_box_size_tile_px": [
+    63,
+    60
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    2062.7,
+    2236.9
+   ],
+   "centred_on": "stem tip of stem row obs:427372",
+   "crop_page_px": [
+    1952,
+    2123,
+    2173,
+    2298
+   ],
+   "staff": "staff/12/1/0",
+   "staff_space_page_px": 15.75,
+   "scale": 2.54,
+   "tile_px": [
+    561,
+    444
+   ],
+   "orange_pixels": 1620,
+   "orange_expected_pixels": 1620,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1620,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1620
+  },
+  {
+   "tile": 21,
+   "place": "p5 sys0 staff0 cell1",
+   "plate": "litolff",
+   "page": 5,
+   "glyph": "glyph/5/0/0/1/9",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:778290",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    764.3199999999999,
+    394.84,
+    783.36,
+    409.4
+   ],
+   "head_box_tile_px": [
+    273,
+    40,
+    321,
+    76
+   ],
+   "head_box_size_tile_px": [
+    48,
+    36
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    767.0,
+    504.1
+   ],
+   "centred_on": "stem tip of stem row obs:147490",
+   "crop_page_px": [
+    655,
+    379,
+    879,
+    563
+   ],
+   "staff": "staff/5/0/0",
+   "staff_space_page_px": 16.0,
+   "scale": 2.5,
+   "tile_px": [
+    560,
+    460
+   ],
+   "orange_pixels": 1152,
+   "orange_expected_pixels": 1152,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1152,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1152
+  },
+  {
+   "tile": 22,
+   "place": "p6 sys0 staff0 cell8",
+   "plate": "litolff",
+   "page": 6,
+   "glyph": "glyph/6/0/0/8/0",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.1-0.2 sp",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:779021",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:181503",
+     "stroke_kind": "horizontal",
+     "role": "span_thin",
+     "owner_family": "",
+     "thickness_sp": 0.375,
+     "thickness_at_stem_sp": 0.312,
+     "length_sp": 4.943,
+     "angle_deg": -1.0,
+     "fill": 0.864,
+     "bbox_page_px": [
+      1843.7,
+      300.0,
+      1920.2,
+      306.8
+     ],
+     "outer_edge_inward_of_tip_sp": 0.0
+    }
+   ],
+   "head_box_page_px": [
+    1824.15,
+    327.125,
+    1847.09,
+    350.22
+   ],
+   "head_box_tile_px": [
+    222,
+    111,
+    282,
+    171
+   ],
+   "head_box_size_tile_px": [
+    60,
+    60
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1846.1,
+    300.0
+   ],
+   "centred_on": "stem tip of stem row obs:181502",
+   "crop_page_px": [
+    1738,
+    284,
+    1955,
+    486
+   ],
+   "staff": "staff/6/0/0",
+   "staff_space_page_px": 15.5,
+   "scale": 2.581,
+   "tile_px": [
+    560,
+    521
+   ],
+   "orange_pixels": 1584,
+   "orange_expected_pixels": 1584,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1584,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1584
+  },
+  {
+   "tile": 23,
+   "place": "p24 sys1 staff9 cell7",
+   "plate": "brahms",
+   "page": 24,
+   "glyph": "glyph/24/1/9/7/3",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:1930478",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [
+    {
+     "row": "obs:1450706",
+     "stroke_kind": "horizontal",
+     "role": "beam_doubt",
+     "owner_family": "",
+     "thickness_sp": 0.483,
+     "thickness_at_stem_sp": 0.271,
+     "length_sp": 2.49,
+     "angle_deg": -14.9,
+     "fill": 0.623,
+     "bbox_page_px": [
+      4650.3,
+      6332.5,
+      4716.4,
+      6354.9
+     ],
+     "outer_edge_inward_of_tip_sp": -0.442
+    }
+   ],
+   "head_box_page_px": [
+    4652.8275,
+    6222.8475,
+    4688.625,
+    6255.87
+   ],
+   "head_box_tile_px": [
+    278,
+    59,
+    330,
+    106
+   ],
+   "head_box_size_tile_px": [
+    52,
+    47
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    4654.6,
+    6342.7
+   ],
+   "centred_on": "stem tip of stem row obs:1450705",
+   "crop_page_px": [
+    4460,
+    6182,
+    4849,
+    6404
+   ],
+   "staff": "staff/24/1/9",
+   "staff_space_page_px": 27.75,
+   "scale": 1.441,
+   "tile_px": [
+    561,
+    320
+   ],
+   "orange_pixels": 1332,
+   "orange_expected_pixels": 1332,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1332,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1332
+  },
+  {
+   "tile": 24,
+   "place": "p6 sys0 staff1 cell8",
+   "plate": "litolff",
+   "page": 6,
+   "glyph": "glyph/6/0/1/8/3",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict decided stem_by_flush",
+   "candidates_beats_dots_beamlevels_support": [
+    [
+     1.0,
+     0,
+     0,
+     2.0
+    ],
+    [
+     0.5,
+     0,
+     1,
+     1.0
+    ]
+   ],
+   "duration_verdict": "vrd:779054",
+   "beam_count": {
+    "status": "narrowed",
+    "certain": 0,
+    "possible": 1
+   },
+   "tip_strokes": [],
+   "head_box_page_px": [
+    1825.7,
+    521.9,
+    1847.6,
+    542.9
+   ],
+   "head_box_tile_px": [
+    229,
+    146,
+    287,
+    202
+   ],
+   "head_box_size_tile_px": [
+    58,
+    56
+   ],
+   "line_px": 6,
+   "tile_centred_on_page_px": [
+    1844.7,
+    482.1
+   ],
+   "centred_on": "stem tip of stem row obs:181663",
+   "crop_page_px": [
+    1740,
+    467,
+    1950,
+    620
+   ],
+   "staff": "staff/6/0/1",
+   "staff_space_page_px": 15.0,
+   "scale": 2.667,
+   "tile_px": [
+    560,
+    408
+   ],
+   "orange_pixels": 1512,
+   "orange_expected_pixels": 1512,
+   "orange_matches_expected_mask": true,
+   "orange_full_ring_pixels": 1512,
+   "ring_complete": true,
+   "cut_off_by_crop": [],
+   "orange_pixels_on_sheet_region": 1512
+  }
+ ]
+}

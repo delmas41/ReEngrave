@@ -1,0 +1,2226 @@
+{
+ "sheet": "/private/tmp/claude-501/ledger-sheets/dropped_at_render_brahms_24.png",
+ "group": "G3",
+ "group_name": "dropped_at_render",
+ "plate": "brahms",
+ "seed": 20261206,
+ "population": 59,
+ "unjudged": 58,
+ "n_tiles": 24,
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
+ "raster_dpi": 600,
+ "tile_scale_note": "page raster scaled so one staff space = 40 px",
+ "tiles": [
+  {
+   "tile": 1,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/18/0/9/5/1",
+   "place": {
+    "page": 18,
+    "system": 0,
+    "staff": 9,
+    "cell": 5
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8479564785957336,
+   "box_page_px": [
+    4184.889,
+    2543.426,
+    4224.183,
+    2576.703
+   ],
+   "box_w_px": 39.29,
+   "box_h_px": 33.28,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.442,
+   "box_h_sp": 1.221,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.104,
+    -1.882
+   ],
+   "crop_page_px": [
+    3932,
+    2353,
+    4368,
+    2819
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    429,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1680,
+   "orange_pixels_found": 1680,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    58.9,
+    175.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_notehead:clipped_fragment",
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_notehead:clipped_fragment",
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 343,
+      "part": "P10"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/18/0/8/5/0",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/18/0/9/5/1",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.5,
+     "written": 1.5,
+     "dots": 1,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 2,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/25/0/9/2/4",
+   "place": {
+    "page": 25,
+    "system": 0,
+    "staff": 9,
+    "cell": 2
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8371961116790771,
+   "box_page_px": [
+    2223.665,
+    2757.963,
+    2259.09,
+    2790.117
+   ],
+   "box_w_px": 35.43,
+   "box_h_px": 32.15,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.3,
+   "box_h_sp": 1.18,
+   "box_top_left_from_staff_top_line_sp": [
+    -2.35,
+    -1.17
+   ],
+   "crop_page_px": [
+    1969,
+    2567,
+    2405,
+    3013
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    374,
+    280,
+    426,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1596,
+   "orange_pixels_found": 1596,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    31.8,
+    161.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 476,
+      "part": "P10"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/25/0/9/2/4",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 3,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/1/0/8/0/9",
+   "place": {
+    "page": 1,
+    "system": 0,
+    "staff": 8,
+    "cell": 0
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_rest:rest_stroke_into_a_head",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7664046287536621,
+   "box_page_px": [
+    1475.796,
+    2547.334,
+    1512.864,
+    2577.93
+   ],
+   "box_w_px": 37.07,
+   "box_h_px": 30.6,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.348,
+   "box_h_sp": 1.113,
+   "box_top_left_from_staff_top_line_sp": [
+    2.012,
+    3.125
+   ],
+   "crop_page_px": [
+    1219,
+    2355,
+    1659,
+    2770
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    374,
+    280,
+    427,
+    324
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1554,
+   "orange_pixels_found": 1554,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    8.1,
+    167.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_rest:rest_stroke_into_a_head"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_rest:rest_stroke_into_a_head"
+      ],
+      "measure": 8,
+      "part": "P9"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/1/0/8/0/9",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 4,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/22/0/0/2/9",
+   "place": {
+    "page": 22,
+    "system": 0,
+    "staff": 0,
+    "cell": 2
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7123116254806519,
+   "box_page_px": [
+    1799.213,
+    480.77,
+    1839.727,
+    516.845
+   ],
+   "box_w_px": 40.51,
+   "box_h_px": 36.08,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.46,
+   "box_h_sp": 1.3,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.702,
+    -0.402
+   ],
+   "crop_page_px": [
+    1542,
+    287,
+    1986,
+    722
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    371,
+    279,
+    429,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.0,
+    160.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 413,
+      "part": "P1"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/22/0/0/2/9",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.5,
+     "written": 1.5,
+     "dots": 1,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 5,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/2/3/6",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 2,
+    "cell": 3
+   },
+   "sub_reason": "partial bar; other marks: not_a_rest:rest_outside_its_staff",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7840686440467834,
+   "box_page_px": [
+    2734.668,
+    4543.35,
+    2772.407,
+    4576.095
+   ],
+   "box_w_px": 37.74,
+   "box_h_px": 32.74,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.36,
+   "box_h_sp": 1.18,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.6,
+    0.58
+   ],
+   "crop_page_px": [
+    2476,
+    4349,
+    2920,
+    4770
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    373,
+    280,
+    427,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    15.8,
+    161.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_outside_its_staff"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_outside_its_staff"
+      ],
+      "measure": 74,
+      "part": "P3"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/4/1/2/3/6",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 6,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/18/1/4/6/2",
+   "place": {
+    "page": 18,
+    "system": 1,
+    "staff": 4,
+    "cell": 6
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:stem_end_ink_unladdered, not_a_notehead:too_narrow",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8204764127731323,
+   "box_page_px": [
+    4536.238,
+    4877.868,
+    4575.175,
+    4911.938
+   ],
+   "box_w_px": 38.94,
+   "box_h_px": 34.07,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.429,
+   "box_h_sp": 1.25,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.629,
+    0.622
+   ],
+   "crop_page_px": [
+    4283,
+    4687,
+    4719,
+    5103
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    280,
+    429,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1694,
+   "orange_pixels_found": 1694,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.0,
+    152.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:too_narrow",
+     "not_a_notehead:stem_end_ink_unladdered"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:too_narrow",
+       "not_a_notehead:stem_end_ink_unladdered"
+      ],
+      "measure": 351,
+      "part": "P5"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/18/1/3/6/21",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/18/1/4/6/2",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.75,
+     "written": 0.75,
+     "dots": 1,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 7,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/3/12",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 3
+   },
+   "sub_reason": "partial bar; other marks: not_a_rest:rest_clipped_by_crop",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.5708059668540955,
+   "box_page_px": [
+    2534.753,
+    4878.387,
+    2573.448,
+    4908.363
+   ],
+   "box_w_px": 38.7,
+   "box_h_px": 29.98,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.42,
+   "box_h_sp": 1.1,
+   "box_top_left_from_staff_top_line_sp": [
+    0.968,
+    2.068
+   ],
+   "crop_page_px": [
+    2282,
+    4688,
+    2718,
+    5099
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    279,
+    428,
+    323
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    34.1,
+    166.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_clipped_by_crop"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_clipped_by_crop"
+      ],
+      "measure": 74,
+      "part": "P4"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/4/1/3/3/12",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 8,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/17/1/11/5/9",
+   "place": {
+    "page": 17,
+    "system": 1,
+    "staff": 11,
+    "cell": 5
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.82533860206604,
+   "box_page_px": [
+    5406.134,
+    6536.525,
+    5441.249,
+    6570.161
+   ],
+   "box_w_px": 35.11,
+   "box_h_px": 33.64,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.289,
+   "box_h_sp": 1.234,
+   "box_top_left_from_staff_top_line_sp": [
+    1.304,
+    2.538
+   ],
+   "crop_page_px": [
+    5151,
+    6346,
+    5587,
+    6761
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    375,
+    280,
+    426,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1596,
+   "orange_pixels_found": 1596,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    72.2,
+    172.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 337,
+      "part": "P12"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/17/1/11/5/9",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.25,
+     "written": 0.25,
+     "dots": 0,
+     "beam_levels": 2
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 9,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/5/0/1/7/1",
+   "place": {
+    "page": 5,
+    "system": 0,
+    "staff": 1,
+    "cell": 7
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_notehead:clipped_fragment, not_a_notehead:too_narrow",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8238727450370789,
+   "box_page_px": [
+    5365.882,
+    721.017,
+    5405.367,
+    754.067
+   ],
+   "box_w_px": 39.48,
+   "box_h_px": 33.05,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.436,
+   "box_h_sp": 1.202,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.054,
+    0.148
+   ],
+   "crop_page_px": [
+    5111,
+    529,
+    5551,
+    947
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    371,
+    279,
+    428,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1666,
+   "orange_pixels_found": 1666,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    30.0,
+    149.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_notehead:clipped_fragment",
+     "not_a_notehead:too_narrow",
+     "duration_narrowed"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_notehead:clipped_fragment",
+       "not_a_notehead:too_narrow",
+       "duration_narrowed"
+      ],
+      "measure": 87,
+      "part": "P2"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/5/0/0/7/2",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/5/0/1/7/1",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.25,
+     "written": 0.25,
+     "dots": 0,
+     "beam_levels": 2
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 10,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/5/0/1/7/10",
+   "place": {
+    "page": 5,
+    "system": 0,
+    "staff": 1,
+    "cell": 7
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_notehead:clipped_fragment, not_a_notehead:too_narrow",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.6148331165313721,
+   "box_page_px": [
+    5221.104,
+    749.388,
+    5261.759,
+    780.391
+   ],
+   "box_w_px": 40.65,
+   "box_h_px": 31.0,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.478,
+   "box_h_sp": 1.127,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.022,
+    1.105
+   ],
+   "crop_page_px": [
+    4966,
+    557,
+    5406,
+    973
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    371,
+    280,
+    430,
+    325
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1652,
+   "orange_pixels_found": 1652,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    5.6,
+    146.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_notehead:clipped_fragment",
+     "not_a_notehead:too_narrow",
+     "duration_narrowed"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_notehead:clipped_fragment",
+       "not_a_notehead:too_narrow",
+       "duration_narrowed"
+      ],
+      "measure": 87,
+      "part": "P2"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/5/0/1/7/10",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.75,
+     "written": 0.75,
+     "dots": 1,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 11,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/22/0/0/2/7",
+   "place": {
+    "page": 22,
+    "system": 0,
+    "staff": 0,
+    "cell": 2
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7992844581604004,
+   "box_page_px": [
+    1800.045,
+    435.815,
+    1839.172,
+    469.947
+   ],
+   "box_w_px": 39.13,
+   "box_h_px": 34.13,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.41,
+   "box_h_sp": 1.23,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.322,
+    -2.092
+   ],
+   "crop_page_px": [
+    1542,
+    242,
+    1986,
+    722
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    372,
+    279,
+    428,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1680,
+   "orange_pixels_found": 1680,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.0,
+    160.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 413,
+      "part": "P1"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/22/0/0/2/7",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.5,
+     "written": 1.5,
+     "dots": 1,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 12,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/3/1/4/0/5",
+   "place": {
+    "page": 3,
+    "system": 1,
+    "staff": 4,
+    "cell": 0
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_rest:rest_clipped_by_crop",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8497444987297058,
+   "box_page_px": [
+    1166.353,
+    4966.812,
+    1205.632,
+    5000.37
+   ],
+   "box_w_px": 39.28,
+   "box_h_px": 33.56,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.415,
+   "box_h_sp": 1.209,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.619,
+    0.59
+   ],
+   "crop_page_px": [
+    908,
+    4773,
+    1352,
+    5195
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    372,
+    279,
+    429,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1680,
+   "orange_pixels_found": 1680,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    6.3,
+    161.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_clipped_by_crop",
+     "duration_narrowed"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_clipped_by_crop",
+       "duration_narrowed"
+      ],
+      "measure": 49,
+      "part": "P5"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/3/1/3/0/4",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/3/1/4/0/5",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.75,
+     "written": 0.75,
+     "dots": 1,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 13,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/1/0/2/5/9",
+   "place": {
+    "page": 1,
+    "system": 0,
+    "staff": 2,
+    "cell": 5
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:clipped_fragment, not_a_rest:rest_outside_its_staff, not_a_rest:rest_stroke_into_a_head",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8032636046409607,
+   "box_page_px": [
+    4602.252,
+    1140.398,
+    4639.605,
+    1173.568
+   ],
+   "box_w_px": 37.35,
+   "box_h_px": 33.17,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.358,
+   "box_h_sp": 1.206,
+   "box_top_left_from_staff_top_line_sp": [
+    3.433,
+    4.639
+   ],
+   "crop_page_px": [
+    4346,
+    948,
+    4786,
+    1366
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    373,
+    280,
+    427,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1624,
+   "orange_pixels_found": 1624,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    37.5,
+    179.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_outside_its_staff",
+     "not_a_rest:rest_stroke_into_a_head",
+     "not_a_rest:rest_stroke_into_a_head",
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_outside_its_staff",
+       "not_a_rest:rest_stroke_into_a_head",
+       "not_a_rest:rest_stroke_into_a_head",
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 13,
+      "part": "P3"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/1/0/2/5/9",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.5,
+     "written": 1.5,
+     "dots": 1,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 14,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/10/0/12/7/3",
+   "place": {
+    "page": 10,
+    "system": 0,
+    "staff": 12,
+    "cell": 7
+   },
+   "sub_reason": "partial bar; other marks: not_a_rest:rest_stroke_into_a_head",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.6565789580345154,
+   "box_page_px": [
+    4822.704,
+    3376.461,
+    4861.053,
+    3406.319
+   ],
+   "box_w_px": 38.35,
+   "box_h_px": 29.86,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.407,
+   "box_h_sp": 1.096,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.13,
+    0.966
+   ],
+   "crop_page_px": [
+    4569,
+    3186,
+    5005,
+    3597
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    280,
+    429,
+    323
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1596,
+   "orange_pixels_found": 1596,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    4.1,
+    178.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_stroke_into_a_head"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_stroke_into_a_head"
+      ],
+      "measure": 187,
+      "part": "P14"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/10/0/12/7/3",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 15,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/18/0/9/5/8",
+   "place": {
+    "page": 18,
+    "system": 0,
+    "staff": 9,
+    "cell": 5
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7250003814697266,
+   "box_page_px": [
+    4475.526,
+    2544.842,
+    4512.696,
+    2577.765
+   ],
+   "box_w_px": 37.17,
+   "box_h_px": 32.92,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.364,
+   "box_h_sp": 1.208,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.052,
+    -1.843
+   ],
+   "crop_page_px": [
+    4222,
+    2354,
+    4658,
+    2819
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    280,
+    427,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1638,
+   "orange_pixels_found": 1638,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    73.5,
+    163.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_notehead:clipped_fragment",
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_notehead:clipped_fragment",
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 343,
+      "part": "P10"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/18/0/8/5/1",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/18/0/9/5/8",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.75,
+     "written": 0.75,
+     "dots": 1,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 16,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/3/1",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 3
+   },
+   "sub_reason": "partial bar; other marks: not_a_rest:rest_clipped_by_crop",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8478594422340393,
+   "box_page_px": [
+    2534.753,
+    4776.745,
+    2574.81,
+    4810.807
+   ],
+   "box_w_px": 40.06,
+   "box_h_px": 34.06,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.47,
+   "box_h_sp": 1.25,
+   "box_top_left_from_staff_top_line_sp": [
+    -2.762,
+    -1.512
+   ],
+   "crop_page_px": [
+    2282,
+    4586,
+    2718,
+    5043
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    430,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1722,
+   "orange_pixels_found": 1722,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    34.1,
+    166.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_clipped_by_crop"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_clipped_by_crop"
+      ],
+      "measure": 74,
+      "part": "P4"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/4/1/2/3/3",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/4/1/3/3/1",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 17,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/1/0/8/0/6",
+   "place": {
+    "page": 1,
+    "system": 0,
+    "staff": 8,
+    "cell": 0
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_rest:rest_stroke_into_a_head",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8058121204376221,
+   "box_page_px": [
+    1217.498,
+    2544.981,
+    1257.507,
+    2576.165
+   ],
+   "box_w_px": 40.01,
+   "box_h_px": 31.18,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.455,
+   "box_h_sp": 1.134,
+   "box_top_left_from_staff_top_line_sp": [
+    1.927,
+    3.061
+   ],
+   "crop_page_px": [
+    963,
+    2352,
+    1403,
+    2769
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    370,
+    281,
+    428,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1638,
+   "orange_pixels_found": 1638,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    3.7,
+    177.2
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_rest:rest_stroke_into_a_head"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_rest:rest_stroke_into_a_head"
+      ],
+      "measure": 8,
+      "part": "P9"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/1/0/8/0/6",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 18,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/19/0/4/0/5",
+   "place": {
+    "page": 19,
+    "system": 0,
+    "staff": 4,
+    "cell": 0
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed, not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8414883613586426,
+   "box_page_px": [
+    1202.704,
+    1571.736,
+    1241.771,
+    1606.854
+   ],
+   "box_w_px": 39.07,
+   "box_h_px": 35.12,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.421,
+   "box_h_sp": 1.277,
+   "box_top_left_from_staff_top_line_sp": [
+    1.3,
+    2.576
+   ],
+   "crop_page_px": [
+    947,
+    1379,
+    1387,
+    1799
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    372,
+    280,
+    429,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    2.8,
+    156.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 353,
+      "part": "P5"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/19/0/4/0/5",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.75,
+     "written": 0.75,
+     "dots": 1,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 19,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/16/0/4/8/0",
+   "place": {
+    "page": 16,
+    "system": 0,
+    "staff": 4,
+    "cell": 8
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:stem_end_ink_disagrees",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.807050883769989,
+   "box_page_px": [
+    3918.225,
+    1381.05,
+    3954.8,
+    1415.15
+   ],
+   "box_w_px": 36.58,
+   "box_h_px": 34.1,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.33,
+   "box_h_sp": 1.24,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.78,
+    -0.54
+   ],
+   "crop_page_px": [
+    3662,
+    1189,
+    4102,
+    1622
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    373,
+    279,
+    426,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1638,
+   "orange_pixels_found": 1638,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.8,
+    164.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:stem_end_ink_disagrees"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:stem_end_ink_disagrees"
+      ],
+      "measure": 313,
+      "part": "P5"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/16/0/3/8/1",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/16/0/4/8/0",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 20,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/22/0/1/4/7",
+   "place": {
+    "page": 22,
+    "system": 0,
+    "staff": 1,
+    "cell": 4
+   },
+   "sub_reason": "partial bar; other marks: not_a_rest:rest_clipped_by_crop",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8107649683952332,
+   "box_page_px": [
+    2672.213,
+    871.465,
+    2711.895,
+    906.153
+   ],
+   "box_w_px": 39.68,
+   "box_h_px": 34.69,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.43,
+   "box_h_sp": 1.25,
+   "box_top_left_from_staff_top_line_sp": [
+    1.278,
+    2.528
+   ],
+   "crop_page_px": [
+    2415,
+    677,
+    2859,
+    1100
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    371,
+    280,
+    428,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1694,
+   "orange_pixels_found": 1694,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    3.0,
+    157.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_rest:rest_clipped_by_crop",
+     "not_a_rest:rest_clipped_by_crop"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_rest:rest_clipped_by_crop",
+       "not_a_rest:rest_clipped_by_crop"
+      ],
+      "measure": 415,
+      "part": "P2"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/22/0/1/4/7",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.5,
+     "written": 1.5,
+     "dots": 1,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 21,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/2/0/11/5/12",
+   "place": {
+    "page": 2,
+    "system": 0,
+    "staff": 11,
+    "cell": 5
+   },
+   "sub_reason": "partial bar; other marks: duration_narrowed",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.73851078748703,
+   "box_page_px": [
+    5356.312,
+    3077.07,
+    5393.128,
+    3107.628
+   ],
+   "box_w_px": 36.82,
+   "box_h_px": 30.56,
+   "staff_space_px": 28.25,
+   "box_w_sp": 1.303,
+   "box_h_sp": 1.082,
+   "box_top_left_from_staff_top_line_sp": [
+    -2.228,
+    -1.146
+   ],
+   "crop_page_px": [
+    5092,
+    2879,
+    5544,
+    3338
+   ],
+   "scale": 1.4159,
+   "box_tile_px": [
+    374,
+    280,
+    426,
+    324
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1540,
+   "orange_pixels_found": 1540,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    178.4,
+    179.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "duration_narrowed",
+     "duration_narrowed",
+     "duration_narrowed"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "duration_narrowed",
+       "duration_narrowed",
+       "duration_narrowed"
+      ],
+      "measure": 28,
+      "part": "P12"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/2/0/11/5/12",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 22,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/5/1/12/3/0",
+   "place": {
+    "page": 5,
+    "system": 1,
+    "staff": 12,
+    "cell": 3
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:taller_than_a_filled_head",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8694323897361755,
+   "box_page_px": [
+    2544.625,
+    6902.5,
+    2584.5,
+    6936.6
+   ],
+   "box_w_px": 39.88,
+   "box_h_px": 34.1,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.45,
+   "box_h_sp": 1.24,
+   "box_top_left_from_staff_top_line_sp": [
+    3.4,
+    4.64
+   ],
+   "crop_page_px": [
+    2290,
+    6710,
+    2730,
+    7129
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    370,
+    280,
+    428,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.3,
+    165.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:taller_than_a_filled_head"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:taller_than_a_filled_head"
+      ],
+      "measure": 91,
+      "part": "P13"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/5/1/12/3/0",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 23,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/16/0/4/11/0",
+   "place": {
+    "page": 16,
+    "system": 0,
+    "staff": 4,
+    "cell": 11
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:clipped_fragment",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8454870581626892,
+   "box_page_px": [
+    5277.0,
+    1463.55,
+    5314.95,
+    1496.0
+   ],
+   "box_w_px": 37.95,
+   "box_h_px": 32.45,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.38,
+   "box_h_sp": 1.18,
+   "box_top_left_from_staff_top_line_sp": [
+    1.22,
+    2.4
+   ],
+   "crop_page_px": [
+    5021,
+    1271,
+    5461,
+    1688
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    372,
+    280,
+    428,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1638,
+   "orange_pixels_found": 1638,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    205.0,
+    184.5
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:clipped_fragment"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:clipped_fragment"
+      ],
+      "measure": 316,
+      "part": "P5"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/16/0/4/11/0",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 1.5,
+     "written": 1.5,
+     "dots": 1,
+     "beam_levels": 0
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 24,
+   "group": "G3",
+   "group_name": "dropped_at_render",
+   "plate": "brahms",
+   "glyph": "glyph/18/1/4/6/6",
+   "place": {
+    "page": 18,
+    "system": 1,
+    "staff": 4,
+    "cell": 6
+   },
+   "sub_reason": "partial bar; other marks: not_a_notehead:stem_end_ink_unladdered, not_a_notehead:too_narrow",
+   "reason_word": "written",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8046422004699707,
+   "box_page_px": [
+    4694.421,
+    4903.421,
+    4734.88,
+    4938.404
+   ],
+   "box_w_px": 40.46,
+   "box_h_px": 34.98,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.485,
+   "box_h_sp": 1.284,
+   "box_top_left_from_staff_top_line_sp": [
+    0.309,
+    1.593
+   ],
+   "crop_page_px": [
+    4442,
+    4713,
+    4878,
+    5129
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    430,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.5,
+    134.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "bar_status": "partial",
+    "other_mark_reason_words": [
+     "not_a_notehead:too_narrow",
+     "not_a_notehead:stem_end_ink_unladdered"
+    ],
+    "bar_report": [
+     {
+      "list": "partial_bars",
+      "status": "partial",
+      "why": null,
+      "unread_glyphs": [
+       "not_a_notehead:too_narrow",
+       "not_a_notehead:stem_end_ink_unladdered"
+      ],
+      "measure": 351,
+      "part": "P5"
+     }
+    ],
+    "members": [
+     {
+      "glyph": "glyph/18/1/4/6/6",
+      "fate": "written"
+     }
+    ],
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": {
+     "beats": 0.25,
+     "written": 0.25,
+     "dots": 0,
+     "beam_levels": 2
+    },
+    "ledger_box_equals_glyph_box": true
+   }
+  }
+ ]
+}
