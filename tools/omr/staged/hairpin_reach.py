@@ -51,6 +51,18 @@ def not_a_beam_enabled() -> bool:
     return os.environ.get(NOT_A_BEAM_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+TWO_ARMS_ENV = "OMR_HAIRPIN_TWO_ARMS"
+#: the abstention's `why` for a candidate whose open end is one stroke (ROADMAP 2.366 (a))
+REASON_ONE_STROKE = "one_stroke_not_two_arms"
+
+
+def two_arms_enabled() -> bool:
+    """`OMR_HAIRPIN_TWO_ARMS` (ROADMAP 2.366 (a)), default OFF (allow-list): a hairpin is two thin arms apart at its open end; a candidate
+    whose open end is one stroke (a beam the band cut glued to a sliver of staff line: Litolff p13, Sean's tiles 19/24 "a beam") is not
+    filed, so its trace claims no ink. Cause, rule and both sides measured: `hairpin_detection.TWO_ARMS_MIN_SHARE`."""
+    return os.environ.get(TWO_ARMS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: ADJUDICATE abstains a one-note wedge only when it is no longer than this: an accent is a printed glyph of one size (Brahms p5: the
 #: accents the reach reads are 1.6-2.1 sp), while a hairpin held under one long note is as long as the note's room (Brahms p8: 17
 #: one-note wedges, 3.9-6.7 sp; Sean 2026-11-02 read the ~5.5 sp one-note wedges of Brahms p19 bars 358-361 as hairpins).

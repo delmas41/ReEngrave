@@ -562,17 +562,47 @@ BEAM_RELEASED_FROM = ("word", "arc_trace", "accidental", "arc", "hairpin", "dyna
 BEAM_MARK = {"key": "beam_ink", "family": "beam", "cls": "", "fit": "no", "why": BEAM_WHY, "how": "beam_ink", "row": ""}
 
 
-def release_beam_claims(cs: List[Dict[str, object]]) -> List[Dict[str, object]]:
+def release_beam_claims(cs: List[Dict[str, object]], false_heads: frozenset = frozenset()) -> List[Dict[str, object]]:
     """2.365: a page stroke's pooled candidates with every released claim refused when ANY view marked the stroke a beam (`BEAM_MARK`) and no
-    view holds a head's claim on it. Pure."""
-    if not any(c.get("how") == BEAM_MARK["how"] for c in cs) or any(c.get("family") == "head" for c in cs):
+    view holds a head's claim on it. 2.366 (b): a head in `false_heads` (its own ink read not one head at GATHER) holds nothing here and is
+    released with the rest; empty = 2.365 exactly. Pure."""
+    if not any(c.get("how") == BEAM_MARK["how"] for c in cs) or any(c.get("family") == "head" and c.get("key") not in false_heads for c in cs):
         return cs
     out = []
     for c in cs:
-        if c.get("family") in BEAM_RELEASED_FROM and not str(c.get("why", "")).startswith(BEAM_WHY):
+        if (c.get("family") in BEAM_RELEASED_FROM or c.get("key") in false_heads) and not str(c.get("why", "")).startswith(BEAM_WHY):
             c = dict(c, fit="no", why="%s:%s" % (BEAM_WHY, c.get("why", "")))
         out.append(c)
     return out
+
+
+# ── ROADMAP 2.366 (b) (flag `OMR_BEAM_INK_FALSE_HEAD`, default OFF; acts only with `OMR_BEAM_INK_NOT_HELD`): a false head box holds no beam ──────
+#: CAUSE (Litolff p2 sys1 staff5 bar 13, Brahms p25 sys0 staff9 bar 0; five notes Sean judged real eighths on `out/print/step0-notes/`): a
+#: detector notehead box (0.29 / 0.27) sits on a short beam piece; the box claims the piece at the HEAD tier, 2.365 never releases a head's claim
+#: (11 real heads met its stem-end test), and the box's own refusal -- `relocation_not_a_head_by_ink` -- comes at EXPORT. But the fact that
+#: refusal reads is GATHER's: `Q.HEAD_INK` (2.220) found no head under the box (Litolff: `no_head_ink`, no run of head-tall ink at all; Brahms:
+#: `not_one_head`, the ink 2.24 sp wide; the lane's look at both crops: a beam piece, no notehead). It exists before ownership, so no edge runs uphill (ROADMAP 2.356) and no cycle is cut: the "cycle"
+#: 2.365 saw was with `notehead_is_not_a_notehead`, which reads the owner -- not with the ink fact itself.
+#: THE RULE, as a musician says it: a box with no notehead-tall ink under it at all does not keep a beam from being a beam. Both must hold: no
+#: head-tall ink under the box (GATHER) AND the stroke is a beam by 2.365's own test (one thick straight stroke joining two or more stems at the
+#: ends away from their heads).
+#: ONLY `no_head_ink`, NOT `not_one_head` (lane 2.366, measured on the touched pages of 20261127-night, 2.365 ON): with `not_one_head` too, 12
+#: strokes change -- the two false boxes above and NINE REAL HALF-NOTE HEADS (the lane's look at the print: hollow lenses with their slit;
+#: Litolff p2 0/3/0, p5 0/4/0 and 1/0/3, p6 0/5/9 and 1/5/11, p13 0/7/12 and 1/1/0, p14 1/2/10 and 1/2/16) whose ink read 1.78-2.0 sp wide or
+#: 1.68-2.29 sp tall, over the head reader's size cut, while the Brahms false box reads 2.24 sp wide: the sizes overlap, so the ink reader's
+#: size cannot tell a false box from a real half here and Brahms p25 0/9/0 stays held (NOT BUILT: no GATHER fact separates it). With
+#: `no_head_ink` only, the Litolff box alone changes.
+#: NEVER: a real head's own ink given to the beam (the nine halves are the must-stay controls); a head whose ink read is hollow / filled, could
+#: not be made (`no_mask`), split (`readers_split`) or is merely not ONE head (`not_one_head`) stays a head here.
+ENV_FALSE_HEAD = "OMR_BEAM_INK_FALSE_HEAD"
+#: the `Q.HEAD_INK` refusal that says there is no head-tall ink under the box at all (`ABSTAIN.NO_HEAD_INK`)
+FALSE_HEAD_REASONS = ("no_head_ink",)
+
+
+def false_head_enabled() -> bool:
+    """`OMR_BEAM_INK_FALSE_HEAD` (ROADMAP 2.366 (b)), default OFF, allow-list; it acts only where `OMR_BEAM_INK_NOT_HELD` is on."""
+    import os
+    return os.environ.get(ENV_FALSE_HEAD, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def beam_ink_enabled() -> bool:
@@ -661,7 +691,7 @@ def beam_joins_stem_ends(s: Ink, by_ord: Dict[int, Ink], head_ink: Optional[set]
 
 def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence[Sequence[str]] = TIERS, *,
                 acc_bar_clear_of_note: bool = False, vetoes: Optional[Dict[str, Veto]] = None,
-                beam_ink_free: bool = False) -> Dict[int, Ownership]:
+                beam_ink_free: bool = False, false_heads: frozenset = frozenset()) -> Dict[int, Ownership]:
     """`{ordinal: Ownership}` for every stroke of one cell. `claims` = the cell's detector boxes (any family: consumers and non-marks are
     dropped here) and its area claims. `tiers` is the claim order -- a parameter only so a control can break it. Deterministic.
 
@@ -669,14 +699,17 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
     to the named rival (or to the consumers), BEFORE the claim order is read (a vetoed head is no head a later tier "runs into").
 
     `beam_ink_free` (2.365, `OMR_BEAM_INK_NOT_HELD`; False = the behaviour before it exactly): a stroke that is a beam by `beam_joins_stem_ends` is
-    refused to every claimant of `BEAM_RELEASED_FROM` (fit `no`, why `BEAM_WHY`) and is never ATTACHED; and the attached pass applies 2.202f."""
+    refused to every claimant of `BEAM_RELEASED_FROM` (fit `no`, why `BEAM_WHY`) and is never ATTACHED; and the attached pass applies 2.202f.
+
+    `false_heads` (2.366 (b), `OMR_BEAM_INK_FALSE_HEAD`, only with `beam_ink_free`; empty = 2.365 exactly): the keys of head boxes whose own ink
+    GATHER found no head-tall ink under (`adjudicators.stroke_owner._false_heads`). Their claim neither shields a stroke from the beam test nor holds a beam's ink."""
     by_ord = {s.ordinal: s for s in strokes}
     beams: set = set()
     if beam_ink_free:
         # the heads first, by the claim order as it stands (the settle without this rule): a beam is at the other end of its stems from them
         base = own_strokes(strokes, claims, tiers, acc_bar_clear_of_note=acc_bar_clear_of_note, vetoes=vetoes)
-        head_ink = {o for o, w in base.items() if w.family == "head"}
-        head_claimed = {o for c in claims if c.family == "head" for o in c.covers}
+        head_ink = {o for o, w in base.items() if w.family == "head"}     # 2.366 (b): a false head stays a far-end witness here (unchanged)
+        head_claimed = {o for c in claims if c.family == "head" and c.key not in false_heads for o in c.covers}
         beams = {o for o, s in by_ord.items() if o not in head_claimed and beam_joins_stem_ends(s, by_ord, head_ink)}
     tier_index = {f: i for i, t in enumerate(tiers) for f in t}
     live = sorted((c for c in claims if c.family in tier_index), key=lambda c: (tier_index[c.family], c.key))
@@ -716,8 +749,8 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
                     fit, why = "no", "not_glyph_sized:%s:%s" % (acc_small[(c.key, o)], why)
                 if veto is not None:
                     fit, why = "no", "veto:%s:%s" % (veto.rule, why)
-                if o in beams and c.family in BEAM_RELEASED_FROM:
-                    fit, why = "no", "%s:%s" % (BEAM_WHY, why)        # 2.365: a beam's ink is the beam count's, never this claim's
+                if o in beams and (c.family in BEAM_RELEASED_FROM or c.key in false_heads):
+                    fit, why = "no", "%s:%s" % (BEAM_WHY, why)        # 2.365: a beam's ink is the beam count's, never this claim's (2.366 (b): nor a false head's)
                 cand[o].append({"key": c.key, "family": c.family, "cls": c.cls, "fit": fit, "why": why,
                                 "how": "area" if c.area else "cover", "row": c.row_id})
                 if c.members:
@@ -753,7 +786,7 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
             if n < ATTACH_MIN_TOUCHES:
                 continue
             if beam_ink_free:
-                if o in beams and c.family in BEAM_RELEASED_FROM:
+                if o in beams and (c.family in BEAM_RELEASED_FROM or c.key in false_heads):
                     continue                                  # 2.365: a beam's ink is never attached to another mark
                 # 2.202f only (an accidental's bar): the other families' attached pieces are tested as before
                 fit, why = shape_fit(c.family, s, c.cls, touches_a_note=c.family == "accidental" and (o in note_ink or any(j in note_ink for j, _ct in s.touches)),

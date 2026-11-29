@@ -137,8 +137,8 @@ def tier_index(tiers: Sequence[Sequence[str]]) -> Dict[str, int]:
     return {f: i for i, t in enumerate(tiers) for f in t}
 
 
-def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple[float, ...]]], tiers: Sequence[Sequence[str]]
-         ) -> Tuple[Dict[int, Any], Dict[str, int]]:
+def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple[float, ...]]], tiers: Sequence[Sequence[str]],
+         false_heads: frozenset = frozenset()) -> Tuple[Dict[int, Any], Dict[str, int]]:
     """PURE. `cell_views` = `{cell key: {ordinal: stroke_owner.Ownership}}` (each cell's own settle); `links` = `{cell key: {ordinal: (page id, share[, cover, cut by the cell edge])}}`.
     Returns (`{page id: Ownership}` -- the one settle of the pooled candidates of every LINKED cell stroke, ordinal = the page id --, census).
     A claimant is pooled once per (key, how); candidates are ordered by claim tier, then key, as `own_strokes` lists them."""
@@ -186,7 +186,7 @@ def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple
             cs.append(dict(c))
     out: Dict[int, Any] = {}
     for pid, cs in cands.items():
-        cs[:] = SO.release_beam_claims(cs)          # ROADMAP 2.365 (flag OFF: no view carries the beam mark; unchanged)
+        cs[:] = SO.release_beam_claims(cs, false_heads)          # ROADMAP 2.365 (flag OFF: no view carries the beam mark; unchanged); 2.366 (b) false heads
         cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99), str(c["key"])))
         out[pid] = SO._settle(pid, {pid: cs}, {**ti, **{str(c["family"]): 0 for c in cs if str(c["family"]) not in ti}})
     census["linked"] = len(members)

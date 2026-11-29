@@ -5065,8 +5065,10 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         from . import hairpin_reach as _hairpin_reach
         reach_on = _hairpin_reach.enabled()
         _beam_refused: list = []
+        _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
         found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
-                                no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused)
+                                no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
+                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -5087,6 +5089,17 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                     bbox_page_px=[float(h.x), float(h.y), float(h.x + h.width), float(h.y + h.height)],
                     width_spaces=round(float(h.width) / float(_sp), 3),
                     **{"stem_left_spaces": round(jl, 2), "stem_right_spaces": round(jr, 2)})   # evidence for a reader of the record; splatted: no decision reads it
+    # ROADMAP 2.366 (a) (flag OMR_HAIRPIN_TWO_ARMS): a candidate whose open end is one stroke, not two arms, is refused, counted with its share.
+    for h, share in _one_stroke:
+        _e = by_page_index.get(h.staff_index)
+        if _e is None:
+            continue
+        (_si, _sti), (_t, _b, _sp) = _e
+        log.abstain(R.staff(p, _si, _sti), Q.WEDGE_BOX, reader=READERS.CV_HAIRPINS, frame=FRAME_PAGE,
+                    reason=ABSTAIN.BELOW_THRESHOLD, why=_hairpin_reach.REASON_ONE_STROKE,
+                    bbox_page_px=[float(h.x), float(h.y), float(h.x + h.width), float(h.y + h.height)],
+                    width_spaces=round(float(h.width) / float(_sp), 3), kind=h.kind,
+                    **{"mouth_two_arms_share": share})   # evidence for a reader of the record; splatted: no decision reads it
     for h in found:
         entry = by_page_index.get(h.staff_index)
         if entry is None:

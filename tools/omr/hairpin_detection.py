@@ -169,6 +169,39 @@ def measure_component(mask: np.ndarray, spacing: float) -> dict[str, float] | No
     }
 
 
+#: ROADMAP 2.366 (a) (STAGED only, `two_arms=True`; flag `OMR_HAIRPIN_TWO_ARMS` in `staged/hairpin_reach.py`, default OFF). A hairpin is two
+#: thin arms with paper between them at its open end; a beam is one thick stroke. Sean 2026-11-27, asked what tells a hairpin from a beam:
+#: "Beams are thicker and are a single stroke ... A hair pin is a specific. Symbol with thinner ink that forms a v shape on its side".
+#: CAUSE (Litolff p13 sys1 staff10 bars 1-2, his tiles 19 and 24 "a beam"; reproduced from the reader's own captured GATHER inputs): the
+#: staff tilts (`staff_skew` 6 px), so at x 557-797 its bottom line is printed at y 3595-3598 while the band starts 0.3 sp below the
+#: staff-WIDE bottom line (3589 + 4.7): the line runs INSIDE the band there (CLAUDE §5, "measure against the staff locally"). The beam of three
+#: eighths hangs from that line; with the stems removed, the straight-run pass keeps beam + line as one component, thick at the beam end and
+#: one line thick at the other: opening 0.63 sp (the beam's own thickness), outline 0.10, narrowing steadily -- every shape test passed, a
+#: "diminuendo" was filed and its trace claimed the beam. No test asked whether the open end is TWO strokes. Here the open QUARTER's columns
+#: are counted: a column holding two ink runs with paper between is two arms.
+#: MEASURED on marks Sean judged (lane 2.366, the page raster in the mark's box, vertical strokes removed as the reach does): his hairpins
+#: (2.254 r1-r3, 2.261 tile 3, 2.365 tiles 15/16; all Brahms) 0.87-1.00; his beams (2.365 tiles 3/4/5/11/19, 2.261 tile 1, and the tile 19/24
+#: find itself) 0.00-0.19. The cut sits between. CONVENTION: a hairpin's arms are drawn apart at the open end (a V).
+#: NEVER: a hairpin dropped because its arms touch near the apex or a slur runs on past it (only the open quarter is counted; the open HALF
+#: took a real Brahms p19 hairpin with a slur glued to its apex to 0.45). NOT CONFIRMED on a Litolff hairpin: none is judged. The lane's look
+#: at every filed CV wedge of both 20261127-night movements (564) below the cut: 11, none a hairpin (a slur end, the top of an f, this beam,
+#: a flag, a sixteenth beam pair, 'arco', five Brahms system-divider strokes).
+TWO_ARMS_MIN_SHARE = 0.5
+
+
+def mouth_two_arms(mask: np.ndarray, kind: str) -> float:
+    """ROADMAP 2.366 (a): the share of the OPEN half's columns (the right half of a crescendo, the left of a diminuendo) of a candidate's
+    component `mask` that hold two or more separate ink runs -- two arms with paper between them. One thick stroke gives 0."""
+    cols = [mask[:, x] > 0 for x in range(mask.shape[1])]
+    cols = [c for c in cols if c.any()]
+    if not cols:
+        return 0.0
+    n = max(1, len(cols) // 4)          # the open QUARTER: `measure_component` names the kind by the same quarters
+    half = cols[-n:] if str(kind) == "crescendo" else cols[:n]
+    two = sum(1 for c in half if int(np.count_nonzero(np.diff(c.astype(np.int8)) == 1) + int(c[0])) >= 2)
+    return two / float(len(half))
+
+
 def _band_bounds(staves: list[dict], i: int) -> tuple[int, int]:
     s = staves[i]
     sp = s["spacing"]
@@ -187,6 +220,8 @@ def detect_hairpins(
     reach: bool = False,
     no_beams: bool = False,
     refused: list | None = None,
+    two_arms: bool = False,
+    one_stroke: list | None = None,
 ) -> list[Hairpin]:
     """Find the hairpins on one page.
 
@@ -195,26 +230,32 @@ def detect_hairpins(
     the point detections erased; pass None to search the raw ink.
 
     `staves` is `[{"index", "top", "bottom", "spacing"}, ...]` top to bottom.
+
+    `two_arms` (ROADMAP 2.366 (a), STAGED): a candidate whose open end is not two arms (`mouth_two_arms` below `TWO_ARMS_MIN_SHARE`) is
+    one stroke, not a hairpin; it is refused in every pass and listed once in `one_stroke` as `(Hairpin, share)`. False: unchanged.
     """
     if not staves:
         return []
     search = page_ink if blanked_ink is None else blanked_ink
+    ta = {"two_arms": two_arms, "one_stroke": [] if two_arms else None}
     if not reach:
-        return _search_bands(page_ink, search, staves, reach=False)
+        out0 = _search_bands(page_ink, search, staves, reach=False, **ta)
+        _report_one_stroke(ta["one_stroke"], one_stroke)
+        return out0
     # ROADMAP 2.254: pass 1 on the ink with vertical strokes removed; pass 2 on its straight runs only (a slur or head touching an arm
     # falls away), for hairpins at least `REACH_LINE_MIN_W_SP` long -- the straight-run filter also makes a straight-edged shape out of
     # a fermata or an 'ff' (Litolff p16, 3.2-3.4 sp), so a short find there is not trusted. A pass-2 find overlapping a pass-1 find
     # on the same staff is the same hairpin.
     # Pass 0 is the reader as it stands: the reach only ADDS reads (a hairpin the plain reader keeps -- Litolff p10 -- the rejoin can
     # glue to a neighbour).
-    out = _search_bands(page_ink, search, staves, reach=False)
+    out = _search_bands(page_ink, search, staves, reach=False, **ta)
     search, iso_ink = reach_inks(page_ink, search, staves)
     sps = sorted(float(s["spacing"]) for s in staves if s.get("spacing"))
     sp = sps[len(sps) // 2]
     spacing_of = {int(s["index"]): float(s["spacing"]) for s in staves}
-    for found in (_search_bands(iso_ink, search, staves, reach=True, min_width_spaces=REACH_MIN_W_SP),
+    for found in (_search_bands(iso_ink, search, staves, reach=True, min_width_spaces=REACH_MIN_W_SP, **ta),
                   _search_bands(straight_runs(iso_ink, sp), straight_runs(search, sp), staves, reach=True,
-                                min_width_spaces=REACH_LINE_MIN_W_SP)):
+                                min_width_spaces=REACH_LINE_MIN_W_SP, **ta)):
         kept = list(out)
         for h in found:
             if no_beams:
@@ -226,11 +267,26 @@ def detect_hairpins(
                     continue
             if not any(o.staff_index == h.staff_index and min(o.x + o.width, h.x + h.width) > max(o.x, h.x) for o in kept):
                 out.append(h)
+    _report_one_stroke(ta["one_stroke"], one_stroke, out)
     return out
 
 
+def _report_one_stroke(got: list | None, into: list | None, kept: list | None = None) -> None:
+    """ROADMAP 2.366 (a): the one-stroke refusals of every pass, once each (a later pass re-finding the same ink on the same staff is the same
+    candidate; one overlapping a kept hairpin is not reported -- another pass read a hairpin there)."""
+    if got is None or into is None:
+        return
+    seen: list = list(kept or [])
+    for h, share in got:
+        if any(o.staff_index == h.staff_index and min(o.x + o.width, h.x + h.width) > max(o.x, h.x) for o in seen):
+            continue
+        seen.append(h)
+        into.append((h, share))
+
+
 def _search_bands(iso_ink: np.ndarray, search: np.ndarray, staves: list[dict], *, reach: bool,
-                  min_width_spaces: float = MIN_WIDTH_SPACES) -> list[Hairpin]:
+                  min_width_spaces: float = MIN_WIDTH_SPACES, two_arms: bool = False,
+                  one_stroke: list | None = None) -> list[Hairpin]:
     """One search of every staff's band (the reader's three tests, and with `reach` the 2.254 ones)."""
     _n, full_lab, full_stats, _c = cv2.connectedComponentsWithStats(iso_ink, 8)
 
@@ -266,6 +322,14 @@ def _search_bands(iso_ink: np.ndarray, search: np.ndarray, staves: list[dict], *
                 continue
             if not _is_isolated(full_lab, full_stats, x, top + y, w, h):
                 continue
+            if two_arms:
+                share = mouth_two_arms(mask, str(m["kind"]))
+                if share < TWO_ARMS_MIN_SHARE:
+                    if one_stroke is not None:
+                        one_stroke.append((Hairpin(staff_index=int(s["index"]), kind=str(m["kind"]), x=int(x), y=int(top + y),
+                                                   width=int(w), height=int(h), open_spaces=float(m["open_spaces"]),
+                                                   outline_rms_spaces=float(m["outline_rms_spaces"])), round(share, 3)))
+                    continue
             out.append(Hairpin(
                 staff_index=int(s["index"]), kind=str(m["kind"]),
                 x=int(x), y=int(top + y), width=int(w), height=int(h),

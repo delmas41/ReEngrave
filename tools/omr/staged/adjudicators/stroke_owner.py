@@ -29,7 +29,7 @@ import os
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..adjudicate import Evidence, Mode, Ruling, decision
-from ..record import Kind, Q, Scope, STROKE_GLYPH_BASE
+from ..record import Kind, Q, Scope, STROKE_GLYPH_BASE, Subject
 from .. import stroke_owner as SO
 
 
@@ -466,7 +466,24 @@ def _cell_view(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
     claims += _page_head_claims(ev, cell)              # 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER; [] with it OFF): one claim per head, by page stroke
     tiers = ((tuple(SO.TIERS[0]) + tuple(sorted({c.family for c in layer_claims})),) + tuple(SO.TIERS[1:])) if layer_claims else SO.TIERS
     return dict(inks=inks, page=page, claims=claims, arc_claims=arc_claims, hairpin_claims=hairpin_claims, layer_claims=layer_claims,
-                tiers=tiers)
+                tiers=tiers, false_heads=_false_heads(ev, claims))
+
+
+def _false_heads(ev: Evidence, claims: List[SO.Claim]) -> frozenset:
+    """ROADMAP 2.366 (b) (`OMR_BEAM_INK_FALSE_HEAD`, with `OMR_BEAM_INK_NOT_HELD`): the head boxes among `claims` whose own ink GATHER read as no
+    head (`Q.HEAD_INK` refused `SO.FALSE_HEAD_REASONS`, and no hollow / filled reading). Empty with either flag off (2.365 exactly)."""
+    if not (SO.false_head_enabled() and SO.beam_ink_enabled()):
+        return frozenset()
+    out = set()
+    for c in claims:
+        if c.family != "head" or c.area:
+            continue
+        sub = Subject.from_key(c.key)
+        if any(str(r.value) in ("hollow", "filled") for r in ev.rows(Q.HEAD_INK, subject=sub)):
+            continue
+        if any(str(getattr(a, "reason", "")) in SO.FALSE_HEAD_REASONS for a in ev.refusals(Q.HEAD_INK, subject=sub)):
+            out.add(c.key)
+    return frozenset(out)
 
 
 def _settle_view(view: Dict[str, Any], vetoes: Optional[Dict[str, SO.Veto]]) -> Dict[str, Any]:
@@ -474,7 +491,8 @@ def _settle_view(view: Dict[str, Any], vetoes: Optional[Dict[str, SO.Veto]]) -> 
     from .rhythm import beams_from_strokes_enabled
     view = dict(view, shaped=vetoes is not None, vetoes=vetoes)
     view["owned"] = SO.own_strokes(view["inks"], view["claims"], tiers=view["tiers"], acc_bar_clear_of_note=beams_from_strokes_enabled(),   # 2.202f
-                                   vetoes=vetoes, beam_ink_free=SO.beam_ink_enabled())       # 2.365 (flag OFF: as before)
+                                   vetoes=vetoes, beam_ink_free=SO.beam_ink_enabled(),       # 2.365 (flag OFF: as before)
+                                   false_heads=view.get("false_heads") or frozenset())        # 2.366 (b) (flag OFF: empty)
     return view
 
 
@@ -518,6 +536,7 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
     spec = REGISTRY[Q.STROKE_OWNER]
     views: Dict[Any, Dict[int, Any]] = {}
     links: Dict[Any, Dict[int, Tuple[int, float]]] = {}
+    false_heads: set = set()        # 2.366 (b): every view's false heads (a neighbour's crop may hold the box's claim); empty with the flag off
     tiers_all: List[Tuple[str, ...]] = [tuple(t) for t in SO.TIERS]
     cells = sorted({s.at(Kind.CELL) for s in log.subjects(Kind.GLYPH) if s.page == pg and s.at(Kind.CELL) is not None}, key=lambda s: s.to_key())
     for c in cells:
@@ -531,11 +550,12 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
         v = _settle_view(v, shape_vetoes(e2, c, v["inks"], v["claims"]) if SO.owner_shape_enabled() else None)
         views[c.to_key()] = v["owned"]
         links[c.to_key()] = lk
+        false_heads |= v.get("false_heads") or frozenset()
         tiers_all[0] = tuple(dict.fromkeys(tiers_all[0] + tuple(v["tiers"][0])))
     if not views:
         _PAGE_MEMO["pages"][pg] = None
         return None
-    owned, census = PL.pool(views, links, tiers_all)
+    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads))
     res = dict(owned=owned, census=census)
     _PAGE_MEMO["pages"][pg] = res
     return res
@@ -550,13 +570,13 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
     # contact, the accidental's corner shape.
     wants=(Q.STROKE, Q.GLYPH_STROKES, Q.GLYPH_BOX, Q.CLAIMED_AREA, Q.EMPTY_BAR_REST_SEARCH,
            Q.NOTEHEAD_LETTER_INK, Q.LETTER_LOOK_COVER, Q.UNBOXED_REST_SHAPE, Q.STEM, Q.REST, Q.REST_INK_CONTACT,
-           Q.ACCIDENTAL_STAFF_POSITION),
+           Q.ACCIDENTAL_STAFF_POSITION, Q.HEAD_INK),
     subjects_from=Q.STROKE,
     reasons=("strokes_owned", "some_strokes_contested", "no_claimant", "no_strokes"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.STROKE, Q.GLYPH_STROKES, Q.GLYPH_BOX, Q.CLAIMED_AREA, Q.EMPTY_BAR_REST_SEARCH,
                    Q.NOTEHEAD_LETTER_INK, Q.LETTER_LOOK_COVER, Q.UNBOXED_REST_SHAPE, Q.STEM, Q.REST, Q.REST_INK_CONTACT,
-                   Q.ACCIDENTAL_STAFF_POSITION),
+                   Q.ACCIDENTAL_STAFF_POSITION, Q.HEAD_INK),
 )
 def adjudicate_stroke_owner(ev: Evidence) -> Ruling:
     """Which mark owns each stroke of this cell (module doc; the rule is `stroke_owner.own_strokes`). ROADMAP 2.284 (`OMR_PAGE_LEDGER_OWNS`): a stroke
