@@ -1,0 +1,297 @@
+{
+ "flags": [
+  [
+   "OMR_TIP_INK_IS_ITS_MARK",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "litolff": {
+   "pages": [
+    14
+   ],
+   "counts": {},
+   "hosts": [
+    768,
+    768
+   ],
+   "paired": 768,
+   "red_bars": [
+    0,
+    0
+   ],
+   "notes_not_written": [
+    357,
+    357
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 148,
+    "matched": {
+     "off": {
+      "key": 359,
+      "place_no_mark": 27
+     },
+     "on": {
+      "key": 359,
+      "place_no_mark": 27
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    2.9,
+    2.9
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  },
+  "brahms": {
+   "pages": [
+    5,
+    7,
+    13,
+    21
+   ],
+   "counts": {
+    "note": {
+     "gained": 13,
+     "lost": 1,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 13,
+     "lost": 1,
+     "changed": 1
+    },
+    "dot": {
+     "gained": 12,
+     "lost": 0,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 3,
+     "lost": 0,
+     "changed": 0
+    },
+    "slur": {
+     "gained": 7,
+     "lost": 3,
+     "changed": 0
+    },
+    "articulation": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    },
+    "value": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 1
+    },
+    "flag": {
+     "gained": 1,
+     "lost": 1,
+     "changed": 0
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 1
+    },
+    "rest": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    },
+    "wedge": {
+     "gained": 4,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 0,
+     "lost": 19,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    3472,
+    3482
+   ],
+   "paired": 3471,
+   "red_bars": [
+    0,
+    0
+   ],
+   "notes_not_written": [
+    1602,
+    1590
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 186,
+    "matched": {
+     "off": {
+      "key": 362,
+      "place": 8,
+      "place_moved_id": 2,
+      "place_no_mark": 26
+     },
+     "on": {
+      "key": 362,
+      "place": 8,
+      "place_moved_id": 2,
+      "place_no_mark": 26
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    15.9,
+    16.0
+   ],
+   "unjudged": {
+    "n": 84,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {
+     "note": 14,
+     "tie": 15,
+     "dot": 12,
+     "accidental": 3,
+     "slur": 10,
+     "articulation": 1,
+     "value": 1,
+     "flag": 2,
+     "pitch": 1,
+     "rest": 2,
+     "wedge": 4,
+     "words": 19
+    },
+    "places": [
+     "brahms p5 5/1/7/2  articulation gained accent",
+     "brahms p5 5/1/7/2  dot gained .",
+     "brahms p5 5/1/7/2  note gained quarter",
+     "brahms p5 5/1/7/2  tie gained start",
+     "brahms p5 5/1/7/2  words lost unread note",
+     "brahms p5 5/1/7/3  tie gained stop",
+     "brahms p5 5/1/7/3  words lost tie from unread note",
+     "brahms p7 7/0/5/2  tie gained start",
+     "brahms p7 7/0/5/2  words lost tie to unread note",
+     "brahms p7 7/0/5/3  dot gained .",
+     "brahms p7 7/0/5/3  note gained quarter",
+     "brahms p7 7/0/5/3  slur gained start",
+     "brahms p7 7/0/5/3  slur lost start",
+     "brahms p7 7/0/5/3  tie gained stop",
+     "brahms p7 7/0/5/3  words lost unread note",
+     "brahms p7 7/1/2/3  dot gained .",
+     "brahms p7 7/1/2/3  flag lost eighth",
+     "brahms p7 7/1/2/3  flag gained eighth",
+     "brahms p7 7/1/2/3  note gained eighth",
+     "brahms p7 7/1/2/3  note lost quarter",
+     "brahms p7 7/1/2/3  note gained quarter",
+     "brahms p7 7/1/2/3  rest lost eighth",
+     "brahms p7 7/1/2/3  rest lost eighth",
+     "brahms p7 7/1/2/3  slur lost start",
+     "brahms p7 7/1/2/3  slur gained start",
+     "brahms p7 7/1/2/3  slur gained start",
+     "brahms p7 7/1/2/3  tie gained start",
+     "brahms p7 7/1/2/3  tie lost stop",
+     "brahms p7 7/1/2/3  tie changed stop (was start)",
+     "brahms p7 7/1/2/3  value changed quarter (was eighth)",
+     "brahms p7 7/1/2/3  words lost unread note",
+     "brahms p7 7/1/2/4  slur gained stop",
+     "brahms p7 7/1/2/4  words lost slur from unread note",
+     "brahms p7 7/1/2/9  tie gained start",
+     "brahms p7 7/1/2/9  tie gained start",
+     "brahms p7 7/1/2/9  words lost tie to unread note",
+     "brahms p7 7/1/2/10  dot gained .",
+     "brahms p7 7/1/2/10  dot gained .",
+     "brahms p7 7/1/2/10  note gained quarter",
+     "brahms p7 7/1/2/10  note gained quarter",
+     "brahms p7 7/1/2/10  tie gained stop",
+     "brahms p7 7/1/2/10  tie gained stop",
+     "brahms p7 7/1/2/10  wedge gained diminuendo",
+     "brahms p7 7/1/2/10  words lost unread note",
+     "brahms p7 7/1/2/10  words lost unread note",
+     "brahms p13 13/1/10/5  dot gained .",
+     "brahms p13 13/1/10/5  dot gained .",
+     "brahms p13 13/1/10/5  note gained quarter",
+     "brahms p13 13/1/10/5  note gained quarter",
+     "brahms p13 13/1/10/5  wedge gained diminuendo",
+     "brahms p13 13/1/10/5  words lost unread note",
+     "brahms p13 13/1/10/5  words lost unread note",
+     "brahms p13 13/1/10/9  accidental gained flat",
+     "brahms p13 13/1/10/9  dot gained .",
+     "brahms p13 13/1/10/9  dot gained .",
+     "brahms p13 13/1/10/9  note gained quarter",
+     "brahms p13 13/1/10/9  note gained quarter",
+     "brahms p13 13/1/10/9  wedge gained diminuendo",
+     "brahms p13 13/1/10/9  words lost unread note",
+     "brahms p13 13/1/10/9  words lost unread note",
+     "brahms p21 21/0/4/1  tie gained start",
+     "brahms p21 21/0/4/1  words lost tie to unread note",
+     "brahms p21 21/0/4/2  dot gained .",
+     "brahms p21 21/0/4/2  note gained quarter",
+     "brahms p21 21/0/4/2  slur gained start",
+     "brahms p21 21/0/4/2  slur lost start",
+     "brahms p21 21/0/4/2  tie gained stop",
+     "brahms p21 21/0/4/2  words lost unread note",
+     "brahms p21 21/1/3/1  accidental gained natural",
+     "brahms p21 21/1/3/1  accidental gained sharp",
+     "brahms p21 21/1/3/1  dot gained .",
+     "brahms p21 21/1/3/1  dot gained .",
+     "brahms p21 21/1/3/1  note gained quarter",
+     "brahms p21 21/1/3/1  note gained quarter",
+     "brahms p21 21/1/3/1  slur gained start",
+     "brahms p21 21/1/3/1  tie gained start",
+     "brahms p21 21/1/3/1  wedge gained crescendo",
+     "brahms p21 21/1/3/1  words lost unread note",
+     "brahms p21 21/1/3/1  words lost unread note",
+     "brahms p21 21/1/3/2  pitch changed B3 (was B-13)",
+     "brahms p21 21/1/3/2  slur gained stop",
+     "brahms p21 21/1/3/2  tie gained stop",
+     "brahms p21 21/1/3/2  words lost slur from unread note",
+     "brahms p21 21/1/3/2  words lost tie from unread note"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_TIP_INK_IS_ITS_MARK: read in staged/adjudicators/rhythm.py, staged/beam_strokes.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/l367/sample.json (a development control)",
+  "cells LOADED from master cm-54ccb4729528 (litolff) for both arms",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 3865.3
+}

@@ -1,0 +1,398 @@
+[
+ {
+  "kind": "words",
+  "side": "lost",
+  "page": 13,
+  "box": [
+   4433.275,
+   6327.55,
+   4471.225,
+   6357.525
+  ],
+  "rg": "glyph/13/1/10/9/17",
+  "value": "unread note",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 1,
+  "crop_origin": [
+   4260,
+   6182
+  ],
+  "position": {
+   "page": 13,
+   "system": 1,
+   "staff": 10,
+   "cell": 9,
+   "page_box": [
+    4433.275,
+    6327.55,
+    4471.225,
+    6357.525
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "tie",
+  "page": 13,
+  "box": [
+   1783.3,
+   2723.0,
+   1822.9,
+   2753.8
+  ],
+  "rg": "glyph/13/0/10/2/1",
+  "value": "stop",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 2,
+  "crop_origin": [
+   1611,
+   2578
+  ],
+  "position": {
+   "page": 13,
+   "system": 0,
+   "staff": 10,
+   "cell": 2,
+   "page_box": [
+    1783.3,
+    2723.0,
+    1822.9,
+    2753.8
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "dot",
+  "side": "gained",
+  "page": 13,
+  "box": [
+   4318.05,
+   6339.65,
+   4356.275,
+   6374.85
+  ],
+  "rg": "glyph/13/1/10/9/5",
+  "value": ".",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   4145,
+   6197
+  ],
+  "position": {
+   "page": 13,
+   "system": 1,
+   "staff": 10,
+   "cell": 9,
+   "page_box": [
+    4318.05,
+    6339.65,
+    4356.275,
+    6374.85
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "words",
+  "side": "lost",
+  "page": 5,
+  "box": [
+   1841.95,
+   5589.7,
+   1871.375,
+   5664.775
+  ],
+  "rg": "glyph/5/1/7/2/1",
+  "value": "unread note",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 4,
+  "crop_origin": [
+   1664,
+   5467
+  ],
+  "position": {
+   "page": 5,
+   "system": 1,
+   "staff": 7,
+   "cell": 2,
+   "page_box": [
+    1841.95,
+    5589.7,
+    1871.375,
+    5664.775
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 21,
+  "box": [
+   1596.25,
+   4993.45,
+   1635.3,
+   5028.1
+  ],
+  "rg": "glyph/21/1/3/1/18",
+  "value": "quarter",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 5,
+  "crop_origin": [
+   1423,
+   4850
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 3,
+   "cell": 1,
+   "page_box": [
+    1596.25,
+    4993.45,
+    1635.3,
+    5028.1
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "tie",
+  "side": "lost",
+  "page": 7,
+  "box": [
+   2379.955,
+   4588.9175,
+   2418.805,
+   4622.495
+  ],
+  "rg": "glyph/7/1/2/3/8",
+  "value": "stop",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 6,
+  "crop_origin": [
+   2207,
+   4445
+  ],
+  "position": {
+   "page": 7,
+   "system": 1,
+   "staff": 2,
+   "cell": 3,
+   "page_box": [
+    2379.955,
+    4588.9175,
+    2418.805,
+    4622.495
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 21,
+  "box": [
+   2152.975,
+   1672.55,
+   2190.375,
+   1706.65
+  ],
+  "rg": "glyph/21/0/4/2/3",
+  "value": "quarter",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 7,
+  "crop_origin": [
+   1979,
+   1529
+  ],
+  "position": {
+   "page": 21,
+   "system": 0,
+   "staff": 4,
+   "cell": 2,
+   "page_box": [
+    2152.975,
+    1672.55,
+    2190.375,
+    1706.65
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "wedge",
+  "side": "gained",
+  "page": 13,
+  "box": [
+   2856.675,
+   6339.1,
+   2894.35,
+   6373.2
+  ],
+  "rg": "glyph/13/1/10/5/4",
+  "value": "diminuendo",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 8,
+  "crop_origin": [
+   2683,
+   6196
+  ],
+  "position": {
+   "page": 13,
+   "system": 1,
+   "staff": 10,
+   "cell": 5,
+   "page_box": [
+    2856.675,
+    6339.1,
+    2894.35,
+    6373.2
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "words",
+  "page": 7,
+  "box": [
+   4494.2,
+   1403.325,
+   4531.325,
+   1437.15
+  ],
+  "rg": "glyph/7/0/3/7/3",
+  "value": "unread note",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 9,
+  "crop_origin": [
+   4320,
+   1260
+  ],
+  "position": {
+   "page": 7,
+   "system": 0,
+   "staff": 3,
+   "cell": 7,
+   "page_box": [
+    4494.2,
+    1403.325,
+    4531.325,
+    1437.15
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "tie",
+  "side": "gained",
+  "page": 21,
+  "box": [
+   1595.7,
+   4851.825,
+   1633.65,
+   4884.55
+  ],
+  "rg": "glyph/21/1/3/1/1",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 10,
+  "crop_origin": [
+   1422,
+   4708
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 3,
+   "cell": 1,
+   "page_box": [
+    1595.7,
+    4851.825,
+    1633.65,
+    4884.55
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "page": 7,
+  "box": [
+   1250.1630859375,
+   6065.9521484375,
+   1287.7333984375,
+   6100.50341796875
+  ],
+  "rg": "glyph/7/1/7/0/7",
+  "value": "eighth",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 11,
+  "crop_origin": [
+   1076,
+   5923
+  ],
+  "position": {
+   "page": 7,
+   "system": 1,
+   "staff": 7,
+   "cell": 0,
+   "page_box": [
+    1250.1630859375,
+    6065.9521484375,
+    1287.7333984375,
+    6100.50341796875
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 7,
+  "box": [
+   2294.2075,
+   4590.86,
+   2332.78,
+   4621.385
+  ],
+  "rg": "glyph/7/1/2/3/17",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 12,
+  "crop_origin": [
+   2121,
+   4446
+  ],
+  "position": {
+   "page": 7,
+   "system": 1,
+   "staff": 2,
+   "cell": 3,
+   "page_box": [
+    2294.2075,
+    4590.86,
+    2332.78,
+    4621.385
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ }
+]

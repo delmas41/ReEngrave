@@ -1,0 +1,60 @@
+{
+ "set": "lane 2.367: notes the rule decides outside group B (Brahms p6)",
+ "question": "What is the value of the boxed note?",
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "brahms",
+   "page": 6,
+   "glyph": "glyph/6/0/3/7/7",
+   "head_box_page_px": [
+    4784.62,
+    1423.82,
+    4826.2,
+    1459.19
+   ],
+   "crop_origin": [
+    4581,
+    1279
+   ],
+   "why_asked": "tile 16 of 11-27 (his word: a hairpin)",
+   "rule_says": "no beam (quarter, the longer of quarter | eighth)"
+  },
+  {
+   "tile": 2,
+   "plate": "brahms",
+   "page": 6,
+   "glyph": "glyph/6/1/1/8/5",
+   "head_box_page_px": [
+    5327.18,
+    4362.21,
+    5365.17,
+    4389.76
+   ],
+   "crop_origin": [
+    5122,
+    4218
+   ],
+   "why_asked": "tile 12 of 11-27 (the d of dim.)",
+   "rule_says": "no beam (quarter, the longer of quarter | eighth)"
+  },
+  {
+   "tile": 3,
+   "plate": "brahms",
+   "page": 6,
+   "glyph": "glyph/6/1/1/8/0",
+   "head_box_page_px": [
+    5326.6,
+    4328.86,
+    5365.17,
+    4361.63
+   ],
+   "crop_origin": [
+    5121,
+    4184
+   ],
+   "why_asked": "tile 2 of 11-27 (the d of dim.)",
+   "rule_says": "no beam (quarter, the longer of quarter | eighth)"
+  }
+ ]
+}

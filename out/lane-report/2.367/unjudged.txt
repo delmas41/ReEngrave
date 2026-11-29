@@ -1,0 +1,84 @@
+brahms p5 5/1/7/2  articulation gained accent
+brahms p5 5/1/7/2  dot gained .
+brahms p5 5/1/7/2  note gained quarter
+brahms p5 5/1/7/2  tie gained start
+brahms p5 5/1/7/2  words lost unread note
+brahms p5 5/1/7/3  tie gained stop
+brahms p5 5/1/7/3  words lost tie from unread note
+brahms p7 7/0/5/2  tie gained start
+brahms p7 7/0/5/2  words lost tie to unread note
+brahms p7 7/0/5/3  dot gained .
+brahms p7 7/0/5/3  note gained quarter
+brahms p7 7/0/5/3  slur gained start
+brahms p7 7/0/5/3  slur lost start
+brahms p7 7/0/5/3  tie gained stop
+brahms p7 7/0/5/3  words lost unread note
+brahms p7 7/1/2/3  dot gained .
+brahms p7 7/1/2/3  flag lost eighth
+brahms p7 7/1/2/3  flag gained eighth
+brahms p7 7/1/2/3  note gained eighth
+brahms p7 7/1/2/3  note lost quarter
+brahms p7 7/1/2/3  note gained quarter
+brahms p7 7/1/2/3  rest lost eighth
+brahms p7 7/1/2/3  rest lost eighth
+brahms p7 7/1/2/3  slur lost start
+brahms p7 7/1/2/3  slur gained start
+brahms p7 7/1/2/3  slur gained start
+brahms p7 7/1/2/3  tie gained start
+brahms p7 7/1/2/3  tie lost stop
+brahms p7 7/1/2/3  tie changed stop (was start)
+brahms p7 7/1/2/3  value changed quarter (was eighth)
+brahms p7 7/1/2/3  words lost unread note
+brahms p7 7/1/2/4  slur gained stop
+brahms p7 7/1/2/4  words lost slur from unread note
+brahms p7 7/1/2/9  tie gained start
+brahms p7 7/1/2/9  tie gained start
+brahms p7 7/1/2/9  words lost tie to unread note
+brahms p7 7/1/2/10  dot gained .
+brahms p7 7/1/2/10  dot gained .
+brahms p7 7/1/2/10  note gained quarter
+brahms p7 7/1/2/10  note gained quarter
+brahms p7 7/1/2/10  tie gained stop
+brahms p7 7/1/2/10  tie gained stop
+brahms p7 7/1/2/10  wedge gained diminuendo
+brahms p7 7/1/2/10  words lost unread note
+brahms p7 7/1/2/10  words lost unread note
+brahms p13 13/1/10/5  dot gained .
+brahms p13 13/1/10/5  dot gained .
+brahms p13 13/1/10/5  note gained quarter
+brahms p13 13/1/10/5  note gained quarter
+brahms p13 13/1/10/5  wedge gained diminuendo
+brahms p13 13/1/10/5  words lost unread note
+brahms p13 13/1/10/5  words lost unread note
+brahms p13 13/1/10/9  accidental gained flat
+brahms p13 13/1/10/9  dot gained .
+brahms p13 13/1/10/9  dot gained .
+brahms p13 13/1/10/9  note gained quarter
+brahms p13 13/1/10/9  note gained quarter
+brahms p13 13/1/10/9  wedge gained diminuendo
+brahms p13 13/1/10/9  words lost unread note
+brahms p13 13/1/10/9  words lost unread note
+brahms p21 21/0/4/1  tie gained start
+brahms p21 21/0/4/1  words lost tie to unread note
+brahms p21 21/0/4/2  dot gained .
+brahms p21 21/0/4/2  note gained quarter
+brahms p21 21/0/4/2  slur gained start
+brahms p21 21/0/4/2  slur lost start
+brahms p21 21/0/4/2  tie gained stop
+brahms p21 21/0/4/2  words lost unread note
+brahms p21 21/1/3/1  accidental gained natural
+brahms p21 21/1/3/1  accidental gained sharp
+brahms p21 21/1/3/1  dot gained .
+brahms p21 21/1/3/1  dot gained .
+brahms p21 21/1/3/1  note gained quarter
+brahms p21 21/1/3/1  note gained quarter
+brahms p21 21/1/3/1  slur gained start
+brahms p21 21/1/3/1  tie gained start
+brahms p21 21/1/3/1  wedge gained crescendo
+brahms p21 21/1/3/1  words lost unread note
+brahms p21 21/1/3/1  words lost unread note
+brahms p21 21/1/3/2  pitch changed B3 (was B-13)
+brahms p21 21/1/3/2  slur gained stop
+brahms p21 21/1/3/2  tie gained stop
+brahms p21 21/1/3/2  words lost slur from unread note
+brahms p21 21/1/3/2  words lost tie from unread note
