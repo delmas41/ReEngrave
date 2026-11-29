@@ -1,0 +1,225 @@
+{
+ "set": "group A: quarter-or-eighth, tip ink not claimed; 24 unjudged at random (20261127-night)",
+ "date": "2026-11-29",
+ "question": "What is the value of the boxed note?",
+ "answered_by": "Sean",
+ "verbatim": "Tile 1 is a unison eighth note, tile 2 is a quarter note, tile 3 is an eighth note, tile 4 is a quarter note, tile 5 is an eighth note, tile 6 is an eighth note, tile 7 is a quarter note, tile 8 is an eighth note, tile 9 is a dotted quarter, tile 9 is a square around a tremolo slash. Tile 10 is an eighth note, tile 11 is a quarter note, tile 12 is an eighth note, tile 13 is an eighth note, tile 14 is an eighth note, tile 15 is an eighth note, tile 16 is a unison eighth note, tile 17 is a unison half note, tile 18 is an eighth note, tile 19 is an eighth note, tile 20 is a unison eighth note, tile 21 is a unison eighth note. Tile 22 is an eighth note, tile 23 is an eighth note, tile 24 is an eighth note.",
+ "answers": {
+  "1": {
+   "value": "eighth",
+   "unison": true,
+   "plate": "brahms",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "glyph": "glyph/13/1/6/7/5",
+   "place": "p13 sys1 staff6 cell7"
+  },
+  "2": {
+   "value": "quarter",
+   "unison": false,
+   "plate": "litolff",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict abstained no_stem",
+   "glyph": "glyph/15/0/1/14/8",
+   "place": "p15 sys0 staff1 cell14"
+  },
+  "3": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.3-0.4 sp",
+   "glyph": "glyph/23/1/8/6/5",
+   "place": "p23 sys1 staff8 cell6"
+  },
+  "4": {
+   "value": "quarter",
+   "unison": false,
+   "plate": "litolff",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/15/1/4/5/4",
+   "place": "p15 sys1 staff4 cell5"
+  },
+  "5": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.3-0.4 sp",
+   "glyph": "glyph/23/1/8/6/16",
+   "place": "p23 sys1 staff8 cell6"
+  },
+  "6": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/18/1/5/0/3",
+   "place": "p18 sys1 staff5 cell0"
+  },
+  "7": {
+   "value": "quarter",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/14/0/5/8/3",
+   "place": "p14 sys0 staff5 cell8"
+  },
+  "8": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/7/1/8/1/5",
+   "place": "p7 sys1 staff8 cell1"
+  },
+  "9": {
+   "value": "not a note: tremolo slash (he first said dotted quarter)",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/11/0/10/8/9",
+   "place": "p11 sys0 staff10 cell8"
+  },
+  "10": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "litolff",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "curved stroke at the tip, longer than a flag hook (1.6 sp) by 0.1-0.2 sp",
+   "glyph": "glyph/13/0/1/8/10",
+   "place": "p13 sys0 staff1 cell8"
+  },
+  "11": {
+   "value": "quarter",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.0-0.1 sp",
+   "glyph": "glyph/13/1/2/2/8",
+   "place": "p13 sys1 staff2 cell2"
+  },
+  "12": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/24/1/11/8/5",
+   "place": "p24 sys1 staff11 cell8"
+  },
+  "13": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.2-0.3 sp",
+   "glyph": "glyph/2/0/11/5/9",
+   "place": "p2 sys0 staff11 cell5"
+  },
+  "14": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "litolff",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict decided stem_by_flush",
+   "glyph": "glyph/4/1/8/0/3",
+   "place": "p4 sys1 staff8 cell0"
+  },
+  "15": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "mark_at_bare_tip",
+   "sub_group": "beam-thick stroke at the tip touches 1 stem (a beam touches 2)",
+   "glyph": "glyph/18/1/5/0/14",
+   "place": "p18 sys1 staff5 cell0"
+  },
+  "16": {
+   "value": "eighth",
+   "unison": true,
+   "plate": "litolff",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "glyph": "glyph/7/0/3/12/1",
+   "place": "p7 sys0 staff3 cell12"
+  },
+  "17": {
+   "value": "half",
+   "unison": true,
+   "plate": "litolff",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/7/1/5/12/2",
+   "place": "p7 sys1 staff5 cell12"
+  },
+  "18": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/12/0/12/12/6",
+   "place": "p12 sys0 staff12 cell12"
+  },
+  "19": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/24/1/11/8/4",
+   "place": "p24 sys1 staff11 cell8"
+  },
+  "20": {
+   "value": "eighth",
+   "unison": true,
+   "plate": "litolff",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "glyph": "glyph/12/1/0/9/5",
+   "place": "p12 sys1 staff0 cell9"
+  },
+  "21": {
+   "value": "eighth",
+   "unison": true,
+   "plate": "litolff",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict narrowed unison_two_voices",
+   "glyph": "glyph/5/0/0/1/9",
+   "place": "p5 sys0 staff0 cell1"
+  },
+  "22": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "litolff",
+   "cause": "thin_line_at_tip",
+   "sub_group": "tip line thinner than a beam (0.5 sp) by 0.1-0.2 sp",
+   "glyph": "glyph/6/0/0/8/0",
+   "place": "p6 sys0 staff0 cell8"
+  },
+  "23": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "brahms",
+   "cause": "doubt",
+   "sub_group": "tip stroke in the trough: thinner than a beam (0.5 sp) by 0.0-0.0625 sp (floor 0.4375)",
+   "glyph": "glyph/24/1/9/7/3",
+   "place": "p24 sys1 staff9 cell7"
+  },
+  "24": {
+   "value": "eighth",
+   "unison": false,
+   "plate": "litolff",
+   "cause": "no_cause_stated",
+   "sub_group": "two stems read, counts 1 vs 0; head_stem verdict decided stem_by_flush",
+   "glyph": "glyph/6/0/1/8/3",
+   "place": "p6 sys0 staff1 cell8"
+  }
+ }
+}
