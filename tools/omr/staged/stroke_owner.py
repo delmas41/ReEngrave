@@ -528,7 +528,7 @@ def accidental_not_whole(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dic
     return out
 
 
-# ── ROADMAP 2.365 (flag `OMR_BEAM_INK_NOT_HELD`, default OFF): a beam's ink is not held by another mark's claim ──────────────────────────────
+# ── ROADMAP 2.365 (flag `OMR_BEAM_INK_NOT_HELD`, default ON since 2026-11-28): a beam's ink is not held by another mark's claim ──────────────────────────────
 #: CAUSE (lane 2.365 step 0, the 20261127-night records): 30 real notes (Sean's tiles 3-8, 11, 14, 17, 19-22, 24 and 9 judged eighths) went unwritten
 #: because the beam over their stems was held by a claim that never asked what a beam is -- an accidental box's ATTACHED stroke (the attached pass
 #: skipped 2.202f), a head box over a short beam piece, a word's or a dynamic's AREA (tier 0, no shape test; the word "Lh" was OCR reading the beam),
@@ -576,9 +576,9 @@ def release_beam_claims(cs: List[Dict[str, object]]) -> List[Dict[str, object]]:
 
 
 def beam_ink_enabled() -> bool:
-    """`OMR_BEAM_INK_NOT_HELD` (ROADMAP 2.365), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
+    """`OMR_BEAM_INK_NOT_HELD` (ROADMAP 2.365), default ON (landed 2026-11-28); an explicit 0/false/no/off/empty disables."""
     import os
-    return os.environ.get(ENV_BEAM_INK, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_BEAM_INK, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def stem_ends_on(s: Ink, by_ord: Dict[int, Ink]) -> Dict[str, List[int]]:

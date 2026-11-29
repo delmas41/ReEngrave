@@ -7008,3 +7008,6 @@ STAGED ADJUDICATE + INFER + EXPORT. The one beam count now also decides beam gro
 
 ## 2026-11-22 -- ROADMAP 2.324 round 10: a C clef is named by its outside middle
 STAGED GATHER (`clef_pagewide` C naming; no flag). The line a C clef names is the staff line through the middle of the clef measured from its top and bottom edges, the nearer of alto (line 3) and tenor (line 4); unread between them beyond 0.35 from both or half a space outside. Replaces the bowls' balance point. 59 clefs unchanged; the two off-line Litolff tenor clefs now read. Litolff pages 4 and 11 re-read, judged right->wrong 0; fast tier 10,989 passed.
+
+## 2026-11-28 -- ROADMAP 2.365 landing: a beam's ink is not held by another mark's claim (flag `OMR_BEAM_INK_NOT_HELD` ON)
+STAGED ADJUDICATE (`stroke_owner.own_strokes`, `page_ledger.pool`). One thick straight stroke joining stems at their far ends is refused to every word/dynamic/accidental/arc/trace claim, so the beam count reads it. Touched pages: Litolff notes +11 -1, unwritten 2234->2224, red 156->154; Brahms notes +4, unwritten 2086->2082, red 72->73; judged right->wrong 0. 16 of 40 `claimed_ink_at_tip` notes written. Hairpin-trace beams and beams under false head boxes still held (other stages). Evidence: `benchmarks/beam-ink-2026-11/FINDINGS.md`.
