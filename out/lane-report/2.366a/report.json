@@ -1,0 +1,165 @@
+{
+ "flags": [
+  [
+   "OMR_HAIRPIN_TWO_ARMS",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "litolff": {
+   "pages": [
+    13
+   ],
+   "counts": {
+    "note": {
+     "gained": 3,
+     "lost": 0,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 3,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 0,
+     "lost": 3,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    894,
+    897
+   ],
+   "paired": 894,
+   "red_bars": [
+    0,
+    0
+   ],
+   "notes_not_written": [
+    439,
+    436
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 155,
+    "matched": {
+     "off": {
+      "key": 359,
+      "place_no_mark": 26,
+      "place": 1
+     },
+     "on": {
+      "key": 359,
+      "place_no_mark": 26,
+      "place": 1
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    4.0,
+    3.9
+   ],
+   "unjudged": {
+    "n": 9,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {
+     "note": 3,
+     "beam": 3,
+     "words": 3
+    },
+    "places": [
+     "litolff p13 13/1/10/0  beam gained begin",
+     "litolff p13 13/1/10/0  beam gained continue",
+     "litolff p13 13/1/10/0  beam gained end",
+     "litolff p13 13/1/10/0  note gained eighth",
+     "litolff p13 13/1/10/0  note gained eighth",
+     "litolff p13 13/1/10/0  note gained eighth",
+     "litolff p13 13/1/10/0  words lost unread note",
+     "litolff p13 13/1/10/0  words lost unread note",
+     "litolff p13 13/1/10/0  words lost unread note"
+    ]
+   }
+  },
+  "brahms": {
+   "pages": [
+    25
+   ],
+   "counts": {},
+   "hosts": [
+    922,
+    922
+   ],
+   "paired": 922,
+   "red_bars": [
+    0,
+    0
+   ],
+   "notes_not_written": [
+    321,
+    321
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 163,
+    "matched": {
+     "off": {
+      "key": 359,
+      "place_no_mark": 33,
+      "place": 1
+     },
+     "on": {
+      "key": 359,
+      "place_no_mark": 33,
+      "place": 1
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    4.0,
+    4.0
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_HAIRPIN_TWO_ARMS: read in hairpin_detection.py, staged/gather.py, staged/hairpin_reach.py -> GATHER",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/l366/sample_a.json (a development control)",
+  "cells LOADED from master cm-54ccb4729528 (litolff) for both arms",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 7,
+  "cases": 4,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 1385.2
+}

@@ -1,0 +1,9 @@
+litolff p13 13/1/10/0  beam gained begin
+litolff p13 13/1/10/0  beam gained continue
+litolff p13 13/1/10/0  beam gained end
+litolff p13 13/1/10/0  note gained eighth
+litolff p13 13/1/10/0  note gained eighth
+litolff p13 13/1/10/0  note gained eighth
+litolff p13 13/1/10/0  words lost unread note
+litolff p13 13/1/10/0  words lost unread note
+litolff p13 13/1/10/0  words lost unread note
