@@ -1,4 +1,4 @@
-"""ROADMAP 2.365 -- a beam's ink is not held by another mark's claim (flag `OMR_BEAM_INK_NOT_HELD`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.365 -- a beam's ink is not held by another mark's claim (flag `OMR_BEAM_INK_NOT_HELD`, default ON since 2026-11-28). STAGED ADJUDICATE.
 
 Controls from REAL judged pixels (CLAUDE rule 7): the GATHER rows of the cells that hold the 14 claimed strokes of the 20261127-night records
 (`data/beam_ink_2_365.json.gz`, cut by the lane; the staves above and below are kept, since a padded cell sees them), re-run through the stroke

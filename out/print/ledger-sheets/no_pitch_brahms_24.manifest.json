@@ -1,0 +1,2543 @@
+{
+ "sheet": "/private/tmp/claude-501/ledger-sheets/no_pitch_brahms_24.png",
+ "group": "G4",
+ "group_name": "no_pitch",
+ "plate": "brahms",
+ "seed": 20261207,
+ "population": 65,
+ "unjudged": 65,
+ "n_tiles": 24,
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
+ "raster_dpi": 600,
+ "tile_scale_note": "page raster scaled so one staff space = 40 px",
+ "tiles": [
+  {
+   "tile": 1,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/8/0",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 8
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8126851320266724,
+   "box_page_px": [
+    5297.515,
+    6908.755,
+    5338.118,
+    6942.273
+   ],
+   "box_w_px": 40.6,
+   "box_h_px": 33.52,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.49,
+   "box_h_sp": 1.23,
+   "box_top_left_from_staff_top_line_sp": [
+    2.78,
+    4.01
+   ],
+   "crop_page_px": [
+    5045,
+    6718,
+    5481,
+    7133
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    430,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    227.9,
+    180.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "off_staff"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": {
+     "value": "staff/2/1/12",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/2/1/12/8/0",
+      "fate": "no_pitch"
+     },
+     {
+      "glyph": "glyph/2/1/13/8/0",
+      "fate": "owned_by_another_staff"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "not_a_rest:rest_outside_its_staff",
+       "not_a_notehead:too_narrow"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 2,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/6/4",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 6
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8089706897735596,
+   "box_page_px": [
+    4450.703,
+    6932.462,
+    4490.488,
+    6963.8
+   ],
+   "box_w_px": 39.78,
+   "box_h_px": 31.34,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.46,
+   "box_h_sp": 1.15,
+   "box_top_left_from_staff_top_line_sp": [
+    3.65,
+    4.8
+   ],
+   "crop_page_px": [
+    4198,
+    6742,
+    4634,
+    7155
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    429,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1652,
+   "orange_pixels_found": 1652,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    211.6,
+    165.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": {
+     "value": "staff/2/1/12",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/2/1/12/6/4",
+      "fate": "no_pitch"
+     },
+     {
+      "glyph": "glyph/2/1/13/6/1",
+      "fate": "owned_by_another_staff"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 3,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/6/9",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 6
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.5842220783233643,
+   "box_page_px": [
+    4525.4,
+    4674.21,
+    4568.967,
+    4706.955
+   ],
+   "box_w_px": 43.57,
+   "box_h_px": 32.74,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.57,
+   "box_h_sp": 1.18,
+   "box_top_left_from_staff_top_line_sp": [
+    2.458,
+    3.638
+   ],
+   "crop_page_px": [
+    4270,
+    4480,
+    4714,
+    4901
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    368,
+    280,
+    431,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    144.5,
+    199.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/10/1/3/6/9",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 4,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/3/7",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 3
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8196135759353638,
+   "box_page_px": [
+    3108.101,
+    4644.445,
+    3144.968,
+    4677.123
+   ],
+   "box_w_px": 36.87,
+   "box_h_px": 32.68,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.329,
+   "box_h_sp": 1.178,
+   "box_top_left_from_staff_top_line_sp": [
+    1.385,
+    2.563
+   ],
+   "crop_page_px": [
+    2849,
+    4450,
+    3293,
+    4871
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    373,
+    280,
+    427,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    17.6,
+    170.2
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/10/1/3/3/7",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "red",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ],
+     [
+      "bars_written_red",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 5,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/5/4",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 5
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7779312133789062,
+   "box_page_px": [
+    3994.017,
+    6812.017,
+    4032.985,
+    6846.08
+   ],
+   "box_w_px": 38.97,
+   "box_h_px": 34.06,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.43,
+   "box_h_sp": 1.25,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.77,
+    0.48
+   ],
+   "crop_page_px": [
+    3741,
+    6621,
+    4177,
+    7037
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    429,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    201.4,
+    174.5
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/2/1/12/5/4",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 6,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/7/2",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 7
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8541653752326965,
+   "box_page_px": [
+    5257.705,
+    4620.93,
+    5295.445,
+    4653.675
+   ],
+   "box_w_px": 37.74,
+   "box_h_px": 32.74,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.36,
+   "box_h_sp": 1.18,
+   "box_top_left_from_staff_top_line_sp": [
+    0.538,
+    1.718
+   ],
+   "crop_page_px": [
+    4999,
+    4427,
+    5443,
+    4848
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    373,
+    280,
+    427,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    173.5,
+    206.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/10/1/3/7/2",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 7,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/8/9",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 8
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7228964567184448,
+   "box_page_px": [
+    5002.233,
+    4810.262,
+    5040.382,
+    4842.417
+   ],
+   "box_w_px": 38.15,
+   "box_h_px": 32.15,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.4,
+   "box_h_sp": 1.18,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.532,
+    -0.352
+   ],
+   "crop_page_px": [
+    4749,
+    4620,
+    5185,
+    5043
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    279,
+    428,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1638,
+   "orange_pixels_found": 1638,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    103.6,
+    182.4
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -2,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -2,
+      "agrees_with_geometry": true,
+      "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.00 sp out)",
+      "box_source": "detector",
+      "shape_source": "page n=67"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/4/1/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/4/1/2/8/23",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/4/1/3/8/9",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "red",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ],
+     [
+      "bars_written_red",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 8,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/3/0/3/9/5",
+   "place": {
+    "page": 3,
+    "system": 0,
+    "staff": 3,
+    "cell": 9
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7401711344718933,
+   "box_page_px": [
+    4834.2,
+    1316.15,
+    4871.6,
+    1346.675
+   ],
+   "box_w_px": 37.4,
+   "box_h_px": 30.52,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.36,
+   "box_h_sp": 1.11,
+   "box_top_left_from_staff_top_line_sp": [
+    1.86,
+    2.97
+   ],
+   "crop_page_px": [
+    4578,
+    1124,
+    5018,
+    1539
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    373,
+    279,
+    427,
+    324
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1582,
+   "orange_pixels_found": 1582,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    58.7,
+    162.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "head_ink",
+      "readers_split"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/3/0/3/9/5",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 9,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/7/9",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 7
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.3826391100883484,
+   "box_page_px": [
+    5021.83,
+    4674.765,
+    5064.565,
+    4704.735
+   ],
+   "box_w_px": 42.73,
+   "box_h_px": 29.97,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.54,
+   "box_h_sp": 1.08,
+   "box_top_left_from_staff_top_line_sp": [
+    2.478,
+    3.558
+   ],
+   "crop_page_px": [
+    4766,
+    4481,
+    5210,
+    4899
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    369,
+    279,
+    430,
+    323
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1666,
+   "orange_pixels_found": 1666,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    142.2,
+    200.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/10/1/3/7/9",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 10,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/6/2",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 6
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8073158860206604,
+   "box_page_px": [
+    4653.882,
+    4551.278,
+    4690.79,
+    4585.132
+   ],
+   "box_w_px": 36.91,
+   "box_h_px": 33.85,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.33,
+   "box_h_sp": 1.22,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.972,
+    -0.752
+   ],
+   "crop_page_px": [
+    4395,
+    4357,
+    4839,
+    4800
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    373,
+    280,
+    426,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1624,
+   "orange_pixels_found": 1624,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    123.8,
+    194.0
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -3,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -3,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 0.96 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=77"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/10/1/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/10/1/2/6/4",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/10/1/3/6/2",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 11,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/5/0",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 5
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8738771677017212,
+   "box_page_px": [
+    3700.807,
+    6744.71,
+    3738.685,
+    6779.045
+   ],
+   "box_w_px": 37.88,
+   "box_h_px": 34.34,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.39,
+   "box_h_sp": 1.26,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.24,
+    -1.98
+   ],
+   "crop_page_px": [
+    3447,
+    6554,
+    3883,
+    7024
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    373,
+    280,
+    428,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1666,
+   "orange_pixels_found": 1666,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    127.0,
+    172.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -5,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -5,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 1.98 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=52"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": {
+     "value": "staff/2/1/12",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/2/1/11/5/1",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/2/1/12/5/0",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 12,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/4/2",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 4
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8550810217857361,
+   "box_page_px": [
+    3408.86,
+    6771.96,
+    3448.1,
+    6807.385
+   ],
+   "box_w_px": 39.24,
+   "box_h_px": 35.43,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.44,
+   "box_h_sp": 1.3,
+   "box_top_left_from_staff_top_line_sp": [
+    -2.24,
+    -0.94
+   ],
+   "crop_page_px": [
+    3156,
+    6581,
+    3592,
+    7024
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    371,
+    280,
+    429,
+    332
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    51.3,
+    148.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -3,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -3,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 1.00 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=52"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": {
+     "value": "staff/2/1/12",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/2/1/11/4/1",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/2/1/12/4/2",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 13,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/5/11",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 5
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.2930501699447632,
+   "box_page_px": [
+    4007.227,
+    4672.823,
+    4050.795,
+    4705.012
+   ],
+   "box_w_px": 43.57,
+   "box_h_px": 32.19,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.57,
+   "box_h_sp": 1.16,
+   "box_top_left_from_staff_top_line_sp": [
+    2.408,
+    3.568
+   ],
+   "crop_page_px": [
+    3752,
+    4479,
+    4196,
+    4899
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    368,
+    279,
+    431,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    107.1,
+    192.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "stacked_head_fit",
+      "ambiguous"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/10/1/3/5/11",
+      "fate": "no_pitch"
+     },
+     {
+      "glyph": "glyph/10/1/3/5/13",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 14,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/8/0",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 8
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8787838816642761,
+   "box_page_px": [
+    5231.405,
+    4764.755,
+    5268.738,
+    4796.637
+   ],
+   "box_w_px": 37.33,
+   "box_h_px": 31.88,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.37,
+   "box_h_sp": 1.17,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.202,
+    -2.032
+   ],
+   "crop_page_px": [
+    4978,
+    4574,
+    5414,
+    5043
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    280,
+    427,
+    327
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1624,
+   "orange_pixels_found": 1624,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    102.7,
+    181.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -5,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -5,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 2.05 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=67"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/4/1/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/4/1/2/8/0",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/4/1/3/8/0",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "red",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ],
+     [
+      "bars_written_red",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 15,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/7/16",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 7
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.5333881974220276,
+   "box_page_px": [
+    4492.86,
+    4946.512,
+    4528.83,
+    4978.123
+   ],
+   "box_w_px": 35.97,
+   "box_h_px": 31.61,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.32,
+   "box_h_sp": 1.16,
+   "box_top_left_from_staff_top_line_sp": [
+    3.468,
+    4.628
+   ],
+   "crop_page_px": [
+    4238,
+    4756,
+    4674,
+    5169
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    374,
+    280,
+    427,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1582,
+   "orange_pixels_found": 1582,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    58.5,
+    183.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "head_ink",
+      "not_one_head"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/4/1/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/4/1/3/7/16",
+      "fate": "no_pitch"
+     },
+     {
+      "glyph": "glyph/4/1/4/7/2",
+      "fate": "owned_by_another_staff"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 16,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/3/0/3/9/2",
+   "place": {
+    "page": 3,
+    "system": 0,
+    "staff": 3,
+    "cell": 9
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8165713548660278,
+   "box_page_px": [
+    4834.2,
+    1216.6,
+    4873.525,
+    1250.425
+   ],
+   "box_w_px": 39.32,
+   "box_h_px": 33.83,
+   "staff_space_px": 27.5,
+   "box_w_sp": 1.43,
+   "box_h_sp": 1.23,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.76,
+    -0.53
+   ],
+   "crop_page_px": [
+    4579,
+    1024,
+    5019,
+    1458
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    371,
+    280,
+    428,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1680,
+   "orange_pixels_found": 1680,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    58.7,
+    163.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -2,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -2,
+      "agrees_with_geometry": true,
+      "ledger_reason": "on ledger 1 (ink:through_the_middle; 0 between it and the staff, 0.97 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=50"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/3/0/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/3/0/3/9/2",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 17,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/6/5",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 6
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.7903873920440674,
+   "box_page_px": [
+    4868.667,
+    4549.613,
+    4905.297,
+    4583.745
+   ],
+   "box_w_px": 36.63,
+   "box_h_px": 34.13,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.32,
+   "box_h_sp": 1.23,
+   "box_top_left_from_staff_top_line_sp": [
+    -2.032,
+    -0.802
+   ],
+   "crop_page_px": [
+    4609,
+    4355,
+    5053,
+    4800
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    374,
+    281,
+    427,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1624,
+   "orange_pixels_found": 1624,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    122.5,
+    197.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -3,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -3,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 1 (ink:staff_side_edge_over_hidden_middle; 0 between it and the staff, 1.02 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=77"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/10/1/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/10/1/2/6/13",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/10/1/3/6/5",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 18,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/7/4",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 7
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8336707949638367,
+   "box_page_px": [
+    5158.915,
+    4551.278,
+    5195.545,
+    4584.3
+   ],
+   "box_w_px": 36.63,
+   "box_h_px": 33.02,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.32,
+   "box_h_sp": 1.19,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.972,
+    -0.782
+   ],
+   "crop_page_px": [
+    4900,
+    4357,
+    5344,
+    4800
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    373,
+    280,
+    426,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1610,
+   "orange_pixels_found": 1610,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    156.3,
+    200.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": -3,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": -3,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 0.98 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=77"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": {
+     "value": "staff/10/1/3",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/10/1/2/7/14",
+      "fate": "owned_by_another_staff"
+     },
+     {
+      "glyph": "glyph/10/1/3/7/4",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 19,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/7/1",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 7
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.8378194570541382,
+   "box_page_px": [
+    4492.86,
+    4821.98,
+    4528.285,
+    4852.773
+   ],
+   "box_w_px": 35.43,
+   "box_h_px": 30.79,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.3,
+   "box_h_sp": 1.13,
+   "box_top_left_from_staff_top_line_sp": [
+    -1.102,
+    0.028
+   ],
+   "crop_page_px": [
+    4238,
+    4631,
+    4674,
+    5044
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    374,
+    280,
+    426,
+    326
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1568,
+   "orange_pixels_found": 1568,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    58.5,
+    183.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/4/1/3/7/1",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 20,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/10/1/3/3/22",
+   "place": {
+    "page": 10,
+    "system": 1,
+    "staff": 3,
+    "cell": 3
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadHalfOnLine",
+   "detector_conf": 0.3738570809364319,
+   "box_page_px": [
+    2928.792,
+    4669.163,
+    2971.524,
+    4703.517
+   ],
+   "box_w_px": 42.73,
+   "box_h_px": 34.35,
+   "staff_space_px": 27.75,
+   "box_w_sp": 1.54,
+   "box_h_sp": 1.238,
+   "box_top_left_from_staff_top_line_sp": [
+    2.276,
+    3.514
+   ],
+   "crop_page_px": [
+    2673,
+    4475,
+    3117,
+    4898
+   ],
+   "scale": 1.4414,
+   "box_tile_px": [
+    369,
+    280,
+    430,
+    329
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    16.6,
+    161.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/10/1/3/3/22",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "red",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ],
+     [
+      "bars_written_red",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 21,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/4/1/3/8/7",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 3,
+    "cell": 8
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.7567193508148193,
+   "box_page_px": [
+    5233.312,
+    4837.512,
+    5271.462,
+    4870.212
+   ],
+   "box_w_px": 38.15,
+   "box_h_px": 32.7,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.4,
+   "box_h_sp": 1.2,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.532,
+    0.668
+   ],
+   "crop_page_px": [
+    4980,
+    4647,
+    5416,
+    5061
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    280,
+    428,
+    328
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1652,
+   "orange_pixels_found": 1652,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    103.1,
+    181.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "bass",
+     "reason": "scored",
+     "margin": 5.5,
+     "decider": "adjudicate_clef",
+     "declined": []
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/4/1/3/8/7",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "red",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ],
+     [
+      "bars_written_red",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 22,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/6/5",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 6
+   },
+   "sub_reason": "position verdict decided:ledger_position; value agrees with geometry",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.743831217288971,
+   "box_page_px": [
+    4521.552,
+    6955.625,
+    4560.248,
+    6989.96
+   ],
+   "box_w_px": 38.7,
+   "box_h_px": 34.34,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.42,
+   "box_h_sp": 1.26,
+   "box_top_left_from_staff_top_line_sp": [
+    4.5,
+    5.76
+   ],
+   "crop_page_px": [
+    4268,
+    6751,
+    4704,
+    7181
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    372,
+    300,
+    429,
+    351
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1708,
+   "orange_pixels_found": 1708,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    211.7,
+    165.4
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": {
+     "outcome": "decided",
+     "value": 11,
+     "reason": "ledger_position",
+     "detail": {
+      "geometry_position": 11,
+      "agrees_with_geometry": true,
+      "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 0.93 sp out)",
+      "box_source": "standard",
+      "shape_source": "page n=52"
+     }
+    },
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "ledger_owner_density",
+      "no_staff_geometry"
+     ],
+     [
+      "far_head_owner_ledger",
+      "ledger_not_read"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": {
+     "value": "staff/2/1/12",
+     "reason": "page_owner",
+     "outcome": "decided"
+    },
+    "members": [
+     {
+      "glyph": "glyph/2/1/12/6/5",
+      "fate": "no_pitch"
+     },
+     {
+      "glyph": "glyph/2/1/13/6/3",
+      "fate": "owned_by_another_staff"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 23,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/4/0",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 4
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8681958317756653,
+   "box_page_px": [
+    3266.07,
+    6813.653,
+    3306.4,
+    6848.26
+   ],
+   "box_w_px": 40.33,
+   "box_h_px": 34.61,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.48,
+   "box_h_sp": 1.27,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.71,
+    0.56
+   ],
+   "crop_page_px": [
+    3014,
+    6623,
+    3450,
+    7039
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    370,
+    280,
+    429,
+    331
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1736,
+   "orange_pixels_found": 1736,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    28.5,
+    145.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/2/1/12/4/0",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "partial_bars",
+      "partial",
+      [
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch",
+       "no_pitch"
+      ]
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  },
+  {
+   "tile": 24,
+   "group": "G4",
+   "group_name": "no_pitch",
+   "plate": "brahms",
+   "glyph": "glyph/2/1/12/6/3",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 12,
+    "cell": 6
+   },
+   "sub_reason": "no position verdict, no position abstention",
+   "reason_word": "no_pitch",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.8319823741912842,
+   "box_page_px": [
+    4217.715,
+    6863.792,
+    4259.135,
+    6897.583
+   ],
+   "box_w_px": 41.42,
+   "box_h_px": 33.79,
+   "staff_space_px": 27.25,
+   "box_w_sp": 1.52,
+   "box_h_sp": 1.24,
+   "box_top_left_from_staff_top_line_sp": [
+    1.13,
+    2.37
+   ],
+   "crop_page_px": [
+    3966,
+    6673,
+    4402,
+    7088
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    369,
+    280,
+    430,
+    330
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1750,
+   "orange_pixels_found": 1750,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    216.6,
+    173.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "position_verdict": null,
+    "position_abstentions": [],
+    "all_abstentions": [
+     [
+      "notehead_recentre",
+      "box_already_head_sized"
+     ]
+    ],
+    "clef": {
+     "outcome": "decided",
+     "value": "tenor",
+     "reason": "scored",
+     "margin": 3.5,
+     "decider": "adjudicate_clef",
+     "declined": [
+      "keysig_clef_fit"
+     ]
+    },
+    "owner_verdict": null,
+    "members": [
+     {
+      "glyph": "glyph/2/1/12/6/3",
+      "fate": "no_pitch"
+     }
+    ],
+    "bar_lists": [
+     [
+      "unread_empty_bars",
+      null,
+      null
+     ]
+    ],
+    "ledger_box_equals_glyph_box": true
+   }
+  }
+ ]
+}
