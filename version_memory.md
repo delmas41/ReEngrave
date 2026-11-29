@@ -9,9 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
-## 2026-11-29 -- 2.366 BUILT OFF on `lane-2.366` (not landed): `OMR_HAIRPIN_TWO_ARMS` (GATHER, `hairpin_detection.mouth_two_arms`) and `OMR_BEAM_INK_FALSE_HEAD` (ADJUDICATE, `stroke_owner` / `page_ledger.pool`)
+## 2026-11-29 -- 2.366 LANDED ON (both flags default ON; built on `lane-2.366`): `OMR_HAIRPIN_TWO_ARMS` (GATHER, `hairpin_detection.mouth_two_arms`) and `OMR_BEAM_INK_FALSE_HEAD` (ADJUDICATE, `stroke_owner` / `page_ledger.pool`)
 
-(a) a hairpin read must be two arms apart at its open end -- the Litolff p13 beam glued to a tilted staff line in the band is no longer filed as a diminuendo, its three eighths are written; (b) a head box with no head-tall ink holds no beam -- Litolff p2 13/1's four eighths written; Brahms p25 0/9/0 left held (no GATHER fact separates it from a real half). Findings in the ROADMAP 2.366 row; lane reports `out/lane-report/2.366a`, `2.366b`.
+(a) a hairpin read must be two arms apart at its open end -- the Litolff p13 beam glued to a tilted staff line in the band is no longer filed as a diminuendo, its three eighths are written; (b) a head box with no head-tall ink holds no beam -- Litolff p2 13/1's four eighths written; Brahms p25 0/9/0 left held (no GATHER fact separates it from a real half). Findings in the ROADMAP 2.366 row and `benchmarks/beam-ink-2026-11/FINDINGS.md`; lane reports `out/lane-report/2.366a`, `2.366b`. Landing also fixed `ledger_grid._page_binary` (page cut cached by `id(array)`, stale when a new same-shape array reused the address; surfaced as an order-dependent failure of `test_far_head_note_first_2026_10_05`), now identity-checked.
 
 ## 2026-11-27 -- overnight 20261127-night read (commit a93464fb2; compare vs 20261123-night filed)
 - Both movements exit 0 (Litolff 81 min, Brahms 276 min; no raise or traceback in either log). Compare in `benchmarks/acceptance/overnight/20261127-night/`. CHANGES, not verdicts: 179 commits since the base, 9 flag defaults moved (one acts in GATHER, `OMR_STEM_TIP_COLUMNS`), so no delta has one cause. Base re-exported by this tree: Brahms printed-notes denominator 17149 -> 16773 (2.360 counting; written 15794 unchanged), Litolff 8817 -> 8815.

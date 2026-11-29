@@ -102,15 +102,17 @@ def test_mouth_two_arms_counts_the_open_quarter():
     assert H.mouth_two_arms(bar, "crescendo") == 0.0
 
 
-def test_flags_default_off(monkeypatch):
+def test_flags_default_on(monkeypatch):
+    """Landed ON 2026-11-29: unset = on; 0/false/no/off/empty = off."""
     from tools.omr.staged import hairpin_reach as HR
     from tools.omr.staged import stroke_owner as SO
     monkeypatch.delenv(HR.TWO_ARMS_ENV, raising=False)
     monkeypatch.delenv(SO.ENV_FALSE_HEAD, raising=False)
-    assert not HR.two_arms_enabled() and not SO.false_head_enabled()
-    monkeypatch.setenv(HR.TWO_ARMS_ENV, "1")
-    monkeypatch.setenv(SO.ENV_FALSE_HEAD, "1")
     assert HR.two_arms_enabled() and SO.false_head_enabled()
+    for v in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(HR.TWO_ARMS_ENV, v)
+        monkeypatch.setenv(SO.ENV_FALSE_HEAD, v)
+        assert not HR.two_arms_enabled() and not SO.false_head_enabled()
 
 
 # ── (b) ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────

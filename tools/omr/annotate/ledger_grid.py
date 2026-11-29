@@ -3725,12 +3725,14 @@ def _page_binary(img_gray: "np.ndarray") -> "np.ndarray":
     """0 = ink, 255 = paper, one Otsu cut of the page (cached for the page in hand)."""
     key = (id(img_gray), img_gray.shape)
     got = _PAGE_BINARY_CACHE.get(key)
-    if got is None:
+    # the entry holds the page array itself and is used only for THAT array: an `id` alone is reused by the next array of the same shape
+    # once the first is freed (the 2.366 test order made test_far_head_note_first read a stale cut), so identity is checked, never assumed
+    if got is None or got[0] is not img_gray:
         import cv2
         _t, b = cv2.threshold(img_gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         _PAGE_BINARY_CACHE.clear()
-        _PAGE_BINARY_CACHE[key] = got = b
-    return got
+        _PAGE_BINARY_CACHE[key] = got = (img_gray, b)
+    return got[1]
 
 
 def head_ink_box(img_gray: "np.ndarray", head_box, spacing: float, exclude_boxes=None, sign: "float | None" = None) -> dict:

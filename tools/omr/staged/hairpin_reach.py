@@ -57,10 +57,10 @@ REASON_ONE_STROKE = "one_stroke_not_two_arms"
 
 
 def two_arms_enabled() -> bool:
-    """`OMR_HAIRPIN_TWO_ARMS` (ROADMAP 2.366 (a)), default OFF (allow-list): a hairpin is two thin arms apart at its open end; a candidate
+    """`OMR_HAIRPIN_TWO_ARMS` (ROADMAP 2.366 (a)), default ON (landed 2026-11-29; an explicit 0/false/no/off/empty disables): a hairpin is two thin arms apart at its open end; a candidate
     whose open end is one stroke (a beam the band cut glued to a sliver of staff line: Litolff p13, Sean's tiles 19/24 "a beam") is not
     filed, so its trace claims no ink. Cause, rule and both sides measured: `hairpin_detection.TWO_ARMS_MIN_SHARE`."""
-    return os.environ.get(TWO_ARMS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(TWO_ARMS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ADJUDICATE abstains a one-note wedge only when it is no longer than this: an accent is a printed glyph of one size (Brahms p5: the

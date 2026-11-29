@@ -27,3 +27,12 @@ His beams under tiles 3-8, 11, 14, 17, 20-22 released. Staff line, d of dim., f 
 - Brahms P1 bar 12: a two-voice bar now reads over-full.
 - Two notes on freed beams have a decided value and are still not written (not traced).
 - Controls: `tools/omr/tests/test_beam_ink_not_held_2_365.py`, from the real GATHER rows of the 14 strokes' cells.
+
+## 2.366: the two leftovers (landed ON 2026-11-29)
+Flags `OMR_HAIRPIN_TWO_ARMS` (GATHER: a hairpin has two arms with paper between them at its open end; else refused `one_stroke_not_two_arms`) and `OMR_BEAM_INK_FALSE_HEAD` (ADJUDICATE: a head box with no head-tall ink under it does not hold a beam piece). Both default ON; 0/false/no/off disables.
+- Hairpins: Sean's 29 judged hairpin crops score 0.87-1.00 on the two-arm test, his beams 0.00-0.19, cut 0.5; no Litolff hairpin judged. Litolff p13 re-gathered: notes +3 (his tile 19/24 eighths), false hairpin 1 -> 0. Brahms p25: nothing changed, 20 hairpins written in both arms. 11 of 564 hairpins filed on 20261127-night fall below the cut; the lane's look: none a hairpin.
+- Beams: Litolff p2 re-adjudicated: notes +4 (the bar-13 eighths he judged), beams +2, flags +2. Brahms p25 0/9/0 stays held: head size cannot separate that false box from nine real half notes.
+- Judged right->wrong 0 and unwritten->wrong 0 on both; `judged_claims` 0 new.
+- Open, not fixed: the hairpin search band is measured from the whole staff, not locally (CLAUDE s5); this is the upstream cause of the p13 beam sitting in the band.
+- Landing note: `ledger_grid._page_binary` cached the page's Otsu cut by `id(array)`; a new array of the same shape at a freed address read a stale cut, so `test_far_head_note_first_2026_10_05::test_deep_stacks_count_to_the_note[ledgers1-204]` failed only when the lane's tests ran first (12 instead of 13). Fixed: the cache entry holds the array and checks identity.
+- Controls: `tools/omr/tests/test_beam_held_2_366.py` (real pixels of his judged marks).

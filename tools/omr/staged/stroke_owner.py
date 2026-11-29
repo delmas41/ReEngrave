@@ -600,9 +600,9 @@ FALSE_HEAD_REASONS = ("no_head_ink",)
 
 
 def false_head_enabled() -> bool:
-    """`OMR_BEAM_INK_FALSE_HEAD` (ROADMAP 2.366 (b)), default OFF, allow-list; it acts only where `OMR_BEAM_INK_NOT_HELD` is on."""
+    """`OMR_BEAM_INK_FALSE_HEAD` (ROADMAP 2.366 (b)), default ON (landed 2026-11-29; an explicit 0/false/no/off/empty disables); it acts only where `OMR_BEAM_INK_NOT_HELD` is on."""
     import os
-    return os.environ.get(ENV_FALSE_HEAD, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_FALSE_HEAD, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def beam_ink_enabled() -> bool:
