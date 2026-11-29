@@ -1,0 +1,1677 @@
+{
+ "sheet": "/private/tmp/claude-501/ledger-sheets/too_narrow_litolff_24.png",
+ "group": "G1",
+ "group_name": "too_narrow",
+ "plate": "litolff",
+ "seed": 20261204,
+ "population": 102,
+ "unjudged": 99,
+ "n_tiles": 24,
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp984073.pdf",
+ "raster_dpi": 600,
+ "tile_scale_note": "page raster scaled so one staff space = 40 px",
+ "tiles": [
+  {
+   "tile": 1,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/15/1/2/18/7",
+   "place": {
+    "page": 15,
+    "system": 1,
+    "staff": 2,
+    "cell": 18
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.6976882219314575,
+   "box_page_px": [
+    2382.745,
+    2618.14,
+    2395.66,
+    2631.055
+   ],
+   "box_w_px": 12.91,
+   "box_h_px": 12.91,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.82,
+   "box_h_sp": 0.82,
+   "box_top_left_from_staff_top_line_sp": [
+    7.12,
+    7.94
+   ],
+   "crop_page_px": [
+    2232,
+    2459,
+    2484,
+    2741
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    383,
+    404,
+    416,
+    437
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1120,
+   "orange_pixels_found": 1120,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    47.6,
+    148.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.82,
+    "recorded_height_spaces": 0.82,
+    "margin": 0.18,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 2,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/11/1/3/2/1",
+   "place": {
+    "page": 11,
+    "system": 1,
+    "staff": 3,
+    "cell": 2
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.4266960024833679,
+   "box_page_px": [
+    828.553,
+    2410.832,
+    842.885,
+    2422.015
+   ],
+   "box_w_px": 14.33,
+   "box_h_px": 11.18,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.91,
+   "box_h_sp": 0.71,
+   "box_top_left_from_staff_top_line_sp": [
+    2.91,
+    3.62
+   ],
+   "crop_page_px": [
+    678,
+    2301,
+    930,
+    2532
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    382,
+    279,
+    419,
+    307
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1106,
+   "orange_pixels_found": 1106,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.0,
+    126.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.91,
+    "recorded_height_spaces": 0.71,
+    "margin": 0.09,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 3,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/2/1/3/4/8",
+   "place": {
+    "page": 2,
+    "system": 1,
+    "staff": 3,
+    "cell": 4
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.505744993686676,
+   "box_page_px": [
+    1074.023,
+    2618.535,
+    1087.095,
+    2628.3
+   ],
+   "box_w_px": 13.07,
+   "box_h_px": 9.77,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.83,
+   "box_h_sp": 0.62,
+   "box_top_left_from_staff_top_line_sp": [
+    3.78,
+    4.4
+   ],
+   "crop_page_px": [
+    923,
+    2508,
+    1175,
+    2739
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    384,
+    281,
+    417,
+    306
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1008,
+   "orange_pixels_found": 1008,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    18.0,
+    150.2
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.83,
+    "recorded_height_spaces": 0.62,
+    "margin": 0.17,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 4,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/9/1/1/6/22",
+   "place": {
+    "page": 9,
+    "system": 1,
+    "staff": 1,
+    "cell": 6
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.3394984304904938,
+   "box_page_px": [
+    1633.711,
+    2377.614,
+    1645.957,
+    2390.344
+   ],
+   "box_w_px": 12.25,
+   "box_h_px": 12.73,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.778,
+   "box_h_sp": 0.808,
+   "box_top_left_from_staff_top_line_sp": [
+    0.102,
+    0.911
+   ],
+   "crop_page_px": [
+    1482,
+    2267,
+    1734,
+    2501
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    385,
+    281,
+    416,
+    313
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1078,
+   "orange_pixels_found": 1078,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    6.4,
+    150.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.777,
+    "recorded_height_spaces": 0.808,
+    "margin": 0.223,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 5,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/4/1/2/12/10",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 2,
+    "cell": 12
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.5213713645935059,
+   "box_page_px": [
+    2169.115,
+    2564.4,
+    2183.92,
+    2577.0
+   ],
+   "box_w_px": 14.81,
+   "box_h_px": 12.6,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.94,
+   "box_h_sp": 0.8,
+   "box_top_left_from_staff_top_line_sp": [
+    7.2,
+    8.0
+   ],
+   "crop_page_px": [
+    2019,
+    2404,
+    2271,
+    2687
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    381,
+    407,
+    419,
+    439
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1176,
+   "orange_pixels_found": 1176,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    16.6,
+    136.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.94,
+    "recorded_height_spaces": 0.8,
+    "margin": 0.06,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 6,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/6/1/10/1/7",
+   "place": {
+    "page": 6,
+    "system": 1,
+    "staff": 10,
+    "cell": 1
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.3757191598415375,
+   "box_page_px": [
+    783.725,
+    3482.148,
+    797.112,
+    3493.488
+   ],
+   "box_w_px": 13.39,
+   "box_h_px": 11.34,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.85,
+   "box_h_sp": 0.72,
+   "box_top_left_from_staff_top_line_sp": [
+    2.93,
+    3.65
+   ],
+   "crop_page_px": [
+    633,
+    3372,
+    885,
+    3604
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    383,
+    280,
+    417,
+    309
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1078,
+   "orange_pixels_found": 1078,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    81.9,
+    140.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.85,
+    "recorded_height_spaces": 0.72,
+    "margin": 0.15,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 7,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/6/0/8/12/13",
+   "place": {
+    "page": 6,
+    "system": 0,
+    "staff": 8,
+    "cell": 12
+   },
+   "sub_reason": "yolo_rescue_stem_head | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "yolo_rescue_stem_head",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.1587880402803421,
+   "box_page_px": [
+    2535.02,
+    1613.947,
+    2548.093,
+    1627.965
+   ],
+   "box_w_px": 13.07,
+   "box_h_px": 14.02,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.83,
+   "box_h_sp": 0.89,
+   "box_top_left_from_staff_top_line_sp": [
+    1.33,
+    2.22
+   ],
+   "crop_page_px": [
+    2384,
+    1504,
+    2636,
+    1738
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    384,
+    279,
+    417,
+    315
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1162,
+   "orange_pixels_found": 1162,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    143.7,
+    149.3
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.83,
+    "recorded_height_spaces": 0.89,
+    "margin": 0.17,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [
+     "detector_box_canonical",
+     "detector_score",
+     "ink_extent_sp",
+     "ink_fill",
+     "ink_trimmed",
+     "partner_class",
+     "partner_glyph",
+     "read_from",
+     "source",
+     "stem_canonical"
+    ],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 8,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/4/1/9/5/12",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 9,
+    "cell": 5
+   },
+   "sub_reason": "yolo_rescue_stem_head | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "yolo_rescue_stem_head",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.14701716601848602,
+   "box_page_px": [
+    1306.03,
+    3380.037,
+    1320.993,
+    3392.008
+   ],
+   "box_w_px": 14.96,
+   "box_h_px": 11.97,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.95,
+   "box_h_sp": 0.76,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.95,
+    -0.19
+   ],
+   "crop_page_px": [
+    1156,
+    3270,
+    1408,
+    3505
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    381,
+    279,
+    419,
+    310
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1162,
+   "orange_pixels_found": 1162,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    12.3,
+    124.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.95,
+    "recorded_height_spaces": 0.76,
+    "margin": 0.05,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [
+     "detector_box_canonical",
+     "detector_score",
+     "ink_extent_sp",
+     "ink_fill",
+     "ink_trimmed",
+     "partner_class",
+     "partner_glyph",
+     "read_from",
+     "source",
+     "stem_canonical"
+    ],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 9,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/12/0/7/12/8",
+   "place": {
+    "page": 12,
+    "system": 0,
+    "staff": 7,
+    "cell": 12
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.5968310236930847,
+   "box_page_px": [
+    2229.04,
+    1428.2,
+    2242.16,
+    1444.52
+   ],
+   "box_w_px": 13.12,
+   "box_h_px": 16.32,
+   "staff_space_px": 16.0,
+   "box_w_sp": 0.82,
+   "box_h_sp": 1.02,
+   "box_top_left_from_staff_top_line_sp": [
+    2.7,
+    3.72
+   ],
+   "crop_page_px": [
+    2076,
+    1316,
+    2332,
+    1557
+   ],
+   "scale": 2.5,
+   "box_tile_px": [
+    383,
+    281,
+    415,
+    321
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1204,
+   "orange_pixels_found": 1204,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    67.3,
+    122.4
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.82,
+    "recorded_height_spaces": 1.02,
+    "margin": 0.18,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 10,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/12/1/8/2/9",
+   "place": {
+    "page": 12,
+    "system": 1,
+    "staff": 8,
+    "cell": 2
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.3241993486881256,
+   "box_page_px": [
+    979.812,
+    3236.825,
+    992.097,
+    3249.582
+   ],
+   "box_w_px": 12.28,
+   "box_h_px": 12.76,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.78,
+   "box_h_sp": 0.81,
+   "box_top_left_from_staff_top_line_sp": [
+    -0.9,
+    -0.09
+   ],
+   "crop_page_px": [
+    828,
+    3127,
+    1080,
+    3361
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    386,
+    279,
+    417,
+    311
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1078,
+   "orange_pixels_found": 1078,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    2.6,
+    135.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.78,
+    "recorded_height_spaces": 0.81,
+    "margin": 0.22,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 11,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/16/1/9/0/8",
+   "place": {
+    "page": 16,
+    "system": 1,
+    "staff": 9,
+    "cell": 0
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.4478406012058258,
+   "box_page_px": [
+    382.3,
+    3404.757,
+    394.288,
+    3415.081
+   ],
+   "box_w_px": 11.99,
+   "box_h_px": 10.32,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.761,
+   "box_h_sp": 0.655,
+   "box_top_left_from_staff_top_line_sp": [
+    0.937,
+    1.592
+   ],
+   "crop_page_px": [
+    231,
+    3295,
+    483,
+    3525
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    384,
+    279,
+    415,
+    305
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 994,
+   "orange_pixels_found": 994,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    204.9,
+    179.6
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.76,
+    "recorded_height_spaces": 0.654,
+    "margin": 0.24,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 12,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/10/0/1/13/6",
+   "place": {
+    "page": 10,
+    "system": 0,
+    "staff": 1,
+    "cell": 13
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.5716597437858582,
+   "box_page_px": [
+    2527.023,
+    623.102,
+    2537.733,
+    633.812
+   ],
+   "box_w_px": 10.71,
+   "box_h_px": 10.71,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.68,
+   "box_h_sp": 0.68,
+   "box_top_left_from_staff_top_line_sp": [
+    4.07,
+    4.75
+   ],
+   "crop_page_px": [
+    2375,
+    512,
+    2627,
+    744
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    386,
+    282,
+    413,
+    309
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 952,
+   "orange_pixels_found": 952,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    11.3,
+    157.1
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.68,
+    "recorded_height_spaces": 0.68,
+    "margin": 0.32,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 13,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/15/1/1/5/17",
+   "place": {
+    "page": 15,
+    "system": 1,
+    "staff": 1,
+    "cell": 5
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.2732163369655609,
+   "box_page_px": [
+    1058.572,
+    2431.233,
+    1073.062,
+    2441.155
+   ],
+   "box_w_px": 14.49,
+   "box_h_px": 9.92,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.92,
+   "box_h_sp": 0.63,
+   "box_top_left_from_staff_top_line_sp": [
+    4.142,
+    4.772
+   ],
+   "crop_page_px": [
+    908,
+    2319,
+    1160,
+    2551
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    382,
+    285,
+    419,
+    310
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1064,
+   "orange_pixels_found": 1064,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    193.9,
+    137.5
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.92,
+    "recorded_height_spaces": 0.63,
+    "margin": 0.08,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 14,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/12/0/11/8/5",
+   "place": {
+    "page": 12,
+    "system": 0,
+    "staff": 11,
+    "cell": 8
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.4324550926685333,
+   "box_page_px": [
+    1582.625,
+    1954.997,
+    1597.745,
+    1966.338
+   ],
+   "box_w_px": 15.12,
+   "box_h_px": 11.34,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.96,
+   "box_h_sp": 0.72,
+   "box_top_left_from_staff_top_line_sp": [
+    2.73,
+    3.45
+   ],
+   "crop_page_px": [
+    1433,
+    1845,
+    1685,
+    2077
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    380,
+    279,
+    418,
+    308
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1134,
+   "orange_pixels_found": 1134,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    11.8,
+    154.0
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.96,
+    "recorded_height_spaces": 0.72,
+    "margin": 0.04,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 15,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/14/0/2/3/9",
+   "place": {
+    "page": 14,
+    "system": 0,
+    "staff": 2,
+    "cell": 3
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.2859601080417633,
+   "box_page_px": [
+    918.32,
+    717.96,
+    928.56,
+    728.68
+   ],
+   "box_w_px": 10.24,
+   "box_h_px": 10.72,
+   "staff_space_px": 16.0,
+   "box_w_sp": 0.64,
+   "box_h_sp": 0.67,
+   "box_top_left_from_staff_top_line_sp": [
+    1.56,
+    2.23
+   ],
+   "crop_page_px": [
+    763,
+    606,
+    1019,
+    841
+   ],
+   "scale": 2.5,
+   "box_tile_px": [
+    388,
+    280,
+    414,
+    307
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 938,
+   "orange_pixels_found": 938,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    224.5,
+    164.4
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.64,
+    "recorded_height_spaces": 0.67,
+    "margin": 0.36,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 16,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/8/1/10/10/4",
+   "place": {
+    "page": 8,
+    "system": 1,
+    "staff": 10,
+    "cell": 10
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.2737095355987549,
+   "box_page_px": [
+    1382.92,
+    3553.6,
+    1395.4,
+    3594.88
+   ],
+   "box_w_px": 12.48,
+   "box_h_px": 41.28,
+   "staff_space_px": 16.0,
+   "box_w_sp": 0.78,
+   "box_h_sp": 2.58,
+   "box_top_left_from_staff_top_line_sp": [
+    2.1,
+    4.68
+   ],
+   "crop_page_px": [
+    1229,
+    3442,
+    1485,
+    3707
+   ],
+   "scale": 2.5,
+   "box_tile_px": [
+    385,
+    279,
+    416,
+    382
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 2072,
+   "orange_pixels_found": 2072,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    5.2,
+    147.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.78,
+    "recorded_height_spaces": 2.58,
+    "margin": 0.22,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": {
+     "read": false,
+     "holes": 0
+    },
+    "glyph_box_detail_keys": [
+     "tall_split"
+    ],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 17,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/3/0/0/3/4",
+   "place": {
+    "page": 3,
+    "system": 0,
+    "staff": 0,
+    "cell": 3
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.43606287240982056,
+   "box_page_px": [
+    1052.73,
+    489.525,
+    1068.075,
+    500.995
+   ],
+   "box_w_px": 15.35,
+   "box_h_px": 11.47,
+   "staff_space_px": 15.5,
+   "box_w_sp": 0.99,
+   "box_h_sp": 0.74,
+   "box_top_left_from_staff_top_line_sp": [
+    2.55,
+    3.29
+   ],
+   "crop_page_px": [
+    905,
+    381,
+    1153,
+    609
+   ],
+   "scale": 2.5806,
+   "box_tile_px": [
+    381,
+    280,
+    421,
+    310
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1176,
+   "orange_pixels_found": 1176,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    19.2,
+    168.8
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.99,
+    "recorded_height_spaces": 0.74,
+    "margin": 0.01,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 18,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/14/1/8/8/7",
+   "place": {
+    "page": 14,
+    "system": 1,
+    "staff": 8,
+    "cell": 8
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.47371426224708557,
+   "box_page_px": [
+    1712.735,
+    3314.222,
+    1727.225,
+    3329.185
+   ],
+   "box_w_px": 14.49,
+   "box_h_px": 14.96,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.92,
+   "box_h_sp": 0.95,
+   "box_top_left_from_staff_top_line_sp": [
+    1.03,
+    1.98
+   ],
+   "crop_page_px": [
+    1562,
+    3204,
+    1814,
+    3439
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    383,
+    280,
+    420,
+    318
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1246,
+   "orange_pixels_found": 1246,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    32.9,
+    131.4
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.92,
+    "recorded_height_spaces": 0.95,
+    "margin": 0.08,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 19,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/13/0/10/14/8",
+   "place": {
+    "page": 13,
+    "system": 0,
+    "staff": 10,
+    "cell": 14
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.4796837568283081,
+   "box_page_px": [
+    2413.67,
+    1770.79,
+    2424.83,
+    1782.105
+   ],
+   "box_w_px": 11.16,
+   "box_h_px": 11.32,
+   "staff_space_px": 15.5,
+   "box_w_sp": 0.72,
+   "box_h_sp": 0.73,
+   "box_top_left_from_staff_top_line_sp": [
+    -3.82,
+    -3.09
+   ],
+   "crop_page_px": [
+    2264,
+    1662,
+    2512,
+    1938
+   ],
+   "scale": 2.5806,
+   "box_tile_px": [
+    386,
+    281,
+    415,
+    310
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1008,
+   "orange_pixels_found": 1008,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    11.3,
+    143.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.72,
+    "recorded_height_spaces": 0.73,
+    "margin": 0.28,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 20,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/4/1/0/12/17",
+   "place": {
+    "page": 4,
+    "system": 1,
+    "staff": 0,
+    "cell": 12
+   },
+   "sub_reason": "yolo_rescue_stem_head | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "yolo_rescue_stem_head",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.055433839559555054,
+   "box_page_px": [
+    2251.96,
+    2201.023,
+    2263.93,
+    2212.048
+   ],
+   "box_w_px": 11.97,
+   "box_h_px": 11.03,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.76,
+   "box_h_sp": 0.7,
+   "box_top_left_from_staff_top_line_sp": [
+    1.462,
+    2.162
+   ],
+   "crop_page_px": [
+    2100,
+    2091,
+    2352,
+    2322
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    386,
+    279,
+    416,
+    307
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1008,
+   "orange_pixels_found": 1008,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    23.0,
+    149.2
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.76,
+    "recorded_height_spaces": 0.7,
+    "margin": 0.24,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [
+     "detector_box_canonical",
+     "detector_score",
+     "ink_extent_sp",
+     "ink_fill",
+     "ink_trimmed",
+     "partner_class",
+     "partner_glyph",
+     "read_from",
+     "source",
+     "stem_canonical"
+    ],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 21,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/13/0/9/0/8",
+   "place": {
+    "page": 13,
+    "system": 0,
+    "staff": 9,
+    "cell": 0
+   },
+   "sub_reason": "detector | noteheadBlackOnLine",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackOnLine",
+   "detector_conf": 0.4698478877544403,
+   "box_page_px": [
+    672.438,
+    1652.0,
+    679.0,
+    1668.898
+   ],
+   "box_w_px": 6.56,
+   "box_h_px": 16.9,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.417,
+   "box_h_sp": 1.073,
+   "box_top_left_from_staff_top_line_sp": [
+    -4.0,
+    -2.927
+   ],
+   "crop_page_px": [
+    518,
+    1542,
+    770,
+    1825
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    392,
+    279,
+    409,
+    322
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1036,
+   "orange_pixels_found": 1036,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    96.9,
+    165.9
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.417,
+    "recorded_height_spaces": 1.073,
+    "margin": 0.583,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 22,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/13/1/10/12/2",
+   "place": {
+    "page": 13,
+    "system": 1,
+    "staff": 10,
+    "cell": 12
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.36113080382347107,
+   "box_page_px": [
+    2085.935,
+    3528.205,
+    2098.378,
+    3542.537
+   ],
+   "box_w_px": 12.44,
+   "box_h_px": 14.33,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.79,
+   "box_h_sp": 0.91,
+   "box_top_left_from_staff_top_line_sp": [
+    0.14,
+    1.05
+   ],
+   "crop_page_px": [
+    1935,
+    3418,
+    2187,
+    3653
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    383,
+    280,
+    415,
+    316
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1148,
+   "orange_pixels_found": 1148,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    56.0,
+    125.0
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.79,
+    "recorded_height_spaces": 0.91,
+    "margin": 0.21,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 23,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/6/1/3/10/10",
+   "place": {
+    "page": 6,
+    "system": 1,
+    "staff": 3,
+    "cell": 10
+   },
+   "sub_reason": "detector | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "detector",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.26757949590682983,
+   "box_page_px": [
+    2281.415,
+    2500.41,
+    2295.675,
+    2512.19
+   ],
+   "box_w_px": 14.26,
+   "box_h_px": 11.78,
+   "staff_space_px": 15.5,
+   "box_w_sp": 0.92,
+   "box_h_sp": 0.76,
+   "box_top_left_from_staff_top_line_sp": [
+    4.22,
+    4.98
+   ],
+   "crop_page_px": [
+    2134,
+    2388,
+    2382,
+    2621
+   ],
+   "scale": 2.5806,
+   "box_tile_px": [
+    380,
+    290,
+    417,
+    320
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1134,
+   "orange_pixels_found": 1134,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    6.0,
+    125.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.92,
+    "recorded_height_spaces": 0.76,
+    "margin": 0.08,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  },
+  {
+   "tile": 24,
+   "group": "G1",
+   "group_name": "too_narrow",
+   "plate": "litolff",
+   "glyph": "glyph/10/0/9/2/4",
+   "place": {
+    "page": 10,
+    "system": 0,
+    "staff": 9,
+    "cell": 2
+   },
+   "sub_reason": "yolo_rescue_stem_head | noteheadBlackInSpace",
+   "reason_word": "not_a_notehead:too_narrow",
+   "box_maker_reader": "yolo_rescue_stem_head",
+   "detector_class": "noteheadBlackInSpace",
+   "detector_conf": 0.20695455372333527,
+   "box_page_px": [
+    854.942,
+    1705.568,
+    867.857,
+    1717.852
+   ],
+   "box_w_px": 12.91,
+   "box_h_px": 12.28,
+   "staff_space_px": 15.75,
+   "box_w_sp": 0.82,
+   "box_h_sp": 0.78,
+   "box_top_left_from_staff_top_line_sp": [
+    0.29,
+    1.07
+   ],
+   "crop_page_px": [
+    704,
+    1595,
+    956,
+    1828
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    383,
+    281,
+    416,
+    312
+   ],
+   "frame_px": 7,
+   "orange_pixels_expected": 1092,
+   "orange_pixels_found": 1092,
+   "orange_exact": true,
+   "staff_line_ink_vs_band": [
+    0.5,
+    145.7
+   ],
+   "flags": [],
+   "judged_reading": null,
+   "facts": {
+    "recorded_width_spaces": 0.82,
+    "recorded_height_spaces": 0.78,
+    "margin": 0.18,
+    "cutoff_sp": 1.0,
+    "margin_axis": "width_spaces",
+    "tall_split": null,
+    "glyph_box_detail_keys": [
+     "end",
+     "from_record_box",
+     "ink_extent_sp",
+     "ink_far_side_sp",
+     "ink_fill",
+     "ink_rim_box",
+     "ink_rim_rescued",
+     "ink_trimmed",
+     "ink_verdict",
+     "ink_why",
+     "orphan_stems",
+     "read_from",
+     "source",
+     "stem_canonical"
+    ],
+    "ledger_box_equals_glyph_box": true,
+    "hand_truth": null
+   }
+  }
+ ]
+}
