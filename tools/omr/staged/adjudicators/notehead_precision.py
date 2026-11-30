@@ -674,6 +674,38 @@ ON_A_MARK_REASONS = {"dot": "claimed_by:dot", "dynamic": "claimed_by:dynamic", "
                      "mark": "claimed_by:articulation", "text": "claimed_by:text", "beam": "claimed_by:beam"}
 
 
+def _on_a_page_claims_ink(ic, box_row) -> Optional[Ruling]:
+    """ROADMAP 2.371 part 3 (flag `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`, default OFF), read ONLY where the shape rules refuse the box as too narrow / a clipped
+    fragment: a box that owns none of its own ink, at least `CUT` of which the one owner per stroke gave to a page-wide claim the register judges by its own
+    stricter table (a clef, a bracket, the header column, a word, a meter, a key: `claim_final.CONSULTED_ELSEWHERE` -- the table exists for a REAL note's
+    stem crossing that claim), is refused by that claim. Litolff tile 11 (a piece of a clef held 1.00 by the clef), Brahms tile 12 (a piece of the bracket
+    held 1.00 by the header column) were refused as too narrow. NEVER a box that owns ink of its own, never one the gate would write."""
+    from . import stroke_owner as _SOA
+    if ic is None or not _SOA.page_claim_takes_its_strokes():
+        return None
+    e = getattr(ic, "entry", None) or {}
+    if not e or e.get("owns") or float(e.get("share", 0.0)) < _claim_final.CF.CUT or e.get("by") not in _claim_final.CF.CONSULTED_ELSEWHERE:
+        return None
+    by = e["by"]
+    detail = {"class": box_row.value[0], "ink_consult": {"by": by, "share": e["share"], "strokes": e.get("strokes"), "cut": _claim_final.CF.CUT,
+                                                         "verdict": getattr(ic, "verdict_id", ""), "via": "page_claim_holds_a_narrow_box"}}
+    used = tuple(x for x in (box_row.id, getattr(ic, "verdict_id", "")) if x)
+    if by == "clef":
+        r = Ruling(value=True, reason="claimed_by:clef", used=used, detail=detail)
+    elif by == "meter":
+        r = Ruling(value=True, reason="claimed_by:meter", used=used, detail=detail)
+    elif by == "key_signature":
+        r = Ruling(value=True, reason="claimed_by:key_signature", used=used, detail=detail)
+    elif by == "word":
+        r = Ruling(value=True, reason="claimed_by:word", used=used, detail=detail)
+    elif by == "bracket":
+        r = Ruling(value=True, reason="claimed_by:bracket", used=used, detail=detail)
+    else:
+        r = Ruling(value=True, reason="claimed_by:leading_column", used=used, detail=detail)
+    return _margins.attach(r, margin=float(e["share"]) - _claim_final.CF.CUT, axis="ink_share_held",
+                           unit="fraction of the box's own ink a page-wide claim holds", band=None, would_choose=(True,))
+
+
 def _on_another_marks_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
     """ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default OFF). THE RULE: ink already settled as another mark's -- a dot, a dynamic letter, a
     rest, an accidental, an articulation -- is that mark's, never also a notehead. A head box that owns none of its own ink and at least `CUT` of whose ink the
@@ -3968,9 +4000,11 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     acc = _on_an_accidentals_ink(ic, box_row)
     if acc is not None:
         return acc
-    on_mark = _on_another_marks_ink(ev, ic, box_row)       # ROADMAP 2.371 part 1 (flag OFF: None)
-    if on_mark is not None:
-        return on_mark
+    # ROADMAP 2.371 part 1 (flag OFF: None): read here, where the consult is; it NAMES the first cause of a box the shape rules below refuse as too narrow /
+    # a clipped fragment (Sean's 48 "too narrow" tiles) and refuses nothing else -- a box the gate would WRITE is never refused by it (the 2.371 measure:
+    # applied before every rule, it refused 18 Litolff heads the gate wrote, on ink the owner released as a beam or gave a letter: the owner's error, not
+    # a claim -- a box owning none of its ink is not by that alone ink of another mark)
+    on_mark = _on_another_marks_ink(ev, ic, box_row) or _on_a_page_claims_ink(ic, box_row)     # 2.371 parts 1 / 3
     # lane-stem-end-head round 2: a head the ink ALONE read at a stem end, its one witness; any claim on its ink refuses it.
     from .. import stem_end_heads as _SEH
     from .. import dyad_head_rescue as _DHR
@@ -4022,9 +4056,13 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
         return off_staff
 
     if _clipped_fragment(ev, box_row, spacing, detail):
+        if on_mark is not None:
+            return on_mark          # ROADMAP 2.371 part 1: the clipped piece's ink is a later mark's
         return Ruling(value=True, reason="clipped_fragment",
                       used=tuple(used), detail=detail)
     if _too_narrow(box_row, spacing, detail):
+        if on_mark is not None:
+            return on_mark          # ROADMAP 2.371 part 1: the narrow box's ink is a later mark's
         # ROADMAP 2.106: how far under the width floor (positive = refused
         # by this much). One line, no declared abstention band.
         return _margins.attach(
