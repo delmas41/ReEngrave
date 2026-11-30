@@ -1,0 +1,186 @@
+{
+ "flags": [
+  [
+   "OMR_HEAD_ON_ANOTHER_MARKS_INK",
+   "1",
+   "1"
+  ],
+  [
+   "OMR_PAGE_CLAIM_TAKES_ITS_STROKES",
+   "1",
+   "1"
+  ],
+  [
+   "OMR_A_DYNAMIC_OWNS_ALL_ITS_INK",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    3,
+    15
+   ],
+   "counts": {},
+   "hosts": [
+    1545,
+    1545
+   ],
+   "paired": 1545,
+   "red_bars": [
+    258,
+    258
+   ],
+   "notes_not_written": [
+    3835,
+    3835
+   ],
+   "control": {
+    "reproduces": "off",
+    "off": {
+     "stored": 2317,
+     "same": 2317,
+     "differ": 0,
+     "first_differ": []
+    },
+    "on": {
+     "stored": 2317,
+     "same": 2314,
+     "differ": 3,
+     "first_differ": [
+      "glyph/15/1/0/5/11",
+      "glyph/15/1/0/5/14",
+      "glyph/15/1/0/5/3"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 393,
+    "matched": {
+     "off": {
+      "key": 418,
+      "place": 27,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 418,
+      "place": 27,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    1580.8,
+    1575.1
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  },
+  "brahms": {
+   "pages": [
+    2
+   ],
+   "counts": {},
+   "hosts": [
+    582,
+    582
+   ],
+   "paired": 582,
+   "red_bars": [
+    316,
+    316
+   ],
+   "notes_not_written": [
+    7945,
+    7945
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 1252,
+     "same": 1250,
+     "differ": 2,
+     "first_differ": [
+      "glyph/2/0/5/1/2",
+      "glyph/2/0/5/1/4"
+     ]
+    },
+    "on": {
+     "stored": 1252,
+     "same": 1250,
+     "differ": 2,
+     "first_differ": [
+      "glyph/2/0/5/1/2",
+      "glyph/2/0/5/1/4"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 325,
+    "matched": {
+     "off": {
+      "key": 393,
+      "place": 32,
+      "place_moved_id": 4,
+      "place_no_mark": 2
+     },
+     "on": {
+      "key": 393,
+      "place": 32,
+      "place_moved_id": 4,
+      "place_no_mark": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    4869.6,
+    4830.3
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_HEAD_ON_ANOTHER_MARKS_INK: read in staged/adjudicators/aug_dot_join.py, staged/adjudicators/ink_consult.py, staged/adjudicators/notehead_precision.py, staged/adjudicators/stroke_owner.py ... -> ADJUDICATE..EXPORT",
+  "OMR_PAGE_CLAIM_TAKES_ITS_STROKES: read in staged/adjudicators/notehead_precision.py, staged/adjudicators/stroke_owner.py, staged/page_ledger.py -> ADJUDICATE..EXPORT",
+  "OMR_A_DYNAMIC_OWNS_ALL_ITS_INK: read in staged/adjudicators/stroke_owner.py, staged/page_ledger.py, staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/r3/sample_touched.json (a development control)"
+ ],
+ "tiles": {
+  "n": 1,
+  "cases": 0,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 6719.4
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "kind": "blue",
+  "side": "gained",
+  "page": 14,
+  "box": [
+   565.36,
+   1777.0,
+   589.36,
+   1797.0
+  ],
+  "rg": "glyph/14/0/10/0/2",
+  "value": "guessed",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 1,
+  "crop_origin": [
+   482,
+   1708
+  ],
+  "position": {
+   "page": 14,
+   "system": 0,
+   "staff": 10,
+   "cell": 0,
+   "page_box": [
+    565.36,
+    1777.0,
+    589.36,
+    1797.0
+   ]
+  },
+  "cell_map": null
+ }
+]

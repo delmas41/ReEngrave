@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-11-30 -- 2.371 round 3 on `lane-2.371-r3` (new flag `OMR_A_DYNAMIC_OWNS_ALL_ITS_INK`, default OFF)
+
+Step 0 CSV `out/print/small-marks-claim/step0_r3.csv` (why no claim reaches `InkOwners` for Sean's 11 read-but-unowned tiles and 6 arc not-arcs: mostly a reader's rectangle missing its own stroke, or a measure asking the wrong place). Built `stroke_owner.letter_ink` / `apply_letter_ink`, `adjudicators/stroke_owner.with_letter_ink` (after the page settle, page strokes' touches), `page_ledger.pool` keeps the letter's refusal; controls `test_dynamic_owns_its_ink_2_371.py` + fixture. Lane reports `out/lane-report/2.371-r3-touched`, `2.371-r3-r12pages`: judged right->wrong 0; one unjudged eighth gained (Litolff p14). Findings in the ROADMAP 2.371 row.
+
 ## 2026-11-30 -- 2.371 round 2 on `lane-2.371-r2` (all flags still OFF)
 
 The nine notes part 3 stopped writing are head boxes on a tremolo slash's / an accidental's ink (the slashed stem's own note is read at its other end):

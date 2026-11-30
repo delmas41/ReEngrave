@@ -1,0 +1,3 @@
+litolff p14 14/0/10/0  blue gained guessed
+litolff p14 14/0/10/0  flag gained eighth
+litolff p14 14/0/10/0  note gained eighth
