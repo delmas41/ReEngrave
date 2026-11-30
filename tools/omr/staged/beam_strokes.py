@@ -1467,6 +1467,27 @@ def two_bars_at_stem(strokes: Sequence[StrokeView], stem: StrokeView, tip_y: flo
     return {"read": read, "sides": sides}
 
 
+# ── ROADMAP 2.370 (flag `OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM`, default OFF): A SHORT BEAM AT A STEM'S TIP IS STILL A BEAM ─────────────────────────────────────
+#: As a musician says it: count what is at the tip before deciding how many. A short beam at a stem's tip is a beam; two short bars at the tip are two beams.
+#: CAUSE (lane 2.370, Brahms p3 1/13/0, Sean's tile 11 of the over-full sheet, a sixteenth we wrote as a quarter): GATHER filed the ink beside the
+#: stem's tip as two bars (0.6 and 0.69 sp thick, 0.68 sp apart, `tip_columns`). The STROKE MAP had cut the beam into a piece 1.39 sp long and 0.94 thick
+#: (two fused bars) that reaches ONE stem stroke (this one) and runs on into the neighbouring head's ink, not into a second stem stroke. `role_of` files a
+#: thick horizontal stroke that touches ONE stem as `beam_stub` ("a beam must not only connect to its note but also to another note", Sean 2026-10-09),
+#: so the tip counted ZERO beams; and the two-bar check of 2.349 runs only where one beam is counted (`n == 1`), so it never ran. Nothing was wrong with
+#: the stub rule (it keeps a flag-shaped stroke, a head's rim, a slash from being a level); the order was: the check that looks at the ink came after the
+#: count that did not.
+#: THE RULE: where the tip counts no beam and holds a short beam (a stub), and the ink beside the stem shows two bars running to it (2.349's own test: a
+#: second bar with thin paper between, parallel for three columns, not another mark's, not a slab), the stub is the first beam and the check runs.
+#: NEVER: over a stem whose tip holds no short beam; over a stem the columns read one bar, a slab, a cluster, or nothing (no `tip_columns` filed: GATHER's
+#: gap, stays as it was); the stub alone, with no second bar in the ink, counts nothing.
+SHORT_BEAM_AT_TIP_ENV = "OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM"
+
+
+def short_beam_at_tip_enabled() -> bool:
+    """`OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM` (ROADMAP 2.370), default OFF (allow-list: only 1/true/yes/on switches it on). ADJUDICATE only."""
+    return os.environ.get(SHORT_BEAM_AT_TIP_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 # ── ROADMAP 2.368 (b) (flag `OMR_THIN_BEAM_ENDS_AT_ITS_STEMS`, default ON since 2026-11-29): A THIN OR SAGGING BEAM IS STILL A BEAM ─────────────────────────────
 #: CAUSE (lane 2.368 step 0, the 20261127-night rows of the ledger's group A, `out/print/tip-ink-2/`): 42 notes are narrowed quarter | eighth because the
 #: ink at their stem tip is a flat stroke joining two to four stems that the stroke map measures under the 0.5-space beam cut -- `thin_line_at_tip`
@@ -1588,6 +1609,15 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
                     tip = {**tip, "beams": [o], "doubt": [d for d in tip["doubt"] if d != o]}
                     n = 1
                     break
+        short_beam = None
+        if n == 0 and tip["stubs"] and short_beam_at_tip_enabled() and two_beams_at_stem_enabled():
+            # 2.370: the tip holds a short beam (a stub: the stroke map cut the beam into a piece that reaches only this stem) and nothing else, and
+            # the ink beside the stem shows two bars (2.349). Count the short beam as the first level so the two-bar check below runs on it.
+            two_s = two_bars_at_stem(strokes, stem, float(tip["tip_y"]))
+            if two_s is not None and two_s["read"] == "two":
+                short_beam = {"stub": tip["stubs"][0], "sides": two_s["sides"]}
+                tip = {**tip, "beams": list(tip["stubs"][:1]), "stubs": []}
+                n = 1
         extra = 0
         # A stub at the tip of a stem that already has a beam is a candidate SECOND level (a partial beam: Sean 2026-10-09, "a beam must not only connect to
         # its note but also to another note"). With no beam at all it is a flag-shaped hook, the flag reader's mark, and cannot make the count unreadable.
@@ -1683,6 +1713,7 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
                     **({"two_bars": two_bars} if two_bars is not None else {}),
                     **({"tip_ink_is": met} if met else {}),          # 2.367: the settled marks the tip met (flag off: never present)
                     **({"thin_beam": thin_beam} if thin_beam is not None else {}),   # 2.368 (b): the thin beam read (flag off: never present)
+                    **({"short_beam": short_beam} if short_beam is not None else {}),   # 2.370: the short beam counted at a bare tip (flag off: never present)
                     "beam_ink": beam_ink_at_stem(strokes, role_by_ord, stem, tip),
                     # 2.319 r2: the stem's own ink as the count followed it (crossings joined), and what that ink touches -- the flag reader joins a
                     # flag to the stem by these where the stem finder found none (`rhythm._flags_on_ink_stem`)
