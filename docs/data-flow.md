@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 227 flag predicates; 29 record calls this map cannot resolve.
+Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 228 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1615,8 +1615,9 @@ Which edition and movement this is; scanned or engraved.
 ### `page_stroke` (Q.PAGE_STROKE) -- LIVE
 
 - `page_stroke` filed by: GATHER `page_strokes.py:gather_page_strokes`
-- `page_stroke` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_duration`, `adjudicate_page_arc_binding`
+- `page_stroke` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_duration`, `adjudicate_page_arc_binding`, `adjudicate_stroke_owner`
 - `page_stroke` read by ADJUDICATE: `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/rhythm.py:_missed_dot_page`
+- `page_stroke` read only OFF by default: `adjudicators/stroke_owner.py:_page_ledger`
 - `page_stroke` belongs to: `--mark ink`
 
 ### `part_key` (Q.PART_KEY) -- LIVE
