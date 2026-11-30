@@ -1,0 +1,33 @@
+{
+ "sheet": "whole_rest_or_note_24.png",
+ "question": "What is the boxed mark?",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "whole note rest",
+  "2": "whole note rest",
+  "3": "whole note rest",
+  "4": "whole note rest",
+  "5": "whole note rest",
+  "6": "whole note rest",
+  "7": "whole note rest",
+  "8": "whole note rest",
+  "9": "whole note rest",
+  "10": "whole note rest",
+  "11": "whole note rest",
+  "12": "whole note rest",
+  "13": "whole note rest",
+  "14": "whole note rest",
+  "15": "whole note rest",
+  "16": "whole note rest",
+  "17": "whole note rest",
+  "18": "whole note rest",
+  "19": "whole note rest",
+  "20": "whole note rest",
+  "21": "whole note rest",
+  "22": "the stem of a couple of eighth notes",
+  "23": "eighth note rest",
+  "24": "eighth note rest"
+ },
+ "tally_ours": "tiles 1-20 (file wrote a black notehead, decided, plain): 20 of 20 are whole rests; the record holds notehead_is_a_whole_rest_verdict True on the ones checked. Tiles 21, 23, 24 (file wrote a rest, ink on a HEAD's claim): the written rest is right (whole rest, eighth rests) -- the head claim is the false one. Tile 22 (file wrote a quarter rest): a stem, not a rest."
+}
