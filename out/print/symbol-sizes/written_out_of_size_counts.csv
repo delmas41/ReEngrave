@@ -1,0 +1,25 @@
+kind,plate,accepted_as_this_kind,marks_on_reachable_pages,"envelope_source (judged-right, this plate)",n_envelope,box_outside_envelope_plus_10pct,box_outside_frac,ink_measured (record),ink_outside,Brahms-envelope_applied_to_Litolff_outside,note
+head_any,brahms,True,14828,p1-p99 of judged-right,396,964,0.065,13720,218,,"written = notehead_is_not_a_notehead decided ""is a notehead"""
+head_any,brahms,False,4326,p1-p99 of judged-right,396,3913,0.9045,1314,466,,"REFUSED/not accepted by the pipeline (for contrast); written = notehead_is_not_a_notehead decided ""is a notehead"""
+head_any,litolff,True,10241,min-max of judged-right,30,957,0.0934,9386,408,3742/10241,"written = notehead_is_not_a_notehead decided ""is a notehead"""
+head_any,litolff,False,1798,min-max of judged-right,30,1150,0.6396,1096,255,1522/1798,"REFUSED/not accepted by the pipeline (for contrast); written = notehead_is_not_a_notehead decided ""is a notehead"""
+quarter_rest,brahms,True,896,min-max of judged-right,14,71,0.0792,0,0,,"written = rest_is_not_a_rest decided ""is a rest""; class from the detector rest box"
+quarter_rest,brahms,False,523,min-max of judged-right,14,377,0.7208,0,0,,"REFUSED/not accepted by the pipeline (for contrast); written = rest_is_not_a_rest decided ""is a rest""; class from the detector rest box"
+quarter_rest,litolff,True,788,min-max of judged-right,24,8,0.0102,0,0,64/788,"written = rest_is_not_a_rest decided ""is a rest""; class from the detector rest box"
+quarter_rest,litolff,False,267,min-max of judged-right,24,63,0.236,0,0,220/267,"REFUSED/not accepted by the pipeline (for contrast); written = rest_is_not_a_rest decided ""is a rest""; class from the detector rest box"
+eighth_rest,brahms,True,2948,min-max of judged-right,17,118,0.04,0,0,,same
+eighth_rest,brahms,False,447,min-max of judged-right,17,203,0.4541,0,0,,REFUSED/not accepted by the pipeline (for contrast); same
+eighth_rest,litolff,True,176,min-max of judged-right,5,20,0.1136,0,0,49/176,same
+eighth_rest,litolff,False,66,min-max of judged-right,5,53,0.803,0,0,51/66,REFUSED/not accepted by the pipeline (for contrast); same
+whole_rest,brahms,True,1284,min-max of judged-right,13,462,0.3598,0,0,,same
+whole_rest,brahms,False,494,min-max of judged-right,13,270,0.5466,0,0,,REFUSED/not accepted by the pipeline (for contrast); same
+whole_rest,litolff,True,1349,min-max of judged-right,4,329,0.2439,0,0,995/1349,same
+whole_rest,litolff,False,294,min-max of judged-right,4,151,0.5136,0,0,263/294,REFUSED/not accepted by the pipeline (for contrast); same
+sharp,brahms,True,1228,min-max of judged-right,10,642,0.5228,815,380,,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+sharp,litolff,True,151,none,0,0,0.0,103,0,128/151,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+flat,brahms,True,2110,min-max of judged-right,10,383,0.1815,1898,305,,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+flat,litolff,True,781,none,0,0,0.0,661,0,489/781,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+natural,brahms,True,1245,min-max of judged-right,20,262,0.2104,906,183,,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+natural,litolff,True,495,min-max of judged-right,2,256,0.5172,386,190,389/495,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+aug_dot,brahms,True,5842,p1-p99 of judged-right,130,2100,0.3595,5827,2449,,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"
+aug_dot,litolff,True,171,none,0,0,0.0,160,0,95/171,"detector box only: the slice holds no per-mark write verdict for accidentals/dots (count of where to look, not of written marks)"

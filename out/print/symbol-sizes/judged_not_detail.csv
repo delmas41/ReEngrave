@@ -1,0 +1,196 @@
+called_kind,plate,measure,group,sheet,tile,glyph,seans_words,w_sp,h_sp,h_over_w,verdict_at_10pct_margin
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,6,glyph/12/0/10/1/3,double tremolo slash,1.5,2.6,1.73,h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,7,glyph/13/0/0/8/17,sharp,1.23,3.09,2.51,h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,11,glyph/19/1/8/1/12,flat,1.25,2.68,2.14,h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,13,glyph/7/0/5/8/16,sharp,1.35,2.85,2.11,h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,14,glyph/16/0/2/3/18,sharp,1.29,3.24,2.51,h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,16,glyph/14/0/11/1/8,sharp,1.27,2.86,2.25,h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,18,glyph/6/1/3/3/18,a stem,1.02,2.59,2.54,w|h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,20,glyph/11/1/3/5/14,"part of a bass clef, just missing the double dots",1.64,2.84,1.73,w|h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,1,glyph/16/0/11/8/6,tremolo slash,0.94,0.84,0.89,w
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,3,glyph/12/0/5/3/9,augmentation dot,0.54,0.62,1.15,w|h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,4,glyph/3/0/2/3/20,dot of a repeat sign,0.62,0.53,0.85,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,5,,augmentation dot,0.51,0.54,1.06,w|h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,6,glyph/8/1/2/10/5,augmentation dot,0.54,0.6,1.11,w|h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,7,glyph/3/0/9/3/0,dot of a repeat sign,0.53,0.51,0.96,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,8,,staccato mark,0.64,0.61,0.97,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,9,glyph/23/0/5/3/10,part of a barline,0.66,1.04,1.58,w|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,10,glyph/13/1/7/2/9,augmentation dot,0.63,0.54,0.86,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,11,glyph/8/1/6/0/15,augmentation dot,0.55,0.57,1.04,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,12,,part of a staff bracket,0.67,0.51,0.76,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,13,glyph/11/1/11/7/13,part of a beam,0.9,0.61,0.68,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,15,glyph/3/0/1/3/17,augmentation dot,0.56,0.53,0.95,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,16,glyph/25/1/2/4/8,part of an f dynamic,0.85,0.67,0.79,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,17,glyph/8/1/7/9/8,part of a barline,0.27,0.97,3.59,w|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,18,glyph/14/1/1/8/6,augmentation dot,0.53,0.53,1.0,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,19,glyph/25/0/12/2/18,part of an eighth rest,0.83,0.82,0.99,w
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,20,glyph/16/0/10/5/11,part of a tremolo slash,0.76,0.83,1.09,w|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,21,glyph/16/0/12/2/16,augmentation dot,0.56,0.56,1.0,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,22,glyph/15/1/0/3/4,part of a rehearsal letter (I) in its square,0.65,0.8,1.23,w|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,23,glyph/8/1/10/5/5,augmentation dot,0.52,0.57,1.1,w|h|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",too_narrow_brahms,24,glyph/1/0/2/4/12,part of a beam,0.95,0.66,0.7,w|h
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,1,glyph/11/1/9/0/13,tremolo slash,1.4,0.79,0.56,aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,2,glyph/11/1/10/1/3,tremolo slash,1.33,0.81,0.61,inside
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,8,glyph/16/0/10/7/6,tremolo slash,1.01,0.81,0.8,w
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,9,glyph/16/1/12/0/9,tremolo slash,1.51,0.96,0.64,inside
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,10,glyph/11/1/9/0/10,tremolo slash,1.0,1.15,1.15,w|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,11,glyph/16/0/10/2/5,tremolo slash,1.04,1.2,1.15,w|aspect
+head_any,brahms,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,12,glyph/16/0/11/1/9,tremolo slash,1.41,1.13,0.8,inside
+head_any,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",tall_head_boxes,8,glyph/3/0/11/9/22,"box around the lower half of a chord: a notehead with a short stem and a flag, joined to a",1.47,2.48,1.69,h|aspect
+head_any,brahms,ink,"NOT (called K, Sean: another symbol)",too_narrow_brahms,1,glyph/16/0/11/8/6,tremolo slash,1.34,1.6,1.19,inside
+head_any,brahms,ink,"NOT (called K, Sean: another symbol)",too_narrow_brahms,13,glyph/11/1/11/7/13,part of a beam,0.9,0.61,0.68,w|h
+head_any,brahms,ink,"NOT (called K, Sean: another symbol)",too_narrow_brahms,19,glyph/25/0/12/2/18,part of an eighth rest,1.04,0.9,0.86,w
+head_any,brahms,ink,"NOT (called K, Sean: another symbol)",too_narrow_brahms,22,glyph/15/1/0/3/4,part of a rehearsal letter (I) in its square,0.77,1.28,1.67,w|aspect
+head_any,brahms,ink,"NOT (called K, Sean: another symbol)",too_narrow_brahms,24,glyph/1/0/2/4/12,part of a beam,0.94,0.65,0.69,w|h
+head_any,brahms,ink,"NOT (called K, Sean: another symbol)",tremolo_or_note,11,glyph/16/0/10/2/5,tremolo slash,1.49,1.34,0.9,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,1,glyph/12/1/5/3/5,"two noteheads a third apart on a single stem, quarter notes",1.52,2.22,1.46,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,2,glyph/15/1/4/5/4,same as tile 1,1.59,2.29,1.44,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,3,glyph/7/0/0/7/21,sharp,1.29,2.87,2.22,aspect
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,4,glyph/9/0/1/2/4,two half notes a third apart on a single stem,1.78,2.33,1.31,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,5,glyph/2/0/8/3/4,very tall thin box around a full chord: three quarter-note heads on a single stem,1.43,6.96,4.87,h|aspect
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,9,glyph/12/1/1/11/12,sharp,1.45,2.36,1.63,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,21,glyph/6/0/6/12/5,sharp,1.43,2.62,1.83,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,22,glyph/10/0/0/10/11,sf dynamic,2.17,3.24,1.49,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tall_head_boxes,23,glyph/2/1/9/10/4,"two noteheads, eighth notes, a third apart on a single stem",1.35,2.27,1.68,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,1,glyph/15/1/2/18/7,part of a C clef,0.82,0.82,1.0,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,2,glyph/11/1/3/2/1,a very small part of an arc,0.91,0.71,0.78,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,3,glyph/2/1/3/4/8,part of the f of an sf,0.83,0.62,0.75,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,5,glyph/4/1/2/12/10,part of a C clef,0.94,0.8,0.85,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,6,glyph/6/1/10/1/7,part of a beam,0.85,0.72,0.85,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,7,glyph/6/0/8/12/13,part of a beam,0.83,0.89,1.07,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,8,glyph/4/1/9/5/12,part of a beam,0.95,0.76,0.8,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,9,glyph/12/0/7/12/8,part of a natural sign,0.82,1.02,1.24,w
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,10,glyph/12/1/8/2/9,part of an accidental,0.78,0.81,1.04,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,11,glyph/16/1/9/0/8,part of a clef,0.76,0.66,0.86,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,12,glyph/10/0/1/13/6,part of an f,0.68,0.68,1.0,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,13,glyph/15/1/1/5/17,part of an f,0.92,0.63,0.68,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,14,glyph/12/0/11/8/5,part of an f,0.96,0.72,0.75,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,16,glyph/8/1/10/10/4,"a natural sign, missing one of its lines",0.78,2.58,3.31,w|aspect
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,17,glyph/3/0/0/3/4,part of an f,0.99,0.74,0.75,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,18,glyph/14/1/8/8/7,part of a natural sign,0.92,0.95,1.03,w
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,19,glyph/13/0/10/14/8,part of an f,0.72,0.73,1.01,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,20,glyph/4/1/0/12/17,part of a beam,0.76,0.7,0.92,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,21,glyph/13/0/9/0/8,part of a barline,0.42,1.07,2.58,w|aspect
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,23,glyph/6/1/3/10/10,part of an f,0.92,0.76,0.83,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",too_narrow_litolff,24,glyph/10/0/9/2/4,half of a tremolo slash,0.82,0.78,0.95,w|h
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,3,glyph/10/1/6/11/3,tremolo slash,1.96,0.51,0.26,h|aspect
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,5,glyph/13/1/6/9/11,tremolo slash,1.25,1.88,1.5,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,6,glyph/13/1/10/11/5,tremolo slash,1.22,1.5,1.23,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",tremolo_or_note,7,glyph/6/1/9/11/1,tremolo slash,1.24,1.23,0.99,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_N,1,glyph/6/0/6/11/13,part of a beam,1.14,1.27,1.11,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_N,4,glyph/9/0/7/14/9,part of a beam,1.35,1.16,0.86,inside
+head_any,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_N,23,glyph/6/1/11/11/1,a tremolo slash,1.27,1.02,0.8,inside
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),tall_head_boxes,12,glyph/15/0/2/8/3,"two noteheads, quarter notes, a third apart",1.4,2.89,2.06,aspect
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),tall_head_boxes,17,glyph/2/1/10/11/2,two half-note heads a third apart,1.8,2.51,1.39,inside
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),tall_head_boxes,19,glyph/2/1/10/10/5,"two noteheads a third apart; from the staff above, cannot tell what they are exactly",1.42,2.64,1.86,inside
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),extra_litolff_N,6,glyph/2/1/2/12/4,two half notes,2.94,1.5,0.51,w|aspect
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),extra_litolff_N,8,glyph/16/1/2/10/4,two quarter-note heads,1.46,2.03,1.39,inside
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),extra_litolff_N,9,glyph/2/1/2/13/0,two half-note heads,1.62,1.44,0.88,inside
+head_any,litolff,box,NOT-ONE-HEAD (Sean: 2-3 real heads),extra_litolff_N,13,glyph/2/0/2/1/10,two eighth-note heads,1.59,1.65,1.04,inside
+head_any,litolff,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",tall_head_boxes,24,glyph/5/1/0/12/6,a full lower second-voice quarter note; box includes the notehead as well as the stem,1.54,3.51,2.28,h|aspect
+head_any,litolff,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",too_narrow_litolff,15,glyph/14/0/2/3/9,"part of a half note, but the box is too small",0.64,0.67,1.05,w|h
+head_any,litolff,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",too_narrow_litolff,22,glyph/13/1/10/12/2,"part of a half note, box too small and off-centre",0.79,0.91,1.15,w|h
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,1,glyph/15/1/2/18/7,part of a C clef,0.76,0.82,1.08,w
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,5,glyph/4/1/2/12/10,part of a C clef,0.82,0.95,1.15,w|aspect
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,9,glyph/12/0/7/12/8,part of a natural sign,0.75,1.12,1.5,w|aspect
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,10,glyph/12/1/8/2/9,part of an accidental,0.7,1.21,1.73,w|aspect
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,11,glyph/16/1/9/0/8,part of a clef,0.7,1.27,1.82,w|aspect
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,14,glyph/12/0/11/8/5,part of an f,1.08,1.08,1.0,w
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,18,glyph/14/1/8/8/7,part of a natural sign,0.76,1.14,1.5,w|aspect
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",too_narrow_litolff,24,glyph/10/0/9/2/4,half of a tremolo slash,1.33,1.02,0.76,inside
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",tremolo_or_note,3,glyph/10/1/6/11/3,tremolo slash,1.27,0.64,0.5,inside
+head_any,litolff,ink,"NOT (called K, Sean: another symbol)",tremolo_or_note,5,glyph/13/1/6/9/11,tremolo slash,1.16,0.71,0.61,inside
+head_any,litolff,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",too_narrow_litolff,15,glyph/14/0/2/3/9,"part of a half note, but the box is too small",1.25,1.5,1.2,aspect
+quarter_rest,brahms,box,"NOT (called K, Sean: another symbol)",rest_height_brahms,23,glyph/6/0/3/0/18,marcato triangle or accent,0.66,1.23,1.85,h|aspect
+quarter_rest,brahms,box,"NOT (called K, Sean: another symbol)",extra_brahms_R,4,glyph/5/1/2/7/15,the stem of an eighth note,0.4,3.64,9.09,h|aspect
+quarter_rest,brahms,box,"NOT (called K, Sean: another symbol)",extra_brahms_R,14,glyph/8/0/9/4/13,the stem of an eighth note,0.54,3.96,7.33,h|aspect
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,4,glyph/14/1/11/0/3,"quarter rest; box not big enough, only the top part",1.01,1.67,1.66,aspect
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,7,glyph/25/0/9/6/6,quarter rest; box slightly high,1.01,2.19,2.17,inside
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,9,glyph/14/0/9/0/11,quarter rest; box slightly high,1.12,2.38,2.12,inside
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,10,glyph/6/1/7/3/9,quarter rest; box slightly high,1.06,2.2,2.08,inside
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,11,glyph/26/0/8/8/6,quarter rest; box slightly high,0.93,2.01,2.16,inside
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,12,glyph/5/0/7/0/3,quarter rest; box slightly high,1.07,2.57,2.41,inside
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,14,glyph/19/0/13/3/9,quarter rest; only grabbing the top half,1.14,1.72,1.51,aspect
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,15,glyph/3/0/8/5/9,quarter rest; box too high,1.21,2.34,1.93,aspect
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,17,,quarter rest; box too high,1.15,1.94,1.69,aspect
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,20,glyph/6/1/3/1/3,quarter rest; box too high,1.06,2.27,2.14,inside
+quarter_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",extra_brahms_R,10,glyph/5/1/3/2/5,most of a quarter rest,1.03,1.72,1.68,aspect
+quarter_rest,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,5,glyph/23/1/0/5/7,eighth rest,1.07,2.17,2.03,inside
+quarter_rest,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,8,glyph/3/0/12/3/11,eighth rest,1.17,2.01,1.72,aspect
+quarter_rest,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,13,glyph/23/0/0/8/7,eighth rest,1.11,2.08,1.87,aspect
+quarter_rest,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,24,glyph/23/1/5/1/13,eighth rest,1.0,1.89,1.89,aspect
+quarter_rest,brahms,ink,"NOT (called K, Sean: another symbol)",rest_height_brahms,23,glyph/6/0/3/0/18,marcato triangle or accent,0.93,1.19,1.28,h
+quarter_rest,brahms,ink,"NOT (called K, Sean: another symbol)",extra_brahms_R,4,glyph/5/1/2/7/15,the stem of an eighth note,1.56,2.65,1.7,inside
+quarter_rest,brahms,ink,"NOT (called K, Sean: another symbol)",extra_brahms_R,14,glyph/8/0/9/4/13,the stem of an eighth note,2.27,4.32,1.9,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,4,glyph/14/1/11/0/3,"quarter rest; box not big enough, only the top part",1.56,3.16,2.02,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,7,glyph/25/0/9/6/6,quarter rest; box slightly high,1.54,3.08,2.0,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,9,glyph/14/0/9/0/11,quarter rest; box slightly high,1.33,3.06,2.3,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,10,glyph/6/1/7/3/9,quarter rest; box slightly high,1.69,3.16,1.87,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,11,glyph/26/0/8/8/6,quarter rest; box slightly high,1.56,3.09,1.98,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,12,glyph/5/0/7/0/3,quarter rest; box slightly high,1.31,3.09,2.36,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,14,glyph/19/0/13/3/9,quarter rest; only grabbing the top half,1.53,3.09,2.02,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,15,glyph/3/0/8/5/9,quarter rest; box too high,1.42,3.09,2.18,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",rest_height_brahms,20,glyph/6/1/3/1/3,quarter rest; box too high,1.72,3.27,1.89,inside
+quarter_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",extra_brahms_R,10,glyph/5/1/3/2/5,most of a quarter rest,3.05,7.71,2.53,h
+quarter_rest,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,5,glyph/23/1/0/5/7,eighth rest,1.24,1.82,1.47,h
+quarter_rest,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,8,glyph/3/0/12/3/11,eighth rest,1.49,2.29,1.54,h
+quarter_rest,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,13,glyph/23/0/0/8/7,eighth rest,1.85,2.04,1.1,h
+quarter_rest,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",rest_height_brahms,24,glyph/23/1/5/1/13,eighth rest,1.95,2.31,1.19,h
+quarter_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,7,glyph/11/1/7/7/1,a (large box around a) stem on a half note,0.63,4.06,6.4,inside
+quarter_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,9,glyph/11/0/6/14/1,a stem on a half note,0.44,3.94,8.86,inside
+quarter_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,10,glyph/4/1/0/12/16,a stem on eighth notes,0.83,5.52,6.69,h
+quarter_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,13,glyph/10/0/7/0/9,"an eighth note, not a rest",1.9,3.75,1.97,w
+quarter_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,15,glyph/16/1/6/8/5,the stem on a quarter note,0.57,2.6,4.56,inside
+quarter_rest,litolff,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",refused_quarter_litolff,14,glyph/6/1/2/4/8,part of a quarter rest,0.67,0.91,1.36,inside
+eighth_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",extra_brahms_R,20,glyph/14/0/6/1/5,half of an eighth rest,0.76,0.65,0.86,h|aspect
+eighth_rest,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",extra_brahms_R,24,glyph/5/1/12/3/5,a box around two eighth rests [said: 'two half eighth note rests'],2.69,2.04,0.76,w|aspect
+eighth_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",extra_brahms_R,20,glyph/14/0/6/1/5,half of an eighth rest,1.53,2.33,1.52,inside
+eighth_rest,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",extra_brahms_R,24,glyph/5/1/12/3/5,a box around two eighth rests [said: 'two half eighth note rests'],1.2,1.71,1.42,inside
+eighth_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,5,glyph/2/1/9/11/2,two half-note noteheads,1.81,2.12,1.17,inside
+eighth_rest,litolff,box,"NOT (called K, Sean: another symbol)",extra_litolff_R,16,glyph/6/1/3/10/11,a sharp,1.35,2.58,1.9,h
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,3,glyph/14/1/9/7/10,natural sign,1.06,3.12,2.94,inside
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,8,glyph/21/1/9/0/10,natural sign,0.97,2.72,2.8,h
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,3,glyph/14/0/10/1/2,natural sign,0.98,3.27,3.34,inside
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,8,glyph/0/0/11/4/18,natural sign,0.84,3.25,3.87,w|aspect
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,9,glyph/19/0/12/0/18,natural sign,1.01,2.98,2.97,inside
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,12,glyph/4/0/13/7/7,natural sign,0.9,2.98,3.31,w
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,1,glyph/21/1/7/1/7,natural sign,0.95,3.13,3.29,inside
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,6,glyph/16/1/1/3/8,natural sign,0.95,3.14,3.31,inside
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,10,glyph/15/1/6/9/13,natural sign,1.18,2.92,2.47,aspect
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,1,glyph/14/0/11/7/9,natural sign,0.92,3.25,3.53,w|aspect
+sharp,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,12,glyph/19/0/3/2/4,natural sign,0.92,3.3,3.59,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,3,glyph/14/1/9/7/10,natural sign,0.94,3.12,3.32,aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,8,glyph/21/1/9/0/10,natural sign,0.97,2.64,2.72,h
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,3,glyph/14/0/10/1/2,natural sign,0.98,3.2,3.27,inside
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,8,glyph/0/0/11/4/18,natural sign,0.84,3.19,3.8,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,9,glyph/19/0/12/0/18,natural sign,0.83,2.98,3.6,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,12,glyph/4/0/13/7/7,natural sign,0.84,2.98,3.55,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,1,glyph/21/1/7/1/7,natural sign,0.9,3.03,3.37,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,6,glyph/16/1/1/3/8,natural sign,0.92,3.05,3.32,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,10,glyph/15/1/6/9/13,natural sign,1.12,2.87,2.56,inside
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,1,glyph/14/0/11/7/9,natural sign,0.91,3.25,3.57,w|aspect
+sharp,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,12,glyph/19/0/3/2/4,natural sign,0.88,3.16,3.59,w|aspect
+flat,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,7,glyph/4/0/13/2/1,Flat (the box cuts off a little of its stem),0.94,1.96,2.08,h
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,4,glyph/13/0/9/5/6,natural sign,1.01,3.51,3.48,h
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,12,glyph/16/0/10/7/13,natural sign,0.99,3.07,3.1,inside
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,6,glyph/4/1/10/3/23,natural sign,0.94,3.24,3.45,inside
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,11,glyph/19/1/1/5/3,natural sign,1.02,3.08,3.02,inside
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,3,glyph/4/0/3/7/2,natural sign,0.82,3.12,3.8,inside
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,11,glyph/19/1/8/4/14,natural sign,0.95,3.19,3.36,inside
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,2,glyph/19/1/0/7/6,natural sign,0.89,3.1,3.48,inside
+flat,brahms,box,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,8,glyph/25/1/10/0/0,natural sign,0.95,3.14,3.3,inside
+flat,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,7,glyph/4/0/13/2/1,Flat (the box cuts off a little of its stem),0.92,1.96,2.13,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,4,glyph/13/0/9/5/6,natural sign,1.01,3.49,3.46,h
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263-accidental-margin,12,glyph/16/0/10/7/13,natural sign,0.88,3.06,3.48,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,6,glyph/4/1/10/3/23,natural sign,0.87,3.21,3.69,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.263b-natural-read,11,glyph/19/1/1/5/3,natural sign,0.95,3.05,3.21,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,3,glyph/4/0/3/7/2,natural sign,0.82,3.12,3.8,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266-one-ink,11,glyph/19/1/8/4/14,natural sign,0.88,3.19,3.62,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,2,glyph/19/1/0/7/6,natural sign,0.89,3.05,3.43,inside
+flat,brahms,ink,"OTHER KIND, same family (rest/accidental of another value)",2.266b-read-once,8,glyph/25/1/10/0/0,natural sign,0.92,3.11,3.38,inside
+natural,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,3,glyph/19/0/2/4/10,Half of a natural,0.84,1.58,1.88,h|aspect
+natural,brahms,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,11,glyph/4/1/2/7/8,Half of a natural,0.84,1.45,1.73,h|aspect
+natural,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,3,glyph/19/0/2/4/10,Half of a natural,0.83,1.57,1.89,h|aspect
+natural,brahms,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,11,glyph/4/1/2/7/8,Half of a natural,0.84,1.44,1.71,h|aspect
+natural,litolff,box,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,2,glyph/10/1/8/9/10,Half of a natural,0.7,1.78,2.54,h|aspect
+natural,litolff,ink,"RIGHT KIND, BOX CUT (Sean: part of it / box too small)",2.247-tiles,2,glyph/10/1/8/9/10,Half of a natural,0.69,1.74,2.52,h|aspect

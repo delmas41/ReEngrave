@@ -1,0 +1,875 @@
+{
+ "sheet": "rest_height_brahms_24.png",
+ "plate": "brahms1-breitkopf mvt 1, records 20261127-night (saved per-page slices)",
+ "question": "Is the boxed mark a quarter rest or an eighth rest?",
+ "seed": 2370371,
+ "population": "1003 rests written as quarter rests whose box the reader accepted as a rest (standing rest_is_not_a_rest = false), 22 pages; 940 after dropping rests in 365 judged bars; 562 boxes written quarter but refused as not-a-rest are excluded and counted in the histogram CSV",
+ "strata": "14 at 2.0-2.6 sp (3,2,2,2,2,3 per tenth-bin), 5 below 2.0, 5 at 2.8+; tile order shuffled",
+ "height": "box height / own staff's line spacing (staff_lines, 4 gaps)",
+ "tiles": [
+  {
+   "tile": 1,
+   "page": 21,
+   "system": 0,
+   "staff": 2,
+   "cell": 1,
+   "glyph": "glyph/21/0/2/1/6",
+   "box_page_px": [
+    1427.4975,
+    1066.355,
+    1458.5625,
+    1133.935
+   ],
+   "height_spaces": 2.48,
+   "staff_space_px": 27.25,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.464,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    290,
+    126,
+    316,
+    185
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 2,
+   "page": 25,
+   "system": 1,
+   "staff": 11,
+   "cell": 4,
+   "glyph": "glyph/25/1/11/4/2",
+   "box_page_px": [
+    3072.63,
+    7084.55,
+    3101.49,
+    7167.245
+   ],
+   "height_spaces": 2.98,
+   "staff_space_px": 27.75,
+   "stratum": "2.8 and above",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.825,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    513,
+    133,
+    539,
+    212
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 3,
+   "page": 26,
+   "system": 1,
+   "staff": 0,
+   "cell": 3,
+   "glyph": "glyph/26/1/0/3/7",
+   "box_page_px": [
+    2431.73,
+    3950.18,
+    2460.08,
+    4019.84
+   ],
+   "height_spaces": 2.58,
+   "staff_space_px": 27.0,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.742,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    302,
+    183,
+    328,
+    248
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 4,
+   "page": 14,
+   "system": 1,
+   "staff": 11,
+   "cell": 0,
+   "glyph": "glyph/14/1/11/0/3",
+   "box_page_px": [
+    1236.978515625,
+    6991.025390625,
+    1264.6640625,
+    7036.904296875
+   ],
+   "height_spaces": 1.67,
+   "staff_space_px": 27.5,
+   "stratum": "below 2.0",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.692,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    513,
+    121,
+    535,
+    158
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 5,
+   "page": 23,
+   "system": 1,
+   "staff": 0,
+   "cell": 5,
+   "glyph": "glyph/23/1/0/5/7",
+   "box_page_px": [
+    3276.675,
+    3959.3,
+    3306.1,
+    4018.975
+   ],
+   "height_spaces": 2.17,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.574,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    420,
+    188,
+    445,
+    240
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 6,
+   "page": 24,
+   "system": 0,
+   "staff": 8,
+   "cell": 5,
+   "glyph": "glyph/24/0/8/5/6",
+   "box_page_px": [
+    3685.4,
+    2452.725,
+    3717.575,
+    2535.5
+   ],
+   "height_spaces": 3.01,
+   "staff_space_px": 27.5,
+   "stratum": "2.8 and above",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.599,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    484,
+    131,
+    512,
+    206
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 7,
+   "page": 25,
+   "system": 0,
+   "staff": 9,
+   "cell": 6,
+   "glyph": "glyph/25/0/9/6/6",
+   "box_page_px": [
+    3756.4275,
+    2832.355,
+    3783.95,
+    2892.0325
+   ],
+   "height_spaces": 2.19,
+   "staff_space_px": 27.25,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.583,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    297,
+    140,
+    323,
+    197
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 8,
+   "page": 3,
+   "system": 0,
+   "staff": 12,
+   "cell": 3,
+   "glyph": "glyph/3/0/12/3/11",
+   "box_page_px": [
+    2082.9,
+    3440.7,
+    2115.075,
+    3495.975
+   ],
+   "height_spaces": 2.01,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.408,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    594,
+    144,
+    622,
+    193
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 9,
+   "page": 14,
+   "system": 0,
+   "staff": 9,
+   "cell": 0,
+   "glyph": "glyph/14/0/9/0/11",
+   "box_page_px": [
+    1241.5595703125,
+    2729.9970703125,
+    1272.646484375,
+    2796.0087890625
+   ],
+   "height_spaces": 2.38,
+   "staff_space_px": 27.75,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.557,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    540,
+    175,
+    566,
+    231
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 10,
+   "page": 6,
+   "system": 1,
+   "staff": 7,
+   "cell": 3,
+   "glyph": "glyph/6/1/7/3/9",
+   "box_page_px": [
+    2745.427734375,
+    6112.345703125,
+    2774.34375,
+    6172.380859375
+   ],
+   "height_spaces": 2.2,
+   "staff_space_px": 27.25,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.553,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    288,
+    120,
+    312,
+    170
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 11,
+   "page": 26,
+   "system": 0,
+   "staff": 8,
+   "cell": 8,
+   "glyph": "glyph/26/0/8/8/6",
+   "box_page_px": [
+    5278.85,
+    2430.6,
+    5304.425,
+    2485.875
+   ],
+   "height_spaces": 2.01,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.533,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    501,
+    167,
+    522,
+    213
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 12,
+   "page": 5,
+   "system": 0,
+   "staff": 7,
+   "cell": 0,
+   "glyph": "glyph/5/0/7/0/3",
+   "box_page_px": [
+    952.326171875,
+    2071.6806640625,
+    981.65966796875,
+    2142.47216796875
+   ],
+   "height_spaces": 2.57,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.649,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    287,
+    121,
+    311,
+    180
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 13,
+   "page": 23,
+   "system": 0,
+   "staff": 0,
+   "cell": 8,
+   "glyph": "glyph/23/0/0/8/7",
+   "box_page_px": [
+    4797.625,
+    584.975,
+    4828.15,
+    642.175
+   ],
+   "height_spaces": 2.08,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.487,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    440,
+    209,
+    468,
+    264
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 14,
+   "page": 19,
+   "system": 0,
+   "staff": 13,
+   "cell": 3,
+   "glyph": "glyph/19/0/13/3/9",
+   "box_page_px": [
+    2354.625,
+    3599.725,
+    2385.975,
+    3647.025
+   ],
+   "height_spaces": 1.72,
+   "staff_space_px": 27.5,
+   "stratum": "below 2.0",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.474,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    332,
+    151,
+    364,
+    200
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 15,
+   "page": 3,
+   "system": 0,
+   "staff": 8,
+   "cell": 5,
+   "glyph": "glyph/3/0/8/5/9",
+   "box_page_px": [
+    2902.55,
+    2375.475,
+    2935.825,
+    2439.825
+   ],
+   "height_spaces": 2.34,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.573,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    500,
+    142,
+    532,
+    204
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 16,
+   "page": 23,
+   "system": 1,
+   "staff": 5,
+   "cell": 6,
+   "glyph": "glyph/23/1/5/6/5",
+   "box_page_px": [
+    3643.4525,
+    5235.325,
+    3676.475,
+    5314.4125
+   ],
+   "height_spaces": 2.85,
+   "staff_space_px": 27.75,
+   "stratum": "2.8 and above",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.607,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    299,
+    131,
+    328,
+    204
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 17,
+   "page": 24,
+   "system": 0,
+   "staff": 3,
+   "cell": 5,
+   "glyph": "glyph/24/0/3/5/14",
+   "box_page_px": [
+    3477.395,
+    1231.5975,
+    3509.3075,
+    1285.4325
+   ],
+   "height_spaces": 1.94,
+   "staff_space_px": 27.75,
+   "stratum": "below 2.0",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.26,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    295,
+    134,
+    323,
+    182
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 18,
+   "page": 25,
+   "system": 0,
+   "staff": 13,
+   "cell": 8,
+   "glyph": "glyph/25/0/13/8/6",
+   "box_page_px": [
+    4848.985,
+    3935.6275,
+    4877.325,
+    4014.6525
+   ],
+   "height_spaces": 2.9,
+   "staff_space_px": 27.25,
+   "stratum": "2.8 and above",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.739,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    498,
+    140,
+    525,
+    217
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 19,
+   "page": 26,
+   "system": 0,
+   "staff": 1,
+   "cell": 6,
+   "glyph": "glyph/26/0/1/6/6",
+   "box_page_px": [
+    4258.775,
+    735.05,
+    4284.9,
+    804.625
+   ],
+   "height_spaces": 2.53,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.468,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    510,
+    130,
+    533,
+    195
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 20,
+   "page": 6,
+   "system": 1,
+   "staff": 3,
+   "cell": 1,
+   "glyph": "glyph/6/1/3/1/3",
+   "box_page_px": [
+    1829.44,
+    4904.0875,
+    1858.325,
+    4965.945
+   ],
+   "height_spaces": 2.27,
+   "staff_space_px": 27.25,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.599,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    522,
+    115,
+    546,
+    167
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 21,
+   "page": 16,
+   "system": 0,
+   "staff": 7,
+   "cell": 9,
+   "glyph": "glyph/16/0/7/9/3",
+   "box_page_px": [
+    4273.48,
+    2037.48,
+    4305.12,
+    2121.76
+   ],
+   "height_spaces": 3.01,
+   "staff_space_px": 28.0,
+   "stratum": "2.8 and above",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.719,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    333,
+    150,
+    366,
+    240
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 22,
+   "page": 13,
+   "system": 1,
+   "staff": 4,
+   "cell": 1,
+   "glyph": "glyph/13/1/4/1/9",
+   "box_page_px": [
+    1361.45,
+    4962.075,
+    1389.225,
+    5028.075
+   ],
+   "height_spaces": 2.4,
+   "staff_space_px": 27.5,
+   "stratum": "2.0-2.6",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.567,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    350,
+    147,
+    379,
+    217
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 23,
+   "page": 6,
+   "system": 0,
+   "staff": 3,
+   "cell": 0,
+   "glyph": "glyph/6/0/3/0/18",
+   "box_page_px": [
+    1188.431640625,
+    1477.126953125,
+    1206.291015625,
+    1510.2412109375
+   ],
+   "height_spaces": 1.23,
+   "staff_space_px": 27.0,
+   "stratum": "below 2.0",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.3,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    512,
+    202,
+    527,
+    230
+   ],
+   "ring_px": 7
+  },
+  {
+   "tile": 24,
+   "page": 23,
+   "system": 1,
+   "staff": 5,
+   "cell": 1,
+   "glyph": "glyph/23/1/5/1/13",
+   "box_page_px": [
+    1504.5425,
+    5258.9125,
+    1532.2925,
+    5311.36
+   ],
+   "height_spaces": 1.89,
+   "staff_space_px": 27.75,
+   "stratum": "below 2.0",
+   "written_value": "quarter (1 beat), reason rest_class",
+   "detector_class": "restQuarter",
+   "detector_confidence": 0.377,
+   "rival_rest_verdicts": [
+    {
+     "quantity": "rest_is_not_a_rest",
+     "outcome": "decided",
+     "value": false,
+     "reason": "rest",
+     "decider": "adjudicate_rest_is_not_a_rest"
+    }
+   ],
+   "ring_inner_box_tile_px": [
+    425,
+    155,
+    450,
+    203
+   ],
+   "ring_px": 7
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "sheet": "out/print/redbar-ledger/rest_height_brahms_24.png",
+ "asked": "Is it a quarter rest, an eighth rest, or something else? (all were written as quarter rests)",
+ "date": "2026-11-30",
+ "answers": {
+  "1": "quarter rest",
+  "2": "quarter rest",
+  "3": "quarter rest",
+  "4": "quarter rest; box not big enough, only the top part",
+  "5": "eighth rest",
+  "6": "quarter rest",
+  "7": "quarter rest; box slightly high",
+  "8": "eighth rest",
+  "9": "quarter rest; box slightly high",
+  "10": "quarter rest; box slightly high",
+  "11": "quarter rest; box slightly high",
+  "12": "quarter rest; box slightly high",
+  "13": "eighth rest",
+  "14": "quarter rest; only grabbing the top half",
+  "15": "quarter rest; box too high",
+  "16": "quarter rest",
+  "17": "quarter rest; box too high",
+  "18": "quarter rest",
+  "19": "quarter rest",
+  "20": "quarter rest; box too high",
+  "21": "quarter rest",
+  "22": "quarter rest",
+  "23": "marcato triangle or accent",
+  "24": "eighth rest"
+ },
+ "sean_note": "In general, it looks like a lot of the quarter note rests that should be simple. The boxes are not quite the right size or on the symbol correctly and are cutting it off to make it look like something else or make it confusing.",
+ "scored": {
+  "quarter": 19,
+  "eighth": [
+   5,
+   8,
+   13,
+   24
+  ],
+  "not_a_rest": [
+   23
+  ],
+  "box_height_spaces_eighths": [
+   2.17,
+   2.01,
+   2.08,
+   1.89
+  ],
+  "box_height_spaces_quarters_min_max": [
+   1.67,
+   3.01
+  ],
+  "verdict": "box height does not separate the two: 11 quarters are boxed under 2.5 spaces"
+ }
+}
