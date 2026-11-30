@@ -4114,7 +4114,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # ⚠️ Both halves of a tie a barline cut name the SAME pair; the file
         # writes it once. Counted as written information, not as a drop.
         counters["tie_arcs_naming_an_already_named_pair"] += sum(
-            len(arcs) - 1 for arcs in record_ties["pairs"].values())
+            max(0, len(arcs) - 1) for arcs in record_ties["pairs"].values())          # 2.369: a page run no box witnessed names its pair with no box
     # ROADMAP 2.343 (r2: slurs, the word `arc` where the kind is unread): every arc the file did not write that has a written note to stand on is marked there
     _halves = list(halves) + list((record_ties or {}).get("half_written", ()))
     _unwritten = {("slur", c) for c in bound_slurs if c not in bound_written}
