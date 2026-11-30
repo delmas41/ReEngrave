@@ -1,0 +1,13 @@
+config,plate,tie_gained,tie_lost,slur_gained,slur_lost,notes_gained,notes_lost,pitch_changed,rests_gained,rests_lost,red_bars_a,red_bars
+b,litolff,120,0,22,0,0,0,4,0,0,279,279
+b,brahms,167,0,133,3,0,0,23,0,0,336,336
+c,litolff,0,0,0,0,2,0,0,0,0,279,281
+c,brahms,0,0,0,0,0,0,0,2,0,336,339
+d,litolff,120,0,22,0,2,0,4,0,0,279,281
+d,brahms,167,0,133,3,0,0,23,2,0,336,339
+e,litolff,120,0,22,0,2,1,7,0,0,279,281
+e,brahms,167,0,133,3,2,9,23,2,3,336,334
+
+# interaction: d vs b+c arcs differing = 0; e vs d arcs differing = 0 (notes: e loses Litolff 6/0/2/10/7 and Brahms 11/1/9/0/10 14/1/2/3/9 15/0/9/2/3 15/1/9/9/20 16/0/10/10/7 16/0/10/2/5 16/0/10/7/6 16/0/11/2/17 17/0/3/2/16; gains Brahms 16/0/11/1/1 16/0/11/1/6)
+# judged right->wrong: 0 on 400 Litolff / 372 Brahms tiles for b c d e; unwritten->wrong 0
+# 48 tiles (my span proxy, same method all configs): b 13 whole arcs written kind right, 1 wrong kind, 1 of 6 not-arcs has a new arc in its span; c 0/0/0; d identical to b; e identical to b
