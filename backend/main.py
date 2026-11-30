@@ -318,7 +318,7 @@ async def run_omr(
         raise HTTPException(status_code=400, detail="No PDF available for OMR")
 
     score.status = "processing"
-    await db.flush()
+    await db.commit()
 
     async def _run_omr():
         from database.connection import AsyncSessionLocal

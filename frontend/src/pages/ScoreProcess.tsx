@@ -233,6 +233,9 @@ export default function ScoreProcess() {
       wasProcessing.current = true;
       setPolling(true);
     },
+    onError: (err: any) => {
+      alert(err?.response?.data?.detail || err?.message || 'OMR failed to start. Please try again.');
+    },
   });
 
   if (isLoading) {
