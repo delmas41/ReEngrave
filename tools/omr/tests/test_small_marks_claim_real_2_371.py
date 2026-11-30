@@ -11,7 +11,8 @@ owner (`claim_readout.owner_verdicts`) with the flags OFF and ON; the refusal is
     (four page strokes read as a rectangle). His "part of a clef" (Litolff 11), "part of a staff bracket" (Brahms 12): ON refused by that claim.
   * must not refuse: his two real half notes under a box drawn too small (Litolff 15, 22) and every judged real head here: no claim ON either.
 The fixture holds the tile's own cell only (not its whole page), so the page ledger pools fewer views than the run: Brahms 24 (a beam piece, refused ON in
-the measured run) and Brahms 17 (a barline piece, contested on the page by a neighbouring staff's time-signature box) are left to the lane's measure.
+the measured run) is left to the lane's measure; Brahms 17 (a barline piece) is held by the barline here, contested on its page by a neighbouring staff's time-signature
+box OFF (the measure shows ON settles it).
 """
 from __future__ import annotations
 
@@ -37,7 +38,9 @@ PART1 = {   # (plate, glyph): the mark Sean named -> the refusal ON
     ("litolff", "glyph/6/1/3/10/10"): "claimed_by:dynamic",    # tile 23
 }
 PART3_HELD = {("brahms", "glyph/16/0/11/8/6"): "tremolo", ("brahms", "glyph/16/0/10/5/11"): "tremolo"}   # tiles 1, 20
-PART3_REFUSED = {("litolff", "glyph/16/1/9/0/8"): "claimed_by:clef", ("brahms", "glyph/22/1/3/0/18"): "claimed_by:leading_column"}   # tiles 11, 12
+PART3_REFUSED = {("litolff", "glyph/16/1/9/0/8"): "claimed_by:clef", ("brahms", "glyph/22/1/3/0/18"): "claimed_by:leading_column",   # tiles 11, 12
+                 ("brahms", "glyph/16/0/11/8/6"): "claimed_by:page_claim", ("brahms", "glyph/16/0/10/5/11"): "claimed_by:page_claim",  # tiles 1, 20: slash
+                 ("brahms", "glyph/8/1/7/9/8"): "claimed_by:barline"}                                                                  # tile 17
 REAL_HALF_NOTES = [("litolff", "glyph/14/0/2/3/9"), ("litolff", "glyph/13/1/10/12/2")]                                             # tiles 15, 22
 JUDGED_HEADS = {
     "litolff": ["glyph/6/1/10/3/2", "glyph/12/0/7/8/6", "glyph/4/0/9/7/3", "glyph/12/0/10/8/6", "glyph/12/0/6/12/3", "glyph/6/1/9/10/4", "glyph/14/1/3/11/4",
@@ -77,7 +80,7 @@ def _refusal(plate, key, on, monkeypatch):
     ev = types.SimpleNamespace(subject=types.SimpleNamespace(to_key=lambda: key))
     box = types.SimpleNamespace(id="obs:x", value=["noteheadBlackInSpace", 0, 0, 1, 1])
     consult = types.SimpleNamespace(entry=(ic.get("held") or {}).get(key), verdict_id="vrd:x")
-    r = NP._on_another_marks_ink(ev, consult, box) or NP._on_a_page_claims_ink(consult, box)
+    r = NP._on_another_marks_ink(ev, consult, box) or NP._on_a_page_claims_ink(ev, consult, box)
     return r.reason if r is not None else None
 
 

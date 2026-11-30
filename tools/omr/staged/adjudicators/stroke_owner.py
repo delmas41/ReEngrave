@@ -431,19 +431,21 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
     if any(fam_of(w) == IC.PAGE_HEAD_OWNER for w in owned.values()):
         tiers = tuple(tuple(t) + ((IC.PAGE_HEAD_OWNER,) if "head" in t else ()) for t in tiers)
     boxes = []
-    takes = page_claim_takes_its_strokes()
     for c in claims:
         if c.area or c.key not in shares:
             continue
         boxes.append((c.key, c.family, [(o, sh, by_ord[o].area, owned[o].state, owned[o].family if c.family == "head" else fam_of(owned[o]),
                                           tuple(owned[o].owners))
-                                         for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned
-                                         # ROADMAP 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`; OFF: every stroke): the note's own stem beside a head
-                                         # box, left unclaimed, is not the box's ink (`stroke_owner.NEUTRAL_KINDS`, as `box_verdict` reads it) -- Litolff
-                                         # tile 24: the slash's claimed stroke held under a quarter of a box that also stood on the stem
-                                         if not (takes and c.family == "head" and by_ord[o].kind in SO.NEUTRAL_KINDS["head"]
-                                                 and owned[o].state in ("unclaimed", "refused_claims"))]))
+                                         for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned]))
     out = {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
+    if page_claim_takes_its_strokes():
+        # ROADMAP 2.371 part 3 (flag OFF: absent): the same measure for the HEAD boxes with the note's own stem left out of the box's ink -- a stem beside a
+        # head, left unclaimed, is not the box's ink (`stroke_owner.NEUTRAL_KINDS`, as `box_verdict` reads it). Litolff tile 24: the slash's claimed stroke
+        # held under a quarter of a box that also stood on the stem. Filed apart ("held_no_stem"): it is read only for a box the gate refuses as too narrow /
+        # clipped (applied to every head it cost a written note its accidental's neighbour, Litolff p6 6/0/2/10)
+        heads_ns = [(k, fam, [x for x in st if not (by_ord[x[0]].kind in SO.NEUTRAL_KINDS["head"] and x[3] in ("unclaimed", "refused_claims"))])
+                    for k, fam, st in boxes if fam == "head"]
+        out["held_no_stem"] = IC.held_by_earlier(heads_ns, tiers, sorted(areas))
     if IC.head_on_mark_enabled():
         # ROADMAP 2.371 part 1 (flag OFF: absent): every head box that owns none of its ink, with how much of it the owner DECIDED for a later mark
         on_mark = {}
