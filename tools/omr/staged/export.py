@@ -2212,7 +2212,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
     # ⚠️ ROADMAP 2.90, AFTER relocation (a relocated head joins a chord too) and
     # BEFORE 2.89's refusal: which bars keep the heads' decided stem directions.
     _export_unison.expand(runs)           # ROADMAP 2.175: the second voice's note joins its bar
-    _settle_divisi_pairs(runs, divisi)
+    _settle_divisi_pairs(runs, divisi, rec)
     _export_unison.settle(runs, divisi if divisi is not None else {})
     # ⚠️ ROADMAP 2.89, LAST, after relocation, because a relocated head joins
     # a chord too. See `_chords_whose_value_would_be_voted`.
@@ -2226,7 +2226,8 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
 
 
 def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
-                         divisi: Optional[Dict[str, int]] = None) -> None:
+                         divisi: Optional[Dict[str, int]] = None,
+                         rec: Optional[Record] = None) -> None:
     """ROADMAP 2.90. Per bar: keep the heads' decided stem directions (so two
     voices at one onset stay two events) only where the bar can then be
     written as two voices; otherwise take them off, and the bar is exactly
@@ -2249,7 +2250,7 @@ def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
     """
     stats = divisi if divisi is not None else {}
     for run in runs.values():
-        for cell in run.cells.values():
+        for cell_index, cell in run.cells.items():
             if not any(d.get("stem_direction") for d in cell.detections):
                 continue
             # ⚠️ ONE STEM IS ONE DIRECTION (2.78: heads on one stem are one
@@ -2283,6 +2284,11 @@ def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
                 elif (sum(_event_units(e, 720) for e in streams[0])
                       != sum(_event_units(e, 720) for e in streams[1])):
                     reason = "streams_carry_unequal_time"
+                    # ROADMAP 2.370 r2 (`OMR_DECIDED_VOICES_STAND`, default OFF): the bar's two streams as the RECORD decided them
+                    if (rec is not None and decided_voices_stand_enabled()
+                            and _recorded_streams_carry_equal_time(rec, run, cell_index, events)):
+                        reason = None
+                        stats["bars_kept_two_voices_by_the_record"] = stats.get("bars_kept_two_voices_by_the_record", 0) + 1
             # ROADMAP 2.175 (Sean 2026-10-20 "Yes"): a unison bar whose voices do not both add up (unequal streams, or a
             # note whose stem direction is unread, which `split_events_into_voices` puts in voice 1) is written with BOTH
             # voices as a red bar (2.173), each note in its own colour -- not fused to one note.
@@ -2296,6 +2302,59 @@ def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
             for d in cell.detections:
                 d["stem_direction"] = None
             stats["bars_left_fused_" + reason] = stats.get("bars_left_fused_" + reason, 0) + 1
+
+
+DECIDED_VOICES_STAND_ENV = "OMR_DECIDED_VOICES_STAND"
+
+
+def decided_voices_stand_enabled() -> bool:
+    """ROADMAP 2.370 r2, `OMR_DECIDED_VOICES_STAND`, default OFF (`1`/`true`/`yes`/`on` enables)."""
+    return os.environ.get(DECIDED_VOICES_STAND_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _recorded_streams_carry_equal_time(rec: Record, run: StaffRun, cell_index: int,
+                                       events: List[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.370 r2. Two voices the page has already decided stay two voices when each fills the same time.
+
+    CONVENTION ASSUMED: a rest belongs to the voice it is printed for; a rest the record names as shared by both voices
+    (`rests_in_every_voice`) is counted once for each. FALSIFIED IF a bar this keeps as two voices is one voice on the page.
+    NOT CONFIRMED by Sean beyond judged over-full Brahms tile 12.
+
+    ⚠️ WHY THE SETTLE STEP'S OWN COUNT CANNOT BE TRUSTED HERE. `voicing.split_events_into_voices` puts EVERY rest in BOTH streams
+    (a V1 rendering convenience of the legacy writer, so each voice sums on its own bar): a workaround, not an engraving convention.
+    Sean's 2026-11-17 ruling is that a rest printed once is written once. `Q.VOICES` has already said which stream each rest stands in
+    and which few are shared (`rests_in_every_voice`); counting every rest in both overruled the record and made two equal voices
+    look unequal.
+
+    ⚠️ NEVER: only a DECIDED two-voice verdict acts; no note event may stand in two recorded streams (that straddle is the accounting
+    control's refusal in `_recorded_voice_split` and stays); an event the verdict does not place, an empty stream or streams of
+    unequal time keep today's behaviour. Nothing is decided here: the verdict was; this only stops the settle step undoing it.
+    """
+    v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
+    if not v or v["outcome"] != "decided":
+        return False
+    value = v["value"] or {}
+    if int(value.get("n_voices") or 1) != 2:
+        return False
+    streams = [set(vs) for vs in (value.get("voices") or [])]
+    if len(streams) != 2:
+        return False
+    in_both = set(value.get("rests_in_every_voice") or ())
+    totals = [0, 0]
+    seen = [0, 0]
+    for ev in events:
+        glyphs = {d.get("glyph") for d in (ev.get("noteheads") or [])}
+        rest = ev.get("rest") or {}
+        if rest.get("glyph"):
+            glyphs.add(rest["glyph"])
+        indices = {_glyph_index(g) for g in glyphs if g}
+        hit = [i for i, st in enumerate(streams) if indices & st]
+        if not hit or (len(hit) > 1 and not indices <= in_both):
+            return False
+        for i in hit:
+            totals[i] += _event_units(ev, 720)
+            seen[i] += 1
+    return seen[0] > 0 and seen[1] > 0 and totals[0] == totals[1]
 
 
 def _chords_whose_value_would_be_voted(
