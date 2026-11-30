@@ -1478,9 +1478,36 @@ def two_bars_at_stem(strokes: Sequence[StrokeView], stem: StrokeView, tip_y: flo
 #: count that did not.
 #: THE RULE: where the tip counts no beam and holds a short beam (a stub), and the ink beside the stem shows two bars running to it (2.349's own test: a
 #: second bar with thin paper between, parallel for three columns, not another mark's, not a slab), the stub is the first beam and the check runs.
-#: NEVER: over a stem whose tip holds no short beam; over a stem the columns read one bar, a slab, a cluster, or nothing (no `tip_columns` filed: GATHER's
+#: AND THE SHORT BEAM STOPS AT THE STEM: a beam ends at its stem; a tremolo slash runs across it. The first build (ink test alone) read the two slashes of
+#: a dotted quarter as two beams at 12 of the 13 stems it touched on the reachable Brahms pages; only Sean's tile 11 was a beam (`SHORT_BEAM_END_AT_STEM_SPACES`).
+#: NEVER: a stroke that runs on past the stem (tremolo slashes: Sean 2026-11-29 "they are all dotted quarters ... or have a tremolo slash");
+#: over a stem whose tip holds no short beam; over a stem the columns read one bar, a slab, a cluster, or nothing (no `tip_columns` filed: GATHER's
 #: gap, stays as it was); the stub alone, with no second bar in the ink, counts nothing.
 SHORT_BEAM_AT_TIP_ENV = "OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM"
+
+
+#: how far (staff spaces) a short beam's end may lie from the middle of the stem it belongs to. MEASURED on the 13 stems the first build touched on the
+#: reachable Brahms pages (a build without this test; crops `touched_crops.png`): Sean's tile 11 (a real double beam) ends 0.25 from its stem's middle;
+#: the other 12 are a dotted quarter with two tremolo slashes ACROSS the stem tip, whose strokes run on past the stem 0.52 sp and more on both sides
+#: (0.52-0.89). One real beam: the cut stands in that gap and may only be trusted as such.
+SHORT_BEAM_END_AT_STEM_SPACES = 0.35
+
+
+def short_beam_ends_at_stem(by_o: Dict[int, StrokeView], stubs: Sequence[int], stem: StrokeView, sides: Dict[str, str]) -> Optional[Tuple[int, float]]:
+    """2.370: the first short beam of `stubs` that STOPS at `stem` (a beam ends at its stem; a tremolo slash runs across it) and lies on the side the
+    ink beside the stem reads two bars; `(ordinal, gap in spaces from the stem's middle to the stub's end)`, else None. Pure."""
+    sp = stem.space_px if stem.space_px > 0 else 1.0
+    sx = stem.box[0] + stem.box[2] / 2.0
+    for o in stubs:
+        s = by_o.get(o)
+        if s is None:
+            continue
+        gl, gr = (sx - s.box[0]) / sp, (s.box[0] + s.box[2] - sx) / sp       # stem's middle to the stub's left end / right end (negative: stub ends before it)
+        if 0.0 <= gr <= SHORT_BEAM_END_AT_STEM_SPACES and sides.get("L") == "two" and gl > gr:
+            return o, round(gr, 3)                                           # the stub ends at the stem's right: the beam runs away to the left
+        if 0.0 <= gl <= SHORT_BEAM_END_AT_STEM_SPACES and sides.get("R") == "two" and gr > gl:
+            return o, round(gl, 3)
+    return None
 
 
 def short_beam_at_tip_enabled() -> bool:
@@ -1615,9 +1642,11 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
             # the ink beside the stem shows two bars (2.349). Count the short beam as the first level so the two-bar check below runs on it.
             two_s = two_bars_at_stem(strokes, stem, float(tip["tip_y"]))
             if two_s is not None and two_s["read"] == "two":
-                short_beam = {"stub": tip["stubs"][0], "sides": two_s["sides"]}
-                tip = {**tip, "beams": list(tip["stubs"][:1]), "stubs": []}
-                n = 1
+                ended = short_beam_ends_at_stem(by_o, tip["stubs"], stem, two_s["sides"])
+                if ended is not None:
+                    short_beam = {"stub": ended[0], "sides": two_s["sides"], "end_gap_sp": ended[1]}
+                    tip = {**tip, "beams": [ended[0]], "stubs": []}
+                    n = 1
         extra = 0
         # A stub at the tip of a stem that already has a beam is a candidate SECOND level (a partial beam: Sean 2026-10-09, "a beam must not only connect to
         # its note but also to another note"). With no beam at all it is a flag-shaped hook, the flag reader's mark, and cannot make the count unreadable.
