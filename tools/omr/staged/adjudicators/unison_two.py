@@ -38,6 +38,42 @@ def enabled() -> bool:
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "false", "no", "off")
 
 
+# ── ROADMAP 2.368 (a) (flag `OMR_TWO_STEMS_ONE_VALUE`, default OFF): ONE HEAD WITH TWO STEMS IS ONE VALUE ─────────────────────────────────────────
+#: Sean 2026-11-29 (unprompted, on the group A sheet `out/print/tip-ink-2/`): "Some of those unison 8ths have the top stems going really high off the
+#: page. If one direction of the stem is visible and readable, there is only one written unison note and another stem goes up in a different direction
+#: they will match in duration." Page fact (`docs/page-facts.md`, "One head with two stems is one written value", SCOPE general). It overturns this
+#: module's earlier assumption that the voices of one unison head may differ (`one_voice_unmarked`).
+#: CAUSE (lane 2.368 step 0): on the 18 ledger notes "two stems read, counts 1 vs 0" one stem's beam is read and the other stem shows nothing -- it runs
+#: off toward the next staff (the stroke map holds 2.0-3.1 spaces of it, short of a stem) -- so the head's count is the range 0..1 and the note is not
+#: written; Q.UNISON_VOICES then refuses `one_voice_unmarked`.
+#: THE RULE, as a musician says it: where one notehead carries a stem up and a stem down, and the beam or flag of one stem is seen, both voices take
+#: that value. NEVER: two heads side by side (a second, or two voices on different pitches) -- only a head the head-to-stem reader ruled
+#: `unison_two_voices`; a head whose stem is one straight line through it, a head with one stem of its own (`stem_by_flush`: Sean's tile 2, a quarter,
+#: and an eighth rest boxed as a head -- the two non-eighths of his nine); a value where neither stem shows a beam or a flag; a value where the
+#: two stems both show beams and disagree (rule 8: left as today).
+ONE_VALUE_ENV = "OMR_TWO_STEMS_ONE_VALUE"
+
+
+def one_value_enabled() -> bool:
+    """`OMR_TWO_STEMS_ONE_VALUE` (ROADMAP 2.368 a), default OFF; `1/true/yes/on` enables."""
+    return os.environ.get(ONE_VALUE_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def one_head_one_count(stems) -> Optional[Dict[str, Any]]:
+    """2.368 (a), pure: the one beam count's per-stem readings (`beam_strokes.beam_count`'s `stems`) of ONE head ruled a unison. Where it read exactly
+    two stems, one up and one down, one of them READ (its count certain and equal to its possible, at least one beam, nothing in doubt) and the other
+    reading NO beam for certain, the shared count `{"levels", "read_on", "other"}`; else None."""
+    per = [st for st in stems or () if st.get("side") in ("up", "down")]
+    if len(per) != 2 or {st["side"] for st in per} != {"up", "down"}:
+        return None
+    read = [st for st in per if int(st.get("certain") or 0) >= 1 and int(st.get("certain") or 0) == int(st.get("possible") or 0)
+            and not st.get("causes")]
+    none = [st for st in per if int(st.get("certain") or 0) == 0]
+    if len(read) != 1 or len(none) != 1:
+        return None
+    return {"levels": int(read[0]["certain"]), "read_on": read[0]["side"], "other": [int(none[0].get("certain") or 0), int(none[0].get("possible") or 0)]}
+
+
 def voice_event_beats(unison_value: Optional[Dict[str, Any]], voice: str) -> Optional[float]:
     """Beats of one voice of a DECIDED `Q.UNISON_VOICES` value, or None."""
     try:
@@ -154,6 +190,13 @@ def adjudicate_unison_voices(ev: Evidence) -> Ruling:
         return Ruling.abstain("voice_beams_range", voices=readings)
     marked = [s for s, r in readings.items() if r["level"]]
     unmarked = [s for s, r in readings.items() if r["level"] is None]
+    if (marked and unmarked and len(marked) == 1 and one_value_enabled()
+            and readings[marked[0]]["source"] in ("beam", "flag", "beam_corroborated") and readings[unmarked[0]]["source"] == "none_seen"):
+        # ROADMAP 2.368 (a): one head, two stems, one value -- the stem whose beam or flag is seen gives it to the other voice (module note above)
+        m, u = marked[0], unmarked[0]
+        readings[u] = _reading(u, int(readings[m]["level"]), "shared_from_the_other_stem", beams=readings[u].get("beams"), flags=readings[u].get("flags"),
+                               shared_from=m)
+        marked, unmarked = [m, u], []
     if marked and unmarked:
         return Ruling.abstain("one_voice_unmarked", voices=readings)
     out: Dict[str, Dict[str, Any]] = {}

@@ -4039,9 +4039,20 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     one_beam = None
     one_beam_pending = 0
     certain = possible = 0
+    one_value = None
     if head_box is not None:
         one_beam = _one_beam_count(ev, cell, head_box, side, finder_stem=bool(own_stems))
         used.extend(one_beam["rows"])
+        if unison is not None and one_beam["state"] == "narrowed":
+            # ROADMAP 2.368 (a) (`OMR_TWO_STEMS_ONE_VALUE`, default OFF): one head with a stem up and a stem down is one written value -- where one
+            # stem's beam is read and the other stem reads none, the read count is the head's (`unison_two.one_head_one_count`). Per-stem readings
+            # stay as read (`beam_voices`), so Q.UNISON_VOICES sees what each stem showed.
+            from . import unison_two as _U2
+            if _U2.one_value_enabled():
+                one_value = _U2.one_head_one_count(one_beam.get("stems"))
+                if one_value is not None:
+                    one_beam = {**one_beam, "state": "read", "certain": one_value["levels"], "possible": one_value["levels"],
+                                "one_head_one_value": one_value}
         if one_beam["state"] == "silent":
             one_beam_pending = 0 if hollow else 1         # the map has no stem: it says NOTHING about beams (the flag reader still speaks)
         else:

@@ -1467,6 +1467,75 @@ def two_bars_at_stem(strokes: Sequence[StrokeView], stem: StrokeView, tip_y: flo
     return {"read": read, "sides": sides}
 
 
+# ── ROADMAP 2.368 (b) (flag `OMR_THIN_BEAM_ENDS_AT_ITS_STEMS`, default OFF): A THIN OR SAGGING BEAM IS STILL A BEAM ─────────────────────────────
+#: CAUSE (lane 2.368 step 0, the 20261127-night rows of the ledger's group A, `out/print/tip-ink-2/`): 42 notes are narrowed quarter | eighth because the
+#: ink at their stem tip is a flat stroke joining two to four stems that the stroke map measures under the 0.5-space beam cut -- `thin_line_at_tip`
+#: (0.25-0.44) or the trough (`doubt`, 0.44-0.50). Two different reasons make a real beam read thin: on Litolff the cell's crop runs through the
+#: beam (every such stroke reaches the crop's top edge, `cut` "t": the beam of up stems 4-5 spaces over the staff, the crop holds only part of its
+#: thickness); on Brahms the short slanted beams of an eighth pair (15-30 degrees) read 0.39-0.50 by the map's column measure. Sean judged 10 of
+#: those notes: all eighths. THICKNESS CANNOT TELL THEM FROM A HAIRPIN: the hairpin strokes on the same pages read 0.25-0.50 (the map sums a
+#: column's ink), the same as these beams. Sean 2026-11-27 (asked what tells a hairpin arm from a beam on his tile 15): "Beams are thicker and are a
+#: single stroke a second beam on the staff runs mostly parallel. A hair pin is a specific. Symbol with thinner ink that forms a v shape on its
+#: side." Page fact (2026-11): a beam runs from the first stem it joins to the last.
+#: THE RULE, as a musician says it: a straight stroke at the tips of the stems it joins, that stops at a stem at each of its two ends and hangs all
+#: those stems the same way, is a beam, however thin the scan left it. Measured on Sean's marks (`benchmarks/thin-beam-unison-2026-11/FINDINGS.md`):
+#: the ends of his ten judged thin beams lie 0.03-0.24 spaces from a stem's middle; his hairpins of tiles 15 and 16 run on 0.57 and 5.2 spaces past
+#: their last stem, and every hairpin stroke on the measured pages leaves one end free.
+#: NEVER: a stroke another mark claimed (a hairpin's traced arms read on the page-wide pass, an arc, a word: those strokes are not `horizontal` here),
+#: a curve (a tie or slur), a stroke shorter than two stems apart or steeper than a beam (`BEAM_SHAPE_*`: a ledger line, a letter), a stroke with an
+#: end standing free of a stem (a hairpin, a slur, a staff line's remnant running on), a stroke two stems meet from opposite sides (the ledger line of
+#: a unison head between its up and its down stem), a stroke a stem runs through, a second level (it counts only where the tip counts no beam).
+THIN_BEAM_ENV = "OMR_THIN_BEAM_ENDS_AT_ITS_STEMS"
+#: how far (staff spaces) each end of the stroke may lie from the middle of a stem its ink touches: Sean's judged thin beams 0.03-0.24 | his hairpins
+#: 0.57 and more (the cut stands in that gap; a stem is ~0.15 wide, so 0.35 is the stem's own half and a beam's end column)
+THIN_BEAM_END_AT_STEM_SPACES = 0.35
+#: how far (staff spaces) the stroke's centre line may lie from the end of each stem it joins: the stem stops AT the beam (its tip), never runs through
+THIN_BEAM_TIP_SPACES = 0.6
+
+
+def thin_beam_enabled() -> bool:
+    """`OMR_THIN_BEAM_ENDS_AT_ITS_STEMS` (ROADMAP 2.368 b), default OFF; `1/true/yes/on` enables. ADJUDICATE only."""
+    return os.environ.get(THIN_BEAM_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def thin_beam_ends_at_its_stems(strokes: Sequence[StrokeView], s: StrokeView, side: str) -> Optional[Dict[str, object]]:
+    """2.368 (b): where the straight, unclaimed stroke `s` met at a stem's tip (`side` the stem's direction) stops at a stem at EACH of its two ends,
+    and every stem its ink touches at those ends has its tip on it from the same side, the facts (`end_gaps_sp`, `end_stems`); else None. Pure."""
+    if s.kind != "horizontal" or len(s.ends) < 4 or s.length < BEAM_SHAPE_MIN_LENGTH_SPACES or abs(s.angle) > BEAM_SHAPE_MAX_ANGLE:
+        return None
+    if "l" in (s.cut or "") and "r" in (s.cut or ""):
+        return None                                   # runs out of the bar both ways: a line, never a beam (2026-11-04)
+    sp = s.space_px if s.space_px > 0 else 1.0
+    by = {v.ordinal: v for v in strokes}
+    stems = [by[j] for j, _c in s.touches if j in by and by[j].kind == "vertical" and by[j].length <= ONE_STEM_MAX_SPACES]
+    if len(stems) < 2:
+        return None
+    x0, _y0, x1, _y1 = s.ends[:4]
+    gaps, ends = [], []
+    for e in (min(x0, x1), max(x0, x1)):
+        d, t = min(((abs(v.box[0] + v.box[2] / 2.0 - e), v) for v in stems), key=lambda p: p[0])
+        gaps.append(round(d / sp, 3))
+        ends.append(t)
+    if max(gaps) > THIN_BEAM_END_AT_STEM_SPACES or ends[0].ordinal == ends[1].ordinal:
+        return None
+    half = s.thickness * sp / 2.0
+    for v in stems:
+        yc = _centre_y(s, v)
+        if yc is None:
+            return None
+        top, bot = v.box[1], v.box[1] + v.box[3]
+        # the stem reaches the stroke, stops at it (its end at most `THIN_BEAM_TIP_SPACES` past the stroke's outer edge: never runs through) and runs
+        # away from it on the head's side: up -> it hangs below the stroke, down -> it stands above it. At this stem's own x (a sloped beam).
+        if side == "up":
+            at = (yc - half - THIN_BEAM_TIP_SPACES * sp <= top <= yc + half) and bot > yc + half + THIN_BEAM_TIP_SPACES * sp
+        else:
+            at = (yc - half <= bot <= yc + half + THIN_BEAM_TIP_SPACES * sp) and top < yc - half - THIN_BEAM_TIP_SPACES * sp
+        if not at:
+            return None
+    return {"stroke": s.ordinal, "end_gaps_sp": gaps, "end_stems": [t.ordinal for t in ends], "stems": sorted(v.ordinal for v in stems),
+            "thickness": round(s.thickness, 3)}
+
+
 def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, object]], head_box: Sequence[float], side: Optional[str],
                finder_stem: bool = True) -> Dict[str, object]:
     """THE ONE BEAM COUNT of the stem(s) of the head at `head_box`. Pure.
@@ -1493,6 +1562,32 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
                 stem = cut
                 tip = tip_reading(strokes, role_by_ord, stem, sd, head_box=head_box, face_join=True, one_count=True)
                 n = len(tip["beams"])
+        thin_beam = None
+        if n == 0 and thin_beam_enabled():
+            # 2.368 (b): a thin straight stroke at this tip (a trough stroke, or a line thinner than the cut where the first level starts) that stops at
+            # a stem at both its ends and hangs those stems the same way is the stem's beam (module note above `THIN_BEAM_ENV`). Counted as ONE level.
+            sp_t = stem.space_px if stem.space_px > 0 else 1.0
+            tip_y_t = float(tip["tip_y"])
+            cands_t = list(tip["doubt"]) + [o for o in thin_line_at_tip(strokes, role_by_ord, stem, sd, head_box) if o not in tip["doubt"]]
+            for o in cands_t:
+                s_t = by_o.get(o)
+                if s_t is None:
+                    continue
+                # where the first level starts, measured on the stroke's own centre line at THIS stem (a sloped beam's box is taller than its ink)
+                yc_t = _centre_y(s_t, stem)
+                if yc_t is None:
+                    continue
+                half = s_t.thickness * sp_t / 2.0
+                outer = yc_t - half if sd == "up" else yc_t + half
+                inward = ((outer - tip_y_t) if sd == "up" else (tip_y_t - outer)) / sp_t
+                if not (-TIP_OUTWARD_SPACES <= inward <= THIN_LINE_FIRST_LEVEL_SPACES):
+                    continue
+                got_t = thin_beam_ends_at_its_stems(strokes, s_t, sd)
+                if got_t is not None:
+                    thin_beam = got_t
+                    tip = {**tip, "beams": [o], "doubt": [d for d in tip["doubt"] if d != o]}
+                    n = 1
+                    break
         extra = 0
         # A stub at the tip of a stem that already has a beam is a candidate SECOND level (a partial beam: Sean 2026-10-09, "a beam must not only connect to
         # its note but also to another note"). With no beam at all it is a flag-shaped hook, the flag reader's mark, and cannot make the count unreadable.
@@ -1587,6 +1682,7 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
         per.append({"stem": stem.ordinal, "stem_row": stem.row_id, "side": sd, "certain": n, "possible": n + extra, "causes": causes,
                     **({"two_bars": two_bars} if two_bars is not None else {}),
                     **({"tip_ink_is": met} if met else {}),          # 2.367: the settled marks the tip met (flag off: never present)
+                    **({"thin_beam": thin_beam} if thin_beam is not None else {}),   # 2.368 (b): the thin beam read (flag off: never present)
                     "beam_ink": beam_ink_at_stem(strokes, role_by_ord, stem, tip),
                     # 2.319 r2: the stem's own ink as the count followed it (crossings joined), and what that ink touches -- the flag reader joins a
                     # flag to the stem by these where the stem finder found none (`rhythm._flags_on_ink_stem`)
