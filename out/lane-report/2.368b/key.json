@@ -1,0 +1,398 @@
+[
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 8,
+  "box": [
+   2096.825,
+   2054.13,
+   2119.19,
+   2076.18
+  ],
+  "rg": "glyph/8/1/1/15/3",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 1,
+  "crop_origin": [
+   2013,
+   1986
+  ],
+  "position": {
+   "page": 8,
+   "system": 1,
+   "staff": 1,
+   "cell": 15,
+   "page_box": [
+    2096.825,
+    2054.13,
+    2119.19,
+    2076.18
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "beam",
+  "side": "gained",
+  "page": 12,
+  "box": [
+   5001.965,
+   3289.95,
+   5039.9825,
+   3321.585
+  ],
+  "rg": "glyph/12/0/12/12/6",
+  "value": "end",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 2,
+  "crop_origin": [
+   4828,
+   3145
+  ],
+  "position": {
+   "page": 12,
+   "system": 0,
+   "staff": 12,
+   "cell": 12,
+   "page_box": [
+    5001.965,
+    3289.95,
+    5039.9825,
+    3321.585
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "blue",
+  "side": "lost",
+  "page": 7,
+  "box": [
+   1484.0125,
+   6365.0825,
+   1515.6475,
+   6422.525
+  ],
+  "rg": "glyph/7/1/8/1/17",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   1307,
+   6233
+  ],
+  "position": {
+   "page": 7,
+   "system": 1,
+   "staff": 8,
+   "cell": 1,
+   "page_box": [
+    1484.0125,
+    6365.0825,
+    1515.6475,
+    6422.525
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "articulation",
+  "page": 25,
+  "box": [
+   2146.82,
+   1884.81,
+   2184.425,
+   1918.6
+  ],
+  "rg": "glyph/25/0/5/2/9",
+  "value": "staccatissimo",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 4,
+  "crop_origin": [
+   1973,
+   1741
+  ],
+  "position": {
+   "page": 25,
+   "system": 0,
+   "staff": 5,
+   "cell": 2,
+   "page_box": [
+    2146.82,
+    1884.81,
+    2184.425,
+    1918.6
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "beam",
+  "page": 12,
+  "box": [
+   619.095703125,
+   3092.623046875,
+   639.49755859375,
+   3112.06103515625
+  ],
+  "rg": "glyph/12/1/7/0/2",
+  "value": "continue",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 5,
+  "crop_origin": [
+   534,
+   3023
+  ],
+  "position": {
+   "page": 12,
+   "system": 1,
+   "staff": 7,
+   "cell": 0,
+   "page_box": [
+    619.095703125,
+    3092.623046875,
+    639.49755859375,
+    3112.06103515625
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "blue",
+  "side": "gained",
+  "page": 6,
+  "box": [
+   1893.745,
+   335.495,
+   1920.405,
+   356.42
+  ],
+  "rg": "glyph/6/0/0/8/2",
+  "value": "guessed",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 6,
+  "crop_origin": [
+   1812,
+   267
+  ],
+  "position": {
+   "page": 6,
+   "system": 0,
+   "staff": 0,
+   "cell": 8,
+   "page_box": [
+    1893.745,
+    335.495,
+    1920.405,
+    356.42
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "articulation",
+  "side": "gained",
+  "page": 24,
+  "box": [
+   4652.8275,
+   6222.8475,
+   4688.625,
+   6255.87
+  ],
+  "rg": "glyph/24/1/9/7/3",
+  "value": "staccato",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 7,
+  "crop_origin": [
+   4478,
+   6079
+  ],
+  "position": {
+   "page": 24,
+   "system": 1,
+   "staff": 9,
+   "cell": 7,
+   "page_box": [
+    4652.8275,
+    6222.8475,
+    4688.625,
+    6255.87
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "note",
+  "page": 4,
+  "box": [
+   1052.7025,
+   1082.87,
+   1084.5175,
+   1106.18
+  ],
+  "rg": "glyph/4/0/4/4/1",
+  "value": "half",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 8,
+  "crop_origin": [
+   974,
+   1015
+  ],
+  "position": {
+   "page": 4,
+   "system": 0,
+   "staff": 4,
+   "cell": 4,
+   "page_box": [
+    1052.7025,
+    1082.87,
+    1084.5175,
+    1106.18
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "beam",
+  "side": "gained",
+  "page": 25,
+  "box": [
+   1053.66064453125,
+   3368.7265625,
+   1090.27001953125,
+   3402.28515625
+  ],
+  "rg": "glyph/25/0/11/0/10",
+  "value": "begin",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 9,
+  "crop_origin": [
+   879,
+   3225
+  ],
+  "position": {
+   "page": 25,
+   "system": 0,
+   "staff": 11,
+   "cell": 0,
+   "page_box": [
+    1053.66064453125,
+    3368.7265625,
+    1090.27001953125,
+    3402.28515625
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 4,
+  "box": [
+   2374.1275,
+   2275.94,
+   2396.65,
+   2300.0375
+  ],
+  "rg": "glyph/4/1/1/13/1",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 10,
+  "crop_origin": [
+   2290,
+   2209
+  ],
+  "position": {
+   "page": 4,
+   "system": 1,
+   "staff": 1,
+   "cell": 13,
+   "page_box": [
+    2374.1275,
+    2275.94,
+    2396.65,
+    2300.0375
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "words",
+  "side": "lost",
+  "page": 24,
+  "box": [
+   5033.8075,
+   6739.745,
+   5064.8875,
+   6791.0825
+  ],
+  "rg": "glyph/24/1/11/8/2",
+  "value": "unread note",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 11,
+  "crop_origin": [
+   4857,
+   6605
+  ],
+  "position": {
+   "page": 24,
+   "system": 1,
+   "staff": 11,
+   "cell": 8,
+   "page_box": [
+    5033.8075,
+    6739.745,
+    5064.8875,
+    6791.0825
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "blue",
+  "side": "lost",
+  "page": 25,
+  "box": [
+   1180.26806640625,
+   3405.71728515625,
+   1211.919921875,
+   3456.4365234375
+  ],
+  "rg": "glyph/25/0/11/0/8",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 12,
+  "crop_origin": [
+   1004,
+   3271
+  ],
+  "position": {
+   "page": 25,
+   "system": 0,
+   "staff": 11,
+   "cell": 0,
+   "page_box": [
+    1180.26806640625,
+    3405.71728515625,
+    1211.919921875,
+    3456.4365234375
+   ]
+  },
+  "cell_map": null
+ }
+]

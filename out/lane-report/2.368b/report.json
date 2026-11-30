@@ -1,0 +1,437 @@
+{
+ "flags": [
+  [
+   "OMR_THIN_BEAM_ENDS_AT_ITS_STEMS",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "counts": {
+    "note": {
+     "gained": 21,
+     "lost": 0,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 17,
+     "lost": 0,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 15,
+     "lost": 2,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 3,
+     "lost": 0,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 3,
+     "lost": 1,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    4415,
+    4436
+   ],
+   "paired": 4415,
+   "red_bars": [
+    141,
+    142
+   ],
+   "notes_not_written": [
+    1905,
+    1891
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 7139,
+     "same": 7126,
+     "differ": 13,
+     "first_differ": [
+      "glyph/5/0/4/2/1",
+      "glyph/5/0/4/2/2",
+      "glyph/5/0/4/2/3",
+      "glyph/5/0/4/2/4",
+      "glyph/5/0/4/2/5",
+      "glyph/5/0/4/2/6",
+      "glyph/6/0/0/10/4",
+      "glyph/6/0/1/10/0",
+      "glyph/6/0/1/10/3",
+      "glyph/6/0/1/10/5"
+     ]
+    },
+    "on": {
+     "stored": 7139,
+     "same": 7112,
+     "differ": 27,
+     "first_differ": [
+      "glyph/4/1/1/13/1",
+      "glyph/4/1/1/13/4",
+      "glyph/4/1/1/13/5",
+      "glyph/4/1/2/12/2",
+      "glyph/4/1/2/12/3",
+      "glyph/4/1/2/12/4",
+      "glyph/5/0/4/2/1",
+      "glyph/5/0/4/2/2",
+      "glyph/5/0/4/2/3",
+      "glyph/5/0/4/2/4"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 229,
+    "matched": {
+     "off": {
+      "key": 391,
+      "place_no_mark": 19,
+      "place": 8
+     },
+     "on": {
+      "key": 391,
+      "place_no_mark": 19,
+      "place": 8
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    338.4,
+    338.9
+   ],
+   "unjudged": {
+    "n": 61,
+    "judged": 0,
+    "no_place": 2,
+    "by_kind": {
+     "note": 21,
+     "beam": 17,
+     "blue": 17,
+     "flag": 3,
+     "accidental": 1,
+     "words": 2
+    },
+    "places": [
+     "litolff p4 4/1/1/13  beam gained begin",
+     "litolff p4 4/1/1/13  beam gained continue",
+     "litolff p4 4/1/1/13  beam gained end",
+     "litolff p4 4/1/1/13  blue gained guessed",
+     "litolff p4 4/1/1/13  blue gained guessed",
+     "litolff p4 4/1/1/13  blue gained guessed",
+     "litolff p4 4/1/1/13  blue gained guessed",
+     "litolff p4 4/1/1/13  flag gained eighth",
+     "litolff p4 4/1/1/13  note gained eighth",
+     "litolff p4 4/1/1/13  note gained eighth",
+     "litolff p4 4/1/1/13  note gained eighth",
+     "litolff p4 4/1/1/13  note gained eighth",
+     "litolff p4 4/1/1/13  words gained unread",
+     "litolff p4 4/1/2/12  beam gained begin",
+     "litolff p4 4/1/2/12  beam gained begin",
+     "litolff p4 4/1/2/12  beam gained continue",
+     "litolff p4 4/1/2/12  beam gained continue",
+     "litolff p4 4/1/2/12  beam gained end",
+     "litolff p4 4/1/2/12  beam gained end",
+     "litolff p4 4/1/2/12  blue gained guessed",
+     "litolff p4 4/1/2/12  blue gained guessed",
+     "litolff p4 4/1/2/12  blue gained guessed",
+     "litolff p4 4/1/2/12  blue lost guessed",
+     "litolff p4 4/1/2/12  note gained eighth",
+     "litolff p4 4/1/2/12  note gained eighth",
+     "litolff p4 4/1/2/12  note gained eighth",
+     "litolff p4 4/1/2/12  note gained eighth",
+     "litolff p4 4/1/2/12  note gained eighth",
+     "litolff p4 4/1/2/12  note gained eighth",
+     "litolff p6 6/0/0/8  beam gained begin",
+     "litolff p6 6/0/0/8  beam gained end",
+     "litolff p6 6/0/0/8  blue gained guessed",
+     "litolff p6 6/0/0/8  blue gained guessed",
+     "litolff p6 6/0/0/8  note gained eighth",
+     "litolff p6 6/0/0/8  note gained eighth",
+     "litolff p6 6/1/1/9  accidental gained natural",
+     "litolff p6 6/1/1/9  blue lost guessed",
+     "litolff p6 6/1/1/9  flag gained eighth",
+     "litolff p6 6/1/1/9  flag gained eighth",
+     "litolff p6 6/1/1/9  note gained eighth",
+     "litolff p6 6/1/1/9  note gained eighth",
+     "litolff p6 6/1/1/9  note gained quarter",
+     "litolff p8 8/1/1/15  beam gained begin",
+     "litolff p8 8/1/1/15  beam gained begin",
+     "litolff p8 8/1/1/15  beam gained continue",
+     "litolff p8 8/1/1/15  beam gained continue",
+     "litolff p8 8/1/1/15  beam gained end",
+     "litolff p8 8/1/1/15  beam gained end",
+     "litolff p8 8/1/1/15  blue gained guessed",
+     "litolff p8 8/1/1/15  blue gained guessed",
+     "litolff p8 8/1/1/15  blue gained guessed",
+     "litolff p8 8/1/1/15  blue gained guessed",
+     "litolff p8 8/1/1/15  blue gained guessed",
+     "litolff p8 8/1/1/15  blue gained guessed",
+     "litolff p8 8/1/1/15  note gained eighth",
+     "litolff p8 8/1/1/15  note gained eighth",
+     "litolff p8 8/1/1/15  note gained eighth",
+     "litolff p8 8/1/1/15  note gained eighth",
+     "litolff p8 8/1/1/15  note gained eighth",
+     "litolff p8 8/1/1/15  note gained eighth",
+     "litolff p8 8/1/1/15  words gained unread"
+    ]
+   }
+  },
+  "brahms": {
+   "pages": [
+    2,
+    7,
+    12,
+    13,
+    24,
+    25
+   ],
+   "counts": {
+    "note": {
+     "gained": 15,
+     "lost": 0,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 5,
+     "lost": 0,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 12,
+     "lost": 0,
+     "changed": 0
+    },
+    "articulation": {
+     "gained": 10,
+     "lost": 0,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 2,
+     "lost": 0,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 2,
+     "lost": 20,
+     "changed": 0
+    },
+    "rest": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 2,
+     "lost": 8,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    5234,
+    5250
+   ],
+   "paired": 5234,
+   "red_bars": [
+    73,
+    75
+   ],
+   "notes_not_written": [
+    2377,
+    2361
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 9643,
+     "same": 9635,
+     "differ": 8,
+     "first_differ": [
+      "glyph/13/1/10/5/0",
+      "glyph/13/1/10/5/4",
+      "glyph/13/1/10/9/2",
+      "glyph/13/1/10/9/5",
+      "glyph/7/0/5/3/1",
+      "glyph/7/1/2/10/12",
+      "glyph/7/1/2/10/14",
+      "glyph/7/1/2/3/5"
+     ]
+    },
+    "on": {
+     "stored": 9643,
+     "same": 9620,
+     "differ": 23,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/13/1/10/5/0",
+      "glyph/13/1/10/5/4",
+      "glyph/13/1/10/9/2",
+      "glyph/13/1/10/9/5",
+      "glyph/24/1/10/7/7",
+      "glyph/24/1/11/8/4",
+      "glyph/24/1/11/8/5",
+      "glyph/24/1/9/7/3"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 229,
+    "matched": {
+     "off": {
+      "key": 379,
+      "place_no_mark": 27,
+      "place": 7,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 379,
+      "place_no_mark": 27,
+      "place": 7,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    580.6,
+    581.0
+   ],
+   "unjudged": {
+    "n": 71,
+    "judged": 1,
+    "no_place": 5,
+    "by_kind": {
+     "note": 15,
+     "accidental": 5,
+     "beam": 12,
+     "articulation": 10,
+     "flag": 2,
+     "blue": 21,
+     "rest": 1,
+     "words": 5
+    },
+    "places": [
+     "brahms p7 7/1/8/1  beam gained begin",
+     "brahms p7 7/1/8/1  beam gained end",
+     "brahms p7 7/1/8/1  blue lost guessed",
+     "brahms p7 7/1/8/1  blue lost guessed",
+     "brahms p7 7/1/8/1  blue lost guessed",
+     "brahms p7 7/1/8/1  blue lost guessed",
+     "brahms p7 7/1/8/1  note gained eighth",
+     "brahms p7 7/1/8/1  note gained eighth",
+     "brahms p7 7/1/8/1  words lost unread",
+     "brahms p12 12/0/12/12  accidental gained flat",
+     "brahms p12 12/0/12/12  articulation gained staccato",
+     "brahms p12 12/0/12/12  articulation gained staccato",
+     "brahms p12 12/0/12/12  beam gained begin",
+     "brahms p12 12/0/12/12  beam gained end",
+     "brahms p12 12/0/12/12  blue lost guessed",
+     "brahms p12 12/0/12/12  blue lost guessed",
+     "brahms p12 12/0/12/12  blue lost guessed",
+     "brahms p12 12/0/12/12  note gained eighth",
+     "brahms p12 12/0/12/12  note gained eighth",
+     "brahms p24 24/1/9/7  accidental gained sharp",
+     "brahms p24 24/1/9/7  articulation gained staccatissimo",
+     "brahms p24 24/1/9/7  articulation gained staccato",
+     "brahms p24 24/1/9/7  beam gained begin",
+     "brahms p24 24/1/9/7  beam gained end",
+     "brahms p24 24/1/9/7  blue lost guessed",
+     "brahms p24 24/1/9/7  blue lost guessed",
+     "brahms p24 24/1/9/7  blue lost guessed",
+     "brahms p24 24/1/9/7  blue lost guessed",
+     "brahms p24 24/1/9/7  note gained eighth",
+     "brahms p24 24/1/9/7  note gained eighth",
+     "brahms p24 24/1/9/7  words lost unread",
+     "brahms p24 24/1/10/7  blue lost guessed",
+     "brahms p24 24/1/10/7  blue lost guessed",
+     "brahms p24 24/1/10/7  blue lost guessed",
+     "brahms p24 24/1/10/7  blue lost guessed",
+     "brahms p24 24/1/10/7  flag gained eighth",
+     "brahms p24 24/1/10/7  note gained eighth",
+     "brahms p24 24/1/11/8  articulation gained staccatissimo",
+     "brahms p24 24/1/11/8  articulation gained staccato",
+     "brahms p24 24/1/11/8  beam gained begin",
+     "brahms p24 24/1/11/8  beam gained end",
+     "brahms p24 24/1/11/8  note gained eighth",
+     "brahms p24 24/1/11/8  note gained eighth",
+     "brahms p24 24/1/11/8  words lost unread note",
+     "brahms p24 24/1/11/8  words lost unread note",
+     "brahms p25 25/0/11/0  accidental gained sharp",
+     "brahms p25 25/0/11/0  articulation gained staccatissimo",
+     "brahms p25 25/0/11/0  beam gained begin",
+     "brahms p25 25/0/11/0  beam gained end",
+     "brahms p25 25/0/11/0  blue gained guessed",
+     "brahms p25 25/0/11/0  blue lost guessed",
+     "brahms p25 25/0/11/0  blue lost guessed",
+     "brahms p25 25/0/11/0  blue lost guessed",
+     "brahms p25 25/0/11/0  note gained eighth",
+     "brahms p25 25/0/11/0  note gained eighth",
+     "brahms p25 25/0/11/0  words lost unread",
+     "brahms p25 25/0/11/1  accidental gained natural",
+     "brahms p25 25/0/11/1  accidental gained natural",
+     "brahms p25 25/0/11/1  articulation gained staccatissimo",
+     "brahms p25 25/0/11/1  articulation gained staccatissimo",
+     "brahms p25 25/0/11/1  articulation gained staccato",
+     "brahms p25 25/0/11/1  beam gained begin",
+     "brahms p25 25/0/11/1  beam gained end",
+     "brahms p25 25/0/11/1  blue gained guessed",
+     "brahms p25 25/0/11/1  blue lost guessed",
+     "brahms p25 25/0/11/1  flag gained eighth",
+     "brahms p25 25/0/11/1  note gained eighth",
+     "brahms p25 25/0/11/1  note gained eighth",
+     "brahms p25 25/0/11/1  note gained eighth",
+     "brahms p25 25/0/11/1  note gained quarter",
+     "brahms p25 25/0/11/1  rest gained eighth"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_THIN_BEAM_ENDS_AT_ITS_STEMS: read in staged/beam_strokes.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/l368/sample.json (a development control)"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 1000.8
+}
