@@ -1,0 +1,900 @@
+[
+ {
+  "tile": 1,
+  "page": 7,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "129",
+  "cell": 7,
+  "onset": "1",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "C6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   1623.525,
+   2043.36,
+   1648.015,
+   2064.44
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 2,
+  "page": 12,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "205",
+  "cell": 9,
+  "onset": "1/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "F6",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "F6",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   2004.7275,
+   2138.035,
+   2028.195,
+   2159.77
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 3,
+  "page": 4,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "44",
+  "cell": 12,
+  "onset": "1",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   },
+   {
+    "voice": "2",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   2199.67,
+   2097.545,
+   2223.7675,
+   2119.28
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 4,
+  "page": 8,
+  "system": 1,
+  "staff": 1,
+  "part": "P2",
+  "instrument": "Oboe",
+  "bar": "175",
+  "cell": 13,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "A-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "A-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   1734.8,
+   2055.8625,
+   1757.795,
+   2076.81
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 5,
+  "page": 4,
+  "system": 1,
+  "staff": 1,
+  "part": "P2",
+  "instrument": "Oboe",
+  "bar": "45",
+  "cell": 13,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "B-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "B-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   2374.1275,
+   2275.94,
+   2396.65,
+   2300.0375
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 6,
+  "page": 4,
+  "system": 1,
+  "staff": 1,
+  "part": "P2",
+  "instrument": "Oboe",
+  "bar": "46",
+  "cell": 14,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "G5",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 G5 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2491.42,
+   2296.8875,
+   2514.5725,
+   2317.9925
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 7,
+  "page": 4,
+  "system": 1,
+  "staff": 2,
+  "part": "P3",
+  "instrument": "Clarinet",
+  "bar": "44",
+  "cell": 12,
+  "onset": "3/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "A5",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "A5",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2259.3625,
+   2418.87,
+   2283.9325,
+   2442.495
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 8,
+  "page": 4,
+  "system": 1,
+  "staff": 2,
+  "part": "P3",
+  "instrument": "Clarinet",
+  "bar": "44",
+  "cell": 12,
+  "onset": "1/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "A5",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "A5",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2203.6075,
+   2421.8625,
+   2228.65,
+   2443.755
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 9,
+  "page": 4,
+  "system": 1,
+  "staff": 2,
+  "part": "P3",
+  "instrument": "Clarinet",
+  "bar": "44",
+  "cell": 12,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "F5",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": true,
+    "off_had": "the other voice already written: voice 1 F5 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2145.6475,
+   2439.03,
+   2170.2175,
+   2462.34
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 10,
+  "page": 4,
+  "system": 1,
+  "staff": 2,
+  "part": "P3",
+  "instrument": "Clarinet",
+  "bar": "44",
+  "cell": 12,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "A4",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 A4 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2145.0175,
+   2479.035,
+   2169.9025,
+   2498.88
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 11,
+  "page": 4,
+  "system": 1,
+  "staff": 3,
+  "part": "P4",
+  "instrument": "Bassoon",
+  "bar": "45",
+  "cell": 13,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "E-14",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 E-14 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2313.805,
+   2573.0225,
+   2337.9025,
+   2595.23
+  ],
+  "clef_in_force": "clefF",
+  "clef_pasted": true
+ },
+ {
+  "tile": 12,
+  "page": 4,
+  "system": 1,
+  "staff": 9,
+  "part": "P10",
+  "instrument": "Viola",
+  "bar": "40",
+  "cell": 8,
+  "onset": "3/2",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "G3",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 G3 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   1693.4375,
+   3440.36,
+   1716.7475,
+   3458.945
+  ],
+  "clef_in_force": "(not detected; first 110px of the system start)",
+  "clef_pasted": true
+ },
+ {
+  "tile": 13,
+  "page": 5,
+  "system": 0,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "48",
+  "cell": 1,
+  "onset": "1/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   738.4,
+   390.84,
+   761.92,
+   409.72
+  ],
+  "clef_in_force": "clefG (same part, system 1 of page 4; none detected at this staff)",
+  "clef_pasted": true
+ },
+ {
+  "tile": 14,
+  "page": 5,
+  "system": 0,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "48",
+  "cell": 1,
+  "onset": "3/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   785.44,
+   391.64,
+   809.92,
+   411.15999999999997
+  ],
+  "clef_in_force": "clefG (same part, system 1 of page 4; none detected at this staff)",
+  "clef_pasted": true
+ },
+ {
+  "tile": 15,
+  "page": 5,
+  "system": 0,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "48",
+  "cell": 1,
+  "onset": "1",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "G6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   764.3199999999999,
+   394.84,
+   783.36,
+   409.4
+  ],
+  "clef_in_force": "clefG (same part, system 1 of page 4; none detected at this staff)",
+  "clef_pasted": true
+ },
+ {
+  "tile": 16,
+  "page": 5,
+  "system": 0,
+  "staff": 3,
+  "part": "P4",
+  "instrument": "Bassoon",
+  "bar": "50",
+  "cell": 3,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "G3",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 G3 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   992.795,
+   996.9300000000001,
+   1017.13,
+   1014.91
+  ],
+  "clef_in_force": "clefF",
+  "clef_pasted": true
+ },
+ {
+  "tile": 17,
+  "page": 7,
+  "system": 0,
+  "staff": 3,
+  "part": "P4",
+  "instrument": "Bassoon",
+  "bar": "117",
+  "cell": 12,
+  "onset": "1",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "F14",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "F14",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   1969.48,
+   798.08,
+   1989.96,
+   817.12
+  ],
+  "clef_in_force": "clefF",
+  "clef_pasted": true
+ },
+ {
+  "tile": 18,
+  "page": 7,
+  "system": 0,
+  "staff": 3,
+  "part": "P4",
+  "instrument": "Bassoon",
+  "bar": "117",
+  "cell": 12,
+  "onset": "3/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "F14",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "F14",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   1996.2,
+   799.84,
+   2017.0,
+   821.76
+  ],
+  "clef_in_force": "clefF",
+  "clef_pasted": true
+ },
+ {
+  "tile": 19,
+  "page": 8,
+  "system": 1,
+  "staff": 1,
+  "part": "P2",
+  "instrument": "Oboe",
+  "bar": "175",
+  "cell": 13,
+  "onset": "1",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "A-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "A-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   1794.1775,
+   2054.445,
+   1819.22,
+   2075.55
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 20,
+  "page": 8,
+  "system": 1,
+  "staff": 1,
+  "part": "P2",
+  "instrument": "Oboe",
+  "bar": "177",
+  "cell": 15,
+  "onset": "3/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "A-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   },
+   {
+    "voice": "2",
+    "pitch": "A-15",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "both_voices_new"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2096.825,
+   2054.13,
+   2119.19,
+   2076.18
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 21,
+  "page": 12,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "205",
+  "cell": 9,
+  "onset": "3/2",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "E-16",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   },
+   {
+    "voice": "2",
+    "pitch": "E-16",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   2057.805,
+   2138.5075,
+   2082.5325,
+   2161.975
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 22,
+  "page": 12,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "205",
+  "cell": 9,
+  "onset": "1",
+  "written_with_flag_on": [
+   {
+    "voice": "1",
+    "pitch": "D6",
+    "value": "eighth",
+    "dots": [],
+    "blue": true,
+    "chord": false,
+    "off_had": "nothing at this place",
+    "category": "no_sibling"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   2030.2425,
+   2147.0125,
+   2050.0875,
+   2162.92
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 23,
+  "page": 12,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "205",
+  "cell": 9,
+  "onset": "0",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "C6",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 C6 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": true,
+  "reader_box_px600dpi": [
+   1942.3575,
+   2152.84,
+   1967.8725,
+   2174.575
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ },
+ {
+  "tile": 24,
+  "page": 12,
+  "system": 1,
+  "staff": 0,
+  "part": "P1",
+  "instrument": "Flute",
+  "bar": "206",
+  "cell": 10,
+  "onset": "1/2",
+  "written_with_flag_on": [
+   {
+    "voice": "2",
+    "pitch": "G5",
+    "value": "eighth",
+    "dots": [],
+    "blue": false,
+    "chord": false,
+    "off_had": "the other voice already written: voice 1 G5 eighth",
+    "category": "second_voice_of_unison_already_written"
+   }
+  ],
+  "bar_newly_red": false,
+  "reader_box_px600dpi": [
+   2154.3775,
+   2181.19,
+   2176.7425,
+   2202.1375
+  ],
+  "clef_in_force": "clefG",
+  "clef_pasted": true
+ }
+]

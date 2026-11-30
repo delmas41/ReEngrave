@@ -1,0 +1,33 @@
+{
+ "sheet": "unison_second_voice_litolff_24.png",
+ "question": "Does the boxed head have two stems (up and down), and what is its value?",
+ "judged_by": "Sean",
+ "date": "2026-11-29",
+ "answers": {
+  "1": "two stems, eighth",
+  "2": "two stems, eighth",
+  "3": "two stems, eighth",
+  "4": "two stems, eighth",
+  "5": "two stems, eighth",
+  "6": "two stems, eighth",
+  "7": "two stems, eighth",
+  "8": "two stems, eighth",
+  "9": "one stem going down, eighth; two notes on a single stem with one flag at the bottom (same chord as tile 10)",
+  "10": "same chord as tile 9: one stem down, eighth, the other note of the two on that stem",
+  "11": "two stems, eighth",
+  "12": "a single eighth note with one stem going down",
+  "13": "two stems, eighth",
+  "14": "two stems, eighth",
+  "15": "two stems, eighth",
+  "16": "two stems, eighth",
+  "17": "two stems, eighth",
+  "18": "two stems, eighth",
+  "19": "two stems, eighth",
+  "20": "two stems, eighth",
+  "21": "two stems, eighth",
+  "22": "two stems, eighth",
+  "23": "two stems, eighth",
+  "24": "two stems, eighth"
+ },
+ "score_ours": "value written (eighth) right 24/24. Two stems: 21 of 24. On tiles 9, 10 and 12 the head has ONE stem and OMR_TWO_STEMS_ONE_VALUE wrote a second voice that is not printed (3 wrong second voices). On tiles 1, 13 and 22 the head has two stems and only one voice was written (incomplete, not wrong). Manager's own look before sending ('many look like single-stem beamed eighths') was WRONG on 21 tiles."
+}
