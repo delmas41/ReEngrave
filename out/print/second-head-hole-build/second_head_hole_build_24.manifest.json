@@ -1,0 +1,612 @@
+{
+ "question": "Second head on this stem: yes or no?",
+ "box_is": "the exact box the 2.364 reader filed: the ring of ink round the hole it read as the second head (orange, 7 px, inner edge on the box)",
+ "population": "newly written heads (ON arm, written blue) on Litolff pp 2/8/10 (+ context page 1) and Brahms p12, minus every place Sean already judged",
+ "n_population": 9,
+ "seed": 2364,
+ "tiles": [
+  {
+   "plate": "litolff",
+   "page": 8,
+   "glyph": "glyph/8/1/6/18/9",
+   "box": [
+    2483.0,
+    2928.08,
+    2511.96,
+    2949.04
+   ],
+   "ring": [
+    2483,
+    2928,
+    2512,
+    2949
+   ],
+   "partner": "glyph/8/1/6/18/3",
+   "pitch": "C5",
+   "staff_index": 15,
+   "crop_page_px": [
+    2401,
+    2866,
+    2593,
+    3010
+   ],
+   "tile": {
+    "scale_final": 3.776,
+    "tile_px": [
+     725,
+     544
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     309.64,
+     234.42,
+     418.99,
+     313.56
+    ],
+    "rect_inner_px": [
+     310,
+     234,
+     418,
+     313
+    ],
+    "rect_outer_px": [
+     303,
+     227,
+     425,
+     320
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     109.4,
+     79.1
+    ]
+   },
+   "tile_number": 1,
+   "orange_outer_read_back": [
+    303,
+    227,
+    425,
+    320
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 10,
+   "glyph": "glyph/10/1/1/9/11",
+   "box": [
+    1903.01,
+    2228.0525,
+    1925.06,
+    2249.0
+   ],
+   "ring": [
+    1903,
+    2228,
+    1925,
+    2249
+   ],
+   "partner": "glyph/10/1/1/9/5",
+   "pitch": "G5",
+   "staff_index": 12,
+   "crop_page_px": [
+    1819,
+    2210,
+    2008,
+    2351
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     322.26,
+     69.25,
+     406.84,
+     149.6
+    ],
+    "rect_inner_px": [
+     322,
+     69,
+     406,
+     149
+    ],
+    "rect_outer_px": [
+     315,
+     62,
+     413,
+     156
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     84.6,
+     80.4
+    ]
+   },
+   "tile_number": 2,
+   "orange_outer_read_back": [
+    315,
+    62,
+    413,
+    156
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 8,
+   "glyph": "glyph/8/1/0/18/18",
+   "box": [
+    2483.0025,
+    1952.0375,
+    2509.935,
+    1972.04
+   ],
+   "ring": [
+    2483,
+    1952,
+    2510,
+    1972
+   ],
+   "partner": "glyph/8/1/0/18/7",
+   "pitch": "C5",
+   "staff_index": 9,
+   "crop_page_px": [
+    2401,
+    1896,
+    2590,
+    2037
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     314.56,
+     214.96,
+     417.87,
+     291.69
+    ],
+    "rect_inner_px": [
+     315,
+     215,
+     417,
+     291
+    ],
+    "rect_outer_px": [
+     308,
+     208,
+     424,
+     298
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     103.3,
+     76.7
+    ]
+   },
+   "tile_number": 3,
+   "orange_outer_read_back": [
+    308,
+    208,
+    424,
+    298
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 8,
+   "glyph": "glyph/8/1/4/8/6",
+   "box": [
+    1234.98,
+    2563.0425,
+    1254.9825,
+    2582.1
+   ],
+   "ring": [
+    1235,
+    2563,
+    1255,
+    2582
+   ],
+   "partner": "glyph/8/1/4/8/1",
+   "pitch": "E5",
+   "staff_index": 13,
+   "crop_page_px": [
+    1150,
+    2530,
+    1339,
+    2671
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     325.98,
+     126.75,
+     402.71,
+     199.85
+    ],
+    "rect_inner_px": [
+     326,
+     127,
+     402,
+     199
+    ],
+    "rect_outer_px": [
+     319,
+     120,
+     409,
+     206
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     76.7,
+     73.1
+    ]
+   },
+   "tile_number": 4,
+   "orange_outer_read_back": [
+    319,
+    120,
+    409,
+    206
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 1,
+   "glyph": "glyph/1/0/3/6/8",
+   "box": [
+    1480.98,
+    1632.985,
+    1511.05,
+    1653.91
+   ],
+   "ring": [
+    1481,
+    1633,
+    1511,
+    1654
+   ],
+   "partner": "glyph/1/0/3/6/5",
+   "pitch": "G3",
+   "staff_index": 3,
+   "crop_page_px": [
+    1403,
+    1596,
+    1589,
+    1736
+   ],
+   "tile": {
+    "scale_final": 3.8978,
+    "tile_px": [
+     725,
+     545
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     303.95,
+     144.16,
+     421.16,
+     225.72
+    ],
+    "rect_inner_px": [
+     304,
+     144,
+     420,
+     225
+    ],
+    "rect_outer_px": [
+     297,
+     137,
+     427,
+     232
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     117.2,
+     81.6
+    ]
+   },
+   "tile_number": 5,
+   "orange_outer_read_back": [
+    297,
+    137,
+    427,
+    232
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "glyph": "glyph/2/1/4/14/12",
+   "box": [
+    2467.0175,
+    2731.9875,
+    2487.965,
+    2746.95
+   ],
+   "ring": [
+    2467,
+    2732,
+    2488,
+    2747
+   ],
+   "partner": "glyph/2/1/4/14/6",
+   "pitch": "C5",
+   "staff_index": 15,
+   "crop_page_px": [
+    2382,
+    2667,
+    2571,
+    2808
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     326.13,
+     249.29,
+     406.48,
+     306.69
+    ],
+    "rect_inner_px": [
+     326,
+     249,
+     405,
+     306
+    ],
+    "rect_outer_px": [
+     319,
+     242,
+     412,
+     313
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     80.4,
+     57.4
+    ]
+   },
+   "tile_number": 6,
+   "orange_outer_read_back": [
+    319,
+    242,
+    412,
+    313
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 10,
+   "glyph": "glyph/10/1/1/10/9",
+   "box": [
+    2062.035,
+    2228.9975,
+    2082.0375,
+    2249.0
+   ],
+   "ring": [
+    2062,
+    2229,
+    2082,
+    2249
+   ],
+   "partner": "glyph/10/1/1/10/6",
+   "pitch": "G5",
+   "staff_index": 12,
+   "crop_page_px": [
+    1977,
+    2210,
+    2166,
+    2351
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     326.19,
+     72.87,
+     402.92,
+     149.6
+    ],
+    "rect_inner_px": [
+     326,
+     73,
+     402,
+     149
+    ],
+    "rect_outer_px": [
+     319,
+     66,
+     409,
+     156
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     76.7,
+     76.7
+    ]
+   },
+   "tile_number": 7,
+   "orange_outer_read_back": [
+    319,
+    66,
+    409,
+    156
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 10,
+   "glyph": "glyph/10/1/2/4/6",
+   "box": [
+    1065.9575,
+    2408.0275,
+    1086.905,
+    2428.975
+   ],
+   "ring": [
+    1066,
+    2408,
+    1087,
+    2429
+   ],
+   "partner": "glyph/10/1/2/4/5",
+   "pitch": "A4",
+   "staff_index": 13,
+   "crop_page_px": [
+    981,
+    2338,
+    1170,
+    2479
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     325.9,
+     268.62,
+     406.25,
+     348.98
+    ],
+    "rect_inner_px": [
+     326,
+     269,
+     405,
+     348
+    ],
+    "rect_outer_px": [
+     319,
+     262,
+     412,
+     355
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     80.4,
+     80.4
+    ]
+   },
+   "tile_number": 8,
+   "orange_outer_read_back": [
+    319,
+    262,
+    412,
+    355
+   ],
+   "exact": true
+  },
+  {
+   "plate": "litolff",
+   "page": 10,
+   "glyph": "glyph/10/1/9/4/2",
+   "box": [
+    1065.9575,
+    3456.0375,
+    1093.9925,
+    3481.08
+   ],
+   "ring": [
+    1066,
+    3456,
+    1094,
+    3481
+   ],
+   "partner": "glyph/10/1/9/4/0",
+   "pitch": "F3",
+   "staff_index": 20,
+   "crop_page_px": [
+    985,
+    3369,
+    1174,
+    3510
+   ],
+   "tile": {
+    "scale_final": 3.836,
+    "tile_px": [
+     725,
+     541
+    ],
+    "mid_width": 900
+   },
+   "rect": {
+    "box_tile_px": [
+     310.55,
+     333.87,
+     418.09,
+     429.94
+    ],
+    "rect_inner_px": [
+     311,
+     334,
+     417,
+     429
+    ],
+    "rect_outer_px": [
+     304,
+     327,
+     424,
+     436
+    ],
+    "line_px": 7,
+    "box_size_final_px": [
+     107.5,
+     96.1
+    ]
+   },
+   "tile_number": 9,
+   "orange_outer_read_back": [
+    304,
+    327,
+    424,
+    436
+   ],
+   "exact": true
+  }
+ ]
+}
