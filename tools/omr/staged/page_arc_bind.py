@@ -122,6 +122,24 @@ def join_by_height_enabled() -> bool:
     return _flag_on(ENV_JOIN_BY_HEIGHT)
 
 
+# ── ROADMAP 2.369 (1): AN ARC TRACED ON THE PAGE NEEDS NO DETECTOR BOX TO BE WRITTEN ─────────────────────────────────────────────────────────
+#
+# THE RULE (Sean 2026-11-29: "I feel like we should get rid of the rule that throws them away and find another way to rule out bad arcs - not put
+# everything in blue"; page-facts 2026-10-30: a detector box in a cell is only a witness to an arc, never the mark): a tie or slur traced along its own
+# ink goes through the same binder whether or not a detector arc box agrees with it, and where the binder joins it to two notes it is written PLAIN,
+# like any other arc. NEVER: an arc written in blue because no box agreed (a box is a witness, not a reading); never a run the binder refuses.
+#
+# THE CAUSE (2.369 step 0, 20261127-night): 2.274 step 2 (2026-11-08) wrote only witnessed runs, on the lane's own look at 50 runs; Sean judged 48
+# unwitnessed runs at random: 40 whole ties or slurs, 3 pieces of real arcs, 5 another mark's ink. The 5 are ruled out by what they are
+# (`OMR_ARC_NOT_ANOTHER_MARKS_INK`), never by the want of a box.
+ENV_NO_DETECTOR_BOX = "OMR_ARC_NEEDS_NO_DETECTOR_BOX"
+
+
+def needs_no_detector_box() -> bool:
+    """`OMR_ARC_NEEDS_NO_DETECTOR_BOX` (ROADMAP 2.369), default ON since 2026-11-30 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV_NO_DETECTOR_BOX, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
 def pair_by_height(rights: Sequence[Dict[str, Any]], lefts: Sequence[Dict[str, Any]]) -> List[Tuple[int, int]]:
     """ROADMAP 2.358 (iii): `(i, j)` for each right-edge piece `rights[i]` and left-edge piece `lefts[j]` that are each other's ONLY match: the same
     `shape` (`above` / `below`, the binder's curve side) and `y_end_spaces` (the end's height below its own staff's top line) within `JOIN_HEIGHT_SPACES`.

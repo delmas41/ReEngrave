@@ -14,7 +14,9 @@ from tools.omr.staged.adjudicators import rhythm as RH
 
 class TestTheClaimRenamesTheCauseOnly(unittest.TestCase):
     def test_barline_is_shape_equivalent_and_a_later_layer_is_not(self):
-        self.assertEqual(CF.SHAPE_EQUIVALENT_REASONS, ("claimed_by:barline",))
+        # ROADMAP 2.371 part 1 adds the later marks' claims (a box refused by a dot's / a dynamic's settled ink was `too_narrow` before)
+        self.assertEqual(CF.SHAPE_EQUIVALENT_REASONS[0], "claimed_by:barline")
+        self.assertNotIn("claimed_by:page_claim", CF.SHAPE_EQUIVALENT_REASONS)
         self.assertIn("claimed_by:page_claim", RH.NOT_A_NOTE_REFUSALS)       # a slash's ink has no duration
         self.assertNotIn("claimed_by:barline", RH.NOT_A_NOTE_REFUSALS)       # a barline sliver keeps the duration view its too_narrow had
 

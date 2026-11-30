@@ -4114,7 +4114,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # ⚠️ Both halves of a tie a barline cut name the SAME pair; the file
         # writes it once. Counted as written information, not as a drop.
         counters["tie_arcs_naming_an_already_named_pair"] += sum(
-            len(arcs) - 1 for arcs in record_ties["pairs"].values())
+            max(0, len(arcs) - 1) for arcs in record_ties["pairs"].values())          # 2.369: a page run no box witnessed names its pair with no box
     # ROADMAP 2.343 (r2: slurs, the word `arc` where the kind is unread): every arc the file did not write that has a written note to stand on is marked there
     _halves = list(halves) + list((record_ties or {}).get("half_written", ()))
     _unwritten = {("slur", c) for c in bound_slurs if c not in bound_written}
@@ -7912,6 +7912,9 @@ _NOT_A_GAP_REASONS = frozenset({
     # ROADMAP 2.277 (flag OMR_CLAIM_FINAL): a box mostly on a barline's / a later layer's claimed ink is that mark's ink
     "not_a_notehead:claimed_by:barline", "not_a_rest:claimed_by:barline",
     "not_a_notehead:claimed_by:page_claim", "not_a_rest:claimed_by:page_claim",
+    # ROADMAP 2.371 part 1 (flag OMR_HEAD_ON_ANOTHER_MARKS_INK; never a fate with it OFF): a head box on a later mark's settled ink is that mark's ink
+    "not_a_notehead:claimed_by:dot", "not_a_notehead:claimed_by:dynamic", "not_a_notehead:claimed_by:rest",
+    "not_a_notehead:claimed_by:accidental", "not_a_notehead:claimed_by:articulation", "not_a_notehead:claimed_by:text", "not_a_notehead:claimed_by:beam",
     "cell_past_the_last_bar", "bar_count_not_decided",
     "staff_not_identified", "owner_staff_has_no_measures",
     "relocation_collides",
@@ -7921,7 +7924,11 @@ _NOT_A_GAP_REASONS = frozenset({
 #: ROADMAP 2.277: the fates of a box refused BY a barline's / a later layer's claimed ink (in `_NOT_A_GAP_REASONS`: no unread gap)
 _CLAIM_GAP_REASONS = frozenset({
     "not_a_notehead:claimed_by:barline", "not_a_rest:claimed_by:barline",
-    "not_a_notehead:claimed_by:page_claim", "not_a_rest:claimed_by:page_claim"})
+    "not_a_notehead:claimed_by:page_claim", "not_a_rest:claimed_by:page_claim",
+    # ROADMAP 2.371 part 1: a later mark's settled ink
+    "not_a_notehead:claimed_by:dot", "not_a_notehead:claimed_by:dynamic", "not_a_notehead:claimed_by:rest",
+    "not_a_notehead:claimed_by:accidental", "not_a_notehead:claimed_by:articulation", "not_a_notehead:claimed_by:text",
+    "not_a_notehead:claimed_by:beam"})
 
 
 def _mark_claimed_gap_events(events: List[Dict[str, Any]]) -> int:

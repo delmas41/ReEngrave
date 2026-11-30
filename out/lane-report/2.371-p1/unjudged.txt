@@ -1,0 +1,3 @@
+litolff p10 10/1/8/6  blue gained guessed
+litolff p10 10/1/8/6  flag gained eighth
+litolff p10 10/1/8/6  note gained eighth

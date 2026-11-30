@@ -1,0 +1,26 @@
+LANE REPORT  OMR_HEAD_ON_ANOTHER_MARKS_INK (OFF=0 ON=1)  --from adjudicate
+  OMR_HEAD_ON_ANOTHER_MARKS_INK: read in staged/adjudicators/aug_dot_join.py, staged/adjudicators/ink_consult.py, staged/adjudicators/notehead_precision.py, staged/claim_final.py ... -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/l371/sample.json (a development control)
+
+litolff  pages [4, 6, 10, 12, 13, 14]  (4748 notes+rests OFF, 4749 ON, 4748 paired)
+  file:   notes +1 | flags +1 | blue marks +1
+  red bars 150 -> 150 | notes not written 2191 -> 2190
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 16 / ON 16 of 7703 (e.g. glyph/4/1/1/13/1, glyph/4/1/1/13/4, glyph/4/1/1/13/5)
+  Sean's judged answers (262 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 11 (at another id than asked 0) | by id key, no position 388 | position but no mark here 16
+  NOT JUDGED: 3 changed places no tile of Sean's covers (0 are covered; 0 have no page place): blue 1, flag 1, note 1 -> unjudged.txt
+
+brahms  pages [1, 3, 8, 11, 16]  (4039 notes+rests OFF, 4039 ON, 4039 paired)
+  file:   rests +1 | words -1
+  red bars 103 -> 103 | notes not written 2382 -> 2382
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 8 / ON 9 of 7943 (e.g. glyph/1/0/0/4/11, glyph/1/0/0/4/13, glyph/1/0/0/4/33)
+  Sean's judged answers (270 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 7 (at another id than asked 2) | by id key, no position 383 | position but no mark here 27
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 2 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 1 (1 from the changes, 0 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 970 s
