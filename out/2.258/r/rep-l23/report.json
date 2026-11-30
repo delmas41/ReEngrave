@@ -1,0 +1,144 @@
+{
+ "flags": [
+  [
+   "OMR_ARC_ONE_CURVE",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    3
+   ],
+   "counts": {
+    "slur": {
+     "gained": 24,
+     "lost": 0,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 0,
+     "lost": 8,
+     "changed": 0
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 3
+    }
+   },
+   "hosts": [
+    1249,
+    1249
+   ],
+   "paired": 1249,
+   "red_bars": [
+    0,
+    0
+   ],
+   "notes_not_written": [
+    392,
+    392
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "scored": 210,
+    "matched": {
+     "off": {
+      "key": 361,
+      "place": 5,
+      "place_moved_id": 2,
+      "place_no_mark": 3
+     },
+     "on": {
+      "key": 361,
+      "place": 5,
+      "place_moved_id": 2,
+      "place_no_mark": 3
+     }
+    },
+    "same_music": [],
+    "not_found": [
+     {
+      "item": "2.75-review",
+      "tile": "litolff_04",
+      "subject": "glyph/2/0/7/9/0",
+      "answer": "Tie",
+      "now": "read as slur (slur)",
+      "was": "worse",
+      "why": "no written event at that place in the OFF file"
+     }
+    ],
+    "invented_removed": []
+   },
+   "seconds": [
+    4.7,
+    4.6
+   ],
+   "unjudged": {
+    "n": 32,
+    "judged": 3,
+    "no_place": 0,
+    "by_kind": {
+     "slur": 22,
+     "tie": 7,
+     "pitch": 3
+    },
+    "places": [
+     "litolff p2 2/0/8/14  tie lost start",
+     "litolff p2 2/0/8/15  pitch changed B-13 (was B3)",
+     "litolff p2 2/0/8/15  tie lost stop",
+     "litolff p2 2/1/1/10  slur gained start",
+     "litolff p2 2/1/1/10  slur gained start",
+     "litolff p2 2/1/1/10  tie lost start",
+     "litolff p3 3/0/1/1  slur gained start",
+     "litolff p3 3/0/1/1  slur gained start",
+     "litolff p3 3/0/1/1  tie lost start",
+     "litolff p3 3/0/1/2  slur gained stop",
+     "litolff p3 3/0/1/2  slur gained stop",
+     "litolff p3 3/0/1/2  tie lost stop",
+     "litolff p3 3/0/3/0  tie lost start",
+     "litolff p3 3/0/3/1  pitch changed B-12 (was B2)",
+     "litolff p3 3/0/3/1  slur gained start",
+     "litolff p3 3/0/3/1  tie lost stop",
+     "litolff p3 3/0/3/2  pitch changed B-12 (was B2)",
+     "litolff p3 3/0/3/2  slur gained stop",
+     "litolff p3 3/0/5/5  slur gained start",
+     "litolff p3 3/0/5/6  slur gained stop",
+     "litolff p3 3/1/2/4  slur gained start",
+     "litolff p3 3/1/2/4  slur gained start",
+     "litolff p3 3/1/2/5  slur gained stop",
+     "litolff p3 3/1/2/5  slur gained stop",
+     "litolff p3 3/1/2/6  slur gained start",
+     "litolff p3 3/1/2/7  slur gained stop",
+     "litolff p3 3/1/2/14  slur gained start",
+     "litolff p3 3/1/2/15  slur gained stop",
+     "litolff p3 3/1/6/4  slur gained start",
+     "litolff p3 3/1/6/5  slur gained stop",
+     "litolff p3 3/1/6/12  slur gained start",
+     "litolff p3 3/1/6/13  slur gained stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_ARC_ONE_CURVE: read in staged/adjudicators/ownership.py, staged/arc_claim.py, staged/arcs_system.py -> GATHER",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a8ed964f5bc0cc9cf/out/2.252r4/sample-l23.json (a development control)",
+  "cells LOADED from master cm-54ccb4729528 (litolff) for both arms"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 13.9
+}

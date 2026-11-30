@@ -1,0 +1,8 @@
+litolff p10 10/1/0/0  tie gained start
+litolff p10 10/1/0/1  tie gained stop
+litolff p10 10/1/4/9  slur gained start
+litolff p10 10/1/4/10  slur gained stop
+litolff p10 10/1/5/8  slur gained start
+litolff p10 10/1/5/9  slur gained stop
+litolff p11 11/0/7/12  slur gained start
+litolff p11 11/0/7/13  slur gained stop

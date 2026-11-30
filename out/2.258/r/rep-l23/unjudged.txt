@@ -1,0 +1,32 @@
+litolff p2 2/0/8/14  tie lost start
+litolff p2 2/0/8/15  pitch changed B-13 (was B3)
+litolff p2 2/0/8/15  tie lost stop
+litolff p2 2/1/1/10  slur gained start
+litolff p2 2/1/1/10  slur gained start
+litolff p2 2/1/1/10  tie lost start
+litolff p3 3/0/1/1  slur gained start
+litolff p3 3/0/1/1  slur gained start
+litolff p3 3/0/1/1  tie lost start
+litolff p3 3/0/1/2  slur gained stop
+litolff p3 3/0/1/2  slur gained stop
+litolff p3 3/0/1/2  tie lost stop
+litolff p3 3/0/3/0  tie lost start
+litolff p3 3/0/3/1  pitch changed B-12 (was B2)
+litolff p3 3/0/3/1  slur gained start
+litolff p3 3/0/3/1  tie lost stop
+litolff p3 3/0/3/2  pitch changed B-12 (was B2)
+litolff p3 3/0/3/2  slur gained stop
+litolff p3 3/0/5/5  slur gained start
+litolff p3 3/0/5/6  slur gained stop
+litolff p3 3/1/2/4  slur gained start
+litolff p3 3/1/2/4  slur gained start
+litolff p3 3/1/2/5  slur gained stop
+litolff p3 3/1/2/5  slur gained stop
+litolff p3 3/1/2/6  slur gained start
+litolff p3 3/1/2/7  slur gained stop
+litolff p3 3/1/2/14  slur gained start
+litolff p3 3/1/2/15  slur gained stop
+litolff p3 3/1/6/4  slur gained start
+litolff p3 3/1/6/5  slur gained stop
+litolff p3 3/1/6/12  slur gained start
+litolff p3 3/1/6/13  slur gained stop

@@ -1,0 +1,139 @@
+[
+ {
+  "plate": "litolff",
+  "page": 3,
+  "rg": "glyph/3/0/1/1/6",
+  "box": [
+   640.8825,
+   585.605,
+   660.885,
+   600.2525
+  ],
+  "role": "tie_lost_slur_gained",
+  "written": {
+   "off": [
+    {
+     "pitch": "F5",
+     "tie": []
+    }
+   ],
+   "on": [
+    {
+     "pitch": "F5",
+     "tie": []
+    }
+   ]
+  },
+  "tile": 1,
+  "crop_box": [
+   477,
+   498,
+   824,
+   687
+  ]
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "rg": "glyph/3/0/3/1/4",
+  "box": [
+   665.61,
+   907.58,
+   689.55,
+   924.905
+  ],
+  "role": "tie_lost",
+  "written": {
+   "off": [
+    {
+     "pitch": "B2",
+     "tie": [
+      "stop",
+      "start"
+     ]
+    }
+   ],
+   "on": [
+    {
+     "pitch": "Bb2",
+     "tie": [
+      "start"
+     ]
+    }
+   ]
+  },
+  "tile": 2,
+  "crop_box": [
+   504,
+   821,
+   850,
+   1010
+  ]
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "rg": "glyph/2/1/1/10/4",
+  "box": [
+   1958.84,
+   2273.6,
+   1985.08,
+   2292.48
+  ],
+  "role": "tie_lost_slur_gained",
+  "written": {
+   "off": [
+    {
+     "pitch": "Eb5",
+     "tie": []
+    }
+   ],
+   "on": [
+    {
+     "pitch": "Eb5",
+     "tie": []
+    }
+   ]
+  },
+  "tile": 3,
+  "crop_box": [
+   1798,
+   2188,
+   2145,
+   2377
+  ]
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "rg": "glyph/3/1/2/4/3",
+  "box": [
+   994.965,
+   2675.525,
+   1020.385,
+   2700.015
+  ],
+  "role": "dup",
+  "written": {
+   "off": [
+    {
+     "pitch": "Bb2",
+     "tie": []
+    }
+   ],
+   "on": [
+    {
+     "pitch": "Bb2",
+     "tie": []
+    }
+   ]
+  },
+  "tile": 4,
+  "crop_box": [
+   834,
+   2593,
+   1180,
+   2782
+  ]
+ }
+]

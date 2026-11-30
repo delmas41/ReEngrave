@@ -1,0 +1,34 @@
+[run]        1s  gather start  rss 5.19 GB  peak 5.19 GB
+[run]      117s  page 2 (1/2) prepare 0s gather 116s  rss 6.27 GB  peak 6.27 GB
+[run]      190s  page 3 (2/2) prepare 0s gather 73s  rss 6.6 GB  peak 6.6 GB
+[run]      191s  gather done 190s  rss 6.6 GB  peak 6.6 GB
+[run]      202s  adjudicate start  rss 6.6 GB  peak 6.6 GB
+[run]      219s  adjudicate done 17s  rss 6.91 GB  peak 6.91 GB
+[run]      219s  groups start  rss 6.91 GB  peak 6.91 GB
+[run]      219s  groups done 0s  rss 6.91 GB  peak 6.91 GB
+[run]      219s  evaluate start  rss 6.91 GB  peak 6.91 GB
+[run]      220s  evaluate done 1s  rss 6.92 GB  peak 6.92 GB
+[run]      220s  infer start  rss 6.93 GB  peak 6.93 GB
+[run]      220s  infer done 0s  rss 6.93 GB  peak 6.93 GB
+[run]      220s  evaluate_bounded start  rss 6.93 GB  peak 6.93 GB
+[run]      221s  evaluate_bounded done 1s  rss 6.94 GB  peak 6.94 GB
+[run] wrote out/2.258/g/litolff-p2-3.on.gathered.record.json: 0.07 GB in 1s, peak rss 7.1 GB
+wrote out/2.258/g/litolff-p2-3.on.gathered.record.json
+
+── ADJUDICATE ─────────────────────────────────────────
+  decided:   {'accidental_is_not_an_accidental': 121, 'accidental_owner': 47, 'arc_is_not_an_arc': 446, 'arc_kind': 441, 'arc_owner': 446, 'arpeggiato_is_not_an_arpeggiato': 166, 'articulation_is_not_an_articulation': 2, 'articulation_owner': 1, 'clef': 40, 'direction': 672, 'dot_role': 27, 'duration': 1347, 'dynamic': 663, 'dynamic_anchor': 41, 'dynamic_is_not_a_dynamic': 368, 'empty_bar_whole_rest': 26, 'event': 649, 'fermata_owner': 31, 'flag_is_not_a_flag': 20, 'glyph_owner': 1017, 'group_symbol': 4, 'head_ink_is_a_rest': 1, 'head_stem': 937, 'instrument': 25, 'key_signature': 22, 'keysig_marker_is_not_a_marker': 76, 'ledger_is_not_a_ledger': 1117, 'measure_partition': 41, 'notehead_is_a_whole_rest': 1184, 'notehead_is_an_eighth_rest': 2, 'notehead_is_not_a_notehead': 1176, 'onset_column': 4, 'part_key': 1, 'part_partition': 1, 'printed_bar_number': 4, 'rest_is_not_a_rest': 381, 'slot_index': 41, 'staff_group': 41, 'staff_ordinal': 41, 'stem_direction': 952, 'stem_head_contact': 430, 'stem_value': 319, 'stroke_owner': 672, 'system_key': 4, 'system_membership': 4, 'system_staff_count': 4, 'tie_pair': 124, 'unboxed_ink_is_a_rest': 175, 'unison_voices': 43, 'voices': 634}
+  abstained: {'accidental_owner': {'is_a_key_signature_marker': 66, 'no_candidate': 48, 'one_ink_absorbed': 9, 'owned_by_another_staff': 12, 'ambiguous_height': 1}, 'arc_kind': {'arc_ends_unread': 4, 'same_pitch_accidental_unread': 1}, 'articulation_owner': {'no_notehead': 1}, 'clef': {'no_candidates': 1}, 'dot_role': {'on_a_barline': 2, 'dot_role_ambiguous': 14, 'on_a_stroke': 1, 'ink_owned_by_another_mark': 2, 'no_notehead_or_rest_in_cell': 1}, 'duration': {'beam_discounted_uncertain': 36, 'owned_by_another_staff': 128, 'whole_class_filled_or_stemmed': 3, 'not_a_note_mark': 22, 'rest_stands_where_no_rest_hangs': 17, 'head_fill_from_ink': 6, 'beam_certain_not_joined': 3, 'wide_box_unread': 2, 'beams_ambiguous': 7, 'rest_slot_contradicts_class': 3, 'flags_disagree': 1, 'whole_class_filled_on_a_stem': 1}, 'dynamic': {'unspellable': 9}, 'empty_bar_whole_rest': {'not_found_by_search': 20}, 'endings': {'no_bracket': 4}, 'fermata_owner': {'no_carrier': 4}, 'glyph_owner': {'far_no_rungs': 2, 'tied': 11}, 'head_ink_is_a_rest': {'no_head_refused_on_the_ink': 200}, 'head_stem': {'no_stem': 182, 'unison_two_voices': 47, 'two_stems': 18}, 'instrument': {'no_evidence': 16}, 'key_signature': {'disagrees_with_system': 5, 'mixed_marker_kinds': 2, 'disagrees_with_part': 3, 'natural_markers': 2, 'no_evidence': 5, 'needs_clef': 1, 'run_fits_no_slot_table': 1}, 'ledger_is_not_a_ledger': {'rung_without_boxed_head': 2}, 'meter': {'bars_name_a_length_without_a_form': 4}, 'movement_spans': {'no_boundary_detected': 1}, 'notehead_is_an_eighth_rest': {'no_ink_under_box': 11, 'claimed_by_another_class': 3, 'not_refused_as_too_narrow': 3}, 'notehead_is_not_a_notehead': {'stem_end_ink_only': 6, 'wide_box_unread': 2}, 'notehead_position': {'no_page_shape': 292, 'ledger_not_read': 47}, 'pedal_owner': {'no_brace': 1}, 'repeat_barline': {'no_reading': 4}, 'rest_is_not_a_rest': {'whole_rest_hangs': 11}, 'stem_direction': {'stems_disagree': 81, 'no_stem': 151}, 'stem_head_contact': {'no_stem': 233, 'no_heads_read': 9}, 'stem_value': {'lone_head': 497, 'stem_levels_unread': 11, 'no_stem': 182, 'ambiguous_stem': 65, 'not_a_member': 110}, 'tie_pair': {'not_an_arc': 103, 'no_start_head': 7, 'no_stop_head': 8, 'not_a_tie': 160, 'enters_from_previous_system': 11, 'no_pair_at_one_position': 9, 'no_head_near_the_arc': 13, 'runs_off_the_system': 5, 'not_adjacent': 6}, 'unboxed_ink_is_a_rest': {'claimed_by_another_class': 9, 'shape_cannot_tell': 17}, 'unison_voices': {'not_a_unison': 1137, 'head_fill_disagrees': 1, 'head_refused': 2, 'one_voice_unmarked': 1}, 'unread_mark': {'no_ink_component_rows': 672}, 'voices': {'nothing_to_split': 23, 'no_voice_convention_fits': 15}, 'wedge_anchor': {'tip_unbound': 2, 'one_note_wedge': 1}}
+── GROUPS ─────────────────────────────────────────────
+  clef_across_systems: 19 facts, 40 witnesses, 15 uninformative, {'none': 0, 'single': 14, 'unanimous': 4, 'majority': 0, 'split': 1}
+  instrument_across_systems: 19 facts, 25 witnesses, 19 uninformative, {'none': 8, 'single': 11, 'unanimous': 0, 'majority': 0, 'split': 0}
+  key_signature_across_systems: 19 facts, 22 witnesses, 19 uninformative, {'none': 2, 'single': 17, 'unanimous': 0, 'majority': 0, 'split': 0}
+  measure_count_across_staves: 4 facts, 41 witnesses, 4 uninformative, {'none': 0, 'single': 4, 'unanimous': 0, 'majority': 0, 'split': 0}
+  meter_across_staves: 4 facts, 0 witnesses, 4 uninformative, {'none': 4, 'single': 0, 'unanimous': 0, 'majority': 0, 'split': 0}
+  staff_group_across_systems: 19 facts, 41 witnesses, 8 uninformative, {'none': 0, 'single': 8, 'unanimous': 11, 'majority': 0, 'split': 0}
+  ⚠️ witnessed_by_nobody (no witness spoke): ['meter_across_staves']
+  ⚠️ checked_nothing (never two independent signals -- corroborated NOTHING, however busy it looks): ['instrument_across_systems', 'key_signature_across_systems', 'measure_count_across_staves', 'meter_across_staves']
+  ⚠️ DISAGREEMENTS: 1 (each implicates its WHOLE group, not its dissenter)
+── EVALUATE: 1905 fired, 34915 skipped
+── INFER: 18 inferred, 0 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing
+── DECLARED STUBS: 0 decisions, 1 consequences
+detector-cache: 2227 hit, 0 miss, 0.0 MB written, 6.8 MB read; detector seconds: 0.0 on misses, 5.7 serving hits; weights 2cb6eb3e00c2 (/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/detector-cache)

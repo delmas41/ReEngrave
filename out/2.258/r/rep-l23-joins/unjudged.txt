@@ -1,0 +1,14 @@
+litolff p3 3/0/3/1  slur gained start
+litolff p3 3/0/3/2  slur gained stop
+litolff p3 3/1/2/6  slur gained start
+litolff p3 3/1/2/7  slur gained stop
+litolff p3 3/1/2/14  slur gained start
+litolff p3 3/1/2/15  slur gained stop
+litolff p3 3/1/4/9  slur lost start
+litolff p3 3/1/4/9  slur lost stop
+litolff p3 3/1/5/14  slur gained start
+litolff p3 3/1/5/15  slur gained stop
+litolff p3 3/1/6/4  slur gained start
+litolff p3 3/1/6/5  slur gained stop
+litolff p3 3/1/6/12  slur gained start
+litolff p3 3/1/6/13  slur gained stop

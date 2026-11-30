@@ -1,0 +1,36 @@
+[run]        2s  gather start  rss 8.06 GB  peak 8.06 GB
+surya: session job failed (worker silent for 20.0s); falling back to a one-shot spawn and closing the session
+surya: crop abandoned (surya session gave no answer in 20.0s)
+surya failed on one crop: crop wall-time guard
+[run]      797s  page 0 (1/2) prepare 0s gather 795s  rss 9.77 GB  peak 10.4 GB
+[run]     1231s  page 5 (2/2) prepare 0s gather 434s  rss 11.32 GB  peak 11.32 GB
+[run]     1231s  gather done 1229s  rss 11.32 GB  peak 11.32 GB
+[run]     1241s  adjudicate start  rss 11.32 GB  peak 11.32 GB
+[run]     1285s  adjudicate done 44s  rss 11.91 GB  peak 11.91 GB
+[run]     1285s  groups start  rss 11.91 GB  peak 11.91 GB
+[run]     1285s  groups done 0s  rss 11.91 GB  peak 11.91 GB
+[run]     1285s  evaluate start  rss 11.91 GB  peak 11.91 GB
+[run]     1293s  evaluate done 8s  rss 11.97 GB  peak 11.97 GB
+[run]     1293s  infer start  rss 11.97 GB  peak 11.97 GB
+[run]     1294s  infer done 1s  rss 11.97 GB  peak 11.97 GB
+[run]     1294s  evaluate_bounded start  rss 11.97 GB  peak 11.97 GB
+[run]     1295s  evaluate_bounded done 1s  rss 11.98 GB  peak 11.98 GB
+[run] wrote out/2.258/g/brahms-p0-5.on.gathered.record.json: 0.13 GB in 2s, peak rss 12.1 GB
+wrote out/2.258/g/brahms-p0-5.on.gathered.record.json
+
+── ADJUDICATE ─────────────────────────────────────────
+  decided:   {'accidental_is_not_an_accidental': 276, 'accidental_owner': 125, 'arc_is_not_an_arc': 1085, 'arc_kind': 1082, 'arc_owner': 1085, 'arpeggiato_is_not_an_arpeggiato': 17, 'articulation_is_not_an_articulation': 116, 'articulation_owner': 63, 'clef': 42, 'direction': 364, 'dot_role': 505, 'duration': 1837, 'dynamic': 363, 'dynamic_anchor': 42, 'dynamic_is_not_a_dynamic': 130, 'event': 356, 'flag_is_not_a_flag': 366, 'glyph_owner': 1987, 'group_symbol': 3, 'head_stem': 1244, 'instrument': 39, 'key_signature': 34, 'keysig_marker_is_not_a_marker': 75, 'ledger_is_not_a_ledger': 607, 'measure_partition': 42, 'meter': 3, 'notehead_is_a_whole_rest': 1736, 'notehead_is_an_eighth_rest': 28, 'notehead_is_not_a_notehead': 1729, 'notehead_position': 424, 'onset_column': 3, 'ottava_owner': 4, 'part_key': 1, 'part_partition': 1, 'rest_is_not_a_rest': 538, 'slot_index': 42, 'staff_group': 42, 'staff_ordinal': 42, 'stem_direction': 1371, 'stem_head_contact': 330, 'stem_value': 516, 'stroke_owner': 364, 'system_key': 3, 'system_membership': 3, 'system_staff_count': 3, 'tie_pair': 278, 'unboxed_ink_is_a_rest': 406, 'unison_voices': 7, 'voices': 324, 'wedge_anchor': 3}
+  abstained: {'accidental_owner': {'is_a_key_signature_marker': 92, 'one_ink_absorbed': 53, 'ambiguous_height': 1, 'owned_by_another_staff': 23, 'no_candidate': 25}, 'arc_kind': {'same_pitch_accidental_unread': 2, 'arc_ends_unread': 1}, 'articulation_owner': {'stem_contradicts_class_side': 8, 'no_notehead': 35, 'owned_by_another_staff': 6, 'stem_direction_unread': 2, 'heads_about_equally_near': 2}, 'dot_role': {'dot_role_ambiguous': 18, 'on_a_stroke': 1, 'wedge_without_a_head': 1}, 'duration': {'beams_ambiguous': 25, 'not_a_note_mark': 73, 'owned_by_another_staff': 212, 'beam_discounted_uncertain': 96, 'rest_slot_contradicts_class': 2, 'unreadable_rest': 6, 'head_fill_from_ink': 16, 'flag_ink_unread': 2, 'wide_box_unread': 1, 'rest_stands_where_no_rest_hangs': 3, 'whole_class_filled_or_stemmed': 1, 'whole_class_filled_on_a_stem': 2}, 'dynamic': {'unspellable': 1}, 'empty_bar_whole_rest': {'not_found_by_search': 8}, 'endings': {'no_bracket': 3}, 'glyph_owner': {'tied': 7, 'far_no_rungs': 5}, 'head_ink_is_a_rest': {'no_head_refused_on_the_ink': 420}, 'head_stem': {'no_stem': 470, 'two_stems': 5, 'unison_two_voices': 17}, 'instrument': {'vetoed_by_the_work_roster': 1, 'not_in_lexicon': 2}, 'key_signature': {'disagrees_with_system': 3, 'mixed_marker_kinds': 1, 'no_evidence': 4}, 'ledger_is_not_a_ledger': {'rung_without_boxed_head': 1}, 'movement_spans': {'no_boundary_detected': 1}, 'notehead_is_an_eighth_rest': {'no_ink_under_box': 172, 'not_refused_as_too_narrow': 40, 'claimed_by_another_class': 17}, 'notehead_is_not_a_notehead': {'claim_narrowed:word': 3, 'wide_box_unread': 1, 'stem_end_ink_only': 2, 'claim_narrowed:clef': 1}, 'notehead_position': {'ledger_not_read': 290}, 'printed_bar_number': {'no_reading': 3}, 'repeat_barline': {'no_reading': 3}, 'rest_is_not_a_rest': {'rest_holds_a_stem': 1, 'one_ink_merged': 1}, 'stem_direction': {'no_stem': 337, 'stems_disagree': 28}, 'stem_head_contact': {'no_stem': 31, 'no_heads_read': 3}, 'stem_value': {'no_stem': 470, 'not_a_member': 117, 'lone_head': 529, 'stem_levels_unread': 82, 'ambiguous_stem': 22}, 'tie_pair': {'not_a_tie': 231, 'not_an_arc': 486, 'not_adjacent': 25, 'no_stop_head': 7, 'no_start_head': 10, 'no_pair_at_one_position': 18, 'no_head_near_the_arc': 19, 'enters_from_previous_system': 10, 'more_than_one_pair': 1}, 'unboxed_ink_is_a_rest': {'in_the_header': 1, 'claimed_by_another_class': 9, 'shape_cannot_tell': 4}, 'unison_voices': {'not_a_unison': 1719, 'dotted_head': 4, 'one_voice_unmarked': 2, 'shared_flag': 4}, 'unread_mark': {'no_ink_component_rows': 364}, 'voices': {'nothing_to_split': 8, 'no_voice_convention_fits': 32}, 'wedge_anchor': {'one_note_wedge': 1, 'tip_unbound': 3}}
+── GROUPS ─────────────────────────────────────────────
+  clef_across_systems: 14 facts, 42 witnesses, 14 uninformative, {'none': 0, 'single': 12, 'unanimous': 0, 'majority': 0, 'split': 2}
+  instrument_across_systems: 14 facts, 39 witnesses, 14 uninformative, {'none': 0, 'single': 14, 'unanimous': 0, 'majority': 0, 'split': 0}
+  key_signature_across_systems: 14 facts, 34 witnesses, 14 uninformative, {'none': 0, 'single': 13, 'unanimous': 0, 'majority': 0, 'split': 1}
+  measure_count_across_staves: 3 facts, 42 witnesses, 3 uninformative, {'none': 0, 'single': 3, 'unanimous': 0, 'majority': 0, 'split': 0}
+  meter_across_staves: 3 facts, 14 witnesses, 2 uninformative, {'none': 2, 'single': 0, 'unanimous': 1, 'majority': 0, 'split': 0}
+  staff_group_across_systems: 14 facts, 42 witnesses, 0 uninformative, {'none': 0, 'single': 0, 'unanimous': 14, 'majority': 0, 'split': 0}
+  ⚠️ checked_nothing (never two independent signals -- corroborated NOTHING, however busy it looks): ['clef_across_systems', 'instrument_across_systems', 'key_signature_across_systems', 'measure_count_across_staves']
+  ⚠️ DISAGREEMENTS: 3 (each implicates its WHOLE group, not its dissenter)
+── EVALUATE: 3340 fired, 38708 skipped
+── INFER: 8 inferred, 0 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing
+── DECLARED STUBS: 0 decisions, 1 consequences
+detector-cache: 2059 hit, 0 miss, 0.0 MB written, 7.4 MB read; detector seconds: 0.0 on misses, 5.9 serving hits; weights 2cb6eb3e00c2 (/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/detector-cache)

@@ -1,0 +1,6 @@
+[
+ {"plate": "litolff", "record": "out/2.258/r/litolff-p2-3.on.readj.record.json", "off_xml": "out/2.258/r/rep-l23/work/litolff.off.musicxml", "on_xml": "out/2.258/r/rep-l23/work/litolff.on.musicxml", "rg": "glyph/3/0/1/1/6", "role": "tie_lost_slur_gained"},
+ {"plate": "litolff", "record": "out/2.258/r/litolff-p2-3.on.readj.record.json", "off_xml": "out/2.258/r/rep-l23/work/litolff.off.musicxml", "on_xml": "out/2.258/r/rep-l23/work/litolff.on.musicxml", "rg": "glyph/3/0/3/1/4", "role": "tie_lost"},
+ {"plate": "litolff", "record": "out/2.258/r/litolff-p2-3.on.readj.record.json", "off_xml": "out/2.258/r/rep-l23/work/litolff.off.musicxml", "on_xml": "out/2.258/r/rep-l23/work/litolff.on.musicxml", "rg": "glyph/2/1/1/10/4", "role": "tie_lost_slur_gained"},
+ {"plate": "litolff", "record": "out/2.258/r/litolff-p2-3.on.readj.record.json", "off_xml": "out/2.258/r/rep-l23/work/litolff.off.musicxml", "on_xml": "out/2.258/r/rep-l23/work/litolff.on.musicxml", "rg": "glyph/3/1/2/4/3", "role": "dup"}
+]

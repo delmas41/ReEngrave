@@ -1,0 +1,138 @@
+{
+ "flags": [
+  [
+   "OMR_ARC_ONE_CURVE",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "brahms": {
+   "pages": [
+    0,
+    5
+   ],
+   "counts": {
+    "slur": {
+     "gained": 27,
+     "lost": 11,
+     "changed": 1
+    },
+    "tie": {
+     "gained": 0,
+     "lost": 6,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    1536,
+    1536
+   ],
+   "paired": 1536,
+   "red_bars": [
+    42,
+    42
+   ],
+   "notes_not_written": [
+    757,
+    757
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "scored": 220,
+    "matched": {
+     "off": {
+      "key": 365,
+      "place": 4,
+      "place_moved_id": 4
+     },
+     "on": {
+      "key": 365,
+      "place": 4,
+      "place_moved_id": 4
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    9.7,
+    10.2
+   ],
+   "unjudged": {
+    "n": 44,
+    "judged": 1,
+    "no_place": 0,
+    "by_kind": {
+     "slur": 38,
+     "tie": 6
+    },
+    "places": [
+     "brahms p0 0/0/9/4  slur lost start",
+     "brahms p0 0/0/9/4  slur lost stop",
+     "brahms p0 0/0/9/6  slur gained start",
+     "brahms p0 0/0/9/6  slur gained stop",
+     "brahms p0 0/0/9/6  tie lost start",
+     "brahms p0 0/0/9/6  tie lost stop",
+     "brahms p0 0/0/10/0  slur gained start",
+     "brahms p0 0/0/10/0  slur gained stop",
+     "brahms p0 0/0/10/5  slur gained start",
+     "brahms p0 0/0/10/5  slur gained start",
+     "brahms p0 0/0/10/5  tie lost start",
+     "brahms p0 0/0/10/6  slur changed stop (was start)",
+     "brahms p0 0/0/10/6  tie lost stop",
+     "brahms p0 0/0/11/0  slur gained start",
+     "brahms p0 0/0/11/1  slur gained start",
+     "brahms p0 0/0/11/1  slur gained stop",
+     "brahms p0 0/0/11/1  slur gained stop",
+     "brahms p0 0/0/11/4  slur gained start",
+     "brahms p0 0/0/11/4  slur gained stop",
+     "brahms p0 0/0/11/6  slur gained start",
+     "brahms p0 0/0/11/6  slur gained start",
+     "brahms p0 0/0/11/6  slur gained stop",
+     "brahms p0 0/0/11/6  slur gained stop",
+     "brahms p0 0/0/12/1  slur lost start",
+     "brahms p0 0/0/12/1  slur lost stop",
+     "brahms p0 0/0/12/4  slur lost start",
+     "brahms p0 0/0/12/6  slur lost start",
+     "brahms p0 0/0/12/6  slur gained start",
+     "brahms p0 0/0/12/6  slur gained stop",
+     "brahms p0 0/0/12/6  slur lost stop",
+     "brahms p5 5/0/0/5  slur gained stop",
+     "brahms p5 5/0/0/6  slur lost stop",
+     "brahms p5 5/0/2/7  slur gained start",
+     "brahms p5 5/0/2/7  slur gained stop",
+     "brahms p5 5/0/3/5  slur lost start",
+     "brahms p5 5/0/3/6  slur lost stop",
+     "brahms p5 5/0/12/4  slur gained start",
+     "brahms p5 5/0/12/4  slur gained stop",
+     "brahms p5 5/0/13/5  slur gained start",
+     "brahms p5 5/0/13/6  slur gained stop",
+     "brahms p5 5/1/11/4  slur gained start",
+     "brahms p5 5/1/11/4  tie lost start",
+     "brahms p5 5/1/11/5  slur gained stop",
+     "brahms p5 5/1/11/5  tie lost stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_ARC_ONE_CURVE: read in staged/adjudicators/ownership.py, staged/arc_claim.py, staged/arcs_system.py -> GATHER",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a8ed964f5bc0cc9cf/out/2.252r4/sample-b05.json (a development control)",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 29.9
+}

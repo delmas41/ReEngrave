@@ -850,7 +850,7 @@ def gather_system_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int
             cut_right = (float(cb[2]) - bx1) <= CUT_EDGE_SPACES * sp
             # ROADMAP 2.258 (OMR_ARC_ONE_CURVE): the detector often boxes only PART of an arc; the trace is the arc, so it follows the stroke
             # as far as it runs (`_follow` stops at a gap or a steep tail) -- the extent the cut already had, for every end
-            one_ = _arc_claim_one_curve()
+            one_ = _arc_claim_one_curve() and os.environ.get('OMR_ARC_ONE_CURVE_EXTEND', '').strip().lower() in ('1', 'true', 'yes', 'on')
             x_min = max(sx0, bx0 - (CUT_EXTEND_SPACES if (cut_left or one_) else FREE_EXTEND_SPACES) * sp)
             x_max = min(sx1, bx1 + (CUT_EXTEND_SPACES if (cut_right or one_) else FREE_EXTEND_SPACES) * sp)
             t = trace_arc(ink, p["box"], sp, x_min=x_min, x_max=x_max, raw=raw)

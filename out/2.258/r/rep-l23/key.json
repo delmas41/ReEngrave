@@ -1,0 +1,399 @@
+[
+ {
+  "kind": "slur",
+  "page": 3,
+  "box": [
+   1637.73,
+   3017.12,
+   1659.895,
+   3034.945
+  ],
+  "rg": "glyph/3/1/4/9/0",
+  "value": "start",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 1,
+  "crop_origin": [
+   1554,
+   2947
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 4,
+   "cell": 9,
+   "page_box": [
+    1637.73,
+    3017.12,
+    1659.895,
+    3034.945
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 2,
+  "box": [
+   2097.84,
+   2253.12,
+   2122.48,
+   2272.48
+  ],
+  "rg": "glyph/2/1/1/11/3",
+  "value": "stop",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 2,
+  "crop_origin": [
+   2015,
+   2184
+  ],
+  "position": {
+   "page": 2,
+   "system": 1,
+   "staff": 1,
+   "cell": 11,
+   "page_box": [
+    2097.84,
+    2253.12,
+    2122.48,
+    2272.48
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 3,
+  "box": [
+   2267.685,
+   2636.31,
+   2292.95,
+   2652.895
+  ],
+  "rg": "glyph/3/1/2/15/2",
+  "value": "stop",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   2185,
+   2565
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 2,
+   "cell": 15,
+   "page_box": [
+    2267.685,
+    2636.31,
+    2292.95,
+    2652.895
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "pitch",
+  "side": "changed",
+  "page": 3,
+  "box": [
+   837.295,
+   905.2175,
+   859.975,
+   924.59
+  ],
+  "rg": "glyph/3/0/3/2/2",
+  "was": "B2",
+  "value": "B-12",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 4,
+  "crop_origin": [
+   754,
+   836
+  ],
+  "position": {
+   "page": 3,
+   "system": 0,
+   "staff": 3,
+   "cell": 2,
+   "page_box": [
+    837.295,
+    905.2175,
+    859.975,
+    924.59
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 3,
+  "box": [
+   836.8225,
+   578.675,
+   857.14,
+   596.7875
+  ],
+  "rg": "glyph/3/0/1/2/2",
+  "value": "stop",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 5,
+  "crop_origin": [
+   752,
+   508
+  ],
+  "position": {
+   "page": 3,
+   "system": 0,
+   "staff": 1,
+   "cell": 2,
+   "page_box": [
+    836.8225,
+    578.675,
+    857.14,
+    596.7875
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "page": 3,
+  "box": [
+   1741.165,
+   2635.38,
+   1767.825,
+   2652.895
+  ],
+  "rg": "glyph/3/1/2/10/2",
+  "value": "start",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 6,
+  "crop_origin": [
+   1659,
+   2565
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 2,
+   "cell": 10,
+   "page_box": [
+    1741.165,
+    2635.38,
+    1767.825,
+    2652.895
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 3,
+  "box": [
+   640.8825,
+   585.605,
+   660.885,
+   600.2525
+  ],
+  "rg": "glyph/3/0/1/1/6",
+  "value": "start",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 7,
+  "crop_origin": [
+   556,
+   514
+  ],
+  "position": {
+   "page": 3,
+   "system": 0,
+   "staff": 1,
+   "cell": 1,
+   "page_box": [
+    640.8825,
+    585.605,
+    660.885,
+    600.2525
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "tie",
+  "side": "lost",
+  "page": 2,
+  "box": [
+   2234.88,
+   1663.24,
+   2260.96,
+   1682.92
+  ],
+  "rg": "glyph/2/0/8/14/3",
+  "value": "start",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 8,
+  "crop_origin": [
+   2153,
+   1594
+  ],
+  "position": {
+   "page": 2,
+   "system": 0,
+   "staff": 8,
+   "cell": 14,
+   "page_box": [
+    2234.88,
+    1663.24,
+    2260.96,
+    1682.92
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 3,
+  "box": [
+   1260.095,
+   2633.985,
+   1285.515,
+   2657.08
+  ],
+  "rg": "glyph/3/1/2/6/3",
+  "value": "start",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 9,
+  "crop_origin": [
+   1178,
+   2566
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 2,
+   "cell": 6,
+   "page_box": [
+    1260.095,
+    2633.985,
+    1285.515,
+    2657.08
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 3,
+  "box": [
+   1148.7425,
+   3323.6225,
+   1174.2575,
+   3350.555
+  ],
+  "rg": "glyph/3/1/6/5/0",
+  "value": "stop",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 10,
+  "crop_origin": [
+   1067,
+   3258
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 6,
+   "cell": 5,
+   "page_box": [
+    1148.7425,
+    3323.6225,
+    1174.2575,
+    3350.555
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "tie",
+  "side": "lost",
+  "page": 2,
+  "box": [
+   2361.72,
+   1663.08,
+   2380.12,
+   1676.68
+  ],
+  "rg": "glyph/2/0/8/15/0",
+  "value": "stop",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 11,
+  "crop_origin": [
+   2276,
+   1591
+  ],
+  "position": {
+   "page": 2,
+   "system": 0,
+   "staff": 8,
+   "cell": 15,
+   "page_box": [
+    2361.72,
+    1663.08,
+    2380.12,
+    1676.68
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ },
+ {
+  "kind": "slur",
+  "page": 2,
+  "box": [
+   1430.5125,
+   3105.6325,
+   1452.8775,
+   3126.58
+  ],
+  "rg": "glyph/2/1/7/6/1",
+  "value": "stop",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 12,
+  "crop_origin": [
+   1347,
+   3037
+  ],
+  "position": {
+   "page": 2,
+   "system": 1,
+   "staff": 7,
+   "cell": 6,
+   "page_box": [
+    1430.5125,
+    3105.6325,
+    1452.8775,
+    3126.58
+   ]
+  },
+  "cell_map": "cm-54ccb4729528"
+ }
+]
