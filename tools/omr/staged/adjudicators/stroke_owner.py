@@ -112,11 +112,68 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
             inside = tuple(o for o, pb in sorted(page.items()) if x0 <= (pb[0] + pb[2]) / 2.0 <= x1 and y0 <= (pb[1] + pb[3]) / 2.0 <= y1)
         if inside:
             out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
+    if page_claim_takes_its_strokes():
+        out += _neighbour_staff_areas(ev, cell, page, {c.key for c in out})
+    return out
+
+
+#: ROADMAP 2.371 r2: the header marks of a staff whose ink a NEIGHBOURING staff's padded cell also sees (Litolff tile 5: the next staff's C clef)
+NEIGHBOUR_AREA_OWNERS = ("clef",)
+
+
+def _neighbour_staff_areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]], have: set) -> List[SO.Claim]:
+    """ROADMAP 2.371 r2 (flag `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`). THE RULE: a clef is read once on the page and its ink is its own in every cell that
+    sees it -- the padded cell of the staff above or below sees the same ink and must not call it stray (Litolff tile 5, Sean "part of a C clef": the
+    next staff's clef, claimed on its own staff only). The clef claim of the staff above / below, same column, owns a stroke of THIS cell only where the
+    stroke lies WHOLLY inside it (+1 px, the page-wide predicate) and OUTSIDE this staff's own lines and the space beyond them. NEVER a key or a meter
+    (measured: a neighbour's meter rectangle took a head of this staff), never any other owner, never a claim of a staff two away, never ink on this
+    staff's own lines."""
+    from .. import record as R
+    out: List[SO.Claim] = []
+    p, sy, st, idx = (getattr(cell, a, None) for a in ("page", "system", "staff", "cell"))
+    if None in (p, sy, st, idx):
+        return out
+    # this staff's own lines, from its `staff` box in this cell: ink between them (and a space beyond) is this staff's -- the neighbour's clef never
+    # reaches in there (measured r2: with key and meter claims too, a neighbour's meter rectangle took a head of this staff, Brahms p1 4/1)
+    band = None
+    for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        bb = (b.detail or {}).get("bbox_page_px")
+        if isinstance(b.value, (list, tuple)) and b.value and str(b.value[0]) == "staff" and bb and len(bb) == 4:
+            sp = (float(bb[3]) - float(bb[1])) / 4.0
+            band = (float(bb[1]) - sp, float(bb[3]) + sp)
+            break
+    if band is None:
+        return out
+    for nst in (st - 1, st + 1):
+        if nst < 0:
+            continue
+        for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.EXACT, subject=R.staff(p, sy, nst)):
+            d = r.detail or {}
+            owner = str(d.get("owner") or "")
+            v = r.value
+            if r.id in have or owner not in NEIGHBOUR_AREA_OWNERS or d.get("cell") != idx or d.get("unit") != "area" or d.get("standing", "READ") != "READ" \
+                    or not (isinstance(v, (list, tuple)) and len(v) == 4):
+                continue
+            x0, y0, x1, y1 = (float(t) for t in v)
+            inside = tuple(o for o, pb in sorted(page.items()) if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1
+                           and (pb[3] <= band[0] or pb[1] >= band[1]))
+            if inside:
+                out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
     return out
 
 
 #: owners the stroke owner already reads by their own path (the register's tier-0 areas, the arcs' and hairpins' traced ink, the page heads and their ledgers)
 _OWN_PATH_OWNERS = frozenset(SO.AREA_OWNERS) | {"arc", "hairpin", "head", "ledger"}
+
+
+ENV_PAGE_CLAIM_TAKES = "OMR_PAGE_CLAIM_TAKES_ITS_STROKES"
+#: ROADMAP 2.371 r2: the page claims whose named page strokes part 3 hands to the cell settle
+TAKES_ITS_STROKES = ("tremolo", "accidental_ink")
+
+
+def page_claim_takes_its_strokes() -> bool:
+    """`OMR_PAGE_CLAIM_TAKES_ITS_STROKES` (ROADMAP 2.371 part 3), default OFF: only an explicit 1/true/yes/on enables."""
+    return os.environ.get(ENV_PAGE_CLAIM_TAKES, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _rects(r) -> List[Tuple[float, float, float, float]]:
@@ -139,13 +196,30 @@ def _layer_claims(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> Lis
     out: List[SO.Claim] = []
     if not CF.enabled():
         return out
+    takes = page_claim_takes_its_strokes()
+    linked: Dict[int, List[int]] = {}
+    if takes:
+        from .. import page_ledger as _PL
+        for o, ln in _links(ev, cell).items():
+            if ln[1] >= _PL.LINK_SHARE_MIN and _PL.is_view(ln):
+                linked.setdefault(int(ln[0]), []).append(int(o))
     for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=cell):
         d = r.detail or {}
         owner = str(d.get("owner") or "")
         if not owner or owner in _OWN_PATH_OWNERS or d.get("standing", "READ") != "READ" or d.get("unit") == "ink":
             continue
         inside = set()
-        for x0, y0, x1, y1 in _rects(r):
+        # 2.371 r2: only the two page claims this rule was built and measured for (a tremolo slash, a page accidental's ink). A page REST claim (2.288)
+        # claims its strokes by its own path; taken here too it refused a real flag a detector rest box sat on (Brahms p1 3/5: two eighths lost)
+        named = d.get("page_strokes") if (takes and owner in TAKES_ITS_STROKES) else None
+        # ROADMAP 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`): a claim that NAMES the page strokes it was read from (a tremolo slash: value = those
+        # ordinals) owns the cell strokes LINKED to them, by the ledger's own link rule; its value is never read as a rectangle (four ordinals are not
+        # x0, y0, x1, y1 -- with the flag OFF they were, and a slash of four strokes claimed a nonsense rectangle)
+        rects = [tuple(float(t) for t in d["area"])] if (named is not None and isinstance(d.get("area"), (list, tuple)) and len(d["area"]) == 4) \
+            else ([] if named is not None else _rects(r))
+        if named:
+            inside |= {o for p in named for o in linked.get(int(p), ())}
+        for x0, y0, x1, y1 in rects:
             inside |= {o for o, pb in page.items() if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1}
         if inside:
             out.append(SO.Claim(r.id, owner, owner, tuple(sorted(inside)), (), r.id, area=True))
@@ -414,7 +488,79 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
         boxes.append((c.key, c.family, [(o, sh, by_ord[o].area, owned[o].state, owned[o].family if c.family == "head" else fam_of(owned[o]),
                                           tuple(owned[o].owners))
                                          for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned]))
-    return {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
+    out = {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
+    if page_claim_takes_its_strokes():
+        # ROADMAP 2.371 part 3 (flag OFF: absent): the same measure for the HEAD boxes with the note's own stem left out of the box's ink -- a stem beside a
+        # head, left unclaimed, is not the box's ink (`stroke_owner.NEUTRAL_KINDS`, as `box_verdict` reads it). Litolff tile 24: the slash's claimed stroke
+        # held under a quarter of a box that also stood on the stem. Filed apart ("held_no_stem"): it is read only for a box the gate refuses as too narrow /
+        # clipped (applied to every head it cost a written note its accidental's neighbour, Litolff p6 6/0/2/10)
+        heads_ns = [(k, fam, [x for x in st if not (by_ord[x[0]].kind in SO.NEUTRAL_KINDS["head"] and x[3] in ("unclaimed", "refused_claims"))])
+                    for k, fam, st in boxes if fam == "head"]
+        # 2.371 r2: a RESCUE head box (`yolo_rescue*`) is no claimant (it never owns ink) but the gate judges it all the same, and a page claim may hold
+        # its ink (Litolff tile 24, Sean "half of a tremolo slash": a `yolo_rescue_stem_head` box on the slash's claimed blob was never measured here)
+        have = {k for k, _f, _s in heads_ns}
+        for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            k = b.subject.to_key()
+            if k in have or k not in shares or not str(b.reader or "").startswith("yolo_rescue") or not (isinstance(b.value, (list, tuple)) and b.value) \
+                    or SO.family_of(str(b.value[0])) != "head":
+                continue
+            heads_ns.append((k, "head", [(o, sh, by_ord[o].area, owned[o].state, owned[o].family, tuple(owned[o].owners))
+                                         for o, sh in sorted(shares[k].items()) if o in by_ord and o in owned
+                                         and not (by_ord[o].kind in SO.NEUTRAL_KINDS["head"] and owned[o].state in ("unclaimed", "refused_claims"))]))
+            have.add(k)
+        out["held_no_stem"] = IC.held_by_earlier(heads_ns, tiers, sorted(areas))
+    if IC.head_on_mark_enabled():
+        # ROADMAP 2.371 part 1 (flag OFF: absent): every head box that owns none of its ink, with how much of it the owner DECIDED for a later mark
+        on_mark = {}
+        heads = [c.key for c in claims if not c.area and c.family == "head"]
+        # a RESCUE head box (`yolo_rescue*`: 2.268's dyad second head, a sub-cut detector candidate) is no claimant here (`_claims`) -- it never owns ink --
+        # but it is a head box the notehead gate judges, and its ink may be settled for another mark (Litolff tile 8: a beam piece) all the same
+        heads += [b.subject.to_key() for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
+                  if str(b.reader or "").startswith("yolo_rescue") and isinstance(b.value, (list, tuple)) and b.value
+                  and SO.family_of(str(b.value[0])) == "head"]
+        for key in dict.fromkeys(heads):
+            if key not in shares:
+                continue
+            c = SO.Claim(key, "head", "", (), (), "")
+            # a stroke every claim on which was released because it is a BEAM joining stem ends (2.365: `by` "beam") is the beam's ink: the beam
+            # count reads it, nobody else may (2.371 part 2: the beam reading's fact, filed here before the heads are judged)
+            # 2.371 r2 (part C): a stroke CONTESTED only between THIS head box and a dot box, standing apart from every head's ink, is the dot's
+            # (`_dot_alone_with_this_box`)
+            e = IC.held_by_a_later_mark([(o, sh, by_ord[o].area,
+                                          "decided" if ((owned[o].state == "refused_claims" and owned[o].by == "beam")
+                                                        or _dot_alone_with_this_box(owned[o], c.key, by_ord[o], owned)) else owned[o].state,
+                                          "beam" if (owned[o].state == "refused_claims" and owned[o].by == "beam")
+                                          else "dot" if _dot_alone_with_this_box(owned[o], c.key, by_ord[o], owned) else owned[o].family,
+                                          tuple(owned[o].owners), by_ord[o].kind)
+                                         for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned], c.key)
+            if e is not None:
+                on_mark[c.key] = e
+        out["on_a_mark"] = on_mark
+    return out
+
+
+def _dot_alone_with_this_box(w: Any, key: str, ink: SO.Ink, owned: Dict[int, Any]) -> bool:
+    """ROADMAP 2.371 r2 (part C, under `OMR_HEAD_ON_ANOTHER_MARKS_INK`). THE RULE, as a musician says it: a dot is a piece of ink standing apart from its
+    note (Sean 2026-11-26, page-facts "A dot does not touch its note"); ink a dot box reads that touches no notehead's ink is that dot, whatever head box was
+    drawn over it too. So a stroke the owner left CONTESTED between exactly this one head box and dot box(es), and touching no stroke a head owns, is the
+    dot's. NEVER a stroke another head box also claims, never one touching a head's ink (ink one piece with a head is the note's: abstain, as before), never
+    a stroke any other family contests. Measured on the lane pages (Brahms 1, 3, 8, 11, 16; Litolff 4, 6, 10, 12, 13, 14): every such stroke (18, all Brahms)
+    lies under a box the gate already refuses as too narrow, is dot-sized (0.56-0.69 sp wide) and touches no written head's ink; no judged real head's ink is
+    in this state (ROADMAP 2.371 r2). It renames a refusal (`claimed_by:dot` for `too_narrow`); it never refuses a box the gate would write."""
+    if w.state != "contested":
+        return False
+    cands = list(w.candidates or ())
+    fams = {str(c.get("family") or "") for c in cands}
+    # the page head that names this box among its members (2.290: one head identity, `members`) is this box's own reading, not another head
+    heads = {str(c.get("key") or "") for c in cands if c.get("family") == "head" and key not in (c.get("members") or ())}
+    if "dot" not in fams or not fams <= {"head", "dot"} or heads != {key}:
+        return False
+    for j, _ct in ink.touches or ():
+        oj = owned.get(int(j))
+        if oj is not None and oj.state in ("decided", "merged", "contested") and (oj.family == "head" or
+                                                                                  any(c.get("family") == "head" for c in (oj.candidates or ()))):
+            return False
+    return True
 
 
 def _claim_final(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, Any], by_ord: Dict[int, SO.Ink]) -> Optional[Dict[str, Any]]:
@@ -555,7 +701,7 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
     if not views:
         _PAGE_MEMO["pages"][pg] = None
         return None
-    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads))
+    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads), barline_first=page_claim_takes_its_strokes())
     res = dict(owned=owned, census=census)
     _PAGE_MEMO["pages"][pg] = res
     return res

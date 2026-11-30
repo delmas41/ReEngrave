@@ -138,7 +138,7 @@ def tier_index(tiers: Sequence[Sequence[str]]) -> Dict[str, int]:
 
 
 def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple[float, ...]]], tiers: Sequence[Sequence[str]],
-         false_heads: frozenset = frozenset()) -> Tuple[Dict[int, Any], Dict[str, int]]:
+         false_heads: frozenset = frozenset(), barline_first: bool = False) -> Tuple[Dict[int, Any], Dict[str, int]]:
     """PURE. `cell_views` = `{cell key: {ordinal: stroke_owner.Ownership}}` (each cell's own settle); `links` = `{cell key: {ordinal: (page id, share[, cover, cut by the cell edge])}}`.
     Returns (`{page id: Ownership}` -- the one settle of the pooled candidates of every LINKED cell stroke, ordinal = the page id --, census).
     A claimant is pooled once per (key, how); candidates are ordered by claim tier, then key, as `own_strokes` lists them."""
@@ -187,7 +187,12 @@ def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple
     out: Dict[int, Any] = {}
     for pid, cs in cands.items():
         cs[:] = SO.release_beam_claims(cs, false_heads)          # ROADMAP 2.365 (flag OFF: no view carries the beam mark; unchanged); 2.366 (b) false heads
-        cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99), str(c["key"])))
+        # ROADMAP 2.371 r2 (`barline_first`, flag `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`; False = as before): the barline is read first on the page
+        # (claim_order.LAYERS: barline / bracket, then clef / key / meter) and its claim stands first among the first tier's -- a neighbouring staff's
+        # time-signature box drawn over a sliver of the carved column no longer contests the whole column (Brahms tile 17, Sean "part of a barline").
+        # NEVER any other area (round 1's "every area decides first" gave a page accidental's ink to a written head, Litolff p6 6/0/2/10).
+        cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99),
+                               0 if (barline_first and str(c["family"]) == "barline" and c.get("how") == "area") else 1, str(c["key"])))
         out[pid] = SO._settle(pid, {pid: cs}, {**ti, **{str(c["family"]): 0 for c in cs if str(c["family"]) not in ti}})
     census["linked"] = len(members)
     census["seen_twice"] = sum(1 for n in members.values() if n > 1)

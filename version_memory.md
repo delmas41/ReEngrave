@@ -9,6 +9,19 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-11-30 -- 2.371 round 2 on `lane-2.371-r2` (all flags still OFF)
+
+The nine notes part 3 stopped writing are head boxes on a tremolo slash's / an accidental's ink (the slashed stem's own note is read at its other end):
+rightly refused; "G14" was G-sharp-4 (the freed accidental bound to the G beside it), no pitch moved. New: `ink_owner.InkOwners` (who owns this ink, all
+three places a claim is filed; the census and the arc binder's question); a dot contested only with a narrow head box is the dot's (part 1 flag); part 3
+takes only a tremolo's / page accidental's strokes, measures rescue boxes, puts the barline first in the page settle and lets a padded cell see the
+neighbouring staff's clef. Sean's 46 non-note tiles: 18 claimed by the mark he named. Judged right->wrong 0. Morning sheet
+`out/print/small-marks-claim/tremolo_or_note_12.png`. ROADMAP 2.371.
+
+## 2026-11-29 -- 2.371 BUILT OFF on `lane-2.371`: small marks claim their own ink (flags `OMR_HEAD_ON_ANOTHER_MARKS_INK`, `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`, `OMR_CENSUS_ASKS_THE_INK_OWNER`, all default OFF)
+
+A too-narrow / clipped head box whose ink the stroke owner settled for a later mark (dot, dynamic, rest, beam joining stems) is refused by that mark; a tremolo / page-ink claim reaches its own page strokes (four ordinals were read as a rectangle); the census asks the ink owner (lost notes L 453->421, B 882->777). Part 3 refuses 9 heads the gate wrote (7 under tremolo claims, 2 under page accidental claims, one chord then G14): waits for Sean. ROADMAP 2.371.
+
 ## 2026-11-29 -- 2.367 LANDED ON (flag `OMR_TIP_INK_IS_ITS_MARK` default ON; built on `lane-2.367`): ink at a stem tip that belongs to another mark is not a beam
 
 ADJUDICATE `beam_strokes.settled_mark` / `beam_count`, filled by `rhythm._stroke_views`; acts only with `OMR_BEAM_INK_NOT_HELD`. A stem tip meeting a hairpin's traced arms (two arms by 2.366) or a word's / dynamic's letter (READ area, round or curved ink), where 2.365's beam test did not pass, has met that mark, so "no beam" is no longer doubted. Re-gathered Brahms pp 5/7/13/21 + Litolff p14: 12 of 16 dotted quarters with claimed tip ink now written (7 judged by Sean); 4 stay narrowed on purpose; judged right->wrong 0; red bars unchanged. Not checked by Sean: 4 newly written hairpins, p7 bar 31 re-voiced, p21 bar 75 pitch Bb3->B3 via a tie; not measured on a whole movement. Findings in `benchmarks/beam-ink-2026-11/FINDINGS.md`; lane report `out/lane-report/2.367`.
@@ -7025,3 +7038,6 @@ STAGED ADJUDICATE (`beam_strokes.thin_beam_ends_at_its_stems`, read by `beam_cou
 
 ## 2026-11-29 -- ROADMAP 2.368 (a) landing: one head with a stem up and a stem down is one written value (flag `OMR_TWO_STEMS_ONE_VALUE` ON)
 STAGED ADJUDICATE (`unison_two.one_head_one_count`, read by `rhythm.adjudicate_duration` and `unison_two.adjudicate_unison_voices`). 20261127-night saved records re-adjudicated on today's tree: Litolff +36 notes, red bars 142->146 (already marked unread), Brahms +3 notes, red 75->75; judged right->wrong 0; Sean's sheet of 24: value right 24/24. Not fixed: a two-stem head whose neighbour's stem joins by box gets one voice only (head-to-stem reader, parked); flute bars 44 and 129 still write a rest in both voices. Not measured on a whole movement.
+
+## 2026-11-30 -- ROADMAP 2.369 / 2.370 / 2.371 (parts 1+4) landing: four flags ON (`OMR_ARC_NEEDS_NO_DETECTOR_BOX`, `OMR_HEAD_ON_ANOTHER_MARKS_INK`, `OMR_CENSUS_ASKS_THE_INK_OWNER`, `OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM`)
+STAGED ADJUDICATE (arc bound on its own ink without a detector box; a too-narrow head box on another mark's settled ink is refused by that mark; the lost-note census asks the ink owner; a short beam at a stem's tip is a beam). Measured numbers are in the ROADMAP rows and `out/print/arc-build/combined_measure.csv`; no new gather at landing. Known, unfixed: two ties written as slurs (new-arcs sheet tiles 3, 7); 27 pitch changes where a tie carries an accidental, unchecked; Brahms p23 bar 357 a real eighth rest written as a sixteenth; five bars change from "unread" red to "does not add up" red (trace on `trace-2.371-red-bars`). `OMR_PAGE_CLAIM_TAKES_ITS_STROKES` (part 3) and `OMR_ARC_END_BY_INK` stay OFF.

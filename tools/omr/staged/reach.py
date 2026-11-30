@@ -509,6 +509,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.316. Printed notes and arcs, not boxes: the census over the detector's head boxes by what the exporter did with each, and the arcs row from the
     # export report; a tapped export that stamps and unstamps each `<note>`; files no row, names no quantity it writes, decides nothing, changes no byte of the file.
     "counted_marks.py",
+    # ROADMAP 2.371 r2. Who owns this ink: one read-only question over the page claims, the stroke owner's verdicts and later readers' use (the census
+    # and the arc binder call it); files no row, decides nothing.
+    "ink_owner.py",
     # ROADMAP 2.295. The judged-claims replay: Sean's answers about what a boxed ink IS, replayed over a saved slice's page ledger;
     # reads the ledger canvas, files no row, names no quantity, decides nothing.
     "judged_claims.py",

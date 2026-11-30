@@ -1,0 +1,159 @@
+litolff: 1269 runs on the pages, 4 with more than half their points on another mark's claimed ink
+brahms: 2674 runs on the pages, 5 with more than half their points on another mark's claimed ink
+litolff  p4   obs:138424   J     witnesses 2  share 0.292  {"head": 7}                          | step0-arcs/litolff_L2_unread_ink_at_end#3: arc (Sean: straig
+litolff  p9   obs:336509   J     witnesses 2  share 0.273  {"head": 3}                          | recut-exact/new_arcs#15: tie
+brahms   p7   obs:467447   NW17  witnesses 0  share 0.250  {"head": 2}                          | a couple of notes and a sharp sign
+litolff  p4   obs:138442   J     witnesses 2  share 0.238  {"head": 5}                          | step0-arcs/litolff_L2_unread_ink_at_end#23: arc (Sean: strai
+litolff  p4   obs:138530   NW2   witnesses 0  share 0.214  {"head": 3}                          | ledger lines
+brahms   p12  obs:755608   J     witnesses 2  share 0.214  {"head": 3}                          | step0-arcs/brahms_B1_system_edge#16: arc (Sean: straightforw
+litolff  p10  obs:382553   NW18  witnesses 0  share 0.211  {"barline": 2, "head": 2}            | tie
+litolff  p4   obs:138468   J     witnesses 4  share 0.205  {"head": 8}                          | step0-arcs/litolff_L1_end_far_beyond_head#24: arc (Sean: str
+brahms   p21  obs:1307242  NW20  witnesses 0  share 0.194  {"hairpin": 3, "word": 10}           | slur; the box is a tiny bit short on the left-hand side
+litolff  p10  obs:382548   J     witnesses 0  share 0.182  {"head": 4}                          | recut-exact/new_arcs#18: tie
+litolff  p16  obs:663395   NW8   witnesses 0  share 0.167  {"head": 3}                          | tie
+litolff  p16  obs:663394   J     witnesses 4  share 0.150  {"head": 3}                          | step0-arcs/litolff_L2_unread_ink_at_end#1: arc (Sean: straig
+litolff  p4   obs:138481   J     witnesses 2  share 0.143  {"head": 3}                          | step0-arcs/litolff_L2_unread_ink_at_end#17: arc (Sean: strai
+brahms   p4   obs:284570   J     witnesses 4  share 0.143  {"head": 3}                          | arc-claim-capture#2: arc
+brahms   p21  obs:1307134  NW23  witnesses 0  share 0.138  {"accidental_ink": 1, "head": 3}     | slur
+litolff  p15  obs:617867   NW1   witnesses 0  share 0.125  {"head": 1}                          | slur
+litolff  p10  obs:382585   J     witnesses 3  share 0.115  {"head": 3}                          | arcs-1029#4: tie
+brahms   p12  obs:755585   J     witnesses 4  share 0.111  {"head": 4}                          | arcs-1029#10: tie
+brahms   p19  obs:1214708  J     witnesses 1  share 0.111  {"head": 1}                          | step0-arcs/brahms_B1_system_edge#22: arc (Sean: straightforw
+litolff  p2   obs:057576   J     witnesses 1  share 0.100  {"head": 3}                          | step0-arcs/litolff_L2_unread_ink_at_end#13: arc (Sean: strai
+litolff  p8   obs:302897   J     witnesses 1  share 0.100  {"barline": 2}                       | step0-arcs/litolff_L1_end_far_beyond_head#9: arc (Sean: stra
+litolff  p11  obs:409426   J     witnesses 4  share 0.086  {"clef": 1, "head": 2}               | arcs-1029#8: slur
+litolff  p6   obs:211860   J     witnesses 3  share 0.083  {"head": 3}                          | recut-exact/new_arcs#10: tie
+litolff  p10  obs:382575   J     witnesses 2  share 0.080  {"head": 2}                          | recut-exact/new_arcs#20: tie
+litolff  p11  obs:409341   J     witnesses 3  share 0.077  {"head": 1}                          | recut-exact/new_arcs#22: slur
+litolff  p4   obs:138421   J     witnesses 2  share 0.074  {"head": 2}                          | step0-arcs/litolff_L2_unread_ink_at_end#20: arc (Sean: strai
+brahms   p5   obs:362469   NW1   witnesses 0  share 0.069  {"head": 2}                          | tie
+litolff  p6   obs:211848   J     witnesses 2  share 0.062  {"head": 2}                          | step0-arcs/litolff_L2_unread_ink_at_end#22: arc (Sean: strai
+litolff  p10  obs:382542   J     witnesses 3  share 0.061  {"head": 2}                          | step0-arcs/litolff_L2_unread_ink_at_end#5: arc (Sean: straig
+brahms   p8   obs:508811   J     witnesses 3  share 0.061  {"head": 3}                          | step0-arcs/brahms_B1_system_edge#7: arc (Sean: straightforwa
+brahms   p13  obs:827747   NW4   witnesses 0  share 0.060  {"head": 3}                          | slur
+litolff  p16  obs:663415   J     witnesses 5  share 0.059  {"head": 1}                          | arcs-1029#9: slur
+litolff  p13  obs:520867   NW24  witnesses 0  share 0.056  {"head": 1}                          | tie
+brahms   p19  obs:1214858  J     witnesses 3  share 0.056  {"head": 1}                          | step0-arcs/brahms_B1_system_edge#5: arc (Sean: straightforwa
+brahms   p14  obs:884106   J     witnesses 2  share 0.055  {"head": 3}                          | recut-exact/new_arcs#4: tie
+litolff  p11  obs:409354   NW17  witnesses 0  share 0.053  {"head": 1}                          | tie
+brahms   p6   obs:420797   NW24  witnesses 0  share 0.052  {"head": 3}                          | slur
+brahms   p15  obs:930623   NW8   witnesses 0  share 0.050  {"head": 1}                          | tie
+brahms   p11  obs:688928   NW5   witnesses 0  share 0.049  {"head": 2}                          | slur
+brahms   p11  obs:688926   NW21  witnesses 0  share 0.048  {"head": 1}                          | tie
+brahms   p5   obs:362465   J     witnesses 4  share 0.045  {"head": 1}                          | arcs-1029#6: tie
+brahms   p5   obs:362485   J     witnesses 3  share 0.045  {"head": 1}                          | step0-arcs/brahms_B1_system_edge#13: arc (Sean: straightforw
+litolff  p16  obs:663345   J     witnesses 4  share 0.042  {"head": 1}                          | step0-arcs/litolff_L2_unread_ink_at_end#16: arc (Sean: strai
+litolff  p11  obs:409394   J     witnesses 2  share 0.038  {"head": 1}                          | step0-arcs/litolff_L1_end_far_beyond_head#12: arc (Sean: str
+litolff  p4   obs:138543   J     witnesses 3  share 0.037  {"head": 1}                          | arc-claim-capture#6: arc
+litolff  p11  obs:409353   J     witnesses 1  share 0.034  {"accidental_ink": 1}                | step0-arcs/litolff_L2_unread_ink_at_end#11: arc (Sean: strai
+litolff  p10  obs:382603   J     witnesses 4  share 0.030  {"head": 1}                          | step0-arcs/litolff_L2_unread_ink_at_end#4: arc (Sean: straig
+litolff  p4   obs:138428   J     witnesses 8  share 0.028  {"head": 3}                          | step0-arcs/litolff_L1_end_far_beyond_head#3: arc (Sean: stra
+litolff  p2   obs:057594   J     witnesses 2  share 0.027  {"head": 1}                          | arcs-1029#12: slur
+litolff  p6   obs:211859   J     witnesses 3  share 0.026  {"head": 1}                          | recut-exact/new_arcs#12: tie
+brahms   p8   obs:508761   J     witnesses 4  share 0.024  {"head": 1}                          | step0-arcs/brahms_B1_system_edge#20: arc (Sean: straightforw
+litolff  p6   obs:211856   J     witnesses 2  share 0.023  {"head": 1}                          | step0-arcs/litolff_L1_end_far_beyond_head#11: arc (Sean: str
+litolff  p6   obs:211869   J     witnesses 5  share 0.022  {"head": 1}                          | step0-arcs/litolff_L1_end_far_beyond_head#22: arc (Sean: str
+brahms   p0   obs:029062   J     witnesses 4  share 0.018  {"head": 2}                          | arc-claim-capture#10: arc
+brahms   p21  obs:1307248  NW22  witnesses 0  share 0.016  {"hairpin": 2}                       | slur
+litolff  p2   obs:057588   J     witnesses 1  share 0.000  {}                                   | arc-claim-capture#5: arc
+litolff  p2   obs:057601   J     witnesses 2  share 0.000  {}                                   | arc-claim-capture#9: arc
+litolff  p2   obs:057607   NW3   witnesses 0  share 0.000  {}                                   | tie
+litolff  p2   obs:057623   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#19: arc (Sean: strai
+litolff  p3   obs:087561   NW9   witnesses 0  share 0.000  {}                                   | part of a number 3
+litolff  p4   obs:138429   J     witnesses 1  share 0.000  {}                                   | recut-exact/new_arcs#8: tie
+litolff  p4   obs:138433   J     witnesses 3  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#8: arc (box cuts off
+litolff  p4   obs:138443   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#6: arc (Sean: stra
+litolff  p4   obs:138444   NW15  witnesses 0  share 0.000  {}                                   | tie
+litolff  p4   obs:138445   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#15: arc (Sean: strai
+litolff  p4   obs:138447   J     witnesses 5  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#15: arc (Sean: str
+litolff  p4   obs:138456   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#18: arc (Sean: str
+litolff  p4   obs:138460   J     witnesses 4  share 0.000  {}                                   | arc-claim-capture#12: arc
+litolff  p4   obs:138463   J     witnesses 6  share 0.000  {}                                   | arc-claim-capture#7: arc
+litolff  p4   obs:138474   J     witnesses 5  share 0.000  {}                                   | arcs-1029#5: slur
+litolff  p4   obs:138495   J     witnesses 3  share 0.000  {}                                   | recut-exact/new_arcs#5: tie
+litolff  p4   obs:138507   J     witnesses 2  share 0.000  {}                                   | recut-exact/new_arcs#6: slur
+litolff  p4   obs:138535   NW13  witnesses 0  share 0.000  {}                                   | tie
+litolff  p4   obs:138541   J     witnesses 5  share 0.000  {}                                   | arc-claim-capture#1: arc
+litolff  p5   obs:169096   NW23  witnesses 0  share 0.000  {}                                   | tie
+litolff  p5   obs:169118   NW5   witnesses 0  share 0.000  {}                                   | tie
+litolff  p6   obs:211836   NW7   witnesses 0  share 0.000  {}                                   | tie
+litolff  p6   obs:211844   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#6: arc (Sean: straig
+litolff  p6   obs:211872   J     witnesses 4  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#8: arc (Sean: stra
+litolff  p7   obs:259488   NW6   witnesses 0  share 0.000  {}                                   | a beam
+litolff  p8   obs:302895   J     witnesses 1  share 0.000  {}                                   | recut-exact/new_arcs#13: tie
+litolff  p8   obs:302901   J     witnesses 1  share 0.000  {}                                   | recut-exact/new_arcs#14: tie
+litolff  p8   obs:302904   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#19: arc (Sean: str
+litolff  p9   obs:336502   J     witnesses 4  share 0.000  {}                                   | recut-exact/new_arcs#16: slur
+litolff  p9   obs:336503   J     witnesses 4  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#2: arc (Sean: straig
+litolff  p9   obs:336506   NW12  witnesses 0  share 0.000  {}                                   | tie
+litolff  p9   obs:336517   J     witnesses 4  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#20: arc (Sean: str
+litolff  p9   obs:336524   J     witnesses 2  share 0.000  {}                                   | recut-exact/new_arcs#17: slur
+litolff  p10  obs:382528   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#2: arc (Sean: stra
+litolff  p10  obs:382561   J     witnesses 3  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#12: arc (Sean: strai
+litolff  p10  obs:382565   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#14: arc (Sean: str
+litolff  p10  obs:382567   NW19  witnesses 0  share 0.000  {}                                   | tie
+litolff  p10  obs:382568   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#13: arc (Sean: str
+litolff  p10  obs:382570   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#1: arc (Sean: stra
+litolff  p10  obs:382577   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#18: arc (Sean: strai
+litolff  p10  obs:382594   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#4: arc (Sean: stra
+litolff  p10  obs:382596   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#10: arc (Sean: strai
+litolff  p10  obs:382626   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#10: arc (Sean: str
+litolff  p10  obs:382632   J     witnesses 4  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#14: arc (Sean: strai
+litolff  p10  obs:382642   J     witnesses 4  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#5: arc (Sean: stra
+litolff  p10  obs:382649   J     witnesses 2  share 0.000  {}                                   | recut-exact/new_arcs#19: tie
+litolff  p11  obs:409355   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#7: arc (Sean: straig
+litolff  p11  obs:409357   NW10  witnesses 0  share 0.000  {}                                   | slur
+litolff  p11  obs:409364   J     witnesses 2  share 0.000  {}                                   | arcs-1029#2: slur
+litolff  p11  obs:409380   J     witnesses 6  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#16: arc (Sean: str
+litolff  p11  obs:409382   J     witnesses 3  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#21: arc (Sean: str
+litolff  p11  obs:409405   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#17: arc (Sean: str
+litolff  p11  obs:409416   J     witnesses 4  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#7: arc (Sean: stra
+litolff  p11  obs:409429   NW16  witnesses 0  share 0.000  {}                                   | slur
+litolff  p12  obs:464091   NW22  witnesses 0  share 0.000  {}                                   | a cut-up small part of an arc
+litolff  p12  obs:464094   NW20  witnesses 0  share 0.000  {}                                   | slur
+litolff  p13  obs:520850   NW21  witnesses 0  share 0.000  {}                                   | a small part of an arc
+litolff  p15  obs:617817   NW14  witnesses 0  share 0.000  {}                                   | slur
+litolff  p16  obs:663344   J     witnesses 1  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#21: arc (Sean: strai
+litolff  p16  obs:663349   NW4   witnesses 0  share 0.000  {}                                   | slur
+litolff  p16  obs:663365   J     witnesses 2  share 0.000  {}                                   | step0-arcs/litolff_L2_unread_ink_at_end#24: arc (Sean: strai
+litolff  p16  obs:663376   J     witnesses 3  share 0.000  {}                                   | step0-arcs/litolff_L1_end_far_beyond_head#23: arc (Sean: str
+litolff  p16  obs:663390   J     witnesses 2  share 0.000  {}                                   | recut-exact/new_arcs#23: tie
+litolff  p16  obs:663398   NW11  witnesses 0  share 0.000  {}                                   | slur
+brahms   p0   obs:029059   J     witnesses 1  share 0.000  {}                                   | arcs-1029#7: tie
+brahms   p0   obs:029081   J     witnesses 4  share 0.000  {}                                   | arc-claim-capture#11: arc
+brahms   p0   obs:029134   J     witnesses 1  share 0.000  {}                                   | arc-claim-capture#4: arc
+brahms   p2   obs:144338   NW2   witnesses 0  share 0.000  {}                                   | a mess: a slur, half of another slur, and some of a hairpin
+brahms   p3   obs:213449   NW6   witnesses 0  share 0.000  {}                                   | slur
+brahms   p3   obs:213470   NW10  witnesses 0  share 0.000  {}                                   | slur
+brahms   p4   obs:284540   J     witnesses 2  share 0.000  {}                                   | arc-claim-capture#8: arc
+brahms   p4   obs:284633   J     witnesses 1  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#23: arc (Sean: straightforw
+brahms   p4   obs:284639   J     witnesses 5  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#3: arc (Sean: straightforwa
+brahms   p4   obs:284641   J     witnesses 2  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#19: arc (Sean: straightforw
+brahms   p4   obs:284645   J     witnesses 4  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#6: arc (Sean: straightforwa
+brahms   p5   obs:362338   J     witnesses 3  share 0.000  {}                                   | recut-exact/new_arcs#2: tie
+brahms   p5   obs:362362   J     witnesses 1  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#12: arc (Sean: straightforw
+brahms   p5   obs:362508   NW9   witnesses 0  share 0.000  {}                                   | hard to tell; a slur unless something in the previous measur
+brahms   p5   obs:362530   J     witnesses 1  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#10: arc (Sean: straightforw
+brahms   p8   obs:508813   NW3   witnesses 0  share 0.000  {}                                   | slur
+brahms   p8   obs:508821   J     witnesses 2  share 0.000  {}                                   | arcs-1029#1: tie
+brahms   p8   obs:508879   J     witnesses 2  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#8: arc (Sean: straightforwa
+brahms   p12  obs:755598   J     witnesses 2  share 0.000  {}                                   | recut-exact/new_arcs#3: slur
+brahms   p13  obs:827745   NW19  witnesses 0  share 0.000  {}                                   | tie
+brahms   p14  obs:884131   J     witnesses 2  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#2: arc (Sean: straightforwa
+brahms   p14  obs:884135   J     witnesses 4  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#1: arc (Sean: straightforwa
+brahms   p16  obs:1003958  NW18  witnesses 0  share 0.000  {}                                   | slur
+brahms   p16  obs:1003964  NW13  witnesses 0  share 0.000  {}                                   | slur
+brahms   p17  obs:1072006  NW14  witnesses 0  share 0.000  {}                                   | tie, but it looks like it ends a little bit early
+brahms   p19  obs:1214717  J     witnesses 3  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#18: arc (Sean: straightforw
+brahms   p19  obs:1214807  J     witnesses 2  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#4: arc (Sean: straightforwa
+brahms   p19  obs:1214851  J     witnesses 5  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#11: arc (Sean: straightforw
+brahms   p19  obs:1214854  J     witnesses 5  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#9: arc (Sean: straightforwa
+brahms   p19  obs:1214855  J     witnesses 4  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#15: arc (Sean: straightforw
+brahms   p21  obs:1307139  NW12  witnesses 0  share 0.000  {}                                   | slur, but the box is a little too wide
+brahms   p21  obs:1307167  NW7   witnesses 0  share 0.000  {}                                   | slur
+brahms   p23  obs:1421624  NW11  witnesses 0  share 0.000  {}                                   | a very small box around the middle of a tie, not the full ti
+brahms   p25  obs:1560057  J     witnesses 1  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#24: arc (Sean: straightforw
+brahms   p25  obs:1560151  J     witnesses 2  share 0.000  {}                                   | arcs-1029#3: slur
+brahms   p25  obs:1560166  J     witnesses 1  share 0.000  {}                                   | step0-arcs/brahms_B1_system_edge#17: arc (Sean: straightforw
+brahms   p26  obs:1623654  NW16  witnesses 0  share 0.000  {}                                   | slur
+brahms   p26  obs:1623728  NW15  witnesses 0  share 0.000  {}                                   | a staff line and part of a hairpin

@@ -166,8 +166,17 @@ class TestTheDecision(unittest.TestCase):
         self.assertEqual(r["kind"], "tie")          # the detector said slur; the heads say one position
 
     def test_a_run_no_detector_box_witnesses_is_not_written(self):
+        import os
         log, hs, w = _scene([(0, 0, 40.0, 100.0), (0, 1, 140.0, 100.0)], ENDS, PTS, witnesses=False)
-        v = _run(log)
+        # ROADMAP 2.369 landed OMR_ARC_NEEDS_NO_DETECTOR_BOX ON (2026-11-30); this test pins the old rule, so it runs with the flag OFF.
+        old = os.environ.get(PB.ENV_NO_DETECTOR_BOX)
+        os.environ[PB.ENV_NO_DETECTOR_BOX] = "0"
+        try:
+            v = _run(log)
+        finally:
+            os.environ.pop(PB.ENV_NO_DETECTOR_BOX, None)
+            if old is not None:
+                os.environ[PB.ENV_NO_DETECTOR_BOX] = old
         self.assertEqual(v.reason, "no_witnessed_run")
         (r,) = v.detail["runs"]
         self.assertEqual(r["status"], PB.NOT_WITNESSED)

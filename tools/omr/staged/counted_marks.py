@@ -131,7 +131,8 @@ class _Grid:
 
 def note_census(heads: Dict[str, Dict[str, Any]], written_keys: Sequence[str], rest_keys: Sequence[str] = (), *,
                 only_pages: Optional[Sequence[int]] = None, keep_lists: bool = False,
-                dot_boxes: Sequence[Tuple[int, Sequence[float]]] = (), rest_boxes: Sequence[Tuple[int, Sequence[float]]] = ()) -> Dict[str, Any]:
+                dot_boxes: Sequence[Tuple[int, Sequence[float]]] = (), rest_boxes: Sequence[Tuple[int, Sequence[float]]] = (),
+                claimed: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """Printed notes from the detector's head boxes.
 
     `heads`: `{glyph key: {"page": int, "box": [x0, y0, x1, y1], "fate": exporter fate or None}}` -- EVERY NOTEHEAD box of the record.
@@ -141,6 +142,8 @@ def note_census(heads: Dict[str, Dict[str, Any]], written_keys: Sequence[str], r
     `dot_boxes`: `(page, box)` of every augmentation dot the file ATTACHES to a written note (`attached_dot_boxes`); `rest_boxes`: `(page, box)` of every
     box the file writes as a rest. ROADMAP 2.360: a `too_narrow` / `clipped_fragment` box with no written twin that is the same ink as one of these is that dot or
     that rest, not a second note -- `non_note_ink` (`dot_of_a_written_note` / `rest_the_file_writes`). Any other too-narrow / clipped box stays a candidate.
+    `claimed` (ROADMAP 2.371 part 4, `claimed_elsewhere`; None = as before): a too-narrow / clipped box whose ink another mark owns, or a later reader read,
+    is `non_note_ink` (`ink_of:<what>`); 2.371 r2: what owns it is asked of every place a claim is filed (`ink_owner.InkOwners`).
 
     Returns `{"notes": {...}, "boxes": {...}, "by_page": {page: {...}}, "identity": {...}}`; see the module docstring. Raises `CensusError` when a box
     is in no bucket (the identity is an equality)."""
@@ -177,6 +180,8 @@ def note_census(heads: Dict[str, Dict[str, Any]], written_keys: Sequence[str], r
             bucket[k] = "duplicate_of_written"
         elif g == "non_note":
             bucket[k], detail[k] = "non_note_ink", non_note_kind(h.get("fate"))
+        elif claimed and h.get("fate") in MIXED_FATES and k in claimed:
+            bucket[k], detail[k] = "non_note_ink", "ink_of:" + str(claimed[k])     # ROADMAP 2.371 part 4: its ink is another mark's
         elif h.get("fate") in MIXED_FATES and h.get("box") and any(_same_ink(h["box"], b) for _k, b in dot_grid.near(h["page"], h["box"])):
             bucket[k], detail[k] = "non_note_ink", "dot_of_a_written_note"      # ROADMAP 2.360: the ink is a dot the file attaches to a written note
         elif h.get("fate") in MIXED_FATES and h.get("box") and any(_same_ink(h["box"], b) for _k, b in rest_grid.near(h["page"], h["box"])):
@@ -332,6 +337,124 @@ def attached_dot_boxes(rec: Dict[str, Any], boxes: Dict[str, Dict[str, Any]], wr
     return out
 
 
+#: ROADMAP 2.371 part 4 (flag `OMR_CENSUS_ASKS_THE_INK_OWNER`, default ON since 2026-11-30; tooling, it decides nothing and changes no byte of the file). THE CAUSE (step 0):
+#: the census listed a refused `too_narrow` / `clipped_fragment` box as a lost note without asking who owns its ink, so a dot, a beam piece, a piece of an f
+#: counted as a lost note. THE RULE: a refused box that owns none of its own ink is not a lost note where its ink is another mark's -- settled for that mark by
+#: the one owner per stroke, or read by a later reader that names this box or these strokes (the dot reading of a written note, the beam count of a written
+#: note). NEVER a box that owns ink of its own (a real half note under a box drawn too small: Litolff tiles 15 and 22). WHAT IT CANNOT TELL APART: ink that no
+#: reader read (a grace note, a repeat-sign dot, a dot the dot reading never named) owns itself and stays a candidate lost note.
+ENV_ASKS_OWNER = "OMR_CENSUS_ASKS_THE_INK_OWNER"
+
+
+def census_asks_owner() -> bool:
+    import os
+    return os.environ.get(ENV_ASKS_OWNER, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def claimed_elsewhere(rec: Dict[str, Any], keys: Sequence[str], written_keys: Sequence[str]) -> Dict[str, str]:
+    """`{head box key: what owns its ink}` for the boxes `keys` (refused, unwritten) whose ink is another mark's (`ENV_ASKS_OWNER` doc): `<family>` (the one owner
+    per stroke settled at least `claim_final.CUT` of the box's ink for that mark and the box owns none), `dot_read_by_<head>` (a written note's duration used this
+    box as its dot), `beam_read` (at least `CUT` of the box's ink is strokes a written note's beam count hangs on). Reads the record; decides nothing."""
+    from .record import Q, STROKE_GLYPH_BASE
+    from .adjudicators import ink_consult as IC
+    from .claim_final import CUT
+    want = set(keys)
+    if not want:
+        return {}
+    wk = set(written_keys)
+    cells = {"/".join(["cell"] + k.split("/")[1:5]) for k in want}
+    superseded = {v["supersedes"] for v in rec.get("verdicts") or () if v.get("supersedes")}
+    owner: Dict[str, Dict[str, Any]] = {}
+    dot_of: Dict[str, str] = {}
+    beam_rows: set = set()
+    for v in rec.get("verdicts") or ():
+        if v.get("id") in superseded:
+            continue
+        q = v.get("quantity")
+        if q == Q.STROKE_OWNER and v.get("subject") in cells:
+            owner[v["subject"]] = (v.get("detail") or {}).get("strokes") or {}
+        elif q == Q.DURATION and v.get("subject") in wk:
+            for oid in v.get("used") or ():
+                dot_of.setdefault(str(oid), v["subject"])
+            for r in ((v.get("detail") or {}).get("one_beam_count") or {}).get("beam_rows") or ():
+                beam_rows.add(str(r))
+    gs: Dict[str, Dict[int, float]] = {}
+    box_row: Dict[str, str] = {}
+    ink: Dict[Tuple[str, int], Tuple[float, str, str]] = {}
+    for o in rec.get("observations") or ():
+        q, s = o.get("quantity"), str(o.get("subject") or "")
+        if q == Q.GLYPH_STROKES and s in want and isinstance(o.get("value"), list):
+            d = o.get("detail") or {}
+            sh = list(d.get("shares") or ())
+            m = {int(x): float(sh[i]) if i < len(sh) else 1.0 for i, x in enumerate(o["value"])}
+            for x, s_ in d.get("partial") or ():
+                m.setdefault(int(x), float(s_))
+            gs[s] = m
+        elif q == Q.GLYPH_BOX and s in want:
+            box_row[s] = str(o.get("id"))
+        elif q == Q.STROKE:
+            parts = s.split("/")
+            if len(parts) != 6 or "/".join(["cell"] + parts[1:5]) not in cells:
+                continue
+            g = int(parts[5]) - STROKE_GLYPH_BASE
+            d = o.get("detail") or {}
+            b, sp = d.get("stroke_box") or (), float(d.get("staff_space_local_px") or 0.0)
+            a = float(d.get("fill") or 0.0) * float(b[2]) * float(b[3]) / (sp * sp) if (len(b) >= 4 and sp > 0) else 0.0
+            ink[("/".join(["cell"] + parts[1:5]), g)] = (a, str(o.get("value")), str(o.get("id")))
+    from .ink_owner import InkOwners
+    owners_by_page = InkOwners.for_pages(rec, {int(k.split("/")[1]) for k in want})
+    refusal = {str(v.get("subject")): str(v.get("reason") or "") for v in rec.get("verdicts") or ()
+               if v.get("quantity") == Q.NOTEHEAD_IS_NOT_A_NOTEHEAD and v.get("subject") in want and v.get("id") not in superseded}
+    out: Dict[str, str] = {}
+    for k in sorted(want):
+        ck = "/".join(["cell"] + k.split("/")[1:5])
+        st = owner.get(ck) or {}
+        strokes = []
+        for o, sh in sorted((gs.get(k) or {}).items()):
+            a, kind, _rid = ink.get((ck, o), (0.0, "", ""))
+            w = st.get(str(o))
+            state, fam, owners = (w[0], w[1], tuple(w[2] or ())) if w else ("unclaimed", None, ())
+            strokes.append((o, sh, a, state, fam, owners, kind))
+        e = IC.held_by_a_later_mark(strokes, k, later=())
+        owns = any(s_[3] in ("decided", "merged") and s_[4] == "head" and k in s_[5] for s_ in strokes)
+        if e is not None and float(e["share"]) >= CUT:
+            out[k] = str(e["by"])
+            continue
+        if box_row.get(k) in dot_of:
+            # the dot reading of a written note NAMED this box as its dot (`rhythm._dots_boxed_as_heads`): a later reader's positive claim, even where
+            # no other box stood on the ink (so the box "owns" it by default)
+            out[k] = "dot_read_by_note"
+            continue
+        if owns:
+            continue
+        tot = sum(a * sh for (o, sh, a, state, fam, ow, kind) in strokes if a > 0 and not (state in ("unclaimed", "refused_claims") and kind == "vertical"))
+        on_beam = sum(ink[(ck, o)][0] * sh for (o, sh, a, state, fam, ow, kind) in strokes
+                      if a > 0 and ink.get((ck, o), (0, "", ""))[2] in beam_rows)
+        if tot > 0 and on_beam / tot >= CUT:
+            out[k] = "beam_read"
+            continue
+        # 2.371 r2: the notehead decider already named the mark that holds the box's ink (`claimed_by:<mark>`: a page claim, a later mark, a dot's
+        # contested ink) -- the census asks the same place the file asked
+        why = refusal.get(k, "")
+        if why.startswith("claimed_by:"):
+            out[k] = why[len("claimed_by:"):]
+            continue
+        # 2.371 r2: the one question asked of every place a claim is filed (`ink_owner.InkOwners`): another mark's own ink (never a trace, never a head)
+        io = owners_by_page.get(int(k.split("/")[1]))
+        if io is not None and tot > 0:
+            held: Dict[str, float] = {}
+            for (o, sh, a, state, fam, ow, kind) in strokes:
+                if a <= 0 or (state in ("unclaimed", "refused_claims") and kind == "vertical"):
+                    continue
+                for w in {x.kind for x in io.cell_stroke(ck, o, marks_only=True) if x.kind != "head"}:
+                    held[w] = held.get(w, 0.0) + a * sh
+            if held:
+                best = sorted(held, key=lambda x: (-held[x], x))[0]
+                if held[best] / tot >= CUT:
+                    out[k] = best
+    return out
+
+
 def tapped_export(result: Dict[str, Any], strip: bool = True, only_pages: Optional[Sequence[int]] = None
                   ) -> Tuple[str, Dict[str, Any], Dict[str, Any]]:
     """`(xml, report, census)`: `export.to_musicxml(result)` with two read-only taps -- `lane_report.traced_export` (each `<note>` stamped with its glyph key,
@@ -372,7 +495,11 @@ def tapped_export(result: Dict[str, Any], strip: bool = True, only_pages: Option
         heads[k] = {"page": b["page"] if b else (LR.page_of(k) or 0), "box": b["box"] if b else None, "fate": fates.get(k)}
     dot_boxes = attached_dot_boxes(rec, boxes, written)
     rest_boxes = [(boxes[k]["page"], boxes[k]["box"]) for k in set(rests) if k in boxes]
-    return xml, report, note_census(heads, written, rests, only_pages=only_pages, dot_boxes=dot_boxes, rest_boxes=rest_boxes)
+    claimed = None
+    if census_asks_owner():       # ROADMAP 2.371 part 4 (flag OFF: as before)
+        wset = set(written)
+        claimed = claimed_elsewhere(rec, [k for k, h in heads.items() if h.get("fate") in MIXED_FATES and k not in wset], written)
+    return xml, report, note_census(heads, written, rests, only_pages=only_pages, dot_boxes=dot_boxes, rest_boxes=rest_boxes, claimed=claimed)
 
 
 # ───────────────────────────── 5. arcs ─────────────────────────────
