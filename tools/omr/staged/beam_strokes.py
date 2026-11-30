@@ -1467,7 +1467,7 @@ def two_bars_at_stem(strokes: Sequence[StrokeView], stem: StrokeView, tip_y: flo
     return {"read": read, "sides": sides}
 
 
-# ── ROADMAP 2.368 (b) (flag `OMR_THIN_BEAM_ENDS_AT_ITS_STEMS`, default OFF): A THIN OR SAGGING BEAM IS STILL A BEAM ─────────────────────────────
+# ── ROADMAP 2.368 (b) (flag `OMR_THIN_BEAM_ENDS_AT_ITS_STEMS`, default ON since 2026-11-29): A THIN OR SAGGING BEAM IS STILL A BEAM ─────────────────────────────
 #: CAUSE (lane 2.368 step 0, the 20261127-night rows of the ledger's group A, `out/print/tip-ink-2/`): 42 notes are narrowed quarter | eighth because the
 #: ink at their stem tip is a flat stroke joining two to four stems that the stroke map measures under the 0.5-space beam cut -- `thin_line_at_tip`
 #: (0.25-0.44) or the trough (`doubt`, 0.44-0.50). Two different reasons make a real beam read thin: on Litolff the cell's crop runs through the
@@ -1494,8 +1494,8 @@ THIN_BEAM_TIP_SPACES = 0.6
 
 
 def thin_beam_enabled() -> bool:
-    """`OMR_THIN_BEAM_ENDS_AT_ITS_STEMS` (ROADMAP 2.368 b), default OFF; `1/true/yes/on` enables. ADJUDICATE only."""
-    return os.environ.get(THIN_BEAM_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_THIN_BEAM_ENDS_AT_ITS_STEMS` (ROADMAP 2.368 b), default ON (landed 2026-11-29; an explicit 0/false/no/off/empty disables). ADJUDICATE only."""
+    return os.environ.get(THIN_BEAM_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def thin_beam_ends_at_its_stems(strokes: Sequence[StrokeView], s: StrokeView, side: str) -> Optional[Dict[str, object]]:
