@@ -1,0 +1,169 @@
+{
+ "flags": [
+  [
+   "OMR_ACCIDENTAL_ANCHOR_UNCLASSED",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "counts": {
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 36
+    },
+    "blue": {
+     "gained": 25,
+     "lost": 0,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 7,
+     "lost": 23,
+     "changed": 0
+    },
+    "note": {
+     "gained": 4,
+     "lost": 4,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    5419,
+    5419
+   ],
+   "paired": 5419,
+   "red_bars": [
+    266,
+    266
+   ],
+   "notes_not_written": [
+    2252,
+    2252
+   ],
+   "control": {
+    "reproduces": "both",
+    "off": {
+     "stored": 8958,
+     "same": 8958,
+     "differ": 0,
+     "first_differ": []
+    },
+    "on": {
+     "stored": 8958,
+     "same": 8958,
+     "differ": 0,
+     "first_differ": []
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "scored": 254
+   },
+   "seconds": [
+    344.4,
+    346.1
+   ]
+  },
+  "brahms": {
+   "pages": [
+    0,
+    4,
+    5,
+    8,
+    12,
+    14,
+    19,
+    25
+   ],
+   "counts": {
+    "accidental": {
+     "gained": 13,
+     "lost": 41,
+     "changed": 0
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 41
+    },
+    "blue": {
+     "gained": 18,
+     "lost": 0,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 4,
+     "lost": 0,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    6512,
+    6512
+   ],
+   "paired": 6512,
+   "red_bars": [
+    166,
+    166
+   ],
+   "notes_not_written": [
+    3209,
+    3209
+   ],
+   "control": {
+    "reproduces": "off",
+    "off": {
+     "stored": 12324,
+     "same": 12324,
+     "differ": 0,
+     "first_differ": []
+    },
+    "on": {
+     "stored": 12324,
+     "same": 12322,
+     "differ": 2,
+     "first_differ": [
+      "glyph/14/0/12/8/0",
+      "glyph/14/0/12/8/6"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "scored": 232
+   },
+   "seconds": [
+    589.2,
+    590.2
+   ]
+  }
+ },
+ "notes": [
+  "OMR_ACCIDENTAL_ANCHOR_UNCLASSED: read in staged/accidental_anchor.py, staged/adjudicators/ownership.py, staged/export.py -> ADJUDICATE..EXPORT"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 992.0
+}

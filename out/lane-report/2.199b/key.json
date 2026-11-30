@@ -1,0 +1,244 @@
+[
+ {
+  "kind": "accidental",
+  "page": 19,
+  "box": [
+   2576.275,
+   3286.5,
+   2613.125,
+   3317.3
+  ],
+  "rg": "glyph/19/0/12/3/5",
+  "value": "flat",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 1,
+  "crop_origin": [
+   2402,
+   3141
+  ]
+ },
+ {
+  "kind": "pitch",
+  "side": "changed",
+  "page": 5,
+  "box": [
+   3363.56640625,
+   3341.2265625,
+   3401.65234375,
+   3371.40234375
+  ],
+  "rg": "glyph/5/0/12/4/23",
+  "was": "G3",
+  "value": "G-13",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 2,
+  "crop_origin": [
+   3190,
+   3196
+  ]
+ },
+ {
+  "kind": "blue",
+  "side": "gained",
+  "page": 5,
+  "box": [
+   1603.625,
+   6544.475,
+   1645.7,
+   6578.575
+  ],
+  "rg": "glyph/5/1/11/1/2",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   1432,
+   6401
+  ]
+ },
+ {
+  "kind": "accidental",
+  "side": "gained",
+  "page": 5,
+  "box": [
+   2090.275,
+   6545.025,
+   2130.425,
+   6579.125
+  ],
+  "rg": "glyph/5/1/11/2/4",
+  "value": "flat",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 4,
+  "crop_origin": [
+   1918,
+   6402
+  ]
+ },
+ {
+  "kind": "pitch",
+  "side": "changed",
+  "page": 14,
+  "box": [
+   4888.6175,
+   3514.7325,
+   4925.95,
+   3545.525
+  ],
+  "rg": "glyph/14/0/12/8/6",
+  "was": "F2",
+  "value": "F-12",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 5,
+  "crop_origin": [
+   4715,
+   3370
+  ]
+ },
+ {
+  "kind": "accidental",
+  "page": 19,
+  "box": [
+   1397.2125,
+   4575.89,
+   1435.23,
+   4609.745
+  ],
+  "rg": "glyph/19/1/2/1/3",
+  "value": "flat",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 6,
+  "crop_origin": [
+   1224,
+   4432
+  ]
+ },
+ {
+  "kind": "blue",
+  "side": "gained",
+  "page": 19,
+  "box": [
+   3683.5575,
+   1826.1825,
+   3722.9625,
+   1861.425
+  ],
+  "rg": "glyph/19/0/5/6/3",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 7,
+  "crop_origin": [
+   3511,
+   1683
+  ]
+ },
+ {
+  "kind": "accidental",
+  "side": "gained",
+  "page": 8,
+  "box": [
+   1815.2475,
+   1417.365,
+   1844.07,
+   1439.2575
+  ],
+  "rg": "glyph/8/0/6/14/9",
+  "value": "flat",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 8,
+  "crop_origin": [
+   1735,
+   1349
+  ]
+ },
+ {
+  "kind": "blue",
+  "side": "gained",
+  "page": 5,
+  "box": [
+   3631.046875,
+   2571.06640625,
+   3672.0625,
+   2605.34375
+  ],
+  "rg": "glyph/5/0/9/4/3",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 9,
+  "crop_origin": [
+   3459,
+   2428
+  ]
+ },
+ {
+  "kind": "accidental",
+  "side": "gained",
+  "page": 8,
+  "box": [
+   853.6,
+   3562.72,
+   878.72,
+   3585.28
+  ],
+  "rg": "glyph/8/1/10/3/1",
+  "value": "flat",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 10,
+  "crop_origin": [
+   771,
+   3495
+  ]
+ },
+ {
+  "kind": "accidental",
+  "side": "gained",
+  "page": 14,
+  "box": [
+   2819.485,
+   3213.615,
+   2858.725,
+   3243.59
+  ],
+  "rg": "glyph/14/0/11/4/8",
+  "value": "flat",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 11,
+  "crop_origin": [
+   2647,
+   3068
+  ]
+ },
+ {
+  "kind": "accidental",
+  "page": 25,
+  "box": [
+   2142.46,
+   2727.4425,
+   2179.7925,
+   2758.78
+  ],
+  "rg": "glyph/25/0/9/2/8",
+  "value": "flat",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 12,
+  "crop_origin": [
+   1969,
+   2583
+  ]
+ }
+]

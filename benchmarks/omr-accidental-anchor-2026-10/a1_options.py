@@ -1,8 +1,9 @@
 """2.199 A1: for every accidental glyph whose OWNER was decided or `no_candidate` on the frozen-sample view (tree B of 2.197), what would each ANCHOR option do?
 The control: option `class` (today's rule) must reproduce the live verdict exactly. Offline replay of the owner's head search on the filed rows; it changes no verdict.
 usage: a1_options.py VIEW.json OUT.json"""
-import json, sys, collections
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
+import json, sys, collections, os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
+from tools.omr.staged import accidental_anchor as AA, accidental_shape as AS
 DX, DY, AMB = 1.75, 1.4, 0.5
 d = json.load(open(sys.argv[1])); rec = d.get("record", d)
 obs, ver = rec["observations"], rec["verdicts"]
@@ -80,18 +81,21 @@ for sub, o in acc.items():
     else: res["shape_class"] = ("unread", None)
     # fallback-only: today's class anchor, else the centre when the class anchor finds NO head
     res["fallback_centre"] = res["class"] if res["class"][0] != "none" else res["centre"]
+    srow = shp if isinstance(shp, dict) and shp.get("bl") is not None else None
+    ap = AA.applies(cls, apos, ctr, AS.classify(srow))
+    res["final"] = (res["centre"] if (res["class"][0] == "none" and ap) else res["class"])        # what the shipped rule does (flag ON)
     live_head = ov["value"] if ov["outcome"] == "decided" else None
     got = res["class"]
     ok = (got[0] == "head" and got[1] == live_head) if live_head else (got[0] == "none")
     ctl["control_ok" if ok else "control_FAIL"] += 1
-    rows.append(dict(sub=sub, cls=cls, live=ov["reason"], live_head=live_head, shape=shp.get("shape"), shape_margin=shp.get("margin"), res=res,
+    rows.append(dict(why=(ap or {}).get("why"), sub=sub, cls=cls, live=ov["reason"], live_head=live_head, shape=shp.get("shape"), shape_margin=shp.get("margin"), res=res,
                      centre_off=round(ctr - apos, 2), h_pos=round(h / half, 2)))
 print("control (option class == live verdict):", dict(ctl))
 def tab(sel, label):
     t = collections.Counter()
     for r in rows:
         if not sel(r): continue
-        for opt in ("centre", "union_offered", "shape_class", "fallback_centre"):
+        for opt in ("centre", "union_offered", "shape_class", "fallback_centre", "final"):
             k, hk = r["res"][opt]
             if r["live"] == "immediately_right_same_position":
                 t[(opt, "same head" if hk == r["live_head"] else ("other head" if k == "head" else k))] += 1
