@@ -1,0 +1,6 @@
+P1_box_on_a_written_head_is_no_gap {'pages': 12, 'gained': 0, 'lost': 0, 'changed': 0, 'judged_worse': 0, 'judged_err': 1, 'tiles_fixed': 0, 'tiles_value_ok': 0, 'tiles_value_bad': 0}
+P2_no_tolerance_window {'pages': 12, 'gained': 22, 'lost': 1, 'changed': 0, 'judged_worse': 0, 'judged_err': 1, 'tiles_fixed': 16, 'tiles_value_ok': 16, 'tiles_value_bad': 0}
+P3_scrap_boxes_set_no_gap {'pages': 12, 'gained': 24, 'lost': 2, 'changed': 0, 'judged_worse': 0, 'judged_err': 1, 'tiles_fixed': 13, 'tiles_value_ok': 13, 'tiles_value_bad': 0}
+P4_P1_and_P2 {'pages': 12, 'gained': 22, 'lost': 1, 'changed': 0, 'judged_worse': 0, 'judged_err': 3, 'tiles_fixed': 16, 'tiles_value_ok': 16, 'tiles_value_bad': 0}
+P5_P1_P2_P3 {'pages': 12, 'gained': 39, 'lost': 1, 'changed': 0, 'judged_worse': 0, 'judged_err': 3, 'tiles_fixed': 25, 'tiles_value_ok': 25, 'tiles_value_bad': 0}
+lost cases [('brahms', 5, 'P3_scrap_boxes_set_no_gap', 2), ('litolff', 7, 'P2_no_tolerance_window', 1), ('litolff', 7, 'P4_P1_and_P2', 1), ('litolff', 7, 'P5_P1_P2_P3', 1)]
