@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 228 flag predicates; 29 record calls this map cannot resolve.
+Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 230 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -475,7 +475,6 @@ The small number printed above a system.
 - **decided by** (ADJUDICATE): `adjudicate_printed_bar_number` -> `printed_bar_number`
 - **read by GATHER** (1): `gather.py:gather_page_claims`
 - **read by EXPORT** (1): `export.py:_printed_bar_number_check`
-- **flags on its readers' paths** (as the code resolves them today): `bar_number_text.surya_available()=OFF`
 - **open gaps**: none derived
 
 ### Instrument name -- `--mark instrument`
@@ -806,7 +805,7 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by EVALUATE: `consequences.py:_clef_candidates`, `consequences.py:_clef_changes`
 - `claimed_area` read by INFER: `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `ink_owner.py:ask`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
@@ -1120,6 +1119,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_strokes` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
 - `glyph_strokes` read by GATHER: `gather.py:gather_clef_pagewide`
 - `glyph_strokes` read by ADJUDICATE: `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_flags_on_ink_stem`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_box_shares`, `adjudicators/stroke_owner.py:_claims`
+- `glyph_strokes` read only OFF by default: `ink_owner.py:ask`
 - `glyph_strokes` belongs to: `--mark ink`
 
 ### `group_symbol` (Q.GROUP_SYMBOL) -- LIVE
@@ -1652,8 +1652,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
-- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`
-- `printed_bar_number` filed OFF by default: `gather.py:_printed_bar_numbers_surya` (after `if not BNT.surya_available(): return` (True by default))
+- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`, GATHER `gather.py:_printed_bar_numbers_surya`
 - `printed_bar_number` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_printed_bar_number`
 - `printed_bar_number` abstained by (not a producer): `gather.py:_printed_bar_numbers_surya`, `gather.py:_printed_bar_numbers_surya._unavailable`, `gather.py:gather_printed_bar_numbers`
 - `printed_bar_number` declared in `wants` (not a read): `adjudicate_printed_bar_number`
