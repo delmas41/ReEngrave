@@ -1069,16 +1069,51 @@ def bind_curve(detail: Dict[str, Any], heads: Sequence[Dict[str, Any]], sp: floa
     return {"left": left, "right": right, "side": side}
 
 
+# ── ROADMAP 2.369 r2 (a): A HEAD TOUCHING AN END'S HEAD, ONE STEP OFF, IS THAT CHORD'S SECOND -- NOT A NOTE BETWEEN ───────────────────────────────────────────
+#
+# THE RULE (ours, a musician's words; the convention is already in `BIND_CHORD_MIN_SPACES` above: "a second, which an engraver sets in two columns"): the other
+# half of a chord's second -- the head set beside an end's head, touching it and one staff step off -- belongs to that end's chord. It is not a note the arc passes.
+# NEVER: a head that stands clear of the end's head (a next note of a run, a repeated note at one height) is a chord member; never a head at the SAME height
+# (a step of nothing is not a second).
+#
+# THE CAUSE (Sean's new-arcs sheet tile 7, Brahms p19 `19/0/1/5/10 -> 19/0/1/6/10`, both A-flat4, "tie", written a slur by `page_binding_same_pitch_notes_between`): the
+# start's chord is a dyad with a second; its other head `5/2` stands in the next column (box overlap -0.09 head widths, 0.54 head heights up) and was counted as a note
+# between the ends, so the same-pitch arc became "a slur over notes". Measured both sides on Brahms p0/p15/p19 (every between-head of every bound pair, 5 pairs
+# of seconds): a second stands -0.1..0.18 head widths clear (box gap) and 0.40-0.58 heights off; the other notes of a run stand 0.45 widths and more clear of an end.
+# NOT CONFIRMED beyond Brahms 317803; it only ever REMOVES a head from "between".
+ENV_SECOND_NOT_BETWEEN = "OMR_ARC_SECOND_IS_NOT_BETWEEN"
+SECOND_GAP_WIDTHS = 0.2
+SECOND_STEP_HEIGHTS = (0.3, 0.8)
+
+
+def second_not_between_enabled() -> bool:
+    """`OMR_ARC_SECOND_IS_NOT_BETWEEN` (ROADMAP 2.369 r2 (a)), default OFF."""
+    return os.environ.get(ENV_SECOND_NOT_BETWEEN, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def is_second_of(h: Dict[str, Any], e: Dict[str, Any]) -> bool:
+    """`h` is the other half of `e`'s second: the boxes touch in x (clear by at most `SECOND_GAP_WIDTHS` head widths) and `h` stands one step off in y
+    (`SECOND_STEP_HEIGHTS` of a head's height)."""
+    wmax = max(float(h["w"]), float(e["w"]))
+    gap = (abs(float(h["cx"]) - float(e["cx"])) - (float(h["w"]) + float(e["w"])) / 2.0) / wmax
+    dy = abs(float(h["cy"]) - float(e["cy"])) / max(min(float(h["h"]), float(e["h"])), 1e-6)
+    return gap <= SECOND_GAP_WIDTHS and SECOND_STEP_HEIGHTS[0] <= dy <= SECOND_STEP_HEIGHTS[1]
+
+
 def heads_between(a: Dict[str, Any], b: Dict[str, Any], heads: Sequence[Dict[str, Any]], usable: Any = None) -> List[str]:
-    """Usable heads of the staff strictly between the two bound heads in x, a head in either end's own column (its chord) excepted."""
+    """Usable heads of the staff strictly between the two bound heads in x, a head in either end's own column (its chord) excepted
+    (and, `OMR_ARC_SECOND_IS_NOT_BETWEEN`, the other half of either end's second)."""
     ok = usable or (lambda _k: True)
     lo, hi = (a, b) if a["cx"] <= b["cx"] else (b, a)
     out = []
+    seconds = second_not_between_enabled()
     for h in heads:
         if h["key"] in (a["key"], b["key"]) or not (lo["cx"] < h["cx"] < hi["cx"]):
             continue
         if abs(h["cx"] - lo["cx"]) <= BIND_COLUMN_DX_WIDTHS * max(h["w"], lo["w"]) \
                 or abs(h["cx"] - hi["cx"]) <= BIND_COLUMN_DX_WIDTHS * max(h["w"], hi["w"]):
+            continue
+        if seconds and (is_second_of(h, lo) or is_second_of(h, hi)):
             continue
         if ok(h["key"]):
             out.append(h["key"])
