@@ -9,6 +9,15 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-11-30 -- 2.371 round 2 on `lane-2.371-r2` (all flags still OFF)
+
+The nine notes part 3 stopped writing are head boxes on a tremolo slash's / an accidental's ink (the slashed stem's own note is read at its other end):
+rightly refused; "G14" was G-sharp-4 (the freed accidental bound to the G beside it), no pitch moved. New: `ink_owner.InkOwners` (who owns this ink, all
+three places a claim is filed; the census and the arc binder's question); a dot contested only with a narrow head box is the dot's (part 1 flag); part 3
+takes only a tremolo's / page accidental's strokes, measures rescue boxes, puts the barline first in the page settle and lets a padded cell see the
+neighbouring staff's clef. Sean's 46 non-note tiles: 18 claimed by the mark he named. Judged right->wrong 0. Morning sheet
+`out/print/small-marks-claim/tremolo_or_note_12.png`. ROADMAP 2.371.
+
 ## 2026-11-29 -- 2.371 BUILT OFF on `lane-2.371`: small marks claim their own ink (flags `OMR_HEAD_ON_ANOTHER_MARKS_INK`, `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`, `OMR_CENSUS_ASKS_THE_INK_OWNER`, all default OFF)
 
 A too-narrow / clipped head box whose ink the stroke owner settled for a later mark (dot, dynamic, rest, beam joining stems) is refused by that mark; a tremolo / page-ink claim reaches its own page strokes (four ordinals were read as a rectangle); the census asks the ink owner (lost notes L 453->421, B 882->777). Part 3 refuses 9 heads the gate wrote (7 under tremolo claims, 2 under page accidental claims, one chord then G14): waits for Sean. ROADMAP 2.371.
