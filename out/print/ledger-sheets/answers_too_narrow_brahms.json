@@ -1,0 +1,19 @@
+{
+  "sheet": "too_narrow_brahms_24.png",
+  "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+  "judged_by": "Sean",
+  "date": "2026-11-29",
+  "answers": {
+    "1": "tremolo slash", "2": "16th grace note", "3": "augmentation dot",
+    "4": "dot of a repeat sign", "5": "augmentation dot", "6": "augmentation dot",
+    "7": "dot of a repeat sign", "8": "staccato mark", "9": "part of a barline",
+    "10": "augmentation dot", "11": "augmentation dot", "12": "part of a staff bracket",
+    "13": "part of a beam", "14": "16th grace note", "15": "augmentation dot",
+    "16": "part of an f dynamic", "17": "part of a barline", "18": "augmentation dot",
+    "19": "part of an eighth rest", "20": "part of a tremolo slash", "21": "augmentation dot",
+    "22": "part of a rehearsal letter (I) in its square", "23": "augmentation dot",
+    "24": "part of a beam"
+  },
+  "sean_comment": "In general, it seems like all of these things should be claimed by ink in other places, so I'm not sure if the test was wrong or what's happening. But there's a lot of augmentation dots that should be claimed, and some of those bar lines and bracket should all be claimed already also.",
+  "tally_ours": "0 of 24 are full-size noteheads; 2 are grace notes; 9 augmentation dots; 2 repeat dots; 13 other marks"
+}
