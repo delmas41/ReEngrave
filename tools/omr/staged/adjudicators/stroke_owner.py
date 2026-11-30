@@ -461,15 +461,42 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
             c = SO.Claim(key, "head", "", (), (), "")
             # a stroke every claim on which was released because it is a BEAM joining stem ends (2.365: `by` "beam") is the beam's ink: the beam
             # count reads it, nobody else may (2.371 part 2: the beam reading's fact, filed here before the heads are judged)
+            # 2.371 r2 (part C): a stroke CONTESTED only between THIS head box and a dot box, standing apart from every head's ink, is the dot's
+            # (`_dot_alone_with_this_box`)
             e = IC.held_by_a_later_mark([(o, sh, by_ord[o].area,
-                                          "decided" if (owned[o].state == "refused_claims" and owned[o].by == "beam") else owned[o].state,
-                                          "beam" if (owned[o].state == "refused_claims" and owned[o].by == "beam") else owned[o].family,
+                                          "decided" if ((owned[o].state == "refused_claims" and owned[o].by == "beam")
+                                                        or _dot_alone_with_this_box(owned[o], c.key, by_ord[o], owned)) else owned[o].state,
+                                          "beam" if (owned[o].state == "refused_claims" and owned[o].by == "beam")
+                                          else "dot" if _dot_alone_with_this_box(owned[o], c.key, by_ord[o], owned) else owned[o].family,
                                           tuple(owned[o].owners), by_ord[o].kind)
                                          for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned], c.key)
             if e is not None:
                 on_mark[c.key] = e
         out["on_a_mark"] = on_mark
     return out
+
+
+def _dot_alone_with_this_box(w: Any, key: str, ink: SO.Ink, owned: Dict[int, Any]) -> bool:
+    """ROADMAP 2.371 r2 (part C, under `OMR_HEAD_ON_ANOTHER_MARKS_INK`). THE RULE, as a musician says it: a dot is a piece of ink standing apart from its
+    note (Sean 2026-11-26, page-facts "A dot does not touch its note"); ink a dot box reads that touches no notehead's ink is that dot, whatever head box was
+    drawn over it too. So a stroke the owner left CONTESTED between exactly this one head box and dot box(es), and touching no stroke a head owns, is the
+    dot's. NEVER a stroke another head box also claims, never one touching a head's ink (ink one piece with a head is the note's: abstain, as before), never
+    a stroke any other family contests. Measured on the lane pages (Brahms 1, 3, 8, 11, 16; Litolff 4, 6, 10, 12, 13, 14): every such stroke (18, all Brahms)
+    lies under a box the gate already refuses as too narrow, is dot-sized (0.56-0.69 sp wide) and touches no written head's ink; no judged real head's ink is
+    in this state (ROADMAP 2.371 r2). It renames a refusal (`claimed_by:dot` for `too_narrow`); it never refuses a box the gate would write."""
+    if w.state != "contested":
+        return False
+    cands = list(w.candidates or ())
+    fams = {str(c.get("family") or "") for c in cands}
+    heads = {str(c.get("key") or "") for c in cands if c.get("family") == "head"}
+    if "dot" not in fams or not fams <= {"head", "dot"} or heads != {key}:
+        return False
+    for j, _ct in ink.touches or ():
+        oj = owned.get(int(j))
+        if oj is not None and oj.state in ("decided", "merged", "contested") and (oj.family == "head" or
+                                                                                  any(c.get("family") == "head" for c in (oj.candidates or ()))):
+            return False
+    return True
 
 
 def _claim_final(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, Any], by_ord: Dict[int, SO.Ink]) -> Optional[Dict[str, Any]]:

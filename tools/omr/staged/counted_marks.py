@@ -143,7 +143,7 @@ def note_census(heads: Dict[str, Dict[str, Any]], written_keys: Sequence[str], r
     box the file writes as a rest. ROADMAP 2.360: a `too_narrow` / `clipped_fragment` box with no written twin that is the same ink as one of these is that dot or
     that rest, not a second note -- `non_note_ink` (`dot_of_a_written_note` / `rest_the_file_writes`). Any other too-narrow / clipped box stays a candidate.
     `claimed` (ROADMAP 2.371 part 4, `claimed_elsewhere`; None = as before): a too-narrow / clipped box whose ink another mark owns, or a later reader read,
-    is `non_note_ink` (`ink_of:<what>`).
+    is `non_note_ink` (`ink_of:<what>`); 2.371 r2: what owns it is asked of every place a claim is filed (`ink_owner.InkOwners`).
 
     Returns `{"notes": {...}, "boxes": {...}, "by_page": {page: {...}}, "identity": {...}}`; see the module docstring. Raises `CensusError` when a box
     is in no bucket (the identity is an equality)."""
@@ -401,6 +401,10 @@ def claimed_elsewhere(rec: Dict[str, Any], keys: Sequence[str], written_keys: Se
             b, sp = d.get("stroke_box") or (), float(d.get("staff_space_local_px") or 0.0)
             a = float(d.get("fill") or 0.0) * float(b[2]) * float(b[3]) / (sp * sp) if (len(b) >= 4 and sp > 0) else 0.0
             ink[("/".join(["cell"] + parts[1:5]), g)] = (a, str(o.get("value")), str(o.get("id")))
+    from .ink_owner import InkOwners
+    owners_by_page = InkOwners.for_pages(rec, {int(k.split("/")[1]) for k in want})
+    refusal = {str(v.get("subject")): str(v.get("reason") or "") for v in rec.get("verdicts") or ()
+               if v.get("quantity") == Q.NOTEHEAD_IS_NOT_A_NOTEHEAD and v.get("subject") in want and v.get("id") not in superseded}
     out: Dict[str, str] = {}
     for k in sorted(want):
         ck = "/".join(["cell"] + k.split("/")[1:5])
@@ -428,6 +432,26 @@ def claimed_elsewhere(rec: Dict[str, Any], keys: Sequence[str], written_keys: Se
                       if a > 0 and ink.get((ck, o), (0, "", ""))[2] in beam_rows)
         if tot > 0 and on_beam / tot >= CUT:
             out[k] = "beam_read"
+            continue
+        # 2.371 r2: the notehead decider already named the mark that holds the box's ink (`claimed_by:<mark>`: a page claim, a later mark, a dot's
+        # contested ink) -- the census asks the same place the file asked
+        why = refusal.get(k, "")
+        if why.startswith("claimed_by:"):
+            out[k] = why[len("claimed_by:"):]
+            continue
+        # 2.371 r2: the one question asked of every place a claim is filed (`ink_owner.InkOwners`): another mark's own ink (never a trace, never a head)
+        io = owners_by_page.get(int(k.split("/")[1]))
+        if io is not None and tot > 0:
+            held: Dict[str, float] = {}
+            for (o, sh, a, state, fam, ow, kind) in strokes:
+                if a <= 0 or (state in ("unclaimed", "refused_claims") and kind == "vertical"):
+                    continue
+                for w in {x.kind for x in io.cell_stroke(ck, o, marks_only=True) if x.kind != "head"}:
+                    held[w] = held.get(w, 0.0) + a * sh
+            if held:
+                best = sorted(held, key=lambda x: (-held[x], x))[0]
+                if held[best] / tot >= CUT:
+                    out[k] = best
     return out
 
 

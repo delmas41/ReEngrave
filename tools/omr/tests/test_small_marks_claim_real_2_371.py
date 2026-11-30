@@ -109,3 +109,80 @@ def test_CONTROL_a_real_head_is_never_refused_by_a_claim(plate, key, monkeypatch
     assert _refusal(plate, key, True, monkeypatch) is None
     held = (_ic(plate, key, True)[1].get("held") or {}).get(key)
     assert not held or held.get("owns") or held["share"] < 0.5
+
+
+# ───────────────────────────── round 2 (2026-11-30) ─────────────────────────────
+#: The nine heads part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`) stops writing on the measured pages. Each is a box standing on ANOTHER mark's ink, and the
+#: record says so twice: the claim names the ink (a tremolo slash's page strokes / a page accidental's ink), and the slashed stem's own note is read and
+#: written at the stem's OTHER end (the note a slash's stem belongs to stands at the end of the stem, beyond its slashes) -- ROADMAP 2.371 r2. Sean's
+#: "tremolo slash" tiles (Brahms 1, 20; group A tile 9) are the same marks on the same staves. OFF they were written as notes: OFF holds nothing, or the
+#: box owns the ink it stands on. The fixture rows of these cells are cut from the same 20261127-night record (the lane's page slices).
+PART3_NINE = {
+    ("brahms", "glyph/16/0/10/2/5"): "tremolo", ("brahms", "glyph/16/0/10/7/6"): "tremolo", ("brahms", "glyph/16/0/10/10/7"): "tremolo",
+    ("brahms", "glyph/16/0/11/1/9"): "tremolo", ("brahms", "glyph/16/1/12/0/9"): "tremolo", ("brahms", "glyph/16/1/12/3/1"): "tremolo",
+    ("brahms", "glyph/11/1/9/0/10"): "tremolo",
+    ("brahms", "glyph/16/0/11/2/17"): "accidental_ink",        # the top of a sharp, boxed as a head
+    ("litolff", "glyph/6/0/2/10/7"): "accidental_ink",         # the foot of the accidental just after the barline, boxed as a head
+}
+#: two boxes on a tremolo slash's ink that part 3 does NOT reach (each owns a piece the slash claim never named: the slash's own tip, the stem's crossing):
+#: written in both arms, unchanged, and on Sean's morning sheet (out/print/small-marks-claim/tremolo_or_note_12.png)
+STILL_WRITTEN_ON_A_SLASH = [("brahms", "glyph/11/1/9/0/13"), ("brahms", "glyph/11/1/10/1/3")]
+#: part C: Sean's "augmentation dot" tiles (Brahms 21, 23) -- a dot-sized stroke contested by the narrow head box and a dot box, touching no head's ink
+DOT_CONTESTED = [("brahms", "glyph/16/0/12/2/16"), ("brahms", "glyph/8/1/10/5/5")]
+
+
+def _cf(plate, key, on):
+    det = _owner(plate, on).get(tuple(int(x) for x in key.split("/")[1:5])) or {}
+    cf = det.get("claim_final") or {}
+    return ((cf.get("held") or {}) if isinstance(cf, dict) else {}).get(key)
+
+
+def _owns(plate, key, on):
+    return ((_ic(plate, key, on)[1].get("held") or {}).get(key) or {}).get("owns")
+
+
+@pytest.mark.parametrize("plate,key", sorted(PART3_NINE))
+def test_r2_part3_the_nine_are_held_by_the_mark_whose_ink_they_stand_on(plate, key):
+    on, off = _cf(plate, key, True), _cf(plate, key, False)
+    assert on and on["by"] == PART3_NINE[(plate, key)] and on["share"] >= 0.5      # claim_final refuses it `claimed_by:page_claim`
+    assert not _owns(plate, key, True)
+    assert off is None or _owns(plate, key, False)                                 # OFF: written
+
+
+@pytest.mark.parametrize("plate,key", STILL_WRITTEN_ON_A_SLASH)
+def test_r2_part3_a_box_owning_ink_the_slash_claim_never_named_is_unchanged(plate, key):
+    for on in (False, True):
+        assert _owns(plate, key, on) is True
+
+
+@pytest.mark.parametrize("plate,key", DOT_CONTESTED)
+def test_r2_part_c_a_dot_contested_only_with_the_narrow_box_is_the_dots(plate, key, monkeypatch):
+    assert _refusal(plate, key, True, monkeypatch) == "claimed_by:dot"
+    assert _refusal(plate, key, False, monkeypatch) is None
+    # the control fails without the rule: the contested stroke was no witness, the box fell to too_narrow
+    from tools.omr.staged.adjudicators import stroke_owner as SOA
+    monkeypatch.setattr(SOA, "_dot_alone_with_this_box", lambda *a, **k: False)
+    _owner.cache_clear()
+    try:
+        assert _refusal(plate, key, True, monkeypatch) is None
+    finally:
+        _owner.cache_clear()
+
+
+def test_r2_who_owns_this_ink_asks_every_place():
+    """`ink_owner.InkOwners` on the re-run owner verdicts: the slash box's strokes are the tremolo's, the sharp's top the page accidental's, Sean's dot
+    (Brahms tile 15) the dot's; the slashed stem under the box is no other mark's."""
+    from tools.omr.staged.ink_owner import InkOwners
+    rows = _rows()["brahms"]
+    det = _owner("brahms", True)
+    def one_page(p):          # InkOwners answers for ONE page (page stroke ordinals restart per page)
+        ver = [{"id": "vrd:%d" % i, "subject": "cell/%d/%d/%d/%d" % k, "quantity": "stroke_owner", "value": None, "detail": d, "used": ()}
+               for i, (k, d) in enumerate(sorted(det.items())) if k[0] == p]
+        obs = [dict(o, subject=str(o.get("subject"))) for o in rows["observations"] if str(o.get("subject")).split("/")[1:2] == [str(p)]]
+        return InkOwners(obs, ver)
+    io = one_page(16)
+    slash = io.of_box("glyph/16/0/10/2/5")
+    assert {w.kind for o in (11, 15, 16) for w in slash[o]} == {"tremolo"}
+    assert slash[13] == []                                                        # the stem
+    assert "accidental_ink" in {w.kind for ws in io.of_box("glyph/16/0/11/2/17").values() for w in ws}
+    assert "dot" in {w.kind for ws in one_page(3).of_box("glyph/3/0/1/3/17").values() for w in ws}
