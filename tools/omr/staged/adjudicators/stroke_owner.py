@@ -118,19 +118,31 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
 
 
 #: ROADMAP 2.371 r2: the header marks of a staff whose ink a NEIGHBOURING staff's padded cell also sees (Litolff tile 5: the next staff's C clef)
-NEIGHBOUR_AREA_OWNERS = ("clef", "key_signature", "meter")
+NEIGHBOUR_AREA_OWNERS = ("clef",)
 
 
 def _neighbour_staff_areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]], have: set) -> List[SO.Claim]:
-    """ROADMAP 2.371 r2 (flag `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`). THE RULE: a clef, key or meter is read once on the page and its ink is its own in every
-    cell that sees it -- the padded cell of the staff above or below sees the same ink and must not call it stray (Litolff tile 5, Sean "part of a C
-    clef": the next staff's clef, claimed on its own staff only). The claim of the staff above / below, same column, owns a stroke of THIS cell only
-    where the stroke lies WHOLLY inside it (+1 px, the page-wide predicate: a stem of this staff reaching into it keeps its ink). NEVER any other owner
-    (a word, a barline: their own paths), never a claim of a staff two away."""
+    """ROADMAP 2.371 r2 (flag `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`). THE RULE: a clef is read once on the page and its ink is its own in every cell that
+    sees it -- the padded cell of the staff above or below sees the same ink and must not call it stray (Litolff tile 5, Sean "part of a C clef": the
+    next staff's clef, claimed on its own staff only). The clef claim of the staff above / below, same column, owns a stroke of THIS cell only where the
+    stroke lies WHOLLY inside it (+1 px, the page-wide predicate) and OUTSIDE this staff's own lines and the space beyond them. NEVER a key or a meter
+    (measured: a neighbour's meter rectangle took a head of this staff), never any other owner, never a claim of a staff two away, never ink on this
+    staff's own lines."""
     from .. import record as R
     out: List[SO.Claim] = []
     p, sy, st, idx = (getattr(cell, a, None) for a in ("page", "system", "staff", "cell"))
     if None in (p, sy, st, idx):
+        return out
+    # this staff's own lines, from its `staff` box in this cell: ink between them (and a space beyond) is this staff's -- the neighbour's clef never
+    # reaches in there (measured r2: with key and meter claims too, a neighbour's meter rectangle took a head of this staff, Brahms p1 4/1)
+    band = None
+    for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        bb = (b.detail or {}).get("bbox_page_px")
+        if isinstance(b.value, (list, tuple)) and b.value and str(b.value[0]) == "staff" and bb and len(bb) == 4:
+            sp = (float(bb[3]) - float(bb[1])) / 4.0
+            band = (float(bb[1]) - sp, float(bb[3]) + sp)
+            break
+    if band is None:
         return out
     for nst in (st - 1, st + 1):
         if nst < 0:
@@ -143,7 +155,8 @@ def _neighbour_staff_areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]
                     or not (isinstance(v, (list, tuple)) and len(v) == 4):
                 continue
             x0, y0, x1, y1 = (float(t) for t in v)
-            inside = tuple(o for o, pb in sorted(page.items()) if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1)
+            inside = tuple(o for o, pb in sorted(page.items()) if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1
+                           and (pb[3] <= band[0] or pb[1] >= band[1]))
             if inside:
                 out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
     return out
@@ -154,6 +167,8 @@ _OWN_PATH_OWNERS = frozenset(SO.AREA_OWNERS) | {"arc", "hairpin", "head", "ledge
 
 
 ENV_PAGE_CLAIM_TAKES = "OMR_PAGE_CLAIM_TAKES_ITS_STROKES"
+#: ROADMAP 2.371 r2: the page claims whose named page strokes part 3 hands to the cell settle
+TAKES_ITS_STROKES = ("tremolo", "accidental_ink")
 
 
 def page_claim_takes_its_strokes() -> bool:
@@ -194,7 +209,9 @@ def _layer_claims(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> Lis
         if not owner or owner in _OWN_PATH_OWNERS or d.get("standing", "READ") != "READ" or d.get("unit") == "ink":
             continue
         inside = set()
-        named = d.get("page_strokes") if takes else None
+        # 2.371 r2: only the two page claims this rule was built and measured for (a tremolo slash, a page accidental's ink). A page REST claim (2.288)
+        # claims its strokes by its own path; taken here too it refused a real flag a detector rest box sat on (Brahms p1 3/5: two eighths lost)
+        named = d.get("page_strokes") if (takes and owner in TAKES_ITS_STROKES) else None
         # ROADMAP 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`): a claim that NAMES the page strokes it was read from (a tremolo slash: value = those
         # ordinals) owns the cell strokes LINKED to them, by the ledger's own link rule; its value is never read as a rectangle (four ordinals are not
         # x0, y0, x1, y1 -- with the flag OFF they were, and a slash of four strokes claimed a nonsense rectangle)
