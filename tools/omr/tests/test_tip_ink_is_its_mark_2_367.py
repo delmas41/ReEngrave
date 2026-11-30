@@ -1,4 +1,4 @@
-"""ROADMAP 2.367 -- ink at a stem tip that belongs to another mark is not a beam (flag `OMR_TIP_INK_IS_ITS_MARK`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.367 -- ink at a stem tip that belongs to another mark is not a beam (flag `OMR_TIP_INK_IS_ITS_MARK`, default ON since 2026-11-29). STAGED ADJUDICATE.
 
 Controls from REAL judged pixels (CLAUDE rule 7), each shown to fail against the old behaviour (flag OFF):
   * Sean's group-B dotted quarters (`out/print/tip-ink-2/answers_groupB.json`, `out/print/step0-notes/`): the run's own rows of their cells
@@ -180,9 +180,12 @@ def test_settled_mark_never_a_box_a_straight_letter_piece_or_a_beam():
     assert BS.settled_mark(["contested", "word", ["obs:1"], "area", [area]], "blob") == ""
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     from tools.omr.staged import beam_strokes as BS
     monkeypatch.delenv(FLAG, raising=False)
-    assert not BS.tip_ink_is_its_mark_enabled()
+    assert BS.tip_ink_is_its_mark_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(FLAG, off)
+        assert not BS.tip_ink_is_its_mark_enabled()
     monkeypatch.setenv(FLAG, "1")
     assert BS.tip_ink_is_its_mark_enabled()

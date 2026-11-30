@@ -103,7 +103,7 @@ class StrokeView:
     end_steps: Tuple[float, ...] = ()            # 2.318 r3: where the two `ends` stand against the staff, half-spaces from the top line (0) to the bottom line (8), at their own x (empty: not filed)
     cut: str = ""                                # 2.318 r4: the cell-crop edges the ink reaches, letters "tblr" (`Q.STROKE` detail `cut`; "" = none / not filed)
     family: str = ""                             # 2.318 r4: the family of the mark that owns this stroke ("dynamic", "arc", "head" ...; the stroke owner's verdict), "" = unclaimed
-    #: ROADMAP 2.367 (`OMR_TIP_INK_IS_ITS_MARK`, default OFF): the page-wide mark this stroke is SETTLED as (`settled_mark`: "hairpin_trace", "word",
+    #: ROADMAP 2.367 (`OMR_TIP_INK_IS_ITS_MARK`, default ON): the page-wide mark this stroke is SETTLED as (`settled_mark`: "hairpin_trace", "word",
     #: "dynamic"), "" = not settled / flag off. Only the cell consumer (`rhythm._stroke_views`) fills it.
     settled: str = ""
     #: 2.349: the ink beside each beamed end of a vertical, full resolution (`Q.STROKE` detail `tip_columns`, GATHER `OMR_STEM_TIP_COLUMNS`; () = not filed)
@@ -1102,7 +1102,7 @@ def claimed_ink_at_tip(strokes: Sequence[StrokeView], stem: StrokeView, side: st
     return sorted(out)
 
 
-# ── ROADMAP 2.367 (flag `OMR_TIP_INK_IS_ITS_MARK`, default OFF): ink at a stem tip that belongs to another mark is not a beam ─────────────────────
+# ── ROADMAP 2.367 (flag `OMR_TIP_INK_IS_ITS_MARK`, default ON since 2026-11-29): ink at a stem tip that belongs to another mark is not a beam ─────────────────────
 #: CAUSE (lane 2.367, the 20261127-night ledger, `out/print/tip-ink-2/`): 24 Brahms notes narrowed dotted quarter | dotted eighth because the
 #: stem's end meets ink a hairpin's trace (17), a word (3) or a dynamic (3) or an arc's trace (1) holds, and `claimed_ink_at_tip` refuses "no
 #: beam" over ANY claimed ink (rule 8) -- right while a claim could be a mislabelled beam. Sean judged 18 of the 24: all dotted quarters (no beam).
@@ -1130,8 +1130,8 @@ LETTER_KINDS = ("blob", "curve")
 
 
 def tip_ink_is_its_mark_enabled() -> bool:
-    """`OMR_TIP_INK_IS_ITS_MARK` (ROADMAP 2.367), default OFF; on with 1/true/yes/on. ADJUDICATE only."""
-    return os.environ.get(TIP_INK_IS_ITS_MARK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TIP_INK_IS_ITS_MARK` (ROADMAP 2.367), default ON (landed 2026-11-29; an explicit 0/false/no/off/empty disables). ADJUDICATE only."""
+    return os.environ.get(TIP_INK_IS_ITS_MARK_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def settled_mark(row: Sequence[object], raw_kind: str) -> str:

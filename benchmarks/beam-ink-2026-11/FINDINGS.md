@@ -36,3 +36,11 @@ Flags `OMR_HAIRPIN_TWO_ARMS` (GATHER: a hairpin has two arms with paper between 
 - Open, not fixed: the hairpin search band is measured from the whole staff, not locally (CLAUDE s5); this is the upstream cause of the p13 beam sitting in the band.
 - Landing note: `ledger_grid._page_binary` cached the page's Otsu cut by `id(array)`; a new array of the same shape at a freed address read a stale cut, so `test_far_head_note_first_2026_10_05::test_deep_stacks_count_to_the_note[ledgers1-204]` failed only when the lane's tests ran first (12 instead of 13). Fixed: the cache entry holds the array and checks identity.
 - Controls: `tools/omr/tests/test_beam_held_2_366.py` (real pixels of his judged marks).
+
+## 2.367: ink at a stem tip that belongs to another mark is not a beam (landed ON 2026-11-29)
+
+- Cause: the beam count refused "no beam" over any claimed ink at a stem tip, and the claim it read was only a family name, so it could not tell a mark the page-wide pass read (a hairpin's arms, a word's letter) from a box that merely covers a beam piece. Lesson: read how a claim was made, not only who holds it.
+- Re-gathered Brahms pp 5/7/13/21 + Litolff p14: 12 of 16 dotted quarters with claimed tip ink now written (7 judged by Sean). 4 stay narrowed on purpose: hairpin arm passing as a beam x2, dynamic held only by a detector box x2.
+- Judged right->wrong 0; red bars unchanged.
+- NOT checked by Sean: 4 newly written hairpins, Brahms p7 bar 31 re-voiced, p21 bar 75 pitch Bb3->B3 via a tie. Not measured on a whole movement.
+- Controls: `tools/omr/tests/test_tip_ink_is_its_mark_2_367.py` (real pixels of his judged marks). Lane report `out/lane-report/2.367`.
