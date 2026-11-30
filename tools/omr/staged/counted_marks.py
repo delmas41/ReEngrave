@@ -416,10 +416,12 @@ def claimed_elsewhere(rec: Dict[str, Any], keys: Sequence[str], written_keys: Se
         if e is not None and float(e["share"]) >= CUT:
             out[k] = str(e["by"])
             continue
-        if owns:
-            continue
         if box_row.get(k) in dot_of:
+            # the dot reading of a written note NAMED this box as its dot (`rhythm._dots_boxed_as_heads`): a later reader's positive claim, even where
+            # no other box stood on the ink (so the box "owns" it by default)
             out[k] = "dot_read_by_note"
+            continue
+        if owns:
             continue
         tot = sum(a * sh for (o, sh, a, state, fam, ow, kind) in strokes if a > 0 and not (state in ("unclaimed", "refused_claims") and kind == "vertical"))
         on_beam = sum(ink[(ck, o)][0] * sh for (o, sh, a, state, fam, ow, kind) in strokes

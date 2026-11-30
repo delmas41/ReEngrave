@@ -133,7 +133,9 @@ def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, f
 ENV_HEAD_ON_MARK = "OMR_HEAD_ON_ANOTHER_MARKS_INK"
 #: the box families that own ink after the head tier and can hold it against a head box (a spanner box -- arc, hairpin -- is a rectangle over other
 #: marks' ink by design, and a ledger is the head's own rung: neither)
-LATER_MARKS = ("accidental", "dot", "dynamic", "mark", "text", "rest")
+LATER_MARKS = ("accidental", "dot", "dynamic", "mark", "text", "rest",
+               # 2.371 part 2: a stroke the stroke owner released as a BEAM joining stem ends (2.365, `by` "beam") -- the beam reading's own fact
+               "beam")
 
 
 def head_on_mark_enabled() -> bool:

@@ -431,20 +431,38 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
     if any(fam_of(w) == IC.PAGE_HEAD_OWNER for w in owned.values()):
         tiers = tuple(tuple(t) + ((IC.PAGE_HEAD_OWNER,) if "head" in t else ()) for t in tiers)
     boxes = []
+    takes = page_claim_takes_its_strokes()
     for c in claims:
         if c.area or c.key not in shares:
             continue
         boxes.append((c.key, c.family, [(o, sh, by_ord[o].area, owned[o].state, owned[o].family if c.family == "head" else fam_of(owned[o]),
                                           tuple(owned[o].owners))
-                                         for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned]))
+                                         for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned
+                                         # ROADMAP 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`; OFF: every stroke): the note's own stem beside a head
+                                         # box, left unclaimed, is not the box's ink (`stroke_owner.NEUTRAL_KINDS`, as `box_verdict` reads it) -- Litolff
+                                         # tile 24: the slash's claimed stroke held under a quarter of a box that also stood on the stem
+                                         if not (takes and c.family == "head" and by_ord[o].kind in SO.NEUTRAL_KINDS["head"]
+                                                 and owned[o].state in ("unclaimed", "refused_claims"))]))
     out = {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
     if IC.head_on_mark_enabled():
         # ROADMAP 2.371 part 1 (flag OFF: absent): every head box that owns none of its ink, with how much of it the owner DECIDED for a later mark
         on_mark = {}
-        for c in claims:
-            if c.area or c.family != "head" or c.key not in shares:
+        heads = [c.key for c in claims if not c.area and c.family == "head"]
+        # a RESCUE head box (`yolo_rescue*`: 2.268's dyad second head, a sub-cut detector candidate) is no claimant here (`_claims`) -- it never owns ink --
+        # but it is a head box the notehead gate judges, and its ink may be settled for another mark (Litolff tile 8: a beam piece) all the same
+        heads += [b.subject.to_key() for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
+                  if str(b.reader or "").startswith("yolo_rescue") and isinstance(b.value, (list, tuple)) and b.value
+                  and SO.family_of(str(b.value[0])) == "head"]
+        for key in dict.fromkeys(heads):
+            if key not in shares:
                 continue
-            e = IC.held_by_a_later_mark([(o, sh, by_ord[o].area, owned[o].state, owned[o].family, tuple(owned[o].owners), by_ord[o].kind)
+            c = SO.Claim(key, "head", "", (), (), "")
+            # a stroke every claim on which was released because it is a BEAM joining stem ends (2.365: `by` "beam") is the beam's ink: the beam
+            # count reads it, nobody else may (2.371 part 2: the beam reading's fact, filed here before the heads are judged)
+            e = IC.held_by_a_later_mark([(o, sh, by_ord[o].area,
+                                          "decided" if (owned[o].state == "refused_claims" and owned[o].by == "beam") else owned[o].state,
+                                          "beam" if (owned[o].state == "refused_claims" and owned[o].by == "beam") else owned[o].family,
+                                          tuple(owned[o].owners), by_ord[o].kind)
                                          for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned], c.key)
             if e is not None:
                 on_mark[c.key] = e

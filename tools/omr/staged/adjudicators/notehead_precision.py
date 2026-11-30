@@ -671,7 +671,7 @@ def _on_an_accidentals_ink(ic, box_row) -> Optional[Ruling]:
 #: ROADMAP 2.371 part 1: the refusal each later mark's settled ink gives a head box (`ink_consult.held_by_a_later_mark`) -- literals, so the vocabulary check
 #: reads them; an articulation box's family is `mark`
 ON_A_MARK_REASONS = {"dot": "claimed_by:dot", "dynamic": "claimed_by:dynamic", "rest": "claimed_by:rest", "accidental": "claimed_by:accidental",
-                     "mark": "claimed_by:articulation", "text": "claimed_by:text"}
+                     "mark": "claimed_by:articulation", "text": "claimed_by:text", "beam": "claimed_by:beam"}
 
 
 def _on_another_marks_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
@@ -685,7 +685,9 @@ def _on_another_marks_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
         return None
     v = _IC.owner_verdict(ev)
     e = (((getattr(v, "detail", None) or {}).get("ink_consult") or {}).get("on_a_mark") or {}).get(ev.subject.to_key())
-    if not e or float(e["share"]) < _claim_final.CF.CUT or e["by"] not in ON_A_MARK_REASONS:
+    # the cut is on ALL the settled ink of other marks together (a word claim and a dynamic box on one f; a slur and the f it crosses), with a later
+    # mark among them that names the refusal
+    if not e or float(e["held_all"]) < _claim_final.CF.CUT or e["by"] not in ON_A_MARK_REASONS:
         return None
     reason = ON_A_MARK_REASONS[e["by"]]
     detail = {"class": box_row.value[0], "ink_consult": {"by": e["by"], "share": e["share"], "held_all": e["held_all"], "shares": e["shares"],
@@ -702,9 +704,11 @@ def _on_another_marks_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
         r = Ruling(value=True, reason="claimed_by:accidental", used=used, detail=detail)
     elif reason == "claimed_by:articulation":
         r = Ruling(value=True, reason="claimed_by:articulation", used=used, detail=detail)
+    elif reason == "claimed_by:beam":
+        r = Ruling(value=True, reason="claimed_by:beam", used=used, detail=detail)
     else:
         r = Ruling(value=True, reason="claimed_by:text", used=used, detail=detail)
-    return _margins.attach(r, margin=float(e["share"]) - _claim_final.CF.CUT, axis="ink_share_held",
+    return _margins.attach(r, margin=float(e["held_all"]) - _claim_final.CF.CUT, axis="ink_share_held",
                            unit="fraction of the box's own ink a later mark's settled ink holds", band=None, would_choose=(True,))
 
 
@@ -3762,7 +3766,7 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
                                      "claimed_by:whole_rest",
                                      "claimed_by:barline", "claimed_by:page_claim",
                                      "claimed_by:dot", "claimed_by:dynamic", "claimed_by:rest", "claimed_by:accidental",
-                                     "claimed_by:articulation", "claimed_by:text",
+                                     "claimed_by:articulation", "claimed_by:text", "claimed_by:beam",
                                      "stem_end_ink_claimed", "stem_end_ink_unladdered", "stem_end_ink_only",
                                      "stem_end_ink_disagrees",
                                      "is_a_rest_shape",

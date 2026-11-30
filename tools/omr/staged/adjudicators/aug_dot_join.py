@@ -183,7 +183,7 @@ DOT_BOXED_AS_A_HEAD_ENV = "OMR_DOT_BOXED_AS_A_HEAD"
 DOT_SHAPED_REFUSALS = ("too_narrow", "is_a_dot", "claimed_by:barline",     # 2.277: claim_final.SHAPE_EQUIVALENT_REASONS
                        # ROADMAP 2.371 part 1 (`OMR_HEAD_ON_ANOTHER_MARKS_INK`): a box refused by a later mark's settled ink was `too_narrow` before
                        "claimed_by:dot", "claimed_by:dynamic", "claimed_by:rest", "claimed_by:accidental", "claimed_by:articulation",
-                       "claimed_by:text")
+                       "claimed_by:text", "claimed_by:beam")
 #: A refused box no larger than this on BOTH sides, in staff spaces, is
 #: dot-sized (`notehead_precision.DOT_SIZED_MAX_SPACES`; restated as a literal
 #: so this light module does not import the notehead adjudicator, and pinned

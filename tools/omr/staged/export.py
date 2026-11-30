@@ -7914,7 +7914,7 @@ _NOT_A_GAP_REASONS = frozenset({
     "not_a_notehead:claimed_by:page_claim", "not_a_rest:claimed_by:page_claim",
     # ROADMAP 2.371 part 1 (flag OMR_HEAD_ON_ANOTHER_MARKS_INK; never a fate with it OFF): a head box on a later mark's settled ink is that mark's ink
     "not_a_notehead:claimed_by:dot", "not_a_notehead:claimed_by:dynamic", "not_a_notehead:claimed_by:rest",
-    "not_a_notehead:claimed_by:accidental", "not_a_notehead:claimed_by:articulation", "not_a_notehead:claimed_by:text",
+    "not_a_notehead:claimed_by:accidental", "not_a_notehead:claimed_by:articulation", "not_a_notehead:claimed_by:text", "not_a_notehead:claimed_by:beam",
     "cell_past_the_last_bar", "bar_count_not_decided",
     "staff_not_identified", "owner_staff_has_no_measures",
     "relocation_collides",
@@ -7927,7 +7927,8 @@ _CLAIM_GAP_REASONS = frozenset({
     "not_a_notehead:claimed_by:page_claim", "not_a_rest:claimed_by:page_claim",
     # ROADMAP 2.371 part 1: a later mark's settled ink
     "not_a_notehead:claimed_by:dot", "not_a_notehead:claimed_by:dynamic", "not_a_notehead:claimed_by:rest",
-    "not_a_notehead:claimed_by:accidental", "not_a_notehead:claimed_by:articulation", "not_a_notehead:claimed_by:text"})
+    "not_a_notehead:claimed_by:accidental", "not_a_notehead:claimed_by:articulation", "not_a_notehead:claimed_by:text",
+    "not_a_notehead:claimed_by:beam"})
 
 
 def _mark_claimed_gap_events(events: List[Dict[str, Any]]) -> int:

@@ -52,7 +52,7 @@ CONSULTED_ELSEWHERE = frozenset({"clef", "meter", "key_signature", "leading_colu
 #: ROADMAP 2.371 part 1 (`OMR_HEAD_ON_ANOTHER_MARKS_INK`; never filed with it OFF): a box refused BY a later mark's settled ink (a dot, a dynamic, a rest ...)
 #: was `too_narrow` before; it renames the first cause and changes nothing those readers do
 SHAPE_EQUIVALENT_REASONS = ("claimed_by:barline", "claimed_by:dot", "claimed_by:dynamic", "claimed_by:rest", "claimed_by:accidental",
-                            "claimed_by:articulation", "claimed_by:text")
+                            "claimed_by:articulation", "claimed_by:text", "claimed_by:beam")
 MARK_ONLY = frozenset({"arc_trace", "arc", "hairpin_trace", "hairpin"})
 #: ROADMAP 2.284 (`OMR_PAGE_LEDGER_OWNS`): the arc claims only its own traced pixels (head-box pixels skipped, `arc_claim.claim_strokes`), so the
 #: workaround above goes for the ARC; 2.284b (r6 merge) makes the hairpin claim pixel-honest too, so under the flag nothing is mark-only
