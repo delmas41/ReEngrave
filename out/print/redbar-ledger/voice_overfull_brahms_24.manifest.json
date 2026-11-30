@@ -1,0 +1,2032 @@
+{
+ "plate": "brahms",
+ "group": "voice_overfull: red because the one-voice bar counts MORE than the meter",
+ "seed": 2370,
+ "population": "245 Brahms over-full red bars on 20261127-night not yet judged by Sean (of 276); 24 drawn at random with seed 2370 after dropping 2 first-system 9/8 bars",
+ "question": "Adding up what is printed in the boxed bar, how many beats does it hold (in eighths), and is anything in it a second voice?",
+ "scoring": "compare his count with file_counted_quarters*2 (eighths) and file_wanted_quarters*2; voices with voices_written",
+ "tiles": [
+  {
+   "tile": 1,
+   "page": 22,
+   "system": 0,
+   "staff": 2,
+   "cell": 5,
+   "part": "P3",
+   "measure": 416,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "D5",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "C#5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Bb4",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    6.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    3025.0,
+    962.0,
+    3448.0,
+    1413.0
+   ],
+   "box_rect_inner_px": [
+    341,
+    20,
+    703,
+    405
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     638,
+     939,
+     878,
+     1436
+    ],
+    [
+     -1000,
+     939,
+     -893,
+     1436
+    ],
+    [
+     3000,
+     939,
+     3473,
+     1436
+    ]
+   ]
+  },
+  {
+   "tile": 2,
+   "page": 6,
+   "system": 1,
+   "staff": 5,
+   "cell": 3,
+   "part": "P7",
+   "measure": 110,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G4",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    2673.0,
+    5344.0,
+    3237.0,
+    5729.0
+   ],
+   "box_rect_inner_px": [
+    289,
+    16,
+    705,
+    300
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     564,
+     5322,
+     797,
+     5751
+    ],
+    [
+     -1000,
+     5322,
+     -893,
+     5751
+    ],
+    [
+     2648,
+     5322,
+     3262,
+     5751
+    ]
+   ]
+  },
+  {
+   "tile": 3,
+   "page": 17,
+   "system": 0,
+   "staff": 12,
+   "cell": 3,
+   "part": "P13",
+   "measure": 329,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "F3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "D3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Bb3",
+     "quarters": 0.75,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Ab3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 0.25,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "F3",
+     "quarters": 0.25,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.25
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    3028.0,
+    3127.0,
+    3746.0,
+    3457.0
+   ],
+   "box_rect_inner_px": [
+    249,
+    11,
+    708,
+    221
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     624,
+     3110,
+     857,
+     3479
+    ],
+    [
+     -1000,
+     3110,
+     -893,
+     3479
+    ],
+    [
+     3003,
+     3110,
+     3771,
+     3479
+    ]
+   ]
+  },
+  {
+   "tile": 4,
+   "page": 11,
+   "system": 1,
+   "staff": 13,
+   "cell": 0,
+   "part": "P14",
+   "measure": 206,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "B2",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C#3",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "D#3",
+     "quarters": 1.5,
+     "status": "GUESSED"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    650.0,
+    6885.0,
+    1440.0,
+    7270.0
+   ],
+   "box_rect_inner_px": [
+    109,
+    17,
+    705,
+    307
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     -1000,
+     6863,
+     -893,
+     7292
+    ],
+    [
+     625,
+     6863,
+     1465,
+     7292
+    ]
+   ]
+  },
+  {
+   "tile": 5,
+   "page": 9,
+   "system": 1,
+   "staff": 8,
+   "cell": 7,
+   "part": "P10",
+   "measure": 178,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "Eb6",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb6",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb6",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb5",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb6",
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    4306.0,
+    5807.0,
+    4872.0,
+    6192.0
+   ],
+   "box_rect_inner_px": [
+    288,
+    16,
+    705,
+    299
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     600,
+     5785,
+     834,
+     6214
+    ],
+    [
+     -1000,
+     5785,
+     -893,
+     6214
+    ],
+    [
+     4281,
+     5785,
+     4897,
+     6214
+    ]
+   ]
+  },
+  {
+   "tile": 6,
+   "page": 6,
+   "system": 0,
+   "staff": 7,
+   "cell": 1,
+   "part": "P10",
+   "measure": 99,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "D6",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "Cb6",
+     "quarters": 0.25,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Ab5",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Gb5",
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.25
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "not_a_rest:rest_overlaps_a_notehead",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    1402.0,
+    2326.0,
+    1905.0,
+    2707.0
+   ],
+   "box_rect_inner_px": [
+    307,
+    17,
+    704,
+    318
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     604,
+     2304,
+     835,
+     2727
+    ],
+    [
+     -1000,
+     2304,
+     -893,
+     2727
+    ],
+    [
+     1377,
+     2304,
+     1930,
+     2727
+    ]
+   ]
+  },
+  {
+   "tile": 7,
+   "page": 21,
+   "system": 0,
+   "staff": 3,
+   "cell": 5,
+   "part": "P4",
+   "measure": 396,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "E3",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "E4",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    3362.0,
+    1210.0,
+    3905.0,
+    1595.0
+   ],
+   "box_rect_inner_px": [
+    295,
+    17,
+    705,
+    307
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     622,
+     1188,
+     855,
+     1617
+    ],
+    [
+     -1000,
+     1188,
+     -893,
+     1617
+    ],
+    [
+     3337,
+     1188,
+     3930,
+     1617
+    ]
+   ]
+  },
+  {
+   "tile": 8,
+   "page": 11,
+   "system": 0,
+   "staff": 1,
+   "cell": 0,
+   "part": "P2",
+   "measure": 195,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "D#5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "F#5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "D#5",
+     "quarters": 0.5,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "F#5",
+     "quarters": 0.5,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "D#5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "F#5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "D#5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "F#5",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    649.0,
+    695.0,
+    1337.0,
+    1022.0
+   ],
+   "box_rect_inner_px": [
+    122,
+    19,
+    703,
+    294
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     -1000,
+     673,
+     -893,
+     1044
+    ],
+    [
+     624,
+     673,
+     1362,
+     1044
+    ]
+   ]
+  },
+  {
+   "tile": 9,
+   "page": 24,
+   "system": 1,
+   "staff": 3,
+   "cell": 2,
+   "part": "P4",
+   "measure": 467,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "Bb1",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "E4",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "E4",
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "chord_value_undecided|chord_value_undecided",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    1976.0,
+    4719.0,
+    2504.0,
+    5049.0
+   ],
+   "box_rect_inner_px": [
+    300,
+    17,
+    705,
+    270
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     620,
+     4697,
+     853,
+     5071
+    ],
+    [
+     -1000,
+     4697,
+     -893,
+     5071
+    ],
+    [
+     1951,
+     4697,
+     2529,
+     5071
+    ]
+   ]
+  },
+  {
+   "tile": 10,
+   "page": 7,
+   "system": 0,
+   "staff": 2,
+   "cell": 7,
+   "part": "P3",
+   "measure": 123,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "C5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "A4",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "A4",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    5.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    4459.0,
+    982.0,
+    4956.0,
+    1370.0
+   ],
+   "box_rect_inner_px": [
+    311,
+    17,
+    704,
+    324
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     999,
+     960,
+     1235,
+     1392
+    ],
+    [
+     -1000,
+     960,
+     -893,
+     1392
+    ],
+    [
+     4434,
+     960,
+     4981,
+     1392
+    ]
+   ]
+  },
+  {
+   "tile": 11,
+   "page": 3,
+   "system": 1,
+   "staff": 13,
+   "cell": 0,
+   "part": "P14",
+   "measure": 49,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "A3",
+     "quarters": 1.5,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "A3",
+     "quarters": 0.75,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 0.25,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "F3",
+     "quarters": 0.25,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "E3",
+     "quarters": 1.0,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.75
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    642.0,
+    6900.0,
+    1423.0,
+    7288.0
+   ],
+   "box_rect_inner_px": [
+    110,
+    17,
+    705,
+    312
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     -1000,
+     6878,
+     -893,
+     7310
+    ],
+    [
+     617,
+     6878,
+     1448,
+     7310
+    ]
+   ]
+  },
+  {
+   "tile": 12,
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 5,
+   "part": "P2",
+   "measure": 405,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "B#4",
+     "quarters": 1.0,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "B4",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G5",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    3154.0,
+    4208.0,
+    3626.0,
+    4538.0
+   ],
+   "box_rect_inner_px": [
+    319,
+    18,
+    704,
+    287
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     624,
+     4186,
+     857,
+     4560
+    ],
+    [
+     -1000,
+     4186,
+     -893,
+     4560
+    ],
+    [
+     3129,
+     4186,
+     3651,
+     4560
+    ]
+   ]
+  },
+  {
+   "tile": 13,
+   "page": 24,
+   "system": 1,
+   "staff": 9,
+   "cell": 8,
+   "part": "P10",
+   "measure": 473,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Ab5",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C5",
+     "quarters": 0.75,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G5",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C5",
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.25
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    5008.0,
+    6126.0,
+    5491.0,
+    6459.0
+   ],
+   "box_rect_inner_px": [
+    316,
+    16,
+    704,
+    283
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     618,
+     6106,
+     854,
+     6481
+    ],
+    [
+     -1000,
+     6106,
+     -893,
+     6481
+    ],
+    [
+     4983,
+     6106,
+     5516,
+     6481
+    ]
+   ]
+  },
+  {
+   "tile": 14,
+   "page": 23,
+   "system": 1,
+   "staff": 11,
+   "cell": 3,
+   "part": "P13",
+   "measure": 449,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "Eb4",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb4",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Eb3",
+     "quarters": 1.0,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    2163.0,
+    6701.0,
+    2698.0,
+    7034.0
+   ],
+   "box_rect_inner_px": [
+    299,
+    17,
+    705,
+    269
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     639,
+     6679,
+     875,
+     7050
+    ],
+    [
+     -1000,
+     6679,
+     -893,
+     7050
+    ],
+    [
+     2138,
+     6679,
+     2723,
+     7050
+    ]
+   ]
+  },
+  {
+   "tile": 15,
+   "page": 18,
+   "system": 0,
+   "staff": 11,
+   "cell": 2,
+   "part": "P12",
+   "measure": 340,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "C3",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "F4",
+     "quarters": 0.75,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "E4",
+     "quarters": 0.5,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "D4",
+     "quarters": 0.25,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C#4",
+     "quarters": 0.25,
+     "status": "GUESSED"
+    },
+    {
+     "kind": "note",
+     "pitch": "D4",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.25
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "not_a_notehead:too_narrow",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    2311.0,
+    2923.0,
+    2946.0,
+    3253.0
+   ],
+   "box_rect_inner_px": [
+    270,
+    15,
+    707,
+    242
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     632,
+     2901,
+     866,
+     3275
+    ],
+    [
+     -1000,
+     2901,
+     -893,
+     3275
+    ],
+    [
+     2286,
+     2901,
+     2971,
+     3275
+    ]
+   ]
+  },
+  {
+   "tile": 16,
+   "page": 11,
+   "system": 0,
+   "staff": 10,
+   "cell": 9,
+   "part": "P11",
+   "measure": 204,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "B3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "B4",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G#3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G4",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "not_a_notehead:too_narrow|not_a_notehead:too_narrow",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    4842.0,
+    2760.0,
+    5178.0,
+    3087.0
+   ],
+   "box_rect_inner_px": [
+    375,
+    21,
+    700,
+    337
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     614,
+     2738,
+     845,
+     3109
+    ],
+    [
+     -1000,
+     2738,
+     -893,
+     3109
+    ],
+    [
+     4817,
+     2738,
+     5203,
+     3109
+    ]
+   ]
+  },
+  {
+   "tile": 17,
+   "page": 6,
+   "system": 1,
+   "staff": 3,
+   "cell": 0,
+   "part": "P4",
+   "measure": 107,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "C4",
+   "file_wrote": [
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 2.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "B3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "F4",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    5.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    616.0,
+    4791.0,
+    1485.0,
+    5172.0
+   ],
+   "box_rect_inner_px": [
+    101,
+    15,
+    707,
+    280
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     -1000,
+     4769,
+     -893,
+     5194
+    ],
+    [
+     591,
+     4769,
+     1510,
+     5194
+    ]
+   ]
+  },
+  {
+   "tile": 18,
+   "page": 7,
+   "system": 1,
+   "staff": 3,
+   "cell": 6,
+   "part": "P4",
+   "measure": 131,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "C4",
+   "file_wrote": [
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Bb2",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Bb3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    5.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    3360.0,
+    4710.0,
+    3829.0,
+    5084.0
+   ],
+   "box_rect_inner_px": [
+    317,
+    17,
+    704,
+    326
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     627,
+     4689,
+     854,
+     5105
+    ],
+    [
+     -1000,
+     4689,
+     -893,
+     5105
+    ],
+    [
+     3336,
+     4689,
+     3853,
+     5105
+    ]
+   ]
+  },
+  {
+   "tile": 19,
+   "page": 3,
+   "system": 0,
+   "staff": 9,
+   "cell": 8,
+   "part": "P10",
+   "measure": 46,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "G2",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "Ab5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "F5",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "D5",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C5",
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    4076.0,
+    2496.0,
+    4524.0,
+    2829.0
+   ],
+   "box_rect_inner_px": [
+    329,
+    13,
+    703,
+    291
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     610,
+     2480,
+     846,
+     2849
+    ],
+    [
+     -1000,
+     2480,
+     -893,
+     2849
+    ],
+    [
+     4051,
+     2480,
+     4549,
+     2849
+    ]
+   ]
+  },
+  {
+   "tile": 20,
+   "page": 23,
+   "system": 1,
+   "staff": 10,
+   "cell": 7,
+   "part": "P12",
+   "measure": 453,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "C3",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "C3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Ab3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "F#3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "A3",
+     "quarters": 0.75,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.25
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    4077.0,
+    6413.0,
+    4564.0,
+    6752.0
+   ],
+   "box_rect_inner_px": [
+    317,
+    18,
+    704,
+    288
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     639,
+     6390,
+     879,
+     6775
+    ],
+    [
+     -1000,
+     6390,
+     -893,
+     6775
+    ],
+    [
+     4052,
+     6390,
+     4589,
+     6775
+    ]
+   ]
+  },
+  {
+   "tile": 21,
+   "page": 19,
+   "system": 0,
+   "staff": 12,
+   "cell": 3,
+   "part": "P13",
+   "measure": 356,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "C4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "Ab3",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Bb3",
+     "quarters": 2.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Ab4",
+     "quarters": 1.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    5.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    2312.0,
+    3237.0,
+    2701.0,
+    3567.0
+   ],
+   "box_rect_inner_px": [
+    352,
+    20,
+    701,
+    317
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     626,
+     3215,
+     859,
+     3589
+    ],
+    [
+     -1000,
+     3215,
+     -893,
+     3589
+    ],
+    [
+     2287,
+     3215,
+     2726,
+     3589
+    ]
+   ]
+  },
+  {
+   "tile": 22,
+   "page": 1,
+   "system": 0,
+   "staff": 12,
+   "cell": 1,
+   "part": "P13",
+   "measure": 9,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "G3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "B3",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "B3",
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "not_a_rest:rest_stroke_into_a_head",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    1830.0,
+    3435.0,
+    2488.0,
+    3762.0
+   ],
+   "box_rect_inner_px": [
+    262,
+    15,
+    707,
+    235
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     620,
+     3413,
+     851,
+     3784
+    ],
+    [
+     -1000,
+     3413,
+     -893,
+     3784
+    ],
+    [
+     1805,
+     3413,
+     2513,
+     3784
+    ]
+   ]
+  },
+  {
+   "tile": 23,
+   "page": 6,
+   "system": 1,
+   "staff": 10,
+   "cell": 1,
+   "part": "P14",
+   "measure": 108,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "G2",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G2",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "G2",
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    },
+    {
+     "kind": "rest",
+     "pitch": null,
+     "quarters": 0.5,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    4.0
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    1485.0,
+    6764.0,
+    2042.0,
+    7145.0
+   ],
+   "box_rect_inner_px": [
+    290,
+    12,
+    705,
+    296
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     599,
+     6748,
+     830,
+     7167
+    ],
+    [
+     -1000,
+     6748,
+     -893,
+     7167
+    ],
+    [
+     1460,
+     6748,
+     2067,
+     7167
+    ]
+   ]
+  },
+  {
+   "tile": 24,
+   "page": 5,
+   "system": 0,
+   "staff": 13,
+   "cell": 0,
+   "part": "P14",
+   "measure": 80,
+   "meter_in_force": "6/8 (the printed meter of the movement, pasted from page 0 system 0; the file declares 6/8 at this bar)",
+   "clef_the_file_writes": "F4",
+   "file_wrote": [
+    {
+     "kind": "note",
+     "pitch": "Ab3",
+     "quarters": 1.5,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "Ab3",
+     "quarters": 1.0,
+     "status": "READ"
+    },
+    {
+     "kind": "note",
+     "pitch": "C3",
+     "quarters": 1.0,
+     "status": "READ"
+    }
+   ],
+   "file_wanted_quarters": 3.0,
+   "file_counted_quarters": [
+    3.5
+   ],
+   "voices_written": 1,
+   "record_reason": "voice_overfull",
+   "unread_items_listed_by_record": "",
+   "box_is": "the bar's own cell box (page px x0,y0,x1,y1)",
+   "cell_box_page_px": [
+    641.0,
+    3474.0,
+    1442.0,
+    3855.0
+   ],
+   "box_rect_inner_px": [
+    108,
+    12,
+    706,
+    296
+   ],
+   "line_px": 7,
+   "parts_page_px": [
+    [
+     -1000,
+     3458,
+     -893,
+     3877
+    ],
+    [
+     616,
+     3458,
+     1467,
+     3877
+    ]
+   ]
+  }
+ ]
+}

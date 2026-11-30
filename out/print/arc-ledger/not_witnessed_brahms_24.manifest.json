@@ -1,0 +1,1071 @@
+{
+ "set": "Brahms: runs the page pass read as arcs that no detector box agrees with (record reason `no_detector_box`), 24 at random of 359 (none judged by Sean)",
+ "seed": 20261203,
+ "question": "Is the boxed mark a tie, a slur, or something else (not an arc)? And which notes does it join?",
+ "record": "brahms1-breitkopf-mvt1-whole-20261127-night.record.json",
+ "tree": "a93464fb2 (27 Nov); page rasters from the edition PDF as the gather prepares them",
+ "sheet": "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/reengrave-manager-20261124-12f953/out/print/arc-ledger/not_witnessed_brahms_24.png",
+ "size": [
+  2740,
+  2806
+ ],
+ "all_rings_complete": true,
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "brahms",
+   "page": 5,
+   "system": 1,
+   "staff": 7,
+   "bar": 6,
+   "staff_key": "staff/5/1/7",
+   "place": "page 5, system 1, staff 7, bar (cell) 6",
+   "record_row": "obs:362469",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    3964.9,
+    5547.9,
+    4227.2,
+    5614.4
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    3827,
+    5479,
+    4365,
+    5788
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    509,
+    292
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    378,
+    128
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 9.69
+  },
+  {
+   "tile": 2,
+   "plate": "brahms",
+   "page": 2,
+   "system": 0,
+   "staff": 11,
+   "bar": 1,
+   "staff_key": "staff/2/0/11",
+   "place": "page 2, system 0, staff 11, bar (cell) 1",
+   "record_row": "obs:144338",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    2008.0,
+    3075.8,
+    2539.4,
+    3149.1
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1867,
+    3005,
+    2681,
+    3352
+   ],
+   "staff_space_page_px": 28.25,
+   "scale": 0.786,
+   "tile_px": [
+    640,
+    273
+   ],
+   "box_in_tile_px": [
+    111,
+    56,
+    529,
+    113
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 19.56
+  },
+  {
+   "tile": 3,
+   "plate": "brahms",
+   "page": 8,
+   "system": 0,
+   "staff": 2,
+   "bar": 4,
+   "staff_key": "staff/8/0/2",
+   "place": "page 8, system 0, staff 2, bar (cell) 4",
+   "record_row": "obs:508813",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    2601.6,
+    1299.9,
+    2818.4,
+    1350.2
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    2464,
+    1112,
+    2956,
+    1419
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    465,
+    290
+   ],
+   "box_in_tile_px": [
+    130,
+    178,
+    335,
+    225
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 7.88
+  },
+  {
+   "tile": 4,
+   "plate": "brahms",
+   "page": 13,
+   "system": 1,
+   "staff": 0,
+   "bar": 4,
+   "staff_key": "staff/13/1/0",
+   "place": "page 13, system 1, staff 0, bar (cell) 4",
+   "record_row": "obs:827747",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    2313.4,
+    3830.2,
+    2708.8,
+    3911.0
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    2177,
+    3762,
+    2845,
+    4220
+   ],
+   "staff_space_page_px": 27.25,
+   "scale": 0.954,
+   "tile_px": [
+    637,
+    437
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    507,
+    142
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 14.44
+  },
+  {
+   "tile": 5,
+   "plate": "brahms",
+   "page": 11,
+   "system": 1,
+   "staff": 1,
+   "bar": 1,
+   "staff_key": "staff/11/1/1",
+   "place": "page 11, system 1, staff 1, bar (cell) 1",
+   "record_row": "obs:688928",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1638.0,
+    4338.1,
+    2023.0,
+    4398.3
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1500,
+    4269,
+    2160,
+    4599
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    624,
+    312
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    494,
+    122
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 14.06
+  },
+  {
+   "tile": 6,
+   "plate": "brahms",
+   "page": 3,
+   "system": 0,
+   "staff": 2,
+   "bar": 1,
+   "staff_key": "staff/3/0/2",
+   "place": "page 3, system 0, staff 2, bar (cell) 1",
+   "record_row": "obs:213449",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1155.1,
+    1153.4,
+    1616.4,
+    1252.2
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1016,
+    910,
+    1755,
+    1322
+   ],
+   "staff_space_page_px": 27.75,
+   "scale": 0.866,
+   "tile_px": [
+    640,
+    357
+   ],
+   "box_in_tile_px": [
+    120,
+    211,
+    520,
+    296
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 16.69
+  },
+  {
+   "tile": 7,
+   "plate": "brahms",
+   "page": 21,
+   "system": 0,
+   "staff": 5,
+   "bar": 1,
+   "staff_key": "staff/21/0/5",
+   "place": "page 21, system 0, staff 5, bar (cell) 1",
+   "record_row": "obs:1307167",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1204.8,
+    1843.4,
+    1693.0,
+    1941.3
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1066,
+    1774,
+    1832,
+    2162
+   ],
+   "staff_space_page_px": 27.75,
+   "scale": 0.836,
+   "tile_px": [
+    640,
+    324
+   ],
+   "box_in_tile_px": [
+    116,
+    58,
+    524,
+    140
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 17.81
+  },
+  {
+   "tile": 8,
+   "plate": "brahms",
+   "page": 15,
+   "system": 1,
+   "staff": 10,
+   "bar": 0,
+   "staff_key": "staff/15/1/10",
+   "place": "page 15, system 1, staff 10, bar (cell) 0",
+   "record_row": "obs:930623",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1108.6,
+    6485.7,
+    1277.0,
+    6542.4
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    971,
+    6281,
+    1414,
+    6611
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    419,
+    312
+   ],
+   "box_in_tile_px": [
+    130,
+    194,
+    289,
+    247
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 6.19
+  },
+  {
+   "tile": 9,
+   "plate": "brahms",
+   "page": 5,
+   "system": 0,
+   "staff": 12,
+   "bar": 6,
+   "staff_key": "staff/5/0/12",
+   "place": "page 5, system 0, staff 12, bar (cell) 6",
+   "record_row": "obs:362508",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    4635.9,
+    3294.7,
+    4997.0,
+    3340.7
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    4500,
+    3227,
+    5133,
+    3547
+   ],
+   "staff_space_page_px": 27.25,
+   "scale": 0.954,
+   "tile_px": [
+    604,
+    305
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    474,
+    108
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 13.31
+  },
+  {
+   "tile": 10,
+   "plate": "brahms",
+   "page": 3,
+   "system": 0,
+   "staff": 0,
+   "bar": 3,
+   "staff_key": "staff/3/0/0",
+   "place": "page 3, system 0, staff 0, bar (cell) 3",
+   "record_row": "obs:213470",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1789.9,
+    627.8,
+    2164.5,
+    685.9
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1651,
+    426,
+    2303,
+    755
+   ],
+   "staff_space_page_px": 27.75,
+   "scale": 0.937,
+   "tile_px": [
+    611,
+    308
+   ],
+   "box_in_tile_px": [
+    130,
+    189,
+    481,
+    244
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 13.56
+  },
+  {
+   "tile": 11,
+   "plate": "brahms",
+   "page": 23,
+   "system": 0,
+   "staff": 3,
+   "bar": 1,
+   "staff_key": "staff/23/0/3",
+   "place": "page 23, system 0, staff 3, bar (cell) 1",
+   "record_row": "obs:1421624",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1543.6,
+    1267.0,
+    1639.0,
+    1298.2
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1404,
+    1168,
+    1779,
+    1476
+   ],
+   "staff_space_page_px": 28.0,
+   "scale": 0.929,
+   "tile_px": [
+    348,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    92,
+    218,
+    121
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 3.5
+  },
+  {
+   "tile": 12,
+   "plate": "brahms",
+   "page": 21,
+   "system": 1,
+   "staff": 7,
+   "bar": 0,
+   "staff_key": "staff/21/1/7",
+   "place": "page 21, system 1, staff 7, bar (cell) 0",
+   "record_row": "obs:1307139",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1043.3,
+    6150.5,
+    1337.2,
+    6238.2
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    905,
+    6045,
+    1476,
+    6350
+   ],
+   "staff_space_page_px": 27.75,
+   "scale": 0.937,
+   "tile_px": [
+    535,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    99,
+    405,
+    181
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 10.75
+  },
+  {
+   "tile": 13,
+   "plate": "brahms",
+   "page": 16,
+   "system": 1,
+   "staff": 12,
+   "bar": 5,
+   "staff_key": "staff/16/1/12",
+   "place": "page 16, system 1, staff 12, bar (cell) 5",
+   "record_row": "obs:1003964",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    3638.6,
+    6688.5,
+    3903.3,
+    6767.6
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    3502,
+    6620,
+    4040,
+    6944
+   ],
+   "staff_space_page_px": 27.25,
+   "scale": 0.954,
+   "tile_px": [
+    513,
+    309
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    383,
+    141
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 9.69
+  },
+  {
+   "tile": 14,
+   "plate": "brahms",
+   "page": 17,
+   "system": 1,
+   "staff": 7,
+   "bar": 5,
+   "staff_key": "staff/17/1/7",
+   "place": "page 17, system 1, staff 7, bar (cell) 5",
+   "record_row": "obs:1072006",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    5113.3,
+    5629.8,
+    5453.6,
+    5670.2
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    4976,
+    5495,
+    5591,
+    5797
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    581,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    127,
+    452,
+    166
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 12.44
+  },
+  {
+   "tile": 15,
+   "plate": "brahms",
+   "page": 26,
+   "system": 1,
+   "staff": 1,
+   "bar": 8,
+   "staff_key": "staff/26/1/1",
+   "place": "page 26, system 1, staff 1, bar (cell) 8",
+   "record_row": "obs:1623728",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    4769.5,
+    4271.1,
+    4900.2,
+    4308.0
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    4632,
+    4070,
+    5038,
+    4377
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    384,
+    290
+   ],
+   "box_in_tile_px": [
+    130,
+    190,
+    254,
+    225
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 4.81
+  },
+  {
+   "tile": 16,
+   "plate": "brahms",
+   "page": 26,
+   "system": 1,
+   "staff": 2,
+   "bar": 2,
+   "staff_key": "staff/26/1/2",
+   "place": "page 26, system 1, staff 2, bar (cell) 2",
+   "record_row": "obs:1623654",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    2107.2,
+    4388.0,
+    2464.7,
+    4479.1
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1971,
+    4320,
+    2601,
+    4620
+   ],
+   "staff_space_page_px": 27.25,
+   "scale": 0.954,
+   "tile_px": [
+    601,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    471,
+    152
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 13.06
+  },
+  {
+   "tile": 17,
+   "plate": "brahms",
+   "page": 7,
+   "system": 1,
+   "staff": 1,
+   "bar": 0,
+   "staff_key": "staff/7/1/1",
+   "place": "page 7, system 1, staff 1, bar (cell) 0",
+   "record_row": "obs:467447",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    908.2,
+    4287.1,
+    985.9,
+    4375.1
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    771,
+    4201,
+    1123,
+    4503
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    333,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    81,
+    203,
+    165
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 2.88
+  },
+  {
+   "tile": 18,
+   "plate": "brahms",
+   "page": 16,
+   "system": 0,
+   "staff": 4,
+   "bar": 7,
+   "staff_key": "staff/16/0/4",
+   "place": "page 16, system 0, staff 4, bar (cell) 7",
+   "record_row": "obs:1003958",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    3391.1,
+    1352.7,
+    3910.2,
+    1444.6
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    3254,
+    1284,
+    4048,
+    1636
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.806,
+   "tile_px": [
+    640,
+    284
+   ],
+   "box_in_tile_px": [
+    111,
+    55,
+    529,
+    129
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 18.94
+  },
+  {
+   "tile": 19,
+   "plate": "brahms",
+   "page": 13,
+   "system": 1,
+   "staff": 5,
+   "bar": 4,
+   "staff_key": "staff/13/1/5",
+   "place": "page 13, system 1, staff 5, bar (cell) 4",
+   "record_row": "obs:827745",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    2327.2,
+    5168.3,
+    2545.5,
+    5229.3
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    2190,
+    5089,
+    2683,
+    5391
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.945,
+   "tile_px": [
+    466,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    75,
+    336,
+    133
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 8.0
+  },
+  {
+   "tile": 20,
+   "plate": "brahms",
+   "page": 21,
+   "system": 1,
+   "staff": 4,
+   "bar": 6,
+   "staff_key": "staff/21/1/4",
+   "place": "page 21, system 1, staff 4, bar (cell) 6",
+   "record_row": "obs:1307242",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    3533.8,
+    5066.9,
+    4083.8,
+    5164.8
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    3396,
+    4998,
+    4221,
+    5391
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.776,
+   "tile_px": [
+    640,
+    305
+   ],
+   "box_in_tile_px": [
+    107,
+    53,
+    534,
+    129
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 20.06
+  },
+  {
+   "tile": 21,
+   "plate": "brahms",
+   "page": 11,
+   "system": 0,
+   "staff": 0,
+   "bar": 1,
+   "staff_key": "staff/11/0/0",
+   "place": "page 11, system 0, staff 0, bar (cell) 1",
+   "record_row": "obs:688926",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    1601.9,
+    513.0,
+    1842.5,
+    612.7
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    1463,
+    444,
+    1981,
+    801
+   ],
+   "staff_space_page_px": 27.75,
+   "scale": 0.937,
+   "tile_px": [
+    485,
+    334
+   ],
+   "box_in_tile_px": [
+    130,
+    65,
+    356,
+    158
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 8.81
+  },
+  {
+   "tile": 22,
+   "plate": "brahms",
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "bar": 6,
+   "staff_key": "staff/21/1/1",
+   "place": "page 21, system 1, staff 1, bar (cell) 6",
+   "record_row": "obs:1307248",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    3453.0,
+    4223.0,
+    4467.0,
+    4303.8
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    3316,
+    4154,
+    4604,
+    4524
+   ],
+   "staff_space_page_px": 27.5,
+   "scale": 0.497,
+   "tile_px": [
+    640,
+    184
+   ],
+   "box_in_tile_px": [
+    68,
+    34,
+    572,
+    74
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 36.94
+  },
+  {
+   "tile": 23,
+   "plate": "brahms",
+   "page": 21,
+   "system": 1,
+   "staff": 8,
+   "bar": 8,
+   "staff_key": "staff/21/1/8",
+   "place": "page 21, system 1, staff 8, bar (cell) 8",
+   "record_row": "obs:1307134",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    4427.5,
+    6425.5,
+    4759.2,
+    6483.1
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    4288,
+    6338,
+    4899,
+    6646
+   ],
+   "staff_space_page_px": 28.0,
+   "scale": 0.929,
+   "tile_px": [
+    567,
+    286
+   ],
+   "box_in_tile_px": [
+    130,
+    81,
+    438,
+    135
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 12.12
+  },
+  {
+   "tile": 24,
+   "plate": "brahms",
+   "page": 6,
+   "system": 1,
+   "staff": 2,
+   "bar": 5,
+   "staff_key": "staff/6/1/2",
+   "place": "page 6, system 1, staff 2, bar (cell) 5",
+   "record_row": "obs:420797",
+   "record_reason": "not_witnessed: no_detector_box",
+   "record_status": "not_witnessed",
+   "record_why": "no_detector_box",
+   "arc_trace_box_page_px": [
+    3795.0,
+    4652.7,
+    4312.3,
+    4779.0
+   ],
+   "box_is": "the run's own ink extent (page_arc bbox_page_px); inner edge of the 7 px ring sits on it",
+   "crop_page_px": [
+    3661,
+    4537,
+    4446,
+    4846
+   ],
+   "staff_space_page_px": 26.75,
+   "scale": 0.815,
+   "tile_px": [
+    640,
+    252
+   ],
+   "box_in_tile_px": [
+    109,
+    94,
+    531,
+    197
+   ],
+   "ring_px": 7,
+   "ring_complete": true,
+   "ring_matches_mask": true,
+   "witnesses": 0,
+   "width_spaces": 18.88
+  }
+ ]
+}

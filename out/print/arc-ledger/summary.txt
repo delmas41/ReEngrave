@@ -1,0 +1,76 @@
+ARC LEDGER, 20261127-night records, read with the a93464fb2 tree (the 27 Nov tree; main has since landed 2.365-2.368: beams/hairpins). One row per page-wide arc run the record READ.
+
+=== LITOLFF: 1354 runs read (pipeline: page_arc_runs 1354)
+    406  judged  15  WRITTEN as tie   {'tie': 11, 'arc': 1, 'arc (Sean: straightforward)': 3}
+    246  judged   0  NOT WRITTEN: not_witnessed: no_detector_box   
+    171  judged  12  WRITTEN as slur   {'slur': 5, 'arc': 2, 'arc (Sean: straightforward)': 3, 'tie': 2}
+    104  judged  28  NOT WRITTEN: end_unbound: end_far_beyond_head   {'arc (Sean: straightforward)': 23, 'tie': 2, 'slur': 3}
+     63  judged   2  NOT WRITTEN: system_edge, not joined   {'arc': 1, 'slur': 1}
+     61  judged   1  NOT WRITTEN: end_unbound: two_columns_at_end   {'slur': 1}
+     51  judged   2  NOT WRITTEN: step_conflict   {'arc (Sean: straightforward)': 2}
+     44  judged  13  NOT WRITTEN: end_unbound: unread_ink_at_end   {'arc (Sean: straightforward)': 9, 'arc (box cuts off part of it)': 4}
+     32  judged   1  NOT WRITTEN: end_unbound: continues_in_another_curve   {'arc (Sean: straightforward)': 1}
+     31  judged   1  NOT WRITTEN as tie or slur, note marked 'arc' red: step_between   {'arc (Sean: straightforward)': 1}
+     17  judged   0  WRITTEN (second piece of a tie already written)   
+     15  judged   1  NOT WRITTEN: end_unbound: one_head_both_ends   {'slur': 1}
+     13  judged   0  NOT WRITTEN: written_in_plan_end_note_not_in_file (tie_end_not_in_file)   
+     13  judged   0  NOT WRITTEN: step_unread   
+     12  judged   1  WRITTEN across a system break as tie   {'arc': 1}
+      9  judged   0  NOT WRITTEN: written_in_plan_end_note_not_in_file (slur_bound_end_not_in_file)   
+      8  judged   1  NOT WRITTEN: end_unbound: end_far_beyond_head+unread_ink_at_end   {'arc (Sean: straightforward)': 1}
+      7  judged   1  NOT WRITTEN: not_witnessed: no_usable_witness   {'arc': 1}
+      7  judged   1  NOT WRITTEN: end_unbound: continues_in_another_curve+end_far_beyond_head   {'arc (Sean: straightforward)': 1}
+      7  judged   1  NOT WRITTEN: end_unbound: end_far_beyond_head+two_columns_at_end   {'arc (Sean: straightforward)': 1}
+      7  judged   0  NOT WRITTEN: end_unbound: nearer_note_on_another_staff+two_columns_at_end   
+      6  judged   0  WRITTEN across a system break as slur   
+      5  judged   0  NOT WRITTEN: end_unbound: nearer_note_on_another_staff   
+      4  judged   0  NOT WRITTEN: far_stem_tip_end   
+      3  judged   0  NOT WRITTEN: end_unbound: head_on_the_arcs_far_side   
+      3  judged   0  NOT WRITTEN: end_unbound: chord_end_equidistant   
+      3  judged   0  NOT WRITTEN: end_unbound: head_on_the_arcs_far_side+two_columns_at_end   
+      2  judged   1  NOT WRITTEN: end_unbound: head_on_the_arcs_far_side+unread_ink_at_end   {'arc (Sean: straightforward)': 1}
+      1  judged   0  NOT WRITTEN: end_unbound: continues_in_another_curve+two_columns_at_end   
+      1  judged   0  NOT WRITTEN: no_stretch_of_ink   
+      1  judged   1  NOT WRITTEN: end_unbound: end_far_beyond_head+head_on_the_arcs_far_side   {'arc (Sean: straightforward)': 1}
+      1  judged   0  NOT WRITTEN: step_conflict_one_end_contested   
+  -- not runs: seeded 53 (traced under a detector box, never bound by the page binder); box_without_run not refused as no arc and no run at it: 238 boxes
+  pipeline's own row: not_written_total 586 = old-box refusals 85 + page runs 501; named apart: old tie pairing refusals 141, unwitnessed runs 253, boxes refused as no arc 527
+  old-box refusals by reason: {'kind_arc_ends_unread': 16, 'kind_same_pitch_accidental_unread': 10, 'kind_stack_slur_over_two_same_pitch_notes': 1, 'tie_pitch_contradiction': 16, 'tie_ends_in_two_voices': 3, 'slur_bound_end_not_in_file': 31, 'arc_ends_in_one_chord': 8}
+
+=== BRAHMS: 3553 runs read (pipeline: page_arc_runs 3553)
+   1547  judged   6  WRITTEN as tie   {'tie': 4, 'arc': 2}
+    774  judged   3  WRITTEN as slur   {'arc': 2, 'slur': 1}
+    359  judged   0  NOT WRITTEN: not_witnessed: no_detector_box   
+    236  judged  15  NOT WRITTEN: system_edge, not joined   {'arc (Sean: straightforward)': 15}
+    146  judged   3  NOT WRITTEN: end_unbound: end_far_beyond_head   {'arc (Sean: straightforward)': 1, 'slur': 2}
+     72  judged   3  WRITTEN across a system break as tie   {'arc (Sean: straightforward)': 3}
+     58  judged   4  WRITTEN across a system break as slur   {'arc': 1, 'arc (Sean: straightforward)': 3}
+     51  judged   1  NOT WRITTEN: written_in_plan_end_note_not_in_file (tie_end_not_in_file)   {'tie': 1}
+     40  judged   0  NOT WRITTEN: end_unbound: unread_ink_at_end   
+     39  judged   0  WRITTEN (second piece of a tie already written)   
+     36  judged   0  NOT WRITTEN: not_witnessed: no_usable_witness   
+     34  judged   1  NOT WRITTEN: written_in_plan_end_note_not_in_file (slur_bound_end_not_in_file)   {'tie': 1}
+     32  judged   0  NOT WRITTEN: end_unbound: continues_in_another_curve   
+     32  judged   0  NOT WRITTEN: end_unbound: two_columns_at_end   
+     23  judged   0  NOT WRITTEN as tie or slur, note marked 'arc' red: step_between   
+     21  judged   0  NOT WRITTEN: end_unbound: one_head_both_ends   
+     12  judged   0  NOT WRITTEN: step_conflict   
+      8  judged   0  NOT WRITTEN: end_unbound: end_far_beyond_head+two_columns_at_end   
+      6  judged   0  NOT WRITTEN: same_pitch_heads_between   
+      4  judged   0  NOT WRITTEN: end_unbound: continues_in_another_curve+two_columns_at_end   
+      3  judged   0  NOT WRITTEN: same_pitch_accidental_unknown   
+      3  judged   0  NOT WRITTEN: staff_ink_vs_owner   
+      3  judged   0  NOT WRITTEN: end_unbound: head_on_the_arcs_far_side   
+      3  judged   0  NOT WRITTEN: end_unbound: chord_end_equidistant   
+      2  judged   0  NOT WRITTEN: end_unbound: continues_in_another_curve+end_far_beyond_head   
+      2  judged   0  NOT WRITTEN: end_unbound: nearer_note_on_another_staff+two_columns_at_end   
+      1  judged   0  NOT WRITTEN: end_unbound: head_on_the_arcs_far_side+two_columns_at_end   
+      1  judged   0  NOT WRITTEN: end_unbound: nearer_note_on_another_staff   
+      1  judged   0  NOT WRITTEN: end_unbound: chord_end_side_unread+end_far_beyond_head   
+      1  judged   0  NOT WRITTEN: end_unbound: two_columns_at_end+unread_ink_at_end   
+      1  judged   0  NOT WRITTEN: step_unread   
+      1  judged   0  NOT WRITTEN: end_unbound: end_far_beyond_head+unread_ink_at_end   
+      1  judged   0  NOT WRITTEN: far_stem_tip_end   
+  -- not runs: seeded 99 (traced under a detector box, never bound by the page binder); box_without_run not refused as no arc and no run at it: 839 boxes
+  pipeline's own row: not_written_total 827 = old-box refusals 87 + page runs 740; named apart: old tie pairing refusals 675, unwitnessed runs 395, boxes refused as no arc 7899
+  old-box refusals by reason: {'kind_same_pitch_awaits_sounding': 1, 'kind_arc_ends_unread': 4, 'kind_same_pitch_accidental_unread': 4, 'tie_ends_in_two_voices': 36, 'tie_pitch_contradiction': 2, 'tie_spelling_differs': 4, 'slur_bound_end_not_in_file': 22, 'tie_end_not_in_file': 2, 'bar_does_not_add_up': 10, 'arc_ends_in_one_chord': 2}
