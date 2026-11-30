@@ -1,0 +1,79 @@
+called_kind,plate,measure,n_judged_right_in_envelope,envelope (staff spaces),margin,judged_RIGHT_stopped (leave-one-out),"stopped/measured: NOT (called K, Sean: another symbol)",stopped/measured: NOT-ONE-HEAD (Sean: 2-3 real heads),"stopped/measured: RIGHT KIND, BOX CUT (Sean: part of it / box too small)","stopped/measured: OTHER KIND, same family (rest/accidental of another value)"
+head_any,brahms,box,396,p1-p99: w 1.20-1.47; h 0.84-1.27; h/w 0.65-0.96,0%,21/396,36/37,0/0,1/1,0/0
+head_any,brahms,box,396,p1-p99: w 1.20-1.47; h 0.84-1.27; h/w 0.65-0.96,10%,5/396,34/37,0/0,1/1,0/0
+head_any,brahms,box,396,p1-p99: w 1.20-1.47; h 0.84-1.27; h/w 0.65-0.96,25%,2/396,28/37,0/0,1/1,0/0
+head_any,brahms,ink,336,p1-p99: w 1.20-1.59; h 0.79-1.58; h/w 0.60-1.25,0%,20/336,5/6,0/0,0/0,0/0
+head_any,brahms,ink,336,p1-p99: w 1.20-1.59; h 0.79-1.58; h/w 0.60-1.25,10%,3/336,4/6,0/0,0/0,0/0
+head_any,brahms,ink,336,p1-p99: w 1.20-1.59; h 0.79-1.58; h/w 0.60-1.25,25%,0/336,1/6,0/0,0/0,0/0
+head_any,litolff,box,30,min-max: w 1.25-1.84; h 1.02-2.77; h/w 0.74-1.79,0%,5/30,29/37,3/7,3/3,0/0
+head_any,litolff,box,30,min-max: w 1.25-1.84; h 1.02-2.77; h/w 0.74-1.79,10%,1/30,25/37,2/7,3/3,0/0
+head_any,litolff,box,30,min-max: w 1.25-1.84; h 1.02-2.77; h/w 0.74-1.79,25%,1/30,22/37,1/7,3/3,0/0
+head_any,litolff,ink,10,min-max: w 1.25-1.74; h 0.69-1.59; h/w 0.55-1.00,0%,4/10,9/10,0/0,1/1,0/0
+head_any,litolff,ink,10,min-max: w 1.25-1.74; h 0.69-1.59; h/w 0.55-1.00,10%,1/10,7/10,0/0,1/1,0/0
+head_any,litolff,ink,10,min-max: w 1.25-1.74; h 0.69-1.59; h/w 0.55-1.00,25%,1/10,6/10,0/0,0/1,0/0
+quarter_rest,brahms,box,14,min-max: w 0.26-1.19; h 1.43-3.06; h/w 2.18-5.50,0%,4/14,3/3,0/0,10/11,4/4
+quarter_rest,brahms,box,14,min-max: w 0.26-1.19; h 1.43-3.06; h/w 2.18-5.50,10%,1/14,3/3,0/0,5/11,3/4
+quarter_rest,brahms,box,14,min-max: w 0.26-1.19; h 1.43-3.06; h/w 2.18-5.50,25%,1/14,2/3,0/0,1/11,0/4
+quarter_rest,brahms,ink,13,min-max: w 0.50-3.45; h 2.59-4.41; h/w 0.90-8.81,0%,3/13,1/3,0/0,1/10,4/4
+quarter_rest,brahms,ink,13,min-max: w 0.50-3.45; h 2.59-4.41; h/w 0.90-8.81,10%,3/13,1/3,0/0,1/10,4/4
+quarter_rest,brahms,ink,13,min-max: w 0.50-3.45; h 2.59-4.41; h/w 0.90-8.81,25%,2/13,1/3,0/0,1/10,1/4
+quarter_rest,litolff,box,24,min-max: w 0.31-1.43; h 0.74-4.86; h/w 1.22-12.70,0%,5/24,2/5,0/0,0/1,0/0
+quarter_rest,litolff,box,24,min-max: w 0.31-1.43; h 0.74-4.86; h/w 1.22-12.70,10%,2/24,2/5,0/0,0/1,0/0
+quarter_rest,litolff,box,24,min-max: w 0.31-1.43; h 0.74-4.86; h/w 1.22-12.70,25%,1/24,1/5,0/0,0/1,0/0
+quarter_rest,litolff,ink,0,n<2,,,,,,,,,,
+eighth_rest,brahms,box,17,min-max: w 0.66-1.39; h 1.66-2.08; h/w 1.42-2.67,0%,4/17,0/0,0/0,2/2,0/0
+eighth_rest,brahms,box,17,min-max: w 0.66-1.39; h 1.66-2.08; h/w 1.42-2.67,10%,1/17,0/0,0/0,2/2,0/0
+eighth_rest,brahms,box,17,min-max: w 0.66-1.39; h 1.66-2.08; h/w 1.42-2.67,25%,0/17,0/0,0/0,2/2,0/0
+eighth_rest,brahms,ink,17,min-max: w 1.16-2.20; h 1.69-2.31; h/w 0.80-1.94,0%,4/17,0/0,0/0,1/2,0/0
+eighth_rest,brahms,ink,17,min-max: w 1.16-2.20; h 1.69-2.31; h/w 0.80-1.94,10%,1/17,0/0,0/0,0/2,0/0
+eighth_rest,brahms,ink,17,min-max: w 1.16-2.20; h 1.69-2.31; h/w 0.80-1.94,25%,0/17,0/0,0/0,0/2,0/0
+eighth_rest,litolff,box,5,min-max: w 0.76-2.48; h 1.84-1.97; h/w 0.79-2.42,0%,2/5,2/2,0/0,0/0,0/0
+eighth_rest,litolff,box,5,min-max: w 0.76-2.48; h 1.84-1.97; h/w 0.79-2.42,10%,2/5,1/2,0/0,0/0,0/0
+eighth_rest,litolff,box,5,min-max: w 0.76-2.48; h 1.84-1.97; h/w 0.79-2.42,25%,1/5,1/2,0/0,0/0,0/0
+eighth_rest,litolff,ink,0,n<2,,,,,,,,,,
+whole_rest,brahms,box,13,min-max: w 0.62-1.34; h 0.29-0.55; h/w 0.22-0.68,0%,4/13,0/0,0/0,0/0,0/0
+whole_rest,brahms,box,13,min-max: w 0.62-1.34; h 0.29-0.55; h/w 0.22-0.68,10%,2/13,0/0,0/0,0/0,0/0
+whole_rest,brahms,box,13,min-max: w 0.62-1.34; h 0.29-0.55; h/w 0.22-0.68,25%,0/13,0/0,0/0,0/0,0/0
+whole_rest,brahms,ink,13,min-max: w 1.38-5.38; h 0.50-0.86; h/w 0.15-0.55,0%,3/13,0/0,0/0,0/0,0/0
+whole_rest,brahms,ink,13,min-max: w 1.38-5.38; h 0.50-0.86; h/w 0.15-0.55,10%,0/13,0/0,0/0,0/0,0/0
+whole_rest,brahms,ink,13,min-max: w 1.38-5.38; h 0.50-0.86; h/w 0.15-0.55,25%,0/13,0/0,0/0,0/0,0/0
+whole_rest,litolff,box,4,min-max: w 0.62-1.42; h 0.44-0.84; h/w 0.45-0.70,0%,3/4,0/0,0/0,0/0,0/0
+whole_rest,litolff,box,4,min-max: w 0.62-1.42; h 0.44-0.84; h/w 0.45-0.70,10%,2/4,0/0,0/0,0/0,0/0
+whole_rest,litolff,box,4,min-max: w 0.62-1.42; h 0.44-0.84; h/w 0.45-0.70,25%,1/4,0/0,0/0,0/0,0/0
+whole_rest,litolff,ink,0,n<2,,,,,,,,,,
+sharp,brahms,box,10,min-max: w 1.05-1.14; h 3.04-3.24; h/w 2.77-3.06,0%,6/10,0/0,0/0,0/0,10/11
+sharp,brahms,box,10,min-max: w 1.05-1.14; h 3.04-3.24; h/w 2.77-3.06,10%,0/10,0/0,0/0,0/0,6/11
+sharp,brahms,box,10,min-max: w 1.05-1.14; h 3.04-3.24; h/w 2.77-3.06,25%,0/10,0/0,0/0,0/0,1/11
+sharp,brahms,ink,10,min-max: w 1.03-1.13; h 3.00-3.13; h/w 2.77-2.97,0%,3/10,0/0,0/0,0/0,11/11
+sharp,brahms,ink,10,min-max: w 1.03-1.13; h 3.00-3.13; h/w 2.77-2.97,10%,0/10,0/0,0/0,0/0,9/11
+sharp,brahms,ink,10,min-max: w 1.03-1.13; h 3.00-3.13; h/w 2.77-2.97,25%,0/10,0/0,0/0,0/0,1/11
+sharp,litolff,box,1,n<2,,,,,,,,,,
+sharp,litolff,ink,1,n<2,,,,,,,,,,
+flat,brahms,box,10,min-max: w 0.86-1.27; h 2.18-3.05; h/w 2.08-3.55,0%,3/10,0/0,0/0,1/1,8/8
+flat,brahms,box,10,min-max: w 0.86-1.27; h 2.18-3.05; h/w 2.08-3.55,10%,2/10,0/0,0/0,1/1,1/8
+flat,brahms,box,10,min-max: w 0.86-1.27; h 2.18-3.05; h/w 2.08-3.55,25%,1/10,0/0,0/0,0/1,0/8
+flat,brahms,ink,10,min-max: w 0.82-1.27; h 2.16-3.05; h/w 2.08-3.74,0%,3/10,0/0,0/0,1/1,6/8
+flat,brahms,ink,10,min-max: w 0.82-1.27; h 2.16-3.05; h/w 2.08-3.74,10%,2/10,0/0,0/0,0/1,1/8
+flat,brahms,ink,10,min-max: w 0.82-1.27; h 2.16-3.05; h/w 2.08-3.74,25%,1/10,0/0,0/0,0/1,0/8
+flat,litolff,box,0,n<2,,,,,,,,,,
+flat,litolff,ink,0,n<2,,,,,,,,,,
+natural,brahms,box,20,min-max: w 0.77-1.04; h 2.92-3.34; h/w 3.08-4.04,0%,4/20,0/0,0/0,2/2,0/0
+natural,brahms,box,20,min-max: w 0.77-1.04; h 2.92-3.34; h/w 3.08-4.04,10%,0/20,0/0,0/0,2/2,0/0
+natural,brahms,box,20,min-max: w 0.77-1.04; h 2.92-3.34; h/w 3.08-4.04,25%,0/20,0/0,0/0,2/2,0/0
+natural,brahms,ink,20,min-max: w 0.76-0.98; h 2.92-3.23; h/w 3.13-4.10,0%,5/20,0/0,0/0,2/2,0/0
+natural,brahms,ink,20,min-max: w 0.76-0.98; h 2.92-3.23; h/w 3.13-4.10,10%,0/20,0/0,0/0,2/2,0/0
+natural,brahms,ink,20,min-max: w 0.76-0.98; h 2.92-3.23; h/w 3.13-4.10,25%,0/20,0/0,0/0,2/2,0/0
+natural,litolff,box,2,min-max: w 0.75-0.87; h 3.65-3.97; h/w 4.56-4.87,0%,0/2,0/0,0/0,1/1,0/0
+natural,litolff,box,2,min-max: w 0.75-0.87; h 3.65-3.97; h/w 4.56-4.87,10%,0/2,0/0,0/0,1/1,0/0
+natural,litolff,box,2,min-max: w 0.75-0.87; h 3.65-3.97; h/w 4.56-4.87,25%,0/2,0/0,0/0,1/1,0/0
+natural,litolff,ink,2,min-max: w 0.72-0.78; h 3.65-3.83; h/w 4.91-5.07,0%,0/2,0/0,0/0,1/1,0/0
+natural,litolff,ink,2,min-max: w 0.72-0.78; h 3.65-3.83; h/w 4.91-5.07,10%,0/2,0/0,0/0,1/1,0/0
+natural,litolff,ink,2,min-max: w 0.72-0.78; h 3.65-3.83; h/w 4.91-5.07,25%,0/2,0/0,0/0,1/1,0/0
+aug_dot,brahms,box,130,p1-p99: w 0.34-0.47; h 0.30-0.49; h/w 0.76-1.22,0%,9/130,0/0,0/0,0/0,0/0
+aug_dot,brahms,box,130,p1-p99: w 0.34-0.47; h 0.30-0.49; h/w 0.76-1.22,10%,1/130,0/0,0/0,0/0,0/0
+aug_dot,brahms,box,130,p1-p99: w 0.34-0.47; h 0.30-0.49; h/w 0.76-1.22,25%,1/130,0/0,0/0,0/0,0/0
+aug_dot,brahms,ink,130,p1-p99: w 0.35-0.48; h 0.33-0.49; h/w 0.78-1.24,0%,8/130,0/0,0/0,0/0,0/0
+aug_dot,brahms,ink,130,p1-p99: w 0.35-0.48; h 0.33-0.49; h/w 0.78-1.24,10%,3/130,0/0,0/0,0/0,0/0
+aug_dot,brahms,ink,130,p1-p99: w 0.35-0.48; h 0.33-0.49; h/w 0.78-1.24,25%,1/130,0/0,0/0,0/0,0/0
+aug_dot,litolff,box,0,n<2,,,,,,,,,,
+aug_dot,litolff,ink,0,n<2,,,,,,,,,,
