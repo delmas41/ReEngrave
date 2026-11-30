@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-11-29 -- 2.371 BUILT OFF on `lane-2.371`: small marks claim their own ink (flags `OMR_HEAD_ON_ANOTHER_MARKS_INK`, `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`, `OMR_CENSUS_ASKS_THE_INK_OWNER`, all default OFF)
+
+A too-narrow / clipped head box whose ink the stroke owner settled for a later mark (dot, dynamic, rest, beam joining stems) is refused by that mark; a tremolo / page-ink claim reaches its own page strokes (four ordinals were read as a rectangle); the census asks the ink owner (lost notes L 453->421, B 882->777). Part 3 refuses 9 heads the gate wrote (7 under tremolo claims, 2 under page accidental claims, one chord then G14): waits for Sean. ROADMAP 2.371.
+
 ## 2026-11-29 -- 2.367 LANDED ON (flag `OMR_TIP_INK_IS_ITS_MARK` default ON; built on `lane-2.367`): ink at a stem tip that belongs to another mark is not a beam
 
 ADJUDICATE `beam_strokes.settled_mark` / `beam_count`, filled by `rhythm._stroke_views`; acts only with `OMR_BEAM_INK_NOT_HELD`. A stem tip meeting a hairpin's traced arms (two arms by 2.366) or a word's / dynamic's letter (READ area, round or curved ink), where 2.365's beam test did not pass, has met that mark, so "no beam" is no longer doubted. Re-gathered Brahms pp 5/7/13/21 + Litolff p14: 12 of 16 dotted quarters with claimed tip ink now written (7 judged by Sean); 4 stay narrowed on purpose; judged right->wrong 0; red bars unchanged. Not checked by Sean: 4 newly written hairpins, p7 bar 31 re-voiced, p21 bar 75 pitch Bb3->B3 via a tie; not measured on a whole movement. Findings in `benchmarks/beam-ink-2026-11/FINDINGS.md`; lane report `out/lane-report/2.367`.
