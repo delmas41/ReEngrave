@@ -1,0 +1,17 @@
+{
+  "sheet": "too_narrow_litolff_24.png",
+  "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+  "judged_by": "Sean",
+  "date": "2026-11-29",
+  "answers": {
+    "1": "part of a C clef", "2": "a very small part of an arc", "3": "part of the f of an sf",
+    "4": "16th grace note", "5": "part of a C clef", "6": "part of a beam", "7": "part of a beam",
+    "8": "part of a beam", "9": "part of a natural sign", "10": "part of an accidental",
+    "11": "part of a clef", "12": "part of an f", "13": "part of an f", "14": "part of an f",
+    "15": "part of a half note, but the box is too small", "16": "a natural sign, missing one of its lines",
+    "17": "part of an f", "18": "part of a natural sign", "19": "part of an f", "20": "part of a beam",
+    "21": "part of a barline", "22": "part of a half note, box too small and off-centre",
+    "23": "part of an f", "24": "half of a tremolo slash"
+  },
+  "tally_ours": "2 of 24 are real notes (half notes, box too small: tiles 15, 22); 1 grace note; 7 pieces of an f; 4 beam pieces; 4 accidental pieces; 3 clef pieces; arc, barline, tremolo 1 each"
+}
