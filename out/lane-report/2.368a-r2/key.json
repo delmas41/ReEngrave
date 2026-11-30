@@ -1,0 +1,398 @@
+[
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 12,
+  "box": [
+   2154.3775,
+   2181.19,
+   2176.7425,
+   2202.1375
+  ],
+  "rg": "glyph/12/1/0/10/0",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 1,
+  "crop_origin": [
+   2071,
+   2112
+  ],
+  "position": {
+   "page": 12,
+   "system": 1,
+   "staff": 0,
+   "cell": 10,
+   "page_box": [
+    2154.3775,
+    2181.19,
+    2176.7425,
+    2202.1375
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "blue",
+  "side": "lost",
+  "page": 13,
+  "box": [
+   3814.215,
+   5403.9475,
+   3854.175,
+   5437.2475
+  ],
+  "rg": "glyph/13/1/6/7/7",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 2,
+  "crop_origin": [
+   3642,
+   5260
+  ],
+  "position": {
+   "page": 13,
+   "system": 1,
+   "staff": 6,
+   "cell": 7,
+   "page_box": [
+    3814.215,
+    5403.9475,
+    3854.175,
+    5437.2475
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "flag",
+  "side": "gained",
+  "page": 12,
+  "box": [
+   2030.2425,
+   2147.0125,
+   2050.0875,
+   2162.92
+  ],
+  "rg": "glyph/12/1/0/9/8",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   1945,
+   2076
+  ],
+  "position": {
+   "page": 12,
+   "system": 1,
+   "staff": 0,
+   "cell": 9,
+   "page_box": [
+    2030.2425,
+    2147.0125,
+    2050.0875,
+    2162.92
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "flag",
+  "page": 25,
+  "box": [
+   1314.50244140625,
+   1426.54736328125,
+   1354.16259765625,
+   1461.63134765625
+  ],
+  "rg": "glyph/25/0/3/0/29",
+  "value": "eighth",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 4,
+  "crop_origin": [
+   1142,
+   1284
+  ],
+  "position": {
+   "page": 25,
+   "system": 0,
+   "staff": 3,
+   "cell": 0,
+   "page_box": [
+    1314.50244140625,
+    1426.54736328125,
+    1354.16259765625,
+    1461.63134765625
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "note",
+  "page": 4,
+  "box": [
+   2561.5075,
+   2784.4975,
+   2584.345,
+   2807.02
+  ],
+  "rg": "glyph/4/1/4/14/3",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 5,
+  "crop_origin": [
+   2478,
+   2717
+  ],
+  "position": {
+   "page": 4,
+   "system": 1,
+   "staff": 4,
+   "cell": 14,
+   "page_box": [
+    2561.5075,
+    2784.4975,
+    2584.345,
+    2807.02
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "beam",
+  "side": "gained",
+  "page": 12,
+  "box": [
+   2057.805,
+   2138.5075,
+   2082.5325,
+   2161.975
+  ],
+  "rg": "glyph/12/1/0/9/5",
+  "value": "end",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 6,
+  "crop_origin": [
+   1975,
+   2071
+  ],
+  "position": {
+   "page": 12,
+   "system": 1,
+   "staff": 0,
+   "cell": 9,
+   "page_box": [
+    2057.805,
+    2138.5075,
+    2082.5325,
+    2161.975
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 8,
+  "box": [
+   1794.1775,
+   2054.445,
+   1819.22,
+   2075.55
+  ],
+  "rg": "glyph/8/1/1/13/6",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 7,
+  "crop_origin": [
+   1712,
+   1986
+  ],
+  "position": {
+   "page": 8,
+   "system": 1,
+   "staff": 1,
+   "cell": 13,
+   "page_box": [
+    1794.1775,
+    2054.445,
+    1819.22,
+    2075.55
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "note",
+  "page": 12,
+  "box": [
+   1708.44,
+   2590.64,
+   1734.04,
+   2611.28
+  ],
+  "rg": "glyph/12/1/3/7/4",
+  "value": "quarter",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 8,
+  "crop_origin": [
+   1626,
+   2522
+  ],
+  "position": {
+   "page": 12,
+   "system": 1,
+   "staff": 3,
+   "cell": 7,
+   "page_box": [
+    1708.44,
+    2590.64,
+    1734.04,
+    2611.28
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "blue",
+  "side": "lost",
+  "page": 13,
+  "box": [
+   3517.29,
+   5414.77,
+   3548.6475,
+   5496.6325
+  ],
+  "rg": "glyph/13/1/6/7/1",
+  "value": "guessed",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 9,
+  "crop_origin": [
+   3340,
+   5295
+  ],
+  "position": {
+   "page": 13,
+   "system": 1,
+   "staff": 6,
+   "cell": 7,
+   "page_box": [
+    3517.29,
+    5414.77,
+    3548.6475,
+    5496.6325
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 12,
+  "box": [
+   2275.72,
+   2337.8025,
+   2304.385,
+   2359.2225
+  ],
+  "rg": "glyph/12/1/1/11/16",
+  "value": "eighth",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 10,
+  "crop_origin": [
+   2195,
+   2269
+  ],
+  "position": {
+   "page": 12,
+   "system": 1,
+   "staff": 1,
+   "cell": 11,
+   "page_box": [
+    2275.72,
+    2337.8025,
+    2304.385,
+    2359.2225
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "words",
+  "side": "lost",
+  "page": 7,
+  "box": [
+   1524.17,
+   2043.05,
+   1551.295,
+   2065.835
+  ],
+  "rg": "glyph/7/1/0/7/9",
+  "value": "unread",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 11,
+  "crop_origin": [
+   1443,
+   1975
+  ],
+  "position": {
+   "page": 7,
+   "system": 1,
+   "staff": 0,
+   "cell": 7,
+   "page_box": [
+    1524.17,
+    2043.05,
+    1551.295,
+    2065.835
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "beam",
+  "side": "gained",
+  "page": 5,
+  "box": [
+   764.3199999999999,
+   394.84,
+   783.36,
+   409.4
+  ],
+  "rg": "glyph/5/0/0/1/9",
+  "value": "begin",
+  "plate": "litolff",
+  "role": "case",
+  "tile": 12,
+  "crop_origin": [
+   679,
+   323
+  ],
+  "position": {
+   "page": 5,
+   "system": 0,
+   "staff": 0,
+   "cell": 1,
+   "page_box": [
+    764.3199999999999,
+    394.84,
+    783.36,
+    409.4
+   ]
+  },
+  "cell_map": null
+ }
+]

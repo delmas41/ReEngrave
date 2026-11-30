@@ -25,7 +25,8 @@ FLAG = unison_two.ENV
 
 
 def _run(build, on):
-    p = mock.patch.dict(os.environ, {FLAG: "1" if on else "0"})
+    # pinned OFF: this file tests the 2.175 rule; 2.368 (a) OMR_TWO_STEMS_ONE_VALUE (ON since 2026-11-29) overturns one_voice_unmarked
+    p = mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_TWO_STEMS_ONE_VALUE": "0"})
     p.start()
     try:
         os.environ.pop("OMR_STEM_FINDER", None)

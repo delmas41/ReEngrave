@@ -1,0 +1,33 @@
+{
+ "sheet": "not_witnessed_litolff_24.png",
+ "question": "Is the boxed mark a tie, a slur, or something else?",
+ "judged_by": "Sean",
+ "date": "2026-11-29",
+ "answers": {
+  "1": "slur",
+  "2": "ledger lines",
+  "3": "tie",
+  "4": "slur",
+  "5": "tie",
+  "6": "a beam",
+  "7": "tie",
+  "8": "tie",
+  "9": "part of a number 3",
+  "10": "slur",
+  "11": "slur",
+  "12": "tie",
+  "13": "tie",
+  "14": "slur",
+  "15": "tie",
+  "16": "slur",
+  "17": "tie",
+  "18": "tie",
+  "19": "tie",
+  "20": "slur",
+  "21": "a small part of an arc",
+  "22": "a cut-up small part of an arc",
+  "23": "tie",
+  "24": "tie"
+ },
+ "tally_ours": "19 of 24 are one whole arc (12 ties, 7 slurs); 2 are a small piece of a real arc (21, 22); 3 are not arcs: ledger lines (2), a beam (6), part of a tuplet 3 (9)."
+}

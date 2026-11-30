@@ -38,7 +38,7 @@ def enabled() -> bool:
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "false", "no", "off")
 
 
-# ── ROADMAP 2.368 (a) (flag `OMR_TWO_STEMS_ONE_VALUE`, default OFF): ONE HEAD WITH TWO STEMS IS ONE VALUE ─────────────────────────────────────────
+# ── ROADMAP 2.368 (a) (flag `OMR_TWO_STEMS_ONE_VALUE`, default ON since 2026-11-29): ONE HEAD WITH TWO STEMS IS ONE VALUE ─────────────────────────────────────────
 #: Sean 2026-11-29 (unprompted, on the group A sheet `out/print/tip-ink-2/`): "Some of those unison 8ths have the top stems going really high off the
 #: page. If one direction of the stem is visible and readable, there is only one written unison note and another stem goes up in a different direction
 #: they will match in duration." Page fact (`docs/page-facts.md`, "One head with two stems is one written value", SCOPE general). It overturns this
@@ -55,8 +55,8 @@ ONE_VALUE_ENV = "OMR_TWO_STEMS_ONE_VALUE"
 
 
 def one_value_enabled() -> bool:
-    """`OMR_TWO_STEMS_ONE_VALUE` (ROADMAP 2.368 a), default OFF; `1/true/yes/on` enables."""
-    return os.environ.get(ONE_VALUE_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TWO_STEMS_ONE_VALUE` (ROADMAP 2.368 a), default ON (landed 2026-11-29; an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ONE_VALUE_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def one_head_one_count(stems) -> Optional[Dict[str, Any]]:
