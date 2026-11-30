@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 224 flag predicates; 27 record calls this map cannot resolve.
+Today: 148 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 225 flag predicates; 27 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -475,7 +475,6 @@ The small number printed above a system.
 - **decided by** (ADJUDICATE): `adjudicate_printed_bar_number` -> `printed_bar_number`
 - **read by GATHER** (1): `gather.py:gather_page_claims`
 - **read by EXPORT** (1): `export.py:_printed_bar_number_check`
-- **flags on its readers' paths** (as the code resolves them today): `bar_number_text.surya_available()=OFF`
 - **open gaps**: none derived
 
 ### Instrument name -- `--mark instrument`
@@ -550,7 +549,7 @@ Every stroke on the page, before it is any mark; who owns each stroke.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_stroke_owner` -> `stroke_owner`
 - **read by GATHER** (1): `gather.py:gather_clef_pagewide`
-- **read by ADJUDICATE** (23): `adjudicators/claim_final.py:entry`, `adjudicators/family_precision.py:_cell_owner_verdict`, `adjudicators/family_precision.py:_whole_rest_ink_not_a_block_refusal`, `adjudicators/ink_consult.py:owner_verdict`, `adjudicators/notehead_precision.py:_claimed_by_a_whole_rest`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:adjudicate_accidental_owner` +15 more
+- **read by ADJUDICATE** (24): `adjudicators/claim_final.py:entry`, `adjudicators/family_precision.py:_cell_owner_verdict`, `adjudicators/family_precision.py:_whole_rest_ink_not_a_block_refusal`, `adjudicators/ink_consult.py:owner_verdict`, `adjudicators/notehead_precision.py:_claimed_by_a_whole_rest`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:adjudicate_accidental_owner` +16 more
 - **read by EVALUATE** (1): `consequences.py:_missed_rest_witness`
 - **read by EXPORT** (1): `export.py:_stroke_owner_census`
 - **read by tools** (2): `trace.py:empty_claims`, `trace.py:funnel`
@@ -581,17 +580,17 @@ Which edition and movement this is; scanned or engraved.
 - **found from**: catalog, ink, record
 - **readers** (GATHER): `gather.py:gather_document_identity` [catalog] runs; `gather.py:gather_input_domain` [ink] runs; `gather.py:gather_movements` [record] runs
 - **claims**: nothing
-- **hands on** (facts): `document_identity` (READ-ONLY-INSIDE-GATHER), `input_domain`, `movement_spans`
+- **hands on** (facts): `document_identity`, `input_domain`, `movement_spans`
 - **decided by** (ADJUDICATE): `adjudicate_movement_start` -> `movement_spans`
-- **read by ADJUDICATE** (3): `adjudicators/header.py:_movement_spans`, `adjudicators/header.py:_proved_engraved`, `adjudicators/rhythm.py:_movement_spans`
+- **read by ADJUDICATE** (4): `adjudicators/header.py:_movement_spans`, `adjudicators/header.py:_proved_engraved`, `adjudicators/rhythm.py:_movement_spans`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
 - **open gaps**: none derived
 
 ## PART 2 -- by fact
 
-- **LIVE** (147): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_stem`, `head_stem_reach`, `ink`, `input_domain`, `instrument`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_stem_cross_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
+- **LIVE** (148): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_stem`, `head_stem_reach`, `ink`, `input_domain`, `instrument`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_stem_cross_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
 - **ONLY-BEHIND-AN-OFF-FLAG** (8): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
 - **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `dynamic_anchor`, `gap_bridging`, `system_membership`, `vertical_run`
-- **READ-ONLY-INSIDE-GATHER** (2): `document_identity`, `dossier_fact`
+- **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
 - **NOT-IN-USE** (15): `arc_position`, `articulation_position`, `cell_position_basis`, `clef_located`, `clef_refusal_branch`, `direction_band_position`, `fermata_position`, `human_verdict_stance`, `left_edge_ink`, `ornament_position`, `page_head`, `rest_position`, `systemic_column`, `text_layer`, `tuplet_marker_position`
 
@@ -872,11 +871,14 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
 - `direction_word` belongs to: `--mark word`
 
-### `document_identity` (Q.DOCUMENT_IDENTITY) -- READ-ONLY-INSIDE-GATHER
+### `document_identity` (Q.DOCUMENT_IDENTITY) -- LIVE
 
 - `document_identity` filed by: GATHER `gather.py:gather_document_identity`
 - `document_identity` abstained by (not a producer): `gather.py:gather_document_identity`
+- `document_identity` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `document_identity` read by GATHER: `gather.py:gather_document_identity`
+- `document_identity` read by ADJUDICATE: `adjudicators/rhythm.py:_rest_value_from_ink_height`
+- `document_identity` read only OFF by default: `adjudicators/notehead_precision.py:_taller_than_one_head`
 - `document_identity` belongs to: `--mark document`
 
 ### `dossier_fact` (Q.DOSSIER_FACT) -- READ-ONLY-INSIDE-GATHER
@@ -1084,7 +1086,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_place_notes`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:coverage`
 - `glyph_box` read by tools: `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `export_unison.py:arc_side`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `export_unison.py:arc_side`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1119,7 +1121,8 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_strokes` abstained by (not a producer): `gather.py:gather_glyph_strokes`
 - `glyph_strokes` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
 - `glyph_strokes` read by GATHER: `gather.py:gather_clef_pagewide`
-- `glyph_strokes` read by ADJUDICATE: `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_flags_on_ink_stem`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_box_shares`, `adjudicators/stroke_owner.py:_claims`
+- `glyph_strokes` read by ADJUDICATE: `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_flags_on_ink_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_box_shares`, `adjudicators/stroke_owner.py:_claims`
+- `glyph_strokes` read only OFF by default: `adjudicators/notehead_precision.py:_taller_than_one_head`
 - `glyph_strokes` belongs to: `--mark ink`
 
 ### `group_symbol` (Q.GROUP_SYMBOL) -- LIVE
@@ -1652,8 +1655,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
-- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`
-- `printed_bar_number` filed OFF by default: `gather.py:_printed_bar_numbers_surya` (after `if not BNT.surya_available(): return` (True by default))
+- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`, GATHER `gather.py:_printed_bar_numbers_surya`
 - `printed_bar_number` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_printed_bar_number`
 - `printed_bar_number` abstained by (not a producer): `gather.py:_printed_bar_numbers_surya`, `gather.py:_printed_bar_numbers_surya._unavailable`, `gather.py:gather_printed_bar_numbers`
 - `printed_bar_number` declared in `wants` (not a read): `adjudicate_printed_bar_number`
@@ -1743,6 +1745,7 @@ Which edition and movement this is; scanned or engraved.
 - `stacked_head_fit` abstained by (not a producer): `gather.py:gather_stacked_head_fit`
 - `stacked_head_fit` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
 - `stacked_head_fit` read by ADJUDICATE: `adjudicators/notehead_precision.py:_stacked_head_duplicate_refusal`, `adjudicators/notehead_precision.py:_stacked_head_group_rows`
+- `stacked_head_fit` read only OFF by default: `adjudicators/notehead_precision.py:_taller_than_one_head`
 - `stacked_head_fit` belongs to: `--mark notehead`
 
 ### `staff_extent` (Q.STAFF_EXTENT) -- LIVE
@@ -1849,10 +1852,10 @@ Which edition and movement this is; scanned or engraved.
 
 - `stroke` filed by: GATHER `gather.py:gather_stroke_map`
 - `stroke` abstained by (not a producer): `gather.py:gather_stroke_map`
-- `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
-- `stroke` read by ADJUDICATE: `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
+- `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
+- `stroke` read by ADJUDICATE: `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
 - `stroke` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke` read only OFF by default: `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/ownership.py:_stem_owner`
 - `stroke` belongs to: `--mark ink`
 
 ### `stroke_owner` (Q.STROKE_OWNER) -- LIVE

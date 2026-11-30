@@ -3769,7 +3769,9 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            # ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): the head's one trimmed-ink reading.
            Q.HEAD_INK,
            # ROADMAP 2.359 (flag `OMR_MISSED_DOT_TWO_WITNESSES`, default ON): the unread round mark in the dot place, off the page stroke map.
-           Q.PAGE_STROKE, Q.CLAIMED_AREA),
+           Q.PAGE_STROKE, Q.CLAIMED_AREA,
+           # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
+           Q.DOCUMENT_IDENTITY),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -3781,6 +3783,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "unknown_head", "rest_class", "unreadable_rest",
              "rest_slot_contradicts_class", "rest_stands_where_no_rest_hangs", "rest_hangs_from_own_line",
              "owned_by_another_staff", "not_a_note_mark", "refused_as_a_notehead", "wide_box_unread",
+             "rest_value_from_ink_height", "taller_than_one_head",       # ROADMAP 2.372 (both OFF by default)
              "stem_readers_disagree",
              "dot_ink_no_box"),       # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
     mode=Mode.ADDITIVE,
@@ -3867,6 +3870,9 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         # ROADMAP 2.245 round 3 (flag `OMR_BOX_KIND_SIZE`): a head box wider than any head whose inside could not be read is NEVER a note
         # (Sean: "never keep the wide box as one head"); no duration, so EXPORT writes nothing for it (rule 8: unread, counted)
         return Ruling.abstain("wide_box_unread", head=str(head))
+    if refusal is not None and refusal.outcome is not Outcome.DECIDED and refusal.reason == "taller_than_one_head":
+        # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): a box twice a head's height is not ONE head -- held, no duration (rule 8)
+        return Ruling.abstain("taller_than_one_head", head=str(head))
     refused = (refusal is not None and refusal.outcome is Outcome.DECIDED
                and refusal.value is True)
     if refused:
@@ -5130,10 +5136,76 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
                              used=tuple(used),
                              **{**detail, "slot_prefers": other_name})
 
+    # ROADMAP 2.372 rule 1 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`, default OFF): the rest's own ink height names its value.
+    by_ink = _rest_value_from_ink_height(ev, row, len(dots), used, detail)
+    if by_ink is not None:
+        return by_ink
+
     return Ruling(
         value={"beats": total, "written": total, "dots": len(dots),
                "beam_levels": 0, "is_rest": True},
         reason="rest_class", used=tuple(used), detail=detail)
+
+
+def _rest_value_from_ink_height(ev: Evidence, row, n_dots: int, used: List[str], detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.372 rule 1 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`, default OFF). STAGED ADJUDICATE.
+
+    Sean, 2026-11-30: *"Because boxes can be put up randomly, I don't think they can help us identify what something is, but I do
+    think they can help us tell what something is not."* -- *"something like a rule like that might prevent it from accidentally
+    calling it something that it's not."*
+
+    A rest's value is told by how tall its ink stands (a quarter about three spaces, an eighth about two): the box says where to
+    look, the rest's own connected ink in the stroke map says how tall (`symbol_size.rest_ink`). Where the height names ONE kind and
+    the detector class names another, the value is the ink's -- written GUESSED (blue) with both candidates, because the bands are
+    measured on one plate (CLAUDE §4; `export.guess_of`). Never from the box; never where the height sits between kinds, names two
+    kinds, or the rest's ink is one piece with a neighbour: then None and the reading stays as it was, with what the ink said
+    (candidates and signed margin) filed in `detail["rest_ink_height"]`. Scoped to the measured edition (`symbol_size.in_scope`)."""
+    from .. import symbol_size as _SS
+    if not _SS.rest_enabled():
+        return None
+    ident = ev.rows(Q.DOCUMENT_IDENTITY, subject=DOCUMENT)
+    if not ident or not _SS.in_scope(ident[-1].detail):
+        return None
+    gs = ev.rows(Q.GLYPH_STROKES)
+    if not gs or not isinstance(gs[-1].value, (list, tuple)):
+        detail["rest_ink_height"] = {"act": "abstain", "why": "no_stroke_map"}
+        return None
+    from ..record import STROKE_GLYPH_BASE
+    cell = ev.subject.at(Kind.CELL)
+    strokes: Dict[int, Dict[str, Any]] = {}
+    srows = []
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        if g is None or not (STROKE_GLYPH_BASE <= g < 400_000):
+            continue
+        strokes[g - STROKE_GLYPH_BASE] = {**(r.detail or {}), "kind": str(r.value)}
+        srows.append(r)
+    ink = _SS.rest_ink(strokes, [int(o) for o in gs[-1].value])
+    said = _SS.rest_value_by_height(str(row.value), ink)
+    detail["rest_ink_height"] = {k: v for k, v in said.items() if k != "ink"}
+    if said["act"] != "revalue":
+        return None
+    kind = said["kind"]
+    total = add = _SS.REST_KIND_BEATS[kind]
+    for _ in range(n_dots):
+        add /= 2.0
+        total += add
+    cls_kind = said["class_kind"]
+    cls_total = cls_add = _SS.REST_KIND_BEATS.get(cls_kind, 0.0)
+    for _ in range(n_dots):
+        cls_add /= 2.0
+        cls_total += cls_add
+    members = set(ink.get("members") or ())
+    ink_used = [gs[-1].id] + [r.id for r in srows if getattr(r.subject, "glyph", 0) - STROKE_GLYPH_BASE in members]
+    detail["rest_ink_height"]["candidates"] = [
+        {"value": {"beats": total, "written": total, "dots": n_dots, "beam_levels": 0, "is_rest": True}, "support": 1.0, "kind": kind},
+        {"value": {"beats": cls_total, "written": cls_total, "dots": n_dots, "beam_levels": 0, "is_rest": True}, "support": 0.0,
+         "kind": cls_kind}]
+    return _margins.attach(
+        Ruling(value={"beats": total, "written": total, "dots": n_dots, "beam_levels": 0, "is_rest": True},
+               reason="rest_value_from_ink_height", used=tuple(used + ink_used), detail=detail),
+        margin=said["margin_sp"], axis="ink_height_spaces", unit="staff spaces",
+        band={"ink_height": said["band"]}, would_choose=(kind,))
 
 
 def _scale(total: float, ratio, ev: Evidence) -> float:

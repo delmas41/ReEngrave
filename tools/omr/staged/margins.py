@@ -153,6 +153,8 @@ PARTIAL: Dict[str, Dict[str, str]] = {
         "wider_than_a_head": THRESHOLD,
         # ROADMAP 2.248 r4: how far past the tallest head (staff spaces)
         "taller_than_a_filled_head": THRESHOLD,
+        # ROADMAP 2.372: how far past twice a head's height the box stands (staff spaces)
+        "taller_than_one_head": THRESHOLD,
         "is_a_beam_piece": THRESHOLD,
         # ROADMAP 2.142: share of the smaller box a rest box covers
         "is_a_rest_twin": THRESHOLD,
@@ -190,6 +192,8 @@ PARTIAL: Dict[str, Dict[str, str]] = {
     },
     "adjudicate_duration": {
         "hollow_head_bare_stem": THRESHOLD, "head_fill_from_ink": THRESHOLD,
+        # ROADMAP 2.372: how far inside the ink-height band of the kind it names (staff spaces)
+        "rest_value_from_ink_height": THRESHOLD,
     },
 }
 

@@ -3608,6 +3608,52 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
                                          {"value": "not_a_notehead", "witness": "head_ink:" + str(hi.get("not_one_head"))}]})
 
 
+def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default OFF). STAGED ADJUDICATE.
+
+    Sean, 2026-11-30: *"Because boxes can be put up randomly, I don't think they can help us identify what something is, but I do
+    think they can help us tell what something is not."* -- *"something like a rule like that might prevent it from accidentally
+    calling it something that it's not."*
+
+    A notehead box twice as tall as a head is not ONE head (`symbol_size.head_box_taller_than_one_head`; the number beside the rule,
+    2 spaces). It is HELD: an abstention (`taller_than_one_head`, the margin filed), so rhythm gives it no duration and EXPORT writes
+    it as an unread glyph of its bar -- never as one note, never as "not a note". NEVER held where a head inside it would be lost: a
+    box GATHER's stacked-head fit stands on a stem, or whose own ink holds a head no other head box of the cell stands on, is left
+    alone (`symbol_size.tall_box_hold`). Scoped to the edition the size was measured on (`symbol_size.in_scope`): a measured number
+    on one plate only holds, it never names a kind (CLAUDE §4). None = the rule says nothing."""
+    from .. import symbol_size as _SS
+    if not _SS.head_enabled():
+        return None
+    margin = _SS.head_box_taller_than_one_head(box_row.value[0], box_row.value[4] / spacing)
+    if margin is None:
+        return None
+    from ..record import DOCUMENT, STROKE_GLYPH_BASE
+    ident = ev.rows(Q.DOCUMENT_IDENTITY, subject=DOCUMENT)
+    if not ident or not _SS.in_scope(ident[-1].detail):
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    gs = ev.rows(Q.GLYPH_STROKES)
+    strokes: Dict[int, Dict[str, Any]] = {}
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        if g is not None and STROKE_GLYPH_BASE <= g < 400_000:
+            strokes[g - STROKE_GLYPH_BASE] = {**(r.detail or {}), "kind": str(r.value)}
+    others = [tuple(float(v) for v in b.value[1:5]) for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
+              if b.subject != ev.subject and isinstance(b.value, (list, tuple)) and len(b.value) == 5
+              and str(b.value[0]).lower().startswith("notehead")]
+    on_a_stem = bool(ev.rows(Q.STACKED_HEAD_FIT))
+    covered = [int(o) for o in gs[-1].value] if gs and isinstance(gs[-1].value, (list, tuple)) else []
+    said = _SS.tall_box_hold(strokes, covered, others, on_a_stem=on_a_stem)
+    detail["box_spaces"] = [round(box_row.value[3] / spacing, 3), round(box_row.value[4] / spacing, 3)]
+    detail["one_head_size"] = {k: v for k, v in said.items()}
+    if not said["hold"]:
+        return None
+    return _margins.attach(
+        Ruling.abstain("taller_than_one_head", **detail),
+        margin=margin, axis="height_spaces", unit="staff spaces", band={"one_head_box_height": [0.0, _SS.HEAD_BOX_MAX_H_SP]},
+        would_choose=("not_one_head",))
+
+
 @decision(
     quantity=Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
     # ⚠️ ROADMAP 2.6d adds `Q.LEDGER_RUNG_INK`: `_belongs_to_a_nearer_staff`
@@ -3697,11 +3743,14 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
           Q.BEAM_STROKE, Q.BEAM_STROKE_INK, Q.LETTER_LOOK_COVER, Q.REST,
           Q.UNBOXED_REST_SHAPE, Q.HEAD_OVAL, Q.ARC_BOX, Q.CLAIMED_AREA,
           Q.METER_TEMPLATE, Q.METER_OCR, Q.METER_TEMPLATE_AT_BAR, Q.METER_OCR_AT_BAR,
-          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK),
+          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK,
+          # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): the box's own strokes and the measured edition -- `_taller_than_one_head`.
+          Q.STROKE, Q.DOCUMENT_IDENTITY),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=HUMAN_REFUSAL_REASONS + ("clipped_fragment",
                                      "too_narrow", "is_a_dot", "on_a_barline",
                                      "wider_than_a_head", "wide_box_unread", "taller_than_a_filled_head", "taller_than_a_head",
+                                     "taller_than_one_head",      # ROADMAP 2.372 rule 2 (OFF by default): held, unread
                                      TREMOLO_SLASH_REASON,
                                      "notehead_is_a_duplicate_box",
                                      NOTEHEAD_SAME_SIDE_REASON,
@@ -4245,6 +4294,11 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
                 and len(tall.get("added") or ()) + int(tall.get("covered") or 0) == len(tall["steps"])):
             detail["tall_split"] = tall
             return Ruling(value=True, reason=_box_kind.REASON_TALL, used=tuple(used), detail=detail)
+    # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default OFF): a box twice a head's height is not ONE head -- HELD (unread), never
+    # written as one note, and never held where a head inside it would be lost. After every refusal: it speaks only where all would keep it.
+    tall = _taller_than_one_head(ev, box_row, spacing, detail)
+    if tall is not None:
+        return tall
     # ROADMAP 2.181: a claim holds this box but is too weak to refuse it -- no other rule refused it either, so it is
     # NARROWED {notehead, the owner's ink}, the notehead first (written, blue), never refused on a guess.
     if claim is not None and not claim.refuse:
