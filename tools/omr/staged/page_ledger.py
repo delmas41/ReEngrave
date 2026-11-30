@@ -177,10 +177,13 @@ def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple
             if key in sn:
                 # ROADMAP 2.365 (`OMR_BEAM_INK_NOT_HELD`): a view that saw the stroke join its stems' ends refused this claim on it; that refusal
                 # stands over a view (a neighbour's crop) that could not see the stems. Flag OFF: no candidate carries the word.
-                if str(c.get("why", "")).startswith(SO.BEAM_WHY):
-                    for k_, e in enumerate(cs):
-                        if (str(e["key"]), str(e.get("how", ""))) == key and not str(e.get("why", "")).startswith(SO.BEAM_WHY):
-                            cs[k_] = dict(c)
+                # ROADMAP 2.371 r3 (`OMR_A_DYNAMIC_OWNS_ALL_ITS_INK`): likewise a view that saw the dynamic's own ink run into this stroke refused the head
+                # box on it; that stands over a view that saw only the box. Flag OFF: no candidate carries the word.
+                for word in (SO.BEAM_WHY, SO.LETTER_WHY):
+                    if str(c.get("why", "")).startswith(word):
+                        for k_, e in enumerate(cs):
+                            if (str(e["key"]), str(e.get("how", ""))) == key and not str(e.get("why", "")).startswith(word):
+                                cs[k_] = dict(c)
                 continue
             sn.add(key)
             cs.append(dict(c))

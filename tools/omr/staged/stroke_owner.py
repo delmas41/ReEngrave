@@ -689,6 +689,106 @@ def beam_joins_stem_ends(s: Ink, by_ord: Dict[int, Ink], head_ink: Optional[set]
     return False
 
 
+# ── ROADMAP 2.371 r3: A DYNAMIC OWNS ALL ITS INK (flag `OMR_A_DYNAMIC_OWNS_ALL_ITS_INK`, default OFF) ───────────────────────────────────────
+# Sean 2026-11-29: "I want the ink claimed so that it cleans other readers up." His too-narrow tiles name eight pieces of an f (Litolff 3, 12, 13, 14,
+# 17, 19, 23; Brahms 16). CAUSE (2.371 r3 step 0, out/print/small-marks-claim/step0_r3.csv): the f is READ -- its detector box, its letter reading --
+# but its claim is that box, and an f's top hook and the stroke leading to it run OUTSIDE the box; the hook then stands under a narrow head box drawn
+# on it, which owns it as a head (the head tier comes before the dynamic's). The ink is one piece with the letter's own strokes.
+#
+# THE RULE, as a musician says it: the f's hook is the f's. A piece of ink joined to a dynamic's own strokes, as thin as a pen line and no longer
+# than the letter, is the dynamic's, whatever box the detector drew on it. NEVER: a stroke as thick as a notehead (an oval is a head's, the page head
+# pass's claim stands -- Litolff 3 and 12, where that pass read the f's piece as a head, are left to it and counted); a stroke another mark's box or
+# area claims (only a head BOX standing on nothing but pen-thin ink may lose it); a stroke joined to another mark's ink (a fused stroke is claimed
+# by neither: Brahms arc tile 17's key sharp fused into its note); a contested stroke (rule 8); a beam's ink (2.365). Joining goes by the ink's own
+# touches, never by box overlap. The numbers stand beside the rule: LETTER_STROKE_MAX_THICK_SP (a pen line vs a notehead's oval: on the lane pages
+# the f strokes taken are <= 0.58 sp, Sean's judged heads >= 0.70 -- benchmarked in the ROADMAP 2.371 r3 row) and LETTER_STROKE_MAX_LEN_SP (an
+# f is about three spaces tall: a stem or slur is longer).
+# CONVENTION ASSUMED: a dynamic letter is printed clear of the notes (it never shares ink with a head). WHAT WOULD FALSIFY IT: a judged real head
+# whose box loses its ink to a dynamic. NOT CONFIRMED beyond the two plates.
+ENV_LETTER_INK = "OMR_A_DYNAMIC_OWNS_ALL_ITS_INK"
+LETTER_FAMILIES = ("dynamic",)
+LETTER_STROKE_MAX_THICK_SP = 0.75
+LETTER_STROKE_MAX_LEN_SP = 3.0
+#: the reason word on a head box's claim the letter took (`page_ledger.pool` lets it stand over a view that did not see the letter)
+LETTER_WHY = "a_dynamic_owns_all_its_ink"
+
+
+def letter_ink_enabled() -> bool:
+    """`OMR_A_DYNAMIC_OWNS_ALL_ITS_INK` (ROADMAP 2.371 r3), default OFF; 1/true/yes/on enables."""
+    import os
+    return os.environ.get(ENV_LETTER_INK, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _pen_thin(s: Ink) -> bool:
+    return s.thickness <= LETTER_STROKE_MAX_THICK_SP and s.length <= LETTER_STROKE_MAX_LEN_SP
+
+
+def letter_ink(by_ord: Dict[int, Ink], out: Dict[int, "Ownership"], beams: set = frozenset()) -> Dict[int, str]:
+    """`{ordinal: dynamic box key}`: the strokes a dynamic's own ink continues into (the rule above). PURE; `by_ord` = the strokes with their ink
+    touches (the PAGE's strokes: a cell crop cuts the hook's stroke from the letter's), `out` = their settle so far (the page's one settle)."""
+    cover_of: Dict[str, set] = {}
+    for o, w in out.items():
+        for c in w.candidates:
+            if c.get("how") in ("cover", "attach"):
+                cover_of.setdefault(str(c["key"]), set()).add(o)
+
+    def takeable(o: int) -> bool:
+        s, w = by_ord.get(o), out.get(o, Ownership(o, "unclaimed"))         # a page stroke no cell view links is no mark's
+        if s is None or w is None or o in beams or not _pen_thin(s):
+            return False
+        if w.state == "contested":
+            return False
+        standing = [c for c in w.candidates if c.get("fit") != "no"]
+        if w.state in ("unclaimed", "refused_claims") or not standing:
+            return True
+        for c in standing:
+            if c.get("family") != "head" or c.get("how") not in ("cover", "attach") or c.get("members"):
+                return False                       # another mark's box or area, or the page head pass's head
+            if not all(_pen_thin(by_ord[x]) for x in cover_of.get(str(c["key"]), ()) if x in by_ord):
+                return False                       # a head box that also stands on an oval is a head
+        return True
+
+    took: Dict[int, str] = {}
+    keys = sorted({str(k) for w in out.values() if w.family in LETTER_FAMILIES and w.state in ("decided", "merged") for k in w.owners})
+    for key in keys:
+        mine = {o for o, w in out.items() if w.family in LETTER_FAMILIES and key in w.owners and w.state in ("decided", "merged")}
+        if not mine:
+            continue
+        frontier, got = list(sorted(mine)), set()
+        while frontier:
+            x = frontier.pop(0)
+            for j, _ct in by_ord[x].touches:
+                if j in mine or j in got or j in took or not takeable(j):
+                    continue
+                # joined to another mark's ink: a fused stroke, claimed by neither
+                if not all(k in mine or k in got or takeable(k) for k, _c2 in by_ord[j].touches if k in by_ord):
+                    continue
+                got.add(j)
+                frontier.append(j)
+        for o in sorted(got):
+            took[o] = key
+    return took
+
+
+def apply_letter_ink(by_ord: Dict[int, Ink], out: Dict[int, "Ownership"], beams: set = frozenset()) -> Tuple[Dict[int, "Ownership"], Dict[int, str]]:
+    """The settle with `letter_ink` applied: each stroke taken is DECIDED for the dynamic (how `letter_ink`); a head box's claim on it is refused (fit
+    `no`, why `LETTER_WHY`) and the dynamic stands as a named claimant -- so the candidates say why. PURE. Returns (settle, `{ordinal: dynamic key}`)."""
+    took = letter_ink(by_ord, out, beams)
+    if not took:
+        return out, took
+    res = dict(out)
+    for o, key in sorted(took.items()):
+        w = out.get(o, Ownership(o, "unclaimed"))
+        fam = next((str(c.get("family")) for v in out.values() for c in v.candidates if str(c.get("key")) == key), "dynamic")
+        cls = next((str(c.get("cls", "")) for v in out.values() for c in v.candidates if str(c.get("key")) == key), "")
+        row = next((str(c.get("row", "")) for v in out.values() for c in v.candidates if str(c.get("key")) == key), "")
+        cs = [dict(e, fit="no", why="%s:%s" % (LETTER_WHY, e.get("why", ""))) if e.get("family") == "head" else dict(e) for e in w.candidates]
+        cs.append({"key": key, "family": fam, "cls": cls, "fit": "clear", "why": LETTER_WHY, "how": "named", "row": row})
+        res[o] = Ownership(o, "decided", fam, (key,), tuple(cs), "letter_ink",
+                           tuple(dict.fromkeys([r for r in list(w.row_ids) + [row, by_ord[o].row_id] + [by_ord[k].row_id for k, _c in by_ord[o].touches if k in by_ord] if r])))
+    return res, took
+
+
 def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence[Sequence[str]] = TIERS, *,
                 acc_bar_clear_of_note: bool = False, vetoes: Optional[Dict[str, Veto]] = None,
                 beam_ink_free: bool = False, false_heads: frozenset = frozenset()) -> Dict[int, Ownership]:

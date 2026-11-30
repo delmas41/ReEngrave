@@ -658,6 +658,33 @@ def _links(ev: Evidence, cell) -> Dict[int, Tuple[float, ...]]:
     return out
 
 
+def _page_inks(rows, page: int) -> Dict[int, SO.Ink]:
+    """ROADMAP 2.371 r3: the page's `Q.PAGE_STROKE` rows (of page `page` only) as `Ink` (ordinal = the page stroke's; box in page px), with their ink touches."""
+    out: Dict[int, SO.Ink] = {}
+    for r in rows:
+        d = r.detail or {}
+        if getattr(r.subject, "page", None) != page or "ordinal" not in d or not d.get("bbox_page_px"):
+            continue
+        b = [float(v) for v in d["bbox_page_px"]]
+        o = int(d["ordinal"])
+        out[o] = SO.Ink(o, str(r.value), (b[0], b[1], b[2] - b[0], b[3] - b[1]), float(d.get("length_spaces") or 0.0),
+                        float(d.get("thickness_spaces") or 0.0), 0.0, float(d.get("staff_space_local_px") or 0.0),
+                        tuple((int(a), float(c)) for a, c in (d.get("touches") or ())), r.id, float(d.get("angle_deg") or 0.0))
+    return out
+
+
+def with_letter_ink(owned: Dict[int, Any], inks: Dict[int, SO.Ink], census: Optional[Dict[str, int]] = None) -> Dict[int, Any]:
+    """ROADMAP 2.371 r3 (`OMR_A_DYNAMIC_OWNS_ALL_ITS_INK`, default OFF; OFF returns `owned` unchanged): the page's one settle with a dynamic owning all its
+    ink (`stroke_owner.letter_ink`) -- joined by the PAGE strokes' own touches (a cell crop cuts the f's hook from the letter), after the settle, so every
+    cell's view of a stroke takes the same answer."""
+    if not SO.letter_ink_enabled():
+        return owned
+    owned, took = SO.apply_letter_ink(inks, owned)
+    if took and census is not None:
+        census["letter_ink:taken"] = len(took)
+    return owned
+
+
 #: ROADMAP 2.284: the one settle of each page, made once per log (the log is frozen in ADJUDICATE; a new log replaces the memo)
 _PAGE_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
 
@@ -702,6 +729,9 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
         _PAGE_MEMO["pages"][pg] = None
         return None
     owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads), barline_first=page_claim_takes_its_strokes())
+    if SO.letter_ink_enabled():
+        e0 = _Ev(log, cells[0], spec)
+        owned = with_letter_ink(owned, _page_inks(e0.rows(Q.PAGE_STROKE, scope=Scope.SELF_AND_ANCESTORS, subject=cells[0]), pg), census)
     res = dict(owned=owned, census=census)
     _PAGE_MEMO["pages"][pg] = res
     return res
@@ -716,13 +746,13 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
     # contact, the accidental's corner shape.
     wants=(Q.STROKE, Q.GLYPH_STROKES, Q.GLYPH_BOX, Q.CLAIMED_AREA, Q.EMPTY_BAR_REST_SEARCH,
            Q.NOTEHEAD_LETTER_INK, Q.LETTER_LOOK_COVER, Q.UNBOXED_REST_SHAPE, Q.STEM, Q.REST, Q.REST_INK_CONTACT,
-           Q.ACCIDENTAL_STAFF_POSITION, Q.HEAD_INK),
+           Q.ACCIDENTAL_STAFF_POSITION, Q.HEAD_INK, Q.PAGE_STROKE),
     subjects_from=Q.STROKE,
     reasons=("strokes_owned", "some_strokes_contested", "no_claimant", "no_strokes"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.STROKE, Q.GLYPH_STROKES, Q.GLYPH_BOX, Q.CLAIMED_AREA, Q.EMPTY_BAR_REST_SEARCH,
                    Q.NOTEHEAD_LETTER_INK, Q.LETTER_LOOK_COVER, Q.UNBOXED_REST_SHAPE, Q.STEM, Q.REST, Q.REST_INK_CONTACT,
-                   Q.ACCIDENTAL_STAFF_POSITION, Q.HEAD_INK),
+                   Q.ACCIDENTAL_STAFF_POSITION, Q.HEAD_INK, Q.PAGE_STROKE),
 )
 def adjudicate_stroke_owner(ev: Evidence) -> Ruling:
     """Which mark owns each stroke of this cell (module doc; the rule is `stroke_owner.own_strokes`). ROADMAP 2.284 (`OMR_PAGE_LEDGER_OWNS`): a stroke
