@@ -536,7 +536,7 @@ def far_side_ends(b: Dict[str, Any], d: Dict[str, Any], box_of: Any) -> List[str
     return far
 
 
-def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None):
+def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None, ink_ends: bool = True):
     """The `binder` `ownership._page_binding(page_run=...)` takes. Each end binds by Sean's rule (2026-11-15; `arc_claim._bind_end_by_rule`, ROADMAP 2.305 r6): the CLOSEST
     usable note of the staff, measured from where the ink ends, in either direction and with no reach number; two columns about equally near abstain; head-shaped ink no
     reader has read standing at the end at least about as near -> `unread_ink_at_end`; the half of an arc (`others`: the facing ends of the staff's other runs) stays
@@ -548,8 +548,10 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
     def binder(heads: List[Dict[str, Any]], sp: float, usable: Any, end_pitch: bool, alt: Any, d: Dict[str, Any],
                unread: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
         by_ink = end_by_ink_enabled()          # ROADMAP 2.338
-        col_ink = end_at_reached_column_enabled()          # ROADMAP 2.369 r2 (d): the `two_columns_at_end` half
-        far_ink = far_end_by_ink()          # ROADMAP 2.338 / 2.369 r2 (b): the `end_far_beyond_head` half
+        # ROADMAP 2.369 r2 (b)/(d): the two narrow ink-end flags act only where `ink_ends` (the caller: a run NO detector box witnesses, so no arc the old path wrote is replaced or
+        # withdrawn -- measured: on a witnessed run they moved a tie to a chord's other note and held a printed tie's kind unread, Litolff p9 run 8 and p5 run 58). 2.338's flag is unchanged.
+        col_ink = ink_ends and end_at_reached_column_enabled()          # the `two_columns_at_end` half
+        far_ink = end_by_ink_enabled() or (ink_ends and end_at_stem_ink_enabled())          # ROADMAP 2.338 / 2.369 r2 (b): the `end_far_beyond_head` half
         side = AC.curve_side(d.get("trace"), sp)
         b = {"left": None, "right": None, "side": side, "by_rule": True}
         for s_, sgn, xk, yk in (("left", -1, "x_left_page", "y_left_page"), ("right", +1, "x_right_page", "y_right_page")):

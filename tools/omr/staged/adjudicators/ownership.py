@@ -6790,7 +6790,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         for crow in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=R.Subject.from_key(home)):
             if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
                 cells_[crow.subject.cell or 0] = (float(crow.value[0]), float(crow.value[2]))
-        binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_)
+        binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_, ink_ends=not ws)
         b = _page_binding(ev, None, page_run=(d, home, "page_arc/%s" % r.id, r.id,
                                               lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
         # ROADMAP 2.305 r9 (page-facts: an arc is OVER its notes): which ends name no note of this staff because this staff's notes stand on the arc's far side
@@ -6814,7 +6814,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             # box's owner (or the run's own nearest-staff row) stand on the arc's FAR side -- that staff's notes are not this ink's (Litolff p13 run 31: the cup under
             # the upper staff's tie bound to the lower staff's twin-tie heads, 3.4 sp below its ends). The arc's own side names the other staff: bind there, ONCE; the
             # same binder decides or abstains. Only detector boxes owned by that staff are this run's witnesses (a box of the first staff keeps its own arc).
-            binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2)
+            binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2, ink_ends=not ws)
             b2 = _page_binding(ev, None, page_run=(d, near, "page_arc/%s" % r.id, r.id,
                                                    lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder2, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
             entry["owner_far_side"] = {"home": home, "ends": far}
