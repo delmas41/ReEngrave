@@ -25,9 +25,9 @@
   "19": "single voice: quarter, eighth, quarter, eighth.",
   "20": "a chord of dotted quarters, single voice, followed by three eighth notes.",
   "21": "quarter, eighth rest, dotted quarter.",
-  "22": "quarter, three eighth rests, two eighth notes (as dictated).",
+  "22": "eighth note, three eighth rests, two eighth notes (Sean's correction, same day; first dictated as 'quarter').",
   "23": "eighth note, eighth rest, eighth rest, eighth note, eighth rest, eighth rest.",
   "24": "dotted quarter, quarter, eighth note."
  },
- "tally_ours": "two voices on 5 of 24 (tiles 1, 9, 10, 12, 18); the rest one voice. Tile 18: one printed eighth rest belongs to both voices. Tile 14: lower notes belong to the staff below. Tile 22 as dictated sums to 7 eighths -- dictation or a clef/meter cell in the bar; not corrected by us."
+ "tally_ours": "two voices on 5 of 24 (tiles 1, 9, 10, 12, 18); the rest one voice. Tile 18: one printed eighth rest belongs to both voices. Tile 14: lower notes belong to the staff below. Tile 22 corrected by Sean: eighth, three eighth rests, two eighths."
 }
