@@ -6836,7 +6836,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         by_ink = {s_: (b[s_] or {}).get("reached") for s_ in ("left", "right") if (b[s_] or {}).get("by_ink")}
         if by_ink:
             entry["by_ink"] = by_ink          # ROADMAP 2.338: which ends the ink rule bound, and what ink each reached
-        if b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and by_ink and PB.far_end_by_ink():
+        if b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and by_ink and PB.any_end_by_ink():
             # ROADMAP 2.338 (the rule's boundary, named both ways: a tie sits beside the ONE head it ties, level with it; a slur covers the chord):
             #  * an end the ink rule bound by a chord member no reader read is no tie's end -- the tie's ONE head is the unread one, and the read member
             #    it is written on may read "same" while the arc is a slur over the chord;

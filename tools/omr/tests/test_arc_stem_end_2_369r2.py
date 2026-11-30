@@ -101,3 +101,18 @@ def test_a_run_with_no_ink_flag_changes_nothing_on_the_48():
             for s in ("left", "right"):
                 if not b[s].get("by_ink"):
                     assert _end(a, s) == _end(b, s), (key, s)          # an end the old binder bound or the ink does not reach is never moved
+
+
+def test_the_two_columns_end_of_brahms_18_binds_by_its_reached_column_alone_and_the_other_three_stay_refused():
+    col = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1"}
+    both = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1"}
+    for key in (("l", 14), ("l", 15), ("l", 16)):                       # the control that can fail: three judged whole arcs whose end stays two columns
+        c = _call(key)
+        assert _end(_bind(c, OFF), "left") == _end(_bind(c, col), "left") and _end(_bind(c, OFF), "right") == _end(_bind(c, col), "right"), key
+    c = _call(("b", 18))
+    assert _end(_bind(c, OFF), "right") == "two_columns_at_end"
+    b = _bind(c, col)
+    assert str(_end(b, "right")).startswith("glyph/") and b["right"]["reached"] == "head" and b["right"]["reach_spaces"] <= PB.INK_REACH_SPACES
+    assert _end(b, "left") == "end_far_beyond_head"                        # alone it writes no arc: the left end is the other flag's
+    b2 = _bind(c, both)
+    assert all(str(_end(b2, s)).startswith("glyph/") for s in ("left", "right"))

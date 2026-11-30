@@ -100,6 +100,25 @@ def far_end_by_ink() -> bool:
     return end_by_ink_enabled() or end_at_stem_ink_enabled()
 
 
+# ROADMAP 2.369 r2 (d): the `two_columns_at_end` half of 2.338 alone. THE RULE (ours): where an arc's end stands between two notes, it belongs to the one whose head or stem
+# ink it touches; if it touches both, or neither, we do not choose. NEVER: a note chosen because it stands a little nearer (the refusal stands unless one note's ink is reached
+# and the other's is clearly farther -- `settle_by_ink`, the binder's own 0.5 sp margin). THE CAUSE (step 0, Sean's 48): 4 whole arcs stop at `two_columns_at_end` (Litolff 14, 15,
+# 16, Brahms 18 right); the end is measured to each note's head centre, and the two centres stand within 0.5 sp of each other as seen from it. Measured from the ink the
+# arc touches ONE of them within 1.0 sp, the other clearly farther, for Brahms 18 only (0.37 sp against 1.65 sp); for the other three no one note stands out so (they stay
+# refused) -- one of the 4 whole arcs, and only together with the far-end flag (its left end is `end_far_beyond_head`).
+ENV_END_AT_REACHED_COLUMN = "OMR_ARC_END_AT_REACHED_COLUMN"
+
+
+def end_at_reached_column_enabled() -> bool:
+    """`OMR_ARC_END_AT_REACHED_COLUMN` (ROADMAP 2.369 r2 (d)), default OFF."""
+    return _on(ENV_END_AT_REACHED_COLUMN)
+
+
+def any_end_by_ink() -> bool:
+    """An end bound by ink is written under the chord-member hold (`ownership`): any of the three flags."""
+    return end_by_ink_enabled() or end_at_stem_ink_enabled() or end_at_reached_column_enabled()
+
+
 # ── ROADMAP 2.358 (i): AN ARC ENDS AT A NOTE THE PAGE INK READ ───────────────────────────────────────────────────────────────────────────────
 #
 # THE RULE (ours, put in a musician's words): an arc's end rests on the note it reaches, and a note the file writes is a note an arc may end at --
@@ -529,6 +548,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
     def binder(heads: List[Dict[str, Any]], sp: float, usable: Any, end_pitch: bool, alt: Any, d: Dict[str, Any],
                unread: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
         by_ink = end_by_ink_enabled()          # ROADMAP 2.338
+        col_ink = end_at_reached_column_enabled()          # ROADMAP 2.369 r2 (d): the `two_columns_at_end` half
         far_ink = far_end_by_ink()          # ROADMAP 2.338 / 2.369 r2 (b): the `end_far_beyond_head` half
         side = AC.curve_side(d.get("trace"), sp)
         b = {"left": None, "right": None, "side": side, "by_rule": True}
@@ -561,7 +581,8 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     if on is not None:
                         b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "was_two_columns": sorted(cand),
                                  "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
-            if by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END):
+            if (by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END)) \
+                    or (col_ink and b[s_].get("unbound") == "two_columns_at_end"):
                 # ROADMAP 2.338: the refusal asked again by ink -- exactly one note's head or stem ink reached (two columns), or the note reached and the
                 # unread ink not (unread ink at the end); otherwise the refusal stands
                 got = settle_by_ink(b[s_], heads, d, s_, sp, usable, unread)
