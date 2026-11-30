@@ -346,12 +346,6 @@ def _crosses_a_stem(s: Ink, by_ord: Dict[int, Ink]) -> bool:
     return False
 
 
-def _area_decides_first() -> bool:
-    """ROADMAP 2.371 part 3: `OMR_PAGE_CLAIM_TAKES_ITS_STROKES` (default OFF), read at call time (`adjudicators/stroke_owner.page_claim_takes_its_strokes`)."""
-    import os
-    return os.environ.get("OMR_PAGE_CLAIM_TAKES_ITS_STROKES", "").strip().lower() in ("1", "true", "yes", "on")
-
-
 def _settle(o: int, cand: Dict[int, List[Dict[str, object]]], tier_index: Dict[str, int]) -> Ownership:
     """One stroke's ownership from its candidates (already in claim order). See the module doc for the table."""
     cs = cand[o]
@@ -364,11 +358,6 @@ def _settle(o: int, cand: Dict[int, List[Dict[str, object]]], tier_index: Dict[s
     if not standing:
         return Ownership(o, "refused_claims", candidates=tuple(cs), by="beam", row_ids=rows)
     first = standing[0]
-    if _area_decides_first():
-        # ROADMAP 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`; OFF: the first candidate only): a page-wide pass's AREA claim of the first tier decides the
-        # stroke wherever it stands in the list -- a detector BOX of a first-tier family (a neighbouring staff's time-signature box, `glyph/...`) sorts before
-        # the area rows (`obs:...`) by key and left a barline's stroke contested (Brahms tile 17, p8 1/7/9). The page-wide claim was read first (plan section 9).
-        first = next((c for c in standing if c["how"] == "area" and tier_index.get(str(c["family"])) == 0), first)
     if first["how"] == "area" and tier_index[str(first["family"])] == 0:
         return Ownership(o, "decided", str(first["family"]), (str(first["key"]),), tuple(cs), "area", rows)
     fits = [c for c in cs if c["fit"] != "no"]
