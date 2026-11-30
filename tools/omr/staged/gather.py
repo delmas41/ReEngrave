@@ -8245,7 +8245,7 @@ def gather_stroke_map(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int
         return cache
     from . import stroke_map as SM
     from . import page_ledger as _PL
-    page_labels = _PL.PageLabels(page_map, page_shape) if (_PL.enabled() and page_map is not None and page_shape) else None
+    page_labels = _PL.labels_of(page_map, page_shape) if (_PL.enabled() and page_map is not None and page_shape) else None
     for c in cells:
         key = local.get(c.staff_index)
         if key is None:
@@ -8408,7 +8408,8 @@ def _split_touch_boxes(detections: Optional[Dict[str, List[Any]]], sub: Any) -> 
 
 
 def gather_glyph_strokes(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
-                         stroke_cells: Dict[Tuple[int, int, int, int], Any], *, progress: bool = False) -> None:
+                         stroke_cells: Dict[Tuple[int, int, int, int], Any], *, progress: bool = False,
+                         page_map: Any = None, page_shape: Optional[Sequence[int]] = None) -> None:
     """ROADMAP 2.198 step 2 (flag `OMR_STROKE_MAP`, default ON), STAGED GATHER: `Q.GLYPH_STROKES`, one row per detector box of every pass
     (the plan, `docs/plan-2026-10-22-shared-ink-map.md` §2.2: a box is a hypothesis over strokes). The row's value is the list of stroke
     ordinals (of the box's own cell; the stroke `i` is the glyph subject `_STROKE_GLYPH_BASE + i` of that cell) of which at least
@@ -8419,6 +8420,9 @@ def gather_glyph_strokes(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
     if not stroke_map_enabled() or not stroke_cells:
         return
     from . import stroke_map as SM
+    from . import page_ledger as _PL
+    # ROADMAP 2.373: the page map's labels, to file each box's INK by the page stroke it is (`page_ink`, decides nothing)
+    labels = _PL.labels_of(page_map, page_shape) if (_PL.enabled() and page_map is not None and page_shape) else None
     for c in cells:
         key = local.get(c.staff_index)
         if key is None:
@@ -8427,6 +8431,9 @@ def gather_glyph_strokes(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
         res = stroke_cells.get(ck)
         if res is None:
             continue
+        up = getattr(c, "upscale_factor", None)
+        cb = getattr(c, "bbox_page_px", None)
+        page_ok = labels is not None and bool(up) and cb is not None and len(cb) == 4
         dets = detections.get(R.cell(*ck).to_key(), ())
         frame = frame_cell(c.measure_index)
         for gi, d in enumerate(dets):
@@ -8441,6 +8448,11 @@ def gather_glyph_strokes(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
             extra: Dict[str, Any] = {}
             if part:
                 extra["partial"] = part
+            if page_ok:                                  # ROADMAP 2.373: the box's ink by page stroke ([[ordinal, px of the map's frame], ...])
+                up_f = float(up)
+                pb = (cb[0] + d.x_canonical / up_f, cb[1] + d.y_canonical / up_f,
+                      cb[0] + (d.x_canonical + d.width_canonical) / up_f, cb[1] + (d.y_canonical + d.height_canonical) / up_f)
+                extra["page_ink"] = _PL.box_page_ink(pb, labels, _PL.line_strokes(page_map))
             log.observe(g, Q.GLYPH_STROKES, [i for i, _sh in covered], reader=READERS.CV_GLYPH_STROKES, frame=frame,
                         shares=[sh for _i, sh in covered], cover_min=SM.COVER_SHARE_MIN, **extra)
         if progress:
@@ -18102,7 +18114,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
                                          page_map=page_map_pre)       # ROADMAP 2.284: the link to the page strokes (flag OMR_PAGE_LEDGER_OWNS; unused OFF)
         # ROADMAP 2.198 (same flag): each detector box linked to the strokes it covers. The box set is final here (every pass has run), so
         # it sits right after the map; it files rows only and decides nothing.
-        gather_glyph_strokes(log, cells, local, detections, stroke_cells, progress=progress)
+        gather_glyph_strokes(log, cells, local, detections, stroke_cells, progress=progress, page_map=page_map_pre,
+                             page_shape=getattr(getattr(getattr(pws, "page", None), "binary", None), "shape", None))
         # ROADMAP 2.290 (flag OMR_PAGE_HEAD_ONE, default ON since the landing flip): every notehead box's head read ONCE from the page ink -- the one identity of a head (filed below as
         # the notehead `Q.MARK_GROUP` and head `Q.PAGE_MARK` ids) and the page strokes of its oval (claimed after the accidental ink). AFTER the final box set, the
         # page map and the glyph strokes; BEFORE `page_marks` and `gather_mark_groups`. Reads only. None with the flag OFF.

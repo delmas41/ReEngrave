@@ -219,6 +219,97 @@ class InkOwners:
         return {o: ws for o in self._page if (ws := self.page_stroke(o, marks_only=marks_only))}
 
 
+# ───────────────────── ROADMAP 2.373: a reader asks, BY INK, before it makes a mark ─────────────────────
+#
+# Sean 2026-11-30: "Every reader right now needs to know what ink has already been claimed before it, and it needs to reach that reader."
+#
+# CAUSE (2.373 step 0, the slash sheet): the page-wide slash claim names its PAGE strokes; a head box is read in its CELL, whose finders cut the same ink
+# into other pieces (the stem attached, or cut at the stem); the claim reached the box only through the cell-to-page link (`page_ledger.LINK_SHARE_MIN`:
+# a piece >= 0.8 on one page stroke), and a piece of slash + stem is on neither page stroke 0.8 -- 9 of Sean's 12 slashes lost the claim there.
+# LESSON: a claim on ink must reach a later reader as INK; a piece another frame cut is not the ink, and a share cut-off on it decides by the cut.
+#
+# THE RULE, as a musician says it: a mark is not made from ink another mark already holds. A box whose own ink -- its stem left out -- is mostly ink an
+# earlier page-wide reader claimed is that mark's, and is refused BY that mark (the owner named), never given another answer. Asked by ink: GATHER files
+# each box's ink by the page stroke it is (`Q.GLYPH_STROKES` detail `page_ink`, `page_ledger.box_page_ink`); the claims name their page strokes. The
+# number beside the rule: more than half (`MOSTLY`) -- measured on both sides with Sean's judged marks (ROADMAP 2.373 row).
+# NEVER: a spanner's trace (an arc, a hairpin) takes ink -- it marks it (a head under a slur stays); a claim never erases a mark that merely TOUCHES it (a
+# black head beside a slash: its own oval is most of its box's ink); a LINE the claimant does not own (the head's stem, a barline) is left out of the
+# box's ink on both sides, never counted for the claim.
+
+ENV_ASKED = "OMR_INK_OWNER_ASKED"
+#: a box is refused when MORE than this share of its own ink (lines it does not hold left out) is one earlier claim's ink
+MOSTLY = 0.5
+#: page-claim owners a box of each family never yields to (its own claim: a head's page head claim, a rest's rest claim)
+OWN_KINDS = {"head": ("head",), "rest": ("rest", "whole_rest")}
+
+
+def asked() -> bool:
+    """`OMR_INK_OWNER_ASKED` (ROADMAP 2.373), default OFF: only an explicit 1/true/yes/on enables."""
+    import os
+    return os.environ.get(ENV_ASKED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def claims_by_page_stroke(claim_rows: Iterable[Any], *, own: Sequence[str] = ()) -> Dict[int, List[Tuple[str, str]]]:
+    """`{page stroke ordinal: [(owner, claim row id), ...]}` from `Q.CLAIMED_AREA` rows (dicts or rows) that NAME their page strokes, READ, not a trace,
+    not one of `own`. Pure."""
+    out: Dict[int, List[Tuple[str, str]]] = {}
+    for r in claim_rows:
+        d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
+        rid = r.get("id") if isinstance(r, dict) else getattr(r, "id", "")
+        owner = str(d.get("owner") or "")
+        if not owner or owner in TRACE_OWNERS or owner in own or d.get("standing", "READ") != "READ":
+            continue
+        for x in d.get("page_strokes") or ():
+            o = int(x[0] if isinstance(x, (list, tuple)) else x)
+            lst = out.setdefault(o, [])
+            if (owner, rid) not in lst:
+                lst.append((owner, str(rid)))
+    return out
+
+
+def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List[Tuple[str, str]]]) -> Optional[Dict[str, Any]]:
+    """The rule above, pure. `page_ink` = the box's `[[page stroke, px, line], ...]`; `owners` = `claims_by_page_stroke`. Returns None (no earlier claim
+    holds any of the box's ink) or `{owner, share, held_px, own_px, refuse, margin, claims}`: `own_px` = the box's ink less the LINES no claim holds;
+    `share` = the leading owner's px / own_px; `refuse` = share > `MOSTLY`."""
+    held: Dict[str, int] = {}
+    ids: Dict[str, List[str]] = {}
+    own_px = 0
+    for e in page_ink or ():
+        o, px = int(e[0]), int(e[1])
+        line = len(e) > 2 and bool(e[2])
+        ws = owners.get(o) or []
+        if line and not ws:
+            continue                                   # the head's own stem, a barline no claim holds: not the box's ink, not the claim's
+        own_px += px
+        for k in {w[0] for w in ws}:
+            held[k] = held.get(k, 0) + px
+            ids.setdefault(k, []).extend(w[1] for w in ws if w[0] == k and w[1] not in ids.get(k, []))
+    if not held or own_px <= 0:
+        return None
+    k = max(sorted(held), key=lambda t: held[t])
+    share = held[k] / float(own_px)
+    return {"owner": k, "share": round(share, 3), "held_px": held[k], "own_px": own_px, "refuse": share > MOSTLY,
+            "margin": round(share - MOSTLY, 3), "claims": ids[k]}
+
+
+def ask(ev: Any, box_row: Any, family: str = "head") -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.373, ADJUDICATE: the one question for one box, read from its decision's own evidence (it must declare `Q.GLYPH_STROKES` and
+    `Q.CLAIMED_AREA`): the box's ink by page stroke, and every page claim filed on its page, staff or cell. None with the flag off, or where the box has
+    no `page_ink` fact (a record gathered before 2.373: said in `missing`, never read as "nothing claimed")."""
+    if not asked() or box_row is None:
+        return None
+    from .record import Q, Scope
+    gs = ev.rows(Q.GLYPH_STROKES, subject=box_row.subject)
+    pi = next((((r.detail or {}).get("page_ink")) for r in gs if (r.detail or {}).get("page_ink") is not None), None)
+    if pi is None:
+        return {"missing": "page_ink", "refuse": False}
+    claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)
+    got = box_on_claimed_ink(pi, claims_by_page_stroke(claims, own=OWN_KINDS.get(family, ())))
+    if got is not None:
+        got["glyph_strokes"] = [r.id for r in gs]
+    return got
+
+
 def _wants():
     from .record import Q
     return (Q.PAGE_STROKE, Q.STROKE, Q.GLYPH_STROKES, Q.GLYPH_BOX, Q.CLAIMED_AREA), (Q.STROKE_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DURATION)

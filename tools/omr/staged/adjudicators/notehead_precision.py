@@ -615,6 +615,28 @@ def _claim_refusal(claim, box_row) -> Ruling:
                            band=None, would_choose=(True,))
 
 
+def _ink_owner_refusal(ev: Evidence, box_row) -> Optional[Ruling]:
+    """ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default OFF): `ink_owner.ask` -- a head box whose own ink is mostly an earlier page claim's is refused
+    BY that claim (the reason a literal per owner, so the vocabulary check reads it; the owner and its share in the detail). None otherwise."""
+    from .. import ink_owner as _IO
+    got = _IO.ask(ev, box_row, "head")
+    if not got or not got.get("refuse"):
+        return None
+    detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
+    used = tuple([box_row.id] + list(got.get("claims") or ()) + list(got.get("glyph_strokes") or ()))
+    owner = got["owner"]
+    if owner == "whole_rest":
+        r = Ruling(value=True, reason="claimed_by:whole_rest", used=used, detail=detail)
+    elif owner == "rest":
+        r = Ruling(value=True, reason="claimed_by:rest", used=used, detail=detail)
+    elif owner == "accidental_ink":
+        r = Ruling(value=True, reason="claimed_by:accidental", used=used, detail=detail)
+    else:                                                  # a tremolo slash, or a layer a later lane files: the generic page claim, owner in the detail
+        r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=detail)
+    return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
+                           band=None, would_choose=(True,))
+
+
 def _claim_final_refusal(cf, box_row) -> Ruling:
     """ROADMAP 2.277 (flag `OMR_CLAIM_FINAL`): a box mostly on a claim's ink is refused BY THAT CLAIM -- the reason a LITERAL per kind (the
     vocabulary check reads it); a claim family the literals do not name is the generic `claimed_by:page_claim`, so a layer a later lane files
@@ -4003,6 +4025,11 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     cf_row = ic.ledger if ic is not None else _claim_final.finding(ev, box_row)
     if cf_row is not None:
         return _claim_final_refusal(cf_row, box_row)
+    # ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default OFF): the ONE ink-owner question, BY INK -- a box whose own ink (its stem left out) is mostly ink an
+    # earlier page-wide reader claimed (a tremolo slash, an accidental's page ink, a rest) is that mark's: refused by it, the owner named
+    asked_ink = _ink_owner_refusal(ev, box_row)
+    if asked_ink is not None:
+        return asked_ink
     acc = _on_an_accidentals_ink(ic, box_row)
     if acc is not None:
         return acc
