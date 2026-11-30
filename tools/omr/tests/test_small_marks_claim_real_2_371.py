@@ -169,6 +169,17 @@ def test_r2_part_c_a_dot_contested_only_with_the_narrow_box_is_the_dots(plate, k
         _owner.cache_clear()
 
 
+#: round 1's leftovers closed: Litolff tile 5 (Sean "part of a C clef": the NEXT staff's clef, its claim filed on that staff only) and tile 24 ("half of a
+#: tremolo slash": a rescue head box, never measured by part 3)
+R2_CLOSED = {("litolff", "glyph/4/1/2/12/10"): "claimed_by:clef", ("litolff", "glyph/10/0/9/2/4"): "claimed_by:page_claim"}
+
+
+@pytest.mark.parametrize("plate,key", sorted(R2_CLOSED))
+def test_r2_leftovers_are_refused_by_the_mark_sean_named(plate, key, monkeypatch):
+    assert _refusal(plate, key, True, monkeypatch) == R2_CLOSED[(plate, key)]
+    assert _refusal(plate, key, False, monkeypatch) is None
+
+
 def test_r2_who_owns_this_ink_asks_every_place():
     """`ink_owner.InkOwners` on the re-run owner verdicts: the slash box's strokes are the tremolo's, the sharp's top the page accidental's, Sean's dot
     (Brahms tile 15) the dot's; the slashed stem under the box is no other mark's."""

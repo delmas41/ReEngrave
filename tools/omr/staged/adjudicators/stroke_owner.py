@@ -112,6 +112,40 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
             inside = tuple(o for o, pb in sorted(page.items()) if x0 <= (pb[0] + pb[2]) / 2.0 <= x1 and y0 <= (pb[1] + pb[3]) / 2.0 <= y1)
         if inside:
             out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
+    if page_claim_takes_its_strokes():
+        out += _neighbour_staff_areas(ev, cell, page, {c.key for c in out})
+    return out
+
+
+#: ROADMAP 2.371 r2: the header marks of a staff whose ink a NEIGHBOURING staff's padded cell also sees (Litolff tile 5: the next staff's C clef)
+NEIGHBOUR_AREA_OWNERS = ("clef", "key_signature", "meter")
+
+
+def _neighbour_staff_areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]], have: set) -> List[SO.Claim]:
+    """ROADMAP 2.371 r2 (flag `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`). THE RULE: a clef, key or meter is read once on the page and its ink is its own in every
+    cell that sees it -- the padded cell of the staff above or below sees the same ink and must not call it stray (Litolff tile 5, Sean "part of a C
+    clef": the next staff's clef, claimed on its own staff only). The claim of the staff above / below, same column, owns a stroke of THIS cell only
+    where the stroke lies WHOLLY inside it (+1 px, the page-wide predicate: a stem of this staff reaching into it keeps its ink). NEVER any other owner
+    (a word, a barline: their own paths), never a claim of a staff two away."""
+    from .. import record as R
+    out: List[SO.Claim] = []
+    p, sy, st, idx = (getattr(cell, a, None) for a in ("page", "system", "staff", "cell"))
+    if None in (p, sy, st, idx):
+        return out
+    for nst in (st - 1, st + 1):
+        if nst < 0:
+            continue
+        for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.EXACT, subject=R.staff(p, sy, nst)):
+            d = r.detail or {}
+            owner = str(d.get("owner") or "")
+            v = r.value
+            if r.id in have or owner not in NEIGHBOUR_AREA_OWNERS or d.get("cell") != idx or d.get("unit") != "area" or d.get("standing", "READ") != "READ" \
+                    or not (isinstance(v, (list, tuple)) and len(v) == 4):
+                continue
+            x0, y0, x1, y1 = (float(t) for t in v)
+            inside = tuple(o for o, pb in sorted(page.items()) if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1)
+            if inside:
+                out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
     return out
 
 
@@ -445,6 +479,18 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
         # clipped (applied to every head it cost a written note its accidental's neighbour, Litolff p6 6/0/2/10)
         heads_ns = [(k, fam, [x for x in st if not (by_ord[x[0]].kind in SO.NEUTRAL_KINDS["head"] and x[3] in ("unclaimed", "refused_claims"))])
                     for k, fam, st in boxes if fam == "head"]
+        # 2.371 r2: a RESCUE head box (`yolo_rescue*`) is no claimant (it never owns ink) but the gate judges it all the same, and a page claim may hold
+        # its ink (Litolff tile 24, Sean "half of a tremolo slash": a `yolo_rescue_stem_head` box on the slash's claimed blob was never measured here)
+        have = {k for k, _f, _s in heads_ns}
+        for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            k = b.subject.to_key()
+            if k in have or k not in shares or not str(b.reader or "").startswith("yolo_rescue") or not (isinstance(b.value, (list, tuple)) and b.value) \
+                    or SO.family_of(str(b.value[0])) != "head":
+                continue
+            heads_ns.append((k, "head", [(o, sh, by_ord[o].area, owned[o].state, owned[o].family, tuple(owned[o].owners))
+                                         for o, sh in sorted(shares[k].items()) if o in by_ord and o in owned
+                                         and not (by_ord[o].kind in SO.NEUTRAL_KINDS["head"] and owned[o].state in ("unclaimed", "refused_claims"))]))
+            have.add(k)
         out["held_no_stem"] = IC.held_by_earlier(heads_ns, tiers, sorted(areas))
     if IC.head_on_mark_enabled():
         # ROADMAP 2.371 part 1 (flag OFF: absent): every head box that owns none of its ink, with how much of it the owner DECIDED for a later mark
@@ -488,7 +534,8 @@ def _dot_alone_with_this_box(w: Any, key: str, ink: SO.Ink, owned: Dict[int, Any
         return False
     cands = list(w.candidates or ())
     fams = {str(c.get("family") or "") for c in cands}
-    heads = {str(c.get("key") or "") for c in cands if c.get("family") == "head"}
+    # the page head that names this box among its members (2.290: one head identity, `members`) is this box's own reading, not another head
+    heads = {str(c.get("key") or "") for c in cands if c.get("family") == "head" and key not in (c.get("members") or ())}
     if "dot" not in fams or not fams <= {"head", "dot"} or heads != {key}:
         return False
     for j, _ct in ink.touches or ():
@@ -637,7 +684,7 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
     if not views:
         _PAGE_MEMO["pages"][pg] = None
         return None
-    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads))
+    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads), barline_first=page_claim_takes_its_strokes())
     res = dict(owned=owned, census=census)
     _PAGE_MEMO["pages"][pg] = res
     return res
