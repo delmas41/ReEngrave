@@ -1,0 +1,33 @@
+{
+ "sheet": "voice_overfull_brahms_24.png",
+ "question": "How many eighths does the boxed bar hold as printed, and is anything in it a second voice?",
+ "judged_by": "Sean",
+ "date": "2026-11-29",
+ "answers": {
+  "1": "two voices. Top: dotted quarter, quarter, eighth rest (he first said half rest, corrected to eighth rest). Second voice: quarter rest, eighth rest, dotted quarter.",
+  "2": "quarter rest, eighth rest, eighth note (two notes on that chord), two eighth rests.",
+  "3": "eighth note, eighth rest, eighth note, dotted eighth, three 16th notes.",
+  "4": "quarter note, eighth rest, dotted quarter.",
+  "5": "has a divisi marking; starts with a single quarter note, then eighth-note octave, quarter-note octave, eighth-note octave (octaves on the same stem).",
+  "6": "eighth note, eighth rest, eighth note, eighth note, eighth rest, eighth note.",
+  "7": "quarter note, eighth rest, dotted quarter note; both are dyads (chords), all one voice.",
+  "8": "chords, one voice: quarter, eighth, quarter, eighth.",
+  "9": "two voices. Top: quarter rest, eighth note, eighth note, eighth rest, eighth note. Lower: dotted quarter, dotted quarter.",
+  "10": "two voices, stems in different directions. Top: dotted quarter, dotted quarter. Bottom: dotted quarter, dotted quarter.",
+  "11": "single voice: dotted quarter, dotted eighth, three 16th notes.",
+  "12": "two voices. Top: quarter note, eighth rest, dotted quarter. Lower: quarter rest, eighth rest, dotted quarter.",
+  "13": "single voice: eighth rest, eighth, eighth, eighth rest, eighth, eighth.",
+  "14": "hard to see; the bottom notes look like they belong to the staff below. Dotted quarter, quarter, eighth (by the stem direction).",
+  "15": "single voice: dotted eighth, three 16ths, dotted quarter.",
+  "16": "two dotted quarters.",
+  "17": "just a dotted quarter, a chord.",
+  "18": "two voices. Top: quarter rest, eighth rest, dotted quarter. Bottom: quarter note, shares the eighth rest, then quarter rest and eighth rest. Confusing: the eighth rest on beat 2 belongs to both voices.",
+  "19": "single voice: quarter, eighth, quarter, eighth.",
+  "20": "a chord of dotted quarters, single voice, followed by three eighth notes.",
+  "21": "quarter, eighth rest, dotted quarter.",
+  "22": "quarter, three eighth rests, two eighth notes (as dictated).",
+  "23": "eighth note, eighth rest, eighth rest, eighth note, eighth rest, eighth rest.",
+  "24": "dotted quarter, quarter, eighth note."
+ },
+ "tally_ours": "two voices on 5 of 24 (tiles 1, 9, 10, 12, 18); the rest one voice. Tile 18: one printed eighth rest belongs to both voices. Tile 14: lower notes belong to the staff below. Tile 22 as dictated sums to 7 eighths -- dictation or a clef/meter cell in the bar; not corrected by us."
+}
