@@ -1,0 +1,25 @@
+tile,difference,what,record_unread_words,status,note
+1,two voices end to end,matches his values (same six events); our single voice adds both voices,dq D5 .. none wrong,READ (one rest GUESSED),no value fault; voicing
+2,DICTATION UNCLEAR,ours opens with a dotted quarter rest; he said quarter rest,,READ,dot on a rest vs his 'quarter rest'?
+3,value too long,third of his three 16ths (Ab3) written as an eighth,,READ,
+4,note not printed,"extra quarter note C#3 (he has 2 notes, we wrote 3)",,READ + last note GUESSED,
+5,value too long,"first octave pair written quarter, he says eighth",,READ,
+6,"rest refused, note written in its place",his eighth rest + eighth note became C5 quarter (GUESSED) + Cb6 16th,not_a_rest:rest_overlaps_a_notehead,GUESSED,also value too long
+7,value too long,eighth rest written as quarter rest,,GUESSED rest,last dyad has one note only
+8,value too long,last eighth chord written quarter,,all 8 rows GUESSED,
+9,two voices end to end; notes left unwritten,lower dotted quarter written in top voice; two notes unwritten,chord_value_undecided x2,READ,he has 2 more notes than we wrote
+10,two voices end to end; dot not read,top dotted quarters written plain quarters,,READ,tie also written on first C5
+11,value too long,third 16th written quarter,,READ,
+12,two voices end to end,"top and lower voice rests/notes written one after another, last pair as a chord",,READ/GUESSED,
+13,dot added,third eighth written dotted eighth,,READ,
+14,neighbour staff note (his words); DICTATION PARTLY UNCLEAR,low Eb3 quarter,,READ,he says hard to see
+15,value too long,first of three 16ths written eighth,not_a_notehead:too_narrow (1 note unwritten),GUESSED,
+16,chord written as two successive notes,B3+B4 dotted quarters written one after the other,not_a_notehead:too_narrow x2,READ,
+17,DICTATION UNCLEAR,"ours has R q, G3 half, R e before the dotted-quarter chord",,READ,half note G3
+18,two voices end to end; shared eighth rest written once,3 rests where 4 printed,,READ,
+19,rest not printed,extra quarter rest,,READ,
+20,dot added,third eighth written dotted eighth,,READ,
+21,note not printed,extra half note Bb3,,READ,
+22,value too long (rests),two eighth rests written as quarter rests,not_a_rest:rest_stroke_into_a_head,READ,corrected dictation sums to 6 eighths
+23,note not printed,extra G2 quarter before the eighth,,READ,
+24,value too long,last eighth written quarter,,READ,

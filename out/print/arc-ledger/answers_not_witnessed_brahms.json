@@ -1,0 +1,33 @@
+{
+ "sheet": "not_witnessed_brahms_24.png",
+ "question": "Is the boxed mark a tie, a slur, or something else?",
+ "judged_by": "Sean",
+ "date": "2026-11-29",
+ "answers": {
+  "1": "tie",
+  "2": "a mess: a slur, half of another slur, and some of a hairpin",
+  "3": "slur",
+  "4": "slur",
+  "5": "slur",
+  "6": "slur",
+  "7": "slur",
+  "8": "tie",
+  "9": "hard to tell; a slur unless something in the previous measure makes the note before the dotted quarter sharp",
+  "10": "slur",
+  "11": "a very small box around the middle of a tie, not the full tie",
+  "12": "slur, but the box is a little too wide",
+  "13": "slur",
+  "14": "tie, but it looks like it ends a little bit early",
+  "15": "a staff line and part of a hairpin",
+  "16": "slur",
+  "17": "a couple of notes and a sharp sign",
+  "18": "slur",
+  "19": "tie",
+  "20": "slur; the box is a tiny bit short on the left-hand side",
+  "21": "tie",
+  "22": "slur",
+  "23": "slur",
+  "24": "slur"
+ },
+ "tally_ours": "21 of 24 are one whole arc (5 ties: 1, 8, 14, 19, 21; 16 slurs incl. tile 9 as he leans); tile 11 is the middle of a real tie (trace too short); 3 are not one arc (2 mixed arcs + hairpin, 15 staff line + hairpin, 17 notes + sharp). Trace extent off on 11, 12 (too wide), 14 (ends early), 20 (short on the left)."
+}
