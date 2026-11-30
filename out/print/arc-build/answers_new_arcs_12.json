@@ -1,0 +1,27 @@
+{
+ "sheet": "out/print/arc-build/new_arcs_12.png",
+ "asked": "Is the boxed mark a tie, a slur, or something else?",
+ "date": "2026-11-30",
+ "answers": {
+  "1": "tie",
+  "2": "tie",
+  "3": "tie",
+  "4": "slur",
+  "5": "tie",
+  "6": "tie",
+  "7": "tie",
+  "8": "tie",
+  "9": "slur",
+  "10": "tie",
+  "11": "slur",
+  "12": "slur"
+ },
+ "scored_against_file": {
+  "real_arcs": 12,
+  "kind_right": 10,
+  "kind_wrong": {
+   "3": "file wrote a slur E-flat3 -> B-flat2; Sean: tie",
+   "7": "file wrote a slur A-flat4 -> A-flat4; Sean: tie"
+  }
+ }
+}
