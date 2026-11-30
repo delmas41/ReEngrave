@@ -136,8 +136,8 @@ ENV_NO_DETECTOR_BOX = "OMR_ARC_NEEDS_NO_DETECTOR_BOX"
 
 
 def needs_no_detector_box() -> bool:
-    """`OMR_ARC_NEEDS_NO_DETECTOR_BOX` (ROADMAP 2.369), default OFF (allow-list)."""
-    return _on(ENV_NO_DETECTOR_BOX)
+    """`OMR_ARC_NEEDS_NO_DETECTOR_BOX` (ROADMAP 2.369), default ON since 2026-11-30 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV_NO_DETECTOR_BOX, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def pair_by_height(rights: Sequence[Dict[str, Any]], lefts: Sequence[Dict[str, Any]]) -> List[Tuple[int, int]]:

@@ -123,7 +123,7 @@ def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, f
     return out
 
 
-#: ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default OFF). THE RULE, as a musician says it: ink already settled as another mark's -- a dot,
+#: ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default ON since 2026-11-30). THE RULE, as a musician says it: ink already settled as another mark's -- a dot,
 #: a dynamic letter, a rest, an accidental, an articulation -- is that mark's, never also a notehead. A head box that owns none of its own ink, and most of whose
 #: ink the one owner per stroke gave to such a mark, is refused BY THAT MARK ("this ink is the dot's"), not as too narrow. NEVER a head box that owns ink of
 #: its own (a real head under a box drawn too small owns its oval: Litolff tiles 15 and 22), never by a box merely OVERLAPPING the head's ink (only a stroke
@@ -139,9 +139,9 @@ LATER_MARKS = ("accidental", "dot", "dynamic", "mark", "text", "rest",
 
 
 def head_on_mark_enabled() -> bool:
-    """`OMR_HEAD_ON_ANOTHER_MARKS_INK` (ROADMAP 2.371 part 1), default OFF: only an explicit 1/true/yes/on enables."""
+    """`OMR_HEAD_ON_ANOTHER_MARKS_INK` (ROADMAP 2.371 part 1), default ON since 2026-11-30 (an explicit 0/false/no/off/empty disables)."""
     import os
-    return os.environ.get(ENV_HEAD_ON_MARK, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_HEAD_ON_MARK, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def held_by_a_later_mark(strokes: Iterable[Tuple[int, float, float, str, Optional[str], Sequence[str], str]], box_key: str,

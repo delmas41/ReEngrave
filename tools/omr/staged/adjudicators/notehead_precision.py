@@ -713,7 +713,7 @@ def _on_a_page_claims_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
 
 
 def _on_another_marks_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
-    """ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default OFF). THE RULE: ink already settled as another mark's -- a dot, a dynamic letter, a
+    """ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default ON since 2026-11-30). THE RULE: ink already settled as another mark's -- a dot, a dynamic letter, a
     rest, an accidental, an articulation -- is that mark's, never also a notehead. A head box that owns none of its own ink and at least `CUT` of whose ink the
     one owner per stroke DECIDED for one such mark is refused by that mark (`claimed_by:dot` ...), so the first cause is the claim and never the box's width.
     NEVER a box that owns ink of its own (a real head under a box drawn too small), never by box overlap (only decided strokes count), never on a contested

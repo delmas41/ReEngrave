@@ -64,11 +64,12 @@ def _key(got):
     return got["state"], got["certain"], got["possible"], sorted({c for s in got["stems"] for c in s.get("causes", [])})
 
 
-def test_flag_default_is_off(monkeypatch):
+def test_flag_default_is_on(monkeypatch):
+    """Landed ON 2026-11-30 (Sean "Yes and yes"): deny-list, only 0/false/no/off/empty disable."""
     from tools.omr.staged import beam_strokes as BS
     monkeypatch.delenv(FLAG, raising=False)
-    assert not BS.short_beam_at_tip_enabled()
-    for off in ("0", "", "false", "no", "off", "typo"):
+    assert BS.short_beam_at_tip_enabled()
+    for off in ("0", "", "false", "no", "off"):
         monkeypatch.setenv(FLAG, off)
         assert not BS.short_beam_at_tip_enabled()
     for on in ("1", "true", "yes", "on"):

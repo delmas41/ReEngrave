@@ -337,7 +337,7 @@ def attached_dot_boxes(rec: Dict[str, Any], boxes: Dict[str, Dict[str, Any]], wr
     return out
 
 
-#: ROADMAP 2.371 part 4 (flag `OMR_CENSUS_ASKS_THE_INK_OWNER`, default OFF; tooling, it decides nothing and changes no byte of the file). THE CAUSE (step 0):
+#: ROADMAP 2.371 part 4 (flag `OMR_CENSUS_ASKS_THE_INK_OWNER`, default ON since 2026-11-30; tooling, it decides nothing and changes no byte of the file). THE CAUSE (step 0):
 #: the census listed a refused `too_narrow` / `clipped_fragment` box as a lost note without asking who owns its ink, so a dot, a beam piece, a piece of an f
 #: counted as a lost note. THE RULE: a refused box that owns none of its own ink is not a lost note where its ink is another mark's -- settled for that mark by
 #: the one owner per stroke, or read by a later reader that names this box or these strokes (the dot reading of a written note, the beam count of a written
@@ -348,7 +348,7 @@ ENV_ASKS_OWNER = "OMR_CENSUS_ASKS_THE_INK_OWNER"
 
 def census_asks_owner() -> bool:
     import os
-    return os.environ.get(ENV_ASKS_OWNER, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_ASKS_OWNER, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def claimed_elsewhere(rec: Dict[str, Any], keys: Sequence[str], written_keys: Sequence[str]) -> Dict[str, str]:

@@ -1467,7 +1467,7 @@ def two_bars_at_stem(strokes: Sequence[StrokeView], stem: StrokeView, tip_y: flo
     return {"read": read, "sides": sides}
 
 
-# ── ROADMAP 2.370 (flag `OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM`, default OFF): A SHORT BEAM AT A STEM'S TIP IS STILL A BEAM ─────────────────────────────────────
+# ── ROADMAP 2.370 (flag `OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM`, default ON since 2026-11-30): A SHORT BEAM AT A STEM'S TIP IS STILL A BEAM ─────────────────────────────────────
 #: As a musician says it: count what is at the tip before deciding how many. A short beam at a stem's tip is a beam; two short bars at the tip are two beams.
 #: CAUSE (lane 2.370, Brahms p3 1/13/0, Sean's tile 11 of the over-full sheet, a sixteenth we wrote as a quarter): GATHER filed the ink beside the
 #: stem's tip as two bars (0.6 and 0.69 sp thick, 0.68 sp apart, `tip_columns`). The STROKE MAP had cut the beam into a piece 1.39 sp long and 0.94 thick
@@ -1511,8 +1511,8 @@ def short_beam_ends_at_stem(by_o: Dict[int, StrokeView], stubs: Sequence[int], s
 
 
 def short_beam_at_tip_enabled() -> bool:
-    """`OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM` (ROADMAP 2.370), default OFF (allow-list: only 1/true/yes/on switches it on). ADJUDICATE only."""
-    return os.environ.get(SHORT_BEAM_AT_TIP_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM` (ROADMAP 2.370), default ON since 2026-11-30 (an explicit 0/false/no/off/empty disables). ADJUDICATE only."""
+    return os.environ.get(SHORT_BEAM_AT_TIP_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 # ── ROADMAP 2.368 (b) (flag `OMR_THIN_BEAM_ENDS_AT_ITS_STEMS`, default ON since 2026-11-29): A THIN OR SAGGING BEAM IS STILL A BEAM ─────────────────────────────
