@@ -77,6 +77,29 @@ def end_by_ink_enabled() -> bool:
     return _on(ENV_END_BY_INK)
 
 
+# ── ROADMAP 2.369 r2 (b): A SLUR THAT STOPS AT A STEM STOPS AT THAT NOTE ──────────────────────────────────────────────────────────────────────
+#
+# THE RULE (ours, a musician's words; it is the `end_far_beyond_head` half of 2.338's rule, alone): a slur or tie ends where its ink ends; where that ink touches
+# a note's STEM (a slur drawn on the stem side) or its head, the arc ends at that note, however far the stem runs from the head's middle. NEVER: an end over blank
+# paper (no stem or head ink at it) binds nothing; never the other half of 2.338 (two notes equally near, unread ink at the end: those refusals stand); a refused end
+# says how near the ink came (`reach_spaces`). A tie whose end reached a chord member nobody read stays unwritten (`ownership`, the same hold as 2.338).
+#
+# THE CAUSE (2.369 r2 step 0, Sean's 48): of the 8 whole arcs refused `end_far_beyond_head`, the ink of 5 ends AT A STEM (0.1-0.8 sp, crop-checked: l1, l4, l10,
+# b10, b18) -- the refusal measured from the head's BOX CENTRE (2.0 sp), and a slur on the stem side of a long stem stands 3-4 sp from it. The other 3 stop 1.2-3.2 sp
+# from any ink (a trace cut at a dynamic, a stem pair): they stay refused. 2.338 also asked the two-columns and unread-ink refusals again by ink; this flag does not.
+ENV_END_AT_STEM_INK = "OMR_ARC_END_AT_STEM_INK"
+
+
+def end_at_stem_ink_enabled() -> bool:
+    """`OMR_ARC_END_AT_STEM_INK` (ROADMAP 2.369 r2 (b)), default OFF."""
+    return _on(ENV_END_AT_STEM_INK)
+
+
+def far_end_by_ink() -> bool:
+    """The `end_far_beyond_head` refusal asked again by the ink the end reaches: 2.338's flag or this one."""
+    return end_by_ink_enabled() or end_at_stem_ink_enabled()
+
+
 # ── ROADMAP 2.358 (i): AN ARC ENDS AT A NOTE THE PAGE INK READ ───────────────────────────────────────────────────────────────────────────────
 #
 # THE RULE (ours, put in a musician's words): an arc's end rests on the note it reaches, and a note the file writes is a note an arc may end at --
@@ -506,6 +529,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
     def binder(heads: List[Dict[str, Any]], sp: float, usable: Any, end_pitch: bool, alt: Any, d: Dict[str, Any],
                unread: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
         by_ink = end_by_ink_enabled()          # ROADMAP 2.338
+        far_ink = far_end_by_ink()          # ROADMAP 2.338 / 2.369 r2 (b): the `end_far_beyond_head` half
         side = AC.curve_side(d.get("trace"), sp)
         b = {"left": None, "right": None, "side": side, "by_rule": True}
         for s_, sgn, xk, yk in (("left", -1, "x_left_page", "y_left_page"), ("right", +1, "x_right_page", "y_right_page")):
@@ -583,7 +607,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # a stem's tip (the 2.75 rule) is a candidate in its own right and is exempt.
                 beyond = ((ey - hd["cy"]) if side == "below" else (hd["cy"] - ey) if side == "above" else abs(ey - hd["cy"])) / sp
                 if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip"):
-                    reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if by_ink else None
+                    reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if (by_ink or far_ink) else None
                     if reach is not None and reach[0] <= INK_REACH_SPACES:
                         # ROADMAP 2.338: far from the head's box centre, but the ink reaches the note -- its stem (a slur at the stem side), its head's ink,
                         # or a member of its chord nobody read (the chord is reached; `adjudicate_page_arc_binding` never lets such an end make a tie)
