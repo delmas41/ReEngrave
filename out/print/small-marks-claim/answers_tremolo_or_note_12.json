@@ -1,0 +1,34 @@
+{
+ "sheet": "out/print/small-marks-claim/tremolo_or_note_12.png",
+ "asked": "Is the boxed mark a notehead, a tremolo slash, or something else?",
+ "date": "2026-11-30",
+ "answers": {
+  "1": "tremolo slash",
+  "2": "tremolo slash",
+  "3": "tremolo slash",
+  "4": "half note",
+  "5": "tremolo slash",
+  "6": "tremolo slash",
+  "7": "tremolo slash",
+  "8": "tremolo slash",
+  "9": "tremolo slash",
+  "10": "tremolo slash",
+  "11": "tremolo slash",
+  "12": "tremolo slash"
+ },
+ "sean_note": "And just as a note, many of those slash boxes are not wide enough for the slashes. They're only getting from the stem to one side, which would make it look like a quarter note. So there's something about the rule of the slash going through both sides of the stem that's not getting caught.",
+ "scored": {
+  "part3_refusals_confirmed": "5 of 5 (tiles 8-12)",
+  "still_written_as_notes_but_slashes": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "real_note_on_slash_claim_ink": [
+   4
+  ]
+ }
+}

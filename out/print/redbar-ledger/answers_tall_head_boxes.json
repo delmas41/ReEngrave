@@ -1,0 +1,77 @@
+{
+ "sheet": "out/print/redbar-ledger/tall_head_boxes_24.png",
+ "asked": "Is the boxed mark one notehead, or something else?",
+ "date": "2026-11-30",
+ "answers": {
+  "1": "two noteheads a third apart on a single stem, quarter notes",
+  "2": "same as tile 1",
+  "3": "sharp",
+  "4": "two half notes a third apart on a single stem",
+  "5": "very tall thin box around a full chord: three quarter-note heads on a single stem",
+  "6": "double tremolo slash",
+  "7": "sharp",
+  "8": "box around the lower half of a chord: a notehead with a short stem and a flag, joined to a stem going up to another head; box holds only the lower head and the flag",
+  "9": "sharp",
+  "10": "UNCLEAR AS DICTATED: 'a large box that includes a sharp and some of a note head and some of a stem. Tile 10 is a flat. That was tile 10.'",
+  "11": "flat",
+  "12": "two noteheads, quarter notes, a third apart",
+  "13": "sharp",
+  "14": "sharp",
+  "15": "half note",
+  "16": "sharp",
+  "17": "two half-note heads a third apart",
+  "18": "a stem",
+  "19": "two noteheads a third apart; from the staff above, cannot tell what they are exactly",
+  "20": "part of a bass clef, just missing the double dots",
+  "21": "sharp",
+  "22": "sf dynamic",
+  "23": "two noteheads, eighth notes, a third apart on a single stem",
+  "24": "a full lower second-voice quarter note; box includes the notehead as well as the stem"
+ },
+ "scored": {
+  "two_or_three_real_heads_in_one_box": [
+   1,
+   2,
+   4,
+   5,
+   12,
+   17,
+   19,
+   23
+  ],
+  "one_real_head": [
+   8,
+   15,
+   24
+  ],
+  "not_a_note": {
+   "sharp": [
+    3,
+    7,
+    9,
+    13,
+    14,
+    16,
+    21
+   ],
+   "flat": [
+    11
+   ],
+   "sharp_plus_part_of_head (our reading of tile 10)": [
+    10
+   ],
+   "tremolo_slash": [
+    6
+   ],
+   "stem": [
+    18
+   ],
+   "clef": [
+    20
+   ],
+   "dynamic": [
+    22
+   ]
+  }
+ }
+}

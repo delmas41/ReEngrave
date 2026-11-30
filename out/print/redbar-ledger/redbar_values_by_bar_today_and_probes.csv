@@ -1,0 +1,25 @@
+tile,bar,counted in the 20261127-night file,re-adjudicated on today's main (system replay),with the scratch probes,"glyph value changes by the probes (before->after, quarters)"
+1,22/0/2/5 P3 m416,[6.0] of 3.0,not run (page not in the saved slices),PROBES REST_H+TALL+STUB2: not run (page not in the saved slices),
+2,6/1/5/3 P7 m110,[3.5] of 3.0,not in the over-full red list,PROBES REST_H+TALL+STUB2: not in the over-full red list,6/1/5/3/11: 1.5->0.75
+3,17/0/12/3 P13 m329,[3.25] of 3.0,"still red, counted [3.25] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.25] of 3.0",
+4,11/1/13/0 P14 m206,[4.0] of 3.0,"still red, counted [4.0] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [4.0] of 3.0",
+5,9/1/8/7 P10 m178,[3.5] of 3.0,not run (page not in the saved slices),PROBES REST_H+TALL+STUB2: not run (page not in the saved slices),
+6,6/0/7/1 P10 m99,[3.25] of 3.0,"still red, counted [3.25] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.25] of 3.0",
+7,21/0/3/5 P4 m396,[3.5] of 3.0,"still red, counted [3.5] of 3.0",PROBES REST_H+TALL+STUB2: not in the over-full red list,21/0/3/5/13: 1.0->0.5
+8,11/0/1/0 P2 m195,[3.5] of 3.0,"still red, counted [3.5] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.5] of 3.0",
+9,24/1/3/2 P4 m467,[4.0] of 3.0,"still red, counted [4.0] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [4.0] of 3.0",
+10,7/0/2/7 P3 m123,[5.0] of 3.0,"still red, counted [5.0] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [5.0] of 3.0",
+11,3/1/13/0 P14 m49,[3.75] of 3.0,"still red, counted [3.75] of 3.0",PROBES REST_H+TALL+STUB2: not in the over-full red list,3/1/13/0/9: 1.0->0.25
+12,21/1/1/5 P2 m405,[4.5] of 3.0,"still red, counted [4.5] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [4.5] of 3.0; + straddling-chord split: not in the over-full red list",
+13,24/1/9/8 P10 m473,[3.25] of 3.0,"still red, counted [3.25] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.25] of 3.0",
+14,23/1/11/3 P13 m449,[3.5] of 3.0,"still red, counted [3.5] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.5] of 3.0",
+15,18/0/11/2 P12 m340,[3.25] of 3.0,not run (page not in the saved slices),PROBES REST_H+TALL+STUB2: not run (page not in the saved slices),
+16,11/0/10/9 P11 m204,[4.5] of 3.0,"still red, counted [4.5] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [4.5] of 3.0",
+17,6/1/3/0 P4 m107,[5.0] of 3.0,"still red, counted [5.0] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [4.5] of 3.0",6/1/3/0/14: 1.0->0.5
+18,7/1/3/6 P4 m131,[5.0] of 3.0,"still red, counted [5.0] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [5.0] of 3.0",
+19,3/0/9/8 P10 m46,[4.0] of 3.0,"still red, counted [4.0] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [4.0] of 3.0",
+20,23/1/10/7 P12 m453,[3.25] of 3.0,"still red, counted [3.25] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.25] of 3.0",
+21,19/0/12/3 P13 m356,[5.0] of 3.0,"still red, counted [5.0] of 3.0",PROBES REST_H+TALL+STUB2: not in the over-full red list,19/0/12/3/9: 2.0->None
+22,1/0/12/1 P13 m9,[4.0] of 3.0,"still red, counted [4.0] of 3.0",PROBES REST_H+TALL+STUB2: not in the over-full red list,1/0/12/1/12: 1.0->0.5; 1/0/12/1/17: 1.0->0.5
+23,6/1/10/1 P14 m108,[4.0] of 3.0,"still red, counted [4.0] of 3.0",PROBES REST_H+TALL+STUB2: not in the over-full red list,6/1/10/1/8: 1.0->None
+24,5/0/13/0 P14 m80,[3.5] of 3.0,"still red, counted [3.5] of 3.0","PROBES REST_H+TALL+STUB2: still red, counted [3.5] of 3.0",
