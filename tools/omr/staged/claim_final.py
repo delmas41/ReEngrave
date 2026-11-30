@@ -49,7 +49,10 @@ CONSULTED_ELSEWHERE = frozenset({"clef", "meter", "key_signature", "leading_colu
 #: a box refused BY the barline claim is, to every reader keyed on the SHAPE reason it would have got (`too_narrow`: the meter-column "not a note mark", the
 #: dot-shaped box at a head's dot step, the narrow-box eighth-rest look), the same box: the claim renames the first cause, it must not change what those
 #: readers do (the 2.277 hold: the sliver's duration fed a bar sum, a neighbour was confirmed by it). Only a layer's OWN ink is "not a note" (page_claim).
-SHAPE_EQUIVALENT_REASONS = ("claimed_by:barline",)
+#: ROADMAP 2.371 part 1 (`OMR_HEAD_ON_ANOTHER_MARKS_INK`; never filed with it OFF): a box refused BY a later mark's settled ink (a dot, a dynamic, a rest ...)
+#: was `too_narrow` before; it renames the first cause and changes nothing those readers do
+SHAPE_EQUIVALENT_REASONS = ("claimed_by:barline", "claimed_by:dot", "claimed_by:dynamic", "claimed_by:rest", "claimed_by:accidental",
+                            "claimed_by:articulation", "claimed_by:text")
 MARK_ONLY = frozenset({"arc_trace", "arc", "hairpin_trace", "hairpin"})
 #: ROADMAP 2.284 (`OMR_PAGE_LEDGER_OWNS`): the arc claims only its own traced pixels (head-box pixels skipped, `arc_claim.claim_strokes`), so the
 #: workaround above goes for the ARC; 2.284b (r6 merge) makes the hairpin claim pixel-honest too, so under the flag nothing is mark-only

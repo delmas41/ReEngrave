@@ -123,6 +123,58 @@ def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, f
     return out
 
 
+#: ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default OFF). THE RULE, as a musician says it: ink already settled as another mark's -- a dot,
+#: a dynamic letter, a rest, an accidental, an articulation -- is that mark's, never also a notehead. A head box that owns none of its own ink, and most of whose
+#: ink the one owner per stroke gave to such a mark, is refused BY THAT MARK ("this ink is the dot's"), not as too narrow. NEVER a head box that owns ink of
+#: its own (a real head under a box drawn too small owns its oval: Litolff tiles 15 and 22), never by a box merely OVERLAPPING the head's ink (only a stroke
+#: the owner DECIDED counts), never on a contested stroke (rule 8: a dot touching a head's ink, both shapes fitting, is no witness either way -- it stays
+#: as it was). The share is the register's one cut (`claim_final.CUT`), not a number tuned here. A head's neighbouring STEM, left unclaimed, is the note's
+#: stem and not the box's own ink (`stroke_owner.NEUTRAL_KINDS`): it is left out of the box's ink, as `box_verdict` leaves it out.
+ENV_HEAD_ON_MARK = "OMR_HEAD_ON_ANOTHER_MARKS_INK"
+#: the box families that own ink after the head tier and can hold it against a head box (a spanner box -- arc, hairpin -- is a rectangle over other
+#: marks' ink by design, and a ledger is the head's own rung: neither)
+LATER_MARKS = ("accidental", "dot", "dynamic", "mark", "text", "rest")
+
+
+def head_on_mark_enabled() -> bool:
+    """`OMR_HEAD_ON_ANOTHER_MARKS_INK` (ROADMAP 2.371 part 1), default OFF: only an explicit 1/true/yes/on enables."""
+    import os
+    return os.environ.get(ENV_HEAD_ON_MARK, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def held_by_a_later_mark(strokes: Iterable[Tuple[int, float, float, str, Optional[str], Sequence[str], str]], box_key: str,
+                         later: Sequence[str] = LATER_MARKS) -> Optional[Dict[str, Any]]:
+    """PURE (2.371 part 1). ONE head box: `strokes` = `(ordinal, share inside the box, ink, owner state, owner family, owner keys, stroke kind)` for every
+    stroke with ink inside it. Returns `{"by", "share", "held_all", "shares", "strokes", "owns", "ink"}` where the box owns none of its own ink and some of it
+    is DECIDED for a later mark (`later`; empty = any mark but a head -- the census's question, 2.371 part 4); None otherwise. `share` is the named mark's share, `held_all` every decided owner's but the head's (a word claim and
+    a dynamic box on one f). An unclaimed / refused vertical stroke (the note's stem beside the head) is not counted in the box's ink."""
+    total = 0.0
+    by: Dict[str, Tuple[float, List[int]]] = {}
+    owns = False
+    for o, share, ink, state, fam, owners, kind in strokes:
+        if ink is None or ink <= 0 or share <= 0:
+            continue
+        if state in ("unclaimed", "refused_claims") and kind == "vertical":
+            continue
+        w = float(ink) * float(share)
+        total += w
+        if state not in ("decided", "merged") or not fam:
+            continue
+        if fam == "head":
+            owns = owns or box_key in set(owners or ())
+            continue
+        ink0, ords = by.get(fam, (0.0, []))
+        by[fam] = (ink0 + w, ords + [int(o)])
+    if owns or total <= 0:
+        return None
+    marks = [f for f in by if (f in later if later else True)]
+    if not marks:
+        return None
+    f = sorted(marks, key=lambda x: (-by[x][0], x))[0]
+    return {"by": f, "share": round(by[f][0] / total, 3), "held_all": round(sum(v[0] for v in by.values()) / total, 3),
+            "shares": {x: round(by[x][0] / total, 3) for x in sorted(by)}, "strokes": sorted(by[f][1]), "owns": False, "ink": round(total, 1)}
+
+
 def refusal_kind(by: str, area: bool) -> str:
     """`claimed_by:<kind>`: the barline by name; any other area / layer claim is `page_claim` (a layer a later lane files is consumed with no code
     here); a claim by an earlier box family (a head, an accidental, a whole rest) is `earlier_mark`."""

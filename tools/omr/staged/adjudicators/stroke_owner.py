@@ -119,6 +119,14 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
 _OWN_PATH_OWNERS = frozenset(SO.AREA_OWNERS) | {"arc", "hairpin", "head", "ledger"}
 
 
+ENV_PAGE_CLAIM_TAKES = "OMR_PAGE_CLAIM_TAKES_ITS_STROKES"
+
+
+def page_claim_takes_its_strokes() -> bool:
+    """`OMR_PAGE_CLAIM_TAKES_ITS_STROKES` (ROADMAP 2.371 part 3), default OFF: only an explicit 1/true/yes/on enables."""
+    return os.environ.get(ENV_PAGE_CLAIM_TAKES, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _rects(r) -> List[Tuple[float, float, float, float]]:
     """The page-px rectangles a claim row names, WHATEVER its unit: its value when it is a rectangle (`area`), else `detail.area`, else `detail.stroke_boxes`."""
     d = r.detail or {}
@@ -139,13 +147,28 @@ def _layer_claims(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> Lis
     out: List[SO.Claim] = []
     if not CF.enabled():
         return out
+    takes = page_claim_takes_its_strokes()
+    linked: Dict[int, List[int]] = {}
+    if takes:
+        from .. import page_ledger as _PL
+        for o, ln in _links(ev, cell).items():
+            if ln[1] >= _PL.LINK_SHARE_MIN and _PL.is_view(ln):
+                linked.setdefault(int(ln[0]), []).append(int(o))
     for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=cell):
         d = r.detail or {}
         owner = str(d.get("owner") or "")
         if not owner or owner in _OWN_PATH_OWNERS or d.get("standing", "READ") != "READ" or d.get("unit") == "ink":
             continue
         inside = set()
-        for x0, y0, x1, y1 in _rects(r):
+        named = d.get("page_strokes") if takes else None
+        # ROADMAP 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`): a claim that NAMES the page strokes it was read from (a tremolo slash: value = those
+        # ordinals) owns the cell strokes LINKED to them, by the ledger's own link rule; its value is never read as a rectangle (four ordinals are not
+        # x0, y0, x1, y1 -- with the flag OFF they were, and a slash of four strokes claimed a nonsense rectangle)
+        rects = [tuple(float(t) for t in d["area"])] if (named is not None and isinstance(d.get("area"), (list, tuple)) and len(d["area"]) == 4) \
+            else ([] if named is not None else _rects(r))
+        if named:
+            inside |= {o for p in named for o in linked.get(int(p), ())}
+        for x0, y0, x1, y1 in rects:
             inside |= {o for o, pb in page.items() if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1}
         if inside:
             out.append(SO.Claim(r.id, owner, owner, tuple(sorted(inside)), (), r.id, area=True))
@@ -414,7 +437,19 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
         boxes.append((c.key, c.family, [(o, sh, by_ord[o].area, owned[o].state, owned[o].family if c.family == "head" else fam_of(owned[o]),
                                           tuple(owned[o].owners))
                                          for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned]))
-    return {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
+    out = {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
+    if IC.head_on_mark_enabled():
+        # ROADMAP 2.371 part 1 (flag OFF: absent): every head box that owns none of its ink, with how much of it the owner DECIDED for a later mark
+        on_mark = {}
+        for c in claims:
+            if c.area or c.family != "head" or c.key not in shares:
+                continue
+            e = IC.held_by_a_later_mark([(o, sh, by_ord[o].area, owned[o].state, owned[o].family, tuple(owned[o].owners), by_ord[o].kind)
+                                         for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned], c.key)
+            if e is not None:
+                on_mark[c.key] = e
+        out["on_a_mark"] = on_mark
+    return out
 
 
 def _claim_final(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, Any], by_ord: Dict[int, SO.Ink]) -> Optional[Dict[str, Any]]:

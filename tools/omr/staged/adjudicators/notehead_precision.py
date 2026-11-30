@@ -668,6 +668,46 @@ def _on_an_accidentals_ink(ic, box_row) -> Optional[Ruling]:
                            band=None, would_choose=(True,))
 
 
+#: ROADMAP 2.371 part 1: the refusal each later mark's settled ink gives a head box (`ink_consult.held_by_a_later_mark`) -- literals, so the vocabulary check
+#: reads them; an articulation box's family is `mark`
+ON_A_MARK_REASONS = {"dot": "claimed_by:dot", "dynamic": "claimed_by:dynamic", "rest": "claimed_by:rest", "accidental": "claimed_by:accidental",
+                     "mark": "claimed_by:articulation", "text": "claimed_by:text"}
+
+
+def _on_another_marks_ink(ev: Evidence, ic, box_row) -> Optional[Ruling]:
+    """ROADMAP 2.371 part 1 (flag `OMR_HEAD_ON_ANOTHER_MARKS_INK`, default OFF). THE RULE: ink already settled as another mark's -- a dot, a dynamic letter, a
+    rest, an accidental, an articulation -- is that mark's, never also a notehead. A head box that owns none of its own ink and at least `CUT` of whose ink the
+    one owner per stroke DECIDED for one such mark is refused by that mark (`claimed_by:dot` ...), so the first cause is the claim and never the box's width.
+    NEVER a box that owns ink of its own (a real head under a box drawn too small), never by box overlap (only decided strokes count), never on a contested
+    stroke (a dot touching a head's ink, both shapes fitting: no witness). The measure is filed by `adjudicators/stroke_owner._ink_consult` (`on_a_mark`)."""
+    from . import ink_consult as _IC
+    if ic is None or not _IC.head_on_mark_enabled():
+        return None
+    v = _IC.owner_verdict(ev)
+    e = (((getattr(v, "detail", None) or {}).get("ink_consult") or {}).get("on_a_mark") or {}).get(ev.subject.to_key())
+    if not e or float(e["share"]) < _claim_final.CF.CUT or e["by"] not in ON_A_MARK_REASONS:
+        return None
+    reason = ON_A_MARK_REASONS[e["by"]]
+    detail = {"class": box_row.value[0], "ink_consult": {"by": e["by"], "share": e["share"], "held_all": e["held_all"], "shares": e["shares"],
+                                                         "strokes": e["strokes"], "cut": _claim_final.CF.CUT, "verdict": getattr(ic, "verdict_id", ""),
+                                                         "via": "settled_for_a_later_mark"}}
+    used = tuple(x for x in (box_row.id, getattr(ic, "verdict_id", "")) if x)
+    if reason == "claimed_by:dot":
+        r = Ruling(value=True, reason="claimed_by:dot", used=used, detail=detail)
+    elif reason == "claimed_by:dynamic":
+        r = Ruling(value=True, reason="claimed_by:dynamic", used=used, detail=detail)
+    elif reason == "claimed_by:rest":
+        r = Ruling(value=True, reason="claimed_by:rest", used=used, detail=detail)
+    elif reason == "claimed_by:accidental":
+        r = Ruling(value=True, reason="claimed_by:accidental", used=used, detail=detail)
+    elif reason == "claimed_by:articulation":
+        r = Ruling(value=True, reason="claimed_by:articulation", used=used, detail=detail)
+    else:
+        r = Ruling(value=True, reason="claimed_by:text", used=used, detail=detail)
+    return _margins.attach(r, margin=float(e["share"]) - _claim_final.CF.CUT, axis="ink_share_held",
+                           unit="fraction of the box's own ink a later mark's settled ink holds", band=None, would_choose=(True,))
+
+
 def _too_narrow(box_row, spacing_canonical: float,
                 detail: Dict[str, Any]) -> bool:
     """A `noteheadBlack*` box under the measured width floor."""
@@ -3721,6 +3761,8 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
                                      "claim_narrowed:key_signature",
                                      "claimed_by:whole_rest",
                                      "claimed_by:barline", "claimed_by:page_claim",
+                                     "claimed_by:dot", "claimed_by:dynamic", "claimed_by:rest", "claimed_by:accidental",
+                                     "claimed_by:articulation", "claimed_by:text",
                                      "stem_end_ink_claimed", "stem_end_ink_unladdered", "stem_end_ink_only",
                                      "stem_end_ink_disagrees",
                                      "is_a_rest_shape",
@@ -3922,6 +3964,9 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     acc = _on_an_accidentals_ink(ic, box_row)
     if acc is not None:
         return acc
+    on_mark = _on_another_marks_ink(ev, ic, box_row)       # ROADMAP 2.371 part 1 (flag OFF: None)
+    if on_mark is not None:
+        return on_mark
     # lane-stem-end-head round 2: a head the ink ALONE read at a stem end, its one witness; any claim on its ink refuses it.
     from .. import stem_end_heads as _SEH
     from .. import dyad_head_rescue as _DHR
