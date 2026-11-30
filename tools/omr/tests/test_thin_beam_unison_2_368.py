@@ -1,4 +1,4 @@
-"""ROADMAP 2.368 -- one head with two stems is one value; a thin or sagging beam is still a beam. STAGED ADJUDICATE, (b) default ON since 2026-11-29, (a) default OFF.
+"""ROADMAP 2.368 -- one head with two stems is one value; a thin or sagging beam is still a beam. STAGED ADJUDICATE, (b) default ON since 2026-11-29, (a) default ON since 2026-11-29.
 
 (a) `OMR_TWO_STEMS_ONE_VALUE` (`unison_two.one_head_one_count`, read by `rhythm.adjudicate_duration` and `unison_two.adjudicate_unison_voices`).
 (b) `OMR_THIN_BEAM_ENDS_AT_ITS_STEMS` (`beam_strokes.thin_beam_ends_at_its_stems`, read by `beam_strokes.beam_count`).
@@ -78,15 +78,16 @@ def _notes(rule, expect):
 
 
 def test_flags_defaults(monkeypatch):
-    """(b) thin beam: default ON since 2026-11-29; (a) two stems one value: still default OFF (Sean has not judged its sheet)."""
+    """(b) thin beam: default ON since 2026-11-29; (a) two stems one value: default ON since 2026-11-29 (Sean's sheet: value right 24/24)."""
     from tools.omr.staged import beam_strokes as BS
     from tools.omr.staged.adjudicators import unison_two as U
     for f in (FLAG_A, FLAG_B):
         monkeypatch.delenv(f, raising=False)
-    assert BS.thin_beam_enabled() and not U.one_value_enabled()
+    assert BS.thin_beam_enabled() and U.one_value_enabled()
     for off in ("0", "false", "no", "off", ""):
         monkeypatch.setenv(FLAG_B, off)
-        assert not BS.thin_beam_enabled()
+        monkeypatch.setenv(FLAG_A, off)
+        assert not BS.thin_beam_enabled() and not U.one_value_enabled()
     monkeypatch.delenv(FLAG_B, raising=False)
     for on in ("1", "true", "yes", "on"):
         monkeypatch.setenv(FLAG_A, on)

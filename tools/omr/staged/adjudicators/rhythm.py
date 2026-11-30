@@ -4044,7 +4044,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         one_beam = _one_beam_count(ev, cell, head_box, side, finder_stem=bool(own_stems))
         used.extend(one_beam["rows"])
         if unison is not None and one_beam["state"] == "narrowed":
-            # ROADMAP 2.368 (a) (`OMR_TWO_STEMS_ONE_VALUE`, default OFF): one head with a stem up and a stem down is one written value -- where one
+            # ROADMAP 2.368 (a) (`OMR_TWO_STEMS_ONE_VALUE`, default ON since 2026-11-29): one head with a stem up and a stem down is one written value -- where one
             # stem's beam is read and the other stem reads none, the read count is the head's (`unison_two.one_head_one_count`). Per-stem readings
             # stay as read (`beam_voices`), so Q.UNISON_VOICES sees what each stem showed.
             from . import unison_two as _U2
