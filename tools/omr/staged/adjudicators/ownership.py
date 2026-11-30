@@ -6759,8 +6759,11 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                 continue          # a box ADJUDICATE refused as an arc (a staff line, a barline) witnesses nothing
             ws.append(str(w))
         if not ws:
-            entry["why"] = "no_usable_witness" if dt.get("witnesses") else "no_detector_box"
-            continue
+            if not PB.needs_no_detector_box():
+                entry["why"] = "no_usable_witness" if dt.get("witnesses") else "no_detector_box"
+                continue
+            # ROADMAP 2.369 (1): a detector box is only a witness -- the run is bound on its own ink, as a witnessed one is (the rule: `page_arc_bind.needs_no_detector_box`)
+            entry["unwitnessed"] = "no_usable_witness" if dt.get("witnesses") else "no_detector_box"
         entry["witnesses"] = ws
         # the staff: the witnessing boxes' decided owner where they agree, else the staff nearest the run's middle (the row's own `staff`)
         owners = []
@@ -6897,7 +6900,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                                           if b.get(k) is not None}
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
     n_a = sum(1 for e in out if e["status"] == PB.ABSTAINED)
-    if not any(e["witnesses"] for e in out):
+    if not any(e["witnesses"] or e.get("unwitnessed") for e in out):
         return Ruling.abstain("no_witnessed_run", runs=out)
     value = {"runs": len(out), "written": n_w, "abstained": n_a, "not_witnessed": len(out) - n_w - n_a}
     if n_w:
