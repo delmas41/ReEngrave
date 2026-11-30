@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 224 flag predicates; 27 record calls this map cannot resolve.
+Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 225 flag predicates; 27 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -523,7 +523,7 @@ Two lines of music on one staff (stems up and down).
 - **read by ADJUDICATE** (2): `adjudicators/ownership.py:_voice_map`, `adjudicators/rhythm.py:adjudicate_event`
 - **read by EVALUATE** (1): `consequences.py:_voice_count`
 - **read by INFER** (2): `infer rule collapse_narrowed_by_bar`, `inferences.py:_missed_dot_basis`
-- **read by EXPORT** (5): `export.py:_part_xml`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`, `export_unison.py:split`
+- **read by EXPORT** (6): `export.py:_part_xml`, `export.py:_recorded_streams_carry_equal_time`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`, `export_unison.py:split`
 - **read by tools** (1): `one_note.py:one_voice`
 - **open gaps**: none derived
 
@@ -1982,7 +1982,7 @@ Which edition and movement this is; scanned or engraved.
 - `voices` read by ADJUDICATE: `adjudicators/ownership.py:_voice_map`
 - `voices` read by EVALUATE: `consequences.py:_voice_count`
 - `voices` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_missed_dot_basis`
-- `voices` read by EXPORT: `export.py:_part_xml`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`
+- `voices` read by EXPORT: `export.py:_part_xml`, `export.py:_recorded_streams_carry_equal_time`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`
 - `voices` read by tools: `one_note.py:one_voice`
 - `voices` read only OFF by default: `adjudicators/ownership.py:adjudicate_wedge_anchor`
 - `voices` belongs to: `--mark voices`
