@@ -6,7 +6,7 @@ const NAV_LINKS = [
   { to: '/upload', label: 'Upload' },
 ];
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   nav: {
     backgroundColor: '#1a1a2e',
     color: '#fff',

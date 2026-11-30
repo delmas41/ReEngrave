@@ -21,7 +21,7 @@ import {
 } from '../api/client';
 import type { KnowledgePattern, PatternSummary } from '../types';
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   heading: { fontSize: 24, fontWeight: 700, color: '#1a1a2e', marginBottom: 4 },
   subtitle: { color: '#666', fontSize: 14, marginBottom: 28 },
   statsGrid: {

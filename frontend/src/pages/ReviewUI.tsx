@@ -12,14 +12,13 @@ import {
   recordDecision,
   runOMR,
   runComparison,
-  getScoreStatus,
 } from '../api/client';
 import DiffCard from '../components/DiffCard';
 import type { FlaggedDifference, HumanDecision } from '../types';
 
 type Filter = 'all' | 'pending' | 'accepted' | 'rejected' | 'edited';
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   heading: { fontSize: 22, fontWeight: 700, color: '#1a1a2e', marginBottom: 2 },
   meta: { fontSize: 13, color: '#666', marginBottom: 20 },
   statusBadge: (status: string): React.CSSProperties => {

@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { searchIMSLP, downloadScore } from '../api/client';
 import type { IMSLPSearchResult } from '../types';
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   heading: { fontSize: 24, fontWeight: 700, marginBottom: 4, color: '#1a1a2e' },
   subtitle: { color: '#666', marginBottom: 24, fontSize: 14 },
   searchRow: { display: 'flex', gap: 10, marginBottom: 24 },
@@ -89,7 +89,7 @@ export default function IMSLPSearch() {
   const [submittedQuery, setSubmittedQuery] = useState('');
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
-  const { data, isLoading, error, refetch } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ['imslp-search', submittedQuery],
     queryFn: () => searchIMSLP(submittedQuery, 10),
     enabled: submittedQuery.length > 0,

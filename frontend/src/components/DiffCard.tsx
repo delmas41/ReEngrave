@@ -52,7 +52,7 @@ const DIFF_TYPE_COLORS: Record<string, string> = {
   other: '#7f8c8d',
 };
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   card: {
     border: '1px solid #dee2e6',
     borderRadius: 8,

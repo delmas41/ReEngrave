@@ -11,7 +11,7 @@ interface Props {
   highlightDiff?: boolean;
 }
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   container: (highlight: boolean): React.CSSProperties => ({
     border: highlight ? '2px solid #e74c3c' : '1px solid #dee2e6',
     borderRadius: 6,

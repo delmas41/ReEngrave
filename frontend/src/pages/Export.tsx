@@ -41,7 +41,7 @@ const FORMAT_CARDS: FormatCard[] = [
   },
 ];
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   heading: { fontSize: 22, fontWeight: 700, color: '#1a1a2e', marginBottom: 4 },
   meta: { fontSize: 13, color: '#666', marginBottom: 28 },
   grid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 },

@@ -23,7 +23,7 @@ const INITIAL_STATE: UploadFormState = {
   file: null,
 };
 
-const styles: Record<string, React.CSSProperties> = {
+const styles = {
   heading: { fontSize: 24, fontWeight: 700, marginBottom: 4, color: '#1a1a2e' },
   subtitle: { color: '#666', marginBottom: 32, fontSize: 14 },
   section: {
