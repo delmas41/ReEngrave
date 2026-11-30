@@ -54,3 +54,21 @@ def test_census_a_claimed_too_narrow_box_is_not_a_lost_note():
     on = CM.note_census(heads, [], claimed={"g/a": "dot"})
     assert off["notes"]["candidate_lost"] == 2 and on["notes"]["candidate_lost"] == 1
     assert on["boxes"]["non_note_ink_by_kind"] == {"ink_of:dot": 1}
+
+
+def test_r2_the_barline_claims_its_column_first_in_the_page_settle():
+    """Round 2, Brahms tile 17 (Sean "part of a barline"): the REAL candidates of the carved barline column on Brahms p8 (20261127-night, cell 8/1/7/9
+    stroke 24, page stroke 4151): a neighbouring staff's time-signature box (`glyph/8/1/5/9/1`) drawn over a sliver of the column sorts before the
+    barline claims and the whole column stood CONTESTED; with the barline first (claim order: barline, then clef / key / meter) it is the barline's."""
+    from tools.omr.staged import page_ledger as PL
+    from tools.omr.staged import stroke_owner as SO
+    cands = [("glyph/8/1/5/9/1", "meter", "timeSig4", "clear", "cover"), ("obs:029761", "barline", "barline", "clear", "area"),
+             ("obs:029762", "barline", "barline", "clear", "area"), ("obs:069506", "word", "word", "clear", "area"),
+             ("glyph/8/1/6/9/12", "dynamic", "dynamicF", "clear", "cover")]
+    w = SO.Ownership(24, "contested", candidates=tuple({"key": k, "family": f, "cls": c, "fit": fit, "why": "", "how": how, "row": k}
+                                                        for k, f, c, fit, how in cands))
+    views, links = {"cell/8/1/7/9": {24: w}}, {"cell/8/1/7/9": {24: (4151, 1.0, 0.036, 1.0)}}
+    off, _ = PL.pool(views, links, SO.TIERS)
+    on, _ = PL.pool(views, links, SO.TIERS, barline_first=True)
+    assert off[4151].state == "contested"                       # the control fails without the rule
+    assert on[4151].state == "decided" and on[4151].family == "barline"
