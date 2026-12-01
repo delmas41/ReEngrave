@@ -60,9 +60,12 @@ def test_litolff_5_blob_lies_on_the_incoming_ties_line_only():
     assert not PB.on_own_line({"cx": x, "cy": y}, t["d"]["trace"], t["sp"])          # not r3's own-line case
 
 
-def test_on_litolff_5_start_binds_a_note():
+def test_on_litolff_5_start_binds_its_note_and_the_stem_only_end_is_held():
+    # the start binds the tie's own note (F3, `glyph/5/1/1/2/6`); the stop note (the right chord's lower head) was never boxed, and the ink reaches only the
+    # chord's stem -- held, never the stem's top note (the first build wrote a slur F3->F4 there)
     b = _bind(_tiles()[5], on=True)
-    assert b["left"].get("head") and b["right"].get("head")
+    assert b["left"].get("head") == "glyph/5/1/1/2/6"
+    assert b["right"].get("unbound") == "stem_only_after_other_line" and b["right"]["candidates"] == ["glyph/5/1/1/3/0"]
     assert b.get("other_line_ink") == 1
 
 

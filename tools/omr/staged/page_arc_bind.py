@@ -684,7 +684,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
     from .arcs_system import ANCHOR_DY_SPACES, ANCHOR_IN_SPACES, ANCHOR_OUT_SPACES
 
     def binder(heads: List[Dict[str, Any]], sp: float, usable: Any, end_pitch: bool, alt: Any, d: Dict[str, Any],
-               unread: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
+               unread: Optional[Sequence[Dict[str, Any]]] = None, _skip_other: bool = False) -> Dict[str, Any]:
         by_ink = end_by_ink_enabled()          # ROADMAP 2.338
         # ROADMAP 2.369 r2 (b)/(d): the two narrow ink-end flags act only where `ink_ends` (the caller: a run NO detector box witnesses, so no arc the old path wrote is replaced or
         # withdrawn -- measured: on a witnessed run they moved a tie to a chord's other note and held a printed tie's kind unread, Litolff p9 run 8 and p5 run 58). 2.338's flag is unchanged.
@@ -700,13 +700,18 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
             if len(kept) != len(unread):
                 b["own_line_ink"] = len(unread) - len(kept)
             unread = kept
-        if ink_ends and other_line_not_a_note_enabled() and unread and lines and width_sp >= MIN_PIECE_SP:
-            # ROADMAP 2.369 r4 (A): the staff's other arcs claim their own lines too (Litolff tile 5: the incoming tie's tip at this tie's start)
+        if ink_ends and other_line_not_a_note_enabled() and unread and lines and width_sp >= MIN_PIECE_SP and not _skip_other:
+            # ROADMAP 2.369 r4 (A): the staff's other arcs claim their own lines too (Litolff tile 5: the incoming tie's tip at this tie's start). Only an
+            # end the guard REFUSED on such ink is freed (the end asked once without the rule: `unread_ink_at_end` there); otherwise nothing moves.
             kept = not_on_lines(unread, lines, sp)
             if len(kept) != len(unread):
+                before = binder(heads, sp, usable, end_pitch, alt, d, unread, _skip_other=True)
+                freed = [s_ for s_ in ("left", "right") if (before.get(s_) or {}).get("unbound") == AC.UNREAD_INK_AT_END]
+                if not freed:
+                    return before
                 b["other_line_ink"] = len(unread) - len(kept)
-                b["own_line_ink"] = b.get("own_line_ink", 0) + len(unread) - len(kept)          # the same hold: never a far note after it
-            unread = kept
+                b["freed_by_other_line"] = freed
+                unread = kept
         for s_, sgn, xk, yk in (("left", -1, "x_left_page", "y_left_page"), ("right", +1, "x_right_page", "y_right_page")):
             ex = float(d[xk])
             if not any((h["cx"] - ex) * sgn > -HEAD_BEHIND_END_SPACES * sp and (usable is None or usable(h["key"])) for h in heads) \
@@ -804,6 +809,19 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     b[s_]["outside_window"] = True          # the head stands outside 2.166's window: the end "stops short" (or overshoots) and the closest-note rule bound it
         if b["left"].get("head") is not None and b["left"].get("head") == b["right"].get("head"):
             b["left"] = b["right"] = {"unbound": "one_head_both_ends", "candidates": [b["left"]["head"]], "margin_spaces": None}
+        if b.get("freed_by_other_line"):
+            # ROADMAP 2.369 r4 (A), its hold: the guard this rule relaxes also kept the run from binding its OTHER end, which may now bind only where its own
+            # note is read. An end reached only at a STEM may stop at a note on that stem nobody read (measured: Sean's Litolff tile 5, a tie whose stop note --
+            # the chord's lower head -- was never boxed; the stem took it to the chord's top F4 and wrote a slur F3->F4); an end farther than the ink's reach is
+            # r3's `far_note_after_own_line`. Cannot tell, never the other note.
+            for s_ in ("left", "right"):
+                if s_ in b["freed_by_other_line"] or b[s_].get("head") is None:
+                    continue
+                if b[s_].get("by_ink") and b[s_].get("reached") == "stem":
+                    b[s_] = {"unbound": "stem_only_after_other_line", "candidates": [b[s_]["head"]], "margin_spaces": None}
+                elif not b[s_].get("by_ink") and float(b[s_].get("distance_spaces") or 0.0) > END_REACH_SPACES:
+                    b[s_] = {"unbound": "far_note_after_own_line", "candidates": [b[s_]["head"]],
+                             "margin_spaces": round(END_REACH_SPACES - float(b[s_]["distance_spaces"]), 3)}
         if b.get("own_line_ink"):
             # ROADMAP 2.369 r3 (a), its hold: the guard this rule relaxes also kept the run from binding its OTHER end; where an end then binds a note farther from
             # the ink than the ink's reach (`END_REACH_SPACES`, arcs-r2 fix 4's own hold) the note it would end at was not read -- cannot tell, never the far note
