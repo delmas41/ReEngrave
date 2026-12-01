@@ -1,0 +1,18 @@
+lane-2.372 (origin tip 2651fc34e, merged with origin/main 56e733927 in a throwaway checkout, not pushed)
+flags OMR_REST_VALUE_BY_INK_HEIGHT + OMR_ONE_HEAD_SIZE, --from adjudicate --tag 20261127-night --workers 2, 2026-12-01 00:36 - 02:09 (6214 s)
+pages: Litolff frozen sample 2,4,6,8,9,10,11,16 ; Brahms 22 pages = frozen sample + rest-height sheet + tall-box sheet pages (0,2-16,19,21,23-26)
+(the "rest-height extra sheet" pages were not found in the repo and are not added)
+RESULT (exported file, lane_report; counts below from analysis_2.372.txt where marked):
+  Litolff: notes +1 -1, rests -2, red bars 128 -> 128, notes not written 2044 -> 2045. The held mark is Sean's p4 stem (glyph/4/1/0/12/16,
+           taller_than_one_rest): written as a quarter rest OFF, gone ON (the intended fix). 0 rests re-valued (Brahms-scoped rule).
+  Brahms : notes -6 (9 distinct written notes gone, 3 new), rests +6 -13, note values ~51, pitches ~3, red bars 339 -> 297 (-42),
+           notes not written 8588 -> 8601
+  re-valued rests (rule 1, Brahms): 104 verdicts; of those that are keyed in both files: quarter -> eighth 33, 16th -> eighth 11, (60 verdicts have no keyed mark in either file).
+  quarter-rest boxes held (taller_than_one_rest): Litolff 2 verdicts / 1 written OFF; Brahms 99 verdicts, 8 of them written as a rest OFF.
+  notehead boxes held (taller_than_one_head, Brahms): 24 verdicts, 9 distinct keys WRITTEN as notes OFF (14 quarters, 2 eighths, 2 halves among the counted rows;
+           the list repeats keys, so counts are of verdict rows), 0 still written ON. These are potential real heads lost: glyph/6/1/3/3/18, 7/0/5/8/16,
+           10/0/6/2/5, 10/1/13/0/20, 13/0/0/8/17, 14/0/11/1/8, 16/0/2/3/18, 19/1/8/1/12, 25/0/0/3/2 (page/system/staff/cell/n). None is a judged tile.
+  judged right->wrong 0, unwritten->wrong 0 (311 Litolff / 337 Brahms tiles); judged score TOTAL identical ON and OFF
+CONTROL: neither arm reproduces the record. Litolff OFF 34 / ON 36 of 9126 verdicts differ; Brahms OFF 41 / ON 267 of 34603 (the ON excess is the flags' own re-valued/held
+  durations). Same tree both arms, A/B stands.
+SURPRISE: red bars fall 42 on Brahms, mostly from re-valued rests (quarter -> eighth) making bars add up; none of these is judged, so this is a change, not a verdict.

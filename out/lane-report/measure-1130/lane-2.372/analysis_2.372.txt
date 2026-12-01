@@ -1,0 +1,16 @@
+=== litolff
+  taller_than_one_rest: 2 marks held ON; written OFF: 1 ([('rest', 1)]); still written ON: 0
+     written-OFF keys: glyph/4/1/0/12/16
+  rest_value_from_ink_height: 0 rests re-valued ON
+  all marks keyed in both files, differences: {('gone', 'rest'): 1}
+=== brahms
+  taller_than_one_head: 24 marks held ON; written OFF: 18 ([('note', 18)]); still written ON: 0
+     written-OFF keys: glyph/6/1/3/3/18, glyph/7/0/5/8/16, glyph/10/0/6/2/5, glyph/10/1/13/0/20, glyph/13/0/0/8/17, glyph/14/0/11/1/8, glyph/16/0/2/3/18, glyph/19/1/8/1/12, glyph/25/0/0/3/2, glyph/6/1/3/3/18, glyph/7/0/5/8/16, glyph/10/0/6/2/5, glyph/10/1/13/0/20, glyph/13/0/0/8/17, glyph/14/0/11/1/8, glyph/16/0/2/3/18, glyph/19/1/8/1/12, glyph/25/0/0/3/2
+     OFF values of the heads held: {'quarter': 14, 'eighth': 2, 'half': 2}
+  taller_than_one_rest: 99 marks held ON; written OFF: 8 ([('rest', 8)]); still written ON: 0
+     written-OFF keys: glyph/3/0/9/5/12, glyph/3/0/9/8/10, glyph/5/0/13/2/10, glyph/5/1/2/7/15, glyph/6/0/9/3/10, glyph/8/0/9/4/13, glyph/12/0/2/9/0, glyph/24/0/13/6/16
+  rest_value_from_ink_height: 104 rests re-valued ON
+     OFF 16th -> ON eighth : 11
+     OFF quarter -> ON eighth : 33
+     OFF None -> ON None : 60
+  all marks keyed in both files, differences: {('gone', 'note'): 9, ('changed', 'rest', 'quarter', 'eighth'): 33, ('changed', 'rest', 'whole', None): 1, ('changed', 'rest', '16th', 'eighth'): 11, ('gone', 'rest'): 8, ('changed', 'note', 'eighth', 'quarter'): 1, ('new', 'rest'): 1, ('new', 'note'): 3}

@@ -1,0 +1,27 @@
+LANE REPORT  OMR_REST_VALUE_BY_INK_HEIGHT (OFF=0 ON=1), OMR_ONE_HEAD_SIZE (OFF=0 ON=1)  --from adjudicate
+  OMR_REST_VALUE_BY_INK_HEIGHT: read in staged/adjudicators/rhythm.py, staged/export.py, staged/symbol_size.py -> ADJUDICATE..EXPORT
+  OMR_ONE_HEAD_SIZE: read in staged/adjudicators/notehead_precision.py, staged/adjudicators/rhythm.py, staged/export.py, staged/symbol_size.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/m/sample-372.json (a development control)
+
+litolff  pages [2, 4, 6, 8, 9, 10, 11, 16]  (5763 notes+rests OFF, 5761 ON, 5761 paired)
+  file:   notes +1 -1 | rests -2 | flags +1 -1 | beams +1 -1 ~1 | words +1 -1
+  red bars 128 -> 128 | notes not written 2044 -> 2045
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 34 / ON 36 of 9126 (e.g. glyph/2/0/0/1/0, glyph/2/0/0/1/1, glyph/2/0/0/1/15)
+  Sean's judged answers (311 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 22 (at another id than asked 2) | by id key, no position 403 | position but no mark here 5
+  NOT JUDGED: 9 changed places no tile of Sean's covers (0 are covered; 2 have no page place): beam 3, flag 2, note 2, rest 2 -> unjudged.txt
+
+brahms  pages [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 21, 23, 24, 25, 26]  (18899 notes+rests OFF, 18886 ON, 18880 paired)
+  file:   notes -6 | rests +6 -13 | accidentals -2 | dots -3 | flags -4 | beams +2 | slurs -2 | note values ~51 | pitches ~3 | blue marks +33 -34 | words +16 -51
+  red bars 339 -> 297 | notes not written 8588 -> 8601
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 41 / ON 267 of 34603 (e.g. glyph/12/0/12/12/5, glyph/12/0/12/12/6, glyph/13/1/10/5/0)
+  Sean's judged answers (337 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 32 (at another id than asked 4) | by id key, no position 402 | position but no mark here 2
+  NOT JUDGED: 169 changed places no tile of Sean's covers (0 are covered; 57 have no page place): accidental 2, beam 2, blue 67, dot 3, flag 4, note 6, pitch 3, rest 19, slur 2, value 51, words 10 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 6214 s
