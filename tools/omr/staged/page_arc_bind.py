@@ -230,6 +230,95 @@ def not_own_line(unread: Optional[Sequence[Dict[str, Any]]], trace: Sequence[Seq
     return out
 
 
+# ── ROADMAP 2.369 r4 (A): ANOTHER ARC'S LINE IS NOT A NOTE EITHER ───────────────────────────────────────────────────────────────────────────
+#
+# THE RULE (ours, in a musician's words): every tie and slur on the staff claims its own line before anyone looks for notes at an arc's end -- the tip of
+# the tie coming in from the previous bar, where it touches the note's stem, is that tie, never "a note nobody read" beside the next arc's start. NEVER: a
+# blob beside a line (only ink whose centre lies inside another arc's traced line at that x, `on_own_line`'s test); never the stretch a tracker carried a
+# run on past its own ink (only the run's CORE, between its `core_ends`); never a run shorter than an arc (`MIN_PIECE_SP`); never a head a box was drawn on.
+#
+# THE CAUSE (2.369 r4, Sean's Litolff tile 5, a tie, p5 staff 5/1/1): the "unread note" at the tie's start (page stroke 743, centre 812,2556) lies ON the
+# line of the tie coming in from the previous bar (run 030508, a detector-witnessed run 9 spaces wide whose own right end it is). Round 3 called it a
+# barline/staff-line junction: the crop says it is the incoming tie's tip touching the note's stem (the 7.7-space vertical it touches is that stem, not a
+# barline; the barline's claimed area stands at 790-804, clear of it). The guard leaves out ink a claim holds, and a page run files no claim on its
+# strokes, witnessed or not. Same lesson as r3 (claim order: the arcs claim first), now for the staff's OTHER arcs.
+# Acts where r3's rule acts (`ink_ends`: a run no detector box witnesses), so no arc the old path wrote is moved.
+ENV_OTHER_ARC_LINE_NOT_A_NOTE = "OMR_ARC_OTHER_LINE_IS_NOT_A_NOTE"
+
+
+def other_line_not_a_note_enabled() -> bool:
+    """`OMR_ARC_OTHER_LINE_IS_NOT_A_NOTE` (ROADMAP 2.369 r4 (A)), default OFF."""
+    return _on(ENV_OTHER_ARC_LINE_NOT_A_NOTE)
+
+
+def core_lines(runs: Sequence[Dict[str, Any]], mine: int, staff: Sequence[int]) -> List[List[List[float]]]:
+    """For `closest_binder(lines=...)`: the traced lines (`curve_detail`'s `[x, y_top, y_bottom]` rows) of the OTHER runs of this staff, each cut to its
+    own ink (between its `core_ends`), runs narrower than `MIN_PIECE_SP` left out. `runs`: the page's run details (`Q.PAGE_ARC` `detail`s), in the order
+    `facing_ends` reads them."""
+    out: List[List[List[float]]] = []
+    for i, r in enumerate(runs):
+        if i == mine or list(r.get("staff") or ()) != list(staff):
+            continue
+        sp = float(r.get("space_page_px") or 0.0)
+        d = curve_detail(r, sp) if sp > 0 else None
+        if d is None:
+            continue
+        xa, xb = sorted((float(d["x_left_page"]), float(d["x_right_page"])))
+        if (xb - xa) < MIN_PIECE_SP * sp:
+            continue
+        rows = [t for t in d["trace"] if xa <= float(t[0]) <= xb]
+        if rows:
+            out.append(rows)
+    return out
+
+
+def not_on_lines(unread: Optional[Sequence[Dict[str, Any]]], lines: Sequence[Sequence[Sequence[float]]], sp: float) -> Optional[List[Dict[str, Any]]]:
+    """`unread` without the page-ink blobs lying on any of `lines` (`on_own_line`'s test, each line in turn); other staves' notes, ledger columns and
+    narrowed heads are kept whatever their place."""
+    if unread is None or not lines:
+        return None if unread is None else list(unread)
+    out = []
+    for u in unread:
+        blob = not u.get("other_staff") and not u.get("ledger") and not str(u.get("ordinal", "")).startswith("narrowed:")
+        if blob and any(on_own_line(u, ln, sp) for ln in lines):
+            continue
+        out.append(u)
+    return out
+
+
+# ── ROADMAP 2.369 r4 (C): A STAFF WITH NO NOTES UNDER THE ARC CANNOT OWN IT ─────────────────────────────────────────────────────────────────
+#
+# THE RULE (page-facts, Sean: "an arc is OVER its notes"; ours in a musician's words): a slur or tie belongs to the notes it stands over or under. A run
+# placed on a staff that has no note anywhere along it (only rests, or nothing) is not that staff's arc: the arc's own side names the staff whose notes
+# it hangs from (a cup: the staff above; a cap: the staff below), and it is bound there once, by the same rules, or not at all. NEVER: a staff with any
+# notehead box along the arc's span (from a head's width before its left end to a head's width past its right) -- then the arc stays where it is;
+# never where the side is unknown; never a witnessed run (the old path's owner is kept).
+#
+# THE CAUSE (Sean's Brahms tile 7, a slur, p21 staff 21/0/5): the run lies in the gap between two staves, nearer the lower staff (whole rests only);
+# the staff is chosen by nearness, not by whose notes the arc belongs to. The far-side rule (2.305 r9) re-homes a run only when the binder BOUND a
+# head on the far side; with no head at all both ends read "system edge" and nothing re-homes it.
+ENV_NO_NOTES_NO_OWNER = "OMR_ARC_NO_NOTES_NO_OWNER"
+
+
+def no_notes_no_owner_enabled() -> bool:
+    """`OMR_ARC_NO_NOTES_NO_OWNER` (ROADMAP 2.369 r4 (C)), default OFF."""
+    return _on(ENV_NO_NOTES_NO_OWNER)
+
+
+def no_notes_along(boxes: Sequence[Any], d: Dict[str, Any]) -> bool:
+    """True when no notehead box (`boxes`, page `[x0, y0, x1, y1]`) has its centre along the arc `d` (from `HEAD_BEHIND_END_SPACES` before its left
+    end to as far past its right, its traced extent where filed)."""
+    sp = float(d.get("space_page_px") or 0.0)
+    if sp <= 0:
+        return False
+    xa = min(float(d.get("x_left_ext", d["x_left_page"])), float(d["x_left_page"])) - HEAD_BEHIND_END_SPACES * sp
+    xb = max(float(d.get("x_right_ext", d["x_right_page"])), float(d["x_right_page"])) + HEAD_BEHIND_END_SPACES * sp
+    for bb in boxes:
+        if bb and len(bb) == 4 and xa <= (float(bb[0]) + float(bb[2])) / 2.0 <= xb:
+            return False
+    return True
+
+
 def pair_by_height(rights: Sequence[Dict[str, Any]], lefts: Sequence[Dict[str, Any]]) -> List[Tuple[int, int]]:
     """ROADMAP 2.358 (iii): `(i, j)` for each right-edge piece `rights[i]` and left-edge piece `lefts[j]` that are each other's ONLY match: the same
     `shape` (`above` / `below`, the binder's curve side) and `y_end_spaces` (the end's height below its own staff's top line) within `JOIN_HEIGHT_SPACES`.
@@ -584,7 +673,8 @@ def far_side_ends(b: Dict[str, Any], d: Dict[str, Any], box_of: Any) -> List[str
     return far
 
 
-def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None, ink_ends: bool = True):
+def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None, ink_ends: bool = True,
+                   lines: Optional[Sequence[Sequence[Sequence[float]]]] = None):
     """The `binder` `ownership._page_binding(page_run=...)` takes. Each end binds by Sean's rule (2026-11-15; `arc_claim._bind_end_by_rule`, ROADMAP 2.305 r6): the CLOSEST
     usable note of the staff, measured from where the ink ends, in either direction and with no reach number; two columns about equally near abstain; head-shaped ink no
     reader has read standing at the end at least about as near -> `unread_ink_at_end`; the half of an arc (`others`: the facing ends of the staff's other runs) stays
@@ -609,6 +699,13 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
             kept = not_own_line(unread, d.get("trace") or (), sp)
             if len(kept) != len(unread):
                 b["own_line_ink"] = len(unread) - len(kept)
+            unread = kept
+        if ink_ends and other_line_not_a_note_enabled() and unread and lines and width_sp >= MIN_PIECE_SP:
+            # ROADMAP 2.369 r4 (A): the staff's other arcs claim their own lines too (Litolff tile 5: the incoming tie's tip at this tie's start)
+            kept = not_on_lines(unread, lines, sp)
+            if len(kept) != len(unread):
+                b["other_line_ink"] = len(unread) - len(kept)
+                b["own_line_ink"] = b.get("own_line_ink", 0) + len(unread) - len(kept)          # the same hold: never a far note after it
             unread = kept
         for s_, sgn, xk, yk in (("left", -1, "x_left_page", "y_left_page"), ("right", +1, "x_right_page", "y_right_page")):
             ex = float(d[xk])
