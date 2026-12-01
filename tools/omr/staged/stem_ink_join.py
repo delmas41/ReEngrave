@@ -111,6 +111,32 @@ def chord_stem(strokes: Sequence[Any], head_box: Sequence[float], other_heads: S
     return out
 
 
+def facing_heads(strokes: Sequence[Any], stem: Any, side: Optional[str], other_heads: Sequence[Sequence[float]],
+                 head_box: Optional[Sequence[float]] = None, ends: bool = False) -> List[str]:
+    """A stem leaves its heads toward ONE free end (the tip). Where the heads on one stroke leave it in OPPOSITE directions -- a head whose stem
+    runs down to a head whose stem runs up -- it is two stems of two voices drawn in one line (Litolff merges; p12 0/2/5: two quarters with a
+    stem down meeting a half note's stem up), never one chord. Returns the sides read ("up"/"down") when both are present, else []. With
+    `ends` (a tall chord's stroke, which the one-stem reader does not read for the other heads either): BOTH ends of the stroke standing in a
+    head (within half a head's height) is the same -- a stem with no free end. Not asked of a single stem's stroke: the map cuts a stem at the
+    heads it passes (a piece between two heads of one chord has a head at each end, Litolff p16 1/10/1)."""
+    from . import beam_strokes as BS
+    y0, y1 = stem.box[1], stem.box[1] + stem.box[3]
+    boxes = list(other_heads) + ([head_box] if head_box is not None else [])
+
+    def holds(y: float) -> bool:
+        return any(hb[1] - 0.5 * hb[3] <= y <= hb[1] + 1.5 * hb[3] and _share(hb[0], hb[0] + hb[2], stem.box[0] - 0.5 * hb[2],
+                                                                                stem.box[0] + stem.box[2] + 0.5 * hb[2]) > 0 for hb in boxes)
+    if ends and holds(y0) and holds(y1):
+        return ["both_ends_in_heads"]
+    seen = {side} if side in ("up", "down") else set()
+    for hb in other_heads:
+        got = BS.stems_by_ink(strokes, hb, None)
+        for s, sd in got.get("stems") or ():
+            if s.ordinal == stem.ordinal and len(got["stems"]) == 1:
+                seen.add(sd)
+    return sorted(seen) if len(seen) > 1 else []
+
+
 def join(strokes: Sequence[Any], head_box: Sequence[float], side: Optional[str],
          other_heads: Sequence[Sequence[float]] = ()) -> Dict[str, Any]:
     """PURE. `{"state": "joined", "stroke": StrokeView, "side", "how"}` or `{"state": "refused", "why", "candidates", "margin"}`.
@@ -125,6 +151,9 @@ def join(strokes: Sequence[Any], head_box: Sequence[float], side: Optional[str],
     if not stems:
         tall = chord_stem(strokes, head_box, other_heads) if other_heads else []
         if len(tall) == 1:
+            facing = facing_heads(strokes, tall[0], None, other_heads, head_box, ends=True)
+            if facing:
+                return {"state": "refused", "why": REFUSE_TWO_STEMS, "candidates": [tall[0].ordinal], "margin": None, "facing": facing}
             return {"state": "joined", "stroke": tall[0], "side": None, "sides": [], "how": "chord_stem_touches"}
         if len(tall) > 1:
             return {"state": "refused", "why": REFUSE_TWO_STEMS, "candidates": sorted(v.ordinal for v in tall), "margin": None}
@@ -138,5 +167,8 @@ def join(strokes: Sequence[Any], head_box: Sequence[float], side: Optional[str],
     sides = sorted({sd2 for _s, sd2 in stems})
     if not touches_head_ink(strokes, stem, head_box):
         return {"state": "refused", "why": REFUSE_ONLY_NEAR, "candidates": [stem.ordinal], "margin": -gap_spaces(stem, head_box)}
+    facing = facing_heads(strokes, stem, sd if len(sides) == 1 else None, other_heads, head_box)
+    if facing:
+        return {"state": "refused", "why": REFUSE_TWO_STEMS, "candidates": [stem.ordinal], "margin": None, "facing": facing}
     return {"state": "joined", "stroke": stem, "side": sd if len(sides) == 1 else None, "sides": sides,
             "how": "covers" if BS._covers_head(stem, head_box) else "touches"}
