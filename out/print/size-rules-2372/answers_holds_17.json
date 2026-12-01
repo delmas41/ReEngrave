@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-01",
+ "sheet": "holds_17.png",
+ "question": "What is the mark inside each orange box? (the detector's own box)",
+ "answered_by": "Sean",
+ "note_ours": "Sean dictated tiles 13, 14, 15 as '10, 11, 12' a second time; read by order and by the sheet (13 sharp, 14 stem, 15 the P) -- our reading.",
+ "answers": {
+  "1": "a stem",
+  "2": "a sharp",
+  "3": "a sharp",
+  "4": "a quarter note rest",
+  "5": "an eighth note: the note head, the stem and the flag",
+  "6": "a stem",
+  "7": "a stem",
+  "8": "a flat",
+  "9": "most of an eighth note: the head and stem, and most of the flag",
+  "10": "a sharp",
+  "11": "a flat",
+  "12": "a stem and some of a flag of an eighth note",
+  "13": "a sharp",
+  "14": "a stem",
+  "15": "part of a P, which is part of a rehearsal mark, not a dynamic; part of a bigger box and a large P",
+  "16": "a stem",
+  "17": "a stem and a flag"
+ }
+}

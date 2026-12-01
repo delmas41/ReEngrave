@@ -445,12 +445,14 @@ def _page_stem_abstained(ev: Evidence, box_id: str) -> Optional[Ruling]:
     # evidence; no other decision's verdict is read, so this can stand
     # anywhere in ORDER -- it stands beside its one consumer.
     wants=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
-           Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DURATION, Q.MARK_GROUP, Q.PAGE_STEM),
+           Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DURATION, Q.MARK_GROUP, Q.PAGE_STEM,
+           Q.STROKE, Q.STROKE_OWNER),               # ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): the stem by the head's ink, flag on only
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("one_stem", "stem_by_reach", "stem_by_side", "stem_by_flush",
              "stem_by_one_per_head", "unison_two_voices", "stem_of_a_second",
              "two_stems", "no_stem", "no_evidence", "page_stem", "page_stem_of_a_second",
-             "page_no_stem", "page_stem_ambiguous"),
+             "page_no_stem", "page_stem_ambiguous",
+             "stem_by_head_ink", "stem_ink_only_near_the_head", "stem_ink_two_stems"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
                    Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
@@ -498,6 +500,13 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
             joined = _stem_of_a_second(ev, cell, head, stems, boxes[-1].id)
             if joined is not None:
                 return joined
+        # ROADMAP 2.375 (flag `OMR_CHORD_BY_STEM_INK`, default OFF): no stem BOX meets the head's box; the stem whose INK touches the head's ink is
+        # its stem (`stem_ink_join`). Never across paper, never two stems (2.368's), never a stroke that only passes near.
+        from .. import stem_ink_join as _SIJ
+        if _SIJ.enabled():
+            by_ink = _head_stem_by_ink(ev, cell, head, stems, boxes[-1].id)
+            if by_ink is not None:
+                return by_ink
         return Ruling.abstain("no_stem", used=(boxes[-1].id,))
 
     # one entry per PHYSICAL stem: rows that are the same stem collapse onto
@@ -604,6 +613,85 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
                                  **extra)
     return Ruling.narrow(cands, "two_stems", used=used,
                          stems={i: detail_of(i) for i in ranked})
+
+
+def _ink_join_views(ev: Evidence, cell: Any) -> List[Any]:
+    """ROADMAP 2.375: the cell's stroke map as `beam_strokes.StrokeView`s -- the construction `rhythm._stroke_views` does, read HERE so this
+    decision's `wants` are its own reads (as `_on_beam_ink`): a stroke another mark owns (or two contest) has kind `owned` / `contested` and the
+    owner's family (a ledger rung is told apart by it)."""
+    from .. import beam_strokes as BS
+    owner_v = ev.verdict(Q.STROKE_OWNER, subject=cell)
+    mask = _owner_mask(owner_v)
+    fam: Dict[int, str] = {}
+    for o, rowv in ((getattr(owner_v, "detail", None) or {}).get("strokes") or {}).items():
+        if isinstance(rowv, (list, tuple)) and len(rowv) > 1 and isinstance(rowv[1], str):
+            try:
+                fam[int(o)] = rowv[1]
+            except (TypeError, ValueError):
+                pass
+    views = []
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        d = r.detail or {}
+        box = d.get("stroke_box")
+        if g is None or not (STROKE_GLYPH_BASE <= g < 400_000) or not box or len(box) < 4:
+            continue
+        o = g - STROKE_GLYPH_BASE
+        views.append(BS.StrokeView(
+            cut=str(d.get("cut") or ""), family=fam.get(o, "") if o in mask else "", ordinal=o, kind=mask.get(o, str(r.value)),
+            box=tuple(float(v) for v in box[:4]), length=float(d.get("length_spaces") or 0.0),
+            thickness=float(d.get("thickness_spaces") or 0.0), sagitta=d.get("sagitta_spaces"), angle=float(d.get("angle_deg") or 0.0),
+            touches=tuple((int(a), float(b)) for a, b in (d.get("touches") or ())), space_px=float(d.get("staff_space_local_px") or 0.0),
+            row_id=r.id, profile=tuple(int(v) for v in (d.get("profile_sixteenths") or ())),
+            ends=tuple(float(v) for v in (d.get("ends") or ())[:4]),
+            end_steps=tuple(float(v) for v in (d.get("end_steps_from_top") or ())[:2]),
+            tip_columns=tuple(d.get("tip_columns") or ())))
+    return views
+
+
+def _head_stem_by_ink(ev: Evidence, cell: Any, head: Tuple[float, float, float, float], stems: List[Tuple[Any, Tuple[float, ...]]],
+                      box_id: str) -> Optional[Ruling]:
+    """ROADMAP 2.375: the head's stem from the stroke map by INK (`stem_ink_join.join`), named by the cell `Q.STEM` row that is the same stroke
+    (so a head joined by ink and its chord-mates joined by box name ONE stem), else by the stroke's own row id. A refusal abstains with its
+    candidates and margin; `None` where the cell has no stroke map (the plain `no_stem` stands)."""
+    from .. import stem_ink_join as _SIJ
+    from . import rhythm as _R
+    views = _ink_join_views(ev, cell)
+    if not views:
+        return None
+    dirv = ev.verdict(Q.STEM_DIRECTION)
+    side = dirv.value if (dirv is not None and dirv.outcome is Outcome.DECIDED and dirv.value in ("up", "down")) else None
+    others = []
+    for r in _R._heads_in(ev, cell):          # the bar's other KEPT heads (a refused box -- a slash, a duplicate -- is no head a chord stem joins)
+        if r.subject == ev.subject:
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        hb = _R._xywh_head(r.value)
+        if hb is not None and nv is not None and nv.outcome is Outcome.DECIDED and nv.value is False:
+            others.append(hb)
+    got = _SIJ.join(views, head, side, others)
+    if got["state"] != "joined":
+        if got["why"] == _SIJ.REFUSE_NONE:
+            return None
+        # literal reason words, so the vocabulary brake can read them statically (REFUSE_ONLY_NEAR / REFUSE_TWO_STEMS in `stem_ink_join`)
+        _cands = list(got.get("candidates") or ())
+        if got["why"] == _SIJ.REFUSE_TWO_STEMS:
+            return Ruling.abstain("stem_ink_two_stems", used=(box_id,), candidates=_cands, margin=got.get("margin"))
+        return Ruling.abstain("stem_ink_only_near_the_head", used=(box_id,), candidates=_cands, margin=got.get("margin"))
+    st = got["stroke"]
+    row = _SIJ.stem_row_of(st, stems)
+    if row is not None:
+        cluster = [(r2, b2) for r2, b2 in stems if r2 is row[0] or _same_stem_row(row[1], b2)]
+        rep_row, rep_box = min(cluster, key=lambda t: (-t[1][3], t[0].id))
+        value, sbox, rows_ = rep_row.id, rep_box, sorted(r2.id for r2, _b in cluster)
+    else:
+        value, sbox, rows_ = st.row_id, tuple(st.box), [st.row_id]
+    frac = _x_frac(sbox, head)
+    return Ruling(value=value, reason="stem_by_head_ink", used=(box_id,) + tuple(rows_) + ((st.row_id,) if st.row_id not in rows_ else ()),
+                  detail={"stem": value, "stem_rows": rows_, "stem_box": [round(float(v), 2) for v in sbox],
+                          "x_frac": None if frac is None else round(frac, 3), "flush": _flush_word(frac),
+                          "stroke": st.ordinal, "stroke_row": st.row_id, "stroke_side": got.get("side"), "how": got.get("how"),
+                          "named_by": "stem_row" if row is not None else "stroke_row"})
 
 
 def _same_page_head(ev: Evidence, other: Any) -> bool:
@@ -1100,6 +1188,44 @@ def _staff_family(ev: Evidence, cell: Subject) -> Dict[str, Any]:
     return SF.decide(None, clef, slot, mates)
 
 
+#: ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): the abstention of `Q.STEM_VALUE` on a STRING staff's stem whose heads each DECIDED their own length.
+STRING_STEM_OWN_VALUES = "string_stem_heads_own_values"
+#: ROADMAP 2.375: the abstention of `Q.STEM_VALUE` on an ink-joined stem one of whose heads did not decide its own value.
+INK_STEM_MEMBER_UNREAD = "ink_stem_member_unread"
+
+
+def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id: str, used: Tuple[str, ...],
+                            inked: Set[str] = frozenset()) -> Optional[Ruling]:
+    """ROADMAP 2.375. ONLY a stem this lane's ink join made (`inked`: a member joined `stem_by_head_ink`); a stem the box test joined keeps the
+    one-stem rule below exactly as before (its string case is `OMR_STRING_STOPS_OWN_VALUE`'s, 2.306). On a STRING staff notes printed together
+    on one stem may differ in length (page-facts, Sean 2026-11-21): where EVERY head of such a stem DECIDED its own value from its own ink and
+    those values differ only in the head (black / open) or the dots, the stem's value ABSTAINS and each head keeps its own (EXPORT
+    `_settle_by_stem` writes them as one chord of different lengths). A dot is never given to a head that showed none (Sean 2026-11-30, "Not
+    necessarily"). Beams and flags hang at the stem's tip and are the stem's: heads that differ in them are left to the one-stem rule below.
+    A staff whose family ADJUDICATE cannot name yet (no name of its own, its part settled only by INFER: Litolff's later systems) abstains the
+    same way -- the new join must not let a stem of unknown family force one value; EXPORT, which sees the settled part, writes or holds it.
+    A woodwind or brass staff: None (the one-stem rule gives the stem its one value).
+
+    ANY staff: an ink-joined stem one of whose members did NOT decide its own value (a narrowed box -- Litolff p6 1/4/8: a tall box on a beamed
+    eighth's stem, narrowed, whose tip reading would have made the decided eighth a quarter) ABSTAINS too (`INK_STEM_MEMBER_UNREAD`): the new
+    join lends no head's reading to another; each keeps its own, as before the join."""
+    if len(members) < 2 or not any(m.key in inked for m in members):
+        return None
+    if any(not m.decided for m in members):
+        return Ruling.abstain("ink_stem_member_unread", used=used, stem=stem_id,
+                              unread=[m.key for m in members if not m.decided])
+    if any(m.whole_class for m in members):
+        return None
+    vals = {m.key: m.options[0] for m in members}
+    if len(set(vals.values())) < 2 or len({v[1] for v in vals.values()}) != 1:
+        return None
+    from .. import staff_family as SF
+    fam = _staff_family(ev, ev.subject.at(Kind.CELL))
+    if fam["family"] not in (SF.STRINGS, SF.UNKNOWN):
+        return None
+    return Ruling.abstain("string_stem_heads_own_values", used=used, stem=stem_id, own_values={k: list(v) for k, v in vals.items()}, family=fam)
+
+
 def _fill_seen_on_its_own_ink(m: "_Member") -> bool:
     """The head's fill as its duration reads it (hollow for a half or longer, filled below) is the fill its OWN ink shows (`head_ink`, the
     duration verdict's detail), and that reading was not itself a blue guess. A head whose ink did not say (`readers_split`, `not_one_head`)
@@ -1208,7 +1334,7 @@ def _string_stop_ruling(ev: Evidence, members: Sequence["_Member"], flush: Dict[
              "hollow_head_on_a_beamed_stem", "stem_levels_unread",
              "stem_dots_disagree", "stem_values_open", "stem_unread",
              "lone_head", "not_a_member", "ambiguous_stem", "no_stem",
-             "string_stop_own_value"),
+             "string_stop_own_value", "string_stem_heads_own_values", "ink_stem_member_unread"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.HEAD_STEM, Q.DURATION, Q.STEM_DIRECTION, Q.GLYPH_BOX),
 )
@@ -1269,6 +1395,12 @@ def adjudicate_stem_value(ev: Evidence) -> Ruling:
     stop = _string_stop_ruling(ev, members, {j.subject.to_key(): (j.detail or {}).get("flush") for j in joins}, me, stem_id, scale, used)
     if stop is not None:
         return stop
+    from .. import stem_ink_join as _SIJ
+    if _SIJ.enabled():
+        inked = {j.subject.to_key() for j in joins if j.reason == _SIJ.JOIN_REASON}
+        own = _string_stem_own_values(ev, members, stem_id, used, inked)
+        if own is not None:
+            return own
 
     strong = [m for m in members if m.counts_for_base]
     hollow = [m for m in strong if m.decided and m.options[0][0] >= HOLLOW_BASE_MIN]

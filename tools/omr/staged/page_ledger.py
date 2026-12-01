@@ -138,10 +138,11 @@ def tier_index(tiers: Sequence[Sequence[str]]) -> Dict[str, int]:
 
 
 def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple[float, ...]]], tiers: Sequence[Sequence[str]],
-         false_heads: frozenset = frozenset(), barline_first: bool = False) -> Tuple[Dict[int, Any], Dict[str, int]]:
+         false_heads: frozenset = frozenset(), barline_first: bool = False, rank: Any = None) -> Tuple[Dict[int, Any], Dict[str, int]]:
     """PURE. `cell_views` = `{cell key: {ordinal: stroke_owner.Ownership}}` (each cell's own settle); `links` = `{cell key: {ordinal: (page id, share[, cover, cut by the cell edge])}}`.
     Returns (`{page id: Ownership}` -- the one settle of the pooled candidates of every LINKED cell stroke, ordinal = the page id --, census).
-    A claimant is pooled once per (key, how); candidates are ordered by claim tier, then key, as `own_strokes` lists them."""
+    A claimant is pooled once per (key, how); candidates are ordered by claim tier, then key, as `own_strokes` lists them -- or, with `rank` (ROADMAP 2.378 stage 2,
+    a `claim_order.Ranking`), by the rank the claim-order list gives their claimant, then key."""
     from . import stroke_owner as SO
     ti = tier_index(tiers)
     cands: Dict[int, List[Dict[str, Any]]] = {}
@@ -191,8 +192,13 @@ def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple
         # (claim_order.LAYERS: barline / bracket, then clef / key / meter) and its claim stands first among the first tier's -- a neighbouring staff's
         # time-signature box drawn over a sliver of the carved column no longer contests the whole column (Brahms tile 17, Sean "part of a barline").
         # NEVER any other area (round 1's "every area decides first" gave a page accidental's ink to a written head, Litolff p6 6/0/2/10).
-        cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99),
-                               0 if (barline_first and str(c["family"]) == "barline" and c.get("how") == "area") else 1, str(c["key"])))
+        bl = lambda c: 0 if (barline_first and str(c["family"]) == "barline" and c.get("how") == "area") else 1
+        if rank is None:
+            cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99), bl(c), str(c["key"])))
+        else:
+            # ROADMAP 2.378 stage 2: the rank the list gives (`claim_order.Ranking`), not the family's tier; the barline rule above is the one explicit exception and
+            # stands first of all (as it stood first of the first tier: the barline is a first-tier claim, so the default order is the same)
+            cs.sort(key=lambda c: (bl(c), rank.of_candidate(c), str(c["key"])))
         out[pid] = SO._settle(pid, {pid: cs}, {**ti, **{str(c["family"]): 0 for c in cs if str(c["family"]) not in ti}})
     census["linked"] = len(members)
     census["seen_twice"] = sum(1 for n in members.values() if n > 1)
