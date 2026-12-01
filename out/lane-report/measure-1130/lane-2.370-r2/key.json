@@ -1,0 +1,299 @@
+[
+ {
+  "kind": "slur",
+  "side": "lost",
+  "page": 21,
+  "box": [
+   3418.825,
+   4354.575,
+   3457.875,
+   4388.125
+  ],
+  "rg": "glyph/21/1/1/5/7",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 1,
+  "crop_origin": [
+   3246,
+   4211
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 5,
+   "page_box": [
+    3418.825,
+    4354.575,
+    3457.875,
+    4388.125
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "side": "lost",
+  "page": 21,
+  "box": [
+   4860.85,
+   4380.7,
+   4901.55,
+   4415.35
+  ],
+  "rg": "glyph/21/1/1/9/3",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 2,
+  "crop_origin": [
+   4689,
+   4238
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 9,
+   "page_box": [
+    4860.85,
+    4380.7,
+    4901.55,
+    4415.35
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "side": "lost",
+  "page": 21,
+  "box": [
+   4974.7,
+   4395.0,
+   5012.375,
+   4430.475
+  ],
+  "rg": "glyph/21/1/1/9/15",
+  "value": "stop",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   4801,
+   4252
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 9,
+   "page_box": [
+    4974.7,
+    4395.0,
+    5012.375,
+    4430.475
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 21,
+  "box": [
+   4861.4,
+   4311.4,
+   4900.45,
+   4346.325
+  ],
+  "rg": "glyph/21/1/1/9/8",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 4,
+  "crop_origin": [
+   4688,
+   4168
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 9,
+   "page_box": [
+    4861.4,
+    4311.4,
+    4900.45,
+    4346.325
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 21,
+  "box": [
+   4977.45,
+   4325.7,
+   5015.675,
+   4361.175
+  ],
+  "rg": "glyph/21/1/1/9/7",
+  "value": "stop",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 5,
+  "crop_origin": [
+   4804,
+   4183
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 9,
+   "page_box": [
+    4977.45,
+    4325.7,
+    5015.675,
+    4361.175
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "page": 14,
+  "box": [
+   4030.975,
+   6539.325,
+   4069.2,
+   6571.225
+  ],
+  "rg": "glyph/14/1/9/6/4",
+  "value": "stop",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 6,
+  "crop_origin": [
+   3858,
+   6395
+  ],
+  "position": {
+   "page": 14,
+   "system": 1,
+   "staff": 9,
+   "cell": 6,
+   "page_box": [
+    4030.975,
+    6539.325,
+    4069.2,
+    6571.225
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "page": 0,
+  "box": [
+   3458.0075,
+   1489.3625,
+   3500.255,
+   1523.5475
+  ],
+  "rg": "glyph/0/0/0/3/9",
+  "value": "stop",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 7,
+  "crop_origin": [
+   3287,
+   1346
+  ],
+  "position": {
+   "page": 0,
+   "system": 0,
+   "staff": 0,
+   "cell": 3,
+   "page_box": [
+    3458.0075,
+    1489.3625,
+    3500.255,
+    1523.5475
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 21,
+  "box": [
+   3420.2,
+   4284.175,
+   3458.425,
+   4315.8
+  ],
+  "rg": "glyph/21/1/1/5/2",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 8,
+  "crop_origin": [
+   3247,
+   4139
+  ],
+  "position": {
+   "page": 21,
+   "system": 1,
+   "staff": 1,
+   "cell": 5,
+   "page_box": [
+    3420.2,
+    4284.175,
+    3458.425,
+    4315.8
+   ]
+  },
+  "cell_map": null
+ },
+ {
+  "kind": "slur",
+  "page": 5,
+  "box": [
+   3194.5234375,
+   1049.36328125,
+   3235.24609375,
+   1085.10546875
+  ],
+  "rg": "glyph/5/0/2/4/6",
+  "value": "start",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 9,
+  "crop_origin": [
+   3022,
+   907
+  ],
+  "position": {
+   "page": 5,
+   "system": 0,
+   "staff": 2,
+   "cell": 4,
+   "page_box": [
+    3194.5234375,
+    1049.36328125,
+    3235.24609375,
+    1085.10546875
+   ]
+  },
+  "cell_map": null
+ }
+]

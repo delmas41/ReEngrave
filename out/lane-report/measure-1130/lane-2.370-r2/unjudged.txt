@@ -1,0 +1,6 @@
+brahms p21 21/1/1/5  slur lost start
+brahms p21 21/1/1/5  slur gained start
+brahms p21 21/1/1/9  slur lost start
+brahms p21 21/1/1/9  slur gained start
+brahms p21 21/1/1/9  slur lost stop
+brahms p21 21/1/1/9  slur gained stop

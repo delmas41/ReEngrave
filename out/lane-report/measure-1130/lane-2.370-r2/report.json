@@ -1,0 +1,246 @@
+{
+ "flags": [
+  [
+   "OMR_DECIDED_VOICES_STAND",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "counts": {},
+   "hosts": [
+    5763,
+    5763
+   ],
+   "paired": 5763,
+   "red_bars": [
+    128,
+    128
+   ],
+   "notes_not_written": [
+    2044,
+    2044
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 9126,
+     "same": 9092,
+     "differ": 34,
+     "first_differ": [
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4",
+      "glyph/4/1/0/12/1"
+     ]
+    },
+    "on": {
+     "stored": 9126,
+     "same": 9092,
+     "differ": 34,
+     "first_differ": [
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4",
+      "glyph/4/1/0/12/1"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 311,
+    "matched": {
+     "off": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     },
+     "on": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    525.4,
+    523.9
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  },
+  "brahms": {
+   "pages": [
+    0,
+    4,
+    5,
+    7,
+    8,
+    12,
+    14,
+    19,
+    21,
+    24,
+    25
+   ],
+   "counts": {
+    "slur": {
+     "gained": 3,
+     "lost": 3,
+     "changed": 0
+    },
+    "words": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    9469,
+    9469
+   ],
+   "paired": 9469,
+   "red_bars": [
+    149,
+    147
+   ],
+   "notes_not_written": [
+    3839,
+    3839
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 17010,
+     "same": 16983,
+     "differ": 27,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/21/0/4/2/2",
+      "glyph/21/1/3/1/1",
+      "glyph/21/1/3/1/18",
+      "glyph/24/1/10/7/7",
+      "glyph/24/1/11/8/4",
+      "glyph/24/1/11/8/5",
+      "glyph/24/1/9/7/3",
+      "glyph/24/1/9/7/4"
+     ]
+    },
+    "on": {
+     "stored": 17010,
+     "same": 16983,
+     "differ": 27,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/21/0/4/2/2",
+      "glyph/21/1/3/1/1",
+      "glyph/21/1/3/1/18",
+      "glyph/24/1/10/7/7",
+      "glyph/24/1/11/8/4",
+      "glyph/24/1/11/8/5",
+      "glyph/24/1/9/7/3",
+      "glyph/24/1/9/7/4"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 275,
+    "matched": {
+     "off": {
+      "key": 384,
+      "place": 24,
+      "place_moved_id": 4,
+      "place_no_mark": 10
+     },
+     "on": {
+      "key": 384,
+      "place": 24,
+      "place_moved_id": 4,
+      "place_no_mark": 10
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    1317.4,
+    1321.2
+   ],
+   "unjudged": {
+    "n": 6,
+    "judged": 0,
+    "no_place": 2,
+    "by_kind": {
+     "slur": 6
+    },
+    "places": [
+     "brahms p21 21/1/1/5  slur lost start",
+     "brahms p21 21/1/1/5  slur gained start",
+     "brahms p21 21/1/1/9  slur lost start",
+     "brahms p21 21/1/1/9  slur gained start",
+     "brahms p21 21/1/1/9  slur lost stop",
+     "brahms p21 21/1/1/9  slur gained stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_DECIDED_VOICES_STAND: read in staged/export.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/m/sample-370.json (a development control)"
+ ],
+ "tiles": {
+  "n": 9,
+  "cases": 6,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 1987.9
+}

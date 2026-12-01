@@ -1,0 +1,11 @@
+lane-2.370-r2 (origin tip af5a846ed, temp-merged with origin/main 835848eaa in a throwaway checkout, not pushed)
+flag OMR_DECIDED_VOICES_STAND, --from adjudicate --tag 20261127-night --workers 2, 2026-11-30 22:31-23:05 (1988 s)
+pages: Litolff 2,4,6,8,9,10,11,16 ; Brahms 0,4,5,7,8,12,14,19,21,24,25 (frozen sample + Brahms 7,21,24)
+RESULT (read from the exported files by lane_report):
+  Litolff: NOTHING CHANGED in the exported file; red bars 128 -> 128; notes not written 2044 -> 2044
+  Brahms : slurs +3 -3, words -2; red bars 149 -> 147; notes not written 3839 -> 3839 (0 notes lost)
+  judged right->wrong 0, unwritten->wrong 0 on both plates (311 / 275 tiles); judged score TOTAL identical ON and OFF
+CONTROL: neither arm reproduces the 20261127-night record: Litolff 34 of 9126 verdicts differ, Brahms 27 of 17010 (both arms alike,
+  same tree, so the A/B stands).
+REPRODUCES the lane's earlier Brahms 149 -> 147, 0 notes lost. Litolff red bars read 128 here (127 earlier) but nothing changed either way.
+Words -2 on Brahms unexplained (not a voice mark), as the lane already noted.
