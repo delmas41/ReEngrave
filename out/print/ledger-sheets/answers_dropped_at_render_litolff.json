@@ -1,0 +1,15 @@
+{
+ "sheet": "dropped_at_render_litolff_24.png",
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "eighth note", "2": "quarter note", "3": "eighth note", "4": "eighth note",
+  "5": "eighth note", "6": "quarter note", "7": "eighth note", "8": "eighth note",
+  "9": "part of a p", "10": "eighth note", "11": "eighth note", "12": "eighth note",
+  "13": "eighth note", "14": "eighth note", "15": "eighth note", "16": "eighth note",
+  "17": "unison eighth notes", "18": "eighth note", "19": "eighth note", "20": "eighth note",
+  "21": "eighth note", "22": "whole note rest", "23": "quarter note", "24": "quarter note"
+ },
+ "tally_ours": "22 of 24 real noteheads: 17 eighths, 1 unison pair of eighths (tile 17), 4 quarters; 2 not notes (part of a p, a whole rest)"
+}

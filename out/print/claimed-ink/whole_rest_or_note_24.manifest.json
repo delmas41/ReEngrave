@@ -1,0 +1,1442 @@
+{
+ "sheet": "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a827124f5b2a4feaa/out/print/claimed-ink/whole_rest_or_note_24.png",
+ "seed": 20261204,
+ "seed_use": "random.Random(seed).sample of 16 of the 44 Litolff note-on-whole-rest-claim rows, then 2 of 3 Litolff and 2 of 9 Brahms rest-on-head rows (mostly=True), in that order",
+ "source_csv": "origin/lane-2.373:benchmarks/claim-audit-2373/written_on_a_claim_by_link.csv",
+ "records": "whole 20261127-night records",
+ "pdf": {
+  "litolff": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp984073.pdf",
+  "brahms": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf"
+ },
+ "raster_dpi": 600,
+ "tile_scale_note": "one staff space = 40 px",
+ "counts": {
+  "head_on_whole_rest_litolff": 16,
+  "head_on_whole_rest_brahms": 4,
+  "rest_on_head_litolff": 2,
+  "rest_on_head_brahms": 2
+ },
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "litolff",
+   "page": 1,
+   "glyph": "glyph/1/0/0/15/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 0,
+    "cell": 15
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2520.93,
+    1164.12,
+    2541.855,
+    1174.66
+   ],
+   "box_w_sp": 1.35,
+   "box_h_sp": 0.68,
+   "staff_space_px": 15.5,
+   "crop_page_px": [
+    2345,
+    1125,
+    2717,
+    1233
+   ],
+   "scale": 2.5806,
+   "box_tile_px": [
+    454,
+    101,
+    508,
+    128
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 2,
+   "plate": "litolff",
+   "page": 3,
+   "glyph": "glyph/3/0/6/13/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 6,
+    "cell": 13
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "F3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2334.94,
+    1313.072,
+    2356.832,
+    1324.727
+   ],
+   "box_w_sp": 1.39,
+   "box_h_sp": 0.74,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    2157,
+    1276,
+    2535,
+    1387
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    452,
+    94,
+    508,
+    124
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 3,
+   "plate": "litolff",
+   "page": 3,
+   "glyph": "glyph/3/1/0/8/4",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 0,
+    "cell": 8
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D4",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1517.078,
+    2381.13,
+    1537.71,
+    2392.155
+   ],
+   "box_w_sp": 1.31,
+   "box_h_sp": 0.7,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1338,
+    2293,
+    1716,
+    2408
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    455,
+    224,
+    507,
+    252
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 4,
+   "plate": "litolff",
+   "page": 6,
+   "glyph": "glyph/6/1/5/5/4",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 5,
+    "cell": 5
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1503.435,
+    2765.325,
+    1527.375,
+    2776.035
+   ],
+   "box_w_sp": 1.52,
+   "box_h_sp": 0.68,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1326,
+    2724,
+    1704,
+    2835
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    451,
+    105,
+    511,
+    132
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 5,
+   "plate": "litolff",
+   "page": 7,
+   "glyph": "glyph/7/0/4/13/2",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 4,
+    "cell": 13
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2080.755,
+    1018.345,
+    2104.005,
+    1029.66
+   ],
+   "box_w_sp": 1.5,
+   "box_h_sp": 0.73,
+   "staff_space_px": 15.5,
+   "crop_page_px": [
+    1906,
+    980,
+    2278,
+    1088
+   ],
+   "scale": 2.5806,
+   "box_tile_px": [
+    451,
+    99,
+    511,
+    128
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 6,
+   "plate": "litolff",
+   "page": 8,
+   "glyph": "glyph/8/1/3/6/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 3,
+    "cell": 6
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "F3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1070.32,
+    2400.76,
+    1092.72,
+    2412.6
+   ],
+   "box_w_sp": 1.4,
+   "box_h_sp": 0.74,
+   "staff_space_px": 16.0,
+   "crop_page_px": [
+    890,
+    2363,
+    1274,
+    2475
+   ],
+   "scale": 2.5,
+   "box_tile_px": [
+    451,
+    94,
+    507,
+    124
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 7,
+   "plate": "litolff",
+   "page": 8,
+   "glyph": "glyph/8/1/4/3/0",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 4,
+    "cell": 3
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    838.523,
+    2581.785,
+    860.888,
+    2593.282
+   ],
+   "box_w_sp": 1.42,
+   "box_h_sp": 0.73,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    661,
+    2545,
+    1039,
+    2656
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    451,
+    93,
+    508,
+    123
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 8,
+   "plate": "litolff",
+   "page": 8,
+   "glyph": "glyph/8/1/6/9/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 6,
+    "cell": 9
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1314.92,
+    2919.92,
+    1338.44,
+    2931.28
+   ],
+   "box_w_sp": 1.47,
+   "box_h_sp": 0.71,
+   "staff_space_px": 16.0,
+   "crop_page_px": [
+    1135,
+    2882,
+    1519,
+    2994
+   ],
+   "scale": 2.5,
+   "box_tile_px": [
+    450,
+    95,
+    509,
+    123
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 9,
+   "plate": "litolff",
+   "page": 10,
+   "glyph": "glyph/10/1/2/13/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 2,
+    "cell": 13
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "C5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2478.83,
+    2394.64,
+    2501.825,
+    2404.562
+   ],
+   "box_w_sp": 1.46,
+   "box_h_sp": 0.63,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    2301,
+    2353,
+    2679,
+    2464
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    452,
+    106,
+    510,
+    131
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 10,
+   "plate": "litolff",
+   "page": 11,
+   "glyph": "glyph/11/0/6/17/2",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 6,
+    "cell": 17
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "C5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2538.642,
+    1321.01,
+    2561.48,
+    1332.35
+   ],
+   "box_w_sp": 1.45,
+   "box_h_sp": 0.72,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    2361,
+    1280,
+    2739,
+    1391
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    451,
+    104,
+    509,
+    133
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 11,
+   "plate": "litolff",
+   "page": 11,
+   "glyph": "glyph/11/1/5/10/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 5,
+    "cell": 10
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "E3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1830.155,
+    2697.387,
+    1852.993,
+    2708.57
+   ],
+   "box_w_sp": 1.45,
+   "box_h_sp": 0.71,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1653,
+    2660,
+    2031,
+    2771
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    450,
+    95,
+    508,
+    123
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 12,
+   "plate": "litolff",
+   "page": 13,
+   "glyph": "glyph/13/1/1/6/0",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 1,
+    "cell": 6
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1277.515,
+    2316.387,
+    1302.085,
+    2327.255
+   ],
+   "box_w_sp": 1.56,
+   "box_h_sp": 0.69,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1101,
+    2279,
+    1479,
+    2390
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    448,
+    95,
+    511,
+    123
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 13,
+   "plate": "litolff",
+   "page": 14,
+   "glyph": "glyph/14/0/6/11/3",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 6,
+    "cell": 11
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "F3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2043.858,
+    1245.915,
+    2067.483,
+    1257.727
+   ],
+   "box_w_sp": 1.5,
+   "box_h_sp": 0.75,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1867,
+    1209,
+    2245,
+    1320
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    449,
+    94,
+    509,
+    124
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 14,
+   "plate": "litolff",
+   "page": 15,
+   "glyph": "glyph/15/0/7/14/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 7,
+    "cell": 14
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackOnLine",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1901.985,
+    1522.175,
+    1923.995,
+    1533.645
+   ],
+   "box_w_sp": 1.42,
+   "box_h_sp": 0.74,
+   "staff_space_px": 15.5,
+   "crop_page_px": [
+    1727,
+    1486,
+    2099,
+    1594
+   ],
+   "scale": 2.5806,
+   "box_tile_px": [
+    452,
+    93,
+    508,
+    123
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 15,
+   "plate": "litolff",
+   "page": 15,
+   "glyph": "glyph/15/0/8/14/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 8,
+    "cell": 14
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1900.405,
+    1660.757,
+    1922.14,
+    1672.727
+   ],
+   "box_w_sp": 1.38,
+   "box_h_sp": 0.76,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1722,
+    1624,
+    2100,
+    1735
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    453,
+    93,
+    508,
+    124
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 16,
+   "plate": "litolff",
+   "page": 15,
+   "glyph": "glyph/15/1/10/18/4",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 10,
+    "cell": 18
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackOnLine",
+    "pitch": "F3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2426.53,
+    3575.86,
+    2451.1,
+    3587.83
+   ],
+   "box_w_sp": 1.56,
+   "box_h_sp": 0.76,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    2250,
+    3538,
+    2628,
+    3649
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    448,
+    96,
+    511,
+    127
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 17,
+   "plate": "brahms",
+   "page": 7,
+   "glyph": "glyph/7/0/10/7/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 10,
+    "cell": 7
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "E3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    4690.28,
+    3342.16,
+    4729.48,
+    3359.8
+   ],
+   "box_w_sp": 1.4,
+   "box_h_sp": 0.63,
+   "staff_space_px": 28.0,
+   "crop_page_px": [
+    4374,
+    3280,
+    5046,
+    3476
+   ],
+   "scale": 1.4286,
+   "box_tile_px": [
+    452,
+    89,
+    508,
+    114
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 18,
+   "plate": "brahms",
+   "page": 8,
+   "glyph": "glyph/8/1/5/9/5",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 5,
+    "cell": 9
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "D5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    4219.95,
+    5412.925,
+    4259.275,
+    5432.45
+   ],
+   "box_w_sp": 1.43,
+   "box_h_sp": 0.71,
+   "staff_space_px": 27.5,
+   "crop_page_px": [
+    3910,
+    5348,
+    4570,
+    5540
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    451,
+    94,
+    508,
+    123
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 19,
+   "plate": "brahms",
+   "page": 21,
+   "glyph": "glyph/21/1/9/9/6",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 1,
+    "staff": 9,
+    "cell": 9
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "E3",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    4966.417,
+    6738.257,
+    4998.845,
+    6751.882
+   ],
+   "box_w_sp": 1.19,
+   "box_h_sp": 0.5,
+   "staff_space_px": 27.25,
+   "crop_page_px": [
+    4656,
+    6679,
+    5310,
+    6870
+   ],
+   "scale": 1.4679,
+   "box_tile_px": [
+    456,
+    87,
+    503,
+    107
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 20,
+   "plate": "brahms",
+   "page": 24,
+   "glyph": "glyph/24/0/0/6/1",
+   "group": "head_on_whole_rest",
+   "staff": {
+    "system": 0,
+    "staff": 0,
+    "cell": 6
+   },
+   "file_wrote": {
+    "kind": "note",
+    "detector_class": "noteheadBlackInSpace",
+    "pitch": "C5",
+    "pitch_outcome": "decided",
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "head_and_marks",
+    "notehead_is_a_whole_rest_verdict": true,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "whole_rest",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    4156.96,
+    524.76,
+    4193.08,
+    540.44
+   ],
+   "box_w_sp": 1.29,
+   "box_h_sp": 0.56,
+   "staff_space_px": 28.0,
+   "crop_page_px": [
+    3839,
+    450,
+    4511,
+    646
+   ],
+   "scale": 1.4286,
+   "box_tile_px": [
+    454,
+    107,
+    506,
+    129
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 21,
+   "plate": "litolff",
+   "page": 16,
+   "glyph": "glyph/16/0/6/16/2",
+   "group": "rest_on_head",
+   "staff": {
+    "system": 0,
+    "staff": 6,
+    "cell": 16
+   },
+   "file_wrote": {
+    "kind": "rest",
+    "detector_class": "restWhole",
+    "pitch": null,
+    "pitch_outcome": null,
+    "duration": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "is_rest": true,
+     "measure_rest": true
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "whole_rest_means_the_bar",
+    "notehead_is_a_whole_rest_verdict": null,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "head",
+    "share_of_written_box_ink": 1.0,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2527.503,
+    1257.057,
+    2550.497,
+    1266.665
+   ],
+   "box_w_sp": 1.46,
+   "box_h_sp": 0.61,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    2350,
+    1214,
+    2728,
+    1325
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    451,
+    109,
+    509,
+    134
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 22,
+   "plate": "litolff",
+   "page": 4,
+   "glyph": "glyph/4/1/0/12/16",
+   "group": "rest_on_head",
+   "staff": {
+    "system": 1,
+    "staff": 0,
+    "cell": 12
+   },
+   "file_wrote": {
+    "kind": "rest",
+    "detector_class": "restQuarter",
+    "pitch": null,
+    "pitch_outcome": null,
+    "duration": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "is_rest": true
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "rest_class",
+    "notehead_is_a_whole_rest_verdict": null,
+    "reader": "yolo_detector_view"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "head",
+    "share_of_written_box_ink": 0.77,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    2138.875,
+    2125.108,
+    2151.79,
+    2212.363
+   ],
+   "box_w_sp": 0.82,
+   "box_h_sp": 5.54,
+   "staff_space_px": 15.75,
+   "crop_page_px": [
+    1956,
+    2109,
+    2334,
+    2265
+   ],
+   "scale": 2.5397,
+   "box_tile_px": [
+    464,
+    41,
+    497,
+    263
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 23,
+   "plate": "brahms",
+   "page": 15,
+   "glyph": "glyph/15/0/10/1/8",
+   "group": "rest_on_head",
+   "staff": {
+    "system": 0,
+    "staff": 10,
+    "cell": 1
+   },
+   "file_wrote": {
+    "kind": "rest",
+    "detector_class": "rest8th",
+    "pitch": null,
+    "pitch_outcome": null,
+    "duration": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 0,
+     "is_rest": true
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "rest_class",
+    "notehead_is_a_whole_rest_verdict": null,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "head",
+    "share_of_written_box_ink": 0.93,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    1887.825,
+    3053.1,
+    1921.925,
+    3103.15
+   ],
+   "box_w_sp": 1.24,
+   "box_h_sp": 1.82,
+   "staff_space_px": 27.5,
+   "crop_page_px": [
+    1575,
+    2978,
+    2235,
+    3170
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    455,
+    109,
+    505,
+    182
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  },
+  {
+   "tile": 24,
+   "plate": "brahms",
+   "page": 6,
+   "glyph": "glyph/6/1/5/5/7",
+   "group": "rest_on_head",
+   "staff": {
+    "system": 1,
+    "staff": 5,
+    "cell": 5
+   },
+   "file_wrote": {
+    "kind": "rest",
+    "detector_class": "rest8th",
+    "pitch": null,
+    "pitch_outcome": null,
+    "duration": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 0,
+     "is_rest": true
+    },
+    "duration_outcome": "decided",
+    "duration_reason": "rest_class",
+    "notehead_is_a_whole_rest_verdict": null,
+    "reader": "detector"
+   },
+   "ink_is_on_claim_of": {
+    "kind": "head",
+    "share_of_written_box_ink": 0.85,
+    "mostly": "True"
+   },
+   "box_page_px": [
+    4149.8,
+    5487.0,
+    4177.575,
+    5540.075
+   ],
+   "box_w_sp": 1.01,
+   "box_h_sp": 1.93,
+   "staff_space_px": 27.5,
+   "crop_page_px": [
+    3834,
+    5413,
+    4494,
+    5605
+   ],
+   "scale": 1.4545,
+   "box_tile_px": [
+    459,
+    108,
+    500,
+    185
+   ],
+   "ring_px": 7,
+   "ring_inner_edge_on_box": true,
+   "seed": 20261204,
+   "flags": []
+  }
+ ]
+}

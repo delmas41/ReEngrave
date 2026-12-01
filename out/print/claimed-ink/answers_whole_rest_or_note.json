@@ -1,0 +1,33 @@
+{
+ "sheet": "whole_rest_or_note_24.png",
+ "question": "What is the boxed mark?",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "whole note rest",
+  "2": "whole note rest",
+  "3": "whole note rest",
+  "4": "whole note rest",
+  "5": "whole note rest",
+  "6": "whole note rest",
+  "7": "whole note rest",
+  "8": "whole note rest",
+  "9": "whole note rest",
+  "10": "whole note rest",
+  "11": "whole note rest",
+  "12": "whole note rest",
+  "13": "whole note rest",
+  "14": "whole note rest",
+  "15": "whole note rest",
+  "16": "whole note rest",
+  "17": "whole note rest",
+  "18": "whole note rest",
+  "19": "whole note rest",
+  "20": "whole note rest",
+  "21": "whole note rest",
+  "22": "the stem of a couple of eighth notes",
+  "23": "eighth note rest",
+  "24": "eighth note rest"
+ },
+ "tally_ours": "CORRECTED 2026-11-30 (trace branch trace-whole-rest-as-note): the sheet's premise was wrong. Tiles 1-20 are whole rests (Sean) and the exported file does NOT write them as notes -- 17 of 19 replayed bars hold exactly one rest. The 2.373 census called a box 'written' when it passed the notehead gate, not from the exported file. Tiles 21, 23, 24: the written rest is right; a twin head box (cv_page_heads) files a false head claim on the rest's ink. Tile 22: a stem written as a quarter rest."
+}
