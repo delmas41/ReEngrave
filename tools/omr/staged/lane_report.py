@@ -183,6 +183,11 @@ def check_tag(tag: str, plates: Sequence[str], sample: Dict[str, Any]) -> None:
     for p in plates:
         if record_path(p, tag).exists():
             continue
+        try:
+            if _complete(keyed_slice_dir(p, loaded_pages(sample, p), tag)):
+                continue
+        except OSError:
+            pass
         stamp = slice_dir(p, tag) / "stamp.json"
         if stamp.exists() and set(loaded_pages(sample, p)) <= set(json.loads(stamp.read_text()).get("pages", ())):
             continue
@@ -199,25 +204,91 @@ def slice_dir(plate: str, tag: str) -> pathlib.Path:
     return RECORDS / ("lane-report-slices-%s" % tag) / plate
 
 
+KEEP_KEYED_SLICES = 6           # keyed slices kept per (tag, plate); older ones go only when idle for SLICE_IDLE_S
+SLICE_IDLE_S = 12 * 3600
+
+
+def _slice_stamp(plate: str, pages: Sequence[int], tag: str) -> Dict[str, Any]:
+    st = record_path(plate, tag).stat()
+    return {"pages": sorted(pages), "size": st.st_size, "mtime": int(st.st_mtime)}
+
+
+def keyed_slice_dir(plate: str, pages: Sequence[int], tag: str) -> pathlib.Path:
+    """A slice named by the facts its stamp holds (plate, page list, record size and mtime): two runs with different page
+    lists get two folders and never read each other's half. Sits beside the old-layout `slice_dir`, never inside it."""
+    import hashlib
+    stamp = _slice_stamp(plate, pages, tag)
+    h = hashlib.sha1(json.dumps([plate, stamp], sort_keys=True).encode()).hexdigest()[:12]
+    return slice_dir(plate, tag).parent / ("%s-keyed" % plate) / h
+
+
+def _complete(d: pathlib.Path) -> bool:
+    return (d / "stamp.json").exists()
+
+
+def sample_slice_dir(plate: str, tag: str) -> pathlib.Path:
+    """Where a lane-report process reads the plate's slices: the keyed slice of THIS run's sample pages when it exists, else
+    the old-layout `slice_dir` (an arm process computes the same page list its parent cut)."""
+    if os.path.isdir(tag):
+        return slice_dir(plate, tag)
+    try:
+        k = keyed_slice_dir(plate, loaded_pages(load_sample(), plate), tag)
+        if _complete(k):
+            return k
+    except (OSError, KeyError, ValueError):
+        pass
+    return slice_dir(plate, tag)
+
+
+def _prune_keyed(parent: pathlib.Path, keep: pathlib.Path, now: Optional[float] = None) -> None:
+    """More than KEEP_KEYED_SLICES keyed slices: remove the least recently used ones idle for SLICE_IDLE_S (a running run touches
+    its slice's stamp on every use); abandoned `.tmp-*` builds older than that go too. Never `keep`."""
+    import shutil
+    now = time.time() if now is None else now
+    for t in parent.glob(".tmp-*"):
+        if now - t.stat().st_mtime > SLICE_IDLE_S:
+            shutil.rmtree(t, ignore_errors=True)
+    done = sorted((d for d in parent.iterdir() if d.is_dir() and not d.name.startswith(".") and _complete(d)),
+                  key=lambda d: (d / "stamp.json").stat().st_mtime)
+    for d in done[:max(0, len(done) - KEEP_KEYED_SLICES)]:
+        if d != keep and now - (d / "stamp.json").stat().st_mtime > SLICE_IDLE_S:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 def ensure_slices(plate: str, pages: Sequence[int], tag: str, log=print) -> pathlib.Path:
     """The saved night record cut to `pages` (+ every document-level row), in ONE streamed pass per array; reused
-    while the page list and the record file are unchanged. Never loads a record whole."""
+    while the page list and the record file are unchanged. Never loads a record whole.
+    The slice is keyed by its page list, built in a temp folder beside it and renamed whole: a complete slice is never rewritten
+    and a half-built one is never read. An old-layout slice is used only when its stamp matches exactly (and is never touched)."""
     from .judged import iter_array
-    d = slice_dir(plate, tag)
     if os.path.isdir(tag):      # slices built by hand (2.190 build_slices): used as they stand
-        return d
+        return slice_dir(plate, tag)
+    stamp = _slice_stamp(plate, pages, tag)
+    k = keyed_slice_dir(plate, pages, tag)
+    if _complete(k):
+        os.utime(k / "stamp.json")
+        return k
+    old = slice_dir(plate, tag)
+    if _complete(old):
+        try:
+            if json.loads((old / "stamp.json").read_text()) == stamp:
+                return old
+        except (OSError, ValueError):
+            pass
     rp = record_path(plate, tag)
-    st = rp.stat()
-    stamp = {"pages": sorted(pages), "size": st.st_size, "mtime": int(st.st_mtime)}
-    if (d / "stamp.json").exists() and json.loads((d / "stamp.json").read_text()) == stamp:
-        return d
-    d.mkdir(parents=True, exist_ok=True)
+    k.parent.mkdir(parents=True, exist_ok=True)
+    import tempfile
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix=".tmp-%s-" % k.name, dir=str(k.parent)))
     keep = set(pages)
     t0 = time.time()
     with record_lock():
+        if _complete(k):            # another run built the same slice while we waited for the lock
+            import shutil
+            shutil.rmtree(tmp, ignore_errors=True)
+            return k
         for kind in ("observations", "abstentions", "verdicts"):
             n = 0
-            with open(d / ("%s.jsonl" % kind), "w") as fh:
+            with open(tmp / ("%s.jsonl" % kind), "w") as fh:
                 for it in iter_array(rp, kind):
                     if kind == "verdicts" and it.get("quantity") not in STORED_QUANTITIES:
                         continue
@@ -226,8 +297,16 @@ def ensure_slices(plate: str, pages: Sequence[int], tag: str, log=print) -> path
                         fh.write(json.dumps(it, default=str) + "\n")
                         n += 1
             log("  slice %s %s: %d rows kept (%.0fs)" % (plate, kind, n, time.time() - t0))
-    (d / "stamp.json").write_text(json.dumps(stamp))
-    return d
+    (tmp / "stamp.json").write_text(json.dumps(stamp))
+    try:
+        os.rename(tmp, k)           # atomic: the folder is whole or absent
+    except OSError:                 # lost a race to an identical build
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+        if not _complete(k):
+            raise
+    _prune_keyed(k.parent, k)
+    return k
 
 
 def load_slices(d: pathlib.Path) -> Dict[str, List[dict]]:
@@ -554,7 +633,7 @@ def reparse_arm(plate: str, arm: str, tag: str, work: pathlib.Path, count_pages:
     """Development convenience (`--reuse`): re-read an arm's saved MusicXML with the CURRENT parser; the verdict-side
     numbers (control, red bars) are kept from the arm's own run."""
     old = json.loads((work / ("%s.%s.symbols.json" % (plate, arm))).read_text())
-    rec = load_slices(slice_dir(plate, tag))
+    rec = load_slices(sample_slice_dir(plate, tag))
     sym = parse_symbols((work / ("%s.%s.musicxml" % (plate, arm))).read_text(), glyph_boxes(rec["observations"]))
     cp = set(count_pages)
     old["hosts"] = [h for h in sym["hosts"] if h["page"] is None or h["page"] in cp]
@@ -574,7 +653,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
     gather_prov: Dict[str, Any] = {}
     if mode == "adjudicate":
         from .review import rerun as RR
-        rec = load_slices(slice_dir(plate, tag))
+        rec = load_slices(sample_slice_dir(plate, tag))
         stored = _live(rec["verdicts"], ("duration", "rest_is_not_a_rest"))
         boxes = glyph_boxes(rec["observations"])
         glyph_obs = [o for o in rec["observations"] if o.get("quantity") == "glyph_box"]
