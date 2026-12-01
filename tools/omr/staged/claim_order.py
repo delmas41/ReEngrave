@@ -57,7 +57,7 @@ Sean's 2.239 r2 tile 7 must show as SPLIT-ACROSS-CLAIM; (e) this module's canvas
 ROADMAP 2.378 stage 1 (2026-12-01): THE ORDER AS DATA. `CLAIM_ORDER` (section 1b) is ONE list, one entry per claimant, in the order the code tries them TODAY; `check()` is a
 derived check (wired as a question in `wiring --check`) that turns red when the gather call order, `stroke_owner.TIERS` / `CONSUMERS` or `LAYERS` disagree with it, when a
 reader asks for a claim filed after it runs, when a reader that can stand on another's ink does not ask it, or when two tier-0 claimants are ordered only by a key string. Today's
-real disagreements are `ACCEPTED_GAPS`, each with its reason; nothing in the pipeline reads the list yet (stage 2). `python3 -m tools.omr.staged.claim_order list` prints it.
+real disagreements are `ACCEPTED_GAPS`, each with its reason; since 2.378 stage 2 the stroke owner's settle TAKES ITS RANK from the list (`ranking`, `Ranking`, `claimant_of`; the default rank is today's order exactly; `OMR_CLAIM_ORDER_FILE` hands the bench another). `python3 -m tools.omr.staged.claim_order list` prints it.
 
 CONVENTION ASSUMED: the layer order above and the 20 px piece floor. WHAT WOULD FALSIFY IT: a tile of an ORDER-VIOLATION where the later
 layer is right (the ink really is that mark). NOT CONFIRMED by Sean: his tiles under out/print/2.241-tiles are the test.
@@ -164,7 +164,7 @@ def code_agrees(early: int, late: int) -> bool:
 
 # ───────────────────────────── 1b. THE ORDER AS DATA (ROADMAP 2.378 stage 1) ─────────────────────────────
 #
-# PATH: STAGED (data + a derived check; NOTHING in the pipeline reads this yet -- stage 2 of 2.378 will let the stroke owner rank from it).
+# PATH: STAGED (data + a derived check; since 2.378 stage 2 the stroke owner's settle ranks its claims from this list: `Ranking`, section 2b below).
 #
 # `LAYERS` above is the plan's order. `CLAIM_ORDER` below is what the code does TODAY, one entry per claimant, in the order a stroke's claimants are
 # tried at the settle (`adjudicators/stroke_owner._cell_view` / `stroke_owner._settle`, `page_ledger.pool`: sorted by (tier, key string); inside tier 0 the
@@ -205,6 +205,7 @@ class Claimant:
     key_kind: str = ""                          # the kind of the settle's sort key inside its tier: "glyph" (a detector box), "obs" (a filed row), "page_head"
     ranked_over: Tuple[Tuple[str, str], ...] = ()   # ((other claimant, "module:predicate"), ...): an ORDER RULE that puts this one above `other` when the predicate is on
     note: str = ""
+    row_reader: str = ""                        # 2.378 stage 2: the `reader` string of the rows it files (`record.READERS`), only where two claimants file ONE owner (the clef, the key): how the settle tells them apart
 
     @property
     def read_at(self) -> str:
@@ -230,17 +231,18 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
     Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "rect", ("meter",), 0, True,
              flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
     Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "rect", ("clef",), 0, True,
-             flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",),
+             flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
              asks=("key_signature", "meter", "leading_column", "bracket"), asks_from=("gather_clef_pagewide", "owned"),
              asks_note="reads the RAW page, not the page minus claimed ink; never asks the barline or the slur"),
     Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "rect", ("leading_column",), 0, True,
              flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
     Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "rect", ("key_signature",), 0, True,
-             flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column")),
+             flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
     Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "rect", ("key_signature",), 0, True,
-             flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",)),
+             flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
     Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "rect", ("clef",), 0, True,
-             flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",)),
+             flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
+             row_reader="cv_clef_slot_claim"),
     Claimant("word", "words, dynamic letters, bar numbers, instrument names", ("word",), "gather_page_claims", GATHER, "rect", ("word",), 0, True,
              flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
              asks_note="only for a heading above the first staff or below the last, and it reads the arc traces' rows there; an in-staff word asks no claim",
@@ -380,6 +382,150 @@ ACCEPTED_GAPS: Dict[str, Gap] = {
 }
 
 
+# ── 2b. the rank the settle takes from the list (ROADMAP 2.378 stage 2) ─────────────────────────────────────────────
+
+#: the one environment variable of the bench (ROADMAP 2.378 stage 2; no behaviour flag, no default flip): the path of a JSON file holding a list of claimant
+#: NAMES (`NAMES`, each exactly once, or `{"order": [...]}`). Unset or empty = `CLAIM_ORDER` as written. Read by `ranking()` only.
+ENV_ORDER = "OMR_CLAIM_ORDER_FILE"
+
+
+def order_from_names(names: Sequence[str]) -> Tuple[Claimant, ...]:
+    """`CLAIM_ORDER` re-listed in `names`. Every claimant exactly once: a bench order that drops or invents one is refused, never half-read."""
+    names = list(names)
+    ent = {c.name: c for c in CLAIM_ORDER}
+    bad = [n for n in names if n not in ent]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    miss = [n for n in NAMES if n not in names]
+    if bad or dup or miss:
+        raise ValueError("a claim order names every claimant of CLAIM_ORDER exactly once (unknown: %s, twice: %s, missing: %s)" % (bad, dup, miss))
+    return tuple(ent[n] for n in names)
+
+
+def load_order_file(path: Any) -> Tuple[Claimant, ...]:
+    """The order a bench file names (`ENV_ORDER`): a JSON list of claimant names, or an object with the list under `order`."""
+    data = json.loads(pathlib.Path(path).read_text())
+    if isinstance(data, dict):
+        data = data.get("order")
+    if not isinstance(data, list) or not all(isinstance(n, str) for n in data):
+        raise ValueError("%s: expected a JSON list of claimant names (or {\"order\": [...]})" % path)
+    return order_from_names(data)
+
+
+class _Ident:
+    """How the settle tells ONE candidate claim to its claimant. Identification does not depend on the order (an order only permutes the same claimants):
+    a detector box (key `glyph/...`) is the settle claimant of its family; a page head (`page_head/...`) and a found whole rest (`found_whole_rest/...`) are
+    theirs; a filed row (`obs:...`) is the claimant of its owner family, told apart by the row's reader where two claimants file one owner (the clef, the key)."""
+
+    def __init__(self) -> None:
+        self.settle: Dict[str, str] = {}
+        self.rows: Dict[str, List[Claimant]] = {}
+        for c in CLAIM_ORDER:
+            if not isinstance(c.tier, int):
+                continue
+            for f in c.families:
+                if c.reader == SETTLE:
+                    self.settle.setdefault(f, c.name)
+                else:
+                    self.rows.setdefault(f, []).append(c)
+
+
+_IDENT: List[_Ident] = []
+
+
+def claimant_of(family: str, key: str, reader: str = "") -> Optional[str]:
+    """The name in `CLAIM_ORDER` of the claimant that filed a candidate: `(family, key, the row's reader)`. None = no claimant of the list (a consumer's mark,
+    a family the list does not know). Pure."""
+    if not _IDENT:
+        _IDENT.append(_Ident())
+    t = _IDENT[0]
+    if key.startswith("glyph/"):
+        return t.settle.get(family)
+    if key.startswith("page_head/"):
+        return "page_heads"
+    if key.startswith("found_whole_rest/"):
+        return "whole_rest"
+    rows = t.rows.get(family)
+    if rows:
+        if len(rows) > 1:
+            for c in rows:
+                if c.row_reader and c.row_reader == reader:
+                    return c.name
+        return rows[0].name
+    return t.settle.get(family)
+
+
+def _shares_rank(a: Claimant, b: Claimant) -> bool:
+    """Two claimants listed NEXT TO EACH OTHER that the settle has never ordered against each other keep today's order between them (the key string) instead of
+    a rank: one reader's two kinds of rows (the words and the brackets `gather_page_claims` files together, interleaved), the detector boxes of one tier
+    (a dot and a dynamic letter are tried together), the consumers."""
+    if a.tier == CONSUMER and b.tier == CONSUMER:
+        return True
+    if isinstance(a.tier, int) and a.tier == b.tier:
+        if a.tier >= 1:
+            return True
+        return a.reader != SETTLE and a.reader == b.reader
+    return False
+
+
+class Ranking:
+    """The rank the settle takes from an order (a list of `Claimant`): `rank[name]` = the index of its group; claimants that share a rank (`_shares_rank`) are
+    ordered by key string as before. `of(...)` = the rank of one candidate claim; the settle sorts by `(rank, key)`. Built once per order, pure.
+
+    A candidate no claimant of the list claims as: a filed area claim of an unknown family stands with the LAST tier-0 claimant (it was a tier-0 claim before; its
+    place among the others by filing time is not expressible -- not met on any default path); anything else stands LAST (the consumers' and unknown marks'
+    place before: tier 99)."""
+
+    def __init__(self, order: Sequence[Claimant]) -> None:
+        self.names: Tuple[str, ...] = tuple(c.name for c in order)
+        self.rank: Dict[str, int] = {}
+        g = -1
+        prev: Optional[Claimant] = None
+        for c in order:
+            if prev is None or not _shares_rank(prev, c):
+                g += 1
+            self.rank[c.name] = g
+            prev = c
+        self.last: int = g + 1
+        t0 = [self.rank[c.name] for c in order if c.tier == 0]
+        self.last_area: int = max(t0) if t0 else 0
+
+    def of(self, family: str, key: str, area: bool = False, claimant: Optional[str] = None, reader: str = "") -> int:
+        name = claimant if claimant else claimant_of(family, key, reader)
+        if name is not None and name in self.rank:
+            return self.rank[name]
+        return self.last_area if area else self.last
+
+    def of_candidate(self, c: Dict[str, Any]) -> int:
+        """The rank of a candidate dict (`stroke_owner.own_strokes`' entries: key, family, how, and `claimant` when the settle filed it)."""
+        return self.of(str(c.get("family") or ""), str(c.get("key") or ""), c.get("how") == "area", c.get("claimant") or None)
+
+
+_RANKINGS: Dict[Any, Ranking] = {}
+
+
+def ranking(order: Optional[Sequence[Claimant]] = None) -> Ranking:
+    """The `Ranking` the settle uses: `order` when given (the function argument of the bench), else the file `ENV_ORDER` names, else `CLAIM_ORDER`."""
+    if order is not None:
+        return Ranking(order)
+    path = os.environ.get(ENV_ORDER, "").strip()
+    if not path:
+        if None not in _RANKINGS:
+            _RANKINGS[None] = Ranking(CLAIM_ORDER)
+        return _RANKINGS[None]
+    st = os.stat(path)
+    k = (path, st.st_mtime_ns, st.st_size)
+    if k not in _RANKINGS:
+        _RANKINGS[k] = Ranking(load_order_file(path))
+    return _RANKINGS[k]
+
+
+def legacy_sort_key(tiers: Sequence[Sequence[str]], family: str, key: str, area: bool = False) -> Tuple[int, str]:
+    """What the settle sorted by BEFORE stage 2: `(the family's tier in stroke_owner.TIERS, the key string)`, a family of no tier = 0 if it is an area claim else
+    99. Kept only so the identity control can say, claim by claim, that the list's default rank orders exactly as this did."""
+    t = {f: i for i, fs in enumerate(tiers) for f in fs}
+    return (t.get(family, 0 if area else 99), key)
+
+
 # ── the derivations ──────────────────────────────────────────────────────────────────────────────────────────────
 
 _STAGED_DIR = pathlib.Path(__file__).resolve().parent
@@ -403,6 +549,26 @@ def _func(tree: ast.Module, name: str) -> Optional[ast.FunctionDef]:
 def _callee(call: ast.Call) -> Optional[str]:
     f = call.func
     return f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else None
+
+
+#: ROADMAP 2.378 stage 2: where the settle's rank is handed down (file under `staged/`, function, the call inside it, the keyword the rank travels by). The check reads
+#: each from the AST: a call that stops passing the rank means the settle no longer takes its order from the list.
+SETTLE_RANK_WIRING: Tuple[Tuple[str, str, str, str], ...] = (
+    ("adjudicators/stroke_owner.py", "_settle_view", "own_strokes", "rank"),
+    ("adjudicators/stroke_owner.py", "_page_ledger", "pool", "rank"),
+    ("stroke_owner.py", "own_strokes", "own_strokes", "rank"),            # the settle's own recursion (the beam-ink head pass)
+)
+
+
+def settle_reads_rank(root: Optional[pathlib.Path] = None) -> Dict[str, bool]:
+    """`{"file:function>call": whether that call passes the keyword}` for each entry of `SETTLE_RANK_WIRING`, read from the source under `root` (default: this tree)."""
+    root = root or _STAGED_DIR
+    out: Dict[str, bool] = {}
+    for rel, fname, callee, kw in SETTLE_RANK_WIRING:
+        fn = _func(_tree(root / rel), fname)
+        calls = [n for n in ast.walk(fn) if isinstance(n, ast.Call) and _callee(n) == callee] if fn is not None else []
+        out["%s:%s>%s" % (rel, fname, callee)] = bool(calls) and all(any(k.arg == kw for k in n.keywords) for n in calls)
+    return out
 
 
 def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None) -> List[Tuple[str, int]]:
@@ -481,7 +647,8 @@ def key_kinds_sort_order() -> Dict[str, str]:
 
 def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequence[str]] = None, tiers: Optional[Sequence[Sequence[str]]] = None,
              consumers: Optional[Sequence[str]] = None, layers: Optional[Sequence[Tuple[str, Tuple[str, ...], str]]] = None,
-             contentions: Optional[Sequence[Tuple[str, str, str]]] = None, derive_flags: bool = True) -> Dict[str, str]:
+             contentions: Optional[Sequence[Tuple[str, str, str]]] = None, derive_flags: bool = True,
+             settle_wiring: Optional[Dict[str, bool]] = None) -> Dict[str, str]:
     """`{finding id: plain sentence}` for every disagreement between `order` (default `CLAIM_ORDER`) and the code. The overrides let a control plant a fault:
     `calls` = the gather call sequence (default: read from gather.py's AST), `tiers` / `consumers` / `layers` = what to compare against."""
     from . import stroke_owner as SO
@@ -544,6 +711,38 @@ def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequ
         if lx is not None and ly is not None and lx > ly:
             out["b:layers:%s>%s" % (layers[lx][0], layers[ly][0])] = "LAYERS puts %s before %s; the settle tries them the other way (%s before %s)" % (
                 layers[ly][0], layers[lx][0], x.name, y.name)
+    # (s) 2.378 stage 2: the settle takes its rank from this list, and the rank it takes orders the families as TIERS does
+    wired = settle_reads_rank() if settle_wiring is None else dict(settle_wiring)
+    for k_, ok in sorted(wired.items()):
+        if not ok:
+            out["s:wired:%s" % k_] = "the settle no longer hands the claim-order rank to %s (it would sort by TIERS and the key string again, not by this list)" % k_
+    rk = Ranking(order)
+    in_tiers = [c for c in order if isinstance(c.tier, int)]
+    for i_, x in enumerate(in_tiers):
+        for y in in_tiers[i_ + 1:]:
+            if x.tier == y.tier and x.tier >= 1 and rk.rank[x.name] != rk.rank[y.name]:
+                out["s:rank:tie:%s=%s" % (x.name, y.name)] = "%s and %s stand at the same tier (%s) and the settle has always tried them together (key string); the list ranks them apart" % (
+                    x.name, y.name, x.tier)
+            elif x.tier < y.tier and rk.rank[x.name] >= rk.rank[y.name]:
+                out["s:rank:order:%s<%s" % (x.name, y.name)] = "%s (tier %s) is tried before %s (tier %s) by TIERS; the list ranks them %s" % (
+                    x.name, x.tier, y.name, y.tier, "together" if rk.rank[x.name] == rk.rank[y.name] else "the other way")
+            elif x.tier > y.tier:
+                out["s:rank:order:%s>%s" % (x.name, y.name)] = "%s (tier %s) is listed before %s (tier %s): TIERS tries the lower tier first" % (x.name, x.tier, y.name, y.tier)
+    by_owner: Dict[str, List[Claimant]] = {}
+    for c in in_tiers:
+        if c.reader != SETTLE:
+            for f in c.families:
+                by_owner.setdefault(f, []).append(c)
+    for f, cs_ in sorted(by_owner.items()):
+        if len(cs_) > 1 and (len({c.row_reader for c in cs_}) != len(cs_) or any(not c.row_reader for c in cs_)):
+            out["x:row_reader:%s" % f] = "%s files owner %s, so the settle tells them apart by the reader of their rows, and CLAIM_ORDER does not give each one its own" % (
+                "/".join(c.name for c in cs_), f)
+    if derive_flags:
+        from . import record as R_
+        known = {v for k_, v in vars(R_.READERS).items() if not k_.startswith("_") and isinstance(v, str)}
+        for c in order:
+            if c.row_reader and c.row_reader not in known:
+                out["x:row_reader:%s" % c.name] = "%s says its rows carry reader %r, which record.READERS does not hold" % (c.name, c.row_reader)
     kinds = key_kinds_sort_order()
     t0 = [c for c in order if c.tier == 0]
     for x in t0:

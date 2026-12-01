@@ -111,7 +111,7 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
         else:
             inside = tuple(o for o, pb in sorted(page.items()) if x0 <= (pb[0] + pb[2]) / 2.0 <= x1 and y0 <= (pb[1] + pb[3]) / 2.0 <= y1)
         if inside:
-            out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
+            out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True, reader=str(getattr(r, "reader", "") or "")))
     if page_claim_takes_its_strokes():
         out += _neighbour_staff_areas(ev, cell, page, {c.key for c in out})
     return out
@@ -158,7 +158,7 @@ def _neighbour_staff_areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]
             inside = tuple(o for o, pb in sorted(page.items()) if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1
                            and (pb[3] <= band[0] or pb[1] >= band[1]))
             if inside:
-                out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True))
+                out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True, reader=str(getattr(r, "reader", "") or "")))
     return out
 
 
@@ -222,7 +222,7 @@ def _layer_claims(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> Lis
         for x0, y0, x1, y1 in rects:
             inside |= {o for o, pb in page.items() if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1}
         if inside:
-            out.append(SO.Claim(r.id, owner, owner, tuple(sorted(inside)), (), r.id, area=True))
+            out.append(SO.Claim(r.id, owner, owner, tuple(sorted(inside)), (), r.id, area=True, reader=str(getattr(r, "reader", "") or "")))
     return out
 
 
@@ -632,13 +632,21 @@ def _false_heads(ev: Evidence, claims: List[SO.Claim]) -> frozenset:
     return frozenset(out)
 
 
-def _settle_view(view: Dict[str, Any], vetoes: Optional[Dict[str, SO.Veto]]) -> Dict[str, Any]:
-    """`own_strokes` over a `_cell_view` with the box vetoes the caller read (`shape_vetoes`, in the decision's own body)."""
+def _rank(order: Optional[Any] = None) -> Any:
+    """ROADMAP 2.378 stage 2: the claim order the settle takes its rank from -- `claim_order.CLAIM_ORDER` as written, unless the bench hands another (`order`, a
+    list of `claim_order.Claimant`, the function argument all the way down) or names a file (`OMR_CLAIM_ORDER_FILE`). Never a flag: the default is today's order."""
+    from .. import claim_order as CO
+    return CO.ranking(order)
+
+
+def _settle_view(view: Dict[str, Any], vetoes: Optional[Dict[str, SO.Veto]], order: Optional[Any] = None) -> Dict[str, Any]:
+    """`own_strokes` over a `_cell_view` with the box vetoes the caller read (`shape_vetoes`, in the decision's own body), claims tried in the rank of `_rank(order)`."""
     from .rhythm import beams_from_strokes_enabled
     view = dict(view, shaped=vetoes is not None, vetoes=vetoes)
     view["owned"] = SO.own_strokes(view["inks"], view["claims"], tiers=view["tiers"], acc_bar_clear_of_note=beams_from_strokes_enabled(),   # 2.202f
                                    vetoes=vetoes, beam_ink_free=SO.beam_ink_enabled(),       # 2.365 (flag OFF: as before)
-                                   false_heads=view.get("false_heads") or frozenset())        # 2.366 (b) (flag OFF: empty)
+                                   false_heads=view.get("false_heads") or frozenset(),        # 2.366 (b) (flag OFF: empty)
+                                   rank=_rank(order))                                         # 2.378 stage 2
     return view
 
 
@@ -667,18 +675,21 @@ def clear_page_memo() -> None:
     _PAGE_MEMO["pages"] = {}
 
 
-def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
+def _page_ledger(ev: Evidence, cell, order: Optional[Any] = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.284 (`OMR_PAGE_LEDGER_OWNS`): the page's one settle -- every cell of the page's own view pooled per linked page stroke
-    (`page_ledger.pool`) -- computed once for the page and memoised on this log. None where the page carries no link (a gather without the flag)."""
+    (`page_ledger.pool`) -- computed once for the page and memoised on this log (and this claim order: 2.378 stage 2, `_rank(order)`). None where the page carries
+    no link (a gather without the flag)."""
     from .. import page_ledger as PL
     from ..adjudicate import Evidence as _Ev, REGISTRY
     log = ev.log
+    rk = _rank(order)
     if _PAGE_MEMO["log"] is not log:
         _PAGE_MEMO["log"] = log
         _PAGE_MEMO["pages"] = {}
     pg = cell.page
-    if pg in _PAGE_MEMO["pages"]:
-        return _PAGE_MEMO["pages"][pg]
+    memo_key = (pg, rk.names)                      # a page settled under another order is another settle
+    if memo_key in _PAGE_MEMO["pages"]:
+        return _PAGE_MEMO["pages"][memo_key]
     spec = REGISTRY[Q.STROKE_OWNER]
     views: Dict[Any, Dict[int, Any]] = {}
     links: Dict[Any, Dict[int, Tuple[int, float]]] = {}
@@ -693,17 +704,17 @@ def _page_ledger(ev: Evidence, cell) -> Optional[Dict[str, Any]]:
         v = _cell_view(e2, c)
         if v is None:
             continue
-        v = _settle_view(v, shape_vetoes(e2, c, v["inks"], v["claims"]) if SO.owner_shape_enabled() else None)
+        v = _settle_view(v, shape_vetoes(e2, c, v["inks"], v["claims"]) if SO.owner_shape_enabled() else None, order)
         views[c.to_key()] = v["owned"]
         links[c.to_key()] = lk
         false_heads |= v.get("false_heads") or frozenset()
         tiers_all[0] = tuple(dict.fromkeys(tiers_all[0] + tuple(v["tiers"][0])))
     if not views:
-        _PAGE_MEMO["pages"][pg] = None
+        _PAGE_MEMO["pages"][memo_key] = None
         return None
-    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads), barline_first=page_claim_takes_its_strokes())
+    owned, census = PL.pool(views, links, tiers_all, false_heads=frozenset(false_heads), barline_first=page_claim_takes_its_strokes(), rank=rk)
     res = dict(owned=owned, census=census)
-    _PAGE_MEMO["pages"][pg] = res
+    _PAGE_MEMO["pages"][memo_key] = res
     return res
 
 
