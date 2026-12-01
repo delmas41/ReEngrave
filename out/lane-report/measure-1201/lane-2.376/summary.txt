@@ -1,0 +1,14 @@
+lane-2.376 (origin tip 29f143a24, merged with origin/main db462d5f6 in a throwaway worktree, not pushed)
+flag OMR_BARLINE_INK_FIRST. It is a GATHER flag: lane_report REFUSES --from adjudicate, so run as --from gather --cell-map master --tag 20261127-night --workers 2 (fresh gather, both arms). 2026-12-01 10:37 - 14:26 (13745 s)
+raw output (durable): /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/out-2.376 and out-2.376-p3p10 (work/ holds the MusicXML of both arms); the lane worktree wt-2.376 sits beside them
+FROZEN SAMPLE (Litolff 2,4,6,8,9,10,11,16; Brahms 0,4,5,8,12,14,19,25), from the exported file:
+  Litolff: NOTHING CHANGED. red bars 128 -> 128, notes not written 2044 -> 2044.
+  Brahms : notes -16, rests +3 -4, accidentals -8, flags -16, articulations -16, blue +7 -1, words +10; red bars 95 -> 98; notes not written 2941 -> 2958.
+           ALL 77 changes are on page 25 system 0 staff 3 (cells 25/0/3/1, /6, /7 ...): eighth notes with their flags, staccato dots and accidentals lost, 10 words gained ("clef?" / unread). A page the lane never touched; a LOSS to look at.
+  judged right->wrong 0, unwritten->wrong 0 (311 Litolff / 263 Brahms tiles). judged score TOTAL identical ON and OFF (Litolff 131 right/10 wrong; Brahms 90/3), files judged_*.txt.
+CONTROL: re-gather mode, OFF==record NOT CHECKED (no saved verdicts); both arms same tree.
+EXTRA (own run, Brahms 3 and 10 plus context p0; out-2.376-p3p10; custom sample json in the raw folder, NOT the frozen sample):
+  file: notes +22, accidentals +6, dots +4, flags +9, ties +4, slurs +12, pitches ~32 (changed), words +1 -21, clefs +2 -1, keys +2 -1, meters +2 -1; red bars 30 -> 29; notes not written 948 -> 926.
+  p10 staff 10/1/3: the red unread-clef word ("clef?" at 10/1/3/3) is gone and a clef is written; the 22 new notes are on p10 (no p10 pitch moved: they were unwritten OFF).
+  p3: a bass clef (F4) is written where OFF carried tenor (C4); ALL 32 pitches that moved are p3 system 1 staff 3, cells 2,3,5,6,7,8,9 (tenor -> bass, e.g. E4->A3, A4->D4, C5->F4). Sean's 2026-12-01 DECISIONS line (db462d5f6) says it IS a bass clef.
+  judged right->wrong 0, unwritten->wrong 0 (211 tiles).

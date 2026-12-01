@@ -1,0 +1,102 @@
+brahms p3 3/1/3/2  pitch changed A-12 (was E-13)
+brahms p3 3/1/3/2  pitch changed A3 (was E4)
+brahms p3 3/1/3/2  pitch changed B2 (was F3)
+brahms p3 3/1/3/2  pitch changed B3 (was F4)
+brahms p3 3/1/3/2  pitch changed C3 (was G3)
+brahms p3 3/1/3/2  pitch changed C4 (was G4)
+brahms p3 3/1/3/2  pitch changed D3 (was A-13)
+brahms p3 3/1/3/2  pitch changed D3 (was A-13)
+brahms p3 3/1/3/2  pitch changed D4 (was A-14)
+brahms p3 3/1/3/2  pitch changed D4 (was A-14)
+brahms p3 3/1/3/3  pitch changed G2 (was D3)
+brahms p3 3/1/3/3  pitch changed G3 (was D4)
+brahms p3 3/1/3/5  pitch changed D-13 (was A-13)
+brahms p3 3/1/3/5  pitch changed D-14 (was A-14)
+brahms p3 3/1/3/6  pitch changed D-12 (was A-12)
+brahms p3 3/1/3/6  pitch changed D-13 (was A-13)
+brahms p3 3/1/3/6  pitch changed D3 (was A3)
+brahms p3 3/1/3/6  pitch changed D4 (was A4)
+brahms p3 3/1/3/7  pitch changed D2 (was A2)
+brahms p3 3/1/3/7  pitch changed D3 (was A3)
+brahms p3 3/1/3/7  pitch changed F3 (was C4)
+brahms p3 3/1/3/7  pitch changed F4 (was C5)
+brahms p3 3/1/3/8  pitch changed C2 (was G2)
+brahms p3 3/1/3/8  pitch changed C3 (was G3)
+brahms p3 3/1/3/8  pitch changed D2 (was A-12)
+brahms p3 3/1/3/8  pitch changed D3 (was A-13)
+brahms p3 3/1/3/8  pitch changed E-12 (was B-12)
+brahms p3 3/1/3/8  pitch changed E-13 (was B-13)
+brahms p3 3/1/3/8  pitch changed F2 (was C3)
+brahms p3 3/1/3/8  pitch changed F3 (was C4)
+brahms p3 3/1/3/9  pitch changed G2 (was D3)
+brahms p3 3/1/3/9  pitch changed G3 (was D4)
+brahms p10 10/1/2/4  words lost unread note
+brahms p10 10/1/2/4  words lost unread note
+brahms p10 10/1/2/4  words lost unread note
+brahms p10 10/1/2/5  words lost unread note
+brahms p10 10/1/2/5  words lost unread note
+brahms p10 10/1/2/6  words lost unread note
+brahms p10 10/1/2/6  words lost unread note
+brahms p10 10/1/2/6  words lost unread note
+brahms p10 10/1/2/7  words lost unread note
+brahms p10 10/1/2/7  words lost unread note
+brahms p10 10/1/2/7  words lost unread note
+brahms p10 10/1/3/3  accidental gained sharp
+brahms p10 10/1/3/3  accidental gained sharp
+brahms p10 10/1/3/3  flag gained eighth
+brahms p10 10/1/3/3  flag gained eighth
+brahms p10 10/1/3/3  flag gained eighth
+brahms p10 10/1/3/3  note gained eighth
+brahms p10 10/1/3/3  note gained eighth
+brahms p10 10/1/3/3  note gained eighth
+brahms p10 10/1/3/3  note gained quarter
+brahms p10 10/1/3/3  slur gained start
+brahms p10 10/1/3/3  slur gained stop
+brahms p10 10/1/3/3  words lost clef?
+brahms p10 10/1/3/3  words gained unread note
+brahms p10 10/1/3/4  accidental gained sharp
+brahms p10 10/1/3/4  dot gained .
+brahms p10 10/1/3/4  flag gained eighth
+brahms p10 10/1/3/4  note gained eighth
+brahms p10 10/1/3/4  note gained half
+brahms p10 10/1/3/4  note gained quarter
+brahms p10 10/1/3/4  note gained quarter
+brahms p10 10/1/3/4  slur gained start
+brahms p10 10/1/3/4  slur gained start
+brahms p10 10/1/3/4  tie gained start
+brahms p10 10/1/3/4  tie gained stop
+brahms p10 10/1/3/5  accidental gained sharp
+brahms p10 10/1/3/5  dot gained .
+brahms p10 10/1/3/5  dot gained .
+brahms p10 10/1/3/5  flag gained eighth
+brahms p10 10/1/3/5  note gained eighth
+brahms p10 10/1/3/5  note gained half
+brahms p10 10/1/3/5  note gained quarter
+brahms p10 10/1/3/5  note gained quarter
+brahms p10 10/1/3/5  slur gained start
+brahms p10 10/1/3/5  slur gained stop
+brahms p10 10/1/3/5  slur gained stop
+brahms p10 10/1/3/5  tie gained start
+brahms p10 10/1/3/6  accidental gained sharp
+brahms p10 10/1/3/6  dot gained .
+brahms p10 10/1/3/6  flag gained eighth
+brahms p10 10/1/3/6  flag gained eighth
+brahms p10 10/1/3/6  note gained eighth
+brahms p10 10/1/3/6  note gained eighth
+brahms p10 10/1/3/6  note gained half
+brahms p10 10/1/3/6  note gained quarter
+brahms p10 10/1/3/6  note gained quarter
+brahms p10 10/1/3/6  slur gained start
+brahms p10 10/1/3/6  slur gained stop
+brahms p10 10/1/3/6  slur gained stop
+brahms p10 10/1/3/6  tie gained stop
+brahms p10 10/1/3/7  accidental gained sharp
+brahms p10 10/1/3/7  flag gained eighth
+brahms p10 10/1/3/7  flag gained eighth
+brahms p10 10/1/3/7  note gained eighth
+brahms p10 10/1/3/7  note gained eighth
+brahms p10 10/1/3/7  note gained half
+brahms p10 10/1/3/7  note gained quarter
+brahms p10 10/1/3/7  note gained quarter
+brahms p10 10/1/3/7  slur gained start
+brahms p10 10/1/3/7  slur gained stop

@@ -1,0 +1,22 @@
+  gather brahms off pages [0, 3, 10] ...
+  gather brahms on pages [0, 3, 10] ...
+LANE REPORT  OMR_BARLINE_INK_FIRST (OFF=0 ON=1)  --from gather
+  OMR_BARLINE_INK_FIRST: read in staged/barline_ink.py, staged/clef_pagewide.py, staged/gather.py -> GATHER
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/sample-2.376-p3p10.json (a development control)
+  cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms
+
+brahms  pages [3, 10]  (1912 notes+rests OFF, 1934 ON, 1912 paired)
+  file:   notes +22 | accidentals +6 | dots +4 | flags +9 | ties +4 | slurs +12 | pitches ~32 | words +1 -21 | clefs +2 -1 | keys +2 -1 | meters +2 -1
+  red bars 30 -> 29 | notes not written 948 -> 926
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (211 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 3 (at another id than asked 2) | by id key, no position 379 | position but no mark here 31
+  NOT JUDGED: 102 changed places no tile of Sean's covers (0 are covered; 18 have no page place): accidental 6, dot 4, flag 9, note 22, pitch 32, slur 12, tie 4, words 13 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 3749 s
+EXIT 0
+DONE

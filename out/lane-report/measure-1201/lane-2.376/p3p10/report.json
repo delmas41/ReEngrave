@@ -1,0 +1,250 @@
+{
+ "flags": [
+  [
+   "OMR_BARLINE_INK_FIRST",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "brahms": {
+   "pages": [
+    3,
+    10
+   ],
+   "counts": {
+    "note": {
+     "gained": 22,
+     "lost": 0,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 9,
+     "lost": 0,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 6,
+     "lost": 0,
+     "changed": 0
+    },
+    "slur": {
+     "gained": 12,
+     "lost": 0,
+     "changed": 0
+    },
+    "dot": {
+     "gained": 4,
+     "lost": 0,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 4,
+     "lost": 0,
+     "changed": 0
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 32
+    },
+    "clef": {
+     "gained": 2,
+     "lost": 1,
+     "changed": 0
+    },
+    "key": {
+     "gained": 2,
+     "lost": 1,
+     "changed": 0
+    },
+    "time": {
+     "gained": 2,
+     "lost": 1,
+     "changed": 0
+    },
+    "words": {
+     "gained": 1,
+     "lost": 21,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    1912,
+    1934
+   ],
+   "paired": 1912,
+   "red_bars": [
+    30,
+    29
+   ],
+   "notes_not_written": [
+    948,
+    926
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 211,
+    "matched": {
+     "off": {
+      "key": 379,
+      "place_no_mark": 31,
+      "place": 3,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 379,
+      "place_no_mark": 31,
+      "place": 3,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    10.4,
+    10.3
+   ],
+   "unjudged": {
+    "n": 102,
+    "judged": 0,
+    "no_place": 18,
+    "by_kind": {
+     "note": 22,
+     "flag": 9,
+     "accidental": 6,
+     "slur": 12,
+     "dot": 4,
+     "tie": 4,
+     "pitch": 32,
+     "words": 13
+    },
+    "places": [
+     "brahms p3 3/1/3/2  pitch changed A-12 (was E-13)",
+     "brahms p3 3/1/3/2  pitch changed A3 (was E4)",
+     "brahms p3 3/1/3/2  pitch changed B2 (was F3)",
+     "brahms p3 3/1/3/2  pitch changed B3 (was F4)",
+     "brahms p3 3/1/3/2  pitch changed C3 (was G3)",
+     "brahms p3 3/1/3/2  pitch changed C4 (was G4)",
+     "brahms p3 3/1/3/2  pitch changed D3 (was A-13)",
+     "brahms p3 3/1/3/2  pitch changed D3 (was A-13)",
+     "brahms p3 3/1/3/2  pitch changed D4 (was A-14)",
+     "brahms p3 3/1/3/2  pitch changed D4 (was A-14)",
+     "brahms p3 3/1/3/3  pitch changed G2 (was D3)",
+     "brahms p3 3/1/3/3  pitch changed G3 (was D4)",
+     "brahms p3 3/1/3/5  pitch changed D-13 (was A-13)",
+     "brahms p3 3/1/3/5  pitch changed D-14 (was A-14)",
+     "brahms p3 3/1/3/6  pitch changed D-12 (was A-12)",
+     "brahms p3 3/1/3/6  pitch changed D-13 (was A-13)",
+     "brahms p3 3/1/3/6  pitch changed D3 (was A3)",
+     "brahms p3 3/1/3/6  pitch changed D4 (was A4)",
+     "brahms p3 3/1/3/7  pitch changed D2 (was A2)",
+     "brahms p3 3/1/3/7  pitch changed D3 (was A3)",
+     "brahms p3 3/1/3/7  pitch changed F3 (was C4)",
+     "brahms p3 3/1/3/7  pitch changed F4 (was C5)",
+     "brahms p3 3/1/3/8  pitch changed C2 (was G2)",
+     "brahms p3 3/1/3/8  pitch changed C3 (was G3)",
+     "brahms p3 3/1/3/8  pitch changed D2 (was A-12)",
+     "brahms p3 3/1/3/8  pitch changed D3 (was A-13)",
+     "brahms p3 3/1/3/8  pitch changed E-12 (was B-12)",
+     "brahms p3 3/1/3/8  pitch changed E-13 (was B-13)",
+     "brahms p3 3/1/3/8  pitch changed F2 (was C3)",
+     "brahms p3 3/1/3/8  pitch changed F3 (was C4)",
+     "brahms p3 3/1/3/9  pitch changed G2 (was D3)",
+     "brahms p3 3/1/3/9  pitch changed G3 (was D4)",
+     "brahms p10 10/1/2/4  words lost unread note",
+     "brahms p10 10/1/2/4  words lost unread note",
+     "brahms p10 10/1/2/4  words lost unread note",
+     "brahms p10 10/1/2/5  words lost unread note",
+     "brahms p10 10/1/2/5  words lost unread note",
+     "brahms p10 10/1/2/6  words lost unread note",
+     "brahms p10 10/1/2/6  words lost unread note",
+     "brahms p10 10/1/2/6  words lost unread note",
+     "brahms p10 10/1/2/7  words lost unread note",
+     "brahms p10 10/1/2/7  words lost unread note",
+     "brahms p10 10/1/2/7  words lost unread note",
+     "brahms p10 10/1/3/3  accidental gained sharp",
+     "brahms p10 10/1/3/3  accidental gained sharp",
+     "brahms p10 10/1/3/3  flag gained eighth",
+     "brahms p10 10/1/3/3  flag gained eighth",
+     "brahms p10 10/1/3/3  flag gained eighth",
+     "brahms p10 10/1/3/3  note gained eighth",
+     "brahms p10 10/1/3/3  note gained eighth",
+     "brahms p10 10/1/3/3  note gained eighth",
+     "brahms p10 10/1/3/3  note gained quarter",
+     "brahms p10 10/1/3/3  slur gained start",
+     "brahms p10 10/1/3/3  slur gained stop",
+     "brahms p10 10/1/3/3  words lost clef?",
+     "brahms p10 10/1/3/3  words gained unread note",
+     "brahms p10 10/1/3/4  accidental gained sharp",
+     "brahms p10 10/1/3/4  dot gained .",
+     "brahms p10 10/1/3/4  flag gained eighth",
+     "brahms p10 10/1/3/4  note gained eighth",
+     "brahms p10 10/1/3/4  note gained half",
+     "brahms p10 10/1/3/4  note gained quarter",
+     "brahms p10 10/1/3/4  note gained quarter",
+     "brahms p10 10/1/3/4  slur gained start",
+     "brahms p10 10/1/3/4  slur gained start",
+     "brahms p10 10/1/3/4  tie gained start",
+     "brahms p10 10/1/3/4  tie gained stop",
+     "brahms p10 10/1/3/5  accidental gained sharp",
+     "brahms p10 10/1/3/5  dot gained .",
+     "brahms p10 10/1/3/5  dot gained .",
+     "brahms p10 10/1/3/5  flag gained eighth",
+     "brahms p10 10/1/3/5  note gained eighth",
+     "brahms p10 10/1/3/5  note gained half",
+     "brahms p10 10/1/3/5  note gained quarter",
+     "brahms p10 10/1/3/5  note gained quarter",
+     "brahms p10 10/1/3/5  slur gained start",
+     "brahms p10 10/1/3/5  slur gained stop",
+     "brahms p10 10/1/3/5  slur gained stop",
+     "brahms p10 10/1/3/5  tie gained start",
+     "brahms p10 10/1/3/6  accidental gained sharp",
+     "brahms p10 10/1/3/6  dot gained .",
+     "brahms p10 10/1/3/6  flag gained eighth",
+     "brahms p10 10/1/3/6  flag gained eighth",
+     "brahms p10 10/1/3/6  note gained eighth",
+     "brahms p10 10/1/3/6  note gained eighth",
+     "brahms p10 10/1/3/6  note gained half",
+     "brahms p10 10/1/3/6  note gained quarter",
+     "brahms p10 10/1/3/6  note gained quarter",
+     "brahms p10 10/1/3/6  slur gained start",
+     "brahms p10 10/1/3/6  slur gained stop",
+     "brahms p10 10/1/3/6  slur gained stop",
+     "brahms p10 10/1/3/6  tie gained stop",
+     "brahms p10 10/1/3/7  accidental gained sharp",
+     "brahms p10 10/1/3/7  flag gained eighth",
+     "brahms p10 10/1/3/7  flag gained eighth",
+     "brahms p10 10/1/3/7  note gained eighth",
+     "brahms p10 10/1/3/7  note gained eighth",
+     "brahms p10 10/1/3/7  note gained half",
+     "brahms p10 10/1/3/7  note gained quarter",
+     "brahms p10 10/1/3/7  note gained quarter",
+     "brahms p10 10/1/3/7  slur gained start",
+     "brahms p10 10/1/3/7  slur gained stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_BARLINE_INK_FIRST: read in staged/barline_ink.py, staged/clef_pagewide.py, staged/gather.py -> GATHER",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/sample-2.376-p3p10.json (a development control)",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 3749.4
+}

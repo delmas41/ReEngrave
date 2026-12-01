@@ -1,0 +1,274 @@
+{
+ "flags": [
+  [
+   "OMR_BARLINE_INK_FIRST",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "counts": {},
+   "hosts": [
+    5763,
+    5763
+   ],
+   "paired": 5763,
+   "red_bars": [
+    128,
+    128
+   ],
+   "notes_not_written": [
+    2044,
+    2044
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 311,
+    "matched": {
+     "off": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     },
+     "on": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    26.6,
+    26.6
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  },
+  "brahms": {
+   "pages": [
+    0,
+    4,
+    5,
+    8,
+    12,
+    14,
+    19,
+    25
+   ],
+   "counts": {
+    "note": {
+     "gained": 0,
+     "lost": 16,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 0,
+     "lost": 8,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 0,
+     "lost": 16,
+     "changed": 0
+    },
+    "articulation": {
+     "gained": 0,
+     "lost": 16,
+     "changed": 0
+    },
+    "rest": {
+     "gained": 3,
+     "lost": 4,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 7,
+     "lost": 1,
+     "changed": 0
+    },
+    "words": {
+     "gained": 10,
+     "lost": 0,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    6810,
+    6793
+   ],
+   "paired": 6793,
+   "red_bars": [
+    95,
+    98
+   ],
+   "notes_not_written": [
+    2941,
+    2958
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 263,
+    "matched": {
+     "off": {
+      "key": 382,
+      "place": 21,
+      "place_moved_id": 4,
+      "place_no_mark": 13
+     },
+     "on": {
+      "key": 382,
+      "place": 21,
+      "place_moved_id": 4,
+      "place_no_mark": 13
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    41.2,
+    41.4
+   ],
+   "unjudged": {
+    "n": 77,
+    "judged": 0,
+    "no_place": 4,
+    "by_kind": {
+     "note": 16,
+     "accidental": 8,
+     "flag": 16,
+     "articulation": 16,
+     "rest": 7,
+     "blue": 8,
+     "words": 6
+    },
+    "places": [
+     "brahms p25 25/0/3/1  accidental lost natural",
+     "brahms p25 25/0/3/1  articulation lost staccatissimo",
+     "brahms p25 25/0/3/1  articulation lost staccatissimo",
+     "brahms p25 25/0/3/1  blue gained guessed",
+     "brahms p25 25/0/3/1  blue gained guessed",
+     "brahms p25 25/0/3/1  blue gained guessed",
+     "brahms p25 25/0/3/1  blue gained guessed",
+     "brahms p25 25/0/3/1  flag lost eighth",
+     "brahms p25 25/0/3/1  flag lost eighth",
+     "brahms p25 25/0/3/1  note lost eighth",
+     "brahms p25 25/0/3/1  note lost eighth",
+     "brahms p25 25/0/3/1  words gained clef?",
+     "brahms p25 25/0/3/1  words gained unread",
+     "brahms p25 25/0/3/6  accidental lost flat",
+     "brahms p25 25/0/3/6  articulation lost staccato",
+     "brahms p25 25/0/3/6  articulation lost staccato",
+     "brahms p25 25/0/3/6  blue gained guessed",
+     "brahms p25 25/0/3/6  blue gained guessed",
+     "brahms p25 25/0/3/6  blue gained guessed",
+     "brahms p25 25/0/3/6  flag lost eighth",
+     "brahms p25 25/0/3/6  flag lost eighth",
+     "brahms p25 25/0/3/6  note lost eighth",
+     "brahms p25 25/0/3/6  note lost eighth",
+     "brahms p25 25/0/3/6  rest lost eighth",
+     "brahms p25 25/0/3/6  words gained clef?",
+     "brahms p25 25/0/3/7  accidental lost flat",
+     "brahms p25 25/0/3/7  accidental lost flat",
+     "brahms p25 25/0/3/7  articulation lost staccato",
+     "brahms p25 25/0/3/7  articulation lost staccato",
+     "brahms p25 25/0/3/7  articulation lost staccato",
+     "brahms p25 25/0/3/7  articulation lost staccato",
+     "brahms p25 25/0/3/7  articulation lost staccato",
+     "brahms p25 25/0/3/7  flag lost eighth",
+     "brahms p25 25/0/3/7  flag lost eighth",
+     "brahms p25 25/0/3/7  flag lost eighth",
+     "brahms p25 25/0/3/7  flag lost eighth",
+     "brahms p25 25/0/3/7  note lost eighth",
+     "brahms p25 25/0/3/7  note lost eighth",
+     "brahms p25 25/0/3/7  note lost eighth",
+     "brahms p25 25/0/3/7  note lost eighth",
+     "brahms p25 25/0/3/7  rest lost eighth",
+     "brahms p25 25/0/3/7  rest gained eighth",
+     "brahms p25 25/0/3/7  words gained clef?",
+     "brahms p25 25/0/3/8  accidental lost flat",
+     "brahms p25 25/0/3/8  accidental lost flat",
+     "brahms p25 25/0/3/8  articulation lost staccato",
+     "brahms p25 25/0/3/8  articulation lost staccato",
+     "brahms p25 25/0/3/8  articulation lost staccato",
+     "brahms p25 25/0/3/8  blue lost guessed",
+     "brahms p25 25/0/3/8  flag lost eighth",
+     "brahms p25 25/0/3/8  flag lost eighth",
+     "brahms p25 25/0/3/8  flag lost eighth",
+     "brahms p25 25/0/3/8  flag lost eighth",
+     "brahms p25 25/0/3/8  note lost eighth",
+     "brahms p25 25/0/3/8  note lost eighth",
+     "brahms p25 25/0/3/8  note lost eighth",
+     "brahms p25 25/0/3/8  note lost eighth",
+     "brahms p25 25/0/3/8  rest lost eighth",
+     "brahms p25 25/0/3/8  rest gained eighth",
+     "brahms p25 25/0/3/8  words gained clef?",
+     "brahms p25 25/0/3/9  accidental lost flat",
+     "brahms p25 25/0/3/9  accidental lost flat",
+     "brahms p25 25/0/3/9  articulation lost staccato",
+     "brahms p25 25/0/3/9  articulation lost staccato",
+     "brahms p25 25/0/3/9  articulation lost staccato",
+     "brahms p25 25/0/3/9  articulation lost staccato",
+     "brahms p25 25/0/3/9  flag lost eighth",
+     "brahms p25 25/0/3/9  flag lost eighth",
+     "brahms p25 25/0/3/9  flag lost eighth",
+     "brahms p25 25/0/3/9  flag lost eighth",
+     "brahms p25 25/0/3/9  note lost eighth",
+     "brahms p25 25/0/3/9  note lost eighth",
+     "brahms p25 25/0/3/9  note lost eighth",
+     "brahms p25 25/0/3/9  note lost eighth",
+     "brahms p25 25/0/3/9  rest lost eighth",
+     "brahms p25 25/0/3/9  rest gained eighth",
+     "brahms p25 25/0/3/9  words gained clef?"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_BARLINE_INK_FIRST: read in staged/barline_ink.py, staged/clef_pagewide.py, staged/gather.py -> GATHER",
+  "cells LOADED from master cm-54ccb4729528 (litolff) for both arms",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 13745.3
+}

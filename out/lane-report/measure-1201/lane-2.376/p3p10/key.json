@@ -1,0 +1,401 @@
+[
+ {
+  "kind": "accidental",
+  "side": "gained",
+  "page": 10,
+  "box": [
+   3857.4175,
+   4548.225,
+   3893.4925,
+   4583.745
+  ],
+  "rg": "glyph/10/1/3/4/3",
+  "value": "sharp",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 1,
+  "crop_origin": [
+   3683,
+   4405
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 3,
+   "cell": 4,
+   "page_box": [
+    3857.4175,
+    4548.225,
+    3893.4925,
+    4583.745
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 10,
+  "box": [
+   4007.2275,
+   4672.8225,
+   4050.795,
+   4705.0125
+  ],
+  "rg": "glyph/10/1/3/5/11",
+  "value": "half",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 2,
+  "crop_origin": [
+   3837,
+   4528
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 3,
+   "cell": 5,
+   "page_box": [
+    4007.2275,
+    4672.8225,
+    4050.795,
+    4705.0125
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "pitch",
+  "side": "changed",
+  "page": 3,
+  "box": [
+   2412.98828125,
+   4834.0263671875,
+   2453.3818359375,
+   4869.560546875
+  ],
+  "rg": "glyph/3/1/3/2/16",
+  "was": "F3",
+  "value": "B2",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 3,
+  "crop_origin": [
+   2241,
+   4691
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 3,
+   "cell": 2,
+   "page_box": [
+    2412.98828125,
+    4834.0263671875,
+    2453.3818359375,
+    4869.560546875
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "accidental",
+  "page": 10,
+  "box": [
+   964.951171875,
+   747.7724609375,
+   1001.96044921875,
+   778.41455078125
+  ],
+  "rg": "glyph/10/0/1/0/3",
+  "value": "natural",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 4,
+  "crop_origin": [
+   791,
+   603
+  ],
+  "position": {
+   "page": 10,
+   "system": 0,
+   "staff": 1,
+   "cell": 0,
+   "page_box": [
+    964.951171875,
+    747.7724609375,
+    1001.96044921875,
+    778.41455078125
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "slur",
+  "side": "gained",
+  "page": 10,
+  "box": [
+   5022.6625,
+   4520.7525,
+   5060.125,
+   4553.4975
+  ],
+  "rg": "glyph/10/1/3/7/8",
+  "value": "start",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 5,
+  "crop_origin": [
+   4849,
+   4377
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 3,
+   "cell": 7,
+   "page_box": [
+    5022.6625,
+    4520.7525,
+    5060.125,
+    4553.4975
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "pitch",
+  "side": "changed",
+  "page": 3,
+  "box": [
+   2008.1416015625,
+   4806.99609375,
+   2045.1943359375,
+   4840.7080078125
+  ],
+  "rg": "glyph/3/1/3/2/13",
+  "was": "A-13",
+  "value": "D3",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 6,
+  "crop_origin": [
+   1834,
+   4663
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 3,
+   "cell": 2,
+   "page_box": [
+    2008.1416015625,
+    4806.99609375,
+    2045.1943359375,
+    4840.7080078125
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "side": "gained",
+  "page": 10,
+  "box": [
+   4653.8825,
+   4551.2775,
+   4690.79,
+   4585.1325
+  ],
+  "rg": "glyph/10/1/3/6/2",
+  "value": "eighth",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 7,
+  "crop_origin": [
+   4480,
+   4408
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 3,
+   "cell": 6,
+   "page_box": [
+    4653.8825,
+    4551.2775,
+    4690.79,
+    4585.1325
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "words",
+  "side": "lost",
+  "page": 10,
+  "box": [
+   4528.575,
+   4302.175,
+   4564.875,
+   4334.075
+  ],
+  "rg": "glyph/10/1/2/6/2",
+  "value": "unread note",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 8,
+  "crop_origin": [
+   4354,
+   4158
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 2,
+   "cell": 6,
+   "page_box": [
+    4528.575,
+    4302.175,
+    4564.875,
+    4334.075
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "pitch",
+  "side": "changed",
+  "page": 3,
+  "box": [
+   3632.4,
+   4809.6,
+   3665.4,
+   4843.15
+  ],
+  "rg": "glyph/3/1/3/6/5",
+  "was": "A-13",
+  "value": "D-13",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 9,
+  "crop_origin": [
+   3456,
+   4666
+  ],
+  "position": {
+   "page": 3,
+   "system": 1,
+   "staff": 3,
+   "cell": 6,
+   "page_box": [
+    3632.4,
+    4809.6,
+    3665.4,
+    4843.15
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "flag",
+  "side": "gained",
+  "page": 10,
+  "box": [
+   4868.6675,
+   4549.6125,
+   4905.2975,
+   4583.745
+  ],
+  "rg": "glyph/10/1/3/6/5",
+  "value": "eighth",
+  "plate": "brahms",
+  "role": "case",
+  "tile": 10,
+  "crop_origin": [
+   4694,
+   4406
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 3,
+   "cell": 6,
+   "page_box": [
+    4868.6675,
+    4549.6125,
+    4905.2975,
+    4583.745
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "page": 3,
+  "box": [
+   4569.1,
+   3154.025,
+   4607.05,
+   3185.1
+  ],
+  "rg": "glyph/3/0/11/9/18",
+  "value": "eighth",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 11,
+  "crop_origin": [
+   4396,
+   3009
+  ],
+  "position": {
+   "page": 3,
+   "system": 0,
+   "staff": 11,
+   "cell": 9,
+   "page_box": [
+    4569.1,
+    3154.025,
+    4607.05,
+    3185.1
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ },
+ {
+  "kind": "note",
+  "page": 10,
+  "box": [
+   3202.7822265625,
+   6581.5126953125,
+   3241.3251953125,
+   6613.771484375
+  ],
+  "rg": "glyph/10/1/11/3/6",
+  "value": "quarter",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 12,
+  "crop_origin": [
+   3030,
+   6437
+  ],
+  "position": {
+   "page": 10,
+   "system": 1,
+   "staff": 11,
+   "cell": 3,
+   "page_box": [
+    3202.7822265625,
+    6581.5126953125,
+    3241.3251953125,
+    6613.771484375
+   ]
+  },
+  "cell_map": "cm-3ccd049d7c3c"
+ }
+]
