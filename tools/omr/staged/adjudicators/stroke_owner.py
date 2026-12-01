@@ -488,7 +488,14 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
         boxes.append((c.key, c.family, [(o, sh, by_ord[o].area, owned[o].state, owned[o].family if c.family == "head" else fam_of(owned[o]),
                                           tuple(owned[o].owners))
                                          for o, sh in sorted(shares[c.key].items()) if o in by_ord and o in owned]))
-    out = {"held": IC.held_by_earlier(boxes, tiers, sorted(areas)), "areas": sorted(areas)}
+    # ROADMAP 2.378 stage 3: "earlier" follows the claim order the settle was run under. The default order keeps `TIERS` (None: byte for byte as before); a bench order
+    # (`OMR_CLAIM_ORDER_FILE`) hands this consult the family ranks of that order, the page head standing where the head does
+    rk = _rank(None)
+    order_rank = None
+    if not rk.is_default:
+        fr, last = rk.family_rank()
+        order_rank = (dict(fr, **{IC.PAGE_HEAD_OWNER: fr.get("head", last)}), last)
+    out = {"held": IC.held_by_earlier(boxes, tiers, sorted(areas), order_rank=order_rank), "areas": sorted(areas)}
     if page_claim_takes_its_strokes():
         # ROADMAP 2.371 part 3 (flag OFF: absent): the same measure for the HEAD boxes with the note's own stem left out of the box's ink -- a stem beside a
         # head, left unclaimed, is not the box's ink (`stroke_owner.NEUTRAL_KINDS`, as `box_verdict` reads it). Litolff tile 24: the slash's claimed stroke
@@ -508,7 +515,7 @@ def _ink_consult(ev: Evidence, cell, claims: List[SO.Claim], owned: Dict[int, An
                                          for o, sh in sorted(shares[k].items()) if o in by_ord and o in owned
                                          and not (by_ord[o].kind in SO.NEUTRAL_KINDS["head"] and owned[o].state in ("unclaimed", "refused_claims"))]))
             have.add(k)
-        out["held_no_stem"] = IC.held_by_earlier(heads_ns, tiers, sorted(areas))
+        out["held_no_stem"] = IC.held_by_earlier(heads_ns, tiers, sorted(areas), order_rank=order_rank)
     if IC.head_on_mark_enabled():
         # ROADMAP 2.371 part 1 (flag OFF: absent): every head box that owns none of its ink, with how much of it the owner DECIDED for a later mark
         on_mark = {}

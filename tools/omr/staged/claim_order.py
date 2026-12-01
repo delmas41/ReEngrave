@@ -1,6 +1,7 @@
 """ROADMAP 2.241 -- THE CLAIM-ORDER CHECK, an addition to the capture readout (`claim_readout.py`, 2.236).
 
     python3 -m tools.omr.staged.claim_order REC [--pages 0,4] [--tiles DIR] [--out DIR] [--env NAME=V ...]
+    python3 -m tools.omr.staged.claim_order bench PLATE PAGE [--order default|FILE ...] [--move NAME --before|--after OTHER] [--out DIR]   # 2.378 stage 3, claim_order_bench.py
     python3 -m tools.omr.staged.claim_order controls REC --page N [--branch-rows REC2 --branch-page P --tip-key key.json --tip-tile 7]
     python3 -m tools.omr.staged.claim_readout order ...              # the same command
 
@@ -476,6 +477,7 @@ class Ranking:
     place before: tier 99)."""
 
     def __init__(self, order: Sequence[Claimant]) -> None:
+        self._claimants: Tuple[Claimant, ...] = tuple(order)
         self.names: Tuple[str, ...] = tuple(c.name for c in order)
         self.rank: Dict[str, int] = {}
         g = -1
@@ -488,6 +490,25 @@ class Ranking:
         self.last: int = g + 1
         t0 = [self.rank[c.name] for c in order if c.tier == 0]
         self.last_area: int = max(t0) if t0 else 0
+
+    @property
+    def is_default(self) -> bool:
+        """True when this is `CLAIM_ORDER` as written (the production order)."""
+        return self.names == NAMES
+
+    def family_rank(self) -> Tuple[Dict[str, int], int]:
+        """ROADMAP 2.378 stage 3. `({family: rank}, last)`: where this order puts each FAMILY the settle sees, for the one reader that asks "is this claim EARLIER than
+        that box's own" by family (`adjudicators/ink_consult.held_by_earlier`). A family two claimants file (the meter: the detector's box and the header's row) takes
+        the EARLIER one's rank; the consumers (stem, beam, flag) and any family the list does not know stand at `last`, after every claimant. Used only under a
+        bench order: with the default order that reader keeps `stroke_owner.TIERS`, byte for byte."""
+        out: Dict[str, int] = {}
+        for c in self._claimants:
+            if not isinstance(c.tier, int):
+                continue
+            r = self.rank[c.name]
+            for f in c.families:
+                out[f] = min(out.get(f, r), r)
+        return out, self.last
 
     def of(self, family: str, key: str, area: bool = False, claimant: Optional[str] = None, reader: str = "") -> int:
         name = claimant if claimant else claimant_of(family, key, reader)
@@ -1531,6 +1552,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if argv and argv[0] == "list":                   # ROADMAP 2.378 stage 1: the order in plain words (no record, no heavy import)
         print(render_list())
         return 0
+    if argv and argv[0] == "bench":                  # ROADMAP 2.378 stage 3: replay one saved page under claim orders (tools/omr/staged/claim_order_bench.py)
+        from . import claim_order_bench as _B
+        return _B.main(argv[1:])
     if argv and argv[0] == "tip":
         ap.add_argument("cmd")
         ap.add_argument("rec")

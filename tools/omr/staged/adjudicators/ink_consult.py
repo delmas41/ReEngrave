@@ -72,8 +72,13 @@ def enabled() -> bool:
 
 
 # ── the measurement, pure ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def tier_of(family: str, tiers: Sequence[Sequence[str]], area_families: Iterable[str] = ()) -> int:
-    """A family's claim tier: an area / layer claim is 0; a family in no tier (the consumers stem / beam / flag) stands after every tier."""
+def tier_of(family: str, tiers: Sequence[Sequence[str]], area_families: Iterable[str] = (),
+            order_rank: Optional[Tuple[Dict[str, int], int]] = None) -> int:
+    """A family's claim tier: an area / layer claim is 0; a family in no tier (the consumers stem / beam / flag) stands after every tier.
+    `order_rank` (ROADMAP 2.378 stage 3, `({family: rank}, last)` of a BENCH claim order, `claim_order.Ranking.family_rank`): the family's rank in that order
+    instead -- an area claim stands where its claimant stands, not at 0. None (every default run) = the tiers above, unchanged."""
+    if order_rank is not None:
+        return order_rank[0].get(family, order_rank[1])
     if family in set(area_families):
         return 0
     for i, t in enumerate(tiers):
@@ -83,7 +88,8 @@ def tier_of(family: str, tiers: Sequence[Sequence[str]], area_families: Iterable
 
 
 def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, float, str, Optional[str], Sequence[str]]]]],
-                    tiers: Sequence[Sequence[str]], area_families: Iterable[str] = (), near_min: float = 0.25) -> Dict[str, Dict[str, Any]]:
+                    tiers: Sequence[Sequence[str]], area_families: Iterable[str] = (), near_min: float = 0.25,
+                    order_rank: Optional[Tuple[Dict[str, int], int]] = None) -> Dict[str, Dict[str, Any]]:
     """PURE. `{box key: {"by", "share", "ink", "strokes", "owns", "tier", "by_tier", "area"}}` for every box held at least `near_min` of its own ink by ONE claim
     family of an EARLIER tier than the box's own, and every box that owns nothing (share 0 entries are not filed). `boxes`: `(key, family, strokes)`, each
     stroke `(ordinal, share inside the box, ink, owner state, owner family, owner keys)`. A stroke counts as held only where the owner DECIDED it (decided /
@@ -92,7 +98,7 @@ def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, f
     areas = frozenset(area_families)
     out: Dict[str, Dict[str, Any]] = {}
     for key, family, strokes in boxes:
-        t_own = tier_of(family, tiers, areas)
+        t_own = tier_of(family, tiers, areas, order_rank)
         total = 0.0
         by: Dict[str, Tuple[float, List[int]]] = {}
         owns = False
@@ -106,7 +112,7 @@ def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, f
             if fam == family:
                 owns = owns or key in set(owners or ())
                 continue
-            if tier_of(fam, tiers, areas) < t_own:
+            if tier_of(fam, tiers, areas, order_rank) < t_own:
                 ink0, ords = by.get(fam, (0.0, []))
                 by[fam] = (ink0 + w, ords + [int(o)])
         if total <= 0 or not by:
@@ -116,7 +122,7 @@ def held_by_earlier(boxes: Iterable[Tuple[str, str, Iterable[Tuple[int, float, f
         if share < near_min:
             continue
         out[key] = {"by": f, "share": round(share, 3), "ink": round(total, 1), "strokes": sorted(by[f][1]), "owns": owns, "tier": t_own,
-                    "by_tier": tier_of(f, tiers, areas), "area": f in areas, "also": sorted(x for x in by if x != f),
+                    "by_tier": tier_of(f, tiers, areas, order_rank), "area": f in areas, "also": sorted(x for x in by if x != f),
                     # accidental-not-head lane: the share ALL earlier claims hold together, and each family's (a head box on an accidental fused into a barline
                     # is held part by the barline, part by the accidental -- neither alone reaches the cut). Recorded; read only by the notehead refusal.
                     "held_all": round(sum(v[0] for v in by.values()) / total, 3), "shares": {x: round(by[x][0] / total, 3) for x in sorted(by)}}
