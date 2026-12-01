@@ -1,0 +1,33 @@
+{
+ "sheet": "gate_removes_24.png",
+ "question": "What is the boxed mark?",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "half of a sharp",
+  "2": "half of a sharp",
+  "3": "half of a sharp",
+  "4": "a part of a sharp and part of a natural",
+  "5": "half of a sharp",
+  "6": "part of a tremolo slash",
+  "7": "part of a sharp",
+  "8": "part of a natural sign",
+  "9": "part of a tremolo slash",
+  "10": "part of a tremolo slash and a stem",
+  "11": "part of a tremolo slash and a stem",
+  "12": "part of a sharp",
+  "13": "part of a sharp",
+  "14": "part of a sharp",
+  "15": "part of a sharp",
+  "16": "part of a sharp",
+  "17": "part of tremolo slashes",
+  "18": "part of tremolo slashes",
+  "19": "part of a sharp",
+  "20": "part of a sharp",
+  "21": "part of tremolo slashes",
+  "22": "a part of a stem",
+  "23": "a stem",
+  "24": "part of an eighth note rest"
+ },
+ "tally_ours": "Tiles 1-21 (the file writes a NOTE from this box today; the 2.373 gate removes it): 0 of 21 are notes -- 14 are parts of a sharp or natural (1,2,3,4,5,7,8,12,13,14,15,16,19,20), 7 parts of a tremolo slash (6,9,10,11,17,18,21). Tiles 22, 23 (written as rests): stems. Tile 24 (written as a rest): part of a real eighth rest -- NOT checked whether the eighth rest is still written from another box once this one is removed."
+}
