@@ -18,7 +18,27 @@
   "12": "a D"
  },
  "correction_by_sean": "Asked whether the bass clef printed after the cut also applies on tiles 1, 2, 5 (same staff and bar as 11): \"The bass clef applies I just didn't see it\". So tiles 1, 2, 5 are read in BASS clef: the positions he named (bottom line; just below the bottom line; tile 5's position) give G, F, A.",
- "clef_in_force_per_sean": {"1": "bass", "2": "bass", "3": "bass", "4": "bass", "5": "bass", "6": "bass", "7": "bass", "8": "tenor", "9": "bass", "10": "bass", "11": "bass", "12": "bass (same staff as 11)"},
+ "clef_in_force_per_sean": {
+  "1": "bass",
+  "2": "bass",
+  "3": "bass",
+  "4": "bass",
+  "5": "bass",
+  "6": "bass",
+  "7": "bass",
+  "8": "tenor",
+  "9": "bass",
+  "10": "bass",
+  "11": "bass",
+  "12": "bass (same staff as 11)"
+ },
  "compare_ours": "File wrote (note names): 1 G, 2 F, 3 F, 4 A, 5 A, 6 C, 7 C, 8 G, 9 F, 10 A, 11 F, 12 D. Agree: 1, 2, 5 (after his correction), 7, 8, 11, 12. DISAGREE: 3, 4, 6, 9, 10 -- all Brahms p10 staff 10/1/3, where he reads BASS clef (B flat, D sharp, F, B flat, D sharp) and we wrote as if tenor (F, A, C, F, A): the weak-F mark, where lane 2.374 let the held clef carry.",
- "not_asked": "Tiles 3 and 9: he said B flat; a key change to sharps is printed before them on the tile -- whether the B is flat or natural was not put to him."
+ "not_asked": "(asked, see key_follow_up)",
+ "key_follow_up": {
+  "asked": "On tiles 3 and 9 you said B flat, and a key change to sharps is printed just before them: B flat or B natural?",
+  "sean": "I see the key change before 3 now. That is definitely a B natural. But I don't see a key change before 9. It doesn't mean it isn't there, but I don't see it in the tiles.",
+  "tile_3": "B natural (Sean)",
+  "tile_9": "NOT judged for the accidental: the tile cut hides the key change. OUR reading: tile 9 is glyph/10/1/3/7/9, the bar after tile 3's (cell 6) on the same staff, so the same key is in force and it would be B natural.",
+  "tile_fault_ours": "a pitch tile must show the KEY in force as well as the clef in force; this sheet's cut hid the key change on tile 9."
+ }
 }
