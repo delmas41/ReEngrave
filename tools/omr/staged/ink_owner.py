@@ -333,6 +333,8 @@ def claim_not_obeyed(members: Sequence[str], mine: Sequence[Sequence[int]], memb
         pi = member_ink.get(m)
         if pi is not None and twins(mine, pi, claim_strokes):
             return "twin_reading"
+        if pi is not None and inside_ink_of(mine, pi):
+            return "twin_reading_by_ink"
     return None
 
 
