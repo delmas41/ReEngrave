@@ -233,6 +233,13 @@ def rest_value_by_height(cls: str, ink: Dict[str, Any]) -> Dict[str, Any]:
 #: On Litolff the stem of tile 22 stands 3.38 (its scan is shorter), so there the witness is the box: 5.35 = the tallest judged-right
 #: quarter-rest box on that plate (4.86) +10%. Both only HOLD the box unread (rule 8) -- never name what it is.
 REST_STRAIGHT_STROKE_MAX_SP = 3.5
+#: 2.372 r2 (Sean 2026-12-01: tile 4, Brahms p12, *"a quarter note rest"*, held as a stem): the straight stroke is measured where THE BOX
+#: stands on it, never by its whole length. That stroke ran 3.69 spaces because the stroke map had joined the rest's slanting body to a
+#: neighbouring head's stem above the box (1.13 spaces of it stand outside the box); inside the box it is 2.50. A stem boxed as a "rest"
+#: stands in its box: the 8 judged stems and flagged stems hold 3.07 to 3.99 spaces of straight stroke inside the box, the 17 judged
+#: quarter rests 1.57 to 2.77. A quarter rest is about three spaces tall (SMuFL 2.99), so a straight stroke longer than three spaces
+#: inside its box is a stem. Brahms only; the whole-stroke bound above stays for a box with no position to measure by.
+REST_STRAIGHT_INSIDE_BOX_MAX_SP = 3.0
 REST_BOX_MAX_H_SP_BY_EDITION = {"imslp984073": 5.35}
 HOLD_EDITIONS = ("imslp317803", "imslp984073")
 REASON_REST_TALL = "taller_than_one_rest"
@@ -248,23 +255,28 @@ def hold_edition(identity_detail: Optional[Dict[str, Any]]) -> Optional[str]:
 
 
 def rest_box_is_not_one_rest(cls: object, box_h_sp: Optional[float], strokes: Dict[int, Dict[str, Any]], covered: Sequence[int],
-                             edition: Optional[str]) -> Optional[Dict[str, Any]]:
+                             edition: Optional[str], box_y: Optional[float] = None,
+                             box_h: Optional[float] = None) -> Optional[Dict[str, Any]]:
     """Whether a quarter-rest-class box holds a STEM, not a rest: its own covered ink holds a straight stroke longer than any rest's
-    own (Brahms), or the box stands taller than any rest box judged right on the plate (Litolff). `{"why", "margin"}` with the margin
-    past the bound (staff spaces, positive), else None. Never from a box in a plate whose bound is the stroke; never a value."""
+    own where the box stands on it (Brahms; `box_y`/`box_h` = the box's top and height in the stroke map's own pixels, whole stroke
+    where none is given), or the box stands taller than any rest box judged right on the plate (Litolff). `{"why", "margin"}` with the
+    margin past the bound (staff spaces, positive), else None. Never from a box in a plate whose bound is the stroke; never a value."""
     if str(cls or "").lower() != "restquarter" or edition is None:
         return None
     if edition == "imslp317803":
-        best = None
+        best, bound = None, REST_STRAIGHT_STROKE_MAX_SP
         for o in covered:
             s = strokes.get(o)
             if s and s.get("kind") == "vertical":
                 ln = float(s.get("length_spaces") or 0.0)
-                if ln > REST_STRAIGHT_STROKE_MAX_SP and (best is None or ln > best):
+                b, sp = _as_float_box(s.get("stroke_box")), float(s.get("staff_space_local_px") or 0.0)
+                if box_y is not None and box_h is not None and b is not None and sp > 0:
+                    ln, bound = max(0.0, min(b[1] + b[3], box_y + box_h) - max(b[1], box_y)) / sp, REST_STRAIGHT_INSIDE_BOX_MAX_SP
+                if ln > bound and (best is None or ln > best):
                     best = ln
         if best is not None:
-            return {"why": "a_straight_stroke_longer_than_any_rest", "margin": round(best - REST_STRAIGHT_STROKE_MAX_SP, 3),
-                    "longest_stroke_sp": round(best, 3), "bound_sp": REST_STRAIGHT_STROKE_MAX_SP}
+            return {"why": "a_straight_stroke_longer_than_any_rest", "margin": round(best - bound, 3),
+                    "longest_stroke_sp": round(best, 3), "bound_sp": bound}
         return None
     bound = REST_BOX_MAX_H_SP_BY_EDITION.get(edition)
     if bound is not None and box_h_sp and box_h_sp > bound:
@@ -315,25 +327,36 @@ def head_blobs(strokes: Dict[int, Dict[str, Any]], ordinals: Iterable[int]) -> L
 
 
 def tall_box_hold(strokes: Dict[int, Dict[str, Any]], covered: Sequence[int],
-                  other_head_boxes: Sequence[Tuple[float, float, float, float]], on_a_stem: bool = False) -> Dict[str, Any]:
+                  other_head_boxes: Sequence[Tuple[float, float, float, float]], on_a_stem: bool = False,
+                  space: Optional[float] = None) -> Dict[str, Any]:
     """Rule 2's hand-on test for a box already known taller than one head. `covered` = the strokes the box covers
     (Q.GLYPH_STROKES); `other_head_boxes` = the cell's OTHER notehead-class boxes (x, y, w, h, canonical px). The box is HELD
     only where no head-shaped ink inside it is left without another head box standing on it: holding it then loses no head.
     Where such a head is inside, the box is LEFT ALONE (the chord and second-head readers of today keep it) -- `hold` False, the
     heads named. A box GATHER's stacked-head fit already stands on a stem (`on_a_stem`: Q.STACKED_HEAD_FIT filed for it) is handed on
     to that reader and never held -- a real head with its flag boxed together is that (Sean's tall-box tile 8, Brahms p3). No stroke
-    map: `hold` False (rule 8: cannot tell is not "no head here")."""
+    map: `hold` False (rule 8: cannot tell is not "no head here").
+    2.372 r2 (Sean 2026-12-01, tile 9: *"most of an eighth note, the head and stem, and most of the flag"*): the held box is not "no
+    note" -- the head inside it is a real head, and the hold is right only because ANOTHER box stands on that head and writes it
+    (`carried_by`: indices into `other_head_boxes`, filed on every hold). A box that is itself taller than one head (`space` given)
+    writes nothing, so it never carries a head: two tall boxes over one head would otherwise hold each other and lose it."""
     if on_a_stem:
         return {"hold": False, "why": "on_a_stem_the_chord_readers_hold"}
     if not strokes or not covered:
         return {"hold": False, "why": "no_stroke_map"}
     heads = head_blobs(strokes, covered)
-    alone = []
+    carriers = [i for i, (x, y, w, h) in enumerate(other_head_boxes)
+                if not (space and space > 0 and h / space > HEAD_BOX_MAX_H_SP)]
+    alone, carried_by = [], set()
     for o in heads:
         b = _as_float_box(strokes[o].get("stroke_box"))
         cx, cy = b[0] + b[2] / 2.0, b[1] + b[3] / 2.0
-        if not any(x <= cx <= x + w and y <= cy <= y + h for x, y, w, h in other_head_boxes):
+        on = [i for i in carriers if other_head_boxes[i][0] <= cx <= other_head_boxes[i][0] + other_head_boxes[i][2]
+              and other_head_boxes[i][1] <= cy <= other_head_boxes[i][1] + other_head_boxes[i][3]]
+        if on:
+            carried_by.update(on)
+        else:
             alone.append(o)
     if alone:
         return {"hold": False, "why": "a_head_inside_no_other_box_holds", "heads": heads, "alone": alone}
-    return {"hold": True, "heads": heads, "alone": []}
+    return {"hold": True, "heads": heads, "alone": [], "carried_by": sorted(carried_by)}

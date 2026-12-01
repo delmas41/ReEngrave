@@ -1044,7 +1044,33 @@ def _box_cover(a, b) -> float:
     return iw * ih / small
 
 
-def _rest_twin_refusal(ev: Evidence, box_row, detail: Dict[str, Any]) -> Optional[Ruling]:
+def _rest_box_held_by_size(ev: Evidence, rest_row, cell, spacing: Optional[float]) -> bool:
+    """ROADMAP 2.372 r2 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): this rest box is one the size rule HOLDS as a stem, not a rest
+    (`symbol_size.rest_box_is_not_one_rest`, the same pure test `rhythm._rest_box_is_a_stem` runs on it). A box that is not a rest
+    is no witness that a head on it is "the rest's ink" (Sean 2026-12-01, tile 5, Brahms p3: *"an eighth note, the note head, the
+    stem, and the flag"* boxed as a quarter rest; its head was refused as that rest's twin, so with the rest held the note was lost)."""
+    from .. import symbol_size as _SS
+    from ..record import DOCUMENT
+    if not _SS.rest_enabled() or cell is None:
+        return False
+    ident = ev.rows(Q.DOCUMENT_IDENTITY, subject=DOCUMENT)
+    edition = _SS.hold_edition(ident[-1].detail) if ident else None
+    rv = rest_row.value
+    if edition is None or str(rv[0]).lower() != "restquarter":
+        return False
+    from ..record import STROKE_GLYPH_BASE
+    gs = [r for r in ev.rows(Q.GLYPH_STROKES, scope=Scope.SELF_AND_DESCENDANTS, subject=cell) if r.subject == rest_row.subject]
+    covered = [int(o) for o in gs[-1].value] if gs and isinstance(gs[-1].value, (list, tuple)) else []
+    strokes: Dict[int, Dict[str, Any]] = {}
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        if g is not None and STROKE_GLYPH_BASE <= g < 400_000:
+            strokes[g - STROKE_GLYPH_BASE] = {**(r.detail or {}), "kind": str(r.value)}
+    box_h_sp = float(rv[4]) / spacing if spacing else None
+    return _SS.rest_box_is_not_one_rest(rv[0], box_h_sp, strokes, covered, edition, box_y=float(rv[2]), box_h=float(rv[4])) is not None
+
+
+def _rest_twin_refusal(ev: Evidence, box_row, detail: Dict[str, Any], spacing: Optional[float] = None) -> Optional[Ruling]:
     """`Ruling(True, "is_a_rest_twin")` where a non-whole rest box covers this stemless head box, else None."""
     if not head_is_a_rest_twin_enabled():
         return None
@@ -1065,6 +1091,8 @@ def _rest_twin_refusal(ev: Evidence, box_row, detail: Dict[str, Any]) -> Optiona
         if r.subject not in rest_subjects or not isinstance(rv, (list, tuple)) or len(rv) != 5 \
                 or rv[0] not in REST_TWIN_CLASSES:
             continue
+        if _rest_box_held_by_size(ev, r, cell, spacing):
+            continue            # 2.372 r2: a box the size rule holds as a stem is no rest for a head to be the twin of
         cover = _box_cover(head, (float(rv[1]), float(rv[2]), float(rv[3]), float(rv[4])))
         if cover >= REST_TWIN_COVER_MIN and (best is None or cover > best[0]):
             best = (cover, r)
@@ -3720,14 +3748,17 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
         g = getattr(r.subject, "glyph", None)
         if g is not None and STROKE_GLYPH_BASE <= g < 400_000:
             strokes[g - STROKE_GLYPH_BASE] = {**(r.detail or {}), "kind": str(r.value)}
-    others = [tuple(float(v) for v in b.value[1:5]) for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
-              if b.subject != ev.subject and isinstance(b.value, (list, tuple)) and len(b.value) == 5
-              and str(b.value[0]).lower().startswith("notehead")]
+    other_rows = [b for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
+                  if b.subject != ev.subject and isinstance(b.value, (list, tuple)) and len(b.value) == 5
+                  and str(b.value[0]).lower().startswith("notehead")]
+    others = [tuple(float(v) for v in b.value[1:5]) for b in other_rows]
     on_a_stem = bool(ev.rows(Q.STACKED_HEAD_FIT))
     covered = [int(o) for o in gs[-1].value] if gs and isinstance(gs[-1].value, (list, tuple)) else []
-    said = _SS.tall_box_hold(strokes, covered, others, on_a_stem=on_a_stem)
+    said = _SS.tall_box_hold(strokes, covered, others, on_a_stem=on_a_stem, space=spacing)
     detail["box_spaces"] = [round(box_row.value[3] / spacing, 3), round(box_row.value[4] / spacing, 3)]
     detail["one_head_size"] = {k: v for k, v in said.items()}
+    if said.get("hold"):      # 2.372 r2: the head inside is a real head; say which box writes it
+        detail["one_head_size"]["carried_by"] = [other_rows[i].subject.to_key() for i in said.get("carried_by", [])]
     if not said["hold"]:
         return None
     return _margins.attach(
@@ -4153,7 +4184,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     if beam_piece is not None:
         return beam_piece
     # ROADMAP 2.142 (default OFF): a stemless head box on a non-whole rest box's ink is the rest.
-    rest_twin = _rest_twin_refusal(ev, box_row, detail)
+    rest_twin = _rest_twin_refusal(ev, box_row, detail, spacing)
     if rest_twin is not None:
         return rest_twin
     # ROADMAP 2.177 (flag `OMR_METER_OBJECT`, default OFF): a box of ANY head class whose own ink lies inside the meter's claimed area.

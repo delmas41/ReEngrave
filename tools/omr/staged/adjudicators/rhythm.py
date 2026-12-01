@@ -5176,7 +5176,9 @@ def _rest_box_is_a_stem(ev: Evidence, row, space: Optional[float], detail: Dict[
             strokes[g - STROKE_GLYPH_BASE] = {**(r.detail or {}), "kind": str(r.value)}
     box = ev.rows(Q.GLYPH_BOX)
     box_h = float(box[-1].value[4]) / space if box and isinstance(box[-1].value, (list, tuple)) and len(box[-1].value) >= 5 else None
-    said = _SS.rest_box_is_not_one_rest(row.value, box_h, strokes, covered, edition)
+    bv = box[-1].value if box and isinstance(box[-1].value, (list, tuple)) and len(box[-1].value) >= 5 else None
+    said = _SS.rest_box_is_not_one_rest(row.value, box_h, strokes, covered, edition,
+                                        box_y=float(bv[2]) if bv else None, box_h=float(bv[4]) if bv else None)
     if said is None:
         return None
     detail["not_one_rest"] = said
