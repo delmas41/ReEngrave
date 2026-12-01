@@ -395,7 +395,7 @@ Branch `lane-2.378-s2`. PATH: STAGED ADJUDICATE (the stroke owner's settle). No 
 
 **Identity evidence on saved pages (this tree against `git archive` of origin/main ce15631ae, same script, one process each, `OMR_SURYA_KEEP_ALIVE=0`).**
 - Settle dump (`stage2_settle_dump.py`: every cell's own settle and the page's one settle, every candidate in order): Brahms p8 (273 cells, 3,009 page strokes) and Litolff p2 (352 cells, 3,388 page strokes): `cmp` identical.
-- Exported file (`stage2_page_run.py`, the 2.369 r3 page run: rebuild, `pipeline.decide`, `export.to_musicxml`; ~30 s a page): `brahms.p8` (570 notes) and `litolff.p2` (790 notes) MusicXML, boxes and binding files: `cmp` identical.
+- Exported file (`stage2_page_run.py`, the 2.369 r3 page run: rebuild, `pipeline.decide`, `export.to_musicxml`; ~30 s a page): `brahms.p8` (185,739 bytes) and `litolff.p2` (245,088 bytes) MusicXML, boxes and binding files: `cmp` identical.
 - Surprising, not judged: the same Brahms p8 run with `OMR_CLAIM_ORDER_FILE` = barline above the meter box differs from the default in ONE written element: the quarter rest `glyph/8/1/5/9/3` (cell 8/1/5/9, the cell of the meter box) is no longer written. That is a bench result for stage 3 to put to Sean's judged marks; nothing here says which is right.
 
 **NOT VERIFIED / not done.**
