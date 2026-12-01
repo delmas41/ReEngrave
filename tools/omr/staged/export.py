@@ -158,6 +158,16 @@ def gap_unread_only_enabled() -> bool:
     return os.environ.get(GAP_UNREAD_ONLY_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.374 r2 (a2), default OFF, read only together with `OMR_GAP_UNREAD_ONLY`: an unread box standing straight above or below a read head
+#: is marked red beside that head and never stretches the gap over it.
+GAP_MATE_MARKED_ENV = "OMR_GAP_MATE_MARKED"
+
+
+def gap_mate_marked_enabled() -> bool:
+    """ROADMAP 2.374 r2 (a2). Only an explicit on-word is ON."""
+    return os.environ.get(GAP_MATE_MARKED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: ROADMAP 2.173 (Sean, 2026-10-19: *"Written in red instead of held out is
 #: the way to go"*). A bar whose durations do not add up to the meter is
 #: WRITTEN with exactly what was read -- each event at its own read value and
@@ -7943,6 +7953,27 @@ _GAP_INSIDE_REFUSAL = "read_head_inside_an_unread_box"     # ... its own centre 
 _GAP_UNSURE_REFUSAL = "onset_unsure_beside_the_gap"        # ... a value before it was only guessed, or the gap cut a tuplet group
 
 
+def _read_head_the_box_stands_over(u: Dict[str, Any], events: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.374 r2 (a2): the EVENT whose read head an unread box stands straight above or below -- their ink spans share more than half of
+    the narrower one's width, so the box starts WHEN THE HEAD DOES (a chord mate the reader could not value, or another voice's note struck
+    with it; engraving aligns what sounds together). `x` is the box's centre and `w` its width. A box whose own ink is on a read head is
+    never this (`_box_on_a_read_head`). None where no read head stands over the same x."""
+    w = float(u.get("w") or 0.0)
+    if w <= 0.0:
+        return None
+    ux0, ux1 = float(u["x"]) - w / 2.0, float(u["x"]) + w / 2.0
+    best, best_share = None, 0.0
+    for ev in events:
+        for h in ev.get("noteheads") or ():
+            bb = h.get("bbox")
+            if h.get("glyph") == u.get("sub") or not (isinstance(bb, (list, tuple)) and len(bb) == 4) or float(bb[2]) <= 0.0:
+                continue
+            share = (min(ux1, bb[0] + bb[2]) - max(ux0, bb[0])) / min(w, float(bb[2]))
+            if share > 0.5 and share > best_share:
+                best, best_share = ev, share
+    return best
+
+
 def _gap_box_is_scrap(reason: Optional[str]) -> bool:
     """ROADMAP 2.374 (a): a refused box that is NOT a mark of this bar -- a sliver, a clipped fragment, a piece of a rest, a box another reader
     named as other ink. It may not stretch a gap over a read head. (`_NOT_A_GAP_REASONS` already kept the positively-identified ones out of
@@ -8365,6 +8396,7 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
     tol = 0.6 * (sum(widths) / len(widths)) if widths else 30.0
     gap_xs = [float(u["x"]) for u in unplaced]
     gap_boxes: List[Tuple[float, float]] = []
+    mate_events: List[Dict[str, Any]] = []
     scrap_located = False
     if (gap_unread_only_enabled() if unread_only is None else unread_only) and unplaced:
         # ROADMAP 2.374 (a): the gap is the REAL unread boxes' own span (their edges, no margin). `x` is a box's centre and `w` its width.
@@ -8378,6 +8410,17 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
         #     real unread box stands in the bar. A bar whose only boxes are scraps still has them to say where the bar is short (nothing else
         #     does, and 3 such bars on Brahms p10 would turn red whole if they did not), but at their own edges, no margin.
         own = [u for u in unplaced if not _box_on_a_read_head(u, events)]
+        if gap_mate_marked_enabled():
+            # ROADMAP 2.374 r2 (a2): an unread box straight above/below a read head starts when that head does -- it is marked beside the head,
+            # in its own place, and locates no span in the voice (it would otherwise swallow the head it stands over)
+            _kept = []
+            for u in own:
+                _ev = None if _gap_box_is_scrap(u.get("reason")) else _read_head_the_box_stands_over(u, events)
+                if _ev is None:
+                    _kept.append(u)
+                else:
+                    mate_events.append(_ev)
+            own = _kept
         use = [u for u in own if not _gap_box_is_scrap(u.get("reason"))]
         if not use:
             # only scraps (or nothing) stand in the bar: they may say where it is short, but never at a read head's cost. The plan below
@@ -8416,6 +8459,9 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
            "want_units": want}
     if gap_boxes:
         out["gap_reasons"] = _gap_row_reasons(unwritten, gap_boxes)
+    if mate_events:
+        # the events (by identity) that carry an unread box beside them; marked only where the event is written
+        out["mate_events"] = [e for e in mate_events if id(e) in written_ids]
     return out
 
 
@@ -8567,6 +8613,8 @@ def _partial_measure_xml(rec: Record, run: StaffRun, cell_index: int,
     suffix; a voice that adds up is written as `_measure_xml` writes it."""
     per = plan["streams"]
     _mark_kept_onsets(plan)
+    for _ev in plan.get("mate_events") or ():
+        _ev["unread_mate_beside"] = True       # ROADMAP 2.374 r2 (a2): `_measure_events_xml` writes the red `unread` mark before the event
     for p in per:
         _annotate_beams_for(rec, run, cell_index, p["events"], counters)
         if p["status"] != "complete":
@@ -8726,6 +8774,11 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             units += _event_units(ev, divisions)
             continue
         heads = ev.get("noteheads") or []
+        if ev.get("unread_mate_beside"):
+            # ROADMAP 2.374 r2 (a2): a note stands on this one's stem or beside it that the reader could not value: marked red in its own place
+            # (a words direction, no note, no rest -- nothing invented), the read head written as read
+            out.append(_unread_gap_direction_xml("      "))
+            counters["unread_mates_marked"] += 1
         tup = next((h["tuplet"] for h in heads
                     if isinstance(h.get("tuplet"), dict)), None)
         # ⚠️ HOISTED TO THE EVENT, UNLIKE AN ARTICULATION. One fermata hangs
