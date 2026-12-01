@@ -205,6 +205,7 @@ def hairpin_arm_ink(ink: np.ndarray, areas: Sequence[Tuple[str, Sequence[float]]
             # from the point (never past it: what runs on beyond the point -- a tie ending there -- is not the hairpin's) to the mouth
             cres = f["kind"] == "crescendo"
             seg_ok = (xs >= f["x0"] - (0 if cres else band)) & (xs <= f["x1"] + (band if cres else 0))
+            seg_ok &= (px >= x0) if cres else (px <= x1)          # and never past the read box's own point end
             d = np.minimum(np.abs(ys - (f["top"][0] * xs + f["top"][1])), np.abs(ys - (f["bot"][0] * xs + f["bot"][1])))
             on = seg_ok & (d <= ARM_INK_HALF_SP * sp_page)
             out[py[on].astype(int), px[on].astype(int)] = True
