@@ -42,8 +42,8 @@ SAME_STROKE_MIN_SHARE = 0.5
 
 
 def enabled() -> bool:
-    """`OMR_CHORD_BY_STEM_INK`, default OFF (allow-list: 1/true/yes/on)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_CHORD_BY_STEM_INK`, default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _share(a0: float, a1: float, b0: float, b1: float) -> float:

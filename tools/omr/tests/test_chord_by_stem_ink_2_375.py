@@ -63,14 +63,15 @@ def _heads(expect):
     return sorted(g for g, h in _fx()["heads"].items() if h["expect"] == expect)
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     from tools.omr.staged import stem_ink_join as J
     monkeypatch.delenv(FLAG, raising=False)
-    assert not J.enabled()
+    assert J.enabled()                             # default ON since 2026-12-01
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(FLAG, off)
+        assert not J.enabled()
     monkeypatch.setenv(FLAG, "1")
     assert J.enabled()
-    monkeypatch.setenv(FLAG, "yes please")         # allow-list: a typo is OFF
-    assert not J.enabled()
 
 
 @pytest.mark.parametrize("glyph", _heads("joined"))

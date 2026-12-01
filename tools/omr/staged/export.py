@@ -2308,8 +2308,8 @@ DECIDED_VOICES_STAND_ENV = "OMR_DECIDED_VOICES_STAND"
 
 
 def decided_voices_stand_enabled() -> bool:
-    """ROADMAP 2.370 r2, `OMR_DECIDED_VOICES_STAND`, default OFF (`1`/`true`/`yes`/`on` enables)."""
-    return os.environ.get(DECIDED_VOICES_STAND_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.370 r2, `OMR_DECIDED_VOICES_STAND`, default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(DECIDED_VOICES_STAND_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _recorded_streams_carry_equal_time(rec: Record, run: StaffRun, cell_index: int,
