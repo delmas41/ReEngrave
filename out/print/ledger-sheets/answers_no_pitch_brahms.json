@@ -1,0 +1,15 @@
+{
+ "sheet": "no_pitch_brahms_24.png",
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "quarter note", "2": "eighth note", "3": "dotted half", "4": "eighth note",
+  "5": "eighth note", "6": "quarter note", "7": "eighth note", "8": "dotted quarter",
+  "9": "dotted half", "10": "eighth note", "11": "eighth note", "12": "eighth note",
+  "13": "dotted half", "14": "dotted quarter", "15": "eighth note", "16": "dotted quarter",
+  "17": "eighth note", "18": "eighth note", "19": "eighth note", "20": "dotted half",
+  "21": "dotted quarter", "22": "eighth note", "23": "eighth note", "24": "eighth note"
+ },
+ "tally_ours": "24 of 24 real noteheads: 14 eighths, 4 dotted halves, 4 dotted quarters, 2 quarters"
+}

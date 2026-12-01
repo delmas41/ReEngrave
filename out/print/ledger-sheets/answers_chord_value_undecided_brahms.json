@@ -1,0 +1,16 @@
+{
+ "sheet": "chord_value_undecided_brahms_24.png",
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "eighth note", "2": "tremolo slash", "3": "eighth note", "4": "eighth note",
+  "5": "dotted quarter", "6": "dotted quarter", "7": "dotted quarter", "8": "dotted quarter",
+  "9": "part of a tenor clef", "10": "dotted quarter", "11": "dotted quarter",
+  "12": "a small part of the edge of a beam", "13": "dotted quarter", "14": "eighth note",
+  "15": "dotted quarter", "16": "part of a tremolo slash", "17": "quarter note",
+  "18": "tremolo slash", "19": "quarter note", "20": "a part of a couple beams",
+  "21": "dotted quarter", "22": "dotted half", "23": "dotted quarter", "24": "dotted quarter"
+ },
+ "tally_ours": "18 real noteheads (11 dotted quarters, 1 dotted half, 4 eighths, 2 quarters); 6 not notes (3 tremolo slash, 2 beam pieces, 1 tenor clef part)"
+}

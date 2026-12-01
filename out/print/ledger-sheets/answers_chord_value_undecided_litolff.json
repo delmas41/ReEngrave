@@ -1,0 +1,15 @@
+{
+ "sheet": "chord_value_undecided_litolff_24.png",
+ "question": "Is the boxed mark a notehead? If yes, its value; if no, what is it.",
+ "answered": "2026-11-30",
+ "by": "Sean",
+ "answers": {
+  "1": "half note", "2": "tremolo slash", "3": "tremolo slash", "4": "half note",
+  "5": "half note", "6": "half note", "7": "quarter note", "8": "part of a p",
+  "9": "part of an f", "10": "eighth note", "11": "half note", "12": "part of an ff",
+  "13": "half note", "14": "half note", "15": "half note", "16": "whole rest",
+  "17": "quarter note", "18": "half note", "19": "half note", "20": "half note",
+  "21": "quarter note", "22": "part of a p", "23": "half note", "24": "half note"
+ },
+ "tally_ours": "17 real noteheads (13 half notes, 3 quarters, 1 eighth); 7 not notes (4 dynamic-letter parts, 2 tremolo slashes, 1 whole rest)"
+}
