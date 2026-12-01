@@ -286,6 +286,13 @@ def twins(mine: Sequence[Sequence[int]], member: Sequence[Sequence[int]], claim_
     return sum(min(v, om.get(k, 0)) for k, v in ob.items()) > TWIN_MOST * nb
 
 
+def inside_ink_of(mine: Sequence[Sequence[int]], theirs: Sequence[Sequence[int]]) -> bool:
+    """ROADMAP 2.373 r2: True where EVERY page stroke of `mine` (a box's own ink, lines it does not hold left out) is a page stroke of `theirs`' ink: the box is
+    nothing but part of the other box's ink. Pure, by ink; False for a box with no ink of its own."""
+    om = set(_own(mine))
+    return bool(om) and om <= {int(e[0]) for e in theirs or ()}
+
+
 def area_claims_by_ink(page_ink: Sequence[Sequence[Any]], claim_rows: Iterable[Any]) -> List[Dict[str, Any]]:
     """ROADMAP 2.373 r2 -- THE REGISTER'S CLAIMS ASKED BY INK. A claim filed as an AREA (clef, key, meter, word, bracket, header column, barline:
     `unit` area, no page strokes named) holds a page stroke under the box when ALL of that stroke's ink lies inside the area (its whole extent, +1 px:

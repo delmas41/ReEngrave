@@ -1091,13 +1091,51 @@ def _rest_twin_refusal(ev: Evidence, box_row, detail: Dict[str, Any]) -> Optiona
         if cover >= REST_TWIN_COVER_MIN and (best is None or cover > best[0]):
             best = (cover, r)
     if best is None:
-        return None
+        return _rest_twin_by_ink(ev, box_row, cell, rest_subjects, detail)
     cover, r = best
     detail["rest_twin"] = {"box": r.id, "class": r.value[0], "cover": round(cover, 3)}
     return _margins.attach(
         Ruling(value=True, reason="is_a_rest_twin", used=(box_row.id, r.id), detail=detail),
         margin=cover - REST_TWIN_COVER_MIN, axis="rest_box_cover_fraction",
         unit="fraction of the smaller box shared", band=None, would_choose=(True,))
+
+
+def _rest_twin_by_ink(ev: Evidence, box_row, cell, rest_subjects, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.373 r2 (flag `OMR_INK_OWNER_ASKED`, default OFF; OFF: None) -- THE SAME RULE AS ABOVE, BY INK, NEVER BY BOX (CLAUDE.md section 4, Sean 2026-11-18:
+    joining and separating go by ink). A musician's words: a black head with no stem that is nothing but the ball of a rest's own ink is that rest's ball.
+    Sean 2026-11-30 (`out/print/claimed-ink/answers_gate_removes.json` tile 24, Litolff p13 [1247,426,1262,459]): "part of an eighth note rest" -- the real
+    eighth rest and a black-head box on its ball (the boxes shared 0.61 of the smaller, under the 0.8 floor above, so the head stayed, claimed the ball, and the
+    gate removed the RIGHT rest). Here: EVERY page stroke of the head's own ink (lines it does not hold left out) is a page stroke of a rest box's ink.
+    NEVER: a head with a stem touching it (the stem test above has returned already); a head with any ink of its own on a stroke the rest does not hold
+    (a real head beside a rest shares at most a stroke's edge); a whole or half rest (`REST_TWIN_CLASSES`)."""
+    from .. import ink_owner as _IO
+    if not _IO.asked():
+        return None
+
+    def _pi(subject):
+        for r in ev.rows(Q.GLYPH_STROKES, subject=subject):
+            pi = (r.detail or {}).get("page_ink")
+            if pi is not None:
+                return pi
+        return None
+    mine = _pi(box_row.subject)
+    own = {int(e[0]) for e in (mine or ()) if len(e) < 3 or not e[2]}
+    if not own:
+        return None
+    for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        rv = r.value
+        if r.subject not in rest_subjects or not isinstance(rv, (list, tuple)) or len(rv) != 5 or rv[0] not in REST_TWIN_CLASSES:
+            continue
+        theirs = _pi(r.subject)
+        if theirs is None:
+            continue
+        if _IO.inside_ink_of(mine, theirs):
+            detail["rest_twin"] = {"box": r.id, "class": rv[0], "by": "ink", "strokes": sorted(own)}
+            return _margins.attach(
+                Ruling(value=True, reason="is_a_rest_twin", used=(box_row.id, r.id), detail=detail),
+                margin=1.0 - REST_TWIN_COVER_MIN, axis="rest_box_cover_fraction",
+                unit="fraction of the smaller box shared", band=None, would_choose=(True,))
+    return None
 
 
 # ─────────────────────────────────────────────────────────────────────────────
