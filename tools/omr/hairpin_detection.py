@@ -222,6 +222,7 @@ def detect_hairpins(
     refused: list | None = None,
     two_arms: bool = False,
     one_stroke: list | None = None,
+    arms: bool = False,
 ) -> list[Hairpin]:
     """Find the hairpins on one page.
 
@@ -268,6 +269,199 @@ def detect_hairpins(
             if not any(o.staff_index == h.staff_index and min(o.x + o.width, h.x + h.width) > max(o.x, h.x) for o in kept):
                 out.append(h)
     _report_one_stroke(ta["one_stroke"], one_stroke, out)
+    if arms:
+        # ROADMAP 2.377 (flag OMR_HAIRPIN_ARMS): a hairpin a tie or slur touches, read by its two straight arms (`find_arms`). Only ADDS: a
+        # find overlapping a read on the same staff is that read; a find with a stem at both ends is a beam (as above).
+        kept = list(out)
+        for h in _search_arms(search, staves):
+            jl, jr = stem_joins(page_ink, h.x, h.y, h.width, h.height, spacing_of[h.staff_index])
+            if jl >= STEM_JOIN_MIN_SPACES and jr >= STEM_JOIN_MIN_SPACES:
+                if refused is not None:
+                    refused.append((h, jl, jr))
+                continue
+            if not any(o.staff_index == h.staff_index and min(o.x + o.width, h.x + h.width) > max(o.x, h.x) for o in kept):
+                out.append(h)
+                kept.append(h)
+    return out
+
+
+#: ROADMAP 2.377 (STAGED only, `arms=True`; flag `OMR_HAIRPIN_ARMS` in `staged/hairpin_reach.py`, default OFF). WHAT A HAIRPIN IS: two thin,
+#: straight lines that meet at a point and open steadily, lying under a staff (between staves). CAUSE (Brahms p15 s1 K.-Fag. bar 9, Sean
+#: 2026-12-01 "A tie followed by a hairpin"): every pass above takes a hairpin as a connected component of its own; a tie or slur that
+#: touches it (Brahms writes the tie into the hairpin that starts on the tied note) makes one component of both -- its outline is bent
+#: by the curve, or it does not stand alone on the page -- and the hairpin is refused with no row, so it claims nothing and the arc trace
+#: runs on along its arm (p15: 7 of 9 unread hairpins touch a tie or slur; benchmarks/hairpin-claim-2026-12). The arms pass separates a
+#: hairpin from what touches it BY ITS INK: inside any band component it looks for a stretch of columns that hold exactly two thin
+#: strokes (the arms apart), each straight, opening steadily, whose lines meet just beyond the stretch's narrow end (the apex, where the
+#: arms have joined into one stroke). The hairpin is the ink from that point to the mouth; whatever runs on past the apex (the tie) is not
+#: its. NEVER: a curve over or under notes is not a hairpin -- an arm must be straight over its whole stretch (a tie's or slur's bowl is
+#: not), and two curves leaving one head bend the same way. Numbers, all in spaces, beside the rule: an arm is a stroke at most
+#: `ARMS_THIN_SP` thick, straight within `ARMS_MAX_RMS_SP` (trimmed refit, as `robust_outline_rms`) over at least `ARMS_MIN_STRETCH_SP`;
+#: the mouth opens at least `MIN_OPEN_SPACES`; the apex lies within `ARMS_APEX_REACH_SP` of the stretch's narrow end, joined in ink (`ARMS_APEX_INK_SHARE`); the whole find is at
+#: least `REACH_LINE_MIN_W_SP` long; the two arms open symmetrically about a near-level middle line (`ARMS_MAX_AXIS_DEG`). Set on Brahms
+#: p15 -- NOT CONFIRMED on another page or publisher.
+ARMS_THIN_SP = 0.45           # Brahms p15 arms are 8-10 px at 27 px a space (0.3-0.37 sp); a beam is thicker AND parallel
+ARMS_MAX_RMS_SP = 0.04          # Brahms p15: the arms of 5 hairpins 0.009-0.018; a tie under a slur from one head 0.078
+ARMS_MIN_STRETCH_SP = 2.5
+ARMS_APEX_REACH_SP = 5.0       # a narrow hairpin's arms run joined for 3+ sp before they part (Brahms p15 Viol. I: 3.0 sp)
+ARMS_APEX_INK_SHARE = 0.8      # ...and there they are one stroke on their middle line
+ARMS_MOUTH_END_SP = 0.6        # past the mouth, an arm that ends shows no ink on its line for this far
+ARMS_MAX_AXIS_DEG = 8.0
+ARMS_GAP_COLS_SP = 0.3          # a stretch survives this many columns of noise (a third stroke crossing, a broken arm)
+
+
+def _col_runs(col: np.ndarray) -> list[tuple[int, int]]:
+    """(start, end) half-open runs of ink in one column."""
+    d = np.diff(np.concatenate(([0], col.astype(np.int8), [0])))
+    return list(zip(np.flatnonzero(d == 1).tolist(), np.flatnonzero(d == -1).tolist()))
+
+
+def _robust_line(xs: np.ndarray, ys: np.ndarray) -> tuple[float, float, float]:
+    """(slope, intercept, rms) after one trimmed refit (the worst `REACH_OUTLINE_TRIM` dropped)."""
+    a, b = np.polyfit(xs, ys, 1)
+    res = np.abs(ys - (a * xs + b))
+    keep = res <= np.quantile(res, 1.0 - REACH_OUTLINE_TRIM)
+    if keep.sum() >= 6:
+        a, b = np.polyfit(xs[keep], ys[keep], 1)
+        xs, ys = xs[keep], ys[keep]
+    return float(a), float(b), float(np.sqrt(((ys - (a * xs + b)) ** 2).mean()))
+
+
+def find_arms(mask: np.ndarray, spacing: float, why: list | None = None, mouth_must_end: bool = True) -> list[dict[str, Any]]:
+    """ROADMAP 2.377: the hairpins inside one component `mask` (bool, band-crop frame) found by their two straight arms (module note above
+    `ARMS_THIN_SP`). Returns `[{x0, x1, y0, y1, kind, open_sp, rms_sp, top, bot}]` in the mask's frame (`top`/`bot`: the arms' (slope, intercept)).
+    `why`, when given, collects every refused stretch as `(reason, {numbers})` -- a refusal says how close it came.
+    `mouth_must_end=False` (fitting the arms of a hairpin already read, `page_arcs.hairpin_arm_ink`) skips the mouth-end test."""
+    sp = float(spacing)
+    H, W = mask.shape
+    thin = max(2, int(round(ARMS_THIN_SP * sp)))
+    two = np.zeros(W, bool)
+    tops = np.full(W, np.nan)
+    bots = np.full(W, np.nan)
+    thick = np.full(W, np.nan)
+    for x in range(W):
+        rs = _col_runs(mask[:, x])
+        if len(rs) == 2 and all(e - s <= thin for s, e in rs):
+            two[x] = True
+            tops[x] = (rs[0][0] + rs[0][1] - 1) / 2.0
+            bots[x] = (rs[1][0] + rs[1][1] - 1) / 2.0
+            thick[x] = (rs[0][1] - rs[0][0] + rs[1][1] - rs[1][0]) / 2.0
+    # stretches of two-stroke columns, bridging short noise
+    gap = max(1, int(round(ARMS_GAP_COLS_SP * sp)))
+    stretches, s, last = [], None, None
+    for x in np.flatnonzero(two):
+        if s is None:
+            s = last = int(x)
+        elif x - last > gap + 1:
+            stretches.append((s, last))
+            s = last = int(x)
+        else:
+            last = int(x)
+    if s is not None:
+        stretches.append((s, last))
+    out: list[dict[str, Any]] = []
+
+    def refuse(reason: str, **num: Any) -> None:
+        if why is not None:
+            why.append((reason, dict(stretch=[int(a0), int(a1)], **{k: (round(float(v), 4) if isinstance(v, (int, float, np.floating)) else v) for k, v in num.items()})))
+    for a0, a1 in stretches:
+        if a1 - a0 + 1 < ARMS_MIN_STRETCH_SP * sp:
+            continue
+        xs = np.flatnonzero(two[a0:a1 + 1]) + a0
+        if xs.size < 6:
+            continue
+        xf = xs.astype(float)
+        st, bt, rt = _robust_line(xf, tops[xs])
+        sb, bb, rb = _robust_line(xf, bots[xs])
+        rms = max(rt, rb)
+        if rms > ARMS_MAX_RMS_SP * sp:
+            refuse("arm_not_straight", rms_sp=rms / sp)
+            continue                    # an arm is straight over its whole stretch: a curve's bowl is not
+        opening = sb - st               # the gap between the arms grows by this per column (> 0: opens to the right)
+        if abs(opening) < 1e-6:
+            continue                    # parallel strokes (a beam pair, two ledger lines) never meet
+        axis = (st + sb) / 2.0
+        if abs(np.degrees(np.arctan(axis))) > ARMS_MAX_AXIS_DEG:
+            refuse("axis_tilted", axis_deg=np.degrees(np.arctan(axis)))
+            continue
+        if not (np.sign(sb) != np.sign(st) or min(abs(sb), abs(st)) < 0.25 * abs(opening)):
+            refuse("arms_bend_one_way", top_slope=st, bottom_slope=sb)
+            continue                    # two curves leaving one head bend the same way; a hairpin's arms open to both sides of its middle line
+        x_apex = (bt - bb) / opening    # where the two lines meet
+        crescendo = opening > 0
+        narrow, wide = (a0, a1) if crescendo else (a1, a0)
+        reach = (narrow - x_apex) if crescendo else (x_apex - narrow)
+        if not (-0.5 * sp <= reach <= ARMS_APEX_REACH_SP * sp):
+            refuse("no_point", apex_beyond_sp=reach / sp)
+            continue                    # the lines do not meet just beyond the narrow end: not two arms of one point
+        arm = float(np.nanmedian(thick[xs]))           # the arms' own thickness
+        lo_x, hi_x = sorted((int(round(x_apex)), int(narrow)))
+        lo_x, hi_x = max(0, lo_x), min(W - 1, hi_x)
+        if hi_x - lo_x >= 2:
+            # the arms MEET in ink: from the narrow end to the point, the joined arms are one stroke lying on their middle line
+            on = 0
+            for x in range(lo_x, hi_x + 1):
+                yc = int(round((st + sb) / 2.0 * x + (bt + bb) / 2.0))
+                on += bool(0 <= yc < H and mask[max(0, yc - int(arm)):min(H, yc + int(arm) + 1), x].any())
+            share = on / float(hi_x - lo_x + 1)
+            if share < ARMS_APEX_INK_SHARE:
+                refuse("no_point_in_ink", apex_beyond_sp=reach / sp, joined_share=share)
+                continue
+        # the arms END at the mouth: two lines that run on past it (a staff line and a slur's tail meeting it) are not a hairpin's
+        # arms. One arm may run on (a stroke that crosses the mouth); both may not.
+        step = 1 if crescendo else -1
+        far = [int(wide) + step * k for k in range(int(arm) + 2, int(arm) + 2 + max(3, int(round(ARMS_MOUTH_END_SP * sp))))]
+        far = [x for x in far if 0 <= x < W]
+        ends = []
+        for (sl, ic) in ((st, bt), (sb, bb)):
+            if not far:
+                ends.append(True)
+                continue
+            hit = sum(bool(mask[max(0, int(round(sl * x + ic)) - int(arm // 2) - 1):min(H, int(round(sl * x + ic)) + int(arm // 2) + 2), x].any())
+                      for x in far)
+            ends.append(hit / float(len(far)) < 0.3)
+        if mouth_must_end and not any(ends):
+            refuse("arms_run_on_past_mouth")
+            continue
+        mouth = abs((sb * wide + bb) - (st * wide + bt)) + arm
+        if mouth < MIN_OPEN_SPACES * sp:
+            refuse("mouth_shut", open_sp=mouth / sp)
+            continue
+        xa = int(round(min(x_apex, wide))) if crescendo else int(round(wide))
+        xb = int(round(wide)) if crescendo else int(round(max(x_apex, wide)))
+        xa, xb = max(0, xa), min(W - 1, xb)
+        if xb - xa + 1 < REACH_LINE_MIN_W_SP * sp:
+            refuse("short", width_sp=(xb - xa + 1) / sp)
+            continue
+        xx = np.array([xa, xb], float)
+        ya = float(np.min(st * xx + bt)) - arm / 2.0
+        yb = float(np.max(sb * xx + bb)) + arm / 2.0
+        out.append(dict(x0=xa, x1=xb, y0=max(0, int(np.floor(ya))), y1=min(H - 1, int(np.ceil(yb))),
+                        kind="crescendo" if crescendo else "diminuendo", open_sp=mouth / sp, rms_sp=rms / sp,
+                        top=(st, bt), bot=(sb, bb)))
+    return out
+
+
+def _search_arms(search: np.ndarray, staves: list[dict]) -> list[Hairpin]:
+    """ROADMAP 2.377: one arms search (`find_arms`) of every staff's band, on every band component at least `ARMS_MIN_STRETCH_SP` wide."""
+    out: list[Hairpin] = []
+    order = sorted(range(len(staves)), key=lambda i: staves[i]["bottom"])
+    ordered = [staves[i] for i in order]
+    for i, s in enumerate(ordered):
+        sp = float(s["spacing"])
+        top, bot = _band_bounds(ordered, i)
+        if bot - top < 4 or sp <= 0:
+            continue
+        band = search[top:bot, :]
+        n, lab, stats, _c = cv2.connectedComponentsWithStats(band, 8)
+        for k in range(1, n):
+            x, y, w, h, _a = stats[k]
+            if w < ARMS_MIN_STRETCH_SP * sp:
+                continue
+            for f in find_arms(lab[y:y + h, x:x + w] == k, sp):
+                out.append(Hairpin(staff_index=int(s["index"]), kind=f["kind"], x=int(x + f["x0"]), y=int(top + y + f["y0"]),
+                                   width=int(f["x1"] - f["x0"] + 1), height=int(f["y1"] - f["y0"] + 1),
+                                   open_spaces=float(f["open_sp"]), outline_rms_spaces=float(f["rms_sp"])))
     return out
 
 

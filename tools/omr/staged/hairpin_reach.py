@@ -63,6 +63,16 @@ def two_arms_enabled() -> bool:
     return os.environ.get(TWO_ARMS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
+ARMS_ENV = "OMR_HAIRPIN_ARMS"
+
+
+def arms_enabled() -> bool:
+    """`OMR_HAIRPIN_ARMS` (ROADMAP 2.377), default OFF (allow-list: 1/true/yes/on): a hairpin a tie or slur touches is read by its two straight
+    arms meeting at a point (`hairpin_detection.find_arms`), separated from the curve by its ink, so it is read and claims its arms before the
+    arc trace (Brahms p15 K.-Fag. bar 9: "A tie followed by a hairpin"). OFF: the reader is unchanged."""
+    return os.environ.get(ARMS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: ADJUDICATE abstains a one-note wedge only when it is no longer than this: an accent is a printed glyph of one size (Brahms p5: the
 #: accents the reach reads are 1.6-2.1 sp), while a hairpin held under one long note is as long as the note's room (Brahms p8: 17
 #: one-note wedges, 3.9-6.7 sp; Sean 2026-11-02 read the ~5.5 sp one-note wedges of Brahms p19 bars 358-361 as hairpins).
