@@ -105,7 +105,21 @@ T22 = dict(page_ink=[[3608, 253, 1], [3603, 239, 0], [-1, 163, 1], [3607, 78, 0]
                        "glyph/4/1/0/12/14": [[3603, 479, 0]]}, me="glyph/4/1/0/12/16")
 
 
+# tiles 23 and 24 "eighth note rest", Brahms p15 / p6 (one gather of those two pages, lane-2.373 tree, both flags on): the written eighth rest under a
+# HEAD claim filed by a narrow head box on the rest's blob, a box the notehead decider refused (too_narrow).
+T23 = dict(page_ink=[[1300, 128, 0], [1309, 77, 1], [1298, 35, 0], [1306, 18, 0]], claims=[_head_claim("obs:104003", [1298, 1300], ["glyph/15/0/10/1/4"])],
+           member_ink={"glyph/15/0/10/1/4": [[1298, 61, 0], [1300, 36, 0], [1309, 11, 1]]}, refused=["glyph/15/0/10/1/4"], me="glyph/15/0/10/1/8")
+T24 = dict(page_ink=[[5034, 107, 0], [5061, 79, 1], [5031, 36, 0], [5050, 17, 0]], claims=[_head_claim("obs:057773", [5031, 5034], ["glyph/6/1/5/5/10"])],
+           member_ink={"glyph/6/1/5/5/10": [[5034, 52, 0], [5061, 28, 1]]}, refused=["glyph/6/1/5/5/10"], me="glyph/6/1/5/5/7")
+
+
 class TestAClaimMustBeRight(unittest.TestCase):
+    def test_tiles23_24_right_eighth_rests_under_a_refused_heads_claim_stay(self):
+        for t in (T23, T24):
+            self.assertIsNone(_gate(t["page_ink"], t["claims"], "rest", t["member_ink"], refused=t["refused"], me=t["me"]), t["me"])
+            strict = _gate(t["page_ink"], t["claims"], "rest", t["member_ink"], strict=True, me=t["me"])
+            self.assertTrue(strict["refuse"], t["me"])          # the control: obeyed, the false claim would hold Sean's right rest
+
     def test_tile21_the_right_rest_stays_under_its_twins_head_claim(self):
         self.assertIsNone(_gate(T21["page_ink"], T21["claims"], "rest", T21["member_ink"], me=T21["me"]))
 
@@ -133,6 +147,35 @@ class TestAClaimMustBeRight(unittest.TestCase):
 
     def test_a_claim_naming_no_box_is_always_obeyed(self):
         self.assertIsNone(IO.claim_not_obeyed([], T21["page_ink"], {}, set()))
+
+
+# The register's AREA claims asked by ink (r2): Sean's Litolff too-narrow sheet (`out/print/ledger-sheets/answers_too_narrow_litolff.json`) tile 5
+# "part of a C clef" (glyph/4/1/2/12/10) and tile 11 "part of a clef" (glyph/16/1/9/0/8): the box's ink by page stroke with each stroke's whole extent
+# (page px, the `Q.PAGE_STROKE` bbox), and the clef's area claim, copied from the Litolff ON gather.
+CLEF5 = ([[3705, 120, 0, 2170.0, 2568.0, 2204.0, 2577.0], [3694, 23, 1, 2169.0, 2566.0, 2181.0, 2625.0]],
+         {"id": "obs:107406", "value": [2166.6, 2558.8, 2212.0, 2631.2], "detail": {"owner": "clef", "unit": "area", "standing": "READ"}})
+CLEF11 = ([[160, 122, 1, 383.0, 3385.0, 394.0, 3453.0], [161, 11, 0, 384.0, 3411.0, 422.0, 3425.0]],
+          {"id": "obs:395479", "value": [380.6, 3379.3, 430.6, 3456.7], "detail": {"owner": "clef", "unit": "area", "standing": "READ"}})
+
+
+class TestAreaClaimsAskedByInk(unittest.TestCase):
+    def test_clef_pieces_are_the_clefs(self):
+        for pi, area in (CLEF5, CLEF11):
+            got = IO.box_on_claimed_ink(pi, IO.claims_by_page_stroke(IO.area_claims_by_ink(pi, [area]), own=IO.OWN_KINDS["head"]))
+            self.assertTrue(got["refuse"], got)
+            self.assertEqual(got["owner"], "clef")
+
+    def test_a_stroke_the_area_only_crosses_is_not_its(self):
+        """control: move the area one stroke-width left -- the clef piece's stroke now crosses its edge, and nothing is held"""
+        pi, area = CLEF5
+        x0, y0, x1, y1 = area["value"]
+        moved = dict(area, value=[x0 + 10, y0, x1, y1])
+        self.assertEqual(IO.area_claims_by_ink(pi, [moved]), [])
+
+    def test_no_extent_no_area_answer(self):
+        """a record gathered before r2 files no extents: the area asks nothing, never a guess by the box"""
+        pi, area = CLEF5
+        self.assertEqual(IO.area_claims_by_ink([e[:3] for e in pi], [area]), [])
 
 
 class TestTheGateIsWired(unittest.TestCase):

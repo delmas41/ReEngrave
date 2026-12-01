@@ -8452,7 +8452,7 @@ def gather_glyph_strokes(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                 up_f = float(up)
                 pb = (cb[0] + d.x_canonical / up_f, cb[1] + d.y_canonical / up_f,
                       cb[0] + (d.x_canonical + d.width_canonical) / up_f, cb[1] + (d.y_canonical + d.height_canonical) / up_f)
-                extra["page_ink"] = _PL.box_page_ink(pb, labels, _PL.line_strokes(page_map))
+                extra["page_ink"] = _PL.box_page_ink(pb, labels, _PL.line_strokes(page_map), _PL.stroke_extents(page_map))
             log.observe(g, Q.GLYPH_STROKES, [i for i, _sh in covered], reader=READERS.CV_GLYPH_STROKES, frame=frame,
                         shares=[sh for _i, sh in covered], cover_min=SM.COVER_SHARE_MIN, **extra)
         if progress:

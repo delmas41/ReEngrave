@@ -241,7 +241,9 @@ ENV_ASKED = "OMR_INK_OWNER_ASKED"
 MOSTLY = 0.5
 #: page-claim owners a box of each family never yields to (its own claim: a head's page head claim and its own stem, a rest's rest claim, an
 #: accidental's own page ink)
-OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"), "accidental": ("accidental_ink",)}
+OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
+             # an accidental box in the key's run is the key reader's business (`ink_consult`: the register's key rule), never this gate's
+             "accidental": ("accidental_ink", "key_signature", "leading_column")}
 #: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
 GATED_FAMILIES = tuple(OWN_KINDS)
 #: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
@@ -280,6 +282,32 @@ def twins(mine: Sequence[Sequence[int]], member: Sequence[Sequence[int]], claim_
     if sum(v for k, v in om.items() if k in cs) < TWIN_ALL * na:
         return False
     return sum(min(v, om.get(k, 0)) for k, v in ob.items()) > TWIN_MOST * nb
+
+
+def area_claims_by_ink(page_ink: Sequence[Sequence[Any]], claim_rows: Iterable[Any]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.373 r2 -- THE REGISTER'S CLAIMS ASKED BY INK. A claim filed as an AREA (clef, key, meter, word, bracket, header column, barline:
+    `unit` area, no page strokes named) holds a page stroke under the box when ALL of that stroke's ink lies inside the area (its whole extent, +1 px:
+    the stroke owner's own area rule) -- never a stroke the area only crosses, never by the box. Returns claim dicts in `claims_by_page_stroke`'s shape
+    (`page_strokes` = the strokes so held), so the gate asks ONE place: page strokes. Needs the extents `box_page_ink` files (entries of 7); a record
+    gathered before r2 has none and nothing is held this way. Pure."""
+    ext = {int(e[0]): tuple(float(v) for v in e[3:7]) for e in page_ink or () if len(e) >= 7}
+    if not ext:
+        return []
+    out: List[Dict[str, Any]] = []
+    for r in claim_rows:
+        d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
+        if d.get("page_strokes") or d.get("unit") not in (None, "area") or not d.get("owner") or d.get("standing", "READ") != "READ":
+            continue
+        val = r.get("value") if isinstance(r, dict) else getattr(r, "value", None)
+        rect = val if isinstance(val, (list, tuple)) and len(val) == 4 else d.get("area")
+        if not (isinstance(rect, (list, tuple)) and len(rect) == 4 and all(isinstance(t, (int, float)) for t in rect)):
+            continue
+        x0, y0, x1, y1 = (float(t) for t in rect)
+        held = [o for o, b in ext.items() if x0 - 1 <= b[0] and b[2] <= x1 + 1 and y0 - 1 <= b[1] and b[3] <= y1 + 1]
+        if held:
+            rid = r.get("id") if isinstance(r, dict) else getattr(r, "id", "")
+            out.append({"id": rid, "detail": {"owner": d["owner"], "unit": "area_by_ink", "standing": "READ", "page_strokes": held}})
+    return out
 
 
 def claim_not_obeyed(members: Sequence[str], mine: Sequence[Sequence[int]], member_ink: Dict[str, Any], refused: Set[str],
@@ -346,14 +374,20 @@ def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List
             "margin": round(share - MOSTLY, 3), "claims": ids[k]}
 
 
-def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None) -> Optional[Dict[str, Any]]:
+def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None, *,
+        strokes_of: Any = None, refused_as_head: Any = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.373, ADJUDICATE: the one question for one box, read from its decision's own evidence (it must declare `Q.GLYPH_STROKES` and
     `Q.CLAIMED_AREA`): the box's ink by page stroke, and every page claim filed on its page, staff or cell. None with the flag off, or where the box has
     no `page_ink` fact (a record gathered before 2.373: said in `missing`, never read as "nothing claimed")."""
     if not asked() or box_row is None:
         return None
     from .record import Q, Scope, Subject
-    gs = ev.rows(Q.GLYPH_STROKES, subject=box_row.subject)
+    # the decider may read its own declared rows and hand them in (`strokes_of(subject)`, `refused_as_head(subject)`), so its `wants` are read in its body
+    if strokes_of is None:
+        strokes_of = lambda s: ev.rows(Q.GLYPH_STROKES, subject=s)                                       # noqa: E731
+    if refused_as_head is None:
+        refused_as_head = lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s)                  # noqa: E731
+    gs = strokes_of(box_row.subject)
     pi = next((((r.detail or {}).get("page_ink")) for r in gs if (r.detail or {}).get("page_ink") is not None), None)
     if pi is None:
         return {"missing": "page_ink", "refuse": False}
@@ -378,10 +412,10 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
                 ms = Subject.from_key(str(m))
             except Exception:
                 continue
-            v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=ms) if family != "head" else None
+            v = refused_as_head(ms) if family != "head" else None
             if v is not None and v.value is True:
                 refused.add(str(m))
-            mi = next((((r.detail or {}).get("page_ink")) for r in ev.rows(Q.GLYPH_STROKES, subject=ms)
+            mi = next((((r.detail or {}).get("page_ink")) for r in strokes_of(ms)
                        if (r.detail or {}).get("page_ink") is not None), None)
             if mi is not None:
                 ink[str(m)] = mi
@@ -390,6 +424,7 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
             kept.append(c)
         else:
             set_aside.append([c.id, str(d.get("owner") or ""), why])
+    kept = kept + area_claims_by_ink(pi, claims)          # r2: the register's AREA claims, asked by ink (a stroke all of whose ink is inside)
     got = box_on_claimed_ink(pi, claims_by_page_stroke(kept, own=OWN_KINDS.get(family, ())))
     if got is not None:
         got["glyph_strokes"] = [r.id for r in gs]

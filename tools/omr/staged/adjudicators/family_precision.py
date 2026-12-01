@@ -2032,7 +2032,8 @@ def _ink_owner_gate(ev: Evidence, family: str, box_row: Any, detail: Dict[str, A
     if box_row is None or not _IO.asked():
         return None
     claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)   # every page claim filed on its page, staff or cell
-    got = _IO.ask(ev, box_row, family, claims)
+    got = _IO.ask(ev, box_row, family, claims, strokes_of=lambda s: ev.rows(Q.GLYPH_STROKES, subject=s),
+                  refused_as_head=lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s))
     if not got:
         return None
     if got.get("set_aside"):

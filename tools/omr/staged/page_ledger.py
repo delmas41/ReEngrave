@@ -137,7 +137,7 @@ def line_strokes(page_map: Any) -> set:
     return got
 
 
-def box_page_ink(page_box: Sequence[float], labels: "PageLabels", lines: Any = ()) -> List[List[int]]:
+def box_page_ink(page_box: Sequence[float], labels: "PageLabels", lines: Any = (), extents: Any = None) -> List[List[Any]]:
     """ROADMAP 2.373 (STAGED GATHER, decides nothing): the INK inside one box, by the page stroke it is: `[[page stroke ordinal, px, line], ...]`, most ink
     first, counted on the page map's own labels (its reduced frame, no dilation: paper is never counted). A carved barline rule's ink is ordinal
     `BARLINE_INK`. `line` is 1 for a LINE (`line_strokes`: a stem, a rule; a barline's carved rule), so a reader can leave a stem out of a mark's own ink
@@ -157,7 +157,29 @@ def box_page_ink(page_box: Sequence[float], labels: "PageLabels", lines: Any = (
         o = int(lab_id) - 1
         o = o if o < labels.n_strokes else BARLINE_INK
         out[o] = out.get(o, 0) + int(cnt[lab_id])
-    return [[o, n, 1 if (o == BARLINE_INK or o in lines) else 0] for o, n in sorted(out.items(), key=lambda t: (-t[1], t[0]))]
+    rows = [[o, n, 1 if (o == BARLINE_INK or o in lines) else 0] for o, n in sorted(out.items(), key=lambda t: (-t[1], t[0]))]
+    if extents is not None:          # ROADMAP 2.373 r2: each page stroke's whole extent (page px), so an AREA claim can be asked "is all of this ink yours?"
+        for r in rows:
+            e = extents.get(r[0]) if r[0] != BARLINE_INK else None
+            if e is not None:
+                r.extend(round(float(v), 1) for v in e)
+    return rows
+
+
+def stroke_extents(page_map: Any) -> Dict[int, Tuple[float, float, float, float]]:
+    """ROADMAP 2.373 r2: `{page stroke ordinal: (x0, y0, x1, y1)}` in page px -- the whole extent of each stroke's ink (`Q.PAGE_STROKE` `bbox_page_px`),
+    memoised on the page map. A stroke whose extent lies inside an area holds ALL its ink inside it: the area claim's ink, asked by ink."""
+    got = getattr(page_map, "_extents_2373", None)
+    if got is None:
+        got = {}
+        for i, st in enumerate(getattr(page_map, "strokes", None) or ()):
+            x, y, w, h = st.box
+            got[i] = (float(x), float(y), float(x + w), float(y + h))
+        try:
+            setattr(page_map, "_extents_2373", got)
+        except Exception:
+            pass
+    return got
 
 
 def link_cell_strokes(res: Any, cell_rect: Sequence[float], upscale: float, labels: PageLabels) -> List[Optional[Tuple[int, float, float]]]:
