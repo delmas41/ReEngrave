@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 229 flag predicates; 29 record calls this map cannot resolve.
+Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 230 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -75,7 +75,6 @@ The sign at a staff's start (and where it changes) that says which line is which
 - **read by EVALUATE** (4): `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - **read by INFER** (3): `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - **read by EXPORT** (3): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
-- **read by tools** (1): `staff_family.py:families_of_record`
 - **written** (declared): `<clef>` at the start and at each change; a clef it cannot read leaves its bars red and their heads unwritten.
 - **open gaps**: none derived
 
@@ -475,7 +474,6 @@ The small number printed above a system.
 - **decided by** (ADJUDICATE): `adjudicate_printed_bar_number` -> `printed_bar_number`
 - **read by GATHER** (1): `gather.py:gather_page_claims`
 - **read by EXPORT** (1): `export.py:_printed_bar_number_check`
-- **flags on its readers' paths** (as the code resolves them today): `bar_number_text.surya_available()=OFF`
 - **open gaps**: none derived
 
 ### Instrument name -- `--mark instrument`
@@ -492,7 +490,6 @@ The name in the left margin that says which part a staff is.
 - **read by EVALUATE** (2): `consequences.py:name_part`, `rule name_part`
 - **read by INFER** (10): `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names` +2 more
 - **read by EXPORT** (1): `export.py:build`
-- **read by tools** (1): `staff_family.py:families_of_record`
 - **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted.
 - **open gaps**: none derived
 
@@ -818,8 +815,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - `clef` read by INFER: `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
-- `clef` read by tools: `staff_family.py:families_of_record`
-- `clef` read only OFF by default: `adjudicators/stem_value.py:_staff_family`
+- `clef` read only OFF by default: `adjudicators/stem_value.py:_staff_family`, `staff_family.py:families_of_record`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1213,8 +1209,7 @@ Which edition and movement this is; scanned or engraved.
 - `instrument` read by ADJUDICATE: `adjudicators/clef.py:adjudicate_clef`, `adjudicators/header.py:_slot_of`, `adjudicators/identity.py:_apply_constraints`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:_names_by_system`, `adjudicators/identity.py:_reference_instruments`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/ownership.py:_range_veto`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/text.py:_staff_family`
 - `instrument` read by EVALUATE: `rule name_part`
 - `instrument` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names`
-- `instrument` read by tools: `staff_family.py:families_of_record`
-- `instrument` read only OFF by default: `adjudicators/stem_value.py:_staff_family`
+- `instrument` read only OFF by default: `adjudicators/stem_value.py:_staff_family`, `staff_family.py:families_of_record`
 - `instrument` belongs to: `--mark instrument`
 
 ### `key_signature` (Q.KEY_SIGNATURE) -- LIVE
@@ -1470,6 +1465,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`
+- `notehead_is_not_a_notehead` read only OFF by default: `adjudicators/stem_value.py:_head_stem_by_ink`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE
@@ -1652,8 +1648,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
-- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`
-- `printed_bar_number` filed OFF by default: `gather.py:_printed_bar_numbers_surya` (after `if not BNT.surya_available(): return` (True by default))
+- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`, GATHER `gather.py:_printed_bar_numbers_surya`
 - `printed_bar_number` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_printed_bar_number`
 - `printed_bar_number` abstained by (not a producer): `gather.py:_printed_bar_numbers_surya`, `gather.py:_printed_bar_numbers_surya._unavailable`, `gather.py:gather_printed_bar_numbers`
 - `printed_bar_number` declared in `wants` (not a read): `adjudicate_printed_bar_number`
@@ -1733,8 +1728,7 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` read by EVALUATE: `consequences.py:name_part`
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:build`
-- `slot_index` read by tools: `staff_family.py:families_of_record`
-- `slot_index` read only OFF by default: `adjudicators/stem_value.py:_staff_family`
+- `slot_index` read only OFF by default: `adjudicators/stem_value.py:_staff_family`, `staff_family.py:families_of_record`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE
@@ -1812,6 +1806,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem_direction` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_articulation_owner.both_ways`, `adjudicators/ownership.py:adjudicate_articulation_owner.stem_of`, `adjudicators/rhythm.py:_flag_direction`, `adjudicators/rhythm.py:_own_stem_side`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_voices._shim`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:adjudicate_head_stem`
 - `stem_direction` read by EVALUATE: `consequences.py:_voice_count`
 - `stem_direction` read by EXPORT: `export.py:_stem_facts_of`
+- `stem_direction` read only OFF by default: `adjudicators/stem_value.py:_head_stem_by_ink`
 - `stem_direction` belongs to: `--mark stem`
 
 ### `stem_head_contact` (Q.STEM_HEAD_CONTACT) -- LIVE
@@ -1849,19 +1844,19 @@ Which edition and movement this is; scanned or engraved.
 
 - `stroke` filed by: GATHER `gather.py:gather_stroke_map`
 - `stroke` abstained by (not a producer): `gather.py:gather_stroke_map`
-- `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
+- `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_head_stem`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
 - `stroke` read by ADJUDICATE: `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
 - `stroke` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/stem_value.py:_ink_join_views`
 - `stroke` belongs to: `--mark ink`
 
 ### `stroke_owner` (Q.STROKE_OWNER) -- LIVE
 
 - `stroke_owner` decided by: ADJUDICATE `adjudicators/stroke_owner.py:adjudicate_stroke_owner`
-- `stroke_owner` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_flag_is_not_a_flag`, `adjudicate_glyph_owner`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_tuplet_marker_is_not_a_marker`
+- `stroke_owner` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_flag_is_not_a_flag`, `adjudicate_glyph_owner`, `adjudicate_head_stem`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_tuplet_marker_is_not_a_marker`
 - `stroke_owner` read by ADJUDICATE: `adjudicators/claim_final.py:entry`, `adjudicators/family_precision.py:_cell_owner_verdict`, `adjudicators/family_precision.py:_whole_rest_ink_not_a_block_refusal`, `adjudicators/ink_consult.py:owner_verdict`, `adjudicators/notehead_precision.py:_claimed_by_a_whole_rest`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/rhythm.py:_tips_from_strokes`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:box_says`, `adjudicators/stroke_owner.py:veto_rule`
 - `stroke_owner` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke_owner` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke_owner` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/stem_value.py:_ink_join_views`
 - `stroke_owner` belongs to: `--mark ink`
 
 ### `system_arc` (Q.SYSTEM_ARC) -- LIVE

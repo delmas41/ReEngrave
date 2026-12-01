@@ -615,6 +615,40 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
                          stems={i: detail_of(i) for i in ranked})
 
 
+def _ink_join_views(ev: Evidence, cell: Any) -> List[Any]:
+    """ROADMAP 2.375: the cell's stroke map as `beam_strokes.StrokeView`s -- the construction `rhythm._stroke_views` does, read HERE so this
+    decision's `wants` are its own reads (as `_on_beam_ink`): a stroke another mark owns (or two contest) has kind `owned` / `contested` and the
+    owner's family (a ledger rung is told apart by it)."""
+    from .. import beam_strokes as BS
+    owner_v = ev.verdict(Q.STROKE_OWNER, subject=cell)
+    mask = _owner_mask(owner_v)
+    fam: Dict[int, str] = {}
+    for o, rowv in ((getattr(owner_v, "detail", None) or {}).get("strokes") or {}).items():
+        if isinstance(rowv, (list, tuple)) and len(rowv) > 1 and isinstance(rowv[1], str):
+            try:
+                fam[int(o)] = rowv[1]
+            except (TypeError, ValueError):
+                pass
+    views = []
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        d = r.detail or {}
+        box = d.get("stroke_box")
+        if g is None or not (STROKE_GLYPH_BASE <= g < 400_000) or not box or len(box) < 4:
+            continue
+        o = g - STROKE_GLYPH_BASE
+        views.append(BS.StrokeView(
+            cut=str(d.get("cut") or ""), family=fam.get(o, "") if o in mask else "", ordinal=o, kind=mask.get(o, str(r.value)),
+            box=tuple(float(v) for v in box[:4]), length=float(d.get("length_spaces") or 0.0),
+            thickness=float(d.get("thickness_spaces") or 0.0), sagitta=d.get("sagitta_spaces"), angle=float(d.get("angle_deg") or 0.0),
+            touches=tuple((int(a), float(b)) for a, b in (d.get("touches") or ())), space_px=float(d.get("staff_space_local_px") or 0.0),
+            row_id=r.id, profile=tuple(int(v) for v in (d.get("profile_sixteenths") or ())),
+            ends=tuple(float(v) for v in (d.get("ends") or ())[:4]),
+            end_steps=tuple(float(v) for v in (d.get("end_steps_from_top") or ())[:2]),
+            tip_columns=tuple(d.get("tip_columns") or ())))
+    return views
+
+
 def _head_stem_by_ink(ev: Evidence, cell: Any, head: Tuple[float, float, float, float], stems: List[Tuple[Any, Tuple[float, ...]]],
                       box_id: str) -> Optional[Ruling]:
     """ROADMAP 2.375: the head's stem from the stroke map by INK (`stem_ink_join.join`), named by the cell `Q.STEM` row that is the same stroke
@@ -622,7 +656,7 @@ def _head_stem_by_ink(ev: Evidence, cell: Any, head: Tuple[float, float, float, 
     candidates and margin; `None` where the cell has no stroke map (the plain `no_stem` stands)."""
     from .. import stem_ink_join as _SIJ
     from . import rhythm as _R
-    views = _R._stroke_views(ev, cell)
+    views = _ink_join_views(ev, cell)
     if not views:
         return None
     dirv = ev.verdict(Q.STEM_DIRECTION)
