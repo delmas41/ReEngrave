@@ -1,0 +1,16 @@
+Brahms p25 system 0 staff 3 (Bassoon), lane 2.376 flag ON vs OFF. Saved records only; micro-probe on the 600-dpi page ink.
+CAUSE (GATHER, STAGED): the barline mask (barline_ink.ink_mask) takes the rule's columns but KEEPS the staff-line rows and their
+  blurred shoulder rows where ink stands on both sides. What is left (stubs above/below each line, joined by a 1-px sliver) is no longer
+  a long stroke, so the dot reader (clef_pagewide.f_dot_pairs -> _dot_mask_runs) stops clearing it and reads two dot-sized blobs
+  straddling staff line 2 at x 1925-1945: an F clef's dot pair. f_nobox then laid the page's F-body template on the eighth note
+  (head + flagged stem) to its left: obs:477948 READ bass clef, no detector box, claimed area [1852.6,1353.0,1946.4,1433.6].
+  OFF: same ink, barline whole, vertical-stroke clear removes it, no pair (probe: OFF pairs only at x 1998, ON adds 1925-1945).
+CHAIN: that false READ change on the staff lets gather's f_body_scan slide the template right with no dots: 'f_body_no_dots' clef
+  candidates at cells 1,6,7,8,9 (every flagged stem) -> 'clef?' words, 'does not add up' words, bars unread (red 95 -> 98).
+LOST NOTES ARE REAL: the crop shows printed eighth notes with staccato dots and accidentals; the box is on one. The real bass clef is
+  the one left of the first barline (cell 0), read in both arms.
+CROP: orange box = clef_pagewide no-box F clef claim obs:477948 (ON arm only), inner edge on its area; page deskewed 600 dpi.
+RULE TOO WIDE: ink_mask's 'a staff line crossing the rule stays the line's' exemption (lft & rgt at x0-2 / x1+1 sees line shoulders).
+  Probe: masking the whole rule columns (no exemption) removes the false pair; the real pair at x 1998 stays.
+NARROW FIX (not built): a dot pair whose columns touch a barline rule (+-1 staff space) is never a clef's dots (f_dot_pairs/f_nobox);
+  and a no-box clef may never end on a barline rule. Control from this real case: Brahms p25 s0 staff 3, barline x 1938.
