@@ -2217,7 +2217,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
     # ⚠️ ROADMAP 2.89, LAST, after relocation, because a relocated head joins
     # a chord too. See `_chords_whose_value_would_be_voted`.
     _decide_two_stems_bars(rec, runs)     # ROADMAP 2.314 r4: BEFORE 2.89, which must see a declined bar's heads as flag OFF groups them
-    for _det in _chords_whose_value_would_be_voted(runs):
+    for _det in _chords_whose_value_would_be_voted(runs, rec=rec, stats=divisi):
         _sub = _det.get("glyph")
         if _sub is None:
             continue
@@ -2358,7 +2358,8 @@ def _recorded_streams_carry_equal_time(rec: Record, run: StaffRun, cell_index: i
 
 
 def _chords_whose_value_would_be_voted(
-        runs: Dict[str, "StaffRun"]) -> List[Dict[str, Any]]:
+        runs: Dict[str, "StaffRun"], rec: Optional[Record] = None,
+        stats: Optional[Dict[str, int]] = None) -> List[Dict[str, Any]]:
     """ROADMAP 2.89. REMOVE from every cell each notehead of a chord whose
     heads were written with DIFFERENT values, and return the removed heads.
 
@@ -2381,7 +2382,16 @@ def _chords_whose_value_would_be_voted(
     ⚠️ AGREEMENT IS ON (beats, type, dots), the same triple the vote counts, so
     a group this leaves alone is a group the vote would have decided
     unanimously: it changes nothing for them.
+
+    ROADMAP 2.375 (flag `OMR_CHORD_BY_STEM_INK`, default OFF; `_settle_by_stem`): A CHORD IS THE HEADS ON ONE STEM. Which heads must share a
+    value is decided by the stem they stand on, never by their place across the page; see `_settle_by_stem`.
     """
+    from . import stem_ink_join as _SIJ
+    by_stem = _SIJ.enabled()
+    families: Dict[str, Dict[str, Any]] = {}
+    if by_stem and rec is not None:
+        from . import staff_family as _SF
+        families = _SF.families_of_record(rec, [r.key for r in runs.values()])
     removed: List[Dict[str, Any]] = []
     for run in runs.values():
         for cell in run.cells.values():
@@ -2399,6 +2409,9 @@ def _chords_whose_value_would_be_voted(
                     # ROADMAP 2.306 / 2.78 (`OMR_STRING_STOPS_OWN_VALUE`, Sean 2026-11-21): a string staff's stem whose heads each READ their
                     # own length -- written sounding together, each with its own length (`_order_string_stops`), never held, never voted
                     _mark_string_stop_guesses(heads)
+                    continue
+                if len(values) > 1 and by_stem:
+                    doomed.extend(_settle_by_stem(heads, (families.get(run.key) or {}).get("family"), stats))
                     continue
                 if len(values) > 1:
                     doomed.extend(id(h) for h in heads)
@@ -2420,6 +2433,84 @@ def _chords_whose_value_would_be_voted(
             cell.detections[:] = kept
     one_chord.bar_declines(False)
     return removed
+
+
+#: ROADMAP 2.375: the GUESSED rule word of a head on a string staff's stem, written with its own value, that shows no dot while a stem-mate of the
+#: same head value shows one (Sean 2026-11-30, "Not necessarily": the dot is never given to it; the dotted reading stays a candidate).
+STEM_CHORD_DOT_RULE = "string_stem_mate_dotted"
+
+
+def _beam_levels_of(h: Dict[str, Any]) -> int:
+    """How many beams or flag hooks a head's written value carries (eighth 1, sixteenth 2; a quarter or longer 0), from its type."""
+    return {"eighth": 1, "16th": 2, "32nd": 3, "64th": 4}.get(str(h.get("duration_type")), 0)
+
+
+def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stats: Optional[Dict[str, int]] = None) -> List[int]:
+    """ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`). `heads`: one x-group of a bar whose written values differ. Returns the ids of the heads to HOLD
+    (counted `chord_value_undecided` by the caller, exactly as 2.89); every other head is written.
+
+    A CHORD IS THE HEADS ON ONE STEM (`stem_id`, the head's DECIDED `Q.HEAD_STEM`):
+      * a head whose stem is not known is not known to be in the chord: it is held (as 2.89 holds it), and only it -- the heads that do stand on
+        a stem are judged by their stem below, each on its OWN reading (a guessed value beside a held head is held too);
+      * heads on DIFFERENT stems are two voices, never one chord: `group_chords_in_measure` (2.314 `keep_stems_apart`) already parts two stems
+        whose values differ, so a group still holding two stems is held whole (nothing forced here);
+      * ONE stem on a STRING staff (page-facts 2026-11-21: notes printed together may differ in length): each head is written with its own
+        decided value, the chord lasting as long as its longest note (`_order_string_stops`). A dot-less head whose stem-mate of the same head
+        value has a dot keeps its own reading, written GUESSED with the dotted one as a candidate -- never given the dot (Sean 2026-11-30).
+        Heads that differ in beams or flags are held: those hang at the stem's tip and are the stem's;
+      * ONE stem on a woodwind or brass staff, or a staff whose family is not known: the stem's one value is `Q.STEM_VALUE`'s to decide, and
+        where it did not the heads still differ -- held, as today (the abstention counted by family).
+    """
+    st = stats if stats is not None else {}
+
+    def count(word: str, n: int = 1) -> None:
+        st["stem_chord_" + word] = st.get("stem_chord_" + word, 0) + n
+
+    unknown = [h for h in heads if not h.get("stem_id")]
+    known = [h for h in heads if h.get("stem_id")]
+    hold: List[int] = [id(h) for h in unknown]
+    if unknown:
+        count("held_stem_not_known", len(unknown))
+        # beside a held head, a head is written only on its OWN reading: a value that is a guess (written blue; e.g. lent by its stem from a
+        # hollow partner, Litolff p12 0/2/5/3, Sean: a quarter) is held with it, as 2.89 held the whole group
+        lent = [h for h in known if h.get("guess")]
+        if lent:
+            count("held_guess_beside_an_unknown_stem", len(lent))
+            hold += [id(h) for h in lent]
+            known = [h for h in known if not h.get("guess")]
+    if len(known) < 2:
+        return hold
+    stems = {h["stem_id"] for h in known}
+    vals = {(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in known}
+    if len(vals) < 2:
+        count("written_one_stem_agrees", len(known))
+        return hold
+    if len(stems) > 1:
+        count("held_two_stems_differ", len(known))
+        return hold + [id(h) for h in known]
+    from . import staff_family as _SF
+    if family != _SF.STRINGS:
+        count("held_one_stem_differs_" + (family or _SF.UNKNOWN), len(known))
+        return hold + [id(h) for h in known]
+    if len({_beam_levels_of(h) for h in known}) > 1:
+        # the beams and flags hang at the stem's TIP: they are the stem's, never one note's (Brahms p2 1/10/0, Sean: four eighths; one head
+        # read an eighth, three read quarters with the flag unread). Held, never written as different lengths.
+        count("held_string_stem_levels_differ", len(known))
+        return hold + [id(h) for h in known]
+    for h in known:
+        h["stem_chord_own_value"] = True
+        if h.get("guess") or int(h.get("dots") or 0):
+            continue
+        dotted = [m for m in known if m is not h and int(m.get("dots") or 0) > 0 and m.get("duration_type") == h.get("duration_type")]
+        if dotted:
+            m = dotted[0]
+            h["guess"] = {"stage": "EXPORT", "rule": STEM_CHORD_DOT_RULE, "quantity": Q.DURATION,
+                          "candidates": [{"beats": h.get("duration_beats"), "dots": 0, "support": 2.0},
+                                         {"beats": m.get("duration_beats"), "dots": m.get("dots"), "support": 1.0}],
+                          "chosen": {"beats": h.get("duration_beats"), "dots": 0}}
+            count("written_dot_not_shared_guessed")
+    count("written_string_own_values", len(known))
+    return hold
 
 
 def _decide_two_stems_bars(rec: Record, runs: Dict[str, "StaffRun"]) -> None:
@@ -5174,9 +5265,11 @@ def _is_string_stop(heads: Sequence[Dict[str, Any]]) -> bool:
     staff with each head's own length READ (`stem_value.STRING_STOP_REASON`, carried as `string_stop` by `_stem_facts_of`). Anything less --
     one head without it, two stems, the flag off -- is not: the group is held as 2.89 holds it."""
     from . import staff_family
+    stems = {h.get("stem_id") for h in heads}
+    if (len(heads) >= 2 and len(stems) == 1 and None not in stems and all(h.get("stem_chord_own_value") for h in heads)):
+        return True         # ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): `_settle_by_stem` wrote this string stem's heads each with its own value
     if not staff_family.enabled() or len(heads) < 2:
         return False
-    stems = {h.get("stem_id") for h in heads}
     return len(stems) == 1 and None not in stems and all(isinstance(h.get("string_stop"), dict) for h in heads)
 
 

@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 225 flag predicates; 27 record calls this map cannot resolve.
+Today: 147 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 28 gaps; 230 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -75,7 +75,6 @@ The sign at a staff's start (and where it changes) that says which line is which
 - **read by EVALUATE** (4): `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - **read by INFER** (3): `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - **read by EXPORT** (3): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
-- **read by tools** (1): `staff_family.py:families_of_record`
 - **written** (declared): `<clef>` at the start and at each change; a clef it cannot read leaves its bars red and their heads unwritten.
 - **open gaps**: none derived
 
@@ -475,7 +474,6 @@ The small number printed above a system.
 - **decided by** (ADJUDICATE): `adjudicate_printed_bar_number` -> `printed_bar_number`
 - **read by GATHER** (1): `gather.py:gather_page_claims`
 - **read by EXPORT** (1): `export.py:_printed_bar_number_check`
-- **flags on its readers' paths** (as the code resolves them today): `bar_number_text.surya_available()=OFF`
 - **open gaps**: none derived
 
 ### Instrument name -- `--mark instrument`
@@ -492,7 +490,6 @@ The name in the left margin that says which part a staff is.
 - **read by EVALUATE** (2): `consequences.py:name_part`, `rule name_part`
 - **read by INFER** (10): `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names` +2 more
 - **read by EXPORT** (1): `export.py:build`
-- **read by tools** (1): `staff_family.py:families_of_record`
 - **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted.
 - **open gaps**: none derived
 
@@ -523,7 +520,7 @@ Two lines of music on one staff (stems up and down).
 - **read by ADJUDICATE** (2): `adjudicators/ownership.py:_voice_map`, `adjudicators/rhythm.py:adjudicate_event`
 - **read by EVALUATE** (1): `consequences.py:_voice_count`
 - **read by INFER** (2): `infer rule collapse_narrowed_by_bar`, `inferences.py:_missed_dot_basis`
-- **read by EXPORT** (6): `export.py:_part_xml`, `export.py:_recorded_streams_carry_equal_time`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`, `export_unison.py:split`
+- **read by EXPORT** (5): `export.py:_part_xml`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`, `export_unison.py:split`
 - **read by tools** (1): `one_note.py:one_voice`
 - **open gaps**: none derived
 
@@ -806,7 +803,7 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by EVALUATE: `consequences.py:_clef_candidates`, `consequences.py:_clef_changes`
 - `claimed_area` read by INFER: `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
@@ -818,8 +815,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - `clef` read by INFER: `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
-- `clef` read by tools: `staff_family.py:families_of_record`
-- `clef` read only OFF by default: `adjudicators/stem_value.py:_staff_family`
+- `clef` read only OFF by default: `adjudicators/stem_value.py:_staff_family`, `staff_family.py:families_of_record`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1079,12 +1075,12 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` abstained by (not a producer): `arc_strip.py:gather_arc_strip.refuse`, `gather.py:_lowconf_rescue_witnesses`, `gather.py:_stem_end_head_ink`, `gather.py:gather_detections`, `gather.py:gather_detector_views`, `gather.py:gather_dyad_head_rescue`, `gather.py:gather_letter_look`, `gather.py:gather_lowconf_rescue`, `gather.py:gather_stem_end_heads`, `gather.py:gather_wedge_rescue`
 - `glyph_box` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arc_kind`, `adjudicate_arc_owner`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_articulation_owner`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_anchor`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_event`, `adjudicate_fermata_owner`, `adjudicate_flag_is_not_a_flag`, `adjudicate_glyph_owner`, `adjudicate_head_ink_is_a_rest`, `adjudicate_head_stem`, `adjudicate_key_signature`, `adjudicate_keysig_marker_is_not_a_marker`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_measure_partition`, `adjudicate_meter`, `adjudicate_movement_start`, `adjudicate_narrow_box_is_an_eighth_rest`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_onset_column`, `adjudicate_ornament_owner`, `adjudicate_ottava_owner`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_stem_head_contact`, `adjudicate_stem_value`, `adjudicate_stroke_owner`, `adjudicate_system_key`, `adjudicate_tie_pair`, `adjudicate_tuplet_marker_is_not_a_marker`, `adjudicate_unboxed_ink_is_a_rest`, `adjudicate_unison_voices`, `adjudicate_voices`, `adjudicate_wedge_anchor`
 - `glyph_box` read by GATHER: `gather.py:_glyph_reader`, `gather.py:gather_clef_pagewide`, `gather.py:gather_meter_object`, `gather.py:gather_page_claims`, `page_arcs.py:gather_page_arcs`
-- `glyph_box` read by ADJUDICATE: `adjudicate.py:_is_rescue_only_glyph`, `adjudicators/aug_dot_join.py:_box`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:_glyph_box_row`, `adjudicators/family_precision.py:_heads_on_the_rung`, `adjudicators/family_precision.py:_ledger_reading`, `adjudicators/family_precision.py:adjudicate_accidental_is_not_an_accidental`, `adjudicators/family_precision.py:adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicators/head_on_mark.py:read`, `adjudicators/head_rest_shape.py:adjudicate_head_ink_is_a_rest`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/header.py:_keysig_marker_glyph_refused`, `adjudicators/key_slots.py:meter_rows_outside_key_slots`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`, `adjudicators/notehead_precision.py:_cell_notehead_boxes`, `adjudicators/notehead_precision.py:_cell_timesig_boxes`, `adjudicators/notehead_precision.py:_glyph_box_row`, `adjudicators/notehead_precision.py:_is_tremolo_slash`, `adjudicators/notehead_precision.py:_ledger_rungs_in_cell`, `adjudicators/notehead_precision.py:_meter_column_witness`, `adjudicators/notehead_precision.py:_meter_digit_cross_staff_count`, `adjudicators/notehead_precision.py:_meter_digit_pair_partner`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/notehead_precision.py:_whole_class_refusal`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_contest_ledger_reading`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_head_page_box`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_other_staff_bar`, `adjudicators/ownership.py:_own_glyph_box`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:_twin_on`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:_witness_by_ink`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/ownership.py:adjudicate_arc_kind`, `adjudicators/ownership.py:adjudicate_arc_owner`, `adjudicators/ownership.py:adjudicate_articulation_owner`, `adjudicators/ownership.py:adjudicate_fermata_owner`, `adjudicators/ownership.py:adjudicate_ornament_owner`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:adjudicate_page_arc_binding._box_of`, `adjudicators/ownership.py:cell_rungs`, `adjudicators/ownership.py:reconcile_articulation_twins`, `adjudicators/ownership.py:reconcile_dot_owners`, `adjudicators/rhythm.py:_cell_boxes`, `adjudicators/rhythm.py:_cell_frame`, `adjudicators/rhythm.py:_event_page_x`, `adjudicators/rhythm.py:_heads_in`, `adjudicators/rhythm.py:_meter_digit_witness_cells`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:_not_a_note_mark`, `adjudicators/rhythm.py:_notehead_glyph_boxes`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_rest_ruling`, `adjudicators/rhythm.py:_rest_voice_side`, `adjudicators/rhythm.py:_second_evidence`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/rhythm.py:adjudicate_onset_column`, `adjudicators/rhythm.py:adjudicate_stem_direction`, `adjudicators/stem_value.py:_cell_heads`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/stem_value.py:adjudicate_head_stem`, `adjudicators/stroke_owner.py:_claim_final`, `adjudicators/stroke_owner.py:_claims`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`, `adjudicators/stroke_owner.py:shape_vetoes`, `adjudicators/structure.py:_trailing_cell_signature_vote`, `adjudicators/text.py:adjudicate_dynamic_anchor`, `adjudicators/unboxed_rest.py:_cover_left`, `adjudicators/unboxed_rest.py:header_not_from_this_ink`, `adjudicators/unison_two.py:adjudicate_unison_voices`
+- `glyph_box` read by ADJUDICATE: `adjudicate.py:_is_rescue_only_glyph`, `adjudicators/aug_dot_join.py:_box`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:_glyph_box_row`, `adjudicators/family_precision.py:_heads_on_the_rung`, `adjudicators/family_precision.py:_ledger_reading`, `adjudicators/family_precision.py:adjudicate_accidental_is_not_an_accidental`, `adjudicators/family_precision.py:adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicators/head_on_mark.py:read`, `adjudicators/head_rest_shape.py:adjudicate_head_ink_is_a_rest`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/header.py:_keysig_marker_glyph_refused`, `adjudicators/key_slots.py:meter_rows_outside_key_slots`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`, `adjudicators/notehead_precision.py:_cell_notehead_boxes`, `adjudicators/notehead_precision.py:_cell_timesig_boxes`, `adjudicators/notehead_precision.py:_glyph_box_row`, `adjudicators/notehead_precision.py:_is_tremolo_slash`, `adjudicators/notehead_precision.py:_ledger_rungs_in_cell`, `adjudicators/notehead_precision.py:_meter_column_witness`, `adjudicators/notehead_precision.py:_meter_digit_cross_staff_count`, `adjudicators/notehead_precision.py:_meter_digit_pair_partner`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/notehead_precision.py:_whole_class_refusal`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_contest_ledger_reading`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_head_page_box`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_other_staff_bar`, `adjudicators/ownership.py:_own_glyph_box`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:_twin_on`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:_witness_by_ink`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/ownership.py:adjudicate_arc_kind`, `adjudicators/ownership.py:adjudicate_arc_owner`, `adjudicators/ownership.py:adjudicate_articulation_owner`, `adjudicators/ownership.py:adjudicate_fermata_owner`, `adjudicators/ownership.py:adjudicate_ornament_owner`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:adjudicate_page_arc_binding._box_of`, `adjudicators/ownership.py:cell_rungs`, `adjudicators/ownership.py:reconcile_articulation_twins`, `adjudicators/ownership.py:reconcile_dot_owners`, `adjudicators/rhythm.py:_cell_boxes`, `adjudicators/rhythm.py:_cell_frame`, `adjudicators/rhythm.py:_event_page_x`, `adjudicators/rhythm.py:_heads_in`, `adjudicators/rhythm.py:_meter_digit_witness_cells`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:_not_a_note_mark`, `adjudicators/rhythm.py:_notehead_glyph_boxes`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_rest_ruling`, `adjudicators/rhythm.py:_rest_voice_side`, `adjudicators/rhythm.py:_second_evidence`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/rhythm.py:adjudicate_onset_column`, `adjudicators/rhythm.py:adjudicate_stem_direction`, `adjudicators/stem_value.py:_cell_heads`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/stem_value.py:adjudicate_head_stem`, `adjudicators/stroke_owner.py:_claim_final`, `adjudicators/stroke_owner.py:_claims`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`, `adjudicators/stroke_owner.py:shape_vetoes`, `adjudicators/structure.py:_trailing_cell_signature_vote`, `adjudicators/text.py:adjudicate_dynamic_anchor`, `adjudicators/unboxed_rest.py:_cover_left`, `adjudicators/unboxed_rest.py:header_not_from_this_ink`, `adjudicators/unison_two.py:adjudicate_unison_voices`
 - `glyph_box` read by EVALUATE: `consequences.py:_bar_heads_are_clean`, `consequences.py:_clef_change_at`, `consequences.py:_missed_rest_witness`, `consequences.py:_page_box`, `consequences.py:apply_printed_accidental`
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_place_notes`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:coverage`
 - `glyph_box` read by tools: `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `export_unison.py:arc_side`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `export_unison.py:arc_side`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1213,8 +1209,7 @@ Which edition and movement this is; scanned or engraved.
 - `instrument` read by ADJUDICATE: `adjudicators/clef.py:adjudicate_clef`, `adjudicators/header.py:_slot_of`, `adjudicators/identity.py:_apply_constraints`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:_names_by_system`, `adjudicators/identity.py:_reference_instruments`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/ownership.py:_range_veto`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/text.py:_staff_family`
 - `instrument` read by EVALUATE: `rule name_part`
 - `instrument` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names`
-- `instrument` read by tools: `staff_family.py:families_of_record`
-- `instrument` read only OFF by default: `adjudicators/stem_value.py:_staff_family`
+- `instrument` read only OFF by default: `adjudicators/stem_value.py:_staff_family`, `staff_family.py:families_of_record`
 - `instrument` belongs to: `--mark instrument`
 
 ### `key_signature` (Q.KEY_SIGNATURE) -- LIVE
@@ -1470,6 +1465,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`
+- `notehead_is_not_a_notehead` read only OFF by default: `adjudicators/stem_value.py:_head_stem_by_ink`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE
@@ -1652,8 +1648,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
-- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`
-- `printed_bar_number` filed OFF by default: `gather.py:_printed_bar_numbers_surya` (after `if not BNT.surya_available(): return` (True by default))
+- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`, GATHER `gather.py:_printed_bar_numbers_surya`
 - `printed_bar_number` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_printed_bar_number`
 - `printed_bar_number` abstained by (not a producer): `gather.py:_printed_bar_numbers_surya`, `gather.py:_printed_bar_numbers_surya._unavailable`, `gather.py:gather_printed_bar_numbers`
 - `printed_bar_number` declared in `wants` (not a read): `adjudicate_printed_bar_number`
@@ -1733,8 +1728,7 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` read by EVALUATE: `consequences.py:name_part`
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:build`
-- `slot_index` read by tools: `staff_family.py:families_of_record`
-- `slot_index` read only OFF by default: `adjudicators/stem_value.py:_staff_family`
+- `slot_index` read only OFF by default: `adjudicators/stem_value.py:_staff_family`, `staff_family.py:families_of_record`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE
@@ -1812,6 +1806,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem_direction` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_articulation_owner.both_ways`, `adjudicators/ownership.py:adjudicate_articulation_owner.stem_of`, `adjudicators/rhythm.py:_flag_direction`, `adjudicators/rhythm.py:_own_stem_side`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_voices._shim`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:adjudicate_head_stem`
 - `stem_direction` read by EVALUATE: `consequences.py:_voice_count`
 - `stem_direction` read by EXPORT: `export.py:_stem_facts_of`
+- `stem_direction` read only OFF by default: `adjudicators/stem_value.py:_head_stem_by_ink`
 - `stem_direction` belongs to: `--mark stem`
 
 ### `stem_head_contact` (Q.STEM_HEAD_CONTACT) -- LIVE
@@ -1849,19 +1844,19 @@ Which edition and movement this is; scanned or engraved.
 
 - `stroke` filed by: GATHER `gather.py:gather_stroke_map`
 - `stroke` abstained by (not a producer): `gather.py:gather_stroke_map`
-- `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
+- `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_head_stem`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
 - `stroke` read by ADJUDICATE: `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
 - `stroke` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/stem_value.py:_ink_join_views`
 - `stroke` belongs to: `--mark ink`
 
 ### `stroke_owner` (Q.STROKE_OWNER) -- LIVE
 
 - `stroke_owner` decided by: ADJUDICATE `adjudicators/stroke_owner.py:adjudicate_stroke_owner`
-- `stroke_owner` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_flag_is_not_a_flag`, `adjudicate_glyph_owner`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_tuplet_marker_is_not_a_marker`
+- `stroke_owner` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_flag_is_not_a_flag`, `adjudicate_glyph_owner`, `adjudicate_head_stem`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_tuplet_marker_is_not_a_marker`
 - `stroke_owner` read by ADJUDICATE: `adjudicators/claim_final.py:entry`, `adjudicators/family_precision.py:_cell_owner_verdict`, `adjudicators/family_precision.py:_whole_rest_ink_not_a_block_refusal`, `adjudicators/ink_consult.py:owner_verdict`, `adjudicators/notehead_precision.py:_claimed_by_a_whole_rest`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/rhythm.py:_tips_from_strokes`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:box_says`, `adjudicators/stroke_owner.py:veto_rule`
 - `stroke_owner` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke_owner` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke_owner` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/stem_value.py:_ink_join_views`
 - `stroke_owner` belongs to: `--mark ink`
 
 ### `system_arc` (Q.SYSTEM_ARC) -- LIVE
@@ -1982,7 +1977,7 @@ Which edition and movement this is; scanned or engraved.
 - `voices` read by ADJUDICATE: `adjudicators/ownership.py:_voice_map`
 - `voices` read by EVALUATE: `consequences.py:_voice_count`
 - `voices` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_missed_dot_basis`
-- `voices` read by EXPORT: `export.py:_part_xml`, `export.py:_recorded_streams_carry_equal_time`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`
+- `voices` read by EXPORT: `export.py:_part_xml`, `export.py:_recorded_voice_split`, `export.py:_size_rest_alone_in_its_voice`, `export.py:_voice_of_notehead`
 - `voices` read by tools: `one_note.py:one_voice`
 - `voices` read only OFF by default: `adjudicators/ownership.py:adjudicate_wedge_anchor`
 - `voices` belongs to: `--mark voices`
@@ -2089,4 +2084,4 @@ none
 
 A record call whose quantity is computed (the accessors themselves, a loop this map cannot follow). Listed so the count can only go down.
 
-`adjudicate.py:Evidence._note .state(<parameter quantity>)`, `adjudicate.py:Evidence.admitted .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.refusals .refusals(<parameter quantity>)`, `adjudicate.py:Evidence.rows .rows(<parameter quantity>)`, `adjudicate.py:Evidence.state .state(<parameter quantity>)`, `adjudicate.py:Evidence.verdict .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.verdicts .verdicts(<parameter quantity>)`, `adjudicate.py:adjudicate_one .verdict`, `consequences.py:_missed_rest_witness .verdict`, `export.py:_family_refusals .verdicts_of`, `export.py:_non_detector_ink .obs_of`, `export.py:coverage .verdicts_of`, `groups.py:_candidate_rows .state`, `groups.py:_candidate_rows .verdict`, `infer.py:_admit .verdict`, `page_owner.py:LogRows.abs .refusals(<parameter q>)`, `page_owner.py:LogRows.obs .rows(<parameter q>)`, `page_owner.py:_Flip.obs .obs(<parameter q>)`, `pipeline.py:divergence .verdict`, `record.py:Log.record .verdict`, `record.py:Log.state .refusals(<parameter quantity>)`, `record.py:Log.state .rows(<parameter quantity>)`, `record.py:Log.verdict .verdicts(<parameter quantity>)`, `regather_report.py:extract_facts .verdict`, `review/rerun.py:rebuild_gather .abstain`, `review/rerun.py:rebuild_gather .observe`, `trace.py:population_of .obs_of`
+`adjudicate.py:Evidence._note .state(<parameter quantity>)`, `adjudicate.py:Evidence.admitted .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.refusals .refusals(<parameter quantity>)`, `adjudicate.py:Evidence.rows .rows(<parameter quantity>)`, `adjudicate.py:Evidence.state .state(<parameter quantity>)`, `adjudicate.py:Evidence.verdict .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.verdicts .verdicts(<parameter quantity>)`, `adjudicate.py:adjudicate_one .verdict`, `consequences.py:_missed_rest_witness .verdict`, `export.py:_family_refusals .verdicts_of`, `export.py:_non_detector_ink .obs_of`, `export.py:coverage .verdicts_of`, `groups.py:_candidate_rows .state`, `groups.py:_candidate_rows .verdict`, `infer.py:_admit .verdict`, `ink_owner.py:InkOwners.from_evidence .rows`, `ink_owner.py:InkOwners.from_evidence .verdicts`, `page_owner.py:LogRows.abs .refusals(<parameter q>)`, `page_owner.py:LogRows.obs .rows(<parameter q>)`, `page_owner.py:_Flip.obs .obs(<parameter q>)`, `pipeline.py:divergence .verdict`, `record.py:Log.record .verdict`, `record.py:Log.state .refusals(<parameter quantity>)`, `record.py:Log.state .rows(<parameter quantity>)`, `record.py:Log.verdict .verdicts(<parameter quantity>)`, `regather_report.py:extract_facts .verdict`, `review/rerun.py:rebuild_gather .abstain`, `review/rerun.py:rebuild_gather .observe`, `trace.py:population_of .obs_of`
