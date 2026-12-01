@@ -1,7 +1,7 @@
 {
  "sheet": "pitch_unread_clef_brahms_24.png (also sent as _part1/_part2)",
  "question": "What pitch is the boxed note?",
- "answered": "2026-11-30 (tiles 1-12; 13-24 not yet answered)",
+ "answered": "2026-11-30 (all 24)",
  "by": "Sean",
  "answers_verbatim": {
   "1": "a tenor clef and the note's on the bottom line, so that's a D",
@@ -15,7 +15,19 @@
   "9": "a bass clef, so that's a B flat",
   "10": "a bass clef, so that's a D sharp",
   "11": "a tenor clef. No, sorry, it switches over to the bass clef, so that's an F",
-  "12": "a D"
+  "12": "a D",
+  "13": "[said 'Tile 1'] is a B natural",
+  "14": "[said 'Tile 2'] is an F",
+  "15": "[said 'Tile 3'] is a G",
+  "16": "Tile 4 or 16 actually is a G",
+  "17": "a D sharp",
+  "18": "a D sharp",
+  "19": "a B natural",
+  "20": "a B natural",
+  "21": "an A flat",
+  "22": "a D",
+  "23": "an A flat",
+  "24": "a D"
  },
  "correction_by_sean": "Asked whether the bass clef printed after the cut also applies on tiles 1, 2, 5 (same staff and bar as 11): \"The bass clef applies I just didn't see it\". So tiles 1, 2, 5 are read in BASS clef: the positions he named (bottom line; just below the bottom line; tile 5's position) give G, F, A.",
  "clef_in_force_per_sean": {
@@ -40,5 +52,7 @@
   "tile_3": "B natural (Sean)",
   "tile_9": "NOT judged for the accidental: the tile cut hides the key change. OUR reading: tile 9 is glyph/10/1/3/7/9, the bar after tile 3's (cell 6) on the same staff, so the same key is in force and it would be B natural.",
   "tile_fault_ours": "a pitch tile must show the KEY in force as well as the clef in force; this sheet's cut hid the key change on tile 9."
- }
+ },
+ "second_half_note": "Sean numbered the first three of the second half 1, 2, 3 and corrected himself at 16 ('Tile 4 or 16 actually'); read as tiles 13, 14, 15.",
+ "compare_ours_13_24": "File wrote at the time of the sheet (note names): 13 F, 14 F, 15 G, 16 G, 17 A, 18 A, 19 B, 20 F, 21 A, 22 D, 23 A, 24 D. Agree by letter: 14, 15, 16, 19, 21, 22, 23, 24 (21 and 23: he says A FLAT -- whether the file carries the flat is not checked). DISAGREE: 13, 17, 18, 20 -- all Brahms p10 staff 10/1/3 again (he: B natural, D sharp, D sharp, B natural, i.e. bass clef; we wrote as if tenor). The lane's later change (235cdcab0) writes that staff in bass; not re-measured on these four tiles."
 }
