@@ -239,8 +239,62 @@ class InkOwners:
 ENV_ASKED = "OMR_INK_OWNER_ASKED"
 #: a box is refused when MORE than this share of its own ink (lines it does not hold left out) is one earlier claim's ink
 MOSTLY = 0.5
-#: page-claim owners a box of each family never yields to (its own claim: a head's page head claim, a rest's rest claim)
-OWN_KINDS = {"head": ("head",), "rest": ("rest", "whole_rest")}
+#: page-claim owners a box of each family never yields to (its own claim: a head's page head claim and its own stem, a rest's rest claim, an
+#: accidental's own page ink)
+OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"), "accidental": ("accidental_ink",)}
+#: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
+GATED_FAMILIES = tuple(OWN_KINDS)
+#: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
+GATE_CALLS = ("_IO.ask(", "_ink_owner_gate(", "_ink_owner_refusal(")
+
+# A CLAIM MUST BE RIGHT BEFORE IT IS OBEYED (ROADMAP 2.373; Sean's whole-rest-or-note sheet 2026-11-30, tiles 21, 23, 24: right rests under a HEAD
+# claim filed by a second, twin head box on the same ink). A page head claim names the boxes it was read from (`members`). It is not obeyed by the
+# gate where (a) every one of those boxes was refused as a head (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` True -- a refused box owns nothing: tiles 23, 24), or
+# (b) one of them is a TWIN of the box asking -- a second reading of this very mark: ALL of this box's own ink is that claim's ink, and most of the
+# member box's own ink is this box's (tile 21: a whole rest boxed both as a rest and as a black head). Which kind a twin pair is stays with the rules
+# that compare the two shapes (rest against head), never with the claim. Never: a box standing on the ink of a real head and on more besides is a
+# twin (tile 22, a stem boxed as a quarter rest over two heads of a chord, 0.62 of its ink one head's claim, is held). The numbers beside the rule:
+# "all" is `TWIN_ALL` of the box's own ink (lines left out; 1.00 on tile 21, 0.62 on tile 22), "most" more than `TWIN_MOST` (0.94 on tile 21).
+TWIN_ALL = 0.9
+TWIN_MOST = 0.5
+
+
+def _own(page_ink: Sequence[Sequence[int]]) -> Dict[int, int]:
+    """`{page stroke: px}` of a box's own ink, lines left out (a stem or a rule is no box's own ink)."""
+    out: Dict[int, int] = {}
+    for e in page_ink or ():
+        if len(e) > 2 and bool(e[2]):
+            continue
+        out[int(e[0])] = out.get(int(e[0]), 0) + int(e[1])
+    return out
+
+
+def twins(mine: Sequence[Sequence[int]], member: Sequence[Sequence[int]], claim_strokes: Iterable[int]) -> bool:
+    """The box (`mine`) and a claim's member box are one mark read twice: at least `TWIN_ALL` of the box's own ink (lines left out) is the claim's,
+    and more than `TWIN_MOST` of the member's own ink is this box's. Pure, by ink."""
+    om, ob = _own(mine), _own(member)
+    na, nb = sum(om.values()), sum(ob.values())
+    if na <= 0 or nb <= 0:
+        return False
+    cs = {int(x) for x in claim_strokes}
+    if sum(v for k, v in om.items() if k in cs) < TWIN_ALL * na:
+        return False
+    return sum(min(v, om.get(k, 0)) for k, v in ob.items()) > TWIN_MOST * nb
+
+
+def claim_not_obeyed(members: Sequence[str], mine: Sequence[Sequence[int]], member_ink: Dict[str, Any], refused: Set[str],
+                     claim_strokes: Iterable[int] = ()) -> Optional[str]:
+    """Why a claim filed from `members` (glyph keys) is not obeyed by the box whose page ink is `mine`, or None (obeyed). Pure."""
+    ms = [str(m) for m in members or () if str(m).startswith("glyph/")]
+    if not ms:
+        return None
+    if all(m in refused for m in ms):
+        return "claimant_refused"
+    for m in ms:
+        pi = member_ink.get(m)
+        if pi is not None and twins(mine, pi, claim_strokes):
+            return "twin_reading"
+    return None
 
 
 def asked() -> bool:
@@ -292,21 +346,57 @@ def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List
             "margin": round(share - MOSTLY, 3), "claims": ids[k]}
 
 
-def ask(ev: Any, box_row: Any, family: str = "head") -> Optional[Dict[str, Any]]:
+def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.373, ADJUDICATE: the one question for one box, read from its decision's own evidence (it must declare `Q.GLYPH_STROKES` and
     `Q.CLAIMED_AREA`): the box's ink by page stroke, and every page claim filed on its page, staff or cell. None with the flag off, or where the box has
     no `page_ink` fact (a record gathered before 2.373: said in `missing`, never read as "nothing claimed")."""
     if not asked() or box_row is None:
         return None
-    from .record import Q, Scope
+    from .record import Q, Scope, Subject
     gs = ev.rows(Q.GLYPH_STROKES, subject=box_row.subject)
     pi = next((((r.detail or {}).get("page_ink")) for r in gs if (r.detail or {}).get("page_ink") is not None), None)
     if pi is None:
         return {"missing": "page_ink", "refuse": False}
-    claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)
-    got = box_on_claimed_ink(pi, claims_by_page_stroke(claims, own=OWN_KINDS.get(family, ())))
+    if claims is None:
+        claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)
+    # a claim must be right before it is obeyed (module section above): a claim filed from boxes (a page head claim's `members`) is set aside where
+    # every one was refused as a head, or one is a twin of this box on the same ink
+    me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
+    under = {int(e[0]) for e in pi}
+    kept, set_aside = [], []
+    for c in claims:
+        d = c.detail or {}
+        if not under & {int(x[0] if isinstance(x, (list, tuple)) else x) for x in (d.get("page_strokes") or ())}:
+            continue                                   # a claim on none of this box's ink: nothing to ask of it
+        members = [m for m in (d.get("members") or ()) if str(m) != me]
+        if not members or str(d.get("owner") or "") in OWN_KINDS.get(family, ()):
+            kept.append(c)
+            continue
+        refused, ink = set(), {}
+        for m in members:
+            try:
+                ms = Subject.from_key(str(m))
+            except Exception:
+                continue
+            v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=ms) if family != "head" else None
+            if v is not None and v.value is True:
+                refused.add(str(m))
+            mi = next((((r.detail or {}).get("page_ink")) for r in ev.rows(Q.GLYPH_STROKES, subject=ms)
+                       if (r.detail or {}).get("page_ink") is not None), None)
+            if mi is not None:
+                ink[str(m)] = mi
+        why = claim_not_obeyed(members, pi, ink, refused, [x[0] if isinstance(x, (list, tuple)) else x for x in (d.get("page_strokes") or ())])
+        if why is None:
+            kept.append(c)
+        else:
+            set_aside.append([c.id, str(d.get("owner") or ""), why])
+    got = box_on_claimed_ink(pi, claims_by_page_stroke(kept, own=OWN_KINDS.get(family, ())))
     if got is not None:
         got["glyph_strokes"] = [r.id for r in gs]
+        if set_aside:
+            got["set_aside"] = set_aside
+    elif set_aside:
+        got = {"refuse": False, "set_aside": set_aside}
     return got
 
 
