@@ -52,16 +52,47 @@ def _share(a0: float, a1: float, b0: float, b1: float) -> float:
     return inter / short if short > 0 and inter > 0 else 0.0
 
 
-def touches_head_ink(strokes: Sequence[Any], stem: Any, head_box: Sequence[float]) -> bool:
-    """The stem stroke (or a piece of its chain) holds the head or touches the head's own ink (`beam_strokes._head_reach`: the head's strokes and
-    the blobs they run into). A bridge across paper is not a touch."""
+def own_reach(strokes: Sequence[Any], head_box: Sequence[float], other_heads: Sequence[Sequence[float]] = ()) -> set:
+    """THIS head's ink and the blobs it runs into (`beam_strokes._head_reach`'s road), never through ANOTHER head's own ink: a stem reached only
+    by way of a neighbouring head is the neighbour's (Litolff p8 0/2/5: a whole rest under a half note, their ink run together, took the half
+    note's stem)."""
     from . import beam_strokes as BS
-    ink = BS._head_reach(strokes, head_box)
+    hx, hy, hw, hh = (float(v) for v in head_box[:4])
+    theirs = set()
+    for hb in other_heads:
+        cx, cy = hb[0] + hb[2] / 2.0, hb[1] + hb[3] / 2.0
+        if hx <= cx <= hx + hw and hy <= cy <= hy + hh:
+            continue                    # the same head boxed twice (Litolff p15 0/1/9: a black and a half box on one head) is not a neighbour
+        theirs |= BS._head_ink_ordinals(strokes, hb)
+    by = {s.ordinal: s for s in strokes}
+    reach = set(BS._head_ink_ordinals(strokes, head_box)) - theirs
+    frontier = set(reach)
+    for _ in range(BS.ONE_STEM_REACH_HOPS):
+        nxt = set()
+        for o in frontier:
+            for j, _c in by[o].touches:
+                t = by.get(j)
+                if t is None or j in reach or j in theirs or t.kind not in ("blob", "owned", "contested"):
+                    continue
+                nxt.add(j)
+        reach |= nxt
+        frontier = nxt
+    return reach
+
+
+def touches_head_ink(strokes: Sequence[Any], stem: Any, head_box: Sequence[float], other_heads: Sequence[Sequence[float]] = ()) -> bool:
+    """The stem stroke (or a piece of its chain) holds the head or touches the head's own ink (`own_reach`: the head's strokes and the blobs
+    they run into, never through another head's ink). A bridge across paper is not a touch."""
+    from . import beam_strokes as BS
+    ink = own_reach(strokes, head_box, other_heads)
     pieces = [stem]
     # the chain's pieces stand in one x-column with the found stroke: a crossing (beam, ledger rung) cut the stem; any piece may be the one at the head
+    own_ink = BS._head_ink_ordinals(strokes, head_box)
     for s in strokes:
-        if s is stem or s.kind not in ("vertical", "owned", "contested"):
+        if s is stem or s.kind not in ("vertical", "owned", "contested") or s.ordinal in own_ink:
             continue
+        if s.box[3] < 4.0 * s.box[2]:
+            continue                    # a piece of a stem is upright (never the head's own blob, a beam, a word's letter body)
         if _share(s.box[0], s.box[0] + s.box[2], stem.box[0], stem.box[0] + stem.box[2]) >= SAME_STROKE_MIN_SHARE:
             pieces.append(s)
     for p in pieces:
@@ -165,7 +196,7 @@ def join(strokes: Sequence[Any], head_box: Sequence[float], side: Optional[str],
                 "sides": sorted(sd for _s, sd in stems)}
     stem, sd = stems[0]
     sides = sorted({sd2 for _s, sd2 in stems})
-    if not touches_head_ink(strokes, stem, head_box):
+    if not touches_head_ink(strokes, stem, head_box, other_heads):
         return {"state": "refused", "why": REFUSE_ONLY_NEAR, "candidates": [stem.ordinal], "margin": -gap_spaces(stem, head_box)}
     facing = facing_heads(strokes, stem, sd if len(sides) == 1 else None, other_heads, head_box)
     if facing:
