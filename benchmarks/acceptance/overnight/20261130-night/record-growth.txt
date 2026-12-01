@@ -1,0 +1,40 @@
+== beethoven5-litolff
+file size MB: BASE 705  TAG 706   (x1.00)
+  observations  rows   596424 ->   596412   ~MB    266 ->    266
+  abstentions   rows    77974 ->    77981   ~MB     26 ->     26
+  verdicts      rows   207322 ->   207322   ~MB    432 ->    433
+biggest growth by ~bytes (array / quantity: rows, ~MB):
+  verdicts      stroke_owner                       rows     5343 ->     5343   ~MB   64.3 ->   64.9
+  verdicts      page_arc_binding                   rows       17 ->       18   ~MB    3.6 ->    3.8
+  verdicts      duration                           rows    16698 ->    16701   ~MB   45.0 ->   45.1
+  verdicts      unison_voices                      rows    12039 ->    12039   ~MB    5.4 ->    5.4
+  abstentions   wedge_box                          rows      335 ->      343   ~MB    0.1 ->    0.1
+  verdicts      voices                             rows     5343 ->     5343   ~MB    3.8 ->    3.8
+  verdicts      notehead_is_an_eighth_rest         rows      321 ->      321   ~MB    0.1 ->    0.1
+  verdicts      event                              rows     5203 ->     5203   ~MB    5.8 ->    5.8
+  verdicts      dynamic_is_not_a_dynamic           rows     1602 ->     1602   ~MB    1.0 ->    1.0
+  observations  notehead_staff_position            rows    12039 ->    12039   ~MB    3.1 ->    3.1
+  abstentions   mark_shape                         rows       14 ->       14   ~MB    0.0 ->    0.0
+  abstentions   stacked_head_fit                   rows       66 ->       66   ~MB    0.0 ->    0.0
+  abstentions   stem_tip_ink                       rows    13529 ->    13529   ~MB    5.3 ->    5.3
+  observations  bracket_block                      rows      331 ->      331   ~MB    0.1 ->    0.1
+== brahms1-breitkopf
+file size MB: BASE 2253  TAG 2255   (x1.00)
+  observations  rows  1458432 ->  1458416   ~MB    659 ->    659
+  abstentions   rows   165688 ->   165697   ~MB     57 ->     57
+  verdicts      rows   480083 ->   480077   ~MB   1612 ->   1614
+biggest growth by ~bytes (array / quantity: rows, ~MB):
+  verdicts      duration                           rows    35325 ->    35325   ~MB  198.9 ->  200.2
+  verdicts      stroke_owner                       rows     6699 ->     6699   ~MB  129.0 ->  130.0
+  verdicts      page_arc_binding                   rows       32 ->       32   ~MB    9.9 ->   10.3
+  verdicts      notehead_is_not_a_notehead         rows    24454 ->    24454   ~MB  110.4 ->  110.4
+  verdicts      arc_is_not_an_arc                  rows    16697 ->    16697   ~MB   46.9 ->   47.0
+  verdicts      notehead_is_an_eighth_rest         rows     3628 ->     3628   ~MB    1.7 ->    1.7
+  verdicts      rest_is_not_a_rest                 rows     8871 ->     8871   ~MB   30.8 ->   30.8
+  abstentions   wedge_box                          rows      492 ->      504   ~MB    0.1 ->    0.1
+  verdicts      flag_is_not_a_flag                 rows     3399 ->     3399   ~MB    8.3 ->    8.3
+  verdicts      voices                             rows     6699 ->     6699   ~MB    6.0 ->    6.0
+  verdicts      unison_voices                      rows    24454 ->    24454   ~MB   10.3 ->   10.3
+  observations  direction_word                     rows      395 ->      396   ~MB    0.3 ->    0.3
+  verdicts      marking                            rows      367 ->      368   ~MB    0.2 ->    0.2
+  verdicts      arpeggiato_is_not_an_arpeggiato    rows      856 ->      856   ~MB    2.4 ->    2.4

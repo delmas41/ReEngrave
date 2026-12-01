@@ -1,0 +1,44 @@
+wall (summary.txt)   BASE ref origin/main commit a93464fb2134ffcabc84e9923e41f07d821792f0 through infer start 2026-11-27T07:46:53Z  | done 2026-11-27T13:44:24Z
+                     TAG  ref origin/main commit 56e73392780cb4d07b5ed4301c4ed6589a95fa14 through infer start 2026-12-01T10:47:10Z  | done 2026-12-01T16:46:10Z
+
+== beethoven5-litolff
+  wall min  BASE 81  TAG 81   (exit codes 0 / 0)
+  ── EVALUATE: 22199 fired, 267937 skipped
+     -> ── EVALUATE: 22203 fired, 267896 skipped
+  DECIDED verdicts that moved (quantity: base -> tag): duration 12506 -> 12552; notehead_is_an_eighth_rest 13 -> 14; stem_value 3831 -> 3843; unison_voices 472 -> 491; voices 5093 -> 5094; wedge_anchor 1 -> 0
+  ABSTENTIONS 47682 -> 47600; 7 reasons moved, 109 unchanged
+    quantity                         reason                                     base      tag    delta
+    duration                         beams_ambiguous                             334      288      -46
+    unison_voices                    one_voice_unmarked                           19        0      -19
+    stem_value                       stem_levels_unread                           53       41      -12
+    wedge_anchor                     tip_unbound                                   5        2       -3
+    notehead_is_an_eighth_rest       not_refused_as_too_narrow                   105      102       -3
+    notehead_is_an_eighth_rest       claimed_by_another_class                     23       25       +2
+    voices                           no_voice_convention_fits                    110      109       -1
+  LOG warnings/errors (lines matching warn|error|traceback|exception|failed|warning sign): BASE 3, TAG 3
+    TAG: ⚠️ checked_nothing (never two independent signals -- corroborated NOTHING, however busy it looks): ['instrument_across_systems', 'key_signature_across_systems', 'measure_count_across_staves']
+    TAG: ⚠️ DISAGREEMENTS: 4 (each implicates its WHOLE group, not its dissenter)
+    TAG: ── INFER: 93 inferred, 63 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing
+
+== brahms1-breitkopf
+  wall min  BASE 276  TAG 277   (exit codes 0 / 0)
+  ── EVALUATE: 55858 fired, 711650 skipped
+     -> ── EVALUATE: 55859 fired, 711568 skipped
+  DECIDED verdicts that moved (quantity: base -> tag): duration 27722 -> 27762; dynamic 6636 -> 6637; notehead_is_an_eighth_rest 298 -> 312; stem_value 7482 -> 7494; unison_voices 122 -> 125; voices 6222 -> 6223; wedge_anchor 488 -> 487
+  ABSTENTIONS 108129 -> 108052; 11 reasons moved, 98 unchanged
+    quantity                         reason                                     base      tag    delta
+    notehead_is_an_eighth_rest       not_refused_as_too_narrow                   482      436      -46
+    duration                         beams_ambiguous                             239      199      -40
+    notehead_is_an_eighth_rest       no_ink_under_box                           2660     2679      +19
+    notehead_is_an_eighth_rest       claimed_by_another_class                    182      195      +13
+    stem_value                       stem_levels_unread                           55       43      -12
+    wedge_anchor                     tip_unbound                                  63       57       -6
+    unison_voices                    one_voice_unmarked                            3        0       -3
+    voices                           no_voice_convention_fits                    328      327       -1
+    dynamic                          unspellable                                  63       62       -1
+    duration                         not_a_note_mark                            1143     1144       +1
+    duration                         head_fill_from_ink                          219      218       -1
+  LOG warnings/errors (lines matching warn|error|traceback|exception|failed|warning sign): BASE 3, TAG 3
+    TAG: ⚠️ checked_nothing (never two independent signals -- corroborated NOTHING, however busy it looks): ['clef_across_systems', 'instrument_across_systems', 'key_signature_across_systems', 'measure_count_a
+    TAG: ⚠️ DISAGREEMENTS: 19 (each implicates its WHOLE group, not its dissenter)
+    TAG: ── INFER: 111 inferred, 0 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing

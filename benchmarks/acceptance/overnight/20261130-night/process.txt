@@ -1,0 +1,46 @@
+== commits
+BASE a93464fb2134ffcabc84e9923e41f07d821792f0  TAG 56e73392780cb4d07b5ed4301c4ed6589a95fa14
+git log --oneline a93464fb2..56e733927: 111 commits (15 merges, 96 non-merge)
+changed under tools/omr: 43 files changed, 2871 insertions(+), 51 deletions(-)
+files changed by area: tests 21, staged 20, tools/omr/annotate 1, tools/omr/hairpin_detection.py 1
+
+== ROADMAP items named in commit subjects (oldest first; a subject names it, the tree decides whether it is ON)
+  2.175   7d1b5179a 2.368 (a) landing: pin the 2.175 unison test OFF for OMR_TWO_STEMS_ONE_VALUE
+  2.202f  d91d13bf0 2.365 r2: a beam is at the other end of its stems from their heads (the ff crossbars and fused heads stay held); the beam mark reaches the page's one 
+  2.365   6f28c4e87 Claim ROADMAP 2.365: a beam's ink is not lost to another mark's claim
+  2.366   808538a70 Claim ROADMAP 2.366: the beams 2.365 left held
+  2.367   b210adaa6 Claim ROADMAP 2.367: ink at a stem tip that belongs to another mark is not a beam
+  2.368   923466cba Claim ROADMAP 2.368: one head two stems is one value; a thin or sagging beam is still a beam
+  2.369   ba7ba6d06 Claim ROADMAP 2.369 (arcs ledger), 2.370 (red bars ledger), 2.371 (small marks do not claim their ink): step 0 only
+  2.370   ba7ba6d06 Claim ROADMAP 2.369 (arcs ledger), 2.370 (red bars ledger), 2.371 (small marks do not claim their ink): step 0 only
+  2.371   ba7ba6d06 Claim ROADMAP 2.369 (arcs ledger), 2.370 (red bars ledger), 2.371 (small marks do not claim their ink): step 0 only
+  2.372   f9c96f754 ROADMAP 2.372: every symbol has a size it never leaves -- step 0 claimed
+  2.373   3ce69cce4 ROADMAP 2.373: every reader is told what ink is already claimed -- claimed
+  2.374   8bc691f29 ROADMAP 2.374: a note that was read is written -- claimed
+  2.375   ea4615a7b ROADMAP 2.375: a chord is the heads on one stem -- claimed
+  2.376   56e733927 ROADMAP 2.376: a clef that touches a barline is still a clef -- claimed
+  (14 items)
+
+== 'Land' commits (the ones that flip a default)
+
+== flag DEFAULTS that differ (same AST scanner on both trees; ON = the default state)
+flag                               BASE     TAG      GATHER? read in (TAG tree)
+OMR_ARC_NEEDS_NO_DETECTOR_BOX      absent   ON       no      page_arc_bind.py
+OMR_BEAM_INK_FALSE_HEAD            absent   ON       no      adjudicators/stroke_owner.py, stroke_owner.py
+OMR_BEAM_INK_NOT_HELD              absent   ON       no      adjudicators/rhythm.py, adjudicators/stroke_owner.py, page_ledger.py
+OMR_CENSUS_ASKS_THE_INK_OWNER      absent   ON       no      counted_marks.py
+OMR_HAIRPIN_TWO_ARMS               absent   ON       YES     hairpin_detection.py, gather.py, hairpin_reach.py
+OMR_HEAD_ON_ANOTHER_MARKS_INK      absent   ON       no      adjudicators/aug_dot_join.py, adjudicators/ink_consult.py, adjudicators/notehead_precision.py
+OMR_PAGE_CLAIM_TAKES_ITS_STROKES   absent   OFF      no      adjudicators/notehead_precision.py, adjudicators/stroke_owner.py, page_ledger.py
+OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM absent   ON       no      beam_strokes.py
+OMR_THIN_BEAM_ENDS_AT_ITS_STEMS    absent   ON       no      beam_strokes.py
+OMR_TIP_INK_IS_ITS_MARK            absent   ON       no      adjudicators/rhythm.py, beam_strokes.py
+OMR_TWO_STEMS_ONE_VALUE            absent   ON       no      adjudicators/rhythm.py, adjudicators/unison_two.py
+(11 flags changed default; 195 flags seen by the scan at BASE, 206 at TAG)
+
+== every OMR_* NAME in non-test source: added since BASE (12) / gone (0)  [catches value flags the scan misses]
+  + OMR_ARC_NOT_ANOTHER_MARKS_INK      staged/page_arc_bind.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: no row in docs/flags-2026-09.md
+
+blind spot: a flag read through a path the scan cannot parse and already present at BASE is NOT listed even if its default moved.
