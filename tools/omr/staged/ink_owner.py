@@ -242,6 +242,8 @@ MOSTLY = 0.5
 #: page-claim owners a box of each family never yields to (its own claim: a head's page head claim and its own stem, a rest's rest claim, an
 #: accidental's own page ink)
 OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
+             # a dot touching its note shares the note's page stroke: it never yields to a head's, a stem's or a rest's claim (ROADMAP 2.373 r2)
+             "dot": ("head", "stem", "rest", "whole_rest"),
              # an accidental box in the key's run is the key reader's business (`ink_consult`: the register's key rule), never this gate's
              "accidental": ("accidental_ink", "key_signature", "leading_column")}
 #: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source

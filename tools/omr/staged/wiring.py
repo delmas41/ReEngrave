@@ -1415,7 +1415,7 @@ def claim_gate() -> Dict[str, Any]:
     asking: List[str] = []
     missing: List[str] = []
     for q, spec in sorted(A.REGISTRY.items()):
-        if "_is_not_a" not in q:
+        if "_is_not_a" not in q and q != "dot_role":      # 2.373 r2: the dot's role decision makes the dot mark
             continue
         try:
             src = inspect.getsource(spec.fn)
