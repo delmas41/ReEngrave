@@ -1530,3 +1530,50 @@ def _strong_g(row: Any) -> bool:
 def any_strong(candidates: Sequence[Tuple[float, None, Any]]) -> bool:
     """Whether a staff's candidates include a possible clef strong enough to stop the header's clef too (`_strong_f`, `_strong_g`)."""
     return any(_strong_f(r) or _strong_g(r) for _x, _k, r in candidates)
+
+
+# --------------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.374 (b): a clef holds until a clef that was READ replaces it
+# --------------------------------------------------------------------------------------------------------------------------------------
+ENV_UNREAD_CARRY = "OMR_CLEF_UNREAD_CARRY"
+
+
+def unread_carry_enabled() -> bool:
+    """`OMR_CLEF_UNREAD_CARRY` (ROADMAP 2.374 (b)), default OFF, an allow-list (a typo leaves it OFF). THE RULE, as a musician says it: "a clef
+    holds until a clef that was READ replaces it; a clef-shaped mark we could not read is a place to look, it is not a new clef and not
+    silence." With it ON, a head `clef_in_force` stops at an unread mark is not left unpitched: EVALUATE files its pitch NARROWED between the
+    carried clef's and the mark's family's own clefs (it never picks), INFER's `carry_clef_past_unread_mark` writes the carried clef's pitch
+    GUESSED (blue), and the unread mark itself is still counted and marked. NEVER over a clef that was READ (a read change still changes the
+    clef), never where no clef was read before the mark (nothing to carry)."""
+    return os.environ.get(ENV_UNREAD_CARRY, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: the clefs a clef-shaped mark of each FAMILY may be (the family is seen, the kind is not): the pitch candidates beside the carried clef
+FAMILY_CLEFS = {"F": ("bass", "varbaritone"), "G": ("treble", "french"), "C": ("alto", "tenor")}
+
+
+def carried_past_unread(head_x: float, changes: Sequence[Tuple[float, Optional[str], Any]],
+                        candidates: Sequence[Tuple[float, None, Any]] = (), header: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.374 (b). Where `clef_in_force` stops a head at an UNREAD clef-shaped mark (a change whose kind is None, or a candidate), the clef
+    that was READ last before that mark, so the head may be pitched as a labelled guess: `{"kind": carried clef, "carried_row": the row it was
+    read from or None for the header, "mark_row": the unread mark's row, "family", "why", "x"}`. None where the head is not stopped by an unread
+    mark, or no clef was read before it (a header that was not decided and no read change). Reads exactly what `clef_in_force` reads."""
+    got = clef_in_force(head_x, changes, candidates, header)
+    if got is None or got[0] is not None:
+        return None
+    mark = got[1]
+    d = getattr(mark, "detail", None) or {}
+    mx = None
+    if d.get("x_page") is not None:
+        mx = float(d["x_page"])
+    elif isinstance(getattr(mark, "value", None), (list, tuple)) and len(mark.value) == 4:
+        mx = float(mark.value[0])
+    carried, carried_row = header, None
+    for x, kind, r in changes:
+        if x >= head_x or (mx is not None and x >= mx):
+            break
+        if kind is not None:
+            carried, carried_row = kind, r
+    if carried is None:
+        return None
+    return {"kind": str(carried), "carried_row": carried_row, "mark_row": mark, "family": d.get("family"), "why": d.get("why"), "x": mx}

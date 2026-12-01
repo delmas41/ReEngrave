@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2334,4 +2334,53 @@ def collapse_dynamic_by_ink(log: Log, cell: Subject) -> List[Proposal]:
                 "margin_unit": "letter-reader confidence, lower of two erasures",
                 "runner_up": runner, "min_score": INK_PICK_MIN_SCORE,
                 "required_margin": INK_PICK_MARGIN})]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 10 -- a clef holds until a clef that was READ replaces it (ROADMAP 2.374 (b))
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CARRY_CLEF_PAST_UNREAD_MARK,
+    switch=UNREAD_CARRY_SWITCH,
+    target=Q.PITCH,
+    reads=(Q.PITCH, Q.CLEF, Q.CLAIMED_AREA, Q.NOTEHEAD_STAFF_POSITION),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED pitch -- one `restate_pitch` filed because a clef-shaped mark before the head was not read -- to the pitch "
+        "under the clef that was READ last before that mark, which is one of that verdict's OWN candidates (the others are the pitches "
+        "under the mark's family's clefs), and nothing else. It acts only on a head whose position was read and whose clef was read BEFORE "
+        "the unread mark (the header's if it was DECIDED, or a change read inside the line); with no clef read before the mark EVALUATE "
+        "filed nothing and there is nothing to carry. It never overturns a DECIDED pitch, never moves a head, never reads `support`, and "
+        "never lets a clef READ after the mark be carried over: a read change after the mark has already pitched the head."),
+    why_witnesses_are_independent=(
+        "It counts no witnesses: the evidence is that the clef was read before the mark and nothing read replaced it, which is a prior "
+        "(a clef holds until the printed return), not a count. A mark that really IS a change makes every note after it wrong, and the rule "
+        "cannot see that -- which is why the verdict is labelled (blue in the file), carries the other clefs' pitches as candidates, and "
+        "the unread mark itself is still counted and marked."),
+)
+def carry_clef_past_unread_mark(log: Log, staff: Subject) -> List[Proposal]:
+    """The carried clef's pitch for a head an unread clef-shaped mark stopped, as a labelled guess.
+
+    ROADMAP 2.374 (b). Which stage, and why: that the clef holds is a convention (page-facts: a change HOLDS until the printed return), but
+    that a mark we could not read is NOT the return is the bet -- the mark may well be a clef (24 of 24 judged notes stood after one that is a
+    real clef in the print). The answer does not FOLLOW, it is merely BEST, so it is INFER's, labelled, bounded to EVALUATE's own candidates."""
+    from .consequences import UNREAD_CARRY_NARROWED_REASON
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.PITCH, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.reason != UNREAD_CARRY_NARROWED_REASON:
+            continue
+        cur = log.verdict(Q.PITCH, v.subject)
+        if cur is None or cur.id != v.id:
+            continue
+        d = dict(v.detail or {})
+        pitch = d.get("carried_pitch")
+        if pitch is None or not any(str(c.value) == str(pitch) for c in (v.candidates or ())):
+            continue
+        out.append(Proposal(subject=v.subject, value=pitch, reason="clef_carried_past_unread_mark", basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"carried_clef": d.get("carried_clef"), "candidate_clefs": d.get("candidate_clefs"),
+                                    "unread_mark": d.get("unread_mark"), "position": d.get("position")}))
+    return out
 

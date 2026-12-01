@@ -148,6 +148,13 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             if kind is None:
                 # ⚠️ 2.251: a clef printed before this head whose kind could not be read: the head gets NO pitch (unread, red),
                 # never the header clef's (rule 8)
+                # ROADMAP 2.374 (b) (flag OMR_CLEF_UNREAD_CARRY, default OFF): "a clef holds until a clef that was READ replaces it; a clef-shaped
+                # mark we could not read is a place to look, it is not a new clef and not silence." EVALUATE does not pick: the pitch is
+                # NARROWED between the carried clef's and the mark's family's clefs, and INFER (`carry_clef_past_unread_mark`) writes the guess.
+                if _CPc.unread_carry_enabled():
+                    nv = _unread_carry_pitch(log, row, pos, pos_basis, changes, candidates, header, clef)
+                    if nv is not None:
+                        out.append(nv)
                 continue
             name = _pitch_from_position(pos, str(kind))
             if name is None:
@@ -216,6 +223,50 @@ def _clef_candidates(log: Log, staff: Subject) -> list:  # noqa: D401
     if st is None:
         return []
     return _CP.candidates_of(log.refusals(Q.CLAIMED_AREA, st))
+
+
+#: ROADMAP 2.374 (b): the reason of a pitch EVALUATE could not choose, because the clef-shaped mark before the head was not read
+UNREAD_CARRY_NARROWED_REASON = "clef_mark_unread_carried"
+
+
+def _unread_carry_pitch(log: Log, row: Any, pos: int, pos_basis: str, changes: list, candidates: list, header: Any, clef: Verdict) -> Optional[Verdict]:
+    """ROADMAP 2.374 (b), EVALUATE. The head's pitch NARROWED between the clef READ last before the unread mark (carried: "it holds") and the
+    clefs the mark may be (its family's own kinds; every family where the mark's family is unknown). EVALUATE writes no pick: two answers both
+    fit. None (the head stays unread, as before) where no clef was read before the mark, or the clefs give one pitch."""
+    from ..pitch_resolver import _pitch_from_position
+    from . import clef_pagewide as _CP
+    hx = None
+    for b in log.rows(Q.GLYPH_BOX, row.subject):
+        bp = (b.detail or {}).get("bbox_page_px")
+        if isinstance(bp, (list, tuple)) and len(bp) == 4:
+            hx = (float(bp[0]) + float(bp[2])) / 2.0
+            break
+    if hx is None:
+        return None
+    car = _CP.carried_past_unread(hx, changes, candidates, header)
+    if car is None:
+        return None
+    carried = car["kind"]
+    fam = car.get("family")
+    others = _CP.FAMILY_CLEFS.get(str(fam)) if fam in _CP.FAMILY_CLEFS else tuple(k for ks in _CP.FAMILY_CLEFS.values() for k in ks)
+    clefs_for: dict = {}
+    for k in [carried] + [k for k in others if k != carried]:
+        n = _pitch_from_position(pos, str(k))
+        if n is not None:
+            clefs_for.setdefault(n, []).append(k)
+    if carried not in sum(clefs_for.values(), []) or len(clefs_for) < 2:
+        return None
+    carried_pitch = next(n for n, ks in clefs_for.items() if carried in ks)
+    cands = [Candidate(carried_pitch, 1.0)] + [Candidate(n, 0.5) for n in clefs_for if n != carried_pitch]
+    mark, crow = car["mark_row"], car["carried_row"]
+    # an Abstention row (a candidate) has no `basis` for the closure walk to follow: it stays in `detail`, never in the basis
+    basis = tuple(x for x in (pos_basis, getattr(mark, "id", None) if hasattr(mark, "basis") else None,
+                              getattr(crow, "id", None) if crow is not None else clef.id) if x)
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
+        decider="restate_pitch", reason=UNREAD_CARRY_NARROWED_REASON, considered=basis, basis=basis, candidates=tuple(cands),
+        detail=dict(carried_clef=carried, carried_pitch=carried_pitch, candidate_clefs={n: list(ks) for n, ks in clefs_for.items()},
+                    unread_mark={"why": car.get("why"), "family": fam, "x_page": car.get("x"), "row": getattr(mark, "id", None)}, position=pos)))
 
 
 def _clef_change_at(log: Log, glyph: Subject, changes: list, candidates: list = (), header: Any = None):
