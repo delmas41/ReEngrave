@@ -54,6 +54,11 @@ OMR_CLAIM_WORDS_FIRST=0 on the re-adjudicated rows (the word claim rows are not 
 violations must RISE; (c) an identical copy of the rows reads identically; (d) on a gather of land-239-flip-wip (2.239 split ON) the clef tip of
 Sean's 2.239 r2 tile 7 must show as SPLIT-ACROSS-CLAIM; (e) this module's canvas equals the 2.236 readout's tally.
 
+ROADMAP 2.378 stage 1 (2026-12-01): THE ORDER AS DATA. `CLAIM_ORDER` (section 1b) is ONE list, one entry per claimant, in the order the code tries them TODAY; `check()` is a
+derived check (wired as a question in `wiring --check`) that turns red when the gather call order, `stroke_owner.TIERS` / `CONSUMERS` or `LAYERS` disagree with it, when a
+reader asks for a claim filed after it runs, when a reader that can stand on another's ink does not ask it, or when two tier-0 claimants are ordered only by a key string. Today's
+real disagreements are `ACCEPTED_GAPS`, each with its reason; nothing in the pipeline reads the list yet (stage 2). `python3 -m tools.omr.staged.claim_order list` prints it.
+
 CONVENTION ASSUMED: the layer order above and the 20 px piece floor. WHAT WOULD FALSIFY IT: a tile of an ORDER-VIOLATION where the later
 layer is right (the ink really is that mark). NOT CONFIRMED by Sean: his tiles under out/print/2.241-tiles are the test.
 """
@@ -72,11 +77,31 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-import numpy as np
+import ast
+import importlib
 
-from . import claim_readout as CR
 
-DERIVED_CHECK = False
+class _Lazy:
+    """ROADMAP 2.378 stage 1: a module imported on first USE, not at import. `claim_order.CLAIM_ORDER` is data the stroke owner will read in stage 2, and
+    `stroke_owner` must be able to import it without pulling numpy or the capture readout (`claim_readout`, which imports numpy and the library). Every
+    `np.x` / `CR.x` below works exactly as before; the module is simply loaded the first time one is touched. No behaviour of the 2.241 readout changes."""
+
+    def __init__(self, name: str, package: Optional[str] = None):
+        self.__dict__["_name"], self.__dict__["_package"], self.__dict__["_mod"] = name, package, None
+
+    def __getattr__(self, attr: str) -> Any:
+        mod = self.__dict__["_mod"]
+        if mod is None:
+            mod = self.__dict__["_mod"] = importlib.import_module(self.__dict__["_name"], self.__dict__["_package"])
+        return getattr(mod, attr)
+
+
+np = _Lazy("numpy")
+CR = _Lazy(".claim_readout", __package__)
+
+# True: this module is a DERIVED CHECK (`wiring._declares_derived_check`): it names detail keys without consuming them. (2.378 stage 1: the readout half
+# still reads a record's rows, but through `claim_readout`, which is itself registered; the keys this file names are names in the order data.)
+DERIVED_CHECK = True
 
 # ───────────────────────────── 1. the order, once ─────────────────────────────
 
@@ -135,6 +160,479 @@ def code_agrees(early: int, late: int) -> bool:
 
     a, b = rank(early), rank(late)
     return a is None or b is None or a < b
+
+
+# ───────────────────────────── 1b. THE ORDER AS DATA (ROADMAP 2.378 stage 1) ─────────────────────────────
+#
+# PATH: STAGED (data + a derived check; NOTHING in the pipeline reads this yet -- stage 2 of 2.378 will let the stroke owner rank from it).
+#
+# `LAYERS` above is the plan's order. `CLAIM_ORDER` below is what the code does TODAY, one entry per claimant, in the order a stroke's claimants are
+# tried at the settle (`adjudicators/stroke_owner._cell_view` / `stroke_owner._settle`, `page_ledger.pool`: sorted by (tier, key string); inside tier 0 the
+# key of a filed row is `obs:%06d`, so tier 0 is GATHER FILING ORDER, and a detector box `glyph/...` sorts before every filed row). It is NOT what anyone
+# would wish: the check below lists every place it is wrong as an ACCEPTED GAP, each with a plain reason, and each later fix deletes one line.
+#
+# DERIVED, never re-listed (`check`): the order the claim-filing readers are CALLED in `gather.gather()` (read from its AST), `stroke_owner.TIERS` /
+# `CONSUMERS`, `LAYERS`, the owners `gather_clef_pagewide` collects into its held list (its own AST), whether a reader reads claim rows at all, every
+# flag's default (the flag predicates called under a clean environment) and the sort direction of the two key kinds. The things only a human can say
+# are the data: the musician's name, the owner strings, what a claimant asks, what it truly needs, and which pairs can stand on one ink (B.4).
+
+#: how a claimant's tier is written. 0..6 = `stroke_owner.TIERS` index; CONSUMER = after every tier (`stroke_owner.CONSUMERS`); None = files rows the settle does not read
+CONSUMER = "consumer"
+#: where the reader lives: "gather" = `gather.py`, else a module of this package
+GATHER = "gather"
+SETTLE = "settle"
+
+
+@dataclass(frozen=True)
+class Claimant:
+    """One claimant of page ink, in a musician's words and in the code's. See the section comment for what is derived and what is data."""
+    name: str                                   # stable id
+    word: str                                   # what a musician calls it
+    owners: Tuple[str, ...]                     # the `owner` strings it files on `Q.CLAIMED_AREA` (a box family: the family)
+    reader: str                                 # the GATHER function that files it, or "settle" (a detector box family, decided at ADJUDICATE)
+    where: str                                  # "gather" (gather.py) or the module of `reader`; "settle" for box families
+    unit: str                                   # how the settle takes ink from it TODAY: "rect" (strokes whose centre / whole body is in a rectangle or box) | "ink" (named strokes)
+    families: Tuple[str, ...]                   # the family the settle sees it as (`stroke_owner.TIERS` / `CONSUMERS`, or a layer-claim owner)
+    tier: Any                                   # int, CONSUMER or None (see CONSUMER)
+    default_on: bool                            # verified against `flag` by `check` (x:default)
+    flag: str = ""                              # "module:predicate" whose clean-environment value is the default ("" = always on)
+    filed_as: str = ""                          # when the row is filed differently from how the settle takes it ("ink" for a page-ink row read back as a rectangle)
+    reads: str = ""                             # the function that READS the mark off the page, when it is not `reader`
+    asks: Tuple[str, ...] = ()                  # owners whose claims it consults before deciding (empty = asks no claim row)
+    asks_note: str = ""
+    asks_from: Optional[Tuple[str, str]] = None  # (function in gather.py, local tuple) the asked owners are DERIVED from, and cross-checked against `asks`
+    needs: Tuple[str, ...] = ()                 # TRUE dependencies only (FINDINGS B.3): an entry name, or a plain fact
+    key_kind: str = ""                          # the kind of the settle's sort key inside its tier: "glyph" (a detector box), "obs" (a filed row), "page_head"
+    ranked_over: Tuple[Tuple[str, str], ...] = ()   # ((other claimant, "module:predicate"), ...): an ORDER RULE that puts this one above `other` when the predicate is on
+    note: str = ""
+
+    @property
+    def read_at(self) -> str:
+        return self.reads or self.reader
+
+
+_HDR = ("clef", "leading_column")
+CLAIM_ORDER: Tuple[Claimant, ...] = (
+    Claimant("meter_box", "the time-signature box the detector drew", ("meter",), SETTLE, SETTLE, "rect", ("meter",), 0, True,
+             key_kind="glyph", needs=("the detector",),
+             note="a clef box is dropped at the settle (adjudicators/stroke_owner.py `_claims`: the page-wide clef claim is the one owner); this one is not"),
+    Claimant("barline", "barline", ("barline",), "gather_barline_claim", GATHER, "rect", ("barline",), 0, True,
+             flag="tools.omr.measure_extractor:_system_columns_enabled", key_kind="obs", needs=("staff lines", "barline x"),
+             ranked_over=(("meter_box", "tools.omr.staged.adjudicators.stroke_owner:page_claim_takes_its_strokes"),),
+             asks_note="steps aside for a bracket / brace mark by asking the bracket READER (`_left_edge_marks`), not a claim row",
+             note="one rectangle +-0.45 sp wide, the staff's height"),
+    Claimant("arc", "slur or tie (the ink its curve runs along)", ("arc",), "gather_arc_claim", GATHER, "ink", ("arc_trace",), 0, True,
+             flag="tools.omr.staged.arc_claim:claim_enabled", key_kind="obs", reads="gather_system_arcs",
+             needs=("the arc trace on the page strokes", "the detector's arc boxes"),
+             note="the trace ERASES its stroke from the cell raster (`gather_system_arcs`, before the cell stroke map): a mutation, so it cannot move after the cell readers"),
+    Claimant("hairpin", "hairpin (the ink of its two arms)", ("hairpin",), "gather_hairpin_claim", GATHER, "ink", ("hairpin_trace",), 0, True,
+             flag="tools.omr.staged.hairpin_reach:enabled", key_kind="obs", reads="gather_wedge_boxes", needs=("the hairpin read (wedge boxes)",)),
+    Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "rect", ("meter",), 0, True,
+             flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
+    Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "rect", ("clef",), 0, True,
+             flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",),
+             asks=("key_signature", "meter", "leading_column", "bracket"), asks_from=("gather_clef_pagewide", "owned"),
+             asks_note="reads the RAW page, not the page minus claimed ink; never asks the barline or the slur"),
+    Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "rect", ("leading_column",), 0, True,
+             flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
+    Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "rect", ("key_signature",), 0, True,
+             flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column")),
+    Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "rect", ("key_signature",), 0, True,
+             flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",)),
+    Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "rect", ("clef",), 0, True,
+             flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",)),
+    Claimant("word", "words, dynamic letters, bar numbers, instrument names", ("word",), "gather_page_claims", GATHER, "rect", ("word",), 0, True,
+             flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
+             asks_note="only for a heading above the first staff or below the last, and it reads the arc traces' rows there; an in-staff word asks no claim",
+             needs=("the dynamic letters", "the direction words", "the margin labels", "the printed bar numbers"),
+             note="the word reader blanks EVERY detector box before it looks (FINDINGS B.4.7)"),
+    Claimant("bracket", "brackets and braces", ("bracket",), "gather_page_claims", GATHER, "rect", ("bracket",), 0, True,
+             flag="tools.omr.staged.claims:brackets_first_enabled", key_kind="obs", needs=("staff lines",)),
+    Claimant("claim_names", "(off) every earlier rectangle turned into the strokes it holds", ("page_names",), "gather_page_claim_names", "page_claim_names", "ink", (), None, False,
+             flag="tools.omr.staged.page_claim_names:enabled",
+             asks=("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "hairpin"),
+             note="OFF: it re-files the claims above by page stroke; nothing reads it until it is on"),
+    Claimant("page_rests", "rests read on the page", ("whole_rest", "rest"), "gather_page_claim_boxes", "page_claim_names", "ink", ("whole_rest", "rest"), None, True,
+             flag="tools.omr.staged.page_claim_names:rests_enabled", filed_as="page_ink",
+             asks=("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc"), needs=("the detector's rest boxes", "the page strokes"),
+             note="NO TIER: the page-rest rows are filed and read by the heads' consult (`ink_owner`) and the page beams, but `_layer_claims` finds no rectangle in them and the "
+                  "settle never reads them (the owner `rest` is not in `_OWN_PATH_OWNERS`, the row's value is a list of stroke ordinals; exactly FOUR ordinals would be read as a rectangle)"),
+    Claimant("tremolo", "tremolo slashes", ("tremolo",), "gather_page_tremolo", "page_tremolo", "rect", ("tremolo",), 0, True,
+             flag="tools.omr.staged.page_tremolo:enabled", filed_as="ink", key_kind="obs", needs=("the stems", "the head boxes"),
+             asks_note="asks the detector's head boxes, not a claim row",
+             note="a layer claim at tier 0 (`_layer_claims`): FILED as page ink, SETTLED as a rectangle unless OMR_PAGE_CLAIM_TAKES_ITS_STROKES (off)"),
+    Claimant("accidental_ink", "accidentals the detector drew no box for", ("accidental_ink",), "gather_page_accidental_ink", "page_accidental_ink", "rect", ("accidental_ink",), 0, True,
+             flag="tools.omr.staged.page_accidental_ink:enabled", filed_as="ink", key_kind="obs", needs=("page_rests",),
+             asks=("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "whole_rest", "rest", "tremolo"),
+             note="a layer claim at tier 0, filed as a rectangle plus page ink, settled as a rectangle (as the tremolo)"),
+    Claimant("whole_rest", "whole rest (the detector's box, or the empty-bar search's blob)", ("whole_rest",), SETTLE, SETTLE, "rect", ("whole_rest",), 1, True,
+             flag="tools.omr.staged.stroke_owner:whole_rest_claims", key_kind="glyph", needs=("the detector",)),
+    Claimant("head_ledger", "notehead and ledger line (the detector's box)", ("head", "ledger"), SETTLE, SETTLE, "rect", ("head", "ledger"), 2, True,
+             key_kind="glyph", needs=("the detector",)),
+    Claimant("page_heads", "notehead (read once on the page)", ("head",), "file_one_claims", "page_heads", "ink", ("head",), 2, True,
+             flag="tools.omr.staged.page_heads:ledger_enabled", key_kind="page_head", needs=("the page-head read", "the page strokes"),
+             asks=("tremolo", "accidental_ink", "whole_rest", "rest"),
+             asks_note="only claims that name page strokes at unit page_ink; an arc / a rectangle claim is not asked"),
+    Claimant("page_stems", "(off) stems read on the page", ("stem",), "gather_page_stems", "page_stems", "ink", (), None, False,
+             flag="tools.omr.staged.page_stems:enabled", asks=("arc", "tremolo", "accidental_ink", "whole_rest", "rest", "head"), needs=("page_heads",)),
+    Claimant("page_beams", "(off) beams read on the page", ("beam",), "gather_page_beams", "page_beams", "ink", (), None, False,
+             flag="tools.omr.staged.page_beams:enabled", asks=("arc", "tremolo", "accidental_ink", "whole_rest", "rest", "head", "stem"), needs=("page_stems",)),
+    Claimant("page_arcs", "slurs and ties read again on the page (files no claim)", (), "gather_page_arcs", "page_arcs", "rect", (), None, True,
+             flag="tools.omr.staged.page_arcs:enabled", filed_as="Q.PAGE_ARC",
+             asks=("meter", "clef", "key_signature", "leading_column", "word", "bracket", "hairpin"), needs=("the page strokes",),
+             asks_note="the OTHER arc reader (the system trace is `arc`): it runs after the hairpin read and claim and asks them -- `inputs_from_rows` takes the hairpin's "
+                       "detector boxes and any hairpin claim row that carries a page box -- plus the rectangles of the header, word and bracket claims; it never asks the barline "
+                       "or the slur claim, and files no `Q.CLAIMED_AREA` row"),
+    Claimant("accidental", "accidental (the detector's box)", ("accidental",), SETTLE, SETTLE, "rect", ("accidental",), 3, True, key_kind="glyph", needs=("the detector",)),
+    Claimant("arc_hairpin_box", "slur, tie or hairpin (the detector's box)", ("arc", "hairpin"), SETTLE, SETTLE, "rect", ("arc", "hairpin"), 4, True, key_kind="glyph",
+             needs=("the detector",)),
+    Claimant("dynamic_text_box", "dynamic letter or printed text (the detector's box)", ("dynamic", "text"), SETTLE, SETTLE, "rect", ("dynamic", "text"), 5, True, key_kind="glyph",
+             needs=("the detector",)),
+    Claimant("mark_dot_box", "articulation, ornament or dot (the detector's box)", ("mark", "dot"), SETTLE, SETTLE, "rect", ("mark", "dot"), 5, True, key_kind="glyph",
+             needs=("the detector",)),
+    Claimant("rest_box", "rest (the detector's box)", ("rest",), SETTLE, SETTLE, "rect", ("rest",), 6, True, key_kind="glyph", needs=("the detector",)),
+    Claimant("stem", "stem (takes the ink nobody claimed)", ("stem",), SETTLE, SETTLE, "ink", ("stem",), CONSUMER, True, needs=("head_ledger", "page_heads")),
+    Claimant("beam", "beam (takes the ink nobody claimed)", ("beam",), SETTLE, SETTLE, "ink", ("beam",), CONSUMER, True, needs=("stem",)),
+    Claimant("flag", "flag (takes the ink nobody claimed)", ("flag",), SETTLE, SETTLE, "ink", ("flag",), CONSUMER, True, needs=("stem",)),
+)
+NAMES: Tuple[str, ...] = tuple(c.name for c in CLAIM_ORDER)
+
+#: Pairs that can stand on ONE ink (FINDINGS B.4). `(a, b, where)`. The check asks, of each pair, whether the one that comes LATER asks the earlier one first (d),
+#: and whether two tier-0 claimants of different key kinds have an order rule (e). Only what the code and Sean's tiles have shown; not every pair that could.
+CONTENTIONS: Tuple[Tuple[str, str, str], ...] = (
+    ("arc", "clef", "B.4.1: the slur's trace takes ink a clef, key, meter or word was read from"),
+    ("arc", "key_claim", "B.4.1"),
+    ("arc", "key_object", "B.4.1"),
+    ("arc", "meter_object", "B.4.1"),
+    ("arc", "word", "B.4.1"),
+    ("meter_box", "barline", "B.4.2: Brahms tile 17, Sean 'part of a barline'; ROADMAP 2.371 r2"),
+    ("barline", "clef", "B.4.3: the clef reader reads the raw page, barline ink and all; ROADMAP 2.376 (Sean's nine Brahms p10 bass-clef tiles)"),
+    ("arc", "hairpin", "B.4.4 (the SYSTEM arc trace only; the page arc reader runs after the hairpin and asks it): the trace runs before the hairpin is read and neither asks the other; ROADMAP 2.377"),
+)
+
+
+@dataclass(frozen=True)
+class Gap:
+    """One ACCEPTED disagreement between the order and the code, in plain words. `finds` = the exact finding ids it covers: the check is green only while every
+    id is still found (a gap nothing reports any more is STALE, red) and every finding is covered. A fix deletes the gap."""
+    reason: str
+    belongs_to: str
+    finds: Tuple[str, ...]
+
+
+ACCEPTED_GAPS: Dict[str, Gap] = {
+    "clef_asks_what_is_not_filed_yet": Gap(
+        "The clef reader collects the key, the header column and the bracket claims into its 'already held' list, but the call runs BEFORE they are filed "
+        "(only the meter is); its own docstring says it runs after them. So it never skips ink they hold.",
+        "ROADMAP 2.376 (Sean's nine Brahms p10 bass-clef tiles); FINDINGS A.3 item 1",
+        ("c:clef>bracket", "c:clef>key_signature", "c:clef>leading_column")),
+    "clef_reads_barline_ink": Gap(
+        "The clef is read from the raw page, so a barline's ink beside a bass clef can be read into the clef; the clef reader never asks the barline's claim "
+        "(the fix, barline ink handed to the clef reader as a mask, is built and OFF on lane-2.376).",
+        "ROADMAP 2.376; FINDINGS B.4.3",
+        ("d:clef>barline",)),
+    "slur_trace_before_header_marks_and_words": Gap(
+        "A slur's ink is claimed first; the clef, key, time signature and words are read after and never ask what the slur already holds, so where a slur "
+        "crosses one of them the slur keeps the ink. (Sean has not yet ruled whose ink a crossing is: FINDINGS question E1.)",
+        "ROADMAP 2.378 stage 4; FINDINGS B.4.1",
+        ("d:clef>arc", "d:key_claim>arc", "d:key_object>arc", "d:meter_object>arc", "d:word>arc")),
+    "hairpin_read_after_slur_trace": Gap(
+        "The SYSTEM arc trace and claim run before the hairpin is read, and neither asks the other, so a hairpin's arm can be taken as part of a slur. (The page arc "
+        "reader runs after the hairpin and asks it: it is not this gap.)",
+        "ROADMAP 2.377; FINDINGS B.4.4 as corrected in the Stage 1 section",
+        ("d:hairpin>arc",)),
+    "meter_box_beats_barline_by_key_string": Gap(
+        "A detector time-signature box standing on a barline's column wins it, only because 'glyph/...' sorts before 'obs:...'; no rule says the barline "
+        "reads first (the rule exists only under OMR_PAGE_CLAIM_TAKES_ITS_STROKES, which is OFF).",
+        "ROADMAP 2.371 r2 (Brahms tile 17, Sean 'part of a barline'); FINDINGS B.4.2",
+        ("e:meter_box>barline",)),
+    "layers_header_marks_and_brackets": Gap(
+        "The plan puts barlines and brackets, then clef/key/meter, then words, then slurs and hairpins; the code tries slurs and hairpins first, then the header, "
+        "then words, then the bracket last.",
+        "ROADMAP 2.378 stages 2 and 4; FINDINGS B.2",
+        ("b:layers:arc_hairpin>barline_bracket", "b:layers:arc_hairpin>clef_key_meter", "b:layers:clef_key_meter>barline_bracket",
+         "b:layers:word_dynamic>barline_bracket")),
+    "layers_dynamic_box_after_heads": Gap(
+        "The plan puts dynamics before the heads; the detector's dynamic box is tried at tier 5, after heads and accidentals (only the page-wide word claim, "
+        "which holds a dynamic's spelled letters, is first).",
+        "ROADMAP 2.378 stage 2; FINDINGS B.2",
+        ("b:layers:accidental>word_dynamic", "b:layers:accidental_ink>word_dynamic", "b:layers:arc_hairpin>word_dynamic", "b:layers:head>word_dynamic",
+         "b:layers:tremolo>word_dynamic", "b:layers:whole_rest>word_dynamic")),
+    "layers_arc_box_after_heads": Gap(
+        "The plan puts slurs and hairpins before the heads; the detector's slur / hairpin box is tried at tier 4, after heads and accidentals "
+        "(only the traced ink is first).",
+        "ROADMAP 2.378 stage 2; FINDINGS B.2",
+        ("b:layers:accidental>arc_hairpin", "b:layers:accidental_ink>arc_hairpin", "b:layers:head>arc_hairpin", "b:layers:tremolo>arc_hairpin",
+         "b:layers:whole_rest>arc_hairpin")),
+    "layers_slashes_and_accidental_ink_before_whole_rest": Gap(
+        "The plan puts a whole rest before a tremolo slash and a page accidental's ink; the code tries the slash and the accidental ink first (tier 0 against tier 1).",
+        "ROADMAP 2.378 stage 2; FINDINGS B.2",
+        ("b:layers:accidental_ink>whole_rest", "b:layers:tremolo>whole_rest")),
+    "layers_consumers_before_accidentals_rests_dots": Gap(
+        "The plan lets stems, beams and flags read what the heads left and then the accidentals, rests and dots; the code tries accidentals, rests and dots "
+        "first and gives the stem, beam and flag only what nobody claimed.",
+        "ROADMAP 2.378 stage 2; FINDINGS B.2",
+        ("b:layers:accidental>stem_beam_flag", "b:layers:dot_mark>stem_beam_flag", "b:layers:rest>stem_beam_flag")),
+    "layers_dots_before_rests": Gap(
+        "The plan puts a rest before a dot or an articulation; the code tries them together at tier 5 and the rest box last, at tier 6.",
+        "ROADMAP 2.378 stage 2; FINDINGS B.2",
+        ("b:layers:dot_mark>rest",)),
+}
+
+
+# ── the derivations ──────────────────────────────────────────────────────────────────────────────────────────────
+
+_STAGED_DIR = pathlib.Path(__file__).resolve().parent
+
+
+_TREES: Dict[Tuple[str, int], ast.Module] = {}
+
+
+def _tree(path: pathlib.Path) -> ast.Module:
+    """The parsed source of `path`, parsed once per file version (gather.py is 18,000 lines)."""
+    key = (str(path), path.stat().st_mtime_ns)
+    if key not in _TREES:
+        _TREES[key] = ast.parse(path.read_text())
+    return _TREES[key]
+
+
+def _func(tree: ast.Module, name: str) -> Optional[ast.FunctionDef]:
+    return next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name), None)
+
+
+def _callee(call: ast.Call) -> Optional[str]:
+    f = call.func
+    return f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else None
+
+
+def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None) -> List[Tuple[str, int]]:
+    """`[(function name, line)]`, in source order, of every call to one of `names` inside `gather.gather()` -- the order the readers RUN in, read from the AST."""
+    want = set(names)
+    fn = _func(_tree(path or _STAGED_DIR / "gather.py"), "gather")
+    if fn is None:
+        raise RuntimeError("gather.gather() not found: the call order cannot be derived")
+    hits = sorted((n.lineno, n.col_offset, _callee(n)) for n in ast.walk(fn) if isinstance(n, ast.Call) and _callee(n) in want)
+    return [(nm, ln) for ln, _c, nm in hits]
+
+
+def _owner_constants() -> Dict[str, str]:
+    """`claims.OWNER_*` read from claims.py's source (no import)."""
+    out: Dict[str, str] = {}
+    for n in _tree(_STAGED_DIR / "claims.py").body:
+        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str):
+            for t in n.targets:
+                if isinstance(t, ast.Name) and t.id.startswith("OWNER_"):
+                    out[t.id] = n.value.value
+    return out
+
+
+def asks_from_source(func: str, var: str, path: Optional[pathlib.Path] = None) -> Optional[Tuple[str, ...]]:
+    """The owners the tuple `var` inside `gather.py`'s `func` names (`CL.OWNER_KEY, ...`), read from the AST; None when no such tuple is found."""
+    fn = _func(_tree(path or _STAGED_DIR / "gather.py"), func)
+    if fn is None:
+        return None
+    consts = _owner_constants()
+    for n in ast.walk(fn):
+        if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == var for t in n.targets) and isinstance(n.value, (ast.Tuple, ast.List)):
+            got = []
+            for e in n.value.elts:
+                if isinstance(e, ast.Attribute) and e.attr in consts:
+                    got.append(consts[e.attr])
+                elif isinstance(e, ast.Constant) and isinstance(e.value, str):
+                    got.append(e.value)
+                else:
+                    return None
+            return tuple(got)
+    return None
+
+
+def reads_claim_rows(where: str, reader: str) -> bool:
+    """Does the reader read `Q.CLAIMED_AREA` rows (`log.rows(Q.CLAIMED_AREA, ...)`)? In gather.py: the function's own body; elsewhere: the reader's module."""
+    if where == GATHER:
+        node: Any = _func(_tree(_STAGED_DIR / "gather.py"), reader)
+        if node is None:
+            raise RuntimeError("%s not found in gather.py" % reader)
+    else:
+        node = _tree(_STAGED_DIR / (where + ".py"))
+    return any(isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "rows" and n.args
+               and isinstance(n.args[0], ast.Attribute) and n.args[0].attr == "CLAIMED_AREA" for n in ast.walk(node))
+
+
+def default_of(spec: str) -> bool:
+    """The default of a flag predicate `module:function`, called under a clean OMR_* environment (restored after)."""
+    mod, _, fn = spec.partition(":")
+    m = importlib.import_module(mod if mod.startswith("tools.") else "%s.%s" % (__package__, mod))
+    saved = {k: v for k, v in os.environ.items() if k.startswith("OMR_")}
+    for k in saved:
+        del os.environ[k]
+    try:
+        return bool(getattr(m, fn)())
+    finally:
+        os.environ.update(saved)
+
+
+def key_kinds_sort_order() -> Dict[str, str]:
+    """`{kind: a real key of that kind}` -- a detector box's subject key and a filed row's id, as the record writes them."""
+    from . import record as R
+    return {"glyph": R.glyph(0, 0, 0, 0, 0).to_key(), "obs": R.Log()._next_id("obs")}
+
+
+# ── the check ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequence[str]] = None, tiers: Optional[Sequence[Sequence[str]]] = None,
+             consumers: Optional[Sequence[str]] = None, layers: Optional[Sequence[Tuple[str, Tuple[str, ...], str]]] = None,
+             contentions: Optional[Sequence[Tuple[str, str, str]]] = None, derive_flags: bool = True) -> Dict[str, str]:
+    """`{finding id: plain sentence}` for every disagreement between `order` (default `CLAIM_ORDER`) and the code. The overrides let a control plant a fault:
+    `calls` = the gather call sequence (default: read from gather.py's AST), `tiers` / `consumers` / `layers` = what to compare against."""
+    from . import stroke_owner as SO
+    order = tuple(CLAIM_ORDER if order is None else order)
+    tiers = tuple(SO.TIERS if tiers is None else tiers)
+    consumers = tuple(SO.CONSUMERS if consumers is None else consumers)
+    layers = tuple(LAYERS if layers is None else layers)
+    contentions = tuple(CONTENTIONS if contentions is None else contentions)
+    out: Dict[str, str] = {}
+    by = {c.name: i for i, c in enumerate(order)}
+    ent = {c.name: c for c in order}
+
+    # (a) the order the claim-filing readers are CALLED in gather.gather() is the order of the list
+    expected: List[str] = []
+    for c in order:
+        if c.reader != SETTLE and (not expected or expected[-1] != c.reader):
+            expected.append(c.reader)
+    wanted = set(expected) | {c.reads for c in order if c.reads}
+    seq = [nm for nm, _ln in gather_call_sequence(wanted)] if calls is None else list(calls)
+    for nm in sorted(wanted):
+        if seq.count(nm) != 1:
+            out["x:calls:%s" % nm] = "%s is called %d times in gather.gather(), not once: its place in the order cannot be derived" % (nm, seq.count(nm))
+    filers = [nm for nm in seq if nm in set(expected)]
+    pos = {nm: i for i, nm in enumerate(filers)}
+    for i, x in enumerate(expected):
+        for y in expected[i + 1:]:
+            if x in pos and y in pos and pos[x] > pos[y]:
+                out["a:%s<%s" % (y, x)] = "gather.gather() calls %s BEFORE %s, but CLAIM_ORDER lists %s first" % (y, x, x)
+    # where each claimant READS its mark and where it FILES, in the call sequence
+    at = {nm: i for i, nm in enumerate(seq)}
+
+    # (b) TIERS / CONSUMERS / LAYERS against the list
+    rank = lambda c: len(tiers) if c.tier == CONSUMER else c.tier
+    fam_tier = {f: t for t, fs in enumerate(tiers) for f in fs}
+    covered = set()
+    for c in order:
+        covered |= set(c.families)
+        if c.tier is None:
+            continue
+        for f in c.families:
+            if c.tier == CONSUMER:
+                if f not in consumers:
+                    out["b:tiers:%s:%s" % (c.name, f)] = "%s lists %s as a consumer, but stroke_owner.CONSUMERS does not hold it" % (c.name, f)
+            elif f in fam_tier:
+                if fam_tier[f] != c.tier:
+                    out["b:tiers:%s:%s" % (c.name, f)] = "%s puts %s at tier %s, but stroke_owner.TIERS has it at tier %s" % (c.name, f, c.tier, fam_tier[f])
+            elif c.name not in ("tremolo", "accidental_ink"):       # the two layer claims are added to tier 0 at the settle (`_layer_claims`), by owner name
+                out["b:tiers:%s:%s" % (c.name, f)] = "%s names family %s, which stroke_owner.TIERS and CONSUMERS do not hold" % (c.name, f)
+    for f in [f for fs in tiers for f in fs] + list(consumers):
+        if f not in covered:
+            out["b:tiers:uncovered:%s" % f] = "stroke_owner holds family %s but no entry of CLAIM_ORDER claims as it" % f
+    ranked = [(i, c) for i, c in enumerate(order) if c.tier is not None]
+    for (i, x), (j, y) in zip(ranked, ranked[1:]):
+        if rank(x) > rank(y):
+            out["b:tiers:order:%s>%s" % (x.name, y.name)] = "CLAIM_ORDER lists %s (tier %s) before %s (tier %s), but the settle tries the lower tier first" % (x.name, x.tier, y.name, y.tier)
+    lay = {f: i for i, (_n, fs, _c) in enumerate(layers) for f in fs}
+    layer_name = lambda c: next((layers[lay[f]][0] for f in c.families if f in lay), None)
+    for (_i, x), (_j, y) in ((p, q) for a, p in enumerate(ranked) for q in ranked[a + 1:]):
+        lx, ly = next((lay[f] for f in x.families if f in lay), None), next((lay[f] for f in y.families if f in lay), None)
+        if lx is not None and ly is not None and lx > ly:
+            out["b:layers:%s>%s" % (layers[lx][0], layers[ly][0])] = "LAYERS puts %s before %s; the settle tries them the other way (%s before %s)" % (
+                layers[ly][0], layers[lx][0], x.name, y.name)
+    kinds = key_kinds_sort_order()
+    t0 = [c for c in order if c.tier == 0]
+    for x in t0:
+        for y in t0:
+            if by[x.name] < by[y.name] and x.key_kind == "obs" and y.key_kind == "glyph" and kinds["obs"] < kinds["glyph"]:
+                out["b:keys:%s>%s" % (x.name, y.name)] = "%s is listed before %s, but the sort key %r sorts after %r" % (x.name, y.name, kinds["obs"], kinds["glyph"])
+            if by[x.name] < by[y.name] and x.key_kind == "glyph" and y.key_kind == "obs" and not kinds["glyph"] < kinds["obs"]:
+                out["b:keys:%s>%s" % (x.name, y.name)] = "%s is listed before %s, but the sort key %r sorts after %r" % (x.name, y.name, kinds["glyph"], kinds["obs"])
+
+    # derived cross-checks of the data itself (never accepted)
+    for c in order:
+        if c.reader != SETTLE:
+            derived = reads_claim_rows(c.where, c.reader)
+            declared = any(o.asks for o in order if o.reader == c.reader)          # one function can file two claimants (words and brackets)
+            if derived != declared:
+                out["x:asks:%s" % c.name] = "%s %s claim rows in its source but CLAIM_ORDER says it asks %s" % (
+                    c.name, "reads" if derived else "reads no", list(c.asks) or "nothing")
+        if c.asks_from:
+            src = asks_from_source(*c.asks_from)
+            if src is None or set(src) != set(c.asks):
+                out["x:asks:%s" % c.name] = "%s asks %s in its own source (%s), CLAIM_ORDER says %s" % (c.name, None if src is None else list(src), c.asks_from, list(c.asks))
+        if derive_flags and c.flag:
+            got = default_of(c.flag)
+            if got != c.default_on:
+                out["x:default:%s" % c.name] = "%s is %s by default (%s), CLAIM_ORDER says %s" % (c.name, "ON" if got else "OFF", c.flag, "ON" if c.default_on else "OFF")
+        for n in c.needs:
+            if n in by and by[n] > by[c.name]:
+                out["x:needs:%s>%s" % (c.name, n)] = "%s truly needs %s, which CLAIM_ORDER lists after it" % (c.name, n)
+    filer_of: Dict[str, List[Claimant]] = {}
+    for c in order:
+        if c.reader != SETTLE:
+            for o in c.owners:
+                filer_of.setdefault(o, []).append(c)
+
+    # (c) a reader asks for a claim filed after it runs
+    for c in order:
+        if c.reader == SETTLE or c.reader not in at:
+            continue
+        for o in c.asks:
+            fs = filer_of.get(o)
+            if not fs:
+                out["x:unfiled:%s>%s" % (c.name, o)] = "%s asks for owner %s, which no GATHER reader of CLAIM_ORDER files" % (c.name, o)
+                continue
+            before = [f for f in fs if f.reader in at and at[f.reader] < at[c.reader]]         # an owner two readers file (the clef: page-wide, then the slot) counts once filed
+            late = [f.name for f in fs if f.reader in at and at[f.reader] > at[c.reader]]
+            if late and not before:
+                out["c:%s>%s" % (c.name, o)] = "%s (%s) asks for the %s claim, but %s files it AFTER %s runs" % (c.name, c.reader, o, "/".join(late), c.name)
+
+    # (d) the later of two claimants that can stand on one ink must ask the earlier; (e) tier-0 claimants of different key kinds need an order rule
+    for a, b, why in contentions:
+        x, y = ent[a], ent[b]
+        if x.reader != SETTLE and y.reader != SETTLE and x.reader in at and y.reader in at:
+            first, later = (x, y) if at[x.reader] <= at[y.reader] else (y, x)
+            if later.read_at in at and at[later.read_at] > at[first.reader] and not set(first.owners) & set(later.asks):
+                out["d:%s>%s" % (later.name, first.name)] = "%s reads the page after %s has claimed, and does not ask for its claim (%s)" % (later.name, first.name, why)
+        if x.tier == 0 and y.tier == 0 and x.key_kind != y.key_kind:
+            ruled = any(other == w.name and default_of(pred) for z, w in ((x, y), (y, x)) for other, pred in z.ranked_over)
+            if not ruled:
+                top = x if by[x.name] < by[y.name] else y
+                out["e:%s>%s" % (top.name, (y if top is x else x).name)] = "%s and %s stand at the same tier and only their key strings order them (%s sorts first): %s" % (
+                    x.name, y.name, top.key_kind, why)
+    return out
+
+
+def check(order: Optional[Sequence[Claimant]] = None, *, gaps: Optional[Dict[str, Gap]] = None, **kw: Any) -> List[str]:
+    """The derived claim-order check: every problem is a string, `[]` = green. A finding on no accepted gap is a problem; an accepted gap whose finding is gone is STALE."""
+    gaps = ACCEPTED_GAPS if gaps is None else gaps
+    found = findings(order, **kw)
+    covered = {i for g in gaps.values() for i in g.finds}
+    out = ["CLAIM_ORDER %s -- %s" % (i, msg) for i, msg in sorted(found.items()) if i not in covered]
+    for gid, g in sorted(gaps.items()):
+        gone = [i for i in g.finds if i not in found]
+        if gone:
+            out.append("CLAIM_ORDER STALE gap %s -- no longer found: %s (a closed gap must leave ACCEPTED_GAPS)" % (gid, ", ".join(gone)))
+    return out
+
+
+def render_list() -> str:
+    """The order in plain words, one line per claimant, then the accepted gaps. No record, no heavy import."""
+    L = ["THE CLAIM ORDER, as the code runs it today (ROADMAP 2.378 stage 1; first = tried first at the settle)", ""]
+    for i, c in enumerate(CLAIM_ORDER, 1):
+        by = "files no claim" if not c.owners else "claims " + {"rect": "by box", "ink": "by ink"}[c.unit] + (" (filed as %s)" % c.filed_as if c.filed_as and c.filed_as not in (c.unit, "page_ink") else "")
+        tier = "consumer" if c.tier == CONSUMER else ("not settled" if c.tier is None else "tier %s" % c.tier)
+        L.append("%2d. %s -- %s; asks first: %s; %s; %s" % (i, c.word, by, ", ".join(c.asks) if c.asks else "nothing", "ON" if c.default_on else "OFF", tier))
+    L.append("")
+    L.append("ACCEPTED GAPS (each is a place the code does not follow the order a musician would want; a fix deletes its line)")
+    for gid, g in ACCEPTED_GAPS.items():
+        L.append(" - %s: %s [%s]" % (gid, g.reason, g.belongs_to))
+    return "\n".join(L)
 
 
 # ───────────────────────────── 2. one cell's reads and owners (PURE) ─────────────────────────────
@@ -831,6 +1329,9 @@ def control_tip(rec: str, page: int, key_path: str, tile_no: int, cm_root: Optio
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="claim_order", description=__doc__.split("\n")[0])
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "list":                   # ROADMAP 2.378 stage 1: the order in plain words (no record, no heavy import)
+        print(render_list())
+        return 0
     if argv and argv[0] == "tip":
         ap.add_argument("cmd")
         ap.add_argument("rec")

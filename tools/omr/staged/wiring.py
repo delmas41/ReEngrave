@@ -1406,6 +1406,22 @@ def roundtrip() -> Dict[str, Any]:
 # The report
 # ─────────────────────────────────────────────────────────────────────────────
 
+def claim_order() -> Dict[str, Any]:
+    """⚠️ QUESTION 4 (ROADMAP 2.378 stage 1) — DOES THE CODE FOLLOW THE CLAIM ORDER?
+
+    `claim_order.CLAIM_ORDER` is one list of the claimants of page ink in the order the code tries them today; `claim_order.check` derives, from the AST of
+    `gather.gather()` and from `stroke_owner.TIERS` / `CONSUMERS` / `claim_order.LAYERS`, every place the code disagrees with it. A disagreement on
+    `claim_order.ACCEPTED_GAPS` is accounted (and a gap nothing finds any more is itself a problem: it must leave); anything else is a problem here, which
+    `--check` fails on. The problems returned are ALREADY net of the accepted gaps, so no `KNOWN_GAPS` entry here may excuse them."""
+    from . import claim_order as CO
+    found = CO.findings()
+    covered = {i for g in CO.ACCEPTED_GAPS.values() for i in g.finds}
+    return {"entries": len(CO.CLAIM_ORDER),
+            "gather_calls_derived": len(CO.gather_call_sequence({c.reader for c in CO.CLAIM_ORDER if c.reader != CO.SETTLE})),
+            "findings": len(found), "accepted": len(found) - len([i for i in found if i not in covered]),
+            "gaps": len(CO.ACCEPTED_GAPS), "problems": CO.check()}
+
+
 def controls(rep: Dict[str, Any]) -> Dict[str, Any]:
     """⚠️⚠️ THE POSITIVE CONTROLS, AND THEY ARE WHY A CLEAN RUN MEANS
     ANYTHING.
@@ -1426,6 +1442,9 @@ def controls(rep: Dict[str, Any]) -> Dict[str, Any]:
         "roundtrip_classes_with_to_json":
             rep["roundtrip"]["classes_with_to_json"],
         "roundtrip_fields_emitted": rep["roundtrip"]["fields_emitted"],
+        "claim_order_entries": rep["claim_order"]["entries"],
+        "claim_order_gather_calls_derived": rep["claim_order"]["gather_calls_derived"],
+        "claim_order_findings_accepted": rep["claim_order"]["accepted"],
     }
 
 
@@ -1456,12 +1475,13 @@ def problems(rep: Dict[str, Any]) -> List[str]:
             + (f", and READ ({r['uses']} mentions): a saved record cannot "
                f"carry it to its consumer" if r["read"]
                else " (read by nothing)"))
+    out.extend(rep["claim_order"]["problems"])
     return out
 
 
 def report() -> Dict[str, Any]:
     rep = {"frames": frames(), "details": details(),
-           "roundtrip": roundtrip()}
+           "roundtrip": roundtrip(), "claim_order": claim_order()}
     rep["controls"] = controls(rep)
     rep["problems"] = problems(rep)
     rep["unaccounted"] = unaccounted(rep["problems"])
@@ -1560,6 +1580,16 @@ def render(rep: Dict[str, Any]) -> str:
           % ("⚠️⚠️" if r["read"] else "  ⚠️", r["class"], r["field"],
              f"READ ({r['uses']} mentions) — a saved record cannot carry it"
              if r["read"] else "(read by nothing)"))
+    A("")
+    A("")
+    A("4. CLAIM ORDER — does the code follow `claim_order.CLAIM_ORDER`?")
+    co = rep["claim_order"]
+    A("   %d claimants, %d gather calls derived, %d findings, %d on %d accepted gaps"
+      % (co["entries"], co["gather_calls_derived"], co["findings"], co["accepted"], co["gaps"]))
+    if not co["problems"]:
+        A("   none unaccounted")
+    for p in co["problems"]:
+        A("  ⚠️ %s" % p)
     A("")
     A("── POSITIVE CONTROLS (a zero means the question did not run) ────────")
     for k, v in rep["controls"].items():

@@ -295,3 +295,68 @@ Effective claim order in the settle (`live` sorted by (tier, key), stroke_owner.
 
 1. Where a slur or tie crosses another printed mark (a stem, a barline, a letter of *dim.*), does the crossing ink belong to both marks, like a note sitting on a staff line, or only to the stem, barline or letter? (Today the slur takes it if it was read first.)
 2. On 10-28 you said accidentals are read after the noteheads. Since then, accidentals the detector missed are read from their own ink *before* the notes (2.285). Should every accidental be read before the note beside it, or every one after?
+
+
+## Stage 1 (2026-12-01): the order as data, and its check
+
+Branch `lane-2.378-s1`. PATH: STAGED, test tooling and data only; no reader, call order, flag default or pipeline file changed.
+
+**Built.**
+- `claim_order.CLAIM_ORDER`: one `Claimant` per claimant (30 entries), in today's effective settle order. Each says its name in a musician's word, owner strings, filing reader (or `settle`), unit (box or ink), what it asks first, true needs, tier, key kind and ON/OFF with the predicate that decides it.
+- `claim_order.check()` / `findings()`: derived from the AST of `gather.gather()`, `stroke_owner.TIERS` / `CONSUMERS`, `claim_order.LAYERS`, the owners `gather_clef_pagewide` collects into `owned`, whether a reader's source reads `Q.CLAIMED_AREA` rows, every flag predicate called under a clean `OMR_*` environment, and the real sort keys (`glyph/...` against `obs:...`). Questions (a) call order, (b) TIERS / CONSUMERS / LAYERS, (c) asks a claim filed after it runs, (d) a later reader does not ask the earlier claimant standing on its ink, (e) two tier-0 claimants of different key kinds with no order rule, plus `x:` checks of the data itself (asks, defaults, needs, calls). `ACCEPTED_GAPS` lists today's disagreements; a gap whose finding is gone is STALE and red.
+- `wiring --check` question 4 (`wiring.claim_order`), three new positive controls. `claim_order.DERIVED_CHECK` is now True (wiring's DETAIL question is unchanged: 84 problems before and after).
+- `python3 -m tools.omr.staged.claim_order list`.
+- Import weight: numpy is already loaded by the `staged` package `__init__`, so only `claim_readout` was the extra cost; `np` and `CR` are now lazy proxies, and `import claim_order` no longer loads `claim_readout`. The 2.241 readout is untouched.
+
+**The list as printed.**
+
+```
+ 1. the time-signature box the detector drew -- claims by box; asks first: nothing; ON; tier 0
+ 2. barline -- claims by box; asks first: nothing; ON; tier 0
+ 3. slur or tie (the ink its curve runs along) -- claims by ink; asks first: nothing; ON; tier 0
+ 4. hairpin (the ink of its two arms) -- claims by ink; asks first: nothing; ON; tier 0
+ 5. time signature (read once per staff) -- claims by box; asks first: nothing; ON; tier 0
+ 6. clef (read from the page) -- claims by box; asks first: key_signature, meter, leading_column, bracket; ON; tier 0
+ 7. the header column (the left edge of the system) -- claims by box; asks first: clef; ON; tier 0
+ 8. key signature (per staff) -- claims by box; asks first: clef; ON; tier 0
+ 9. key signature (read once per system) -- claims by box; asks first: clef, meter; ON; tier 0
+10. clef, where the page-wide read found none -- claims by box; asks first: clef, leading_column, key_signature; ON; tier 0
+11. words, dynamic letters, bar numbers, instrument names -- claims by box; asks first: barline, meter, clef, leading_column, key_signature; ON; tier 0
+12. brackets and braces -- claims by box; asks first: nothing; ON; tier 0
+13. (off) every earlier rectangle turned into the strokes it holds -- claims by ink; asks first: barline, meter, clef, leading_column, key_signature, word, bracket, arc, hairpin; OFF; not settled
+14. rests read on the page -- claims by ink; asks first: barline, meter, clef, leading_column, key_signature, word, bracket, arc; ON; not settled
+15. tremolo slashes -- claims by box (filed as ink); asks first: nothing; ON; tier 0
+16. accidentals the detector drew no box for -- claims by box (filed as ink); asks first: barline, meter, clef, leading_column, key_signature, word, bracket, arc, whole_rest, rest, tremolo; ON; tier 0
+17. whole rest (the detector's box, or the empty-bar search's blob) -- claims by box; asks first: nothing; ON; tier 1
+18. notehead and ledger line (the detector's box) -- claims by box; asks first: nothing; ON; tier 2
+19. notehead (read once on the page) -- claims by ink; asks first: tremolo, accidental_ink, whole_rest, rest; ON; tier 2
+20. (off) stems read on the page -- claims by ink; asks first: arc, tremolo, accidental_ink, whole_rest, rest, head; OFF; not settled
+21. (off) beams read on the page -- claims by ink; asks first: arc, tremolo, accidental_ink, whole_rest, rest, head, stem; OFF; not settled
+22. slurs and ties read again on the page (files no claim) -- files no claim; asks first: meter, clef, key_signature, leading_column, word, bracket, hairpin; ON; not settled
+23. accidental (the detector's box) -- claims by box; asks first: nothing; ON; tier 3
+24. slur, tie or hairpin (the detector's box) -- claims by box; asks first: nothing; ON; tier 4
+25. dynamic letter or printed text (the detector's box) -- claims by box; asks first: nothing; ON; tier 5
+26. articulation, ornament or dot (the detector's box) -- claims by box; asks first: nothing; ON; tier 5
+27. rest (the detector's box) -- claims by box; asks first: nothing; ON; tier 6
+28. stem (takes the ink nobody claimed) -- claims by ink; asks first: nothing; ON; consumer
+29. beam (takes the ink nobody claimed) -- claims by ink; asks first: nothing; ON; consumer
+30. flag (takes the ink nobody claimed) -- claims by ink; asks first: nothing; ON; consumer
+```
+
+**Accepted gaps** (ids, reasons in `ACCEPTED_GAPS`): clef_asks_what_is_not_filed_yet (2.376); clef_reads_barline_ink (2.376); slur_trace_before_header_marks_and_words (E1, stage 4); hairpin_read_after_slur_trace (2.377, SYSTEM trace only); meter_box_beats_barline_by_key_string (2.371 r2, Brahms tile 17); six `layers_*` gaps (LAYERS against the settle, stage 2).
+
+**The two NOT VERIFIED items.**
+1. Page rests land in NO tier. `gather_page_claim_boxes` files owner `whole_rest` / `rest` at unit `page_ink`; `_layer_claims` finds no rectangle in the row (its value is a list of stroke ordinals), so the settle never sees them; they are read by the heads' consult (`ink_owner`) and the page beams. Latent defect, not run: a page-rest claim of exactly FOUR strokes has its ordinals read as a rectangle by `_rects` (checked on a stub: `[3,4,5,6]` gives `(3,4,5,6)`).
+2. Margin labels ask no claim row: `gather_margin_labels` has no `rows(Q.CLAIMED_AREA)` call (AST) and calls the PDF-text / OCR cascade. It is not a claimant; its labels become `word` rects at `gather_page_claims`. Direction words likewise ask no claim row.
+
+**Correction from the manager (verified on main): there are TWO arc readers.** (1) The system trace `gather_system_arcs` (gather.py:18097) and `gather_arc_claim` (18126) run BEFORE the hairpin read `gather_wedge_boxes` (18168) and `gather_hairpin_claim` (18171). (2) The page arc reader `gather_page_arcs` (18332) runs AFTER them and files no claim (`Q.PAGE_ARC`). FINDINGS B.4 item 4 is right about the system trace only. The Brahms p15 case of lane 2.377 was the page arc reader, where the order was already right; the cause was a tie touching the hairpin's point (fused ink, hairpin refused, no row). So the accepted gap is worded for the system trace only and does not cite Brahms p15. CLAIM_ORDER keeps them as separate entries (`arc`, `page_arcs`). From the code: the page arc reader DOES ask the hairpin (`page_arcs.inputs_from_rows` takes the hairpin detector boxes and any hairpin claim row that carries `bbox_page_px`; whether the gathered hairpin claim row carries it was not run), and the rectangles of meter, clef, key, header column, word and bracket claims; it never asks the barline or the slur claim and no `page_ink` row. (A.1's line "asks rects + box centres, not page_ink" is right; the hairpin is an addition.)
+
+**Found wrong or loose against the code.**
+- A.1 lists the key claim and key object, tremolo and accidental ink as filed at G48-57; confirmed. A.1 "words ask: no": the heading branch of `gather_page_claims` asks every earlier area claim and the arc traces; in-staff words ask nothing.
+- B.1 says tier 0 holds page rests (NOT VERIFIED): it does not (above).
+- A.1 says `gather_meter_object` asks nothing: confirmed (no claim-row read).
+- `claim_order` module header: `DERIVED_CHECK` was False.
+
+**Follow-up (not done here): the wrong comments of A.3.** `gather_clef_pagewide` docstring (:15900), gather.py :18169, :18246, :18328 comments, and the `stroke_owner` module doc on tier 0.
+
+**Not derived, listed by hand.** The musician's names, owner strings, the asks of every reader except the clef's (checked only as "reads claim rows or not"), true needs, and the contention pairs (B.4).
