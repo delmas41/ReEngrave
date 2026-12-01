@@ -378,6 +378,14 @@ machine-readable form.
   tremolo is not ink counted twice, and a check must not call it a contradiction; NEVER more than the
   crossing itself: the stem above and below is the stem's alone, the bar either side the slash's alone.
 
+- **Where a slur or tie crosses a stem, a barline or a letter, the crossing belongs to BOTH** (Sean,
+  2026-12-01: *"Both marks"*; asked: "Where a slur or tie crosses another printed mark (a note's
+  stem, a barline, or a letter of *dim.*), whose ink is the small patch where they cross? Is the
+  crossing both marks', or only the stem's, barline's or letter's?"; SCOPE: a slur or tie and the
+  stem, barline or letter it crosses -- ours to extend to nothing else). Neither mark loses the
+  patch to the other, and a check must not call it claimed twice; NEVER more than the crossing
+  itself. Nothing is built on this yet (ROADMAP 2.378 stage 4/5).
+
 - **Where a mark crosses a staff line, the crossing ink is the MARK's** (Sean, 2026-11-10:
   *"In reality, those cross sections function as a member of both. But because the staff lines
   are so consistent, it doesn't really matter that they claim it. It does matter that it's
