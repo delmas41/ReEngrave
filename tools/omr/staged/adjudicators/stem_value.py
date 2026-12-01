@@ -627,7 +627,15 @@ def _head_stem_by_ink(ev: Evidence, cell: Any, head: Tuple[float, float, float, 
         return None
     dirv = ev.verdict(Q.STEM_DIRECTION)
     side = dirv.value if (dirv is not None and dirv.outcome is Outcome.DECIDED and dirv.value in ("up", "down")) else None
-    got = _SIJ.join(views, head, side)
+    others = []
+    for r in _R._heads_in(ev, cell):          # the bar's other KEPT heads (a refused box -- a slash, a duplicate -- is no head a chord stem joins)
+        if r.subject == ev.subject:
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        hb = _R._xywh_head(r.value)
+        if hb is not None and nv is not None and nv.outcome is Outcome.DECIDED and nv.value is False:
+            others.append(hb)
+    got = _SIJ.join(views, head, side, others)
     if got["state"] != "joined":
         if got["why"] == _SIJ.REFUSE_NONE:
             return None
@@ -1146,12 +1154,18 @@ def _staff_family(ev: Evidence, cell: Subject) -> Dict[str, Any]:
 STRING_STEM_OWN_VALUES = "string_stem_heads_own_values"
 
 
-def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id: str, used: Tuple[str, ...]) -> Optional[Ruling]:
+def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id: str, used: Tuple[str, ...],
+                            inked: Set[str] = frozenset()) -> Optional[Ruling]:
     """ROADMAP 2.375. On a STRING staff notes printed together on one stem may differ in length (page-facts, Sean 2026-11-21), so the stem has
     no one value to give: where EVERY head of the stem DECIDED its own value from its own ink, those values differ only in the head (black /
     open) or the dots, and the staff is strings, the stem's value ABSTAINS and each head keeps its own (EXPORT `_settle_by_stem` writes them as
     one chord of different lengths). A dot is never given to a head that showed none (Sean 2026-11-30, "Not necessarily"). Beams and flags
-    hang at the stem's tip and are the stem's: heads that differ in them are left to the one-stem rule below. Any other staff: None."""
+    hang at the stem's tip and are the stem's: heads that differ in them are left to the one-stem rule below.
+
+    A stem this lane's ink join made (`inked`: a member joined `stem_by_head_ink`) on a staff whose family ADJUDICATE cannot name yet (a staff
+    with no name of its own whose part is settled only by INFER, Litolff's later systems) abstains the same way: the join must not let a stem
+    of unknown family force one value; EXPORT (`_settle_by_stem`), which sees the settled part, writes or holds it. A woodwind or brass staff:
+    None (the one-stem rule below gives the stem its one value, as before)."""
     if len(members) < 2 or any(not m.decided or m.whole_class for m in members):
         return None
     vals = {m.key: m.options[0] for m in members}
@@ -1159,7 +1173,7 @@ def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id:
         return None
     from .. import staff_family as SF
     fam = _staff_family(ev, ev.subject.at(Kind.CELL))
-    if fam["family"] != SF.STRINGS:
+    if fam["family"] != SF.STRINGS and not (fam["family"] == SF.UNKNOWN and any(m.key in inked for m in members)):
         return None
     return Ruling.abstain(STRING_STEM_OWN_VALUES, used=used, stem=stem_id, own_values={k: list(v) for k, v in vals.items()}, family=fam)
 
@@ -1335,7 +1349,8 @@ def adjudicate_stem_value(ev: Evidence) -> Ruling:
         return stop
     from .. import stem_ink_join as _SIJ
     if _SIJ.enabled():
-        own = _string_stem_own_values(ev, members, stem_id, used)
+        inked = {j.subject.to_key() for j in joins if j.reason == _SIJ.JOIN_REASON}
+        own = _string_stem_own_values(ev, members, stem_id, used, inked)
         if own is not None:
             return own
 

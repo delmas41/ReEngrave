@@ -90,15 +90,44 @@ def stem_row_of(stroke: Any, stem_rows: Sequence[Tuple[Any, Tuple[float, float, 
     return min(hits, key=lambda t: (-t[1][3], t[0].id))
 
 
-def join(strokes: Sequence[Any], head_box: Sequence[float], side: Optional[str]) -> Dict[str, Any]:
+def chord_stem(strokes: Sequence[Any], head_box: Sequence[float], other_heads: Sequence[Sequence[float]]) -> List[Any]:
+    """The long stem of a tall chord: an UNCLAIMED vertical stroke longer than one note's stem (`beam_strokes.ONE_STEM_MAX_SPACES`) that
+    touches this head's ink AND the ink of at least one other head of the bar. A stem through a four-note chord spanning ten spaces (Brahms p2
+    1/10/0, Sean's eighths, tiles 1/3/14) is longer than any single stem; a barline is as long but the barline reader claims it first (claim
+    order), it never runs through heads, and a stroke touching only one head is not told from a barline fused to it -- never taken."""
+    from . import beam_strokes as BS
+    out = []
+    for v in strokes:
+        if v.kind != "vertical" or v.length <= BS.ONE_STEM_MAX_SPACES:
+            continue
+        # each head's OWN ink, never the long stroke itself (its centre may fall inside a middle head's box)
+        mine = BS._head_ink_ordinals(strokes, head_box) - {v.ordinal}
+        t = {j for j, _c in v.touches}
+        if not (t & mine):
+            continue
+        others = [BS._head_ink_ordinals(strokes, hb) - {v.ordinal} - mine for hb in other_heads]
+        if any(o and (t & o) for o in others):
+            out.append(v)
+    return out
+
+
+def join(strokes: Sequence[Any], head_box: Sequence[float], side: Optional[str],
+         other_heads: Sequence[Sequence[float]] = ()) -> Dict[str, Any]:
     """PURE. `{"state": "joined", "stroke": StrokeView, "side", "how"}` or `{"state": "refused", "why", "candidates", "margin"}`.
 
     `side` is the head's decided stem direction where there is one (it names which end is the tip), else None. The stem is found by
-    `beam_strokes.stems_by_ink` (the reader the one beam count already uses), then held to the rule: its ink must touch the head's ink."""
+    `beam_strokes.stems_by_ink` (the reader the one beam count already uses), then held to the rule: its ink must touch the head's ink.
+    Where that reader finds none, a tall chord's stem (`chord_stem`, `other_heads`: the bar's other head boxes) is the head's stem when it
+    is the only one."""
     from . import beam_strokes as BS
     found = BS.stems_by_ink(strokes, head_box, side)
     stems = list(found.get("stems") or ())
     if not stems:
+        tall = chord_stem(strokes, head_box, other_heads) if other_heads else []
+        if len(tall) == 1:
+            return {"state": "joined", "stroke": tall[0], "side": None, "sides": [], "how": "chord_stem_touches"}
+        if len(tall) > 1:
+            return {"state": "refused", "why": REFUSE_TWO_STEMS, "candidates": sorted(v.ordinal for v in tall), "margin": None}
         return {"state": "refused", "why": REFUSE_NONE, "candidates": [], "margin": None, "reader": str(found.get("why") or "")}
     ords = {s.ordinal for s, _sd in stems}
     if len(ords) > 1:
