@@ -1152,6 +1152,8 @@ def _staff_family(ev: Evidence, cell: Subject) -> Dict[str, Any]:
 
 #: ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): the abstention of `Q.STEM_VALUE` on a STRING staff's stem whose heads each DECIDED their own length.
 STRING_STEM_OWN_VALUES = "string_stem_heads_own_values"
+#: ROADMAP 2.375: the abstention of `Q.STEM_VALUE` on an ink-joined stem one of whose heads did not decide its own value.
+INK_STEM_MEMBER_UNREAD = "ink_stem_member_unread"
 
 
 def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id: str, used: Tuple[str, ...],
@@ -1164,15 +1166,24 @@ def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id:
     necessarily"). Beams and flags hang at the stem's tip and are the stem's: heads that differ in them are left to the one-stem rule below.
     A staff whose family ADJUDICATE cannot name yet (no name of its own, its part settled only by INFER: Litolff's later systems) abstains the
     same way -- the new join must not let a stem of unknown family force one value; EXPORT, which sees the settled part, writes or holds it.
-    A woodwind or brass staff: None (the one-stem rule gives the stem its one value)."""
-    if len(members) < 2 or any(not m.decided or m.whole_class for m in members):
+    A woodwind or brass staff: None (the one-stem rule gives the stem its one value).
+
+    ANY staff: an ink-joined stem one of whose members did NOT decide its own value (a narrowed box -- Litolff p6 1/4/8: a tall box on a beamed
+    eighth's stem, narrowed, whose tip reading would have made the decided eighth a quarter) ABSTAINS too (`INK_STEM_MEMBER_UNREAD`): the new
+    join lends no head's reading to another; each keeps its own, as before the join."""
+    if len(members) < 2 or not any(m.key in inked for m in members):
+        return None
+    if any(not m.decided for m in members):
+        return Ruling.abstain(INK_STEM_MEMBER_UNREAD, used=used, stem=stem_id,
+                              unread=[m.key for m in members if not m.decided])
+    if any(m.whole_class for m in members):
         return None
     vals = {m.key: m.options[0] for m in members}
     if len(set(vals.values())) < 2 or len({v[1] for v in vals.values()}) != 1:
         return None
     from .. import staff_family as SF
     fam = _staff_family(ev, ev.subject.at(Kind.CELL))
-    if fam["family"] not in (SF.STRINGS, SF.UNKNOWN) or not any(m.key in inked for m in members):
+    if fam["family"] not in (SF.STRINGS, SF.UNKNOWN):
         return None
     return Ruling.abstain(STRING_STEM_OWN_VALUES, used=used, stem=stem_id, own_values={k: list(v) for k, v in vals.items()}, family=fam)
 
@@ -1285,7 +1296,7 @@ def _string_stop_ruling(ev: Evidence, members: Sequence["_Member"], flush: Dict[
              "hollow_head_on_a_beamed_stem", "stem_levels_unread",
              "stem_dots_disagree", "stem_values_open", "stem_unread",
              "lone_head", "not_a_member", "ambiguous_stem", "no_stem",
-             "string_stop_own_value", "string_stem_heads_own_values"),
+             "string_stop_own_value", "string_stem_heads_own_values", "ink_stem_member_unread"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.HEAD_STEM, Q.DURATION, Q.STEM_DIRECTION, Q.GLYPH_BOX),
 )
