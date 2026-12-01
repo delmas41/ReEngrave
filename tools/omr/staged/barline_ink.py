@@ -56,6 +56,10 @@ SAME_HEIGHT_SPACES = 0.25
 #: the unbroken vertical run of a rule is measured this far past the staff each side (staff spaces): far enough to see a rule run on
 #: to the next staff, not so far it meets the next system
 RUN_WINDOW_SPACES = 3.0
+#: a C clef's whole glyph (thick bar to the bowls' right edge) is under this wide (staff spaces; Brahms tenor 2.6 with its bowls)
+C_CLEF_REACH_SPACES = 3.0
+#: a repeat sign's dots stand this close to the double bar's outer rule (staff spaces, the dots' near edge; Brahms p10 0.15, p3 0.3)
+REPEAT_DOT_GAP_SPACES = 0.6
 #: when a box is measured on its own ink (`trim_box`), a staff line's edge rows this far from the line (staff spaces) are set aside
 #: where they run across the box
 LINE_EDGE_SPACES = 0.2
@@ -134,10 +138,12 @@ def second_rule(runs: Sequence[Dict[str, Any]], first: Dict[str, Any], sp: float
 
 
 def _is_c_clef_bar(ink: np.ndarray, lines: Sequence[float], sp: float, run: Dict[str, Any]) -> bool:
-    """The never: a run with a C clef's bowls beside it is the clef's bar (`clef_pagewide.c_bars` passing on it)."""
+    """The never: a run standing inside a C clef -- between the left edge of its thick bar and the right edge of its bowls, a clef
+    `clef_pagewide.c_bars` reads by its bar AND its bowls -- is the clef's ink (its thick bar, its thin bar, a bowl's upright edge)."""
     from . import clef_pagewide as CP
-    for c in CP.c_bars(ink, lines, sp, float(run["x0"]) - 0.5 * sp, float(run["x1"]) + 0.5 * sp):
-        if c.get("passed"):
+    mid = (float(run["x0"]) + float(run["x1"])) / 2.0
+    for c in CP.c_bars(ink, lines, sp, float(run["x0"]) - C_CLEF_REACH_SPACES * sp, float(run["x1"]) + 0.5 * sp):
+        if c.get("passed") and float(c["x0"]) - 0.15 * sp <= mid <= float(c.get("x_right", c["x1"])):
             return True
     return False
 
@@ -206,7 +212,17 @@ def system_pieces(ink: np.ndarray, staves: Sequence[Tuple[int, Sequence[float], 
             rules.append(r2)
         lo = min(r["x0"] for r in rules)
         hi = max(r["x1"] for r in rules)
-        dots = _dot_pieces(ink, lines, lo, "left") or _dot_pieces(ink, lines, hi, "right")
+        dots: List[List[int]] = []
+        if len(rules) >= 2:
+            # a repeat sign's dots stand against a DOUBLE bar, close to it; dots a space or more from a single rule are a chord's
+            # augmentation dots (Brahms p3 s1 staff 1, x 3526 beside the barline at 3584: a dotted half chord) -- never the barline's
+            lft = _dot_pieces(ink, lines, lo, "left")
+            if lft and lo - max(d[2] for d in lft) <= REPEAT_DOT_GAP_SPACES * sp:
+                dots = lft
+            else:
+                rgt = _dot_pieces(ink, lines, hi, "right")
+                if rgt and min(d[0] for d in rgt) - hi <= REPEAT_DOT_GAP_SPACES * sp:
+                    dots = rgt
         out[si] = {"rules": [[int(r["x0"]), int(r["x1"]), float(r["top"]), float(r["bottom"])] for r in sorted(rules, key=lambda r: r["x0"])],
                    "dots": dots, "refused": refused, "x": float(x)}
     return out
