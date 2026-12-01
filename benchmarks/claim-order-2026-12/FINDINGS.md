@@ -404,3 +404,112 @@ Branch `lane-2.378-s2`. PATH: STAGED ADJUDICATE (the stroke owner's settle). No 
 - `adjudicate_stroke_owner` takes the order from the environment only (a registered decision has no extra argument); the function argument stops at `_settle_view` / `_page_ledger`.
 - The accepted gaps are unchanged: none disappears (the order is the same); the `layers_*` and `e:meter_box>barline` gaps are still true of the default and are now fixable by listing, which is stage 3's measure.
 - The page-rest rows (`page_rests`, no tier) are as stage 1 found them: no rank is ever taken from their entry.
+
+## Stage 3 (2026-12-01): the bench
+
+Branch `lane-2.378-s3`. PATH: STAGED ADJUDICATE -> EXPORT, one saved page (`library/_shared-records/lane-2.369-r3-slices/<plate>/p<N>`). Test tooling (`reach.NOT_A_STAGE`); no flag, no default flipped.
+
+**The cause it answers.** Sean: "be able to move them around to see which order they should be in". Stage 1 made the order a list and stage 2 made the settle read it, but trying another order still meant hand-running three stage-2 scripts and reading two MusicXML files by eye. **The process lesson:** "what if X came first" is only cheap when the whole answer (the file, his marks, the ink) comes from one command that cannot compare unlike things; the bench runs one fresh process per order and compares from the files those processes wrote, never from a run held in memory.
+
+**The command** (`tools/omr/staged/claim_order_bench.py`; `claim_order bench` is the same command; the existing `claim_order` forms are unchanged):
+
+    python3 -m tools.omr.staged.claim_order bench brahms 8 --move barline --before meter_box
+    python3 -m tools.omr.staged.claim_order bench litolff 2 --order default --order order_hairpin_above_arc.json --order order_word_above_arc.json
+
+An order is `default`, a JSON file of claimant names, or the default with one claimant moved (`--move NAME --before|--after OTHER`; several moves in one run make ONE order). Two or more orders; every other order is compared with the FIRST. One fresh process per order (`_replay`): rebuild the page's saved GATHER rows, dump the stroke owner's page settle, `pipeline.decide`, `export.to_musicxml` (every note stamped with its glyph key), then the claim-tile replay; about 40 s a page on Brahms p8 and 80 s on Litolff p2 (30 s of that the claim-tile replay). The process sets `OMR_CLAIM_ORDER_FILE` for itself (the default is the variable unset, production exactly) and REFUSES to run if the order that reached the settle is not the one asked for; the order it ran under is in `<plate>.p<N>.env.json` (`order_names`, `order_is_default`, every `OMR_*`). A bad order (an unknown claimant, one dropped or listed twice) is refused in plain words before any process starts. Outputs: `out/claim-order-bench/<plate>.p<N>/<stamp>/` (or `--out`): `summary.txt`, `summary.json`, and per order the MusicXML, the boxes, the settle dump, the claims replay and the env file; the ~200 MB re-adjudicated record is deleted after the comparison (`--keep-records`). `out/claim-order-bench/` is gitignored.
+
+**What it reports, and from where** (each order against the first):
+1. The WRITTEN file by place: `lane_report.parse_symbols` + `diff_arms` (the one shared diff, matched by place, CLAUDE section 6), one line per change with the place (page, system, staff, bar) and the glyph key, up to 8 per kind; counts in `format_counts` words.
+2. Sean's judged marks on the page: `judged` through `lane_report.judged_moves` on the two re-adjudicated records: right->wrong, right->lost, wrong->right, unwritten->wrong / right. The number printed first is how many of his answered marks about written notes are on the page (tiles of the plate whose glyph subject or position is on it; `compare_judged`'s own `scored` is not that: a page's slice answers "abstained" for the rest of the book, so it was not used). A page with none says "none of Sean's answered marks are on this page", never agreement.
+3. Sean's answered CLAIM tiles on the page (`judged_claims.replay` over the RE-ADJUDICATED record, written as a slice of its own, never into the library; the replay of the saved slice would read the overnight's verdicts and could not move). agrees -> contradicts is right->wrong; the other moves are counted; `cannot tell` is never agreement. A replay that cannot run prints NOT RUN with the reason.
+4. Which ink changed owner: the page settle of the two orders, counted by `from -> to` (the claimant that owned the page stroke, or what it was left as: contested, unclaimed).
+5. The time each order took.
+
+**What it cannot do yet.** It replays the OWNERSHIP order only: how the settle ranks the claims that stand on one piece of ink (and, below, what "earlier" means to the one consult). It does not change which reader RUNS before which (the gather call order: stage 6), so a claimant's rank means nothing for ink its reader never filed. One page at a time, from the saved slices (Brahms p2 3 5 6 7 8 11 13 15 16 17 18 19 21 23 26; Litolff p2-13 15 16); no whole movement. It reports changes, not verdicts: "better" or "worse" exists only where Sean's marks cover the place.
+
+**Does the bench follow the order it is given? (stage 2's NOT VERIFIED item.)** `ink_consult.held_by_earlier` (called by `adjudicators/stroke_owner._ink_consult`, which fills `detail.ink_consult` of every stroke-owner verdict; `claim_final.finding` and the precision deciders READ it to refuse a box "claimed by an earlier mark") took "earlier" from `stroke_owner.TIERS`. A moved claimant moved who OWNS a stroke but not who is "earlier" to the consult: that affects a verdict under a non-default order. Now `held_by_earlier(..., order_rank=)` takes the family ranks of the order in force (`claim_order.Ranking.family_rank`: a family two claimants file takes the earlier one's rank; the consumers and unknown families stand last; the page head stands where the head does; an area claim stands where its claimant stands, not at 0). With the default order `order_rank` is None and the tiers are read exactly as before. `claim_final.py` names `TIERS` only in `static_wiring`, which reads the SOURCE TEXT of this or another tree to report wiring; it runs in no replay and cannot affect a verdict, so it is left. `adjudicate_stroke_owner` still takes the order from the environment only; the bench sets it per process (above).
+
+**Controls** (`tools/omr/tests/test_claim_order_bench_2_378.py`, fast tier, no slice and no library path; each can fail). The written-file controls run on the REAL files the bench's own replay wrote for Brahms p8 (`tools/omr/tests/data/claim_order_bench_2378_brahms_p8_{default,barline_first}.*.gz`); the settle controls on stage 2's real-rows fixture.
+- Same order twice: 0 changes. Planted (one real quarter note written as an eighth in one of the two files): 1 change, `note values ~1`, place named.
+- Stage 2's swap: written file 1 change, the quarter rest `glyph/8/1/5/9/3` lost (page 8, system 1, staff 5, bar 9; gained the other way round); page stroke 4151 `contested -> barline`, the only one; no stroke of Litolff p2 moves.
+- By place: the same music under other glyph ids (every key's last number + 100000, boxes re-keyed): 0 changes. The same rest written 500 px lower under another staff's key: reported.
+- An order naming an unknown claimant (`'a_claimant_nobody_wrote'`), one dropped, one listed twice, or the default alone: `bench refused: ...`, exit 2, before any process starts.
+- The consult follows the order (plumbing, a pure measure on one stroke): a dynamic box standing on ink the owner gave to a head is held by it with the tiers and with the default family ranks; with the dynamic listed before the head it is not.
+- Not in the fast tier (they need the saved slices, ~40 s a page): `stage3_identity.py` (default-order identity against origin/main) and `stage3_first_runs.sh`.
+
+**Identity (the default order is today's output).** The bench's default-order replay of Brahms p8 and Litolff p2 against origin/main 6c99358ce (a tree export of it, the stage-2 scripts unchanged, compared by `stage3_identity.py`): exported file byte-identical (185,739 and 245,088 bytes); every cell's own settle (273 and 352 cells) and the page settle (3,009 and 3,388 page strokes) identical, candidates in the order tried, the new `claimant` key dropped. The control fails: the same comparison pointed at the barline-first replay prints DIFFERENT (exit 1).
+
+**The first real use** (two pages; measurements, NOT recommendations; `stage3_first_runs.sh`; orders `order_barline_above_meter_box.json`, `order_hairpin_above_arc.json`, `order_word_above_arc.json`, the last two made by `make_stage3_orders.py`; "slur" is the `arc` claimant, "words" the `word` claimant). The bench's printed output, verbatim:
+
+```
+claim-order bench: brahms page 8 (ownership order only; not the reading order)
+  order default                            the default   [54 s]
+  order order_barline_above_meter_box      barline now stands first, before meter_box   [58 s]
+  order order_hairpin_above_arc            hairpin now stands just after barline, before arc   [58 s]
+  order order_word_above_arc               word now stands just after barline, before arc   [58 s]
+
+order_barline_above_meter_box  against  default
+  WRITTEN FILE: rests -1
+    rest         lost     quarter   page 8, system 1, staff 5, bar 9   glyph/8/1/5/9/3
+  INK THAT CHANGED OWNER: 1 of 3009 page strokes  (contested -> barline: 1)
+    page stroke 4151   contested -> barline
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+order_hairpin_above_arc  against  default
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3009 page strokes
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+order_word_above_arc  against  default
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3009 page strokes
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+claim-order bench: litolff page 2 (ownership order only; not the reading order)
+  order default                            the default   [88 s]
+  order order_barline_above_meter_box      barline now stands first, before meter_box   [73 s]
+  order order_hairpin_above_arc            hairpin now stands just after barline, before arc   [74 s]
+  order order_word_above_arc               word now stands just after barline, before arc   [85 s]
+
+order_barline_above_meter_box  against  default
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3388 page strokes
+  SEAN'S JUDGED MARKS: 48 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 40 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+
+order_hairpin_above_arc  against  default
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 1 of 3388 page strokes  (arc -> hairpin: 1)
+    page stroke 2052   arc -> hairpin
+  SEAN'S JUDGED MARKS: 48 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 40 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+
+order_word_above_arc  against  default
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 6 of 3388 page strokes  (column -> word: 6)
+    page stroke 138    column -> word
+    page stroke 139    column -> word
+    page stroke 140    column -> word
+    page stroke 144    column -> word
+    page stroke 147    column -> word
+    page stroke 156    column -> word
+  SEAN'S JUDGED MARKS: 48 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 40 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+```
+
+Read: on these two pages the three moves change one written mark in total (the Brahms p8 rest, below) and move ink between claimants in three places (one page stroke on each of Brahms p8 and Litolff p2, six on Litolff p2) without changing a written note. None of his judged marks or claim tiles went right->wrong. That is no verdict on any order: three of the four orders on Brahms p8 have no claim tile on the page (4 judged marks only), two pages are two pages, and an order's effect on a mark nobody wrote or judged is invisible here.
+
+**The one mark that changed** (crop `brahms_p8_rest_glyph_8_1_5_9_3.png`, cut by `stage3_crop.py`; drawn: the detector's own box `glyph/8/1/5/9/3`, class restQuarter, one thin red box exactly on it, nothing else). What the crop shows, described and not judged: the box is 8 px wide (a quarter of a staff space) and stands on the ragged left edge of the closing barline of the bar, over the lowest staff space (a little above and below it); no rest shape is visible in the box. The bar's own rest (a block hanging under the second line from the top, as a whole-bar rest does) stands in the middle of the bar, away from the box. The bar is mid-system, so no clef or time signature is in the crop. Under barline-first the barline owns that column and the box is no longer written as a rest. Sean's tile 17 (2.371 r2, "part of a barline") was the page stroke 4151 of the same column.
+
+**Did making `ink_consult` follow the order change any written file?** No, on the runs made. The same three orders (and a fourth, `dynamic_text_box` before `head_ledger`, Brahms p8 only) were replayed by the stage-2 page script on origin/main (where the consult still reads `TIERS`; `stage3_consult_control.sh`, compared by `stage3_consult_compare.py`): the exported file is byte-identical to this tree's on all six page-and-order pairs and on the fourth. So the change makes the bench FAITHFUL without moving anything on these pages; the only evidence that the consult now follows the order is the plumbing control above, not a real case where it decided differently. The order moves the consult acts on (a box-family claimant against an area claimant) have not met a stroke they change on these two pages.
+
+**NOT VERIFIED / not done.**
+- Two pages, six replays; no gather, no `lane_report`, no whole movement. The bench has not been run on any other saved page.
+- The claim-tile replay (`judged_claims.replay`) was checked only on Litolff p2 (40 tiles: 33 agree, 6 cannot tell, 1 contradicts, the same under every order tried); Brahms p8 has no claim tile. That the replay moves when the claim moves has NOT been shown on a real case.
+- Which of Sean's judged marks `judged_moves` actually reads at a changed place was not audited beyond the zero counts above; `judged.score` matches tiles with no position by glyph key, which a re-adjudication keeps stable.
+- The settle-dump's `claimant` names (`from -> to`) are read from the candidate that owns the stroke; a stroke owned by a claimant the list does not know prints its family.
+- A family two claimants file (the meter: the detector's box and the header's row) takes the earlier one's rank in the consult; an order that splits them (`meter_object` far before `meter_box`) gets the earlier in the consult but each one's own rank in the settle. No run exercised it.
+- The default-order identity covers the exported file and the settle on two pages only; `detail.ink_consult` itself was not compared field by field (the exported file is the check).

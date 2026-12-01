@@ -171,6 +171,8 @@ def owner_changes(a_page: Dict[str, Any], b_page: Dict[str, Any]) -> Dict[str, A
         if x is not None and y is not None and (x[0], x[1], tuple(x[2])) == (y[0], y[1], tuple(y[2])):
             continue
         fr, to = (_who(x) if x is not None else "absent"), (_who(y) if y is not None else "absent")
+        if fr == to and x is not None and y is not None:           # the same claimant either side: say what differed (which boxes of it own the stroke)
+            fr, to = "%s (%d owners)" % (fr, len(x[2])), "%s (%d owners)" % (to, len(y[2]))
         pairs["%s -> %s" % (fr, to)].append(str(k))
         rows.append(dict(stroke=str(k), frm=fr, to=to))
     return dict(n=len(rows), of=len(set(a_page) | set(b_page)), pairs={k: len(v) for k, v in sorted(pairs.items())}, strokes=rows)
