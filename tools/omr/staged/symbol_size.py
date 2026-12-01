@@ -39,7 +39,7 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-OFF_WORDS = ("", "0", "false", "no", "off")
+ON_WORDS = ("1", "true", "yes", "on")
 
 REST_ENV = "OMR_REST_VALUE_BY_INK_HEIGHT"
 HEAD_ENV = "OMR_ONE_HEAD_SIZE"
@@ -47,12 +47,12 @@ HEAD_ENV = "OMR_ONE_HEAD_SIZE"
 
 def rest_enabled() -> bool:
     """`OMR_REST_VALUE_BY_INK_HEIGHT` (ROADMAP 2.372 rule 1), default OFF; only an explicit on-word enables it."""
-    return os.environ.get(REST_ENV, "0").strip().lower() not in OFF_WORDS
+    return os.environ.get(REST_ENV, "0").strip().lower() in ON_WORDS
 
 
 def head_enabled() -> bool:
     """`OMR_ONE_HEAD_SIZE` (ROADMAP 2.372 rule 2), default OFF; only an explicit on-word enables it."""
-    return os.environ.get(HEAD_ENV, "0").strip().lower() not in OFF_WORDS
+    return os.environ.get(HEAD_ENV, "0").strip().lower() in ON_WORDS
 
 
 #: The editions the measured ranges come from (IMSLP id inside `Q.DOCUMENT_IDENTITY.detail.edition_path`): Brahms 1/i, Breitkopf.
