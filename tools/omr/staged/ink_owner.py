@@ -248,6 +248,8 @@ OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
 GATED_FAMILIES = tuple(OWN_KINDS)
 #: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
 GATE_CALLS = ("_IO.ask(", "_ink_owner_gate(", "_ink_owner_refusal(")
+#: mark deciders that are the CLAIMANT, never a later reader (`ink_consult.EXEMPT`): the key marker is the key run's own claim
+GATE_EXEMPT = {"adjudicate_keysig_marker_is_not_a_marker": "runs before the stroke owner; its ink is the key run's own claim"}
 
 # A CLAIM MUST BE RIGHT BEFORE IT IS OBEYED (ROADMAP 2.373; Sean's whole-rest-or-note sheet 2026-11-30, tiles 21, 23, 24: right rests under a HEAD
 # claim filed by a second, twin head box on the same ink). A page head claim names the boxes it was read from (`members`). It is not obeyed by the

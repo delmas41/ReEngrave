@@ -647,22 +647,8 @@ KNOWN_GAPS: Dict[str, str] = {
         "producer-only (ROADMAP 2.260a M1/M2, flags `OMR_BARLINE_COLUMN_FACT` / `OMR_PAGE_STROKES`, default ON): a measurement filed beside the cell strokes; its first reader is M3/M4 of `docs/plan-2026-11-03-page-ledger.md`. Leaves the day a decision reads it."),
     "DETAIL Q.PAGE_STROKE.width_px": (
         "producer-only (ROADMAP 2.260a M1/M2, flags `OMR_BARLINE_COLUMN_FACT` / `OMR_PAGE_STROKES`, default ON): a measurement filed beside the cell strokes; its first reader is M3/M4 of `docs/plan-2026-11-03-page-ledger.md`. Leaves the day a decision reads it."),
-    "CLAIM adjudicate_arc_is_not_an_arc ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_arpeggiato_is_not_an_arpeggiato ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_articulation_is_not_an_articulation ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_dynamic_is_not_a_dynamic ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_flag_is_not_a_flag ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_ledger_is_not_a_ledger ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_tuplet_marker_is_not_a_marker ": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): this family still asks the page ledger only through the cell-piece link (`ink_consult`). Leaves the day its decider calls `ink_owner.ask`."),
-    "CLAIM adjudicate_keysig_marker_is_not_a_marker ": (
-        "exempt by design (`ink_consult.EXEMPT`): the key marker IS the key run's own claim and runs before the stroke owner; it is the claimant, not a later reader."),
+    "CLAIM mark deciders that never ask the ink gate (ink_owner.ask): adjudicate_arc_is_not_an_arc, adjudicate_arpeggiato_is_not_an_arpeggiato, adjudicate_articulation_is_not_an_articulation, adjudicate_dynamic_is_not_a_dynamic, adjudicate_flag_is_not_a_flag, adjudicate_ledger_is_not_a_ledger, adjudicate_tuplet_marker_is_not_a_marker": (
+        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, OFF behind `OMR_INK_OWNER_ASKED`): these families still ask the page ledger only through the cell-piece link (`ink_consult`). The line is the WHOLE list: a decider added or wired changes it and `--check` goes red until this entry is rewritten."),
     "DETAIL Q.STROKE.thickness_spread_spaces": (
         "producer-only quantity (`OMR_STROKE_MAP`, default ON); its first consumer is step 3 of `docs/plan-2026-10-22-shared-ink-map.md` §5. Leaves the day a decision reads it."),
 }
@@ -1435,6 +1421,8 @@ def claim_gate() -> Dict[str, Any]:
             src = inspect.getsource(spec.fn)
         except (OSError, TypeError):
             src = ""
+        if spec.name in IO.GATE_EXEMPT:
+            continue
         (asking if any(c in src for c in IO.GATE_CALLS) else missing).append(spec.name)
     return {"asking": asking, "missing": missing}
 
@@ -1494,8 +1482,8 @@ def problems(rep: Dict[str, Any]) -> List[str]:
             + (f", and READ ({r['uses']} mentions): a saved record cannot "
                f"carry it to its consumer" if r["read"]
                else " (read by nothing)"))
-    for name in rep["claim"]["missing"]:
-        out.append(f"CLAIM {name} makes a mark and never asks the ink gate (ink_owner.ask)")
+    if rep["claim"]["missing"]:       # ONE line, the whole list: a decider added or wired changes it (`--check` red until KNOWN_GAPS says it)
+        out.append("CLAIM mark deciders that never ask the ink gate (ink_owner.ask): " + ", ".join(rep["claim"]["missing"]))
     return out
 
 

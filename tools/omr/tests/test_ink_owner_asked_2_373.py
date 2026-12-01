@@ -178,6 +178,10 @@ class TestAreaClaimsAskedByInk(unittest.TestCase):
         self.assertEqual(IO.area_claims_by_ink([e[:3] for e in pi], [area]), [])
 
 
+def _only_claim(got):
+    return {"frames": {"broken": [], "latent": [], "unresolved": []}, "details": {"unread": []}, "roundtrip": {"dropped": []}, "claim": got}
+
+
 class TestTheGateIsWired(unittest.TestCase):
     def test_every_gated_family_decider_asks(self):
         from tools.omr.staged import wiring as W
@@ -191,10 +195,14 @@ class TestTheGateIsWired(unittest.TestCase):
         with mock.patch.object(IO, "GATE_CALLS", ("__never_called__(",)):
             got = W.claim_gate()
         self.assertEqual(got["asking"], [])
-        probs = ["CLAIM %s makes a mark and never asks the ink gate (ink_owner.ask)" % n for n in got["missing"]]
-        red = W.unaccounted(probs)
-        self.assertIn("CLAIM adjudicate_rest_is_not_a_rest makes a mark and never asks the ink gate (ink_owner.ask)", red)
-        self.assertEqual(len(red), 3)
+        self.assertIn("adjudicate_rest_is_not_a_rest", got["missing"])
+        red = W.unaccounted(W.problems(_only_claim(got)))
+        self.assertEqual(len(red), 1)
+        self.assertIn("adjudicate_rest_is_not_a_rest", red[0])
+
+    def test_today_the_check_is_green(self):
+        from tools.omr.staged import wiring as W
+        self.assertEqual(W.unaccounted(W.problems(_only_claim(W.claim_gate()))), [])
 
 
 class TestBoxPageInk(unittest.TestCase):
