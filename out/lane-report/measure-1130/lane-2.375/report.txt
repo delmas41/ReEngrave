@@ -1,0 +1,26 @@
+LANE REPORT  OMR_CHORD_BY_STEM_INK (OFF=0 ON=1)  --from adjudicate
+  OMR_CHORD_BY_STEM_INK: read in staged/adjudicators/stem_value.py, staged/export.py, staged/stem_ink_join.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/m/sample-375.json (a development control)
+
+litolff  pages [2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16]  (9814 notes+rests OFF, 9823 ON, 9814 paired)
+  file:   notes +9 | accidentals +1 | beams +1 ~1 | ties +2 | slurs +2 | fermatas +3 | blue marks +2 -4 | words +6 -8
+  red bars 226 -> 227 | notes not written 3651 -> 3642
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 39 / ON 39 of 15489 (e.g. glyph/12/1/0/9/12, glyph/12/1/0/9/5, glyph/12/1/0/9/6)
+  Sean's judged answers (390 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 26 (at another id than asked 2) | by id key, no position 414 | position but no mark here 1
+  NOT JUDGED: 26 changed places no tile of Sean's covers (7 are covered; 6 have no page place): accidental 1, beam 2, blue 3, fermata 3, note 5, slur 2, tie 2, words 8 -> unjudged.txt
+
+brahms  pages [0, 2, 3, 4, 5, 6, 8, 12, 14, 15, 16, 18, 19, 21, 22, 23, 24, 25]  (15521 notes+rests OFF, 15551 ON, 15520 paired)
+  file:   notes +31 -1 | accidentals +8 -1 | dots +17 | flags +4 -1 | ties +21 -1 ~1 | slurs +2 | articulations +3 | pitches ~3 | blue marks +8 -32 | words +7 -22
+  red bars 295 -> 297 | notes not written 7229 -> 7199
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 34 / ON 36 of 28704 (e.g. glyph/12/0/12/12/5, glyph/12/0/12/12/6, glyph/16/1/9/5/16)
+  Sean's judged answers (321 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 27 (at another id than asked 4) | by id key, no position 394 | position but no mark here 7
+  NOT JUDGED: 152 changed places no tile of Sean's covers (0 are covered; 11 have no page place): accidental 9, articulation 3, blue 40, dot 17, flag 5, note 32, pitch 3, slur 2, tie 23, words 18 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 4956 s

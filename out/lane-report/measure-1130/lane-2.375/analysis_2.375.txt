@@ -1,0 +1,41 @@
+=== brahms
+  tile  1 glyph/2/1/10/0/7     Sean: eighth note     OFF: not written            ON: not written            
+  tile  3 glyph/2/1/10/0/8     Sean: eighth note     OFF: not written            ON: not written            
+  tile  4 glyph/24/1/0/8/8     Sean: eighth note     OFF: not written            ON: eighth                 RIGHT
+  tile  5 glyph/12/1/0/0/15    Sean: dotted quarter  OFF: not written            ON: not written            
+  tile  6 glyph/16/0/11/1/1    Sean: dotted quarter  OFF: not written            ON: not written            
+  tile  7 glyph/22/0/3/1/3     Sean: dotted quarter  OFF: not written            ON: not written            
+  tile  8 glyph/5/1/9/6/8      Sean: dotted quarter  OFF: not written            ON: quarter dotted         RIGHT
+  tile 10 glyph/21/0/4/3/7     Sean: dotted quarter  OFF: not written            ON: quarter dotted         RIGHT
+  tile 11 glyph/3/0/9/4/8      Sean: dotted quarter  OFF: not written            ON: quarter dotted         RIGHT
+  tile 13 glyph/4/0/9/9/7      Sean: dotted quarter  OFF: not written            ON: quarter dotted         RIGHT
+  tile 14 glyph/2/1/10/0/9     Sean: eighth note     OFF: not written            ON: not written            
+  tile 15 glyph/15/1/9/5/4     Sean: dotted quarter  OFF: not written            ON: quarter dotted         RIGHT
+  tile 17 glyph/23/1/3/3/24    Sean: quarter note    OFF: not written            ON: quarter                RIGHT
+  tile 19 glyph/5/1/9/7/7      Sean: quarter note    OFF: not written            ON: quarter BLUE           RIGHT
+  tile 21 glyph/19/1/2/2/9     Sean: dotted quarter  OFF: not written            ON: not written            
+  tile 22 glyph/4/0/1/10/10    Sean: dotted half     OFF: not written            ON: not written            
+  tile 23 glyph/18/1/9/6/9     Sean: dotted quarter  OFF: not written            ON: not written            
+  tile 24 glyph/3/0/1/3/6      Sean: dotted quarter  OFF: not written            ON: not written            
+=== litolff
+  tile  1 glyph/3/0/2/4/4      Sean: half note       OFF: not written            ON: not written            
+  tile  4 glyph/3/0/2/4/6      Sean: half note       OFF: not written            ON: half                   RIGHT
+  tile  5 glyph/16/0/0/5/2     Sean: half note       OFF: not written            ON: not written            
+  tile  6 glyph/13/1/6/9/6     Sean: half note       OFF: not written            ON: not written            
+  tile  7 glyph/14/0/4/8/1     Sean: quarter note    OFF: not written            ON: not written            
+  tile 10 glyph/6/1/0/9/9      Sean: eighth note     OFF: not written            ON: eighth                 RIGHT
+  tile 11 glyph/9/0/0/2/1      Sean: half note       OFF: not written            ON: not written            
+  tile 13 glyph/9/0/0/2/4      Sean: half note       OFF: not written            ON: half                   RIGHT
+  tile 14 glyph/16/1/10/1/3    Sean: half note       OFF: not written            ON: not written            
+  tile 15 glyph/8/0/2/5/0      Sean: half note       OFF: not written            ON: half                   RIGHT
+  tile 17 glyph/14/0/4/4/0     Sean: quarter note    OFF: not written            ON: not written            
+  tile 18 glyph/16/1/10/1/1    Sean: half note       OFF: not written            ON: not written            
+  tile 19 glyph/8/0/0/15/4     Sean: half note       OFF: not written            ON: not written            
+  tile 20 glyph/6/1/1/10/7     Sean: half note       OFF: not written            ON: not written            
+  tile 21 glyph/12/0/2/5/3     Sean: quarter note    OFF: not written            ON: not written            
+  tile 23 glyph/16/0/0/5/1     Sean: half note       OFF: not written            ON: not written            
+  tile 24 glyph/15/0/1/9/1     Sean: half note       OFF: not written            ON: not written            
+SUMMARY of Sean's real heads: {'n': 35, 'off_written': 0, 'on_written': 12, 'on_right': 12, 'on_wrong': 0, 'off_right': 0, 'off_wrong': 0}
+=== notes gained/lost by value (keyed marks, ON vs OFF)
+litolff gained {('eighth', ''): 1, ('half', ''): 5, ('quarter', ''): 3} lost {} value changed {}
+brahms gained {('eighth', ''): 3, ('half', 'dotted'): 2, ('quarter', 'dotted'): 15, ('quarter', ''): 10} lost {} value changed {}
