@@ -322,7 +322,9 @@ MID_F_NOT_A_CLEF = ("f_body_not_at_the_top_line", "f_box_ink_past_the_staff_like
 #:     seen but not mirrored is a possible clef;
 #:   * a box whose ink stands on another staff belongs to that staff (`on_this_staff`), never this one.
 NOT_A_CLEF = MID_F_NOT_A_CLEF + ("box_on_another_staff", "g_no_ink", "g_box_too_narrow", "g_no_ink_past_the_staff",
-                                 "g_no_curl_round_line_2", "bar_too_wide", "no_bowls")
+                                 "g_no_curl_round_line_2", "bar_too_wide", "no_bowls",
+                                 # ROADMAP 2.376 (OMR_BARLINE_INK_FIRST): a clef box that held nothing but the barline's own ink
+                                 "box_on_barline_ink")
 #: r8b: the refusal of a mid-line detector `clefG` box whose ink runs past the staff both sides with no curl seen -- a POSSIBLE clef
 G_BOX_NO_CURL = "g_box_says_g_no_curl_seen"
 
