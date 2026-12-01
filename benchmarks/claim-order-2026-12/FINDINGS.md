@@ -360,3 +360,47 @@ Branch `lane-2.378-s1`. PATH: STAGED, test tooling and data only; no reader, cal
 **Follow-up (not done here): the wrong comments of A.3.** `gather_clef_pagewide` docstring (:15900), gather.py :18169, :18246, :18328 comments, and the `stroke_owner` module doc on tier 0.
 
 **Not derived, listed by hand.** The musician's names, owner strings, the asks of every reader except the clef's (checked only as "reads claim rows or not"), true needs, and the contention pairs (B.4).
+
+
+## Stage 2 (2026-12-01): the settle reads its rank from the list
+
+Branch `lane-2.378-s2`. PATH: STAGED ADJUDICATE (the stroke owner's settle). No flag, no default flipped; the exported file is byte-identical on the pages run.
+
+**The cause.** Who owns a piece of ink was decided by a ranking that lived inside the settle (`TIERS`, then the key string, which inside the first tier is GATHER filing order) and that nobody wrote as a rule. Stage 1 wrote the effective order down (`CLAIM_ORDER`); stage 2 makes the settle TAKE ITS RANK FROM THAT LIST, so the list is the one place the order lives and a bench can hand the settle another. **The process lesson:** an order that is only ever read off a sort key cannot be tested, only observed; once it is data, "reproduces today" becomes a byte comparison and "what if the barline came first" becomes a file.
+
+**What changed (function names).**
+- `claim_order.py`: `order_from_names`, `load_order_file`, `claimant_of`, `Ranking` (`of`, `of_candidate`), `ranking`, `legacy_sort_key`, `ENV_ORDER` (`OMR_CLAIM_ORDER_FILE`), `settle_reads_rank`, `SETTLE_RANK_WIRING`; `Claimant.row_reader`; `findings` gains the `s:` and `x:row_reader` questions.
+- `stroke_owner.py`: `Claim.reader`; `own_strokes(..., rank=)`.
+- `page_ledger.py`: `pool(..., rank=)`.
+- `adjudicators/stroke_owner.py`: `_rank`, `_settle_view(..., order=)`, `_page_ledger(..., order=)` (its memo is keyed by page AND order); `_areas`, `_neighbour_staff_areas`, `_layer_claims` set `Claim.reader` from the row.
+- `TIERS` stays a literal (`claim_final.static_wiring` reads its source text, on other trees too; tests patch it). It is still what says which families are area claims that decide first, and the check proves it equals the list's tiers (the stage 1 `b:tiers` questions, unchanged and green).
+
+**How ties are broken (bit for bit).** Sort key = `(rank, key string)`; the page pool's `barline_first` rule stays as the one explicit exception in front of the rank.
+- Each claimant has its own rank in the first tier, so the order between two first-tier claimants is the list's, not the filing order: they agree because stage 1's check (a) proves the call order equals the list order, and each reader files all its rows in one call.
+- Claimants listed NEXT TO EACH OTHER that the settle never ordered against each other share a rank and keep the key string between them: the words and the brackets (`gather_page_claims` files both, interleaved), the detector boxes of one tier (a dot and a dynamic letter; a head box and a page head), and the consumers. A bench order that puts something between them separates them.
+- Inside one claimant the key string stays (row ids `obs:%06d`, glyph keys, `page_head/`, `found_whole_rest/`): twin boxes, two barline rows, every row of one reader.
+- A candidate is told to its claimant by `claimant_of(family, key, reader)`: `glyph/...` is the settle claimant of its family; `page_head/...` and `found_whole_rest/...` are theirs; a filed row is the claimant of its owner, and where two claimants file ONE owner (the clef: page-wide read / slot; the key: claim / object) by the `reader` string of its row (`Claimant.row_reader`, checked against `record.READERS`). On the two real pages that matters: 63 strokes have BOTH key claimants on them.
+- A candidate of no claimant of the list: an area claim of an unknown family stands with the last first-tier claimant; anything else stands last (the old tier 99). Not met on any default path.
+- `own_strokes(rank=None)` and `pool(rank=None)` keep the old `(tier, key)` sort for a caller that passes no rank (a control that breaks `tiers`, a fixture); the pipeline always passes the list's rank.
+
+**The bench's override.** A function argument (`order` on `_settle_view`, `_page_ledger`; `claim_order.ranking(order)`; `rank` on `own_strokes` and `pool`) and one environment variable, `OMR_CLAIM_ORDER_FILE`: a JSON list of claimant names (or `{"order": [...]}`), every name once or it raises. Unset = the list as written. Registered in `docs/flags-2026-09.md` (path, not a switch).
+
+**Where the real rows came from.** The saved GATHER rows of the 20261127-night record, one page each, `library/_shared-records/lane-2.369-r3-slices/{brahms/p8,litolff/p2}` (cut by lane 2.369 r3's `r3_slices.py`), rebuilt as `r3_page_run.py` does. Brahms p8 is the page of Sean's tile 17 (lane 2.371 r2, commit 4eb49b3ea: page stroke 4151, cell 8/1/7/9). `stage2_make_fixture.py inputs` cuts the INPUT of the settle (strokes, claims with their reader, vetoes, links, flags) for the 22 cells that link to stroke 4151 plus the 12 most contended other cells of Brahms p8, and the 12 most contended cells of Litolff p2: `tools/omr/tests/data/claim_order_settle_2378_inputs.json.gz` (1,736 strokes, 779 claims; 165 strokes have two first-tier claimants on them: bracket/column 100, key claim/key object 63, time-signature box/word 2). `stage2_make_fixture.py golden`, run on a `git archive` of origin/main (ce15631ae), is what THAT tree's own settle says of them: `..._golden.json.gz`.
+
+**Controls (all in `tools/omr/tests/test_claim_order_settle_2_378.py`; each can fail).**
+- Identity: the default order's settle on the real rows equals origin/main's golden, every cell stroke and every page stroke, candidates in the order tried. Planted: with `meter_box` and `barline` swapped in `CLAIM_ORDER` the same comparison fails. Also, claim by claim over every real stroke, `(rank, key)` sorts exactly as `(tier, key)` did.
+- Tile 17: the real column, page stroke 4151, is CONTESTED by default (the detector box of the neighbouring staff, `glyph/8/1/5/9/1`, stands first by key string; 19 barline claims, a word and two dynamic boxes stand on it). With the barline listed above that box (`order_barline_above_meter_box.json`) it is DECIDED, owner the barline's first row. It is the only page stroke of the 46 cells that changes; no cell's own settle changes (each cell never saw both claimants). The same stroke on the whole page (273 cells, 3,009 page strokes, `stage2_settle_dump.py`) is again the only change.
+- The check: a settle that stops handing the rank down (AST), tiers ranked the other way, two boxes of one tier ranked apart, two claimants of one owner without their own row reader, and an unknown reader string are each red.
+- The old planted-order control of `test_stroke_owner_2_205` (rest box before heads) now breaks the order where it lives (the bench's own file) as well as `TIERS`.
+
+**Identity evidence on saved pages (this tree against `git archive` of origin/main ce15631ae, same script, one process each, `OMR_SURYA_KEEP_ALIVE=0`).**
+- Settle dump (`stage2_settle_dump.py`: every cell's own settle and the page's one settle, every candidate in order): Brahms p8 (273 cells, 3,009 page strokes) and Litolff p2 (352 cells, 3,388 page strokes): `cmp` identical.
+- Exported file (`stage2_page_run.py`, the 2.369 r3 page run: rebuild, `pipeline.decide`, `export.to_musicxml`; ~30 s a page): `brahms.p8` (570 notes) and `litolff.p2` (790 notes) MusicXML, boxes and binding files: `cmp` identical.
+- Surprising, not judged: the same Brahms p8 run with `OMR_CLAIM_ORDER_FILE` = barline above the meter box differs from the default in ONE written element: the quarter rest `glyph/8/1/5/9/3` (cell 8/1/5/9, the cell of the meter box) is no longer written. That is a bench result for stage 3 to put to Sean's judged marks; nothing here says which is right.
+
+**NOT VERIFIED / not done.**
+- Only those two pages were replayed; no gather, no `lane_report`, no whole movement, no judged-mark scoring (stage 3's). Row ids reach seven digits late in a whole-movement record (10 such rows in the Brahms p8 slice), where the old key-string sort puts `obs:1000000` before `obs:999999`; the rank now decides between two claimants there. Not met on the pages run.
+- `ink_consult` and `claim_final` still read `stroke_owner.TIERS` for "an EARLIER claim of another kind"; they do not follow a bench order. Stage 3 must say so beside any bench result that changes who is "earlier".
+- `adjudicate_stroke_owner` takes the order from the environment only (a registered decision has no extra argument); the function argument stops at `_settle_view` / `_page_ledger`.
+- The accepted gaps are unchanged: none disappears (the order is the same); the `layers_*` and `e:meter_box>barline` gaps are still true of the default and are now fixable by listing, which is stage 3's measure.
+- The page-rest rows (`page_rests`, no tier) are as stage 1 found them: no rank is ever taken from their entry.
