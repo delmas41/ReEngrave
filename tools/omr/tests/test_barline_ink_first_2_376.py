@@ -153,6 +153,64 @@ class TestWhatTheBarlineTakes:
         assert any(r[1] <= first["x0"] for r in pc["rules"])
 
 
+class TestTheBarlineIsOneStrokeTopToBottom:
+    """r2 (Brahms p25 s0 staff 3, trace 2026-12-01): "the barline is one stroke from the top line to the bottom line; all of it is the
+    barline's". The first mask kept the rows where a staff line crosses the rule INCLUDING the line's blurred shoulder rows, so what was left
+    of a thick rule was a stub above and below each line -- two of them straddling line 2 read as an F clef's dots, and the page's F body
+    was laid on the eighth note beside them (a READ bass clef with no detector box, claiming that note's ink)."""
+
+    @staticmethod
+    def _pairs(a, st, meta):
+        return [(round(p["x_left"]), round(p["x_right"])) for p in CP.f_dot_pairs(a, st["lines"], st["sp"], 0, meta["shape"][1])]
+
+    def test_stubs_round_the_staff_line_are_not_a_clef_dot_pair_the_real_clef_still_reads(self):
+        ink, meta = _case("p25_false_pair_at_bar")
+        st = meta["staves"][0]
+        fx0, fx1 = meta["false_dots_x"]
+        rx0, rx1 = meta["real_dots_x"]
+        # the control can fail: the old mask (the line's shoulder rows kept) left a pair at the false place; the whole ink has none
+        assert not any(abs(a - fx0) < 6 for a, _ in self._pairs(ink, st, meta))
+        pc = _pieces(ink, meta)[st["staff"]]
+        left = ink & ~BI.ink_mask(ink, [pc])
+        assert not any(a < fx1 and b > fx0 for a, b in self._pairs(left, st, meta)), "a dot pair stands where the barline's stubs are"
+        assert any(abs(a - rx0) < 6 and abs(b - rx1) < 6 for a, b in self._pairs(left, st, meta)), "the real clef's dots are still read"
+
+    def test_the_whole_rule_goes_top_to_bottom_only_the_staff_line_itself_stays(self):
+        ink, meta = _case("p25_false_pair_at_bar")
+        st = meta["staves"][0]
+        pc = _pieces(ink, meta)[st["staff"]]
+        m = BI.ink_mask(ink, [pc])
+        (x0, x1, top, bot), = pc["rules"]
+        # never wider than the rule: nothing is taken outside its own columns
+        assert not m[:, :x0].any() and not m[:, x1:].any()
+        # every rule row inside the staff is taken except the staff lines' own rows, each no thicker than the line is beside the rule
+        side = max(3, int(round(BI.LINE_SIDE_SPACES * st["sp"])))
+        inside = ink[int(top):int(np.ceil(bot)), x0:x1]
+        kept = inside & ~m[int(top):int(np.ceil(bot)), x0:x1]
+        kept_rows = np.flatnonzero(kept.any(axis=1)) + int(top)
+        line_rows = np.flatnonzero(ink[:, x0 - side] & ink[:, x1 + side - 1])
+        assert set(kept_rows.tolist()) <= set(line_rows.tolist())
+        # the first mask left 9 rows per line (its shoulders too); the line's own rows are fewer
+        for ly in st["lines"]:
+            near = [r for r in kept_rows if abs(r - ly) <= 0.5 * st["sp"]]
+            assert 0 < len(near) <= int(0.45 * st["sp"])
+
+    def test_a_bass_clef_touching_the_barline_on_p3_is_still_read_bass(self):
+        ink, meta = _case("p3_s1_bass_at_bar")
+        st = _lines_of(meta, meta["clef_staff"])
+        box = meta["clef_box"]
+        ll = CP.local_lines(ink, st["lines"], st["sp"], box[0])
+        raw = CP.read_mid_f("clefF", box, ink, ll, st["sp"])
+        assert not raw["passed"]                          # the control can fail: on the raw ink the box that touches the bar is refused
+        pc = _pieces(ink, meta)[meta["clef_staff"]]
+        mask = BI.ink_mask(ink, [pc])
+        left = ink & ~mask
+        tb, took = BI.trim_box(box, left, mask, ll, st["sp"])
+        assert took > 0
+        got = CP.read_mid_f("clefF", tb, left, CP.local_lines(left, st["lines"], st["sp"], tb[0]), st["sp"])
+        assert got["passed"] and got["plain"] and got["kind"] == "bass"
+
+
 def test_flag_is_off_by_default(monkeypatch):
     monkeypatch.delenv(BI.ENV, raising=False)
     assert not BI.enabled()

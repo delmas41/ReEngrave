@@ -63,6 +63,8 @@ REPEAT_DOT_GAP_SPACES = 0.6
 #: when a box is measured on its own ink (`trim_box`), a staff line's edge rows this far from the line (staff spaces) are set aside
 #: where they run across the box
 LINE_EDGE_SPACES = 0.2
+#: a staff line crossing a rule is told from the rule's own blurred edge by ink this far beside the rule on BOTH sides (staff spaces)
+LINE_SIDE_SPACES = 0.15
 
 
 def enabled() -> bool:
@@ -224,26 +226,71 @@ def system_pieces(ink: np.ndarray, staves: Sequence[Tuple[int, Sequence[float], 
                 if rgt and min(d[0] for d in rgt) - hi <= REPEAT_DOT_GAP_SPACES * sp:
                     dots = rgt
         out[si] = {"rules": [[int(r["x0"]), int(r["x1"]), float(r["top"]), float(r["bottom"])] for r in sorted(rules, key=lambda r: r["x0"])],
-                   "dots": dots, "refused": refused, "x": float(x)}
+                   "dots": dots, "refused": refused, "x": float(x), "sp": float(sp), "lines": [float(v) for v in lines]}
+    return out
+
+
+def _line_rows(ink: np.ndarray, lines: Sequence[float], x0: int, x1: int, side: int, y0: int, y1: int) -> np.ndarray:
+    """The rows (page px, as a boolean over [y0, y1)) where a staff line itself runs through a rule at columns [x0, x1): for each of the
+    staff's five lines (measured locally at the rule), the line's own thickness -- the unbroken ink run through the line's row a few
+    pixels beside the rule (`side`, away from its blurred edge). Where the line runs on both sides of the rule, the rows both sides show
+    (the line's blurred shoulder, which reaches only one side, is the rule's); where it ends at the rule, the rows of the one side it
+    shows. Never a row where no line ink stands beside the rule."""
+    H, W = ink.shape
+    out = np.zeros(y1 - y0, dtype=bool)
+
+    def run(cx: int, ly: float) -> Optional[Tuple[int, int]]:
+        if not 0 <= cx < W:
+            return None
+        col = ink[:, cx]
+        r0 = int(round(float(ly)))
+        r = next((q for q in (r0, r0 - 1, r0 + 1, r0 - 2, r0 + 2) if 0 <= q < H and col[q]), None)
+        if r is None:
+            return None
+        a = r
+        while a > 0 and col[a - 1]:
+            a -= 1
+        b = r + 1
+        while b < H and col[b]:
+            b += 1
+        return a, b
+
+    for ly in lines:
+        l, r = run(x0 - side, ly), run(x1 + side - 1, ly)
+        if l and r:
+            lo, hi = max(l[0], r[0]), min(l[1], r[1])
+        else:
+            one = l or r
+            if not one:
+                continue
+            lo, hi = one
+        lo, hi = max(lo, y0), min(hi, y1)
+        if hi > lo:
+            out[lo - y0:hi - y0] = True
     return out
 
 
 def ink_mask(ink: np.ndarray, pieces: Sequence[Dict[str, Any]]) -> np.ndarray:
-    """The page mask of the barline ink in `pieces` (`system_pieces` values): each rule's columns over its unbroken run, EXCEPT the
-    rows where a staff line runs through it (ink just left AND just right of the rule: the line stays on the page), and each dot's own
-    component ink."""
+    """The page mask of the barline ink in `pieces` (`system_pieces` values): each rule's columns over its WHOLE unbroken run, top line to
+    bottom line, and each dot's own component ink. "The barline is one stroke from the top line to the bottom line; all of it is the
+    barline's." The rule is taken at its own measured width, never wider (a clef, a note or a dot that touches it keeps its own ink).
+    Where a staff line crosses the rule, the rule's columns there are the barline's too -- except the rows of the LINE ITSELF, at its own
+    thickness (`_line_rows`), which stay on the page so the staff line runs on through the rule (and ends at it where the line does).
+    The line's blurred shoulder rows are the rule's, never left as stubs above and below the line (Brahms p25 s0 staff 3, x 1931-1941:
+    the stubs read as an F clef's two dots)."""
     H, W = ink.shape
     m = np.zeros_like(ink, dtype=bool)
+    keep = np.zeros_like(ink, dtype=bool)          # a staff line's own rows through a rule: the line of ANY staff of the system
     for pc in pieces:
+        side = max(3, int(round(LINE_SIDE_SPACES * float(pc.get("sp") or 27.5))))
         for x0, x1, top, bot in pc.get("rules", ()):
             y0, y1 = max(0, int(top)), min(H, int(np.ceil(bot)))
             if y1 <= y0:
                 continue
-            blk = ink[y0:y1, x0:x1].copy()
-            lft = ink[y0:y1, max(0, x0 - 2)] if x0 - 2 >= 0 else np.zeros(y1 - y0, dtype=bool)
-            rgt = ink[y0:y1, min(W - 1, x1 + 1)] if x1 + 1 < W else np.zeros(y1 - y0, dtype=bool)
-            blk[lft & rgt, :] = False                 # a staff line crossing the rule stays the line's
-            m[y0:y1, x0:x1] |= blk
+            m[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+            keep[y0:y1, x0:x1] |= _line_rows(ink, pc.get("lines") or (), x0, x1, side, y0, y1)[:, None]
+    m &= ~keep
+    for pc in pieces:
         for x0, y0, x1, y1 in pc.get("dots", ()):
             m[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
     return m
