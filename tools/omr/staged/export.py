@@ -8365,6 +8365,7 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
     tol = 0.6 * (sum(widths) / len(widths)) if widths else 30.0
     gap_xs = [float(u["x"]) for u in unplaced]
     gap_boxes: List[Tuple[float, float]] = []
+    scrap_located = False
     if (gap_unread_only_enabled() if unread_only is None else unread_only) and unplaced:
         # ROADMAP 2.374 (a): the gap is the REAL unread boxes' own span (their edges, no margin). `x` is a box's centre and `w` its width.
         # WHY THE 0.6-HEAD MARGIN WAS THERE: it was written in the 2.117 WIP commit efdb441d5 ("unfinished, unvalidated"), with no measurement
@@ -8377,7 +8378,12 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
         #     real unread box stands in the bar. A bar whose only boxes are scraps still has them to say where the bar is short (nothing else
         #     does, and 3 such bars on Brahms p10 would turn red whole if they did not), but at their own edges, no margin.
         own = [u for u in unplaced if not _box_on_a_read_head(u, events)]
-        use = [u for u in own if not _gap_box_is_scrap(u.get("reason"))] or own
+        use = [u for u in own if not _gap_box_is_scrap(u.get("reason"))]
+        if not use:
+            # only scraps (or nothing) stand in the bar: they may say where it is short, but never at a read head's cost. The plan below
+            # is kept only where such a gap drops no read row; else the bar cannot be located and is written red whole (every event).
+            use = own
+            scrap_located = bool(own)
         # the box's own half-width, never more than the old margin (a box is where to look, not the mark's ink: a wide box must not swallow a
         # read head the old window left written), so the new gap is always INSIDE the old one
         gap_boxes = [(float(u["x"]) - min(float(u.get("w") or 0.0) / 2.0, tol), float(u["x"]) + min(float(u.get("w") or 0.0) / 2.0, tol)) for u in use]
@@ -8401,6 +8407,8 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
         return {"ok": False, "why": "streams_do_not_partition_the_events"}
     if written_rows == 0:
         return {"ok": False, "why": "nothing_before_or_after_the_gap"}
+    if scrap_located and gap_rows > 0:
+        return {"ok": False, "why": "gap_located_only_by_scraps_would_drop_read_rows"}
     out = {"ok": True, "streams": per, "two_voice": streams is not None,
            "written": written, "unwritten": unwritten,
            "written_rows": written_rows, "gap_rows": gap_rows,
