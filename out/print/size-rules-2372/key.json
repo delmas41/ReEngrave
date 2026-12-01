@@ -1,0 +1,410 @@
+[
+ {
+  "tile": 1,
+  "doc": "brahms",
+  "glyph": "glyph/6/1/3/3/18",
+  "kind": "head",
+  "page": 6,
+  "system": 1,
+  "staff": 3,
+  "cell": 3,
+  "box": [
+   2731.3828125,
+   4956.78515625,
+   2759.197265625,
+   5027.28515625
+  ],
+  "cls": "noteheadBlackOnLine",
+  "crop_origin": [
+   2553,
+   4880
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 2,
+  "doc": "brahms",
+  "glyph": "glyph/13/0/0/8/17",
+  "kind": "head",
+  "page": 13,
+  "system": 0,
+  "staff": 0,
+  "cell": 8,
+  "box": [
+   3968.675,
+   424.525,
+   4002.5,
+   509.5
+  ],
+  "cls": "noteheadBlackOnLine",
+  "crop_origin": [
+   3793,
+   355
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 3,
+  "doc": "brahms",
+  "glyph": "glyph/14/0/11/1/8",
+  "kind": "head",
+  "page": 14,
+  "system": 0,
+  "staff": 11,
+  "cell": 1,
+  "box": [
+   1633.5575,
+   3262.665,
+   1668.165,
+   3340.6
+  ],
+  "cls": "noteheadBlackInSpace",
+  "crop_origin": [
+   1458,
+   3189
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 4,
+  "doc": "brahms",
+  "glyph": "glyph/12/0/2/9/0",
+  "kind": "rest",
+  "page": 12,
+  "system": 0,
+  "staff": 2,
+  "cell": 9,
+  "box": [
+   3798.28,
+   1036.81,
+   3829.87,
+   1122.67
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   3622,
+   967
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 5,
+  "doc": "brahms",
+  "glyph": "glyph/3/0/9/5/12",
+  "kind": "rest",
+  "page": 3,
+  "system": 0,
+  "staff": 9,
+  "cell": 5,
+  "box": [
+   2690.2475,
+   2636.6925,
+   2731.04,
+   2737.7025
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   2518,
+   2575
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 6,
+  "doc": "brahms",
+  "glyph": "glyph/8/0/9/4/13",
+  "kind": "rest",
+  "page": 8,
+  "system": 0,
+  "staff": 9,
+  "cell": 4,
+  "box": [
+   2518.3675,
+   3175.9975,
+   2532.52,
+   3286.165
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   2333,
+   3119
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 7,
+  "doc": "brahms",
+  "glyph": "glyph/5/1/2/7/15",
+  "kind": "rest",
+  "page": 5,
+  "system": 1,
+  "staff": 2,
+  "cell": 7,
+  "box": [
+   4366.65,
+   4503.9,
+   4378.2,
+   4604.275
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   4180,
+   4442
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 8,
+  "doc": "brahms",
+  "glyph": "glyph/19/1/8/1/12",
+  "kind": "head",
+  "page": 19,
+  "system": 1,
+  "staff": 8,
+  "cell": 1,
+  "box": [
+   1336.675,
+   5953.25,
+   1371.05,
+   6026.95
+  ],
+  "cls": "noteheadHalfOnLine",
+  "crop_origin": [
+   1161,
+   5878
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 9,
+  "doc": "brahms",
+  "glyph": "glyph/10/0/6/2/5",
+  "kind": "head",
+  "page": 10,
+  "system": 0,
+  "staff": 6,
+  "cell": 2,
+  "box": [
+   2257.47,
+   1927.2525,
+   2297.5275,
+   1998.1025
+  ],
+  "cls": "noteheadBlackInSpace",
+  "crop_origin": [
+   2085,
+   1850
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 10,
+  "doc": "brahms",
+  "glyph": "glyph/7/0/5/8/16",
+  "kind": "head",
+  "page": 7,
+  "system": 0,
+  "staff": 5,
+  "cell": 8,
+  "box": [
+   5204.43017578125,
+   1901.0712890625,
+   5238.12890625,
+   1972.38720703125
+  ],
+  "cls": "noteheadBlackOnLine",
+  "crop_origin": [
+   5029,
+   1824
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 11,
+  "doc": "brahms",
+  "glyph": "glyph/10/1/13/0/20",
+  "kind": "head",
+  "page": 10,
+  "system": 1,
+  "staff": 13,
+  "cell": 0,
+  "box": [
+   1403.94580078125,
+   7022.37939453125,
+   1433.62646484375,
+   7099.279296875
+  ],
+  "cls": "noteheadHalfOnLine",
+  "crop_origin": [
+   1226,
+   6948
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 12,
+  "doc": "brahms",
+  "glyph": "glyph/5/0/13/2/10",
+  "kind": "rest",
+  "page": 5,
+  "system": 0,
+  "staff": 13,
+  "cell": 2,
+  "box": [
+   2251.0875,
+   3561.4725,
+   2276.1575,
+   3657.3925
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   2071,
+   3497
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 13,
+  "doc": "brahms",
+  "glyph": "glyph/16/0/2/3/18",
+  "kind": "head",
+  "page": 16,
+  "system": 0,
+  "staff": 2,
+  "cell": 3,
+  "box": [
+   2292.59,
+   928.125,
+   2327.7425,
+   1016.415
+  ],
+  "cls": "noteheadBlackInSpace",
+  "crop_origin": [
+   2118,
+   860
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 14,
+  "doc": "brahms",
+  "glyph": "glyph/3/0/9/8/10",
+  "kind": "rest",
+  "page": 3,
+  "system": 0,
+  "staff": 9,
+  "cell": 8,
+  "box": [
+   4435.9175,
+   2627.535,
+   4450.07,
+   2739.09
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   4250,
+   2571
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 15,
+  "doc": "brahms",
+  "glyph": "glyph/25/0/0/3/2",
+  "kind": "head",
+  "page": 25,
+  "system": 0,
+  "staff": 0,
+  "cell": 3,
+  "box": [
+   2374.275,
+   343.6,
+   2420.75,
+   401.075
+  ],
+  "cls": "noteheadBlackOnLine",
+  "crop_origin": [
+   2205,
+   260
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written note (flag OFF)",
+  "on_verdict": "held: taller_than_one_head"
+ },
+ {
+  "tile": 16,
+  "doc": "brahms",
+  "glyph": "glyph/6/0/9/3/10",
+  "kind": "rest",
+  "page": 6,
+  "system": 0,
+  "staff": 9,
+  "cell": 3,
+  "box": [
+   2432.325,
+   3033.0,
+   2446.9,
+   3139.15
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   2247,
+   2974
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ },
+ {
+  "tile": 17,
+  "doc": "brahms",
+  "glyph": "glyph/24/0/13/6/16",
+  "kind": "rest",
+  "page": 24,
+  "system": 0,
+  "staff": 13,
+  "cell": 6,
+  "box": [
+   3981.4425,
+   3612.24,
+   4011.4125,
+   3699.93
+  ],
+  "cls": "restQuarter",
+  "crop_origin": [
+   3804,
+   3544
+  ],
+  "box_is": "detector glyph box",
+  "off_wrote": "a written rest (flag OFF)",
+  "on_verdict": "held: taller_than_one_rest"
+ }
+]
