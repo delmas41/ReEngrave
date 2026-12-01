@@ -673,7 +673,11 @@ def _head_stem_by_ink(ev: Evidence, cell: Any, head: Tuple[float, float, float, 
     if got["state"] != "joined":
         if got["why"] == _SIJ.REFUSE_NONE:
             return None
-        return Ruling.abstain(got["why"], used=(box_id,), candidates=list(got.get("candidates") or ()), margin=got.get("margin"))
+        # literal reason words, so the vocabulary brake can read them statically (REFUSE_ONLY_NEAR / REFUSE_TWO_STEMS in `stem_ink_join`)
+        _cands = list(got.get("candidates") or ())
+        if got["why"] == _SIJ.REFUSE_TWO_STEMS:
+            return Ruling.abstain("stem_ink_two_stems", used=(box_id,), candidates=_cands, margin=got.get("margin"))
+        return Ruling.abstain("stem_ink_only_near_the_head", used=(box_id,), candidates=_cands, margin=got.get("margin"))
     st = got["stroke"]
     row = _SIJ.stem_row_of(st, stems)
     if row is not None:
@@ -683,7 +687,7 @@ def _head_stem_by_ink(ev: Evidence, cell: Any, head: Tuple[float, float, float, 
     else:
         value, sbox, rows_ = st.row_id, tuple(st.box), [st.row_id]
     frac = _x_frac(sbox, head)
-    return Ruling(value=value, reason=_SIJ.JOIN_REASON, used=(box_id,) + tuple(rows_) + ((st.row_id,) if st.row_id not in rows_ else ()),
+    return Ruling(value=value, reason="stem_by_head_ink", used=(box_id,) + tuple(rows_) + ((st.row_id,) if st.row_id not in rows_ else ()),
                   detail={"stem": value, "stem_rows": rows_, "stem_box": [round(float(v), 2) for v in sbox],
                           "x_frac": None if frac is None else round(frac, 3), "flush": _flush_word(frac),
                           "stroke": st.ordinal, "stroke_row": st.row_id, "stroke_side": got.get("side"), "how": got.get("how"),
@@ -1208,7 +1212,7 @@ def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id:
     if len(members) < 2 or not any(m.key in inked for m in members):
         return None
     if any(not m.decided for m in members):
-        return Ruling.abstain(INK_STEM_MEMBER_UNREAD, used=used, stem=stem_id,
+        return Ruling.abstain("ink_stem_member_unread", used=used, stem=stem_id,
                               unread=[m.key for m in members if not m.decided])
     if any(m.whole_class for m in members):
         return None
@@ -1219,7 +1223,7 @@ def _string_stem_own_values(ev: Evidence, members: Sequence["_Member"], stem_id:
     fam = _staff_family(ev, ev.subject.at(Kind.CELL))
     if fam["family"] not in (SF.STRINGS, SF.UNKNOWN):
         return None
-    return Ruling.abstain(STRING_STEM_OWN_VALUES, used=used, stem=stem_id, own_values={k: list(v) for k, v in vals.items()}, family=fam)
+    return Ruling.abstain("string_stem_heads_own_values", used=used, stem=stem_id, own_values={k: list(v) for k, v in vals.items()}, family=fam)
 
 
 def _fill_seen_on_its_own_ink(m: "_Member") -> bool:

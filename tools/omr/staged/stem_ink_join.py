@@ -1,4 +1,4 @@
-"""ROADMAP 2.375 -- A CHORD IS THE HEADS ON ONE STEM (flag `OMR_CHORD_BY_STEM_INK`, default OFF). PATH: STAGED.
+"""ROADMAP 2.375 -- A CHORD IS THE HEADS ON ONE STEM (flag `OMR_CHORD_BY_STEM_INK`, default ON since 2026-12-01). PATH: STAGED.
 
 TWO READERS OF ONE INK DISAGREED (the cause, from Sean's chord-value sheets of 2026-11-30, trace branch `trace-chord-value-undecided`).
 `adjudicate_head_stem` (ADJUDICATE) joins a head to a cell `Q.STEM` row whose BOX overlaps the head's BOX; the one beam count

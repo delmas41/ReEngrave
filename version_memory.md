@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-01 -- ROADMAP 2.370 r2 + 2.375 landing: two flags ON (`OMR_DECIDED_VOICES_STAND`, `OMR_CHORD_BY_STEM_INK`)
+STAGED EXPORT (`_settle_divisi_pairs`: two voices the page already decided stay two voices when each fills the same time) and STAGED ADJUDICATE + EXPORT (`stem_ink_join.join`, `stem_value.adjudicate_head_stem`, `_settle_by_stem`: a chord is the heads on one stem, joined by ink). Measured on branch `measures-2026-11-30` (`out/lane-report/measure-1130/`): 2.370 r2 Brahms red bars 149 -> 147, 0 notes lost, Litolff unchanged, judged right->wrong 0; 2.375 Litolff +9 notes, Brahms +31, none lost or changed value, judged right->wrong 0, 12 of Sean's 35 judged heads now written with his value. No new gather at landing; fast tier on the merged tree. Four old tests pinned to the box-joined chord rule (`OMR_CHORD_BY_STEM_INK=0`); the 2.375 default test now asserts ON; the new head-stem and stem-value reasons are literal at their `abstain` sites so the vocabulary brake can read them.
+
 ## 2026-11-30 -- lane_report slices keyed by page list (tooling only, no flag, no exported byte)
 
 `ensure_slices` now cuts each page list into its own folder (`<plate>-keyed/<hash>`), built in a temp folder and renamed whole; a complete slice is never rewritten, an old-layout slice is read only on an exact stamp match, and more than 6 keyed slices prune the least recently used idle over 12 h. Fixes two overlapping runs reading each other's half-written slice.

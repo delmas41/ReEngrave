@@ -138,9 +138,16 @@ def setUpModule() -> None:
     global _DOT_FLAG_WAS
     _DOT_FLAG_WAS = os.environ.get("OMR_DOT_BOXED_AS_A_HEAD")
     os.environ["OMR_DOT_BOXED_AS_A_HEAD"] = "0"
+    global _CHORD_FLAG_WAS
+    _CHORD_FLAG_WAS = os.environ.get("OMR_CHORD_BY_STEM_INK")   # 2.375 landed ON 2026-12-01: its extra basis rows are not this file's subject
+    os.environ["OMR_CHORD_BY_STEM_INK"] = "0"
 
 
 def tearDownModule() -> None:
+    if _CHORD_FLAG_WAS is None:
+        os.environ.pop("OMR_CHORD_BY_STEM_INK", None)
+    else:
+        os.environ["OMR_CHORD_BY_STEM_INK"] = _CHORD_FLAG_WAS
     if _DOT_FLAG_WAS is None:
         os.environ.pop("OMR_DOT_BOXED_AS_A_HEAD", None)
     else:

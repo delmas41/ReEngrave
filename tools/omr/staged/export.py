@@ -2383,7 +2383,7 @@ def _chords_whose_value_would_be_voted(
     a group this leaves alone is a group the vote would have decided
     unanimously: it changes nothing for them.
 
-    ROADMAP 2.375 (flag `OMR_CHORD_BY_STEM_INK`, default OFF; `_settle_by_stem`): A CHORD IS THE HEADS ON ONE STEM. Which heads must share a
+    ROADMAP 2.375 (flag `OMR_CHORD_BY_STEM_INK`, default ON since 2026-12-01; `_settle_by_stem`): A CHORD IS THE HEADS ON ONE STEM. Which heads must share a
     value is decided by the stem they stand on, never by their place across the page; see `_settle_by_stem`.
     """
     from . import stem_ink_join as _SIJ
