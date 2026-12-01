@@ -267,9 +267,9 @@ def _unread_carry_pitch(log: Log, row: Any, pos: int, pos_basis: str, changes: l
     return log.record(Verdict(
         id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
         decider="restate_pitch", reason=UNREAD_CARRY_NARROWED_REASON, considered=basis, basis=basis, candidates=tuple(cands),
-        detail=dict(carried_clef=carried, carried_pitch=carried_pitch, mark_kind=mark_kind, mark_pitch=mark_pitch,
+        detail=dict(carried_clef=carried, carried_pitch=carried_pitch, mark_kind=mark_kind, mark_pitch=mark_pitch, mark_basis=car.get("mark_basis"),
                     candidate_clefs={n: list(ks) for n, ks in clefs_for.items()},
-                    unread_mark={"why": car.get("why"), "family": fam, "x_page": car.get("x"), "strong": bool(mark_kind),
+                    unread_mark={"why": car.get("why"), "family": fam, "x_page": car.get("x"), "strong": car.get("mark_basis") == "below_the_bar",
                                  "row": getattr(mark, "id", None)}, position=pos)))
 
 

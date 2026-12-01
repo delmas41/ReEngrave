@@ -2380,12 +2380,12 @@ def carry_clef_past_unread_mark(log: Log, staff: Subject) -> List[Proposal]:
         # (a STRONG candidate: both witnesses passed), that below-the-bar reading; else the clef that holds
         pitch, pick = d.get("carried_pitch"), "carried_clef"
         if d.get("mark_pitch") is not None and any(str(c.value) == str(d.get("mark_pitch")) for c in (v.candidates or ())):
-            pitch, pick = d.get("mark_pitch"), "mark_read_below_the_bar"
+            pitch, pick = d.get("mark_pitch"), ("mark_read_below_the_bar" if d.get("mark_basis") == "below_the_bar" else "mark_family_prior")
         if pitch is None or not any(str(c.value) == str(pitch) for c in (v.candidates or ())):
             continue
         out.append(Proposal(subject=v.subject, value=pitch, reason="clef_carried_past_unread_mark", basis=tuple(v.basis or ()), witnesses=(),
                             detail={"carried_clef": d.get("carried_clef"), "carried_pitch": d.get("carried_pitch"), "mark_kind": d.get("mark_kind"),
-                                    "mark_pitch": d.get("mark_pitch"), "pick": pick, "candidate_clefs": d.get("candidate_clefs"),
+                                    "mark_pitch": d.get("mark_pitch"), "mark_basis": d.get("mark_basis"), "pick": pick, "candidate_clefs": d.get("candidate_clefs"),
                                     "unread_mark": d.get("unread_mark"), "position": d.get("position")}))
     return out
 

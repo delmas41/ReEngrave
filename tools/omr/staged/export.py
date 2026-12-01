@@ -637,7 +637,7 @@ def unread_carry_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     cands = [{"value": c.get("value"), "support": c.get("support"), "clefs": list(clefs.get(c.get("value")) or ())}
              for c in (v.get("candidates") or ())]
     det = v.get("detail") or {}
-    clef_chosen = det.get("mark_kind") if det.get("pick") == "mark_read_below_the_bar" else det.get("carried_clef")
+    clef_chosen = det.get("mark_kind") if det.get("pick") in ("mark_read_below_the_bar", "mark_family_prior") else det.get("carried_clef")
     return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.PITCH, "candidates": cands,
             "chosen": {"value": v.get("value"), "clef": clef_chosen, "pick": det.get("pick")}}
 

@@ -127,24 +127,47 @@ class TestUnreadClefCarry(unittest.TestCase):
         self.assertIsNone(log.verdict(Q.PITCH, Subject.from_key("glyph/2/1/12/8/0")))
 
 
-class TestWeakMarkKeepsTheClefThatHolds(unittest.TestCase):
-    """Brahms p10 staff 3 (bass header; a weak F candidate `f_no_dot_ink_in_both_spaces`; Sean's tiles 3, 4, 6, 9, 10, 13, 17, 18, 20): the reader
-    has NO reading of the mark, so the guess is the clef that holds (bass), the family's other clefs recorded."""
+#: Sean 2026-11-30 (pitch sheet tiles 3, 4, 6, 9, 10): he reads BASS clef -- B, D, F, B, D (the flat and sharps are the key and accidentals, not the clef)
+SEAN_P10 = {"glyph/10/1/3/6/9": ("B", -1), "glyph/10/1/3/3/7": ("D", 1), "glyph/10/1/3/7/2": ("F", 0), "glyph/10/1/3/7/9": ("B", -1),
+            "glyph/10/1/3/6/2": ("D", 1)}
 
-    def test_the_pick_is_the_carried_clef(self):
+
+class TestWeakFMarkStoppingATenorIsABassReturn(unittest.TestCase):
+    """Brahms p10 staff 10/1/3: bass header, a tenor C clef READ mid-line (real), a weak F candidate `f_no_dot_ink_in_both_spaces` (a false box on a
+    chord), and the printed bass clef after the double bar that no reader names (both dots present, body fused with the bar). The file carried
+    the tenor (F, A, C, F, A); Sean reads bass. A weak mark of the F family that stops a non-F clef is a return to an F clef: bass, blue, with the
+    held clef's pitch among the candidates."""
+
+    def _go(self):
         with mock.patch.dict(os.environ, ON):
             log, d, st = _log(10, "staff/10/1/3")
             _run(log)
-        seen = 0
-        for g in d["tiles"]:
+        return log
+
+    def test_sean_s_five_tiles_come_out_bass(self):
+        log = self._go()
+        for g, (step, alter) in SEAN_P10.items():
             v = log.verdict(Q.PITCH, Subject.from_key(g))
-            if v is None:
-                continue
-            seen += 1
-            self.assertEqual(v.detail["pick"], "carried_clef")
-            self.assertIsNone(v.detail["mark_kind"])
-            self.assertGreaterEqual(len({str(c.value) for c in v.candidates}), 2)
-        self.assertGreaterEqual(seen, 1)
+            self.assertIsNotNone(v, g)
+            self.assertTrue(infer.is_inferred(v), g)                          # blue: still a guess
+            self.assertEqual(v.detail["pick"], "mark_family_prior", g)
+            self.assertEqual(v.detail["mark_kind"], "bass")
+            name = str(v.value)
+            self.assertTrue(name.startswith(step), (g, name))
+            held = v.detail["carried_pitch"]
+            self.assertIn(held, {str(c.value) for c in v.candidates})         # the tenor's pitch stays recorded
+            self.assertNotEqual(held, v.value)
+
+    def test_control_a_non_f_family_mark_still_carries_the_held_clef(self):
+        """It must be able to fail: the same staff with the mark's family C (Brahms p3's mark) keeps the held clef."""
+        with mock.patch.dict(os.environ, ON):
+            log, d, st = _log(10, "staff/10/1/3")
+            for r in log.refusals(Q.CLAIMED_AREA, st):
+                if (r.detail or {}).get("candidate"):
+                    r.detail["family"] = "C"
+            _run(log)
+        v = log.verdict(Q.PITCH, Subject.from_key("glyph/10/1/3/6/9"))
+        self.assertEqual(v.detail["pick"], "carried_clef")
 
 
 if __name__ == "__main__":

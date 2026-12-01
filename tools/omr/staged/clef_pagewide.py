@@ -1580,5 +1580,14 @@ def carried_past_unread(head_x: float, changes: Sequence[Tuple[float, Optional[s
     # spaces; a detector G box with ink past the staff both sides) and only lacks the room on its cuts, so the reader's kind for it is the
     # family's common one. A weak candidate has no reading at all (the family is seen, the kind is not).
     mark_kind = "bass" if _strong_f(mark) else "treble" if _strong_g(mark) else None
+    mark_basis = "below_the_bar" if mark_kind else None
+    if mark_kind is None and d.get("family") == "F" and carried not in F_KINDS:
+        # Sean 2026-11-30, Brahms p10 staff 10/1/3 (tiles 3, 4, 6, 9, 10: bass; the file had carried a tenor C clef read earlier on the staff): a
+        # clef-shaped mark of the F family that stops a NON-F clef is a return to an F clef, and the F family's common kind is bass. A weak
+        # candidate has no reading of its own (one witness at most), so this is the family's prior, not a read; INFER writes it blue with the
+        # held clef's pitch among the candidates. (The ink on p10: the real bass clef after the double bar has both dots, 0.77 in each space,
+        # but its body is fused with the bar -- template score 0.18 against a cut of 0.5 -- so no reader names it; the candidate that stops
+        # the carry is a false `clefF` box on a chord to its left. An upstream fix is a GATHER lane.)
+        mark_kind, mark_basis = "bass", "family_prior"
     return {"kind": str(carried), "carried_row": carried_row, "mark_row": mark, "family": d.get("family"), "why": d.get("why"), "x": mx,
-            "mark_kind": mark_kind}
+            "mark_kind": mark_kind, "mark_basis": mark_basis}
