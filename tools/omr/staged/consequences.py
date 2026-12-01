@@ -248,15 +248,17 @@ def _unread_carry_pitch(log: Log, row: Any, pos: int, pos_basis: str, changes: l
         return None
     carried = car["kind"]
     fam = car.get("family")
+    mark_kind = car.get("mark_kind")
     others = _CP.FAMILY_CLEFS.get(str(fam)) if fam in _CP.FAMILY_CLEFS else tuple(k for ks in _CP.FAMILY_CLEFS.values() for k in ks)
     clefs_for: dict = {}
-    for k in [carried] + [k for k in others if k != carried]:
+    for k in [carried] + ([mark_kind] if mark_kind else []) + [k for k in others if k != carried]:
         n = _pitch_from_position(pos, str(k))
-        if n is not None:
+        if n is not None and k not in clefs_for.get(n, []):
             clefs_for.setdefault(n, []).append(k)
     if carried not in sum(clefs_for.values(), []) or len(clefs_for) < 2:
         return None
     carried_pitch = next(n for n, ks in clefs_for.items() if carried in ks)
+    mark_pitch = next((n for n, ks in clefs_for.items() if mark_kind in ks), None) if mark_kind else None
     cands = [Candidate(carried_pitch, 1.0)] + [Candidate(n, 0.5) for n in clefs_for if n != carried_pitch]
     mark, crow = car["mark_row"], car["carried_row"]
     # an Abstention row (a candidate) has no `basis` for the closure walk to follow: it stays in `detail`, never in the basis
@@ -265,8 +267,10 @@ def _unread_carry_pitch(log: Log, row: Any, pos: int, pos_basis: str, changes: l
     return log.record(Verdict(
         id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
         decider="restate_pitch", reason=UNREAD_CARRY_NARROWED_REASON, considered=basis, basis=basis, candidates=tuple(cands),
-        detail=dict(carried_clef=carried, carried_pitch=carried_pitch, candidate_clefs={n: list(ks) for n, ks in clefs_for.items()},
-                    unread_mark={"why": car.get("why"), "family": fam, "x_page": car.get("x"), "row": getattr(mark, "id", None)}, position=pos)))
+        detail=dict(carried_clef=carried, carried_pitch=carried_pitch, mark_kind=mark_kind, mark_pitch=mark_pitch,
+                    candidate_clefs={n: list(ks) for n, ks in clefs_for.items()},
+                    unread_mark={"why": car.get("why"), "family": fam, "x_page": car.get("x"), "strong": bool(mark_kind),
+                                 "row": getattr(mark, "id", None)}, position=pos)))
 
 
 def _clef_change_at(log: Log, glyph: Subject, changes: list, candidates: list = (), header: Any = None):

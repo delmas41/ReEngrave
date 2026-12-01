@@ -1576,4 +1576,9 @@ def carried_past_unread(head_x: float, changes: Sequence[Tuple[float, Optional[s
             carried, carried_row = kind, r
     if carried is None:
         return None
-    return {"kind": str(carried), "carried_row": carried_row, "mark_row": mark, "family": d.get("family"), "why": d.get("why"), "x": mx}
+    # the mark's OWN reading below the READ bar: a STRONG candidate passed both its witnesses (an F clef's body at the top line AND dot ink in both
+    # spaces; a detector G box with ink past the staff both sides) and only lacks the room on its cuts, so the reader's kind for it is the
+    # family's common one. A weak candidate has no reading at all (the family is seen, the kind is not).
+    mark_kind = "bass" if _strong_f(mark) else "treble" if _strong_g(mark) else None
+    return {"kind": str(carried), "carried_row": carried_row, "mark_row": mark, "family": d.get("family"), "why": d.get("why"), "x": mx,
+            "mark_kind": mark_kind}

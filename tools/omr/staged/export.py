@@ -636,8 +636,10 @@ def unread_carry_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     clefs = (v.get("detail") or {}).get("candidate_clefs") or {}
     cands = [{"value": c.get("value"), "support": c.get("support"), "clefs": list(clefs.get(c.get("value")) or ())}
              for c in (v.get("candidates") or ())]
+    det = v.get("detail") or {}
+    clef_chosen = det.get("mark_kind") if det.get("pick") == "mark_read_below_the_bar" else det.get("carried_clef")
     return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.PITCH, "candidates": cands,
-            "chosen": {"value": v.get("value"), "clef": (v.get("detail") or {}).get("carried_clef")}}
+            "chosen": {"value": v.get("value"), "clef": clef_chosen, "pick": det.get("pick")}}
 
 
 def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
@@ -6109,14 +6111,19 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     partial, claimed_gap_plan, _kept_gap = _choose_partial(None)
                     if _kept_gap:
                         counters["claimed_gap_kept_as_gap"] = counters.get("claimed_gap_kept_as_gap", 0) + 1
-                    if red and partial["ok"] and partial["gap_rows"] > 0 and gap_unread_only_enabled():
-                        # ROADMAP 2.374 (a), "never lose a note that was written": a bar the OLD planner could not keep in part is WRITTEN red, every
-                        # event. The narrower gap makes such a bar plannable, and a plan with read heads left in its gap writes LESS than the red bar.
-                        # Where the old choice (its sliver plan too) was a red bar, the red bar stands (counted).
+                    if gap_unread_only_enabled():
+                        # ROADMAP 2.374 (a), "a note that was written stays written": the narrower gap may only add read heads to what the bar
+                        # writes. Where the OLD choice (the margin window, its sliver plan too) would have written MORE rows -- a red bar writes
+                        # every event, a partial plan the rows outside its gap -- the old choice stands, counted. (The planner's own cases: a
+                        # narrower gap leaves `want - kept` not positive and the plan is refused, the way a bare tol=0 probe lost a note on Litolff p7.)
                         _old, _old_claimed, _ = _choose_partial(False)
-                        if not _old["ok"]:
+                        _all = _bar_event_rows(events)
+
+                        def _rows_of(p: Dict[str, Any]) -> int:
+                            return p["written_rows"] if p["ok"] else (_all if red else 0)
+                        if _rows_of(_old) > _rows_of(partial):
                             partial, claimed_gap_plan = _old, _old_claimed
-                            counters["gap_unread_only_kept_red_bar"] = counters.get("gap_unread_only_kept_red_bar", 0) + 1
+                            counters["gap_unread_only_kept_old_choice"] = counters.get("gap_unread_only_kept_old_choice", 0) + 1
                     if partial_bars is not None:
                         partial_bars.append({
                             **_bar_ids(run, i, emitted),
@@ -8064,7 +8071,7 @@ def _attach_unplaced(rec: Record, runs: Dict[str, StaffRun],
         _name, x, _y, w, _h = v
         cell.unplaced.append({"sub": sub, "reason": reason,
                               "x": float(x) + float(w) / 2.0,
-                              "w": float(w)})
+                              "w": float(w), "y": float(_y), "h": float(_h)})      # ROADMAP 2.374 (a): y, h say whether the box is a read head's own ink
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -8359,13 +8366,20 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
     gap_xs = [float(u["x"]) for u in unplaced]
     gap_boxes: List[Tuple[float, float]] = []
     if (gap_unread_only_enabled() if unread_only is None else unread_only) and unplaced:
-        # ROADMAP 2.374 (a): the gap is the REAL unread boxes' own ink (edges, no margin). `x` is a box's centre and `w` its width. Where
-        # only scraps stand in the bar they still LOCATE the gap (the bar does not add up and nothing else says where), edges only.
-        # WHY THE 0.6-HEAD MARGIN WAS THERE (the 2.117 WIP commit efdb441d5 wrote it, no measurement behind it): `x` is a CENTRE, so the
-        # margin stood in for the box's half-width and a little slack. With the edges in hand it only swallowed a read head beside the box.
-        use = [u for u in unplaced if not _gap_box_is_scrap(u.get("reason"))] or list(unplaced)
+        # ROADMAP 2.374 (a): the gap is the REAL unread boxes' own span (their edges, no margin). `x` is a box's centre and `w` its width.
+        # WHY THE 0.6-HEAD MARGIN WAS THERE: it was written in the 2.117 WIP commit efdb441d5 ("unfinished, unvalidated"), with no measurement
+        # behind it -- `x` is a CENTRE, so the margin stood in for the box's half-width and some slack. Measured on Sean's dropped-at-render
+        # sheets it only swallowed a read head beside the box (16 of 31), or a scrap box stretched the span over one (8).
+        # (1) A refused box lying on a READ head's own ink is that head (a twin; a rest-shaped piece of it): its ink is accounted for by
+        #     the head written, so it marks no unread span. The test is ink: `judged.boxes_overlap`, the one the dropped-head filing uses
+        #     for "a written note on its ink" -- never the box centre.
+        # (2) A scrap (a sliver, a clipped fragment, a piece of a rest: refused as NOT a mark) does not stretch a gap over a read head where a
+        #     real unread box stands in the bar. A bar whose only boxes are scraps still has them to say where the bar is short (nothing else
+        #     does, and 3 such bars on Brahms p10 would turn red whole if they did not), but at their own edges, no margin.
+        own = [u for u in unplaced if not _box_on_a_read_head(u, events)]
+        use = [u for u in own if not _gap_box_is_scrap(u.get("reason"))] or own
         # the box's own half-width, never more than the old margin (a box is where to look, not the mark's ink: a wide box must not swallow a
-        # read head the old window left written), so the new gap is always INSIDE the old one and a written head is never newly dropped
+        # read head the old window left written), so the new gap is always INSIDE the old one
         gap_boxes = [(float(u["x"]) - min(float(u.get("w") or 0.0) / 2.0, tol), float(u["x"]) + min(float(u.get("w") or 0.0) / 2.0, tol)) for u in use]
         gap_xs = [e for b in gap_boxes for e in b]
         tol = 0.0
@@ -8395,6 +8409,24 @@ def _partial_bar_plan(events: List[Dict[str, Any]],
     if gap_boxes:
         out["gap_reasons"] = _gap_row_reasons(unwritten, gap_boxes)
     return out
+
+
+def _box_on_a_read_head(u: Dict[str, Any], events: Sequence[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.374 (a): whether a refused box (`Cell.unplaced`: x centre, w, and y, h where filed) lies on the ink of a head this bar READ
+    (`judged.boxes_overlap`: the boxes' IoU, or one's centre inside the other). A box with no y, h (a synthetic sliver) is on nothing."""
+    if u.get("y") is None or u.get("h") is None:
+        return False
+    from .judged import boxes_overlap
+    ux, uw = float(u["x"]) - float(u.get("w") or 0.0) / 2.0, float(u.get("w") or 0.0)
+    ub = [ux, float(u["y"]), ux + uw, float(u["y"]) + float(u["h"])]
+    for ev in events:
+        for h in ev.get("noteheads") or ():
+            bb = h.get("bbox")
+            if h.get("glyph") == u.get("sub") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
+                continue
+            if boxes_overlap(ub, [bb[0], bb[1], bb[0] + bb[2], bb[1] + bb[3]])[0]:
+                return True
+    return False
 
 
 def _gap_row_reasons(unwritten: Sequence[Dict[str, Any]], boxes: Sequence[Tuple[float, float]]) -> Dict[str, int]:

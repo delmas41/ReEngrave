@@ -2376,11 +2376,16 @@ def carry_clef_past_unread_mark(log: Log, staff: Subject) -> List[Proposal]:
         if cur is None or cur.id != v.id:
             continue
         d = dict(v.detail or {})
-        pitch = d.get("carried_pitch")
+        # the pick, among EVALUATE's own candidates only: where the reader saw the mark as a clef of a kind and only lacked room on its cuts
+        # (a STRONG candidate: both witnesses passed), that below-the-bar reading; else the clef that holds
+        pitch, pick = d.get("carried_pitch"), "carried_clef"
+        if d.get("mark_pitch") is not None and any(str(c.value) == str(d.get("mark_pitch")) for c in (v.candidates or ())):
+            pitch, pick = d.get("mark_pitch"), "mark_read_below_the_bar"
         if pitch is None or not any(str(c.value) == str(pitch) for c in (v.candidates or ())):
             continue
         out.append(Proposal(subject=v.subject, value=pitch, reason="clef_carried_past_unread_mark", basis=tuple(v.basis or ()), witnesses=(),
-                            detail={"carried_clef": d.get("carried_clef"), "candidate_clefs": d.get("candidate_clefs"),
+                            detail={"carried_clef": d.get("carried_clef"), "carried_pitch": d.get("carried_pitch"), "mark_kind": d.get("mark_kind"),
+                                    "mark_pitch": d.get("mark_pitch"), "pick": pick, "candidate_clefs": d.get("candidate_clefs"),
                                     "unread_mark": d.get("unread_mark"), "position": d.get("position")}))
     return out
 
