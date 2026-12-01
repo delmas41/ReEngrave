@@ -187,6 +187,12 @@ machine-readable form.
 - **Every beam lies within one bar** (Sean, 2026-11-04: *"Every beam is within a bar - horizontal is easy. Vertical is hard because beams can be outside of a cell or show up in multiple cells."*; scope: both acceptance plates, Brahms and Litolff): a beamed group never crosses a barline, so a beam's joined stems are in one bar. The hard direction is VERTICAL: a beam can stand above or below its own cell, or appear in two cells' padded crops; read it on the page and dedupe by page stroke, never trust one cell's piece (ROADMAP 2.260c M4).
 - An articulation belongs to the note whose notehead side faces it, opposite
   the stem (ROADMAP 2.12f).
+- **A hairpin begins where it is printed in the bar, whatever the ties do**
+  (Sean, 2026-12-01, asked "when a tie ends exactly where a hairpin starts, does
+  the hairpin always begin on that tied note?": *"the hairpin begins wherever it
+  is locationally in the bar - irregardless of ties"*; scope: general; ROADMAP
+  2.377). A tie touching a hairpin's point says nothing about where the hairpin
+  starts; its start is its own point's place in the bar.
 - A hairpin sits UNDER its staff, so a note between a staff and the hairpin
   beneath it belongs to that staff; a note BELOW the hairpin belongs to the
   staff below (Sean, 2026-10-31: *"hairpins are always below the staff any
