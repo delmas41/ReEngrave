@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-01 -- ROADMAP 2.378 stage 3 landing: the claim-order bench
+STAGED test tooling (`claim_order_bench.py`, `claim_order bench PLATE PAGE --order ... --move NAME --before OTHER`) plus one ADJUDICATE wiring change (`ink_consult.tier_of` / `held_by_earlier(order_rank=)`, `adjudicators/stroke_owner._ink_consult`: the consult follows the claim order in force; default order unchanged, exported file and settle identical to main on Brahms p8 and Litolff p2). The bench replays one saved page under two ownership orders in about a minute and reports written-file changes by place, Sean's judged marks, his claim tiles and the strokes that changed owner. No test re-run at landing: the merged tree is the tested branch tip (Sean 2026-12-01: tests only when necessary).
+
 ## 2026-12-01 -- ROADMAP 2.378 stage 2 landing: the settle reads its rank from the one list (output identical)
 STAGED ADJUDICATE (`adjudicators/stroke_owner._rank`, `_settle_view`, `_page_ledger`; `stroke_owner.own_strokes(rank=)`; `page_ledger.pool(rank=)`; `claim_order.ranking`, `order_from_names`, `load_order_file`). The owner of a stroke is ranked by `claim_order.CLAIM_ORDER` instead of `TIERS` + key string; the default reproduces today's order (Brahms p8 and Litolff p2 re-adjudicated from saved slices: exported file and every settle verdict byte-identical to main). `OMR_CLAIM_ORDER_FILE` hands the settle another order, for the bench only. Control: Sean's Brahms tile 17 goes to the barline when the barline is listed first. Gate (Sean 2026-12-01): the test files that touch the settle and the list on the merged tree, `wiring --check` 0 unaccounted; whole fast tier NOT run at this landing.
 
