@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-11-30 -- lane_report slices keyed by page list (tooling only, no flag, no exported byte)
+
+`ensure_slices` now cuts each page list into its own folder (`<plate>-keyed/<hash>`), built in a temp folder and renamed whole; a complete slice is never rewritten, an old-layout slice is read only on an exact stamp match, and more than 6 keyed slices prune the least recently used idle over 12 h. Fixes two overlapping runs reading each other's half-written slice.
+
 ## 2026-11-30 -- 2.371 round 2 on `lane-2.371-r2` (all flags still OFF)
 
 The nine notes part 3 stopped writing are head boxes on a tremolo slash's / an accidental's ink (the slashed stem's own note is read at its other end):
