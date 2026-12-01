@@ -1,0 +1,181 @@
+{
+ "flags": [
+  [
+   "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_ARC_END_AT_STEM_INK",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_ARC_END_AT_REACHED_COLUMN",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    3,
+    5,
+    7,
+    12,
+    13,
+    15
+   ],
+   "counts": {
+    "slur": {
+     "gained": 17,
+     "lost": 3,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 8,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    4670,
+    4670
+   ],
+   "paired": 4670,
+   "red_bars": [
+    135,
+    135
+   ],
+   "notes_not_written": [
+    1846,
+    1846
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 7345,
+     "same": 7326,
+     "differ": 19,
+     "first_differ": [
+      "glyph/12/1/0/9/12",
+      "glyph/12/1/0/9/5",
+      "glyph/12/1/0/9/6",
+      "glyph/12/1/0/9/8",
+      "glyph/13/0/3/1/2",
+      "glyph/5/0/0/1/2",
+      "glyph/5/0/0/1/8",
+      "glyph/5/0/0/1/9",
+      "glyph/5/0/4/2/1",
+      "glyph/5/0/4/2/2"
+     ]
+    },
+    "on": {
+     "stored": 7345,
+     "same": 7326,
+     "differ": 19,
+     "first_differ": [
+      "glyph/12/1/0/9/12",
+      "glyph/12/1/0/9/5",
+      "glyph/12/1/0/9/6",
+      "glyph/12/1/0/9/8",
+      "glyph/13/0/3/1/2",
+      "glyph/5/0/0/1/2",
+      "glyph/5/0/0/1/8",
+      "glyph/5/0/0/1/9",
+      "glyph/5/0/4/2/1",
+      "glyph/5/0/4/2/2"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 244,
+    "matched": {
+     "off": {
+      "key": 393,
+      "place_no_mark": 21,
+      "place": 6
+     },
+     "on": {
+      "key": 393,
+      "place_no_mark": 21,
+      "place": 6
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    365.2,
+    367.0
+   ],
+   "unjudged": {
+    "n": 29,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {
+     "slur": 20,
+     "tie": 8,
+     "words": 1
+    },
+    "places": [
+     "litolff p3 3/0/1/1  slur gained stop",
+     "litolff p3 3/0/1/1  tie gained start",
+     "litolff p3 3/0/1/2  slur lost stop",
+     "litolff p3 3/0/1/2  tie gained stop",
+     "litolff p3 3/0/4/1  slur lost start",
+     "litolff p3 3/0/4/1  tie gained start",
+     "litolff p3 3/0/4/2  slur lost stop",
+     "litolff p3 3/0/4/2  tie gained stop",
+     "litolff p5 5/0/2/4  slur gained start",
+     "litolff p5 5/0/2/5  slur gained stop",
+     "litolff p5 5/0/2/14  slur gained start",
+     "litolff p5 5/0/2/15  slur gained stop",
+     "litolff p5 5/1/0/8  words gained arc: tie or slur unread",
+     "litolff p5 5/1/1/8  slur gained start",
+     "litolff p5 5/1/1/12  slur gained stop",
+     "litolff p7 7/1/6/6  tie gained start",
+     "litolff p7 7/1/6/6  tie gained stop",
+     "litolff p7 7/1/10/2  tie gained start",
+     "litolff p7 7/1/10/3  tie gained stop",
+     "litolff p12 12/1/9/4  slur gained start",
+     "litolff p12 12/1/9/4  slur gained stop",
+     "litolff p15 15/0/2/19  slur gained start",
+     "litolff p15 15/0/2/19  slur gained stop",
+     "litolff p15 15/1/0/14  slur gained start",
+     "litolff p15 15/1/0/14  slur gained stop",
+     "litolff p15 15/1/9/4  slur gained start",
+     "litolff p15 15/1/9/4  slur gained stop",
+     "litolff p15 15/1/9/13  slur gained start",
+     "litolff p15 15/1/9/13  slur gained stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_ARC_SECOND_IS_NOT_BETWEEN: read in staged/adjudicators/ownership.py, staged/arc_claim.py -> ADJUDICATE..EXPORT",
+  "OMR_ARC_END_AT_STEM_INK: read in staged/page_arc_bind.py -> ADJUDICATE..EXPORT",
+  "OMR_ARC_END_AT_REACHED_COLUMN: read in staged/page_arc_bind.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-reengrave-manager-20261124-12f953/35f75218-68a4-4d67-aae9-7c7cdda49059/scratchpad/m/sample-369.json (a development control)"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 406.2
+}

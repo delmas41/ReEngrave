@@ -1,0 +1,10 @@
+lane-2.369-r2 (origin tip a0812f0a6, merged with origin/main 56e733927 in a throwaway checkout, not pushed)
+flags OMR_ARC_SECOND_IS_NOT_BETWEEN + OMR_ARC_END_AT_STEM_INK + OMR_ARC_END_AT_REACHED_COLUMN (OMR_ARC_NEEDS_NO_DETECTOR_BOX is ON by default on main, both arms),
+--plates litolff --from adjudicate --tag 20261127-night --workers 2, 2026-12-01 03:39 - 03:46 (406 s)
+pages: Litolff 3, 5, 7, 12, 13, 15 (the 20261127-night record covers them; a fresh slice was cut)
+RESULT (exported file, lane_report): ties +8, slurs +17 -3, words +1; red bars 135 -> 135; notes not written 1846 -> 1846; nothing else changed.
+  judged right->wrong 0, unwritten->wrong 0 (244 tiles on these pages); judged score TOTAL identical ON and OFF.
+CONTROL: neither arm reproduces the record: 19 of 7345 verdicts differ in both arms alike (same tree, A/B stands).
+NOT DONE: Sean's 48-tile arc score. The lane's scorers were scratch files, not on the branch; the repo's judged scorer found 0 arc answers on these pages
+  ("arc answers scored on the page arc the file writes at their place 0"), and Sean's judged not-arcs (Litolff 2, 6, 9) are on pages not in this set (2, 6, 9),
+  so "not-arcs written = 0" is NOT checked here. 29 changed places (20 slurs, 8 ties, 1 word) are not covered by any judged tile.
