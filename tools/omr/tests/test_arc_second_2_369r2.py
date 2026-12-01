@@ -70,3 +70,20 @@ def test_a_repeated_note_at_one_height_is_never_a_second():
             for e in (by[c["left"]], by[c["right"]]):
                 if abs(by[k]["cy"] - e["cy"]) < 0.3 * min(by[k]["h"], e["h"]):
                     assert not AC.is_second_of(by[k], e)
+
+
+def test_a_refusal_is_never_turned_into_a_tie_by_the_flag_litolff_tile_2():
+    """Sean's Litolff tile 2 is LEDGER LINES, not an arc (`same_pitch_heads_between` OFF). The flag alone would empty its "between" (the head beside the stop is the right geometry for a
+    second) and write a tie -- measured on the 20261127-night replay, 0 of 6 not-arcs written became 1. The head stands on the arc's FAR side, so the OFF refusal stands."""
+    from tools.omr.staged.adjudicators import ownership as OW
+    from tools.omr.tests.test_arc_unwitnessed_2_369 import _tiles
+    t = [x for x in _tiles() if x["plate"] == "litolff" and x["tile"] == 2][0]
+    c = t["calls"][0]
+    by = {h["key"]: h for h in c["heads"] if not h.get("tip")}
+    a, b = by[c["out"]["left"]["head"]], by[c["out"]["right"]["head"]]
+    us = lambda k: c["usable"].get(k, True)          # noqa: E731
+    full = AC.heads_between(a, b, list(by.values()), us, seconds=False)
+    on = AC.heads_between(a, b, list(by.values()), us, seconds=True)
+    assert full and not on                                                      # the control fails without the hold: the flag empties "between"
+    assert OW.second_flag_holds_the_refusal(on, full, by, c["d"], c["out"]["side"])
+    assert not OW.second_flag_holds_the_refusal(on, [], by, c["d"], c["out"]["side"])          # nothing to hold where no head was taken for a second

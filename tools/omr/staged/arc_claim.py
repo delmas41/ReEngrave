@@ -1100,13 +1100,13 @@ def is_second_of(h: Dict[str, Any], e: Dict[str, Any]) -> bool:
     return gap <= SECOND_GAP_WIDTHS and SECOND_STEP_HEIGHTS[0] <= dy <= SECOND_STEP_HEIGHTS[1]
 
 
-def heads_between(a: Dict[str, Any], b: Dict[str, Any], heads: Sequence[Dict[str, Any]], usable: Any = None) -> List[str]:
+def heads_between(a: Dict[str, Any], b: Dict[str, Any], heads: Sequence[Dict[str, Any]], usable: Any = None, seconds: Optional[bool] = None) -> List[str]:
     """Usable heads of the staff strictly between the two bound heads in x, a head in either end's own column (its chord) excepted
     (and, `OMR_ARC_SECOND_IS_NOT_BETWEEN`, the other half of either end's second)."""
     ok = usable or (lambda _k: True)
     lo, hi = (a, b) if a["cx"] <= b["cx"] else (b, a)
     out = []
-    seconds = second_not_between_enabled()
+    seconds = second_not_between_enabled() if seconds is None else seconds
     for h in heads:
         if h["key"] in (a["key"], b["key"]) or not (lo["cx"] < h["cx"] < hi["cx"]):
             continue
