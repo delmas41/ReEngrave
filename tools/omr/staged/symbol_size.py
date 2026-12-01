@@ -224,6 +224,55 @@ def rest_value_by_height(cls: str, ink: Dict[str, Any]) -> Dict[str, Any]:
     return {"act": "revalue", "kind": k["kinds"][0], **detail}
 
 
+#: A STEM IS NOT A REST (rule 1, the "not" half; Sean's judged stems called quarter rests: Brahms rest-height extra sheet tiles 4 and 14,
+#: Litolff whole-rest-or-note sheet tile 22 -- *"the stem of an eighth note"*, *"the stem of a couple of eighth notes"*). A rest's own
+#: ink never holds a straight stroke longer than 3.5 spaces (the longest in 19 judged Brahms quarter rests is 3.19, +10%); a straight
+#: stroke longer is a stem. On the Brahms plate the replayed record's 10 written quarter-rest boxes over 3.37 spaces tall hold such a
+#: stroke in 7 (two of the other three are real-looking rests -- a rest's own horizontal stroke, blobs -- the third has no stroke under
+#: its box) -- so the bound is the stroke, never the box height (3.37 would have held a rest 3.41 tall).
+#: On Litolff the stem of tile 22 stands 3.38 (its scan is shorter), so there the witness is the box: 5.35 = the tallest judged-right
+#: quarter-rest box on that plate (4.86) +10%. Both only HOLD the box unread (rule 8) -- never name what it is.
+REST_STRAIGHT_STROKE_MAX_SP = 3.5
+REST_BOX_MAX_H_SP_BY_EDITION = {"imslp984073": 5.35}
+HOLD_EDITIONS = ("imslp317803", "imslp984073")
+REASON_REST_TALL = "taller_than_one_rest"
+
+
+def hold_edition(identity_detail: Optional[Dict[str, Any]]) -> Optional[str]:
+    """The measured edition (IMSLP id) a hold bound belongs to, or None: no identity row / another edition = the rule says nothing."""
+    path = str((identity_detail or {}).get("edition_path") or "")
+    for e in HOLD_EDITIONS:
+        if e in path:
+            return e
+    return None
+
+
+def rest_box_is_not_one_rest(cls: object, box_h_sp: Optional[float], strokes: Dict[int, Dict[str, Any]], covered: Sequence[int],
+                             edition: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Whether a quarter-rest-class box holds a STEM, not a rest: its own covered ink holds a straight stroke longer than any rest's
+    own (Brahms), or the box stands taller than any rest box judged right on the plate (Litolff). `{"why", "margin"}` with the margin
+    past the bound (staff spaces, positive), else None. Never from a box in a plate whose bound is the stroke; never a value."""
+    if str(cls or "").lower() != "restquarter" or edition is None:
+        return None
+    if edition == "imslp317803":
+        best = None
+        for o in covered:
+            s = strokes.get(o)
+            if s and s.get("kind") == "vertical":
+                ln = float(s.get("length_spaces") or 0.0)
+                if ln > REST_STRAIGHT_STROKE_MAX_SP and (best is None or ln > best):
+                    best = ln
+        if best is not None:
+            return {"why": "a_straight_stroke_longer_than_any_rest", "margin": round(best - REST_STRAIGHT_STROKE_MAX_SP, 3),
+                    "longest_stroke_sp": round(best, 3), "bound_sp": REST_STRAIGHT_STROKE_MAX_SP}
+        return None
+    bound = REST_BOX_MAX_H_SP_BY_EDITION.get(edition)
+    if bound is not None and box_h_sp and box_h_sp > bound:
+        return {"why": "box_taller_than_any_judged_rest", "margin": round(float(box_h_sp) - bound, 3),
+                "box_height_sp": round(float(box_h_sp), 3), "bound_sp": bound}
+    return None
+
+
 # ── rule 2: a notehead box taller than one head ─────────────────────────────────────────────────────────────────────────────────────
 
 #: a box this tall (staff spaces) is twice a head's height: no single head is boxed so tall on the scoped plate (judged-right

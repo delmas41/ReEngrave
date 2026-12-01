@@ -116,3 +116,39 @@ def test_a_head_box_is_never_held():
     assert SS.head_box_taller_than_one_head("noteheadBlack", 1.52) is None      # the tallest judged-right head box
     assert SS.head_box_taller_than_one_head("restQuarter", 3.0) is None
     assert SS.tall_box_hold({}, [], [])["hold"] is False                         # no stroke map: cannot tell, never held
+
+
+# ── a stem is not a rest (the "not" half of rule 1): Sean's three stems written as quarter rests ─────────────────────────────────────
+
+def _not_one_rest(case):
+    strokes = {int(k): v for k, v in case["strokes"].items()}
+    return SS.rest_box_is_not_one_rest(case["class"], case["box_height_sp"], strokes, case["covered"], case["edition"])
+
+
+@pytest.mark.parametrize("i", [0, 1, 2])
+def test_seans_stems_called_quarter_rests_are_held(i):
+    case = FIX["stems"][i]
+    said = _not_one_rest(case)
+    assert said is not None and said["margin"] > 0, case["glyph"]
+
+
+def test_every_judged_quarter_rest_is_kept():
+    """The control that can fail: the replayed judged quarters (and the eighths boxed as quarters) hold no stroke longer than a rest's."""
+    n = 0
+    for c in FIX["rests"]:
+        if c["class"] != "restQuarter":
+            continue
+        n += 1
+        strokes = {int(k): v for k, v in c["strokes"].items()}
+        assert SS.rest_box_is_not_one_rest(c["class"], c["box_height_sp"], strokes, c["covered"], "imslp317803") is None, c["glyph"]
+    assert n >= 20
+
+
+def test_the_scoped_editions_only():
+    case = FIX["stems"][0]
+    strokes = {int(k): v for k, v in case["strokes"].items()}
+    assert SS.rest_box_is_not_one_rest(case["class"], case["box_height_sp"], strokes, case["covered"], None) is None
+    assert SS.rest_box_is_not_one_rest(case["class"], 3.41, {}, [], "imslp317803") is None      # Brahms goes by the stroke, not the box
+    assert SS.hold_edition({"edition_path": "x--imslp984073.pdf"}) == "imslp984073"
+    assert SS.hold_edition({"edition_path": "x--imslp1.pdf"}) is None
+    assert SS.rest_box_is_not_one_rest("rest8th", 6.0, {}, [], "imslp984073") is None       # only the quarter-rest class

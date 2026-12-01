@@ -194,6 +194,8 @@ PARTIAL: Dict[str, Dict[str, str]] = {
         "hollow_head_bare_stem": THRESHOLD, "head_fill_from_ink": THRESHOLD,
         # ROADMAP 2.372: how far inside the ink-height band of the kind it names (staff spaces)
         "rest_value_from_ink_height": THRESHOLD,
+        # ROADMAP 2.372: how far past the longest straight stroke / tallest box any rest has (staff spaces)
+        "taller_than_one_rest": THRESHOLD,
     },
 }
 

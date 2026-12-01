@@ -1887,6 +1887,11 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 if _why is not None:
                     _drop(_why, s)
                     continue
+            if is_rest and dur_v and dur_v["outcome"] == "abstained" and dur_v.get("reason") == "taller_than_one_rest":
+                # ROADMAP 2.372 rule 1 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): a quarter-rest box that is a stem is held, written as an
+                # UNREAD glyph of its bar (red) -- never as a rest, never a silent gap
+                _drop("unread:taller_than_one_rest", s)
+                continue
             _drop(("rest_" if is_rest else "") + "duration_"
                   + (dur_v["outcome"] if dur_v else "absent"), s)
             continue
@@ -8047,7 +8052,7 @@ _DROPPED_HEAD_REASON_WORDS = {
     "duration_narrowed": "value not read", "duration_abstained": "value not read", "duration_absent": "value not read",
     "chord_value_undecided": "chord value not read", "no_pitch": "pitch not read",
     "owned_by_another_staff": "staff not decided", "unread:wide_box_unread": "head not read",
-    "unread:taller_than_one_head": "not one head",
+    "unread:taller_than_one_head": "not one head", "unread:taller_than_one_rest": "not one rest",
     "relocation_inside_owner_view": "its staff drew no head here",
 }
 #: refusals that say the box is not a whole head (the two measured scrap classes) -- never a dropped note

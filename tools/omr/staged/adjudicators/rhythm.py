@@ -3783,7 +3783,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "unknown_head", "rest_class", "unreadable_rest",
              "rest_slot_contradicts_class", "rest_stands_where_no_rest_hangs", "rest_hangs_from_own_line",
              "owned_by_another_staff", "not_a_note_mark", "refused_as_a_notehead", "wide_box_unread",
-             "rest_value_from_ink_height", "taller_than_one_head",       # ROADMAP 2.372 (both OFF by default)
+             "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all OFF by default)
              "stem_readers_disagree",
              "dot_ink_no_box"),       # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
     mode=Mode.ADDITIVE,
@@ -5137,6 +5137,9 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
                              **{**detail, "slot_prefers": other_name})
 
     # ROADMAP 2.372 rule 1 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`, default OFF): the rest's own ink height names its value.
+    held = _rest_box_is_a_stem(ev, row, space, detail)
+    if held is not None:
+        return held
     by_ink = _rest_value_from_ink_height(ev, row, len(dots), used, detail)
     if by_ink is not None:
         return by_ink
@@ -5145,6 +5148,42 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
         value={"beats": total, "written": total, "dots": len(dots),
                "beam_levels": 0, "is_rest": True},
         reason="rest_class", used=tuple(used), detail=detail)
+
+
+def _rest_box_is_a_stem(ev: Evidence, row, space: Optional[float], detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.372 rule 1, the "not" half (flag `OMR_REST_VALUE_BY_INK_HEIGHT`, default OFF). STAGED ADJUDICATE.
+
+    Sean, 2026-11-30: boxes *"can help us tell what something is not"*. A quarter-rest box whose own ink is a straight stroke longer
+    than any rest's (Brahms), or whose box stands taller than any rest box he judged right on the plate (Litolff), is a stem, not a rest
+    (his tiles: *"the stem of an eighth note"*, *"the stem of a couple of eighth notes"*): HELD -- the duration abstains
+    (`taller_than_one_rest`, the margin filed), so EXPORT writes no quarter rest there and the bar is marked unread (rule 8). Never says
+    what the box is. None = the rule says nothing."""
+    from .. import symbol_size as _SS
+    if not _SS.rest_enabled() or not space or space <= 0:
+        return None
+    ident = ev.rows(Q.DOCUMENT_IDENTITY, subject=DOCUMENT)
+    edition = _SS.hold_edition(ident[-1].detail) if ident else None
+    if edition is None or str(row.value).lower() != "restquarter":
+        return None
+    gs = ev.rows(Q.GLYPH_STROKES)
+    covered = [int(o) for o in gs[-1].value] if gs and isinstance(gs[-1].value, (list, tuple)) else []
+    from ..record import STROKE_GLYPH_BASE
+    cell = ev.subject.at(Kind.CELL)
+    strokes: Dict[int, Dict[str, Any]] = {}
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        if g is not None and STROKE_GLYPH_BASE <= g < 400_000:
+            strokes[g - STROKE_GLYPH_BASE] = {**(r.detail or {}), "kind": str(r.value)}
+    box = ev.rows(Q.GLYPH_BOX)
+    box_h = float(box[-1].value[4]) / space if box and isinstance(box[-1].value, (list, tuple)) and len(box[-1].value) >= 5 else None
+    said = _SS.rest_box_is_not_one_rest(row.value, box_h, strokes, covered, edition)
+    if said is None:
+        return None
+    detail["not_one_rest"] = said
+    return _margins.attach(
+        Ruling.abstain(_SS.REASON_REST_TALL, **detail),
+        margin=said["margin"], axis="straight_stroke_or_box_spaces", unit="staff spaces", band={"rest": [0.0, said["bound_sp"]]},
+        would_choose=("not_one_rest",))
 
 
 def _rest_value_from_ink_height(ev: Evidence, row, n_dots: int, used: List[str], detail: Dict[str, Any]) -> Optional[Ruling]:
