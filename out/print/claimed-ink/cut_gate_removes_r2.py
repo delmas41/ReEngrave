@@ -14,14 +14,17 @@ from tools.omr.staged import lane_report as LR  # noqa: E402
 from tools.omr.preprocessing import render_page  # noqa: E402
 
 RAW = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/out-2.373/work")
-ITEMS = [("litolff", "glyph/4/0/4/8/5", "note", "C5 half"),
+# NOTE: the measure's gate_removed.py missed notes written blue (GUESSED) in the ON arm, so 6 of its 15 Litolff "removals"
+# (p6 G4 x3, F3 half, p9 F5 and A-flat5) are still written ON, with a sharp added; this sheet uses notes whose glyph key is
+# in OFF's MusicXML and in no note of ON's (checked by place too: no twin under another key).
+ITEMS = [("litolff", "glyph/4/0/4/8/5", "note", "C5 half, tied both ways"),
          ("litolff", "glyph/4/1/0/12/16", "rest", "quarter rest"),
-         ("litolff", "glyph/6/0/2/10/3", "note", "G4 eighth"),
-         ("litolff", "glyph/6/0/2/10/5", "note", "G4 eighth"),
-         ("litolff", "glyph/6/0/2/10/10", "note", "G4 eighth"),
-         ("litolff", "glyph/6/0/3/12/3", "note", "F3 half"),
-         ("litolff", "glyph/9/0/1/0/4", "note", "F5 eighth"),
-         ("litolff", "glyph/9/0/1/0/6", "note", "A-flat5 eighth"),
+         ("litolff", "glyph/4/0/3/0/7", "note", "A-flat3 half, bar before the tie"),
+         ("litolff", "glyph/2/0/7/4/12", "note", "C5 quarter"),
+         ("litolff", "glyph/4/0/3/1/2", "note", "A-flat2 half, tie start"),
+         ("litolff", "glyph/4/0/3/1/3", "note", "A-flat3 half, tie start"),
+         ("litolff", "glyph/8/0/5/12/1", "note", "C-sharp4 half"),
+         ("litolff", "glyph/8/0/5/14/1", "note", "C4 half"),
          ("brahms", "glyph/12/0/11/0/14", "note", "B-flat3 half")]
 HW, HH = 8, 4.2   # window half-width / half-height in staff spaces
 W, B = 560, 7
