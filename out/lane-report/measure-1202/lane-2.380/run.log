@@ -1,0 +1,22 @@
+  gather brahms off pages [0, 10, 11] ...
+  gather brahms on pages [0, 10, 11] ...
+LANE REPORT  OMR_KEY_CHANGE_MIDLINE (OFF=0 ON=1)  --from gather
+  OMR_KEY_CHANGE_MIDLINE: read in staged/adjudicate.py, staged/adjudicators/key_change.py, staged/consequences.py, staged/export.py ... -> GATHER
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1202/sample-A.json (a development control)
+  cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms
+
+brahms  pages [10, 11]  (1581 notes+rests OFF, 1581 ON, 1581 paired)
+  file:   ties +2 | slurs -2 | pitches ~74 | words +10 | clefs +9 -6 | keys +7 -6 | meters +9 -6
+  red bars 27 -> 27 | notes not written 934 -> 934
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (215 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 5 (at another id than asked 2) | by id key, no position 380 | position but no mark here 29
+  NOT JUDGED: 88 changed places no tile of Sean's covers (0 are covered; 43 have no page place): pitch 74, slur 2, tie 2, words 10 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 10 (9 from the changes, 1 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 3691 s
+EXIT 0
+DONE

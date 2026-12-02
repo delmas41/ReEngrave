@@ -1,0 +1,15 @@
+Touched-pages measure 2026-12-02 (measure only; no reader code changed; nothing landed)
+Method: each lane = origin/<lane> merged with origin/main (only docs conflicted: data-flow.md / ink-rules.md, took main's, generated docs).
+lane_report --from gather --cell-map master, Brahms only, LANE_REPORT_SAMPLE one-off page list, flag OFF vs ON, exported MusicXML.
+Not the frozen sample. Lane B ran without the lock (coordinator's word), 1 worker. Raw: ~/Desktop/ReEngrave-measure-raw-1202/.
+
+A. lane-2.380 OMR_KEY_CHANGE_MIDLINE, Brahms p10, p11
+ file: no note gained/lost; p10 74 pitches rewritten (F->F#, Bb->B natural; P2 P4 P5 P10-P14), 10 key words gained, 2-sharp key now at m18 (was m23)
+       p11: one slur stop -> tie stop (same pitch across the page turn). ties +2 slurs -2.
+ judged right->wrong 0, unwritten->wrong 0 (OFF and ON totals identical). red bars 27 -> 27.
+ NOT changed: P1 P3 P6-P9 (no key change written). P4 m18 holds two key elements (-3 and 2) in ON: look.
+
+B. lane-2.376-r2 OMR_BARLINE_INK_FIRST, Brahms p3, p10, p25
+ file: no note gained/lost; 37 pitches changed (p3 P4 m21-28: 33, bass clef now at m21 not m30, unjudged, needs a crop look;
+       p10 P4 m40-44: 5 now Bb2 not B2, bass clef at m41 not m45), blue -22 (p10 staff 3), words -5 ("clef?" on p10).
+ p25: nothing changed (no note, clef or key). judged right->wrong 0, unwritten->wrong 0 (totals identical). red bars 44 -> 44.
