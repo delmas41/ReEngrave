@@ -1,0 +1,1132 @@
+[
+{
+"plate": "brahms",
+"page": 2,
+"glyph": "glyph/2/0/13/3/2",
+"box": [
+3407.451171875,
+3739.80859375,
+3437.919921875,
+3773.32421875
+],
+"cls": "noteheadHalfOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 2,
+"glyph": "glyph/2/0/8/0/13",
+"box": [
+965.07275390625,
+2298.3173828125,
+1008.95458984375,
+2355.97607421875
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"stem_value_follows",
+{
+"beats": 3.0,
+"written": 3.0,
+"dots": 1,
+"beam_levels": 0,
+"head_fill": "half",
+"shared_stem": "obs:065079"
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"glyph": "glyph/3/1/11/0/16",
+"box": [
+953.56103515625,
+6559.66650390625,
+996.27197265625,
+6586.36083984375
+],
+"cls": "noteheadHalfInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 3.0,
+"written": 3.0,
+"dots": 1,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"glyph": "glyph/3/1/13/5/2",
+"box": [
+3478.77,
+6952.725,
+3515.4,
+6984.915
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 4,
+"glyph": "glyph/4/0/0/6/9",
+"box": [
+3472.51,
+485.60249999999996,
+3508.8625,
+516.6825
+],
+"cls": "noteheadBlackOnLine",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 4,
+"glyph": "glyph/4/0/9/9/5",
+"box": [
+4852.7,
+2817.6,
+4889.0,
+2847.575
+],
+"cls": "noteheadBlackInSpace",
+"cut": "tall_stroke",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 4,
+"glyph": "glyph/4/1/12/8/16",
+"box": [
+5003.3225,
+6816.25,
+5040.3825,
+6843.2275
+],
+"cls": "noteheadBlackInSpace",
+"cut": "tall_stroke",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 12,
+"glyph": "glyph/12/1/6/7/1",
+"box": [
+4332.5225,
+5495.95,
+4369.985,
+5530.36
+],
+"cls": "noteheadBlackInSpace",
+"cut": "tall_stroke",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"glyph": "glyph/15/1/10/8/13",
+"box": [
+4085.25,
+6397.35,
+4113.3,
+6420.45
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"stem_value_follows",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0,
+"head_fill": "black",
+"shared_stem": "obs:064580"
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"glyph": "glyph/15/1/9/5/4",
+"box": [
+2816.65,
+6232.075,
+2862.3,
+6265.075
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"stem_value_follows",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0,
+"head_fill": "black",
+"shared_stem": "obs:064381"
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"glyph": "glyph/15/1/9/6/15",
+"box": [
+3080.975,
+6151.225,
+3125.25,
+6173.775
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"stem_value_follows",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0,
+"head_fill": "black",
+"shared_stem": "obs:064394"
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"glyph": "glyph/15/1/9/6/7",
+"box": [
+3091.15,
+6168.825,
+3124.425,
+6195.225
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"stem_value_follows",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0,
+"head_fill": "black",
+"shared_stem": "obs:064394"
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"glyph": "glyph/16/0/10/2/5",
+"box": [
+1767.35,
+2741.2,
+1795.95,
+2774.2
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 18,
+"glyph": "glyph/18/0/3/1/34",
+"box": [
+1627.66259765625,
+1264.650390625,
+1658.19091796875,
+1304.408203125
+],
+"cls": "noteheadHalfOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"glyph": "glyph/19/1/1/6/16",
+"box": [
+3842.5325,
+4370.5275,
+3875.2325,
+4413.31
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 21,
+"glyph": "glyph/21/1/3/2/5",
+"box": [
+2065.6,
+4838.35,
+2103.55,
+4872.725
+],
+"cls": "noteheadBlackOnLine",
+"cut": "tall_stroke",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 23,
+"glyph": "glyph/23/0/8/2/15",
+"box": [
+1948.425,
+2567.0,
+1982.8,
+2588.45
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "brahms",
+"page": 23,
+"glyph": "glyph/23/1/2/4/16",
+"box": [
+2849.7925,
+4448.415,
+2881.15,
+4475.3325
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 3,
+"glyph": "glyph/3/0/0/5/12",
+"box": [
+1360.095,
+409.235,
+1385.98,
+426.75
+],
+"cls": "noteheadHalfOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"glyph": "glyph/6/0/2/10/7",
+"box": [
+2101.0,
+724.935,
+2120.845,
+743.835
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"glyph": "glyph/6/0/6/12/5",
+"box": [
+2455.01,
+1286.225,
+2477.5325,
+1327.49
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"glyph": "glyph/6/1/0/5/10",
+"box": [
+1504.2,
+2035.48,
+1527.24,
+2047.6399999999999
+],
+"cls": "noteheadBlackOnLine",
+"cut": "none",
+"dur": [
+"narrowed",
+"beams_ambiguous",
+null
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"glyph": "glyph/6/1/3/9/4",
+"box": [
+2167.355,
+2424.925,
+2189.365,
+2446.005
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"chord_mate_shares_the_stem",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0,
+"reconciled_by_chord_mate": true
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 8,
+"glyph": "glyph/8/0/3/5/3",
+"box": [
+946.8925,
+839.9025,
+975.085,
+858.015
+],
+"cls": "noteheadHalfInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 12,
+"glyph": "glyph/12/1/8/7/0",
+"box": [
+1741.03,
+3322.3475,
+1765.6,
+3343.1375
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"chord_mate_shares_the_stem",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0,
+"reconciled_by_chord_mate": true
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 13,
+"glyph": "glyph/13/0/10/5/1",
+"box": [
+1286.635,
+1883.32,
+1309.11,
+1903.16
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"bar_disagrees_with_decided",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0,
+"reconciled_by_chord_mate": true
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 13,
+"glyph": "glyph/13/0/9/14/10",
+"box": [
+2366.7325,
+1750.595,
+2385.0025,
+1772.33
+],
+"cls": "noteheadHalfOnLine",
+"cut": "tall_stroke",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 13,
+"glyph": "glyph/13/1/6/6/2",
+"box": [
+1286.875,
+2991.035,
+1311.055,
+3001.73
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 14,
+"glyph": "glyph/14/1/0/11/3",
+"box": [
+2065.8525,
+2135.745,
+2091.84,
+2157.48
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 14,
+"glyph": "glyph/14/1/2/16/4",
+"box": [
+2541.2775,
+2496.7825,
+2569.3125,
+2517.2575
+],
+"cls": "noteheadHalfOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 14,
+"glyph": "glyph/14/1/3/11/4",
+"box": [
+2079.24,
+2625.6,
+2096.2,
+2648.16
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 14,
+"glyph": "glyph/14/1/3/12/1",
+"box": [
+2180.0,
+2640.8,
+2198.56,
+2662.24
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"glyph": "glyph/15/0/10/15/0",
+"box": [
+1983.775,
+1934.915,
+2010.7075,
+1945.7825
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"glyph": "glyph/15/0/2/13/0",
+"box": [
+1805.6325,
+717.4425,
+1829.8875,
+729.0975
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"glyph": "glyph/15/0/7/19/0",
+"box": [
+2362.165,
+1521.245,
+2384.175,
+1532.715
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"glyph": "glyph/15/0/9/18/0",
+"box": [
+2275.815,
+1805.0725,
+2298.495,
+1816.0975
+],
+"cls": "noteheadBlackInSpace",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"glyph": "glyph/15/1/0/7/0",
+"box": [
+1240.155,
+2124.79,
+1268.3475,
+2145.895
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"stem_value_follows",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0,
+"head_fill": "black",
+"shared_stem": "obs:052836"
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"glyph": "glyph/15/1/2/1/5",
+"box": [
+691.575,
+2510.2525,
+715.2,
+2531.2
+],
+"cls": "noteheadBlackInSpace",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 16,
+"glyph": "glyph/16/0/10/15/3",
+"box": [
+2351.0575,
+1823.5575,
+2367.595,
+1840.41
+],
+"cls": "noteheadBlackOnLine",
+"cut": "short_upright",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 2.0,
+"written": 2.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+},
+{
+"plate": "litolff",
+"page": 16,
+"glyph": "glyph/16/1/10/13/1",
+"box": [
+2530.84,
+3615.32,
+2555.16,
+3636.44
+],
+"cls": "noteheadBlackOnLine",
+"cut": "none",
+"dur": [
+"decided",
+"head_and_marks",
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+}
+],
+"nn": [
+"decided",
+"notehead",
+false
+]
+}
+]
