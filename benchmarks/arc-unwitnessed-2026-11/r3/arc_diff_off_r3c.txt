@@ -1,0 +1,2 @@
+brahms: red_off 0, red_on 0, slur -> tie 3, slur gained 16, slur lost 6, tie gained 10
+litolff: red_off 0, red_on 0, slur gained 13, slur lost 3, tie -> slur 2, tie gained 8
