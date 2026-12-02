@@ -1,0 +1,345 @@
+{
+ "flags": [
+  [
+   "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_ARC_END_AT_STEM_INK",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_ARC_END_AT_REACHED_COLUMN",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_ARC_OWN_END_IS_NOT_A_NOTE",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "counts": {
+    "slur": {
+     "gained": 13,
+     "lost": 5,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 10,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 2,
+     "lost": 0,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    7085,
+    7085
+   ],
+   "paired": 7085,
+   "red_bars": [
+    168,
+    168
+   ],
+   "notes_not_written": [
+    2484,
+    2484
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 11271,
+     "same": 11232,
+     "differ": 39,
+     "first_differ": [
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4",
+      "glyph/4/1/0/12/1"
+     ]
+    },
+    "on": {
+     "stored": 11271,
+     "same": 11232,
+     "differ": 39,
+     "first_differ": [
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4",
+      "glyph/4/1/0/12/1"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 356,
+    "matched": {
+     "off": {
+      "key": 416,
+      "place": 24,
+      "place_moved_id": 2,
+      "place_no_mark": 3
+     },
+     "on": {
+      "key": 416,
+      "place": 24,
+      "place_moved_id": 2,
+      "place_no_mark": 3
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    775.7,
+    770.3
+   ],
+   "unjudged": {
+    "n": 30,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {
+     "slur": 18,
+     "tie": 10,
+     "words": 2
+    },
+    "places": [
+     "litolff p3 3/0/1/1  slur gained stop",
+     "litolff p3 3/0/1/1  tie gained start",
+     "litolff p3 3/0/1/2  slur lost stop",
+     "litolff p3 3/0/1/2  tie gained stop",
+     "litolff p3 3/0/4/1  slur lost start",
+     "litolff p3 3/0/4/1  tie gained start",
+     "litolff p3 3/0/4/2  slur lost stop",
+     "litolff p3 3/0/4/2  tie gained stop",
+     "litolff p6 6/1/5/10  slur gained start",
+     "litolff p6 6/1/5/11  slur gained stop",
+     "litolff p7 7/0/2/1  words gained arc: tie or slur unread",
+     "litolff p7 7/1/6/6  tie gained start",
+     "litolff p7 7/1/6/6  tie gained stop",
+     "litolff p7 7/1/10/2  tie gained start",
+     "litolff p7 7/1/10/3  tie gained stop",
+     "litolff p9 9/0/3/4  words gained arc: tie or slur unread",
+     "litolff p10 10/1/4/6  slur lost start",
+     "litolff p10 10/1/4/6  tie gained start",
+     "litolff p10 10/1/4/7  slur lost stop",
+     "litolff p10 10/1/4/7  tie gained stop",
+     "litolff p11 11/0/0/8  slur gained start",
+     "litolff p11 11/0/0/10  slur gained stop",
+     "litolff p11 11/0/5/12  slur gained start",
+     "litolff p11 11/0/5/14  slur gained stop",
+     "litolff p11 11/1/0/4  slur gained start",
+     "litolff p11 11/1/0/5  slur gained stop",
+     "litolff p11 11/1/1/0  slur gained start",
+     "litolff p11 11/1/1/1  slur gained stop",
+     "litolff p11 11/1/2/4  slur gained start",
+     "litolff p11 11/1/2/5  slur gained stop"
+    ]
+   }
+  },
+  "brahms": {
+   "pages": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    8,
+    12,
+    14,
+    19,
+    25,
+    26
+   ],
+   "counts": {
+    "tie": {
+     "gained": 8,
+     "lost": 0,
+     "changed": 0
+    },
+    "slur": {
+     "gained": 2,
+     "lost": 6,
+     "changed": 0
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 2
+    },
+    "words": {
+     "gained": 3,
+     "lost": 0,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    8910,
+    8910
+   ],
+   "paired": 8910,
+   "red_bars": [
+    141,
+    141
+   ],
+   "notes_not_written": [
+    3857,
+    3857
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 16150,
+     "same": 16130,
+     "differ": 20,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/25/0/11/0/0",
+      "glyph/25/0/11/0/10",
+      "glyph/25/0/11/1/1",
+      "glyph/25/0/11/1/2",
+      "glyph/25/0/11/1/4",
+      "glyph/25/0/11/1/5",
+      "glyph/26/0/9/6/1",
+      "glyph/4/0/13/5/0"
+     ]
+    },
+    "on": {
+     "stored": 16150,
+     "same": 16130,
+     "differ": 20,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/25/0/11/0/0",
+      "glyph/25/0/11/0/10",
+      "glyph/25/0/11/1/1",
+      "glyph/25/0/11/1/2",
+      "glyph/25/0/11/1/4",
+      "glyph/25/0/11/1/5",
+      "glyph/26/0/9/6/1",
+      "glyph/4/0/13/5/0"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 277,
+    "matched": {
+     "off": {
+      "key": 384,
+      "place": 22,
+      "place_moved_id": 4,
+      "place_no_mark": 12
+     },
+     "on": {
+      "key": 384,
+      "place": 22,
+      "place_moved_id": 4,
+      "place_no_mark": 12
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    1495.2,
+    1504.1
+   ],
+   "unjudged": {
+    "n": 21,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {
+     "tie": 8,
+     "slur": 8,
+     "pitch": 2,
+     "words": 3
+    },
+    "places": [
+     "brahms p8 8/0/1/2  words gained slur from unread note",
+     "brahms p8 8/0/1/4  words gained slur from unread note",
+     "brahms p8 8/0/1/6  tie gained start",
+     "brahms p8 8/0/1/7  pitch changed G-15 (was G5)",
+     "brahms p8 8/0/1/7  tie gained stop",
+     "brahms p8 8/0/2/5  words gained arc from unread note",
+     "brahms p12 12/0/12/6  slur gained start",
+     "brahms p12 12/0/12/7  slur gained stop",
+     "brahms p19 19/0/1/5  slur lost start",
+     "brahms p19 19/0/1/5  slur lost start",
+     "brahms p19 19/0/1/5  tie gained start",
+     "brahms p19 19/0/1/5  tie gained start",
+     "brahms p19 19/0/1/6  pitch changed B4 (was B-14)",
+     "brahms p19 19/0/1/6  slur lost stop",
+     "brahms p19 19/0/1/6  slur lost stop",
+     "brahms p19 19/0/1/6  tie gained stop",
+     "brahms p19 19/0/1/6  tie gained stop",
+     "brahms p26 26/0/5/0  slur lost start",
+     "brahms p26 26/0/5/0  tie gained start",
+     "brahms p26 26/0/5/1  slur lost stop",
+     "brahms p26 26/0/5/1  tie gained stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_ARC_SECOND_IS_NOT_BETWEEN: read in staged/adjudicators/ownership.py, staged/arc_claim.py -> ADJUDICATE..EXPORT",
+  "OMR_ARC_END_AT_STEM_INK: read in staged/page_arc_bind.py -> ADJUDICATE..EXPORT",
+  "OMR_ARC_END_AT_REACHED_COLUMN: read in staged/page_arc_bind.py -> ADJUDICATE..EXPORT",
+  "OMR_ARC_OWN_END_IS_NOT_A_NOTE: read in staged/page_arc_bind.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/sample-2.369-r3.json (a development control)"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 2454.4
+}

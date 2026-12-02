@@ -1,0 +1,51 @@
+litolff p3 3/0/1/1  slur gained stop
+litolff p3 3/0/1/1  tie gained start
+litolff p3 3/0/1/2  slur lost stop
+litolff p3 3/0/1/2  tie gained stop
+litolff p3 3/0/4/1  slur lost start
+litolff p3 3/0/4/1  tie gained start
+litolff p3 3/0/4/2  slur lost stop
+litolff p3 3/0/4/2  tie gained stop
+litolff p6 6/1/5/10  slur gained start
+litolff p6 6/1/5/11  slur gained stop
+litolff p7 7/0/2/1  words gained arc: tie or slur unread
+litolff p7 7/1/6/6  tie gained start
+litolff p7 7/1/6/6  tie gained stop
+litolff p7 7/1/10/2  tie gained start
+litolff p7 7/1/10/3  tie gained stop
+litolff p9 9/0/3/4  words gained arc: tie or slur unread
+litolff p10 10/1/4/6  slur lost start
+litolff p10 10/1/4/6  tie gained start
+litolff p10 10/1/4/7  slur lost stop
+litolff p10 10/1/4/7  tie gained stop
+litolff p11 11/0/0/8  slur gained start
+litolff p11 11/0/0/10  slur gained stop
+litolff p11 11/0/5/12  slur gained start
+litolff p11 11/0/5/14  slur gained stop
+litolff p11 11/1/0/4  slur gained start
+litolff p11 11/1/0/5  slur gained stop
+litolff p11 11/1/1/0  slur gained start
+litolff p11 11/1/1/1  slur gained stop
+litolff p11 11/1/2/4  slur gained start
+litolff p11 11/1/2/5  slur gained stop
+brahms p8 8/0/1/2  words gained slur from unread note
+brahms p8 8/0/1/4  words gained slur from unread note
+brahms p8 8/0/1/6  tie gained start
+brahms p8 8/0/1/7  pitch changed G-15 (was G5)
+brahms p8 8/0/1/7  tie gained stop
+brahms p8 8/0/2/5  words gained arc from unread note
+brahms p12 12/0/12/6  slur gained start
+brahms p12 12/0/12/7  slur gained stop
+brahms p19 19/0/1/5  slur lost start
+brahms p19 19/0/1/5  slur lost start
+brahms p19 19/0/1/5  tie gained start
+brahms p19 19/0/1/5  tie gained start
+brahms p19 19/0/1/6  pitch changed B4 (was B-14)
+brahms p19 19/0/1/6  slur lost stop
+brahms p19 19/0/1/6  slur lost stop
+brahms p19 19/0/1/6  tie gained stop
+brahms p19 19/0/1/6  tie gained stop
+brahms p26 26/0/5/0  slur lost start
+brahms p26 26/0/5/0  tie gained start
+brahms p26 26/0/5/1  slur lost stop
+brahms p26 26/0/5/1  tie gained stop

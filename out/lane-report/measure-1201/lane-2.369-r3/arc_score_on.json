@@ -1,0 +1,7771 @@
+{
+ "rows": [
+  {
+   "set": "nw-brahms",
+   "tile": 1,
+   "plate": "brahms",
+   "page": 5,
+   "staff": "staff/5/1/7",
+   "box": [
+    3964.9,
+    5547.9,
+    4227.2,
+    5614.4
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/5/1/7/6/1",
+    "stop": "glyph/5/1/7/7/1",
+    "start_pitch": "D5",
+    "stop_pitch": "D5",
+    "written_by": "its own run obs:077350 [3965, 5548, 4227, 5614]"
+   },
+   "binder": "written tie glyph/5/1/7/6/1->glyph/5/1/7/7/1 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 134,
+    "row": "obs:077350",
+    "status": "written",
+    "witnesses": [],
+    "witness_by_ink": [
+     "glyph/5/1/7/6/7"
+    ],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/5/1/7",
+    "left": {
+     "head": "glyph/5/1/7/6/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 0.942,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/1/7/7/1",
+       "glyph/5/1/7/7/1"
+      ],
+      "margin_spaces": 7.575
+     },
+     "out_by_spaces": -0.08
+    },
+    "right": {
+     "head": "glyph/5/1/7/7/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.639,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/1/7/7/3",
+       "glyph/5/1/7/7/3",
+       "glyph/5/1/7/7/2"
+      ],
+      "margin_spaces": 5.656
+     },
+     "out_by_spaces": 0.52
+    },
+    "kind": "tie",
+    "start": "glyph/5/1/7/6/1",
+    "stop": "glyph/5/1/7/7/1",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 2,
+   "plate": "brahms",
+   "page": 2,
+   "staff": "staff/2/0/11",
+   "box": [
+    2008.0,
+    3075.8,
+    2539.4,
+    3149.1
+   ],
+   "sp": 28.25,
+   "sean": "not",
+   "words": "a mess: a slur, half of another slur, and some of a hairpin",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"continues_in_another_curve\", \"candidates\": [\"glyph/2/0/11/1/1\"], \"margin_spaces\": null} | R {\"head\": \"glyph/2/0/11/1/8\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 1.974, \"by_rule\": true, \"second\": {\"next\": [\"glyph/2/0/11/1/13\", \"glyph/2/0/11/1",
+   "binder_entry": {
+    "ordinal": 4,
+    "row": "obs:049679",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/2/0/11",
+    "left": {
+     "unbound": "continues_in_another_curve",
+     "candidates": [
+      "glyph/2/0/11/1/1"
+     ],
+     "margin_spaces": null
+    },
+    "right": {
+     "head": "glyph/2/0/11/1/8",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.974,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/2/0/11/1/13",
+       "glyph/2/0/11/1/13"
+      ],
+      "margin_spaces": 2.154
+     },
+     "out_by_spaces": 0.81
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "continues_in_another_curve",
+      "candidates": [
+       "glyph/2/0/11/1/1"
+      ],
+      "margin_spaces": null
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 3,
+   "plate": "brahms",
+   "page": 8,
+   "staff": "staff/8/0/2",
+   "box": [
+    2601.6,
+    1299.9,
+    2818.4,
+    1350.2
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: step_between | L {\"head\": \"glyph/8/0/2/4/10\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.428, \"by_rule\": true, \"second\": {\"next\": [\"glyph/8/0/2/4/1\", \"glyph/8/0/2/4/1\" | R {\"head\": \"glyph/8/0/2/5/16\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.38, \"by_rule\": true, \"second\": {\"next\": [\"glyph/8/0/2/4/1\", \"glyph/8/0/2/4/1\"]",
+   "binder_entry": {
+    "ordinal": 82,
+    "row": "obs:040921",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/8/0/2",
+    "left": {
+     "head": "glyph/8/0/2/4/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.428,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/0/2/4/1",
+       "glyph/8/0/2/4/1"
+      ],
+      "margin_spaces": 3.282
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.42
+    },
+    "right": {
+     "head": "glyph/8/0/2/5/16",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.38,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/0/2/4/1",
+       "glyph/8/0/2/4/1"
+      ],
+      "margin_spaces": 3.381
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.98
+    },
+    "why": "step_between",
+    "kind_unread": true,
+    "start": "glyph/8/0/2/4/10",
+    "stop": "glyph/8/0/2/5/16",
+    "local_positions": [
+     5.02,
+     5.82
+    ],
+    "relation": "between",
+    "kind_evidence": {
+     "start": "glyph/8/0/2/4/10",
+     "stop": "glyph/8/0/2/5/16",
+     "start_step": 5,
+     "stop_step": 6,
+     "start_step_source": "geometry",
+     "stop_step_source": "geometry",
+     "dy_spaces": 0.327,
+     "local_dy_spaces": 0.4,
+     "local_positions": [
+      5.02,
+      5.82
+     ],
+     "relation_source": "positions_local",
+     "between": 1,
+     "between_heads": [
+      "glyph/8/0/2/4/1"
+     ],
+     "crosses_barline": true
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 4,
+   "plate": "brahms",
+   "page": 13,
+   "staff": "staff/13/1/0",
+   "box": [
+    2313.4,
+    3830.2,
+    2708.8,
+    3911.0
+   ],
+   "sp": 27.25,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.15,
+    "start": "glyph/13/1/0/3/5",
+    "stop": "glyph/13/1/0/4/13",
+    "start_pitch": "E6",
+    "stop_pitch": "E6",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "written slur glyph/13/1/0/3/1->glyph/13/1/0/4/9 rule page_binding_same_pitch_notes_between",
+   "binder_entry": {
+    "ordinal": 50,
+    "row": "obs:071692",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/13/1/0",
+    "left": {
+     "head": "glyph/13/1/0/3/1",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.378,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/13/1/0/4/14",
+       "glyph/13/1/0/4/14",
+       "glyph/13/1/0/4/4"
+      ],
+      "margin_spaces": 5.103
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.19
+    },
+    "right": {
+     "head": "glyph/13/1/0/4/9",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.217,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/13/1/0/4/14",
+       "glyph/13/1/0/4/14",
+       "glyph/13/1/0/4/4"
+      ],
+      "margin_spaces": 4.62
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.45
+    },
+    "kind": "slur",
+    "start": "glyph/13/1/0/3/1",
+    "stop": "glyph/13/1/0/4/9",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_notes_between",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 5,
+   "plate": "brahms",
+   "page": 11,
+   "staff": "staff/11/1/1",
+   "box": [
+    1638.0,
+    4338.1,
+    2023.0,
+    4398.3
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 1.34,
+    "right_gap": 0.62,
+    "start": "glyph/11/1/1/1/3",
+    "stop": "glyph/11/1/1/2/8",
+    "start_pitch": "D15",
+    "stop_pitch": "F15",
+    "written_by": "its own run obs:059946 [1638, 4338, 2023, 4398]"
+   },
+   "binder": "written slur glyph/11/1/1/1/3->glyph/11/1/1/2/8 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 59,
+    "row": "obs:059946",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/11/1/1",
+    "left": {
+     "head": "glyph/11/1/1/1/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.122,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/1/1/1/3"
+      ],
+      "margin_spaces": -0.45
+     },
+     "out_by_spaces": 0.98
+    },
+    "right": {
+     "head": "glyph/11/1/1/2/8",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 0.822,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/1/1/1/3"
+      ],
+      "margin_spaces": 9.013
+     },
+     "out_by_spaces": 0.05
+    },
+    "kind": "slur",
+    "start": "glyph/11/1/1/1/3",
+    "stop": "glyph/11/1/1/2/8",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 6,
+   "plate": "brahms",
+   "page": 3,
+   "staff": "staff/3/0/2",
+   "box": [
+    1155.1,
+    1153.4,
+    1616.4,
+    1252.2
+   ],
+   "sp": 27.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "off",
+    "right": "at",
+    "left_gap": 2.52,
+    "right_gap": 0.58,
+    "start": "glyph/3/0/3/0/17",
+    "stop": "glyph/3/0/3/1/6",
+    "start_pitch": "F14",
+    "stop_pitch": "E-14",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "written slur glyph/3/0/3/0/6->glyph/3/0/3/1/4 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 41,
+    "row": "obs:068648",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/3/0/3",
+    "owner_far_side": {
+     "home": "staff/3/0/2",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "head": "glyph/3/0/3/0/6",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.755,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/0/3/1/7",
+       "glyph/3/0/3/1/7",
+       "glyph/3/0/3/1/3"
+      ],
+      "margin_spaces": 5.356
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.41
+    },
+    "right": {
+     "head": "glyph/3/0/3/1/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.313,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/0/3/1/7",
+       "glyph/3/0/3/1/7",
+       "glyph/3/0/3/1/3"
+      ],
+      "margin_spaces": 2.873
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.24
+    },
+    "kind": "slur",
+    "start": "glyph/3/0/3/0/6",
+    "stop": "glyph/3/0/3/1/4",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 7,
+   "plate": "brahms",
+   "page": 21,
+   "staff": "staff/21/0/5",
+   "box": [
+    1204.8,
+    1843.4,
+    1693.0,
+    1941.3
+   ],
+   "sp": 27.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: system_edge | L {\"edge\": true} | R {\"edge\": true}",
+   "binder_entry": {
+    "ordinal": 34,
+    "row": "obs:046688",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/21/0/5",
+    "left": {
+     "edge": true
+    },
+    "right": {
+     "edge": true
+    },
+    "why": "system_edge"
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 8,
+   "plate": "brahms",
+   "page": 15,
+   "staff": "staff/15/1/10",
+   "box": [
+    1108.6,
+    6485.7,
+    1277.0,
+    6542.4
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.01,
+    "right_gap": 0.0,
+    "start": "glyph/15/1/10/0/0",
+    "stop": "glyph/15/1/10/1/2",
+    "start_pitch": "F13",
+    "stop_pitch": "F13",
+    "written_by": "its own run obs:046271 [1109, 6486, 1277, 6542]"
+   },
+   "binder": "written tie glyph/15/1/10/0/0->glyph/15/1/10/1/2 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 22,
+    "row": "obs:046271",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/15/1/10",
+    "left": {
+     "head": "glyph/15/1/10/0/0",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 0.849,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/1/10/1/2",
+       "glyph/15/1/10/1/2"
+      ],
+      "margin_spaces": 4.001
+     },
+     "out_by_spaces": 0.06
+    },
+    "right": {
+     "head": "glyph/15/1/10/1/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.123,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/1/10/0/0",
+       "glyph/15/1/10/0/0"
+      ],
+      "margin_spaces": 3.991
+     },
+     "out_by_spaces": 0.02
+    },
+    "kind": "tie",
+    "start": "glyph/15/1/10/0/0",
+    "stop": "glyph/15/1/10/1/2",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 9,
+   "plate": "brahms",
+   "page": 5,
+   "staff": "staff/5/0/12",
+   "box": [
+    4635.9,
+    3294.7,
+    4997.0,
+    3340.7
+   ],
+   "sp": 27.25,
+   "sean": "slur",
+   "words": "hard to tell; a slur unless something in the previous measure makes the note before the dotted quarter sharp",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/5/0/12/6/3",
+    "stop": "glyph/5/0/12/7/5",
+    "start_pitch": "F3",
+    "stop_pitch": "F13",
+    "written_by": "its own run obs:077389 [4636, 3295, 4997, 3341]"
+   },
+   "binder": "abstained: same_pitch_awaits_sounding | L {\"head\": \"glyph/5/0/12/6/3\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 1.497, \"by_rule\": true, \"second\": {\"next\": [\"glyph/5/0/12/6/7\"], \"margin_spaces\" | R {\"head\": \"glyph/5/0/12/7/5\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.033, \"by_rule\": true, \"second\": {\"next\": [\"glyph/5/0/12/7/21\", \"glyph/5/0/12/7",
+   "binder_entry": {
+    "ordinal": 173,
+    "row": "obs:077389",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/5/0/12",
+    "left": {
+     "head": "glyph/5/0/12/6/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.497,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/12/6/7"
+      ],
+      "margin_spaces": 6.575
+     },
+     "out_by_spaces": 0.19
+    },
+    "right": {
+     "head": "glyph/5/0/12/7/5",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.033,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/12/7/21",
+       "glyph/5/0/12/7/21"
+      ],
+      "margin_spaces": 3.428
+     },
+     "out_by_spaces": 0.15
+    },
+    "why": "same_pitch_awaits_sounding",
+    "relation": "same",
+    "kind_evidence": {
+     "start": "glyph/5/0/12/6/3",
+     "stop": "glyph/5/0/12/7/5",
+     "start_step": 2,
+     "stop_step": 2,
+     "start_step_source": "geometry",
+     "stop_step_source": "geometry",
+     "dy_spaces": 0.015,
+     "local_dy_spaces": 0.007,
+     "local_positions": [
+      1.94,
+      1.96
+     ],
+     "relation_source": "positions_local",
+     "between": 0,
+     "crosses_barline": true,
+     "accidental": "pending_sounding"
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 10,
+   "plate": "brahms",
+   "page": 3,
+   "staff": "staff/3/0/0",
+   "box": [
+    1789.9,
+    627.8,
+    2164.5,
+    685.9
+   ],
+   "sp": 27.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "written slur glyph/3/0/1/3/6->glyph/3/0/1/3/2 rule page_binding_different_pitch | END NOTE NOT IN THE FILE: ['glyph/3/0/1/3/6']",
+   "binder_entry": {
+    "ordinal": 62,
+    "row": "obs:068669",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/3/0/1",
+    "owner_far_side": {
+     "home": "staff/3/0/0",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "head": "glyph/3/0/1/3/6",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.319,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/0/1/3/8"
+      ],
+      "margin_spaces": 1.902
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.44
+    },
+    "right": {
+     "head": "glyph/3/0/1/3/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.168,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/0/1/3/5",
+       "glyph/3/0/1/3/5"
+      ],
+      "margin_spaces": 0.856
+     },
+     "out_by_spaces": 0.08,
+     "by_ink": true,
+     "reach_spaces": 0.761,
+     "reached": "stem",
+     "reached_member": "glyph/3/0/1/3/2",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 3.086,
+     "outside_window": true
+    },
+    "by_ink": {
+     "right": "stem"
+    },
+    "kind": "slur",
+    "start": "glyph/3/0/1/3/6",
+    "stop": "glyph/3/0/1/3/2",
+    "relation": "different",
+    "crosses_barline": false,
+    "rule": "page_binding_different_pitch",
+    "closest": [
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 11,
+   "plate": "brahms",
+   "page": 23,
+   "staff": "staff/23/0/3",
+   "box": [
+    1543.6,
+    1267.0,
+    1639.0,
+    1298.2
+   ],
+   "sp": 28.0,
+   "sean": "piece",
+   "words": "a very small box around the middle of a tie, not the full tie",
+   "status": "piece: an arc written at it",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 1.42,
+    "right_gap": 1.51,
+    "start": "glyph/23/0/3/1/5",
+    "stop": "glyph/23/0/3/1/4",
+    "start_pitch": "C3",
+    "stop_pitch": "C3",
+    "written_by": "its own run obs:065526 [1544, 1267, 1639, 1298]"
+   },
+   "binder": "written tie glyph/23/0/3/1/5->glyph/23/0/3/1/4 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 5,
+    "row": "obs:065526",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/23/0/3",
+    "left": {
+     "head": "glyph/23/0/3/1/5",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 3.72,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/23/0/3/1/1",
+       "glyph/23/0/3/1/4",
+       "glyph/23/0/3/1/4"
+      ],
+      "margin_spaces": 3.108
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 2.1,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/23/0/3/1/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 3.924,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/23/0/3/1/5",
+       "glyph/23/0/3/1/0",
+       "glyph/23/0/3/1/5"
+      ],
+      "margin_spaces": 2.134
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 2.26,
+     "outside_window": true
+    },
+    "kind": "tie",
+    "start": "glyph/23/0/3/1/5",
+    "stop": "glyph/23/0/3/1/4",
+    "relation": "same",
+    "crosses_barline": false,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": [
+     "left",
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 12,
+   "plate": "brahms",
+   "page": 21,
+   "staff": "staff/21/1/7",
+   "box": [
+    1043.3,
+    6150.5,
+    1337.2,
+    6238.2
+   ],
+   "sp": 27.75,
+   "sean": "slur",
+   "words": "slur, but the box is a little too wide",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/21/1/7/0/8\"], \"margin_spaces\": -1.744, \"reach_spaces\": 1.175} | R {\"head\": \"glyph/21/1/7/0/10\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 1.271, \"by_rule\": true, \"second\": {\"next\": [\"glyph/21/1/7/0/10\"], \"margin_space",
+   "binder_entry": {
+    "ordinal": 6,
+    "row": "obs:046660",
+    "status": "abstained",
+    "witnesses": [],
+    "piece": 0,
+    "x_range": [
+     1170.5,
+     1337.2
+    ],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/21/1/7",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/21/1/7/0/8"
+     ],
+     "margin_spaces": -1.744,
+     "reach_spaces": 1.175
+    },
+    "right": {
+     "head": "glyph/21/1/7/0/10",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.271,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/1/7/0/10"
+      ],
+      "margin_spaces": 1.262
+     },
+     "out_by_spaces": 0.14
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/21/1/7/0/8"
+      ],
+      "margin_spaces": -1.744
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 13,
+   "plate": "brahms",
+   "page": 16,
+   "staff": "staff/16/1/12",
+   "box": [
+    3638.6,
+    6688.5,
+    3903.3,
+    6767.6
+   ],
+   "sp": 27.25,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/16/1/12/5/3\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 4.05, \"by_rule\": true, \"second\": {\"next\": [\"glyph/16/1/12/5/5\", \"glyph/16/1/12/ | R {\"unbound\": \"far_note_after_own_line\", \"candidates\": [\"glyph/16/1/12/6/1\"], \"margin_spaces\": -5.749}",
+   "binder_entry": {
+    "ordinal": 130,
+    "row": "obs:072942",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/16/1/12",
+    "left": {
+     "head": "glyph/16/1/12/5/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 4.05,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/1/12/5/5",
+       "glyph/16/1/12/5/5"
+      ],
+      "margin_spaces": 5.839
+     },
+     "out_by_spaces": 0.53,
+     "by_ink": true,
+     "reach_spaces": 0.125,
+     "reached": "stem",
+     "reached_member": "glyph/16/1/12/5/3",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 3.521,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "far_note_after_own_line",
+     "candidates": [
+      "glyph/16/1/12/6/1"
+     ],
+     "margin_spaces": -5.749
+    },
+    "by_ink": {
+     "left": "stem"
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "far_note_after_own_line",
+      "candidates": [
+       "glyph/16/1/12/6/1"
+      ],
+      "margin_spaces": -5.749
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 14,
+   "plate": "brahms",
+   "page": 17,
+   "staff": "staff/17/1/7",
+   "box": [
+    5113.3,
+    5629.8,
+    5453.6,
+    5670.2
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie, but it looks like it ends a little bit early",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: system_edge | L {\"head\": \"glyph/17/1/7/5/3\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 0.897, \"by_rule\": true, \"second\": {\"next\": [\"glyph/17/1/7/5/3\"], \"margin_spaces\" | R {\"edge\": true}",
+   "binder_entry": {
+    "ordinal": 104,
+    "row": "obs:067627",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/17/1/7",
+    "left": {
+     "head": "glyph/17/1/7/5/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 0.897,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/17/1/7/5/3"
+      ],
+      "margin_spaces": 2.067
+     },
+     "out_by_spaces": -0.07
+    },
+    "right": {
+     "edge": true
+    },
+    "why": "system_edge",
+    "edge": "right",
+    "edge_head": "glyph/17/1/7/5/3",
+    "x_end": 5453.6,
+    "sp": 27.5,
+    "staff_key": "staff/17/1/7",
+    "shape": "below",
+    "y_end_spaces": 2.189
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 15,
+   "plate": "brahms",
+   "page": 26,
+   "staff": "staff/26/1/1",
+   "box": [
+    4769.5,
+    4271.1,
+    4900.2,
+    4308.0
+   ],
+   "sp": 27.5,
+   "sean": "not",
+   "words": "a staff line and part of a hairpin",
+   "status": "not written (another run's arc ends near it)",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 2.2,
+    "start": "glyph/26/1/1/8/10",
+    "stop": "glyph/26/1/1/9/10",
+    "start_pitch": "C5",
+    "stop_pitch": "C5",
+    "written_by": "ANOTHER run obs:063121 [4776, 4171, 5031, 4268]"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/26/1/1/8/10\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.91, \"by_rule\": true, \"second\": {\"next\": [\"glyph/26/1/1/9/10\", \"glyph/26/1/1/9 | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/26/1/1/9/10\"], \"margin_spaces\": -0.557, \"reach_spaces\": 2.56}",
+   "binder_entry": {
+    "ordinal": 132,
+    "row": "obs:063237",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/26/1/1",
+    "left": {
+     "head": "glyph/26/1/1/8/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.91,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/26/1/1/9/10",
+       "glyph/26/1/1/9/10",
+       "glyph/26/1/1/9/8"
+      ],
+      "margin_spaces": 5.732
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.39,
+     "by_ink": true,
+     "reach_spaces": 0.272,
+     "reached": "stem",
+     "reached_member": "glyph/26/1/1/8/10",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 2.523,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/26/1/1/9/10"
+     ],
+     "margin_spaces": -0.557,
+     "reach_spaces": 2.56
+    },
+    "by_ink": {
+     "left": "stem"
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/26/1/1/9/10"
+      ],
+      "margin_spaces": -0.557
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 16,
+   "plate": "brahms",
+   "page": 26,
+   "staff": "staff/26/1/2",
+   "box": [
+    2107.2,
+    4388.0,
+    2464.7,
+    4479.1
+   ],
+   "sp": 27.25,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: far_stem_tip_end | L {\"head\": \"glyph/26/1/2/2/9\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 6.155, \"via_stem_tip\": true, \"by_rule\": true, \"second\": {\"next\": [\"glyph/26/1/2/ | R {\"head\": \"glyph/26/1/2/3/10\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.725, \"via_stem_tip\": true, \"by_rule\": true, \"second\": {\"next\": [\"glyph/26/1/2",
+   "binder_entry": {
+    "ordinal": 58,
+    "row": "obs:063163",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/26/1/2",
+    "left": {
+     "head": "glyph/26/1/2/2/9",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 6.155,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/26/1/2/2/4"
+      ],
+      "margin_spaces": 1.839
+     },
+     "out_by_spaces": 0.85,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/26/1/2/3/10",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.725,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/26/1/2/3/10",
+       "glyph/26/1/2/3/10"
+      ],
+      "margin_spaces": 0.252
+     },
+     "out_by_spaces": -0.75
+    },
+    "why": "far_stem_tip_end",
+    "relation": "different",
+    "kind_evidence": {
+     "start": "glyph/26/1/2/2/9",
+     "stop": "glyph/26/1/2/3/10",
+     "start_step": 13,
+     "stop_step": 4,
+     "start_step_source": "ledger",
+     "stop_step_source": "geometry",
+     "dy_spaces": 4.732,
+     "local_dy_spaces": 4.78,
+     "between": 2,
+     "between_heads": [
+      "glyph/26/1/2/2/4",
+      "glyph/26/1/2/2/15"
+     ],
+     "crosses_barline": true
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 17,
+   "plate": "brahms",
+   "page": 7,
+   "staff": "staff/7/1/1",
+   "box": [
+    908.2,
+    4287.1,
+    985.9,
+    4375.1
+   ],
+   "sp": 27.5,
+   "sean": "not",
+   "words": "a couple of notes and a sharp sign",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"one_head_both_ends\", \"candidates\": [\"glyph/7/1/1/0/9\"], \"margin_spaces\": null} | R {\"unbound\": \"one_head_both_ends\", \"candidates\": [\"glyph/7/1/1/0/9\"], \"margin_spaces\": null}",
+   "binder_entry": {
+    "ordinal": 15,
+    "row": "obs:046459",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/7/1/1",
+    "left": {
+     "unbound": "one_head_both_ends",
+     "candidates": [
+      "glyph/7/1/1/0/9"
+     ],
+     "margin_spaces": null
+    },
+    "right": {
+     "unbound": "one_head_both_ends",
+     "candidates": [
+      "glyph/7/1/1/0/9"
+     ],
+     "margin_spaces": null
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "one_head_both_ends",
+      "candidates": [
+       "glyph/7/1/1/0/9"
+      ],
+      "margin_spaces": null
+     },
+     "right": {
+      "unbound": "one_head_both_ends",
+      "candidates": [
+       "glyph/7/1/1/0/9"
+      ],
+      "margin_spaces": null
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 18,
+   "plate": "brahms",
+   "page": 16,
+   "staff": "staff/16/0/4",
+   "box": [
+    3391.1,
+    1352.7,
+    3910.2,
+    1444.6
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.29,
+    "start": "glyph/16/0/4/6/3",
+    "stop": "glyph/16/0/4/8/0",
+    "start_pitch": "C3",
+    "stop_pitch": "C14",
+    "written_by": "its own run obs:072936 [3391, 1353, 3910, 1445]"
+   },
+   "binder": "written slur glyph/16/0/4/6/3->glyph/16/0/4/8/0 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 124,
+    "row": "obs:072936",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/16/0/4",
+    "left": {
+     "head": "glyph/16/0/4/6/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.022,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/4/6/2",
+       "glyph/16/0/4/6/2"
+      ],
+      "margin_spaces": 4.291
+     },
+     "out_by_spaces": 0.54,
+     "by_ink": true,
+     "reach_spaces": 0.141,
+     "reached": "stem",
+     "reached_member": "glyph/16/0/4/6/3",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 2.483
+    },
+    "right": {
+     "head": "glyph/16/0/4/8/0",
+     "column": 1,
+     "by_rule": true,
+     "by_ink": true,
+     "reach_spaces": 0.369,
+     "reached": "head",
+     "reached_member": "glyph/16/0/4/8/0",
+     "was": "two_columns_at_end",
+     "was_two_columns": [
+      [
+       "glyph/16/0/4/8/0"
+      ],
+      [
+       "glyph/16/0/4/7/0",
+       "glyph/16/0/4/7/0"
+      ]
+     ],
+     "out_by_spaces": 2.64,
+     "outside_window": true
+    },
+    "by_ink": {
+     "left": "stem",
+     "right": "head"
+    },
+    "kind": "slur",
+    "start": "glyph/16/0/4/6/3",
+    "stop": "glyph/16/0/4/8/0",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": [
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 19,
+   "plate": "brahms",
+   "page": 13,
+   "staff": "staff/13/1/5",
+   "box": [
+    2327.2,
+    5168.3,
+    2545.5,
+    5229.3
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.01,
+    "right_gap": 0.95,
+    "start": "glyph/13/1/5/3/16",
+    "stop": "glyph/13/1/5/4/8",
+    "start_pitch": "C5",
+    "stop_pitch": "C5",
+    "written_by": "its own run obs:071690 [2327, 5168, 2546, 5229]"
+   },
+   "binder": "written tie glyph/13/1/5/3/16->glyph/13/1/5/4/8 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 48,
+    "row": "obs:071690",
+    "status": "written",
+    "witnesses": [],
+    "witness_by_ink": [
+     "glyph/13/1/5/3/15"
+    ],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/13/1/5",
+    "left": {
+     "head": "glyph/13/1/5/3/16",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.833,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/13/1/5/4/8",
+       "glyph/13/1/5/4/1",
+       "glyph/13/1/5/4/8"
+      ],
+      "margin_spaces": 4.641
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.72
+    },
+    "right": {
+     "head": "glyph/13/1/5/4/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.398,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/13/1/5/4/2",
+       "glyph/13/1/5/4/15",
+       "glyph/13/1/5/4/15"
+      ],
+      "margin_spaces": 4.266
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.76
+    },
+    "kind": "tie",
+    "start": "glyph/13/1/5/3/16",
+    "stop": "glyph/13/1/5/4/8",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 20,
+   "plate": "brahms",
+   "page": 21,
+   "staff": "staff/21/1/4",
+   "box": [
+    3533.8,
+    5066.9,
+    4083.8,
+    5164.8
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur; the box is a tiny bit short on the left-hand side",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"continues_in_another_curve\", \"candidates\": [\"glyph/21/1/4/6/9\"], \"margin_spaces\": null} | R {\"head\": \"glyph/21/1/4/7/1\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.215, \"by_rule\": true, \"second\": {\"next\": [\"glyph/21/1/4/6/9\", \"glyph/21/1/4/6/",
+   "binder_entry": {
+    "ordinal": 109,
+    "row": "obs:046763",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/21/1/4",
+    "left": {
+     "unbound": "continues_in_another_curve",
+     "candidates": [
+      "glyph/21/1/4/6/9"
+     ],
+     "margin_spaces": null
+    },
+    "right": {
+     "head": "glyph/21/1/4/7/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.215,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/1/4/6/9",
+       "glyph/21/1/4/6/9"
+      ],
+      "margin_spaces": 10.675
+     },
+     "out_by_spaces": -0.25
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "continues_in_another_curve",
+      "candidates": [
+       "glyph/21/1/4/6/9"
+      ],
+      "margin_spaces": null
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 21,
+   "plate": "brahms",
+   "page": 11,
+   "staff": "staff/11/0/0",
+   "box": [
+    1601.9,
+    513.0,
+    1842.5,
+    612.7
+   ],
+   "sp": 27.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.05,
+    "right_gap": 0.94,
+    "start": "glyph/11/0/0/1/8",
+    "stop": "glyph/11/0/0/2/14",
+    "start_pitch": "C16",
+    "stop_pitch": "C16",
+    "written_by": "its own run obs:059944 [1602, 513, 1842, 613]"
+   },
+   "binder": "written tie glyph/11/0/0/1/8->glyph/11/0/0/2/14 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 57,
+    "row": "obs:059944",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/11/0/0",
+    "left": {
+     "head": "glyph/11/0/0/1/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 3.339,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/0/2/14",
+       "glyph/11/0/0/2/14",
+       "glyph/11/0/0/2/2"
+      ],
+      "margin_spaces": 2.014
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.38
+    },
+    "right": {
+     "head": "glyph/11/0/0/2/14",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.751,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/0/1/8",
+       "glyph/11/0/0/1/8",
+       "glyph/11/0/0/1/5"
+      ],
+      "margin_spaces": 2.983
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.99
+    },
+    "kind": "tie",
+    "start": "glyph/11/0/0/1/8",
+    "stop": "glyph/11/0/0/2/14",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 22,
+   "plate": "brahms",
+   "page": 21,
+   "staff": "staff/21/1/1",
+   "box": [
+    3453.0,
+    4223.0,
+    4467.0,
+    4303.8
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "off",
+    "left_gap": 0.0,
+    "right_gap": null,
+    "start": "glyph/21/1/1/5/7",
+    "stop": "glyph/21/1/1/8/3",
+    "start_pitch": "B4",
+    "stop_pitch": "G4",
+    "written_by": "ANOTHER run obs:046767 [3393, 4376, 4443, 4494]"
+   },
+   "binder": "written slur glyph/21/1/1/5/2->glyph/21/1/1/8/10 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 115,
+    "row": "obs:046769",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/21/1/1",
+    "left": {
+     "head": "glyph/21/1/1/5/2",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.33,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/1/1/5/2"
+      ],
+      "margin_spaces": 0.372
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.5
+    },
+    "right": {
+     "head": "glyph/21/1/1/8/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.651,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/1/1/8/10"
+      ],
+      "margin_spaces": 0.155
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.42
+    },
+    "kind": "slur",
+    "start": "glyph/21/1/1/5/2",
+    "stop": "glyph/21/1/1/8/10",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 23,
+   "plate": "brahms",
+   "page": 21,
+   "staff": "staff/21/1/8",
+   "box": [
+    4427.5,
+    6425.5,
+    4759.2,
+    6483.1
+   ],
+   "sp": 28.0,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/21/1/8/8/7\", \"column\": 3, \"by_height\": true, \"distance_spaces\": 2.787, \"by_rule\": true, \"second\": {\"next\": [\"glyph/21/1/8/8/2\", \"glyph/21/1/8/8/ | R {\"unbound\": \"continues_in_another_curve\", \"candidates\": [\"glyph/21/1/8/8/3\"], \"margin_spaces\": null}",
+   "binder_entry": {
+    "ordinal": 1,
+    "row": "obs:046655",
+    "status": "abstained",
+    "witnesses": [],
+    "piece": 0,
+    "x_range": [
+     4427.5,
+     4589.1
+    ],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/21/1/8",
+    "left": {
+     "head": "glyph/21/1/8/8/7",
+     "column": 3,
+     "by_height": true,
+     "distance_spaces": 2.787,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/1/8/8/2",
+       "glyph/21/1/8/8/7",
+       "glyph/21/1/8/8/2"
+      ],
+      "margin_spaces": 0.96
+     },
+     "out_by_spaces": 2.5,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "continues_in_another_curve",
+     "candidates": [
+      "glyph/21/1/8/8/3"
+     ],
+     "margin_spaces": null
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "continues_in_another_curve",
+      "candidates": [
+       "glyph/21/1/8/8/3"
+      ],
+      "margin_spaces": null
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-brahms",
+   "tile": 24,
+   "plate": "brahms",
+   "page": 6,
+   "staff": "staff/6/1/2",
+   "box": [
+    3795.0,
+    4652.7,
+    4312.3,
+    4779.0
+   ],
+   "sp": 26.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/6/1/2/5/4",
+    "stop": "glyph/6/1/2/6/8",
+    "start_pitch": "G4",
+    "stop_pitch": "D5",
+    "written_by": "its own run obs:057913 [3795, 4653, 4312, 4779]"
+   },
+   "binder": "written slur glyph/6/1/2/5/4->glyph/6/1/2/6/8 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 1,
+    "row": "obs:057913",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/6/1/2",
+    "left": {
+     "head": "glyph/6/1/2/5/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.482,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/2/5/2"
+      ],
+      "margin_spaces": 4.475
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.29
+    },
+    "right": {
+     "head": "glyph/6/1/2/6/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.373,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/2/6/0"
+      ],
+      "margin_spaces": 3.898
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.95
+    },
+    "kind": "slur",
+    "start": "glyph/6/1/2/5/4",
+    "stop": "glyph/6/1/2/6/8",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 1,
+   "plate": "litolff",
+   "page": 15,
+   "staff": "staff/15/0/2",
+   "box": [
+    2352.0,
+    751.0,
+    2383.0,
+    763.0
+   ],
+   "sp": 15.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/15/0/2/19/2",
+    "stop": "glyph/15/0/2/19/3",
+    "start_pitch": "D5",
+    "stop_pitch": "A4",
+    "written_by": "its own run obs:053354 [2352, 751, 2383, 763]"
+   },
+   "binder": "written slur glyph/15/0/2/19/2->glyph/15/0/2/19/3 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 68,
+    "row": "obs:053354",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/15/0/2",
+    "left": {
+     "head": "glyph/15/0/2/19/2",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.841,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/0/2/19/3",
+       "glyph/15/0/2/19/3",
+       "glyph/15/0/2/19/0"
+      ],
+      "margin_spaces": 0.188
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.68,
+     "by_ink": true,
+     "reach_spaces": 0.193,
+     "reached": "stem",
+     "reached_member": "glyph/15/0/2/19/2",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 2.158
+    },
+    "right": {
+     "head": "glyph/15/0/2/19/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.074,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/0/2/19/2",
+       "glyph/15/0/2/19/2",
+       "glyph/15/0/2/19/1"
+      ],
+      "margin_spaces": 0.928
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.37
+    },
+    "by_ink": {
+     "left": "stem"
+    },
+    "kind": "slur",
+    "start": "glyph/15/0/2/19/2",
+    "stop": "glyph/15/0/2/19/3",
+    "relation": "different",
+    "crosses_barline": false,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 2,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/6",
+   "box": [
+    2169.0,
+    1296.5,
+    2234.0,
+    1310.0
+   ],
+   "sp": 15.75,
+   "sean": "not",
+   "words": "ledger lines",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: same_pitch_heads_between | L {\"head\": \"glyph/4/0/6/12/3\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.669, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/0/6/12/7\", \"glyph/4/0/6/12/ | R {\"head\": \"glyph/4/0/6/12/12\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 1.142, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/0/6/12/7\", \"glyph/4/0/6/12",
+   "binder_entry": {
+    "ordinal": 109,
+    "row": "obs:050936",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/4/0/6",
+    "left": {
+     "head": "glyph/4/0/6/12/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.669,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/6/12/7",
+       "glyph/4/0/6/12/4"
+      ],
+      "margin_spaces": 1.747
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.82,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/4/0/6/12/12",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.142,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/6/12/7",
+       "glyph/4/0/6/12/4"
+      ],
+      "margin_spaces": 0.216
+     },
+     "out_by_spaces": 0.33
+    },
+    "why": "same_pitch_heads_between",
+    "relation": "same",
+    "kind_evidence": {
+     "start": "glyph/4/0/6/12/3",
+     "stop": "glyph/4/0/6/12/12",
+     "start_step": -3,
+     "stop_step": -3,
+     "start_step_source": "ledger",
+     "stop_step_source": "ledger",
+     "dy_spaces": 0.035,
+     "local_dy_spaces": 0.04,
+     "between": 0,
+     "crosses_barline": false
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 3,
+   "plate": "litolff",
+   "page": 2,
+   "staff": "staff/2/0/7",
+   "box": [
+    1251.0,
+    1516.0,
+    1319.0,
+    1537.5
+   ],
+   "sp": 16.0,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/2/0/7/6/1",
+    "stop": "glyph/2/0/7/7/1",
+    "start_pitch": "F4",
+    "stop_pitch": "F4",
+    "written_by": "its own run obs:043573 [1251, 1516, 1319, 1538]"
+   },
+   "binder": "written tie glyph/2/0/7/6/1->glyph/2/0/7/7/1 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 36,
+    "row": "obs:043573",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/2/0/7",
+    "left": {
+     "head": "glyph/2/0/7/6/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.601,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/2/0/7/7/1",
+       "glyph/2/0/7/7/1"
+      ],
+      "margin_spaces": 2.264
+     },
+     "out_by_spaces": 0.2
+    },
+    "right": {
+     "head": "glyph/2/0/7/7/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.722,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/2/0/7/6/1",
+       "glyph/2/0/7/6/1"
+      ],
+      "margin_spaces": 2.596
+     },
+     "out_by_spaces": 0.14
+    },
+    "kind": "tie",
+    "start": "glyph/2/0/7/6/1",
+    "stop": "glyph/2/0/7/7/1",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 4,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/0",
+   "box": [
+    513.0,
+    428.0,
+    848.0,
+    468.5
+   ],
+   "sp": 15.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: step_conflict | L {\"head\": \"glyph/16/0/0/0/8\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 4.978, \"by_rule\": true, \"second\": {\"next\": [\"glyph/16/0/0/0/24\", \"glyph/16/0/0/0 | R {\"head\": \"glyph/16/0/0/2/10\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 6.01, \"by_rule\": true, \"second\": {\"next\": [\"glyph/16/0/0/2/0\", \"glyph/16/0/0/2/",
+   "binder_entry": {
+    "ordinal": 6,
+    "row": "obs:045451",
+    "status": "abstained",
+    "witnesses": [],
+    "piece": 0,
+    "x_range": [
+     513.0,
+     737.0
+    ],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/16/0/0",
+    "left": {
+     "head": "glyph/16/0/0/0/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 4.978,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/0/0/24",
+       "glyph/16/0/0/0/3"
+      ],
+      "margin_spaces": 0.915
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.57,
+     "by_ink": true,
+     "reach_spaces": 0.095,
+     "reached": "stem",
+     "reached_member": "glyph/16/0/0/0/8",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 4.408,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/16/0/0/2/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 6.01,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/0/2/0",
+       "glyph/16/0/0/2/0"
+      ],
+      "margin_spaces": 1.422
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.28,
+     "by_ink": true,
+     "reach_spaces": 0.813,
+     "reached": "stem",
+     "reached_member": "glyph/16/0/0/2/10",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 5.726,
+     "outside_window": true
+    },
+    "by_ink": {
+     "left": "stem",
+     "right": "stem"
+    },
+    "why": "step_conflict",
+    "relation": "conflict",
+    "kind_evidence": {
+     "start": "glyph/16/0/0/0/8",
+     "stop": "glyph/16/0/0/2/10",
+     "start_step": -5,
+     "stop_step": -6,
+     "start_step_source": "ledger",
+     "stop_step_source": "ledger",
+     "dy_spaces": 0.175,
+     "local_dy_spaces": 0.11,
+     "between": 3,
+     "between_heads": [
+      "glyph/16/0/0/0/3",
+      "glyph/16/0/0/1/1",
+      "glyph/16/0/0/1/3"
+     ],
+     "crosses_barline": true
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 5,
+   "plate": "litolff",
+   "page": 5,
+   "staff": "staff/5/1/1",
+   "box": [
+    831.0,
+    2512.0,
+    987.0,
+    2583.0
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/5/1/1/2/6\", \"glyph/5/1/1/2/6\", \"glyph/5/1/1/2/4\"], \"page_stroke:743\"], \"margin_spaces\": -0.86, \"unread_r | R {\"head\": \"glyph/5/1/1/3/0\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 3.614, \"by_rule\": true, \"second\": {\"next\": [\"glyph/5/1/1/4/6\", \"glyph/5/1/1/4/6\"]",
+   "binder_entry": {
+    "ordinal": 30,
+    "row": "obs:030510",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/5/1/1",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/5/1/1/2/6",
+       "glyph/5/1/1/2/6",
+       "glyph/5/1/1/2/4"
+      ],
+      "page_stroke:743"
+     ],
+     "margin_spaces": -0.86,
+     "unread_row": "obs:006215",
+     "unread_xy": [
+      812.0,
+      2556.0
+     ]
+    },
+    "right": {
+     "head": "glyph/5/1/1/3/0",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.614,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/1/1/4/6",
+       "glyph/5/1/1/4/6"
+      ],
+      "margin_spaces": 5.673
+     },
+     "out_by_spaces": -0.37,
+     "by_ink": true,
+     "reach_spaces": 0.953,
+     "reached": "stem",
+     "reached_member": "glyph/5/1/1/3/0",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 3.245,
+     "outside_window": true
+    },
+    "by_ink": {
+     "right": "stem"
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/5/1/1/2/6",
+        "glyph/5/1/1/2/6",
+        "glyph/5/1/1/2/4"
+       ],
+       "page_stroke:743"
+      ],
+      "margin_spaces": -0.86
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 6,
+   "plate": "litolff",
+   "page": 7,
+   "staff": "staff/7/0/8",
+   "box": [
+    2235.0,
+    1570.5,
+    2263.0,
+    1578.5
+   ],
+   "sp": 15.75,
+   "sean": "not",
+   "words": "a beam",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/7/0/7/14/0\"], \"margin_spaces\": -6.03, \"reach_spaces\": 4.536} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/7/0/7/14/0\"], \"margin_spaces\": -6.094, \"reach_spaces\": 4.574}",
+   "binder_entry": {
+    "ordinal": 29,
+    "row": "obs:043798",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/7/0/7",
+    "owner_far_side": {
+     "home": "staff/7/0/8",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/7/0/7/14/0"
+     ],
+     "margin_spaces": -6.03,
+     "reach_spaces": 4.536
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/7/0/7/14/0"
+     ],
+     "margin_spaces": -6.094,
+     "reach_spaces": 4.574
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/7/0/7/14/0"
+      ],
+      "margin_spaces": -6.03
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/7/0/7/14/0"
+      ],
+      "margin_spaces": -6.094
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 7,
+   "plate": "litolff",
+   "page": 6,
+   "staff": "staff/6/1/11",
+   "box": [
+    1941.0,
+    3616.5,
+    2101.0,
+    3658.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/6/1/11/8/5",
+    "stop": "glyph/6/1/11/9/0",
+    "start_pitch": "B-12",
+    "stop_pitch": "B-12",
+    "written_by": "its own run obs:042619 [1941, 3616, 2101, 3658]"
+   },
+   "binder": "written tie glyph/6/1/11/8/5->glyph/6/1/11/9/0 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 1,
+    "row": "obs:042619",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/6/1/11",
+    "left": {
+     "head": "glyph/6/1/11/8/5",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.317,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/11/7/2"
+      ],
+      "margin_spaces": 7.421
+     },
+     "out_by_spaces": -0.47
+    },
+    "right": {
+     "head": "glyph/6/1/11/9/0",
+     "column": 2,
+     "distance_spaces": 0.324,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/11/8/5",
+       "glyph/6/1/11/8/5"
+      ],
+      "margin_spaces": 7.781
+     },
+     "out_by_spaces": 1.1
+    },
+    "kind": "tie",
+    "start": "glyph/6/1/11/8/5",
+    "stop": "glyph/6/1/11/9/0",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 8,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/6",
+   "box": [
+    1670.0,
+    1187.0,
+    1788.0,
+    1225.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.26,
+    "right_gap": 0.13,
+    "start": "glyph/16/0/5/9/3",
+    "stop": "glyph/16/0/5/10/3",
+    "start_pitch": "G3",
+    "stop_pitch": "G3",
+    "written_by": "its own run obs:045497 [1670, 1187, 1788, 1226]"
+   },
+   "binder": "written tie glyph/16/0/5/9/3->glyph/16/0/5/10/3 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 52,
+    "row": "obs:045497",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/16/0/5",
+    "owner_far_side": {
+     "home": "staff/16/0/6",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "head": "glyph/16/0/5/9/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.75,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/5/10/4",
+       "glyph/16/0/5/10/3",
+       "glyph/16/0/5/10/4"
+      ],
+      "margin_spaces": 2.885
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.92
+    },
+    "right": {
+     "head": "glyph/16/0/5/10/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.968,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/5/9/1",
+       "glyph/16/0/5/9/3",
+       "glyph/16/0/5/9/1"
+      ],
+      "margin_spaces": 1.83
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.77,
+     "outside_window": true
+    },
+    "kind": "tie",
+    "start": "glyph/16/0/5/9/3",
+    "stop": "glyph/16/0/5/10/3",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": [
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 9,
+   "plate": "litolff",
+   "page": 3,
+   "staff": "staff/3/0/0",
+   "box": [
+    2575.0,
+    223.5,
+    2600.0,
+    242.0
+   ],
+   "sp": 15.5,
+   "sean": "not",
+   "words": "part of a number 3",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"head_on_the_arcs_far_side\", \"candidates\": [\"glyph/3/0/0/10/2\"], \"margin_spaces\": -14.832} | R {\"unbound\": \"head_on_the_arcs_far_side\", \"candidates\": [\"glyph/3/0/0/10/2\"], \"margin_spaces\": -14.673}",
+   "binder_entry": {
+    "ordinal": 127,
+    "row": "obs:029847",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/3/0/0",
+    "left": {
+     "unbound": "head_on_the_arcs_far_side",
+     "candidates": [
+      "glyph/3/0/0/10/2"
+     ],
+     "margin_spaces": -14.832
+    },
+    "right": {
+     "unbound": "head_on_the_arcs_far_side",
+     "candidates": [
+      "glyph/3/0/0/10/2"
+     ],
+     "margin_spaces": -14.673
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "head_on_the_arcs_far_side",
+      "candidates": [
+       "glyph/3/0/0/10/2"
+      ],
+      "margin_spaces": -14.832
+     },
+     "right": {
+      "unbound": "head_on_the_arcs_far_side",
+      "candidates": [
+       "glyph/3/0/0/10/2"
+      ],
+      "margin_spaces": -14.673
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 10,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/1/1",
+   "box": [
+    525.0,
+    2088.0,
+    667.0,
+    2120.5
+   ],
+   "sp": 16.0,
+   "sean": "slur",
+   "words": "slur",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "off",
+    "left_gap": 0.09,
+    "right_gap": null,
+    "start": "glyph/11/1/1/0/4",
+    "stop": "glyph/11/1/1/1/1",
+    "start_pitch": "B-14",
+    "stop_pitch": "E5",
+    "written_by": "its own run obs:026674 [525, 2088, 667, 2120]"
+   },
+   "binder": "written slur glyph/11/1/1/0/4->glyph/11/1/1/1/1 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 17,
+    "row": "obs:026674",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/11/1/1",
+    "left": {
+     "head": "glyph/11/1/1/0/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.898,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/1/1/1/1",
+       "glyph/11/1/1/1/1"
+      ],
+      "margin_spaces": 8.351
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.89,
+     "by_ink": true,
+     "reach_spaces": 0.223,
+     "reached": "stem",
+     "reached_member": "glyph/11/1/1/0/4",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 2.004,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/11/1/1/1/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 4.683,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/1/1/1/1"
+      ],
+      "margin_spaces": 0.085
+     },
+     "out_by_spaces": 1.24,
+     "by_ink": true,
+     "reach_spaces": 0.574,
+     "reached": "stem",
+     "reached_member": "glyph/11/1/1/1/1",
+     "was": "end_far_beyond_head",
+     "beyond_spaces": 3.439,
+     "outside_window": true
+    },
+    "by_ink": {
+     "left": "stem",
+     "right": "stem"
+    },
+    "kind": "slur",
+    "start": "glyph/11/1/1/0/4",
+    "stop": "glyph/11/1/1/1/1",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": [
+     "left",
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 11,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/3",
+   "box": [
+    1934.0,
+    774.0,
+    2028.0,
+    790.5
+   ],
+   "sp": 15.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/16/0/3/11/2",
+    "stop": "glyph/16/0/3/12/2",
+    "start_pitch": "G4",
+    "stop_pitch": "E-14",
+    "written_by": "its own run obs:045500 [1934, 774, 2028, 790]"
+   },
+   "binder": "written slur glyph/16/0/3/11/2->glyph/16/0/3/12/2 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 55,
+    "row": "obs:045500",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/16/0/3",
+    "left": {
+     "head": "glyph/16/0/3/11/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.759,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/3/12/2",
+       "glyph/16/0/3/12/2"
+      ],
+      "margin_spaces": 4.323
+     },
+     "out_by_spaces": 0.76
+    },
+    "right": {
+     "head": "glyph/16/0/3/12/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.522,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/3/11/2",
+       "glyph/16/0/3/11/2"
+      ],
+      "margin_spaces": 4.518
+     },
+     "out_by_spaces": -0.53
+    },
+    "kind": "slur",
+    "start": "glyph/16/0/3/11/2",
+    "stop": "glyph/16/0/3/12/2",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 12,
+   "plate": "litolff",
+   "page": 9,
+   "staff": "staff/9/0/2",
+   "box": [
+    1125.0,
+    762.5,
+    1212.0,
+    790.0
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/9/0/2/4/0",
+    "stop": "glyph/9/0/2/5/4",
+    "start_pitch": "E4",
+    "stop_pitch": "E4",
+    "written_by": "its own run obs:033561 [1125, 762, 1212, 790]"
+   },
+   "binder": "written tie glyph/9/0/2/4/0->glyph/9/0/2/5/4 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 20,
+    "row": "obs:033561",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/9/0/2",
+    "left": {
+     "head": "glyph/9/0/2/4/0",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.308,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/9/0/2/5/4",
+       "glyph/9/0/2/5/5",
+       "glyph/9/0/2/5/5"
+      ],
+      "margin_spaces": 2.005
+     },
+     "out_by_spaces": 0.87
+    },
+    "right": {
+     "head": "glyph/9/0/2/5/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.231,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/9/0/2/4/0",
+       "glyph/9/0/2/4/0"
+      ],
+      "margin_spaces": 3.274
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.35
+    },
+    "kind": "tie",
+    "start": "glyph/9/0/2/4/0",
+    "stop": "glyph/9/0/2/5/4",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 13,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/1/8",
+   "box": [
+    2326.0,
+    3327.0,
+    2509.0,
+    3362.5
+   ],
+   "sp": 16.0,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/4/1/8/13/4",
+    "stop": "glyph/4/1/8/14/1",
+    "start_pitch": "E-14",
+    "stop_pitch": "E-14",
+    "written_by": "ANOTHER run obs:050937 [2162, 3339, 2317, 3366]"
+   },
+   "binder": "written tie glyph/4/1/8/13/4->glyph/4/1/8/14/1 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 114,
+    "row": "obs:050941",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/4/1/8",
+    "left": {
+     "head": "glyph/4/1/8/13/4",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.517,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/1/8/12/3",
+       "glyph/4/1/8/12/2",
+       "glyph/4/1/8/12/2"
+      ],
+      "margin_spaces": 9.257
+     },
+     "out_by_spaces": 0.4
+    },
+    "right": {
+     "head": "glyph/4/1/8/14/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.404,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/1/8/13/4",
+       "glyph/4/1/8/13/4"
+      ],
+      "margin_spaces": 8.219
+     },
+     "out_by_spaces": 1.27
+    },
+    "kind": "tie",
+    "start": "glyph/4/1/8/13/4",
+    "stop": "glyph/4/1/8/14/1",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 14,
+   "plate": "litolff",
+   "page": 15,
+   "staff": "staff/15/1/0",
+   "box": [
+    657.0,
+    2122.5,
+    896.0,
+    2173.5
+   ],
+   "sp": 15.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/15/1/0/1/1\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.54, \"by_rule\": true, \"second\": {\"next\": [\"glyph/15/1/0/1/4\", \"glyph/15/1/0/1/0 | R {\"unbound\": \"two_columns_at_end\", \"candidates\": [[\"glyph/15/1/0/3/6\", \"glyph/15/1/0/3/2\", \"glyph/15/1/0/3/6\"], [\"glyph/15/1/0/3/4\", \"glyph/15/1/0/3/4\", \"glyph/1",
+   "binder_entry": {
+    "ordinal": 18,
+    "row": "obs:053304",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/15/1/0",
+    "left": {
+     "head": "glyph/15/1/0/1/1",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.54,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/1/0/1/4",
+       "glyph/15/1/0/1/0",
+       "glyph/15/1/0/1/4"
+      ],
+      "margin_spaces": 1.253
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.22
+    },
+    "right": {
+     "unbound": "two_columns_at_end",
+     "candidates": [
+      [
+       "glyph/15/1/0/3/6",
+       "glyph/15/1/0/3/2",
+       "glyph/15/1/0/3/6"
+      ],
+      [
+       "glyph/15/1/0/3/4",
+       "glyph/15/1/0/3/4",
+       "glyph/15/1/0/3/1",
+       "glyph/15/1/0/3/4"
+      ]
+     ],
+     "margin_spaces": -0.09
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "two_columns_at_end",
+      "candidates": [
+       [
+        "glyph/15/1/0/3/6",
+        "glyph/15/1/0/3/2",
+        "glyph/15/1/0/3/6"
+       ],
+       [
+        "glyph/15/1/0/3/4",
+        "glyph/15/1/0/3/4",
+        "glyph/15/1/0/3/1",
+        "glyph/15/1/0/3/4"
+       ]
+      ],
+      "margin_spaces": -0.09
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 15,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/1/5",
+   "box": [
+    1088.0,
+    2864.0,
+    1205.0,
+    2882.5
+   ],
+   "sp": 16.0,
+   "sean": "tie",
+   "words": "tie",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"two_columns_at_end\", \"candidates\": [[\"glyph/4/1/5/4/3\", \"glyph/4/1/5/4/3\"], [\"glyph/4/1/5/4/5\"]], \"margin_spaces\": -0.456} | R {\"head\": \"glyph/4/1/5/5/4\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.593, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/1/5/5/4\"], \"margin_spaces\": ",
+   "binder_entry": {
+    "ordinal": 23,
+    "row": "obs:050850",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/4/1/5",
+    "left": {
+     "unbound": "two_columns_at_end",
+     "candidates": [
+      [
+       "glyph/4/1/5/4/3",
+       "glyph/4/1/5/4/3"
+      ],
+      [
+       "glyph/4/1/5/4/5"
+      ]
+     ],
+     "margin_spaces": -0.456
+    },
+    "right": {
+     "head": "glyph/4/1/5/5/4",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.593,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/1/5/5/4"
+      ],
+      "margin_spaces": 1.551
+     },
+     "out_by_spaces": 1.21
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "two_columns_at_end",
+      "candidates": [
+       [
+        "glyph/4/1/5/4/3",
+        "glyph/4/1/5/4/3"
+       ],
+       [
+        "glyph/4/1/5/4/5"
+       ]
+      ],
+      "margin_spaces": -0.456
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 16,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/1/7",
+   "box": [
+    2400.0,
+    3086.5,
+    2591.0,
+    3123.5
+   ],
+   "sp": 15.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/11/1/7/15/2\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.283, \"by_rule\": true, \"second\": {\"next\": [\"glyph/11/1/7/14/0\", \"glyph/11/1/7/ | R {\"unbound\": \"two_columns_at_end\", \"candidates\": [[\"glyph/11/1/7/16/1\", \"glyph/11/1/7/16/1\"], [\"glyph/11/1/7/16/2\", \"glyph/11/1/7/16/2\"]], \"margin_spaces\": -0.34",
+   "binder_entry": {
+    "ordinal": 89,
+    "row": "obs:026746",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/11/1/7",
+    "left": {
+     "head": "glyph/11/1/7/15/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.283,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/1/7/14/0",
+       "glyph/11/1/7/14/0"
+      ],
+      "margin_spaces": 1.27
+     },
+     "out_by_spaces": -0.96,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "two_columns_at_end",
+     "candidates": [
+      [
+       "glyph/11/1/7/16/1",
+       "glyph/11/1/7/16/1"
+      ],
+      [
+       "glyph/11/1/7/16/2",
+       "glyph/11/1/7/16/2"
+      ]
+     ],
+     "margin_spaces": -0.345
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "two_columns_at_end",
+      "candidates": [
+       [
+        "glyph/11/1/7/16/1",
+        "glyph/11/1/7/16/1"
+       ],
+       [
+        "glyph/11/1/7/16/2",
+        "glyph/11/1/7/16/2"
+       ]
+      ],
+      "margin_spaces": -0.345
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 17,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/1",
+   "box": [
+    2402.0,
+    594.0,
+    2494.0,
+    650.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: system_edge | L {\"head\": \"glyph/11/0/1/16/2\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.944, \"by_rule\": true, \"second\": {\"next\": [\"glyph/11/0/1/16/5\"], \"margin_space | R {\"edge\": true}",
+   "binder_entry": {
+    "ordinal": 14,
+    "row": "obs:026671",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/11/0/1",
+    "left": {
+     "head": "glyph/11/0/1/16/2",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.944,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/1/16/5"
+      ],
+      "margin_spaces": 0.872
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.32
+    },
+    "right": {
+     "edge": true
+    },
+    "why": "system_edge",
+    "edge": "right",
+    "edge_head": "glyph/11/0/1/16/2",
+    "x_end": 2494.0,
+    "sp": 15.75,
+    "staff_key": "staff/11/0/1",
+    "shape": "below",
+    "y_end_spaces": 3.27
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 18,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/2",
+   "box": [
+    794.0,
+    2373.0,
+    899.0,
+    2430.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"one_head_both_ends\", \"candidates\": [\"glyph/10/1/2/2/3\"], \"margin_spaces\": null} | R {\"unbound\": \"one_head_both_ends\", \"candidates\": [\"glyph/10/1/2/2/3\"], \"margin_spaces\": null}",
+   "binder_entry": {
+    "ordinal": 27,
+    "row": "obs:045959",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/10/1/2",
+    "left": {
+     "unbound": "one_head_both_ends",
+     "candidates": [
+      "glyph/10/1/2/2/3"
+     ],
+     "margin_spaces": null
+    },
+    "right": {
+     "unbound": "one_head_both_ends",
+     "candidates": [
+      "glyph/10/1/2/2/3"
+     ],
+     "margin_spaces": null
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "one_head_both_ends",
+      "candidates": [
+       "glyph/10/1/2/2/3"
+      ],
+      "margin_spaces": null
+     },
+     "right": {
+      "unbound": "one_head_both_ends",
+      "candidates": [
+       "glyph/10/1/2/2/3"
+      ],
+      "margin_spaces": null
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 19,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/1",
+   "box": [
+    1796.0,
+    2217.5,
+    1936.0,
+    2284.0
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "kind wrong",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 2.0,
+    "right_gap": 0.57,
+    "start": "glyph/10/1/1/8/8",
+    "stop": "glyph/10/1/1/9/10",
+    "start_pitch": "A5",
+    "stop_pitch": "F5",
+    "written_by": "ANOTHER run obs:045949 [1695, 2183, 1932, 2254]"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/1/8/8\"], \"margin_spaces\": -0.186, \"reach_spaces\": 2.833} | R {\"head\": \"glyph/10/1/1/9/10\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.434, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/1/8/8\", \"glyph/10/1/1/8",
+   "binder_entry": {
+    "ordinal": 41,
+    "row": "obs:045973",
+    "status": "abstained",
+    "witnesses": [],
+    "piece": 0,
+    "x_range": [
+     1796.0,
+     1896.0
+    ],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/10/1/1",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/1/8/8"
+     ],
+     "margin_spaces": -0.186,
+     "reach_spaces": 2.833
+    },
+    "right": {
+     "head": "glyph/10/1/1/9/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.434,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/1/8/8",
+       "glyph/10/1/1/8/8"
+      ],
+      "margin_spaces": 7.518
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.21
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/1/8/8"
+      ],
+      "margin_spaces": -0.186
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 20,
+   "plate": "litolff",
+   "page": 12,
+   "staff": "staff/12/0/0",
+   "box": [
+    1095.0,
+    296.5,
+    1432.0,
+    326.0
+   ],
+   "sp": 15.75,
+   "sean": "slur",
+   "words": "slur",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/12/0/0/4/2\"], \"margin_spaces\": -2.014, \"reach_spaces\": 2.543} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/12/0/0/7/3\"], \"margin_spaces\": -1.225, \"reach_spaces\": 2.347}",
+   "binder_entry": {
+    "ordinal": 54,
+    "row": "obs:054651",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/12/0/0",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/12/0/0/4/2"
+     ],
+     "margin_spaces": -2.014,
+     "reach_spaces": 2.543
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/12/0/0/7/3"
+     ],
+     "margin_spaces": -1.225,
+     "reach_spaces": 2.347
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/12/0/0/4/2"
+      ],
+      "margin_spaces": -2.014
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/12/0/0/7/3"
+      ],
+      "margin_spaces": -1.225
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 21,
+   "plate": "litolff",
+   "page": 13,
+   "staff": "staff/13/1/1",
+   "box": [
+    1764.0,
+    2318.0,
+    1804.0,
+    2330.0
+   ],
+   "sp": 15.75,
+   "sean": "piece",
+   "words": "a small part of an arc",
+   "status": "piece: an arc written at it",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "off",
+    "left_gap": 1.22,
+    "right_gap": 6.54,
+    "start": "glyph/13/1/1/9/11",
+    "stop": "glyph/13/1/1/10/12",
+    "start_pitch": "E-15",
+    "stop_pitch": "E-15",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"one_head_both_ends\", \"candidates\": [\"glyph/13/1/1/9/11\"], \"margin_spaces\": null} | R {\"unbound\": \"one_head_both_ends\", \"candidates\": [\"glyph/13/1/1/9/11\"], \"margin_spaces\": null}",
+   "binder_entry": {
+    "ordinal": 63,
+    "row": "obs:056706",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/13/1/1",
+    "left": {
+     "unbound": "one_head_both_ends",
+     "candidates": [
+      "glyph/13/1/1/9/11"
+     ],
+     "margin_spaces": null
+    },
+    "right": {
+     "unbound": "one_head_both_ends",
+     "candidates": [
+      "glyph/13/1/1/9/11"
+     ],
+     "margin_spaces": null
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "one_head_both_ends",
+      "candidates": [
+       "glyph/13/1/1/9/11"
+      ],
+      "margin_spaces": null
+     },
+     "right": {
+      "unbound": "one_head_both_ends",
+      "candidates": [
+       "glyph/13/1/1/9/11"
+      ],
+      "margin_spaces": null
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 22,
+   "plate": "litolff",
+   "page": 12,
+   "staff": "staff/12/0/9",
+   "box": [
+    1328.0,
+    1715.5,
+    1420.0,
+    1733.0
+   ],
+   "sp": 15.75,
+   "sean": "piece",
+   "words": "a cut-up small part of an arc",
+   "status": "piece: an arc written at it",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.1,
+    "start": "glyph/12/0/10/6/1",
+    "stop": "glyph/12/0/10/7/1",
+    "start_pitch": "G4",
+    "stop_pitch": "G4",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/12/0/9/7/1\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 3.616, \"by_rule\": true, \"second\": {\"next\": [\"glyph/12/0/9/6/2\", \"glyph/12/0/9/6/ | R {\"unbound\": \"two_columns_at_end\", \"candidates\": [[\"glyph/12/0/9/7/4\", \"glyph/12/0/9/7/4\"], [\"glyph/12/0/9/7/1\", \"glyph/12/0/9/7/1\"]], \"margin_spaces\": -0.431}",
+   "binder_entry": {
+    "ordinal": 51,
+    "row": "obs:054648",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/12/0/9",
+    "left": {
+     "head": "glyph/12/0/9/7/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.616,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/12/0/9/6/2",
+       "glyph/12/0/9/6/2"
+      ],
+      "margin_spaces": 0.549
+     },
+     "out_by_spaces": -2.2,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "two_columns_at_end",
+     "candidates": [
+      [
+       "glyph/12/0/9/7/4",
+       "glyph/12/0/9/7/4"
+      ],
+      [
+       "glyph/12/0/9/7/1",
+       "glyph/12/0/9/7/1"
+      ]
+     ],
+     "margin_spaces": -0.431
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "two_columns_at_end",
+      "candidates": [
+       [
+        "glyph/12/0/9/7/4",
+        "glyph/12/0/9/7/4"
+       ],
+       [
+        "glyph/12/0/9/7/1",
+        "glyph/12/0/9/7/1"
+       ]
+      ],
+      "margin_spaces": -0.431
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 23,
+   "plate": "litolff",
+   "page": 5,
+   "staff": "staff/5/0/2",
+   "box": [
+    1158.0,
+    817.5,
+    1251.0,
+    845.0
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/5/0/2/4/4\"], \"page_stroke:1272\"], \"margin_spaces\": -2.592, \"unread_row\": \"obs:006744\", \"unread_xy\": [113 | R {\"head\": \"glyph/5/0/2/5/1\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.218, \"by_rule\": true, \"second\": {\"next\": [\"glyph/5/0/2/5/2\", \"glyph/5/0/2/5/5\",",
+   "binder_entry": {
+    "ordinal": 3,
+    "row": "obs:030483",
+    "status": "abstained",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/5/0/2",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/5/0/2/4/4"
+      ],
+      "page_stroke:1272"
+     ],
+     "margin_spaces": -2.592,
+     "unread_row": "obs:006744",
+     "unread_xy": [
+      1139.0,
+      848.5
+     ]
+    },
+    "right": {
+     "head": "glyph/5/0/2/5/1",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.218,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/2/5/2",
+       "glyph/5/0/2/5/5",
+       "glyph/5/0/2/5/2"
+      ],
+      "margin_spaces": 1.168
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.51
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/5/0/2/4/4"
+       ],
+       "page_stroke:1272"
+      ],
+      "margin_spaces": -2.592
+     }
+    }
+   }
+  },
+  {
+   "set": "nw-litolff",
+   "tile": 24,
+   "plate": "litolff",
+   "page": 13,
+   "staff": "staff/13/1/6",
+   "box": [
+    1917.0,
+    2920.0,
+    2014.0,
+    2955.0
+   ],
+   "sp": 15.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/13/1/5/10/0",
+    "stop": "glyph/13/1/5/11/2",
+    "start_pitch": "C4",
+    "stop_pitch": "C4",
+    "written_by": "its own run obs:056723 [1917, 2920, 2014, 2955]"
+   },
+   "binder": "written tie glyph/13/1/5/10/4->glyph/13/1/5/11/2 rule page_binding_same_pitch_adjacent | END NOTE NOT IN THE FILE: ['glyph/13/1/5/10/4']",
+   "binder_entry": {
+    "ordinal": 80,
+    "row": "obs:056723",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/13/1/5",
+    "owner_far_side": {
+     "home": "staff/13/1/6",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "head": "glyph/13/1/5/10/4",
+     "column": 4,
+     "distance_spaces": 0.221,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/13/1/5/11/2",
+       "glyph/13/1/5/11/8",
+       "glyph/13/1/5/11/8"
+      ],
+      "margin_spaces": 2.805
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.8
+    },
+    "right": {
+     "head": "glyph/13/1/5/11/2",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.158,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/13/1/5/10/4",
+       "glyph/13/1/5/10/0",
+       "glyph/13/1/5/10/6",
+       "glyph/13/1/5/10/6"
+      ],
+      "margin_spaces": 3.368
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.25
+    },
+    "kind": "tie",
+    "start": "glyph/13/1/5/10/4",
+    "stop": "glyph/13/1/5/11/2",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 1,
+   "plate": "litolff",
+   "page": 8,
+   "staff": "staff/8/1/2",
+   "box": [
+    864.0,
+    2222.0,
+    919.0,
+    2241.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/8/1/2/3/2",
+    "stop": "glyph/8/1/2/4/1",
+    "start_pitch": "B4",
+    "stop_pitch": "B4",
+    "written_by": "its own run obs:043392 [864, 2222, 919, 2242]"
+   },
+   "binder": "written tie glyph/8/1/2/3/2->glyph/8/1/2/4/1 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 11,
+    "row": "obs:043392",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/8/1/2",
+    "left": {
+     "head": "glyph/8/1/2/3/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.253,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/1/2/3/2",
+       "glyph/8/1/2/3/2"
+      ],
+      "margin_spaces": 0.732
+     },
+     "out_by_spaces": 1.01
+    },
+    "right": {
+     "head": "glyph/8/1/2/4/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.301,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/1/2/4/1",
+       "glyph/8/1/2/4/1"
+      ],
+      "margin_spaces": -0.402
+     },
+     "out_by_spaces": 0.46
+    },
+    "kind": "tie",
+    "start": "glyph/8/1/2/3/2",
+    "stop": "glyph/8/1/2/4/1",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 2,
+   "plate": "brahms",
+   "page": 8,
+   "staff": "staff/8/0/1",
+   "box": [
+    3748.0,
+    858.5,
+    3931.8,
+    905.3
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.58,
+    "start": "glyph/8/0/1/7/1",
+    "stop": "glyph/8/0/1/8/0",
+    "start_pitch": "F-15",
+    "stop_pitch": "F-15",
+    "written_by": "its own run obs:040953 [3748, 858, 3932, 905]"
+   },
+   "binder": "written tie glyph/8/0/1/7/1->glyph/8/0/1/8/0 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 114,
+    "row": "obs:040953",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/8/0/1",
+    "left": {
+     "head": "glyph/8/0/1/7/1",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.677,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/0/1/7/1"
+      ],
+      "margin_spaces": -0.103
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.44
+    },
+    "right": {
+     "head": "glyph/8/0/1/8/0",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.521,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/0/1/8/0"
+      ],
+      "margin_spaces": 0.82
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.73
+    },
+    "kind": "tie",
+    "start": "glyph/8/0/1/7/1",
+    "stop": "glyph/8/0/1/8/0",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 3,
+   "plate": "brahms",
+   "page": 15,
+   "staff": "staff/15/1/3",
+   "box": [
+    2505.9,
+    4647.5,
+    2672.7,
+    4701.6
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "kind wrong",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/15/1/3/4/8",
+    "stop": "glyph/15/1/3/5/11",
+    "start_pitch": "E-13",
+    "stop_pitch": "E-13",
+    "written_by": "its own run obs:046300 [2506, 4648, 2673, 4702]"
+   },
+   "binder": "written slur glyph/15/1/3/4/8->glyph/15/1/3/5/19 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 51,
+    "row": "obs:046300",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/15/1/3",
+    "left": {
+     "head": "glyph/15/1/3/4/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.072,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/1/3/5/19"
+      ],
+      "margin_spaces": 2.775
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.01
+    },
+    "right": {
+     "head": "glyph/15/1/3/5/19",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.159,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/15/1/3/5/19",
+       "glyph/15/1/3/5/0",
+       "glyph/15/1/3/5/11"
+      ],
+      "margin_spaces": 0.764
+     },
+     "out_by_spaces": 1.02
+    },
+    "kind": "slur",
+    "start": "glyph/15/1/3/4/8",
+    "stop": "glyph/15/1/3/5/19",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 4,
+   "plate": "brahms",
+   "page": 8,
+   "staff": "staff/8/1/5",
+   "box": [
+    1333.7,
+    5347.1,
+    1507.2,
+    5469.4
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.04,
+    "start": "glyph/8/1/5/1/0",
+    "stop": "glyph/8/1/5/1/2",
+    "start_pitch": "G5",
+    "stop_pitch": "G4",
+    "written_by": "its own run obs:040876 [1334, 5347, 1507, 5469]"
+   },
+   "binder": "written slur glyph/8/1/5/1/0->glyph/8/1/5/1/2 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 37,
+    "row": "obs:040876",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/8/1/5",
+    "left": {
+     "head": "glyph/8/1/5/1/0",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 0.894,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/1/5/0/1",
+       "glyph/8/1/5/0/1"
+      ],
+      "margin_spaces": 3.116
+     },
+     "out_by_spaces": 0.02
+    },
+    "right": {
+     "head": "glyph/8/1/5/1/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.3,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/1/5/1/0",
+       "glyph/8/1/5/1/0"
+      ],
+      "margin_spaces": 5.261
+     },
+     "out_by_spaces": -0.76
+    },
+    "kind": "slur",
+    "start": "glyph/8/1/5/1/0",
+    "stop": "glyph/8/1/5/1/2",
+    "relation": "different",
+    "crosses_barline": false,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 5,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/4",
+   "box": [
+    1098.0,
+    2692.5,
+    1174.0,
+    2715.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 2.27,
+    "right_gap": 1.75,
+    "start": "glyph/10/1/4/4/2",
+    "stop": "glyph/10/1/4/5/5",
+    "start_pitch": "D5",
+    "stop_pitch": "D5",
+    "written_by": "its own run obs:045940 [1098, 2692, 1174, 2716]"
+   },
+   "binder": "written tie glyph/10/1/4/4/2->glyph/10/1/4/5/5 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 8,
+    "row": "obs:045940",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/10/1/4",
+    "left": {
+     "head": "glyph/10/1/4/4/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 4.074,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/4/4/2"
+      ],
+      "margin_spaces": -0.434
+     },
+     "out_by_spaces": 3.03,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/10/1/4/5/5",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 4.045,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/4/5/4"
+      ],
+      "margin_spaces": 1.588
+     },
+     "out_by_spaces": 2.56,
+     "outside_window": true
+    },
+    "kind": "tie",
+    "start": "glyph/10/1/4/4/2",
+    "stop": "glyph/10/1/4/5/5",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": [
+     "left",
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 6,
+   "plate": "brahms",
+   "page": 5,
+   "staff": "staff/5/0/9",
+   "box": [
+    4583.1,
+    2437.2,
+    5010.6,
+    2501.0
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 1.02,
+    "right_gap": 0.0,
+    "start": "glyph/5/0/9/6/7",
+    "stop": "glyph/5/0/9/7/0",
+    "start_pitch": "A-16",
+    "stop_pitch": "A-16",
+    "written_by": "its own run obs:077386 [4583, 2437, 5011, 2501]"
+   },
+   "binder": "written tie glyph/5/0/9/6/7->glyph/5/0/9/7/0 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 170,
+    "row": "obs:077386",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/5/0/9",
+    "owner_far_side": {
+     "home": "staff/5/0/8",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "head": "glyph/5/0/9/6/7",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.252,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/9/6/1",
+       "glyph/5/0/9/6/1"
+      ],
+      "margin_spaces": 7.731
+     },
+     "out_by_spaces": 1.21
+    },
+    "right": {
+     "head": "glyph/5/0/9/7/0",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.348,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/9/7/3",
+       "glyph/5/0/9/7/3"
+      ],
+      "margin_spaces": 5.312
+     },
+     "out_by_spaces": 0.63
+    },
+    "kind": "tie",
+    "start": "glyph/5/0/9/6/7",
+    "stop": "glyph/5/0/9/7/0",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 7,
+   "plate": "brahms",
+   "page": 19,
+   "staff": "staff/19/0/1",
+   "box": [
+    3399.7,
+    868.0,
+    3580.2,
+    907.5
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.66,
+    "right_gap": 0.76,
+    "start": "glyph/19/0/1/5/2",
+    "stop": "glyph/19/0/1/6/9",
+    "start_pitch": "B4",
+    "stop_pitch": "B4",
+    "written_by": "ANOTHER run obs:072314 [3462, 778, 3621, 818]"
+   },
+   "binder": "written tie glyph/19/0/1/5/10->glyph/19/0/1/6/10 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 124,
+    "row": "obs:072309",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/19/0/1",
+    "left": {
+     "head": "glyph/19/0/1/5/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 0.99,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/19/0/1/5/2"
+      ],
+      "margin_spaces": 0.208
+     },
+     "out_by_spaces": -0.12
+    },
+    "right": {
+     "head": "glyph/19/0/1/6/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.213,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/19/0/1/6/9"
+      ],
+      "margin_spaces": 0.253
+     },
+     "out_by_spaces": 0.23
+    },
+    "kind": "tie",
+    "start": "glyph/19/0/1/5/10",
+    "stop": "glyph/19/0/1/6/10",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 8,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/0",
+   "box": [
+    1255.0,
+    2004.5,
+    1413.0,
+    2059.5
+   ],
+   "sp": 15.75,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.56,
+    "right_gap": 0.1,
+    "start": "glyph/10/1/0/5/6",
+    "stop": "glyph/10/1/0/6/9",
+    "start_pitch": "F6",
+    "stop_pitch": "F6",
+    "written_by": "ANOTHER run obs:046008 [1082, 2005, 1217, 2042]"
+   },
+   "binder": "written tie glyph/10/1/0/5/6->glyph/10/1/0/6/9 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 86,
+    "row": "obs:046018",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/10/1/0",
+    "left": {
+     "head": "glyph/10/1/0/5/6",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.785,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/0/5/7"
+      ],
+      "margin_spaces": 0.726
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.38
+    },
+    "right": {
+     "head": "glyph/10/1/0/6/9",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.655,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/0/6/10"
+      ],
+      "margin_spaces": 1.836
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.74
+    },
+    "kind": "tie",
+    "start": "glyph/10/1/0/5/6",
+    "stop": "glyph/10/1/0/6/9",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 9,
+   "plate": "brahms",
+   "page": 21,
+   "staff": "staff/21/0/3",
+   "box": [
+    1161.9,
+    1292.5,
+    1694.7,
+    1370.7
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 1.02,
+    "right_gap": 0.0,
+    "start": "glyph/21/0/3/0/6",
+    "stop": "glyph/21/0/3/1/12",
+    "start_pitch": "F13",
+    "stop_pitch": "G3",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "written slur glyph/21/0/3/0/3->glyph/21/0/3/1/4 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 35,
+    "row": "obs:046689",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/21/0/3",
+    "left": {
+     "head": "glyph/21/0/3/0/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.926,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/0/3/1/12",
+       "glyph/21/0/3/1/12",
+       "glyph/21/0/3/1/4"
+      ],
+      "margin_spaces": 15.453
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.45
+    },
+    "right": {
+     "head": "glyph/21/0/3/1/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.915,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/21/0/3/0/6",
+       "glyph/21/0/3/0/6",
+       "glyph/21/0/3/0/3"
+      ],
+      "margin_spaces": 15.654
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.56
+    },
+    "kind": "slur",
+    "start": "glyph/21/0/3/0/3",
+    "stop": "glyph/21/0/3/1/4",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 10,
+   "plate": "brahms",
+   "page": 8,
+   "staff": "staff/8/0/1",
+   "box": [
+    3409.8,
+    939.2,
+    3591.9,
+    992.1
+   ],
+   "sp": 27.5,
+   "sean": "tie",
+   "words": "tie",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/8/0/1/6/7",
+    "stop": "glyph/8/0/1/7/4",
+    "start_pitch": "E-15",
+    "stop_pitch": "E-15",
+    "written_by": "its own run obs:040942 [3410, 939, 3592, 992]"
+   },
+   "binder": "written tie glyph/8/0/1/6/7->glyph/8/0/1/7/4 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 103,
+    "row": "obs:040942",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/8/0/1",
+    "left": {
+     "head": "glyph/8/0/1/6/7",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.179,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/0/1/6/5"
+      ],
+      "margin_spaces": 3.488
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.47
+    },
+    "right": {
+     "head": "glyph/8/0/1/7/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.534,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/0/1/7/3",
+       "glyph/8/0/1/7/1",
+       "glyph/8/0/1/7/3"
+      ],
+      "margin_spaces": 3.434
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.35
+    },
+    "kind": "tie",
+    "start": "glyph/8/0/1/6/7",
+    "stop": "glyph/8/0/1/7/4",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 11,
+   "plate": "brahms",
+   "page": 19,
+   "staff": "staff/19/0/10",
+   "box": [
+    2585.0,
+    2982.0,
+    2903.0,
+    3040.5
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/19/0/10/3/2",
+    "stop": "glyph/19/0/10/4/1",
+    "start_pitch": "F4",
+    "stop_pitch": "G-14",
+    "written_by": "its own run obs:072284 [2585, 2982, 2903, 3040]"
+   },
+   "binder": "written slur glyph/19/0/10/3/2->glyph/19/0/10/4/1 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 99,
+    "row": "obs:072284",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/19/0/10",
+    "left": {
+     "head": "glyph/19/0/10/3/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.551,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/19/0/10/4/6",
+       "glyph/19/0/10/4/6"
+      ],
+      "margin_spaces": 5.074
+     },
+     "out_by_spaces": -0.32
+    },
+    "right": {
+     "head": "glyph/19/0/10/4/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.904,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/19/0/10/4/4",
+       "glyph/19/0/10/4/4"
+      ],
+      "margin_spaces": 1.21
+     },
+     "out_by_spaces": -0.12
+    },
+    "kind": "slur",
+    "start": "glyph/19/0/10/3/2",
+    "stop": "glyph/19/0/10/4/1",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "new-arcs-12",
+   "tile": 12,
+   "plate": "brahms",
+   "page": 5,
+   "staff": "staff/5/0/3",
+   "box": [
+    3235.9,
+    1203.3,
+    3373.9,
+    1277.3
+   ],
+   "sp": 27.5,
+   "sean": "slur",
+   "words": "slur",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "off",
+    "right": "at",
+    "left_gap": null,
+    "right_gap": 0.0,
+    "start": "glyph/5/0/2/4/6",
+    "stop": "glyph/5/0/2/4/0",
+    "start_pitch": "B4",
+    "stop_pitch": "D4",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "written slur glyph/5/0/3/4/4->glyph/5/0/3/4/8 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 106,
+    "row": "obs:077322",
+    "status": "written",
+    "witnesses": [],
+    "unwitnessed": "no_detector_box",
+    "home_from": "run_staff",
+    "home": "staff/5/0/3",
+    "left": {
+     "head": "glyph/5/0/3/4/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.451,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/3/4/8",
+       "glyph/5/0/3/4/0"
+      ],
+      "margin_spaces": 4.571
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.79
+    },
+    "right": {
+     "head": "glyph/5/0/3/4/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.594,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/5/0/3/4/11",
+       "glyph/5/0/3/4/6",
+       "glyph/5/0/3/4/11"
+      ],
+      "margin_spaces": 3.037
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.3
+    },
+    "kind": "slur",
+    "start": "glyph/5/0/3/4/4",
+    "stop": "glyph/5/0/3/4/8",
+    "relation": "different",
+    "crosses_barline": false,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 1,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/1",
+   "box": [
+    1678.0,
+    491.0,
+    1779.0,
+    519.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/16/0/1/9/3",
+    "stop": "glyph/16/0/1/10/2",
+    "start_pitch": "G5",
+    "stop_pitch": "G5",
+    "written_by": "its own run obs:045496 [1678, 491, 1779, 519]"
+   },
+   "binder": "written tie glyph/16/0/1/9/3->glyph/16/0/1/10/2 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 51,
+    "row": "obs:045496",
+    "status": "written",
+    "witnesses": [
+     "glyph/16/0/0/9/0",
+     "glyph/16/0/1/9/0",
+     "glyph/16/0/0/10/15",
+     "glyph/16/0/1/10/3"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/16/0/1",
+    "left": {
+     "head": "glyph/16/0/1/9/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.116,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/1/9/3"
+      ],
+      "margin_spaces": -0.468
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": -0.42
+    },
+    "right": {
+     "head": "glyph/16/0/1/10/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.232,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/1/9/3"
+      ],
+      "margin_spaces": 0.172
+     },
+     "out_by_spaces": 1.85,
+     "outside_window": true
+    },
+    "kind": "tie",
+    "start": "glyph/16/0/1/9/3",
+    "stop": "glyph/16/0/1/10/2",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": [
+     "right"
+    ]
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 2,
+   "plate": "litolff",
+   "page": 9,
+   "staff": "staff/9/0/4",
+   "box": [
+    1099.0,
+    972.5,
+    1219.0,
+    1020.0
+   ],
+   "sp": 15.0,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/9/0/4/3/10\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.613, \"by_rule\": true, \"second\": {\"next\": [\"glyph/9/0/4/4/7\", \"glyph/9/0/4/4/7\" | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/9/0/4/5/4\"], \"margin_spaces\": -3.111}",
+   "binder_entry": {
+    "ordinal": 17,
+    "row": "obs:033558",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/9/0/3/4/0",
+     "glyph/9/0/4/4/2",
+     "glyph/9/0/3/5/10",
+     "glyph/9/0/4/5/5"
+    ],
+    "home_from": "witnesses_disagree",
+    "home": "staff/9/0/4",
+    "left": {
+     "head": "glyph/9/0/4/3/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.613,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/9/0/4/4/7",
+       "glyph/9/0/4/4/7"
+      ],
+      "margin_spaces": 0.583
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 2.21,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/9/0/4/5/4"
+     ],
+     "margin_spaces": -3.111
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/9/0/4/5/4"
+      ],
+      "margin_spaces": -3.111
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 3,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/2",
+   "box": [
+    910.0,
+    722.5,
+    1067.0,
+    754.0
+   ],
+   "sp": 16.25,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.06,
+    "right_gap": 0.0,
+    "start": "glyph/4/0/2/3/11",
+    "stop": "glyph/4/0/2/4/4",
+    "start_pitch": "C5",
+    "stop_pitch": "F5",
+    "written_by": "its own run obs:050830 [910, 722, 1067, 754]"
+   },
+   "binder": "written slur glyph/4/0/2/3/11->glyph/4/0/2/4/4 rule page_binding_different_pitch",
+   "binder_entry": {
+    "ordinal": 3,
+    "row": "obs:050830",
+    "status": "written",
+    "witnesses": [
+     "glyph/4/0/2/3/7",
+     "glyph/4/0/2/3/9"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/0/2",
+    "left": {
+     "head": "glyph/4/0/2/3/11",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.18,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/2/2/0"
+      ],
+      "margin_spaces": 6.573
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.96
+    },
+    "right": {
+     "head": "glyph/4/0/2/4/4",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.469,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/2/5/4"
+      ],
+      "margin_spaces": 5.589
+     },
+     "out_by_spaces": 0.12
+    },
+    "kind": "slur",
+    "start": "glyph/4/0/2/3/11",
+    "stop": "glyph/4/0/2/4/4",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 4,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/1",
+   "box": [
+    1070.0,
+    2200.0,
+    1217.0,
+    2250.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.42,
+    "start": "glyph/10/1/1/4/4",
+    "stop": "glyph/10/1/1/5/4",
+    "start_pitch": "G5",
+    "stop_pitch": "G5",
+    "written_by": "ANOTHER run obs:045942 [1186, 2198, 1384, 2252]"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/10/1/1/4/4\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 1.746, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/1/5/4\", \"glyph/10/1/1/5/ | R {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/10/1/1/5/4\", \"glyph/10/1/1/5/4\"], \"page_stroke:1698\"], \"margin_spaces\": -0.475, \"unread_row\": \"obs:00952",
+   "binder_entry": {
+    "ordinal": 77,
+    "row": "obs:046009",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/0/4/1",
+     "glyph/10/1/1/4/0",
+     "glyph/10/1/0/5/11",
+     "glyph/10/1/1/5/9"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/1",
+    "left": {
+     "head": "glyph/10/1/1/4/4",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.746,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/1/5/4",
+       "glyph/10/1/1/5/4"
+      ],
+      "margin_spaces": 8.174
+     },
+     "out_by_spaces": 1.16
+    },
+    "right": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/10/1/1/5/4",
+       "glyph/10/1/1/5/4"
+      ],
+      "page_stroke:1698"
+     ],
+     "margin_spaces": -0.475,
+     "unread_row": "obs:009526",
+     "unread_xy": [
+      1212.5,
+      2241.0
+     ]
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/10/1/1/5/4",
+        "glyph/10/1/1/5/4"
+       ],
+       "page_stroke:1698"
+      ],
+      "margin_spaces": -0.475
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 5,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/5",
+   "box": [
+    1756.0,
+    2785.0,
+    1919.0,
+    2869.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/10/1/5/8/9",
+    "stop": "glyph/10/1/5/9/3",
+    "start_pitch": "D4",
+    "stop_pitch": "C4",
+    "written_by": "ANOTHER run obs:046039 [1772, 2876, 1906, 2913]"
+   },
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 6,
+   "plate": "litolff",
+   "page": 6,
+   "staff": "staff/6/1/2",
+   "box": [
+    536.0,
+    2313.0,
+    655.0,
+    2338.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 1.67,
+    "start": "glyph/6/1/2/0/7",
+    "stop": "glyph/6/1/2/1/10",
+    "start_pitch": "C5",
+    "stop_pitch": "C5",
+    "written_by": "ANOTHER run obs:042631 [509, 2256, 683, 2330]"
+   },
+   "binder": "abstained: step_conflict | L {\"head\": \"glyph/6/1/2/0/11\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.181, \"via_stem_tip\": true, \"by_rule\": true, \"second\": {\"next\": [\"glyph/6/1/2/0 | R {\"head\": \"glyph/6/1/2/1/8\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 3.069, \"by_rule\": true, \"second\": {\"next\": [\"glyph/6/1/2/1/6\", \"glyph/6/1/2/1/6\"]",
+   "binder_entry": {
+    "ordinal": 9,
+    "row": "obs:042627",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/6/1/2/0/4",
+     "glyph/6/1/2/0/10"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/6/1/2",
+    "left": {
+     "head": "glyph/6/1/2/0/11",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.181,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/2/0/11",
+       "glyph/6/1/2/0/11",
+       "glyph/6/1/2/0/7"
+      ],
+      "margin_spaces": -0.404
+     },
+     "out_by_spaces": 0.89
+    },
+    "right": {
+     "head": "glyph/6/1/2/1/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 3.069,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/2/1/6",
+       "glyph/6/1/2/1/6"
+      ],
+      "margin_spaces": 1.427
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 2.5,
+     "outside_window": true
+    },
+    "why": "step_conflict",
+    "relation": "conflict",
+    "kind_evidence": {
+     "start": "glyph/6/1/2/0/11",
+     "stop": "glyph/6/1/2/1/8",
+     "start_step": 5,
+     "stop_step": 5,
+     "start_step_source": "geometry",
+     "stop_step_source": "geometry",
+     "dy_spaces": 0.32,
+     "local_dy_spaces": 0.32,
+     "local_positions": [
+      4.56,
+      5.2
+     ],
+     "between": 0,
+     "crosses_barline": true
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 7,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/2",
+   "box": [
+    2443.0,
+    724.0,
+    2547.0,
+    773.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 1.48,
+    "right_gap": 0.0,
+    "start": "glyph/11/0/2/16/3",
+    "stop": "glyph/11/0/2/17/2",
+    "start_pitch": "D4",
+    "stop_pitch": "G4",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/11/0/2/16/3\", \"column\": 3, \"by_height\": true, \"distance_spaces\": 3.902, \"by_rule\": true, \"second\": {\"next\": [\"glyph/11/0/2/17/2\", \"glyph/11/0/2/ | R {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/11/0/2/17/2\", \"glyph/11/0/2/17/2\"], \"page_stroke:2477\"], \"margin_spaces\": -0.356, \"unread_row\": \"obs:007",
+   "binder_entry": {
+    "ordinal": 15,
+    "row": "obs:026672",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/11/0/2/16/2"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/11/0/2",
+    "left": {
+     "head": "glyph/11/0/2/16/3",
+     "column": 3,
+     "by_height": true,
+     "distance_spaces": 3.902,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/2/17/2",
+       "glyph/11/0/2/17/2"
+      ],
+      "margin_spaces": 3.315
+     },
+     "chord": 3,
+     "outer_on_side": true,
+     "out_by_spaces": 2.29,
+     "outside_window": true
+    },
+    "right": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/11/0/2/17/2",
+       "glyph/11/0/2/17/2"
+      ],
+      "page_stroke:2477"
+     ],
+     "margin_spaces": -0.356,
+     "unread_row": "obs:007765",
+     "unread_xy": [
+      2543.5,
+      743.5
+     ]
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/11/0/2/17/2",
+        "glyph/11/0/2/17/2"
+       ],
+       "page_stroke:2477"
+      ],
+      "margin_spaces": -0.356
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 8,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/7",
+   "box": [
+    537.0,
+    1535.5,
+    585.0,
+    1567.0
+   ],
+   "sp": 15.75,
+   "sean": "piece",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "piece: an arc written at it",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "off",
+    "left_gap": 0.28,
+    "right_gap": 16.14,
+    "start": "glyph/4/0/7/0/1",
+    "stop": "glyph/4/0/7/2/1",
+    "start_pitch": "E-14",
+    "stop_pitch": "F4",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 9,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/7",
+   "box": [
+    636.0,
+    1535.5,
+    861.0,
+    1567.0
+   ],
+   "sp": 15.75,
+   "sean": "piece",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "piece: an arc written at it",
+   "file": {
+    "kind": "slur",
+    "left": "off",
+    "right": "at",
+    "left_gap": 6.57,
+    "right_gap": 0.03,
+    "start": "glyph/4/0/7/0/1",
+    "stop": "glyph/4/0/7/2/1",
+    "start_pitch": "E-14",
+    "stop_pitch": "F4",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 10,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/4",
+   "box": [
+    788.0,
+    2688.5,
+    925.0,
+    2727.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/10/1/4/2/9",
+    "stop": "glyph/10/1/4/3/5",
+    "start_pitch": "C5",
+    "stop_pitch": "C5",
+    "written_by": "ANOTHER run obs:045944 [696, 2698, 775, 2723]"
+   },
+   "binder": "written tie glyph/10/1/4/2/9->glyph/10/1/4/3/5 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 70,
+    "row": "obs:046002",
+    "status": "written",
+    "witnesses": [
+     "glyph/10/1/4/2/3",
+     "glyph/10/1/4/3/7"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/4",
+    "left": {
+     "head": "glyph/10/1/4/2/9",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.989,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/4/2/9",
+       "glyph/10/1/4/2/2",
+       "glyph/10/1/4/2/9"
+      ],
+      "margin_spaces": 0.067
+     },
+     "out_by_spaces": 0.69
+    },
+    "right": {
+     "head": "glyph/10/1/4/3/5",
+     "column": 3,
+     "by_height": true,
+     "distance_spaces": 1.685,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/4/2/9"
+      ],
+      "margin_spaces": 4.445
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.79
+    },
+    "kind": "tie",
+    "start": "glyph/10/1/4/2/9",
+    "stop": "glyph/10/1/4/3/5",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": []
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 11,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/1",
+   "box": [
+    1597.0,
+    578.5,
+    1788.0,
+    650.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "written slur glyph/11/0/1/10/7->glyph/11/0/1/11/3 rule page_binding_different_pitch | END NOTE NOT IN THE FILE: ['glyph/11/0/1/10/7']",
+   "binder_entry": {
+    "ordinal": 13,
+    "row": "obs:026670",
+    "status": "written",
+    "witnesses": [
+     "glyph/11/0/1/10/3"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/11/0/1",
+    "left": {
+     "head": "glyph/11/0/1/10/7",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.319,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/1/9/2"
+      ],
+      "margin_spaces": 2.956
+     },
+     "out_by_spaces": -2.16,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/11/0/1/11/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.537,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/1/11/3"
+      ],
+      "margin_spaces": 0.018
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.52
+    },
+    "kind": "slur",
+    "start": "glyph/11/0/1/10/7",
+    "stop": "glyph/11/0/1/11/3",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": [
+     "left"
+    ]
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 12,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/1",
+   "box": [
+    1224.0,
+    2219.0,
+    1408.0,
+    2287.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/10/1/1/5/4",
+    "stop": "glyph/10/1/1/6/3",
+    "start_pitch": "G5",
+    "stop_pitch": "G5",
+    "written_by": "ANOTHER run obs:045942 [1186, 2198, 1384, 2252]"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/10/1/1/5/4\", \"glyph/10/1/1/5/4\"], \"page_stroke:1698\"], \"margin_spaces\": -0.48, \"unread_row\": \"obs:009526 | R {\"head\": \"glyph/10/1/1/6/4\", \"column\": 3, \"distance_spaces\": 3.118, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/1/6/4\"], \"margin_spaces\": -0.445}, \"via_ste",
+   "binder_entry": {
+    "ordinal": 35,
+    "row": "obs:045967",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/1/5/6"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/1",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/10/1/1/5/4",
+       "glyph/10/1/1/5/4"
+      ],
+      "page_stroke:1698"
+     ],
+     "margin_spaces": -0.48,
+     "unread_row": "obs:009526",
+     "unread_xy": [
+      1212.5,
+      2241.0
+     ]
+    },
+    "right": {
+     "head": "glyph/10/1/1/6/4",
+     "column": 3,
+     "distance_spaces": 3.118,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/1/6/4"
+      ],
+      "margin_spaces": -0.445
+     },
+     "via_stem_tip": true,
+     "out_by_spaces": 0.7
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/10/1/1/5/4",
+        "glyph/10/1/1/5/4"
+       ],
+       "page_stroke:1698"
+      ],
+      "margin_spaces": -0.48
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 13,
+   "plate": "litolff",
+   "page": 2,
+   "staff": "staff/2/1/2",
+   "box": [
+    1969.0,
+    2408.0,
+    2117.0,
+    2452.0
+   ],
+   "sp": 16.0,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/2/1/2/10/3",
+    "stop": "glyph/2/1/2/11/2",
+    "start_pitch": "F4",
+    "stop_pitch": "F4",
+    "written_by": "ANOTHER run obs:043591 [1969, 2456, 2091, 2505]"
+   },
+   "binder": "abstained: step_between | L {\"head\": \"glyph/2/1/2/10/8\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.596, \"by_rule\": true, \"second\": {\"next\": [\"glyph/2/1/2/10/8\"], \"margin_spaces\" | R {\"head\": \"glyph/2/1/2/11/1\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.59, \"by_rule\": true, \"second\": {\"next\": [\"glyph/2/1/2/11/1\"], \"margin_spaces\":",
+   "binder_entry": {
+    "ordinal": 5,
+    "row": "obs:043542",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/2/1/2/10/7"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/2/1/2",
+    "left": {
+     "head": "glyph/2/1/2/10/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.596,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/2/1/2/10/8"
+      ],
+      "margin_spaces": 0.117
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.54
+    },
+    "right": {
+     "head": "glyph/2/1/2/11/1",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.59,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/2/1/2/11/1"
+      ],
+      "margin_spaces": 1.121
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.78
+    },
+    "why": "step_between",
+    "kind_unread": true,
+    "start": "glyph/2/1/2/10/8",
+    "stop": "glyph/2/1/2/11/1",
+    "local_positions": [
+     4.88,
+     4.46
+    ],
+    "relation": "between",
+    "kind_evidence": {
+     "start": "glyph/2/1/2/10/8",
+     "stop": "glyph/2/1/2/11/1",
+     "start_step": 5,
+     "stop_step": 4,
+     "start_step_source": "geometry",
+     "stop_step_source": "geometry",
+     "dy_spaces": 0.152,
+     "local_dy_spaces": 0.21,
+     "local_positions": [
+      4.88,
+      4.46
+     ],
+     "relation_source": "positions_local",
+     "between": 0,
+     "crosses_barline": true
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 14,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/2",
+   "box": [
+    1773.0,
+    2339.5,
+    1903.0,
+    2371.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/10/1/2/7/0\", \"glyph/10/1/2/7/3\", \"glyph/10/1/2/7/3\"], \"page_stroke:2607\"], \"margin_spaces\": -5.779, \"unr | R {\"head\": \"glyph/10/1/2/9/2\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.717, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/2/10/4\", \"glyph/10/1/2/1",
+   "binder_entry": {
+    "ordinal": 106,
+    "row": "obs:046038",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/1/8/0",
+     "glyph/10/1/2/8/0",
+     "glyph/10/1/1/9/11",
+     "glyph/10/1/2/9/9"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/2",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/10/1/2/7/0",
+       "glyph/10/1/2/7/3",
+       "glyph/10/1/2/7/3"
+      ],
+      "page_stroke:2607"
+     ],
+     "margin_spaces": -5.779,
+     "unread_row": "obs:010435",
+     "unread_xy": [
+      1753.0,
+      2388.5
+     ]
+    },
+    "right": {
+     "head": "glyph/10/1/2/9/2",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.717,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/2/10/4",
+       "glyph/10/1/2/10/4"
+      ],
+      "margin_spaces": 10.146
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.98
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/10/1/2/7/0",
+        "glyph/10/1/2/7/3",
+        "glyph/10/1/2/7/3"
+       ],
+       "page_stroke:2607"
+      ],
+      "margin_spaces": -5.779
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 15,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/1/3",
+   "box": [
+    1101.0,
+    2576.0,
+    1209.0,
+    2617.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"head_on_the_arcs_far_side\", \"candidates\": [\"glyph/4/1/3/4/3\"], \"margin_spaces\": -2.46} | R {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/4/1/3/5/7\", \"glyph/4/1/3/5/7\", \"glyph/4/1/3/5/3\"], \"page_stroke:1818\"], \"margin_spaces\": -0.754, \"unread",
+   "binder_entry": {
+    "ordinal": 24,
+    "row": "obs:050851",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/1/3/4/9"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/1/3",
+    "left": {
+     "unbound": "head_on_the_arcs_far_side",
+     "candidates": [
+      "glyph/4/1/3/4/3"
+     ],
+     "margin_spaces": -2.46
+    },
+    "right": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/4/1/3/5/7",
+       "glyph/4/1/3/5/7",
+       "glyph/4/1/3/5/3"
+      ],
+      "page_stroke:1818"
+     ],
+     "margin_spaces": -0.754,
+     "unread_row": "obs:011206",
+     "unread_xy": [
+      1203.0,
+      2589.5
+     ]
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "head_on_the_arcs_far_side",
+      "candidates": [
+       "glyph/4/1/3/4/3"
+      ],
+      "margin_spaces": -2.46
+     },
+     "right": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/4/1/3/5/7",
+        "glyph/4/1/3/5/7",
+        "glyph/4/1/3/5/3"
+       ],
+       "page_stroke:1818"
+      ],
+      "margin_spaces": -0.754
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 16,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/8",
+   "box": [
+    655.0,
+    1555.0,
+    742.0,
+    1592.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 17,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/4",
+   "box": [
+    1083.0,
+    998.5,
+    1188.0,
+    1034.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/4/0/4/4/1\", \"glyph/4/0/4/4/1\"], \"page_stroke:1537\"], \"margin_spaces\": -0.725, \"unread_row\": \"obs:010925\" | R {\"head\": \"glyph/4/0/4/5/11\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.169, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/0/4/4/1\", \"glyph/4/0/4/4/1\"",
+   "binder_entry": {
+    "ordinal": 60,
+    "row": "obs:050887",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/0/4/4/4",
+     "glyph/4/0/4/5/13"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/0/4",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/4/0/4/4/1",
+       "glyph/4/0/4/4/1"
+      ],
+      "page_stroke:1537"
+     ],
+     "margin_spaces": -0.725,
+     "unread_row": "obs:010925",
+     "unread_xy": [
+      1072.5,
+      1043.5
+     ]
+    },
+    "right": {
+     "head": "glyph/4/0/4/5/11",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.169,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/4/4/1",
+       "glyph/4/0/4/4/1"
+      ],
+      "margin_spaces": 4.766
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.19
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/4/0/4/4/1",
+        "glyph/4/0/4/4/1"
+       ],
+       "page_stroke:1537"
+      ],
+      "margin_spaces": -0.725
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 18,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/3",
+   "box": [
+    524.0,
+    2498.5,
+    656.0,
+    2545.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "written slur glyph/10/1/3/0/13->glyph/10/1/3/1/8 rule page_binding_different_pitch | END NOTE NOT IN THE FILE: ['glyph/10/1/3/1/8']",
+   "binder_entry": {
+    "ordinal": 51,
+    "row": "obs:045983",
+    "status": "written",
+    "witnesses": [
+     "glyph/10/1/3/0/6"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/3",
+    "left": {
+     "head": "glyph/10/1/3/0/13",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.275,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/3/0/13"
+      ],
+      "margin_spaces": 0.728
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.48
+    },
+    "right": {
+     "head": "glyph/10/1/3/1/8",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.739,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/3/1/8"
+      ],
+      "margin_spaces": 1.148
+     },
+     "out_by_spaces": 0.86
+    },
+    "kind": "slur",
+    "start": "glyph/10/1/3/0/13",
+    "stop": "glyph/10/1/3/1/8",
+    "relation": "different",
+    "crosses_barline": true,
+    "rule": "page_binding_different_pitch",
+    "closest": []
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 19,
+   "plate": "litolff",
+   "page": 2,
+   "staff": "staff/2/1/0",
+   "box": [
+    1972.0,
+    2054.0,
+    2096.0,
+    2090.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/2/1/0/11/2\", \"glyph/2/1/0/11/2\", \"glyph/2/1/0/11/2\"], \"page_stroke:3220\"], \"margin_spaces\": -7.294, \"unr | R {\"head\": \"glyph/2/1/0/11/2\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.43, \"by_rule\": true, \"second\": {\"next\": [\"glyph/2/1/0/11/2\"], \"margin_spaces\":",
+   "binder_entry": {
+    "ordinal": 52,
+    "row": "obs:043589",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/2/1/0/10/3"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/2/1/0",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/2/1/0/11/2",
+       "glyph/2/1/0/11/2",
+       "glyph/2/1/0/11/2"
+      ],
+      "page_stroke:3220"
+     ],
+     "margin_spaces": -7.294,
+     "unread_row": "obs:011515",
+     "unread_xy": [
+      1963.5,
+      2104.0
+     ]
+    },
+    "right": {
+     "head": "glyph/2/1/0/11/2",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.43,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/2/1/0/11/2"
+      ],
+      "margin_spaces": 0.903
+     },
+     "out_by_spaces": 1.73,
+     "outside_window": true
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/2/1/0/11/2",
+        "glyph/2/1/0/11/2",
+        "glyph/2/1/0/11/2"
+       ],
+       "page_stroke:3220"
+      ],
+      "margin_spaces": -7.294
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 20,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/4",
+   "box": [
+    632.0,
+    1002.0,
+    807.0,
+    1057.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/4/0/4/1/5\", \"glyph/4/0/4/1/5\", \"glyph/4/0/4/1/5\"], \"page_stroke:673\"], \"margin_spaces\": -0.89, \"unread_r | R {\"head\": \"glyph/4/0/4/2/4\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.292, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/0/4/1/5\", \"glyph/4/0/4/1/5\",",
+   "binder_entry": {
+    "ordinal": 0,
+    "row": "obs:050827",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/0/4/1/2",
+     "glyph/4/0/4/2/8"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/0/4",
+    "left": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/4/0/4/1/5",
+       "glyph/4/0/4/1/5",
+       "glyph/4/0/4/1/5"
+      ],
+      "page_stroke:673"
+     ],
+     "margin_spaces": -0.89,
+     "unread_row": "obs:010061",
+     "unread_xy": [
+      637.5,
+      1050.0
+     ]
+    },
+    "right": {
+     "head": "glyph/4/0/4/2/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.292,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/4/1/5",
+       "glyph/4/0/4/1/5",
+       "glyph/4/0/4/1/5"
+      ],
+      "margin_spaces": 6.904
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.16
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/4/0/4/1/5",
+        "glyph/4/0/4/1/5",
+        "glyph/4/0/4/1/5"
+       ],
+       "page_stroke:673"
+      ],
+      "margin_spaces": -0.89
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 21,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/4",
+   "box": [
+    1701.0,
+    1000.5,
+    1764.0,
+    1019.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: step_conflict | L {\"head\": \"glyph/16/0/4/9/6\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.526, \"by_rule\": true, \"second\": {\"next\": [\"glyph/16/0/4/10/4\", \"glyph/16/0/4/1 | R {\"head\": \"glyph/16/0/4/10/4\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.283, \"by_rule\": true, \"second\": {\"next\": [\"glyph/16/0/4/10/4\"], \"margin_space",
+   "binder_entry": {
+    "ordinal": 1,
+    "row": "obs:045446",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/16/0/4/9/2"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/16/0/4",
+    "left": {
+     "head": "glyph/16/0/4/9/6",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.526,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/4/10/4",
+       "glyph/16/0/4/10/4"
+      ],
+      "margin_spaces": 1.929
+     },
+     "out_by_spaces": 1.01
+    },
+    "right": {
+     "head": "glyph/16/0/4/10/4",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.283,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/16/0/4/10/4"
+      ],
+      "margin_spaces": 1.063
+     },
+     "out_by_spaces": 0.54
+    },
+    "why": "step_conflict",
+    "relation": "conflict",
+    "kind_evidence": {
+     "start": "glyph/16/0/4/9/6",
+     "stop": "glyph/16/0/4/10/4",
+     "start_step": 1,
+     "stop_step": 1,
+     "start_step_source": "geometry",
+     "stop_step_source": "geometry",
+     "dy_spaces": 0.355,
+     "local_dy_spaces": 0.29,
+     "local_positions": [
+      1.28,
+      0.7
+     ],
+     "between": 0,
+     "crosses_barline": true
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 22,
+   "plate": "litolff",
+   "page": 6,
+   "staff": "staff/6/1/2",
+   "box": [
+    509.0,
+    2255.5,
+    683.0,
+    2329.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.03,
+    "right_gap": 0.0,
+    "start": "glyph/6/1/2/0/7",
+    "stop": "glyph/6/1/2/1/10",
+    "start_pitch": "C5",
+    "stop_pitch": "C5",
+    "written_by": "its own run obs:042631 [509, 2256, 683, 2330]"
+   },
+   "binder": "written tie glyph/6/1/2/0/7->glyph/6/1/2/1/10 rule page_binding_same_pitch_adjacent",
+   "binder_entry": {
+    "ordinal": 13,
+    "row": "obs:042631",
+    "status": "written",
+    "witnesses": [
+     "glyph/6/1/1/0/9",
+     "glyph/6/1/2/0/2",
+     "glyph/6/1/2/0/3"
+    ],
+    "witness_by_ink": [
+     "glyph/6/1/2/0/3",
+     "glyph/6/1/2/0/6"
+    ],
+    "home_from": "witnesses_disagree",
+    "home": "staff/6/1/2",
+    "left": {
+     "head": "glyph/6/1/2/0/7",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.693,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/2/0/11"
+      ],
+      "margin_spaces": 0.369
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.84,
+     "outside_window": true
+    },
+    "right": {
+     "head": "glyph/6/1/2/1/10",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.679,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/2/1/6",
+       "glyph/6/1/2/1/6"
+      ],
+      "margin_spaces": 1.373
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.66
+    },
+    "kind": "tie",
+    "start": "glyph/6/1/2/0/7",
+    "stop": "glyph/6/1/2/1/10",
+    "relation": "same",
+    "crosses_barline": true,
+    "rule": "page_binding_same_pitch_adjacent",
+    "closest": [
+     "left"
+    ]
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 23,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/2",
+   "box": [
+    910.0,
+    722.5,
+    1021.0,
+    754.0
+   ],
+   "sp": 16.25,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.06,
+    "right_gap": 2.15,
+    "start": "glyph/4/0/2/3/11",
+    "stop": "glyph/4/0/2/4/4",
+    "start_pitch": "C5",
+    "stop_pitch": "F5",
+    "written_by": "ANOTHER run obs:050830 [910, 722, 1067, 754]"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/4/0/2/3/11\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.18, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/0/2/2/0\"], \"margin_spaces\":  | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/4/0/2/4/4\"], \"margin_spaces\": -0.364}",
+   "binder_entry": {
+    "ordinal": 21,
+    "row": "obs:050848",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/0/2/3/7",
+     "glyph/4/0/2/3/9"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/0/2",
+    "left": {
+     "head": "glyph/4/0/2/3/11",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.18,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/2/2/0"
+      ],
+      "margin_spaces": 6.573
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.96
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/4/0/2/4/4"
+     ],
+     "margin_spaces": -0.364
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/4/0/2/4/4"
+      ],
+      "margin_spaces": -0.364
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L2-unread",
+   "tile": 24,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/8",
+   "box": [
+    545.0,
+    1574.5,
+    635.0,
+    1599.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/16/0/8/0/9\"], \"margin_spaces\": -0.107} | R {\"unbound\": \"unread_ink_at_end\", \"candidates\": [[\"glyph/16/0/8/1/1\", \"glyph/16/0/8/1/1\"], \"page_stroke:533\"], \"margin_spaces\": -1.219, \"unread_row\": \"obs:008645",
+   "binder_entry": {
+    "ordinal": 22,
+    "row": "obs:045467",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/16/0/8/0/7",
+     "glyph/16/0/8/1/4"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/16/0/8",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/16/0/8/0/9"
+     ],
+     "margin_spaces": -0.107
+    },
+    "right": {
+     "unbound": "unread_ink_at_end",
+     "candidates": [
+      [
+       "glyph/16/0/8/1/1",
+       "glyph/16/0/8/1/1"
+      ],
+      "page_stroke:533"
+     ],
+     "margin_spaces": -1.219,
+     "unread_row": "obs:008645",
+     "unread_xy": [
+      635.5,
+      1562.5
+     ]
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/16/0/8/0/9"
+      ],
+      "margin_spaces": -0.107
+     },
+     "right": {
+      "unbound": "unread_ink_at_end",
+      "candidates": [
+       [
+        "glyph/16/0/8/1/1",
+        "glyph/16/0/8/1/1"
+       ],
+       "page_stroke:533"
+      ],
+      "margin_spaces": -1.219
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 1,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/0",
+   "box": [
+    2103.0,
+    2116.0,
+    2161.0,
+    2159.0
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 2,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/0",
+   "box": [
+    812.0,
+    2086.5,
+    932.0,
+    2133.0
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/0/2/8\"], \"margin_spaces\": -2.275} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/0/3/6\"], \"margin_spaces\": -1.779}",
+   "binder_entry": {
+    "ordinal": 2,
+    "row": "obs:045934",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/0/2/6"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/0",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/0/2/8"
+     ],
+     "margin_spaces": -2.275
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/0/3/6"
+     ],
+     "margin_spaces": -1.779
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/0/2/8"
+      ],
+      "margin_spaces": -2.275
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/0/3/6"
+      ],
+      "margin_spaces": -1.779
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 3,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/9",
+   "box": [
+    1740.0,
+    1706.0,
+    1977.0,
+    1736.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "off",
+    "right": "at",
+    "left_gap": 15.96,
+    "right_gap": 0.0,
+    "start": "glyph/4/0/9/7/2",
+    "stop": "glyph/4/0/9/10/5",
+    "start_pitch": "G-14",
+    "stop_pitch": "C4",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 4,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/3",
+   "box": [
+    776.0,
+    2497.5,
+    901.0,
+    2577.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.87,
+    "right_gap": 0.53,
+    "start": "glyph/10/1/3/2/1",
+    "stop": "glyph/10/1/3/3/0",
+    "start_pitch": "C3",
+    "stop_pitch": "C3",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/10/1/3/2/6\", \"column\": 3, \"by_height\": true, \"distance_spaces\": 1.923, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/3/2/6\"], \"margin_spaces\" | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/3/3/0\"], \"margin_spaces\": -0.7}",
+   "binder_entry": {
+    "ordinal": 68,
+    "row": "obs:046000",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/3/2/8"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/3",
+    "left": {
+     "head": "glyph/10/1/3/2/6",
+     "column": 3,
+     "by_height": true,
+     "distance_spaces": 1.923,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/3/2/6"
+      ],
+      "margin_spaces": 0.902
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.2
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/3/3/0"
+     ],
+     "margin_spaces": -0.7
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/3/3/0"
+      ],
+      "margin_spaces": -0.7
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 5,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/2",
+   "box": [
+    1943.0,
+    2437.5,
+    2078.0,
+    2472.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/10/1/2/9/4\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.853, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/2/10/4\", \"glyph/10/1/2/1 | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/2/10/4\"], \"margin_spaces\": -3.489}",
+   "binder_entry": {
+    "ordinal": 116,
+    "row": "obs:046048",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/2/9/1",
+     "glyph/10/1/2/9/8",
+     "glyph/10/1/3/9/3",
+     "glyph/10/1/3/9/4"
+    ],
+    "home_from": "witnesses_disagree",
+    "home": "staff/10/1/2",
+    "left": {
+     "head": "glyph/10/1/2/9/4",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.853,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/2/10/4",
+       "glyph/10/1/2/10/4"
+      ],
+      "margin_spaces": 5.677
+     },
+     "out_by_spaces": 1.58
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/2/10/4"
+     ],
+     "margin_spaces": -3.489
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/2/10/4"
+      ],
+      "margin_spaces": -3.489
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 6,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/1/0",
+   "box": [
+    1101.0,
+    2174.5,
+    1201.0,
+    2214.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/4/1/0/4/8\"], \"margin_spaces\": -0.86} | R {\"head\": \"glyph/4/1/0/5/9\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 3.454, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/1/0/4/8\", \"glyph/4/1/0/4/8\"]",
+   "binder_entry": {
+    "ordinal": 22,
+    "row": "obs:050849",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/1/0/4/11"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/1/0",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/4/1/0/4/8"
+     ],
+     "margin_spaces": -0.86
+    },
+    "right": {
+     "head": "glyph/4/1/0/5/9",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 3.454,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/1/0/4/8",
+       "glyph/4/1/0/4/8"
+      ],
+      "margin_spaces": 5.697
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.46
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/4/1/0/4/8"
+      ],
+      "margin_spaces": -0.86
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 7,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/3",
+   "box": [
+    2108.0,
+    957.5,
+    2254.0,
+    1000.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "tie",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 1.15,
+    "start": "glyph/11/0/3/14/3",
+    "stop": "glyph/11/0/3/15/4",
+    "start_pitch": "E4",
+    "stop_pitch": "E4",
+    "written_by": "ANOTHER run obs:026731 [2002, 956, 2107, 993]"
+   },
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/11/0/3/14/3\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.691, \"by_rule\": true, \"second\": {\"next\": [\"glyph/11/0/3/13/1\", \"glyph/11/0/3/ | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/11/0/3/15/4\"], \"margin_spaces\": -0.4}",
+   "binder_entry": {
+    "ordinal": 76,
+    "row": "obs:026733",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/11/0/3/14/4",
+     "glyph/11/0/4/14/0",
+     "glyph/11/0/3/15/5",
+     "glyph/11/0/4/15/4"
+    ],
+    "home_from": "witnesses_disagree",
+    "home": "staff/11/0/3",
+    "left": {
+     "head": "glyph/11/0/3/14/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.691,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/3/13/1",
+       "glyph/11/0/3/13/1"
+      ],
+      "margin_spaces": 5.174
+     },
+     "out_by_spaces": 1.15
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/11/0/3/15/4"
+     ],
+     "margin_spaces": -0.4
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/11/0/3/15/4"
+      ],
+      "margin_spaces": -0.4
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 8,
+   "plate": "litolff",
+   "page": 6,
+   "staff": "staff/6/0/6",
+   "box": [
+    1329.0,
+    1277.5,
+    1704.0,
+    1317.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "off",
+    "left_gap": 0.37,
+    "right_gap": 3.1,
+    "start": "glyph/6/0/6/5/1",
+    "stop": "glyph/6/0/6/7/6",
+    "start_pitch": "G4",
+    "stop_pitch": "C5",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/6/0/6/5/1\"], \"margin_spaces\": -1.323} | R {\"head\": \"glyph/6/0/6/7/1\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 1.79, \"by_rule\": true, \"second\": {\"next\": [\"glyph/6/0/6/7/6\", \"glyph/6/0/6/7/6\"],",
+   "binder_entry": {
+    "ordinal": 37,
+    "row": "obs:042655",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/6/0/5/5/5",
+     "glyph/6/0/5/6/3",
+     "glyph/6/0/6/6/2",
+     "glyph/6/0/5/7/14"
+    ],
+    "home_from": "witnesses_disagree",
+    "home": "staff/6/0/6",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/6/0/6/5/1"
+     ],
+     "margin_spaces": -1.323
+    },
+    "right": {
+     "head": "glyph/6/0/6/7/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 1.79,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/0/6/7/6",
+       "glyph/6/0/6/7/6"
+      ],
+      "margin_spaces": 1.805
+     },
+     "out_by_spaces": -0.39
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/6/0/6/5/1"
+      ],
+      "margin_spaces": -1.323
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 9,
+   "plate": "litolff",
+   "page": 8,
+   "staff": "staff/8/1/0",
+   "box": [
+    1898.0,
+    1941.5,
+    2004.0,
+    1984.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/8/1/0/14/7\"], \"margin_spaces\": -0.155} | R {\"head\": \"glyph/8/1/0/15/8\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 2.635, \"by_rule\": true, \"second\": {\"next\": [\"glyph/8/1/0/15/6\", \"glyph/8/1/0/15/",
+   "binder_entry": {
+    "ordinal": 6,
+    "row": "obs:043387",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/8/1/0/14/3"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/8/1/0",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/8/1/0/14/7"
+     ],
+     "margin_spaces": -0.155
+    },
+    "right": {
+     "head": "glyph/8/1/0/15/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 2.635,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/1/0/15/6",
+       "glyph/8/1/0/15/3",
+       "glyph/8/1/0/15/6"
+      ],
+      "margin_spaces": 1.031
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 1.53
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/8/1/0/14/7"
+      ],
+      "margin_spaces": -0.155
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 10,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/0",
+   "box": [
+    1510.0,
+    2071.5,
+    1567.0,
+    2106.0
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "one end wrong",
+   "file": {
+    "kind": "tie",
+    "left": "off",
+    "right": "at",
+    "left_gap": 6.32,
+    "right_gap": 0.0,
+    "start": "glyph/10/1/0/6/10",
+    "stop": "glyph/10/1/0/7/8",
+    "start_pitch": "D6",
+    "stop_pitch": "D6",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/0/7/8\"], \"margin_spaces\": -0.472} | R {\"head\": \"glyph/10/1/0/7/8\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 0.749, \"by_rule\": true, \"second\": {\"next\": [\"glyph/10/1/0/7/4\", \"glyph/10/1/0/7/",
+   "binder_entry": {
+    "ordinal": 100,
+    "row": "obs:046032",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/0/7/13"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/0",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/0/7/8"
+     ],
+     "margin_spaces": -0.472
+    },
+    "right": {
+     "head": "glyph/10/1/0/7/8",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 0.749,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/10/1/0/7/4",
+       "glyph/10/1/0/7/2",
+       "glyph/10/1/0/7/4"
+      ],
+      "margin_spaces": 3.436
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.09
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/0/7/8"
+      ],
+      "margin_spaces": -0.472
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 11,
+   "plate": "litolff",
+   "page": 6,
+   "staff": "staff/6/1/3",
+   "box": [
+    861.0,
+    2497.5,
+    1043.0,
+    2529.5
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/6/1/3/2/7\", \"column\": 5, \"distance_spaces\": 1.739, \"by_rule\": true, \"second\": {\"next\": [\"glyph/6/1/3/1/2\", \"glyph/6/1/3/1/2\"], \"margin_spaces\":  | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/6/1/3/3/4\"], \"margin_spaces\": -2.444}",
+   "binder_entry": {
+    "ordinal": 21,
+    "row": "obs:042639",
+    "status": "abstained",
+    "witnesses": [],
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/6/1/3",
+    "owner_far_side": {
+     "home": "staff/6/1/4",
+     "ends": [
+      "right",
+      "left"
+     ]
+    },
+    "left": {
+     "head": "glyph/6/1/3/2/7",
+     "column": 5,
+     "distance_spaces": 1.739,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/3/1/2",
+       "glyph/6/1/3/1/2"
+      ],
+      "margin_spaces": 4.638
+     },
+     "via_stem_tip": true,
+     "out_by_spaces": -0.58
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/6/1/3/3/4"
+     ],
+     "margin_spaces": -2.444
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/6/1/3/3/4"
+      ],
+      "margin_spaces": -2.444
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 12,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/1/3",
+   "box": [
+    1519.0,
+    2357.5,
+    1695.0,
+    2429.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/11/1/3/8/3\"], \"margin_spaces\": -0.503} | R {\"head\": \"glyph/11/1/3/9/3\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 3.078, \"by_rule\": true, \"second\": {\"next\": [\"glyph/11/1/3/8/3\"], \"margin_spaces\"",
+   "binder_entry": {
+    "ordinal": 54,
+    "row": "obs:026711",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/11/1/3/8/4",
+     "glyph/11/1/3/8/6"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/11/1/3",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/11/1/3/8/3"
+     ],
+     "margin_spaces": -0.503
+    },
+    "right": {
+     "head": "glyph/11/1/3/9/3",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 3.078,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/1/3/8/3"
+      ],
+      "margin_spaces": 5.696
+     },
+     "out_by_spaces": 1.48
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/11/1/3/8/3"
+      ],
+      "margin_spaces": -0.503
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 13,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/0",
+   "box": [
+    1919.0,
+    2094.5,
+    2038.0,
+    2133.5
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 14,
+   "plate": "litolff",
+   "page": 10,
+   "staff": "staff/10/1/3",
+   "box": [
+    1760.0,
+    2513.5,
+    1867.0,
+    2548.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"head_on_the_arcs_far_side\", \"candidates\": [\"glyph/10/1/3/7/6\"], \"margin_spaces\": -0.097} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/10/1/3/9/2\"], \"margin_spaces\": -0.285}",
+   "binder_entry": {
+    "ordinal": 39,
+    "row": "obs:045971",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/10/1/3/8/6"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/10/1/3",
+    "left": {
+     "unbound": "head_on_the_arcs_far_side",
+     "candidates": [
+      "glyph/10/1/3/7/6"
+     ],
+     "margin_spaces": -0.097
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/10/1/3/9/2"
+     ],
+     "margin_spaces": -0.285
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "head_on_the_arcs_far_side",
+      "candidates": [
+       "glyph/10/1/3/7/6"
+      ],
+      "margin_spaces": -0.097
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/10/1/3/9/2"
+      ],
+      "margin_spaces": -0.285
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 15,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/3",
+   "box": [
+    1234.0,
+    856.5,
+    1341.0,
+    912.5
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": null,
+   "binder_entry": null
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 16,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/5",
+   "box": [
+    970.0,
+    1125.0,
+    1226.0,
+    1158.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/11/0/5/4/2\"], \"margin_spaces\": -1.983} | R {\"unbound\": \"two_columns_at_end\", \"candidates\": [[\"glyph/11/0/5/6/1\", \"glyph/11/0/5/6/1\"], [\"glyph/11/0/5/6/5\"]], \"margin_spaces\": -0.18}",
+   "binder_entry": {
+    "ordinal": 40,
+    "row": "obs:026697",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/11/0/4/5/1",
+     "glyph/11/0/5/5/3",
+     "glyph/11/0/4/6/6",
+     "glyph/11/0/4/4/6",
+     "glyph/11/0/5/6/8",
+     "glyph/11/0/5/4/6"
+    ],
+    "home_from": "witnesses_disagree",
+    "home": "staff/11/0/5",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/11/0/5/4/2"
+     ],
+     "margin_spaces": -1.983
+    },
+    "right": {
+     "unbound": "two_columns_at_end",
+     "candidates": [
+      [
+       "glyph/11/0/5/6/1",
+       "glyph/11/0/5/6/1"
+      ],
+      [
+       "glyph/11/0/5/6/5"
+      ]
+     ],
+     "margin_spaces": -0.18
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/11/0/5/4/2"
+      ],
+      "margin_spaces": -1.983
+     },
+     "right": {
+      "unbound": "two_columns_at_end",
+      "candidates": [
+       [
+        "glyph/11/0/5/6/1",
+        "glyph/11/0/5/6/1"
+       ],
+       [
+        "glyph/11/0/5/6/5"
+       ]
+      ],
+      "margin_spaces": -0.18
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 17,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/0",
+   "box": [
+    1783.0,
+    374.0,
+    1826.0,
+    391.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "RIGHT",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "at",
+    "left_gap": 0.0,
+    "right_gap": 0.0,
+    "start": "glyph/11/0/0/11/0",
+    "stop": "glyph/11/0/0/11/2",
+    "start_pitch": "A5",
+    "stop_pitch": "G5",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/11/0/0/11/0\"], \"margin_spaces\": -0.501} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/11/0/0/11/2\"], \"margin_spaces\": -1.034}",
+   "binder_entry": {
+    "ordinal": 65,
+    "row": "obs:026722",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/11/0/0/11/1"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/11/0/0",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/11/0/0/11/0"
+     ],
+     "margin_spaces": -0.501
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/11/0/0/11/2"
+     ],
+     "margin_spaces": -1.034
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/11/0/0/11/0"
+      ],
+      "margin_spaces": -0.501
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/11/0/0/11/2"
+      ],
+      "margin_spaces": -1.034
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 18,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/4",
+   "box": [
+    528.0,
+    1001.0,
+    647.0,
+    1045.0
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/4/0/4/0/4\"], \"margin_spaces\": -1.747} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/4/0/4/1/5\"], \"margin_spaces\": -3.283}",
+   "binder_entry": {
+    "ordinal": 35,
+    "row": "obs:050862",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/0/4/1/4",
+     "glyph/4/0/4/0/8"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/0/4",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/4/0/4/0/4"
+     ],
+     "margin_spaces": -1.747
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/4/0/4/1/5"
+     ],
+     "margin_spaces": -3.283
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/4/0/4/0/4"
+      ],
+      "margin_spaces": -1.747
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/4/0/4/1/5"
+      ],
+      "margin_spaces": -3.283
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 19,
+   "plate": "litolff",
+   "page": 8,
+   "staff": "staff/8/1/3",
+   "box": [
+    857.0,
+    2461.0,
+    923.0,
+    2481.0
+   ],
+   "sp": 16.0,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "off",
+    "right": "at",
+    "left_gap": null,
+    "right_gap": 0.0,
+    "start": "glyph/8/1/3/3/5",
+    "stop": "glyph/8/1/3/4/2",
+    "start_pitch": "A3",
+    "stop_pitch": "A-12",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/8/1/3/3/5\"], \"margin_spaces\": -2.814} | R {\"head\": \"glyph/8/1/3/4/2\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.695, \"by_rule\": true, \"second\": {\"next\": [\"glyph/8/1/3/3/5\", \"glyph/8/1/3/3/5\",",
+   "binder_entry": {
+    "ordinal": 13,
+    "row": "obs:043394",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/8/1/3/3/1",
+     "glyph/8/1/3/4/6"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/8/1/3",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/8/1/3/3/5"
+     ],
+     "margin_spaces": -2.814
+    },
+    "right": {
+     "head": "glyph/8/1/3/4/2",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.695,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/8/1/3/3/5",
+       "glyph/8/1/3/3/5",
+       "glyph/8/1/3/3/6",
+       "glyph/8/1/3/3/5"
+      ],
+      "margin_spaces": 2.791
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.33
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/8/1/3/3/5"
+      ],
+      "margin_spaces": -2.814
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 20,
+   "plate": "litolff",
+   "page": 9,
+   "staff": "staff/9/0/3",
+   "box": [
+    1402.0,
+    784.0,
+    1546.0,
+    827.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/9/0/3/7/3\"], \"margin_spaces\": -2.066} | R {\"head\": \"glyph/9/0/3/8/3\", \"column\": 2, \"by_height\": true, \"distance_spaces\": 1.735, \"by_rule\": true, \"second\": {\"next\": [\"glyph/9/0/3/7/3\"], \"margin_spaces\": ",
+   "binder_entry": {
+    "ordinal": 31,
+    "row": "obs:033572",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/9/0/3/7/0",
+     "glyph/9/0/2/8/3",
+     "glyph/9/0/3/8/6"
+    ],
+    "home_from": "arc_side_after_far_side",
+    "home": "staff/9/0/3",
+    "owner_far_side": {
+     "home": "staff/9/0/2",
+     "ends": [
+      "left",
+      "right"
+     ]
+    },
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/9/0/3/7/3"
+     ],
+     "margin_spaces": -2.066
+    },
+    "right": {
+     "head": "glyph/9/0/3/8/3",
+     "column": 2,
+     "by_height": true,
+     "distance_spaces": 1.735,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/9/0/3/7/3"
+      ],
+      "margin_spaces": 7.439
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.79
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/9/0/3/7/3"
+      ],
+      "margin_spaces": -2.066
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 21,
+   "plate": "litolff",
+   "page": 11,
+   "staff": "staff/11/0/7",
+   "box": [
+    1184.0,
+    1485.0,
+    1315.0,
+    1523.5
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/11/0/7/5/5\"], \"margin_spaces\": -0.579} | R {\"head\": \"glyph/11/0/7/7/1\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.447, \"tall_lone\": true, \"end_y\": 1492.3767352764426, \"by_rule\": true, \"second\"",
+   "binder_entry": {
+    "ordinal": 42,
+    "row": "obs:026699",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/11/0/8/6/6",
+     "glyph/11/0/8/6/7",
+     "glyph/11/0/7/7/2"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/11/0/7",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/11/0/7/5/5"
+     ],
+     "margin_spaces": -0.579
+    },
+    "right": {
+     "head": "glyph/11/0/7/7/1",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.447,
+     "tall_lone": true,
+     "end_y": 1492.3767352764426,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/11/0/7/5/5",
+       "glyph/11/0/7/5/3"
+      ],
+      "margin_spaces": 12.594
+     },
+     "out_by_spaces": 0.9
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/11/0/7/5/5"
+      ],
+      "margin_spaces": -0.579
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 22,
+   "plate": "litolff",
+   "page": 6,
+   "staff": "staff/6/1/3",
+   "box": [
+    1280.0,
+    2493.0,
+    1469.0,
+    2535.5
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/6/1/3/4/7\"], \"margin_spaces\": -0.083} | R {\"head\": \"glyph/6/1/3/5/10\", \"column\": 1, \"by_height\": true, \"distance_spaces\": 2.417, \"by_rule\": true, \"second\": {\"next\": [\"glyph/6/1/3/5/0\", \"glyph/6/1/3/5/0\"",
+   "binder_entry": {
+    "ordinal": 34,
+    "row": "obs:042652",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/6/1/3/4/5",
+     "glyph/6/1/3/5/9",
+     "glyph/6/1/4/4/7",
+     "glyph/6/1/4/4/8",
+     "glyph/6/1/4/5/3"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/6/1/3",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/6/1/3/4/7"
+     ],
+     "margin_spaces": -0.083
+    },
+    "right": {
+     "head": "glyph/6/1/3/5/10",
+     "column": 1,
+     "by_height": true,
+     "distance_spaces": 2.417,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/6/1/3/5/0",
+       "glyph/6/1/3/5/0"
+      ],
+      "margin_spaces": 3.743
+     },
+     "out_by_spaces": 1.17
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/6/1/3/4/7"
+      ],
+      "margin_spaces": -0.083
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 23,
+   "plate": "litolff",
+   "page": 16,
+   "staff": "staff/16/0/1",
+   "box": [
+    511.0,
+    600.0,
+    783.0,
+    627.5
+   ],
+   "sp": 15.75,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "one end wrong",
+   "file": {
+    "kind": "slur",
+    "left": "at",
+    "right": "off",
+    "left_gap": 0.0,
+    "right_gap": null,
+    "start": "glyph/16/0/1/0/8",
+    "stop": "glyph/16/0/1/2/4",
+    "start_pitch": "D5",
+    "stop_pitch": "F5",
+    "written_by": "no binder run (another path)"
+   },
+   "binder": "abstained: end_unbound | L {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/16/0/1/0/8\"], \"margin_spaces\": -0.878} | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/16/0/1/2/4\"], \"margin_spaces\": -2.056}",
+   "binder_entry": {
+    "ordinal": 33,
+    "row": "obs:045478",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/16/0/1/1/8",
+     "glyph/16/0/1/2/13",
+     "glyph/16/0/1/0/17"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/16/0/1",
+    "left": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/16/0/1/0/8"
+     ],
+     "margin_spaces": -0.878
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/16/0/1/2/4"
+     ],
+     "margin_spaces": -2.056
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "left": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/16/0/1/0/8"
+      ],
+      "margin_spaces": -0.878
+     },
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/16/0/1/2/4"
+      ],
+      "margin_spaces": -2.056
+     }
+    }
+   }
+  },
+  {
+   "set": "s0-L1-far",
+   "tile": 24,
+   "plate": "litolff",
+   "page": 4,
+   "staff": "staff/4/0/3",
+   "box": [
+    910.0,
+    801.5,
+    1079.0,
+    856.5
+   ],
+   "sp": 15.5,
+   "sean": "arc",
+   "words": "a tie or slur (step-0 sheet)",
+   "status": "not written",
+   "file": null,
+   "binder": "abstained: end_unbound | L {\"head\": \"glyph/4/0/3/3/8\", \"column\": 5, \"distance_spaces\": 0.151, \"by_rule\": true, \"second\": {\"next\": [\"glyph/4/0/3/2/4\", \"glyph/4/0/3/2/4\", \"glyph/4/0/3/2/1\", | R {\"unbound\": \"end_far_beyond_head\", \"candidates\": [\"glyph/4/0/3/4/2\"], \"margin_spaces\": -2.411}",
+   "binder_entry": {
+    "ordinal": 47,
+    "row": "obs:050874",
+    "status": "abstained",
+    "witnesses": [
+     "glyph/4/0/2/3/1",
+     "glyph/4/0/3/3/0",
+     "glyph/4/0/2/4/9",
+     "glyph/4/0/3/4/4"
+    ],
+    "home_from": "witness_owner",
+    "home": "staff/4/0/3",
+    "left": {
+     "head": "glyph/4/0/3/3/8",
+     "column": 5,
+     "distance_spaces": 0.151,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/4/0/3/2/4",
+       "glyph/4/0/3/2/4",
+       "glyph/4/0/3/2/1",
+       "glyph/4/0/3/2/4"
+      ],
+      "margin_spaces": 6.881
+     },
+     "chord": 2,
+     "outer_on_side": true,
+     "out_by_spaces": 0.77
+    },
+    "right": {
+     "unbound": "end_far_beyond_head",
+     "candidates": [
+      "glyph/4/0/3/4/2"
+     ],
+     "margin_spaces": -2.411
+    },
+    "why": "end_unbound",
+    "unbound": {
+     "right": {
+      "unbound": "end_far_beyond_head",
+      "candidates": [
+       "glyph/4/0/3/4/2"
+      ],
+      "margin_spaces": -2.411
+     }
+    }
+   }
+  }
+ ]
+}
