@@ -819,3 +819,234 @@ Branch `lane-2.378-s4b` (from origin/main 4b788c746). PATH: STAGED GATHER (the l
   (And one spelling: an in-memory dict with int keys against the saved file's string keys made every `key_object` row differ; both sides now go through JSON.)
 - **What the replay cannot test:** anything the detector never boxed or the slice does not hold; the per-cell header readers `gather_key_signature`, `gather_meter`, `gather_meter_at_bars`, `gather_meter_ocr_at_bars` (they keep their saved rows; a flag on them does nothing here); the arc trace's erase (the cell stroke maps are built from the master's cells, which the arc erase has not touched; the header readers that take `stroke_cells` read them for the header cell only, and the control passing on three pages says that is no difference there, not that it never could be); any page with no slice (Brahms p10, p19); a whole movement; a lane that changes `detections` themselves.
 - **NOT VERIFIED:** `gather_meter_object` filed no row on any of the three pages, so its re-read is untested against saved rows (a page with a printed meter, Brahms p2 or p5, is the next control); `gather_clef_seed` was not re-run (no `clef_seed` rows in these slices; the dossier fact sheet is not on the replay's path; a slice that holds them would need it); `barline_ink.attach` (2.376): on `lane-2.376-r2` `gather_clef_pagewide` calls it itself and `gather()` calls it once before, so the replay needs the second call added when that lane lands (one line in `run_pass`, noted here, not guessed now); `--env OMR_BARLINE_INK_FIRST=1` was not run (the flag is not on main); one process at a time was kept, but the manager's sweep ran beside two of the runs, so seconds are upper bounds; the Brahms p3 and p8 controls and their identity are two plates of one publisher plus one Litolff page.
+
+
+## Stage 6 design (2026-12-02): every reader on the one page map, in the order a musician reads
+
+Branch `lane-2.378-s6-design` (from origin/main cc03c9cca). PATH: STAGED (GATHER and the ADJUDICATE settle; the readers shared with LEGACY -- staff detector, measure extractor -- are named as shared). A DESIGN and a COUNT: no pipeline code, no page run, no gather, no test suite, no machine lock. Added: `stage6_count.py` (reads saved files only, 4 s) and its output `stage6/count.json`, `stage6/count_summary.txt`. Read for it: CLAUDE.md, ROADMAP 2.378, this file to Stage 4b, "Stage 4c count" (`origin/lane-2.378-s4c-count`), "Stage 4c" (`origin/lane-2.378-s4c`), `claim_order list`, `flow_map --mark dot|flag|tremolo`, the plan of 2026-10-28 (sections 2, 3, 9, 10), page-facts, DECISIONS. Lanes 2.378-s4e (clef -> key -> time signature) and 2.378-s5 (a word claims its letters' ink) are in flight and were not read (no branch on origin).
+
+### 1. For Sean (plain words)
+
+Why moving readers around changed almost nothing so far: most of the time two of our readers that "meet" on the same bit of ink are reading the SAME mark twice -- the detector's box around a notehead and our own notehead reader, the detector's box around a slur and our slur tracer, the detector's box on a "p" and our word reader. About a third of all the ink on a page is like that. They agree, so swapping them changes nothing. The places where two DIFFERENT marks fight over ink are fewer (less than a tenth of the ink), and nearly all of the real fights are between two detector boxes -- a slur's box lying over noteheads, a rest's box and a dot's box on the same blob. None of our trial moves touched those.
+
+So the plan has three parts.
+
+First, every reader gets the same page, cut into pieces of ink once, plus one running list of "what is already held, and by whom". A reader looks only at what is left. Staff lines and barlines stay visible to everyone, as you asked, and a crossing you said belongs to both (a slur over a stem, a slash through a stem) is kept as both.
+
+Second, each kind of mark gets ONE reader that takes its ink. The detector's box becomes "where to look", not a second owner.
+
+Third, the readers go in the order you would read the page: staff lines and barlines; the bracket at the left edge; the clef; the key signature; the time signature; words and dynamics outside the staves; hairpins; slurs and ties; tremolo slashes; the sharps the detector missed; whole-bar rests; noteheads; words inside the staves; then sharps, rests and dots; then stems, beams and flags; and whatever is left is counted, never thrown away.
+
+Things you have already settled are kept: noteheads before the sharps beside them, brackets early, hairpins before slurs, words claim early, the overlap with a barline belongs to the mark that runs into it.
+
+Each step is built switched off, proven on marks you have already judged, and lands on its own. Nothing re-reads the whole page for each symbol.
+
+One thing I could not settle from your answers: after the noteheads, should the stems and beams come next, or the sharps, rests and dots? (Question 1 below.)
+
+### 2. The cause, and the process lesson
+
+**Cause (measured, `stage6/count_summary.txt`; 16 Brahms and 14 Litolff saved pages, the manager's default-order settle dumps, every page stroke weighted by its own ink).** Where two or more claimants stand on one page stroke:
+- ONE mark read twice (a detector box and our reader of the same mark; or the key claim, key object and the detector's accidental box on one key accidental): Brahms 16,863 strokes, 32% of all page-stroke ink; Litolff 11,071, 25%. Contested: 30 and 6 strokes.
+- TWO DIFFERENT marks: Brahms 5,243 strokes, 9.4% of ink; Litolff 2,560, 5.7%. Contested: 484 and 530 strokes -- about 87% and 88% of every contested stroke on the pages.
+- Of the different-mark meetings, by what kind of claims meet: only detector boxes 2,691 / 911 strokes, contested 395 / 374; a named-ink claim against a detector box 1,751 / 907, contested 56 / 117; a rectangle among them 798 / 741, contested 33 / 39; **only named-ink claims: 3 / 1 strokes, contested 0.**
+
+So: readers that already claim by their own ink almost never meet another such reader; the bench moves tried in stages 3-4 (barline, hairpin, word, header against the slur trace) were among claimants that either read the same mark or rarely meet, and the real contention sits inside the per-cell detector-box families that no move touched. That is why 118 of 120 bench runs changed nothing.
+
+**Process lesson.** A claim order is only testable among claimants that (a) read different marks and (b) actually meet on ink. Before a move goes on the bench, count where the two meet; a move between two readers of one mark is not an order question but a "which reader is the reader of record" question. Second lesson: "read what is left" has nothing to work on until a reader's input is the ledger, not the raw page or its own box -- so the infrastructure (one ledger at GATHER, one driver that runs the claim halves in the list's order) comes before any reorder, and every reorder after it is a data edit.
+
+**Where the page's ink sits today** (held = decided or merged at the page settle; share of all page-stroke ink; Brahms / Litolff):
+- held through a detector box chosen at the settle: 41% / 35% (head 25% / 23%, accidental 5% / 3%, rest 5% / 4%, dot and articulation 2% / 1%, whole rest 2% / 4%, dynamic box 1% / 1%, slur box 1% / 0.3%);
+- held through ink a reader named at GATHER: 13% / 7% (slur trace 10% / 5%, hairpin 3% / 0%, page heads 0.2% / 1%);
+- held through a rectangle filed at GATHER: 12% / 14% (clef 5% / 7%, the header column 3% / 2%, words 2% / 3%, key 2% / 2%, barline 0.3% / 0.5% -- underweighted: the carved rule is one page stroke with no fill in its row);
+- refused 9% / 15%; contested 0.4% / 0.8%;
+- unclaimed 23% / 27%, of which upright strokes 15% / 20% and level strokes 6% / 3%: mostly the stems and beams, which take only what nobody claimed, per cell, at DURATION (they never appear in the page settle). Unclaimed here is NOT "unread".
+
+### 3. The thirty claimants: what each reads, claims, needs set aside, sees through, shares, and the smallest change
+
+All STAGED (the staff detector and `measure_extractor.detect_barlines` are readers shared with LEGACY; nothing below touches LEGACY). "Reads" uses A.1's keys: `page` raw page raster, `cell` erased cell raster, `pmap` page stroke map, `box` detector boxes, `rows` record rows, `OCR`. "Claims" is what reaches the settle: `rect` (a stroke whose centre / whole extent is inside), `box` (the detector box covers half the stroke + shape test), `ink` (named strokes). Line numbers on main cc03c9cca. **Mark** = the musical mark it reads (two claimants of one mark are witness pairs, section 2).
+
+| # | claimant (mark) | reads / claims today | helped by having set aside | sees through | shares (Sean "both") | smallest change to put it on the map |
+|---|---|---|---|---|---|---|
+| 1 | `meter_box` (time sig.) | box (cell raster) / box at settle, ranks first by key string | barline (Brahms tile 17, page stroke 4151); key (4c: 6 of 13 header time-sig boxes hold only key ink) | staff lines | -- | NOT a claimant: a witness of `meter_object` ("where to look"). Drop its candidate in `adjudicators/stroke_owner._claims` once 4b names barline ink; deletes `meter_box_beats_barline_by_key_string` |
+| 2 | `barline` | page (`barline_x_on_staff`), `gather_barline_claim` gather.py:368 / rect +-0.45 sp per cell | nothing (first) | staff lines | slur, letter (both); a clef / sharp / head running into it: the overlap is THAT mark's (12-01) | stage 4 lane 4b (designed): named page strokes + `StructureLayer` label, `see_through` |
+| 3 | `arc` (slur/tie) | cell + pmap seeded by detector arc boxes, `arcs_system.gather_system_arcs` arcs_system.py:770, ERASES its ink from `cell.image_no_staff`; claim `gather_arc_claim` gather.py:15249 / ink | hairpin (2.377), header marks, words (tile 20 is the page reader's case), barline labels | staff lines, barline | stem, barline, letter (both) | one reader of record with #22 (section 4 lane 6g); until then: take the ledger's left-view and file a `shared` crossing list. Fence: 2.377 (`arc_claim`, `hairpin_reach`), 2.369 (`page_arc_bind`, `ownership`) |
+| 4 | `hairpin` | page minus point boxes + wedge boxes, `gather_wedge_boxes` gather.py:4967; claim `gather_hairpin_claim` :15398 / cell ink, no page strokes | dynamic letters at its point, barline | staff lines, barline | a tie touching its point binds nothing (12-01) | name page strokes in `gather_hairpin_claim`; move before #3 = 2.377 (not ours) |
+| 5 | `meter_object` (time sig.) | page + OCR rows + boxes, `gather_meter_object` :15076 / rect; filed nothing on the replayed pages | barline labels, clef, key (digits) | staff lines, barline | -- | split FIND (`meter_object.find_column` meter_object.py:267, the column on every staff) from READ (digits) so the read can follow the key; 4c names its ink (`OMR_HEADER_OWN_INK`, OFF) |
+| 6 | `clef` | raw page, `gather_clef_pagewide` :15895 / rect + cell ink | barline (2.376), bracket | staff lines, barline | overlap with a barline is the clef's | 2.376 r2 (`barline_ink`) + 4c; its `owned` list asks only what is filed before it |
+| 7 | `column` (header column) | page + smap, `gather_claimed_register` :15484 / rect | bracket (bracket x column 101 Brahms strokes, column holds 100), clef, key, meter | -- | -- | stops being a claimant once 2, 6, 8-10, 12 name their ink: it becomes "where the header is"; what it alone still holds is counted |
+| 8 | `key_claim` (key) | page, `gather_key_signature_claim` :15558 / rect | clef (4c: Litolff p2 false third slot), barline, meter edge (window stop) | staff lines, barline | -- | witness of #9 (same mark: 1,607 / 961 strokes together); 4c names ink |
+| 9 | `key_object` (key) | page, `gather_key_object` :15660 (`key_object.find_object` key_object.py:401) / rect | clef right edge (start), time-sig column left edge (stop), barline | staff lines, barline | -- | reader of record for the key; 4c names ink; 2.380's `gather_key_change` (mid-staff key) is not ours |
+| 10 | `clef_slot` (clef) | page + smap, `gather_clef_slot_claim` :15802 / rect | key | staff lines | -- | the clef's second reader (fallback); 4c names ink |
+| 11 | `word` (letters) | page minus EVERY box + OCR (`gather_direction_words` :17223 "hard edge: last", `gather_margin_labels` :16854, `gather_dynamic_letters` :4540, `gather_printed_bar_numbers` :14561); claim `gather_page_claims` :16284 / rect = the OCR box (runs over music: Litolff p4 "Fag.", p8 "sempre A") | barline, staff, header | staff lines, barline | slur crossing a letter (both) | stage 5 (in flight): letters claim their ink inside the OCR box. Then read from what structure left, NOT page minus every box (that dependency is what keeps words last) |
+| 12 | `bracket` | page rule scan + detector box (`_left_edge_marks` gather.py:16808) / rect, `scope: system` | nothing (Sean 10-28: first) | staff lines | -- | name page strokes; rank above `column` and the clef (lane 6c) |
+| 13 | `claim_names` (OFF) | pmap + rows, `page_claim_names.gather_page_claim_names` page_claim_names.py:182 / ink | -- | -- | -- | retire: a translator of rectangles to strokes; each claimant names its own (4b, 4c, 5). Keep as a check only |
+| 14 | `page_rests` (rest) | pmap + rest boxes, `gather_page_claim_boxes` page_claim_names.py:628 / ink, **in no settle tier** (stage 1 NOT VERIFIED item 1; the four-ordinal latent) | arcs, words, header | staff lines | -- | the rests' reader of record: give it its rank in `adjudicators/stroke_owner._layer_claims` and read its ordinals as strokes, never as a rectangle (lane 6e) |
+| 15 | `tremolo` | pmap, `page_tremolo.gather_page_tremolo` page_tremolo.py:284; asks boxes only / filed ink, settled as rect | stem candidates (needs, not set aside), barline | staff lines | stem (both, 11-23) | settle as ink and ask the ledger: 2.373 (`OMR_SLASH_OWNS_ITS_INK`) and 2.371 part 3 (`OMR_PAGE_CLAIM_TAKES_ITS_STROKES`), both OFF, not ours |
+| 16 | `accidental_ink` | pmap, `page_accidental_ink.gather_page_accidental_ink` page_accidental_ink.py:904 / filed ink, settled as rect | rests, tremolo, header (already asks) | staff lines, barline (the overlap is the sharp's) | -- | settle as ink (2.371 part 3, OFF); must stay before the heads (bench, 12-01) |
+| 17 | `whole_rest` | box or empty-bar blob / box, tier 1 | slur box overreach (arc box x whole rest 143 Brahms strokes), words | staff lines | -- | file named page strokes at GATHER from the box's ink LEFT (2.373 `page_ledger.box_page_ink`) (lane 6f) |
+| 18 | `head_ledger` (notehead) | box (detector on the unerased cell) -> cell strokes at >= 0.5 share (`gather_glyph_strokes` :8410) / box, tier 2 | everything above (slashes, missed sharps, whole rests, clef, barline, words) | staff lines; ledger lines go with the head | slur end, tie end: contact, not ownership (plan 10-28 section 3) | witness of #19 (9,567 / 6,290 strokes together): the box is where the head reader looks |
+| 19 | `page_heads` (notehead) | pmap + head boxes, `page_heads.gather_one_heads` page_heads.py:861; claim `file_one_claims` :821 / ink; asks only page-ink claims | everything above, by the ledger rather than page-ink rows only | staff lines | -- | reader of record for heads; `gather_one_heads` takes the GATHER ledger (lane 6f) |
+| 20 | `page_stems` (OFF) | pmap, `page_stems.gather_page_stems` page_stems.py:892 / ink; asks | heads, slashes, rests, arcs | staff lines | slash (both) | already fit; replaces #28 when it lands |
+| 21 | `page_beams` (OFF) | pmap, `page_beams.gather_page_beams` page_beams.py:284 / none; asks | stems, hairpins (Sean 11-29: a hairpin is never a flag) | staff lines | -- | already fit; replaces #29 |
+| 22 | `page_arcs` (slur/tie) | pmap, `page_arcs.gather_page_arcs` page_arcs.py:1336 / files no claim; asks rects + hairpin, blanks by rectangle (`blank_mask` :903; Brahms arc tile 20) | words BY INK (tile 20), hairpin, header | staff lines, barline | stem, barline, letter (both) | reader of record for arcs (Sean 11-05: arcs read page level, never re-read); claims ink; the system trace and its erase retire after (lane 6g, after 2.369 and 2.377 land) |
+| 23 | `accidental` | box / box, tier 3 | key (accidental x key 1,553 / 849 strokes: the key holds them), barline (Litolff p2 tile 9, natural on a barline) | staff lines | -- | box ink LEFT -> named strokes at GATHER, after heads (lane 6f) |
+| 24 | `arc_hairpin_box` | box / box, tier 4 | -- | -- | -- | NOT a claimant: witness of #3/#22 (4,927 / 2,109 strokes the same slur). Its overreach onto heads (1,501 Brahms strokes, 109 contested) is the largest box-against-box fight |
+| 25 | `dynamic_text_box` | box / box, tier 5 | -- | -- | -- | NOT a claimant: witness of the letters (#11; 2,272 / 2,182 strokes together), after stage 5 |
+| 26 | `mark_dot_box` (dot/articulation) | box / box, tier 5 | heads, rests (Litolff dot x rest: 316 strokes, 239 contested), barline (repeat dots: Brahms too-narrow tiles 4, 7) | staff lines | -- | box ink LEFT -> named strokes, after rests; a repeat sign's dots go with the barline (2.376's mask) |
+| 27 | `rest_box` | box / box, tier 6 | heads, accidentals | staff lines | -- | witness of #14 |
+| 28-30 | `stem`, `beam`, `flag` (consumers) | cell stroke map, unowned strokes, at DURATION (`adjudicators/rhythm.py` `adjudicate_duration` :3806 via `_stems_connected_to_a_head` :592, `_beam_state` :352, `_attached_flags` :1026) / per-stroke mask | everything | staff lines | slash (both) | replaced by #20-21 on the ledger; flags: no page reader yet |
+
+Not claimants and should stay so (they FIND, they do not claim): the detector and its rescues (gather.py 18004-18085, they mutate `detections`), the page stroke map (18096), the cell stroke map and box->strokes (18100-18105), the per-cell measurements (18129-18265), the per-cell header readers `gather_key_signature` :13548 and `gather_meter` :13863, repeat dots `gather_repeat_dots` :14879 (claims nothing; its dots belong to the barline's claim), voltas, bar numbers (they become `word`). Marks no reader reads at all (plan 10-28 section 10): octave lines, pedal marks, rehearsal letters in a box (Brahms too-narrow tile 22, size-rules "part of a P ... rehearsal mark"), trill lines -- their ink is unclaimed or taken by a box today.
+
+### 4. The order Sean's principle gives
+
+Rule, as a musician would say it: **read the marks you cannot mistake first; a mark that needs its own ink to be read right takes it; staff lines and barlines are seen first and stay whole for everyone; where two marks cross, the crossing is both marks' only where Sean said so; never take ink an earlier mark holds, and never read a mark from a box alone.** Each position below is one mark with one reader of record; a FIND step decides nothing.
+
+1. **Staff lines** -- the page's frame; seen first, labelled, never an owner (11-10). Today: erased, not a claimant.
+2. **Barlines** (with a double bar's second line and a repeat sign's dots) -- the straightest, tallest marks; labelled, the overlap is the later mark's (12-01). Today 2nd, behind the detector's time-signature box.
+3. **Brackets and braces** -- the big line or curl at the left edge, "easy to see from the big picture" (10-28). Today 12th, after words; the header column holds their ink.
+4. **Clef** -- the first sign inside each staff, read from what the barline left. Today 6th (reads the raw page).
+5. **Time signature: where** (FIND) -- the column of figures at one x on every staff of the system; decides nothing, bounds the key's window. Today folded into 5th.
+6. **Key signature** -- accidentals in the fixed order right after the clef, read once per system. Today 8th-9th, two claimants.
+7. **Time signature: what** -- the figures read from what the clef and key left. Today 5th, before the clef (the s4e reorder, in flight).
+8. **Clef where none was read** -- the fallback, marked GUESSED. Today 10th.
+9. **Words, dynamics and numbers outside the staves** (tempo, expression, instrument names, bar numbers, rehearsal letters) -- whole words cannot be mistaken (10-28); letters claim their ink. Today 11th, read from the page minus every box.
+10. **Hairpins** -- two thin straight lines meeting at a point, between the staves; read before slurs (11-29, 2.377). Today 4th but READ after the slur trace.
+11. **Slurs and ties** -- one curve read once page-wide; crossings with stems, barlines and letters are both (12-01). Today 3rd (system trace) and 22nd (page reader).
+12. **Tremolo slashes** -- the thick slanted bar through a stem; the crossing is both (11-23). Today 15th.
+13. **Sharps, flats and naturals the detector missed** -- read from their own ink before the heads (bench 12-01: after the heads a notehead box standing on a sharp is written as a note). Today 16th.
+14. **Whole-bar rests** -- the block in the middle of an empty bar means the bar (page-facts). Today 17th.
+15. **Noteheads, with their ledger lines** -- the most numerous and among the easiest; ledger lines name the owner (page-facts). Today 18th-19th, two claimants.
+16. **Words and dynamics inside the staves** -- after the heads (10-28 draft, layer 4; "words inside staff are almost always short"). Today mixed into 11th and the tier-5 boxes.
+17. **Sharps, flats and naturals beside the notes** -- after the heads (Sean 10-28, 12-01 "keep as is"). Today 23rd.
+18. **Rests** -- after the heads (10-28). Today 27th (box) and 14th (page rests, no tier).
+19. **Dots and articulations** -- after the head or rest they belong to. Today 26th (with dynamics), before the rest box.
+20. **Stems**, 21. **beams**, 22. **flags** -- grow from the head's edge, take what is left. Today 28th-30th. OPEN: before or after 17-19 (question 1).
+23. **What is left** -- counted and marked, never dropped (north star).
+
+**Where it differs from today's `CLAIM_ORDER`.** (a) The detector's time-signature box (1), the slur box (24), the dynamic box (25), the notehead box (18) and the rest box (27) stop being claimants: each becomes "where to look" for its mark's reader of record. (b) Brackets move from 12th to 3rd, ahead of the header column, which stops claiming (7). (c) The clef moves ahead of the time signature; the time signature splits into where (5) and what (7). (d) Words outside the staves move from after the header and slurs to before hairpins and slurs, and stop needing every box blanked. (e) Hairpins come before slurs in READING, not only in rank. (f) The two slur readers become one (the page reader). (g) Page rests get a rank. (h) Rests move before dots (accepted gap `layers_dots_before_rests`). (i) Words inside the staves get their own place after the heads. Already the same as today: barline early; missed sharps, tremolo and whole rests before heads; boxed accidentals after heads.
+
+**Dependencies that force an order (reader A needs B's result).**
+- Staff lines -> everything; barline x -> the barline claim, the page map's carve, the cells, repeat dots.
+- The detector and its rescues -> the page stroke map (`map_page` splits pieces by the boxes, `split_inputs`) -> every page reader. The detector stays FIRST (CLAUDE section 7: never erase before the detector).
+- Clef right edge -> key window start; time-signature column left edge -> key window stop (`key_object` docstring: "AFTER ... `gather_meter_object` (reads the meter's left edge)").
+- Key claim -> key object -> clef slot.
+- Dynamic letters, margin labels, direction words, bar numbers (OCR) -> the word claim.
+- Hairpin read -> hairpin claim; page map + arc boxes -> arc trace -> arc claim; the trace's ERASE -> the cell stroke map and every cell reader after it (a mutation).
+- Page heads read -> head claim -> page stems -> page beams; head positions -> far-head ledgers -> page owners.
+- Stem candidates (`gather_cv_lines` :5354) -> tremolo.
+- Rests (page) -> missed-accidental ink (it asks them).
+- GATHER -> settle -> precision rules -> consumers (stems, beams, flags) -> durations; anchoring page-wide marks to notes (2.223) after heads.
+
+**Cycles (flagged), and how each breaks.** Every one is a FIND needed by a CLAIM that should come earlier; FIND steps decide nothing, so they may run before any claim.
+1. **Key <-> time signature**: the key's window stops at the time signature, and the time signature's figures should be read from what the key left. Break: split the time signature into where (FIND, position 5) and what (position 7). The s4e lane must keep `find_column` before the key.
+2. **Tremolo <-> stem <-> notehead**: a slash must claim before a notehead box takes it, but the slash reader needs the stem, which needs its head. Break: the slash reads stem CANDIDATES (`Q.STEM` from `gather_cv_lines`, a FIND), never decided stems; the head box is where to look.
+3. **Words <-> every box**: words should claim before heads, but `gather_direction_words` reads the page minus every detector box ("hard edge: last"). Break: stage 5 -- letters claim their own ink inside the OCR box; the boxes become where not to read, not ink removed.
+4. **Hairpin read <-> point boxes**: the same shape as 3 (`gather_wedge_boxes` reads the page minus point boxes). Break: the same.
+5. **Clef <-> key / column / bracket**: the clef asks claims filed after it (`clef_asks_what_is_not_filed_yet`). Break: bracket moves to 3; the clef asks only barline and bracket; key and column ask the clef.
+6. **Arc trace <-> notehead boxes**: the trace protects head BOXES, yet heads claim after slurs. Not a true cycle: boxes are FIND, claims are by ink.
+7. **Arc erase <-> every cell reader**: moving the trace changes what the cell readers see. Break: the erase retires when the cell readers ask the ledger (lane 6g, last); until then the trace does not move.
+
+### 5. The build lanes
+
+Each lands alone, OFF behind one flag, byte-identical OFF, with a control from marks Sean has judged; ordered by what it unlocks. "Replay" = what `claim_order replay` (stage 4b) must re-run for the lane.
+
+**6a. One ledger at GATHER and one driver for the page-wide claims (unlocks every later lane; no written change).**
+- *Rule:* every reader on the page-wide pass is handed the same page map and the same running list of held ink; a reader that files a claim adds it to the list at once. NEVER: a reader edits another's entry; a staff line or barline label becomes an owner.
+- *Changes:* new `page_ledger.GatherLedger` (held so far, by page stroke: claimant, standing, `overlap`, `shared`; `left(rect, see_through=("staff", "barline"), share_with=())` returns the pieces and pixels nobody earlier holds, built on `piece_ink` / `label_share` (stage 4b) and 2.373's `box_page_ink` once it lands); a driver `run_page_pass(order, ...)` in a new module that calls the claim functions of positions 5-8 and the late block (gather.py 18280-18332) in `CLAIM_ORDER`'s order, and that `gather()` and `claim_order_replay.run_pass` BOTH call -- so the replay never has to be taught a lane again. Flag `OMR_GATHER_LEDGER` (path only: OFF = today's calls; ON = same calls through the driver, ledger filled, nothing reads it).
+- *Control:* default order through the driver reproduces the saved claim rows and the exported file byte for byte (Brahms p8, p3, Litolff p2, the stage 4b pages); planted: a swap in the driver's order makes the replay's pair check red. Real: Brahms tile 17 (page stroke 4151, `tools/omr/tests/data/claim_order_settle_2378_inputs.json.gz`) appears in the ledger as held by the barline only under the 4b order.
+- *Pages:* Brahms p8, p3; Litolff p2. *Replay:* nothing new -- it is the driver.
+- *Fence:* the driver replaces `gather()`'s call lines 18280-18332, which other unlanded work also edits: 2.380 adds `gather_key_change` after `gather_key_object`, and stage 4c adds `header_ink.after` hooks there. 6a lands AFTER both (or rebases onto them) and takes their lines as listed entries; it edits no reader function. `page_ledger` functions of 2.373 (`box_page_ink`, `stroke_extents`, `labels_of`) and stage 4b (`piece_ink`, `label_share`) used, not edited.
+
+**6b. One reader of record per mark (bench and readout only; no written change). Parallel with 6a (no shared function).**
+- *Rule:* each mark has one reader that takes its ink; a second reading of the same mark is a witness that agrees or disagrees, counted. NEVER: a witness overturns the reader of record; two DIFFERENT marks are merged.
+- *Changes:* `claim_order.Claimant` gains `mark` and `of_record` (the grouping of `stage6_count.MARK`); `claim_order_bench` and `claim_readout` report "one mark read twice" apart from "two different marks"; `claim_order list` prints the marks. No settle change.
+- *Control:* the count of section 2 reproduced from the bench's own settle dumps; planted: grouping `rest_box` with `mark_dot_box` must make Litolff's 239 contested strokes vanish from "different marks" (a control that can fail).
+- *Pages:* none (saved dumps). *Fence:* `claim_order.py` data only; s4c edits `Claimant.unit_with` in the same file (different field).
+
+**6c. Brackets before the header column (small; after 6a).**
+- *Rule:* a bracket or brace is the long line or curl that joins staves at the system's left edge; it holds its own ink, read first after barlines. NEVER: a clef, a staff line, or an instrument name; the header column takes what the bracket holds.
+- *Changes:* the bracket branch of `gather_page_claims` files named page strokes and moves to position 3 in the driver; `gather_claimed_register`'s column asks it.
+- *Control:* Sean's Brahms too-narrow tile 12 (`glyph/22/1/3/0/18`, *"part of a staff bracket"*, `out/print/ledger-sheets/answers_too_narrow_brahms.json`, sheet `too_narrow_brahms_24.png`): stays refused and is `claimed_by:bracket`. Brahms p22 has no saved slice: a one-page gather (about 6 min) or NOT VERIFIED. On the saved rows: the 100 Brahms strokes stage 2 found under both bracket and column (`claim_order_settle_2378_inputs.json.gz`) go to the bracket.
+- *Pages:* Brahms p22 (gather), p8; Litolff p2. *Replay:* the bracket claim (in the driver after 6a). *Fence:* `gather_page_claims` is stage 5's function (words): fence by branch -- 6c edits only the bracket branch, or waits for stage 5 to land.
+
+**6d. Header marks on the ledger (stage 4, not this design's).** 2.376 r2, 4b, 4c (`OMR_HEADER_OWN_INK`), s4e. Stage 6 only asks that s4e keeps the time-signature FIND before the key (cycle 1) and that 4c's companion rows go through the 6a ledger when both land.
+
+**6e. Page rests in the order, and the small page-wide ink claimants settle as ink (after 2.373 lands).**
+- *Rule:* a rest read on the page holds its own strokes at its place in the order; a slash or a missed sharp holds the strokes it named, never a rectangle around them. NEVER: ordinals read as a rectangle; the stem a slash crosses taken whole.
+- *Changes:* `adjudicators/stroke_owner._layer_claims` (a rank for `page_rests`, ordinals as strokes); `_rects` (refuse a page-ink value); with 2.373 landed, its `OMR_SLASH_OWNS_ITS_INK` and 2.371 part 3 cover tremolo and missed sharps -- this lane does not redo them.
+- *Control:* Sean's whole-rest-or-note sheet (`out/print/claimed-ink/whole_rest_or_note_24.png`, answers beside it: tiles 1-21 whole rests) and gate tile 24 (`gate_removes_24.png`, a piece of a real eighth rest, must keep the rest); slash sheet tile 4 (`out/print/small-marks-claim/tremolo_or_note_12.png`, a real half note, kept) and tiles 1-3, 5-12 (slashes, refused).
+- *Pages:* the slice pages of those tiles; Brahms p8, Litolff p2. *Replay:* `gather_page_claim_boxes` (driver). *Fence:* 2.373 owns `ink_owner`, `page_tremolo`, `page_ledger.box_page_ink`, `_ink_owner_gate`, `_ink_owner_refusal`; s4c owns `_areas` / `_header_ink_claims`; this lane edits only `_layer_claims` and `_rects`.
+
+**6f. The detector-box families claim the ink LEFT, at GATHER, each at its place (the largest lane; after 6a, 6b and the 2.373 landing; one family per round).**
+- *Rule:* the detector's box says where to look; the mark holds the ink of its own shape inside it that nobody earlier holds. NEVER: by box overlap or box centre; ink another mark already holds; a staff line.
+- *Changes:* one function `file_box_claims(family, ledger, ...)` (new module), called by the driver at the family's position: whole rests (14), noteheads through `page_heads.gather_one_heads` as reader of record (15), boxed accidentals (17), rests through `page_rests` (18), dots and articulations (19). The settle keeps the box candidate as a witness. Flag per round, e.g. `OMR_BOX_CLAIMS_INK` with a family list.
+- *Order of rounds:* whole rests -> noteheads -> accidentals -> rests -> dots, because the noteheads' left-view is what the later three read, and the measured fights are slur box x heads (Brahms), dot x rest (Litolff 239 contested), heads x whole rest (Litolff 89 contested).
+- *Control:* per round, Sean's sheets: whole rests (above); heads -- dropped-at-render sheets (`out/print/ledger-sheets/dropped_at_render_{brahms,litolff}_24.png`, real heads must stay) and the chord-value sheets (`chord_value_undecided_*_24.png`: tremolo slash, beam piece and dynamic-letter tiles must stay refused); accidentals -- gate tile 9 of `out/print/claimed-ink/gate_removes_r2_9.png` (Litolff p2, *"part of a natural sign on top of a bar line"*, refused) and the size-rules sheets (`out/print/size-rules-2372/holds_17.png`, `holds_r3_24.png`: sharps, flats); dots -- Brahms too-narrow tiles 6, 11, 23 (`glyph/8/1/2/10/5`, `glyph/8/1/6/0/15`, `glyph/8/1/10/5/5`, Brahms p8, augmentation dots) and repeat-sign dots tiles 4, 7 (`glyph/3/0/2/3/20`, `glyph/3/0/9/3/0`, Brahms p3, held by the barline); rests -- quarter-or-eighth sheet (`out/print/redbar-ledger/rest_height_brahms_24.png`, tile 23 a marcato, not a rest).
+- *Pages:* Brahms p3, p8; Litolff p2, p4, p8 (2.373 r3's half notes `glyph/4/0/3/1/3` etc. must stay written). *Replay:* the driver re-runs the box claims; the settle and EXPORT follow as today. *Fence:* 2.381 (note length from its own ink: rhythm deciders; this lane files claims at GATHER, does not touch `adjudicators/rhythm.py`); 2.373's `ink_owner.ask` is the ADJUDICATE gate these claims feed, not edited.
+
+**6g. One slur reader and words before slurs (after 2.369, 2.377 and stage 5 land).**
+- *Rule:* a slur or tie is one curve read once on the page; it never runs onto ink a hairpin, a word or a header mark holds; where it crosses a stem, barline or letter, the crossing is both. NEVER: a slur continued along a word's letters (tile 20); a crossing larger than the crossing.
+- *Changes:* `page_arcs.gather_page_arcs` takes the ledger's left-view (by ink, not `blank_mask`'s rectangles) and files the arc claim with a `shared` list; the system trace (`gather_system_arcs`) and its erase retire after parity on Sean's judged arcs; the direction-word reader moves to position 9 in the driver.
+- *Control:* Brahms arc tile 20 (Brahms p21 s1 staff 4, the slur touching "legato", `benchmarks/arc-unwitnessed-2026-11/r5_notes.txt` on `origin/lane-2.379`); Brahms p15 tie-plus-hairpin (`out/print/arc-build/brahms_p15_s1_staff4_run.png`, *"A tie followed by a hairpin"*); the arc sheets of 11-29/11-30 (`out/print/arc-build/new_arcs_12.png`, `lost_slurs_r3_11.png`: kinds must not move right->wrong).
+- *Pages:* Brahms p15, p21, p11; Litolff p5, p13 (2.379's census pages). *Replay:* the arc reader in the driver; the ERASE is the hard part (section 6). *Fence:* 2.369 (`page_arc_bind`, `ownership.adjudicate_page_arc_binding`), 2.377 (`arc_claim`, `hairpin_reach.arms_enabled`, `gather_wedge_boxes`): this lane waits for both.
+
+**6h. Stems, beams and flags on the page (after 6f's noteheads; position decided by question 1).** `page_stems` / `page_beams` exist OFF; turning them on through the driver replaces the DURATION consumers. Control: the size-rules stem tiles (`holds_17.png` 1, 6, 7, 14, 16; stem-with-flag 12, 17) and the 11-23 slash-and-stem "both" fact. Fence: 2.381.
+
+**Parallel.** 6a and 6b together (different files). After 6a: 6c and 6e together (`gather_page_claims` bracket branch vs `stroke_owner._layer_claims`). 6f rounds one at a time (one function). 6g after its three lanes land; 6h after 6f's notehead round. Stage-4 lanes (4b, 4c, s4e, s5) and the day lanes are not ours: 2.369, 2.373, 2.376, 2.377, 2.380 (and 2.381, which this design touches only by fence).
+
+### 6. What the bench and replay must become
+
+**Today's two tools.** The bench (`claim_order bench`) moves only the OWNERSHIP rank over claims read from the whole page. The replay (`claim_order replay`, stage 4b) re-runs the header claim functions on one saved page and hands the rows to the bench.
+
+**After 6a, "move a reader and see" is:** the same driver, one order list; the bench re-runs the CLAIM halves from the moved reader's earliest position onward and never the FIND halves.
+
+**What must re-run when a reader moves** (from its earlier position, old or new, to the end of the page-wide pass):
+- every claim function in the driver from that position on (their left-view changed);
+- the settle, ADJUDICATE and EXPORT (as the bench does today);
+- NOT the detector, rescues, OCR, barline columns, page map, cell maps, per-cell measurements -- unless the move crosses the arc trace's erase, after which every cell reader (`gather_cv_lines`, `gather_ink`, rest and ledger ink readers, 18176-18265) must re-run. Until 6g retires the erase, the arc trace does not move on the bench.
+
+**Cost per page** (measured where a figure exists; this shared machine, upper bounds):
+- page raster and cells from the master: 7-10 s (stage 4 probe); page map 3.2-3.8 s (3-12 s in stage 4b); structure layer 0.07-0.11 s;
+- the header claim re-read: 30-70 s a page (stage 4b: Brahms p8 42 s, Litolff p2 31 s, Brahms p3 70 s);
+- ADJUDICATE -> EXPORT and the comparison per order: Brahms median 82 s (37-167, n = 80), Litolff median 59 s (26-89, n = 70) (`stage6_count.py`, the gap sweep's printed seconds);
+- a whole one-page gather with the detector cache: about 2 min (Litolff) to 6 min (Brahms) (plan 10-28 section 10b);
+- NOT MEASURED: the late-block claim functions (tremolo, missed sharps, page rests, page heads, page arcs) re-run alone; box-family claims through `box_page_ink`; OCR per page (no cache); the arc trace alone.
+- Expected (NOT MEASURED): a moved reader costs the load + map (~12-15 s) + the claim halves after it (tens of seconds) + one bench arm (~60-80 s): about 2 minutes a page per order.
+
+**Saved data that is missing.**
+- Page-stroke MASKS: a slice holds `Q.PAGE_STROKE` geometry only, so every replay rebuilds the map from the master (3-12 s). Smallest fix: the replay writes a per-page sidecar (`out/claim-order-bench/cache/<plate>.p<N>.map.npz`, masks + structure layer) on first use; the identity control is the slice's rows (stage 4b: 4,127 / 4,127 on Brahms p8).
+- The cells AFTER the arc erase: the master holds the unerased cells; the replay's cell maps are built from those (stage 4b NOT VERIFIED). Blocks any move that crosses the erase.
+- OCR: rows are saved, raw results are not and there is no cache; a lane that changes what the word reader reads (stage 5, 6g) cannot be replayed without re-running OCR (cost NOT MEASURED).
+- The page head read (`OneHeads`) lives in memory only; the replay must re-run `gather_one_heads` from the map (needs the head boxes: saved).
+- Pages without a slice: Brahms p10 (Sean's nine clef tiles; 2.380's key change), p22 (bracket tile 12), p12 (tremolo gate tile 5), p25 (clef cases). **Correction to stage 4 and 4c:** Brahms p19 HAS a saved slice now (`lane-2.369-r3-slices/brahms/p19`, and a default settle dump in the gap sweep), so `glyph/19/0/12/3/9` ("most of a bass clef") can be measured.
+
+### 7. Risks, and what would falsify the plan
+
+- **An earlier claim inherits its box-size errors (2.253).** Moving box families to claim at GATHER makes a too-large box take ink early. Stage 4 measured two real marks (crops 04, 06) held by rectangles; a too-large detector box does the same (stage 4's crops 08-11: clef boxes over real notes). 6f claims only the ink of the mark's own shape inside the box, never the box. *Falsified if:* after a 6f round, any of Sean's judged real marks (the dropped-at-render heads, gate tile 24, crop 06's rest once he confirms it) has most of its ink held by an earlier box family.
+- **Marks that touch on purpose (2.377).** A reader that separates marks by connected ink fails where they touch: tie into a hairpin's point, slur into "legato", clef into a double bar, slash through a stem. The ledger keeps pieces separate (the barline cut stays) and records crossings as lists. *Falsified if:* a "both" crossing is counted twice in the one ink number, or a touching mark loses its ink to the earlier one on a judged tile (tile 20, the p15 tile).
+- **Litolff MERGES and Breitkopf SHATTERS.** On Litolff a fused piece links to no page stroke below 0.8 share and its claim is lost; on Brahms one mark is many pieces and a reader may take some. The count shows the different-mark fights sit in different families per plate (Brahms: slur box over heads; Litolff: dots on rests, heads on whole rests). *Falsified if:* an order that helps one plate makes the other's judged marks go right->wrong -- then the order is per publisher, and stays NARROWED (blue) until a third publisher.
+- **Two plates.** Every share in this section is from two publishers, 30 pages, one gather (20261127-night). The order rests on Sean's conventions, not on these numbers; the numbers only rank the lanes.
+- **The witness pairs are not free.** Making the box a witness (6b, 6f) means a mark the reader of record misses and only the box saw has no owner -- it must be counted and marked UNREAD, never silently dropped (rule 8). *Falsified if:* the unread count rises without a red mark in the file.
+- **The driver could drift from `gather()`.** If the driver and `gather()` disagree, the bench lies. 6a's identity control (the replay through the driver reproduces the saved rows) is the guard, and every later lane re-runs it.
+- **What would falsify the cause in section 2:** a bench move between two box families (e.g. the rest box before the dot box on Litolff) that changes nothing on the written file would say the contention is not where the count puts it. This is a cheap test with today's bench (an ownership move, minutes) and should run before 6f is briefed.
+
+### 8. Questions for Sean (page-facts and DECISIONS grepped first)
+
+Already answered, not asked: staff lines and barlines first, the overlap is the later mark's (12-01); slur crossing a stem, barline or letter is both (12-01); slash and stem crossing is both (11-23); staff-line crossing is the mark's (11-10); accidentals after the noteheads, the missed ones before (10-28, 12-01 "keep as is"); dots, rests and accidentals after the notes (10-28); brackets first (10-28); words claim first, whole words cannot be mistaken (10-28); words inside the staff are short (10-28); the layer order structure -> words outside -> noteheads -> words inside -> strokes -> leftover (10-28, approved); hairpins read first page-wide, never a flag (11-29); arcs, words and dynamics read page-wide and anchored later (10-29); arcs read page level, never re-read (11-05); a hairpin's start ignores a touching tie (12-01); repeat-sign dots and bracket pieces should be claimed by their own mark (11-29, too-narrow sheet). Still open from stage 4 and not re-asked here: whether a slur crossing a barline counts for both or for the slur.
+
+1. **"After the noteheads are read, which should come next: the stems, beams and flags that grow out of them, or the sharps, flats, rests and dots beside them?"** (On 10-28 you put sharps, rests and dots after the notes because they are a little harder to read; you have not placed them against the stems. Today the stems take only what is left after the sharps, rests and dots.)
+2. **"When a dynamic letter like p or f touches a notehead or its stem, is the touching bit both marks', like a slur crossing a stem, or does it belong to one of them?"** (Your "both" answers covered a slur crossing a stem, barline or letter, and a slash through a stem; a letter touching a note was not asked. On these thirty pages letters and noteheads meet on a few hundred pieces of ink.)
+
+### 9. NOT VERIFIED
+
+- Every count is from ONE default-order run per page (the manager's gap sweep in another worktree, from the 20261127-night gather, not re-made on this tree); 16 Brahms and 14 Litolff pages; no whole movement; no page re-run.
+- The ink weight of a page stroke is its box area times its fill from the slice row, not its mask; the carved barline stroke carries no fill and counts as nothing (the barline's share is understated).
+- "Unclaimed is mostly stems and beams" is inferred from the strokes' shapes (upright / level), not matched to the consumers' verdicts.
+- The grouping of claimants into marks (`stage6_count.MARK`) is ours; in particular the detector accidental box on a key accidental is counted as the key's mark. Candidates the list does not name (`rest`, `dynamic`, `head`, `mark`, `beam_ink` with no claimant) are counted under their family; why they carry no claimant was not traced.
+- Different-mark meetings include box OVERREACH (a slur's box lying over heads) as well as real touching ink; the count does not separate them.
+- Line numbers are from origin/main cc03c9cca; the reads/claims columns re-use A.1 (verified on 31a06e1e4) plus an AST scan of each function's own body (helpers it calls were not followed).
+- The s4e and s5 lanes were not read (in flight, no branch on origin); the 6d paragraph assumes what their ROADMAP lines say.
+- Every cost marked NOT MEASURED; the 2-minutes-a-page estimate is an expectation.
+- The controls named for 6c (Brahms p22) and for clef cases on p10 need a one-page gather each; none was run.
+- Whether `page_rests` filing rows that the settle never ranks changes any written mark was not run (stage 1's latent item stands).
