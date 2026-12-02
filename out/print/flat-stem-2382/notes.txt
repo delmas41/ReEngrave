@@ -1,0 +1,32 @@
+ROADMAP 2.382 -- A FLAT NEVER CARRIES A NOTEHEAD. Notes (STAGED ADJUDICATE; lane branch `lane-2.382`, merged with origin/lane-2.381).
+
+RULE (Sean 2026-12-02: "A flat never carries a notehead."; page-facts): a flat-shaped mark whose ink is joined to a notehead's ink is that note's
+  stem and flag, never an accidental. NEVER: a real flat standing as its own ink to the left of a head is untouched.
+  Boundary named: a flat standing FREE left of the head (accidental) vs a flat-shape whose strokes touch the head's body (stem + flag).
+
+CAUSE (step 0, Brahms p10, size-rules tile 9; `probe_tile9.py`, looked at on the crop `out/print/note-length-2381/brahms_size9_10-0-6-2-5.png`):
+  GATHER drew three boxes on one eighth (down stem, head, flag at the foot): a tall noteheadBlackInSpace (/5), a head box (/6), a flag8thDown (/7)
+  AND an `accidentalFlat` (/4) over all of it. The mark is the eighth: a down stem with a flag looks like a flat (a vertical with a small bowl
+  at its foot). The stage that gives the ink away is ADJUDICATE `stroke_owner` (the one owner per stroke): the accidental family's shape test is
+  SIZE only (a vertical up to 3.7 sp, a small blob), so the 3.56 sp stem (stroke 20), the flag's body (22, 1.57 x 0.26) and a thin 2.2 sp vertical
+  (23) were decided `accidental`; 2.242's `accidental_yields` gave the head only its own blob (21, "yields_to_a_head_body") and its flag-on-a-stem
+  yield needs a vertical LONGER than 3.7 sp, so this one slipped under it. The head then has no stem and no flag in the ledger: the beam count
+  reads it stemless, a quarter. The detector box is not the fault (it drew boxes for the real marks); the accidental family never asked whether its
+  ink is JOINED to a notehead.
+PROCESS LESSON: a claim decided by a mark's SIZE, with no question about what its ink touches, hands over the neighbours' ink. 2.242 asked it
+  for the head's blob and for ink hanging from a stem longer than a flat's, and left the seam between (a stem a hair shorter). A family's
+  shape test should name what the family never touches (a flat's bowl never touches a head's body), not only what size it is.
+
+BUILT (OFF, `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM`): `stroke_owner.flat_on_a_head` (pure) + a fit `no` / why `flat_on_a_head:<shape>` at the accidental's claim
+  in `own_strokes`. A flat box that holds a head's body (a blob a head box also holds, `HEAD_BODY_THICK_SP`) lets go of every stroke its ink joins to
+  that body (`Ink.touches`, chain through its own cover); the released strokes go to the consumers: the stem and flag readers.
+  The flag is not a new decision: the flag is READ by the beam count/flag reader on the released ink; it is written plain only where that reader's
+  own bar is met, else blue (2.381's `OMR_UNSEEN_STEM_IS_A_GUESS` etc. apply unchanged).
+
+PRIOR WORK (what the old system did here / tried and dropped). LEGACY had no rule for it: its accidental reader was a box-in-a-cell reader with a
+  per-cell count and "accidental box absorbed into its stronger twin" (docs/ink-rules.md, 1,404 fires) -- a flat box over a flagged stem was
+  a twin of the head box and was merged into it. 2.201 gave accidentals one family and measured its STEM_MAX_SP 3.7; 2.242 (OMR_ACCIDENTAL_WHOLE, ON)
+  made one accidental one piece and added `accidental_yields` (a head's body; ink hanging from a stem longer than 3.7) and `accidental_not_whole`
+  (a lone blob that is not the glyph's size); 2.238 OMR_OWNER_SHAPE vetoed boxes whose shape failed their class; 2.373 OMR_INK_OWNER_ASKED refuses a
+  head/rest/accidental box whose own ink an earlier page-wide reader claimed (it never asks what a flat touches). Dropped: nothing for this
+  case; the class cannot bound the ink (2.242: double-sharp boxes hold naturals and sharps), which is why this rule asks the ink and only of a flat.

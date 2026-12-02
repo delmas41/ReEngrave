@@ -42,6 +42,7 @@ def _cell(cell):
     return inks, claims
 
 
+NAT = "6/1/6/2"            # Brahms p6: a natural sign standing against its head (the detector's `accidentalFlat` box over both): a real accidental
 TILE = "10/0/6/2"
 TILE_FLAT = "glyph/10/0/6/2/4"
 FREE = "10/1/2/3"
@@ -94,3 +95,12 @@ def test_the_flag_is_off_by_default(monkeypatch):
     assert not SO.flat_on_a_head_enabled()
     monkeypatch.setenv(SO.ENV_FLAT_ON_HEAD, "1")
     assert SO.flat_on_a_head_enabled()
+
+
+def test_a_natural_against_its_head_is_not_released(monkeypatch):
+    inks, claims = _cell(NAT)
+    boxes = [c for c in claims if c.family == "accidental" and c.cls == "accidentalFlat"]
+    assert boxes                                                   # the control stands on a real flat-classed box ...
+    assert SO.flat_on_a_head(inks, claims) == {}                   # ... whose strokes carry bars: not asked
+    monkeypatch.setattr(SO, "FLAT_BAR_MIN_THICK_SP", 99.0)
+    assert SO.flat_on_a_head(inks, claims) != {}                  # the control can fail: without the bar guard the rule would have released it

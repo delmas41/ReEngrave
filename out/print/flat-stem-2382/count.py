@@ -90,7 +90,7 @@ def main(outp):
                 continue
             seen_pages[plate] |= new
             for ck, (srows, boxes, gs) in cells_of(d + "/observations.jsonl").items():
-                pg = int(ck.split("/")[1])
+                pg = int(ck.split("/")[0])        # glyph/PAGE/SYSTEM/STAFF/CELL/N
                 if pg not in new:
                     continue
                 inks, claims = build(srows, boxes, gs)

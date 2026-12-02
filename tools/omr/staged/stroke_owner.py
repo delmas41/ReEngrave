@@ -546,6 +546,9 @@ def accidental_not_whole(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dic
 #: `accidental_yields` already gives the head; the joining is `Ink.touches`, never a box edge (Sean 2026-11-18).
 ENV_FLAT_ON_HEAD = "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM"
 FLAT_ON_HEAD_WHY = "flat_on_a_head"
+#: a horizontal this thick (staff spaces) among the strokes is a bar: a natural's or a sharp's (a staff line's piece is 0.06-0.12; our look at the
+#: 18 flat boxes of the 20261127-night gather: the one natural touching its head had bars of 0.25-0.38, the 17 eighths none). Sean has not judged it.
+FLAT_BAR_MIN_THICK_SP = 0.15
 
 
 def flat_on_a_head_enabled() -> bool:
@@ -577,6 +580,8 @@ def flat_on_a_head(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dict[Tupl
                 if j in cov and j not in reach and j not in body:
                     reach.add(j)
                     todo.append(j)
+        if any(by_ord[o].kind == "horizontal" and by_ord[o].thickness >= FLAT_BAR_MIN_THICK_SP for o in reach):
+            continue                       # a bar across the strokes is a natural's or a sharp's, never a flat's (nor a stem's and flag's): not asked
         for o in reach:
             out[(c.key, o)] = FLAT_ON_HEAD_WHY
     return out
