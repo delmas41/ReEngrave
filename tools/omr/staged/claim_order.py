@@ -322,6 +322,7 @@ MARKS: Dict[str, Tuple[str, bool, str]] = {
     "column": ("header column", True, ""),
     "key_claim": ("key", False, "per-staff key claim: the witness of key_object"),
     "key_object": ("key", True, "read once per system"),
+    "key_change": ("key", False, "a key change printed inside the line (2.380): a second reading of the key mark, a witness of key_object"),
     "word": ("letters", True, "words, dynamic letters, bar numbers, instrument names"),
     "bracket": ("bracket", True, ""),
     "claim_names": ("claim names", True, "OFF"),
