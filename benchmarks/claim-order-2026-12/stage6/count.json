@@ -1,0 +1,6045 @@
+{
+ "brahms": {
+  "bench_seconds": [
+   37,
+   37,
+   37,
+   37,
+   37,
+   49,
+   49,
+   49,
+   49,
+   49,
+   52,
+   52,
+   53,
+   53,
+   53,
+   53,
+   53,
+   53,
+   54,
+   54,
+   54,
+   54,
+   55,
+   55,
+   56,
+   59,
+   59,
+   59,
+   59,
+   60,
+   69,
+   69,
+   69,
+   72,
+   74,
+   79,
+   79,
+   80,
+   81,
+   81,
+   82,
+   83,
+   83,
+   83,
+   84,
+   86,
+   86,
+   87,
+   87,
+   87,
+   87,
+   88,
+   88,
+   88,
+   88,
+   88,
+   89,
+   89,
+   91,
+   96,
+   99,
+   101,
+   101,
+   102,
+   103,
+   106,
+   107,
+   108,
+   108,
+   109,
+   156,
+   157,
+   157,
+   160,
+   161,
+   162,
+   164,
+   164,
+   166,
+   167
+  ],
+  "claim_rows": [
+   {
+    "owner": "head",
+    "reader": "cv_page_heads",
+    "rows": 9112,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "barline",
+    "reader": "cv_claimed_register",
+    "rows": 7738,
+    "unit": "area"
+   },
+   {
+    "owner": "arc",
+    "reader": "cv_claimed_register",
+    "rows": 2973,
+    "unit": "ink"
+   },
+   {
+    "owner": "rest",
+    "reader": "cv_claimed_register",
+    "rows": 2945,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "word",
+    "reader": "cv_page_claims",
+    "rows": 1135,
+    "unit": "area"
+   },
+   {
+    "owner": "whole_rest",
+    "reader": "cv_claimed_register",
+    "rows": 978,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "hairpin",
+    "reader": "cv_claimed_register",
+    "rows": 699,
+    "unit": "ink"
+   },
+   {
+    "owner": "key_signature",
+    "reader": "cv_key_object",
+    "rows": 452,
+    "unit": "area"
+   },
+   {
+    "owner": "clef",
+    "reader": "cv_claimed_register",
+    "rows": 443,
+    "unit": "ink"
+   },
+   {
+    "owner": "clef",
+    "reader": "cv_claimed_register",
+    "rows": 442,
+    "unit": "area"
+   },
+   {
+    "owner": "leading_column",
+    "reader": "cv_claimed_register",
+    "rows": 416,
+    "unit": "area"
+   },
+   {
+    "owner": "key_signature",
+    "reader": "cv_key_signature_claim",
+    "rows": 333,
+    "unit": "area"
+   },
+   {
+    "owner": "tremolo",
+    "reader": "cv_page_tremolo",
+    "rows": 208,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "accidental_ink",
+    "reader": "cv_page_accidental_ink",
+    "rows": 185,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "bracket",
+    "reader": "cv_page_claims",
+    "rows": 145,
+    "unit": "area"
+   },
+   {
+    "owner": "census",
+    "reader": "cv_claimed_register",
+    "rows": 16,
+    "unit": "page_ink_census"
+   },
+   {
+    "owner": "census",
+    "reader": "cv_page_heads",
+    "rows": 16,
+    "unit": "page_ink_census"
+   },
+   {
+    "owner": "clef",
+    "reader": "cv_clef_slot_claim",
+    "rows": 1,
+    "unit": "area"
+   }
+  ],
+  "different_marks_by_claim_kind": {
+   "a rectangle among them": {
+    "contested": 33,
+    "ink_share": 0.032,
+    "strokes": 798
+   },
+   "named ink against a detector box": {
+    "contested": 56,
+    "ink_share": 0.0361,
+    "strokes": 1751
+   },
+   "only detector boxes": {
+    "contested": 395,
+    "ink_share": 0.0256,
+    "strokes": 2691
+   },
+   "only named ink": {
+    "contested": 0,
+    "ink_share": 0.0,
+    "strokes": 3
+   }
+  },
+  "how_ink_share": {
+   "detector box chosen at the settle": 0.4102,
+   "named ink filed at GATHER": 0.1344,
+   "named ink filed at GATHER, settled as a rectangle": 0.0064,
+   "other": 0.0011,
+   "rectangle filed at GATHER": 0.1234
+  },
+  "ink_px": 36257213,
+  "meet": {
+   "one mark, read twice": {
+    "ink_share": 0.3226,
+    "state": {
+     "contested": 30,
+     "decided": 16766,
+     "merged": 49,
+     "refused_claims": 18
+    },
+    "strokes": 16863
+   },
+   "two different marks": {
+    "ink_share": 0.0938,
+    "state": {
+     "contested": 484,
+     "decided": 4157,
+     "merged": 445,
+     "refused_claims": 157
+    },
+    "strokes": 5243
+   }
+  },
+  "not_default": [],
+  "owner_ink_share": {
+   "accidental": 0.0476,
+   "accidental_ink": 0.0052,
+   "arc": 0.1022,
+   "arc_hairpin_box": 0.0069,
+   "barline": 0.0029,
+   "clef": 0.0497,
+   "clef_slot": 0.0001,
+   "column": 0.0265,
+   "dynamic": 0.0004,
+   "dynamic_text_box": 0.0114,
+   "hairpin": 0.03,
+   "head": 0.0001,
+   "head_ledger": 0.2502,
+   "key_claim": 0.0184,
+   "key_object": 0.0015,
+   "mark_dot_box": 0.0228,
+   "meter_box": 0.0002,
+   "page_heads": 0.0021,
+   "rest": 0.0006,
+   "rest_box": 0.0474,
+   "tremolo": 0.0011,
+   "whole_rest": 0.0238,
+   "word": 0.0242
+  },
+  "owner_strokes": {
+   "accidental": 2379,
+   "accidental_ink": 475,
+   "arc": 5099,
+   "arc_hairpin_box": 434,
+   "barline": 350,
+   "clef": 655,
+   "clef_slot": 11,
+   "column": 213,
+   "dynamic": 55,
+   "dynamic_text_box": 1990,
+   "hairpin": 497,
+   "head": 11,
+   "head_ledger": 12419,
+   "key_claim": 1609,
+   "key_object": 129,
+   "mark_dot_box": 4866,
+   "meter_box": 21,
+   "page_heads": 224,
+   "rest": 114,
+   "rest_box": 8742,
+   "tremolo": 170,
+   "whole_rest": 1084,
+   "word": 3666
+  },
+  "pages": [
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   11,
+   13,
+   15,
+   16,
+   17,
+   18,
+   19,
+   21,
+   23,
+   26
+  ],
+  "pairs": [
+   {
+    "a": "head_ledger",
+    "b": "page_heads",
+    "held_by": {
+     "accidental": 1,
+     "arc_hairpin_box": 36,
+     "clef": 5,
+     "clef_slot": 1,
+     "contested": 75,
+     "dynamic": 11,
+     "dynamic_text_box": 10,
+     "head_ledger": 9381,
+     "key_object": 4,
+     "mark_dot_box": 4,
+     "page_heads": 3,
+     "refused_claims": 17,
+     "rest": 10,
+     "tremolo": 1,
+     "word": 8
+    },
+    "ink_share": 0.2213,
+    "strokes": 9567
+   },
+   {
+    "a": "arc",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "arc": 4915,
+     "barline": 11,
+     "contested": 1
+    },
+    "ink_share": 0.09827,
+    "strokes": 4927
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "word",
+    "held_by": {
+     "barline": 11,
+     "column": 4,
+     "contested": 6,
+     "key_claim": 5,
+     "word": 2246
+    },
+    "ink_share": 0.01254,
+    "strokes": 2272
+   },
+   {
+    "a": "key_claim",
+    "b": "key_object",
+    "held_by": {
+     "arc": 1,
+     "contested": 14,
+     "key_claim": 1592
+    },
+    "ink_share": 0.01843,
+    "strokes": 1607
+   },
+   {
+    "a": "accidental",
+    "b": "key_object",
+    "held_by": {
+     "contested": 12,
+     "key_claim": 1525,
+     "key_object": 45
+    },
+    "ink_share": 0.01824,
+    "strokes": 1582
+   },
+   {
+    "a": "accidental",
+    "b": "key_claim",
+    "held_by": {
+     "clef": 1,
+     "column": 2,
+     "contested": 13,
+     "key_claim": 1537
+    },
+    "ink_share": 0.01792,
+    "strokes": 1553
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 1,
+     "accidental_ink": 7,
+     "arc": 1,
+     "arc_hairpin_box": 57,
+     "clef": 2,
+     "clef_slot": 5,
+     "contested": 109,
+     "dynamic": 3,
+     "dynamic_text_box": 1,
+     "head_ledger": 1261,
+     "key_object": 1,
+     "mark_dot_box": 11,
+     "refused_claims": 31,
+     "rest": 4,
+     "tremolo": 7
+    },
+    "ink_share": 0.02955,
+    "strokes": 1501
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 3,
+     "arc_hairpin_box": 46,
+     "clef_slot": 1,
+     "contested": 27,
+     "head_ledger": 1124,
+     "key_object": 1,
+     "page_heads": 14,
+     "word": 1
+    },
+    "ink_share": 0.02639,
+    "strokes": 1217
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 4,
+     "accidental_ink": 7,
+     "arc": 2,
+     "arc_hairpin_box": 51,
+     "barline": 13,
+     "contested": 34,
+     "key_claim": 1,
+     "mark_dot_box": 737,
+     "refused_claims": 12,
+     "rest_box": 1,
+     "word": 2
+    },
+    "ink_share": 0.00473,
+    "strokes": 864
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 3,
+     "arc_hairpin_box": 32,
+     "barline": 3,
+     "contested": 15,
+     "refused_claims": 6,
+     "rest": 5,
+     "rest_box": 421
+    },
+    "ink_share": 0.0027,
+    "strokes": 485
+   },
+   {
+    "a": "accidental",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental": 226,
+     "arc": 1,
+     "arc_hairpin_box": 5,
+     "barline": 12,
+     "clef": 1,
+     "column": 1,
+     "contested": 31,
+     "head_ledger": 2,
+     "key_claim": 101,
+     "key_object": 1,
+     "refused_claims": 7,
+     "rest": 1,
+     "rest_box": 3
+    },
+    "ink_share": 0.00594,
+    "strokes": 392
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 2,
+     "contested": 84,
+     "head_ledger": 67,
+     "refused_claims": 16,
+     "rest": 59,
+     "rest_box": 22
+    },
+    "ink_share": 0.00204,
+    "strokes": 250
+   },
+   {
+    "a": "accidental",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 28,
+     "contested": 106,
+     "key_claim": 19,
+     "refused_claims": 1,
+     "rest": 8,
+     "rest_box": 27
+    },
+    "ink_share": 0.00244,
+    "strokes": 189
+   },
+   {
+    "a": "accidental",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 110,
+     "barline": 8,
+     "contested": 25,
+     "key_claim": 9,
+     "key_object": 2,
+     "mark_dot_box": 19,
+     "refused_claims": 2,
+     "rest_box": 2
+    },
+    "ink_share": 0.00305,
+    "strokes": 177
+   },
+   {
+    "a": "head_ledger",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 2,
+     "barline": 1,
+     "contested": 67,
+     "head_ledger": 15,
+     "key_object": 1,
+     "mark_dot_box": 70
+    },
+    "ink_share": 0.00094,
+    "strokes": 156
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 4,
+     "contested": 1,
+     "head_ledger": 1,
+     "page_heads": 1,
+     "refused_claims": 4,
+     "whole_rest": 132
+    },
+    "ink_share": 0.00304,
+    "strokes": 143
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental": 1,
+     "arc_hairpin_box": 27,
+     "barline": 11,
+     "contested": 3,
+     "dynamic_text_box": 36,
+     "head_ledger": 1,
+     "refused_claims": 1,
+     "word": 37
+    },
+    "ink_share": 0.0006,
+    "strokes": 117
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_object",
+    "held_by": {
+     "arc": 1,
+     "contested": 2,
+     "key_claim": 100,
+     "key_object": 6
+    },
+    "ink_share": 0.00131,
+    "strokes": 109
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 3,
+     "column": 1,
+     "contested": 1,
+     "key_claim": 103
+    },
+    "ink_share": 0.00126,
+    "strokes": 108
+   },
+   {
+    "a": "bracket",
+    "b": "column",
+    "held_by": {
+     "barline": 1,
+     "column": 100
+    },
+    "ink_share": 0.02474,
+    "strokes": 101
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "word",
+    "held_by": {
+     "arc": 6,
+     "barline": 12,
+     "contested": 1,
+     "word": 80
+    },
+    "ink_share": 0.00058,
+    "strokes": 99
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "barline",
+    "held_by": {
+     "barline": 90,
+     "contested": 3
+    },
+    "ink_share": 5e-05,
+    "strokes": 93
+   },
+   {
+    "a": "dynamic",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 3,
+     "dynamic": 43,
+     "dynamic_text_box": 25,
+     "word": 6
+    },
+    "ink_share": 0.00051,
+    "strokes": 77
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 4,
+     "dynamic": 31,
+     "dynamic_text_box": 29,
+     "head_ledger": 5,
+     "refused_claims": 2,
+     "word": 5
+    },
+    "ink_share": 0.00056,
+    "strokes": 76
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest",
+    "held_by": {
+     "rest": 72,
+     "rest_box": 1
+    },
+    "ink_share": 0.00035,
+    "strokes": 73
+   },
+   {
+    "a": "dynamic",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "contested": 3,
+     "dynamic": 34,
+     "dynamic_text_box": 29,
+     "word": 4
+    },
+    "ink_share": 0.00051,
+    "strokes": 71
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "word",
+    "held_by": {
+     "barline": 6,
+     "word": 63
+    },
+    "ink_share": 0.0004,
+    "strokes": 69
+   },
+   {
+    "a": "rest",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1,
+     "rest": 67,
+     "rest_box": 1
+    },
+    "ink_share": 0.00043,
+    "strokes": 69
+   },
+   {
+    "a": "head_ledger",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 65
+    },
+    "ink_share": 0.00045,
+    "strokes": 65
+   },
+   {
+    "a": "accidental_ink",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental_ink": 61,
+     "arc": 1
+    },
+    "ink_share": 0.00069,
+    "strokes": 62
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "beam",
+    "held_by": {
+     "hairpin": 1,
+     "refused_claims": 59
+    },
+    "ink_share": 0.00507,
+    "strokes": 60
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 3,
+     "barline": 3,
+     "contested": 30,
+     "key_claim": 1,
+     "mark_dot_box": 3,
+     "refused_claims": 9,
+     "rest_box": 8,
+     "word": 1
+    },
+    "ink_share": 0.00051,
+    "strokes": 58
+   },
+   {
+    "a": "accidental",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 28,
+     "contested": 10,
+     "head_ledger": 16,
+     "key_object": 1,
+     "refused_claims": 1
+    },
+    "ink_share": 0.0007,
+    "strokes": 56
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "barline": 5,
+     "contested": 28,
+     "mark_dot_box": 1,
+     "word": 13
+    },
+    "ink_share": 0.00026,
+    "strokes": 48
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "clef",
+    "held_by": {
+     "barline": 1,
+     "clef": 47
+    },
+    "ink_share": 0.0015,
+    "strokes": 48
+   },
+   {
+    "a": "barline",
+    "b": "mark_dot_box",
+    "held_by": {
+     "barline": 45
+    },
+    "ink_share": 0.0,
+    "strokes": 45
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 1,
+     "dynamic": 10,
+     "dynamic_text_box": 10,
+     "head_ledger": 2,
+     "page_heads": 16,
+     "word": 4
+    },
+    "ink_share": 0.00025,
+    "strokes": 43
+   },
+   {
+    "a": "accidental_ink",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental_ink": 42
+    },
+    "ink_share": 0.00049,
+    "strokes": 42
+   },
+   {
+    "a": "clef",
+    "b": "head_ledger",
+    "held_by": {
+     "clef": 41
+    },
+    "ink_share": 0.0005,
+    "strokes": 41
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 31,
+     "head_ledger": 1,
+     "key_object": 1,
+     "mark_dot_box": 5
+    },
+    "ink_share": 0.00027,
+    "strokes": 38
+   },
+   {
+    "a": "accidental",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental": 9,
+     "barline": 4,
+     "contested": 16,
+     "refused_claims": 2,
+     "word": 3
+    },
+    "ink_share": 0.00023,
+    "strokes": 34
+   },
+   {
+    "a": "key_object",
+    "b": "rest_box",
+    "held_by": {
+     "key_claim": 23,
+     "key_object": 11
+    },
+    "ink_share": 0.00039,
+    "strokes": 34
+   },
+   {
+    "a": "head_ledger",
+    "b": "whole_rest",
+    "held_by": {
+     "clef": 1,
+     "contested": 5,
+     "head_ledger": 23,
+     "refused_claims": 1,
+     "whole_rest": 1
+    },
+    "ink_share": 0.00076,
+    "strokes": 31
+   },
+   {
+    "a": "accidental_ink",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental_ink": 29
+    },
+    "ink_share": 0.0003,
+    "strokes": 29
+   },
+   {
+    "a": "page_heads",
+    "b": "whole_rest",
+    "held_by": {
+     "clef": 1,
+     "contested": 2,
+     "head_ledger": 20,
+     "page_heads": 3
+    },
+    "ink_share": 0.00071,
+    "strokes": 26
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "hairpin",
+    "held_by": {
+     "arc": 3,
+     "hairpin": 23
+    },
+    "ink_share": 0.00154,
+    "strokes": 26
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 25
+    },
+    "ink_share": 0.00021,
+    "strokes": 25
+   },
+   {
+    "a": "accidental",
+    "b": "barline",
+    "held_by": {
+     "barline": 25
+    },
+    "ink_share": 0.0,
+    "strokes": 25
+   },
+   {
+    "a": "dynamic",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 1,
+     "dynamic": 11,
+     "dynamic_text_box": 10,
+     "word": 2
+    },
+    "ink_share": 0.0001,
+    "strokes": 24
+   },
+   {
+    "a": "key_object",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 24
+    },
+    "ink_share": 0.00028,
+    "strokes": 24
+   },
+   {
+    "a": "key_claim",
+    "b": "rest_box",
+    "held_by": {
+     "key_claim": 23
+    },
+    "ink_share": 0.00028,
+    "strokes": 23
+   },
+   {
+    "a": "head_ledger",
+    "b": "word",
+    "held_by": {
+     "contested": 1,
+     "word": 20
+    },
+    "ink_share": 0.00013,
+    "strokes": 21
+   },
+   {
+    "a": "key_object",
+    "b": "mark_dot_box",
+    "held_by": {
+     "key_claim": 15,
+     "key_object": 6
+    },
+    "ink_share": 0.00032,
+    "strokes": 21
+   },
+   {
+    "a": "accidental",
+    "b": "clef",
+    "held_by": {
+     "clef": 21
+    },
+    "ink_share": 0.0003,
+    "strokes": 21
+   },
+   {
+    "a": "page_heads",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 2,
+     "head_ledger": 8,
+     "page_heads": 3,
+     "rest": 3,
+     "rest_box": 2
+    },
+    "ink_share": 0.00019,
+    "strokes": 18
+   },
+   {
+    "a": "page_heads",
+    "b": "word",
+    "held_by": {
+     "word": 18
+    },
+    "ink_share": 0.00016,
+    "strokes": 18
+   },
+   {
+    "a": "accidental",
+    "b": "word",
+    "held_by": {
+     "barline": 5,
+     "key_claim": 8,
+     "word": 4
+    },
+    "ink_share": 0.00011,
+    "strokes": 17
+   },
+   {
+    "a": "barline",
+    "b": "word",
+    "held_by": {
+     "barline": 15,
+     "contested": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 17
+   },
+   {
+    "a": "arc",
+    "b": "barline",
+    "held_by": {
+     "barline": 15,
+     "contested": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 16
+   },
+   {
+    "a": "barline",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "barline": 14,
+     "contested": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 16
+   },
+   {
+    "a": "accidental",
+    "b": "page_heads",
+    "held_by": {
+     "accidental": 1,
+     "contested": 3,
+     "head_ledger": 10,
+     "key_claim": 1,
+     "key_object": 1
+    },
+    "ink_share": 0.00027,
+    "strokes": 16
+   },
+   {
+    "a": "key_claim",
+    "b": "word",
+    "held_by": {
+     "key_claim": 16
+    },
+    "ink_share": 0.0001,
+    "strokes": 16
+   },
+   {
+    "a": "key_object",
+    "b": "word",
+    "held_by": {
+     "key_claim": 16
+    },
+    "ink_share": 0.0001,
+    "strokes": 16
+   },
+   {
+    "a": "key_claim",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 15
+    },
+    "ink_share": 0.00018,
+    "strokes": 15
+   },
+   {
+    "a": "key_claim",
+    "b": "mark_dot_box",
+    "held_by": {
+     "key_claim": 15
+    },
+    "ink_share": 0.00024,
+    "strokes": 15
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest",
+    "held_by": {
+     "arc": 1,
+     "contested": 1,
+     "rest": 12
+    },
+    "ink_share": 0.00011,
+    "strokes": 14
+   },
+   {
+    "a": "column",
+    "b": "word",
+    "held_by": {
+     "column": 13
+    },
+    "ink_share": 0.00017,
+    "strokes": 13
+   },
+   {
+    "a": "accidental",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 13
+    },
+    "ink_share": 0.00015,
+    "strokes": 13
+   },
+   {
+    "a": "rest_box",
+    "b": "word",
+    "held_by": {
+     "barline": 1,
+     "word": 12
+    },
+    "ink_share": 5e-05,
+    "strokes": 13
+   },
+   {
+    "a": "page_heads",
+    "b": "rest",
+    "held_by": {
+     "rest": 10
+    },
+    "ink_share": 4e-05,
+    "strokes": 10
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "column",
+    "held_by": {
+     "column": 9
+    },
+    "ink_share": 0.0,
+    "strokes": 9
+   },
+   {
+    "a": "accidental",
+    "b": "rest",
+    "held_by": {
+     "contested": 1,
+     "rest": 8
+    },
+    "ink_share": 0.00012,
+    "strokes": 9
+   },
+   {
+    "a": "arc",
+    "b": "word",
+    "held_by": {
+     "arc": 6,
+     "barline": 1
+    },
+    "ink_share": 9e-05,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 1,
+     "contested": 2,
+     "refused_claims": 1,
+     "rest_box": 1,
+     "word": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 7
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "bracket",
+    "held_by": {
+     "column": 7
+    },
+    "ink_share": 0.0,
+    "strokes": 7
+   },
+   {
+    "a": "barline",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 6,
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "key_claim",
+    "held_by": {
+     "key_claim": 7
+    },
+    "ink_share": 2e-05,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "key_object",
+    "held_by": {
+     "key_claim": 7
+    },
+    "ink_share": 2e-05,
+    "strokes": 7
+   },
+   {
+    "a": "clef_slot",
+    "b": "head_ledger",
+    "held_by": {
+     "clef_slot": 7
+    },
+    "ink_share": 6e-05,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic",
+    "b": "word",
+    "held_by": {
+     "word": 6
+    },
+    "ink_share": 1e-05,
+    "strokes": 6
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 6
+    },
+    "ink_share": 1e-05,
+    "strokes": 6
+   },
+   {
+    "a": "meter_box",
+    "b": "word",
+    "held_by": {
+     "contested": 6
+    },
+    "ink_share": 1e-05,
+    "strokes": 6
+   },
+   {
+    "a": "barline",
+    "b": "head_ledger",
+    "held_by": {
+     "barline": 5,
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 6
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "clef_slot",
+    "held_by": {
+     "clef_slot": 6
+    },
+    "ink_share": 5e-05,
+    "strokes": 6
+   },
+   {
+    "a": "column",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "column": 5
+    },
+    "ink_share": 6e-05,
+    "strokes": 5
+   },
+   {
+    "a": "bracket",
+    "b": "key_claim",
+    "held_by": {
+     "column": 5
+    },
+    "ink_share": 0.00161,
+    "strokes": 5
+   },
+   {
+    "a": "column",
+    "b": "key_claim",
+    "held_by": {
+     "column": 5
+    },
+    "ink_share": 0.00161,
+    "strokes": 5
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 5
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "dynamic": 3,
+     "dynamic_text_box": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 5
+   },
+   {
+    "a": "key_object",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 1,
+     "key_object": 4
+    },
+    "ink_share": 4e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "hairpin",
+    "held_by": {
+     "arc": 5
+    },
+    "ink_share": 0.00013,
+    "strokes": 5
+   },
+   {
+    "a": "clef",
+    "b": "page_heads",
+    "held_by": {
+     "clef": 5
+    },
+    "ink_share": 8e-05,
+    "strokes": 5
+   },
+   {
+    "a": "rest_box",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 3,
+     "refused_claims": 1
+    },
+    "ink_share": 9e-05,
+    "strokes": 4
+   },
+   {
+    "a": "arc",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc": 3,
+     "barline": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 4
+   },
+   {
+    "a": "clef",
+    "b": "mark_dot_box",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_object",
+    "held_by": {
+     "key_object": 4
+    },
+    "ink_share": 4e-05,
+    "strokes": 4
+   },
+   {
+    "a": "accidental_ink",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 4
+    },
+    "ink_share": 7e-05,
+    "strokes": 4
+   },
+   {
+    "a": "barline",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 4
+    },
+    "ink_share": 0.0,
+    "strokes": 4
+   },
+   {
+    "a": "arc",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 4
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "arc",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 3
+    },
+    "ink_share": 1e-05,
+    "strokes": 3
+   },
+   {
+    "a": "head",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 1,
+     "head": 2
+    },
+    "ink_share": 4e-05,
+    "strokes": 3
+   },
+   {
+    "a": "rest_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 3
+    },
+    "ink_share": 3e-05,
+    "strokes": 3
+   },
+   {
+    "a": "barline",
+    "b": "column",
+    "held_by": {
+     "barline": 3
+    },
+    "ink_share": 0.00092,
+    "strokes": 3
+   },
+   {
+    "a": "arc",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 3
+    },
+    "ink_share": 5e-05,
+    "strokes": 3
+   },
+   {
+    "a": "dynamic",
+    "b": "mark_dot_box",
+    "held_by": {
+     "contested": 3
+    },
+    "ink_share": 2e-05,
+    "strokes": 3
+   },
+   {
+    "a": "column",
+    "b": "hairpin",
+    "held_by": {
+     "hairpin": 3
+    },
+    "ink_share": 7e-05,
+    "strokes": 3
+   },
+   {
+    "a": "accidental",
+    "b": "bracket",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "accidental",
+    "b": "column",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "arc",
+    "b": "head_ledger",
+    "held_by": {
+     "arc": 1,
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "accidental",
+    "b": "arc",
+    "held_by": {
+     "arc": 1,
+     "barline": 1
+    },
+    "ink_share": 5e-05,
+    "strokes": 2
+   },
+   {
+    "a": "column",
+    "b": "head_ledger",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 7e-05,
+    "strokes": 2
+   },
+   {
+    "a": "beam",
+    "b": "whole_rest",
+    "held_by": {
+     "refused_claims": 2
+    },
+    "ink_share": 0.00015,
+    "strokes": 2
+   },
+   {
+    "a": "head",
+    "b": "rest_box",
+    "held_by": {
+     "head": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "accidental_ink",
+    "b": "arc",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "beam",
+    "b": "hairpin",
+    "held_by": {
+     "hairpin": 1
+    },
+    "ink_share": 7e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "rest_box",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "rest",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "page_heads",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "hairpin",
+    "b": "tremolo",
+    "held_by": {
+     "hairpin": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "meter_box",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "clef",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "bracket",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "key_claim",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_claim",
+    "held_by": {
+     "key_claim": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "head_ledger",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "key_claim",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 6e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef_slot",
+    "b": "page_heads",
+    "held_by": {
+     "clef_slot": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "hairpin",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "key_object",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "whole_rest",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 3e-05,
+    "strokes": 1
+   },
+   {
+    "a": "column",
+    "b": "tremolo",
+    "held_by": {
+     "column": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "accidental_ink",
+    "b": "barline",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "bracket",
+    "b": "head_ledger",
+    "held_by": {
+     "column": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   }
+  ],
+  "pairs_different_marks": [
+   {
+    "a": "arc_hairpin_box",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 1,
+     "accidental_ink": 7,
+     "arc": 1,
+     "arc_hairpin_box": 57,
+     "clef": 2,
+     "clef_slot": 5,
+     "contested": 109,
+     "dynamic": 3,
+     "dynamic_text_box": 1,
+     "head_ledger": 1261,
+     "key_object": 1,
+     "mark_dot_box": 11,
+     "refused_claims": 31,
+     "rest": 4,
+     "tremolo": 7
+    },
+    "ink_share": 0.02955,
+    "strokes": 1501
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 3,
+     "arc_hairpin_box": 46,
+     "clef_slot": 1,
+     "contested": 27,
+     "head_ledger": 1124,
+     "key_object": 1,
+     "page_heads": 14,
+     "word": 1
+    },
+    "ink_share": 0.02639,
+    "strokes": 1217
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 4,
+     "accidental_ink": 7,
+     "arc": 2,
+     "arc_hairpin_box": 51,
+     "barline": 13,
+     "contested": 34,
+     "key_claim": 1,
+     "mark_dot_box": 737,
+     "refused_claims": 12,
+     "rest_box": 1,
+     "word": 2
+    },
+    "ink_share": 0.00473,
+    "strokes": 864
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 3,
+     "arc_hairpin_box": 32,
+     "barline": 3,
+     "contested": 15,
+     "refused_claims": 6,
+     "rest": 5,
+     "rest_box": 421
+    },
+    "ink_share": 0.0027,
+    "strokes": 485
+   },
+   {
+    "a": "accidental",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental": 226,
+     "arc": 1,
+     "arc_hairpin_box": 5,
+     "barline": 12,
+     "clef": 1,
+     "column": 1,
+     "contested": 31,
+     "head_ledger": 2,
+     "key_claim": 101,
+     "key_object": 1,
+     "refused_claims": 7,
+     "rest": 1,
+     "rest_box": 3
+    },
+    "ink_share": 0.00594,
+    "strokes": 392
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 2,
+     "contested": 84,
+     "head_ledger": 67,
+     "refused_claims": 16,
+     "rest": 59,
+     "rest_box": 22
+    },
+    "ink_share": 0.00204,
+    "strokes": 250
+   },
+   {
+    "a": "accidental",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 28,
+     "contested": 106,
+     "key_claim": 19,
+     "refused_claims": 1,
+     "rest": 8,
+     "rest_box": 27
+    },
+    "ink_share": 0.00244,
+    "strokes": 189
+   },
+   {
+    "a": "accidental",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 110,
+     "barline": 8,
+     "contested": 25,
+     "key_claim": 9,
+     "key_object": 2,
+     "mark_dot_box": 19,
+     "refused_claims": 2,
+     "rest_box": 2
+    },
+    "ink_share": 0.00305,
+    "strokes": 177
+   },
+   {
+    "a": "head_ledger",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 2,
+     "barline": 1,
+     "contested": 67,
+     "head_ledger": 15,
+     "key_object": 1,
+     "mark_dot_box": 70
+    },
+    "ink_share": 0.00094,
+    "strokes": 156
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 4,
+     "contested": 1,
+     "head_ledger": 1,
+     "page_heads": 1,
+     "refused_claims": 4,
+     "whole_rest": 132
+    },
+    "ink_share": 0.00304,
+    "strokes": 143
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental": 1,
+     "arc_hairpin_box": 27,
+     "barline": 11,
+     "contested": 3,
+     "dynamic_text_box": 36,
+     "head_ledger": 1,
+     "refused_claims": 1,
+     "word": 37
+    },
+    "ink_share": 0.0006,
+    "strokes": 117
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_object",
+    "held_by": {
+     "arc": 1,
+     "contested": 2,
+     "key_claim": 100,
+     "key_object": 6
+    },
+    "ink_share": 0.00131,
+    "strokes": 109
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 3,
+     "column": 1,
+     "contested": 1,
+     "key_claim": 103
+    },
+    "ink_share": 0.00126,
+    "strokes": 108
+   },
+   {
+    "a": "bracket",
+    "b": "column",
+    "held_by": {
+     "barline": 1,
+     "column": 100
+    },
+    "ink_share": 0.02474,
+    "strokes": 101
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "word",
+    "held_by": {
+     "arc": 6,
+     "barline": 12,
+     "contested": 1,
+     "word": 80
+    },
+    "ink_share": 0.00058,
+    "strokes": 99
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "barline",
+    "held_by": {
+     "barline": 90,
+     "contested": 3
+    },
+    "ink_share": 5e-05,
+    "strokes": 93
+   },
+   {
+    "a": "dynamic",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 3,
+     "dynamic": 43,
+     "dynamic_text_box": 25,
+     "word": 6
+    },
+    "ink_share": 0.00051,
+    "strokes": 77
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 4,
+     "dynamic": 31,
+     "dynamic_text_box": 29,
+     "head_ledger": 5,
+     "refused_claims": 2,
+     "word": 5
+    },
+    "ink_share": 0.00056,
+    "strokes": 76
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest",
+    "held_by": {
+     "rest": 72,
+     "rest_box": 1
+    },
+    "ink_share": 0.00035,
+    "strokes": 73
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "word",
+    "held_by": {
+     "barline": 6,
+     "word": 63
+    },
+    "ink_share": 0.0004,
+    "strokes": 69
+   },
+   {
+    "a": "head_ledger",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 65
+    },
+    "ink_share": 0.00045,
+    "strokes": 65
+   },
+   {
+    "a": "accidental_ink",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental_ink": 61,
+     "arc": 1
+    },
+    "ink_share": 0.00069,
+    "strokes": 62
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "beam",
+    "held_by": {
+     "hairpin": 1,
+     "refused_claims": 59
+    },
+    "ink_share": 0.00507,
+    "strokes": 60
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 3,
+     "barline": 3,
+     "contested": 30,
+     "key_claim": 1,
+     "mark_dot_box": 3,
+     "refused_claims": 9,
+     "rest_box": 8,
+     "word": 1
+    },
+    "ink_share": 0.00051,
+    "strokes": 58
+   },
+   {
+    "a": "accidental",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 28,
+     "contested": 10,
+     "head_ledger": 16,
+     "key_object": 1,
+     "refused_claims": 1
+    },
+    "ink_share": 0.0007,
+    "strokes": 56
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "barline": 5,
+     "contested": 28,
+     "mark_dot_box": 1,
+     "word": 13
+    },
+    "ink_share": 0.00026,
+    "strokes": 48
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "clef",
+    "held_by": {
+     "barline": 1,
+     "clef": 47
+    },
+    "ink_share": 0.0015,
+    "strokes": 48
+   },
+   {
+    "a": "barline",
+    "b": "mark_dot_box",
+    "held_by": {
+     "barline": 45
+    },
+    "ink_share": 0.0,
+    "strokes": 45
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 1,
+     "dynamic": 10,
+     "dynamic_text_box": 10,
+     "head_ledger": 2,
+     "page_heads": 16,
+     "word": 4
+    },
+    "ink_share": 0.00025,
+    "strokes": 43
+   },
+   {
+    "a": "accidental_ink",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental_ink": 42
+    },
+    "ink_share": 0.00049,
+    "strokes": 42
+   },
+   {
+    "a": "clef",
+    "b": "head_ledger",
+    "held_by": {
+     "clef": 41
+    },
+    "ink_share": 0.0005,
+    "strokes": 41
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 31,
+     "head_ledger": 1,
+     "key_object": 1,
+     "mark_dot_box": 5
+    },
+    "ink_share": 0.00027,
+    "strokes": 38
+   },
+   {
+    "a": "accidental",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental": 9,
+     "barline": 4,
+     "contested": 16,
+     "refused_claims": 2,
+     "word": 3
+    },
+    "ink_share": 0.00023,
+    "strokes": 34
+   },
+   {
+    "a": "key_object",
+    "b": "rest_box",
+    "held_by": {
+     "key_claim": 23,
+     "key_object": 11
+    },
+    "ink_share": 0.00039,
+    "strokes": 34
+   },
+   {
+    "a": "head_ledger",
+    "b": "whole_rest",
+    "held_by": {
+     "clef": 1,
+     "contested": 5,
+     "head_ledger": 23,
+     "refused_claims": 1,
+     "whole_rest": 1
+    },
+    "ink_share": 0.00076,
+    "strokes": 31
+   },
+   {
+    "a": "accidental_ink",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental_ink": 29
+    },
+    "ink_share": 0.0003,
+    "strokes": 29
+   },
+   {
+    "a": "page_heads",
+    "b": "whole_rest",
+    "held_by": {
+     "clef": 1,
+     "contested": 2,
+     "head_ledger": 20,
+     "page_heads": 3
+    },
+    "ink_share": 0.00071,
+    "strokes": 26
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 25
+    },
+    "ink_share": 0.00021,
+    "strokes": 25
+   },
+   {
+    "a": "accidental",
+    "b": "barline",
+    "held_by": {
+     "barline": 25
+    },
+    "ink_share": 0.0,
+    "strokes": 25
+   },
+   {
+    "a": "dynamic",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 1,
+     "dynamic": 11,
+     "dynamic_text_box": 10,
+     "word": 2
+    },
+    "ink_share": 0.0001,
+    "strokes": 24
+   },
+   {
+    "a": "key_object",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 24
+    },
+    "ink_share": 0.00028,
+    "strokes": 24
+   },
+   {
+    "a": "key_claim",
+    "b": "rest_box",
+    "held_by": {
+     "key_claim": 23
+    },
+    "ink_share": 0.00028,
+    "strokes": 23
+   },
+   {
+    "a": "head_ledger",
+    "b": "word",
+    "held_by": {
+     "contested": 1,
+     "word": 20
+    },
+    "ink_share": 0.00013,
+    "strokes": 21
+   },
+   {
+    "a": "key_object",
+    "b": "mark_dot_box",
+    "held_by": {
+     "key_claim": 15,
+     "key_object": 6
+    },
+    "ink_share": 0.00032,
+    "strokes": 21
+   },
+   {
+    "a": "accidental",
+    "b": "clef",
+    "held_by": {
+     "clef": 21
+    },
+    "ink_share": 0.0003,
+    "strokes": 21
+   },
+   {
+    "a": "page_heads",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 2,
+     "head_ledger": 8,
+     "page_heads": 3,
+     "rest": 3,
+     "rest_box": 2
+    },
+    "ink_share": 0.00019,
+    "strokes": 18
+   },
+   {
+    "a": "page_heads",
+    "b": "word",
+    "held_by": {
+     "word": 18
+    },
+    "ink_share": 0.00016,
+    "strokes": 18
+   },
+   {
+    "a": "accidental",
+    "b": "word",
+    "held_by": {
+     "barline": 5,
+     "key_claim": 8,
+     "word": 4
+    },
+    "ink_share": 0.00011,
+    "strokes": 17
+   },
+   {
+    "a": "barline",
+    "b": "word",
+    "held_by": {
+     "barline": 15,
+     "contested": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 17
+   },
+   {
+    "a": "arc",
+    "b": "barline",
+    "held_by": {
+     "barline": 15,
+     "contested": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 16
+   },
+   {
+    "a": "barline",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "barline": 14,
+     "contested": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 16
+   },
+   {
+    "a": "accidental",
+    "b": "page_heads",
+    "held_by": {
+     "accidental": 1,
+     "contested": 3,
+     "head_ledger": 10,
+     "key_claim": 1,
+     "key_object": 1
+    },
+    "ink_share": 0.00027,
+    "strokes": 16
+   },
+   {
+    "a": "key_claim",
+    "b": "word",
+    "held_by": {
+     "key_claim": 16
+    },
+    "ink_share": 0.0001,
+    "strokes": 16
+   },
+   {
+    "a": "key_object",
+    "b": "word",
+    "held_by": {
+     "key_claim": 16
+    },
+    "ink_share": 0.0001,
+    "strokes": 16
+   },
+   {
+    "a": "key_claim",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 15
+    },
+    "ink_share": 0.00018,
+    "strokes": 15
+   },
+   {
+    "a": "key_claim",
+    "b": "mark_dot_box",
+    "held_by": {
+     "key_claim": 15
+    },
+    "ink_share": 0.00024,
+    "strokes": 15
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest",
+    "held_by": {
+     "arc": 1,
+     "contested": 1,
+     "rest": 12
+    },
+    "ink_share": 0.00011,
+    "strokes": 14
+   },
+   {
+    "a": "column",
+    "b": "word",
+    "held_by": {
+     "column": 13
+    },
+    "ink_share": 0.00017,
+    "strokes": 13
+   },
+   {
+    "a": "accidental",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 13
+    },
+    "ink_share": 0.00015,
+    "strokes": 13
+   },
+   {
+    "a": "rest_box",
+    "b": "word",
+    "held_by": {
+     "barline": 1,
+     "word": 12
+    },
+    "ink_share": 5e-05,
+    "strokes": 13
+   },
+   {
+    "a": "page_heads",
+    "b": "rest",
+    "held_by": {
+     "rest": 10
+    },
+    "ink_share": 4e-05,
+    "strokes": 10
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "column",
+    "held_by": {
+     "column": 9
+    },
+    "ink_share": 0.0,
+    "strokes": 9
+   },
+   {
+    "a": "accidental",
+    "b": "rest",
+    "held_by": {
+     "contested": 1,
+     "rest": 8
+    },
+    "ink_share": 0.00012,
+    "strokes": 9
+   },
+   {
+    "a": "arc",
+    "b": "word",
+    "held_by": {
+     "arc": 6,
+     "barline": 1
+    },
+    "ink_share": 9e-05,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 1,
+     "contested": 2,
+     "refused_claims": 1,
+     "rest_box": 1,
+     "word": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 7
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "bracket",
+    "held_by": {
+     "column": 7
+    },
+    "ink_share": 0.0,
+    "strokes": 7
+   },
+   {
+    "a": "barline",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 6,
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "key_claim",
+    "held_by": {
+     "key_claim": 7
+    },
+    "ink_share": 2e-05,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "key_object",
+    "held_by": {
+     "key_claim": 7
+    },
+    "ink_share": 2e-05,
+    "strokes": 7
+   },
+   {
+    "a": "clef_slot",
+    "b": "head_ledger",
+    "held_by": {
+     "clef_slot": 7
+    },
+    "ink_share": 6e-05,
+    "strokes": 7
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 6
+    },
+    "ink_share": 1e-05,
+    "strokes": 6
+   },
+   {
+    "a": "meter_box",
+    "b": "word",
+    "held_by": {
+     "contested": 6
+    },
+    "ink_share": 1e-05,
+    "strokes": 6
+   },
+   {
+    "a": "barline",
+    "b": "head_ledger",
+    "held_by": {
+     "barline": 5,
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 6
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "clef_slot",
+    "held_by": {
+     "clef_slot": 6
+    },
+    "ink_share": 5e-05,
+    "strokes": 6
+   },
+   {
+    "a": "column",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "column": 5
+    },
+    "ink_share": 6e-05,
+    "strokes": 5
+   },
+   {
+    "a": "bracket",
+    "b": "key_claim",
+    "held_by": {
+     "column": 5
+    },
+    "ink_share": 0.00161,
+    "strokes": 5
+   },
+   {
+    "a": "column",
+    "b": "key_claim",
+    "held_by": {
+     "column": 5
+    },
+    "ink_share": 0.00161,
+    "strokes": 5
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 5
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "dynamic": 3,
+     "dynamic_text_box": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 5
+   },
+   {
+    "a": "key_object",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 1,
+     "key_object": 4
+    },
+    "ink_share": 4e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "hairpin",
+    "held_by": {
+     "arc": 5
+    },
+    "ink_share": 0.00013,
+    "strokes": 5
+   },
+   {
+    "a": "clef",
+    "b": "page_heads",
+    "held_by": {
+     "clef": 5
+    },
+    "ink_share": 8e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc": 3,
+     "barline": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 4
+   },
+   {
+    "a": "clef",
+    "b": "mark_dot_box",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_object",
+    "held_by": {
+     "key_object": 4
+    },
+    "ink_share": 4e-05,
+    "strokes": 4
+   },
+   {
+    "a": "accidental_ink",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 4
+    },
+    "ink_share": 7e-05,
+    "strokes": 4
+   },
+   {
+    "a": "barline",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 4
+    },
+    "ink_share": 0.0,
+    "strokes": 4
+   },
+   {
+    "a": "arc",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 4
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "arc",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 3
+    },
+    "ink_share": 1e-05,
+    "strokes": 3
+   },
+   {
+    "a": "rest_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 3
+    },
+    "ink_share": 3e-05,
+    "strokes": 3
+   },
+   {
+    "a": "barline",
+    "b": "column",
+    "held_by": {
+     "barline": 3
+    },
+    "ink_share": 0.00092,
+    "strokes": 3
+   },
+   {
+    "a": "arc",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 3
+    },
+    "ink_share": 5e-05,
+    "strokes": 3
+   },
+   {
+    "a": "dynamic",
+    "b": "mark_dot_box",
+    "held_by": {
+     "contested": 3
+    },
+    "ink_share": 2e-05,
+    "strokes": 3
+   },
+   {
+    "a": "column",
+    "b": "hairpin",
+    "held_by": {
+     "hairpin": 3
+    },
+    "ink_share": 7e-05,
+    "strokes": 3
+   },
+   {
+    "a": "accidental",
+    "b": "bracket",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "accidental",
+    "b": "column",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "arc",
+    "b": "head_ledger",
+    "held_by": {
+     "arc": 1,
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "accidental",
+    "b": "arc",
+    "held_by": {
+     "arc": 1,
+     "barline": 1
+    },
+    "ink_share": 5e-05,
+    "strokes": 2
+   },
+   {
+    "a": "column",
+    "b": "head_ledger",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 7e-05,
+    "strokes": 2
+   },
+   {
+    "a": "beam",
+    "b": "whole_rest",
+    "held_by": {
+     "refused_claims": 2
+    },
+    "ink_share": 0.00015,
+    "strokes": 2
+   },
+   {
+    "a": "head",
+    "b": "rest_box",
+    "held_by": {
+     "head": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "accidental_ink",
+    "b": "arc",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "beam",
+    "b": "hairpin",
+    "held_by": {
+     "hairpin": 1
+    },
+    "ink_share": 7e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "rest_box",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "rest",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "page_heads",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "hairpin",
+    "b": "tremolo",
+    "held_by": {
+     "hairpin": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "meter_box",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "clef",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "bracket",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "key_claim",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_claim",
+    "held_by": {
+     "key_claim": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "head_ledger",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "key_claim",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 6e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef_slot",
+    "b": "page_heads",
+    "held_by": {
+     "clef_slot": 1
+    },
+    "ink_share": 1e-05,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "hairpin",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "key_object",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "whole_rest",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 3e-05,
+    "strokes": 1
+   },
+   {
+    "a": "column",
+    "b": "tremolo",
+    "held_by": {
+     "column": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "accidental_ink",
+    "b": "barline",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "bracket",
+    "b": "head_ledger",
+    "held_by": {
+     "column": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   }
+  ],
+  "state": {
+   "contested": 558,
+   "decided": 40366,
+   "merged": 4847,
+   "refused_claims": 3012,
+   "unclaimed": 13753
+  },
+  "state_ink_share": {
+   "contested": 0.0044,
+   "decided": 0.6332,
+   "merged": 0.0423,
+   "refused_claims": 0.0893,
+   "unclaimed": 0.2308
+  },
+  "strokes": 62536,
+  "unclaimed_kind_ink_share": {
+   "barline": 0.0,
+   "blob": 0.022,
+   "curve": 0.0053,
+   "horizontal": 0.0546,
+   "vertical": 0.149
+  }
+ },
+ "litolff": {
+  "bench_seconds": [
+   26,
+   26,
+   26,
+   27,
+   27,
+   30,
+   30,
+   30,
+   30,
+   30,
+   37,
+   37,
+   38,
+   39,
+   40,
+   43,
+   43,
+   43,
+   43,
+   46,
+   51,
+   52,
+   52,
+   52,
+   52,
+   52,
+   53,
+   53,
+   53,
+   54,
+   54,
+   54,
+   54,
+   56,
+   56,
+   59,
+   59,
+   60,
+   60,
+   60,
+   69,
+   69,
+   69,
+   69,
+   70,
+   70,
+   70,
+   71,
+   71,
+   71,
+   71,
+   71,
+   72,
+   72,
+   72,
+   72,
+   73,
+   73,
+   73,
+   74,
+   75,
+   76,
+   76,
+   76,
+   76,
+   84,
+   86,
+   87,
+   88,
+   89
+  ],
+  "claim_rows": [
+   {
+    "owner": "barline",
+    "reader": "cv_claimed_register",
+    "rows": 9311,
+    "unit": "area"
+   },
+   {
+    "owner": "head",
+    "reader": "cv_page_heads",
+    "rows": 6086,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "arc",
+    "reader": "cv_claimed_register",
+    "rows": 1410,
+    "unit": "ink"
+   },
+   {
+    "owner": "whole_rest",
+    "reader": "cv_claimed_register",
+    "rows": 1249,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "rest",
+    "reader": "cv_claimed_register",
+    "rows": 937,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "word",
+    "reader": "cv_page_claims",
+    "rows": 690,
+    "unit": "area"
+   },
+   {
+    "owner": "key_signature",
+    "reader": "cv_key_object",
+    "rows": 336,
+    "unit": "area"
+   },
+   {
+    "owner": "clef",
+    "reader": "cv_claimed_register",
+    "rows": 333,
+    "unit": "ink"
+   },
+   {
+    "owner": "clef",
+    "reader": "cv_claimed_register",
+    "rows": 331,
+    "unit": "area"
+   },
+   {
+    "owner": "leading_column",
+    "reader": "cv_claimed_register",
+    "rows": 296,
+    "unit": "area"
+   },
+   {
+    "owner": "key_signature",
+    "reader": "cv_key_signature_claim",
+    "rows": 248,
+    "unit": "area"
+   },
+   {
+    "owner": "accidental_ink",
+    "reader": "cv_page_accidental_ink",
+    "rows": 188,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "tremolo",
+    "reader": "cv_page_tremolo",
+    "rows": 122,
+    "unit": "page_ink"
+   },
+   {
+    "owner": "bracket",
+    "reader": "cv_page_claims",
+    "rows": 34,
+    "unit": "area"
+   },
+   {
+    "owner": "census",
+    "reader": "cv_claimed_register",
+    "rows": 14,
+    "unit": "page_ink_census"
+   },
+   {
+    "owner": "census",
+    "reader": "cv_page_heads",
+    "rows": 14,
+    "unit": "page_ink_census"
+   },
+   {
+    "owner": "hairpin",
+    "reader": "cv_claimed_register",
+    "rows": 4,
+    "unit": "ink"
+   },
+   {
+    "owner": "clef",
+    "reader": "cv_clef_slot_claim",
+    "rows": 2,
+    "unit": "area"
+   }
+  ],
+  "different_marks_by_claim_kind": {
+   "a rectangle among them": {
+    "contested": 39,
+    "ink_share": 0.0228,
+    "strokes": 741
+   },
+   "named ink against a detector box": {
+    "contested": 117,
+    "ink_share": 0.02,
+    "strokes": 907
+   },
+   "only detector boxes": {
+    "contested": 374,
+    "ink_share": 0.0142,
+    "strokes": 911
+   },
+   "only named ink": {
+    "contested": 0,
+    "ink_share": 0.0,
+    "strokes": 1
+   }
+  },
+  "how_ink_share": {
+   "detector box chosen at the settle": 0.3525,
+   "named ink filed at GATHER": 0.0661,
+   "named ink filed at GATHER, settled as a rectangle": 0.0126,
+   "other": 0.0028,
+   "rectangle filed at GATHER": 0.1379
+  },
+  "ink_px": 8104973,
+  "meet": {
+   "one mark, read twice": {
+    "ink_share": 0.2513,
+    "state": {
+     "contested": 6,
+     "decided": 10957,
+     "merged": 86,
+     "refused_claims": 22
+    },
+    "strokes": 11071
+   },
+   "two different marks": {
+    "ink_share": 0.0571,
+    "state": {
+     "contested": 530,
+     "decided": 1745,
+     "merged": 158,
+     "refused_claims": 127
+    },
+    "strokes": 2560
+   }
+  },
+  "not_default": [],
+  "owner_ink_share": {
+   "accidental": 0.0253,
+   "accidental_ink": 0.0087,
+   "arc": 0.0532,
+   "arc_hairpin_box": 0.0026,
+   "barline": 0.0051,
+   "clef": 0.0651,
+   "clef_slot": 0.0003,
+   "column": 0.02,
+   "dynamic": 0.0013,
+   "dynamic_text_box": 0.012,
+   "hairpin": 0.0001,
+   "head": 0.0006,
+   "head_ledger": 0.2305,
+   "key_claim": 0.0154,
+   "key_object": 0.0051,
+   "mark": 0.0,
+   "mark_dot_box": 0.0066,
+   "meter_box": 0.0001,
+   "page_heads": 0.0129,
+   "rest": 0.0009,
+   "rest_box": 0.0358,
+   "tremolo": 0.004,
+   "whole_rest": 0.0395,
+   "word": 0.0269
+  },
+  "owner_strokes": {
+   "accidental": 1215,
+   "accidental_ink": 449,
+   "arc": 2209,
+   "arc_hairpin_box": 139,
+   "barline": 543,
+   "clef": 646,
+   "clef_slot": 29,
+   "column": 195,
+   "dynamic": 115,
+   "dynamic_text_box": 1292,
+   "hairpin": 1,
+   "head": 26,
+   "head_ledger": 9827,
+   "key_claim": 947,
+   "key_object": 270,
+   "mark": 2,
+   "mark_dot_box": 878,
+   "meter_box": 8,
+   "page_heads": 685,
+   "rest": 90,
+   "rest_box": 3310,
+   "tremolo": 224,
+   "whole_rest": 1325,
+   "word": 2941
+  },
+  "pages": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   15,
+   16
+  ],
+  "pairs": [
+   {
+    "a": "head_ledger",
+    "b": "page_heads",
+    "held_by": {
+     "accidental": 2,
+     "arc": 2,
+     "arc_hairpin_box": 24,
+     "clef": 3,
+     "contested": 107,
+     "dynamic": 12,
+     "dynamic_text_box": 10,
+     "head_ledger": 6056,
+     "key_claim": 10,
+     "key_object": 19,
+     "mark_dot_box": 6,
+     "page_heads": 7,
+     "refused_claims": 22,
+     "rest": 2,
+     "word": 8
+    },
+    "ink_share": 0.17602,
+    "strokes": 6290
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "word",
+    "held_by": {
+     "barline": 5,
+     "column": 2,
+     "word": 2175
+    },
+    "ink_share": 0.01673,
+    "strokes": 2182
+   },
+   {
+    "a": "arc",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "arc": 2101,
+     "barline": 8
+    },
+    "ink_share": 0.05165,
+    "strokes": 2109
+   },
+   {
+    "a": "key_claim",
+    "b": "key_object",
+    "held_by": {
+     "arc": 2,
+     "contested": 22,
+     "key_claim": 937
+    },
+    "ink_share": 0.01564,
+    "strokes": 961
+   },
+   {
+    "a": "accidental",
+    "b": "key_object",
+    "held_by": {
+     "contested": 16,
+     "key_claim": 826,
+     "key_object": 25
+    },
+    "ink_share": 0.01439,
+    "strokes": 867
+   },
+   {
+    "a": "accidental",
+    "b": "key_claim",
+    "held_by": {
+     "contested": 16,
+     "key_claim": 833
+    },
+    "ink_share": 0.01391,
+    "strokes": 849
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 10,
+     "contested": 239,
+     "key_object": 3,
+     "refused_claims": 20,
+     "rest": 1,
+     "rest_box": 43
+    },
+    "ink_share": 0.00367,
+    "strokes": 316
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 1,
+     "accidental_ink": 1,
+     "arc": 5,
+     "arc_hairpin_box": 55,
+     "barline": 3,
+     "contested": 18,
+     "dynamic": 3,
+     "head_ledger": 152,
+     "key_object": 1,
+     "refused_claims": 22,
+     "rest": 1,
+     "rest_box": 2,
+     "tremolo": 3
+    },
+    "ink_share": 0.00393,
+    "strokes": 267
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 23,
+     "dynamic": 81,
+     "dynamic_text_box": 42,
+     "head_ledger": 15,
+     "refused_claims": 1,
+     "word": 4
+    },
+    "ink_share": 0.00198,
+    "strokes": 166
+   },
+   {
+    "a": "dynamic",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 29,
+     "dynamic": 96,
+     "dynamic_text_box": 36,
+     "word": 3
+    },
+    "ink_share": 0.00189,
+    "strokes": 164
+   },
+   {
+    "a": "dynamic",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "contested": 23,
+     "dynamic": 91,
+     "dynamic_text_box": 40,
+     "word": 3
+    },
+    "ink_share": 0.00186,
+    "strokes": 157
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 6,
+     "barline": 1,
+     "contested": 25,
+     "head_ledger": 46,
+     "key_object": 2,
+     "refused_claims": 8,
+     "rest": 20,
+     "rest_box": 41
+    },
+    "ink_share": 0.00171,
+    "strokes": 149
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 2,
+     "arc_hairpin_box": 30,
+     "contested": 10,
+     "dynamic": 2,
+     "head_ledger": 72,
+     "key_claim": 1,
+     "key_object": 1,
+     "page_heads": 20
+    },
+    "ink_share": 0.00197,
+    "strokes": 138
+   },
+   {
+    "a": "head_ledger",
+    "b": "tremolo",
+    "held_by": {
+     "clef": 3,
+     "tremolo": 126
+    },
+    "ink_share": 0.0024,
+    "strokes": 129
+   },
+   {
+    "a": "head_ledger",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 89,
+     "head_ledger": 30,
+     "refused_claims": 1,
+     "tremolo": 1,
+     "whole_rest": 4,
+     "word": 1
+    },
+    "ink_share": 0.00421,
+    "strokes": 126
+   },
+   {
+    "a": "page_heads",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 49,
+     "head_ledger": 30,
+     "page_heads": 44,
+     "whole_rest": 2,
+     "word": 1
+    },
+    "ink_share": 0.00451,
+    "strokes": 126
+   },
+   {
+    "a": "head_ledger",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental_ink": 2,
+     "arc_hairpin_box": 1,
+     "barline": 2,
+     "contested": 32,
+     "head_ledger": 42,
+     "key_object": 6,
+     "mark_dot_box": 16,
+     "refused_claims": 12,
+     "rest": 1
+    },
+    "ink_share": 0.00248,
+    "strokes": 114
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest",
+    "held_by": {
+     "accidental_ink": 5,
+     "barline": 1,
+     "contested": 18,
+     "rest": 64
+    },
+    "ink_share": 0.00119,
+    "strokes": 88
+   },
+   {
+    "a": "accidental",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 40,
+     "barline": 7,
+     "contested": 18,
+     "key_claim": 13,
+     "key_object": 2,
+     "mark_dot_box": 1,
+     "refused_claims": 5
+    },
+    "ink_share": 0.00182,
+    "strokes": 86
+   },
+   {
+    "a": "clef",
+    "b": "head_ledger",
+    "held_by": {
+     "clef": 70,
+     "contested": 5
+    },
+    "ink_share": 0.00162,
+    "strokes": 75
+   },
+   {
+    "a": "key_object",
+    "b": "mark_dot_box",
+    "held_by": {
+     "contested": 1,
+     "key_claim": 25,
+     "key_object": 49
+    },
+    "ink_share": 0.00151,
+    "strokes": 75
+   },
+   {
+    "a": "barline",
+    "b": "mark_dot_box",
+    "held_by": {
+     "barline": 75
+    },
+    "ink_share": 5e-05,
+    "strokes": 75
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "page_heads",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "contested": 22,
+     "dynamic": 7,
+     "dynamic_text_box": 10,
+     "head_ledger": 9,
+     "page_heads": 21,
+     "word": 1
+    },
+    "ink_share": 0.00083,
+    "strokes": 71
+   },
+   {
+    "a": "accidental_ink",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental_ink": 61
+    },
+    "ink_share": 0.00175,
+    "strokes": 61
+   },
+   {
+    "a": "accidental",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 8,
+     "barline": 1,
+     "contested": 20,
+     "key_claim": 18,
+     "rest_box": 9
+    },
+    "ink_share": 0.00119,
+    "strokes": 56
+   },
+   {
+    "a": "key_object",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 2,
+     "key_claim": 25,
+     "key_object": 29
+    },
+    "ink_share": 0.00109,
+    "strokes": 56
+   },
+   {
+    "a": "column",
+    "b": "word",
+    "held_by": {
+     "column": 55
+    },
+    "ink_share": 0.00034,
+    "strokes": 55
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "arc": 1,
+     "arc_hairpin_box": 15,
+     "contested": 2,
+     "dynamic": 1,
+     "dynamic_text_box": 18,
+     "refused_claims": 1,
+     "rest_box": 1,
+     "word": 16
+    },
+    "ink_share": 0.00057,
+    "strokes": 55
+   },
+   {
+    "a": "bracket",
+    "b": "column",
+    "held_by": {
+     "barline": 2,
+     "column": 50
+    },
+    "ink_share": 0.01176,
+    "strokes": 52
+   },
+   {
+    "a": "dynamic",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 28,
+     "dynamic": 12,
+     "dynamic_text_box": 10
+    },
+    "ink_share": 0.00062,
+    "strokes": 50
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc": 1,
+     "arc_hairpin_box": 9,
+     "barline": 9,
+     "contested": 3,
+     "key_claim": 1,
+     "mark_dot_box": 20,
+     "refused_claims": 6
+    },
+    "ink_share": 0.00058,
+    "strokes": 49
+   },
+   {
+    "a": "accidental",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 18,
+     "contested": 5,
+     "head_ledger": 12,
+     "key_claim": 9,
+     "key_object": 1,
+     "tremolo": 1
+    },
+    "ink_share": 0.00087,
+    "strokes": 46
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_object",
+    "held_by": {
+     "key_claim": 13,
+     "key_object": 32
+    },
+    "ink_share": 0.00096,
+    "strokes": 45
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "word",
+    "held_by": {
+     "barline": 4,
+     "key_object": 4,
+     "word": 35
+    },
+    "ink_share": 0.00042,
+    "strokes": 43
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 11,
+     "head_ledger": 15,
+     "key_object": 2,
+     "mark_dot_box": 11,
+     "page_heads": 3
+    },
+    "ink_share": 0.00089,
+    "strokes": 42
+   },
+   {
+    "a": "rest",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 5,
+     "barline": 1,
+     "contested": 4,
+     "rest": 20,
+     "rest_box": 3
+    },
+    "ink_share": 0.00055,
+    "strokes": 33
+   },
+   {
+    "a": "key_object",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 33
+    },
+    "ink_share": 0.00053,
+    "strokes": 33
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "barline",
+    "held_by": {
+     "barline": 32
+    },
+    "ink_share": 3e-05,
+    "strokes": 32
+   },
+   {
+    "a": "accidental",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental": 13,
+     "arc": 1,
+     "barline": 2,
+     "contested": 2,
+     "key_claim": 10,
+     "key_object": 3,
+     "refused_claims": 1
+    },
+    "ink_share": 0.00046,
+    "strokes": 32
+   },
+   {
+    "a": "head_ledger",
+    "b": "word",
+    "held_by": {
+     "key_object": 2,
+     "word": 30
+    },
+    "ink_share": 0.00041,
+    "strokes": 32
+   },
+   {
+    "a": "accidental_ink",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental_ink": 31
+    },
+    "ink_share": 0.00059,
+    "strokes": 31
+   },
+   {
+    "a": "key_object",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 11,
+     "key_object": 19
+    },
+    "ink_share": 0.00062,
+    "strokes": 30
+   },
+   {
+    "a": "barline",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 29
+    },
+    "ink_share": 0.0,
+    "strokes": 29
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_object",
+    "held_by": {
+     "arc": 5,
+     "key_claim": 15,
+     "key_object": 9
+    },
+    "ink_share": 0.00038,
+    "strokes": 29
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "barline": 2,
+     "contested": 16,
+     "dynamic_text_box": 2,
+     "mark_dot_box": 1,
+     "word": 7
+    },
+    "ink_share": 0.00024,
+    "strokes": 28
+   },
+   {
+    "a": "key_claim",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 2,
+     "key_claim": 26
+    },
+    "ink_share": 0.00051,
+    "strokes": 28
+   },
+   {
+    "a": "accidental_ink",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 28
+    },
+    "ink_share": 0.0005,
+    "strokes": 28
+   },
+   {
+    "a": "accidental",
+    "b": "barline",
+    "held_by": {
+     "barline": 27
+    },
+    "ink_share": 4e-05,
+    "strokes": 27
+   },
+   {
+    "a": "key_claim",
+    "b": "mark_dot_box",
+    "held_by": {
+     "key_claim": 25
+    },
+    "ink_share": 0.00052,
+    "strokes": 25
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "word",
+    "held_by": {
+     "arc": 8,
+     "word": 16
+    },
+    "ink_share": 0.00031,
+    "strokes": 24
+   },
+   {
+    "a": "key_claim",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 22
+    },
+    "ink_share": 0.00031,
+    "strokes": 22
+   },
+   {
+    "a": "accidental",
+    "b": "page_heads",
+    "held_by": {
+     "accidental": 2,
+     "contested": 2,
+     "head_ledger": 5,
+     "key_claim": 7,
+     "key_object": 1
+    },
+    "ink_share": 0.00034,
+    "strokes": 17
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "clef",
+    "held_by": {
+     "clef": 17
+    },
+    "ink_share": 0.00022,
+    "strokes": 17
+   },
+   {
+    "a": "accidental",
+    "b": "clef",
+    "held_by": {
+     "clef": 17
+    },
+    "ink_share": 0.0004,
+    "strokes": 17
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 2,
+     "key_claim": 15
+    },
+    "ink_share": 0.00025,
+    "strokes": 17
+   },
+   {
+    "a": "accidental",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 16
+    },
+    "ink_share": 0.0002,
+    "strokes": 16
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 5,
+     "dynamic": 7,
+     "dynamic_text_box": 3,
+     "rest_box": 1
+    },
+    "ink_share": 0.00016,
+    "strokes": 16
+   },
+   {
+    "a": "page_heads",
+    "b": "rest",
+    "held_by": {
+     "contested": 14,
+     "rest": 2
+    },
+    "ink_share": 0.0003,
+    "strokes": 16
+   },
+   {
+    "a": "page_heads",
+    "b": "word",
+    "held_by": {
+     "key_object": 1,
+     "word": 14
+    },
+    "ink_share": 0.00021,
+    "strokes": 15
+   },
+   {
+    "a": "key_object",
+    "b": "word",
+    "held_by": {
+     "key_claim": 8,
+     "key_object": 7
+    },
+    "ink_share": 0.00029,
+    "strokes": 15
+   },
+   {
+    "a": "arc",
+    "b": "barline",
+    "held_by": {
+     "barline": 14
+    },
+    "ink_share": 3e-05,
+    "strokes": 14
+   },
+   {
+    "a": "beam",
+    "b": "whole_rest",
+    "held_by": {
+     "refused_claims": 14
+    },
+    "ink_share": 0.00099,
+    "strokes": 14
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_claim",
+    "held_by": {
+     "key_claim": 13
+    },
+    "ink_share": 0.00028,
+    "strokes": 13
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 1,
+     "contested": 2,
+     "rest": 1,
+     "rest_box": 9
+    },
+    "ink_share": 0.00019,
+    "strokes": 13
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "beam",
+    "held_by": {
+     "refused_claims": 12
+    },
+    "ink_share": 0.00127,
+    "strokes": 12
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 1,
+     "contested": 1,
+     "refused_claims": 2,
+     "whole_rest": 8
+    },
+    "ink_share": 0.00039,
+    "strokes": 12
+   },
+   {
+    "a": "barline",
+    "b": "word",
+    "held_by": {
+     "barline": 12
+    },
+    "ink_share": 0.0,
+    "strokes": 12
+   },
+   {
+    "a": "beam",
+    "b": "head_ledger",
+    "held_by": {
+     "refused_claims": 12
+    },
+    "ink_share": 0.00083,
+    "strokes": 12
+   },
+   {
+    "a": "key_claim",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 11
+    },
+    "ink_share": 0.00023,
+    "strokes": 11
+   },
+   {
+    "a": "barline",
+    "b": "column",
+    "held_by": {
+     "barline": 11
+    },
+    "ink_share": 0.00233,
+    "strokes": 11
+   },
+   {
+    "a": "dynamic",
+    "b": "rest_box",
+    "held_by": {
+     "dynamic": 7,
+     "dynamic_text_box": 3
+    },
+    "ink_share": 0.0001,
+    "strokes": 10
+   },
+   {
+    "a": "accidental",
+    "b": "word",
+    "held_by": {
+     "barline": 2,
+     "key_claim": 8
+    },
+    "ink_share": 0.00015,
+    "strokes": 10
+   },
+   {
+    "a": "beam",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "refused_claims": 10
+    },
+    "ink_share": 0.00076,
+    "strokes": 10
+   },
+   {
+    "a": "head",
+    "b": "head_ledger",
+    "held_by": {
+     "head": 7,
+     "head_ledger": 2
+    },
+    "ink_share": 0.00019,
+    "strokes": 9
+   },
+   {
+    "a": "clef_slot",
+    "b": "head_ledger",
+    "held_by": {
+     "clef_slot": 9
+    },
+    "ink_share": 0.00014,
+    "strokes": 9
+   },
+   {
+    "a": "arc",
+    "b": "word",
+    "held_by": {
+     "arc": 8
+    },
+    "ink_share": 0.0002,
+    "strokes": 8
+   },
+   {
+    "a": "meter_box",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 7,
+     "meter_box": 1
+    },
+    "ink_share": 0.00011,
+    "strokes": 8
+   },
+   {
+    "a": "page_heads",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1,
+     "head_ledger": 4,
+     "key_object": 1,
+     "page_heads": 2
+    },
+    "ink_share": 0.00022,
+    "strokes": 8
+   },
+   {
+    "a": "key_claim",
+    "b": "word",
+    "held_by": {
+     "key_claim": 8
+    },
+    "ink_share": 0.00015,
+    "strokes": 8
+   },
+   {
+    "a": "clef_slot",
+    "b": "word",
+    "held_by": {
+     "clef_slot": 8
+    },
+    "ink_share": 6e-05,
+    "strokes": 8
+   },
+   {
+    "a": "clef",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 6
+    },
+    "ink_share": 0.00013,
+    "strokes": 6
+   },
+   {
+    "a": "barline",
+    "b": "head_ledger",
+    "held_by": {
+     "barline": 6
+    },
+    "ink_share": 2e-05,
+    "strokes": 6
+   },
+   {
+    "a": "accidental",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental": 1,
+     "barline": 1,
+     "contested": 4
+    },
+    "ink_share": 6e-05,
+    "strokes": 6
+   },
+   {
+    "a": "whole_rest",
+    "b": "word",
+    "held_by": {
+     "word": 6
+    },
+    "ink_share": 0.00019,
+    "strokes": 6
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 5
+    },
+    "ink_share": 0.00011,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "head_ledger",
+    "held_by": {
+     "arc": 5
+    },
+    "ink_share": 7e-05,
+    "strokes": 5
+   },
+   {
+    "a": "head_ledger",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 5
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "accidental_ink",
+    "b": "rest",
+    "held_by": {
+     "accidental_ink": 5
+    },
+    "ink_share": 0.00017,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc": 3,
+     "barline": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "key_object",
+    "held_by": {
+     "arc": 5
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "rest",
+    "held_by": {
+     "contested": 4,
+     "rest": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 5
+   },
+   {
+    "a": "barline",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "barline": 5
+    },
+    "ink_share": 0.0,
+    "strokes": 5
+   },
+   {
+    "a": "clef",
+    "b": "mark_dot_box",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 6e-05,
+    "strokes": 4
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic",
+    "held_by": {
+     "contested": 1,
+     "dynamic": 3
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "clef",
+    "b": "page_heads",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 9e-05,
+    "strokes": 4
+   },
+   {
+    "a": "head",
+    "b": "rest_box",
+    "held_by": {
+     "head": 4
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "clef",
+    "b": "tremolo",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 5e-05,
+    "strokes": 4
+   },
+   {
+    "a": "accidental",
+    "b": "rest",
+    "held_by": {
+     "rest_box": 3
+    },
+    "ink_share": 4e-05,
+    "strokes": 3
+   },
+   {
+    "a": "beam",
+    "b": "mark_dot_box",
+    "held_by": {
+     "refused_claims": 3
+    },
+    "ink_share": 0.00012,
+    "strokes": 3
+   },
+   {
+    "a": "beam",
+    "b": "rest_box",
+    "held_by": {
+     "refused_claims": 3
+    },
+    "ink_share": 0.00013,
+    "strokes": 3
+   },
+   {
+    "a": "dynamic",
+    "b": "word",
+    "held_by": {
+     "word": 3
+    },
+    "ink_share": 2e-05,
+    "strokes": 3
+   },
+   {
+    "a": "bracket",
+    "b": "clef",
+    "held_by": {
+     "clef": 3
+    },
+    "ink_share": 1e-05,
+    "strokes": 3
+   },
+   {
+    "a": "clef",
+    "b": "word",
+    "held_by": {
+     "clef": 3
+    },
+    "ink_share": 0.00042,
+    "strokes": 3
+   },
+   {
+    "a": "column",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "barline",
+    "b": "bracket",
+    "held_by": {
+     "barline": 2
+    },
+    "ink_share": 0.00065,
+    "strokes": 2
+   },
+   {
+    "a": "arc",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 2
+   },
+   {
+    "a": "rest_box",
+    "b": "word",
+    "held_by": {
+     "word": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "arc",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 2
+   },
+   {
+    "a": "accidental",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 2
+    },
+    "ink_share": 4e-05,
+    "strokes": 2
+   },
+   {
+    "a": "accidental_ink",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental_ink": 2
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "accidental_ink",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental_ink": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest",
+    "held_by": {
+     "barline": 1,
+     "rest": 1
+    },
+    "ink_share": 0.00012,
+    "strokes": 2
+   },
+   {
+    "a": "tremolo",
+    "b": "whole_rest",
+    "held_by": {
+     "tremolo": 1
+    },
+    "ink_share": 3e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "key_object",
+    "b": "whole_rest",
+    "held_by": {
+     "key_object": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "accidental_ink",
+    "b": "barline",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "dynamic",
+    "b": "mark_dot_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "accidental",
+    "b": "arc",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "rest_box",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 0.00012,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "tremolo",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "whole_rest",
+    "held_by": {
+     "refused_claims": 1
+    },
+    "ink_share": 7e-05,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "dynamic",
+    "b": "whole_rest",
+    "held_by": {
+     "dynamic": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "hairpin",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "hairpin",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "whole_rest",
+    "held_by": {
+     "whole_rest": 1
+    },
+    "ink_share": 3e-05,
+    "strokes": 1
+   },
+   {
+    "a": "bracket",
+    "b": "head_ledger",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "beam",
+    "b": "word",
+    "held_by": {
+     "refused_claims": 1
+    },
+    "ink_share": 6e-05,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "rest",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "rest_box",
+    "b": "whole_rest",
+    "held_by": {
+     "page_heads": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 1
+   }
+  ],
+  "pairs_different_marks": [
+   {
+    "a": "mark_dot_box",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 10,
+     "contested": 239,
+     "key_object": 3,
+     "refused_claims": 20,
+     "rest": 1,
+     "rest_box": 43
+    },
+    "ink_share": 0.00367,
+    "strokes": 316
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 1,
+     "accidental_ink": 1,
+     "arc": 5,
+     "arc_hairpin_box": 55,
+     "barline": 3,
+     "contested": 18,
+     "dynamic": 3,
+     "head_ledger": 152,
+     "key_object": 1,
+     "refused_claims": 22,
+     "rest": 1,
+     "rest_box": 2,
+     "tremolo": 3
+    },
+    "ink_share": 0.00393,
+    "strokes": 267
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 23,
+     "dynamic": 81,
+     "dynamic_text_box": 42,
+     "head_ledger": 15,
+     "refused_claims": 1,
+     "word": 4
+    },
+    "ink_share": 0.00198,
+    "strokes": 166
+   },
+   {
+    "a": "dynamic",
+    "b": "head_ledger",
+    "held_by": {
+     "contested": 29,
+     "dynamic": 96,
+     "dynamic_text_box": 36,
+     "word": 3
+    },
+    "ink_share": 0.00189,
+    "strokes": 164
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 6,
+     "barline": 1,
+     "contested": 25,
+     "head_ledger": 46,
+     "key_object": 2,
+     "refused_claims": 8,
+     "rest": 20,
+     "rest_box": 41
+    },
+    "ink_share": 0.00171,
+    "strokes": 149
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 2,
+     "arc_hairpin_box": 30,
+     "contested": 10,
+     "dynamic": 2,
+     "head_ledger": 72,
+     "key_claim": 1,
+     "key_object": 1,
+     "page_heads": 20
+    },
+    "ink_share": 0.00197,
+    "strokes": 138
+   },
+   {
+    "a": "head_ledger",
+    "b": "tremolo",
+    "held_by": {
+     "clef": 3,
+     "tremolo": 126
+    },
+    "ink_share": 0.0024,
+    "strokes": 129
+   },
+   {
+    "a": "head_ledger",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 89,
+     "head_ledger": 30,
+     "refused_claims": 1,
+     "tremolo": 1,
+     "whole_rest": 4,
+     "word": 1
+    },
+    "ink_share": 0.00421,
+    "strokes": 126
+   },
+   {
+    "a": "page_heads",
+    "b": "whole_rest",
+    "held_by": {
+     "contested": 49,
+     "head_ledger": 30,
+     "page_heads": 44,
+     "whole_rest": 2,
+     "word": 1
+    },
+    "ink_share": 0.00451,
+    "strokes": 126
+   },
+   {
+    "a": "head_ledger",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental_ink": 2,
+     "arc_hairpin_box": 1,
+     "barline": 2,
+     "contested": 32,
+     "head_ledger": 42,
+     "key_object": 6,
+     "mark_dot_box": 16,
+     "refused_claims": 12,
+     "rest": 1
+    },
+    "ink_share": 0.00248,
+    "strokes": 114
+   },
+   {
+    "a": "head_ledger",
+    "b": "rest",
+    "held_by": {
+     "accidental_ink": 5,
+     "barline": 1,
+     "contested": 18,
+     "rest": 64
+    },
+    "ink_share": 0.00119,
+    "strokes": 88
+   },
+   {
+    "a": "accidental",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental": 40,
+     "barline": 7,
+     "contested": 18,
+     "key_claim": 13,
+     "key_object": 2,
+     "mark_dot_box": 1,
+     "refused_claims": 5
+    },
+    "ink_share": 0.00182,
+    "strokes": 86
+   },
+   {
+    "a": "clef",
+    "b": "head_ledger",
+    "held_by": {
+     "clef": 70,
+     "contested": 5
+    },
+    "ink_share": 0.00162,
+    "strokes": 75
+   },
+   {
+    "a": "key_object",
+    "b": "mark_dot_box",
+    "held_by": {
+     "contested": 1,
+     "key_claim": 25,
+     "key_object": 49
+    },
+    "ink_share": 0.00151,
+    "strokes": 75
+   },
+   {
+    "a": "barline",
+    "b": "mark_dot_box",
+    "held_by": {
+     "barline": 75
+    },
+    "ink_share": 5e-05,
+    "strokes": 75
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "page_heads",
+    "held_by": {
+     "arc_hairpin_box": 1,
+     "contested": 22,
+     "dynamic": 7,
+     "dynamic_text_box": 10,
+     "head_ledger": 9,
+     "page_heads": 21,
+     "word": 1
+    },
+    "ink_share": 0.00083,
+    "strokes": 71
+   },
+   {
+    "a": "accidental_ink",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental_ink": 61
+    },
+    "ink_share": 0.00175,
+    "strokes": 61
+   },
+   {
+    "a": "accidental",
+    "b": "rest_box",
+    "held_by": {
+     "accidental": 8,
+     "barline": 1,
+     "contested": 20,
+     "key_claim": 18,
+     "rest_box": 9
+    },
+    "ink_share": 0.00119,
+    "strokes": 56
+   },
+   {
+    "a": "key_object",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 2,
+     "key_claim": 25,
+     "key_object": 29
+    },
+    "ink_share": 0.00109,
+    "strokes": 56
+   },
+   {
+    "a": "column",
+    "b": "word",
+    "held_by": {
+     "column": 55
+    },
+    "ink_share": 0.00034,
+    "strokes": 55
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "arc": 1,
+     "arc_hairpin_box": 15,
+     "contested": 2,
+     "dynamic": 1,
+     "dynamic_text_box": 18,
+     "refused_claims": 1,
+     "rest_box": 1,
+     "word": 16
+    },
+    "ink_share": 0.00057,
+    "strokes": 55
+   },
+   {
+    "a": "bracket",
+    "b": "column",
+    "held_by": {
+     "barline": 2,
+     "column": 50
+    },
+    "ink_share": 0.01176,
+    "strokes": 52
+   },
+   {
+    "a": "dynamic",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 28,
+     "dynamic": 12,
+     "dynamic_text_box": 10
+    },
+    "ink_share": 0.00062,
+    "strokes": 50
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc": 1,
+     "arc_hairpin_box": 9,
+     "barline": 9,
+     "contested": 3,
+     "key_claim": 1,
+     "mark_dot_box": 20,
+     "refused_claims": 6
+    },
+    "ink_share": 0.00058,
+    "strokes": 49
+   },
+   {
+    "a": "accidental",
+    "b": "head_ledger",
+    "held_by": {
+     "accidental": 18,
+     "contested": 5,
+     "head_ledger": 12,
+     "key_claim": 9,
+     "key_object": 1,
+     "tremolo": 1
+    },
+    "ink_share": 0.00087,
+    "strokes": 46
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_object",
+    "held_by": {
+     "key_claim": 13,
+     "key_object": 32
+    },
+    "ink_share": 0.00096,
+    "strokes": 45
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "word",
+    "held_by": {
+     "barline": 4,
+     "key_object": 4,
+     "word": 35
+    },
+    "ink_share": 0.00042,
+    "strokes": 43
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "page_heads",
+    "held_by": {
+     "contested": 11,
+     "head_ledger": 15,
+     "key_object": 2,
+     "mark_dot_box": 11,
+     "page_heads": 3
+    },
+    "ink_share": 0.00089,
+    "strokes": 42
+   },
+   {
+    "a": "key_object",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 33
+    },
+    "ink_share": 0.00053,
+    "strokes": 33
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "barline",
+    "held_by": {
+     "barline": 32
+    },
+    "ink_share": 3e-05,
+    "strokes": 32
+   },
+   {
+    "a": "accidental",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental": 13,
+     "arc": 1,
+     "barline": 2,
+     "contested": 2,
+     "key_claim": 10,
+     "key_object": 3,
+     "refused_claims": 1
+    },
+    "ink_share": 0.00046,
+    "strokes": 32
+   },
+   {
+    "a": "head_ledger",
+    "b": "word",
+    "held_by": {
+     "key_object": 2,
+     "word": 30
+    },
+    "ink_share": 0.00041,
+    "strokes": 32
+   },
+   {
+    "a": "accidental_ink",
+    "b": "mark_dot_box",
+    "held_by": {
+     "accidental_ink": 31
+    },
+    "ink_share": 0.00059,
+    "strokes": 31
+   },
+   {
+    "a": "key_object",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 11,
+     "key_object": 19
+    },
+    "ink_share": 0.00062,
+    "strokes": 30
+   },
+   {
+    "a": "barline",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 29
+    },
+    "ink_share": 0.0,
+    "strokes": 29
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_object",
+    "held_by": {
+     "arc": 5,
+     "key_claim": 15,
+     "key_object": 9
+    },
+    "ink_share": 0.00038,
+    "strokes": 29
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "mark_dot_box",
+    "held_by": {
+     "barline": 2,
+     "contested": 16,
+     "dynamic_text_box": 2,
+     "mark_dot_box": 1,
+     "word": 7
+    },
+    "ink_share": 0.00024,
+    "strokes": 28
+   },
+   {
+    "a": "key_claim",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 2,
+     "key_claim": 26
+    },
+    "ink_share": 0.00051,
+    "strokes": 28
+   },
+   {
+    "a": "accidental_ink",
+    "b": "rest_box",
+    "held_by": {
+     "accidental_ink": 28
+    },
+    "ink_share": 0.0005,
+    "strokes": 28
+   },
+   {
+    "a": "accidental",
+    "b": "barline",
+    "held_by": {
+     "barline": 27
+    },
+    "ink_share": 4e-05,
+    "strokes": 27
+   },
+   {
+    "a": "key_claim",
+    "b": "mark_dot_box",
+    "held_by": {
+     "key_claim": 25
+    },
+    "ink_share": 0.00052,
+    "strokes": 25
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "word",
+    "held_by": {
+     "arc": 8,
+     "word": 16
+    },
+    "ink_share": 0.00031,
+    "strokes": 24
+   },
+   {
+    "a": "key_claim",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 22
+    },
+    "ink_share": 0.00031,
+    "strokes": 22
+   },
+   {
+    "a": "accidental",
+    "b": "page_heads",
+    "held_by": {
+     "accidental": 2,
+     "contested": 2,
+     "head_ledger": 5,
+     "key_claim": 7,
+     "key_object": 1
+    },
+    "ink_share": 0.00034,
+    "strokes": 17
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "clef",
+    "held_by": {
+     "clef": 17
+    },
+    "ink_share": 0.00022,
+    "strokes": 17
+   },
+   {
+    "a": "accidental",
+    "b": "clef",
+    "held_by": {
+     "clef": 17
+    },
+    "ink_share": 0.0004,
+    "strokes": 17
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 2,
+     "key_claim": 15
+    },
+    "ink_share": 0.00025,
+    "strokes": 17
+   },
+   {
+    "a": "accidental",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 16
+    },
+    "ink_share": 0.0002,
+    "strokes": 16
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 5,
+     "dynamic": 7,
+     "dynamic_text_box": 3,
+     "rest_box": 1
+    },
+    "ink_share": 0.00016,
+    "strokes": 16
+   },
+   {
+    "a": "page_heads",
+    "b": "rest",
+    "held_by": {
+     "contested": 14,
+     "rest": 2
+    },
+    "ink_share": 0.0003,
+    "strokes": 16
+   },
+   {
+    "a": "page_heads",
+    "b": "word",
+    "held_by": {
+     "key_object": 1,
+     "word": 14
+    },
+    "ink_share": 0.00021,
+    "strokes": 15
+   },
+   {
+    "a": "key_object",
+    "b": "word",
+    "held_by": {
+     "key_claim": 8,
+     "key_object": 7
+    },
+    "ink_share": 0.00029,
+    "strokes": 15
+   },
+   {
+    "a": "arc",
+    "b": "barline",
+    "held_by": {
+     "barline": 14
+    },
+    "ink_share": 3e-05,
+    "strokes": 14
+   },
+   {
+    "a": "beam",
+    "b": "whole_rest",
+    "held_by": {
+     "refused_claims": 14
+    },
+    "ink_share": 0.00099,
+    "strokes": 14
+   },
+   {
+    "a": "head_ledger",
+    "b": "key_claim",
+    "held_by": {
+     "key_claim": 13
+    },
+    "ink_share": 0.00028,
+    "strokes": 13
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 1,
+     "contested": 2,
+     "rest": 1,
+     "rest_box": 9
+    },
+    "ink_share": 0.00019,
+    "strokes": 13
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "beam",
+    "held_by": {
+     "refused_claims": 12
+    },
+    "ink_share": 0.00127,
+    "strokes": 12
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 1,
+     "contested": 1,
+     "refused_claims": 2,
+     "whole_rest": 8
+    },
+    "ink_share": 0.00039,
+    "strokes": 12
+   },
+   {
+    "a": "barline",
+    "b": "word",
+    "held_by": {
+     "barline": 12
+    },
+    "ink_share": 0.0,
+    "strokes": 12
+   },
+   {
+    "a": "beam",
+    "b": "head_ledger",
+    "held_by": {
+     "refused_claims": 12
+    },
+    "ink_share": 0.00083,
+    "strokes": 12
+   },
+   {
+    "a": "key_claim",
+    "b": "page_heads",
+    "held_by": {
+     "key_claim": 11
+    },
+    "ink_share": 0.00023,
+    "strokes": 11
+   },
+   {
+    "a": "barline",
+    "b": "column",
+    "held_by": {
+     "barline": 11
+    },
+    "ink_share": 0.00233,
+    "strokes": 11
+   },
+   {
+    "a": "dynamic",
+    "b": "rest_box",
+    "held_by": {
+     "dynamic": 7,
+     "dynamic_text_box": 3
+    },
+    "ink_share": 0.0001,
+    "strokes": 10
+   },
+   {
+    "a": "accidental",
+    "b": "word",
+    "held_by": {
+     "barline": 2,
+     "key_claim": 8
+    },
+    "ink_share": 0.00015,
+    "strokes": 10
+   },
+   {
+    "a": "beam",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "refused_claims": 10
+    },
+    "ink_share": 0.00076,
+    "strokes": 10
+   },
+   {
+    "a": "clef_slot",
+    "b": "head_ledger",
+    "held_by": {
+     "clef_slot": 9
+    },
+    "ink_share": 0.00014,
+    "strokes": 9
+   },
+   {
+    "a": "arc",
+    "b": "word",
+    "held_by": {
+     "arc": 8
+    },
+    "ink_share": 0.0002,
+    "strokes": 8
+   },
+   {
+    "a": "meter_box",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 7,
+     "meter_box": 1
+    },
+    "ink_share": 0.00011,
+    "strokes": 8
+   },
+   {
+    "a": "page_heads",
+    "b": "rest_box",
+    "held_by": {
+     "contested": 1,
+     "head_ledger": 4,
+     "key_object": 1,
+     "page_heads": 2
+    },
+    "ink_share": 0.00022,
+    "strokes": 8
+   },
+   {
+    "a": "key_claim",
+    "b": "word",
+    "held_by": {
+     "key_claim": 8
+    },
+    "ink_share": 0.00015,
+    "strokes": 8
+   },
+   {
+    "a": "clef_slot",
+    "b": "word",
+    "held_by": {
+     "clef_slot": 8
+    },
+    "ink_share": 6e-05,
+    "strokes": 8
+   },
+   {
+    "a": "clef",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 6
+    },
+    "ink_share": 0.00013,
+    "strokes": 6
+   },
+   {
+    "a": "barline",
+    "b": "head_ledger",
+    "held_by": {
+     "barline": 6
+    },
+    "ink_share": 2e-05,
+    "strokes": 6
+   },
+   {
+    "a": "accidental",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental": 1,
+     "barline": 1,
+     "contested": 4
+    },
+    "ink_share": 6e-05,
+    "strokes": 6
+   },
+   {
+    "a": "whole_rest",
+    "b": "word",
+    "held_by": {
+     "word": 6
+    },
+    "ink_share": 0.00019,
+    "strokes": 6
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 5
+    },
+    "ink_share": 0.00011,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "head_ledger",
+    "held_by": {
+     "arc": 5
+    },
+    "ink_share": 7e-05,
+    "strokes": 5
+   },
+   {
+    "a": "head_ledger",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 5
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "accidental_ink",
+    "b": "rest",
+    "held_by": {
+     "accidental_ink": 5
+    },
+    "ink_share": 0.00017,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "mark_dot_box",
+    "held_by": {
+     "arc": 3,
+     "barline": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "arc",
+    "b": "key_object",
+    "held_by": {
+     "arc": 5
+    },
+    "ink_share": 3e-05,
+    "strokes": 5
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "rest",
+    "held_by": {
+     "contested": 4,
+     "rest": 1
+    },
+    "ink_share": 4e-05,
+    "strokes": 5
+   },
+   {
+    "a": "barline",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "barline": 5
+    },
+    "ink_share": 0.0,
+    "strokes": 5
+   },
+   {
+    "a": "clef",
+    "b": "mark_dot_box",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 6e-05,
+    "strokes": 4
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "dynamic",
+    "held_by": {
+     "contested": 1,
+     "dynamic": 3
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "clef",
+    "b": "page_heads",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 9e-05,
+    "strokes": 4
+   },
+   {
+    "a": "head",
+    "b": "rest_box",
+    "held_by": {
+     "head": 4
+    },
+    "ink_share": 2e-05,
+    "strokes": 4
+   },
+   {
+    "a": "clef",
+    "b": "tremolo",
+    "held_by": {
+     "clef": 4
+    },
+    "ink_share": 5e-05,
+    "strokes": 4
+   },
+   {
+    "a": "accidental",
+    "b": "rest",
+    "held_by": {
+     "rest_box": 3
+    },
+    "ink_share": 4e-05,
+    "strokes": 3
+   },
+   {
+    "a": "beam",
+    "b": "mark_dot_box",
+    "held_by": {
+     "refused_claims": 3
+    },
+    "ink_share": 0.00012,
+    "strokes": 3
+   },
+   {
+    "a": "beam",
+    "b": "rest_box",
+    "held_by": {
+     "refused_claims": 3
+    },
+    "ink_share": 0.00013,
+    "strokes": 3
+   },
+   {
+    "a": "bracket",
+    "b": "clef",
+    "held_by": {
+     "clef": 3
+    },
+    "ink_share": 1e-05,
+    "strokes": 3
+   },
+   {
+    "a": "clef",
+    "b": "word",
+    "held_by": {
+     "clef": 3
+    },
+    "ink_share": 0.00042,
+    "strokes": 3
+   },
+   {
+    "a": "column",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "column": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "barline",
+    "b": "bracket",
+    "held_by": {
+     "barline": 2
+    },
+    "ink_share": 0.00065,
+    "strokes": 2
+   },
+   {
+    "a": "arc",
+    "b": "key_claim",
+    "held_by": {
+     "arc": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 2
+   },
+   {
+    "a": "rest_box",
+    "b": "word",
+    "held_by": {
+     "word": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "arc",
+    "b": "page_heads",
+    "held_by": {
+     "arc": 2
+    },
+    "ink_share": 1e-05,
+    "strokes": 2
+   },
+   {
+    "a": "accidental",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 2
+    },
+    "ink_share": 4e-05,
+    "strokes": 2
+   },
+   {
+    "a": "accidental_ink",
+    "b": "arc_hairpin_box",
+    "held_by": {
+     "accidental_ink": 2
+    },
+    "ink_share": 0.0,
+    "strokes": 2
+   },
+   {
+    "a": "accidental_ink",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "accidental_ink": 2
+    },
+    "ink_share": 3e-05,
+    "strokes": 2
+   },
+   {
+    "a": "arc_hairpin_box",
+    "b": "rest",
+    "held_by": {
+     "barline": 1,
+     "rest": 1
+    },
+    "ink_share": 0.00012,
+    "strokes": 2
+   },
+   {
+    "a": "tremolo",
+    "b": "whole_rest",
+    "held_by": {
+     "tremolo": 1
+    },
+    "ink_share": 3e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "whole_rest",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "key_object",
+    "b": "whole_rest",
+    "held_by": {
+     "key_object": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "accidental_ink",
+    "b": "barline",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "dynamic",
+    "b": "mark_dot_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "accidental",
+    "b": "arc",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "clef",
+    "b": "rest_box",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 0.00012,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "tremolo",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "dynamic_text_box",
+    "b": "whole_rest",
+    "held_by": {
+     "refused_claims": 1
+    },
+    "ink_share": 7e-05,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "tremolo",
+    "held_by": {
+     "tremolo": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "dynamic_text_box",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "dynamic",
+    "b": "whole_rest",
+    "held_by": {
+     "dynamic": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "hairpin",
+    "held_by": {
+     "arc": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "arc",
+    "b": "rest_box",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "whole_rest",
+    "held_by": {
+     "whole_rest": 1
+    },
+    "ink_share": 3e-05,
+    "strokes": 1
+   },
+   {
+    "a": "bracket",
+    "b": "head_ledger",
+    "held_by": {
+     "clef": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "beam",
+    "b": "word",
+    "held_by": {
+     "refused_claims": 1
+    },
+    "ink_share": 6e-05,
+    "strokes": 1
+   },
+   {
+    "a": "barline",
+    "b": "rest",
+    "held_by": {
+     "barline": 1
+    },
+    "ink_share": 0.0,
+    "strokes": 1
+   },
+   {
+    "a": "mark_dot_box",
+    "b": "meter_box",
+    "held_by": {
+     "contested": 1
+    },
+    "ink_share": 2e-05,
+    "strokes": 1
+   }
+  ],
+  "state": {
+   "contested": 599,
+   "decided": 25069,
+   "merged": 2297,
+   "refused_claims": 3779,
+   "unclaimed": 10125
+  },
+  "state_ink_share": {
+   "contested": 0.0076,
+   "decided": 0.5389,
+   "merged": 0.033,
+   "refused_claims": 0.148,
+   "unclaimed": 0.2726
+  },
+  "strokes": 41869,
+  "unclaimed_kind_ink_share": {
+   "blob": 0.0361,
+   "curve": 0.0024,
+   "horizontal": 0.0318,
+   "vertical": 0.2023
+  }
+ }
+}
