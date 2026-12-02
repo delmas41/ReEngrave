@@ -54,3 +54,7 @@ CAVEATS
  - Placement of old tiles (key_in_window) rests on a glyph key surviving between gathers; used only where the head's centre lies inside the tile's window.
  - The rates are over small n; the table prints n beside every one. Nothing here changes a default or a reader.
  - The earlier lane's crop look (value_undecided 171/219 real; too_narrow 0 of 36; other ~6 of 24) is OUR reading; this table uses his answers and his labelled page only, and agrees in direction.
+
+SAME EXPORT ON THE CURRENT MAIN TREE (not the night's): out/print/lost-notes-rank/2385_ranking_main_tree.txt -- Litolff 345 (value_undecided 166, too_narrow 75, other 54, clipped 29, owned 12, no_pitch 8, dropped 1), Brahms 645 (value_undecided 202, too_narrow 213, other 98, no_pitch 65, owned 22, clipped 41, dropped 4); rates as above (value_undecided 77% n=22 / 65% n=17).
+STEP 0 numbers (night tree) are the primary table.
+REGISTRATION: tools/omr/staged/reach.py lists lost_notes_rank.py; check TOTAL open=240 (main 240), wiring --check 85 problems 0 unaccounted.

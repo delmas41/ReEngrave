@@ -492,6 +492,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.316. Printed notes and arcs, not boxes: the census over the detector's head boxes by what the exporter did with each, and the arcs row from the
     # export report; a tapped export that stamps and unstamps each `<note>`; files no row, names no quantity it writes, decides nothing, changes no byte of the file.
     "counted_marks.py",
+    # ROADMAP 2.385. The lost-notes ranking counts a note only on evidence (Sean's judged marks, his hand-labelled page): EXPORT over a saved record through
+    # `counted_marks.tapped_export`, then a table; files no row, names no quantity it writes, decides nothing, changes no byte of the file.
+    "lost_notes_rank.py",
     # ROADMAP 2.371 r2. Who owns this ink: one read-only question over the page claims, the stroke owner's verdicts and later readers' use (the census
     # and the arc binder call it); files no row, decides nothing.
     "ink_owner.py",
