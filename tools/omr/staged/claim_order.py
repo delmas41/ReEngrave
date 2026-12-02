@@ -208,6 +208,7 @@ class Claimant:
     ranked_over: Tuple[Tuple[str, str], ...] = ()   # ((other claimant, "module:predicate"), ...): an ORDER RULE that puts this one above `other` when the predicate is on
     note: str = ""
     row_reader: str = ""                        # 2.378 stage 2: the `reader` string of the rows it files (`record.READERS`), only where two claimants file ONE owner (the clef, the key): how the settle tells them apart
+    unit_with: Tuple[str, str] = ()             # 2.378 stage 4c: (unit, "module:predicate") -- what `unit` BECOMES when that flag is ON ("ink": the mark names its own page strokes). `unit` stays what the default does; the check asks the flag to be OFF by default
 
     @property
     def read_at(self) -> str:
@@ -231,19 +232,19 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
     Claimant("hairpin", "hairpin (the ink of its two arms)", ("hairpin",), "gather_hairpin_claim", GATHER, "ink", ("hairpin_trace",), 0, True,
              flag="tools.omr.staged.hairpin_reach:enabled", key_kind="obs", reads="gather_wedge_boxes", needs=("the hairpin read (wedge boxes)",)),
     Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "rect", ("meter",), 0, True,
-             flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
+             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
     Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "rect", ("clef",), 0, True,
-             flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
+             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
              asks=("key_signature", "meter", "leading_column", "bracket"), asks_from=("gather_clef_pagewide", "owned"),
              asks_note="reads the RAW page, not the page minus claimed ink; never asks the barline or the slur"),
     Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "rect", ("leading_column",), 0, True,
-             flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
+             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
     Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "rect", ("key_signature",), 0, True,
-             flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
+             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
     Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "rect", ("key_signature",), 0, True,
-             flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
+             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
     Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "rect", ("clef",), 0, True,
-             flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
+             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
              row_reader="cv_clef_slot_claim"),
     Claimant("word", "words, dynamic letters, bar numbers, instrument names", ("word",), "gather_page_claims", GATHER, "rect", ("word",), 0, True,
              flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
@@ -786,6 +787,9 @@ def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequ
             src = asks_from_source(*c.asks_from)
             if src is None or set(src) != set(c.asks):
                 out["x:asks:%s" % c.name] = "%s asks %s in its own source (%s), CLAIM_ORDER says %s" % (c.name, None if src is None else list(src), c.asks_from, list(c.asks))
+        if derive_flags and c.unit_with:
+            if default_of(c.unit_with[1]):
+                out["x:unit_flag:%s" % c.name] = "%s says its claim becomes %r under %s, which is ON by default: then `unit` is that, not %r" % (c.name, c.unit_with[0], c.unit_with[1], c.unit)
         if derive_flags and c.flag:
             got = default_of(c.flag)
             if got != c.default_on:
@@ -848,6 +852,8 @@ def render_list() -> str:
     for i, c in enumerate(CLAIM_ORDER, 1):
         by = "files no claim" if not c.owners else "claims " + {"rect": "by box", "ink": "by ink"}[c.unit] + (" (filed as %s)" % c.filed_as if c.filed_as and c.filed_as not in (c.unit, "page_ink") else "")
         tier = "consumer" if c.tier == CONSUMER else ("not settled" if c.tier is None else "tier %s" % c.tier)
+        if c.unit_with:
+            by += " (by %s with %s ON)" % ({"rect": "box", "ink": "ink"}[c.unit_with[0]], c.unit_with[1].split(":")[0].rsplit(".", 1)[-1])
         L.append("%2d. %s -- %s; asks first: %s; %s; %s" % (i, c.word, by, ", ".join(c.asks) if c.asks else "nothing", "ON" if c.default_on else "OFF", tier))
     L.append("")
     L.append("ACCEPTED GAPS (each is a place the code does not follow the order a musician would want; a fix deletes its line)")

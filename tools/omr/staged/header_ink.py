@@ -222,7 +222,7 @@ def after(log: Any, pws: Any, fn_name: str) -> int:
         log.observe(r.subject, Q.CLAIMED_AREA, list(got["named"]), reader=r.reader, frame="page", cell=d.get("cell"), owner=d.get("owner"), owner_row=r.id,
                     owner_glyph=None, unit=UNIT, standing="READ", source=SOURCE, how="ink_share_in_rectangle", page_strokes=list(got["named"]),
                     rect=[float(v) for v in r.value], replaces=r.id if got["named"] else None, held_by=got["held_by"], refused_near=got["refused_near"],
-                    twins=got["twins"], overlap=overlap_of(pm, got["named"]), from_reader=fn_name)
+                    twins=got["twins"], overlap=overlap_of(pm, got["named"]))
         n += 1
     return n
 
