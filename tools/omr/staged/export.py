@@ -409,6 +409,8 @@ GUESS_COLOR_LILY = "(rgb-color 0.12 0.435 0.92)"
 EVALUATE_GUESSERS = ("reconcile_duration",)
 BAR_DISAGREES_REASON = "bar_disagrees_with_decided"  # == consequences.BAR_DISAGREES_REASON (ROADMAP 2.168)
 BAR_CORRECTS_REASON = "bar_corrects_one_note"  # == one_note.CORRECTS_REASON (ROADMAP 2.165)
+#: ROADMAP 2.372 rule 1: a rest re-valued by its ink height (rhythm `_rest_value_from_ink_height`), written GUESSED
+REST_VALUE_FROM_INK_HEIGHT_REASON = "rest_value_from_ink_height"
 
 _CAND_KEYS = ("beats", "written", "dots", "beam_levels", "is_rest")
 
@@ -476,6 +478,15 @@ def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             g["chosen"] = {k: dur["value"][k] for k in _CAND_KEYS
                            if isinstance(dur["value"], dict) and k in dur["value"]}
             return g
+        if dur.get("reason") == REST_VALUE_FROM_INK_HEIGHT_REASON:
+            # ROADMAP 2.372 rule 1 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the rest's value from its ink height, against its class --
+            # bands measured on one plate, so GUESSED (blue) with both candidates (CLAUDE §4)
+            rih = (dur.get("detail") or {}).get("rest_ink_height") or {}
+            return {"stage": "ADJUDICATE", "rule": REST_VALUE_FROM_INK_HEIGHT_REASON, "quantity": Q.DURATION,
+                    "candidates": [{**{k: c["value"][k] for k in _CAND_KEYS if k in c.get("value", {})}, "support": c.get("support")}
+                                   for c in rih.get("candidates") or ()],
+                    "chosen": {k: dur["value"][k] for k in _CAND_KEYS if isinstance(dur["value"], dict) and k in dur["value"]},
+                    "margin": rih.get("margin_sp")}
     for q in (Q.PITCH, Q.ACCIDENTAL):
         v = rec.verdict(q, sub)
         if v is None or v["outcome"] != "decided":
@@ -1731,6 +1742,12 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 # `_attach_unplaced` files it as an UNREAD glyph of its bar and the bar's red marking (2.117 / 2.173) covers it
                 _drop("unread:wide_box_unread", s)
                 continue
+            if (npv is not None and npv["outcome"] != "decided"
+                    and npv.get("reason") == "taller_than_one_head"):
+                # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): a box twice a head's height is not ONE head -- held, written as an
+                # UNREAD glyph of its bar (red), never as one note; the same path as `wide_box_unread` above
+                _drop("unread:taller_than_one_head", s)
+                continue
             if (npv is not None and npv["outcome"] == "decided"
                     and npv["value"] is True):
                 # ⚠️ ROADMAP 2.58. `belongs_to_a_nearer_staff` is itself an
@@ -1919,6 +1936,11 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 if _why is not None:
                     _drop(_why, s)
                     continue
+            if is_rest and dur_v and dur_v["outcome"] == "abstained" and dur_v.get("reason") == "taller_than_one_rest":
+                # ROADMAP 2.372 rule 1 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): a quarter-rest box that is a stem is held, written as an
+                # UNREAD glyph of its bar (red) -- never as a rest, never a silent gap
+                _drop("unread:taller_than_one_rest", s)
+                continue
             _drop(("rest_" if is_rest else "") + "duration_"
                   + (dur_v["outcome"] if dur_v else "absent"), s)
             continue
@@ -8295,6 +8317,7 @@ _DROPPED_HEAD_REASON_WORDS = {
     "duration_narrowed": "value not read", "duration_abstained": "value not read", "duration_absent": "value not read",
     "chord_value_undecided": "chord value not read", "no_pitch": "pitch not read",
     "owned_by_another_staff": "staff not decided", "unread:wide_box_unread": "head not read",
+    "unread:taller_than_one_head": "not one head", "unread:taller_than_one_rest": "not one rest",
     "relocation_inside_owner_view": "its staff drew no head here",
 }
 #: refusals that say the box is not a whole head (the two measured scrap classes) -- never a dropped note

@@ -210,27 +210,7 @@ KNOWN_GAPS: Dict[str, str] = {
         "to be confused with `READERS.TEXT_LAYER`, which is alive and is what "
         "`gather_margin_labels` files a label under."),
 
-    Q.DOCUMENT_IDENTITY: (
-        "⚠️ BY DESIGN, NOT A FAULT — recorded 2026-09-17 with "
-        "`gather_document_identity`, and the same producer-only discipline as "
-        "`Q.INK` below. It files WHICH PRINTING this is (edition, publisher, "
-        "work, scan type) on the DOCUMENT at `source_kind: \"catalog\"`, "
-        "because where a mark falls is a property of the PLATE and the "
-        "conditioning variable had no producer at all: `grep publisher "
-        "tools/omr/staged/gather.py` returned ONE COMMENT while the catalog "
-        "that knows has been committed all along. ⚠️ IT IS DEFAULT-**ON** "
-        "SINCE 2026-09-22 (`OMR_DOCUMENT_IDENTITY`, now a DENY-list, "
-        "Sean's instruction that the printing be gathered in the first "
-        "stage), so a default run DOES observe it -- what is still open "
-        "is the READ. ⚠️ Its sibling `Q.INPUT_DOMAIN` left this list the "
-        "same day: that one now has both a producer "
-        "(`gather_input_domain`) and a decision reading it "
-        "(`adjudicate_key_signature`). The consumer this one is aimed at "
-        "is "
-        "`tools/omr/positional_store.py`, which reads it through "
-        "`identity_of_record` on a SAVED record rather than through a staged "
-        "accessor — which is why this tool cannot see the read. REMOVE THIS "
-        "ENTRY the day a DECISION reads it."),
+    # Q.DOCUMENT_IDENTITY left this list with ROADMAP 2.372: `rhythm._rest_ruling` and `adjudicate_notehead_is_not_a_notehead` read the edition.
 
     # ── THE TEN FAMILY POSITIONS + their refusal. OPEN BY DESIGN. ──────────
     #
@@ -483,6 +463,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.245. Pure: a detector box against its own class's printed size (`head_box_misfit`), read by
     # `adjudicate_notehead_is_not_a_notehead` and `adjudicators/stroke_owner`; files no row, names no quantity.
     "box_kind.py",
+    # ROADMAP 2.372. Pure: a rest's ink height and a head box's height against the size its kind never leaves, read by `rhythm` and
+    # `adjudicate_notehead_is_not_a_notehead`; files no row, names no quantity.
+    "symbol_size.py",
     # lane-arcs-claim-1029. Pure helpers for `gather.gather_arc_claim`, `adjudicate_arc_kind` and the exporter's anchored slurs: files no row, names no quantity.
     "arc_claim.py",
     # ROADMAP 2.223. Pure helpers for `adjudicate_wedge_anchor`'s page-wide hairpin binding (OMR_HAIRPIN_BIND_PAGEWIDE): files no row.

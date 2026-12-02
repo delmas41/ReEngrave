@@ -1,0 +1,25 @@
+2.372 r3 notes (STAGED; flags still OFF; micro tests only, one saved page at a time).
+
+CAUSE of the judged right->wrong (Brahms glyph/5/1/0/2/10, Sean "4 rest"): two boxes stand on one quarter rest -- restQuarter /16 and a notehead
+box /10. OFF: /16 written a rest, /10 refused as its twin (is_a_rest_twin). r2 held /16 as a stem (3.04 sp of straight stroke inside the box > the
+3.0 bound), so /10 lost its twin witness and was written a C5 quarter note. Process lesson: a bound tuned on 17 judged rests (max 3.04) was
+crossed by the first unjudged rest; on this plate 35 more real rests stand 3.00-3.17 inside their box (our own look, not judged), judged stems
+start at 3.07 (tile 17) -- length alone cannot separate them. The second witness is a different kind of ink: a rest is drawn as a body with bar
+and hook (a blob or horizontal stroke beside its long stroke: all 18 judged + all 35 looked-at rests), a stem has none (at most a flag curve).
+RULE NOW: a straight stroke longer than three spaces holds the box as a stem only where it is clear of every rest seen (> 3.35 = 3.04 +10%)
+or nothing of a rest's body stands beside it; in between the rule says nothing (reading stays as OFF wrote it). Hold only, never a value.
+Both the rhythm hold and the twin test call the same pure function, so one fix covers both.
+
+TILE 9 (Brahms p10 s0 staff 6, boxes /5 tall 2.6 sp and /6 head-sized): by the print (our look) the head sits in the space between the 2nd and 3rd
+lines (C5 in the clef in force); /5's centre falls on the 3rd line (B4), /6's on the head (C5). ON writes C5. No flag/eighth in EITHER arm:
+head_stem abstains no_stem on both boxes although a 3.56 sp stem stroke stands at the head's left (stroke 20) -- a head_stem reader gap,
+not the size rule; not fixed here (owed, own roadmap item). Sean's "eighth" is therefore still written a plain quarter.
+
+REMOVED LISTS (our own look at every crop): r2 removed 62 Brahms marks (21 frozen + 41 tile pages; pages 0 and 4 none) + 1 Litolff.
+After r3 (re-adjudicated OFF and ON per page: 3 5 6 7 8 10 12 13 14 16 19 24 25): 16 removed, every one a Sean-judged hold (tiles 1-3, 5-17;
+tile 4 kept): stems / stem+flag, sharps, flats, part of a P, one real note carried by a sibling box (tile 9; tile 5 note written at /14).
+The other 46 are restored: 35 quarter rests, 6 eighth rests, 5 real heads -- all real marks by our look, none a stem. Lost real marks: 0.
+Litolff glyph/4/1/0/12/16 (Sean tile 22, a stem) not re-run; r3 changes the Brahms branch only.
+Not re-run: Brahms pages 0, 4 (no removals in r2, r3 only narrows); Litolff; frozen-sample judged check (owed to the manager's measure).
+Sheet: holds_r3_24.png / holds_r3_24.key.json: 14 kept-by-the-rest's-own-pieces rests (longest inside strokes) first, then 10 random of the
+16 held (all already judged by Sean: controls). No marks we call real-and-lost exist after the fix.
