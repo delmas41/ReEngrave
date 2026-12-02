@@ -1,0 +1,24 @@
+brahms 2 169 {('read', 'tall_stroke'): 79, ('read', 'short_upright'): 26, ('silent', 'short_upright'): 17, ('silent', 'none'): 4, ('read', 'none'): 24, ('read', 'cut_far_end'): 18, ('silent', 'tall_stroke'): 1}
+brahms 3 180 {('read', 'tall_stroke'): 59, ('read', 'short_upright'): 34, ('silent', 'short_upright'): 12, ('silent', 'none'): 4, ('read', 'none'): 34, ('read', 'cut_far_end'): 35, ('silent', 'cut_far_end'): 2}
+brahms 4 123 {('read', 'tall_stroke'): 55, ('read', 'short_upright'): 20, ('silent', 'short_upright'): 6, ('silent', 'none'): 2, ('read', 'none'): 15, ('read', 'cut_far_end'): 25}
+brahms 5 214 {('read', 'tall_stroke'): 98, ('read', 'short_upright'): 38, ('silent', 'short_upright'): 17, ('silent', 'none'): 3, ('read', 'none'): 28, ('read', 'cut_far_end'): 29, ('silent', 'cut_far_end'): 1}
+brahms 10 102 {('read', 'tall_stroke'): 33, ('read', 'short_upright'): 26, ('silent', 'short_upright'): 6, ('silent', 'none'): 3, ('read', 'none'): 20, ('read', 'cut_far_end'): 14}
+brahms 12 135 {('read', 'tall_stroke'): 70, ('read', 'short_upright'): 26, ('silent', 'short_upright'): 13, ('silent', 'none'): 2, ('read', 'none'): 17, ('read', 'cut_far_end'): 7}
+brahms 15 211 {('read', 'tall_stroke'): 127, ('read', 'short_upright'): 28, ('silent', 'short_upright'): 18, ('silent', 'none'): 2, ('read', 'none'): 14, ('read', 'cut_far_end'): 22}
+brahms 16 144 {('read', 'tall_stroke'): 60, ('read', 'short_upright'): 27, ('silent', 'short_upright'): 23, ('silent', 'none'): 2, ('read', 'none'): 11, ('read', 'cut_far_end'): 20, ('silent', 'cut_far_end'): 1}
+brahms 18 89 {('read', 'tall_stroke'): 24, ('read', 'short_upright'): 20, ('silent', 'short_upright'): 12, ('silent', 'none'): 4, ('read', 'none'): 15, ('read', 'cut_far_end'): 13, ('silent', 'cut_far_end'): 1}
+brahms 19 110 {('read', 'tall_stroke'): 45, ('read', 'short_upright'): 28, ('silent', 'short_upright'): 5, ('silent', 'none'): 3, ('read', 'none'): 14, ('read', 'cut_far_end'): 15}
+brahms 21 153 {('read', 'tall_stroke'): 70, ('read', 'short_upright'): 25, ('silent', 'short_upright'): 13, ('silent', 'none'): 2, ('read', 'none'): 10, ('read', 'cut_far_end'): 33}
+brahms 22 149 {('read', 'tall_stroke'): 84, ('read', 'short_upright'): 26, ('silent', 'short_upright'): 11, ('silent', 'none'): 2, ('read', 'none'): 15, ('read', 'cut_far_end'): 10, ('silent', 'tall_stroke'): 1}
+brahms 23 137 {('read', 'tall_stroke'): 72, ('read', 'short_upright'): 20, ('silent', 'short_upright'): 6, ('silent', 'none'): 3, ('read', 'none'): 4, ('read', 'cut_far_end'): 32}
+brahms 24 80 {('read', 'tall_stroke'): 17, ('read', 'short_upright'): 25, ('silent', 'short_upright'): 9, ('silent', 'none'): 3, ('read', 'none'): 14, ('read', 'cut_far_end'): 12}
+litolff 3 37 {('read', 'none'): 11, ('silent', 'short_upright'): 15, ('read', 'tall_stroke'): 5, ('read', 'short_upright'): 4, ('silent', 'none'): 2}
+litolff 6 98 {('read', 'none'): 16, ('silent', 'short_upright'): 47, ('read', 'tall_stroke'): 8, ('read', 'short_upright'): 12, ('silent', 'none'): 8, ('silent', 'cut_far_end'): 6, ('silent', 'tall_stroke'): 1}
+litolff 8 48 {('read', 'none'): 18, ('silent', 'short_upright'): 15, ('read', 'tall_stroke'): 3, ('read', 'short_upright'): 7, ('silent', 'none'): 3, ('silent', 'cut_far_end'): 1, ('read', 'cut_far_end'): 1}
+litolff 9 43 {('read', 'none'): 12, ('silent', 'short_upright'): 11, ('read', 'tall_stroke'): 9, ('read', 'short_upright'): 7, ('silent', 'none'): 2, ('read', 'cut_far_end'): 2}
+litolff 12 76 {('read', 'none'): 15, ('silent', 'short_upright'): 30, ('read', 'tall_stroke'): 6, ('read', 'short_upright'): 9, ('silent', 'none'): 3, ('read', 'cut_far_end'): 5, ('silent', 'cut_far_end'): 3, ('silent', 'tall_stroke'): 5}
+litolff 13 63 {('read', 'none'): 14, ('silent', 'short_upright'): 21, ('read', 'tall_stroke'): 6, ('read', 'short_upright'): 16, ('silent', 'none'): 5, ('read', 'cut_far_end'): 1}
+litolff 14 101 {('read', 'none'): 8, ('silent', 'short_upright'): 28, ('read', 'tall_stroke'): 33, ('read', 'short_upright'): 18, ('silent', 'none'): 2, ('silent', 'cut_far_end'): 2, ('read', 'cut_far_end'): 7, ('silent', 'tall_stroke'): 3}
+litolff 15 101 {('read', 'none'): 32, ('silent', 'short_upright'): 23, ('read', 'tall_stroke'): 13, ('read', 'short_upright'): 25, ('silent', 'none'): 6, ('read', 'cut_far_end'): 1, ('silent', 'cut_far_end'): 1}
+litolff 16 39 {('read', 'none'): 8, ('silent', 'short_upright'): 9, ('read', 'tall_stroke'): 4, ('read', 'short_upright'): 11, ('silent', 'none'): 4, ('read', 'cut_far_end'): 3}
+ALLDONE

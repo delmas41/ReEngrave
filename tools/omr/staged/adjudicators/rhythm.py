@@ -2900,14 +2900,57 @@ def _missed_dot_marks(fn):
     return wrapped
 
 
+#: ROADMAP 2.381 (flag `OMR_UNSEEN_STEM_IS_A_GUESS`, default ON since 2026-12-02). STAGED ADJUDICATE. THE RULE, as a musician says it: a filled head's length is
+#: read off its stem -- the flags or beams on it; where no stem was seen at all, the length was not read, so the note is written as a GUESS (blue),
+#: never plain. CAUSE (lane 2.381 step 0): the one beam count reads a head it finds no stem for as STEMLESS (zero beams), and `adjudicate_duration`
+#: then DECIDES a quarter from it (CLAUDE section 4; rule 8: cannot tell is never an answer). On the 23 pages of Sean's chord-value sheets 116 kept
+#: heads are written so; in a seeded 24 (our look) 2 are eighths (a chord with a flag, a beamed group), about 8 are no note at all (rest pieces,
+#: letters, a slur) and the rest quarters or halves whose stem the count never saw (a stem the cell crop cut, one an accidental claimed, ...).
+#: NEVER: a value changed (only its colour: the quarter stays the chosen candidate, an eighth beside it); a head with a flag or a beam read, or a
+#: stem found by either reader, touched; a value other than a filled head's quarter (with its dots) touched.
+UNSEEN_STEM_GUESS_ENV = "OMR_UNSEEN_STEM_IS_A_GUESS"
+UNSEEN_STEM_RULE = "length_read_without_a_stem"
+
+
+def unseen_stem_guess_enabled() -> bool:
+    """ROADMAP 2.381, `OMR_UNSEEN_STEM_IS_A_GUESS`, default ON since 2026-12-02 (`0`/false/no/off switches it off)."""
+    return os.environ.get(UNSEEN_STEM_GUESS_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
+    """2.381: a DECIDED black-head value read where the one beam count saw NO stem (`stemless`) and nothing else spoke (no flag, no beam, no stem
+    the finder joined) is written GUESSED -- the value unchanged, an eighth beside it (`detail.head_ink_guess`, the channel EXPORT already draws
+    blue). Every other ruling unchanged."""
+    import dataclasses
+    v = ruling.value
+    if not unseen_stem_guess_enabled() or not isinstance(v, dict) or v.get("is_rest"):
+        return ruling
+    d = ruling.detail or {}
+    ob = d.get("one_beam_count") or {}
+    prior = d.get(HEAD_INK_GUESS_KEY)
+    if (not ob.get("stemless") or (prior and prior.get("marks_blue", True)) or d.get("flags_attached") or d.get("flag_levels")
+            or d.get("stems_attached") or int(v.get("beam_levels") or 0)):
+        return ruling
+    written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
+    if not written or abs(written / (2.0 - 0.5 ** dots) - 1.0) > 1e-9:
+        return ruling                                   # a filled head read a quarter (with its dots) only
+    plain = {k: v[k] for k in ("beats", "written", "dots", "beam_levels") if k in v}
+    eighth = _value_at(v, 0.5, 1.0)
+    eighth["beam_levels"] = 1
+    g = {"rule": UNSEEN_STEM_RULE, "candidates": [dict(plain, support=1.0), eighth], "chosen": plain, "head_ink": None,
+         "files_under": str(Q.DURATION), "marks_blue": True}
+    # a guess that marks nothing (2.220 m2 `head_ink_not_one_head`, Sean 2026-10-28) stays on the record beside this one, under its own key
+    return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g, **({"head_ink_guess_unmarked": prior} if prior else {})})
+
+
 def _head_ink_marks(fn):
-    """2.220 m2: `adjudicate_duration`'s ruling, then `_with_head_ink_guess` (flag OFF: the ruling unchanged). `functools.wraps`, so the
-    wiring / inventory checks read the decision's own source."""
+    """2.220 m2: `adjudicate_duration`'s ruling, then `_with_head_ink_guess` (flag OFF: the ruling unchanged); 2.381 `_with_unseen_stem_guess`
+    (flag OFF: unchanged). `functools.wraps`, so the wiring / inventory checks read the decision's own source."""
     import functools
 
     @functools.wraps(fn)
     def wrapped(ev: Evidence) -> Ruling:
-        return _with_head_ink_guess(fn(ev))
+        return _with_unseen_stem_guess(_with_head_ink_guess(fn(ev)))
     return wrapped
 
 
@@ -3177,6 +3220,20 @@ def _voices_of_the_one_count(one_beam: Optional[Dict[str, Any]]) -> Optional[Dic
     return {k: v for k, v in per.items() if k in ("up", "down")} or None
 
 
+def _kept_other_heads(ev: Evidence, cell, head_box) -> List[Tuple[float, float, float, float]]:
+    """ROADMAP 2.381: the boxes of the bar's other heads ADJUDICATE kept as noteheads (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` decided False); a refused box (a
+    slash, a duplicate, a letter) is no head a chord stem joins. As `stem_value._head_stem_by_ink` collects them for 2.375."""
+    out = []
+    for r in _heads_in(ev, cell):
+        if r.subject == ev.subject:
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        hb = _xywh_head(r.value)
+        if hb is not None and nv is not None and nv.outcome is Outcome.DECIDED and nv.value is False and tuple(hb) != tuple(head_box):
+            out.append(hb)
+    return out
+
+
 def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True) -> Dict[str, Any]:
     """ROADMAP 2.318 r3. The head's beam count from the stroke map alone, as facts for `adjudicate_duration` to act on. Decides nothing.
     `state` is `read` (a count), `narrowed` (a range, `causes` say why) or `silent` (no stem in the map for this head: cannot tell)."""
@@ -3184,7 +3241,12 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     if not views or head_box is None:
         return {"state": "silent", "certain": None, "possible": None, "why": "no_strokes_in_cell", "stems": [], "rows": [], "cell_beams": 0}
     role = _BS.roles(views, face_join=True, trough=True, one_count=True)
-    got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
+    if _BS.chord_stem_count_enabled():
+        # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default ON): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
+        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
+                             other_heads=_kept_other_heads(ev, cell, head_box))
+    else:
+        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
     by_o = {v.ordinal: v for v in views}
     rows: List[str] = []
     for st in got["stems"]:
