@@ -498,6 +498,9 @@ def find_object(binary: Any, staves: Sequence[Dict[str, Any]], *, allowed_counts
                                "fewer_than_system": 0 < n < N, "more_than_system": N > 0 and n > N}
         if r.get("extra_pieces"):
             by_staff[st["key"]]["extra_pieces"] = r["extra_pieces"]       # 2.302: ink past / before the flats, kept on the record, never counted
+        for mk in ("run_ended_by_order", "order_first_off"):               # 2.378 stage 4e (flag OMR_HEADER_OWN_INK): the run ended by the fixed order / its first piece stood off its place
+            if r.get(mk):
+                by_staff[st["key"]][mk] = r[mk]
     return {"n_staves": len(staves), "N": N, "pitch_spaces": round(pitch, 3), "by_staff": by_staff, "status": status, "dossier": dossier,
             "counts": counts, "basis": basis if N else None}
 
