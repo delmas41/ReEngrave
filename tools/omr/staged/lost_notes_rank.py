@@ -237,7 +237,9 @@ def dedupe(marks: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def hand_truth_heads(edition_dir: pathlib.Path) -> List[Dict[str, Any]]:
-    """Heads Sean labelled on a hand-labelled page: `{page, box}`; `page` is the PDF page index (the page file's own name)."""
+    """What Sean hand-labelled on a hand-labelled page, in PAGE px (`page` = the PDF page index, the page file's own name): `{kind: "head", page, box}` for a
+    head he labelled, and `{kind: "swept_cell", page, box}` for a cell he swept (stamped `inspected`: every ink in it was looked at and boxed or left). A page
+    is `labeling`, not `verified`, so only a cell he swept counts as looked at."""
     out = []
     if not edition_dir.is_dir():
         return out
@@ -247,7 +249,10 @@ def hand_truth_heads(edition_dir: pathlib.Path) -> List[Dict[str, Any]]:
         d = json.loads(f.read_text())
         for b in d.get("boxes", []):
             if b.get("labeler") == "sean" and str(b.get("cls", "")).startswith(HAND_TRUTH_HEAD) and b.get("rect"):
-                out.append({"page": int(f.stem), "box": [float(x) for x in b["rect"]]})
+                out.append({"kind": "head", "page": int(f.stem), "box": [float(x) for x in b["rect"]]})
+        for c in d.get("cells", []):
+            if c.get("inspected") and c.get("rect"):
+                out.append({"kind": "swept_cell", "page": int(f.stem), "box": [float(x) for x in c["rect"]]})
     return out
 
 
@@ -274,10 +279,18 @@ def evidence_for(page: int, members: Sequence[Tuple[str, Optional[Sequence[float
         return "conflict", "judged"
     if says:
         return next(iter(says)), "judged"
-    for h in hand:
-        if h["page"] == page and any(b and _overlaps(b, h["box"]) for _k, b in members):
-            return "note", "hand_truth"
+    heads = [h for h in hand if h["page"] == page and h.get("kind", "head") == "head"]
+    if any(b and _overlaps(b, h["box"]) for h in heads for _k, b in members):
+        return "note", "hand_truth"
+    # a swept cell with no head he labelled under the candidate: he looked at that ink and drew no head there
+    for c in hand:
+        if c["page"] == page and c.get("kind") == "swept_cell" and any(b and _inside((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, c["box"]) for _k, b in members):
+            return "not_note", "hand_truth"
     return "unknown", "none"
+
+
+def _inside(x: float, y: float, rect: Sequence[float]) -> bool:
+    return rect[0] <= x <= rect[2] and rect[1] <= y <= rect[3]
 
 
 # ───────────────────────────── 3. the ranking ─────────────────────────────
@@ -340,7 +353,8 @@ def rank(ext: Dict[str, Any], marks: Sequence[Dict[str, Any]], hand: Sequence[Di
                 src[source] += 1
             fates[str(heads[members[0]].get("fate"))] += 1
         r = {"candidates": len(clusters), "evidence": dict(ev), "sources": dict(src), "by_fate": dict(fates)}
-        r["judged"] = _tally(by_reason.get(cause, collections.Counter()))
+        # the rate is over the candidates the evidence settles (a judged mark or the hand-labelled page): Sean's answers and his labelled page only
+        r["judged"] = _tally({"note": ev.get("note", 0), "not_note": ev.get("not_note", 0)})
         r["rate"] = r["judged"]["rate"]
         r["estimated_real"] = round(r["candidates"] * r["rate"]) if r["rate"] is not None else None
         r["evidenced_notes"] = int(ev.get("note", 0))
@@ -356,7 +370,7 @@ def rank(ext: Dict[str, Any], marks: Sequence[Dict[str, Any]], hand: Sequence[Di
     fate_detail = {f: dict(c) for f, c in by_fate.items() if sum(c.values()) >= 1}
     placed = collections.Counter(m["how"] for m in marks)
     return {"record": ext.get("record"), "census_old": ext["census"], "reasons": rows, "refused": refused, "control": control, "judged_by_fate": fate_detail,
-            "judged_marks_placed": dict(placed), "judged_marks_used": len(marks) - placed.get("unplaced", 0), "hand_truth_heads_used": len(hand)}
+            "judged_marks_placed": dict(placed), "judged_marks_used": len(marks) - placed.get("unplaced", 0), "hand_truth_heads_used": sum(1 for h in hand if h.get("kind", "head") == "head")}
 
 
 def _rate_cell(j: Dict[str, Any]) -> str:
@@ -374,6 +388,7 @@ def format_table(ranks: Dict[str, Dict[str, Any]]) -> List[str]:
     for plate, rk in ranks.items():
         lines.append("== %s  (old counter: %d candidate lost notes; judged marks placed %d of which %s; hand-labelled heads %d)" % (
             plate, rk["census_old"]["candidate_lost"], rk["judged_marks_used"], dict(rk["judged_marks_placed"]), rk["hand_truth_heads_used"]))
+        lines.append("   record: %s" % pathlib.Path(rk["record"] or "?").name)
         lines.append("1. CANDIDATE LOST NOTES BY REASON (old count; rated only from Sean's judged marks and his labelled page)")
         lines.append("%-18s %6s  %-46s %-10s %9s %13s" % ("reason", "count", "judged note-rate (n)", "est. real", "evidenced", "kind unknown"))
         order = sorted(rk["reasons"].items(), key=lambda kv: -(kv[1]["estimated_real"] if kv[1]["estimated_real"] is not None else kv[1]["evidenced_notes"]))
@@ -390,7 +405,7 @@ def format_table(ranks: Dict[str, Dict[str, Any]]) -> List[str]:
         lines.append("2. REFUSED BY DESIGN (head boxes; never in the lost-notes total)")
         for g, r in rk["refused"].items():
             lines.append("%-18s %6d  %s" % (g, r["boxes"], _rate_cell(r["judged"])))
-        lines.append("3. CONTROL (written boxes: Sean's answers on them should say note)")
+        lines.append("3. CONTROL (written boxes: his answers should say note; each not-note is a note the file writes that is not one -- a real fault, not a matching error)")
         for g, r in rk["control"].items():
             lines.append("%-18s %6d  %s" % (g, r["boxes"], _rate_cell(r["judged"])))
         lines.append("")

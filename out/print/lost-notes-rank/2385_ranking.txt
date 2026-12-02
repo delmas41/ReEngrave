@@ -1,0 +1,38 @@
+== litolff  (old counter: 373 candidate lost notes; judged marks placed 250 of which {'sheet_box': 106, 'unplaced': 26, 'key_in_window': 52, 'tile_box': 92}; hand-labelled heads 0)
+   record: beethoven5-litolff-mvt1-whole-20261130-night.record.json
+1. CANDIDATE LOST NOTES BY REASON (old count; rated only from Sean's judged marks and his labelled page)
+reason              count  judged note-rate (n)                           est. real  evidenced  kind unknown
+value_undecided       171   81% (n=26: 21 note, 5 not)                    138               21           145
+dropped_at_render      24  100% (n=20: 20 note, 0 not)                    24                20             4
+too_narrow             75   13% (n=15: 2 note, 13 not)                    10                 2            60
+owned_no_twin          12  too few judged to rate (n=0: 0 note, 0 not)    unrated            0            12
+clipped                29  too few judged to rate (n=0: 0 note, 0 not)    unrated            0            29
+other                  54  too few judged to rate (n=0: 0 note, 0 not)    unrated            0            54
+no_pitch                8  too few judged to rate (n=0: 0 note, 0 not)    unrated            0             8
+TOTAL                 373  evidenced notes (floor, judged or hand-labelled) 43 | kind unknown (not in the total) 312 | rated estimate 172 + unrated candidates 103
+2. REFUSED BY DESIGN (head boxes; never in the lost-notes total)
+ink_gate_claimed_by    475    0% (n=10: 0 note, 10 not)
+named_non_note        215    0% (n=18: 0 note, 18 not)
+duplicate             803   93% (n=15: 14 note, 1 not)
+3. CONTROL (written boxes: his answers should say note; each not-note is a note the file writes that is not one -- a real fault, not a matching error)
+written              8466   84% (n=121: 102 note, 19 not)
+
+== brahms  (old counter: 721 candidate lost notes; judged marks placed 236 of which {'sheet_box': 107, 'unplaced': 43, 'key_in_window': 65, 'tile_box': 64}; hand-labelled heads 411)
+   record: brahms1-breitkopf-mvt1-whole-20261130-night.record.json
+1. CANDIDATE LOST NOTES BY REASON (old count; rated only from Sean's judged marks and his labelled page)
+reason              count  judged note-rate (n)                           est. real  evidenced  kind unknown
+value_undecided       219   73% (n=26: 19 note, 7 not)                    160               19           193
+no_pitch               65  100% (n=24: 24 note, 0 not)                    65                24            41
+dropped_at_render      58  100% (n=24: 24 note, 0 not)                    58                24            34
+clipped                42  too few judged to rate (n=1: 1 note, 0 not)    unrated            1            41
+owned_no_twin          22  too few judged to rate (n=2: 0 note, 2 not)    unrated            0            20
+other                  98  too few judged to rate (n=6: 0 note, 6 not)    unrated            0            92
+too_narrow            217    0% (n=11: 0 note, 11 not)                    0                  0           206
+TOTAL                 721  evidenced notes (floor, judged or hand-labelled) 68 | kind unknown (not in the total) 627 | rated estimate 283 + unrated candidates 162
+2. REFUSED BY DESIGN (head boxes; never in the lost-notes total)
+ink_gate_claimed_by   3336    0% (n=11: 0 note, 11 not)
+named_non_note        227    0% (n=14: 0 note, 14 not)
+duplicate             354   18% (n=11: 2 note, 9 not)
+3. CONTROL (written boxes: his answers should say note; each not-note is a note the file writes that is not one -- a real fault, not a matching error)
+written             15949   88% (n=101: 89 note, 12 not)
+
