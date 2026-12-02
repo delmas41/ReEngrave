@@ -1867,13 +1867,13 @@ def _wedge_reading(shape_row):
                    Q.MARK_SHAPE, Q.GLYPH_STROKES, Q.STROKE_OWNER,
                    # lane-dot-by-ink (`OMR_DOT_BY_HEAD_INK`): where a dot
                    # stands is judged from the head's own oval of ink
-                   Q.HEAD_INK),
+                   Q.HEAD_INK, Q.CLAIMED_AREA),      # 2.373 r2: the one gate
     scope=Kind.GLYPH,
     wants=(Q.AUG_DOT, Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST,
            Q.CELL_STAFF_SPACE, Q.GLYPH_OWNER, Q.CELL_BOX,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DOT_STROKE_INK,
            Q.DOT_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION, Q.MARK_SHAPE,
-           Q.GLYPH_STROKES, Q.STROKE_OWNER, Q.HEAD_INK),
+           Q.GLYPH_STROKES, Q.STROKE_OWNER, Q.HEAD_INK, Q.CLAIMED_AREA),
     reasons=("right_of_and_level_with_a_head", "centred_and_offset_from_a_head",
              "right_of_a_head_at_its_dot_step", "wedge_pointing_at_a_head",
              "no_glyph_box", "no_cell_staff_space",
@@ -2224,6 +2224,15 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
             ic = _ink_consult.consult(ev, box_rows[-1], "dot", verdict=ev.verdict(Q.STROKE_OWNER, subject=cell))
             if ic.ledger is not None:
                 owned = {"rows": list(ic.ledger.used), "families": [ic.ledger.by], "strokes": list(ic.entry.get("strokes") or ())}
+        if owned is None:
+            # ROADMAP 2.373 r2 (`OMR_INK_OWNER_ASKED`, default ON since 2026-12-02): the ONE gate, by ink. A dot never yields to a head's, a stem's or a rest's claim (a dot touching
+            # its note shares that note's page stroke: a dot beside a real note stays); it yields to a slash, an accidental's ink, a clef, a word, a barline.
+            from .. import ink_owner as _IO
+            got = _IO.ask(ev, box_rows[-1], "dot", ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_rows[-1].subject),
+                          strokes_of=lambda s: ev.rows(Q.GLYPH_STROKES, subject=s))
+            if got and got.get("refuse"):
+                owned = {"rows": list(got.get("claims") or ()), "families": [got["owner"]], "strokes": list(got.get("glyph_strokes") or ()),
+                         "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
         if owned is not None:
             return Ruling(value=None, reason="ink_owned_by_another_mark", used=tuple(owned["rows"]),
                           detail={**detail, "owner_families": owned["families"], "strokes": owned["strokes"]})

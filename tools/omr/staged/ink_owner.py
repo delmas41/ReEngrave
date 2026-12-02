@@ -219,6 +219,298 @@ class InkOwners:
         return {o: ws for o in self._page if (ws := self.page_stroke(o, marks_only=marks_only))}
 
 
+# ───────────────────── ROADMAP 2.373: a reader asks, BY INK, before it makes a mark ─────────────────────
+#
+# Sean 2026-11-30: "Every reader right now needs to know what ink has already been claimed before it, and it needs to reach that reader."
+#
+# CAUSE (2.373 step 0, the slash sheet): the page-wide slash claim names its PAGE strokes; a head box is read in its CELL, whose finders cut the same ink
+# into other pieces (the stem attached, or cut at the stem); the claim reached the box only through the cell-to-page link (`page_ledger.LINK_SHARE_MIN`:
+# a piece >= 0.8 on one page stroke), and a piece of slash + stem is on neither page stroke 0.8 -- 9 of Sean's 12 slashes lost the claim there.
+# LESSON: a claim on ink must reach a later reader as INK; a piece another frame cut is not the ink, and a share cut-off on it decides by the cut.
+#
+# THE RULE, as a musician says it: a mark is not made from ink another mark already holds. A box whose own ink -- its stem left out -- is mostly ink an
+# earlier page-wide reader claimed is that mark's, and is refused BY that mark (the owner named), never given another answer. Asked by ink: GATHER files
+# each box's ink by the page stroke it is (`Q.GLYPH_STROKES` detail `page_ink`, `page_ledger.box_page_ink`); the claims name their page strokes. The
+# number beside the rule: more than half (`MOSTLY`) -- measured on both sides with Sean's judged marks (ROADMAP 2.373 row).
+# NEVER: a spanner's trace (an arc, a hairpin) takes ink -- it marks it (a head under a slur stays); a claim never erases a mark that merely TOUCHES it (a
+# black head beside a slash: its own oval is most of its box's ink); a LINE the claimant does not own (the head's stem, a barline) is left out of the
+# box's ink on both sides, never counted for the claim.
+
+ENV_ASKED = "OMR_INK_OWNER_ASKED"
+#: a box is refused when MORE than this share of its own ink (lines it does not hold left out) is one earlier claim's ink
+MOSTLY = 0.5
+#: page-claim owners a box of each family never yields to (its own claim: a head's page head claim and its own stem, a rest's rest claim, an
+#: accidental's own page ink)
+OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
+             # a dot touching its note shares the note's page stroke: it never yields to a head's, a stem's or a rest's claim (ROADMAP 2.373 r2)
+             "dot": ("head", "stem", "rest", "whole_rest"),
+             # an accidental box in the key's run is the key reader's business (`ink_consult`: the register's key rule), never this gate's
+             "accidental": ("accidental_ink", "key_signature", "leading_column")}
+#: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
+GATED_FAMILIES = tuple(OWN_KINDS)
+#: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
+GATE_CALLS = ("_IO.ask(", "_ink_owner_gate(", "_ink_owner_refusal(")
+#: mark deciders that are the CLAIMANT, never a later reader (`ink_consult.EXEMPT`): the key marker is the key run's own claim
+GATE_EXEMPT = {"adjudicate_keysig_marker_is_not_a_marker": "runs before the stroke owner; its ink is the key run's own claim"}
+
+# A CLAIM MUST BE RIGHT BEFORE IT IS OBEYED (ROADMAP 2.373; Sean's whole-rest-or-note sheet 2026-11-30, tiles 21, 23, 24: right rests under a HEAD
+# claim filed by a second, twin head box on the same ink). A page head claim names the boxes it was read from (`members`). It is not obeyed by the
+# gate where (a) every one of those boxes was refused as a head (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` True -- a refused box owns nothing: tiles 23, 24), or
+# (b) one of them is a TWIN of the box asking -- a second reading of this very mark: ALL of this box's own ink is that claim's ink, and most of the
+# member box's own ink is this box's (tile 21: a whole rest boxed both as a rest and as a black head). Which kind a twin pair is stays with the rules
+# that compare the two shapes (rest against head), never with the claim. Never: a box standing on the ink of a real head and on more besides is a
+# twin (tile 22, a stem boxed as a quarter rest over two heads of a chord, 0.62 of its ink one head's claim, is held). The numbers beside the rule:
+# "all" is `TWIN_ALL` of the box's own ink (lines left out; 1.00 on tile 21, 0.62 on tile 22), "most" more than `TWIN_MOST` (0.94 on tile 21).
+TWIN_ALL = 0.9
+TWIN_MOST = 0.5
+
+
+def _own(page_ink: Sequence[Sequence[int]]) -> Dict[int, int]:
+    """`{page stroke: px}` of a box's own ink, lines left out (a stem or a rule is no box's own ink)."""
+    out: Dict[int, int] = {}
+    for e in page_ink or ():
+        if len(e) > 2 and bool(e[2]):
+            continue
+        out[int(e[0])] = out.get(int(e[0]), 0) + int(e[1])
+    return out
+
+
+def twins(mine: Sequence[Sequence[int]], member: Sequence[Sequence[int]], claim_strokes: Iterable[int]) -> bool:
+    """The box (`mine`) and a claim's member box are one mark read twice: at least `TWIN_ALL` of the box's own ink (lines left out) is the claim's,
+    and more than `TWIN_MOST` of the member's own ink is this box's. Pure, by ink."""
+    om, ob = _own(mine), _own(member)
+    na, nb = sum(om.values()), sum(ob.values())
+    if na <= 0 or nb <= 0:
+        return False
+    cs = {int(x) for x in claim_strokes}
+    if sum(v for k, v in om.items() if k in cs) < TWIN_ALL * na:
+        return False
+    return sum(min(v, om.get(k, 0)) for k, v in ob.items()) > TWIN_MOST * nb
+
+
+def inside_ink_of(mine: Sequence[Sequence[int]], theirs: Sequence[Sequence[int]]) -> bool:
+    """ROADMAP 2.373 r2: True where EVERY page stroke of `mine` (a box's own ink, lines it does not hold left out) is a page stroke of `theirs`' ink: the box is
+    nothing but part of the other box's ink. Pure, by ink; False for a box with no ink of its own."""
+    om = set(_own(mine))
+    return bool(om) and om <= {int(e[0]) for e in theirs or ()}
+
+
+def area_claims_by_ink(page_ink: Sequence[Sequence[Any]], claim_rows: Iterable[Any]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.373 r2 -- THE REGISTER'S CLAIMS ASKED BY INK. A claim filed as an AREA (clef, key, meter, word, bracket, header column, barline:
+    `unit` area, no page strokes named) holds a page stroke under the box when ALL of that stroke's ink lies inside the area (its whole extent, +1 px:
+    the stroke owner's own area rule) -- never a stroke the area only crosses, never by the box. Returns claim dicts in `claims_by_page_stroke`'s shape
+    (`page_strokes` = the strokes so held), so the gate asks ONE place: page strokes. Needs the extents `box_page_ink` files (entries of 7); a record
+    gathered before r2 has none and nothing is held this way. Pure."""
+    ext = {int(e[0]): tuple(float(v) for v in e[3:7]) for e in page_ink or () if len(e) >= 7}
+    if not ext:
+        return []
+    out: List[Dict[str, Any]] = []
+    for r in claim_rows:
+        d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
+        if d.get("page_strokes") or d.get("unit") not in (None, "area") or not d.get("owner") or d.get("standing", "READ") != "READ":
+            continue
+        val = r.get("value") if isinstance(r, dict) else getattr(r, "value", None)
+        rect = val if isinstance(val, (list, tuple)) and len(val) == 4 else d.get("area")
+        if not (isinstance(rect, (list, tuple)) and len(rect) == 4 and all(isinstance(t, (int, float)) for t in rect)):
+            continue
+        x0, y0, x1, y1 = (float(t) for t in rect)
+        held = [o for o, b in ext.items() if x0 - 1 <= b[0] and b[2] <= x1 + 1 and y0 - 1 <= b[1] and b[3] <= y1 + 1]
+        if held:
+            rid = r.get("id") if isinstance(r, dict) else getattr(r, "id", "")
+            out.append({"id": rid, "detail": {"owner": d["owner"], "unit": "area_by_ink", "standing": "READ", "page_strokes": held}})
+    return out
+
+
+def claim_not_obeyed(members: Sequence[str], mine: Sequence[Sequence[int]], member_ink: Dict[str, Any], refused: Set[str],
+                     claim_strokes: Iterable[int] = ()) -> Optional[str]:
+    """Why a claim filed from `members` (glyph keys) is not obeyed by the box whose page ink is `mine`, or None (obeyed). Pure."""
+    ms = [str(m) for m in members or () if str(m).startswith("glyph/")]
+    if not ms:
+        return None
+    if all(m in refused for m in ms):
+        return "claimant_refused"
+    for m in ms:
+        pi = member_ink.get(m)
+        if pi is not None and twins(mine, pi, claim_strokes):
+            return "twin_reading"
+        if pi is not None and inside_ink_of(mine, pi):
+            return "twin_reading_by_ink"
+    return None
+
+
+# ROADMAP 2.373 r3 (Sean's gate-removes sheet r2, 2026-12-01: six REAL half notes removed -- "a half note" each). CAUSE, from the ON arm's rows: five
+# were removed by a WORD's area (an OCR box running over the music: the "Fag." margin label's box reaching into bar 1 of Litolff p4, "sempre A" reading
+# a note as a letter on p8), held "by ink" through `area_claims_by_ink` -- but the register had already ruled on that very claim for that very box
+# (2.221: a word over a head a stem stands on NARROWS, written blue, never dropped) and the gate asked it again without the register's rule; the
+# sixth (p4 tile 4) by a tremolo "slash" that is a tie leaving a half note on its stem, whose claim holds the head's rim pieces (a hollow head on a
+# line is cut into rim pieces, none of which encloses paper alone) -- 0.73 of the head's own ink. LESSON: one claim asked twice by two rules gives
+# two answers; and "most of its ink is the other mark's" cannot tell a piece of a mark from a whole head that TOUCHES the mark.
+#
+# THE RULE, as a musician says it: a notehead the page head reader read as a head (its own oval) is still a head where it touches a slash, a sharp
+# or a word: the ink they share belongs to both (Sean 2026-12-01 on crossings: "Both marks"); another mark's claim removes a "note" only where no
+# head was read there -- a piece of a sharp, a slash, a stem. And a claim the register's rule table already ruled on for this box is the
+# register's answer, never asked again here. NEVER: a head removed because the strokes it is made of are mostly another mark's; never a rest's or a
+# whole rest's claim set aside this way (head against rest is the 2.142 shape rule's), never a barline's.
+# Measured on Sean's judged marks in the 2026-12-01 measure records (ON arm): 4 of the 6 real half notes carry their own head reading, 0 of the 15
+# judged not-notes present there (12 accidental / slash pieces of the 11-30 sheet, a natural on a barline, a stem, a tremolo slash) carry one.
+#: claim owners a head box's own head reading never sets aside
+NOT_SET_ASIDE_BY_A_HEAD_READ = ("rest", "whole_rest", "barline")
+
+
+def own_head_read(me: str, page_ink: Sequence[Sequence[int]], claim_rows: Iterable[Any]) -> Optional[str]:
+    """ROADMAP 2.373 r3: the id of a READ page head claim (owner `head`, `page_strokes` named) that names the box `me` among its `members` and holds
+    some of the box's own ink (lines left out): the page head reader read this box's own oval. None otherwise. Pure."""
+    own = set(_own(page_ink))
+    if not own:
+        return None
+    for r in claim_rows:
+        d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
+        if str(d.get("owner") or "") != "head" or d.get("standing", "READ") != "READ":
+            continue
+        if str(me) not in {str(m) for m in d.get("members") or ()}:
+            continue
+        ps = {int(x[0] if isinstance(x, (list, tuple)) else x) for x in d.get("page_strokes") or ()}
+        if own & ps:
+            return str(r.get("id") if isinstance(r, dict) else getattr(r, "id", ""))
+    return None
+
+
+def head_read_sets_aside(ev: Any, box_row: Any, by: str) -> Optional[str]:
+    """ROADMAP 2.373 r3 (flag `OMR_INK_OWNER_ASKED`; OFF: None, nothing read): the head decider asks this before it obeys the page ledger's refusal
+    (`claim_final`) by the claim family `by`: the id of the box's own head reading where that refusal is set aside (`own_head_read`), else None."""
+    if not asked() or box_row is None or str(by or "") in NOT_SET_ASIDE_BY_A_HEAD_READ:
+        return None
+    from .record import Q, Scope
+    pi = next((((r.detail or {}).get("page_ink")) for r in ev.rows(Q.GLYPH_STROKES, subject=box_row.subject)
+               if (r.detail or {}).get("page_ink") is not None), None)
+    if pi is None:
+        return None
+    me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
+    return own_head_read(me, pi, ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject))
+
+
+def asked() -> bool:
+    """`OMR_INK_OWNER_ASKED` (ROADMAP 2.373), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
+    import os
+    return os.environ.get(ENV_ASKED, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def claims_by_page_stroke(claim_rows: Iterable[Any], *, own: Sequence[str] = ()) -> Dict[int, List[Tuple[str, str]]]:
+    """`{page stroke ordinal: [(owner, claim row id), ...]}` from `Q.CLAIMED_AREA` rows (dicts or rows) that NAME their page strokes, READ, not a trace,
+    not one of `own`. Pure."""
+    out: Dict[int, List[Tuple[str, str]]] = {}
+    for r in claim_rows:
+        d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
+        rid = r.get("id") if isinstance(r, dict) else getattr(r, "id", "")
+        owner = str(d.get("owner") or "")
+        if not owner or owner in TRACE_OWNERS or owner in own or d.get("standing", "READ") != "READ":
+            continue
+        for x in d.get("page_strokes") or ():
+            o = int(x[0] if isinstance(x, (list, tuple)) else x)
+            lst = out.setdefault(o, [])
+            if (owner, rid) not in lst:
+                lst.append((owner, str(rid)))
+    return out
+
+
+def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List[Tuple[str, str]]]) -> Optional[Dict[str, Any]]:
+    """The rule above, pure. `page_ink` = the box's `[[page stroke, px, line], ...]`; `owners` = `claims_by_page_stroke`. Returns None (no earlier claim
+    holds any of the box's ink) or `{owner, share, held_px, own_px, refuse, margin, claims}`: `own_px` = the box's ink less the LINES no claim holds;
+    `share` = the leading owner's px / own_px; `refuse` = share > `MOSTLY`."""
+    held: Dict[str, int] = {}
+    ids: Dict[str, List[str]] = {}
+    own_px = 0
+    for e in page_ink or ():
+        o, px = int(e[0]), int(e[1])
+        line = len(e) > 2 and bool(e[2])
+        ws = owners.get(o) or []
+        if line and not ws:
+            continue                                   # the head's own stem, a barline no claim holds: not the box's ink, not the claim's
+        own_px += px
+        for k in {w[0] for w in ws}:
+            held[k] = held.get(k, 0) + px
+            ids.setdefault(k, []).extend(w[1] for w in ws if w[0] == k and w[1] not in ids.get(k, []))
+    if not held or own_px <= 0:
+        return None
+    k = max(sorted(held), key=lambda t: held[t])
+    share = held[k] / float(own_px)
+    return {"owner": k, "share": round(share, 3), "held_px": held[k], "own_px": own_px, "refuse": share > MOSTLY,
+            "margin": round(share - MOSTLY, 3), "claims": ids[k]}
+
+
+def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None, *,
+        strokes_of: Any = None, refused_as_head: Any = None, register_ruled: Iterable[str] = ()) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.373, ADJUDICATE: the one question for one box, read from its decision's own evidence (it must declare `Q.GLYPH_STROKES` and
+    `Q.CLAIMED_AREA`): the box's ink by page stroke, and every page claim filed on its page, staff or cell. None with the flag off, or where the box has
+    no `page_ink` fact (a record gathered before 2.373: said in `missing`, never read as "nothing claimed").
+    r3: `register_ruled` = the claim row ids the register's rule table already ruled on for this box (its finding's `used`): never asked again here; and
+    a head box the page head reader read (`own_head_read`) sets aside every claim but a rest's, a whole rest's or a barline's (module section above)."""
+    if not asked() or box_row is None:
+        return None
+    from .record import Q, Scope, Subject
+    # the decider may read its own declared rows and hand them in (`strokes_of(subject)`, `refused_as_head(subject)`), so its `wants` are read in its body
+    if strokes_of is None:
+        strokes_of = lambda s: ev.rows(Q.GLYPH_STROKES, subject=s)                                       # noqa: E731
+    if refused_as_head is None:
+        refused_as_head = lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s)                  # noqa: E731
+    gs = strokes_of(box_row.subject)
+    pi = next((((r.detail or {}).get("page_ink")) for r in gs if (r.detail or {}).get("page_ink") is not None), None)
+    if pi is None:
+        return {"missing": "page_ink", "refuse": False}
+    if claims is None:
+        claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)
+    # a claim must be right before it is obeyed (module section above): a claim filed from boxes (a page head claim's `members`) is set aside where
+    # every one was refused as a head, or one is a twin of this box on the same ink
+    me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
+    under = {int(e[0]) for e in pi}
+    kept, set_aside = [], []
+    head_read = own_head_read(me, pi, claims) if family == "head" else None      # r3: the page head reader read this box's own oval
+    for c in claims:
+        d = c.detail or {}
+        if not under & {int(x[0] if isinstance(x, (list, tuple)) else x) for x in (d.get("page_strokes") or ())}:
+            continue                                   # a claim on none of this box's ink: nothing to ask of it
+        if head_read is not None and str(d.get("owner") or "") not in OWN_KINDS.get(family, ()) + NOT_SET_ASIDE_BY_A_HEAD_READ:
+            set_aside.append([c.id, str(d.get("owner") or ""), "own_head_read"])
+            continue                                   # r3: a head that touches the mark; the shared ink is both marks'
+        members = [m for m in (d.get("members") or ()) if str(m) != me]
+        if not members or str(d.get("owner") or "") in OWN_KINDS.get(family, ()):
+            kept.append(c)
+            continue
+        refused, ink = set(), {}
+        for m in members:
+            try:
+                ms = Subject.from_key(str(m))
+            except Exception:
+                continue
+            v = refused_as_head(ms) if family != "head" else None
+            if v is not None and v.value is True:
+                refused.add(str(m))
+            mi = next((((r.detail or {}).get("page_ink")) for r in strokes_of(ms)
+                       if (r.detail or {}).get("page_ink") is not None), None)
+            if mi is not None:
+                ink[str(m)] = mi
+        why = claim_not_obeyed(members, pi, ink, refused, [x[0] if isinstance(x, (list, tuple)) else x for x in (d.get("page_strokes") or ())])
+        if why is None:
+            kept.append(c)
+        else:
+            set_aside.append([c.id, str(d.get("owner") or ""), why])
+    # r2: the register's AREA claims, asked by ink (a stroke all of whose ink is inside) -- r3: never one the register already ruled on for this box
+    # (its rule table is that claim's answer: a word over a stemmed head narrows, 2.221), never over a head the page head reader read
+    ruled = {str(x) for x in register_ruled or ()}
+    if head_read is None:
+        kept = kept + area_claims_by_ink(pi, [c for c in claims if str(getattr(c, "id", "")) not in ruled])
+    else:
+        set_aside.extend([a["id"], a["detail"]["owner"], "own_head_read"] for a in area_claims_by_ink(pi, claims))
+    got = box_on_claimed_ink(pi, claims_by_page_stroke(kept, own=OWN_KINDS.get(family, ())))
+    if got is not None:
+        got["glyph_strokes"] = [r.id for r in gs]
+        if set_aside:
+            got["set_aside"] = set_aside
+    elif set_aside:
+        got = {"refuse": False, "set_aside": set_aside}
+    return got
+
+
 def _wants():
     from .record import Q
     return (Q.PAGE_STROKE, Q.STROKE, Q.GLYPH_STROKES, Q.GLYPH_BOX, Q.CLAIMED_AREA), (Q.STROKE_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DURATION)

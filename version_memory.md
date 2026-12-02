@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-02 -- ROADMAP 2.373 landing (rounds 1-3): `OMR_INK_OWNER_ASKED` and `OMR_SLASH_OWNS_ITS_INK` default ON
+
+The one ink gate (`ink_owner.ask`: a head, rest, accidental or dot box whose own ink is mostly an earlier page claim's is refused by that mark, by ink) and the slash that owns the strokes on its line are ON. Round 3: a head the page head reader read stays a head where it touches a slash, sharp or word; a claim the register already ruled on is never asked again. Sample check on the exported files: judged right->wrong 0, unwritten->wrong 0, Sean's six half notes written, every removal a judged not-note. Default test `FlagsDefaultOn` in `test_ink_owner_asked_2_373.py`; flags doc rows ON; flow_map regenerated. Owed, in the ROADMAP row: a tie read as a slash, word boxes, rests, seven deciders.
+
 ## 2026-12-01 -- ROADMAP 2.369 round 3 landing: four arc flags ON (`OMR_ARC_SECOND_IS_NOT_BETWEEN`, `OMR_ARC_END_AT_STEM_INK`, `OMR_ARC_END_AT_REACHED_COLUMN`, `OMR_ARC_OWN_END_IS_NOT_A_NOTE`)
 
 Merged `lane-2.369-r3` (holds round 2); the four flags default ON (deny-list), `docs/flags-2026-09.md` rows, default tests; the 2.338 / 2.358 / 2.369-r1 arc-end tests pin the new flags OFF. Measured on the branch, not at landing: Litolff ties +10 slurs +13 -5, Brahms ties +8 slurs +2 -6, red bars unchanged, judged right->wrong 0, Sean's judged whole arcs right 37 -> 41. Also registered `claim_order_replay.py` in `reach.NOT_A_STAGE` (2.378 stage 4b left it out; eight registry tests were red on main). Round 4 not landed.

@@ -1,0 +1,57 @@
+ROADMAP 2.373 r3 -- the six half notes the claimed-ink gate removed (Sean's sheet 2026-12-01, out/print/claimed-ink/gate_removes_r2_9.png). STAGED, ADJUDICATE.
+Branch lane-2.373-r3 (lane-2.373 + origin/main). Flags OFF: OMR_INK_OWNER_ASKED, OMR_SLASH_OWNS_ITS_INK.
+
+CAUSE (from the ON arm's own rows, out-2.373/work/*.on.mini-record.json + *.on.gathered.record.json of the 2026-12-01 measure)
+  Five of the six (Litolff p4 glyph/4/0/3/1/3, /0/7, /1/2; p8 glyph/8/0/5/14/1, /12/1): refused `claimed_by:page_claim`, ink_owner owner WORD, share
+  0.75-1.0. The claim is an OCR word box filed as an AREA by cv_page_claims: p4 obs:107869 = the "Fag." margin label's box [265,808,721,962], which runs
+  from the margin into bars 1-2 of the staff; p8 obs:191235 = "sempre A" [1613,1247,1871,1330] (a note read as the letter A). The gate reached it through
+  r2's `area_claims_by_ink` (a page stroke wholly inside the area is held). But the register's rule table had ALREADY ruled on that same claim for that same
+  box: 2.221, a word over a head a stem stands on NARROWS (written blue, both readings), never drops -- the OFF arm's verdict for each is
+  `claim_narrowed:word` (`word_over_a_stemmed_head`, citing the same row). The gate asked the claim a second time without the register's rule.
+  The sixth (p4 glyph/4/0/4/8/5, tile 4, C5 half tied both ways): refused by the page LEDGER (claim_final via ink_consult, ON in both arms), tremolo
+  share 0.725. The page tremolo reader (both arms) reads a "stem_slash" there: the tie leaving the hollow head along the stem (centreline 1633,1031 ->
+  1662,1014). With OMR_SLASH_OWNS_ITS_INK the slash owns page strokes 2582 (the head's lower-left rim) + 2588 (top rim fused with the tie) + 2654; the head
+  is on a line, so its rim is cut into pieces and no piece encloses paper alone (hole_share 0 each), so the "never a rim" rule never fired; the claim's
+  rectangle grew to y 1045 and took the head's third piece (2624) too. The page head reader HAD read this box as a head oval (obs:108274, members
+  [glyph/4/0/4/8/5], page strokes [2624]).
+  Both sides on Sean's judged marks present in these records (fixture tools/omr/tests/fixtures/ink_owner_judged_2_373_r3.json): 4 of the 6 real heads
+  carry their own page head reading; 0 of 16 judged not-notes (12 accidental/slash pieces of the 11-30 sheet, the natural on a barline, the Brahms p12
+  slash, the two stems boxed as rests) carry one. The head's own interior white (hole_share) does NOT separate them: 0.0-0.16 on the six, 0.048 on 11-30
+  tile 4 (part of a sharp and a natural) -- not used.
+
+PROCESS LESSON
+  One claim asked twice by two rules gives two answers: r2 added a second path to the register's AREA claims (by ink) and it silently overrode the
+  register's own exceptions for the same claim on the same box. And "most of its ink is another mark's" cannot tell a PIECE of a mark from a whole head
+  that TOUCHES the mark (a tie, a sharp, a word box) -- a share test needs the positive reading of the mark it would remove.
+
+WHICH RULE WAS WRONG, AND WHAT IT IS NOW (ink_owner.py r3 section)
+  Wrong: r2 "the register's area claims asked by ink", applied to every area claim. Now: a claim the register's rule table already ruled on for this box
+  (its finding's `used`) is its answer and is never asked again here.
+  Wrong: "a box mostly on a slash's / accidental's / word's claimed ink is that mark's", with no look at whether a head was read there. Now: a notehead the
+  page head reader read as its own oval is still a head where it touches a slash, a sharp or a word -- the ink they share belongs to both (Sean 12-01
+  "Both marks"); another mark's claim removes a note only where no head was read there. NEVER: a rest's, a whole rest's or a barline's claim set aside
+  this way (head against rest stays the 2.142 shape rule's); never a head removed because the strokes it is made of are mostly another mark's.
+  Wired in two places, both under OMR_INK_OWNER_ASKED: `ink_owner.ask` (the gate) and the head decider's page-ledger refusal (`head_read_sets_aside`),
+  which names the set-aside claim and the head reading in `ink_owner_set_aside`.
+
+MICRO TESTS (one saved page at a time, ADJUDICATE..EXPORT on the measure's ON gather, page + plate opening page; three arms on the SAME rows:
+gate off, r2 tree on, r3 tree on; benchmarks/claim-audit-2373/r3/replay_page.py, run_arms.sh, compare.py; work/ not committed)
+  Litolff p4 (r2 -> r3, exported file): tiles 1, 2, 6 WRITTEN again (A-flat3 half m18 tie start, A-flat3 half m17, A-flat2 half m18 tie start; blue, as
+    with the gate off: the register's 2.221 narrowing) and the fourth Fag. head r2 also removed (glyph/4/0/3/0/10, A-flat2 half m17); tile 4 WRITTEN, C5
+    half m25 tied both ways, plain; ties 72 -> 80 (the 8 ties the measure lost: m18->19 x2 stop, m24->25->26). Gate off on the same ON gather: 76 ties,
+    tile 4 not written (the slash claim made at GATHER refuses it through the ledger whatever the gate). Tile 8 (stem boxed as a quarter rest m44) still
+    REMOVED. r3 vs gate off: only those two places differ.
+  Litolff p8: tiles 3, 7 WRITTEN (C4 half m31, C-sharp4 half m29, blue as gate off); ties 64 = 64. r2 and r3 both write one note gate-off does not:
+    glyph/8/1/1/0/5 D6 quarter m39 (beside two D6 eighths; their blue goes plain) -- an r2 change, unjudged, DOUBTFUL.
+  Litolff p2: tile 9 (natural on a barline) still REMOVED; r2 == r3 (no change).
+  Brahms p12: tile 5 (tremolo slash) still REMOVED; r2 == r3.
+  Litolff p6: Sean's 11-30 tiles 1-5 (sharp pieces) all still REMOVED; their real notes take the sharp (blue).
+  Unit controls (test_ink_owner_head_read_2_373_r3.py, 11 tests, real rows): the r2 measure removes the five word heads; r3 keeps all six; 10 of the
+    judged not-notes the r2 gate refused are refused by r3 with the same owner; 0 of 16 not-notes carry a head reading.
+  Tile 24 (Litolff p13 eighth rest): p13 is not in the measure's gather; the rest family's path is unchanged by r3 (the head reading is asked for heads
+    only, register_ruled is empty for rests) and test_rest_twin_by_ink_2_373_r2 passes.
+
+OWED: rests asking the gate still re-ask the register's area claims (no rest case found; not changed). The slash reader still reads a tie leaving a
+half note on its stem as a stem slash (both arms; tile 4 is kept by the head reading, not by fixing the slash) -- a GATHER fix, needs a one-page gather.
+Two of the six are kept by the register's word narrowing only (no head reading): blue, as with the gate off. The word areas themselves are over-wide
+(an OCR box over music) -- a claim-maker fix for the word reader, not done. Whole-sample run of r3 ON not done (machine rules).

@@ -235,6 +235,55 @@ def own_strokes(slash: Dict[str, Any], boxes: Sequence[Sequence[float]], kinds: 
     return out
 
 
+ENV_BY_INK = "OMR_SLASH_OWNS_ITS_INK"
+#: ROADMAP 2.373: a page stroke is the slash's ink where more than this share of its own ink lies ON the slash's line (its centreline, half its thickness either side)
+ON_LINE_MIN = 0.5
+
+
+def owns_by_ink() -> bool:
+    """`OMR_SLASH_OWNS_ITS_INK` (ROADMAP 2.373), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV_BY_INK, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def own_strokes_by_ink(slash: Dict[str, Any], pm: Any, stem: int) -> List[int]:
+    """ROADMAP 2.373 (flag `OMR_SLASH_OWNS_ITS_INK`): the page strokes the slash's ink owns, BY INK -- a stroke that is not the stem, not a vertical or a rule,
+    that encloses no paper (a slash is a solid line: a hollow head's rim around its hole is never slash ink -- Sean's slash sheet tile 4, a half note whose
+    rim `own_strokes` gave the slash because its BOX lay half inside the slash's box), and more than `ON_LINE_MIN` of whose own ink lies on the slash's
+    line (the slash's tip the box test never named is its ink too -- tile 1). Never by box overlap."""
+    import numpy as np
+    cl, th = slash.get("centreline"), float(slash.get("thickness_px") or 0.0)
+    if not (isinstance(cl, (list, tuple)) and len(cl) == 4) or th <= 0:
+        return []
+    x0c, y0c, x1c, y1c = (float(v) for v in cl)
+    L = float(np.hypot(x1c - x0c, y1c - y0c))
+    if L <= 0:
+        return []
+    s = float(pm.scale)
+    half = th / 2.0 + 1.0 / s                         # half the slash's thickness, one map pixel of edge
+    sx0, sy0, sx1, sy1 = (float(v) for v in slash["box"])
+    pad = th
+    out = []
+    for i, st in enumerate(pm.strokes):
+        if i == stem or st.kind in ("vertical", "barline"):
+            continue
+        bx, by, bw, bh = (float(v) for v in st.box)
+        if bx > sx1 + pad or bx + bw < sx0 - pad or by > sy1 + pad or by + bh < sy0 - pad:
+            continue
+        if st.hole_share is not None and float(st.hole_share) > 0.0:
+            continue
+        m, mx, my = pm.masks[i]
+        ys, xs = np.nonzero(m)
+        if xs.size == 0:
+            continue
+        px, py = (mx + xs + 0.5) / s, (my + ys + 0.5) / s
+        t = ((px - x0c) * (x1c - x0c) + (py - y0c) * (y1c - y0c)) / (L * L)
+        dist = np.abs((px - x0c) * (y1c - y0c) - (py - y0c) * (x1c - x0c)) / L
+        on = (dist <= half) & (t >= -half / L) & (t <= 1.0 + half / L)
+        if float(on.mean()) > ON_LINE_MIN:
+            out.append(i)
+    return out
+
+
 def claim_area(box: Sequence[float], won: Sequence[Sequence[float]]) -> List[float]:
     """ROADMAP 2.335 (under `OMR_SLASH_STEM_CORE`): the claim's rectangle `(x0, y0, x1, y1)` reaches every page stroke the slash owns. The cell settle
     gives a cell stroke to a layer claim only where the stroke lies wholly inside the rectangle, and the tracked box can stop a pixel short of the
@@ -309,7 +358,7 @@ def gather_page_tremolo(log: Any, pws: Any, cells: Sequence[Any], local: Dict[in
         return res
     slashes, reasons = res
     for s in slashes:
-        won = own_strokes(s, boxes, kinds, s["stem"])
+        won = own_strokes_by_ink(s, pm, s["stem"]) if owns_by_ink() else own_strokes(s, boxes, kinds, s["stem"])   # ROADMAP 2.373
         area = claim_area(s["box"], [boxes[i] for i in won]) if stem_core_enabled() else [float(v) for v in s["box"]]
         log.observe(sub, Q.CLAIMED_AREA, won, reader=READERS.CV_PAGE_TREMOLO, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
                     how="stem_slash", page_strokes=won, contested=[], area=[round(float(v), 1) for v in area], centreline=s.get("centreline"), stem=s["stem"],
