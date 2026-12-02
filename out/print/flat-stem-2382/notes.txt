@@ -30,3 +30,28 @@ PRIOR WORK (what the old system did here / tried and dropped). LEGACY had no rul
   (a lone blob that is not the glyph's size); 2.238 OMR_OWNER_SHAPE vetoed boxes whose shape failed their class; 2.373 OMR_INK_OWNER_ASKED refuses a
   head/rest/accidental box whose own ink an earlier page-wide reader claimed (it never asks what a flat touches). Dropped: nothing for this
   case; the class cannot bound the ink (2.242: double-sharp boxes hold naturals and sharps), which is why this rule asks the ink and only of a flat.
+
+COUNT (step 0, `count.py` / `count.json`, the 20261127-night gather rows, 24 Brahms + 16 Litolff pages; the pure rule on each cell's strokes, no area
+  claims, so key-signature flats show as hits here that the real settle gives to the key area): of ~7,100 Brahms and ~2,000 Litolff accidental boxes,
+  3,471 are `accidentalFlat`; the rule reaches 18 of them (13 Brahms, 5 Litolff) = 0.5%. Looked at ALL 18 on `hits_flat.png` (our look, not Sean's):
+  Brahms 12 of 13 and about 2 of the 5 Litolff are an eighth (head + stem + flag) boxed as a flat (the premise holds); 1 Brahms (p6 6/1/6/2) is a
+  natural sign standing against its head (a real accidental, bars 0.25-0.38 sp thick) and ~3 Litolff are flats of the key signature / after the clef
+  (the key area owns that ink, so the settle leaves them alone). The natural is kept by a NEVER added after the look: a bar across the strokes
+  (a thick horizontal) is not a flat; real-cell control `test_a_natural_against_its_head_is_not_released` (fails without the guard).
+  Other classes (sharp / natural / double sharp / key flat) reached by the same chain test: 19, NOT asked by the rule (it is Sean's ruling about a flat).
+  The free side: `free_flat_10-1-2-3-5.png` (a real flat, no head's ink on it) stays a flat: control `test_a_free_standing_flat_stays_a_flat`.
+  NOT looked at: flats that stand close to a head and touch nothing (not reached by the rule by construction). Nothing here is Sean-judged.
+  (The first count had a page-index bug -- system read as page -- found by its own implausibly low total and fixed before any number was used.)
+
+EXPORTED FILE, ON vs OFF, adjudicate-only replay of the touched pages (lane_report, tag 20261127-night; OFF = same tree, flag off):
+  Brahms p10 (tile 9): note 10/0/6/2/6 quarter -> eighth (one flag gained, one value changed), plain (decided: the beam count reads the flag on the
+    released ink); the bar's "does not add up: should hold 3, counted 3.5" words are gone (red bars 9 -> 8).
+  Brahms p3 p6 | p4 p5 p14 | p18 p23 p25; Litolff p4 p6 | p12 p14: NOTHING CHANGED in the exported file. Why (looked at p25 glyph 25/0/3/4/24): there the
+    stem-tip reader already counts the hook (`hooks_counted`, an eighth) beside the accidental's claim; the rule changes the file only where the stroke
+    map was the note's only witness (tile 9: a tall head box, no stem found).
+  Judged right->wrong 0 on every chunk (175-235 of Sean's judged tiles per chunk; right->narrowed/gone 0; unwritten->wrong 0).
+  CONTROL LINE: "neither arm reproduces the saved record" on every chunk (4-48 of 2,500-5,800 verdicts differ): the tree is later than the night record
+    (2.372, 2.373 are in); OFF and ON are the same tree, so the ON-OFF differences are the flag's alone.
+  Machine: the lock was held by another lane for 2+ hours; the count (one niced process reading saved rows, no pipeline) and the replays (<= 3 pages,
+    one arm at a time) ran beside it as small checks, not under the lock.
+  Not run: the frozen sample, a whole movement, the fast tier (only test_flat_on_a_head_2_382 + stroke_owner_2_205 + accidental_whole_2_242: 62 passed).
