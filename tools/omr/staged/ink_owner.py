@@ -252,7 +252,11 @@ OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
              # meter, word, bracket, rest and barline ink, the claimants that are never a note's
              # Sean 2026-12-02 (DECISIONS, words touching notes): where a word's or dynamic's ink runs into a notehead, stem, beam or flag the touching
              # ink is the NOTE's -- the mark is still read, so a beam's or flag's claim never refuses it either (and the gate never files a claim)
-             **{f: (f, "head", "stem", "beam", "flag") for f in ("dynamic", "articulation", "ledger", "tuplet", "arpeggiato")}}
+             **{f: (f, "head", "stem", "beam", "flag") for f in ("articulation", "ledger", "tuplet", "arpeggiato")},
+             # a dynamic letter the detector boxed and the word reader ALSO read as a word is one mark read twice (2.383 first measure, Litolff p2: 162 real
+             # p / f / ff / sf removed by "word" claims at 0.8-0.94 of their ink; Brahms 118): the word claim is the dynamic's twin, never its owner. A real
+             # word over a dynamic box stays the register's (`ink_consult`) to rule, as before.
+             "dynamic": ("dynamic", "word", "head", "stem", "beam", "flag")}
 #: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
 GATED_FAMILIES = tuple(OWN_KINDS)
 #: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it

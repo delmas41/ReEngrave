@@ -21,6 +21,8 @@ def test_note_ink_claims_never_refuse_the_five():
 def test_a_slash_or_word_claim_still_refuses():
     for fam in FAMILIES:
         for owner in ("tremolo", "word", "clef", "accidental_ink"):
+            if fam == "dynamic" and owner == "word":
+                continue            # a word reading over a dynamic letter is its twin (first measure: 162 real p/f/ff removed on Litolff p2)
             own = IO.OWN_KINDS[fam]
             got = IO.box_on_claimed_ink([[7, 100, False]], IO.claims_by_page_stroke(_rows(owner), own=own))
             assert got and got["refuse"], (fam, owner)
@@ -31,3 +33,8 @@ def test_flag_is_off_by_default(monkeypatch):
     assert not IO.more_asked()
     monkeypatch.setenv(IO.ENV_MORE, "1")
     assert IO.more_asked()
+
+
+def test_a_word_reading_never_removes_a_dynamic_letter():
+    own = IO.OWN_KINDS["dynamic"]
+    assert IO.box_on_claimed_ink([[7, 100, False]], IO.claims_by_page_stroke(_rows("word"), own=own)) is None
