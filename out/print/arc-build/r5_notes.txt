@@ -31,3 +31,19 @@ replay lock: no OFF/ON number exists yet.
    the hollow head's own inner ink, not a second note. With OMR_ARC_OWN_END_IS_NOT_A_NOTE (ON on main) it binds to the head, which is the right
    binding; the 2.358 control's "never" was wrong about this ink, and the test pins the flag OFF to keep the 2.358 behaviour. NO FIX NEEDED;
    the exported file's tie at this place is to be confirmed in the l10 replays (l10_main vs l10_ownoff).
+
+RESULTS (replays of the 20261127-night saved slices, exported files, main flags; raw in ReEngrave-measure-raw-1202/: arm/, r5_counts.txt)
+  Brahms p15, hairpin flags OFF -> ON (patched slice; r4 flags OFF): slurs 80 -> 80, ties 100 -> 100, notes 645 -> 645, hairpins (wedge tags) 28 -> 42
+  (+7 hairpins); red bars 0 / 0. No false slur in either arm (r4's flag is OFF), the tie stays, the hairpin is written ON.
+  Brahms p4+5, OMR_ARC_ACROSS_SYSTEMS OFF -> ON: no change at all (slurs 150, ties 330, wedges 24). In BOTH arms the "lost slur" p4 m79 -> p5 m80
+  (4/1/2/8/9 -> 5/0/2/0/14) is written as a TIE start/stop across the break: same pitch, so it is the slur-to-tie re-read Sean ruled "All ties"
+  (2026-12-01), not a loss. The trace counted it as a slur lost.
+  Litolff p10 (old tile 18), OMR_ARC_OWN_END_IS_NOT_A_NOTE OFF -> ON: no change in the file (slurs 28, ties 98, notes 725). The 2.358 tile-18
+  tie is not a Sean-judged scored tile of the l10 arms ("not written" rows are step-0 L1 tiles 13/14, unchanged).
+  Brahms p15 m297: the file writes slur 1 start at 4/8 (E-flat3, the boxed lower note) and stop at 5/11 (E-flat3): two same-pitch notes joined
+  by a SLUR (arc 2506-2673, no detector-box witness) where the ink is a tie; and slur 1 D3 (3/9) -> D3 (4/3), also same pitch, a slur. The
+  upper arc over the shared stem (run 046296, witnesses on staff 2 and 3) is not abstained and no note of staff 3 carries its stop: it is likely
+  written onto the staff-2 notes -- NOT TRACED. So the "lost stop at 4/8" is not a plain loss either: that arc and the same-pitch slur/tie kind
+  are the open questions.
+  Judged right->wrong: not scored for the p15/p4+5 arms (`score_judged_arcs` covers Litolff-only tiles in this slice set: "page not run"); 0 changes in
+  the three l10 rows. OWED, not zero-verified.
