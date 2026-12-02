@@ -85,7 +85,7 @@ def test_a_the_derived_sequence_holds_the_readers_at_their_real_relative_positio
     assert lines == sorted(lines)
     # the readers' real order in gather.gather(): barline, the arc trace, the arc claim, the hairpin read, the hairpin claim, ... the header, words, the page claims
     want = ["gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim", "gather_meter_object",
-            "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim",
+            "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim", "gather_key_object", "gather_key_change", "gather_clef_slot_claim",
             "gather_page_claims", "gather_page_claim_names", "gather_page_claim_boxes", "gather_page_tremolo", "gather_page_accidental_ink",
             "file_one_claims", "gather_page_stems", "gather_page_beams", "gather_page_arcs"]
     assert got == want

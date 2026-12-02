@@ -1,0 +1,2 @@
+brahms p10 10/0/6/2  flag gained eighth
+brahms p10 10/0/6/2  value changed eighth (was quarter)

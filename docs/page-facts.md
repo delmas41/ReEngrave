@@ -187,6 +187,7 @@ machine-readable form.
 - **Every beam lies within one bar** (Sean, 2026-11-04: *"Every beam is within a bar - horizontal is easy. Vertical is hard because beams can be outside of a cell or show up in multiple cells."*; scope: both acceptance plates, Brahms and Litolff): a beamed group never crosses a barline, so a beam's joined stems are in one bar. The hard direction is VERTICAL: a beam can stand above or below its own cell, or appear in two cells' padded crops; read it on the page and dedupe by page stroke, never trust one cell's piece (ROADMAP 2.260c M4).
 - An articulation belongs to the note whose notehead side faces it, opposite
   the stem (ROADMAP 2.12f).
+- **A flat never carries a notehead** (Sean 2026-12-02: *"A flat never carries a notehead."*; scope: general). A flat-shaped mark joined by ink to a notehead is that note's stem and flag (an eighth), never an accidental.
 - **A hairpin begins where it is printed in the bar, whatever the ties do**
   (Sean, 2026-12-01, asked "when a tie ends exactly where a hairpin starts, does
   the hairpin always begin on that tied note?": *"the hairpin begins wherever it
@@ -385,6 +386,17 @@ machine-readable form.
   stem, barline or letter it crosses -- ours to extend to nothing else). Neither mark loses the
   patch to the other, and a check must not call it claimed twice; NEVER more than the crossing
   itself. Nothing is built on this yet (ROADMAP 2.378 stage 4/5).
+
+- **Where a word's or dynamic's ink runs into a notehead, stem, beam or flag, the touching ink is the NOTE's; the word gives it up** (Sean,
+  2026-12-02: *"My gut is that it should go to whichever symbol would be harder to read without the ink. Since words are pretty
+  easy to read, I think they should give up the ink?"*; asked, on the sheets `out/print/word-touches-note/touching-1.png` and
+  `touching-2.png`: "where the tail of an *f* runs into a stem, is that bit of ink the stem's, the letter's, or both?"; the reading
+  put back to him and confirmed *"Yes"*; SCOPE: a printed word or dynamic and the notehead, stem, beam or flag its ink touches).
+  The word is still read and written, from its shape and the letters that stand clear. His principle, general: contested ink
+  goes to the mark that would be harder to read without it. NEVER a reason to drop the word; NEVER applied to a slur or tie
+  crossing a stem, barline or letter (the fact above: both marks). Count: 144 of 1,742 words, dynamics and names on 30 saved
+  pages touch a note part by ink (`benchmarks/claim-order-2026-12/FINDINGS.md` "Words touching notes"). Nothing is built on
+  this yet (ROADMAP 2.378 stage 5).
 
 - **Staff lines and barlines are seen first, and where a later mark overlaps a barline the overlapping ink is the LATER mark's**
   (Sean, 2026-12-01: *"I would want things like staff lines and bar lines to be seen first, but where

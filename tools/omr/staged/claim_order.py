@@ -245,6 +245,9 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
     Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "ink", ("key_signature",), 0, True,
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
+    Claimant("key_change", "a key change printed inside the line (read once per system)", ("key_signature",), "gather_key_change", GATHER, "rect", ("key_signature",), 0,
+             True, flag="tools.omr.staged.key_change:enabled", key_kind="obs", needs=("key_claim",), row_reader="cv_key_change",
+             note="ROADMAP 2.380 (ON since 2026-12-02): a group read clean at a bar's opening claims the rectangle of its own marks, standing READ"),
     Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "ink", ("clef",), 0, True,
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
              row_reader="cv_clef_slot_claim"),
@@ -356,7 +359,7 @@ NAMES: Tuple[str, ...] = tuple(c.name for c in CLAIM_ORDER)
 #: (the calls under `if _own_order:`) and asks it to be this one.
 HEADER_ORDER_WITH: Tuple[str, Tuple[str, ...], Dict[str, Tuple[str, ...]]] = (
     "tools.omr.staged.header_ink:enabled",
-    ("clef", "column", "key_claim", "key_object", "clef_slot", "meter_object"),
+    ("clef", "column", "key_claim", "key_object", "key_change", "clef_slot", "meter_object"),
     {"key_object": ("clef",), "meter_object": ("clef", "key_signature")},
 )
 
@@ -409,7 +412,7 @@ ACCEPTED_GAPS: Dict[str, Gap] = {
         ("c:clef>bracket", "c:clef>key_signature", "c:clef>leading_column")),
     "clef_reads_barline_ink": Gap(
         "The clef is read from the raw page, so a barline's ink beside a bass clef can be read into the clef; the clef reader never asks the barline's claim "
-        "(the fix, barline ink handed to the clef reader as a mask, is built and OFF on lane-2.376).",
+        "(the fix, barline ink handed to the clef reader as a mask, `OMR_BARLINE_INK_FIRST`, is ON since 2026-12-02; the order list does not yet carry that ask).",
         "ROADMAP 2.376; FINDINGS B.4.3",
         ("d:clef>barline",)),
     "slur_trace_before_header_marks_and_words": Gap(

@@ -1,0 +1,87 @@
+brahms   colour_changed glyph/10/0/6/2/5       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/15/0/3/3/10      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/15/1/3/5/19      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/16/0/4/10/0      (1.5, 'plain') -> (1.5, 'blue')   (written -> written)
+brahms   colour_changed glyph/16/1/7/6/14      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/19/1/1/6/16      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/2/0/0/2/20       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   gained         glyph/2/1/10/0/5       None -> (0.5, 'plain')   (chord_value_undecided -> written)
+brahms   gained         glyph/2/1/10/0/7       None -> (0.5, 'plain')   (chord_value_undecided -> written)
+brahms   gained         glyph/2/1/10/0/8       None -> (0.5, 'plain')   (chord_value_undecided -> written)
+brahms   gained         glyph/2/1/10/0/9       None -> (0.5, 'plain')   (chord_value_undecided -> written)
+  census brahms p2: {'value_undecided': 17, 'no_pitch': 0, 'dropped_at_render': 2, 'owned_no_twin': 0, 'clipped': 8, 'too_narrow': 18, 'other': 3} -> {'value_undecided': 13, 'no_pitch': 0, 'dropped_at_render': 2, 'owned_no_twin': 0, 'clipped': 8, 'too_narrow': 18, 'other': 3}
+brahms   colour_changed glyph/23/1/11/3/9      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/23/1/2/4/16      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   colour_changed glyph/3/1/13/5/2       (1.5, 'plain') -> (1.5, 'blue')   (written -> written)
+brahms   colour_changed glyph/4/0/0/6/9        (1.5, 'plain') -> (1.5, 'blue')   (written -> written)
+brahms   colour_changed glyph/4/0/2/7/13       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   value_changed  glyph/4/1/12/8/12      (1.0, 'plain') -> (0.5, 'blue')   (written -> written)
+brahms   colour_changed glyph/4/1/12/8/13      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+brahms   value_changed  glyph/4/1/12/8/16      (1.0, 'plain') -> (0.5, 'blue')   (written -> written)
+brahms   value_changed  glyph/4/1/12/8/7       (1.0, 'plain') -> (0.5, 'blue')   (written -> written)
+brahms   colour_changed glyph/4/1/12/8/8       (0.5, 'plain') -> (0.5, 'blue')   (written -> written)
+brahms   value_changed  glyph/4/1/12/8/9       (1.0, 'plain') -> (0.5, 'blue')   (written -> written)
+brahms   colour_changed glyph/5/0/5/0/15       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/12/0/0/4/1       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/12/0/0/5/0       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/12/0/2/11/2      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/13/0/7/10/7      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/13/0/7/14/13     (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/13/1/10/13/3     (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/14/0/1/7/13      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/0/3/18/0      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/1/2/1/5       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/1/2/1/6       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/1/8/7/0       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/1/8/8/1       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/1/8/8/2       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/15/1/8/8/4       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/3/1/1/5/0        (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/0/0/9/1        (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/0/2/10/11      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/0/2/10/7       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/0/5/12/7       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/0/6/12/5       (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/1/1/9/7        (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/6/1/11/11/1      (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+litolff  colour_changed glyph/8/0/8/7/0        (1.0, 'plain') -> (1.0, 'blue')   (written -> written)
+CHANGES: {('brahms', 'colour_changed'): 15, ('brahms', 'gained'): 4, ('brahms', 'value_changed'): 4, ('litolff', 'colour_changed'): 23}
+JUDGED:
+brahms   size9     glyph/10/0/6/2/5     want 0.50   off (1.0, 'plain')   on (1.0, 'blue')
+brahms   5         glyph/12/1/0/0/15    want 1.50   off None   on None
+brahms   15        glyph/15/1/9/5/4     want 1.50   off (1.5, 'plain')   on (1.5, 'plain')
+brahms   6         glyph/16/0/11/1/1    want 1.50   off None   on None
+brahms   23        glyph/18/1/9/6/9     want 1.50   off None   on None
+brahms   21        glyph/19/1/2/2/9     want 1.50   off None   on None
+brahms   1         glyph/2/1/10/0/7     want 0.50   off None   on (0.5, 'plain')
+brahms   3         glyph/2/1/10/0/8     want 0.50   off None   on (0.5, 'plain')
+brahms   14        glyph/2/1/10/0/9     want 0.50   off None   on (0.5, 'plain')
+brahms   10        glyph/21/0/4/3/7     want 1.50   off None   on None
+brahms   7         glyph/22/0/3/1/3     want 1.50   off None   on None
+brahms   17        glyph/23/1/3/3/24    want 1.00   off (1.0, 'plain')   on (1.0, 'plain')
+brahms   4         glyph/24/1/0/8/8     want 0.50   off (0.5, 'plain')   on (0.5, 'plain')
+brahms   24        glyph/3/0/1/3/6      want 1.50   off None   on None
+brahms   11        glyph/3/0/9/4/8      want 1.50   off (1.5, 'plain')   on (1.5, 'plain')
+brahms   22        glyph/4/0/1/10/10    want 3.00   off None   on None
+brahms   13        glyph/4/0/9/9/7      want 1.50   off (1.5, 'plain')   on (1.5, 'plain')
+brahms   8         glyph/5/1/9/6/8      want 1.50   off (1.5, 'plain')   on (1.5, 'plain')
+brahms   19        glyph/5/1/9/7/7      want 1.00   off (1.0, 'blue')   on (1.0, 'blue')
+litolff  21        glyph/12/0/2/5/3     want 1.00   off None   on None
+litolff  P4m367-C  glyph/13/0/3/1/2     want 0.50   off (0.25, 'plain')   on (0.25, 'plain')
+litolff  P4m367-G  glyph/13/0/3/1/7     want 0.50   off (0.5, 'plain')   on (0.5, 'plain')
+litolff  6         glyph/13/1/6/9/6     want 2.00   off None   on None
+litolff  17        glyph/14/0/4/4/0     want 1.00   off None   on None
+litolff  7         glyph/14/0/4/8/1     want 1.00   off None   on None
+litolff  24        glyph/15/0/1/9/1     want 2.00   off None   on None
+litolff  23        glyph/16/0/0/5/1     want 2.00   off None   on None
+litolff  5         glyph/16/0/0/5/2     want 2.00   off None   on None
+litolff  18        glyph/16/1/10/1/1    want 2.00   off None   on None
+litolff  14        glyph/16/1/10/1/3    want 2.00   off None   on None
+litolff  1         glyph/3/0/2/4/4      want 2.00   off None   on None
+litolff  4         glyph/3/0/2/4/6      want 2.00   off (2.0, 'plain')   on (2.0, 'plain')
+litolff  10        glyph/6/1/0/9/9      want 0.50   off (0.5, 'plain')   on (0.5, 'plain')
+litolff  20        glyph/6/1/1/10/7     want 2.00   off None   on None
+litolff  19        glyph/8/0/0/15/4     want 2.00   off None   on None
+litolff  15        glyph/8/0/2/5/0      want 2.00   off (2.0, 'plain')   on (2.0, 'plain')
+litolff  11        glyph/9/0/0/2/1      want 2.00   off None   on None
+litolff  13        glyph/9/0/0/2/4      want 2.00   off (2.0, 'plain')   on (2.0, 'plain')

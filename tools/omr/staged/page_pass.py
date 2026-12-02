@@ -100,7 +100,7 @@ CALLS: Dict[str, Callable[[Ctx], None]] = {
     "gather_claimed_register": lambda c: _g("gather_claimed_register")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
     "gather_key_signature_claim": lambda c: _g("gather_key_signature_claim")(c.log, c.pws, c.cells, c.local, c.detections),
     "gather_key_object": lambda c: _g("gather_key_object")(c.log, c.pws, c.cells, c.local, c.detections),
-    # 2.380 adds here: "gather_key_change": lambda c: _g("gather_key_change")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_key_change": lambda c: _g("gather_key_change")(c.log, c.pws, c.cells, c.local, c.detections),             # ROADMAP 2.380 (landed ON 2026-12-02): after the header key object
     "gather_clef_slot_claim": lambda c: _g("gather_clef_slot_claim")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
     "gather_margin_labels": lambda c: _g("gather_margin_labels")(c.log, c.pws, c.cells, c.local, pdf_path=c.pdf_path, surya_fallback=c.surya_fallback, ocr_fallback=c.ocr_fallback),
     "gather_direction_words": lambda c: _g("gather_direction_words")(c.log, c.pws, c.cells, c.local, c.detections, roster=c.roster, work_id=c.work_id),
