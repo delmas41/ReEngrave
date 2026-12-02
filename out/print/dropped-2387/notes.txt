@@ -1,0 +1,36 @@
+ROADMAP 2.387 -- A NOTE THAT WAS READ IS WRITTEN. STEP 0 (trace, no code). 2026-12-02, lane-2.387, STAGED EXPORT.
+Records: library/_shared-records/{beethoven5-litolff,brahms1-breitkopf}-mvt1-whole-20261130-night.record.json, EXPORT re-run over the saved verdicts (counted_marks.tapped_export), no gather,
+no adjudication, on main be3261aee. Raw: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1202/ (census_dropped.py, trace2.py, *.json).
+
+CAUSE AND PROCESS LESSON
+The premise is stale. `dropped_at_render` (24 Litolff, 58 Brahms) was ONE EXPORT mechanism -- the partial-bar planner's red gap (`_partial_bar_plan`) -- and 2.374 (a) / (a2)
+(`OMR_GAP_UNREAD_ONLY`, `OMR_GAP_MATE_MARKED`, default ON since 2026-12-01) already fixed it. The 2026-12-02 ranking (2.385) read the night's tree; the same saved records exported on
+main give 1 and 4. Lesson: a count off a night's record is a count of that night's EXPORT; before a lane opens on it, re-export the saved record on main (10 minutes, no gather).
+This lane's own claim row (about 24 and 58) was written from the ranking's night-tree table; its own "main tree" table (2385_ranking_main_tree.txt) already said 1 and 4.
+
+HOW MANY REMAIN TODAY (census candidates, one per printed note)
+  Litolff 1   (night tree 24; flags 2.374 OFF on main tree 24)       Brahms 4   (night 58; flags 2.374 OFF on main tree 59)
+  Reproduced two ways: ON = 1 / 4 (equals 2385_ranking_main_tree.txt); OFF (OMR_GAP_UNREAD_ONLY=0 OMR_GAP_MATE_MARKED=0) = 24 / 59 (equals the night's 24 / 58 +1).
+
+SORTED BY WHERE THEY LEAVE (all five the same place)
+  5 of 5: EXPORT `_partial_bar_plan` -> `_gap_row_reasons`, reason `read_head_between_unread_marks` ("an unread box stands on each side of it in its voice, so the size of the span
+  before it is unknown, so its onset is unknown"). The head is DECIDED (pitch and value read); the bar is written as a partial bar (`bars_partial`): the read prefix, a RED
+  bracket + "unread" over the span, nothing supplied. The drop is COUNTED by name (`dropped['read_head_between_unread_marks']`, `notes_in_partial_gaps`, `conservation/in_partial_gaps/places`).
+  Litolff p8 sys1 staff1 cell0 (measure 228, P2)  1 head  glyph/8/1/1/0/5   (unread duration_narrowed boxes at x 1593 and 1908 either side of it, x 1746)
+  Brahms  p2 sys0 staff9 cell1 (measure 24, P10)  2 heads glyph/2/0/9/1/2, /1  (sixteenths: unread boxes at x 1208, 1492, 1796 interleaved with them)
+  Brahms  p3 sys0 staff0 cell3 (measure 41, P1)   2 heads glyph/3/0/0/3/16, /19 (x 787 and 1208; unread at x 313/321 and 1464; 16 is a GUESSED value, 19 read)
+  Nothing here is a twin, a voice, a chord-grouping, a bar overflow or a tie/tuplet path. (Of 57 Litolff / 19 Brahms heads whose fate is "written" and that my first filter did not find
+  among single-key stamps, 56 / 15 ARE in the file under a stamp that carries several glyph keys -- a chord or unison note; only 1 / 4 are not.) No `raise`, no silent drop: each is a
+  named, counted refusal inside a red-marked bar.
+
+CROPS (one cause) crop_litolff_p8_bar228.png (red box = the read head; unread heads either side in the same cluster), crop_brahms_p2_bar24.png (two read sixteenths, red boxes; the unread
+  sixteenths between them are the ledger-line notes). The onset is genuinely unknown to EXPORT: the unread values are narrowed (quarter/eighth/sixteenth), and a bar sum may only CONFIRM.
+
+SEAN'S JUDGED DROPPED NOTES (his two sheets, out/print/ledger-sheets/answers_dropped_at_render_{litolff,brahms}.json; 22 real notes Litolff (2 tiles are not notes), 24 Brahms),
+matched by glyph key in the exported file's `rg` stamps, same saved records:
+  flags 2.374 OFF (the night's EXPORT):  Litolff 2 of 22 written,  Brahms 0 of 24 written
+  main today (2.374 ON):                 Litolff 21 of 22 written, Brahms 24 of 24 written  (the one left is tile 15 above, a named gap drop)
+  Exported file, same records: Litolff <note> 11845 -> 11871, red "unread" gap marks 255 -> 247; Brahms <note> 23534 -> 23616, 232 -> 203.
+
+DECISION (manager's): premise contradicted by the tree -- no fix built, no flag added. Left to Sean: whether a read head dropped for an unknowable onset should be drawn as a red "unread note"
+spot at its own x (the 2.333 spot mechanism already does this for refused heads; a head with fate `written` dropped in a gap does not get one). 5 notes on two plates; each is already inside a red bar.
