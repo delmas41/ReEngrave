@@ -1,0 +1,33 @@
+ROADMAP 2.369 r5 (with 2.377), STEP 0 -- STAGED, page arc reader (GATHER) then ADJUDICATE binder. Written before any code; crops under
+/Users/seanjohnson/Desktop/ReEngrave-measure-raw-1202/crops and trace_crops. Replays (r5_run.sh) are QUEUED behind another lane's gather on the
+replay lock: no OFF/ON number exists yet.
+
+1. BRAHMS p15 s1 staff 4, "a tie followed by a hairpin" (Sean). INK: a tie under a note, and from the tie's right end the lower arm of a
+   hairpin (decrescendo) leaving at a shallow angle; the two touch, so they are one connected ink stroke. WHICH STAGE: GATHER, twice.
+   The hairpin reader refuses the joined shape (bent outline), so nothing claims the arm; the arc trace then follows the tie onto the arm and
+   returns one run. ADJUDICATE then does the right thing with what it was handed (r4's flag wrote a slur G2->A-flat2 because the run's far end
+   stood at a note). This is exactly what lane-2.377 fixes (OMR_HAIRPIN_ARMS reads the hairpin by its two arms; OMR_ARC_STOPS_AT_HAIRPIN ends
+   the arc where the hairpin's ink begins) -> NOT REBUILT: lane-2.377 merged onto current main (d460a26fb), r4's OMR_ARC_OTHER_LINE_IS_NOT_A_NOTE
+   left OFF and nothing here needs it; 50 arc/hairpin tests pass on the merged tree.
+
+2. THE TWO REAL SLURS LOST (trace-overnight-1130-losses notes: Brahms P3 m79->m80 across the p4->p5 break, and P4 m297 stop at 15/1/3/4/8).
+   Looked at (trace crops + page raster):
+   a) p4 -> p5: on p4 the slur leaves a lower head and runs to the right end of the staff at the system (and page) edge; p5 picks up at the
+      left of the next page. INK: one slur across a page turn. The old night wrote it by the detector-box tie path; with 2.369 every run is a
+      page run, and the page runs on both sides are "abstained: system_edge" (the trace notes say so for both nights). WHICH STAGE: EXPORT/
+      binder join -- the join across a system edge is OMR_ARC_ACROSS_SYSTEMS (OFF since 2.271); to be measured ON on pages 4+5.
+   b) p15 m297: a two-voice staff (stem-up notes with slurs above, stem-down notes with arcs below). INK: the boxed note is a lower-voice head
+      fused to its stem; its arc leaves it to the right under the staff, crosses a barline and a stem, and ends at the next lower note. The
+      reader traces THROUGH the barline (run 2506-2673 ends at the next note's stem, the next arc starts at 2810) -- so these are two separate
+      arcs, NOT one arc split at a barline (2.379's step 0 also found 0 barline splits in five pages). The lost mark is a slur STOP at 4/8; the
+      slur that would end there is the upper-voice arc whose end lies over the stem both voices share. WHICH STAGE: not yet shown; needs the
+      per-run binder verdict from the p15 replay (arm p15_off). NOT NAMED until then.
+   PROCESS LESSON (three causes briefed wrong this week): the first crop shows a mark; only the neighbouring runs and the shared stem show what
+   the slur stops at.
+
+3. OLD ARC SHEET TILE 18 (the 2.358 sheet-1 tile; Litolff p10 system 1 staff 3, tie over a half-note dyad; ink head glyph/10/1/3/0/13; key
+   out/print/2.358-key.json; Sean judged it a tie). INK: a tie over two hollow half heads. The "other unread ink" the old control (never) kept
+   as a refusal is obs:074722, a 7x14 px stroke at (533,2530) lying INSIDE the left head's box next to where the tie's own line begins: it is
+   the hollow head's own inner ink, not a second note. With OMR_ARC_OWN_END_IS_NOT_A_NOTE (ON on main) it binds to the head, which is the right
+   binding; the 2.358 control's "never" was wrong about this ink, and the test pins the flag OFF to keep the 2.358 behaviour. NO FIX NEEDED;
+   the exported file's tie at this place is to be confirmed in the l10 replays (l10_main vs l10_ownoff).
