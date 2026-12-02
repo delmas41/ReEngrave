@@ -1132,6 +1132,23 @@ def fine_of(family: str) -> str:
     return f if f in FINE_BIT else "other"
 
 
+def label_reads_one_mark(label: str) -> bool:
+    """ROADMAP 2.378 stage 6b. Of a `two kinds` label ("accidental+key"): can its kinds be ONE mark read twice? True when the claimants of the kinds (`claim_order.CLAIM_ORDER`
+    by the families they file) share none and some pair of them reads one mark (`claim_order.same_mark`): the detector's accidental box and the key claim on a key accidental. This
+    ledger holds kinds, not claimants, so it can only say "can be"; the bench's settle dump (`claim_order_marks.meetings`) counts exactly. Two kinds one claimant files
+    (head and ledger, the head_ledger box) are never one mark here. A count of the label; decides nothing."""
+    from . import claim_order as CO
+    kinds = [k for k in label.split("+") if k]
+    who = [{c.name for c in CO.CLAIM_ORDER if any(fine_of(f) == k for f in c.families)} for k in kinds]
+    if len(who) < 2 or any(not w for w in who):
+        return False
+    for i in range(len(who)):
+        for j in range(i + 1, len(who)):
+            if who[i] & who[j] or not any(CO.same_mark(a, b) for a in who[i] for b in who[j]):
+                return False
+    return True
+
+
 @dataclass
 class LedgerStroke:
     """What the page ledger's answer is for ONE cell stroke: the standing kinds (fine), where each one's claim comes from (`ledger` = a page-wide register
@@ -1709,6 +1726,9 @@ def render_ink_number(label: str, t: Dict[str, Any]) -> List[str]:
            "    ... on the page ledger:          " + kinds(o["by_kind_ledger"]),
            "    ... cell box, not on the ledger: " + kinds(o["by_kind_cell"]),
            "  claimed twice, by kind (one kind twice): " + kinds(tw["twin_by_kind"]) + "   two-kind pairs: " + kinds(tw["pairs"], 6),
+           "      of the two-kind pairs, kinds that can be ONE mark read twice (2.378 stage 6b) %s: %s;  two DIFFERENT marks %s: %s" % (
+               ink_pct(sum(v for k, v in tw["pairs"].items() if label_reads_one_mark(k)), tot), kinds({k: v for k, v in tw["pairs"].items() if label_reads_one_mark(k)}, 4),
+               ink_pct(sum(v for k, v in tw["pairs"].items() if not label_reads_one_mark(k)), tot), kinds({k: v for k, v in tw["pairs"].items() if not label_reads_one_mark(k)}, 4)),
            "  no owner, shape GUESS of this tool (refused claim is a fact): " + kinds(n["by_class"])]
     return out
 

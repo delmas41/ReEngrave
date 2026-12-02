@@ -66,32 +66,16 @@ HOW = {
 }
 
 
-# Which MARK each claimant reads (our grouping, a musician's kinds). Two claimants of one mark meeting on a stroke are
-# two readings of the same ink (a witness pair); two of different marks are a real contention the order decides.
-# A key accidental the detector boxed as `accidental` is grouped with the key (that is what the ink is, on a header).
-MARK = {
-    "head_ledger": "notehead", "page_heads": "notehead", "head": "notehead",
-    "arc": "slur/tie", "arc_hairpin_box": "slur/tie or hairpin", "hairpin": "hairpin",
-    "word": "letters", "dynamic_text_box": "letters", "dynamic": "letters",
-    "key_claim": "key", "key_object": "key",
-    "clef": "clef", "clef_slot": "clef",
-    "meter_box": "time signature", "meter_object": "time signature",
-    "rest_box": "rest", "rest": "rest", "whole_rest": "rest", "page_rests": "rest",
-    "accidental": "accidental", "accidental_ink": "accidental",
-    "barline": "barline", "bracket": "bracket", "column": "header column",
-    "tremolo": "tremolo slash", "mark_dot_box": "articulation/dot",
-}
+# Which MARK each claimant reads: DERIVED from `tools/omr/staged/claim_order.MARKS` (stage 6b, 2026-12-02), the one place the grouping lives (it was a literal table here).
+# Two claimants of one mark meeting on a stroke are two readings of the same ink (a witness pair); two of different marks are a real contention the order decides.
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
+from tools.omr.staged import claim_order as _CO  # noqa: E402
+
+MARK = {n: _CO.mark_of(n) for n in list(_CO.MARKS) + list(_CO.FAMILY_MARKS)}
 
 
 def same_mark(a, b):
-    ma, mb = MARK.get(a, a), MARK.get(b, b)
-    if ma == mb:
-        return True
-    if "slur/tie or hairpin" in (ma, mb) and {ma, mb} & {"slur/tie", "hairpin"}:
-        return True
-    if {a, b} <= {"accidental", "key_claim", "key_object"}:
-        return True     # the detector's accidental box on a key accidental: the same ink, two names
-    return False
+    return _CO.same_mark(a, b)
 
 
 def page_dirs():
