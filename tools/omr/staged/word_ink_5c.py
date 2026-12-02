@@ -127,3 +127,47 @@ def filed_rect(area: Sequence[float], own_ink: Optional[Mapping[str, Any]]) -> T
     if cut[2] - cut[0] < 1.0 or cut[3] - cut[1] < 1.0 or cut == area:
         return area, dict(own_ink)
     return cut, dict(own_ink, ocr_rect=area)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# STAGE 5d -- A WORD CLAIMS THE PAPER ITS LETTERS STAND ON (every word row: direction word, dynamic word, instrument name)
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#: a word that names no letter claims a box this wide (page px), centred where the OCR looked: a claim row needs a rectangle, and this one holds no stroke
+NO_LETTERS_BOX_PX = 2.0
+
+
+def letters_area(pm: Any, named: Sequence[int]) -> Tuple[Optional[List[float]], List[List[float]]]:
+    """`(the tight bounds of the named letters' ink, the same per printed line)`. PURE. A printed line is a run of letters whose vertical extents overlap (a descender or an ascender
+    stays in its line); the lines are sorted top to bottom. `(None, [])` when no named stroke has ink."""
+    ids = [int(i) for i in named if 0 <= int(i) < len(getattr(pm, "strokes", ()))]
+    if not ids:
+        return None, []
+    b = WI._boxes(pm)[ids]
+    order = np.argsort(b[:, 1], kind="stable")
+    lines: List[List[float]] = []
+    for k in order:
+        x0, y0, x1, y1 = (float(v) for v in b[k])
+        if lines and y0 <= lines[-1][3]:
+            ln = lines[-1]
+            ln[0], ln[1], ln[2], ln[3] = min(ln[0], x0), min(ln[1], y0), max(ln[2], x1), max(ln[3], y1)
+        else:
+            lines.append([x0, y0, x1, y1])
+    whole = [min(l[0] for l in lines), min(l[1] for l in lines), max(l[2] for l in lines), max(l[3] for l in lines)]
+    return whole, lines
+
+
+def filed_area(area: Sequence[float], own_ink: Optional[Mapping[str, Any]], pm: Any) -> Tuple[List[float], Optional[Dict[str, Any]]]:
+    """STAGE 5d -- THE RULE, as a musician says it: a word claims the paper its letters stand on, never the notes beside it. The rectangle a word's claim row files, and its
+    `own_ink` row, for EVERY word row that names its letters by ink (direction word, dynamic word, instrument name): the tight bounds of the strokes the row NAMES (the metronome
+    symbol among them where the word has one), the OCR rectangle kept on the row as `ocr_rect`, the same bounds per printed line as `line_rects`. The ink-owner gate reads a word
+    row's `value` as a rectangle (`ink_owner.area_claims_by_ink`), so a notehead the OCR rectangle ran over (Litolff p8 `sempre piu p`) is no longer the word's.
+    NEVER the OCR rectangle: a word that names NO letter (its strokes were named by another word that held them first, or are staff lines) claims no paper of its own -- a
+    `NO_LETTERS_BOX_PX` box at the centre of where the OCR looked, `own_ink.no_letters` true. A row that is not `letters_by_ink` is returned as it was."""
+    area = [float(v) for v in area]
+    if not isinstance(own_ink, Mapping) or own_ink.get("how") != "letters_by_ink":
+        return area, own_ink
+    whole, lines = letters_area(pm, own_ink.get("page_strokes") or ())
+    if whole is None:
+        cx, cy, h = (area[0] + area[2]) / 2.0, (area[1] + area[3]) / 2.0, NO_LETTERS_BOX_PX / 2.0
+        return [cx - h, cy - h, cx + h, cy + h], dict(own_ink, ocr_rect=area, no_letters=True)
+    return whole, dict(own_ink, ocr_rect=area, line_rects=lines)
