@@ -104,7 +104,7 @@ CALLS: Dict[str, Callable[[Ctx], None]] = {
     "gather_clef_slot_claim": lambda c: _g("gather_clef_slot_claim")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
     "gather_margin_labels": lambda c: _g("gather_margin_labels")(c.log, c.pws, c.cells, c.local, pdf_path=c.pdf_path, surya_fallback=c.surya_fallback, ocr_fallback=c.ocr_fallback),
     "gather_direction_words": lambda c: _g("gather_direction_words")(c.log, c.pws, c.cells, c.local, c.detections, roster=c.roster, work_id=c.work_id),
-    "gather_page_claims": lambda c: _g("gather_page_claims")(c.log, c.pws, c.cells, c.local, c.detections, progress=c.progress),
+    "gather_page_claims": lambda c: _g("gather_page_claims")(c.log, c.pws, c.cells, c.local, c.detections, progress=c.progress, page_map=c.page_map),
     "gather_page_claim_names": lambda c: _m("page_claim_names", "gather_page_claim_names")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),
     "gather_page_claim_boxes": lambda c: _m("page_claim_names", "gather_page_claim_boxes")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
     "gather_page_tremolo": lambda c: _m("page_tremolo", "gather_page_tremolo")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),

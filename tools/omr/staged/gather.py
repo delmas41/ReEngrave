@@ -16293,7 +16293,7 @@ DYNAMIC_SPARES = ("notehead", "stem", "flag", "beam", "rest", "accidental", "aug
 
 
 def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
-                       detections: Dict[str, List[Any]], *, progress: bool = False) -> None:
+                       detections: Dict[str, List[Any]], *, progress: bool = False, page_map: Any = None) -> None:
     """`Q.CLAIMED_AREA` rows of owner `word` and `bracket`, ONE PER MARK PER (page, system) -- ROADMAP 2.221 m1 (flag
     `OMR_CLAIM_WORDS_FIRST`) and m1b (flag `OMR_CLAIM_BRACKETS_FIRST`), both default ON (Sean 2026-10-29), both needing the register.
 
@@ -16384,11 +16384,59 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     def _count(what: str) -> None:
         census[what] = census.get(what, 0) + 1
 
+    from . import word_ink as _WI
+    own_ink_on = bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF)
+    word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
+    _box_by_key: Dict[str, Any] = {}
+
+    def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
+        letters hold (`word_ink.share_on_letters`: a notehead the rectangle runs over is not the word's). Returns (the row's `own_ink`, the new `boxes_inside`)."""
+        if not _box_by_key:
+            for ck, dets in detections.items():
+                sub = Subject.from_key(ck)
+                c = cell_of.get((sub.system, sub.staff, sub.cell))
+                if c is None:
+                    continue
+                for gi, d in enumerate(dets):
+                    pb = _page_box(c, d)
+                    if pb is not None:
+                        _box_by_key[R.glyph(p, sub.system, sub.staff, sub.cell, gi).to_key()] = [float(v) for v in pb]
+        held_rects = [[float(v) for v in r.value] for r in log.rows(Q.CLAIMED_AREA, page_sub, scope=R.Scope.SELF_AND_DESCENDANTS)
+                      if (r.detail or {}).get("owner") in _WI.HELD_OWNERS and (r.detail or {}).get("unit") == "area" and (r.detail or {}).get("standing", "READ") == "READ"
+                      and isinstance(r.value, (list, tuple)) and len(r.value) == 4]
+        clip = None
+        if source == "margin_label":                      # an instrument name stands LEFT of the staff: its rectangle is cut at the staff's start (`Fag.` over bars 1-2, Litolff p4)
+            starts = [float(st.x_start) - 0.3 * float(_sp(sys_idx)) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")]
+            clip = min(starts) if starts else None
+        notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
+        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+        for i in got["named"]:
+            word_held.setdefault(i, source)
+        kept: Dict[str, Any] = {}
+        left_out: Dict[str, float] = {}
+        own_keys = set(own)
+        for key, e in bi.items():
+            if e.get("named") or key in own_keys:
+                kept[key] = e
+                continue
+            sh = _WI.share_on_letters(page_map, got["named"], binary, _box_by_key[key]) if key in _box_by_key else 0.0
+            if sh >= _WI.INSIDE_SHARE_MIN:
+                kept[key] = dict(e, ink_share_inside=round(sh, 4), on_letters=True)
+            else:
+                left_out[key] = round(sh, 3)
+        row = dict(how="letters_by_ink", page_strokes=got["named"], grown=got["grown"], refused=got["refused"], near=got["near"],
+                   cut_rect=got["rect"] if clip is not None else None, boxes_left_out=left_out)
+        return row, kept
+
     def _file(sys_idx: int, area: Sequence[float], owner: str, source: str, *, own: Iterable[str] = (), standing: str = "READ",
               **extra: Any) -> None:
+        bi = _inside(sys_idx, area, own)
+        if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
+            extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own)
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
-                    unit="area", standing=standing, source=source, boxes_inside=_inside(sys_idx, area, own),
+                    unit="area", standing=standing, source=source, boxes_inside=bi,
                     space_page_px=round(_sp(sys_idx), 3), **extra)
         filed.append([float(v) for v in area])
         if owner == CL.OWNER_WORD and standing == "READ" and source in ("direction_word", "margin_label", "dynamic_letters", "bar_number"):
@@ -18334,7 +18382,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
                                    roster=roster, work_id=work_id)
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
             # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
-            gather_page_claims(log, pws, cells, local, detections, progress=progress)
+            gather_page_claims(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)      # 2.378 stage 5: the page map names the words' letters (OMR_WORD_OWN_INK, OFF)
             # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
             # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
             from . import page_claim_names as _page_claim_names

@@ -51,7 +51,9 @@ ENV_REREAD = "BENCH_REREAD"
 ENV_FLAGS = "BENCH_REREAD_FLAGS"
 #: the GATHER readers of the header pass, by function name, and how each is called (the arguments `gather.gather()` passes). Their ORDER is `CLAIM_ORDER`'s.
 REREAD: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register",
-                           "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim")
+                           "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim",
+                           # 2.378 stage 5: the word / bracket claims (one reader, `gather_page_claims`) and the page arc reader, both on the page map the replay builds
+                           "gather_page_claims", "gather_page_arcs")
 _ID = re.compile(r"\b(?:obs|abs|ver):\d+\b")
 
 
@@ -136,14 +138,15 @@ LAST: Dict[str, Any] = {}
 
 
 def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
-             stroke_cells: Dict[Any, Any], *, dossier: Any = None, sources: Optional[Dict[str, str]] = None, with_seed: bool = False) -> List[str]:
+             stroke_cells: Dict[Any, Any], *, dossier: Any = None, sources: Optional[Dict[str, str]] = None, with_seed: bool = False, page_map: Any = None) -> List[str]:
     """The header pass: the page-wide driver (`page_pass.run_page_pass`, the one `gather.gather()` calls under `OMR_GATHER_LEDGER`), restricted to the steps this replay can
     re-run (`REREAD`, and the clef seed where the slice holds its rows). Returns the names called, in order. ROADMAP 2.378 stage 6a: the calls, their arguments and their order
-    live in `page_pass`, so a lane that adds a reader to the pass does not edit this function."""
+    live in `page_pass`, so a lane that adds a reader to the pass does not edit this function. `page_map`: the page stroke map the word claim and the page arc reader read
+    (2.378 stage 5); the one attached to `pws` where not given."""
     from . import header_ink as HI
     from . import page_pass as PP
     ctx = PP.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources or {},
-                 page_map=getattr(pws, HI.ATTR, None))
+                 page_map=page_map if page_map is not None else getattr(pws, HI.ATTR, None))
     res = PP.run_page_pass(ctx, only=set(REREAD) | ({"gather_clef_seed"} if with_seed else set()), early=True)
     LAST.clear()
     LAST.update(ledger=res.ledger, seconds=res.seconds, note=res.note)
@@ -165,14 +168,16 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     detections = detections_from_rows(rec, cells, local)
     from . import header_ink as HI
     from . import page_pass as PP
-    if HI.enabled() or PP.ledger_enabled():          # ROADMAP 2.378 stage 4c / 6a: the page map the header readers name strokes on and the ledger is filled from (built as `gather` builds it; identity-checked in stage 4b)
-        from . import page_strokes as PS
-        HI.attach(pws, PS.map_page(pws, cells, local, detections, None))
     t2 = time.time()
     scratch = Log()
     stroke_cells = G.gather_stroke_map(scratch, cells, local, detections=detections,
                                        page_shape=getattr(getattr(getattr(pws, "page", None), "binary", None), "shape", None), page_map=None)
     del scratch
+    # 2.378 stage 5: the page map the word claim and the page arc reader read, built once from the master cells and the slice's boxes (stage 4b: the same strokes the saved gather's map holds)
+    from . import barline_columns as BCOL
+    from . import page_strokes as PST
+    page_map = PST.map_page(pws, cells, local, detections, BCOL.fit_columns(pws) or None)
+    HI.attach(pws, page_map)          # ROADMAP 2.378 stage 4c / 6a: the same map the header readers name strokes on and the ledger is filled from (as `gather` hands it: `header_ink.attach(pws, page_map_pre)`)
     t3 = time.time()
     has_seed = any(o.get("quantity") == "clef_seed" for o in rec["observations"] + rec["abstentions"])
     # PASS A (to learn which (reader, quantity) pairs the pass files): the pass over the whole saved log; its new rows name the pairs
@@ -181,7 +186,7 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     changed = json.loads(os.environ.get(ENV_FLAGS) or "[]")
     held = {k: os.environ.pop(k) for k in list(changed) + [PP.ENV] if k in os.environ}         # (pass A learns the pairs only: no ledger there, 6a)
     try:
-        run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
+        run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed, page_map=page_map)
     finally:
         os.environ.update(held)
     pairs = sorted({_key(r) for r in _rows(log_a) if r["id"] not in before})
@@ -192,7 +197,7 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     old = {k: [r for r in rec[k] if _key(r) in drop] for k in ("observations", "abstentions")}
     # PASS B: the slice without those rows, then the pass again
     log_b, id_map_b = RR.rebuild_gather({"observations": keep["observations"], "abstentions": keep["abstentions"], "verdicts": []})
-    run_pass(log_b, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
+    run_pass(log_b, pws, cells, local, detections, stroke_cells, with_seed=has_seed, page_map=page_map)
     t5 = time.time()
     fresh_rows = _as_saved(log_b.to_json())
     out, merged = _merge(rec, keep, old, fresh_rows, id_map_b, RR)
