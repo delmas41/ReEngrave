@@ -1,12 +1,241 @@
 {
- "f_stem_lit2_a": {"plate": "litolff", "page": 2, "rect": [1944.0, 2764.0, 1989.0, 2816.0], "source": "dynamic_letters", "text": "", "kind": "dynamic", "tile": 2, "gave": [3233, 3260, 3314], "to": "stem"},
- "f_stem_lit2_b": {"plate": "litolff", "page": 2, "rect": [1212.0, 2625.0, 1256.0, 2672.0], "source": "dynamic_letters", "text": "", "kind": "dynamic", "tile": 17, "gave": [1909, 1942, 1943], "to": "stem"},
- "f_stem_lit13": {"plate": "litolff", "page": 13, "rect": [517.0, 3346.0, 570.0, 3398.0], "source": "dynamic_letters", "text": "", "kind": "dynamic", "tile": 8, "gave": [405, 471], "to": "stem"},
- "f_stem_lit3": {"plate": "litolff", "page": 3, "rect": [1013.0, 1093.0, 1076.0, 1142.0], "source": "dynamic_letters", "text": "", "kind": "dynamic", "tile": 10, "gave": [1087, 1151], "to": "stem"},
- "ff_stem_lit13": {"plate": "litolff", "page": 13, "rect": [1560.0, 2644.0, 1624.0, 2693.0], "source": "dynamic_letters", "text": "ff", "kind": "dynamic", "tile": 21, "gave": [2414, 2415], "to": "stem"},
- "cresc_head_brahms5": {"plate": "brahms", "page": 5, "rect": [2574.0, 1831.0, 2775.0, 1875.0], "source": "direction_word", "text": "Cresc", "kind": "word", "tile": 3, "gave": [3031], "to": "head"},
- "clear_arco_brahms3": {"plate": "brahms", "page": 3, "rect": [1857.0, 3366.0, 1994.0, 3401.0], "source": "direction_word", "text": "arco", "kind": "word", "tile": null, "gave": [], "to": null},
- "clear_cr_cresc_lit2": {"plate": "litolff", "page": 2, "rect": [682.0, 763.0, 776.0, 794.0], "source": "direction_word", "text": "cresc.", "kind": "word", "tile": null, "gave": [], "to": null, "keeps": [627, 669, 677, 678]},
- "clear_cresc_under_slur_brahms2": {"plate": "brahms", "page": 2, "rect": [1004.0, 2771.0, 1162.0, 2809.0], "source": "direction_word", "text": "Cresc.", "kind": "word", "tile": 18, "gave": [], "to": null},
- "clear_legato_brahms21": {"plate": "brahms", "page": 21, "rect": [3483.0, 5056.0, 3642.0, 5108.0], "source": "direction_word", "text": "legato", "kind": "word", "tile": null, "gave": [], "to": null}
+ "f_stem_lit2_a": {
+  "plate": "litolff",
+  "page": 2,
+  "rect": [
+   1944.0,
+   2764.0,
+   1989.0,
+   2816.0
+  ],
+  "source": "dynamic_letters",
+  "text": "",
+  "kind": "dynamic",
+  "tile": 2,
+  "gave": [
+   3233,
+   3260,
+   3314
+  ],
+  "to": "stem"
+ },
+ "f_stem_lit2_b": {
+  "plate": "litolff",
+  "page": 2,
+  "rect": [
+   1212.0,
+   2625.0,
+   1256.0,
+   2672.0
+  ],
+  "source": "dynamic_letters",
+  "text": "",
+  "kind": "dynamic",
+  "tile": 17,
+  "gave": [
+   1909,
+   1942,
+   1943
+  ],
+  "to": "stem"
+ },
+ "f_stem_lit13": {
+  "plate": "litolff",
+  "page": 13,
+  "rect": [
+   517.0,
+   3346.0,
+   570.0,
+   3398.0
+  ],
+  "source": "dynamic_letters",
+  "text": "",
+  "kind": "dynamic",
+  "tile": 8,
+  "gave": [
+   405,
+   471
+  ],
+  "to": "stem"
+ },
+ "f_stem_lit3": {
+  "plate": "litolff",
+  "page": 3,
+  "rect": [
+   1013.0,
+   1093.0,
+   1076.0,
+   1142.0
+  ],
+  "source": "dynamic_letters",
+  "text": "",
+  "kind": "dynamic",
+  "tile": 10,
+  "gave": [
+   1087,
+   1151
+  ],
+  "to": "stem"
+ },
+ "ff_stem_lit13": {
+  "plate": "litolff",
+  "page": 13,
+  "rect": [
+   1560.0,
+   2644.0,
+   1624.0,
+   2693.0
+  ],
+  "source": "dynamic_letters",
+  "text": "ff",
+  "kind": "dynamic",
+  "tile": 21,
+  "gave": [
+   2414,
+   2415
+  ],
+  "to": "stem"
+ },
+ "clear_arco_brahms3": {
+  "plate": "brahms",
+  "page": 3,
+  "rect": [
+   1857.0,
+   3366.0,
+   1994.0,
+   3401.0
+  ],
+  "source": "direction_word",
+  "text": "arco",
+  "kind": "word",
+  "tile": null,
+  "gave": [],
+  "to": null
+ },
+ "clear_cr_cresc_lit2": {
+  "plate": "litolff",
+  "page": 2,
+  "rect": [
+   682.0,
+   763.0,
+   776.0,
+   794.0
+  ],
+  "source": "direction_word",
+  "text": "cresc.",
+  "kind": "word",
+  "tile": null,
+  "gave": [],
+  "to": null,
+  "keeps": [
+   627,
+   669,
+   677,
+   678
+  ]
+ },
+ "clear_cresc_under_slur_brahms2": {
+  "plate": "brahms",
+  "page": 2,
+  "rect": [
+   1004.0,
+   2771.0,
+   1162.0,
+   2809.0
+  ],
+  "source": "direction_word",
+  "text": "Cresc.",
+  "kind": "word",
+  "tile": 18,
+  "gave": [],
+  "to": null
+ },
+ "clear_legato_brahms21": {
+  "plate": "brahms",
+  "page": 21,
+  "rect": [
+   3483.0,
+   5056.0,
+   3642.0,
+   5108.0
+  ],
+  "source": "direction_word",
+  "text": "legato",
+  "kind": "word",
+  "tile": null,
+  "gave": [],
+  "to": null
+ },
+ "clear_cresc_seam_brahms5": {
+  "plate": "brahms",
+  "page": 5,
+  "rect": [
+   2574.0,
+   1831.0,
+   2775.0,
+   1875.0
+  ],
+  "source": "direction_word",
+  "text": "Cresc",
+  "kind": "word",
+  "tile": 3,
+  "gave": [],
+  "to": null
+ },
+ "word_beam_brahms8": {
+  "plate": "brahms",
+  "page": 8,
+  "rect": [
+   4417.0,
+   5604.0,
+   4884.0,
+   5667.0
+  ],
+  "source": "direction_word",
+  "text": "PP cresc. molto",
+  "kind": "word",
+  "tile": null,
+  "gave": [
+   3702,
+   3723
+  ],
+  "to": "beam"
+ },
+ "word_head_litolff9": {
+  "plate": "litolff",
+  "page": 9,
+  "rect": [
+   2502.0,
+   3320.0,
+   2607.0,
+   3343.0
+  ],
+  "source": "direction_word",
+  "text": "P Cres",
+  "kind": "word",
+  "tile": null,
+  "gave": [
+   3056
+  ],
+  "to": "head"
+ },
+ "word_head_brahms15": {
+  "plate": "brahms",
+  "page": 15,
+  "rect": [
+   4434.0,
+   6007.0,
+   4708.0,
+   6116.0
+  ],
+  "source": "direction_word",
+  "text": "poco a p",
+  "kind": "word",
+  "tile": null,
+  "gave": [
+   3364,
+   3375
+  ],
+  "to": "head"
+ }
 }

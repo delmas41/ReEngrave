@@ -343,6 +343,9 @@ def _contact(pm: Any, i: int, j: int) -> float:
 #: a beam is a straight bar: the centre line of a stroke that bows more than this (staff spaces) is a slur or a tie, never a beam (Brahms p2: the detector's beam box ran over a slur
 #: 0.84 sp deep and over the letters of `cresc.` -- a slur crossing a word is both marks', never the note's). Measured on the saved pages' strokes in a beam box: beams bow 0-0.2.
 BEAM_MAX_BOW_SPACES = 0.25
+#: a head is a body, not a hairline: the page map's cut seams are strokes under a pixel thick (Brahms p5: a 0.06 sp seam through a head and the `C` of `Cresc` stood in a head box with most
+#: of its ink). A head's ink is at least this thick (staff spaces, the stroke's median run across its axis); a head the staff lines cut into pieces still runs 0.3 sp and more.
+HEAD_MIN_THICK_SPACES = 0.2
 
 
 def _box_kind(pm: Any, j: int, note_parts: Sequence[Tuple[str, Sequence[float]]], sp: float) -> Optional[str]:
@@ -357,6 +360,8 @@ def _box_kind(pm: Any, j: int, note_parts: Sequence[Tuple[str, Sequence[float]]]
         if kind == "beam" and not (max(w_sp, h_sp) >= 1.0 and getattr(st, "kind", "") != "vertical" and float(getattr(st, "sagitta_sp", None) or 0.0) <= BEAM_MAX_BOW_SPACES):
             continue
         if kind == "flag" and getattr(st, "kind", "") == "vertical" and h_sp >= 2.4:
+            continue
+        if kind == "head" and float(getattr(st, "thickness_sp", 0.0) or 0.0) < HEAD_MIN_THICK_SPACES:
             continue
         return kind
     return None

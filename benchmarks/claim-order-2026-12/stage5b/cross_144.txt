@@ -1,3 +1,3 @@
-dynamic {'touching': 103, 'give_up': 57, 'strokes': 120, 'unmatched': 0, 'by_part': {'head': 4, 'stem': 111, 'beam': 5}}
-word {'touching': 41, 'give_up': 6, 'strokes': 9, 'unmatched': 0, 'by_part': {'flag': 1, 'chain': 1, 'head': 5, 'beam': 2}}
-all touching: 144 give up: 63 strokes: 129
+dynamic {'touching': 103, 'give_up': 55, 'strokes': 118, 'unmatched': 0, 'by_part': {'head': 3, 'stem': 110, 'beam': 5}}
+word {'touching': 41, 'give_up': 5, 'strokes': 8, 'unmatched': 0, 'by_part': {'flag': 1, 'chain': 1, 'head': 4, 'beam': 2}}
+all touching: 144 give up: 60 strokes: 126

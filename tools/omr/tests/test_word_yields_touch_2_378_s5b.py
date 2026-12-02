@@ -7,8 +7,10 @@ marks').
 Every control is cut from the REAL pixels of marks Sean looked at on `out/print/word-touches-note/touching-1.png` / `touching-2.png`
 (`benchmarks/claim-order-2026-12/stage5b_fixtures.py` -> `data_word_yields_touch_2_378_s5b.npz`; the case table is `benchmarks/claim-order-2026-12/stage5b/cases.json`, the tile
 numbers are the sheets' own):
-  gives up   a dynamic's `f` crossbar and hook run into a stem (Litolff p2 tiles 2 and 17, p13 tiles 8 and 21, p3 tile 10); the `C` of `Cresc` runs into a head (Brahms p5 tile 3)
-  stands clear   `arco` (Brahms p3), `legato` (Brahms p21), the `cr` of `cresc.` (Litolff p2, Sean's claim tile 2.288 r1 #10), `Cresc.` under a slur with a beam box over it (Brahms p2 tile 18)
+  gives up   a dynamic's `f` crossbar and hook run into a stem (Litolff p2 tiles 2 and 17, p13 tiles 8 and 21, p3 tile 10); the `l` of `molto` runs into a beam (Brahms p8); the edge
+             of a notehead the OCR rectangle of `P Cres` runs over (Litolff p9) and the `o` of `poco a p` that touches a head (Brahms p15)
+  stands clear   `arco` (Brahms p3), `legato` (Brahms p21), the `cr` of `cresc.` (Litolff p2, Sean's claim tile 2.288 r1 #10), `Cresc.` under a slur with a beam box over it (Brahms p2
+             tile 18), `Cresc` over a head with a hairline seam through it (Brahms p5 tile 3)
 
 Each is SEEN FAILING first: `S5B_RULE_DISABLED=1 python3 -m pytest tools/omr/tests/test_word_yields_touch_2_378_s5b.py` plants the fault (a stroke is never a note part's touch) and
 the give-up controls fail; `TestEachControlCanFail` does the same inside the suite.
@@ -107,7 +109,7 @@ class TheSwitch(unittest.TestCase):
             os.environ.pop(WI.ENV_YIELD, None)
             if old is not None:
                 os.environ[WI.ENV_YIELD] = old
-        off = _word("cresc_head_brahms5", parts="off")
+        off = _word("word_beam_brahms8", parts="off")
         self.assertNotIn("yielded", off)                                      # no note parts handed in: no key, no refusal word
         self.assertFalse([k for k in off["refused"] if k.startswith("yields_to")])
 
@@ -135,18 +137,19 @@ class WhereAWordsInkRunsIntoANoteTheTouchingInkIsTheNotes(unittest.TestCase):
                 self.assertEqual({y[1] for y in got["yielded"]}, {c["to"]})                 # to a stem, said in the row
                 self.assertTrue(all(y[3] >= WI.YIELD_MIN_CONTACT_SPACES for y in got["yielded"]))      # with the contact it came by
 
-    def test_a_cresc_whose_C_runs_into_a_head_gives_that_stroke_and_keeps_the_rest(self):
-        name = "cresc_head_brahms5"
-        c = _meta()[name]
-        off, on = _word(name, parts="off"), _word(name)
-        gave = sorted(set(off["named"]) - set(on["named"]))
-        self.assertEqual(gave, sorted(c["gave"]))
-        self.assertIn("yields_to_a_head", on["refused"])
-        self.assertTrue(all(y[1] == "head" for y in on["yielded"]))
-        # the word is still read: the letters that stand clear are named as before, and what it gave up is a subset of what it held
-        self.assertGreaterEqual(len(on["named"]), len(off["named"]) - len(gave))
-        self.assertTrue(set(on["named"]) <= set(off["named"]))
-        self.assertTrue(on["named"])
+    def test_a_word_whose_letter_runs_into_a_beam_or_a_head_gives_that_stroke_and_keeps_the_rest(self):
+        for name in ("word_beam_brahms8", "word_head_litolff9", "word_head_brahms15"):
+            c = _meta()[name]
+            with self.subTest(name):
+                off, on = _word(name, parts="off"), _word(name)
+                gave = sorted(set(off["named"]) - set(on["named"]))
+                self.assertEqual(gave, sorted(c["gave"]))
+                self.assertIn("yields_to_a_%s" % c["to"], on["refused"])
+                self.assertTrue(all(y[1] in (c["to"], "chain") for y in on["yielded"]))
+                # the word is still read: the letters that stand clear are named as before, and what it gave up is a subset of what it held
+                self.assertTrue(set(on["named"]) <= set(off["named"]))
+                self.assertTrue(on["named"])
+                self.assertEqual(sorted(y[0] for y in on["yielded"]), sorted(c["gave"]))              # the row says exactly what it gave up
 
     def test_the_given_up_strokes_are_the_notes_by_ink_not_by_box(self):
         # a given-up stroke touches the note part's own ink (a contact in spaces) -- never merely lies inside a box
@@ -161,12 +164,23 @@ class WhereAWordsInkRunsIntoANoteTheTouchingInkIsTheNotes(unittest.TestCase):
 
 class AWordStandingClearKeepsAllItsInk(unittest.TestCase):
     def test_a_word_with_no_ink_on_a_note_gives_up_nothing(self):
-        for name in ("clear_arco_brahms3", "clear_legato_brahms21", "clear_cr_cresc_lit2"):
+        for name in ("clear_arco_brahms3", "clear_legato_brahms21", "clear_cr_cresc_lit2", "clear_cresc_seam_brahms5"):
             with self.subTest(name):
                 off, on = _word(name, parts="off"), _word(name)
                 self.assertEqual(on["named"], off["named"])
                 self.assertEqual(on["yielded"], [])
                 self.assertTrue(on["named"])
+
+    @unittest.skipIf(_DISABLED, "the whole module is already running with the rule disabled")
+    def test_a_hairline_seam_through_a_head_is_not_a_head(self):
+        # Brahms p5 tile 3: the page map cut a 0.06 sp seam through a head and the `C` of `Cresc`; the seam stood in a head box with most of its ink and the `C` gave way to it
+        name = "clear_cresc_seam_brahms5"
+        pm = _pm(name)
+        seam = pm.strokes[3022]
+        self.assertLess(seam.thickness_sp, WI.HEAD_MIN_THICK_SPACES)
+        self.assertIsNone(WI.note_part_kind(pm, 3022, _parts(name), _meta()[name]["sp"]))
+        with mock.patch.object(WI, "HEAD_MIN_THICK_SPACES", 0.0):                      # the fault: any stroke in a head box is a head
+            self.assertTrue(_word(name)["yielded"])
 
     def test_the_cr_of_cresc_that_sean_judged_still_holds_all_its_letters(self):
         # claim tile 2.288 r1 #10 (Litolff p2): the `cr` strokes the word's claim names stay named with the rule on
@@ -197,8 +211,8 @@ class TestEachControlCanFail(unittest.TestCase):
             for name in GIVES_UP_DYNAMICS:
                 if _meta()[name]["gave"]:
                     self.assertEqual(_dynamic(name)["page_strokes"], [], name)
-            on = _word("cresc_head_brahms5")
-            off = _word("cresc_head_brahms5", parts="off")
+            on = _word("word_beam_brahms8")
+            off = _word("word_beam_brahms8", parts="off")
             self.assertEqual(on["named"], off["named"])
 
     @unittest.skipIf(_DISABLED, "the whole module is already running with the rule disabled")
