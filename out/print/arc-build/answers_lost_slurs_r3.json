@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-01",
+ "sheet": "lost_slurs_r3_11.png",
+ "question": "For each tile, is the boxed arc (the arc reader's own traced run) a tie or a slur?",
+ "answered_by": "Sean",
+ "answer_all": "All ties",
+ "answers": {
+  "1": "tie",
+  "2": "tie",
+  "3": "tie",
+  "4": "tie",
+  "5": "tie",
+  "6": "tie"
+ }
+}

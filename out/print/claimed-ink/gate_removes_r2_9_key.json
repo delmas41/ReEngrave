@@ -1,0 +1,254 @@
+[
+ {
+  "tile": 1,
+  "plate": "litolff",
+  "glyph": "glyph/4/0/3/1/3",
+  "page": 4,
+  "system": 0,
+  "staff": 3,
+  "cell": 1,
+  "box_page_px": [
+   619.59,
+   842.465,
+   646.56,
+   868.66
+  ],
+  "detector_class": "noteheadHalfInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   507,
+   789,
+   759,
+   921
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, A-flat3 half, tie start",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "a hollow half-note head with its stem and a sharp beside it: probably a real half note"
+ },
+ {
+  "tile": 2,
+  "plate": "litolff",
+  "glyph": "glyph/4/0/3/0/7",
+  "page": 4,
+  "system": 0,
+  "staff": 3,
+  "cell": 0,
+  "box_page_px": [
+   505.32500000000005,
+   842.62,
+   531.21,
+   859.98
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   392,
+   785,
+   644,
+   917
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, A-flat3 half, bar before the tie",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "a hollow head on a staff line beside a stem: probably a real half note"
+ },
+ {
+  "tile": 3,
+  "plate": "litolff",
+  "glyph": "glyph/8/0/5/14/1",
+  "page": 8,
+  "system": 0,
+  "staff": 5,
+  "cell": 14,
+  "box_page_px": [
+   1816.665,
+   1254.19,
+   1842.0225,
+   1271.3575
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   1703,
+   1196,
+   1955,
+   1328
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, C4 half",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "a hollow head with a sharp to its left: probably a real half note"
+ },
+ {
+  "tile": 4,
+  "plate": "litolff",
+  "glyph": "glyph/4/0/4/8/5",
+  "page": 4,
+  "system": 0,
+  "staff": 4,
+  "cell": 8,
+  "box_page_px": [
+   1626.42,
+   1026.17,
+   1651.7775,
+   1044.44
+  ],
+  "detector_class": "noteheadHalfOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   1513,
+   969,
+   1765,
+   1101
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, C5 half, tied both ways",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "a real hollow half-note head with stem"
+ },
+ {
+  "tile": 5,
+  "plate": "brahms",
+  "glyph": "glyph/12/0/11/0/14",
+  "page": 12,
+  "system": 0,
+  "staff": 11,
+  "cell": 0,
+  "box_page_px": [
+   956.375,
+   3058.998046875,
+   986.521484375,
+   3086.2734375
+  ],
+  "detector_class": "noteheadBlackInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   715,
+   2938,
+   1227,
+   3207
+  ],
+  "scale": 1.0938,
+  "line_px": 7,
+  "off_wrote": "a written note, B-flat3 half",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "unsure: small black blob under a stem, right of the key flats; real head or stem end"
+ },
+ {
+  "tile": 6,
+  "plate": "litolff",
+  "glyph": "glyph/4/0/3/1/2",
+  "page": 4,
+  "system": 0,
+  "staff": 3,
+  "cell": 1,
+  "box_page_px": [
+   624.55,
+   895.165,
+   648.885,
+   918.105
+  ],
+  "detector_class": "noteheadHalfInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   510,
+   840,
+   762,
+   972
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, A-flat2 half, tie start",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "a hollow head at a stem, ledger side: probably a real half note"
+ },
+ {
+  "tile": 7,
+  "plate": "litolff",
+  "glyph": "glyph/8/0/5/12/1",
+  "page": 8,
+  "system": 0,
+  "staff": 5,
+  "cell": 12,
+  "box_page_px": [
+   1619.6575,
+   1256.08,
+   1642.6525,
+   1276.3975
+  ],
+  "detector_class": "noteheadHalfInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   1505,
+   1200,
+   1757,
+   1332
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, C-sharp4 half",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "a hollow head with a sharp to its left: probably a real half note"
+ },
+ {
+  "tile": 8,
+  "plate": "litolff",
+  "glyph": "glyph/4/1/0/12/16",
+  "page": 4,
+  "system": 1,
+  "staff": 0,
+  "cell": 12,
+  "box_page_px": [
+   2138.875,
+   2125.1075,
+   2151.79,
+   2212.3625
+  ],
+  "detector_class": "restQuarter",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   2019,
+   2102,
+   2271,
+   2234
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written rest, quarter rest",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "NOT a rest: a tall thin dark stroke (stem / beam ink), the 2.372 'stem'"
+ },
+ {
+  "tile": 9,
+  "plate": "litolff",
+  "glyph": "glyph/2/0/7/4/12",
+  "page": 2,
+  "system": 0,
+  "staff": 7,
+  "cell": 4,
+  "box_page_px": [
+   979.0,
+   1461.88,
+   996.44,
+   1474.68
+  ],
+  "detector_class": "noteheadBlackInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   861,
+   1402,
+   1113,
+   1534
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, C5 quarter",
+  "gate_says": "ink owned by another claim (the ON arm's gate removes this key from the written file)",
+  "our_read": "unsure: small black square on a dark clump next to a stem and a hook; probably not a clean notehead"
+ }
+]
