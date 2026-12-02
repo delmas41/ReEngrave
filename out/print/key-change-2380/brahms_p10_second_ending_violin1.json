@@ -1,0 +1,63 @@
+{
+ "page": 10,
+ "system": 1,
+ "cells_shown": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "key_change_cell": 3,
+ "bar": "first bar of the 2nd ending (volta '2.'); exported m18 per the lane-2.380 note (not re-derived: the saved p10 file numbers bars page-locally)",
+ "record": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.380/p10.on2.record.json",
+ "arm": "ON arm of OMR_KEY_CHANGE_MIDLINE (lane-2.380 p10.on2.record.json, final code)",
+ "image": "brahms_p10_second_ending_violin1.png",
+ "staff": 9,
+ "part_id": 9,
+ "part_name": "Violin (1.)",
+ "musicxml_part": "P10",
+ "box": [
+  2634.7,
+  5993.4,
+  2794.7,
+  6150.0
+ ],
+ "whose_box": "the key reader's own group box (observation obs:061307, key_change_group); inner edge of the 6 px line exactly on it",
+ "reader_class": "cv_key_change (reader); marks inside: glyph/10/1/9/3/5 keyNatural, glyph/10/1/9/3/0 keySharp, ink:2702:6061 None, glyph/10/1/9/3/2 keySharp, glyph/10/1/9/3/7 keySharp",
+ "reader_score": null,
+ "reader_score_note": "the key_change_group row carries no score; it is clean=true, why=read, fifths=2, naturals=3, sharps=2",
+ "key_change_verdict_staff_state": {
+  "state": "read",
+  "fifths": 2,
+  "candidates": [
+   2
+  ]
+ },
+ "crop_body_page_px": [
+  1530,
+  5923,
+  4540,
+  6263
+ ],
+ "crop_header_strip_page_px": [
+  626,
+  5923,
+  950,
+  6263
+ ],
+ "scale": 1.0,
+ "dpi": 600,
+ "line_px": 6,
+ "size_px": [
+  3376,
+  340
+ ],
+ "staff_lines_y": [
+  6038,
+  6065,
+  6092,
+  6120,
+  6148
+ ]
+}
