@@ -26,8 +26,8 @@ WHAT (two halves, both here, nothing else changed):
     where the companion names a stroke; where it names none the rectangle stands, said on the row).
   2 READING WHAT IS LEFT (`what_is_left`, one line in `gather_key_signature_claim`, `gather_key_object`, `gather_meter_object`): under the flag these readers
     look at the page raster with the barline's labelled ink set aside (`page_strokes.StructureLayer`, overlap given back to the mark standing against it) and with the
-    ink the marks claimed BEFORE them in `claim_order.CLAIM_ORDER` hold set aside (the clef and the header column for the key; nothing but the barline for the
-    meter, which the tree reads BEFORE the clef). One page map, no second scan of the page. Staff lines are NOT erased from the raster: these readers measure
+    ink the marks claimed BEFORE them hold set aside (the clef and the header column for the key; the clef, the column and the key for the time signature, which the
+    flag reads LAST of the header, stage 4e). One page map, no second scan of the page. Staff lines are NOT erased from the raster: these readers measure
     the line's own thickness on it and remove bare lines themselves (`meter_object._ink_without_bare_lines`).
 
 OFF: nothing here runs, no row is filed, no reader's raster changes: byte-identical.
@@ -69,7 +69,9 @@ FILES: Dict[str, Dict[str, Any]] = {
 #: what each reader that reads "what is left" sets aside: the owners of the marks claimed BEFORE it in `claim_order.CLAIM_ORDER` that hold ink in the header
 #: (never its own owner: the key object is the same mark as the key claim). The barline's labelled ink is always set aside.
 SET_ASIDE: Dict[str, Tuple[str, ...]] = {
-    "gather_meter_object": (),                                   # CLAIM_ORDER: barline, arc, hairpin before it (a slur is shared, stage 5), the clef and key AFTER it
+    # ROADMAP 2.378 stage 4e: with the flag ON the time signature is read AFTER the clef and the key (`gather.gather`), so it is read from what they leave. (Stage 4c had
+    # this empty because the tree read the meter first.) The arc and the hairpin stay before it in CLAIM_ORDER (a slur is shared, stage 5).
+    "gather_meter_object": (OWNER_CLEF, OWNER_COLUMN, OWNER_KEY),
     "gather_key_signature_claim": (OWNER_CLEF, OWNER_COLUMN),
     "gather_key_object": (OWNER_CLEF, OWNER_COLUMN),
 }

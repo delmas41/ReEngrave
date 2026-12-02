@@ -62,6 +62,11 @@ def reader_order() -> List[str]:
     missing = [r for r in REREAD if r not in got]
     if missing:
         raise RuntimeError("CLAIM_ORDER names no claimant for %s" % missing)
+    from . import header_ink as HI
+    if HI.enabled():                                  # ROADMAP 2.378 stage 4e: with OMR_HEADER_OWN_INK ON the header is read clef, key, then time signature (`gather.gather`'s `_own_order` branch)
+        ent = {c.name: c for c in CO.CLAIM_ORDER}
+        hdr = [ent[n].reader for n in CO.HEADER_ORDER_WITH[1]]
+        got = [r for r in got if r not in hdr] + hdr
     return got
 
 

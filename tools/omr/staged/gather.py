@@ -15693,6 +15693,8 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
     binary = getattr(getattr(pws, "page", None), "binary", None)
     if binary is None:
         return
+    from . import header_ink as _hi_own
+    _HI_OWN = _hi_own.enabled()
     binary = _header_ink_left(binary, pws, cells, log, "gather_key_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline and the clef leave
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     if dossier is None:
@@ -15726,7 +15728,7 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
             clef_x = float(first.value[2]) if first is not None else None
             clef_measured = (first.detail or {}).get("kind") if first is not None else None
             meter_left = None
-            for r0 in log.rows(Q.CLAIMED_AREA, R.staff(p, sys_idx, li)):
+            for r0 in ([] if _HI_OWN else log.rows(Q.CLAIMED_AREA, R.staff(p, sys_idx, li))):   # ROADMAP 2.378 stage 4e: with the flag ON the key is read BEFORE the time signature and never asks where it stands
                 d0 = r0.detail or {}
                 if d0.get("owner") == CL.OWNER_METER and d0.get("cell") == 0:
                     meter_left = float(r0.value[0])
@@ -15750,7 +15752,7 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
         ok = [s0 for s0 in staves if s0["x_start"] is not None and s0["x_hi"] is not None]
         if len(ok) < 2:
             continue
-        obj = KO.find_object(binary, ok, allowed_counts=allowed)
+        obj = KO.find_object(binary, ok, allowed_counts=allowed, ordered=_HI_OWN)
         if obj["status"] != "found":
             for s0 in ok:
                 log.abstain(R.staff(p, sys_idx, s0["key"]), Q.CLAIMED_AREA, reader=READERS.CV_KEY_OBJECT, frame=frame_cell(0),
@@ -18290,8 +18292,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # region, off by default (`METER_OCR_AT_BAR_ENV`) until priced.
         gather_meter_ocr_at_bars(log, cells, local, detections)
         # ROADMAP 2.177 (flag OMR_METER_OBJECT, default ON since 2026-11-02): AFTER every meter reader (reads their rows); page raster.
-        gather_meter_object(log, pws, cells, local, detections)
-        _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+        # ROADMAP 2.378 stage 4e (flag OMR_HEADER_OWN_INK, default OFF): on the page the clef stands first, the key signature after it, the time signature after the key. With the flag
+        # ON the time signature is read LAST of the header (below), from what the clef and the key leave; OFF it is read here, before the clef, exactly as before.
+        _own_order = _header_ink.enabled()
+        if not _own_order:
+            gather_meter_object(log, pws, cells, local, detections)
+            _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
         # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
         gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
@@ -18308,6 +18314,9 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
         gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
         _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+        if _own_order:
+            gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
+            _header_ink.after(log, pws, "gather_meter_object")
         gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                              surya_fallback=surya_fallback,
                              ocr_fallback=ocr_fallback)
