@@ -448,6 +448,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.306 / 2.78. Pure helper: a staff's family from verdicts already filed (`Q.INSTRUMENT`, `Q.SLOT_INDEX`, `Q.CLEF`), read by
     # `stem_value._staff_family` and `export`; files no row, decides nothing of its own.
     "staff_family.py",
+    # ROADMAP 2.375. Pure helper: a head's stem by the ink it touches, over the stroke views `stem_value.adjudicate_head_stem` builds from
+    # `Q.STROKE` / `Q.STROKE_OWNER`; files no row, names no quantity, decides nothing of its own.
+    "stem_ink_join.py",
     # ROADMAP 2.195. Pure numpy/cv2 helpers for `gather.gather_stroke_map` (the run analysis, the local staff): files no row, names no quantity.
     "stroke_map.py",
     # ROADMAP 2.202. Pure helpers for `rhythm._beams_from_strokes` (a stroke's role by its measured fields, what a beam box stands on, the strokes
@@ -498,6 +501,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.241. The claim-order check beside the capture readout: reads the same claims and asks whether the earliest READ layer
     # owns each piece of ink; files no row, names no quantity, decides nothing.
     "claim_order.py",
+    # ROADMAP 2.378 stage 3. The bench: replays ONE saved page under a claim order (a fresh process per order) and compares the written file, Sean's judged marks and the
+    # stroke owner's page settle between two orders; files no row, names no quantity, decides nothing, changes no default.
+    "claim_order_bench.py",
     # ROADMAP 2.277. Claimed ink is final: the PURE measurement (the share of a box's own ink another claim holds; copies by position as one mark);
     # files no row, names no quantity, decides nothing (the stroke owner records it, the precision rules read it).
     "claim_final.py",

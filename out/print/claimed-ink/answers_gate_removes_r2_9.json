@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-01",
+ "sheet": "gate_removes_r2_9.png",
+ "question": "What is the mark inside each orange box? (the detector's own box; all nine were written with the gate OFF and are removed with lane 2.373 r2's gate ON)",
+ "answered_by": "Sean",
+ "answers": {
+  "1": "a half note",
+  "2": "a half note",
+  "3": "a half note",
+  "4": "a half note",
+  "5": "most of a tremolo slash",
+  "6": "a half note",
+  "7": "a half note",
+  "8": "a stem",
+  "9": "part of a natural sign on top of a bar line"
+ }
+}

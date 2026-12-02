@@ -411,8 +411,19 @@ class TestTheStemReaderReadsOnlyUnclaimedStrokes(unittest.TestCase):
         env = {STEMS: "1", OWNER: "1" if owner else "0"}
         with mock.patch.dict(os.environ, env):
             if tiers is not None:
-                with mock.patch.object(SO, "TIERS", tiers):
-                    adjudicate.run(log)
+                # ROADMAP 2.378 stage 2: the settle takes its order from `claim_order.CLAIM_ORDER`, so the control breaks it THERE (the rest's box listed before the
+                # heads, by the bench's own mechanism: a file of claimant names) as well as in `TIERS`
+                import json
+                import tempfile
+                from tools.omr.staged import claim_order as CO
+                names = [n for n in CO.NAMES if n != "rest_box"]
+                names.insert(names.index("whole_rest"), "rest_box")
+                with tempfile.TemporaryDirectory() as td:
+                    f = os.path.join(td, "order.json")
+                    with open(f, "w") as fh:
+                        json.dump(names, fh)
+                    with mock.patch.dict(os.environ, {CO.ENV_ORDER: f}), mock.patch.object(SO, "TIERS", tiers):
+                        adjudicate.run(log)
             else:
                 adjudicate.run(log)
         return log, gs

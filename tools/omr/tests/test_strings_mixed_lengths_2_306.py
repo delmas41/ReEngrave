@@ -40,6 +40,7 @@ def _fx():
 @pytest.fixture
 def flag_on(monkeypatch):
     monkeypatch.setenv(SF.ENV, "1")
+    monkeypatch.setenv("OMR_CHORD_BY_STEM_INK", "0")   # pins the box-joined chord rule this file tests; 2.375 landed ON 2026-12-01
 
 
 # ── part 1: which family plays a staff ──────────────────────────────────────
@@ -212,6 +213,7 @@ def test_the_chord_is_written_as_one_chord_each_note_its_own_length_longest_firs
 
 def test_without_the_string_stop_finding_or_with_the_flag_off_the_chord_is_held_as_before(monkeypatch):
     chord = _fx()["chords"]["brahms_5_1_9_2"]
+    monkeypatch.setenv("OMR_CHORD_BY_STEM_INK", "0")   # pre-2.375 chord rule; landed ON 2026-12-01
     monkeypatch.setenv(SF.ENV, "1")
     _cell, runs = _runs(_dets(chord, with_stop=False))
     assert len(E._chords_whose_value_would_be_voted(runs)) == 3

@@ -1,0 +1,179 @@
+{
+ "note": "NOT shown to Sean. 11 lost slur markers = 6 arcs.",
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "brahms",
+   "page": 19,
+   "system": 0,
+   "staff": 1,
+   "off_run_row": "obs:072309",
+   "run_box_page_px": [
+    3399.7,
+    868.0,
+    3580.2,
+    907.5
+   ],
+   "crop_page_px": [
+    3089,
+    735,
+    3889,
+    948
+   ],
+   "scale": 1.5625,
+   "part": "P2 (Brahms), m155 -> m156",
+   "off_notes": "slur A-flat4 -> A-flat4, written twice",
+   "on": "tie A-flat4 -> A-flat4",
+   "markers": 2,
+   "status": "re-written as a TIE on the same notes (not gone)",
+   "reason": "OFF rule page_binding_same_pitch_notes_between (the chord second counted as a note between) -> ON page_binding_same_pitch_adjacent (between 1 -> 0)",
+   "flag": "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "my_read": "tie (same pitch to same pitch across the barline); ON right, OFF wrong"
+  },
+  {
+   "tile": 2,
+   "plate": "litolff",
+   "page": 3,
+   "system": 0,
+   "staff": 1,
+   "off_run_row": "obs:029767",
+   "run_box_page_px": [
+    654.0,
+    554.0,
+    847.0,
+    591.5
+   ],
+   "crop_page_px": [
+    350,
+    530,
+    1150,
+    692
+   ],
+   "scale": 1.5625,
+   "part": "P2 (Litolff), m50 -> m51",
+   "off_notes": "orphan slur STOP on F5 (m51), no start written; the arc is G5 m50 -> G5 m51",
+   "on": "tie G5 -> G5; the F5 stop is gone",
+   "markers": 1,
+   "status": "re-written as a TIE on the same notes (not gone)",
+   "reason": "OFF rule page_binding_same_pitch_notes_between (the chord second counted as a note between) -> ON page_binding_same_pitch_adjacent (between 1 -> 0)",
+   "flag": "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "my_read": "tie (same pitch to same pitch across the barline); ON right, OFF wrong"
+  },
+  {
+   "tile": 3,
+   "plate": "brahms",
+   "page": 19,
+   "system": 0,
+   "staff": 1,
+   "off_run_row": "obs:072314",
+   "run_box_page_px": [
+    3461.6,
+    777.7,
+    3621.4,
+    818.1
+   ],
+   "crop_page_px": [
+    3141,
+    735,
+    3941,
+    939
+   ],
+   "scale": 1.5625,
+   "part": "P2, m155 -> m156",
+   "off_notes": "second copy of the slur (stop/start land on the A-flat4); the arc really joins B4 -> B4",
+   "on": "tie B4 -> B4",
+   "markers": 2,
+   "status": "re-written as a TIE on the same notes (not gone)",
+   "reason": "OFF rule page_binding_same_pitch_notes_between (the chord second counted as a note between) -> ON page_binding_same_pitch_adjacent (between 1 -> 0)",
+   "flag": "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "my_read": "tie (same pitch to same pitch across the barline); ON right, OFF wrong"
+  },
+  {
+   "tile": 4,
+   "plate": "litolff",
+   "page": 3,
+   "system": 0,
+   "staff": 4,
+   "off_run_row": "obs:029761",
+   "run_box_page_px": [
+    701.0,
+    992.5,
+    834.0,
+    1019.0
+   ],
+   "crop_page_px": [
+    367,
+    968,
+    1167,
+    1114
+   ],
+   "scale": 1.5625,
+   "part": "P5, m50 -> m51",
+   "off_notes": "slur E5 (m50) -> D5 (m51), a duplicate of the real E5->D5 slur",
+   "on": "tie E5 -> E5 (real slur kept once)",
+   "markers": 2,
+   "status": "re-written as a TIE on the same notes (not gone)",
+   "reason": "OFF rule page_binding_same_pitch_notes_between (the chord second counted as a note between) -> ON page_binding_same_pitch_adjacent (between 1 -> 0)",
+   "flag": "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "my_read": "tie (same pitch to same pitch across the barline); ON right, OFF wrong"
+  },
+  {
+   "tile": 5,
+   "plate": "brahms",
+   "page": 26,
+   "system": 0,
+   "staff": 5,
+   "off_run_row": "obs:063149",
+   "run_box_page_px": [
+    1041.6,
+    1632.8,
+    1600.2,
+    1692.1
+   ],
+   "crop_page_px": [
+    920,
+    1591,
+    1720,
+    1935
+   ],
+   "scale": 1.5625,
+   "part": "P6, m190 -> m191",
+   "off_notes": "slur D5 (m190) -> C5 (m191), duplicate",
+   "on": "tie D5 -> D5 (real slur kept once)",
+   "markers": 2,
+   "status": "re-written as a TIE on the same notes (not gone)",
+   "reason": "OFF rule page_binding_same_pitch_notes_between (the chord second counted as a note between) -> ON page_binding_same_pitch_adjacent (between 1 -> 0)",
+   "flag": "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "my_read": "tie (same pitch to same pitch across the barline); ON right, OFF wrong"
+  },
+  {
+   "tile": 6,
+   "plate": "litolff",
+   "page": 10,
+   "system": 1,
+   "staff": 4,
+   "off_run_row": "obs:046024",
+   "run_box_page_px": [
+    1400.0,
+    2633.0,
+    1552.0,
+    2669.5
+   ],
+   "crop_page_px": [
+    1076,
+    2609,
+    1876,
+    2754
+   ],
+   "scale": 1.5625,
+   "part": "P5, m262 -> m263",
+   "off_notes": "slur E5 (m262) -> D5 (m263), duplicate",
+   "on": "tie E5 -> E5 (real slur kept once)",
+   "markers": 2,
+   "status": "re-written as a TIE on the same notes (not gone)",
+   "reason": "OFF rule page_binding_same_pitch_notes_between (the chord second counted as a note between) -> ON page_binding_same_pitch_adjacent (between 1 -> 0)",
+   "flag": "OMR_ARC_SECOND_IS_NOT_BETWEEN",
+   "my_read": "tie (same pitch to same pitch across the barline); ON right, OFF wrong"
+  }
+ ]
+}
