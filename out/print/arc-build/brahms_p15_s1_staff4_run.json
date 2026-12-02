@@ -1,0 +1,34 @@
+{
+ "plate": "brahms",
+ "page": 15,
+ "system": 1,
+ "staff": 4,
+ "dpi": 600,
+ "raster": "tools.omr.preprocessing.render_page (deskewed RGB)",
+ "crop_page_px": [
+  3560,
+  4770,
+  5000,
+  5075
+ ],
+ "box_page_px": [
+  4045.9,
+  4939.7,
+  4491.1,
+  5002.4
+ ],
+ "box_line_px": 7,
+ "box_colour": "orange",
+ "box_is": "the arc reader's own run (cv_page_arcs page_arc obs:046340, detail.bbox_page_px) -- ink extent of the traced run; inner edge of the ring sits on it; one run spans the tie G1->G2 (x 4046-4278) and the slur G2->Ab (x 4278-4491)",
+ "file_wrote": {
+  "kind": "slur",
+  "start": "glyph/15/1/4/9/0",
+  "stop": "glyph/15/1/4/9/14",
+  "start_pitch": "G2",
+  "stop_pitch": "A-12",
+  "flag": "OMR_ARC_OTHER_LINE_IS_NOT_A_NOTE",
+  "branch": "lane-2.369-r4",
+  "run_record": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.369-r3-runs/r4on/brahms.p15.binding.json"
+ },
+ "question_for_sean": "Is the boxed ink a slur from the second G to the A flat, or the line of an (unread) decrescendo hairpin under a tie between the two G's?"
+}

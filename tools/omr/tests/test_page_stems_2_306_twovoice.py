@@ -123,6 +123,7 @@ def test_a_unison_whose_one_voice_stands_in_a_disagreeing_chord_is_held_whole_an
     2/1/3/2/5 on the replayed record: the down voice joined a chord whose values disagree and was held while the up voice was written -- one
     glyph written AND dropped (the balance raised). Both voices are held; the glyph is returned once. Fails with the pairing removed."""
     from tools.omr.staged import export as E
+    monkeypatch.setenv("OMR_CHORD_BY_STEM_INK", "0")   # pins the box-joined chord rule this tests; 2.375 landed ON 2026-12-01
     head = dict(glyph="glyph/2/1/3/2/5", category="notehead", unison_head=True, duration_beats=1.0, duration_type="quarter", dots=0)
     twin = dict(head, unison_head=None, unison_twin=True, duration_beats=2.0, duration_type="half")
     other = dict(glyph="glyph/2/1/3/2/7", category="notehead", duration_beats=1.0, duration_type="quarter", dots=0)
