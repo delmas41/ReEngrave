@@ -8995,6 +8995,8 @@ WHOLE_REST_LOCAL_HANG_ENV = "OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE"
 _FIVE_LINES = (0.0, 2.0, 4.0, 6.0, 8.0)
 #: position-row detail keys that say the position is of the box's centre and nothing else
 _PLAIN_POSITION_KEYS = {"residual", "rounded"}
+#: the one page stroke in the box lies at least this far inside it (Sean's three rests 0.89-0.96; the beamed eighth 0.65 with its stem stroke beside it)
+WHOLE_REST_ALONE_SHARE_MIN = 0.85
 
 
 def whole_rest_local_hang_enabled() -> bool:
@@ -9005,6 +9007,19 @@ def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool
     """A flat block that HANGS from one of its own bar's five lines: its top edge on the line (within `WHOLE_REST_HANG_TOL_SP`), its bottom edge in the
     space below (further than that from every line), as wide as 2.257's rest window. Never a block whose two edges both stand on lines (a head in a
     space), never one with no local position, never one whose position was moved off the box centre."""
+    # STANDS ALONE, by ink: the page strokes in the box are ONE stroke that lies (nearly) wholly inside it and no other stroke enters it. A stem, a beam, a
+    # tie or a slash that touches the block is another stroke in the box; "no stem was found" is never the answer (the finders miss real stems:
+    # Litolff p10 0/7/9/9 is a beamed eighth no `Q.HEAD_STEM_REACH` row names).
+    srows = ev.rows(Q.GLYPH_STROKES)
+    if not srows:
+        return False, {"local_hang": "no_stroke_rows"}
+    sv, sd = srows[-1].value, (srows[-1].detail or {})
+    try:
+        shares = [float(x) for x in sd.get("shares") or ()]
+    except (TypeError, ValueError):
+        shares = []
+    if len(sv or ()) != 1 or not shares or shares[0] < WHOLE_REST_ALONE_SHARE_MIN or sd.get("partial"):
+        return False, {"local_hang": "not_alone", "local_strokes": len(sv or ()), "local_partial": len(sd.get("partial") or ())}
     rows = ev.rows(Q.NOTEHEAD_STAFF_POSITION)
     if not rows:
         return False, {"local_hang": "no_local_position"}
@@ -9038,7 +9053,7 @@ def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool
     composed_from=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.REST),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.REST,
-           Q.HEAD_INK, Q.HEAD_STEM_REACH, Q.NOTEHEAD_STEM_CROSS_INK, Q.NOTEHEAD_STAFF_POSITION),
+           Q.HEAD_INK, Q.HEAD_STEM_REACH, Q.NOTEHEAD_STEM_CROSS_INK, Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_STROKES),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("shape_and_position_agree", "not_rest_shaped",
              "not_where_a_whole_rest_can_hang", "no_page_frame",

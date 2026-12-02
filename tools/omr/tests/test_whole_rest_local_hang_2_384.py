@@ -18,7 +18,7 @@ from tools.omr.staged import record as R
 SP = 15.8
 
 
-def _mark(log, *, box, pos, bottom_line, head_ink_h=None, plain_position=True):
+def _mark(log, *, box, pos, bottom_line, head_ink_h=None, plain_position=True, strokes=((9,), (0.9,), ())):
     """One detector notehead box with its local position, on a staff whose PAGE-WIDE lines end at `bottom_line`."""
     log.observe(STAFF, Q.STAFF_LINES, [bottom_line - 4 * SP + i * SP for i in range(5)], reader=READERS.GEOMETRY, frame="page")
     log.observe(STAFF, Q.STAFF_SPACING, SP, reader=READERS.GEOMETRY, frame="page")
@@ -28,6 +28,9 @@ def _mark(log, *, box, pos, bottom_line, head_ink_h=None, plain_position=True):
     log.observe(g, Q.NOTEHEAD_CLASS, "noteheadBlackInSpace", reader=READERS.DETECTOR, frame="cell:0", score=0.4)
     det = {"residual": 0.4, "rounded": round(pos)} if plain_position else {"residual": 0.4, "rounded": round(pos), "from_head_hole": [1]}
     log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos, reader=READERS.GEOMETRY, frame="cell:0", **det)
+    ids, shares, partial = strokes
+    log.observe(g, Q.GLYPH_STROKES, list(ids), reader=READERS.CV_GLYPH_STROKES, frame="page", shares=list(shares), cover_min=0.5,
+                **({"partial": [list(x) for x in partial]} if partial else {}))
     if head_ink_h is not None:
         log.observe(g, Q.HEAD_INK, "filled", reader=READERS.CV_HEAD_INK, frame="page", margin=0.06, extent_sp=[1.42, head_ink_h])
     return g
@@ -88,6 +91,21 @@ class TestWhatMustStayANote(_Flag):
         g = _mark(log, head_ink_h=0.84, **TILE_3)
         log.observe(g, Q.NOTEHEAD_STEM_CROSS_INK, [0.0, 0.9], reader=READERS.CV_NOTEHEAD_STEM_CROSS_INK, frame="page")
         v = _verdict(_run(log), g)
+        self.assertIsNot(v.value, True)
+
+    def test_the_beamed_eighth_the_first_replay_lost_stays_a_note(self):
+        """Litolff p10 0/7/9/9 (our look: a beamed eighth; the beam counter saw its stem, no `head_stem_reach` row names it): the box is 1.34 x 0.83 sp, its
+        top edge on a line, its bottom edge off every line -- the geometry of a hanging block. One page stroke covers 0.65 of it and its stem stroke (22)
+        enters it: not alone, so not a rest."""
+        box = (1937.3075, 1411.48, 1958.4125, 1424.5525)
+        v = self.v(box=box, pos=0.62, bottom_line=1411.48 + 8 * SP / 2 + 2, strokes=((23,), (0.65,), ((22, 0.14),)), ink_h=0.698)
+        self.assertIsNot(v.value, True)
+        self.assertEqual(v.detail.get("local_hang"), "not_alone")
+
+    def test_the_brahms_fragment_beside_two_other_strokes_stays_a_note(self):
+        """Brahms p12 0/10/2/3 (a flat box over the top of a stemmed head): one stroke 0.95 inside it, two others enter it (0.43, 0.195)."""
+        box = (1592.71, 2801.28, 1630.7275, 2823.48)
+        v = self.v(box=box, pos=4.36, bottom_line=2801.28 + 5 * SP, strokes=((11,), (0.948,), ((15, 0.43), (16, 0.195))), ink_h=0.7)
         self.assertIsNot(v.value, True)
 
     def test_a_head_standing_in_a_space_is_not_a_rest(self):
