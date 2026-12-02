@@ -1087,8 +1087,8 @@ SECOND_STEP_HEIGHTS = (0.3, 0.8)
 
 
 def second_not_between_enabled() -> bool:
-    """`OMR_ARC_SECOND_IS_NOT_BETWEEN` (ROADMAP 2.369 r2 (a)), default OFF."""
-    return os.environ.get(ENV_SECOND_NOT_BETWEEN, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_SECOND_IS_NOT_BETWEEN` (ROADMAP 2.369 r2 (a)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return os.environ.get(ENV_SECOND_NOT_BETWEEN, "1").strip().lower() not in ("0", "false", "no", "off")
 
 
 def is_second_of(h: Dict[str, Any], e: Dict[str, Any]) -> bool:

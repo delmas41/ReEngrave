@@ -34,8 +34,10 @@ def _bind(c, env):
             [dict(h) for h in c["heads"]], c["sp"], lambda k: us.get(k, True), c["end_pitch"], None, c["d"], c["unread"])
 
 
-OFF = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0"}
-ON = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0"}
+# the sibling arc flags landed ON 2026-12-01; these tests exercise THIS flag alone, so the others are pinned OFF explicitly
+_OTHERS_OFF = {PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
+OFF = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", **_OTHERS_OFF}
+ON = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", **_OTHERS_OFF}
 
 
 def _end(b, s):
@@ -47,9 +49,11 @@ def _call(key, ci=0):
     return _tiles()[key]["calls"][ci]
 
 
-def test_the_flag_is_off_by_default():
+def test_the_flag_is_on_by_default():
     with mock.patch.dict(os.environ, {}, clear=False):
         os.environ.pop(PB.ENV_END_AT_STEM_INK, None)
+        assert PB.end_at_stem_ink_enabled()          # default ON since 2026-12-01
+        os.environ[PB.ENV_END_AT_STEM_INK] = "0"
         assert not PB.end_at_stem_ink_enabled()
 
 
@@ -90,7 +94,7 @@ def test_the_two_columns_and_unread_ink_refusals_are_not_part_of_this_flag():
     assert _end(_bind(_call(("b", 18)), ON), "right") == "two_columns_at_end"
     assert _end(_bind(_call(("l", 5)), ON), "left") == "unread_ink_at_end"
     # ... and 2.338's flag, which does ask them again, still does (the control that can fail)
-    both = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "1"}
+    both = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "1", **_OTHERS_OFF}
     assert str(_end(_bind(_call(("b", 18)), both), "right")).startswith("glyph/")
 
 
@@ -104,8 +108,8 @@ def test_a_run_with_no_ink_flag_changes_nothing_on_the_48():
 
 
 def test_the_two_columns_end_of_brahms_18_binds_by_its_reached_column_alone_and_the_other_three_stay_refused():
-    col = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1"}
-    both = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1"}
+    col = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
+    both = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
     for key in (("l", 14), ("l", 15), ("l", 16)):                       # the control that can fail: three judged whole arcs whose end stays two columns
         c = _call(key)
         assert _end(_bind(c, OFF), "left") == _end(_bind(c, col), "left") and _end(_bind(c, OFF), "right") == _end(_bind(c, col), "right"), key

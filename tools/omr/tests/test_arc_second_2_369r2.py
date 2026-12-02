@@ -34,9 +34,11 @@ def _between(c, on):
         return AC.heads_between(by[c["left"]], by[c["right"]], c["heads"], lambda k: us.get(k, True))
 
 
-def test_off_by_default():
+def test_on_by_default():
     with mock.patch.dict(os.environ):
         os.environ.pop(AC.ENV_SECOND_NOT_BETWEEN, None)
+        assert AC.second_not_between_enabled()          # default ON since 2026-12-01
+        os.environ[AC.ENV_SECOND_NOT_BETWEEN] = "0"
         assert not AC.second_not_between_enabled()
 
 

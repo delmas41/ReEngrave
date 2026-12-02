@@ -91,8 +91,8 @@ ENV_END_AT_STEM_INK = "OMR_ARC_END_AT_STEM_INK"
 
 
 def end_at_stem_ink_enabled() -> bool:
-    """`OMR_ARC_END_AT_STEM_INK` (ROADMAP 2.369 r2 (b)), default OFF."""
-    return _on(ENV_END_AT_STEM_INK)
+    """`OMR_ARC_END_AT_STEM_INK` (ROADMAP 2.369 r2 (b)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return _flag_on(ENV_END_AT_STEM_INK)
 
 
 def far_end_by_ink() -> bool:
@@ -110,8 +110,8 @@ ENV_END_AT_REACHED_COLUMN = "OMR_ARC_END_AT_REACHED_COLUMN"
 
 
 def end_at_reached_column_enabled() -> bool:
-    """`OMR_ARC_END_AT_REACHED_COLUMN` (ROADMAP 2.369 r2 (d)), default OFF."""
-    return _on(ENV_END_AT_REACHED_COLUMN)
+    """`OMR_ARC_END_AT_REACHED_COLUMN` (ROADMAP 2.369 r2 (d)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return _flag_on(ENV_END_AT_REACHED_COLUMN)
 
 
 def any_end_by_ink() -> bool:
@@ -200,8 +200,8 @@ OWN_LINE_SLACK_SPACES = 0.1
 
 
 def own_end_not_a_note_enabled() -> bool:
-    """`OMR_ARC_OWN_END_IS_NOT_A_NOTE` (ROADMAP 2.369 r3 (a)), default OFF."""
-    return _on(ENV_OWN_END_NOT_A_NOTE)
+    """`OMR_ARC_OWN_END_IS_NOT_A_NOTE` (ROADMAP 2.369 r3 (a)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return _flag_on(ENV_OWN_END_NOT_A_NOTE)
 
 
 def on_own_line(u: Dict[str, Any], trace: Sequence[Sequence[float]], sp: float) -> bool:
