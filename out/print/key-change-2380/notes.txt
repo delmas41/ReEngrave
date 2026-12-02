@@ -29,3 +29,19 @@ CASES (2 printed key changes past a line's start on the two plates; only ONE gov
    Crop: brahms_p11_s1_key_change_end_of_line.png
 
 Fewer than three real cases: the reader is built for the verified p10 case and the p11 line-end case is its "governs nothing" control.
+
+RESULT, flag OMR_KEY_CHANGE_MIDLINE=1 (lane-2.380; one-page gather of p10, then ADJUDICATE..EXPORT re-run on its gathered rows with the
+final code; records library/_shared-records/lane-2.380/p10.off.record.json and p10.on2.record.json). From the EXPORTED file, notes
+stamped with their glyph keys:
+  * the change is read at p10 system 1 bar 3: 9 staves show a group, 7 read it clean as three naturals + two sharps (D major); flute and
+    double bass are unread (flute: one natural's ink holds no accidental-sized piece; bass: the first natural's ink reads as a sharp) and
+    their bars carry a red "key?" (10 bars). `<key fifths=2>` is written on the 7.
+  * written notes after the change on the 9 staves, against D major: 88 wrong (OFF) -> 14 (ON): 12 on the flute (marked red), 2 oboe D
+    sharps that are the same OFF and ON (no key involved).
+  * OFF vs ON, every written note of the page matched by glyph key: 74 change, all inside system 1 from bar 3; 0 outside; same note count.
+  * Sean's bassoon tiles: 3, 13, 9 written B natural (OFF and ON), 4, 10, 17, 18 written D sharp (alter +1, never doubled).
+CONTROL that the reader fires nowhere else (offline replay of the GATHER read + the system majority over the saved 2.369-r3 slices):
+0 changes on 16 Brahms pages and 14 Litolff pages; the p11 line-end change is not read (6 staves show marks, 0 clean) and would govern
+no bar of its line anyway.
+Crops of the two unread staves: brahms_p10_s1_cell3_staff0_*.png, brahms_p10_s1_cell3_staff13_*.png (red boxes = the marks the reader
+collected: detector boxes or ink pieces; ours, not for Sean).
