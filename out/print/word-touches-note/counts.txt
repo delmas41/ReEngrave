@@ -1,0 +1,13 @@
+== brahms: 16 pages; marks: {'dynamic': 380, 'word': 296, 'name': 416} (total 1092); no letters found for 39
+   dynamic  touch by ink:  36  (by part, a mark may touch two: {'head': 15, 'stem': 17, 'beam': 5, 'flag': 2})   rect-only:  37 (>=half: 2)
+   word     touch by ink:  37  (by part, a mark may touch two: {'head': 10, 'stem': 11, 'beam': 20, 'flag': 1})   rect-only:  23 (>=half: 7)
+   name     touch by ink:   0  (by part, a mark may touch two: {'head': 0, 'stem': 0, 'beam': 0, 'flag': 0})   rect-only:   0 (>=half: 0)
+== litolff: 14 pages; marks: {'dynamic': 351, 'word': 122, 'name': 177} (total 650); no letters found for 18
+   dynamic  touch by ink:  67  (by part, a mark may touch two: {'head': 20, 'stem': 48, 'beam': 5, 'flag': 0})   rect-only:  43 (>=half: 2)
+   word     touch by ink:   4  (by part, a mark may touch two: {'head': 1, 'stem': 3, 'beam': 0, 'flag': 1})   rect-only:  10 (>=half: 3)
+   name     touch by ink:   0  (by part, a mark may touch two: {'head': 0, 'stem': 0, 'beam': 0, 'flag': 0})   rect-only:   4 (>=half: 3)
+== both: 30 pages; marks: {'dynamic': 731, 'word': 418, 'name': 593} (total 1742); no letters found for 57
+   dynamic  touch by ink: 103  (by part, a mark may touch two: {'head': 35, 'stem': 65, 'beam': 10, 'flag': 2})   rect-only:  80 (>=half: 4)
+   word     touch by ink:  41  (by part, a mark may touch two: {'head': 11, 'stem': 14, 'beam': 20, 'flag': 2})   rect-only:  33 (>=half: 10)
+   name     touch by ink:   0  (by part, a mark may touch two: {'head': 0, 'stem': 0, 'beam': 0, 'flag': 0})   rect-only:   4 (>=half: 3)
+sources seen: {'brahms11': {'direction_word': 15, 'dynamic_letters': 16, 'bar_number': 2, 'margin_label': 28, 'page_heading': 3}, 'brahms13': {'direction_word': 1, 'margin_label': 28, 'dynamic_letters': 28, 'page_heading': 1}}
