@@ -1872,8 +1872,9 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
                 if ch["state"] in ("read", "guessed"):
                     here, change_row = ch["fifths"], ch.get("row")
                     reason = "from_key_change" if ch["state"] == "read" else "from_key_change_guessed"
-                elif ch["state"] == "unread" or (ch["state"] == "none_printed" and fifths):
+                elif ch["state"] == "unread":
                     continue
+                # "none_printed": this staff prints nothing at the bar the system changes -- its own key HOLDS (nothing printed changes it)
         if not here:
             continue
         altered, accidental = _altered(here)

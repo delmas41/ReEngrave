@@ -15862,7 +15862,6 @@ def gather_key_change(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
                             staff=li, cell=k, clean=got["clean"], why=got.get("why"), naturals=got.get("naturals"), acc=got.get("acc"),
                             count=got.get("count"), fifths=got.get("fifths"), fits=got.get("fits"), members=got.get("members"),
                             marks=marks, first_note_x=(round(first[0], 1) if first else None),
-                            bar_left_x=(round(float(c.bbox_page_px[0]), 1) if getattr(c, "bbox_page_px", None) else None),
                             space_page_px=round(sp, 3))
                 if got["clean"] and CL.key_active():
                     log.observe(R.staff(p, sys_idx, li), Q.CLAIMED_AREA, [round(v, 1) for v in area], reader=READERS.CV_KEY_CHANGE,

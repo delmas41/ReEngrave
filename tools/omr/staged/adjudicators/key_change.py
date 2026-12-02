@@ -3,8 +3,8 @@
 THE RULE, as a musician says it: a key change is printed at one bar on every staff of the system (most staves is enough, page-facts §2).
 Where most staves read their group clean, the key changes there: a staff whose own group is read clean is in ITS key from that bar
 (a transposing staff reads its own count, never the system's); a staff whose group is there but not read clean is a GUESS only where its
-own marks are the one count and kind the system read (only their places failed), else UNREAD; a staff that prints nothing there keeps its key only where it
-prints no key at all (horns, trumpets, timpani) -- EVALUATE and EXPORT decide that, they hold its header key. Where most staves SHOW a
+own marks are the one count and kind the system read (only their places failed), else UNREAD; a staff that prints nothing there keeps its own key (a key holds until a printed
+change: horns, trumpets, timpani, and the B clarinet on Brahms p10 print none). Where most staves SHOW a
 group but too few read it clean, every staff showing one is UNREAD: the notes after it are marked, never given the old key.
 NEVER: a group on fewer than half the staves is a change (a single note's accidental, a stray box).
 """
@@ -73,5 +73,6 @@ def adjudicate_key_change(ev: Evidence) -> Ruling:
                         "shown": len(shown), "clean": len(clean), "n_staves": n_staves, "staves": staves})
     if not changes:
         return Ruling.abstain("too_few_staves", n_staves=n_staves, cells=below)
-    reason = "read" if any(c["established"] for c in changes) else "shown_unread"
-    return Ruling(value={"changes": changes}, reason=reason, used=tuple(used), detail={"n_staves": n_staves, "below_majority": below})
+    if any(c["established"] for c in changes):
+        return Ruling(value={"changes": changes}, reason="read", used=tuple(used), detail={"n_staves": n_staves, "below_majority": below})
+    return Ruling(value={"changes": changes}, reason="shown_unread", used=tuple(used), detail={"n_staves": n_staves, "below_majority": below})

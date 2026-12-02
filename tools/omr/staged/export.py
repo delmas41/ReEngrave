@@ -814,8 +814,9 @@ def _after_unread_clef(rec: Any, s: Dict[str, Any], box_obs: Dict[str, Any]) -> 
 def _key_changes_by_bar(rec: Any, run: Any) -> Tuple[Dict[int, Optional[int]], Dict[int, str]]:
     """ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`): the keys printed INSIDE this staff's line (`Q.KEY_CHANGE`, its system's verdict),
     keyed by the bar they govern from (the bar whose opening they stand in). A read key is written there; a guessed one is written and
-    flagged blue; an unread one (or a staff that prints nothing where the system changes, while its header prints a key) writes no
-    key and every bar after it carries a red "key?" -- never the header's key silently. A change at the line's end governs nothing here."""
+    flagged blue; an unread one writes no key and every bar after it carries a red "key?" -- never the header's key silently. A staff
+    that prints nothing where the system changes keeps its own key (a key holds until a printed change; horns, trumpets, timpani,
+    and on Brahms p10 the B clarinet). A change at the line's end governs nothing here."""
     from . import key_change as _KC
     if not _KC.enabled():
         return {}, {}
@@ -832,7 +833,7 @@ def _key_changes_by_bar(rec: Any, run: Any) -> Tuple[Dict[int, Optional[int]], D
             keys[k] = int(ch["fifths"])
             if state == "guessed":
                 marks[k] = "guessed"
-        elif state == "unread" or (state == "none_printed" and run.fifths):
+        elif state == "unread":
             keys[k] = None
             marks[k] = "unread"
     return keys, marks
