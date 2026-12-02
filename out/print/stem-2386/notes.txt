@@ -1,6 +1,26 @@
 ROADMAP 2.386 -- A PRINTED STEM IS FOUND FROM THE PAGE'S INK, NOT THE BAR'S CROP. Step 0 and build notes (STAGED ADJUDICATE). Branch `lane-2.386`.
 
-CAUSE AND PROCESS LESSON
+CAUSE AND PROCESS LESSON (12 pages, 2026-12-02 evening; supersedes the 3-page reading below it)
+  "No stem found" is FOUR causes of similar size, not one. On 12 probe pages (Brahms 3 4 5 10 16 23, Litolff 3 6 12 13 15; 20261127-night,
+  each re-adjudicated alone on main be3261aee) 142 note-like kept heads (written as a note, or lost with a value fate) stand on no stem:
+    D  the stem DIRECTION verdict points one way, the head's only stem by ink runs the other way; the count looks only the verdict's way 22
+       (+ 11 hollow heads with two stems -- written halves, no loss; 7 a stroke past the head both ways; 2 other)
+    A  the PAGE map holds the stem whole; the bar's crop cut it (11), shows only a short piece (11) or none (3), or a tall piece (2)     27
+    B  an ACCIDENTAL's claim owns the stem: a detector box over it (16) or the page accidental-ink area claim (8)                         24
+    F  no upright touches the head's ink at all (rests' pieces, letters, a chord mate the eraser cut from its stem-mate: Sean t16)      26
+    C  another mark's claim owns it (head 11, other 1); E  only a short upright piece touches the head                                12 / 12
+  Litolff p15 alone is mostly B, Litolff p6/p12 mostly A and D: a 3-page read gave the wrong ranking (see below). Not every one of the 142 is a
+  real note (our look on 40: rests and pieces among F/E); Sean's 12 judged heads found here: B 5 (t7 t8 t17 t21 t24), F 5 (t4 t15 t16 t18,
+  2381 t1), A 2 (t20, 2381 t24); t9 / t12 (Brahms 4/1/12/8) are not in the no-stem set on main (a stem is found; their blue has another cause).
+  LESSON: a cause read off one or three pages is a cause of those pages. And "no stem found" was read as "the reader cannot see the stem":
+  it never asked WHO HOLDS the upright ink touching the head, nor which WAY the count looked. Sort every no-stem head by owner and by
+  direction before naming a reader.
+  D's trace: Litolff p6 glyph/6/0/7/0/2 -- the CV finder joined a stem, `Q.STEM_DIRECTION` says up; the only upright touching the head's ink is
+  page stroke 362, 4.1 sp, hanging from its left; `stems_by_ink(side="up")` returns no_vertical_touches_the_head, side None finds it (`why_d.py`).
+  2.318 r4 measured following the ink against the verdict (`INK_SIDE`) and REFUSED it (two readers disagreeing is not an answer): D's source
+  is the direction verdict, not the count. Not built here.
+
+FIRST READING, 3 PAGES (kept for the record; its ranking was wrong)
   The brief's cause (the bar crop cuts the stem off; fix: read the stem from the page map) does NOT survive the look. On the probe pages the page
   stroke map holds NO stem for the head either, for all but 1 of the 20 real no-stem notes: the stem's ink is there, whole, but it is OWNED by
   another mark's claim, and the one beam count reads only unowned uprights. 14 of 20 are held by an ACCIDENTAL (8 by a detector accidental
