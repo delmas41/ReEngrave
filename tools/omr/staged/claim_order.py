@@ -1,6 +1,7 @@
 """ROADMAP 2.241 -- THE CLAIM-ORDER CHECK, an addition to the capture readout (`claim_readout.py`, 2.236).
 
     python3 -m tools.omr.staged.claim_order REC [--pages 0,4] [--tiles DIR] [--out DIR] [--env NAME=V ...]
+    python3 -m tools.omr.staged.claim_order replay PLATE PAGE [--env NAME=VALUE ...] [--out DIR]   # 2.378 stage 4b, claim_order_replay.py
     python3 -m tools.omr.staged.claim_order bench PLATE PAGE [--order default|FILE ...] [--move NAME --before|--after OTHER] [--out DIR]   # 2.378 stage 3, claim_order_bench.py
     python3 -m tools.omr.staged.claim_order controls REC --page N [--branch-rows REC2 --branch-page P --tip-key key.json --tip-tile 7]
     python3 -m tools.omr.staged.claim_readout order ...              # the same command
@@ -1555,6 +1556,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if argv and argv[0] == "bench":                  # ROADMAP 2.378 stage 3: replay one saved page under claim orders (tools/omr/staged/claim_order_bench.py)
         from . import claim_order_bench as _B
         return _B.main(argv[1:])
+    if argv and argv[0] == "replay":                 # ROADMAP 2.378 stage 4b: re-read the page-wide header pass of one saved page, then the bench (claim_order_replay.py)
+        from . import claim_order_replay as _RP
+        return _RP.main(argv[1:])
     if argv and argv[0] == "tip":
         ap.add_argument("cmd")
         ap.add_argument("rec")
