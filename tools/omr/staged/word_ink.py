@@ -37,6 +37,13 @@ import numpy as np
 
 DERIVED_CHECK = False
 ENV = "OMR_WORD_OWN_INK"
+#: ROADMAP 2.378 stage 5b (Sean 2026-12-02): a word gives up the ink that touches a note (flag `OMR_WORD_YIELDS_TOUCH`, default OFF)
+ENV_YIELD = "OMR_WORD_YIELDS_TOUCH"
+#: the detector classes that are a note's own ink (a head, a flag, a beam, a stem): the strokes a letter may not keep when its ink runs into one
+NOTE_PART_CLASSES = ("notehead", "flag", "beam", "stem")
+#: the shortest contact (staff spaces, the page map's own measure) that is ink touching: the map reads 16 px a space, so under about a pixel is no contact (word_touch.py: Brahms
+#: p16 `a 2`, 0.06 sp, is no touch to the eye). Measured on the saved pages' 144 touching words (benchmarks/claim-order-2026-12/FINDINGS.md "Words touching notes").
+YIELD_MIN_CONTACT_SPACES = 0.15
 #: a stroke counts as the word's own where at least this share of ITS ink lies inside the rectangle (`claims.INSIDE_SHARE_MIN`, the register's one cut)
 INSIDE_SHARE_MIN = 0.5
 #: a stroke with at least this share inside (or beside) is a recorded near miss (a refusal says how close it came)
@@ -73,6 +80,11 @@ HELD_OWNERS = ("clef", "key_signature", "meter")
 CLEF_OF_PLAIN_HEAD = "notehead"
 #: the word claims that name their letters: a printed direction word and an instrument name (a dynamic's spelled letters, a bar number and a heading keep the rectangle: not changed here)
 SOURCES = ("direction_word", "margin_label")
+
+
+def yields_enabled() -> bool:
+    """`OMR_WORD_YIELDS_TOUCH` (ROADMAP 2.378 stage 5b), default OFF: only an explicit 1/true/yes/on enables."""
+    return os.environ.get(ENV_YIELD, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def enabled() -> bool:
@@ -147,16 +159,26 @@ def _touching(pm: Any, i: int) -> List[int]:
 # ───────────────────────────── the pure core ─────────────────────────────
 
 def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[Tuple[str, Sequence[float]]] = (), held_rects: Sequence[Sequence[float]] = (),
-                 held_strokes: Optional[Mapping[int, Any]] = None, clip_right: Optional[float] = None) -> Dict[str, Any]:
+                 held_strokes: Optional[Mapping[int, Any]] = None, clip_right: Optional[float] = None,
+                 note_parts: Optional[Sequence[Tuple[str, Sequence[float]]]] = None) -> Dict[str, Any]:
     """The page strokes that are the word's own letters (module doc). PURE. `rect` = the OCR rectangle (page px); `sp` = the system's staff space; `notes` =
     `(detector class, page box)` of the marks of the word's system; `held_rects` = the rectangles earlier header claims hold; `held_strokes` = `{stroke: owner}` of what an
     earlier word named; `clip_right` = where the rectangle is cut (an instrument name stands left of the staff). Returns `{named, grown, refused: {reason: [ids]},
-    near: [[stroke, reason, share]], rect}`. A stroke is named at most once; nothing is named for a rectangle that holds no letter."""
+    near: [[stroke, reason, share]], rect}`. A stroke is named at most once; nothing is named for a rectangle that holds no letter.
+
+    `note_parts` (ROADMAP 2.378 stage 5b, flag `OMR_WORD_YIELDS_TOUCH`; None = the rule is off and nothing below changes, no key is added) = `(detector class, page box)` of every
+    head, flag, beam and stem box of the word's system. THE RULE, as a musician says it (Sean 2026-12-02): "Where a word's or dynamic's ink runs into a notehead, stem, beam or flag,
+    the touching ink is the note's; the word gives it up. The word is still read and written, from its shape and the letters that stand clear." Here: a stroke that would be a letter
+    but whose ink touches a note part's ink (a contact of at least `YIELD_MIN_CONTACT_SPACES`, the page map's own touch) is not named (`yields_to_a_<kind>`); it is left for the note
+    readers, and the row says which stroke gave way to which kind of part and how close the contact was (`yielded`). NEVER a reason to drop the word: the letters that stand clear are
+    named as before, and the word's text is read from the OCR, not from these strokes. NEVER a slur or tie crossing (an arc stroke is no note part, so it stays both marks')."""
     held_strokes = held_strokes or {}
     x0, y0, x1, y1 = (float(v) for v in rect)
     if clip_right is not None:
         x1 = min(x1, float(clip_right))
     out: Dict[str, Any] = dict(named=[], grown=[], refused={}, near=[], rect=[x0, y0, x1, y1])
+    if note_parts is not None:
+        out["yielded"] = []
     if x1 <= x0 or y1 <= y0 or not getattr(pm, "strokes", None) or not sp:
         return out
     b = _boxes(pm)
@@ -174,6 +196,7 @@ def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[T
             near.append([int(i), why, round(float(share), 3)])
 
     letters: List[int] = []
+    part_memo: Dict[int, Optional[str]] = {}
     head_of: Dict[int, List[int]] = {}               # detector head box index -> strokes inside it
     head_boxes = [(c, bx) for c, bx in notes if str(c).startswith(CLEF_OF_PLAIN_HEAD)]
     other_boxes = [(c, bx) for c, bx in notes if str(c).startswith(SPARES) and not str(c).startswith(CLEF_OF_PLAIN_HEAD)]
@@ -209,6 +232,12 @@ def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[T
         if any(_is_head_stem(pm.strokes[j], sp) for j in _touching(pm, i) if j < len(pm.strokes)):
             _no(i, "touches_a_stem", sh)          # a head, a flag or a beam end stands on a stem: that ink joins the stem's mark by ink, never the word's
             continue
+        if note_parts is not None:
+            gave = _touches_a_note_part(pm, i, note_parts, sp, part_memo)
+            if gave is not None:
+                _no(i, "yields_to_a_%s" % gave[1], sh)
+                out["yielded"].append([int(i), gave[1], int(gave[0]), round(float(gave[2]), 3)])
+                continue
         letters.append(i)
     # a notehead a stem touches is a note, whatever the rectangle holds (register rule 2.221); a head no stem touches is as it was: the word takes it
     for hb, members in head_of.items():
@@ -280,6 +309,87 @@ def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[T
             changed = True
     out["named"] = sorted(named)
     out["grown"] = sorted(grown)
+    return out
+
+
+def _contact(pm: Any, i: int, j: int) -> float:
+    """The contact (staff spaces, the page map's own measure) between strokes `i` and `j`, whichever of the two found it."""
+    a = max([float(c) for k, c in (getattr(pm.strokes[i], "touches", None) or ()) if int(k) == j] or [0.0])
+    b = max([float(c) for k, c in (getattr(pm.strokes[j], "touches", None) or ()) if int(k) == i] or [0.0])
+    return max(a, b)
+
+
+def note_part_kind(pm: Any, j: int, note_parts: Sequence[Tuple[str, Sequence[float]]], sp: float, memo: Optional[Dict[int, Optional[str]]] = None) -> Optional[str]:
+    """`'head' | 'stem' | 'flag' | 'beam'` where page stroke `j` is a note's own ink, else None -- by INK, never by box overlap: most of the stroke's own ink lies inside a detector box of
+    that class (`share_in`), and the shape agrees (a beam is at least a space long and not upright, a flag is not a stem-long vertical); a stem is also a thin upright run a head, a
+    flag or a beam stroke stands on (the `l` of `Allegro` is as upright as a short stem: shape alone is not a stem). The same definition `benchmarks/claim-order-2026-12/word_touch.py`
+    counted the 144 touching words with. A staff-line remnant, a barline and an arc are never a note part."""
+    if memo is not None and j in memo:
+        return memo[j]
+    st = pm.strokes[j]
+    got: Optional[str] = None
+    if getattr(st, "kind", "") != "barline" and not _is_line_remnant(st):
+        b = _boxes(pm)
+        w_sp, h_sp = (b[j, 2] - b[j, 0]) / sp, (b[j, 3] - b[j, 1]) / sp
+        for kind, fam in (("stem", "stem"), ("head", "notehead"), ("flag", "flag"), ("beam", "beam")):
+            for cls, bx in note_parts:
+                if not str(cls).startswith(fam) or (fam == "beam" and str(cls) != "beam") or (fam == "stem" and str(cls) != "stem"):
+                    continue
+                if not _meets(b[j], bx) or share_in(pm, j, bx) < INSIDE_SHARE_MIN:
+                    continue
+                if kind == "beam" and not (max(w_sp, h_sp) >= 1.0 and getattr(st, "kind", "") != "vertical"):
+                    continue
+                if kind == "flag" and getattr(st, "kind", "") == "vertical" and h_sp >= 2.4:
+                    continue
+                got = kind
+                break
+            if got:
+                break
+        if got is None and _is_head_stem(st, sp):
+            for k in _touching(pm, j):
+                if k < len(pm.strokes) and k != j and note_part_kind(pm, k, note_parts, sp, None) in ("head", "flag", "beam"):
+                    got = "stem"
+                    break
+    if memo is not None:
+        memo[j] = got
+    return got
+
+
+def _touches_a_note_part(pm: Any, i: int, note_parts: Sequence[Tuple[str, Sequence[float]]], sp: float, memo: Dict[int, Optional[str]]) -> Optional[Tuple[int, str, float]]:
+    """`(the note-part stroke, its kind, the contact in spaces)` of the nearest-in-contact note part stroke `i`'s ink touches (at least `YIELD_MIN_CONTACT_SPACES`), else None."""
+    best: Optional[Tuple[int, str, float]] = None
+    for j in _touching(pm, i):
+        if j >= len(pm.strokes) or j == i:
+            continue
+        c = _contact(pm, i, j)
+        if c < YIELD_MIN_CONTACT_SPACES:
+            continue
+        k = note_part_kind(pm, j, note_parts, sp, memo)
+        if k is not None and (best is None or c > best[2]):
+            best = (int(j), k, c)
+    return best
+
+
+def yield_touch(pm: Any, rect: Sequence[float], sp: float, note_parts: Sequence[Tuple[str, Sequence[float]]]) -> Dict[str, Any]:
+    """ROADMAP 2.378 stage 5b, for a mark that keeps the rectangle (a dynamic's spelled letters): `{page_strokes, yielded}` -- the page strokes wholly inside the rectangle (+1 px,
+    the page-wide claim's own predicate) whose ink touches a note part's ink (`_touches_a_note_part`) and so are the note's, not the dynamic's. `yielded` = `[stroke, the note
+    part's kind, the note part's stroke, contact in spaces]`. PURE. THE RULE (Sean 2026-12-02): where a word's or dynamic's ink runs into a notehead, stem, beam or flag, the touching
+    ink is the note's; the word gives it up. NEVER a reason to drop the dynamic: it is still read from the detector's own letters; only the ink moves."""
+    x0, y0, x1, y1 = (float(v) for v in rect)
+    out: Dict[str, Any] = dict(page_strokes=[], yielded=[])
+    if not getattr(pm, "strokes", None) or not sp:
+        return out
+    b = _boxes(pm)
+    memo: Dict[int, Optional[str]] = {}
+    for i in np.nonzero((b[:, 0] >= x0 - 1) & (b[:, 2] <= x1 + 1) & (b[:, 1] >= y0 - 1) & (b[:, 3] <= y1 + 1))[0]:
+        i = int(i)
+        st = pm.strokes[i]
+        if getattr(st, "kind", "") == "barline" or _is_line_remnant(st) or note_part_kind(pm, i, note_parts, sp, memo) is not None:
+            continue
+        gave = _touches_a_note_part(pm, i, note_parts, sp, memo)
+        if gave is not None:
+            out["page_strokes"].append(i)
+            out["yielded"].append([i, gave[1], int(gave[0]), round(float(gave[2]), 3)])
     return out
 
 

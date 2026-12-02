@@ -16422,7 +16422,9 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             starts = [float(st.x_start) - 0.3 * float(_sp(sys_idx)) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")]
             clip = min(starts) if starts else None
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
-        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+        # ROADMAP 2.378 stage 5b (flag OMR_WORD_YIELDS_TOUCH, default OFF): the system's head / flag / beam / stem boxes, so a letter whose ink touches a note part gives that ink up
+        parts = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.NOTE_PART_CLASSES))] if _WI.yields_enabled() else None
+        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip, note_parts=parts)
         for i in got["named"]:
             word_held.setdefault(i, source)
         kept: Dict[str, Any] = {}
@@ -16439,6 +16441,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                 left_out[key] = round(sh, 3)
         row = dict(how="letters_by_ink", page_strokes=got["named"], grown=got["grown"], refused=got["refused"], near=got["near"],
                    cut_rect=got["rect"] if clip is not None else None, boxes_left_out=left_out)
+        if parts is not None:
+            row["yielded"] = got["yielded"]            # [stroke, the note part's kind, the note part's stroke, contact in spaces]: what the word gave up, and to what
         return row, kept
 
     def _file(sys_idx: int, area: Sequence[float], owner: str, source: str, *, own: Iterable[str] = (), standing: str = "READ",
@@ -16446,6 +16450,9 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         bi = _inside(sys_idx, area, own)
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own)
+        elif owner == CL.OWNER_WORD and standing == "READ" and source == "dynamic_letters" and _WI.yields_enabled() and page_map is not None and getattr(page_map, "strokes", None):
+            # ROADMAP 2.378 stage 5b (flag OMR_WORD_YIELDS_TOUCH, default OFF): a dynamic keeps its rectangle, but the page strokes inside it whose ink touches a note part are the note's
+            extra["yield_touch"] = _WI.yield_touch(page_map, area, _sp(sys_idx), [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.NOTE_PART_CLASSES))])
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
