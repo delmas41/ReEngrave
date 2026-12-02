@@ -6,6 +6,7 @@ Three real cases (nothing drawn; every pixel and every stroke is the page's own;
   * `p7_clef_rest`  Brahms p7, `glyph/7/0/3/1/9` (stage-4 crop 06, our look: a real EIGHTH REST printed just before a bass clef; it touches the clef's tail).
                     The clef's saved claim rectangle (`staff/7/0/3`, cell 1, `clef_pagewide`) and the detector's rest box are stored.
   * `p3_key`        Brahms p3 staff 0: the header's key signature (three flats) after the treble clef, with the saved key claim rectangle and the first bar's ink beside it.
+  * `l2_clef_line`  Litolff p2 staff 0, the header's first clef: the staff's bottom line leaves a level remnant 5 spaces long (page stroke 122) across and beside the clef's rectangle.
   * `l2_head`       Litolff p2 `glyph/2/1/7/12/2` (stage-4 crop 04, our look: a real notehead standing against a barline), its structure labels and the carved rule.
 Per case the npz holds: the carved raster's ink and the structure label bits over the window (the same as `stage4b_fixtures`), the strokes that meet the window (renumbered
 0..n-1, `ordinal` = the page map's own ordinal, kind, box) with their reduced-frame masks, the carved rules' rows, and the saved rows the case needs.
@@ -32,6 +33,7 @@ OUT = ROOT / "tools" / "omr" / "tests" / "data_header_ink_2_378_s4c.npz"
 CASES = {
     "p7_clef_rest": dict(plate="brahms", page=7, rect=(1430, 1400, 1660, 1560), subject="staff/7/0/3", owner="clef", glyph="glyph/7/0/3/1/9"),
     "p3_key": dict(plate="brahms", page=3, rect=(740, 440, 1000, 660), subject="staff/3/0/0", owner="key_signature", glyph=None),
+    "l2_clef_line": dict(plate="litolff", page=2, rect=(330, 370, 500, 500), subject="staff/2/0/0", owner="clef", glyph=None),
     "l2_head": dict(plate="litolff", page=2, rect=(2217, 3090, 2400, 3216), subject=None, owner=None, glyph="glyph/2/1/7/12/2"),
 }
 
@@ -53,7 +55,7 @@ def cut(spec: dict) -> dict:
     for i, (m, mx, my) in enumerate(pm.masks):
         b = pm.strokes[i].box
         if b[0] + b[2] >= x0 and b[0] <= x1 and b[1] + b[3] >= y0 and b[1] <= y1 and getattr(m, "size", 0):
-            strokes.append(dict(ordinal=i, kind=str(pm.strokes[i].kind), box=[float(v) for v in b]))
+            strokes.append(dict(ordinal=i, kind=str(pm.strokes[i].kind), box=[float(v) for v in b], end_steps=[float(v) for v in pm.strokes[i].end_steps], length_sp=float(pm.strokes[i].length_sp)))
             masks.append(dict(shape=list(m.shape), mx=int(mx), my=int(my), data=np.packbits(m.astype(bool))))
     rules = []
     for k, r in enumerate(st.rules):

@@ -118,17 +118,39 @@ def ink_shares(page_map: Any, rect: Sequence[float]) -> Dict[int, float]:
     return out
 
 
+#: a level stroke at least this long (spaces) lying on one staff line (both ends within `LINE_STEP_TOL` of one even step from the top line) is the LINE's own remnant,
+#: never a mark's: Sean 2026-11-10 "the crossing is the mark's, the line is one continuous line, never claimed twice". A flat's or a sharp's own bar is about one space long.
+LINE_REMNANT_MIN_SPACES = 2.0
+LINE_STEP_TOL = 0.45
+
+
+def is_line_remnant(stroke: Any) -> bool:
+    """A staff line's own remnant on the page map (module constants): a level stroke two spaces or longer whose two ends stand on the SAME line (`end_steps` = the ends in steps
+    from the staff's top line, the line at every even step). Measured on the stroke's ends against its own staff's lines at its own x, not on a y that a wandering line would move."""
+    steps = getattr(stroke, "end_steps", None)
+    ln = getattr(stroke, "length_sp", None)
+    if getattr(stroke, "kind", "") != "horizontal" or not steps or ln is None or float(ln) < LINE_REMNANT_MIN_SPACES:
+        return False
+    a, b = float(steps[0]), float(steps[1])
+    line = round(a / 2.0) * 2.0
+    return abs(a - line) <= LINE_STEP_TOL and abs(b - line) <= LINE_STEP_TOL
+
+
 def own_strokes(page_map: Any, rect: Sequence[float], owner: str, held: Optional[Mapping[int, str]] = None) -> Dict[str, Any]:
     """The page strokes that are a header mark's own ink (module doc): `{named, held_by, refused_near, twins}`. PURE. `held` = `{stroke: owner}` of what earlier
     header claims named; a stroke an earlier OTHER owner named is `held_by` (never named twice), the same owner's is a twin (named again, counted)."""
     held = held or {}
     named: List[int] = []
+    lines: List[int] = []
     held_by: List[List[Any]] = []
     near: List[List[Any]] = []
     twins = 0
     for i, sh in sorted(ink_shares(page_map, rect).items()):
         if getattr(page_map.strokes[i], "kind", "") == "barline":
             continue                                                # the carved rule is the barline's, never a mark's
+        if is_line_remnant(page_map.strokes[i]):
+            lines.append(i)                                         # a staff line's own remnant stands in the rectangle: the line stays the line's
+            continue
         if sh < INSIDE_SHARE_MIN:
             if sh >= NEAR_SHARE_MIN:
                 near.append([i, round(sh, 3)])
@@ -140,7 +162,7 @@ def own_strokes(page_map: Any, rect: Sequence[float], owner: str, held: Optional
         if h is not None:
             twins += 1
         named.append(i)
-    return dict(named=named, held_by=held_by, refused_near=near, twins=twins)
+    return dict(named=named, held_by=held_by, refused_near=near, twins=twins, staff_line=lines)
 
 
 def overlap_of(page_map: Any, named: Sequence[int]) -> List[Dict[str, Any]]:
@@ -222,7 +244,7 @@ def after(log: Any, pws: Any, fn_name: str) -> int:
         log.observe(r.subject, Q.CLAIMED_AREA, list(got["named"]), reader=r.reader, frame="page", cell=d.get("cell"), owner=d.get("owner"), owner_row=r.id,
                     owner_glyph=None, unit=UNIT, standing="READ", source=SOURCE, how="ink_share_in_rectangle", page_strokes=list(got["named"]),
                     rect=[float(v) for v in r.value], replaces=r.id if got["named"] else None, held_by=got["held_by"], refused_near=got["refused_near"],
-                    twins=got["twins"], overlap=overlap_of(pm, got["named"]))
+                    twins=got["twins"], staff_line=got["staff_line"], overlap=overlap_of(pm, got["named"]))
         n += 1
     return n
 

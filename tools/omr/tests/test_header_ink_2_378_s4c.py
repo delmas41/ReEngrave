@@ -47,7 +47,7 @@ def _page_map(case: str, structure: bool = True):
     rules = [dict(rows_y=np.array(r["rows_y"], np.int32), xc=np.array(r["xc"], np.int32), rule_width_px=r["rule_width_px"],
                   ys=np.array(r["ys"], np.int32), xs=np.array(r["xs"], np.int32)) for r in meta["rules"]]
     st = PS.StructureLayer(bits, rules, int(((bits & PS.STAFF_LINE_BIT) > 0).sum()), int(((bits & PS.BARLINE_BIT) > 0).sum())) if structure else None
-    strokes = [types.SimpleNamespace(box=tuple(s["box"]), kind=s["kind"]) for s in meta["strokes"]]
+    strokes = [types.SimpleNamespace(box=tuple(s["box"]), kind=s["kind"], end_steps=s.get("end_steps"), length_sp=s.get("length_sp")) for s in meta["strokes"]]
     pm = types.SimpleNamespace(assembly=types.SimpleNamespace(canvas=canvas), structure=st, masks=masks, scale=meta["scale"], sp=meta["sp"], strokes=strokes)
     idx = {s["ordinal"]: i for i, s in enumerate(meta["strokes"])}
     return pm, meta, idx
@@ -126,6 +126,32 @@ class TestTheKeySignatureOfBrahmsP3:
         got = HI.own_strokes(pm, [940, 640, 990, 655], "key_signature")
         assert HI.overlap_of(pm, got["named"]) == [] or got["named"]
         assert HI.own_strokes(pm, [0, 0, 5, 5], "key_signature")["named"] == []
+
+
+class TestTheStaffLinesRemnantIsNotTheClefsLitolffP2:
+    """Litolff p2 staff 0: the first clef's saved rectangle is x 358-405; the staff's bottom line leaves a level remnant (page stroke 122, x 344-422, 5 spaces long, both
+    ends on the bottom line) that is more than half inside it. A line is one continuous line, never a mark's (Sean 2026-11-10); the first replay named it, and the key reader,
+    which had the clef's ink set aside, lost the staff's line under the key (key read 'piece' -> 'box'; blue marks +7 on the page)."""
+    CLEF_BODY, LINE = 141, 122
+
+    def test_the_clef_names_its_body_and_not_the_lines_remnant(self):
+        pm, meta, idx = _page_map("l2_clef_line")
+        rect = meta["rows"][0]["rect"]
+        got, ords = _named(pm, rect, "clef", idx=idx)
+        assert self.CLEF_BODY in ords and self.LINE not in ords
+        assert idx[self.LINE] in got["staff_line"]
+        assert HI.is_line_remnant(pm.strokes[idx[self.LINE]]) and not HI.is_line_remnant(pm.strokes[idx[self.CLEF_BODY]])
+
+    def test_the_control_fails_under_the_first_rule_that_named_it(self, monkeypatch):
+        pm, meta, idx = _page_map("l2_clef_line")
+        rect = meta["rows"][0]["rect"]
+        monkeypatch.setattr(HI, "is_line_remnant", lambda st: False)           # PLANTED: the first version, which knew no staff line
+        _got, ords = _named(pm, rect, "clef", idx=idx)
+        assert self.LINE in ords                                              # the remnant IS named: the assertion above can fail
+
+    def test_a_flats_own_horizontal_bar_is_not_a_line_remnant(self):
+        pm, meta, idx = _page_map("p3_key")
+        assert 481 in idx and not HI.is_line_remnant(pm.strokes[idx[481]])      # one space long, in a space: the flat's own
 
 
 class TestWhatIsLeftLitolffP2HeadBesideTheBarline:
