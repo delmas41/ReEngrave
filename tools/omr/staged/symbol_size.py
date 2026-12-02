@@ -240,7 +240,16 @@ REST_STRAIGHT_STROKE_MAX_SP = 3.5
 #: quarter rests 1.57 to 2.77. A quarter rest is about three spaces tall (SMuFL 2.99), so a straight stroke longer than three spaces
 #: inside its box is a stem. Brahms only; the whole-stroke bound above stays for a box with no position to measure by.
 REST_STRAIGHT_INSIDE_BOX_MAX_SP = 3.0
-REST_BOX_MAX_H_SP_BY_EDITION = {"imslp984073": 5.35}
+#: 2.372 r3 (Sean's 2.145-review tile 1, Brahms p5: *"4 rest"*; the quarter rest boxed beside it stands 3.04 spaces of straight stroke inside
+#: its box -- OFF wrote it a rest, the r2 rule held it and a notehead was then written on a real rest's ink): the judged rests top out at
+#: 3.04 and the judged stems start at 3.07, so the length cannot tell them apart there. A quarter rest is drawn as a body with a bar at its
+#: top and a hook at its foot -- every one of the 18 judged rests has a blob or a horizontal stroke beside its long stroke; a stem has
+#: none (at most the curve of its flag). So a straight stroke longer than three spaces holds the box (it is a stem) only where it is clear
+#: of the rests (3.04 +10% = 3.35, never lower) OR nothing of a rest's body stands beside it. In between the rule says nothing.
+REST_STRAIGHT_CLEAR_MAX_SP = 3.35
+#: the kinds of stroke a rest's own body is made of beside its long stroke (bar, hook, blob); a flag's curve is none of them
+REST_BODY_PIECE_KINDS = ("blob", "horizontal")
+REST_BOX_MAX_H_SP_BY_EDITION ={"imslp984073": 5.35}
 HOLD_EDITIONS = ("imslp317803", "imslp984073")
 REASON_REST_TALL = "taller_than_one_rest"
 
@@ -264,16 +273,23 @@ def rest_box_is_not_one_rest(cls: object, box_h_sp: Optional[float], strokes: Di
     if str(cls or "").lower() != "restquarter" or edition is None:
         return None
     if edition == "imslp317803":
-        best, bound = None, REST_STRAIGHT_STROKE_MAX_SP
+        best, bound, best_o = None, REST_STRAIGHT_STROKE_MAX_SP, None
+        in_box = False
         for o in covered:
             s = strokes.get(o)
             if s and s.get("kind") == "vertical":
                 ln = float(s.get("length_spaces") or 0.0)
                 b, sp = _as_float_box(s.get("stroke_box")), float(s.get("staff_space_local_px") or 0.0)
                 if box_y is not None and box_h is not None and b is not None and sp > 0:
-                    ln, bound = max(0.0, min(b[1] + b[3], box_y + box_h) - max(b[1], box_y)) / sp, REST_STRAIGHT_INSIDE_BOX_MAX_SP
+                    ln, bound, in_box = max(0.0, min(b[1] + b[3], box_y + box_h) - max(b[1], box_y)) / sp, REST_STRAIGHT_INSIDE_BOX_MAX_SP, True
                 if ln > bound and (best is None or ln > best):
-                    best = ln
+                    best, best_o = ln, o
+        if best is not None and in_box:
+            # 2.372 r3: between a rest's tallest straight stroke and a stem's shortest the two kinds meet (3.04 vs 3.07 spaces), so the
+            # length alone decides only where it is clear; in between a stem is told by what ELSE stands in its box.
+            if best <= REST_STRAIGHT_CLEAR_MAX_SP and any(
+                    (strokes.get(o) or {}).get("kind") in REST_BODY_PIECE_KINDS for o in covered if o != best_o):
+                return None     # cannot tell: a rest's own pieces stand beside the long stroke -- the reading stays as it was
         if best is not None:
             return {"why": "a_straight_stroke_longer_than_any_rest", "margin": round(best - bound, 3),
                     "longest_stroke_sp": round(best, 3), "bound_sp": bound}
