@@ -62,6 +62,11 @@ def reader_order() -> List[str]:
     missing = [r for r in REREAD if r not in got]
     if missing:
         raise RuntimeError("CLAIM_ORDER names no claimant for %s" % missing)
+    from . import header_ink as HI
+    if HI.enabled():                                  # ROADMAP 2.378 stage 4e: with OMR_HEADER_OWN_INK ON the header is read clef, key, then time signature (`gather.gather`'s `_own_order` branch)
+        ent = {c.name: c for c in CO.CLAIM_ORDER}
+        hdr = [ent[n].reader for n in CO.HEADER_ORDER_WITH[1]]
+        got = [r for r in got if r not in hdr] + hdr
     return got
 
 
@@ -150,8 +155,10 @@ def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[in
     if with_seed:
         G.gather_clef_seed(log, cells, local, dossier=dossier, sources=sources or {})
         called.append("gather_clef_seed")
+    from . import header_ink as HI
     for name in reader_order():
         _call(name, log, pws, cells, local, detections, stroke_cells)
+        HI.after(log, pws, name)                         # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK; nothing with it OFF): the reader's READ areas name their own page strokes
         called.append(name)
     return called
 
@@ -169,6 +176,10 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     t1 = time.time()
     local = G._system_local(pws.staves)
     detections = detections_from_rows(rec, cells, local)
+    from . import header_ink as HI
+    if HI.enabled():                                 # ROADMAP 2.378 stage 4c: the page map the header readers name strokes on (built as `gather` builds it; identity-checked in stage 4b)
+        from . import page_strokes as PS
+        HI.attach(pws, PS.map_page(pws, cells, local, detections, None))
     t2 = time.time()
     scratch = Log()
     stroke_cells = G.gather_stroke_map(scratch, cells, local, detections=detections,

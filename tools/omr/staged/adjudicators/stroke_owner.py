@@ -89,10 +89,43 @@ def _claims(ev: Evidence, cell) -> List[SO.Claim]:
     return out
 
 
+def _header_ink_claims(ev: Evidence, cell, rows: Any) -> Tuple[set, List[SO.Claim]]:
+    """ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, `header_ink.after`): a header mark's companion row NAMES the page strokes that are its own ink. THE RULE: the
+    mark owns the cell strokes linked to the page strokes it names (the ledger's own link rule), INSTEAD of the cell strokes whose centre lies in its rectangle -- the cell
+    map fuses what the page map keeps apart (a rest touching a clef's tail). Returns (the ids of the rectangle rows the companions supersede, the claims). Where the companion
+    names no stroke the rectangle stands (`replaces` is None). With the flag OFF no companion row exists: `(set(), [])`, nothing changes. The claim keeps the RECTANGLE row's id as its
+    key and its reader, so it stands exactly where the rectangle's claim stood among the tier-0 claimants."""
+    idx = getattr(cell, "cell", None)
+    comp = [r for r in rows if (r.detail or {}).get("source") == "header_ink" and (r.detail or {}).get("unit") == "page_ink"
+            and (r.detail or {}).get("cell") == idx and (r.detail or {}).get("replaces")]
+    if not comp:
+        return set(), []
+    from .. import page_ledger as _PL
+    linked: Dict[int, List[int]] = {}
+    for o, ln in _links(ev, cell).items():
+        if ln[1] >= _PL.LINK_SHARE_MIN and _PL.is_view(ln):
+            linked.setdefault(int(ln[0]), []).append(int(o))
+    superseded, out = set(), []
+    for r in comp:
+        d = r.detail or {}
+        owner = str(d.get("owner") or "")
+        src = d.get("replaces")
+        superseded.add(src)
+        inside = tuple(sorted({o for pid in (d.get("page_strokes") or ()) for o in linked.get(int(pid), ())}))
+        if inside and owner in SO.AREA_OWNERS:
+            out.append(SO.Claim(src, owner, owner, inside, (), src, area=True, reader=str(getattr(r, "reader", "") or "")))
+    return superseded, out
+
+
 def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Claim]:
     out: List[SO.Claim] = []
     idx = getattr(cell, "cell", None)
-    for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=cell):
+    area_rows = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    superseded, own_ink = _header_ink_claims(ev, cell, area_rows)
+    out += own_ink
+    for r in area_rows:
+        if r.id in superseded:
+            continue
         d = r.detail or {}
         # ROADMAP 2.221: a page-wide claim (a word / dynamic / bracket, filed ONCE on its system, `scope` "system", `cell` None) holds in
         # every cell its area meets
