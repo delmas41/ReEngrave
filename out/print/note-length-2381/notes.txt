@@ -1,0 +1,91 @@
+ROADMAP 2.381 -- THE LENGTH OF A READ NOTE IS DECIDED FROM ITS OWN INK. Step 0 and build notes (STAGED). Lane branch `lane-2.381`.
+
+HOW IT WAS LOOKED AT
+  Main as of a0c374f34 (2.374 + 2.375 ON). Each of the 23 pages holding Sean's judged heads (chord-value sheets 2026-11-30), size-rules tile 9
+  (Brahms p10) and Litolff P4 m367 (p13) was re-adjudicated ALONE from the 20261127-night gather (one page + the opening page, cut from the
+  lane-report keyed slices; `probe.py`), exported, and read back by glyph key. Files: main/*.json (per page: census, every head's fate and
+  verdicts, the judged targets), silent*/ (why the one beam count found no stem), stems/ (the strokes it saw), off1/ on1/ (the build OFF/ON).
+  Crops: one staff, orange 7 px frame, inner edge on the detector's own head box. Truth here is Sean's answers; everything else is OUR look.
+
+SEAN'S 35 JUDGED REAL HEADS ON MAIN (exported file): 11 written with his value (Brahms 4 8 11 13 15 17 19(blue); Litolff 4 10 13 15),
+  24 unwritten, 0 written with another value. Size tile 9 (Brahms p10 glyph/10/0/6/2/5, an eighth): written a plain QUARTER. Litolff P4 m367:
+  the C (glyph/13/0/3/1/2, one flag) written a SIXTEENTH; the G beside it (glyph/13/0/3/1/7) is written, an eighth, on this re-adjudication.
+
+THE 24 UNWRITTEN + 2 WRONG, BY CAUSE (each traced on its verdict rows and looked at on its crop)
+  A. THE ONE BEAM COUNT FINDS NO STEM THOUGH ONE IS PRINTED (6 judged: Brahms 1 3 14 + size tile 9; Litolff 1; Brahms 24 no stem).
+     `beam_strokes.beam_count` -> `stems_by_ink` returns "no vertical touches the head"; with no beam over the column the head is read
+     STEMLESS ("a head with no stem carries no beam", 2.318 r3) and `adjudicate_duration` DECIDES a quarter from a head whose stem it never saw
+     (CLAUDE section 4 broken: a value from nothing; rule 8: cannot tell became an answer). Where it is not stemless the count is SILENT and the
+     note is narrowed `beams_ambiguous`. Four sources, measured on the stroke rows (stems/*.json, silent*/):
+       A1 a chord's ONE long stem (Brahms p2 1/10/0, a 10-space stroke through four heads, flag at the top). `stems_by_ink` skips any stroke
+          longer than ONE_STEM_MAX_SPACES (9 sp: a barline is as long); 2.375's `chord_stem` joins those heads to it for the CHORD (Q.HEAD_STEM)
+          but not for the LENGTH -- two readers of one ink disagreeing again. Brahms 1 3 14.
+       A2 the cell crop cuts the stem: an up stem whose beam stands above the staff leaves the cell at its top edge; the cell holds a 1.2-1.5 sp
+          stub, filed `blob`, and the beam is out of sight (Litolff p6 0/0/10, p12 0/0/6, p6 1/1/9 ...). Known since 2.259/2.260 (the cut fact,
+          OMR_STROKE_CUT_FACT ON); the planned home is M4, "one beam reader on the page map".
+       A3 the stem and its flag are CLAIMED by another mark: size tile 9 -- stroke 20 (the 3.56 sp stem at the head's left) and 22/23 (the flag)
+          are owned by the ACCIDENTAL family (a down stem with its flag reads like a flat), so no stem is left for the head.
+       A4 a hair of paper between head and stem (Litolff 1: the stem stroke begins 0.12 sp below the head's own ink; the box sits high on the head).
+  B. A CHORD ON ONE STEM WHOSE NOTES TAKE DIFFERENT VALUES, the export holds the chord (chord_value_undecided): Brahms 5 6 7 21 22 23,
+     Litolff 5 6 7 11 14 17 18 19 20 21 23 24. Sub-causes on the rows: a mate that is not a note (tremolo slash / dynamic letter / whole rest:
+     Litolff 5 6 19 20 23; Brahms 6 -- 2.373's), a Litolff HOLLOW head read black on a beamed or flagged stem (Litolff 11 14 18 24: head ink
+     hollow, box read black, 2.341 OMR_HOLLOW_HEAD_WINS OFF), a dot on one member and not the other (Brahms 5 7 21 22 23: two voices or a dot the
+     mate lacks -- 2.370-r2 / the dots lane), two stems narrowed (Litolff 7 17 11: 2.368), a quarter taken as half from a stem mate (Litolff 21).
+  C. Brahms 10: staff_not_identified (not this lane).
+  D. Litolff P4 m367 C: one head, a stem each way (2.368a unison), the up stem's beam count read twice -> sixteenth (2.368a's).
+
+THE SAME CAUSES ON THE SAME 23 PAGES (value_undecided lost notes, main, 225 in all; census clusters):
+  beams_ambiguous 106: no stem by ink (silent, cause A) 35; a beam thick at the stem (one or two levels) 26; ink another mark claims at the tip 14;
+    a mark at a bare tip 13; a thin line at the tip 7; trough doubt 4; a stub 3; other 4.
+  chord_value_undecided ~70 (cause B and its sub-causes); dot beside a plain note 14; flags disagree 11; hollow read from ink 7; other small.
+  Cause A also writes WRONG values: on these pages 116 kept heads are read STEMLESS and written (quarter or half, decided from no stem); on a
+  seeded 24 of them (stemless_written_24.png, our look) 3 are wrong-length real notes (two eighths written quarter: chord with a flag, beamed
+  group), ~8 are not notes at all (rest pieces, letters of "legato", "ff", a slur) written as plain quarters, the rest real quarters/halves whose
+  stem the count never saw. Brahms: 29 kept heads stand on a tall chord stroke (A1), 25 written as quarters from no stem.
+
+PROCESS LESSON. 2.375 fixed one reader of a chord's stem (the chord) and left the other (the length) reading the same ink as "no stem"; and a
+  default for "no stem seen" (read zero beams) turned cannot-tell into a decided quarter. A reading that says NOTHING WAS SEEN must never be
+  the evidence a value is decided on; when one reader learns to see a mark, every reader of that mark must be moved with it.
+
+PRIOR WORK (read before building). 2.318 (one beam count; r3 ac9b3ee9c added "a head with no stem carries no beam" and the 9 sp stem ceiling to
+  keep barlines out; r4 measured and REFUSED `CUT_TIP`, a cut stem's tip as cannot-tell, "no judged note needs it"); 2.319 r2 flags joined by ink
+  to the stem the count found (`_flags_on_ink_stem`) -- used here; 2.375 tall chord stems for Q.HEAD_STEM only; 2.306 page stems
+  (OMR_PAGE_STEMS OFF; r18 `no_value_without_a_stem`: with the page reader a head with no stem has no value; r19 unlanded); 2.204
+  OMR_STEMS_FROM_STROKES held (page-facts section 5); 2.259 beam patch parked and 2.260 M4 "one beam reader on the page map" planned (cause A2);
+  2.341 OMR_HOLLOW_HEAD_WINS built OFF (Litolff box sits high, Brahms fused heads read open), 2.220 m2 hollow-over-black guess (Sean
+  2026-10-28: the black value kept where no stem stands), 2.351 own-ink fill OFF; 2.317 three beam readings (none retired), 2.349 two bars at
+  the stem, 2.370 short beam, 2.367 tip ink is its mark. page-facts section 5: 2.50 hole-centre REJECTED, 2.114 second hollow detector PARKED.
+  Nothing here rebuilds a rejected rule.
+
+NO-STEM-BY-INK ON THE 23 PAGES, kept heads, by what upright ink touches the head (silent2/, `probe_silent.py`; a coarse classifier, our
+  reading of stroke rows, not judged): value_undecided 59 (Litolff 43, Brahms 16), written with a value decided on no stem 226 (Litolff 141,
+  Brahms 85). Of these 285: a stroke longer than one stem (A1) about 45 (Brahms 36); a stroke another mark owns -- accidental, barline, dynamic
+  (A3) about 45; a stub at the cell edge (A2) about 30 (more hide under "short upright": the cut fact is missing on some edge stubs); a
+  short upright not reaching past the head about 110; no upright ink at all about 70 (rests and letters boxed as heads among them).
+
+BUILT (both flags default OFF; branch lane-2.381; tests tools/omr/tests/test_chord_stem_count_2_381.py, 30, real 2.375 rows):
+  1. OMR_CHORD_STEM_COUNT (cause A1) -- "a chord's stem is one stroke through its heads; it leaves them toward one free end, and what hangs
+     there is the length of every head on it". `beam_strokes.chord_stem_with_tip` (2.375's `chord_stem`: touches this head's ink and another
+     kept head's; exactly one end in a head; never both ends in heads, two such strokes, or a free end against the decided direction), called
+     by `beam_count` only where `stems_by_ink` found none. The flag joins by ink (2.319 r2) on that stem.
+  2. OMR_UNSEEN_STEM_IS_A_GUESS (all of cause A, the honesty half) -- "a length read where no stem was seen is a guess": a decided
+     filled-head quarter (with its dots) read STEMLESS with no flag, beam or finder stem is written blue, the eighth beside it; the value never
+     moves; a not-one-head guess (which marks nothing) is kept beside it.
+
+MEASURE (each of the 23 pages re-adjudicated alone, flags OFF = off1/, both ON = on2/; compare_off1_on2.txt):
+  Brahms: 4 notes gained (Sean's tiles 1, 3, 14 and their chord mate 2/1/10/0/5: plain eighths, value from the flag on the chord stem),
+  4 quarters -> eighths (p4 1/12/8, a four-note chord with a flag; written blue because its bar does not add up; our look: eighths, crop
+  changed/), 15 plain -> blue (rule 2). Litolff: 23 plain quarters -> blue (rule 2). No note lost, no value moved except those 4.
+  Sean's 35 judged heads in the exported file: OFF 11 his value / 0 other / 24 unwritten; ON 14 / 0 / 21.
+  Size tile 9: plain quarter -> blue quarter (marked; its stem and flag are owned by the accidental family -- A3, not fixed).
+  Litolff P4 m367: unchanged (C a sixteenth from 2.368a's double beam count; G written, eighth).
+  45 judged heads of Sean's dropped-at-render / no-pitch sheets on these pages: 45 unchanged. Judged answers (judged.score on each page's
+  mini-record) right->wrong 0, lost 0 on all 23 pages.
+  Newly blue, our look (newly_blue.png, 33): about 10 real quarters, 3 eighths written quarter (a flag on the stem), about 15 not notes
+  at all -- whole/half-rest blocks, letters of "ff"/"f", a slur -- written as pitched quarters (Litolff p13/p15). The rest-block ones are
+  likely part of the ranking's Litolff red-bar cause "a printed rest not written".
+
+OWED. A2 (stem cut by the cell crop): read the stem and its tip on the page stroke map (2.260 M4 "one beam reader on the page map"); A3
+  (stem and flag owned by an accidental: claim order -- a flat never carries a notehead at its top); A4 (hair of paper); beams_ambiguous'
+  other sub-causes (thick at the stem 26, claimed ink at the tip 14, mark at a bare tip 13: thick_at_stem_16.png, our look: mostly real
+  sixteenths, a two-beam question for the 2.349 reader); cause B (chords) belongs to 2.373 / 2.370-r2 / the hollow-head lane.

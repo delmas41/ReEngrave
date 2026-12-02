@@ -1,0 +1,97 @@
+brahms p2: census {'value_undecided': 17, 'no_pitch': 0, 'dropped_at_render': 2, 'owned_no_twin': 0, 'clipped': 8, 'too_narrow': 18, 'other': 3}; value_undecided lost 17
+  glyph/2/1/10/0/7 chord_value_undecided None
+  glyph/2/1/10/0/8 chord_value_undecided None
+  glyph/2/1/10/0/9 chord_value_undecided None
+brahms p3: census {'value_undecided': 9, 'no_pitch': 0, 'dropped_at_render': 2, 'owned_no_twin': 0, 'clipped': 4, 'too_narrow': 19, 'other': 3}; value_undecided lost 9
+  glyph/3/0/9/4/8 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+  glyph/3/0/1/3/6 chord_value_undecided None
+brahms p4: census {'value_undecided': 8, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 0, 'too_narrow': 4, 'other': 4}; value_undecided lost 8
+  glyph/4/0/9/9/7 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+  glyph/4/0/1/10/10 chord_value_undecided None
+brahms p5: census {'value_undecided': 11, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 1, 'clipped': 5, 'too_narrow': 30, 'other': 15}; value_undecided lost 11
+  glyph/5/1/9/6/8 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': True, 'beams': []}]
+  glyph/5/1/9/7/7 written [{'type': 'quarter', 'dots': 0, 'blue': True, 'rest': False, 'chord': True, 'beams': []}]
+brahms p10: census {'value_undecided': 2, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 3, 'clipped': 1, 'too_narrow': 22, 'other': 5}; value_undecided lost 2
+  glyph/10/0/6/2/5 written [{'type': 'quarter', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+brahms p12: census {'value_undecided': 5, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 5, 'clipped': 3, 'too_narrow': 12, 'other': 6}; value_undecided lost 5
+  glyph/12/1/0/0/15 chord_value_undecided None
+brahms p15: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 10, 'clipped': 1, 'too_narrow': 36, 'other': 9}; value_undecided lost 6
+  glyph/15/1/9/5/4 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+brahms p16: census {'value_undecided': 9, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 4, 'clipped': 1, 'too_narrow': 41, 'other': 2}; value_undecided lost 9
+  glyph/16/0/11/1/1 chord_value_undecided None
+brahms p18: census {'value_undecided': 16, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 6, 'too_narrow': 10, 'other': 8}; value_undecided lost 16
+  glyph/18/1/9/6/9 chord_value_undecided None
+brahms p19: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 4, 'too_narrow': 9, 'other': 3}; value_undecided lost 6
+  glyph/19/1/2/2/9 chord_value_undecided None
+brahms p21: census {'value_undecided': 4, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 11, 'clipped': 1, 'too_narrow': 5, 'other': 41}; value_undecided lost 4
+  glyph/21/0/4/3/7 staff_not_identified None
+brahms p22: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 5, 'too_narrow': 10, 'other': 46}; value_undecided lost 6
+  glyph/22/0/3/1/3 chord_value_undecided None
+brahms p23: census {'value_undecided': 4, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 4, 'clipped': 2, 'too_narrow': 9, 'other': 65}; value_undecided lost 4
+  glyph/23/1/3/3/24 written [{'type': 'quarter', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+brahms p24: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 3, 'too_narrow': 25, 'other': 7}; value_undecided lost 6
+  glyph/24/1/0/8/8 written [{'type': 'eighth', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+litolff p3: census {'value_undecided': 3, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 0, 'too_narrow': 4, 'other': 1}; value_undecided lost 3
+  glyph/3/0/2/4/4 chord_value_undecided None
+  glyph/3/0/2/4/6 written [{'type': 'half', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+litolff p6: census {'value_undecided': 34, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 2, 'too_narrow': 3, 'other': 4}; value_undecided lost 34
+  glyph/6/1/0/9/9 written [{'type': 'eighth', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': ['begin']}]
+  glyph/6/1/1/10/7 chord_value_undecided None
+litolff p8: census {'value_undecided': 10, 'no_pitch': 0, 'dropped_at_render': 1, 'owned_no_twin': 0, 'clipped': 1, 'too_narrow': 5, 'other': 3}; value_undecided lost 10
+  glyph/8/0/2/5/0 written [{'type': 'half', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+  glyph/8/0/0/15/4 chord_value_undecided None
+litolff p9: census {'value_undecided': 4, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 2, 'too_narrow': 4, 'other': 1}; value_undecided lost 4
+  glyph/9/0/0/2/1 chord_value_undecided None
+  glyph/9/0/0/2/4 written [{'type': 'half', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+litolff p12: census {'value_undecided': 23, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 2, 'clipped': 5, 'too_narrow': 4, 'other': 5}; value_undecided lost 23
+  glyph/12/0/2/5/3 chord_value_undecided None
+litolff p13: census {'value_undecided': 14, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 2, 'clipped': 1, 'too_narrow': 6, 'other': 4}; value_undecided lost 14
+  glyph/13/1/6/9/6 chord_value_undecided None
+  glyph/13/0/3/1/2 written [{'type': '16th', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+  glyph/13/0/3/1/7 written [{'type': 'eighth', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': ['begin']}]
+litolff p14: census {'value_undecided': 9, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 1, 'clipped': 4, 'too_narrow': 8, 'other': 5}; value_undecided lost 9
+  glyph/14/0/4/8/1 chord_value_undecided None
+  glyph/14/0/4/4/0 chord_value_undecided None
+litolff p15: census {'value_undecided': 11, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 2, 'clipped': 2, 'too_narrow': 4, 'other': 1}; value_undecided lost 11
+  glyph/15/0/1/9/1 chord_value_undecided None
+litolff p16: census {'value_undecided': 8, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 1, 'clipped': 2, 'too_narrow': 5, 'other': 1}; value_undecided lost 8
+  glyph/16/0/0/5/2 chord_value_undecided None
+  glyph/16/1/10/1/3 chord_value_undecided None
+  glyph/16/1/10/1/1 chord_value_undecided None
+  glyph/16/0/0/5/1 chord_value_undecided None
+ALLDONE
+--- rerun brahms
+brahms p2: census {'value_undecided': 17, 'no_pitch': 0, 'dropped_at_render': 2, 'owned_no_twin': 0, 'clipped': 8, 'too_narrow': 18, 'other': 3}; value_undecided lost 17
+  glyph/2/1/10/0/7 chord_value_undecided None
+  glyph/2/1/10/0/8 chord_value_undecided None
+  glyph/2/1/10/0/9 chord_value_undecided None
+brahms p3: census {'value_undecided': 9, 'no_pitch': 0, 'dropped_at_render': 2, 'owned_no_twin': 0, 'clipped': 4, 'too_narrow': 19, 'other': 3}; value_undecided lost 9
+  glyph/3/0/9/4/8 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+  glyph/3/0/1/3/6 chord_value_undecided None
+brahms p4: census {'value_undecided': 8, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 0, 'too_narrow': 4, 'other': 4}; value_undecided lost 8
+  glyph/4/0/9/9/7 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+  glyph/4/0/1/10/10 chord_value_undecided None
+brahms p5: census {'value_undecided': 11, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 1, 'clipped': 5, 'too_narrow': 30, 'other': 15}; value_undecided lost 11
+  glyph/5/1/9/6/8 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': True, 'beams': []}]
+  glyph/5/1/9/7/7 written [{'type': 'quarter', 'dots': 0, 'blue': True, 'rest': False, 'chord': True, 'beams': []}]
+brahms p10: census {'value_undecided': 2, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 3, 'clipped': 1, 'too_narrow': 22, 'other': 5}; value_undecided lost 2
+  glyph/10/0/6/2/5 written [{'type': 'quarter', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+brahms p12: census {'value_undecided': 5, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 5, 'clipped': 3, 'too_narrow': 12, 'other': 6}; value_undecided lost 5
+  glyph/12/1/0/0/15 chord_value_undecided None
+brahms p15: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 10, 'clipped': 1, 'too_narrow': 36, 'other': 9}; value_undecided lost 6
+  glyph/15/1/9/5/4 written [{'type': 'quarter', 'dots': 1, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+brahms p16: census {'value_undecided': 9, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 4, 'clipped': 1, 'too_narrow': 41, 'other': 2}; value_undecided lost 9
+  glyph/16/0/11/1/1 chord_value_undecided None
+brahms p18: census {'value_undecided': 16, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 6, 'too_narrow': 10, 'other': 8}; value_undecided lost 16
+  glyph/18/1/9/6/9 chord_value_undecided None
+brahms p19: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 4, 'too_narrow': 9, 'other': 3}; value_undecided lost 6
+  glyph/19/1/2/2/9 chord_value_undecided None
+brahms p21: census {'value_undecided': 4, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 11, 'clipped': 1, 'too_narrow': 5, 'other': 41}; value_undecided lost 4
+  glyph/21/0/4/3/7 staff_not_identified None
+brahms p22: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 5, 'too_narrow': 10, 'other': 46}; value_undecided lost 6
+  glyph/22/0/3/1/3 chord_value_undecided None
+brahms p23: census {'value_undecided': 4, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 4, 'clipped': 2, 'too_narrow': 9, 'other': 65}; value_undecided lost 4
+  glyph/23/1/3/3/24 written [{'type': 'quarter', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+brahms p24: census {'value_undecided': 6, 'no_pitch': 0, 'dropped_at_render': 0, 'owned_no_twin': 0, 'clipped': 3, 'too_narrow': 25, 'other': 7}; value_undecided lost 6
+  glyph/24/1/0/8/8 written [{'type': 'eighth', 'dots': 0, 'blue': False, 'rest': False, 'chord': False, 'beams': []}]
+ALLDONE
