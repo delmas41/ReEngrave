@@ -250,8 +250,9 @@ OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
              # staccato dot or a tuplet numeral touching a stem, a dynamic letter touching a notehead (Sean 2026-12-01: where marks cross, "Both marks"; the
              # dynamic-letter-on-a-head question is still his): none yields to a head's or a stem's claim; each yields to slash, accidental, clef, key,
              # meter, word, bracket, rest and barline ink, the claimants that are never a note's
-             "dynamic": ("dynamic", "head", "stem"), "articulation": ("articulation", "head", "stem"),
-             "ledger": ("ledger", "head", "stem"), "tuplet": ("tuplet", "head", "stem"), "arpeggiato": ("arpeggiato", "head", "stem")}
+             # Sean 2026-12-02 (DECISIONS, words touching notes): where a word's or dynamic's ink runs into a notehead, stem, beam or flag the touching
+             # ink is the NOTE's -- the mark is still read, so a beam's or flag's claim never refuses it either (and the gate never files a claim)
+             **{f: (f, "head", "stem", "beam", "flag") for f in ("dynamic", "articulation", "ledger", "tuplet", "arpeggiato")}}
 #: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
 GATED_FAMILIES = tuple(OWN_KINDS)
 #: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
