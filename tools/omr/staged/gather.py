@@ -15752,7 +15752,7 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
         ok = [s0 for s0 in staves if s0["x_start"] is not None and s0["x_hi"] is not None]
         if len(ok) < 2:
             continue
-        obj = KO.find_object(binary, ok, allowed_counts=allowed, ordered=_HI_OWN)
+        obj = KO.find_object(binary, ok, allowed_counts=allowed)
         if obj["status"] != "found":
             for s0 in ok:
                 log.abstain(R.staff(p, sys_idx, s0["key"]), Q.CLAIMED_AREA, reader=READERS.CV_KEY_OBJECT, frame=frame_cell(0),
@@ -15770,7 +15770,6 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
                   "system_counts": obj["counts"], "pitch_spaces": obj["pitch_spaces"], "clef_edge": s0["clef_edge"],
                   "clef_measured": s0.get("clef_measured"), "own_slots": cl["own"], "placed_slots": cl["placed"], "more_than_system": obj["by_staff"][li]["more_than_system"],
                   **({"extra_pieces": obj["by_staff"][li]["extra_pieces"]} if obj["by_staff"][li].get("extra_pieces") else {}),
-                  **{mk: obj["by_staff"][li][mk] for mk in ("run_ended_by_order", "order_first_off") if obj["by_staff"][li].get(mk)},
                   # 2.187b: what each slot the staff READ is (shape, step against the lines there): ADJUDICATE / the report check the fixed order
                   "read_pieces": [dict(KO.measure_tail_box(binary, list(st.line_ys), sp, q.get("mbox") or [q["x0"], q["y0"], q["x1"], q["y1"]]) or {}, slot=qi + 1)
                                   for qi, q in enumerate(obj["by_staff"][li]["pieces"][:obj["N"]])]}

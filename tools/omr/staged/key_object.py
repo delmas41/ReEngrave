@@ -285,7 +285,7 @@ def _chain_from_stems(cand: List[Dict[str, Any]], stems: List[Dict[str, Any]], s
 
 
 def staff_run(binary: Any, line_ys: Sequence[float], spacing: float, x_start: float, x_hi: float,
-              boxes: Sequence[Sequence[float]] = (), clef: Optional[str] = None, ordered: bool = False) -> Dict[str, Any]:
+              boxes: Sequence[Sequence[float]] = (), clef: Optional[str] = None) -> Dict[str, Any]:
     """The accidental-sized pieces that chain out of `x_start` (the clef's right edge) on ONE staff, in page px.
 
     Returns `{"pieces": [{"x0","y0","x1","y1","cx","fill"}...], "reason": None | "no_raster" | "no_staff_geometry" | "no_piece" |
@@ -349,53 +349,7 @@ def staff_run(binary: Any, line_ys: Sequence[float], spacing: float, x_start: fl
             res = {"pieces": chain, "reason": None, "from_stems": len(stems), "pieces_before": len(res["pieces"])}
     if counts_flats_enabled():
         res = _counts_flats(binary, ly, sp, x_start, float(x1), clef, cand, res)
-    if ordered:
-        res = end_run_by_order(binary, ly, sp, clef, res)
     return res
-
-
-def _fits_slot(tb: Optional[Dict[str, Any]], clef: Optional[str], acc: str, j: int) -> Optional[bool]:
-    """Does the measured piece `tb` (`measure_tail_box`) stand where the j-th accidental of type `acc` ("b" | "#") stands for `clef`? None where that cannot be told (no
-    measure, no table for the clef): never a yes and never a no."""
-    if not tb:
-        return None
-    e = expected_step(clef, acc, j)
-    if e is None:
-        return None
-    return abs(float(tb["step"]) - (e - glyph_offset_steps(acc, float(tb.get("h") or 0.0)))) <= POS_TOL_STEPS
-
-
-def end_run_by_order(binary: Any, ly: Sequence[float], sp: float, clef: Optional[str], res: Dict[str, Any]) -> Dict[str, Any]:
-    """ROADMAP 2.378 stage 4e (flag `OMR_HEADER_OWN_INK`, passed as `ordered`): the key signature ENDS where its run ends, never where the time signature begins.
-
-    As a musician says it: the key signature is the sharps (or the flats) standing right after the clef in their fixed order -- the first is B, the second E, ... for flats --
-    so the j-th piece of the run must stand where the j-th accidental of that order stands on this clef; the run ends before the first piece that does not. What stands
-    after it (a time signature's numbers, a first note) is kept on the record as `extra_pieces`, never counted as a slot.
-    NEVER: a piece cut from the run because it could not be measured (cannot tell keeps the run as it was); a run emptied (the FIRST piece off its place is a place to look
-    again, said on the row as `order_first_off`, never a key of no accidentals); a run ended by a distance to the meter or the next mark.
-    The boundary is `POS_TOL_STEPS` (2.187b's own, measured on Sean's tiles), the same one that narrows a tail box; both sides are shown on real marks in
-    `test_header_ink_2_378_s4e.py`."""
-    pcs = list(res.get("pieces") or [])
-    if len(pcs) < 1 or not clef:
-        return res
-    tbs = [measure_tail_box(binary, ly, sp, [q["x0"], q["y0"], q["x1"], q["y1"]]) for q in pcs]
-    best = 0
-    for acc in ("b", "#"):
-        k = 0
-        for j, tb in enumerate(tbs, 1):
-            f = _fits_slot(tb, clef, acc, j)
-            if f is None:
-                return res                      # a piece that cannot be measured (or a clef with no table): cannot tell, the run stays as it was
-            if not f:
-                break
-            k = j
-        best = max(best, k)
-    if best == len(pcs):
-        return res
-    if best == 0:
-        return dict(res, order_first_off=True)
-    extra = [{"cx": q["cx"], "rel": q.get("rel"), "src": q.get("src"), "why": "after_the_run_in_fixed_order"} for q in pcs[best:]]
-    return dict(res, pieces=pcs[:best], extra_pieces=list(res.get("extra_pieces") or []) + extra, run_ended_by_order=len(pcs) - best)
 
 
 def _counts_flats(binary: Any, ly: Sequence[float], sp: float, x_start: float, x1: float, clef: Optional[str], cand: List[Dict[str, Any]],
@@ -444,7 +398,7 @@ def _chain_of(cand: List[Dict[str, Any]], x_start: float, sp: float) -> Dict[str
     return {"pieces": chain, "reason": None}
 
 
-def find_object(binary: Any, staves: Sequence[Dict[str, Any]], *, allowed_counts: Optional[Sequence[int]] = None, ordered: bool = False) -> Dict[str, Any]:
+def find_object(binary: Any, staves: Sequence[Dict[str, Any]], *, allowed_counts: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """The key signature of ONE system as ONE count and pitch, from the staves' agreement (and, where admitted, the dossier).
 
     `staves`: `[{"key", "lines": [5 page y], "spacing": px, "x_start", "x_hi", "boxes": [detector key/accidental boxes]}]` in page px. Each
@@ -456,7 +410,7 @@ def find_object(binary: Any, staves: Sequence[Dict[str, Any]], *, allowed_counts
     Returns `{"n_staves", "N", "pitch_spaces", "by_staff", "status", "dossier", "counts", "basis"}` with `status` in `found` | `no_count` |
     `dossier_disagrees`; `by_staff[key]` carries `own_slots`, `pieces`, `fewer_than_system`, `more_than_system`. Decides nothing."""
     runs = {st["key"]: staff_run(binary, st["lines"], st["spacing"], st["x_start"], st["x_hi"], st.get("boxes") or (),
-                                                clef=st.get("clef_measured"), ordered=ordered) for st in staves}
+                                                clef=st.get("clef_measured")) for st in staves}
     counts = {k: len(r["pieces"]) for k, r in runs.items()}
     N = 0
     for k in range(MAX_SLOTS, 0, -1):
@@ -498,9 +452,6 @@ def find_object(binary: Any, staves: Sequence[Dict[str, Any]], *, allowed_counts
                                "fewer_than_system": 0 < n < N, "more_than_system": N > 0 and n > N}
         if r.get("extra_pieces"):
             by_staff[st["key"]]["extra_pieces"] = r["extra_pieces"]       # 2.302: ink past / before the flats, kept on the record, never counted
-        for mk in ("run_ended_by_order", "order_first_off"):               # 2.378 stage 4e (flag OMR_HEADER_OWN_INK): the run ended by the fixed order / its first piece stood off its place
-            if r.get(mk):
-                by_staff[st["key"]][mk] = r[mk]
     return {"n_staves": len(staves), "N": N, "pitch_spaces": round(pitch, 3), "by_staff": by_staff, "status": status, "dossier": dossier,
             "counts": counts, "basis": basis if N else None}
 
