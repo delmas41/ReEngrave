@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-01",
+ "sheet": "holds_r3_24.png",
+ "question": "Do tiles 1-14 look like quarter rests, and is anything in 15-24 something we should be writing? (orange box = the detector's own box; 1-14 are marks round 2 held and round 3 writes again; 15-24 stay held)",
+ "answered_by": "Sean",
+ "his_words": "1-14 quarter rests 15. Sharp 16. Stem 17. Flat 18. Sharp 19-20 are eigth notes that includes the note heads. Stems and flags 21. Sharp 22. Stem and flag 23. Flat 24 stem",
+ "answers": {
+  "1": "quarter rest",
+  "2": "quarter rest",
+  "3": "quarter rest",
+  "4": "quarter rest",
+  "5": "quarter rest",
+  "6": "quarter rest",
+  "7": "quarter rest",
+  "8": "quarter rest",
+  "9": "quarter rest",
+  "10": "quarter rest",
+  "11": "quarter rest",
+  "12": "quarter rest",
+  "13": "quarter rest",
+  "14": "quarter rest",
+  "15": "sharp",
+  "16": "stem",
+  "17": "flat",
+  "18": "sharp",
+  "19": "an eighth note that includes the note head, stem and flag",
+  "20": "an eighth note that includes the note head, stem and flag",
+  "21": "sharp",
+  "22": "stem and flag",
+  "23": "flat",
+  "24": "stem"
+ }
+}
