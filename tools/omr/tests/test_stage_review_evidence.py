@@ -187,15 +187,20 @@ class _Case(unittest.TestCase):
     def run_review_flag(self, sidecar, *, tag, flag):
         """`run_review` with `OMR_ONE_CHORD_ONE_EVENT` pinned to `flag` ("0"/"1") -- ROADMAP 2.300 landed it ON, and it adds
         `Q.HEAD_STEM` reads to `adjudicate_event`, so the basis lists are asserted per arm."""
-        old = os.environ.get(ONE_CHORD_ENV)
-        os.environ[ONE_CHORD_ENV] = flag
+        # ROADMAP 2.381 landed ON: more heads get a decided duration, so the exact per-verdict lists pinned in the "0" arm count more
+        # duration rulings; both arms pin the two 2.381 flags OFF so the arms differ only by the one-chord flag.
+        names = [ONE_CHORD_ENV, "OMR_CHORD_STEM_COUNT", "OMR_UNSEEN_STEM_IS_A_GUESS"]
+        olds = {n: os.environ.get(n) for n in names}
+        for n in names:
+            os.environ[n] = flag if n == ONE_CHORD_ENV else "0"
         try:
             return self.run_review(sidecar, tag=tag)
         finally:
-            if old is None:
-                os.environ.pop(ONE_CHORD_ENV, None)
-            else:
-                os.environ[ONE_CHORD_ENV] = old
+            for n, old in olds.items():
+                if old is None:
+                    os.environ.pop(n, None)
+                else:
+                    os.environ[n] = old
 
     def standing(self, record: dict, quantity: str, subject: str):
         idx = RR._verdict_index(record["verdicts"])          # noqa: SLF001

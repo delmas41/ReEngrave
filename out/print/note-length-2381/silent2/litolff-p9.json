@@ -1,0 +1,1533 @@
+[
+{
+"head_box": [
+406.0,
+704.0,
+135.0,
+68.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": []
+},
+{
+"head_box": [
+544.0,
+496.0,
+98.0,
+112.0
+],
+"side": "up",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 4,
+"kind": "owned",
+"cut": "",
+"len": 3.32,
+"up_past": 1.52,
+"down_past": 0.56,
+"box": [
+546,
+358,
+28,
+301
+],
+"fam": "key_signature"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+12.0,
+583.0,
+70.0,
+68.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 0,
+"kind": "owned",
+"cut": "tb",
+"len": 12.0,
+"up_past": 6.4,
+"down_past": 4.84,
+"box": [
+11,
+0,
+74,
+1092
+],
+"fam": "leading_column"
+},
+{
+"k": "tall_stroke",
+"o": 2,
+"kind": "owned",
+"cut": "tb",
+"len": 12.0,
+"up_past": 6.4,
+"down_past": 4.84,
+"box": [
+102,
+0,
+34,
+1092
+],
+"fam": "leading_column"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+12.0,
+530.0,
+70.0,
+71.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 0,
+"kind": "owned",
+"cut": "tb",
+"len": 12.0,
+"up_past": 5.82,
+"down_past": 5.39,
+"box": [
+11,
+0,
+74,
+1092
+],
+"fam": "leading_column"
+},
+{
+"k": "tall_stroke",
+"o": 2,
+"kind": "owned",
+"cut": "tb",
+"len": 12.0,
+"up_past": 5.82,
+"down_past": 5.39,
+"box": [
+102,
+0,
+34,
+1092
+],
+"fam": "leading_column"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+1050.0,
+598.0,
+99.0,
+136.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 11,
+"kind": "owned",
+"cut": "",
+"len": 1.51,
+"up_past": 2.64,
+"down_past": -2.64,
+"box": [
+1046,
+358,
+40,
+136
+],
+"fam": "meter"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+295.0,
+510.0,
+137.0,
+74.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": []
+},
+{
+"head_box": [
+989.0,
+338.0,
+148.0,
+106.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 23,
+"kind": "owned",
+"cut": "",
+"len": 1.37,
+"up_past": -0.04,
+"down_past": 0.23,
+"box": [
+1111,
+342,
+28,
+123
+],
+"fam": "meter"
+},
+{
+"k": "short_upright",
+"o": 24,
+"kind": "owned",
+"cut": "",
+"len": 0.7,
+"up_past": -1.03,
+"down_past": 0.55,
+"box": [
+1139,
+432,
+22,
+62
+],
+"fam": "meter"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+141.0,
+484.0,
+167.0,
+71.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": []
+},
+{
+"head_box": [
+1851.0,
+778.0,
+126.0,
+122.0
+],
+"side": null,
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 63,
+"kind": "owned",
+"cut": "",
+"len": 3.19,
+"up_past": 2.89,
+"down_past": -1.11,
+"box": [
+1945,
+506,
+34,
+290
+],
+"fam": "accidental"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+1703.0,
+0.0,
+67.0,
+53.0
+],
+"side": null,
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 60,
+"kind": "owned",
+"cut": "t",
+"len": 1.2,
+"up_past": 0.0,
+"down_past": 0.63,
+"box": [
+1729,
+0,
+23,
+108
+],
+"fam": "word"
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+128.0,
+1541.0,
+208.0,
+52.0
+],
+"side": null,
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": []
+},
+{
+"head_box": [
+99.0,
+719.0,
+144.0,
+86.0
+],
+"side": "down",
+"state": "silent",
+"stemless": false,
+"why": "several_stems",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 6,
+"kind": "vertical",
+"cut": "",
+"len": 1.75,
+"up_past": -0.25,
+"down_past": 1.13,
+"box": [
+188,
+744,
+31,
+175
+],
+"fam": ""
+},
+{
+"k": "short_upright",
+"o": 9,
+"kind": "vertical",
+"cut": "",
+"len": 4.06,
+"up_past": 2.05,
+"down_past": 1.12,
+"box": [
+231,
+512,
+38,
+406
+],
+"fam": ""
+}
+],
+"glyphs": []
+},
+{
+"head_box": [
+1808.0,
+38.0,
+130.0,
+141.0
+],
+"side": "up",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 52,
+"kind": "vertical",
+"cut": "",
+"len": 6.5,
+"up_past": -1.73,
+"down_past": 6.79,
+"box": [
+1810,
+211,
+44,
+647
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/0/0/0/4"
+]
+},
+{
+"head_box": [
+194.0,
+133.0,
+104.0,
+82.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 8,
+"kind": "vertical",
+"cut": "",
+"len": 7.0,
+"up_past": 0.02,
+"down_past": 6.17,
+"box": [
+119,
+131,
+50,
+700
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/0/0/5/7"
+]
+},
+{
+"head_box": [
+542.0,
+411.0,
+112.0,
+379.0
+],
+"side": "up",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 10,
+"kind": "owned",
+"cut": "",
+"len": 3.31,
+"up_past": -0.68,
+"down_past": 0.19,
+"box": [
+547,
+479,
+31,
+330
+],
+"fam": "key_signature"
+}
+],
+"glyphs": [
+"glyph/9/0/3/0/15"
+]
+},
+{
+"head_box": [
+161.0,
+313.0,
+175.0,
+249.0
+],
+"side": "up",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/0/3/2/4"
+]
+},
+{
+"head_box": [
+174.0,
+298.0,
+152.0,
+139.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 3,
+"kind": "owned",
+"cut": "",
+"len": 2.81,
+"up_past": 0.29,
+"down_past": 1.13,
+"box": [
+100,
+269,
+25,
+281
+],
+"fam": "accidental"
+}
+],
+"glyphs": [
+"glyph/9/0/3/11/1"
+]
+},
+{
+"head_box": [
+0.0,
+731.0,
+34.0,
+149.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 0,
+"kind": "owned",
+"cut": "tbl",
+"len": 12.0,
+"up_past": 7.31,
+"down_past": 3.2,
+"box": [
+0,
+0,
+25,
+1200
+],
+"fam": "barline"
+}
+],
+"glyphs": [
+"glyph/9/0/5/10/2"
+]
+},
+{
+"head_box": [
+132.0,
+327.0,
+146.0,
+198.0
+],
+"side": "up",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 12,
+"kind": "vertical",
+"cut": "",
+"len": 2.0,
+"up_past": -0.11,
+"down_past": 0.13,
+"box": [
+231,
+338,
+31,
+200
+],
+"fam": ""
+},
+{
+"k": "short_upright",
+"o": 14,
+"kind": "vertical",
+"cut": "",
+"len": 4.57,
+"up_past": -0.76,
+"down_past": 3.43,
+"box": [
+300,
+400,
+31,
+456
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/0/6/4/2"
+]
+},
+{
+"head_box": [
+120.0,
+704.0,
+167.0,
+147.0
+],
+"side": "up",
+"state": "silent",
+"stemless": false,
+"why": "several_stems",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 25,
+"kind": "vertical",
+"cut": "",
+"len": 2.88,
+"up_past": 0.04,
+"down_past": 1.37,
+"box": [
+194,
+700,
+19,
+288
+],
+"fam": ""
+},
+{
+"k": "short_upright",
+"o": 30,
+"kind": "vertical",
+"cut": "",
+"len": 4.44,
+"up_past": 3.04,
+"down_past": -0.07,
+"box": [
+269,
+400,
+25,
+444
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/0/6/5/3"
+]
+},
+{
+"head_box": [
+114.0,
+485.0,
+155.0,
+215.0
+],
+"side": "down",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 3,
+"kind": "owned",
+"cut": "",
+"len": 2.39,
+"up_past": 0.04,
+"down_past": 0.19,
+"box": [
+206,
+481,
+38,
+238
+],
+"fam": "rest"
+},
+{
+"k": "short_upright",
+"o": 4,
+"kind": "owned",
+"cut": "",
+"len": 1.38,
+"up_past": 0.1,
+"down_past": -0.86,
+"box": [
+250,
+475,
+19,
+138
+],
+"fam": "rest"
+}
+],
+"glyphs": [
+"glyph/9/0/7/3/6"
+]
+},
+{
+"head_box": [
+116.0,
+1142.0,
+229.0,
+58.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/0/9/5/3"
+]
+},
+{
+"head_box": [
+441.0,
+1128.0,
+100.0,
+71.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/0/9/7/7"
+]
+},
+{
+"head_box": [
+178.0,
+1142.0,
+234.0,
+58.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/0/10/2/6"
+]
+},
+{
+"head_box": [
+96.0,
+422.0,
+176.0,
+132.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/0/11/1/1"
+]
+},
+{
+"head_box": [
+2012.0,
+561.0,
+36.0,
+220.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "cut_far_end",
+"ink": [
+{
+"k": "cut_far_end",
+"o": 44,
+"kind": "owned",
+"cut": "br",
+"len": 8.0,
+"up_past": -0.06,
+"down_past": 5.73,
+"box": [
+2026,
+567,
+24,
+756
+],
+"fam": "barline"
+}
+],
+"glyphs": [
+"glyph/9/1/0/0/7"
+]
+},
+{
+"head_box": [
+791.0,
+778.0,
+97.0,
+86.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 31,
+"kind": "owned",
+"cut": "",
+"len": 2.69,
+"up_past": 1.42,
+"down_past": 0.36,
+"box": [
+786,
+644,
+24,
+254
+],
+"fam": "key_signature"
+}
+],
+"glyphs": [
+"glyph/9/1/0/0/9"
+]
+},
+{
+"head_box": [
+0.0,
+576.0,
+33.0,
+212.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "cut_far_end",
+"ink": [
+{
+"k": "cut_far_end",
+"o": 0,
+"kind": "owned",
+"cut": "bl",
+"len": 8.06,
+"up_past": -0.12,
+"down_past": 6.1,
+"box": [
+0,
+588,
+25,
+806
+],
+"fam": "barline"
+}
+],
+"glyphs": [
+"glyph/9/1/0/3/3"
+]
+},
+{
+"head_box": [
+732.0,
+425.0,
+156.0,
+134.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 45,
+"kind": "blob",
+"cut": "",
+"len": 1.38,
+"up_past": 1.4,
+"down_past": -1.4,
+"box": [
+861,
+287,
+24,
+134
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/1/1/6/13"
+]
+},
+{
+"head_box": [
+158.0,
+448.0,
+171.0,
+104.0
+],
+"side": null,
+"state": "silent",
+"stemless": false,
+"why": "several_stems",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 4,
+"kind": "vertical",
+"cut": "",
+"len": 4.94,
+"up_past": 0.99,
+"down_past": 2.95,
+"box": [
+156,
+350,
+38,
+494
+],
+"fam": ""
+},
+{
+"k": "short_upright",
+"o": 11,
+"kind": "vertical",
+"cut": "",
+"len": 2.5,
+"up_past": 1.3,
+"down_past": 0.17,
+"box": [
+225,
+319,
+19,
+250
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/1/1/10/1"
+]
+},
+{
+"head_box": [
+0.0,
+749.0,
+26.0,
+106.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 0,
+"kind": "owned",
+"cut": "tbl",
+"len": 12.0,
+"up_past": 7.49,
+"down_past": 3.45,
+"box": [
+0,
+0,
+25,
+1200
+],
+"fam": "barline"
+}
+],
+"glyphs": [
+"glyph/9/1/2/3/2"
+]
+},
+{
+"head_box": [
+1405.0,
+689.0,
+29.0,
+116.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 3,
+"kind": "owned",
+"cut": "tbr",
+"len": 12.0,
+"up_past": 6.9,
+"down_past": 3.95,
+"box": [
+1406,
+0,
+25,
+1200
+],
+"fam": "barline"
+}
+],
+"glyphs": [
+"glyph/9/1/2/3/3"
+]
+},
+{
+"head_box": [
+810.0,
+395.0,
+119.0,
+80.0
+],
+"side": "down",
+"state": "silent",
+"stemless": false,
+"why": "no_vertical_touches_the_head",
+"finder_stem": true,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 2,
+"kind": "owned",
+"cut": "",
+"len": 3.94,
+"up_past": 0.75,
+"down_past": 2.36,
+"box": [
+812,
+319,
+81,
+394
+],
+"fam": "clef"
+},
+{
+"k": "short_upright",
+"o": 5,
+"kind": "owned",
+"cut": "",
+"len": 2.75,
+"up_past": -0.42,
+"down_past": 2.35,
+"box": [
+919,
+438,
+25,
+275
+],
+"fam": "clef"
+},
+{
+"k": "short_upright",
+"o": 8,
+"kind": "owned",
+"cut": "",
+"len": 0.75,
+"up_past": -1.78,
+"down_past": 1.73,
+"box": [
+950,
+575,
+19,
+75
+],
+"fam": "clef"
+},
+{
+"k": "short_upright",
+"o": 10,
+"kind": "owned",
+"cut": "",
+"len": 3.88,
+"up_past": 0.69,
+"down_past": 2.34,
+"box": [
+994,
+325,
+38,
+388
+],
+"fam": "clef"
+},
+{
+"k": "short_upright",
+"o": 11,
+"kind": "owned",
+"cut": "",
+"len": 1.01,
+"up_past": -1.52,
+"down_past": 1.72,
+"box": [
+1025,
+550,
+31,
+100
+],
+"fam": "clef"
+},
+{
+"k": "short_upright",
+"o": 12,
+"kind": "owned",
+"cut": "",
+"len": 0.94,
+"up_past": 0.44,
+"down_past": -0.3,
+"box": [
+1038,
+350,
+19,
+94
+],
+"fam": "clef"
+}
+],
+"glyphs": [
+"glyph/9/1/3/11/2"
+]
+},
+{
+"head_box": [
+1395.0,
+524.0,
+138.0,
+73.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/1/5/0/3"
+]
+},
+{
+"head_box": [
+222.0,
+292.0,
+130.0,
+115.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 16,
+"kind": "vertical",
+"cut": "",
+"len": 9.0,
+"up_past": 1.86,
+"down_past": 5.97,
+"box": [
+318,
+110,
+37,
+880
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/1/6/6/2"
+]
+},
+{
+"head_box": [
+227.0,
+790.0,
+137.0,
+126.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "tall_stroke",
+"o": 16,
+"kind": "vertical",
+"cut": "",
+"len": 9.0,
+"up_past": 6.96,
+"down_past": 0.76,
+"box": [
+318,
+110,
+37,
+880
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/1/6/6/5"
+]
+},
+{
+"head_box": [
+215.0,
+986.0,
+151.0,
+171.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "short_upright",
+"o": 12,
+"kind": "vertical",
+"cut": "",
+"len": 1.69,
+"up_past": -0.1,
+"down_past": 0.04,
+"box": [
+244,
+996,
+12,
+165
+],
+"fam": ""
+},
+{
+"k": "tall_stroke",
+"o": 16,
+"kind": "vertical",
+"cut": "",
+"len": 9.0,
+"up_past": 8.97,
+"down_past": -1.71,
+"box": [
+318,
+110,
+37,
+880
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/1/6/6/7"
+]
+},
+{
+"head_box": [
+1198.0,
+544.0,
+87.0,
+152.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "short_upright",
+"ink": [
+{
+"k": "short_upright",
+"o": 16,
+"kind": "vertical",
+"cut": "",
+"len": 1.81,
+"up_past": -0.14,
+"down_past": 0.35,
+"box": [
+1285,
+557,
+24,
+172
+],
+"fam": ""
+}
+],
+"glyphs": [
+"glyph/9/1/7/0/6"
+]
+},
+{
+"head_box": [
+1408.0,
+758.0,
+26.0,
+86.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/1/7/3/8"
+]
+},
+{
+"head_box": [
+67.0,
+0.0,
+83.0,
+25.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/1/7/4/11"
+]
+},
+{
+"head_box": [
+392.0,
+0.0,
+74.0,
+25.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/1/7/4/13"
+]
+},
+{
+"head_box": [
+287.0,
+0.0,
+76.0,
+25.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "none",
+"ink": [],
+"glyphs": [
+"glyph/9/1/7/4/15"
+]
+},
+{
+"head_box": [
+2021.0,
+0.0,
+27.0,
+61.0
+],
+"side": null,
+"state": "read",
+"stemless": true,
+"why": "",
+"finder_stem": false,
+"cls": "tall_stroke",
+"ink": [
+{
+"k": "short_upright",
+"o": 0,
+"kind": "owned",
+"cut": "tl",
+"len": 8.94,
+"up_past": 0.0,
+"down_past": 8.49,
+"box": [
+0,
+0,
+54,
+860
+],
+"fam": "leading_column"
+},
+{
+"k": "short_upright",
+"o": 1,
+"kind": "owned",
+"cut": "tl",
+"len": 8.76,
+"up_past": 0.0,
+"down_past": 8.3,
+"box": [
+0,
+0,
+102,
+842
+],
+"fam": "leading_column"
+},
+{
+"k": "tall_stroke",
+"o": 2,
+"kind": "owned",
+"cut": "t",
+"len": 10.31,
+"up_past": 0.0,
+"down_past": 9.91,
+"box": [
+72,
+0,
+30,
+993
+],
+"fam": "leading_column"
+},
+{
+"k": "short_upright",
+"o": 4,
+"kind": "owned",
+"cut": "",
+"len": 0.88,
+"up_past": -9.27,
+"down_past": 9.52,
+"box": [
+96,
+872,
+12,
+84
+],
+"fam": "leading_column"
+},
+{
+"k": "short_upright",
+"o": 33,
+"kind": "owned",
+"cut": "tr",
+"len": 8.56,
+"up_past": 0.0,
+"down_past": 7.94,
+"box": [
+2033,
+0,
+12,
+824
+],
+"fam": "barline"
+}
+],
+"glyphs": [
+"glyph/9/1/9/0/7"
+]
+}
+]
