@@ -1530,3 +1530,75 @@ def _strong_g(row: Any) -> bool:
 def any_strong(candidates: Sequence[Tuple[float, None, Any]]) -> bool:
     """Whether a staff's candidates include a possible clef strong enough to stop the header's clef too (`_strong_f`, `_strong_g`)."""
     return any(_strong_f(r) or _strong_g(r) for _x, _k, r in candidates)
+
+
+# --------------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.374 (b): a clef holds until a clef that was READ replaces it
+# --------------------------------------------------------------------------------------------------------------------------------------
+ENV_UNREAD_CARRY = "OMR_CLEF_UNREAD_CARRY"
+
+
+def unread_carry_enabled() -> bool:
+    """`OMR_CLEF_UNREAD_CARRY` (ROADMAP 2.374 (b)), default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables). THE RULE, as a musician says it: "a clef
+    holds until a clef that was READ replaces it; a clef-shaped mark we could not read is a place to look, it is not a new clef and not
+    silence." With it ON, a head `clef_in_force` stops at an unread mark is not left unpitched: EVALUATE files its pitch NARROWED between the
+    carried clef's and the mark's family's own clefs (it never picks), INFER's `carry_clef_past_unread_mark` writes the carried clef's pitch
+    GUESSED (blue), and the unread mark itself is still counted and marked. NEVER over a clef that was READ (a read change still changes the
+    clef), never where no clef was read before the mark (nothing to carry)."""
+    return os.environ.get(ENV_UNREAD_CARRY, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+ENV_UNREAD_CARRY_ACCIDENTAL = "OMR_UNREAD_CARRY_ACCIDENTAL"
+
+
+def unread_carry_accidental_enabled() -> bool:
+    """`OMR_UNREAD_CARRY_ACCIDENTAL` (ROADMAP 2.374 r3), default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables). THE RULE, as a musician says it: "a
+    note sharps or flats exactly as the key and the accidental printed on or before it say, whoever named its letter." A head whose letter INFER
+    wrote after an unread clef takes the key in force and its own printed accidental (and one printed earlier in its bar) as a decided note does;
+    it stays GUESSED (blue). NEVER on a pitch still narrowed between two letters, never where the key itself was not read."""
+    return os.environ.get(ENV_UNREAD_CARRY_ACCIDENTAL, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+#: the clefs a clef-shaped mark of each FAMILY may be (the family is seen, the kind is not): the pitch candidates beside the carried clef
+FAMILY_CLEFS = {"F": ("bass", "varbaritone"), "G": ("treble", "french"), "C": ("alto", "tenor")}
+
+
+def carried_past_unread(head_x: float, changes: Sequence[Tuple[float, Optional[str], Any]],
+                        candidates: Sequence[Tuple[float, None, Any]] = (), header: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.374 (b). Where `clef_in_force` stops a head at an UNREAD clef-shaped mark (a change whose kind is None, or a candidate), the clef
+    that was READ last before that mark, so the head may be pitched as a labelled guess: `{"kind": carried clef, "carried_row": the row it was
+    read from or None for the header, "mark_row": the unread mark's row, "family", "why", "x"}`. None where the head is not stopped by an unread
+    mark, or no clef was read before it (a header that was not decided and no read change). Reads exactly what `clef_in_force` reads."""
+    got = clef_in_force(head_x, changes, candidates, header)
+    if got is None or got[0] is not None:
+        return None
+    mark = got[1]
+    d = getattr(mark, "detail", None) or {}
+    mx = None
+    if d.get("x_page") is not None:
+        mx = float(d["x_page"])
+    elif isinstance(getattr(mark, "value", None), (list, tuple)) and len(mark.value) == 4:
+        mx = float(mark.value[0])
+    carried, carried_row = header, None
+    for x, kind, r in changes:
+        if x >= head_x or (mx is not None and x >= mx):
+            break
+        if kind is not None:
+            carried, carried_row = kind, r
+    if carried is None:
+        return None
+    # the mark's OWN reading below the READ bar: a STRONG candidate passed both its witnesses (an F clef's body at the top line AND dot ink in both
+    # spaces; a detector G box with ink past the staff both sides) and only lacks the room on its cuts, so the reader's kind for it is the
+    # family's common one. A weak candidate has no reading at all (the family is seen, the kind is not).
+    mark_kind = "bass" if _strong_f(mark) else "treble" if _strong_g(mark) else None
+    mark_basis = "below_the_bar" if mark_kind else None
+    if mark_kind is None and d.get("family") == "F" and carried not in F_KINDS:
+        # Sean 2026-11-30, Brahms p10 staff 10/1/3 (tiles 3, 4, 6, 9, 10: bass; the file had carried a tenor C clef read earlier on the staff): a
+        # clef-shaped mark of the F family that stops a NON-F clef is a return to an F clef, and the F family's common kind is bass. A weak
+        # candidate has no reading of its own (one witness at most), so this is the family's prior, not a read; INFER writes it blue with the
+        # held clef's pitch among the candidates. (The ink on p10: the real bass clef after the double bar has both dots, 0.77 in each space,
+        # but its body is fused with the bar -- template score 0.18 against a cut of 0.5 -- so no reader names it; the candidate that stops
+        # the carry is a false `clefF` box on a chord to its left. An upstream fix is a GATHER lane.)
+        mark_kind, mark_basis = "bass", "family_prior"
+    return {"kind": str(carried), "carried_row": carried_row, "mark_row": mark, "family": d.get("family"), "why": d.get("why"), "x": mx,
+            "mark_kind": mark_kind, "mark_basis": mark_basis}

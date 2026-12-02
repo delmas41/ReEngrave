@@ -121,9 +121,39 @@ def _dot_cell(pos: float) -> Tuple[str, Optional[int]]:
     return "unclear", None
 
 
+#: ROADMAP 2.374 r2 (b), default OFF. "A head the detector names as standing ON A LINE (or IN A SPACE), whose measured place rounds to a line
+#: (or a space) of the same kind, stands there even where the measure sits a hair from the cut" -- two witnesses of different sources (the
+#: detector's class, the geometry), so the geometry's own residual cut (`HEAD_MAX_RESIDUAL`, one score) need not hold alone. Brahms p10 s1 staff 3
+#: `glyph/10/1/3/7/9` (Sean: a dotted half): `noteheadHalfOnLine`, position 5.74 (residual 0.26, the cut is 0.25), its dot at the space below.
+HEAD_STEP_BY_CLASS_ENV = "OMR_DOT_HEAD_STEP_BY_CLASS"
+#: the largest residual the class may vouch for: never past the quarter-step the nearer line is nearer than the next space by a clear margin
+HEAD_CLASS_MAX_RESIDUAL = 0.35
+
+
+def head_step_by_class_enabled() -> bool:
+    """`OMR_DOT_HEAD_STEP_BY_CLASS`, default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(HEAD_STEP_BY_CLASS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def _step_by_class(pos: float, head_class: Optional[str]) -> Optional[int]:
+    """The nearest step of a head whose detector class names its kind (`...OnLine` an even step, `...InSpace` an odd one) when that step has
+    that kind and the measure is within `HEAD_CLASS_MAX_RESIDUAL` of it; else None (cannot tell)."""
+    if not head_class or not head_step_by_class_enabled():
+        return None
+    step = int(round(pos))
+    if abs(pos - step) > HEAD_CLASS_MAX_RESIDUAL:
+        return None
+    if head_class.endswith("OnLine") and step % 2 == 0:
+        return step
+    if head_class.endswith("InSpace") and step % 2 == 1:
+        return step
+    return None
+
+
 def dot_head_compatible(dot_row: Optional[R.Observation],
                         head_row: Optional[R.Observation],
-                        head_staff_key: Optional[str]) -> Optional[bool]:
+                        head_staff_key: Optional[str],
+                        head_class: Optional[str] = None) -> Optional[bool]:
     """Is this dot where an augmentation dot of this head stands?
 
     `True` / `False`, or `None` -- CANNOT TELL (rule 8: unknown is never
@@ -142,6 +172,8 @@ def dot_head_compatible(dot_row: Optional[R.Observation],
             -HEAD_MAX_OUTSIDE_STEPS <= float(hp) <= 8.0 + HEAD_MAX_OUTSIDE_STEPS:
         return None
     h = _clean_step(float(hp), 0.5 - HEAD_MAX_RESIDUAL)
+    if h is None:
+        h = _step_by_class(float(hp), head_class)          # ROADMAP 2.374 r2 (b)
     kind, d = _dot_cell(float(dot_row.value))
     if h is None or kind == "unclear":
         return None

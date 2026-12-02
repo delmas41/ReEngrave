@@ -1,0 +1,27 @@
+2.374 r3 notes (STAGED EVALUATE), 2026-12-01. Branch lane-2.374-r3.
+
+CAUSE HELD WHEN RUN: replayed Brahms p10 from the 20261127-night slice, r2's four flags ON, new flag OFF: tiles 4, 10, 17, 18 written D with no sharp (the sharp's accidental_owner is decided on the head for 4, 10, 18; tile 17 (glyph/10/1/3/6/5) has no sharp of its own: it takes tile 10's printed sharp carried in the same bar, the bar rule, which fires with the flag). p4 tile 21 and
+p2 tile 23: A with no flat although key -3 is READ. Cause as traced: INFER writes the letter after EVALUATE; respell_accidental and apply_printed_accidental need a
+DECIDED pitch and run_over does not re-fire them for it (neither declares the INFER pitch as a verdict it reads).
+LESSON: a rule's reads_beyond_cause is the contract that lets the second EVALUATE pass see an INFER value; two rules read the pitch and neither declared it.
+
+BUILT (OMR_UNREAD_CARRY_ACCIDENTAL, default OFF): both rules declare the carry-pitched heads (INFER decider carry_clef_past_unread_mark) as also-read, so run_over
+re-fires them; apply_printed writes each alteration once. Stays GUESSED: the pitch verdict is untouched, its decider and candidates stand.
+SECOND FINDING (found by the control): the first build put B flat on Sean's tiles 3 and 13 (he reads B NATURAL). A key of sharps is printed mid-staff on p10
+(keySharp boxes in cell 3, x 2703..2770, and naturals; read by no reader: system_key/key_signature hold only the header). Rule: after a key printed mid-staff that
+nobody read, the header's key is not the key in force -- the key is not applied to a carry-pitched head to the right of such a box (detector keyFlat/keySharp/keyNatural
+box in a bar after the first, by page x). The printed accidental still applies. Decided notes after that unread key change still get the header's flats (existing
+behaviour, not changed here; owed: a mid-staff key reader).
+
+TILES from the exported file, one page re-adjudicated at a time (p10, p4, p2; p3 not re-run: tiles 8 and 16 carry no accidental), r2 flags ON:
+  before (new flag OFF): 21 written, step right 21 of 21; alter right 3 of 9 where Sean named one (tiles 3, 13, 19 ok; 4, 10, 17, 18, 21, 23 miss).
+  after: step 21 of 21, alter 9 of 9. Tile 5 (p2, not alter-judged) is now A flat (the Eb key).
+  Not written in either: tile 20 (p10, duration narrowed, no accidental involved), tiles 8 and 16 (p3, not replayed).
+  The 17 that matched: all still match (step and, where named, alter).
+
+RED BARS (r2 sample measure, both arms' exported files, bars keyed by part and measure; script red_bars.py):
+  Brahms 95 -> 101: 9 turned red, 3 stopped. Litolff 128 -> 130: 5 turned red, 3 stopped.
+  (a) was marked unread (red `unread` words), now written but does not add up: Brahms 9, Litolff 5 -- each gained 1 or 2 notes (note count up in the bar).
+  (b) added up before (no red words), now does not: Brahms 0, Litolff 0.
+  (c) other (absent in OFF): 0.
+  Stopped being red: red -> marked unread again, Brahms 3, Litolff 3 (none became clean).

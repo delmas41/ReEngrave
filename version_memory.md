@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-01 -- ROADMAP 2.374 (rounds 1-3) landing: five flags ON (`OMR_GAP_UNREAD_ONLY`, `OMR_GAP_MATE_MARKED`, `OMR_CLEF_UNREAD_CARRY`, `OMR_DOT_HEAD_STEP_BY_CLASS`, `OMR_UNREAD_CARRY_ACCIDENTAL`)
+STAGED EXPORT / EVALUATE / INFER / ADJUDICATE: the red gap in a partial bar covers only the unread ink, a read note beside it stays written; a clef mark we could not read is a place to look, the carried clef's pitch is written GUESSED; a dot joins the head its class names; a head INFER pitched after an unread clef takes the key and its printed accidental. Sean said Yes 2026-12-01. Frozen sample: Litolff notes +18 -1, Brahms +33, judged right->wrong 0, newly red bars all unread before; Brahms p10/p4/p2 pitch tiles step right 21 of 21, alter right 9 of 9. Owed: a reader for a key change printed mid-staff.
+
 ## 2026-12-01 -- ROADMAP 2.378 stage 4b landing: the barline / staff-line label layer and the one-page header replay (nothing reads the layer; output identical)
 STAGED GATHER support + test tooling (`page_strokes.StructureLayer` / `build_structure` / `PageMap.structure`, `page_ledger.piece_ink` / `label_share`, `claim_order_replay.py`, `claim_order replay PLATE PAGE [--env NAME=VALUE]`). The barline and staff-line ink the page map cut away is kept as a layer a reader may ask for or leave out; the replay re-reads the barline claim and the page-wide clef/key/meter steps on a saved one-page slice and reports through the bench. Identity on Brahms p8/p3 and Litolff p2; limits in `benchmarks/claim-order-2026-12/FINDINGS.md` "Stage 4b". No flag, no default change.
 

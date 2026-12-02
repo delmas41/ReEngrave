@@ -261,6 +261,15 @@ def dynamic_ink_pick_enabled() -> bool:
 DYNAMIC_INK_PICK_SWITCH = Switch(DYNAMIC_INK_PICK_ENV, dynamic_ink_pick_enabled)
 
 
+def _unread_carry_enabled() -> bool:
+    """ROADMAP 2.374 (b): `OMR_CLEF_UNREAD_CARRY` (default ON since 2026-12-01), read where it is defined, `clef_pagewide.unread_carry_enabled`."""
+    from . import clef_pagewide as _CP
+    return _CP.unread_carry_enabled()
+
+
+UNREAD_CARRY_SWITCH = Switch("OMR_CLEF_UNREAD_CARRY", _unread_carry_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -344,6 +353,11 @@ class Inference(str, Enum):
     #: Where the ink favours none (no letter scored, or a tie inside the
     #: declared margin) the narrowing stands and EXPORT writes `dyn.`.
     COLLAPSE_DYNAMIC_BY_INK = "collapse_dynamic_by_ink"
+
+    #: ROADMAP 2.374 (b). A pitch NARROWED because a clef-shaped mark before the head was not read, collapsed to the pitch under the clef that
+    #: was READ last before the mark ("a clef holds until a clef that was READ replaces it"); the other candidates are the pitches under the
+    #: mark's family's clefs. Written GUESSED (blue); the unread mark is still counted and marked.
+    CARRY_CLEF_PAST_UNREAD_MARK = "carry_clef_past_unread_mark"
 
 
 #: The only prior states an inference may speak into.

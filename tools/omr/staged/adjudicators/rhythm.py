@@ -1291,8 +1291,13 @@ def _pos_verdicts(ev: Evidence, cell, home: str, head_keys):
         Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS,
         subject=cell)}
 
+    classes = {}
+    if _aug_join.head_step_by_class_enabled():
+        classes = {r.subject.to_key(): r.value for r in ev.rows(
+            Q.NOTEHEAD_CLASS, scope=Scope.SELF_AND_DESCENDANTS, subject=cell) if isinstance(r.value, str)}
+
     def pos_of(key):
-        return _aug_join.dot_head_compatible(dot_row, heads.get(key), home)
+        return _aug_join.dot_head_compatible(dot_row, heads.get(key), home, classes.get(key))
     return pos_of
 
 

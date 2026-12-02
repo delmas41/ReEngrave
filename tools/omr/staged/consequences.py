@@ -148,6 +148,13 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             if kind is None:
                 # ⚠️ 2.251: a clef printed before this head whose kind could not be read: the head gets NO pitch (unread, red),
                 # never the header clef's (rule 8)
+                # ROADMAP 2.374 (b) (flag OMR_CLEF_UNREAD_CARRY, default OFF): "a clef holds until a clef that was READ replaces it; a clef-shaped
+                # mark we could not read is a place to look, it is not a new clef and not silence." EVALUATE does not pick: the pitch is
+                # NARROWED between the carried clef's and the mark's family's clefs, and INFER (`carry_clef_past_unread_mark`) writes the guess.
+                if _CPc.unread_carry_enabled():
+                    nv = _unread_carry_pitch(log, row, pos, pos_basis, changes, candidates, header, clef)
+                    if nv is not None:
+                        out.append(nv)
                 continue
             name = _pitch_from_position(pos, str(kind))
             if name is None:
@@ -216,6 +223,54 @@ def _clef_candidates(log: Log, staff: Subject) -> list:  # noqa: D401
     if st is None:
         return []
     return _CP.candidates_of(log.refusals(Q.CLAIMED_AREA, st))
+
+
+#: ROADMAP 2.374 (b): the reason of a pitch EVALUATE could not choose, because the clef-shaped mark before the head was not read
+UNREAD_CARRY_NARROWED_REASON = "clef_mark_unread_carried"
+
+
+def _unread_carry_pitch(log: Log, row: Any, pos: int, pos_basis: str, changes: list, candidates: list, header: Any, clef: Verdict) -> Optional[Verdict]:
+    """ROADMAP 2.374 (b), EVALUATE. The head's pitch NARROWED between the clef READ last before the unread mark (carried: "it holds") and the
+    clefs the mark may be (its family's own kinds; every family where the mark's family is unknown). EVALUATE writes no pick: two answers both
+    fit. None (the head stays unread, as before) where no clef was read before the mark, or the clefs give one pitch."""
+    from ..pitch_resolver import _pitch_from_position
+    from . import clef_pagewide as _CP
+    hx = None
+    for b in log.rows(Q.GLYPH_BOX, row.subject):
+        bp = (b.detail or {}).get("bbox_page_px")
+        if isinstance(bp, (list, tuple)) and len(bp) == 4:
+            hx = (float(bp[0]) + float(bp[2])) / 2.0
+            break
+    if hx is None:
+        return None
+    car = _CP.carried_past_unread(hx, changes, candidates, header)
+    if car is None:
+        return None
+    carried = car["kind"]
+    fam = car.get("family")
+    mark_kind = car.get("mark_kind")
+    others = _CP.FAMILY_CLEFS.get(str(fam)) if fam in _CP.FAMILY_CLEFS else tuple(k for ks in _CP.FAMILY_CLEFS.values() for k in ks)
+    clefs_for: dict = {}
+    for k in [carried] + ([mark_kind] if mark_kind else []) + [k for k in others if k != carried]:
+        n = _pitch_from_position(pos, str(k))
+        if n is not None and k not in clefs_for.get(n, []):
+            clefs_for.setdefault(n, []).append(k)
+    if carried not in sum(clefs_for.values(), []) or len(clefs_for) < 2:
+        return None
+    carried_pitch = next(n for n, ks in clefs_for.items() if carried in ks)
+    mark_pitch = next((n for n, ks in clefs_for.items() if mark_kind in ks), None) if mark_kind else None
+    cands = [Candidate(carried_pitch, 1.0)] + [Candidate(n, 0.5) for n in clefs_for if n != carried_pitch]
+    mark, crow = car["mark_row"], car["carried_row"]
+    # an Abstention row (a candidate) has no `basis` for the closure walk to follow: it stays in `detail`, never in the basis
+    basis = tuple(x for x in (pos_basis, getattr(mark, "id", None) if hasattr(mark, "basis") else None,
+                              getattr(crow, "id", None) if crow is not None else clef.id) if x)
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
+        decider="restate_pitch", reason=UNREAD_CARRY_NARROWED_REASON, considered=basis, basis=basis, candidates=tuple(cands),
+        detail=dict(carried_clef=carried, carried_pitch=carried_pitch, mark_kind=mark_kind, mark_pitch=mark_pitch, mark_basis=car.get("mark_basis"),
+                    candidate_clefs={n: list(ks) for n, ks in clefs_for.items()},
+                    unread_mark={"why": car.get("why"), "family": fam, "x_page": car.get("x"), "strong": car.get("mark_basis") == "below_the_bar",
+                                 "row": getattr(mark, "id", None)}, position=pos)))
 
 
 def _clef_change_at(log: Log, glyph: Subject, changes: list, candidates: list = (), header: Any = None):
@@ -1717,8 +1772,61 @@ def move_glyph(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
     return [log.record(out)]
 
 
+UNREAD_CARRY_INFER_DECIDER_NAME = "infer:carry_clef_past_unread_mark"
+
+
+def _carry_pitched(log: Log, subject: Subject) -> List[str]:
+    """ROADMAP 2.374 r3 (flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default ON since 2026-12-01): the ids of the pitches INFER wrote after an unread clef under `subject`,
+    declared so `evaluate.run_over` brings the two accidental rules back over them. Empty with the flag off (nothing is declared, nothing re-fires)."""
+    from . import clef_pagewide as _CP
+    if not _CP.unread_carry_accidental_enabled():
+        return []
+    return [v.id for v in log.verdicts(Q.PITCH, subject, scope=Scope.SELF_AND_DESCENDANTS)
+            if v.decider == UNREAD_CARRY_INFER_DECIDER_NAME and v.outcome is Outcome.DECIDED]
+
+
+_KEY_MARK_CLASSES = ("keySharp", "keyFlat", "keyNatural")
+
+
+def _key_printed_unread_before(log: Log, staff: Subject, head: Subject) -> bool:
+    """ROADMAP 2.374 r3. A musician: "a key printed in the middle of a staff changes the key from there on; if we could not read it, the header's key
+    is NOT the key in force after it." True where the detector boxed a key-signature mark (sharp, flat or natural) on this staff in a bar after the
+    header's own, to the left of `head` -- by the mark's own page position. Only called for a head whose letter INFER wrote after an unread clef
+    (the caller tests the decider), and False with `OMR_UNREAD_CARRY_ACCIDENTAL` OFF."""
+    from . import clef_pagewide as _CP
+    if not _CP.unread_carry_accidental_enabled():
+        return False
+
+    def page_x(row: Any) -> Optional[float]:
+        bp = (row.detail or {}).get("bbox_page_px")
+        return float(bp[0]) if isinstance(bp, (list, tuple)) and len(bp) == 4 else None
+
+    hx = None
+    for row in log.rows(Q.GLYPH_BOX, head):
+        hx = page_x(row)
+    if hx is None:
+        return False
+    for row in log.rows(Q.GLYPH_BOX, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        v = row.value
+        if not (isinstance(v, (list, tuple)) and v and v[0] in _KEY_MARK_CLASSES):
+            continue
+        parts = row.subject.to_key().split("/")
+        if len(parts) < 6 or not parts[4].isdigit() or int(parts[4]) < 1:
+            continue                    # the header's own key stands in the staff's first bar
+        x = page_x(row)
+        if x is not None and x < hx:
+            return True
+    return False
+
+
+def _respell_also_reads(log: Log, subject: Subject, key: Verdict) -> List[str]:
+    """Declared for `run_over`: the staff's pitches INFER wrote after an unread clef (2.374 r3). The key was READ, so it applies to them."""
+    return _carry_pitched(log, subject)
+
+
 @rule(consequence=Consequence.RESPELL_ACCIDENTAL,
       cause=Q.KEY_SIGNATURE, effect=Q.ACCIDENTAL, scope=Kind.STAFF,
+      reads_beyond_cause=_respell_also_reads,
       bound="Re-spells the LETTER of an existing pitch only. Never changes a "
             "staff position, never adds or removes a note, and NEVER "
             "re-derives the key from the new spelling -- which is what keeps "
@@ -1777,6 +1885,8 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         # `test_staged_accidental.py::test_an_inferred_key_does_not_overwrite_a_printed_accidental`.
         if log.verdict(Q.ACCIDENTAL, pitch.subject) is not None:
             continue
+        if pitch.decider == UNREAD_CARRY_INFER_DECIDER_NAME and _key_printed_unread_before(log, subject, pitch.subject):
+            continue        # ROADMAP 2.374 r3: the header's key is not the key in force after a key printed here that nobody read
         out.append(_verdict(
             log, pitch.subject, Q.ACCIDENTAL, accidental,
             decider="respell_accidental", reason="from_key_signature",
@@ -1824,7 +1934,12 @@ def _apply_printed_also_reads(log: Log, subject: Subject,
     if staff is None:
         return []
     clef = log.verdict(Q.CLEF, staff)
-    return [clef.id] if clef is not None else []
+    ids = [clef.id] if clef is not None else []
+    # ROADMAP 2.374 r3: the heads of this bar whose letter INFER wrote after an unread clef (the owned head, and any later head it carries to)
+    cell = head.at(Kind.CELL)
+    if cell is not None:
+        ids += _carry_pitched(log, cell)
+    return ids
 
 
 @rule(consequence=Consequence.APPLY_PRINTED_ACCIDENTAL,
@@ -1961,9 +2076,10 @@ def apply_printed_accidental(log: Log, subject: Subject,
 
     out: List[Verdict] = []
     owned_keys = {head.to_key()}
-    out.append(_supersede(log, head, alteration,
-                          reason="printed_glyph", owner=owner,
-                          basis=(owner.id, pitch.id), printed=True))
+    if not _written_already(log, head, alteration, owner):
+        out.append(_supersede(log, head, alteration,
+                              reason="printed_glyph", owner=owner,
+                              basis=(owner.id, pitch.id), printed=True))
 
     for later in _standing(log, cell, Q.PITCH):
         if later.outcome is not Outcome.DECIDED:
@@ -1992,10 +2108,23 @@ def apply_printed_accidental(log: Log, subject: Subject,
             continue
         if any(own_x < rx <= lx for rx in rivals):
             continue                    # a nearer printed accidental governs
+        if _written_already(log, later.subject, alteration, owner):
+            continue
         out.append(_supersede(log, later.subject, alteration,
                               reason="carried_in_bar", owner=owner,
                               basis=(owner.id, later.id), printed=False))
     return out
+
+
+def _written_already(log: Log, subject: Subject, alteration: str, owner: Verdict) -> bool:
+    """ROADMAP 2.374 r3: with `OMR_UNREAD_CARRY_ACCIDENTAL` ON this rule is brought back over a bar for the heads INFER pitched, so it must not write
+    a second copy of what its first pass wrote for the others. OFF: never true (the rule is as it was)."""
+    from . import clef_pagewide as _CP
+    if not _CP.unread_carry_accidental_enabled():
+        return False
+    prior = log.verdict(Q.ACCIDENTAL, subject)
+    return (prior is not None and prior.decider == "apply_printed_accidental" and prior.value == alteration
+            and (prior.detail or {}).get("accidental_glyph") == owner.subject.to_key())
 
 
 def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
