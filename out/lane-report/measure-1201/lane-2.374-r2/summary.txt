@@ -1,0 +1,9 @@
+lane-2.374-r2 (origin/lane-2.374-r2, merged with origin/main db462d5f6 in a throwaway worktree, not pushed)
+flags (verified on the branch diff, all ADJUDICATE..EXPORT): OMR_GAP_UNREAD_ONLY + OMR_CLEF_UNREAD_CARRY + OMR_GAP_MATE_MARKED + OMR_DOT_HEAD_STEP_BY_CLASS, --from adjudicate --tag 20261127-night --workers 2, 2026-12-01 18:15 - 18:41 (1528 s)
+raw output (durable): /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/out-2.374-r2 (work/ holds both arms' MusicXML)
+FROZEN SAMPLE (Litolff 2,4,6,8,9,10,11,16; Brahms 0,4,5,8,12,14,19,25), from the exported file:
+  Litolff: notes +18 -1, flags +11 -8, beams +12, blue +16 -14, words +11 -10; red bars 128 -> 130; notes not written 2044 -> 2031.
+  Brahms : notes +33, rests +9 -2, accidentals +8, dots +5, flags +18 -1, beams +9, ties +4, slurs +3, articulations +21 -6, blue +41 -33, wedges +1, words +12 -19; red bars 95 -> 101; notes not written 2941 -> 2902.
+  judged right->wrong 0, unwritten->wrong 0 (311 Litolff / 263 Brahms tiles). judged score TOTAL identical ON and OFF (Litolff 131 right/10 wrong; Brahms 90/3).
+CONTROL: NEITHER ARM REPRODUCES THE RECORD: Litolff 34 of 9126 verdicts differ, Brahms 13 of 12360, both arms alike (same tree, A/B stands).
+NOT DONE: the per-bar red analysis and Sean's pitch-tile readout of 2.374 (no 2.374-r2 analysis script was asked for); red bars are the report's counts only (+2 Litolff, +6 Brahms; which bars is not traced).
