@@ -195,5 +195,8 @@ class TestTheOrderIsOnTheCodeAndOnTheList:
         off = RP.reader_order()
         monkeypatch.setenv(HI.ENV, "1")
         on = RP.reader_order()
-        assert off[:2] == ["gather_barline_claim", "gather_meter_object"] and on[-1] == "gather_meter_object" and on[0] == "gather_barline_claim"
+        tail = ["gather_page_claims", "gather_page_arcs"]                       # stage 5: the word / bracket claims and the page arcs come after the header, flag or no flag
+        assert off[-2:] == tail and on[-2:] == tail
+        header_on = on[:-2]
+        assert off[:2] == ["gather_barline_claim", "gather_meter_object"] and header_on[-1] == "gather_meter_object" and on[0] == "gather_barline_claim"
         assert sorted(off) == sorted(on)

@@ -163,7 +163,7 @@ class TestTheReplaysPureParts:
         from tools.omr.staged import claim_order_replay as RP
         order = RP.reader_order()
         assert sorted(order) == sorted(RP.REREAD)
-        assert order == [c.reader for c in CO.CLAIM_ORDER if c.reader in RP.REREAD]
+        assert order == list(dict.fromkeys(c.reader for c in CO.CLAIM_ORDER if c.reader in RP.REREAD))       # the word and bracket claimants share one reader: called once
 
     def _row(self, i, x, owner="clef"):
         return {"id": "obs:%d" % i, "subject": "staff/1/0/0", "quantity": "claimed_area", "value": "k", "reader": "cv_claimed_register", "frame": "page",
