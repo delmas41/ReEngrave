@@ -960,6 +960,9 @@ ORDER: Tuple[str, ...] = (
     # nowhere in its ancestry and there is no cycle.
     Q.PART_KEY,
     Q.KEY_SIGNATURE,
+    # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, OFF): a key printed inside the line. Reads only its own GATHER rows and the staff count;
+    # after the header key for reading order only (it reads no key verdict).
+    Q.KEY_CHANGE,
     # ⚠️ ROADMAP 2.4a. BEFORE OWNERSHIP, so a box `glyph_owner` is about to
     # arbitrate has already been asked whether it is a notehead at all --
     # the same "a question about what a thing IS cannot honestly be settled

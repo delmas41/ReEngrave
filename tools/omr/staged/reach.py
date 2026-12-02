@@ -713,6 +713,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.256. `key_header_ink.py` is PURE (the staff's `cv_key_object` claim rows and the marker slot count in, a raised slot count out; the
     # flag): it files no row and names no quantity -- `adjudicators/header._staff_reading` calls it.
     "key_header_ink.py",
+    # ROADMAP 2.380. `key_change.py` is PURE (measured marks in, a group reading out; a verdict value in, a staff's changes out; the flag): it
+    # files no row -- `gather.gather_key_change` is its stage, `consequences.respell_accidental` and `export` read the verdict through it.
+    "key_change.py",
     # ROADMAP 2.299. `key_kind_slots.py` is PURE (the staff's `cv_key_object` claim rows and its READ clef in; a kind, a count and a margin out; the flag):
     # it files no row and names no quantity -- `adjudicators/header._staff_reading` calls it.
     "key_kind_slots.py",

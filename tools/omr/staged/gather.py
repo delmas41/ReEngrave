@@ -15811,6 +15811,93 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
                 print(f"  gather claimed area (key object) {ssub.to_key()}")
 
 
+def gather_key_change(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
+                      detections: Dict[str, List[Any]], *, progress: bool = False) -> None:
+    """`Q.KEY_CHANGE_GROUP` rows (and a READ key claim per clean group) -- ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE` (default OFF).
+
+    PATH: STAGED GATHER, PAGE raster, once per system. AFTER `gather_key_object`. THE RULE (`key_change` module doc): a key change inside
+    the line is a tight group of sharps or flats in the fixed order (cancelling naturals first, if printed) at the opening of a bar,
+    before its first note. For every bar after the line's first and every staff, the key-shaped detector boxes standing in the bar's
+    opening are measured off the ink (`key_object.measure_tail_box`: step against the lines AT the mark, ink shape) and read as one group
+    (`key_change.read_group`). A row is filed only where at least one key-shaped mark stands in the opening (a bar with none says nothing:
+    ADJUDICATE counts the system's staves). Never: the bar's first note's own accidental (it hugs the note) is no member.
+
+    ⚠️ DECLINED, NOT DEFAULTED: no raster / no staff geometry is no row. Flag OFF files nothing at all."""
+    from . import claims as CL
+    from . import key_change as KC
+    from . import key_object as KO
+    if not KC.enabled():
+        return
+    binary = getattr(getattr(pws, "page", None), "binary", None)
+    if binary is None:
+        return
+    p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
+    by_sys: Dict[int, Dict[int, Any]] = {}
+    for st in pws.staves:
+        key = local.get(st.staff_index)
+        if key is not None:
+            by_sys.setdefault(key[0], {})[key[1]] = st
+    cells_of: Dict[int, Dict[int, Any]] = {}
+    for c in cells:
+        cells_of.setdefault(c.staff_index, {})[c.measure_index] = c
+    for sys_idx, members in sorted(by_sys.items()):
+        for li, st in sorted(members.items()):
+            sp = _spacing(st)
+            lines = list(st.line_ys)
+            if not sp or len(lines) < 5:
+                continue
+            for k, c in sorted(cells_of.get(st.staff_index, {}).items()):
+                if k < 1:
+                    continue                      # the header's own key is cell 0's (gather_key_object)
+                dets = detections.get(R.cell(p, sys_idx, li, k).to_key(), ())
+                boxes = []
+                for gi, d in enumerate(dets):
+                    pb = _page_box(c, d)
+                    if pb is not None:
+                        boxes.append((R.glyph(p, sys_idx, li, k, gi).to_key(), str(d.smufl_name), tuple(float(v) for v in pb)))
+                window = KC.opening_window(boxes, lines, sp)
+                if window is None:
+                    continue                      # the detector drew no key-shaped box in this bar: nothing to look at
+                first = window[2]
+                slots = KC.opening_slots(KC.ink_pieces(binary, lines, sp, window[0], window[1]), boxes, window, sp)
+                marks = []
+                for m in slots:
+                    tb = KO.measure_tail_box(binary, lines, sp, m["box"]) or {}
+                    marks.append(dict(m, box=[round(v, 1) for v in m["box"]], step=tb.get("step"), h=tb.get("h"), shape_ink=tb.get("shape")))
+                # a mark standing where no key accidental is ever printed (above or below every clef's fixed order: an ending's numeral,
+                # a neighbour's note) is not in the group
+                lo_step, hi_step = KC.slot_step_range()
+                marks = [m for m in marks if m["step"] is None or lo_step <= float(m["step"]) <= hi_step]
+                marks = KC.drop_twins(marks, sp)
+                # ink at either end that holds no accidental at all (a barline's repeat dots, a stem), boxed or not, is no mark of the group
+                while marks and KC.mark_shape(marks[0]) is None:
+                    marks.pop(0)
+                while marks and KC.mark_shape(marks[-1]) is None:
+                    marks.pop()
+                if len(marks) < 2:
+                    continue                      # one mark alone is a note's accidental (read_group's never): no row
+                if any(m["step"] is None for m in marks):
+                    got = {"clean": False, "why": "no_ink_at_a_mark", "members": [m["id"] for m in marks], "count": 0,
+                           "naturals": 0, "acc": None, "fifths": None, "fits": []}
+                else:
+                    got = KC.read_group(marks, sp)
+                x0 = min(m["box"][0] for m in marks)
+                area = [x0, min(m["box"][1] for m in marks), max(m["box"][2] for m in marks), max(m["box"][3] for m in marks)]
+                log.observe(R.system(p, sys_idx), Q.KEY_CHANGE_GROUP, area, reader=READERS.CV_KEY_CHANGE, frame=frame_cell(k),
+                            staff=li, cell=k, clean=got["clean"], why=got.get("why"), naturals=got.get("naturals"), acc=got.get("acc"),
+                            count=got.get("count"), fifths=got.get("fifths"), fits=got.get("fits"), members=got.get("members"),
+                            marks=marks, first_note_x=(round(first[0], 1) if first else None),
+                            space_page_px=round(sp, 3))
+                if got["clean"] and CL.key_active():
+                    log.observe(R.staff(p, sys_idx, li), Q.CLAIMED_AREA, [round(v, 1) for v in area], reader=READERS.CV_KEY_CHANGE,
+                                frame=frame_cell(k), cell=k, owner=CL.OWNER_KEY, owner_row=next((g for g in got["members"] if g.startswith("glyph/")), None),
+                                owner_glyph=next((g for g in got["members"] if g.startswith("glyph/")), None),
+                                unit="area", standing="READ", source="key_change", members=list(got["members"]), boxes_inside={},
+                                space_page_px=round(sp, 3))
+                if progress:
+                    print(f"  gather key change group staff/{p}/{sys_idx}/{li} cell {k}: {got.get('why')}")
+
+
 def gather_clef_slot_claim(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
                            detections: Dict[str, List[Any]], *, progress: bool = False,
                            stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]] = None) -> None:
@@ -18300,6 +18387,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_key_signature_claim(log, pws, cells, local, detections)
         # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
         gather_key_object(log, pws, cells, local, detections)
+        # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, default OFF): a key change printed inside the line, AFTER the header key object.
+        gather_key_change(log, pws, cells, local, detections)
         # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
         gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
         gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
