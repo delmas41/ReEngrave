@@ -1,0 +1,992 @@
+{
+ "source": "lane-2.380 one-page gather of Brahms p10 (OMR_KEY_CHANGE_MIDLINE=1): p10.on2.record.json",
+ "n_staves": 14,
+ "groups": {
+  "0": {
+   "marks": [
+    {
+     "id": "glyph/10/1/0/3/18",
+     "cls": "keySharp",
+     "box": [
+      2640.0,
+      3863.0,
+      2666.0,
+      3950.0
+     ],
+     "step": 4.0,
+     "h": 3.16,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/0/3/22",
+     "cls": "keySharp",
+     "box": [
+      2671.6,
+      3821.5,
+      2701.3,
+      3911.1
+     ],
+     "step": 1.07,
+     "h": 3.2,
+     "shape_ink": "unread"
+    },
+    {
+     "id": "glyph/10/1/0/3/12",
+     "cls": "keySharp",
+     "box": [
+      2701.3,
+      3821.1,
+      2728.5,
+      3965.2
+     ],
+     "step": 3.86,
+     "h": 4.4,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/0/3/0",
+     "cls": "keySharp",
+     "box": [
+      2734.8,
+      3808.9,
+      2767.9,
+      3899.4
+     ],
+     "step": 0.11,
+     "h": 3.13,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/0/3/2",
+     "cls": "keySharp",
+     "box": [
+      2767.5,
+      3846.2,
+      2798.9,
+      3941.3
+     ],
+     "step": 3.09,
+     "h": 3.27,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.5
+  },
+  "1": {
+   "marks": [
+    {
+     "id": "glyph/10/1/1/3/14",
+     "cls": "accidentalSharp",
+     "box": [
+      2639.7,
+      4094.0,
+      2665.3,
+      4165.6
+     ],
+     "step": 4.12,
+     "h": 3.13,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/1/3/16",
+     "cls": "accidentalFlat",
+     "box": [
+      2674.0,
+      4056.0,
+      2698.0,
+      4143.0
+     ],
+     "step": 1.17,
+     "h": 3.16,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2706:4108",
+     "cls": null,
+     "box": [
+      2706.0,
+      4108.0,
+      2731.0,
+      4197.0
+     ],
+     "step": 5.02,
+     "h": 3.24,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/1/3/15",
+     "cls": "accidentalSharp",
+     "box": [
+      2736.5,
+      4040.4,
+      2770.0,
+      4125.8
+     ],
+     "step": -0.01,
+     "h": 3.09,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/1/3/2",
+     "cls": "accidentalSharp",
+     "box": [
+      2769.2,
+      4079.7,
+      2799.3,
+      4169.0
+     ],
+     "step": 3.06,
+     "h": 3.24,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.5
+  },
+  "3": {
+   "marks": [
+    {
+     "id": "ink:2638:4645",
+     "cls": null,
+     "box": [
+      2638.0,
+      4645.0,
+      2665.0,
+      4731.0
+     ],
+     "step": 6.05,
+     "h": 3.1,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/3/3/21",
+     "cls": "accidentalSharp",
+     "box": [
+      2669.9,
+      4601.3,
+      2696.3,
+      4687.2
+     ],
+     "twin_classes": [
+      "accidentalNatural"
+     ],
+     "step": 3.03,
+     "h": 3.21,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/3/3/20",
+     "cls": "keySharp",
+     "box": [
+      2703.0,
+      4647.4,
+      2728.5,
+      4745.0
+     ],
+     "step": 6.99,
+     "h": 3.21,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/3/3/14",
+     "cls": "keySharp",
+     "box": [
+      2736.5,
+      4587.5,
+      2769.2,
+      4675.0
+     ],
+     "step": 2.08,
+     "h": 3.06,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/3/3/12",
+     "cls": "keySharp",
+     "box": [
+      2769.6,
+      4631.5,
+      2801.0,
+      4716.5
+     ],
+     "step": 5.08,
+     "h": 3.17,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.75
+  },
+  "4": {
+   "marks": [
+    {
+     "id": "glyph/10/1/4/3/13",
+     "cls": "keyNatural",
+     "box": [
+      2635.9,
+      4873.9,
+      2660.7,
+      4949.3
+     ],
+     "twin_classes": [
+      "accidentalNatural"
+     ],
+     "step": 6.06,
+     "h": 3.09,
+     "shape_ink": "unclear"
+    },
+    {
+     "id": "ink:2671:4832",
+     "cls": null,
+     "box": [
+      2671.0,
+      4832.0,
+      2696.0,
+      4921.0
+     ],
+     "step": 3.08,
+     "h": 3.24,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2703:4887",
+     "cls": null,
+     "box": [
+      2703.0,
+      4887.0,
+      2728.0,
+      4975.0
+     ],
+     "step": 7.02,
+     "h": 3.2,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/4/3/15",
+     "cls": "keySharp",
+     "box": [
+      2735.7,
+      4818.2,
+      2768.8,
+      4907.0
+     ],
+     "step": 2.11,
+     "h": 3.09,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/4/3/3",
+     "cls": "keySharp",
+     "box": [
+      2768.3,
+      4858.8,
+      2800.6,
+      4945.9
+     ],
+     "step": 5.05,
+     "h": 3.24,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.5
+  },
+  "9": {
+   "marks": [
+    {
+     "id": "glyph/10/1/9/3/5",
+     "cls": "keyNatural",
+     "box": [
+      2634.7,
+      6052.0,
+      2660.7,
+      6137.5
+     ],
+     "step": 4.0,
+     "h": 3.13,
+     "shape_ink": "unclear"
+    },
+    {
+     "id": "glyph/10/1/9/3/0",
+     "cls": "keySharp",
+     "box": [
+      2667.0,
+      6006.8,
+      2694.2,
+      6095.2
+     ],
+     "twin_classes": [
+      "keyFlat"
+     ],
+     "step": 1.06,
+     "h": 3.24,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2702:6061",
+     "cls": null,
+     "box": [
+      2702.0,
+      6061.0,
+      2727.0,
+      6150.0
+     ],
+     "step": 4.99,
+     "h": 3.24,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/9/3/2",
+     "cls": "keySharp",
+     "box": [
+      2731.0,
+      5993.4,
+      2762.5,
+      6083.4
+     ],
+     "step": 0.06,
+     "h": 3.09,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/9/3/7",
+     "cls": "keySharp",
+     "box": [
+      2763.3,
+      6035.2,
+      2794.7,
+      6122.0
+     ],
+     "step": 3.01,
+     "h": 3.27,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.5
+  },
+  "10": {
+   "marks": [
+    {
+     "id": "glyph/10/1/10/3/12",
+     "cls": "keySharp",
+     "box": [
+      2633.4,
+      6260.1,
+      2659.8,
+      6346.9
+     ],
+     "twin_classes": [
+      "keyNatural"
+     ],
+     "step": 4.08,
+     "h": 3.23,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/10/3/1",
+     "cls": "keySharp",
+     "box": [
+      2666.5,
+      6219.5,
+      2692.1,
+      6308.7
+     ],
+     "twin_classes": [
+      "keyFlat"
+     ],
+     "step": 1.06,
+     "h": 3.23,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/10/3/15",
+     "cls": "keySharp",
+     "box": [
+      2697.5,
+      6272.7,
+      2724.3,
+      6355.7
+     ],
+     "step": 5.09,
+     "h": 3.23,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/10/3/5",
+     "cls": "keySharp",
+     "box": [
+      2731.0,
+      6206.1,
+      2761.2,
+      6293.2
+     ],
+     "step": 0.0,
+     "h": 3.16,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/10/3/10",
+     "cls": "keySharp",
+     "box": [
+      2763.7,
+      6246.3,
+      2796.0,
+      6334.3
+     ],
+     "step": 3.04,
+     "h": 3.23,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.25
+  },
+  "11": {
+   "marks": [
+    {
+     "id": "ink:2631:6511",
+     "cls": null,
+     "box": [
+      2631.0,
+      6511.0,
+      2659.0,
+      6600.0
+     ],
+     "step": 5.06,
+     "h": 3.27,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/11/3/14",
+     "cls": "accidentalSharp",
+     "box": [
+      2667.8,
+      6470.5,
+      2693.3,
+      6561.4
+     ],
+     "twin_classes": [
+      "keyNatural",
+      "accidentalNatural"
+     ],
+     "step": 2.09,
+     "h": 3.19,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/11/3/24",
+     "cls": "keyNatural",
+     "box": [
+      2697.5,
+      6526.2,
+      2724.3,
+      6613.4
+     ],
+     "twin_classes": [
+      "keySharp"
+     ],
+     "step": 6.12,
+     "h": 3.27,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2731:6458",
+     "cls": null,
+     "box": [
+      2731.0,
+      6458.0,
+      2764.0,
+      6545.0
+     ],
+     "step": 1.04,
+     "h": 3.19,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "ink:2764:6500",
+     "cls": null,
+     "box": [
+      2764.0,
+      6500.0,
+      2798.0,
+      6585.0
+     ],
+     "step": 4.07,
+     "h": 3.12,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.25
+  },
+  "12": {
+   "marks": [
+    {
+     "id": "glyph/10/1/12/3/14",
+     "cls": "accidentalSharp",
+     "box": [
+      2633.0,
+      6811.0,
+      2659.0,
+      6897.0
+     ],
+     "twin_classes": [
+      "accidentalNatural"
+     ],
+     "step": 6.09,
+     "h": 3.16,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/12/3/12",
+     "cls": "accidentalSharp",
+     "box": [
+      2663.6,
+      6767.1,
+      2691.2,
+      6855.0
+     ],
+     "twin_classes": [
+      "accidentalNatural"
+     ],
+     "step": 3.08,
+     "h": 3.23,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "glyph/10/1/12/3/19",
+     "cls": "accidentalSharp",
+     "box": [
+      2698.0,
+      6801.4,
+      2724.8,
+      6909.9
+     ],
+     "twin_classes": [
+      "accidentalNatural"
+     ],
+     "step": 7.01,
+     "h": 3.16,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2731:6756",
+     "cls": null,
+     "box": [
+      2731.0,
+      6756.0,
+      2765.0,
+      6843.0
+     ],
+     "step": 2.08,
+     "h": 3.19,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/12/3/30",
+     "cls": "accidentalSharp",
+     "box": [
+      2762.5,
+      6796.0,
+      2797.7,
+      6881.9
+     ],
+     "twin_classes": [
+      "keySharp"
+     ],
+     "step": 5.06,
+     "h": 3.23,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.25
+  },
+  "13": {
+   "marks": [
+    {
+     "id": "glyph/10/1/13/3/12",
+     "cls": "accidentalSharp",
+     "box": [
+      2630.5,
+      7061.0,
+      2655.2,
+      7145.3
+     ],
+     "twin_classes": [
+      "accidentalNatural"
+     ],
+     "step": 6.02,
+     "h": 3.13,
+     "shape_ink": "unclear"
+    },
+    {
+     "id": "glyph/10/1/13/3/0",
+     "cls": "accidentalSharp",
+     "box": [
+      2664.9,
+      7020.4,
+      2692.1,
+      7107.6
+     ],
+     "step": 3.06,
+     "h": 3.24,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2696:7073",
+     "cls": null,
+     "box": [
+      2696.0,
+      7073.0,
+      2721.0,
+      7162.0
+     ],
+     "step": 6.94,
+     "h": 3.24,
+     "shape_ink": "natural"
+    },
+    {
+     "id": "ink:2730:7007",
+     "cls": null,
+     "box": [
+      2730.0,
+      7007.0,
+      2764.0,
+      7093.0
+     ],
+     "step": 2.04,
+     "h": 3.13,
+     "shape_ink": "sharp"
+    },
+    {
+     "id": "glyph/10/1/13/3/15",
+     "cls": "keySharp",
+     "box": [
+      2763.3,
+      7047.6,
+      2795.6,
+      7134.8
+     ],
+     "step": 5.05,
+     "h": 3.27,
+     "shape_ink": "sharp"
+    }
+   ],
+   "spacing": 27.5
+  }
+ },
+ "bassoon_opening": {
+  "boxes": [
+   [
+    "glyph/10/1/3/3/0",
+    "slur",
+    [
+     3130.3,
+     4505.8,
+     3363.7,
+     4574.9
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/1",
+    "dynamicF",
+    [
+     2831.2,
+     4440.0,
+     2895.3,
+     4501.2
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/2",
+    "dynamicF",
+    [
+     2820.7,
+     4740.8,
+     2888.6,
+     4809.1
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/3",
+    "dynamicF",
+    [
+     2863.0,
+     4440.0,
+     2920.0,
+     4501.6
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/4",
+    "dynamicF",
+    [
+     2851.3,
+     4742.5,
+     2917.1,
+     4810.8
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/5",
+    "noteheadBlackOnLine",
+    [
+     3206.6,
+     4618.1,
+     3244.7,
+     4651.6
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/6",
+    "noteheadBlackInSpace",
+    [
+     3338.9,
+     4548.1,
+     3376.2,
+     4582.9
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/7",
+    "noteheadBlackOnLine",
+    [
+     3108.1,
+     4644.4,
+     3145.0,
+     4677.1
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/8",
+    "accidentalSharp",
+    [
+     3297.9,
+     4527.6,
+     3328.9,
+     4610.9
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/9",
+    "flag8thUp",
+    [
+     3375.4,
+     4488.6,
+     3402.2,
+     4571.1
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/10",
+    "flag8thUp",
+    [
+     3142.9,
+     4574.1,
+     3172.2,
+     4662.9
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/11",
+    "accidentalSharp",
+    [
+     3071.2,
+     4618.1,
+     3103.1,
+     4703.5
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/12",
+    "keySharp",
+    [
+     2769.6,
+     4631.5,
+     2801.0,
+     4716.5
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/13",
+    "noteheadBlackOnLine",
+    [
+     2890.2,
+     4671.3,
+     2927.1,
+     4703.5
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/14",
+    "keySharp",
+    [
+     2736.5,
+     4587.5,
+     2769.2,
+     4675.0
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/15",
+    "slur",
+    [
+     2958.1,
+     4705.2,
+     3440.3,
+     4757.1
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/16",
+    "augmentationDot",
+    [
+     2979.9,
+     4691.8,
+     2994.1,
+     4706.4
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/17",
+    "accidentalNatural",
+    [
+     2670.3,
+     4601.3,
+     2696.7,
+     4688.4
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/18",
+    "tie",
+    [
+     2965.7,
+     4696.0,
+     3442.0,
+     4722.4
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/19",
+    "ledgerLine",
+    [
+     3335.2,
+     4578.3,
+     3380.8,
+     4584.5
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/20",
+    "keySharp",
+    [
+     2703.0,
+     4647.4,
+     2728.5,
+     4745.0
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/21",
+    "accidentalSharp",
+    [
+     2669.9,
+     4601.3,
+     2696.3,
+     4687.2
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/22",
+    "noteheadHalfOnLine",
+    [
+     2928.8,
+     4669.2,
+     2971.5,
+     4703.5
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/23",
+    "augmentationDot",
+    [
+     2917.1,
+     4440.0,
+     2930.0,
+     4450.9
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/24",
+    "flag8thUp",
+    [
+     2923.8,
+     4597.5,
+     2953.1,
+     4693.0
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/25",
+    "accidentalDoubleSharp",
+    [
+     3013.0,
+     4610.5,
+     3043.2,
+     4665.4
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/26",
+    "arpeggiato",
+    [
+     3071.7,
+     4620.6,
+     3101.8,
+     4703.1
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/27",
+    "accidentalDoubleSharp",
+    [
+     3071.2,
+     4619.7,
+     3103.1,
+     4706.0
+    ]
+   ],
+   [
+    "glyph/10/1/3/3/28",
+    "rest8th",
+    [
+     3014.3,
+     4610.9,
+     3046.1,
+     4664.6
+    ]
+   ]
+  ],
+  "lines": [
+   4606,
+   4633,
+   4661,
+   4689,
+   4717
+  ],
+  "spacing": 27.75,
+  "note_own_accidentals": [
+   "glyph/10/1/3/3/11"
+  ]
+ },
+ "note_sharp_mark": {
+  "id": "glyph/10/1/3/3/11",
+  "cls": "accidentalSharp",
+  "box": [
+   3071.2,
+   4618.1,
+   3103.1,
+   4703.5
+  ],
+  "step": 4.04,
+  "h": 3.03,
+  "shape_ink": "sharp"
+ },
+ "note_sharp_spacing": 27.75
+}

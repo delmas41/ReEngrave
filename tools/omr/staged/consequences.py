@@ -1901,7 +1901,8 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         # `test_staged_accidental.py::test_an_inferred_key_does_not_overwrite_a_printed_accidental`.
         if log.verdict(Q.ACCIDENTAL, pitch.subject) is not None:
             continue
-        if pitch.decider == UNREAD_CARRY_INFER_DECIDER_NAME and _key_printed_unread_before(log, subject, pitch.subject):
+        if change_row is None and pitch.decider == UNREAD_CARRY_INFER_DECIDER_NAME and _key_printed_unread_before(log, subject, pitch.subject):
+            # (2.380: where the key printed here WAS read -- `change_row` -- it is the key in force and is applied)
             continue        # ROADMAP 2.374 r3: the header's key is not the key in force after a key printed here that nobody read
         out.append(_verdict(
             log, pitch.subject, Q.ACCIDENTAL, accidental,

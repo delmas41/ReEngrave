@@ -1988,8 +1988,13 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
             if (acc_v.get("detail") or {}).get("printed") \
                     and acc_v.get("outcome") == "decided":
                 printed = acc_v.get("value")
-            alteration = printed or _key_alteration_for(
-                pitch, rec.value(Q.KEY_SIGNATURE, plan["owner"]))
+            _owner_fifths = rec.value(Q.KEY_SIGNATURE, plan["owner"])
+            _orun = runs.get(plan["owner"])
+            if _orun is not None and getattr(_orun, "key_from_bar", None) and plan.get("cell") is not None:
+                # ROADMAP 2.380: the OWNER's key in force at the bar the head lands in (a key printed inside the line governs from its bar;
+                # an unread one gives no alteration, and that bar carries the red "key?")
+                _owner_fifths, _ = _key_at_bar(_orun, int(plan["cell"]))
+            alteration = printed or _key_alteration_for(pitch, _owner_fifths)
             applied = None
             if pitch is not None and alteration:
                 sounding = _sounding_pitch(pitch, alteration)
