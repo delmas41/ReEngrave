@@ -19,7 +19,7 @@ WHAT (this file is the pure core and the row; the readers are called out in the 
   `name_letters` -- the page strokes (`page_strokes.PageMap`) that are a word's own letters: the strokes with at least half of their own ink inside the rectangle
     (measured on the stroke's mask, never its box), plus the letters that stand beside the rectangle's edge on the same line within a letter gap and have the
     neighbours' height and weight (the final `o`), MINUS the strokes that are not letters: a staff-line remnant, a stem, a stroke taller or wider than a letter, ink an
-    earlier header claim holds, a stroke inside a detector box of another mark (accidental, rest, dot, flag, ledger line) and a notehead a stem touches.
+    earlier header claim holds, and a notehead a stem touches (a detector rest / accidental / dot box is NOT a reason: Litolff p2 `cresc.`, Sean's claim tile 2.288 r1 #10, has a rest box over its `cr`).
     An instrument name (a margin label) stands LEFT of the staff, so its rectangle is cut at the staff's start (the `Fag.` box that runs over bars 1-2).
   `ink_mask` -- the named strokes as page pixels (what `page_arcs.blank_mask` blanks).
 OFF: nothing here runs; no row gains a field; byte-identical.
@@ -67,7 +67,7 @@ LINE_BAND_SPACES = 3.2
 LINE_REMNANT_MIN_SPACES = 2.0
 LINE_STEP_TOL = 0.45
 #: the detector classes of another mark whose box holds ink that is not a letter (`gather.DYNAMIC_SPARES`: the same list the word's in-staff claim spares)
-SPARES = ("notehead", "rest", "accidental", "augmentationDot")
+SPARES = ("notehead",)
 #: the register's earlier header claims, whose ink an earlier claim already holds
 HELD_OWNERS = ("clef", "key_signature", "meter")
 CLEF_OF_PLAIN_HEAD = "notehead"
