@@ -16450,7 +16450,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         bi = _inside(sys_idx, area, own)
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
-            area, extra["own_ink"] = _WI5.filed_rect(area, extra["own_ink"])        # stage 5c: an instrument name's claim is its rectangle cut at the staff's start
+            area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
