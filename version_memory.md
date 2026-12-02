@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-01 -- ROADMAP 2.378 stage 4b landing: the barline / staff-line label layer and the one-page header replay (nothing reads the layer; output identical)
+STAGED GATHER support + test tooling (`page_strokes.StructureLayer` / `build_structure` / `PageMap.structure`, `page_ledger.piece_ink` / `label_share`, `claim_order_replay.py`, `claim_order replay PLATE PAGE [--env NAME=VALUE]`). The barline and staff-line ink the page map cut away is kept as a layer a reader may ask for or leave out; the replay re-reads the barline claim and the page-wide clef/key/meter steps on a saved one-page slice and reports through the bench. Identity on Brahms p8/p3 and Litolff p2; limits in `benchmarks/claim-order-2026-12/FINDINGS.md` "Stage 4b". No flag, no default change.
+
 ## 2026-12-01 -- ROADMAP 2.378 stage 3 landing: the claim-order bench
 STAGED test tooling (`claim_order_bench.py`, `claim_order bench PLATE PAGE --order ... --move NAME --before OTHER`) plus one ADJUDICATE wiring change (`ink_consult.tier_of` / `held_by_earlier(order_rank=)`, `adjudicators/stroke_owner._ink_consult`: the consult follows the claim order in force; default order unchanged, exported file and settle identical to main on Brahms p8 and Litolff p2). The bench replays one saved page under two ownership orders in about a minute and reports written-file changes by place, Sean's judged marks, his claim tiles and the strokes that changed owner. No test re-run at landing: the merged tree is the tested branch tip (Sean 2026-12-01: tests only when necessary).
 
