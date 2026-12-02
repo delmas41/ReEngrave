@@ -26,10 +26,29 @@ from tools.omr.staged.review import rerun as RR  # noqa: E402
 SLICES = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.369-r3-slices")
 
 
-def main(plate: str, page: int, out: pathlib.Path) -> None:
+def _load(plate: str, pages) -> dict:
+    """r4: several consecutive pages in one record (a tie across a page turn needs both); rows naming no page sit in every slice -> kept once."""
+    if len(pages) == 1:
+        return LR.load_slices(SLICES / plate / ("p%d" % pages[0]))
+    out: dict = {}
+    for p in pages:
+        one = LR.load_slices(SLICES / plate / ("p%d" % p))
+        for kind, rows in one.items():
+            seen = out.setdefault(kind, ({}, []))
+            for r in rows:
+                k = json.dumps(r, sort_keys=True, default=str)
+                if k not in seen[0]:
+                    seen[0][k] = 1
+                    seen[1].append(r)
+    return {k: v[1] for k, v in out.items()}
+
+
+def main(plate: str, page_arg: str, out: pathlib.Path) -> None:
     t0 = time.time()
-    rec = LR.load_slices(SLICES / plate / ("p%d" % page))
-    boxes = {k: v for k, v in LR.glyph_boxes(rec["observations"]).items() if v["page"] == page}
+    pages = [int(x) for x in str(page_arg).split(",")]
+    page = pages[0] if len(pages) == 1 else "-".join(map(str, pages))
+    rec = _load(plate, pages)
+    boxes = {k: v for k, v in LR.glyph_boxes(rec["observations"]).items() if v["page"] in pages}
     rec["verdicts"] = []
     log, _ = RR.rebuild_gather(rec)
     del rec
@@ -39,7 +58,7 @@ def main(plate: str, page: int, out: pathlib.Path) -> None:
     with LR.traced_export():
         xml, report = E.to_musicxml(result)
     out.mkdir(parents=True, exist_ok=True)
-    stem = out / ("%s.p%d" % (plate, page))
+    stem = out / ("%s.p%s" % (plate, page))
     pathlib.Path(str(stem) + ".musicxml").write_text(xml)
     pathlib.Path(str(stem) + ".boxes.json").write_text(json.dumps(boxes))
     bind = [v for v in result["record"]["verdicts"] if v["quantity"] in ("page_arc_binding",)]
@@ -50,8 +69,8 @@ def main(plate: str, page: int, out: pathlib.Path) -> None:
          "red_bars": LR._count((report.get("bars_written_red") or {}).get("bars") if isinstance(report.get("bars_written_red"), dict)
                                else report.get("bars_written_red")),
          "seconds": round(time.time() - t0, 1)}, default=str))
-    print("%s p%d done %.0fs" % (plate, page, time.time() - t0))
+    print("%s p%s done %.0fs" % (plate, page, time.time() - t0))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]), pathlib.Path(sys.argv[3]))
+    main(sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]))

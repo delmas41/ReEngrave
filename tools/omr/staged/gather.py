@@ -5068,7 +5068,8 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
         found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
                                 no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
-                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke)
+                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
+                                arms=reach_on and _hairpin_reach.arms_enabled())     # ROADMAP 2.377 (OFF: unchanged)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,

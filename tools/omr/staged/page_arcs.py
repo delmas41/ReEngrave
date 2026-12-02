@@ -164,6 +164,61 @@ def enabled() -> bool:
     return _pab.write_enabled()          # step 2 (`OMR_PAGE_ARC_WRITE`) reads these rows: it turns the reader on
 
 
+HAIRPIN_INK_ENV = "OMR_ARC_STOPS_AT_HAIRPIN"
+ARM_INK_HALF_SP = 0.25     # an arm's ink lies within this of its fitted centre line (Brahms p15 arms are 0.3-0.37 sp thick)
+
+
+def hairpin_ink_enabled() -> bool:
+    """`OMR_ARC_STOPS_AT_HAIRPIN` (ROADMAP 2.377), default OFF (allow-list): a read hairpin owns the INK of its two arms, and the arc trace never
+    continues onto it -- that ink is taken out of the page before the trace and stands as a claimed mark (a curve crossing an arm waits through
+    it, as through any claimed mark; a tie that ends at the hairpin's point ends there). OFF: a hairpin claims only the ink pieces wholly inside
+    its box, which is nothing where a tie touches it (Brahms p15: two runs 1-2 sp onto the point of a READ hairpin)."""
+    return os.environ.get(HAIRPIN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def hairpin_arm_ink(ink: np.ndarray, areas: Sequence[Tuple[str, Sequence[float]]], sp_page: float) -> np.ndarray:
+    """ROADMAP 2.377: the ink of every read hairpin's two arms (page px, bool). The arms are the lines from the point (the middle of the box's
+    narrow end) to the mouth's corners (`hairpin_reach.arms`); which end is the point is read from the ink (the orientation whose arms hold more
+    ink), never from the box alone. An ink pixel is the hairpin's when it lies within `hairpin_reach.band_px` of an arm, inside the box."""
+    from . import hairpin_reach as HR
+    H, W = ink.shape
+    out = np.zeros_like(ink, dtype=bool)
+    band = HR.band_px(sp_page)
+    for own, (x0, y0, x1, y1) in areas:
+        if own != "hairpin":
+            continue
+        xa, xb = max(0, int(np.floor(x0 - band))), min(W, int(np.ceil(x1 + band)) + 1)
+        ya, yb = max(0, int(np.floor(y0 - band))), min(H, int(np.ceil(y1 + band)) + 1)
+        if xb <= xa or yb <= ya:
+            continue
+        sub = ink[ya:yb, xa:xb]
+        ys, xs = np.nonzero(sub)
+        if not len(xs):
+            continue
+        px, py = xs.astype(float) + xa, ys.astype(float) + ya
+        # measure the mark: the arms fitted to their own ink in the box (`hairpin_detection.find_arms`, the reader's own definition); the
+        # box's corners are only where to look
+        from .. import hairpin_detection as HD
+        fits = HD.find_arms(sub, sp_page, mouth_must_end=False)
+        if fits:
+            f = max(fits, key=lambda q: q["x1"] - q["x0"])
+            # from the point (never past it: what runs on beyond the point -- a tie ending there -- is not the hairpin's) to the mouth
+            cres = f["kind"] == "crescendo"
+            seg_ok = (xs >= f["x0"] - (0 if cres else band)) & (xs <= f["x1"] + (band if cres else 0))
+            seg_ok &= (px >= x0) if cres else (px <= x1)          # and never past the read box's own point end
+            d = np.minimum(np.abs(ys - (f["top"][0] * xs + f["top"][1])), np.abs(ys - (f["bot"][0] * xs + f["bot"][1])))
+            on = seg_ok & (d <= ARM_INK_HALF_SP * sp_page)
+            out[py[on].astype(int), px[on].astype(int)] = True
+            continue
+        best = None
+        for kind in ("crescendo", "diminuendo"):
+            on = HR.dist_to_segments(px, py, HR.arms(kind, (x0, y0, x1, y1))) <= band
+            if best is None or on.sum() > best.sum():
+                best = on
+        out[py[best].astype(int), px[best].astype(int)] = True
+    return out
+
+
 # ───────────────────────────── 1. the rows the reader needs (any source) ─────────────────────────────
 
 def _cls_of(value: Any) -> str:
@@ -1081,8 +1136,19 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
     import cv2
     ink = canvas == 0
     boxes = unclaimed_header_boxes_dropped(boxes, areas)
+    owned = None
+    if hairpin_ink_enabled() and any(o == "hairpin" for o, _a in areas):
+        # ROADMAP 2.377: a hairpin's arms are claimed before the arcs; the trace never sees that ink (raw page included), and a gap over it is a
+        # claimed mark's, not a lack of ink
+        owned = hairpin_arm_ink(ink, areas, sp_page)
+        if raw is not None:
+            raw_ink = (raw == 0) & ~hairpin_arm_ink(raw == 0, areas, sp_page)
+            raw = np.where(raw_ink, 0, 255).astype(np.uint8)
+        ink = ink & ~owned
     if blank is None:
         blank = blank_mask(ink, boxes, areas, sp_page)
+    if owned is not None:
+        blank = blank | owned
     ink2 = ink & ~blank
     scale = min(1.0, TARGET_SP_PX / sp_page)
     small = cv2.resize(ink2.astype(np.uint8) * 255, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) > 96 if scale < 1 else ink2
@@ -1099,6 +1165,8 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
     # a track may wait out, and an arc be carried on through, only what a WORD or a dynamic claims (the marks an arc passes THROUGH); a head, an accidental,
     # a rest, a flag is where an arc ENDS, and a track that waited across heads linked their edges into fake runs
     cross = blank_mask(ink, [(c, b) for c, b in boxes if c.startswith(CROSS_CLASSES)], areas, sp_page, glyphs=False)
+    if owned is not None:
+        cross = cross | owned          # a curve crossing a hairpin's arm waits through it
     cross_s = cv2.resize(cross.astype(np.uint8) * 255, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) > 32 if scale < 1 else cross
     tracks = _track(cols, sp, small.shape[1], cross_s if (band_s is None or not LINE_WAIT) else (cross_s | band_s))
     lines = np.array(sorted(y * scale for y in line_ys))
