@@ -168,6 +168,9 @@ class Claim:
     #: whose strokes are its oval's (`page_heads.file_one_claims`); `members` = the glyph keys of the boxes that are this one head. Its strokes still take the
     #: head's shape test, and its member boxes own with it as ONE owner (`_settle`). () on every other claim.
     members: Tuple[str, ...] = ()
+    #: ROADMAP 2.378 stage 2: the `reader` string of the claim row this claim was made from ("" = a detector box, or a fixture): with the key and the family, how the
+    #: settle names the claimant in `claim_order.CLAIM_ORDER` (the clef page-wide read or the clef slot; the key claim or the key object). Read only by `claim_order.claimant_of`.
+    reader: str = ""
 
 
 # ── the shapes ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -691,7 +694,7 @@ def beam_joins_stem_ends(s: Ink, by_ord: Dict[int, Ink], head_ink: Optional[set]
 
 def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence[Sequence[str]] = TIERS, *,
                 acc_bar_clear_of_note: bool = False, vetoes: Optional[Dict[str, Veto]] = None,
-                beam_ink_free: bool = False, false_heads: frozenset = frozenset()) -> Dict[int, Ownership]:
+                beam_ink_free: bool = False, false_heads: frozenset = frozenset(), rank: Optional[object] = None) -> Dict[int, Ownership]:
     """`{ordinal: Ownership}` for every stroke of one cell. `claims` = the cell's detector boxes (any family: consumers and non-marks are
     dropped here) and its area claims. `tiers` is the claim order -- a parameter only so a control can break it. Deterministic.
 
@@ -702,17 +705,32 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
     refused to every claimant of `BEAM_RELEASED_FROM` (fit `no`, why `BEAM_WHY`) and is never ATTACHED; and the attached pass applies 2.202f.
 
     `false_heads` (2.366 (b), `OMR_BEAM_INK_FALSE_HEAD`, only with `beam_ink_free`; empty = 2.365 exactly): the keys of head boxes whose own ink
-    GATHER found no head-tall ink under (`adjudicators.stroke_owner._false_heads`). Their claim neither shields a stroke from the beam test nor holds a beam's ink."""
+    GATHER found no head-tall ink under (`adjudicators.stroke_owner._false_heads`). Their claim neither shields a stroke from the beam test nor holds a beam's ink.
+
+    `rank` (ROADMAP 2.378 stage 2; a `claim_order.Ranking`): the claim order the settle TAKES FROM THE LIST. Claims are tried by `(rank, key)` instead of
+    `(tier, key)`, each candidate carries the name of its claimant (`claimant`), and the "a later claim sees what the earlier ones own" step reads the rank of the
+    heads. None = the order `tiers` gives, exactly as before (a control that breaks `tiers`, a fixture). The families' tier still says which claims are area
+    claims that decide first (tier 0): that is a fact of the family, not of the order."""
     by_ord = {s.ordinal: s for s in strokes}
     beams: set = set()
     if beam_ink_free:
         # the heads first, by the claim order as it stands (the settle without this rule): a beam is at the other end of its stems from them
-        base = own_strokes(strokes, claims, tiers, acc_bar_clear_of_note=acc_bar_clear_of_note, vetoes=vetoes)
+        base = own_strokes(strokes, claims, tiers, acc_bar_clear_of_note=acc_bar_clear_of_note, vetoes=vetoes, rank=rank)
         head_ink = {o for o, w in base.items() if w.family == "head"}     # 2.366 (b): a false head stays a far-end witness here (unchanged)
         head_claimed = {o for c in claims if c.family == "head" and c.key not in false_heads for o in c.covers}
         beams = {o for o, s in by_ord.items() if o not in head_claimed and beam_joins_stem_ends(s, by_ord, head_ink)}
     tier_index = {f: i for i, t in enumerate(tiers) for f in t}
-    live = sorted((c for c in claims if c.family in tier_index), key=lambda c: (tier_index[c.family], c.key))
+    if rank is None:
+        live = sorted((c for c in claims if c.family in tier_index), key=lambda c: (tier_index[c.family], c.key))
+        place = lambda c: tier_index[c.family]                                  # where a claim stands in the order: its tier ...
+        head_place = tier_index.get("head")
+        claimant_of = lambda c: None
+    else:
+        from .claim_order import claimant_of as _claimant_of
+        claimant_of = lambda c: _claimant_of(c.family, c.key, c.reader)
+        place = lambda c: rank.of(c.family, c.key, c.area, claimant_of(c))      # ... or its rank in the list
+        live = sorted((c for c in claims if c.family in tier_index), key=lambda c: (place(c), c.key))
+        head_place = rank.rank.get("head_ledger")
     crossing = {o for o in by_ord if _crosses_a_stem(by_ord[o], by_ord)}
     from .stroke_map import accidental_whole_enabled            # 2.242: read at call time, as the 2.238 flag is
     acc_yield = accidental_yields(strokes, claims) if accidental_whole_enabled() else {}
@@ -721,13 +739,13 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
         clear = clear_keys(strokes, claims)
         vetoes = {k: v for k, v in vetoes.items() if not v.rival_must_be_clear or v.rival_key in clear}
     # the claim order acts here: a later tier sees what the EARLIER tiers' boxes own (a head's strokes, for the rest rule)
-    head_tier = tier_index.get("head")
+    head_tier = head_place
     cand: Dict[int, List[Dict[str, object]]] = {o: [] for o in by_ord}
     head_owned: set = set()
     note_ink: set = set()
     done_tier = -1
     for c in live:
-        ti = tier_index[c.family]
+        ti = place(c)
         if ti > done_tier:
             if head_tier is not None and head_tier < ti and not head_owned:
                 head_owned = {o for o in by_ord if _settle(o, cand, tier_index).family == "head"}
@@ -753,6 +771,8 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
                     fit, why = "no", "%s:%s" % (BEAM_WHY, why)        # 2.365: a beam's ink is the beam count's, never this claim's (2.366 (b): nor a false head's)
                 cand[o].append({"key": c.key, "family": c.family, "cls": c.cls, "fit": fit, "why": why,
                                 "how": "area" if c.area else "cover", "row": c.row_id})
+                if rank is not None and claimant_of(c):
+                    cand[o][-1]["claimant"] = claimant_of(c)               # 2.378 stage 2: the page's one settle (`page_ledger.pool`) ranks the pooled candidates by it
                 if c.members:
                     cand[o][-1]["members"] = list(c.members)          # ROADMAP 2.290 (flag OFF: never present)
                 if veto is not None and veto.rival_key and veto.rival_family in tier_index and veto.rival_key not in vetoes \

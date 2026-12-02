@@ -1,0 +1,7 @@
+{"page": 3, "system": 1, "staff": 12, "part": "Vcl. (Cello, P13)",
+ "box_page_px": [2512.2, 6792.1, 2588.6, 6879.9],
+ "whose_box": "clef_pagewide claimed_area (obs:096345 in the 2.376 p3p10 ON record; obs:211877 in the 20261130-night record), kind bass, change=true, witnesses detector_box + f_dot_places. NOT f_nobox: it carries detector box glyph/3/1/12/2/20 (clefF, detector score 0.333, box 2503.5,6792.1,2586.1,6879.9); the claim has no score. No f_nobox row (witnesses f_dots+f_body_template) exists in the saved p3p10 ON or OFF record.",
+ "opening_in_force": "tenor (C line 4) clef, key 3 flats, read at x 686-766",
+ "tile": "header x 560-915, grey cut bar, then x 1380-3620; y 6680-7020; box line 7 px, inner edge on box",
+ "exported_with_it_read_as_bass": "Cello MusicXML (brahms.on.musicxml): F clef declared at start of measure 21 (cell 2), notes D4 D4 C4 B3 A3; measure 22 (cell 3): G3 r Ab4 r. Measure 20 (tenor): F4 F4 Eb4 D4 C4. Measure-to-cell mapping inferred from the header clef at measure 19.",
+ "source_records": "/Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/out-2.376-p3p10/work/brahms.on.gathered.record.json"}

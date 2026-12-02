@@ -218,10 +218,11 @@ def tier_index(tiers: Sequence[Sequence[str]]) -> Dict[str, int]:
 
 
 def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple[float, ...]]], tiers: Sequence[Sequence[str]],
-         false_heads: frozenset = frozenset(), barline_first: bool = False) -> Tuple[Dict[int, Any], Dict[str, int]]:
+         false_heads: frozenset = frozenset(), barline_first: bool = False, rank: Any = None) -> Tuple[Dict[int, Any], Dict[str, int]]:
     """PURE. `cell_views` = `{cell key: {ordinal: stroke_owner.Ownership}}` (each cell's own settle); `links` = `{cell key: {ordinal: (page id, share[, cover, cut by the cell edge])}}`.
     Returns (`{page id: Ownership}` -- the one settle of the pooled candidates of every LINKED cell stroke, ordinal = the page id --, census).
-    A claimant is pooled once per (key, how); candidates are ordered by claim tier, then key, as `own_strokes` lists them."""
+    A claimant is pooled once per (key, how); candidates are ordered by claim tier, then key, as `own_strokes` lists them -- or, with `rank` (ROADMAP 2.378 stage 2,
+    a `claim_order.Ranking`), by the rank the claim-order list gives their claimant, then key."""
     from . import stroke_owner as SO
     ti = tier_index(tiers)
     cands: Dict[int, List[Dict[str, Any]]] = {}
@@ -271,8 +272,13 @@ def pool(cell_views: Dict[Any, Dict[int, Any]], links: Dict[Any, Dict[int, Tuple
         # (claim_order.LAYERS: barline / bracket, then clef / key / meter) and its claim stands first among the first tier's -- a neighbouring staff's
         # time-signature box drawn over a sliver of the carved column no longer contests the whole column (Brahms tile 17, Sean "part of a barline").
         # NEVER any other area (round 1's "every area decides first" gave a page accidental's ink to a written head, Litolff p6 6/0/2/10).
-        cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99),
-                               0 if (barline_first and str(c["family"]) == "barline" and c.get("how") == "area") else 1, str(c["key"])))
+        bl = lambda c: 0 if (barline_first and str(c["family"]) == "barline" and c.get("how") == "area") else 1
+        if rank is None:
+            cs.sort(key=lambda c: (ti.get(str(c["family"]), 0 if c.get("how") == "area" else 99), bl(c), str(c["key"])))
+        else:
+            # ROADMAP 2.378 stage 2: the rank the list gives (`claim_order.Ranking`), not the family's tier; the barline rule above is the one explicit exception and
+            # stands first of all (as it stood first of the first tier: the barline is a first-tier claim, so the default order is the same)
+            cs.sort(key=lambda c: (bl(c), rank.of_candidate(c), str(c["key"])))
         out[pid] = SO._settle(pid, {pid: cs}, {**ti, **{str(c["family"]): 0 for c in cs if str(c["family"]) not in ti}})
     census["linked"] = len(members)
     census["seen_twice"] = sum(1 for n in members.values() if n > 1)
@@ -296,3 +302,182 @@ def apply(view: Dict[int, Any], link: Dict[int, Tuple[float, ...]], page: Dict[i
             ch[k] = ch.get(k, 0) + 1
         out[o] = nw
     return out, ch
+
+
+# ───────────────────────────── ROADMAP 2.378 stage 4b: the see-through structure layer ─────────────────────────────
+#
+# Sean 2026-12-01: "I would want things like staff lines and bar lines to be seen first, but where something else overlaps that like say a sharp
+# sign ... or a [clef] sign runs into a bar line the ink where they cross over would need to belong to the new symbol not the old symbol ... if
+# something really needs the ink to be identified correctly. It should claim the ink."
+#
+# The page map's pieces are made from a raster with the barline's rule cut out and the staff lines erased (`page_strokes`); what the cut and the
+# eraser took is kept as LABELS (`page_strokes.StructureLayer`, on the page map, memory only). A label is not an owner: nothing here moves a piece's
+# ink or a claim, and a mark never gains more than the overlap itself from a label. NOTHING READS THESE TWO FUNCTIONS YET (test tooling and the stage-4
+# readers to come); they are pure.
+#
+#   piece_ink       the page-pixel ink of a set of pieces (or of a page rectangle), WITHOUT the labelled ink (what a reader sees today) or WITH the
+#                   overlap given back, and which labelled runs that overlap was
+#   label_share     how much of a page rectangle's ink is labelled barline / staff line, and how much stands as pieces
+#
+# THE OVERLAP RULE (the same words for both kinds, the 2.376 staff-line test turned around):
+#   * a staff line: where a piece's ink stands directly above AND directly below a labelled stretch of one column (a stem, a head or a sign running
+#     across the line), that stretch is the piece's; a line is never given to a piece that only lies against it; NEVER a stretch longer than half a
+#     space (that is a barline or a stem, not the line's own thickness).
+#   * a barline: on a row where the piece's ink stands against the rule on BOTH sides, the whole carved run between is the piece's (it crosses the
+#     rule); where it stands against ONE side, only the carved ink beyond the rule's own measured width on that side (the cut's one-pixel pad and any
+#     bulge) is the piece's. Inside the rule's own width the ink cannot be told from the rule's, and stays the rule's.
+# CONVENTION ASSUMED: Sean's ruling above, read as "the later mark takes what it overlaps, the line still stands whole". WHAT WOULD FALSIFY IT: a
+# neighbouring head's edge given to a barline or a clef given a rule's pixels beyond the overlap (the controls measure both). NOT CONFIRMED beyond
+# the two plates.
+
+#: a staff-line stretch given back is at most this many spaces tall (the line's own thickness, never a stem)
+LINE_GIVE_BACK_MAX_SPACES = 0.5
+#: how far past a rule's carved extent a piece's ink counts as standing against it (px)
+RULE_TOUCH_PX = 2
+
+
+def _footprints(page_map: Any, rect: Sequence[int], wanted: Optional[Sequence[int]]) -> Tuple[np.ndarray, np.ndarray]:
+    """`(wanted, other)`: boolean page-pixel footprints inside `rect` (x0, y0, x1, y1) of the requested pieces and of every other piece. A reduced-frame
+    mask pixel covers the page pixels `[r / scale, (r + 1) / scale)`; the requested pieces' footprints are also grown by one reduced pixel into
+    ground no other piece covers (the reduction rounds a thin edge away)."""
+    import cv2
+    x0, y0, x1, y1 = (int(v) for v in rect)
+    s = float(page_map.scale)
+    px = ((np.arange(x0, x1) + 0.5) * s).astype(np.int64)
+    py = ((np.arange(y0, y1) + 0.5) * s).astype(np.int64)
+    rx0, rx1, ry0, ry1 = int(px[0]), int(px[-1]) + 1, int(py[0]), int(py[-1]) + 1
+    lab = np.zeros((ry1 - ry0, rx1 - rx0), np.int32)
+    for i, (m, mx, my) in enumerate(page_map.masks):
+        if getattr(m, "size", 0) == 0:
+            continue
+        a0, a1, b0, b1 = max(mx, rx0), min(mx + m.shape[1], rx1), max(my, ry0), min(my + m.shape[0], ry1)
+        if a1 <= a0 or b1 <= b0:
+            continue
+        sub = m[b0 - my:b1 - my, a0 - mx:a1 - mx].astype(bool)
+        lab[b0 - ry0:b1 - ry0, a0 - rx0:a1 - rx0][sub] = i + 1
+    want = np.zeros(len(page_map.masks) + 1, bool)
+    for i in (wanted if wanted is not None else range(len(page_map.masks))):
+        want[int(i) + 1] = True
+    is_want = want[lab] & (lab > 0)
+    is_other = (~want[lab]) & (lab > 0)
+    grown = cv2.dilate(is_want.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~is_other
+    ci, cj = np.ix_(py - ry0, px - rx0)
+    return grown[ci, cj], is_other[ci, cj]
+
+
+def _crop(a: np.ndarray, rect: Sequence[int]) -> np.ndarray:
+    x0, y0, x1, y1 = (int(v) for v in rect)
+    return a[y0:y1, x0:x1]
+
+
+def piece_ink(page_map: Any, pieces: Optional[Sequence[int]] = None, rect: Optional[Sequence[float]] = None, with_structure: bool = True) -> Dict[str, Any]:
+    """The page-pixel ink of `pieces` (`Q.PAGE_STROKE` ordinals; None = every piece in `rect`) inside `rect` (x0, y0, x1, y1 page px; None = the pieces'
+    boxes, padded 4 px), as `{origin: (x0, y0), ink: bool[h, w], given_back: bool[h, w], runs: [...], pieces: [...]}`. WITHOUT the structure (`with_structure`
+    False) `ink` is what the pieces hold today (the carved raster under their footprints) and `given_back` is empty. WITH it, `ink` also holds the labelled
+    pixels the pieces overlap (module comment), and `given_back` is exactly those pixels (`ink_with & ~ink_without`); `runs` says which labelled run
+    each came from: `{"kind": "barline", "rule": k, "px": n}` / `{"kind": "staff_line", "px": n}`. Pure: no page map field is changed."""
+    canvas = page_map.assembly.canvas
+    H, W = canvas.shape
+    if rect is None:
+        if not pieces:
+            raise ValueError("piece_ink needs pieces or a rect")
+        boxes = [page_map.strokes[i].box for i in pieces]
+        rect = (min(b[0] for b in boxes) - 4, min(b[1] for b in boxes) - 4, max(b[0] + b[2] for b in boxes) + 4, max(b[1] + b[3] for b in boxes) + 4)
+    x0, y0, x1, y1 = (int(round(v)) for v in rect)
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    r = (x0, y0, x1, y1)
+    if pieces is None:
+        s = float(page_map.scale)
+        pieces = [i for i, (m, mx, my) in enumerate(page_map.masks)
+                  if getattr(m, "size", 0) and mx < x1 * s + 1 and mx + m.shape[1] > x0 * s - 1 and my < y1 * s + 1 and my + m.shape[0] > y0 * s - 1]
+    mine, _other = _footprints(page_map, r, list(pieces))
+    base = (_crop(canvas, r) == 0) & mine
+    ink = base.copy()
+    given = np.zeros_like(ink)
+    runs: List[Dict[str, Any]] = []
+    st = getattr(page_map, "structure", None)
+    if with_structure and st is not None:
+        from .page_strokes import BARLINE_BIT, STAFF_LINE_BIT
+        bits = _crop(st.bits, r)
+        # a staff line: a labelled stretch of one column with this ink directly above and below
+        line = (bits & STAFF_LINE_BIT) > 0
+        if line.any():
+            cap = max(1, int(LINE_GIVE_BACK_MAX_SPACES * float(page_map.sp)))
+            up = np.zeros_like(base)
+            dn = np.zeros_like(base)
+            up[1:] = base[:-1]                                  # ink one row above
+            dn[:-1] = base[1:]                                  # ink one row below
+            start = line & ~np.vstack([np.zeros((1, line.shape[1]), bool), line[:-1]])
+            end = line & ~np.vstack([line[1:], np.zeros((1, line.shape[1]), bool)])
+            rid = (np.cumsum(start, axis=0) + np.arange(line.shape[1])[None, :] * (line.shape[0] + 1)) * line
+            ids = rid[line]
+            uniq, inv = np.unique(ids, return_inverse=True)
+            n = uniq.size
+            length = np.bincount(inv, minlength=n)
+            has_up = np.zeros(n, bool)
+            has_dn = np.zeros(n, bool)
+            s_line, e_line = start[line], end[line]
+            has_up[inv[s_line]] = up[line][s_line]
+            has_dn[inv[e_line]] = dn[line][e_line]
+            take = (length <= cap) & has_up & has_dn
+            sel = np.zeros_like(line)
+            sel[line] = take[inv]
+            if sel.any():
+                given |= sel
+                runs.append({"kind": "staff_line", "px": int(sel.sum())})
+        # a barline: row by row, against each carved rule
+        for k, rule in enumerate(st.rules):
+            ry = rule["rows_y"]
+            m = (ry >= y0) & (ry < y1)
+            if not m.any():
+                continue
+            hw = rule["rule_width_px"] / 2.0
+            n_k = 0
+            for y, xc in zip(ry[m], rule["xc"][m]):
+                lo, hi = max(0, int(xc) - int(hw) - 4 - x0), min(x1 - x0, int(xc) + int(hw) + 5 - x0)
+                if hi <= lo:
+                    continue
+                row = (bits[int(y) - y0, lo:hi] & BARLINE_BIT) > 0
+                if not row.any():
+                    continue
+                xs = np.nonzero(row)[0] + lo
+                a, b = int(xs.min()), int(xs.max())
+                left = bool(base[int(y) - y0, max(0, a - RULE_TOUCH_PX):a].any())
+                right = bool(base[int(y) - y0, b + 1:min(base.shape[1], b + 1 + RULE_TOUCH_PX)].any())
+                if not (left or right):
+                    continue
+                if left and right:
+                    pick = xs
+                else:
+                    off = (xs + x0) - float(xc)
+                    pick = xs[off < -hw] if left else xs[off > hw]
+                if pick.size:
+                    n_k += int((~given[int(y) - y0, pick]).sum())
+                    given[int(y) - y0, pick] = True
+            if n_k:
+                runs.append({"kind": "barline", "rule": k, "px": n_k})
+        ink = base | given
+    return {"origin": (x0, y0), "ink": ink, "given_back": given & ~base, "runs": runs, "pieces": [int(i) for i in pieces]}
+
+
+def label_share(page_map: Any, rect: Sequence[float]) -> Dict[str, Any]:
+    """The ink of a page rectangle, by what it is: `{total, piece, barline, staff_line, barline_rules: {rule: px}}` in page pixels, where `piece` is raster
+    ink the pieces hold and `barline` / `staff_line` the labelled ink the carve and the eraser took out. `total` is their sum: the page's own ink
+    in the rectangle (the carved raster plus what was taken). Measures the mark's rectangle, never decides who owns it."""
+    from .page_strokes import BARLINE_BIT, STAFF_LINE_BIT
+    canvas = page_map.assembly.canvas
+    H, W = canvas.shape
+    x0, y0, x1, y1 = (int(round(v)) for v in rect)
+    r = (max(0, x0), max(0, y0), min(W, x1), min(H, y1))
+    out: Dict[str, Any] = {"piece": int((_crop(canvas, r) == 0).sum()), "barline": 0, "staff_line": 0, "barline_rules": {}}
+    st = getattr(page_map, "structure", None)
+    if st is not None:
+        bits = _crop(st.bits, r)
+        out["barline"] = int(((bits & BARLINE_BIT) > 0).sum())
+        out["staff_line"] = int(((bits & STAFF_LINE_BIT) > 0).sum())
+        for k, rule in enumerate(st.rules):
+            m = (rule["ys"] >= r[1]) & (rule["ys"] < r[3]) & (rule["xs"] >= r[0]) & (rule["xs"] < r[2])
+            if m.any():
+                out["barline_rules"][k] = int(m.sum())
+    out["total"] = out["piece"] + out["barline"] + out["staff_line"]
+    return out
