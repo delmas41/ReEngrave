@@ -1,0 +1,562 @@
+[
+ {
+  "plate": "brahms",
+  "tile": 1,
+  "glyph": "glyph/2/1/10/0/7",
+  "page": 2,
+  "sean": "eighth note",
+  "want": 0.5,
+  "box": [
+   965.922,
+   6283.679,
+   1002.668,
+   6316.031
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 3,
+  "glyph": "glyph/2/1/10/0/8",
+  "page": 2,
+  "sean": "eighth note",
+  "want": 0.5,
+  "box": [
+   966.321,
+   6352.378,
+   1003.067,
+   6386.328
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 4,
+  "glyph": "glyph/24/1/0/8/8",
+  "page": 24,
+  "sean": "eighth note",
+  "want": 0.5,
+  "box": [
+   5045.74,
+   4088.823,
+   5085.7,
+   4123.788
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 5,
+  "glyph": "glyph/12/1/0/0/15",
+  "page": 12,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   1177.243,
+   3958.998,
+   1219.011,
+   3994.852
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 6,
+  "glyph": "glyph/16/0/11/1/1",
+  "page": 16,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   1505.2,
+   3005.775,
+   1540.95,
+   3039.05
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 7,
+  "glyph": "glyph/22/0/3/1/3",
+  "page": 22,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   1365.85,
+   1420.9,
+   1403.8,
+   1456.65
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 8,
+  "glyph": "glyph/5/1/9/6/8",
+  "page": 5,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   3946.588,
+   6027.493,
+   3986.645,
+   6062.645
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 10,
+  "glyph": "glyph/21/0/4/3/7",
+  "page": 21,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   2661.175,
+   1725.075,
+   2698.85,
+   1760.275
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 11,
+  "glyph": "glyph/3/0/9/4/8",
+  "page": 3,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   2268.102,
+   2644.74,
+   2303.345,
+   2679.983
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 13,
+  "glyph": "glyph/4/0/9/9/7",
+  "page": 4,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   4852.975,
+   2686.7,
+   4889.0,
+   2720.525
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 14,
+  "glyph": "glyph/2/1/10/0/9",
+  "page": 2,
+  "sean": "eighth note",
+  "want": 0.5,
+  "box": [
+   965.522,
+   6423.873,
+   1006.263,
+   6456.625
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 15,
+  "glyph": "glyph/15/1/9/5/4",
+  "page": 15,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   2816.65,
+   6232.075,
+   2862.3,
+   6265.075
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 17,
+  "glyph": "glyph/23/1/3/3/24",
+  "page": 23,
+  "sean": "quarter note",
+  "want": 1.0,
+  "box": [
+   2440.778,
+   4706.368,
+   2479.073,
+   4740.222
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 19,
+  "glyph": "glyph/5/1/9/7/7",
+  "page": 5,
+  "sean": "quarter note",
+  "want": 1.0,
+  "box": [
+   4368.55,
+   6177.64,
+   4408.062,
+   6211.975
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 21,
+  "glyph": "glyph/19/1/2/2/9",
+  "page": 19,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   2031.668,
+   4616.405,
+   2070.517,
+   4651.925
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 22,
+  "glyph": "glyph/4/0/1/10/10",
+  "page": 4,
+  "sean": "dotted half",
+  "want": 3.0,
+  "box": [
+   5125.873,
+   737.905,
+   5170.273,
+   770.372
+  ],
+  "cls": "noteheadHalfOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": 23,
+  "glyph": "glyph/18/1/9/6/9",
+  "page": 18,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   4535.021,
+   5858.032,
+   4573.958,
+   5890.885
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "brahms",
+  "tile": 24,
+  "glyph": "glyph/3/0/1/3/6",
+  "page": 3,
+  "sean": "dotted quarter",
+  "want": 1.5,
+  "box": [
+   1758.305,
+   700.53,
+   1797.273,
+   730.778
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 1,
+  "glyph": "glyph/3/0/2/4/4",
+  "page": 3,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1188.42,
+   712.77,
+   1207.005,
+   725.055
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 4,
+  "glyph": "glyph/3/0/2/4/6",
+  "page": 3,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1189.523,
+   754.35,
+   1213.463,
+   774.51
+  ],
+  "cls": "noteheadHalfInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 5,
+  "glyph": "glyph/16/0/0/5/2",
+  "page": 16,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1155.105,
+   324.043,
+   1178.415,
+   341.21
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 6,
+  "glyph": "glyph/13/1/6/9/6",
+  "page": 13,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1724.94,
+   3006.07,
+   1749.12,
+   3024.825
+  ],
+  "cls": "noteheadHalfInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 7,
+  "glyph": "glyph/14/0/4/8/1",
+  "page": 14,
+  "sean": "quarter note",
+  "want": 1.0,
+  "box": [
+   1574.483,
+   966.707,
+   1597.635,
+   987.497
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 10,
+  "glyph": "glyph/6/1/0/9/9",
+  "page": 6,
+  "sean": "eighth note",
+  "want": 0.5,
+  "box": [
+   2107.36,
+   1948.6,
+   2129.6,
+   1970.68
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 11,
+  "glyph": "glyph/9/0/0/2/1",
+  "page": 9,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   849.775,
+   334.223,
+   872.14,
+   351.233
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 13,
+  "glyph": "glyph/9/0/0/2/4",
+  "page": 9,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   848.987,
+   356.745,
+   879.227,
+   373.913
+  ],
+  "cls": "noteheadHalfOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 14,
+  "glyph": "glyph/16/1/10/1/3",
+  "page": 16,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   717.64,
+   3611.16,
+   738.12,
+   3627.64
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 15,
+  "glyph": "glyph/8/0/2/5/0",
+  "page": 8,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   947.365,
+   726.34,
+   974.455,
+   753.903
+  ],
+  "cls": "noteheadHalfOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 17,
+  "glyph": "glyph/14/0/4/4/0",
+  "page": 14,
+  "sean": "quarter note",
+  "want": 1.0,
+  "box": [
+   1066.05,
+   971.275,
+   1087.628,
+   993.168
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 18,
+  "glyph": "glyph/16/1/10/1/1",
+  "page": 16,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   717.48,
+   3577.72,
+   735.4,
+   3592.6
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 19,
+  "glyph": "glyph/8/0/0/15/4",
+  "page": 8,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1916.997,
+   364.91,
+   1941.41,
+   386.645
+  ],
+  "cls": "noteheadHalfInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 20,
+  "glyph": "glyph/6/1/1/10/7",
+  "page": 6,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   2268.86,
+   2100.9,
+   2294.745,
+   2118.26
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 21,
+  "glyph": "glyph/12/0/2/5/3",
+  "page": 12,
+  "sean": "quarter note",
+  "want": 1.0,
+  "box": [
+   1158.57,
+   754.95,
+   1179.832,
+   777.0
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "litolff",
+  "tile": 23,
+  "glyph": "glyph/16/0/0/5/1",
+  "page": 16,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1159.83,
+   385.625,
+   1181.723,
+   401.533
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": 24,
+  "glyph": "glyph/15/0/1/9/1",
+  "page": 15,
+  "sean": "half note",
+  "want": 2.0,
+  "box": [
+   1435.757,
+   507.38,
+   1463.793,
+   528.957
+  ],
+  "cls": "noteheadBlackOnLine"
+ },
+ {
+  "plate": "brahms",
+  "tile": "size9",
+  "glyph": "glyph/10/0/6/2/5",
+  "page": 10,
+  "sean": "eighth note",
+  "want": 0.5,
+  "box": [
+   2257.47,
+   1927.2525,
+   2297.5275,
+   1998.1025
+  ],
+  "cls": "noteheadBlackInSpace"
+ },
+ {
+  "plate": "litolff",
+  "tile": "P4m367-C",
+  "glyph": "glyph/13/0/3/1/2",
+  "page": 13,
+  "sean": "(overnight look) C4 one flag",
+  "want": 0.5,
+  "box": null,
+  "cls": null
+ },
+ {
+  "plate": "litolff",
+  "tile": "P4m367-G",
+  "glyph": "glyph/13/0/3/1/7",
+  "page": 13,
+  "sean": "(overnight look) G3 eighth",
+  "want": 0.5,
+  "box": null,
+  "cls": null
+ }
+]
