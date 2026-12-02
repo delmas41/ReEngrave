@@ -16397,11 +16397,12 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         census[what] = census.get(what, 0) + 1
 
     from . import word_ink as _WI
-    own_ink_on = bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF)
+    from . import word_ink_5c as _WI5
+    own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF)
     word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
     _box_by_key: Dict[str, Any] = {}
 
-    def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
         letters hold (`word_ink.share_on_letters`: a notehead the rectangle runs over is not the word's). Returns (the row's `own_ink`, the new `boxes_inside`)."""
         if not _box_by_key:
@@ -16423,6 +16424,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             clip = min(starts) if starts else None
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
         got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+        got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
         for i in got["named"]:
             word_held.setdefault(i, source)
         kept: Dict[str, Any] = {}
@@ -16439,13 +16441,16 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                 left_out[key] = round(sh, 3)
         row = dict(how="letters_by_ink", page_strokes=got["named"], grown=got["grown"], refused=got["refused"], near=got["near"],
                    cut_rect=got["rect"] if clip is not None else None, boxes_left_out=left_out)
+        if got.get("metronome"):
+            row["metronome_note_ink"] = got["metronome"]
         return row, kept
 
     def _file(sys_idx: int, area: Sequence[float], owner: str, source: str, *, own: Iterable[str] = (), standing: str = "READ",
               **extra: Any) -> None:
         bi = _inside(sys_idx, area, own)
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
-            extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own)
+            extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
+            area, extra["own_ink"] = _WI5.filed_rect(area, extra["own_ink"])        # stage 5c: an instrument name's claim is its rectangle cut at the staff's start
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
