@@ -1,0 +1,28 @@
+litolff glyph/10/1/6/11/3 ('note', 'B3', 'half') REMOVED SEAN TILE 6: part of a tremolo slash
+litolff glyph/16/0/8/2/4 ('note', 'E-15', 'half') REMOVED SEAN TILE 10: part of a tremolo slash and a stem
+litolff glyph/4/0/4/8/5 ('note', 'C5', 'half') REMOVED not a judged tile
+litolff glyph/4/1/0/12/16 ('rest', '-', 'quarter') REMOVED not a judged tile
+litolff glyph/6/0/2/10/10 ('note', 'G4', 'eighth') REMOVED not a judged tile
+litolff glyph/6/0/2/10/11 ('note', 'A4', 'quarter') REMOVED SEAN TILE 4: a part of a sharp and part of a natural
+litolff glyph/6/0/2/10/3 ('note', 'G4', 'eighth') REMOVED not a judged tile
+litolff glyph/6/0/2/10/5 ('note', 'G4', 'eighth') REMOVED not a judged tile
+litolff glyph/6/0/2/10/7 ('note', 'F4', 'quarter') REMOVED SEAN TILE 3: half of a sharp
+litolff glyph/6/0/2/8/5 ('note', 'F4', 'eighth') REMOVED SEAN TILE 1: half of a sharp
+litolff glyph/6/0/2/8/7 ('note', 'A4', 'eighth') REMOVED SEAN TILE 2: half of a sharp
+litolff glyph/6/0/3/12/1 ('note', 'E-13', 'quarter') REMOVED SEAN TILE 5: half of a sharp
+litolff glyph/6/0/3/12/3 ('note', 'F3', 'half') REMOVED not a judged tile
+litolff glyph/9/0/1/0/4 ('note', 'F5', 'eighth') REMOVED not a judged tile
+litolff glyph/9/0/1/0/6 ('note', 'A-15', 'eighth') REMOVED not a judged tile
+litolff glyph/16/0/0/5/1 ('note', 'G5', 'half') GAINED
+litolff glyph/16/0/0/5/2 ('note', 'G6', 'half') GAINED
+litolff glyph/8/1/1/0/1 ('rest', '-', 'eighth') GAINED
+litolff glyph/8/1/1/0/5 ('note', 'D6', 'quarter') GAINED
+brahms glyph/12/0/11/0/14 ('note', 'B-13', 'half') REMOVED not a judged tile
+brahms glyph/14/0/3/1/5 ('note', 'E-13', 'quarter') REMOVED SEAN TILE 16: part of a sharp
+brahms glyph/14/1/2/3/9 ('note', 'E4', 'quarter') REMOVED SEAN TILE 14: part of a sharp
+brahms glyph/19/1/8/3/17 ('note', 'C5', 'eighth') REMOVED SEAN TILE 19: part of a sharp
+brahms glyph/5/0/0/1/15 ('note', 'E-16', 'quarter') GAINED
+brahms glyph/5/0/0/1/2 ('rest', '-', 'eighth') GAINED
+brahms glyph/5/0/0/1/7 ('note', 'G-16', 'quarter') GAINED
+brahms glyph/5/0/0/1/9 ('note', 'A-15', 'quarter') GAINED
+brahms glyph/5/1/13/1/7 ('note', 'G3', 'eighth') GAINED

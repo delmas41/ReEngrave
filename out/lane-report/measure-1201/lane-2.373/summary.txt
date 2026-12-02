@@ -1,0 +1,14 @@
+lane-2.373 round 2 (origin/lane-2.373, merged with origin/main db462d5f6 in a throwaway worktree, not pushed)
+flags OMR_INK_OWNER_ASKED + OMR_SLASH_OWNS_ITS_INK (round 2 added no other flag; checked on the branch diff). OMR_SLASH_OWNS_ITS_INK is a GATHER flag, so run as --from gather --cell-map master --tag 20261127-night --workers 2 (fresh gather, both arms). 2026-12-01 14:30 - 18:13 (13373 s)
+raw output (durable): /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/out-2.373 (work/ holds both arms' MusicXML)
+FROZEN SAMPLE, from the exported file:
+  Litolff: notes +5 -18, rests -2, accidentals +3 -2, flags +2 -6, beams +6 -4 ~1, ties -8, slurs +4, pitches ~6, blue +10 -13, words +7 -10; red bars 128 -> 126; notes not written 2044 -> 2059.
+  Brahms : notes +3 -6, rests +5 -1, accidentals +2 -1, dots -2, flags +2 -1, beams +1 -1, ties +1, slurs -2, articulations +3 -2, blue +6 -7, words +3 -8; red bars 95 -> 92; notes not written 2941 -> 2940.
+  judged right->wrong 0, unwritten->wrong 0; wrong->right 1 (Litolff, item 2.114-round2: 2 right/2 wrong OFF -> 3 right/1 wrong ON). Brahms judged score identical ON and OFF.
+CONTROL: re-gather mode, OFF==record NOT CHECKED; both arms same tree.
+WRITTEN NOTES THE GATE REMOVES (glyph keys in OFF's MusicXML and not in ON's; gate_removed_notes.txt, script gate_removed.py; the two arms are separate gathers so keys are compared as keys): 18 notes, 10 of them Sean's judged tiles (answers_gate_removes.json), ALL 10 answered "part of ..." (sharp / natural / tremolo slash), so every judged removal is right.
+  Litolff (14): judged: p6 6/0/2/8 F4 eighth (tile 1), p6 6/0/2/8 A4 eighth (2), p6 6/0/2/10 F4 quarter (3), p6 6/0/2/10 A4 quarter (4), p6 6/0/3/12 E-flat3 quarter (5), p10 10/1/6/11 B3 half (6, tremolo slash), p16 16/0/8/2 E-flat5 half (10, slash and stem).
+     not judged (7): p4 4/0/4/8 C5 half; p6 6/0/2/10 G4 eighth x3; p6 6/0/3/12 F3 half; p9 9/0/1/0 F5 eighth and A-flat5 eighth.
+  Brahms (4): judged: p14 14/0/3/1 E-flat3 quarter (tile 16), p14 14/1/2/3 E4 quarter (14), p19 19/1/8/3 C5 eighth (19), all "part of a sharp". not judged (1): p12 12/0/11/0 B-flat3 half.
+  Also removed, a REST: Litolff p4 4/1/0/12 quarter rest (glyph/4/1/0/12/16, the 2.372 p4 stem; not one of the gate sheet's tiles). Rests written ON that were not OFF: Litolff p8 8/1/1/0 eighth, Brahms p5 5/0/0/1 eighth.
+  Notes gained ON (not removals): Litolff p16 16/0/0/5 two half notes, p8 8/1/1/0 quarter; Brahms p5 5/0/0/1 three quarters and p5 5/1/13/1 an eighth (unjudged, see unjudged.txt).

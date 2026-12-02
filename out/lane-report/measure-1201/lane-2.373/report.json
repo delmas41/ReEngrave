@@ -1,0 +1,436 @@
+{
+ "flags": [
+  [
+   "OMR_INK_OWNER_ASKED",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_SLASH_OWNS_ITS_INK",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "counts": {
+    "rest": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    },
+    "note": {
+     "gained": 5,
+     "lost": 18,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 6,
+     "lost": 4,
+     "changed": 1
+    },
+    "blue": {
+     "gained": 10,
+     "lost": 13,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 2,
+     "lost": 6,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 0,
+     "lost": 8,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 3,
+     "lost": 2,
+     "changed": 0
+    },
+    "slur": {
+     "gained": 4,
+     "lost": 0,
+     "changed": 0
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 6
+    },
+    "words": {
+     "gained": 7,
+     "lost": 10,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    5763,
+    5748
+   ],
+   "paired": 5744,
+   "red_bars": [
+    128,
+    126
+   ],
+   "notes_not_written": [
+    2044,
+    2059
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [
+     {
+      "item": "2.114-round2",
+      "tile": "tile_09",
+      "subject": "glyph/1/0/5/4/1"
+     }
+    ],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 311,
+    "matched": {
+     "off": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     },
+     "on": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    27.2,
+    27.2
+   ],
+   "unjudged": {
+    "n": 88,
+    "judged": 4,
+    "no_place": 15,
+    "by_kind": {
+     "rest": 2,
+     "note": 21,
+     "beam": 11,
+     "blue": 21,
+     "flag": 8,
+     "tie": 8,
+     "accidental": 5,
+     "slur": 4,
+     "pitch": 6,
+     "words": 2
+    },
+    "places": [
+     "litolff p4 4/0/3/0  blue lost guessed",
+     "litolff p4 4/0/3/0  blue lost guessed",
+     "litolff p4 4/0/3/0  note lost half",
+     "litolff p4 4/0/3/0  note lost half",
+     "litolff p4 4/0/3/1  blue lost guessed",
+     "litolff p4 4/0/3/1  blue lost guessed",
+     "litolff p4 4/0/3/1  note lost half",
+     "litolff p4 4/0/3/1  note lost half",
+     "litolff p4 4/0/3/1  tie lost start",
+     "litolff p4 4/0/3/1  tie lost start",
+     "litolff p4 4/0/3/2  tie lost stop",
+     "litolff p4 4/0/3/2  tie lost stop",
+     "litolff p4 4/0/4/7  slur gained start",
+     "litolff p4 4/0/4/7  tie lost start",
+     "litolff p4 4/0/4/8  note lost half",
+     "litolff p4 4/0/4/8  slur gained stop",
+     "litolff p4 4/0/4/8  tie lost start",
+     "litolff p4 4/0/4/8  tie lost stop",
+     "litolff p4 4/0/4/9  tie lost stop",
+     "litolff p4 4/1/0/12  beam gained begin",
+     "litolff p4 4/1/0/12  beam lost end",
+     "litolff p4 4/1/0/12  beam changed end (was begin)",
+     "litolff p4 4/1/0/12  flag lost eighth",
+     "litolff p4 4/1/0/12  flag gained eighth",
+     "litolff p4 4/1/0/12  note lost eighth",
+     "litolff p4 4/1/0/12  note gained eighth",
+     "litolff p4 4/1/0/12  rest lost quarter",
+     "litolff p4 4/1/0/12  rest lost quarter",
+     "litolff p4 4/1/3/3  words lost unread",
+     "litolff p4 4/1/3/4  slur gained start",
+     "litolff p4 4/1/3/5  slur gained stop",
+     "litolff p6 6/0/2/8  accidental lost sharp",
+     "litolff p6 6/0/2/8  accidental gained sharp",
+     "litolff p6 6/0/2/8  beam gained begin",
+     "litolff p6 6/0/2/8  beam lost begin",
+     "litolff p6 6/0/2/8  beam lost continue",
+     "litolff p6 6/0/2/8  blue lost guessed",
+     "litolff p6 6/0/2/8  blue gained guessed",
+     "litolff p6 6/0/2/8  flag lost eighth",
+     "litolff p6 6/0/2/8  flag lost eighth",
+     "litolff p6 6/0/2/8  flag gained eighth",
+     "litolff p6 6/0/2/8  note lost eighth",
+     "litolff p6 6/0/2/8  note lost eighth",
+     "litolff p6 6/0/2/8  pitch changed E5 (was F4)",
+     "litolff p6 6/0/2/8  pitch changed G14 (was A4)",
+     "litolff p6 6/0/2/10  accidental gained sharp",
+     "litolff p6 6/0/2/10  blue gained guessed",
+     "litolff p6 6/0/2/10  blue gained guessed",
+     "litolff p6 6/0/2/10  blue gained guessed",
+     "litolff p6 6/0/2/10  note lost quarter",
+     "litolff p6 6/0/2/10  note lost quarter",
+     "litolff p6 6/0/2/10  pitch changed G14 (was G4)",
+     "litolff p6 6/0/2/10  pitch changed G14 (was G4)",
+     "litolff p6 6/0/2/10  pitch changed G14 (was G4)",
+     "litolff p6 6/0/3/12  accidental gained sharp",
+     "litolff p6 6/0/3/12  blue gained guessed",
+     "litolff p6 6/0/3/12  note lost quarter",
+     "litolff p6 6/0/3/12  pitch changed F13 (was F3)",
+     "litolff p8 8/0/5/12  accidental lost sharp",
+     "litolff p8 8/0/5/12  blue lost guessed",
+     "litolff p8 8/0/5/12  note lost half",
+     "litolff p8 8/0/5/14  blue lost guessed",
+     "litolff p8 8/0/5/14  note lost half",
+     "litolff p8 8/1/0/0  beam gained begin",
+     "litolff p8 8/1/0/0  beam gained continue",
+     "litolff p8 8/1/0/0  beam gained end",
+     "litolff p8 8/1/0/0  blue gained guessed",
+     "litolff p8 8/1/0/0  blue lost guessed",
+     "litolff p8 8/1/0/0  blue lost guessed",
+     "litolff p8 8/1/0/0  flag lost eighth",
+     "litolff p8 8/1/0/0  flag lost eighth",
+     "litolff p8 8/1/0/0  note gained eighth",
+     "litolff p8 8/1/0/0  words lost unread",
+     "litolff p8 8/1/1/0  blue lost guessed",
+     "litolff p8 8/1/1/0  note gained quarter",
+     "litolff p9 9/0/1/0  blue gained guessed",
+     "litolff p9 9/0/1/0  blue gained guessed",
+     "litolff p9 9/0/1/0  blue gained guessed",
+     "litolff p9 9/0/1/0  blue gained guessed",
+     "litolff p10 10/1/6/11  note lost half",
+     "litolff p16 16/0/0/5  note gained half",
+     "litolff p16 16/0/0/5  note gained half",
+     "litolff p16 16/0/8/2  note lost half",
+     "litolff p16 16/1/5/2  beam lost begin",
+     "litolff p16 16/1/5/2  beam gained begin",
+     "litolff p16 16/1/5/2  blue lost guessed",
+     "litolff p16 16/1/5/2  flag lost eighth",
+     "litolff p16 16/1/5/2  note lost eighth"
+    ]
+   }
+  },
+  "brahms": {
+   "pages": [
+    0,
+    4,
+    5,
+    8,
+    12,
+    14,
+    19,
+    25
+   ],
+   "counts": {
+    "note": {
+     "gained": 3,
+     "lost": 6,
+     "changed": 0
+    },
+    "dot": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    },
+    "slur": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 6,
+     "lost": 7,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 2,
+     "lost": 1,
+     "changed": 0
+    },
+    "rest": {
+     "gained": 5,
+     "lost": 1,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 2,
+     "lost": 1,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 1,
+     "lost": 1,
+     "changed": 0
+    },
+    "articulation": {
+     "gained": 3,
+     "lost": 2,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 3,
+     "lost": 8,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    6810,
+    6811
+   ],
+   "paired": 6803,
+   "red_bars": [
+    95,
+    92
+   ],
+   "notes_not_written": [
+    2941,
+    2940
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 263,
+    "matched": {
+     "off": {
+      "key": 382,
+      "place": 21,
+      "place_moved_id": 4,
+      "place_no_mark": 13
+     },
+     "on": {
+      "key": 382,
+      "place": 21,
+      "place_moved_id": 4,
+      "place_no_mark": 13
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    41.9,
+    41.8
+   ],
+   "unjudged": {
+    "n": 52,
+    "judged": 0,
+    "no_place": 5,
+    "by_kind": {
+     "note": 9,
+     "dot": 2,
+     "slur": 2,
+     "blue": 13,
+     "flag": 3,
+     "rest": 6,
+     "accidental": 3,
+     "beam": 2,
+     "articulation": 5,
+     "tie": 1,
+     "words": 6
+    },
+    "places": [
+     "brahms p5 5/0/0/1  blue lost guessed",
+     "brahms p5 5/0/0/1  blue lost guessed",
+     "brahms p5 5/0/0/1  blue lost guessed",
+     "brahms p5 5/0/0/1  blue lost guessed",
+     "brahms p5 5/0/0/1  rest gained eighth",
+     "brahms p5 5/0/0/1  words lost unread",
+     "brahms p5 5/0/0/1  words lost unread",
+     "brahms p5 5/0/3/5  words gained slur from unread note",
+     "brahms p5 5/1/13/1  blue lost guessed",
+     "brahms p5 5/1/13/1  rest lost eighth",
+     "brahms p5 5/1/13/1  rest gained eighth",
+     "brahms p5 5/1/13/3  blue gained guessed",
+     "brahms p5 5/1/13/3  blue gained guessed",
+     "brahms p5 5/1/13/3  note gained quarter",
+     "brahms p5 5/1/13/3  rest gained eighth",
+     "brahms p5 5/1/13/3  tie gained stop",
+     "brahms p12 12/0/10/0  words lost unread note",
+     "brahms p12 12/0/10/2  words lost unread note",
+     "brahms p12 12/0/11/0  dot lost .",
+     "brahms p12 12/0/11/0  note lost half",
+     "brahms p14 14/0/0/0  accidental gained natural",
+     "brahms p14 14/0/0/0  articulation gained staccato",
+     "brahms p14 14/0/0/0  articulation gained staccato",
+     "brahms p14 14/0/0/0  articulation lost staccato",
+     "brahms p14 14/0/0/0  articulation lost staccato",
+     "brahms p14 14/0/0/0  beam gained begin",
+     "brahms p14 14/0/0/0  beam lost begin",
+     "brahms p14 14/0/0/0  blue gained guessed",
+     "brahms p14 14/0/0/0  flag gained eighth",
+     "brahms p14 14/0/0/0  note gained eighth",
+     "brahms p14 14/0/3/1  note lost quarter",
+     "brahms p14 14/1/2/3  note lost quarter",
+     "brahms p19 19/1/2/4  blue lost guessed",
+     "brahms p19 19/1/2/4  note lost half",
+     "brahms p19 19/1/8/3  flag lost eighth",
+     "brahms p19 19/1/8/3  note lost eighth",
+     "brahms p19 19/1/8/3  words gained unread",
+     "brahms p25 25/0/3/3  accidental lost flat",
+     "brahms p25 25/0/12/2  accidental gained flat",
+     "brahms p25 25/0/12/2  articulation gained staccatissimo",
+     "brahms p25 25/0/12/2  blue gained guessed",
+     "brahms p25 25/0/12/2  blue gained guessed",
+     "brahms p25 25/0/12/2  blue gained guessed",
+     "brahms p25 25/0/12/2  flag gained eighth",
+     "brahms p25 25/0/12/2  note gained eighth",
+     "brahms p25 25/0/12/2  rest gained eighth",
+     "brahms p25 25/0/12/2  rest gained eighth",
+     "brahms p25 25/1/1/4  blue lost guessed",
+     "brahms p25 25/1/1/4  dot lost .",
+     "brahms p25 25/1/1/4  note lost half",
+     "brahms p25 25/1/1/4  slur lost start",
+     "brahms p25 25/1/1/5  slur lost stop"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_INK_OWNER_ASKED: read in staged/adjudicators/family_precision.py, staged/adjudicators/notehead_precision.py, staged/adjudicators/rhythm.py, staged/ink_owner.py ... -> ADJUDICATE..EXPORT",
+  "OMR_SLASH_OWNS_ITS_INK: read in staged/page_tremolo.py -> ADJUDICATE..EXPORT",
+  "cells LOADED from master cm-54ccb4729528 (litolff) for both arms",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 13372.6
+}
