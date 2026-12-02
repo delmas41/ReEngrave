@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-02 -- ROADMAP 2.376 r2 landing: `OMR_BARLINE_INK_FIRST` default ON
+
+The barline claims its ink (rule, double bar's second rule, repeat dots) before the page-wide clef reader runs, so a bass clef standing against a barline is read as a clef instead of refused. Brahms p3/p10/p25 OFF vs ON: 0 notes lost, judged right->wrong 0, red bars 44->44, p3 33 and p10 5 pitches re-pitched, 22 blue marks cleared, p25 unchanged. Default test flipped (`test_barline_ink_first_2_376.py`), flags doc rows ON, claim-order gap text updated. Owed: no frozen-sample run; `OMR_HEADER_OWN_INK` on `integ-2.378-overnight` must merge this; p10 s1 bar numbers 40/41 twice in P4 (also with the flag OFF).
+
 ## 2026-12-02 -- ROADMAP 2.380 + 2.382 landing: `OMR_KEY_CHANGE_MIDLINE` and `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM` default ON
 
 A key printed mid-staff is read as a key (Brahms p10+p11: 74 notes re-pitched, none gained or lost, red bars 27->27) and a flat whose ink joins a notehead is that note's stem and flag (Brahms p10: one quarter becomes a plain eighth); judged right->wrong 0 for both. Default tests flipped (`test_key_change_midline_2_380.py`, `test_flat_on_a_head_2_382.py`; the off-arm of the latter sets the flag to 0); flags doc rows ON; flow_map and rule page regenerated. Owed: see the two ROADMAP rows.

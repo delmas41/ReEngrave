@@ -335,7 +335,7 @@ ACCEPTED_GAPS: Dict[str, Gap] = {
         ("c:clef>bracket", "c:clef>key_signature", "c:clef>leading_column")),
     "clef_reads_barline_ink": Gap(
         "The clef is read from the raw page, so a barline's ink beside a bass clef can be read into the clef; the clef reader never asks the barline's claim "
-        "(the fix, barline ink handed to the clef reader as a mask, is built and OFF on lane-2.376).",
+        "(the fix, barline ink handed to the clef reader as a mask, `OMR_BARLINE_INK_FIRST`, is ON since 2026-12-02; the order list does not yet carry that ask).",
         "ROADMAP 2.376; FINDINGS B.4.3",
         ("d:clef>barline",)),
     "slur_trace_before_header_marks_and_words": Gap(

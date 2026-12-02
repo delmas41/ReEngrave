@@ -16018,6 +16018,10 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
     ink = CP._ink(binary)
     if ink is None:
         return
+    # ROADMAP 2.376 (flag OMR_BARLINE_INK_FIRST, default ON since 2026-12-02): the barline claimed its ink first (`barline_ink.attach`, at the barline
+    # step); this reader reads the ink the barline has NOT claimed, and a detector box is measured on the mark's own ink (`trim_box`)
+    from . import barline_ink as BI
+    ink, bar_mask = BI.unclaimed(ink, pws)
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     cells_of: Dict[int, Dict[int, Any]] = {}
     for c in cells:
@@ -16096,6 +16100,14 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                 if not CL.is_clef_box(d.smufl_name, pb, sp):
                     continue
                 gkey = R.glyph(p, sys_idx, li, k, gi).to_key()
+                bar_px = 0
+                if bar_mask is not None:
+                    # 2.376: the box says where to look; the mark is the ink left in it once the barline has taken its own
+                    pb, bar_px = BI.trim_box(pb, ink, bar_mask, CP.local_lines(ink, lines, sp, pb[0]), sp)
+                    if pb[2] <= pb[0]:
+                        near.append({"x0": pb[0], "family": None, "why": BI.BOX_ON_BARLINE_INK, "box": gkey, "cls": str(d.smufl_name),
+                                     "barline_px": bar_px})
+                        continue
                 in_head = k == order[0] and (pb[0] - c.bbox_page_px[0]) / sp <= CP.HEADER_WINDOW_SPACES
                 ll = CP.local_lines(ink, head_lines if in_head else lines, sp, pb[0])
                 if not CP.on_this_staff(pb, ll, sp):
@@ -16132,7 +16144,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                     # box with ink past the staff and no curl seen is strong too (two witnesses disagree); every other G refusal is no clef
                     strong = bool(mid_f and got["passed"]) or got.get("why") == CP.G_BOX_NO_CURL
                     near.append({"x0": pb[0], "family": got["family"], "why": got["why"] or "f_read_near_its_cut", "box": gkey, "cls": str(d.smufl_name),
-                                 **({"g_fill": got["g_fill"]} if got.get("g_fill") else {}), **({"strong": True} if strong else {})})
+                                 **({"g_fill": got["g_fill"]} if got.get("g_fill") else {}), **({"strong": True} if strong else {}),
+                                 **({"barline_px": bar_px} if bar_px else {})})
                     if got.get("why") not in CP.NOT_A_CLEF:
                         # r5b/r8: a box whose ink is not a clef (Sean's r5 tile 10, "2 half notes in a chord"; a half note, an "fz",
                         # a barline under a `clef*` box) narrows nothing -- only a POSSIBLE clef's ink is claimed NARROWED
@@ -16151,7 +16164,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                 second = got.get("witness") or {"F": "f_dots", "G": "g_ink_past_the_staff"}.get(got["family"], "geometry")
                 found.append({"area": area, "family": got["family"], "kind": got["kind"], "line": got["line"],
                               "residual": got["residual"], "witnesses": ["detector_box", second],
-                              "shape": ({"g_fill": got["g_fill"]} if got.get("g_fill") else None), "box": gkey})
+                              "shape": ({"g_fill": got["g_fill"]} if got.get("g_fill") else None), "box": gkey,
+                              **({"barline_px": bar_px} if bar_px else {})})
         if CP.carry_enabled():
             x_head0 = mycells[order[0]].bbox_page_px[0] + CP.HEADER_WINDOW_SPACES * sp
             # 2.251 carry (a): an F clef with NO detector box -- its dot pair AND the page's own F body (two witnesses); READ at the
@@ -16228,6 +16242,7 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                         owner=CL.OWNER_CLEF, owner_row=None, owner_glyph=None, unit="area", standing="READ", source=CP.SOURCE,
                         change=bool(change), kind=f["kind"], family=f["family"], line=f["line"], residual=f["residual"],
                         witnesses=list(f["witnesses"]), detector_box=f["box"], shape=f["shape"], boxes_inside=inside,
+                        **({"barline_ink_px": f["barline_px"]} if f.get("barline_px") else {}),
                         space_page_px=round(sp, 3))
             if stroke_cells:
                 # 2.324: the same clef as a list of strokes (the 2.198 ink claim the register filed for its clef claims), once, here
@@ -16281,7 +16296,7 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                 log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(cell_at(float(n["x0"]))),
                             reason=reason, owner=CL.OWNER_CLEF, source=CP.SOURCE, why=n.get("why"), family=n.get("family"),
                             x_page=round(float(n["x0"]), 1), detector_box=n.get("box"), header=True, candidate=False,
-                            cls=n.get("cls"), g_fill=n.get("g_fill"))
+                            cls=n.get("cls"), g_fill=n.get("g_fill"), **({"barline_ink_px": n["barline_px"]} if n.get("barline_px") else {}))
                 continue
             # 2.251 carry (b): every near-miss is ink that MAY be a clef -- a carried clef stops there (`clef_pagewide.clef_in_force`),
             # unless it stands on a clef this reader did claim (a padded copy of the same box, the dots of a read F clef)
@@ -16294,6 +16309,7 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
             log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(cell_at(float(n["x0"]))),
                         reason=reason, owner=CL.OWNER_CLEF, source=CP.SOURCE, why=n.get("why"), family=n.get("family"),
                         x_page=round(float(n["x0"]), 1), detector_box=n.get("box"),
+                        **({"barline_ink_px": n["barline_px"]} if n.get("barline_px") else {}),
                         **({"candidate": bool(cand), "body_score": n.get("body_score"), "strong": bool(n.get("strong")),
                             "area": [round(float(v), 1) for v in n["area"]] if n.get("area") else None}
                            if CP.carry_enabled() else {}),
@@ -18086,6 +18102,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_systems(log, pws, getattr(pws, "used_bridging", True))
         gather_measures(log, pws, cells, local)
         gather_barline_claim(log, pws, cells, local)       # ROADMAP 2.221 m2 (flag ON; "0" files nothing)
+        # ROADMAP 2.376 (flag OMR_BARLINE_INK_FIRST, default ON since 2026-12-02): the barline's own ink -- its rule(s), a double bar's second rule, a repeat
+        # sign's dots -- measured ONCE here, at the barline step, before any clef / key / meter reader; the clef reader reads what is left
+        from . import barline_ink as _barline_ink
+        if _barline_ink.enabled():
+            from .stroke_map import split_joins_enabled as _sje
+            _barline_ink.attach(pws, local, {k: _left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None)
         from . import barline_columns as _barline_columns            # ROADMAP 2.260a M1 (flag OMR_BARLINE_COLUMN_FACT, default ON): the columns' tilted lines, a fact
         barline_cols = _barline_columns.gather_barline_columns(log, pws, progress=progress)
         # ⚠️ ROADMAP 2.13. Pure geometry + OCR, no detections needed --
