@@ -1,0 +1,194 @@
+{
+ "removed": [
+  {
+   "kind": "rest",
+   "part": "P14",
+   "measure": "17",
+   "rg": "glyph/5/1/13/1/6",
+   "page": 5,
+   "cx": 1462.4125,
+   "cy": 7100.7125,
+   "box": [
+    1445.775,
+    7068.95,
+    1479.05,
+    7132.475
+   ],
+   "type": "eighth",
+   "pitch": null,
+   "blue": false,
+   "sub": {
+    "dot": []
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P12",
+   "measure": "8",
+   "rg": "glyph/12/0/11/0/14",
+   "page": 12,
+   "cx": 971.4482421875,
+   "cy": 3072.6357421875,
+   "box": [
+    956.375,
+    3058.998046875,
+    986.521484375,
+    3086.2734375
+   ],
+   "type": "half",
+   "pitch": "B-13",
+   "blue": false,
+   "sub": {
+    "dot": [
+     "."
+    ]
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P3",
+   "measure": "21",
+   "rg": "glyph/14/1/2/3/9",
+   "page": 14,
+   "cx": 2709.8,
+   "cy": 4788.9375,
+   "box": [
+    2691.1,
+    4768.175,
+    2728.5,
+    4809.7
+   ],
+   "type": "quarter",
+   "pitch": "E4",
+   "blue": false,
+   "sub": {
+    "dot": []
+   },
+   "chord": false,
+   "onset": "3/2",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P4",
+   "measure": "9",
+   "rg": "glyph/14/0/3/1/5",
+   "page": 14,
+   "cx": 1647.3875,
+   "cy": 1300.0,
+   "box": [
+    1629.375,
+    1285.7,
+    1665.4,
+    1314.3
+   ],
+   "type": "quarter",
+   "pitch": "E-13",
+   "blue": false,
+   "sub": {
+    "dot": []
+   },
+   "chord": false,
+   "onset": "3/2",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P3",
+   "measure": "23",
+   "rg": "glyph/19/1/2/4/15",
+   "page": 19,
+   "cx": 2826.6725,
+   "cy": 4601.83625,
+   "box": [
+    2811.1325,
+    4585.88,
+    2842.2125,
+    4617.7925
+   ],
+   "type": "half",
+   "pitch": "D5",
+   "blue": true,
+   "sub": {
+    "dot": []
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P10",
+   "measure": "22",
+   "rg": "glyph/19/1/8/3/17",
+   "page": 19,
+   "cx": 2430.1875,
+   "cy": 6024.6125,
+   "box": [
+    2413.825,
+    6011.0,
+    2446.55,
+    6038.225
+   ],
+   "type": "eighth",
+   "pitch": "C5",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "flag": [
+     "eighth"
+    ]
+   },
+   "chord": false,
+   "onset": "1",
+   "voice": "1"
+  }
+ ],
+ "counts": {
+  "rest": {
+   "gained": 1,
+   "lost": 1,
+   "changed": 0
+  },
+  "note": {
+   "gained": 0,
+   "lost": 5,
+   "changed": 0
+  },
+  "dot": {
+   "gained": 0,
+   "lost": 1,
+   "changed": 0
+  },
+  "blue": {
+   "gained": 4,
+   "lost": 2,
+   "changed": 0
+  },
+  "flag": {
+   "gained": 0,
+   "lost": 1,
+   "changed": 0
+  },
+  "accidental": {
+   "gained": 0,
+   "lost": 1,
+   "changed": 0
+  },
+  "words": {
+   "gained": 2,
+   "lost": 8,
+   "changed": 0
+  }
+ },
+ "red": [
+  64,
+  64
+ ]
+}

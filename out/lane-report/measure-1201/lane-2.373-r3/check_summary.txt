@@ -1,0 +1,68 @@
+== litolff pages [2, 4, 6, 8, 9, 10, 11, 16]  hosts A 5788 B 5780  paired 5776
+  file: notes +5 -11 | rests -2 | accidentals +3 -1 | flags +2 -3 | beams +3 -4 ~3 | slurs +2 | pitches ~6 | blue marks +10 -4 | words +3 -11
+  red bars (bars_written_red, summed per page) A 64 -> B 64
+  judged: right->wrong 0 | wrong->right 0 | right->lost 0
+  judged, A wrote nothing there: unwritten->wrong 0 (invented 0) | unwritten->right 0 | invented->removed 0
+  A-only (no counterpart in B at its place): 12 | B-only: 4
+    REMOVED note E-14 half glyph/2/0/7/3/4 p2 m20 part P8 cx 884 cy 1511 BLUE {} | judged: ('gate_removes tile 7@litolff', 'NOT a note (tile 7)')
+    REMOVED note C5 quarter glyph/2/0/7/4/12 p2 m21 part P8 cx 988 cy 1468 {} | judged: ('r2_9 tile 9@litolff', 'NOT a note (tile 9)')
+    REMOVED rest None quarter glyph/4/1/0/12/16 p4 m44 part P1 cx 2145 cy 2169 {} | judged: ('r2_9 tile 8@litolff', 'NOT a note (tile 8)')
+    REMOVED note G6 eighth glyph/4/1/0/12/2 p4 m44 part P1 cx 2269 cy 2107 {"beam": ["end"]} | judged: None
+    REMOVED note G14 eighth glyph/6/0/2/8/1 p6 m25 part P3 cx 1863 cy 729 BLUE {"beam": ["continue"]} | judged: None
+    REMOVED note E5 eighth glyph/6/0/2/8/15 p6 m25 part P3 cx 1863 cy 688 {"flag": ["eighth"]} | judged: None
+    REMOVED note F4 quarter glyph/6/0/2/10/7 p6 m27 part P3 cx 2111 cy 734 {} | judged: ('gate_removes tile 3@litolff', 'NOT a note (tile 3)')
+    REMOVED note A4 quarter glyph/6/0/2/10/11 p6 m27 part P3 cx 2119 cy 717 {} | judged: ('gate_removes tile 4@litolff', 'NOT a note (tile 4)')
+    REMOVED note E-13 quarter glyph/6/0/3/12/1 p6 m29 part P4 cx 2453 cy 882 {} | judged: ('gate_removes tile 5@litolff', 'NOT a note (tile 5)')
+    REMOVED note D6 eighth glyph/8/1/0/0/12 p8 m39 part P1 cx 596 cy 1896 {"beam": ["begin"]} | judged: None
+    REMOVED note B3 half glyph/10/1/6/11/3 p10 m42 part P7 cx 2212 cy 2928 {} | judged: ('gate_removes tile 6@litolff', 'NOT a note (tile 6)')
+    REMOVED note E-15 half glyph/16/0/8/2/4 p16 m19 part P9 cx 758 cy 1513 {} | judged: ('gate_removes tile 10@litolff', 'NOT a note (tile 10)')
+    GAINED note D6 eighth glyph/8/1/0/0/5 p8 m39 part P1 
+    GAINED note D6 quarter glyph/8/1/1/0/5 p8 m39 part P2 
+    GAINED note G5 half glyph/16/0/0/5/1 p16 m22 part P1 
+    GAINED note G6 half glyph/16/0/0/5/2 p16 m22 part P1 
+  judged tiles of Sean on this sample, written in A / B:
+    gate_removes tile 6@litolff glyph/10/1/6/11/3 [NOT a note (tile 6)] A: note B3 half | B: not written
+    gate_removes tile 10@litolff glyph/16/0/8/2/4 [NOT a note (tile 10)] A: note E-15 half | B: not written
+    gate_removes tile 7@litolff glyph/2/0/7/3/4 [NOT a note (tile 7)] A: note E-14 half BLUE | B: not written
+    r2_9 tile 9@litolff glyph/2/0/7/4/12 [NOT a note (tile 9)] A: note C5 quarter | B: not written
+    r2_9 tile 2@litolff glyph/4/0/3/0/7 [real half note] A: note A-13 half BLUE | B: note A-13 half BLUE
+    r2_9 tile 6@litolff glyph/4/0/3/1/2 [real half note] A: note A-12 half BLUE | B: note A-12 half BLUE
+    r2_9 tile 1@litolff glyph/4/0/3/1/3 [real half note] A: note A-13 half BLUE | B: note A-13 half BLUE
+    r2_9 tile 4@litolff glyph/4/0/4/8/5 [real half note] A: note C5 half | B: note C5 half
+    r2_9 tile 8@litolff glyph/4/1/0/12/16 [NOT a note (tile 8)] A: rest None quarter | B: not written
+    gate_removes tile 4@litolff glyph/6/0/2/10/11 [NOT a note (tile 4)] A: note A4 quarter | B: not written
+    gate_removes tile 3@litolff glyph/6/0/2/10/7 [NOT a note (tile 3)] A: note F4 quarter | B: not written
+    gate_removes tile 1@litolff glyph/6/0/2/8/5 [NOT a note (tile 1)] A: note F4 eighth | B: not written
+    gate_removes tile 2@litolff glyph/6/0/2/8/7 [NOT a note (tile 2)] A: note A4 eighth | B: not written
+    gate_removes tile 5@litolff glyph/6/0/3/12/1 [NOT a note (tile 5)] A: note E-13 quarter | B: not written
+    r2_9 tile 7@litolff glyph/8/0/5/12/1 [real half note] A: note C14 half BLUE | B: note C14 half BLUE
+    r2_9 tile 3@litolff glyph/8/0/5/14/1 [real half note] A: note C4 half BLUE | B: note C4 half BLUE
+== brahms pages [0, 4, 5, 8, 12, 14, 19, 25]  hosts A 6758 B 6753  paired 6752
+  file: notes -5 | rests +1 -1 | accidentals -1 | dots -1 | flags -1 | blue marks +4 -2 | words +2 -8
+  red bars (bars_written_red, summed per page) A 64 -> B 64
+  judged: right->wrong 0 | wrong->right 0 | right->lost 0
+  judged, A wrote nothing there: unwritten->wrong 0 (invented 0) | unwritten->right 0 | invented->removed 0
+  A-only (no counterpart in B at its place): 6 | B-only: 1
+    REMOVED rest None eighth glyph/5/1/13/1/6 p5 m17 part P14 cx 1462 cy 7101 {} | judged: None
+    REMOVED note B-13 half glyph/12/0/11/0/14 p12 m8 part P12 cx 971 cy 3073 {"dot": ["."]} | judged: ('r2_9 tile 5@brahms', 'NOT a note (tile 5)')
+    REMOVED note E4 quarter glyph/14/1/2/3/9 p14 m21 part P3 cx 2710 cy 4789 {} | judged: ('gate_removes tile 14@brahms', 'NOT a note (tile 14)')
+    REMOVED note E-13 quarter glyph/14/0/3/1/5 p14 m9 part P4 cx 1647 cy 1300 {} | judged: ('gate_removes tile 16@brahms', 'NOT a note (tile 16)')
+    REMOVED note D5 half glyph/19/1/2/4/15 p19 m23 part P3 cx 2827 cy 4602 BLUE {} | judged: ('gate_removes tile 20@brahms', 'NOT a note (tile 20)')
+    REMOVED note C5 eighth glyph/19/1/8/3/17 p19 m22 part P10 cx 2430 cy 6025 {"flag": ["eighth"]} | judged: ('gate_removes tile 19@brahms', 'NOT a note (tile 19)')
+    GAINED rest None eighth glyph/5/1/13/1/11 p5 m17 part P14 
+  judged tiles of Sean on this sample, written in A / B:
+    r2_9 tile 5@brahms glyph/12/0/11/0/14 [NOT a note (tile 5)] A: note B-13 half | B: not written
+    gate_removes tile 16@brahms glyph/14/0/3/1/5 [NOT a note (tile 16)] A: note E-13 quarter | B: not written
+    gate_removes tile 14@brahms glyph/14/1/2/3/9 [NOT a note (tile 14)] A: note E4 quarter | B: not written
+    gate_removes tile 20@brahms glyph/19/1/2/4/15 [NOT a note (tile 20)] A: note D5 half BLUE | B: not written
+    gate_removes tile 19@brahms glyph/19/1/8/3/17 [NOT a note (tile 19)] A: note C5 eighth | B: not written
+    gate_removes tile 23@brahms glyph/5/1/2/7/15 [NOT a note (tile 23)] A: rest None quarter | B: rest None quarter
+
+NOTES (check agent, 2026-12-02)
+ A = gate off on the OFF gather, B = both flags on on the ON gather, tree = lane-2.373-r3 + origin/main (a0c374f34), per page, ADJUDICATE..EXPORT.
+ The "A-only / REMOVED" lines above come from lane_report.pair_hosts, which mis-pairs duplicate and shifted-key hosts (4 unjudged "removals" there -- p4 G6 12/2, p6 8/1 + 8/15, p8 D6 12 -- are written in B at the same key; crops showed real heads, and B writes them). The exact count by (key, kind, pitch, value, blue, bar, part) is removed_by_rg_multiset.txt: A>B = in A only, B>A = in B only.
+ Real removals: Litolff p2 x2, p4 rest x2 (tile 8 + its duplicate), p6 x5 (tiles 1-5), p10 x1, p16 x1; Brahms p12 x1, p14 x2, p19 x2 -- every one a judged not-note (Sean tiles). Unjudged real removals: none.
+ Kept: Sean's six half notes (r2_9 tiles 1,2,3,4,6,7) written in B (blue as with the gate off, tile 4 plain).
+ Written in BOTH arms, unchanged by the gate: Brahms p5 glyph/5/1/2/7/15 quarter rest (Sean gate_removes tile 23: "a stem") -- a baseline error, not this lane's.
+ Tile 24 (Litolff p13 eighth rest) is outside the sample.
+ Changed, not removed: p6 m27 G4 eighth x3 and m29 F3 half become blue G14/F13 (pitch ~, unjudged; owed look); p9 m17 four eighths plain -> blue; Brahms p5 m17/19 plain -> blue; Litolff p8 m39 gains a D6 quarter (glyph/8/1/1/0/5, the known doubtful), p16 m22 gains G5/G6 halves (unjudged).
