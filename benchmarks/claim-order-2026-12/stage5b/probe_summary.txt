@@ -1,0 +1,4 @@
+('brahms', 'dynamic') {'marks': 378, 'give_up': 13, 'strokes': 25, 'by_part': {'head': 3, 'stem': 22}}
+('brahms', 'word') {'marks': 714, 'give_up': 5, 'strokes': 8, 'by_part': {'flag': 1, 'chain': 1, 'head': 4, 'beam': 2}}
+('litolff', 'dynamic') {'marks': 351, 'give_up': 46, 'strokes': 97, 'by_part': {'beam': 5, 'stem': 89, 'head': 3}}
+('litolff', 'word') {'marks': 299, 'give_up': 1, 'strokes': 1, 'by_part': {'head': 1}}
