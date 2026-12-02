@@ -117,7 +117,8 @@ def test_a_the_sequence_is_read_from_the_file_given_not_from_a_list(tmp_path):
     i = next(k for k, l in enumerate(src) if l.strip().startswith("gather_meter_object("))
     j = next(k for k, l in enumerate(src) if l.strip().startswith("gather_clef_pagewide("))
     assert i < j
-    src[i], src[j] = src[j], src[i]
+    ind = lambda l: l[:len(l) - len(l.lstrip())]
+    src[i], src[j] = ind(src[i]) + src[j].strip(), ind(src[j]) + src[i].strip()          # 2.378 stage 4e: the meter call now sits inside `if not _own_order:`, so each keeps its own indent
     p = tmp_path / "gather_copy.py"
     p.write_text("\n".join(src))
     seq = [n for n, _ in CO.gather_call_sequence(set(_readers()) | {c.reads for c in CO.CLAIM_ORDER if c.reads}, path=p)]
