@@ -647,6 +647,8 @@ KNOWN_GAPS: Dict[str, str] = {
         "producer-only (ROADMAP 2.260a M1/M2, flags `OMR_BARLINE_COLUMN_FACT` / `OMR_PAGE_STROKES`, default ON): a measurement filed beside the cell strokes; its first reader is M3/M4 of `docs/plan-2026-11-03-page-ledger.md`. Leaves the day a decision reads it."),
     "DETAIL Q.PAGE_STROKE.width_px": (
         "producer-only (ROADMAP 2.260a M1/M2, flags `OMR_BARLINE_COLUMN_FACT` / `OMR_PAGE_STROKES`, default ON): a measurement filed beside the cell strokes; its first reader is M3/M4 of `docs/plan-2026-11-03-page-ledger.md`. Leaves the day a decision reads it."),
+    "CLAIM mark deciders that never ask the ink gate (ink_owner.ask): adjudicate_arc_is_not_an_arc, adjudicate_arpeggiato_is_not_an_arpeggiato, adjudicate_articulation_is_not_an_articulation, adjudicate_dynamic_is_not_a_dynamic, adjudicate_flag_is_not_a_flag, adjudicate_ledger_is_not_a_ledger, adjudicate_tuplet_marker_is_not_a_marker": (
+        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, ON behind `OMR_INK_OWNER_ASKED`): these families still ask the page ledger only through the cell-piece link (`ink_consult`). The line is the WHOLE list: a decider added or wired changes it and `--check` goes red until this entry is rewritten."),
     "DETAIL Q.STROKE.thickness_spread_spaces": (
         "producer-only quantity (`OMR_STROKE_MAP`, default ON); its first consumer is step 3 of `docs/plan-2026-10-22-shared-ink-map.md` §5. Leaves the day a decision reads it."),
 }
@@ -1402,6 +1404,29 @@ def roundtrip() -> Dict[str, Any]:
                                              r["field"]))}
 
 
+def claim_gate() -> Dict[str, Any]:
+    """4. CLAIM (ROADMAP 2.373, Sean 2026-11-30: *"Every reader right now needs to know what ink has already been claimed before it, and it needs to
+    reach that reader."*) -- a decider that MAKES A MARK (every `*_is_not_a_*` decision in `adjudicate.REGISTRY`, derived, never listed) and whose
+    source never asks the one ink gate (`ink_owner.GATE_CALLS`). Its positive control is the deciders that do ask."""
+    import inspect
+    from . import adjudicate as A
+    from . import adjudicators  # noqa: F401  -- fills REGISTRY
+    from . import ink_owner as IO
+    asking: List[str] = []
+    missing: List[str] = []
+    for q, spec in sorted(A.REGISTRY.items()):
+        if "_is_not_a" not in q and q != "dot_role":      # 2.373 r2: the dot's role decision makes the dot mark
+            continue
+        try:
+            src = inspect.getsource(spec.fn)
+        except (OSError, TypeError):
+            src = ""
+        if spec.name in IO.GATE_EXEMPT:
+            continue
+        (asking if any(c in src for c in IO.GATE_CALLS) else missing).append(spec.name)
+    return {"asking": asking, "missing": missing}
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The report
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1442,6 +1467,7 @@ def controls(rep: Dict[str, Any]) -> Dict[str, Any]:
         "roundtrip_classes_with_to_json":
             rep["roundtrip"]["classes_with_to_json"],
         "roundtrip_fields_emitted": rep["roundtrip"]["fields_emitted"],
+        "claim_deciders_asking_the_ink_gate": len(rep["claim"]["asking"]),
         "claim_order_entries": rep["claim_order"]["entries"],
         "claim_order_gather_calls_derived": rep["claim_order"]["gather_calls_derived"],
         "claim_order_findings_accepted": rep["claim_order"]["accepted"],
@@ -1475,13 +1501,16 @@ def problems(rep: Dict[str, Any]) -> List[str]:
             + (f", and READ ({r['uses']} mentions): a saved record cannot "
                f"carry it to its consumer" if r["read"]
                else " (read by nothing)"))
-    out.extend(rep["claim_order"]["problems"])
+    if rep["claim"]["missing"]:       # ONE line, the whole list: a decider added or wired changes it (`--check` red until KNOWN_GAPS says it)
+        out.append("CLAIM mark deciders that never ask the ink gate (ink_owner.ask): " + ", ".join(rep["claim"]["missing"]))
+    out.extend((rep.get("claim_order") or {}).get("problems") or ())     # a partial report (one question) carries no claim order
     return out
 
 
 def report() -> Dict[str, Any]:
     rep = {"frames": frames(), "details": details(),
-           "roundtrip": roundtrip(), "claim_order": claim_order()}
+           "roundtrip": roundtrip(), "claim": claim_gate(),
+           "claim_order": claim_order()}
     rep["controls"] = controls(rep)
     rep["problems"] = problems(rep)
     rep["unaccounted"] = unaccounted(rep["problems"])

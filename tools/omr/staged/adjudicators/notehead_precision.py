@@ -615,6 +615,29 @@ def _claim_refusal(claim, box_row) -> Ruling:
                            band=None, would_choose=(True,))
 
 
+def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[Ruling]:
+    """ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default ON since 2026-12-02): `ink_owner.ask` -- a head box whose own ink is mostly an earlier page claim's is refused
+    BY that claim (the reason a literal per owner, so the vocabulary check reads it; the owner and its share in the detail). None otherwise.
+    r3: `register` = the register's finding for this box (`claimed_by.Finding`, a narrowing here): the claims it ruled on are its answer, never asked again."""
+    from .. import ink_owner as _IO
+    got = _IO.ask(ev, box_row, "head", register_ruled=tuple(getattr(register, "used", ()) or ()))
+    if not got or not got.get("refuse"):
+        return None
+    detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
+    used = tuple([box_row.id] + list(got.get("claims") or ()) + list(got.get("glyph_strokes") or ()))
+    owner = got["owner"]
+    if owner == "whole_rest":
+        r = Ruling(value=True, reason="claimed_by:whole_rest", used=used, detail=detail)
+    elif owner == "rest":
+        r = Ruling(value=True, reason="claimed_by:rest", used=used, detail=detail)
+    elif owner == "accidental_ink":
+        r = Ruling(value=True, reason="claimed_by:accidental", used=used, detail=detail)
+    else:                                                  # a tremolo slash, or a layer a later lane files: the generic page claim, owner in the detail
+        r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=detail)
+    return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
+                           band=None, would_choose=(True,))
+
+
 def _claim_final_refusal(cf, box_row) -> Ruling:
     """ROADMAP 2.277 (flag `OMR_CLAIM_FINAL`): a box mostly on a claim's ink is refused BY THAT CLAIM -- the reason a LITERAL per kind (the
     vocabulary check reads it); a claim family the literals do not name is the generic `claimed_by:page_claim`, so a layer a later lane files
@@ -4081,8 +4104,17 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     # ROADMAP 2.277 (flag `OMR_CLAIM_FINAL`, default ON): claimed ink is final -- every OTHER claim kind (barline, an arc's or a hairpin's traced
     # ink, a layer a later lane files) refuses a box that is mostly its ink, BY THE CLAIM, before any shape rule can name a different first cause.
     cf_row = ic.ledger if ic is not None else _claim_final.finding(ev, box_row)
-    if cf_row is not None:
+    # ROADMAP 2.373 r3 (flag `OMR_INK_OWNER_ASKED`; OFF: never set aside): a head the page head reader read as its own oval is still a head where a slash,
+    # an accidental or a word holds the ink it touches (both marks' ink); the ledger's refusal by such a claim is set aside, named in the detail
+    from .. import ink_owner as _IO_r3
+    head_read = _IO_r3.head_read_sets_aside(ev, box_row, cf_row.by) if cf_row is not None else None
+    if cf_row is not None and head_read is None:
         return _claim_final_refusal(cf_row, box_row)
+    # ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default ON since 2026-12-02): the ONE ink-owner question, BY INK -- a box whose own ink (its stem left out) is mostly ink an
+    # earlier page-wide reader claimed (a tremolo slash, an accidental's page ink, a rest) is that mark's: refused by it, the owner named
+    asked_ink = _ink_owner_refusal(ev, box_row, claim)
+    if asked_ink is not None:
+        return asked_ink
     acc = _on_an_accidentals_ink(ic, box_row)
     if acc is not None:
         return acc
@@ -4122,6 +4154,8 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
         return Ruling.abstain(ABSTAIN.NO_STAFF_GEOMETRY)
 
     detail: Dict[str, Any] = {"class": box_row.value[0]}
+    if head_read is not None:                  # ROADMAP 2.373 r3: the ledger's refusal set aside, the claim and the head's own reading named
+        detail["ink_owner_set_aside"] = [[cf_row.used[-1] if cf_row.used else None, cf_row.by, "own_head_read", head_read]]
     used = [box_row.id]
 
     # ⚠️ COMPUTED UNCONDITIONALLY, BEFORE THE SHIPPED RULES RETURN, so the

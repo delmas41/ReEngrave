@@ -1957,10 +1957,11 @@ def _ink_under_the_rung(ev: Evidence) -> Optional[Dict[str, Any]]:
 @decision(
     quantity=Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
     composed_from=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER),
+                   Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
-           Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.UNBOXED_REST_SHAPE),
+           Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.UNBOXED_REST_SHAPE,
+           Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),     # ROADMAP 2.373: the one gate, asked by ink
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("accidental",),
     reasons=_human_only_reasons(Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL) + ("claimed_by:barline", "claimed_by:page_claim",
@@ -1983,6 +1984,9 @@ def adjudicate_accidental_is_not_an_accidental(ev: Evidence) -> Ruling:
     cf_row = _ledger_finding(ev, "accidental")          # ROADMAP 2.277 / 2.284 r5 (the ONE consult under OMR_PAGE_LEDGER_OWNS): claimed ink is final
     if cf_row is not None:
         return _rest_claim_final_refusal(cf_row, None, detail)
+    gate = _ink_owner_gate(ev, "accidental", _glyph_box_row(ev), detail)     # ROADMAP 2.373 (OMR_INK_OWNER_ASKED): the one gate, by ink
+    if gate is not None:
+        return gate
     # ROADMAP 2.334 (OMR_REST_BOXED_AS_OTHER, default ON): a box says where to look, the ink says the kind. An accidental box standing on ink
     # with an eighth rest's shape (bulb top left, stroke down to the right, alone in the staff) is not an accidental. NEVER a real accidental:
     # a sharp, natural or flat has a full-height stroke on its left, a double sharp is an x about one space tall -- both outside the eighth's
@@ -2020,6 +2024,29 @@ def _rest_on_an_accidentals_ink(ev: Evidence, box_row, detail: Dict[str, Any]) -
     return Ruling(value=True, reason=_pcn.ACC_REST_REFUSAL, used=(box_row.id, row.id), detail={**detail, "ink_is": why, "read_by": "page_claim_names.rest_standing"})
 
 
+def _ink_owner_gate(ev: Evidence, family: str, box_row: Any, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default ON since 2026-12-02; OFF: None, nothing read): THE ONE GATE, asked BY INK -- a box whose own ink (lines it
+    does not hold left out) is mostly ink an earlier page-wide reader claimed is that mark's: refused BY it (the owner named in the detail), never
+    given another answer. A claim filed from a twin box on the same ink, or from boxes all refused, is not obeyed (`ink_owner.ask`)."""
+    from .. import ink_owner as _IO
+    if box_row is None or not _IO.asked():
+        return None
+    claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)   # every page claim filed on its page, staff or cell
+    got = _IO.ask(ev, box_row, family, claims, strokes_of=lambda s: ev.rows(Q.GLYPH_STROKES, subject=s),
+                  refused_as_head=lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s))
+    if not got:
+        return None
+    if got.get("set_aside"):
+        detail["ink_owner_set_aside"] = got["set_aside"]
+    if not got.get("refuse"):
+        return None
+    d = {**detail, "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
+    used = tuple([box_row.id] + list(got.get("claims") or ()) + list(got.get("glyph_strokes") or ()))
+    r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=d)
+    return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
+                           band=None, would_choose=(True,))
+
+
 @decision(
     quantity=Q.REST_IS_NOT_A_REST,
     composed_from=(Q.GLYPH_BOX, Q.REST, Q.HUMAN_BOX_VERDICT,
@@ -2027,13 +2054,15 @@ def _rest_on_an_accidentals_ink(ev: Evidence, box_row, detail: Dict[str, Any]) -
                    Q.STAFF_SPACING, Q.NOTEHEAD_CLASS,
                    Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_STAFF_SPACE,
                    Q.STEM, Q.STEM_SLASH, Q.LETTER_LOOK_COVER,
-                   Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER),
+                   Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
+                   Q.GLYPH_STROKES),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.REST, Q.HUMAN_BOX_VERDICT,
            Q.GLYPH_BAND_DISTANCE, Q.CELL_BOX, Q.STAFF_LINES,
            Q.STAFF_SPACING, Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
            Q.CELL_STAFF_SPACE, Q.STEM, Q.STEM_SLASH, Q.STEM_HEAD_CONTACT,
-           Q.LETTER_LOOK_COVER, Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER),
+           Q.LETTER_LOOK_COVER, Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
+           Q.GLYPH_STROKES),     # ROADMAP 2.373: the one gate, asked by ink
     subjects_from=Q.REST,
     reasons=HUMAN_REFUSAL_REASONS + (_OK[Q.REST_IS_NOT_A_REST],
                                      "rest_on_a_dynamic_letter",
@@ -2122,6 +2151,9 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         acc_rest = _rest_on_an_accidentals_ink(ev, box_row, detail)
         if acc_rest is not None:
             return acc_rest
+        gate = _ink_owner_gate(ev, "rest", box_row, detail)     # ROADMAP 2.373 (OMR_INK_OWNER_ASKED): the one gate, by ink
+        if gate is not None:
+            return gate
         # ROADMAP 2.100, AFTER the human and BEFORE every rest rule: nothing
         # but a clef stands before a key signature's accidentals (Sean,
         # 2026-10-12), so a rest-named box in the signature's slots is the
