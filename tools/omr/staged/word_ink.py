@@ -161,6 +161,27 @@ def _touching(pm: Any, i: int) -> List[int]:
 def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[Tuple[str, Sequence[float]]] = (), held_rects: Sequence[Sequence[float]] = (),
                  held_strokes: Optional[Mapping[int, Any]] = None, clip_right: Optional[float] = None,
                  note_parts: Optional[Sequence[Tuple[str, Sequence[float]]]] = None) -> Dict[str, Any]:
+    """`_name_letters` (the rule of the module doc), and -- with `note_parts` (ROADMAP 2.378 stage 5b, flag `OMR_WORD_YIELDS_TOUCH`) -- the strokes the word GIVES UP because their ink
+    touches a note part's: `yielded` = `[stroke, the part's kind, the part's stroke, contact in spaces]` for exactly the strokes the word would have named without the rule and does
+    not with it (a stroke that was never the word's is not "given up"; a letter lost only because its neighbour went is `[stroke, "chain", -1, 0.0]`). With `note_parts` None: the
+    plain naming, no key added, byte-identical."""
+    if note_parts is None:
+        return _name_letters(pm, rect, sp, notes=notes, held_rects=held_rects, held_strokes=held_strokes, clip_right=clip_right)
+    base = _name_letters(pm, rect, sp, notes=notes, held_rects=held_rects, held_strokes=held_strokes, clip_right=clip_right)
+    out = _name_letters(pm, rect, sp, notes=notes, held_rects=held_rects, held_strokes=held_strokes, clip_right=clip_right, note_parts=note_parts)
+    gone = sorted(set(base["named"]) - set(out["named"]))
+    cand = {int(e[0]): e for e in out.get("yielded", [])}
+    out["yielded"] = [cand.get(i, [int(i), "chain", -1, 0.0]) for i in gone]
+    for k in [k for k in out["refused"] if k.startswith("yields_to_a_")]:          # a refusal is recorded only for a stroke the word would have held
+        out["refused"][k] = [i for i in out["refused"][k] if i in gone]
+        if not out["refused"][k]:
+            del out["refused"][k]
+    return out
+
+
+def _name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[Tuple[str, Sequence[float]]] = (), held_rects: Sequence[Sequence[float]] = (),
+                 held_strokes: Optional[Mapping[int, Any]] = None, clip_right: Optional[float] = None,
+                 note_parts: Optional[Sequence[Tuple[str, Sequence[float]]]] = None) -> Dict[str, Any]:
     """The page strokes that are the word's own letters (module doc). PURE. `rect` = the OCR rectangle (page px); `sp` = the system's staff space; `notes` =
     `(detector class, page box)` of the marks of the word's system; `held_rects` = the rectangles earlier header claims hold; `held_strokes` = `{stroke: owner}` of what an
     earlier word named; `clip_right` = where the rectangle is cut (an instrument name stands left of the staff). Returns `{named, grown, refused: {reason: [ids]},
@@ -319,37 +340,47 @@ def _contact(pm: Any, i: int, j: int) -> float:
     return max(a, b)
 
 
+#: a beam is a straight bar: the centre line of a stroke that bows more than this (staff spaces) is a slur or a tie, never a beam (Brahms p2: the detector's beam box ran over a slur
+#: 0.84 sp deep and over the letters of `cresc.` -- a slur crossing a word is both marks', never the note's). Measured on the saved pages' strokes in a beam box: beams bow 0-0.2.
+BEAM_MAX_BOW_SPACES = 0.25
+
+
+def _box_kind(pm: Any, j: int, note_parts: Sequence[Tuple[str, Sequence[float]]], sp: float) -> Optional[str]:
+    """`'head' | 'flag' | 'beam'` where most of stroke `j`'s own ink lies inside a detector box of that class (`share_in`, never box overlap) and the shape agrees: a beam is at least a
+    space long, not upright and straight (`BEAM_MAX_BOW_SPACES`); a flag is not a stem-long upright. The box says where to look; `note_part_kind` asks the ink."""
+    st = pm.strokes[j]
+    b = _boxes(pm)
+    w_sp, h_sp = (b[j, 2] - b[j, 0]) / sp, (b[j, 3] - b[j, 1]) / sp
+    for kind, test in (("head", lambda c: str(c).startswith("notehead")), ("flag", lambda c: str(c).startswith("flag")), ("beam", lambda c: str(c) == "beam")):
+        if not any(test(c) and _meets(b[j], bx) and share_in(pm, j, bx) >= INSIDE_SHARE_MIN for c, bx in note_parts):
+            continue
+        if kind == "beam" and not (max(w_sp, h_sp) >= 1.0 and getattr(st, "kind", "") != "vertical" and float(getattr(st, "sagitta_sp", None) or 0.0) <= BEAM_MAX_BOW_SPACES):
+            continue
+        if kind == "flag" and getattr(st, "kind", "") == "vertical" and h_sp >= 2.4:
+            continue
+        return kind
+    return None
+
+
 def note_part_kind(pm: Any, j: int, note_parts: Sequence[Tuple[str, Sequence[float]]], sp: float, memo: Optional[Dict[int, Optional[str]]] = None) -> Optional[str]:
-    """`'head' | 'stem' | 'flag' | 'beam'` where page stroke `j` is a note's own ink, else None -- by INK, never by box overlap: most of the stroke's own ink lies inside a detector box of
-    that class (`share_in`), and the shape agrees (a beam is at least a space long and not upright, a flag is not a stem-long vertical); a stem is also a thin upright run a head, a
-    flag or a beam stroke stands on (the `l` of `Allegro` is as upright as a short stem: shape alone is not a stem). The same definition `benchmarks/claim-order-2026-12/word_touch.py`
-    counted the 144 touching words with. A staff-line remnant, a barline and an arc are never a note part."""
+    """`'head' | 'stem' | 'flag' | 'beam'` where page stroke `j` is a note's own ink, else None -- by INK, never by box overlap. THE RULE, as a musician says it: a head, flag or beam is
+    a note's where a stem stands on it (the register's 2.221: a head a stem stands on is a note; a detector box over a word's letters, or over a slur, does not make them one),
+    and a stem is a thin upright run a head, flag or beam stands on (or a stem box holds). The box only says where to look: most of the stroke's own ink lies in a detector
+    box of that class (`_box_kind`). NEVER a letter, a slur, a tie or a staff line, because a box lies over it. The same box-and-shape definition `benchmarks/claim-order-2026-12/
+    word_touch.py` counted the 144 touching words with, tightened by the two cases it let through (Brahms p2 `cresc.` and a slur under a false beam box)."""
     if memo is not None and j in memo:
         return memo[j]
     st = pm.strokes[j]
     got: Optional[str] = None
     if getattr(st, "kind", "") != "barline" and not _is_line_remnant(st):
-        b = _boxes(pm)
-        w_sp, h_sp = (b[j, 2] - b[j, 0]) / sp, (b[j, 3] - b[j, 1]) / sp
-        for kind, fam in (("stem", "stem"), ("head", "notehead"), ("flag", "flag"), ("beam", "beam")):
-            for cls, bx in note_parts:
-                if not str(cls).startswith(fam) or (fam == "beam" and str(cls) != "beam") or (fam == "stem" and str(cls) != "stem"):
-                    continue
-                if not _meets(b[j], bx) or share_in(pm, j, bx) < INSIDE_SHARE_MIN:
-                    continue
-                if kind == "beam" and not (max(w_sp, h_sp) >= 1.0 and getattr(st, "kind", "") != "vertical"):
-                    continue
-                if kind == "flag" and getattr(st, "kind", "") == "vertical" and h_sp >= 2.4:
-                    continue
-                got = kind
-                break
-            if got:
-                break
-        if got is None and _is_head_stem(st, sp):
-            for k in _touching(pm, j):
-                if k < len(pm.strokes) and k != j and note_part_kind(pm, k, note_parts, sp, None) in ("head", "flag", "beam"):
-                    got = "stem"
-                    break
+        stemmed = [k for k in _touching(pm, j) if k < len(pm.strokes) and k != j and _is_head_stem(pm.strokes[k], sp)]
+        if _is_head_stem(st, sp):
+            b = _boxes(pm)
+            if any(str(c) == "stem" and _meets(b[j], bx) and share_in(pm, j, bx) >= INSIDE_SHARE_MIN for c, bx in note_parts) \
+                    or any(k < len(pm.strokes) and k != j and _box_kind(pm, k, note_parts, sp) is not None for k in _touching(pm, j)):
+                got = "stem"
+        elif stemmed:
+            got = _box_kind(pm, j, note_parts, sp)
     if memo is not None:
         memo[j] = got
     return got
