@@ -245,11 +245,17 @@ OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
              # a dot touching its note shares the note's page stroke: it never yields to a head's, a stem's or a rest's claim (ROADMAP 2.373 r2)
              "dot": ("head", "stem", "rest", "whole_rest"),
              # an accidental box in the key's run is the key reader's business (`ink_consult`: the register's key rule), never this gate's
-             "accidental": ("accidental_ink", "key_signature", "leading_column")}
+             "accidental": ("accidental_ink", "key_signature", "leading_column"),
+             # ROADMAP 2.383 (flag `OMR_INK_GATE_MORE_DECIDERS`): a mark that stands on or beside a note shares ink with it -- a ledger rung under its head, a
+             # staccato dot or a tuplet numeral touching a stem, a dynamic letter touching a notehead (Sean 2026-12-01: where marks cross, "Both marks"; the
+             # dynamic-letter-on-a-head question is still his): none yields to a head's or a stem's claim; each yields to slash, accidental, clef, key,
+             # meter, word, bracket, rest and barline ink, the claimants that are never a note's
+             "dynamic": ("dynamic", "head", "stem"), "articulation": ("articulation", "head", "stem"),
+             "ledger": ("ledger", "head", "stem"), "tuplet": ("tuplet", "head", "stem"), "arpeggiato": ("arpeggiato", "head", "stem")}
 #: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
 GATED_FAMILIES = tuple(OWN_KINDS)
 #: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
-GATE_CALLS = ("_IO.ask(", "_ink_owner_gate(", "_ink_owner_refusal(")
+GATE_CALLS = ("_IO.ask(", "_ink_owner_gate(", "_ink_owner_refusal(", "_ink_owner_gate_more(")
 #: mark deciders that are the CLAIMANT, never a later reader (`ink_consult.EXEMPT`): the key marker is the key run's own claim
 GATE_EXEMPT = {"adjudicate_keysig_marker_is_not_a_marker": "runs before the stroke owner; its ink is the key run's own claim"}
 
@@ -387,6 +393,16 @@ def head_read_sets_aside(ev: Any, box_row: Any, by: str) -> Optional[str]:
         return None
     me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
     return own_head_read(me, pi, ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject))
+
+
+ENV_MORE = "OMR_INK_GATE_MORE_DECIDERS"
+
+
+def more_asked() -> bool:
+    """`OMR_INK_GATE_MORE_DECIDERS` (ROADMAP 2.383), default OFF: the dynamic, articulation, ledger, tuplet-marker and arpeggiato deciders ask the one gate
+    (`ask`) as heads, rests and accidentals do. Needs `OMR_INK_OWNER_ASKED` (the gate itself) ON."""
+    import os
+    return asked() and os.environ.get(ENV_MORE, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def asked() -> bool:
