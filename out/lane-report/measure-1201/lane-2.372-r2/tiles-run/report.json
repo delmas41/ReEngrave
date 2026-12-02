@@ -1,0 +1,475 @@
+{
+ "flags": [
+  [
+   "OMR_REST_VALUE_BY_INK_HEIGHT",
+   "0",
+   "1"
+  ],
+  [
+   "OMR_ONE_HEAD_SIZE",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    11
+   ],
+   "counts": {},
+   "hosts": [
+    475,
+    475
+   ],
+   "paired": 475,
+   "red_bars": [
+    15,
+    15
+   ],
+   "notes_not_written": [
+    186,
+    186
+   ],
+   "control": {
+    "reproduces": "both",
+    "off": {
+     "stored": 822,
+     "same": 822,
+     "differ": 0,
+     "first_differ": []
+    },
+    "on": {
+     "stored": 822,
+     "same": 822,
+     "differ": 0,
+     "first_differ": []
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 179,
+    "matched": {
+     "off": {
+      "key": 378,
+      "place_no_mark": 24,
+      "place": 3
+     },
+     "on": {
+      "key": 378,
+      "place_no_mark": 24,
+      "place": 3
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    31.0,
+    31.0
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  },
+  "brahms": {
+   "pages": [
+    3,
+    6,
+    7,
+    10,
+    13,
+    16,
+    24
+   ],
+   "counts": {
+    "note": {
+     "gained": 3,
+     "lost": 12,
+     "changed": 0
+    },
+    "dot": {
+     "gained": 0,
+     "lost": 5,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 70,
+     "lost": 9,
+     "changed": 0
+    },
+    "rest": {
+     "gained": 3,
+     "lost": 32,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 2,
+     "lost": 4,
+     "changed": 0
+    },
+    "articulation": {
+     "gained": 1,
+     "lost": 1,
+     "changed": 0
+    },
+    "slur": {
+     "gained": 1,
+     "lost": 5,
+     "changed": 0
+    },
+    "tie": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 1,
+     "lost": 1,
+     "changed": 1
+    },
+    "value": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 18
+    },
+    "pitch": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 1
+    },
+    "words": {
+     "gained": 31,
+     "lost": 20,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    6724,
+    6686
+   ],
+   "paired": 6681,
+   "red_bars": [
+    130,
+    117
+   ],
+   "notes_not_written": [
+    3268,
+    3306
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 12601,
+     "same": 12576,
+     "differ": 25,
+     "first_differ": [
+      "glyph/13/1/10/5/0",
+      "glyph/13/1/10/5/4",
+      "glyph/13/1/10/9/2",
+      "glyph/13/1/10/9/5",
+      "glyph/13/1/6/7/5",
+      "glyph/16/1/9/5/16",
+      "glyph/24/1/10/7/7",
+      "glyph/24/1/11/8/4",
+      "glyph/24/1/11/8/5",
+      "glyph/24/1/9/7/3"
+     ]
+    },
+    "on": {
+     "stored": 12601,
+     "same": 12496,
+     "differ": 105,
+     "first_differ": [
+      "glyph/10/0/12/7/5",
+      "glyph/10/0/6/2/5",
+      "glyph/10/1/11/0/17",
+      "glyph/10/1/13/0/20",
+      "glyph/10/1/13/7/4",
+      "glyph/10/1/4/1/14",
+      "glyph/13/0/0/8/17",
+      "glyph/13/1/10/5/0",
+      "glyph/13/1/10/5/4",
+      "glyph/13/1/10/9/2"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 230,
+    "matched": {
+     "off": {
+      "key": 382,
+      "place_no_mark": 26,
+      "place": 8,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 382,
+      "place_no_mark": 26,
+      "place": 8,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    812.2,
+    808.4
+   ],
+   "unjudged": {
+    "n": 197,
+    "judged": 0,
+    "no_place": 27,
+    "by_kind": {
+     "note": 15,
+     "dot": 5,
+     "blue": 79,
+     "rest": 35,
+     "accidental": 2,
+     "flag": 6,
+     "articulation": 2,
+     "slur": 6,
+     "tie": 1,
+     "beam": 3,
+     "value": 18,
+     "pitch": 1,
+     "words": 24
+    },
+    "places": [
+     "brahms p3 3/0/3/8  blue gained guessed",
+     "brahms p3 3/0/3/8  blue gained guessed",
+     "brahms p3 3/0/3/8  blue gained guessed",
+     "brahms p3 3/0/3/8  blue gained guessed",
+     "brahms p3 3/0/3/8  blue gained guessed",
+     "brahms p3 3/0/3/8  rest lost quarter",
+     "brahms p3 3/0/3/8  words gained unread",
+     "brahms p3 3/0/7/4  blue gained guessed",
+     "brahms p3 3/0/7/4  rest lost eighth",
+     "brahms p3 3/0/7/4  rest gained eighth",
+     "brahms p3 3/0/7/4  value changed eighth (was quarter)",
+     "brahms p3 3/0/9/4  slur lost stop",
+     "brahms p3 3/0/9/5  articulation gained staccato",
+     "brahms p3 3/0/9/5  blue lost guessed",
+     "brahms p3 3/0/9/5  blue lost guessed",
+     "brahms p3 3/0/9/5  flag gained eighth",
+     "brahms p3 3/0/9/5  note gained eighth",
+     "brahms p3 3/0/9/5  rest lost quarter",
+     "brahms p3 3/0/9/5  slur gained stop",
+     "brahms p3 3/0/9/8  rest lost quarter",
+     "brahms p3 3/0/11/3  blue gained guessed",
+     "brahms p3 3/0/11/3  value changed eighth (was quarter)",
+     "brahms p3 3/0/12/3  blue gained guessed",
+     "brahms p3 3/0/12/3  rest lost eighth",
+     "brahms p3 3/0/12/3  value changed eighth (was quarter)",
+     "brahms p3 3/0/12/3  value changed eighth (was quarter)",
+     "brahms p3 3/1/10/5  blue lost guessed",
+     "brahms p3 3/1/10/5  blue gained guessed",
+     "brahms p3 3/1/10/5  value changed eighth (was quarter)",
+     "brahms p6 6/0/1/1  accidental lost natural",
+     "brahms p6 6/0/1/1  articulation lost staccatissimo",
+     "brahms p6 6/0/1/1  blue lost guessed",
+     "brahms p6 6/0/1/1  blue gained guessed",
+     "brahms p6 6/0/1/1  flag lost eighth",
+     "brahms p6 6/0/1/1  note lost eighth",
+     "brahms p6 6/0/1/1  rest lost eighth",
+     "brahms p6 6/0/1/1  rest lost quarter",
+     "brahms p6 6/0/2/3  blue gained guessed",
+     "brahms p6 6/0/2/3  blue gained guessed",
+     "brahms p6 6/0/2/3  blue gained guessed",
+     "brahms p6 6/0/2/3  rest lost quarter",
+     "brahms p6 6/0/2/3  words gained unread",
+     "brahms p6 6/0/3/3  blue gained guessed",
+     "brahms p6 6/0/3/3  blue gained guessed",
+     "brahms p6 6/0/3/3  blue gained guessed",
+     "brahms p6 6/0/3/3  rest lost quarter",
+     "brahms p6 6/0/3/3  words gained unread",
+     "brahms p6 6/0/3/8  blue gained guessed",
+     "brahms p6 6/0/3/8  value changed eighth (was 16th)",
+     "brahms p6 6/0/6/0  blue gained guessed",
+     "brahms p6 6/0/6/0  blue gained guessed",
+     "brahms p6 6/0/6/0  blue gained guessed",
+     "brahms p6 6/0/6/0  blue gained guessed",
+     "brahms p6 6/0/6/0  rest lost quarter",
+     "brahms p6 6/0/6/0  words gained unread",
+     "brahms p6 6/0/9/3  blue gained guessed",
+     "brahms p6 6/0/9/3  blue gained guessed",
+     "brahms p6 6/0/9/3  rest lost quarter",
+     "brahms p6 6/0/9/3  words gained unread",
+     "brahms p6 6/0/11/1  blue gained guessed",
+     "brahms p6 6/0/11/1  blue gained guessed",
+     "brahms p6 6/0/11/1  blue gained guessed",
+     "brahms p6 6/0/11/1  rest lost quarter",
+     "brahms p6 6/0/11/1  words gained unread",
+     "brahms p6 6/0/11/6  blue gained guessed",
+     "brahms p6 6/0/11/6  blue gained guessed",
+     "brahms p6 6/0/11/6  rest lost eighth",
+     "brahms p6 6/0/11/6  rest lost eighth",
+     "brahms p6 6/0/11/6  rest lost quarter",
+     "brahms p6 6/0/11/6  words gained unread",
+     "brahms p6 6/1/1/4  rest lost quarter",
+     "brahms p6 6/1/1/4  value changed whole (was ?)",
+     "brahms p6 6/1/3/2  blue gained guessed",
+     "brahms p6 6/1/3/2  blue gained guessed",
+     "brahms p6 6/1/3/2  blue gained guessed",
+     "brahms p6 6/1/3/2  rest lost quarter",
+     "brahms p6 6/1/3/2  slur lost start",
+     "brahms p6 6/1/3/2  words gained slur to unread note",
+     "brahms p6 6/1/3/2  words gained unread",
+     "brahms p6 6/1/3/3  note lost quarter",
+     "brahms p6 6/1/3/3  slur lost stop",
+     "brahms p6 6/1/3/4  blue gained guessed",
+     "brahms p6 6/1/3/4  blue gained guessed",
+     "brahms p6 6/1/3/4  blue gained guessed",
+     "brahms p6 6/1/3/4  blue gained guessed",
+     "brahms p6 6/1/3/4  blue gained guessed",
+     "brahms p6 6/1/3/4  rest lost quarter",
+     "brahms p6 6/1/3/4  words gained unread",
+     "brahms p6 6/1/4/5  blue gained guessed",
+     "brahms p6 6/1/4/5  dot lost .",
+     "brahms p6 6/1/4/5  dot lost .",
+     "brahms p6 6/1/4/5  flag lost eighth",
+     "brahms p6 6/1/4/5  note lost eighth",
+     "brahms p6 6/1/4/5  note lost quarter",
+     "brahms p6 6/1/4/5  note lost quarter",
+     "brahms p6 6/1/4/5  rest lost eighth",
+     "brahms p6 6/1/4/5  rest lost eighth",
+     "brahms p6 6/1/4/5  rest lost quarter",
+     "brahms p6 6/1/4/5  slur lost start",
+     "brahms p6 6/1/4/5  tie lost start",
+     "brahms p6 6/1/4/5  words gained unread",
+     "brahms p6 6/1/4/5  words gained unread",
+     "brahms p6 6/1/4/6  slur lost stop",
+     "brahms p6 6/1/4/6  words gained slur from unread note",
+     "brahms p6 6/1/5/4  blue gained guessed",
+     "brahms p6 6/1/5/4  blue gained guessed",
+     "brahms p6 6/1/5/4  blue gained guessed",
+     "brahms p6 6/1/5/4  blue gained guessed",
+     "brahms p6 6/1/5/4  blue gained guessed",
+     "brahms p6 6/1/5/4  rest lost quarter",
+     "brahms p6 6/1/5/4  words gained unread",
+     "brahms p6 6/1/7/8  blue gained guessed",
+     "brahms p6 6/1/7/8  blue gained guessed",
+     "brahms p6 6/1/7/8  blue gained guessed",
+     "brahms p6 6/1/7/8  rest lost quarter",
+     "brahms p6 6/1/7/8  words gained unread",
+     "brahms p7 7/0/5/8  dot lost .",
+     "brahms p7 7/0/5/8  note lost quarter",
+     "brahms p7 7/0/5/8  words gained unread note",
+     "brahms p7 7/0/7/5  blue gained guessed",
+     "brahms p7 7/0/7/5  note lost quarter",
+     "brahms p7 7/0/7/5  rest lost eighth",
+     "brahms p7 7/0/7/5  rest lost quarter",
+     "brahms p7 7/0/7/5  words gained unread",
+     "brahms p10 10/0/6/2  pitch changed C5 (was B4)",
+     "brahms p10 10/1/4/1  blue lost guessed",
+     "brahms p10 10/1/4/1  blue lost guessed",
+     "brahms p10 10/1/4/1  rest gained eighth",
+     "brahms p10 10/1/4/1  value changed eighth (was 16th)",
+     "brahms p10 10/1/13/0  flag lost eighth",
+     "brahms p10 10/1/13/0  note lost eighth",
+     "brahms p10 10/1/13/0  words gained unread note",
+     "brahms p13 13/0/0/8  accidental lost sharp",
+     "brahms p13 13/0/0/8  blue lost guessed",
+     "brahms p13 13/0/0/8  dot lost .",
+     "brahms p13 13/0/0/8  note lost quarter",
+     "brahms p13 13/0/0/8  words gained unread note",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  blue gained guessed",
+     "brahms p16 16/0/2/2  rest lost quarter",
+     "brahms p16 16/0/2/2  words gained unread",
+     "brahms p16 16/0/2/3  dot lost .",
+     "brahms p16 16/0/2/3  note lost quarter",
+     "brahms p16 16/0/2/3  words gained unread note",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  blue gained guessed",
+     "brahms p16 16/0/5/1  rest lost quarter",
+     "brahms p16 16/0/5/1  words gained unread",
+     "brahms p16 16/0/5/5  beam gained begin",
+     "brahms p16 16/0/5/5  beam lost end",
+     "brahms p16 16/0/5/5  beam changed end (was begin)",
+     "brahms p16 16/0/5/5  flag lost eighth",
+     "brahms p16 16/0/5/5  flag gained eighth",
+     "brahms p16 16/0/5/5  note lost eighth",
+     "brahms p16 16/0/5/5  note lost eighth",
+     "brahms p16 16/0/5/5  note gained eighth",
+     "brahms p16 16/0/5/5  note gained eighth",
+     "brahms p16 16/0/5/5  rest lost eighth",
+     "brahms p16 16/0/5/5  value changed eighth (was quarter)",
+     "brahms p16 16/1/13/5  blue lost guessed",
+     "brahms p16 16/1/13/5  value changed eighth (was quarter)",
+     "brahms p24 24/0/0/2  value changed eighth (was quarter)",
+     "brahms p24 24/0/0/5  blue gained guessed",
+     "brahms p24 24/0/0/5  blue gained guessed",
+     "brahms p24 24/0/0/5  blue gained guessed",
+     "brahms p24 24/0/0/5  blue gained guessed",
+     "brahms p24 24/0/0/5  rest lost quarter",
+     "brahms p24 24/0/0/5  words gained unread",
+     "brahms p24 24/0/13/6  blue lost guessed",
+     "brahms p24 24/0/13/6  rest lost eighth",
+     "brahms p24 24/0/13/6  value changed eighth (was quarter)",
+     "brahms p24 24/1/0/0  blue gained guessed",
+     "brahms p24 24/1/0/0  blue gained guessed",
+     "brahms p24 24/1/0/0  blue gained guessed",
+     "brahms p24 24/1/0/0  blue gained guessed",
+     "brahms p24 24/1/0/0  rest lost quarter",
+     "brahms p24 24/1/0/0  words gained unread",
+     "brahms p24 24/1/3/3  blue gained guessed",
+     "brahms p24 24/1/3/3  value changed eighth (was quarter)",
+     "brahms p24 24/1/4/3  value changed eighth (was quarter)",
+     "brahms p24 24/1/8/0  rest gained eighth",
+     "brahms p24 24/1/8/0  rest lost quarter",
+     "brahms p24 24/1/8/0  value changed eighth (was quarter)",
+     "brahms p24 24/1/8/0  value changed quarter (was eighth)",
+     "brahms p24 24/1/8/2  value changed eighth (was quarter)",
+     "brahms p24 24/1/10/6  blue gained guessed",
+     "brahms p24 24/1/10/6  value changed eighth (was quarter)"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_REST_VALUE_BY_INK_HEIGHT: read in staged/adjudicators/notehead_precision.py, staged/adjudicators/rhythm.py, staged/export.py, staged/symbol_size.py -> ADJUDICATE..EXPORT",
+  "OMR_ONE_HEAD_SIZE: read in staged/adjudicators/notehead_precision.py, staged/adjudicators/rhythm.py, staged/export.py, staged/symbol_size.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/sample-2.372-r2-tiles.json (a development control)"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 948.6
+}

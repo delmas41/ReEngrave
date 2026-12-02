@@ -1,0 +1,84 @@
+out-2.372-r2 litolff glyph/4/1/0/12/16 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 litolff SUMMARY {'REMOVED': 1} rest re-values (same key): {}
+out-2.372-r2 brahms glyph/5/0/5/0/8 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/5/0/5/1/2 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/5/0/13/2/10 ('rest', '-', 'quarter') blue REMOVED | SEAN TILE 12: a stem and some of a flag of an eighth note
+out-2.372-r2 brahms glyph/5/1/0/2/16 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/5/1/2/7/15 ('rest', '-', 'quarter') plain REMOVED | SEAN TILE 7: a stem
+out-2.372-r2 brahms glyph/5/1/5/8/9 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/8/0/9/4/13 ('rest', '-', 'quarter') plain REMOVED | SEAN TILE 6: a stem
+out-2.372-r2 brahms glyph/8/1/1/3/8 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/8/1/5/0/17 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/8/1/8/8/16 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/8/1/9/8/10 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/12/0/5/6/7 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/12/0/10/13/7 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/12/1/1/0/12 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/12/1/1/3/1 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/14/0/3/2/2 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/14/0/4/0/6 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/14/0/11/1/8 ('note', 'F3', 'quarter') plain REMOVED | SEAN TILE 3: a sharp
+out-2.372-r2 brahms glyph/14/1/1/0/21 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2 brahms glyph/19/1/8/1/12 ('note', 'E15', 'half') blue REMOVED | SEAN TILE 8: a flat
+out-2.372-r2 brahms glyph/25/0/0/3/2 ('note', 'A-16', 'quarter') blue REMOVED | SEAN TILE 15: part of a P, which is part of a rehearsal mark, no
+out-2.372-r2 brahms SUMMARY {'REMOVED': 21, 'GAINED_KEY': 3} rest re-values (same key): {('16th', 'eighth'): 2, ('quarter', 'eighth'): 1, ('whole', '-'): 1}
+out-2.372-r2-tiles litolff SUMMARY {} rest re-values (same key): {}
+out-2.372-r2-tiles brahms glyph/3/0/3/8/4 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/3/0/9/5/12 ('rest', '-', 'quarter') blue REMOVED | SEAN TILE 5: an eighth note: the note head, the stem and the fl
+out-2.372-r2-tiles brahms glyph/3/0/9/8/10 ('rest', '-', 'quarter') plain REMOVED | SEAN TILE 14: a stem
+out-2.372-r2-tiles brahms glyph/3/0/12/3/2 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/1/1/1 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/1/1/3 ('note', 'A5', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/1/1/4 ('rest', '-', 'eighth') blue REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/2/3/7 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/3/3/7 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/6/0/15 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/9/3/10 ('rest', '-', 'quarter') plain REMOVED | SEAN TILE 16: a stem
+out-2.372-r2-tiles brahms glyph/6/0/11/1/10 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/11/6/2 ('rest', '-', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/11/6/7 ('rest', '-', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/0/11/6/11 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/1/4/4 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/3/2/36 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/3/3/18 ('note', 'E-13', 'quarter') plain REMOVED | SEAN TILE 1: a stem
+out-2.372-r2-tiles brahms glyph/6/1/3/4/11 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/4/5/2 ('rest', '-', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/4/5/3 ('rest', '-', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/4/5/4 ('note', 'F5', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/4/5/8 ('note', 'C4', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/4/5/9 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/4/5/10 ('note', 'C5', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/5/4/11 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/6/1/7/8/1 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/7/0/5/8/16 ('note', 'D5', 'quarter') plain REMOVED | SEAN TILE 10: a sharp
+out-2.372-r2-tiles brahms glyph/7/0/7/5/0 ('note', 'D4', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/7/0/7/5/1 ('rest', '-', 'eighth') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/7/0/7/5/10 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/10/0/6/2/5 ('note', 'B4', 'quarter') plain REMOVED | SEAN TILE 9: most of an eighth note: the head and stem, and mos
+out-2.372-r2-tiles brahms glyph/10/1/13/0/20 ('note', 'E-13', 'eighth') plain REMOVED | SEAN TILE 11: a flat
+out-2.372-r2-tiles brahms glyph/13/0/0/8/17 ('note', 'F16', 'quarter') blue REMOVED | SEAN TILE 2: a sharp
+out-2.372-r2-tiles brahms glyph/16/0/2/2/4 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/16/0/2/3/18 ('note', 'F5', 'quarter') plain REMOVED | SEAN TILE 13: a sharp
+out-2.372-r2-tiles brahms glyph/16/0/5/1/16 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/16/0/5/5/15 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/24/0/0/5/4 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms glyph/24/0/13/6/16 ('rest', '-', 'quarter') blue REMOVED | SEAN TILE 17: a stem and a flag
+out-2.372-r2-tiles brahms glyph/24/1/0/0/7 ('rest', '-', 'quarter') plain REMOVED 
+out-2.372-r2-tiles brahms SUMMARY {'REMOVED': 41, 'GAINED_KEY': 3} rest re-values (same key): {('quarter', 'eighth'): 11, ('16th', 'eighth'): 2, ('-', 'whole'): 1}
+TILE 1 glyph/6/1/3/3/18 out-2.372-r2-tiles OFF ('note', 'E-13', 'quarter', 'plain') ON None | a stem
+TILE 2 glyph/13/0/0/8/17 out-2.372-r2-tiles OFF ('note', 'F16', 'quarter', 'blue') ON None | a sharp
+TILE 3 glyph/14/0/11/1/8 out-2.372-r2 OFF ('note', 'F3', 'quarter', 'plain') ON None | a sharp
+TILE 4 glyph/12/0/2/9/0 out-2.372-r2 OFF ('rest', '-', 'quarter', 'plain') ON ('rest', '-', 'quarter', 'plain') | a quarter note rest
+TILE 5 glyph/3/0/9/5/12 out-2.372-r2-tiles OFF ('rest', '-', 'quarter', 'blue') ON None | an eighth note: the note head, the stem 
+TILE 6 glyph/8/0/9/4/13 out-2.372-r2 OFF ('rest', '-', 'quarter', 'plain') ON None | a stem
+TILE 7 glyph/5/1/2/7/15 out-2.372-r2 OFF ('rest', '-', 'quarter', 'plain') ON None | a stem
+TILE 8 glyph/19/1/8/1/12 out-2.372-r2 OFF ('note', 'E15', 'half', 'blue') ON None | a flat
+TILE 9 glyph/10/0/6/2/5 out-2.372-r2-tiles OFF ('note', 'B4', 'quarter', 'plain') ON None | most of an eighth note: the head and ste
+TILE 10 glyph/7/0/5/8/16 out-2.372-r2-tiles OFF ('note', 'D5', 'quarter', 'plain') ON None | a sharp
+TILE 11 glyph/10/1/13/0/20 out-2.372-r2-tiles OFF ('note', 'E-13', 'eighth', 'plain') ON None | a flat
+TILE 12 glyph/5/0/13/2/10 out-2.372-r2 OFF ('rest', '-', 'quarter', 'blue') ON None | a stem and some of a flag of an eighth n
+TILE 13 glyph/16/0/2/3/18 out-2.372-r2-tiles OFF ('note', 'F5', 'quarter', 'plain') ON None | a sharp
+TILE 14 glyph/3/0/9/8/10 out-2.372-r2-tiles OFF ('rest', '-', 'quarter', 'plain') ON None | a stem
+TILE 15 glyph/25/0/0/3/2 out-2.372-r2 OFF ('note', 'A-16', 'quarter', 'blue') ON None | part of a P, which is part of a rehearsa
+TILE 16 glyph/6/0/9/3/10 out-2.372-r2-tiles OFF ('rest', '-', 'quarter', 'plain') ON None | a stem
+TILE 17 glyph/24/0/13/6/16 out-2.372-r2-tiles OFF ('rest', '-', 'quarter', 'blue') ON None | a stem and a flag

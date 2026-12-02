@@ -1,0 +1,17 @@
+lane-2.372-r2 (origin tip 2129ea4f8, merged with origin/main 3197baf8f in a worktree, not pushed)
+MERGE NOTE: the merge conflicted in two GENERATED docs only (docs/data-flow.md, docs/ink-rules.md); no code conflict. Resolved by taking origin/main's docs; no effect on the measure. Brief said stop on conflict: flagging it.
+flags (from the branch diff, docs/flags-2026-09.md): OMR_REST_VALUE_BY_INK_HEIGHT + OMR_ONE_HEAD_SIZE, both ADJUDICATE..EXPORT, so --from adjudicate --tag 20261127-night --workers 2.
+raw output: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1201/out-2.372-r2 (frozen sample) and out-2.372-r2-tiles (Brahms 3,6,7,10,13,16,24 + Litolff 11: the pages holding Sean's holds that the frozen sample lacks; a control, not the frozen sample; sample-2.372-r2-tiles.json). Run 21:09-21:34 and after.
+
+FROZEN SAMPLE (Litolff 2,4,6,8,9,10,11,16; Brahms 0,4,5,8,12,14,19,25), exported file:
+  Litolff: notes +1 -1, rests -2, flags +1 -1, beams +1 -1, words +1 -1; red bars 129 -> 129; notes not written 2036 -> 2037.
+  Brahms : notes +5 -5, rests -18, accidentals -1, flags +3 -5, beams +4 -2, blue +51 -11, words +16 -8, note values ~5, pitches ~2; red bars 95 -> 89; notes not written 2926 -> 2944.
+  judged: Litolff right->wrong 0, unwritten->wrong 0. Brahms right->wrong 1 (LANDING CHECK FAILS), unwritten->wrong 0. Score TOTAL Brahms OFF 90 right/3 wrong, ON 89/4; Litolff 131/10 both.
+  The one right->wrong: 2.145-review tile 1 glyph/5/1/0/2/10, Sean "4 rest". OFF writes a quarter rest (glyph/5/1/0/2/16, p5 sys1 staff0 cell2); ON drops it (held) and writes a C5 quarter NOTE at glyph/5/1/0/2/10. Cause not traced.
+TILE PAGES (run 2, Brahms 3,6,7,10,13,16,24): notes +3 -12, rests +3 -32, note values ~18, blue +70 -9; red bars 130 -> 117; judged right->wrong 0, unwritten->wrong 0.
+CONTROL: neither arm reproduces the record (Litolff 34/36 of 9126, Brahms 14/75 of 12360 verdicts differ); both arms same tree, A/B stands.
+
+REST RE-VALUES (same key, exported): frozen run 1 quarter->eighth, 2 sixteenth->eighth, 1 whole->none; tile run 11 quarter->eighth, 2 sixteenth->eighth, 1 none->whole. (Litolff none.)
+
+REMOVED (OFF written, ON not written at that place; shifted-key and value-change checked by place+kind+pitch; blue marked): see removed_2372.txt. Frozen run: Litolff 1 (quarter rest, glyph/4/1/0/12/16), Brahms 21, all quarter rests plus judged-hold notes below; tile run adds 41 Brahms (rests 28, notes 13 incl. a note C5/F5/D4 etc.). Only Sean's holds and the above lists are in the file; none of the non-tile removals is judged.
+SEAN'S 17 HOLDS: written in ON as required: tile 4 (quarter rest, glyph/12/0/2/9/0) YES. Tile 5 (eighth note): OFF wrote a blue quarter REST at glyph/3/0/9/5/12; ON holds it and writes a plain C5 eighth NOTE at glyph/3/0/9/5/14: YES. Tile 9 (eighth note): OFF wrote B4 quarter at glyph/10/0/6/2/5; ON drops that key and writes a C5 QUARTER at glyph/10/0/6/2/6 (different key, pitch and still quarter): a note IS written there, but not the same pitch and not an eighth: PARTIAL. The other 14 (1,2,3,6,7,8,10,11,12,13,14,15,16,17): all not written in ON at their own key (all were written OFF; see removed_2372.txt, tile lines). Same-place check found no shifted-key rewrite for them.

@@ -1,0 +1,27 @@
+LANE REPORT  OMR_REST_VALUE_BY_INK_HEIGHT (OFF=0 ON=1), OMR_ONE_HEAD_SIZE (OFF=0 ON=1)  --from adjudicate
+  OMR_REST_VALUE_BY_INK_HEIGHT: read in staged/adjudicators/notehead_precision.py, staged/adjudicators/rhythm.py, staged/export.py, staged/symbol_size.py -> ADJUDICATE..EXPORT
+  OMR_ONE_HEAD_SIZE: read in staged/adjudicators/notehead_precision.py, staged/adjudicators/rhythm.py, staged/export.py, staged/symbol_size.py -> ADJUDICATE..EXPORT
+
+litolff  pages [2, 4, 6, 8, 9, 10, 11, 16]  (5771 notes+rests OFF, 5769 ON, 5769 paired)
+  file:   notes +1 -1 | rests -2 | flags +1 -1 | beams +1 -1 ~1 | words +1 -1
+  red bars 129 -> 129 | notes not written 2036 -> 2037
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 34 / ON 36 of 9126 (e.g. glyph/2/0/0/1/0, glyph/2/0/0/1/1, glyph/2/0/0/1/15)
+  Sean's judged answers (311 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 22 (at another id than asked 2) | by id key, no position 403 | position but no mark here 5
+  NOT JUDGED: 9 changed places no tile of Sean's covers (0 are covered; 2 have no page place): beam 3, flag 2, note 2, rest 2 -> unjudged.txt
+
+brahms  pages [0, 4, 5, 8, 12, 14, 19, 25]  (6825 notes+rests OFF, 6807 ON, 6804 paired)
+  file:   notes +5 -5 | rests -18 | accidentals -1 | flags +3 -5 | beams +4 -2 ~1 | note values ~5 | pitches ~2 | blue marks +51 -11 | words +16 -8
+  red bars 95 -> 89 | notes not written 2926 -> 2944
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 14 / ON 75 of 12360 (e.g. glyph/12/0/12/12/5, glyph/12/0/12/12/6, glyph/25/0/11/0/0)
+  Sean's judged answers (263 tiles on these pages): right->wrong 1 | right->narrowed/abstained/gone 0 | wrong->right 0
+      RIGHT->WRONG  2.145-review tile 1 glyph/5/1/0/2/10  Sean: 4 rest  now: kept as a notehead
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 21 (at another id than asked 4) | by id key, no position 382 | position but no mark here 13
+  NOT JUDGED: 127 changed places no tile of Sean's covers (2 are covered; 8 have no page place): accidental 1, beam 7, blue 62, flag 8, note 9, pitch 2, rest 17, value 5, words 16 -> unjudged.txt
+
+LANDING CHECK FAILS: judged right->wrong 1, UNWRITTEN->WRONG 0 (a note OFF left unwritten that ON writes against Sean's answer) -- must be 0 to land (wrong->right 0)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 1495 s
