@@ -159,3 +159,18 @@ def test_never_with_a_flag_read_or_another_value(monkeypatch):
     assert R.HEAD_INK_GUESS_KEY not in R._with_unseen_stem_guess(_ruling_on(g, half)).detail
     dotted = {"beats": 1.5, "written": 1.5, "dots": 1, "beam_levels": 0}
     assert R.HEAD_INK_GUESS_KEY in R._with_unseen_stem_guess(_ruling_on(g, dotted)).detail
+
+
+def test_a_guess_that_marks_nothing_is_kept_beside_and_a_blue_one_is_never_replaced(monkeypatch):
+    """Size-rules tile 9 (Brahms p10 glyph/10/0/6/2/5, Sean: an eighth) carries 2.220's `head_ink_not_one_head` (marks nothing): the unseen-stem
+    guess is written and the old one kept; a guess that already marks blue (hollow over black) is left as it is."""
+    from tools.omr.staged.adjudicators import rhythm as R
+    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(GUESS_FLAG, "1")
+    g = TALL_CHORD[0]
+    unmarked = {"rule": R.HEAD_INK_RULE_NOT_ONE_HEAD, "marks_blue": False, "chosen": dict(QUARTER), "candidates": []}
+    r = R._with_unseen_stem_guess(_ruling_on(g, QUARTER, **{R.HEAD_INK_GUESS_KEY: unmarked}))
+    assert r.detail[R.HEAD_INK_GUESS_KEY]["rule"] == R.UNSEEN_STEM_RULE and r.detail["head_ink_guess_unmarked"] == unmarked
+    blue = {"rule": R.HEAD_INK_RULE_HOLLOW, "marks_blue": True, "chosen": dict(QUARTER), "candidates": []}
+    r = R._with_unseen_stem_guess(_ruling_on(g, QUARTER, **{R.HEAD_INK_GUESS_KEY: blue}))
+    assert r.detail[R.HEAD_INK_GUESS_KEY] == blue

@@ -2918,7 +2918,8 @@ def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
         return ruling
     d = ruling.detail or {}
     ob = d.get("one_beam_count") or {}
-    if (not ob.get("stemless") or d.get(HEAD_INK_GUESS_KEY) or d.get("flags_attached") or d.get("flag_levels")
+    prior = d.get(HEAD_INK_GUESS_KEY)
+    if (not ob.get("stemless") or (prior and prior.get("marks_blue", True)) or d.get("flags_attached") or d.get("flag_levels")
             or d.get("stems_attached") or int(v.get("beam_levels") or 0)):
         return ruling
     written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
@@ -2929,7 +2930,8 @@ def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
     eighth["beam_levels"] = 1
     g = {"rule": UNSEEN_STEM_RULE, "candidates": [dict(plain, support=1.0), eighth], "chosen": plain, "head_ink": None,
          "files_under": str(Q.DURATION), "marks_blue": True}
-    return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g})
+    # a guess that marks nothing (2.220 m2 `head_ink_not_one_head`, Sean 2026-10-28) stays on the record beside this one, under its own key
+    return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g, **({"head_ink_guess_unmarked": prior} if prior else {})})
 
 
 def _head_ink_marks(fn):
