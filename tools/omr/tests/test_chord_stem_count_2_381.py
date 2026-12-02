@@ -1,4 +1,4 @@
-"""ROADMAP 2.381 -- a chord's one long stem is every one of its heads' stem, for its length too (flag `OMR_CHORD_STEM_COUNT`, default OFF).
+"""ROADMAP 2.381 -- a chord's one long stem is every one of its heads' stem, for its length too (flag `OMR_CHORD_STEM_COUNT`, default ON since 2026-12-02).
 STAGED ADJUDICATE `beam_strokes.beam_count` (`chord_stem_with_tip`), called from `rhythm._one_beam_count`.
 
 Controls from REAL rows (CLAUDE rule 7): the 2.375 fixture `data/chord_by_stem_ink_2_375.json.gz` (the 20261127-night `Q.STROKE` rows and stroke
@@ -30,19 +30,19 @@ def _count(glyph, others=True):
     return BS.beam_count(v, role, h["box"], h["side"], finder_stem=False, other_heads=oh)
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     from tools.omr.staged import beam_strokes as BS
     monkeypatch.delenv(FLAG, raising=False)
-    assert not BS.chord_stem_count_enabled()
-    for on in ("1", "true", "yes", "on"):
-        monkeypatch.setenv(FLAG, on)
-        assert BS.chord_stem_count_enabled()
+    assert BS.chord_stem_count_enabled()
+    for off in ("0", "false", "no", "off"):
+        monkeypatch.setenv(FLAG, off)
+        assert not BS.chord_stem_count_enabled()
 
 
 @pytest.mark.parametrize("glyph", TALL_CHORD)
 def test_off_the_judged_eighth_reads_stemless(glyph, monkeypatch):
     """The control fails first: on main the head of the tall chord has no stem for its length (a quarter decided from nothing)."""
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     got = _count(glyph)
     assert got.get("stemless") and not got["stems"]
 
@@ -66,7 +66,7 @@ def test_never_without_another_kept_head_on_the_stroke(glyph, monkeypatch):
 
 @pytest.mark.parametrize("glyph", UNCHANGED)
 def test_heads_with_their_own_stem_or_refused_by_2_375_are_unchanged(glyph, monkeypatch):
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     off = _count(glyph)
     monkeypatch.setenv(FLAG, "1")
     on = _count(glyph)
@@ -94,7 +94,7 @@ def test_never_against_the_decided_direction():
     assert BS.chord_stem_with_tip(v, h["box"], "down", others) is None
 
 
-# ── ROADMAP 2.381 rule 2 (flag `OMR_UNSEEN_STEM_IS_A_GUESS`, default OFF): a length read with no stem seen is written GUESSED, never plain ──────────
+# ── ROADMAP 2.381 rule 2 (flag `OMR_UNSEEN_STEM_IS_A_GUESS`, default ON since 2026-12-02): a length read with no stem seen is written GUESSED, never plain ──────────
 GUESS_FLAG = "OMR_UNSEEN_STEM_IS_A_GUESS"
 QUARTER = {"beats": 1.0, "written": 1.0, "dots": 0, "beam_levels": 0}
 
@@ -109,20 +109,20 @@ def _ruling_on(glyph, value, **extra):
     return Ruling(value=dict(value), reason="head_and_marks", detail=d)
 
 
-def test_guess_flag_default_off(monkeypatch):
+def test_guess_flag_default_on(monkeypatch):
     from tools.omr.staged.adjudicators import rhythm as R
     monkeypatch.delenv(GUESS_FLAG, raising=False)
-    assert not R.unseen_stem_guess_enabled()
-    monkeypatch.setenv(GUESS_FLAG, "1")
     assert R.unseen_stem_guess_enabled()
+    monkeypatch.setenv(GUESS_FLAG, "0")
+    assert not R.unseen_stem_guess_enabled()
 
 
 @pytest.mark.parametrize("glyph", TALL_CHORD)
 def test_off_sean_s_eighth_read_stemless_is_a_plain_quarter(glyph, monkeypatch):
     """Fails first: on main the stemless reading decides a quarter, and nothing marks it (Sean: an eighth)."""
     from tools.omr.staged.adjudicators import rhythm as R
-    monkeypatch.delenv(FLAG, raising=False)
-    monkeypatch.delenv(GUESS_FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
+    monkeypatch.setenv(GUESS_FLAG, "0")
     r = R._with_unseen_stem_guess(_ruling_on(glyph, QUARTER))
     assert R.HEAD_INK_GUESS_KEY not in r.detail
 
@@ -130,7 +130,7 @@ def test_off_sean_s_eighth_read_stemless_is_a_plain_quarter(glyph, monkeypatch):
 @pytest.mark.parametrize("glyph", TALL_CHORD)
 def test_on_a_quarter_read_with_no_stem_seen_is_a_guess_with_the_eighth_beside_it(glyph, monkeypatch):
     from tools.omr.staged.adjudicators import rhythm as R
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     monkeypatch.setenv(GUESS_FLAG, "1")
     r = R._with_unseen_stem_guess(_ruling_on(glyph, QUARTER))
     g = r.detail[R.HEAD_INK_GUESS_KEY]
@@ -151,7 +151,7 @@ def test_never_where_the_stem_was_seen(glyph, monkeypatch):
 
 def test_never_with_a_flag_read_or_another_value(monkeypatch):
     from tools.omr.staged.adjudicators import rhythm as R
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     monkeypatch.setenv(GUESS_FLAG, "1")
     g = TALL_CHORD[0]
     assert R.HEAD_INK_GUESS_KEY not in R._with_unseen_stem_guess(_ruling_on(g, QUARTER, flags_attached=1, flag_levels=1)).detail
@@ -165,7 +165,7 @@ def test_a_guess_that_marks_nothing_is_kept_beside_and_a_blue_one_is_never_repla
     """Size-rules tile 9 (Brahms p10 glyph/10/0/6/2/5, Sean: an eighth) carries 2.220's `head_ink_not_one_head` (marks nothing): the unseen-stem
     guess is written and the old one kept; a guess that already marks blue (hollow over black) is left as it is."""
     from tools.omr.staged.adjudicators import rhythm as R
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     monkeypatch.setenv(GUESS_FLAG, "1")
     g = TALL_CHORD[0]
     unmarked = {"rule": R.HEAD_INK_RULE_NOT_ONE_HEAD, "marks_blue": False, "chosen": dict(QUARTER), "candidates": []}

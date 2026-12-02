@@ -1,0 +1,3 @@
+{"what": "2.382 chunk bA", "seed": 2188, "n_per_plate": 3, "record_tag": "20261127-night",
+ "plates": {"litolff": {"candidates": [1], "pages": [], "context_pages": [1]},
+            "brahms": {"candidates": [0], "pages": [3, 6], "context_pages": [0]}}}

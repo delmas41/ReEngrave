@@ -1584,7 +1584,7 @@ def thin_beam_ends_at_its_stems(strokes: Sequence[StrokeView], s: StrokeView, si
             "thickness": round(s.thickness, 3)}
 
 
-# ── ROADMAP 2.381 (flag `OMR_CHORD_STEM_COUNT`, default OFF): A CHORD'S ONE LONG STEM IS EVERY ONE OF ITS HEADS' STEM, FOR ITS LENGTH TOO ──────────
+# ── ROADMAP 2.381 (flag `OMR_CHORD_STEM_COUNT`, default ON since 2026-12-02): A CHORD'S ONE LONG STEM IS EVERY ONE OF ITS HEADS' STEM, FOR ITS LENGTH TOO ──────────
 #: CAUSE (lane 2.381 step 0, Sean's chord-value sheet of 2026-11-30, Brahms p2 1/10/0 tiles 1/3/14 "eighth note"; the 20261127-night pages re-adjudicated
 #: on main): a chord spread over a wide range stands on ONE stem longer than any single note's stem (`ONE_STEM_MAX_SPACES`). `stems_by_ink` skips such a
 #: stroke (a barline is as long), so the one beam count finds "no stem" and -- with no beam over the column -- reads the head STEMLESS: zero beams,
@@ -1601,8 +1601,8 @@ CHORD_STEM_COUNT_ENV = "OMR_CHORD_STEM_COUNT"
 
 
 def chord_stem_count_enabled() -> bool:
-    """`OMR_CHORD_STEM_COUNT` (ROADMAP 2.381), default OFF (allow-list 1/true/yes/on). ADJUDICATE only."""
-    return os.environ.get(CHORD_STEM_COUNT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_CHORD_STEM_COUNT` (ROADMAP 2.381), default ON since 2026-12-02 (`0`/false/no/off switches it off). ADJUDICATE only."""
+    return os.environ.get(CHORD_STEM_COUNT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def chord_stem_with_tip(strokes: Sequence[StrokeView], head_box: Sequence[float], side: Optional[str],

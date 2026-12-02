@@ -822,6 +822,43 @@ def _after_unread_clef(rec: Any, s: Dict[str, Any], box_obs: Dict[str, Any]) -> 
     return got is not None and got[0] is None
 
 
+def _key_changes_by_bar(rec: Any, run: Any) -> Tuple[Dict[int, Optional[int]], Dict[int, str]]:
+    """ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`): the keys printed INSIDE this staff's line (`Q.KEY_CHANGE`, its system's verdict),
+    keyed by the bar they govern from (the bar whose opening they stand in). A read key is written there; a guessed one is written and
+    flagged blue; an unread one writes no key and every bar after it carries a red "key?" -- never the header's key silently. A staff
+    that prints nothing where the system changes keeps its own key (a key holds until a printed change; horns, trumpets, timpani,
+    and on Brahms p10 the B clarinet). A change at the line's end governs nothing here."""
+    from . import key_change as _KC
+    if not _KC.enabled():
+        return {}, {}
+    v = rec.verdict(Q.KEY_CHANGE, "system/%s/%s" % (run.page, run.system))
+    if not v or v.get("outcome") != "decided":
+        return {}, {}
+    keys: Dict[int, Optional[int]] = {}
+    marks: Dict[int, str] = {}
+    for ch in _KC.changes_for_staff(v.get("value"), run.staff):
+        if ch.get("cautionary"):
+            continue
+        k, state = int(ch["cell"]), ch.get("state")
+        if state in ("read", "guessed"):
+            keys[k] = int(ch["fifths"])
+            if state == "guessed":
+                marks[k] = "guessed"
+        elif state == "unread":
+            keys[k] = None
+            marks[k] = "unread"
+    return keys, marks
+
+
+def _key_at_bar(run: Any, i: int) -> Tuple[Optional[int], Optional[str]]:
+    """ROADMAP 2.380: (the fifths the file writes for bar `i` of `run`, the mark in force there: None | "unread" | "guessed")."""
+    got, mark = run.fifths, None
+    for b in sorted(getattr(run, "key_from_bar", None) or {}):
+        if b <= i:
+            got, mark = run.key_from_bar[b], (run.key_mark_from_bar or {}).get(b)
+    return got, mark
+
+
 def _clef_at_bar(run: Any, i: int) -> Optional[str]:
     """The clef the file writes for bar `i` of `run`: the last READ change at or before it (`clef_from_bar`), else the header clef."""
     got = run.clef
@@ -857,6 +894,10 @@ class StaffRun:
     #: ROADMAP 2.251 (CLAUDE §4): bars holding a head that stands after a clef printed inside this staff whose KIND was not read --
     #: the head has no pitch and is not written; the bar carries a red "clef?" mark so it is never silently short.
     unread_clef_bars: set = field(default_factory=set)
+    #: ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`): bar index -> the fifths in force from that bar on, for a key printed INSIDE this
+    #: staff's line (None = a key stands there that was not read); `key_mark_from_bar`: bar -> "unread" (red "key?") | "guessed" (blue)
+    key_from_bar: Dict[int, Optional[int]] = field(default_factory=dict)
+    key_mark_from_bar: Dict[int, str] = field(default_factory=dict)
     #: This staff's own page geometry, read for the arc merge. ⚠️ BOTH ARE
     #: PER STAFF AND NOT PER PAGE: a part spans systems, and the staff it is
     #: printed on in system 0 is not the same object as the one in system 1.
@@ -1034,6 +1075,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         run.clef_from_bar = _clef_changes_by_bar(rec, key)
         ks = rec.value(Q.KEY_SIGNATURE, key)
         run.fifths = int(ks) if isinstance(ks, int) else None
+        run.key_from_bar, run.key_mark_from_bar = _key_changes_by_bar(rec, run)
         run.meter = rec.value(Q.METER, f"system/{run.page}/{run.system}")
         name = rec.value(Q.PART_NAME, key)
         run.name = name if isinstance(name, str) else None
@@ -1968,8 +2010,13 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
             if (acc_v.get("detail") or {}).get("printed") \
                     and acc_v.get("outcome") == "decided":
                 printed = acc_v.get("value")
-            alteration = printed or _key_alteration_for(
-                pitch, rec.value(Q.KEY_SIGNATURE, plan["owner"]))
+            _owner_fifths = rec.value(Q.KEY_SIGNATURE, plan["owner"])
+            _orun = runs.get(plan["owner"])
+            if _orun is not None and getattr(_orun, "key_from_bar", None) and plan.get("cell") is not None:
+                # ROADMAP 2.380: the OWNER's key in force at the bar the head lands in (a key printed inside the line governs from its bar;
+                # an unread one gives no alteration, and that bar carries the red "key?")
+                _owner_fifths, _ = _key_at_bar(_orun, int(plan["cell"]))
+            alteration = printed or _key_alteration_for(pitch, _owner_fifths)
             applied = None
             if pitch is not None and alteration:
                 sounding = _sounding_pitch(pitch, alteration)
@@ -6110,6 +6157,11 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             # time happen to match whatever `prev` already held.
             condensed = bool(run.condensed_from)
             clef_here = _clef_at_bar(run, i)
+            if run.key_from_bar:                      # ROADMAP 2.380: a key printed inside the line governs from its bar
+                _f_here, _kmark = _key_at_bar(run, i)
+                key = _key_dict(_f_here)
+            else:
+                _kmark = None
             changed = (clef_here != prev["clef"] or key != prev["key"]
                        or meter != prev["time"]
                        or condensed != prev.get("condensed", False))
@@ -6143,6 +6195,17 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                              '        </direction-type>\n'
                              '      </direction>')
                 counters["bars_marked_clef_unread"] += 1
+            if _kmark is not None:
+                # ROADMAP 2.380 (CLAUDE §4): a key printed inside the line -- unread: red "key?" on every bar after it (its notes carry
+                # no alteration from the old key); guessed: blue "key" where it is written
+                if _kmark == "unread" or i in (run.key_mark_from_bar or {}):
+                    _kc = UNREAD_BAR_MARK_COLOR if _kmark == "unread" else GUESS_COLOR
+                    lines.append('      <direction placement="above">\n'
+                                 '        <direction-type>\n'
+                                 f'          <words color="{_kc}">{"key?" if _kmark == "unread" else "key"}</words>\n'
+                                 '        </direction-type>\n'
+                                 '      </direction>')
+                    counters["bars_marked_key_unread" if _kmark == "unread" else "keys_guessed_written"] += 1
             if meter_unread_cell is not None and i == meter_unread_cell:
                 # ROADMAP 2.348 (a): this system's meter was never decided; said once, in red, above its first bar, whatever the bar holds
                 lines.append(_meter_return_direction_xml("      "))

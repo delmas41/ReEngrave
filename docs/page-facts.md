@@ -387,6 +387,17 @@ machine-readable form.
   patch to the other, and a check must not call it claimed twice; NEVER more than the crossing
   itself. Nothing is built on this yet (ROADMAP 2.378 stage 4/5).
 
+- **Where a word's or dynamic's ink runs into a notehead, stem, beam or flag, the touching ink is the NOTE's; the word gives it up** (Sean,
+  2026-12-02: *"My gut is that it should go to whichever symbol would be harder to read without the ink. Since words are pretty
+  easy to read, I think they should give up the ink?"*; asked, on the sheets `out/print/word-touches-note/touching-1.png` and
+  `touching-2.png`: "where the tail of an *f* runs into a stem, is that bit of ink the stem's, the letter's, or both?"; the reading
+  put back to him and confirmed *"Yes"*; SCOPE: a printed word or dynamic and the notehead, stem, beam or flag its ink touches).
+  The word is still read and written, from its shape and the letters that stand clear. His principle, general: contested ink
+  goes to the mark that would be harder to read without it. NEVER a reason to drop the word; NEVER applied to a slur or tie
+  crossing a stem, barline or letter (the fact above: both marks). Count: 144 of 1,742 words, dynamics and names on 30 saved
+  pages touch a note part by ink (`benchmarks/claim-order-2026-12/FINDINGS.md` "Words touching notes"). Nothing is built on
+  this yet (ROADMAP 2.378 stage 5).
+
 - **Staff lines and barlines are seen first, and where a later mark overlaps a barline the overlapping ink is the LATER mark's**
   (Sean, 2026-12-01: *"I would want things like staff lines and bar lines to be seen first, but where
   something else overlaps that like say a sharp sign ... or a [clef] sign runs into a bar line the ink

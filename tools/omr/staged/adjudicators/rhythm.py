@@ -2900,7 +2900,7 @@ def _missed_dot_marks(fn):
     return wrapped
 
 
-#: ROADMAP 2.381 (flag `OMR_UNSEEN_STEM_IS_A_GUESS`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a filled head's length is
+#: ROADMAP 2.381 (flag `OMR_UNSEEN_STEM_IS_A_GUESS`, default ON since 2026-12-02). STAGED ADJUDICATE. THE RULE, as a musician says it: a filled head's length is
 #: read off its stem -- the flags or beams on it; where no stem was seen at all, the length was not read, so the note is written as a GUESS (blue),
 #: never plain. CAUSE (lane 2.381 step 0): the one beam count reads a head it finds no stem for as STEMLESS (zero beams), and `adjudicate_duration`
 #: then DECIDES a quarter from it (CLAUDE section 4; rule 8: cannot tell is never an answer). On the 23 pages of Sean's chord-value sheets 116 kept
@@ -2913,8 +2913,8 @@ UNSEEN_STEM_RULE = "length_read_without_a_stem"
 
 
 def unseen_stem_guess_enabled() -> bool:
-    """ROADMAP 2.381, `OMR_UNSEEN_STEM_IS_A_GUESS`, default OFF (allow-list 1/true/yes/on)."""
-    return os.environ.get(UNSEEN_STEM_GUESS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.381, `OMR_UNSEEN_STEM_IS_A_GUESS`, default ON since 2026-12-02 (`0`/false/no/off switches it off)."""
+    return os.environ.get(UNSEEN_STEM_GUESS_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
@@ -3242,7 +3242,7 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
         return {"state": "silent", "certain": None, "possible": None, "why": "no_strokes_in_cell", "stems": [], "rows": [], "cell_beams": 0}
     role = _BS.roles(views, face_join=True, trough=True, one_count=True)
     if _BS.chord_stem_count_enabled():
-        # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default OFF): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
+        # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default ON): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
         got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
                              other_heads=_kept_other_heads(ev, cell, head_box))
     else:
