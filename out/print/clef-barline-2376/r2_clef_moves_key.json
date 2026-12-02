@@ -1,0 +1,239 @@
+{
+ "image": "r2_clef_moves.png",
+ "rows": {
+  "p3": {
+   "page": 3,
+   "system": 1,
+   "staff": 3,
+   "part": "P4",
+   "earlier_bar": "m21",
+   "later_bar": "m30",
+   "crops": [
+    {
+     "page": 3,
+     "system": 1,
+     "staff_subject": "staff/3/1/3",
+     "crop_page_px": [
+      1780,
+      4640,
+      5560,
+      4960
+     ],
+     "staff_lines_y": [
+      4770,
+      4797,
+      4825,
+      4851,
+      4880
+     ],
+     "barline_ticks": [
+      {
+       "barline_x_page": 1972.0,
+       "cell_ending": 1,
+       "text": "m20|m21"
+      },
+      {
+       "barline_x_page": 2594.0,
+       "cell_ending": 2,
+       "text": "m21|m22"
+      },
+      {
+       "barline_x_page": 2960.0,
+       "cell_ending": 3,
+       "text": "m22|m23"
+      },
+      {
+       "barline_x_page": 3249.0,
+       "cell_ending": 4,
+       "text": "m23|m24"
+      },
+      {
+       "barline_x_page": 3584.0,
+       "cell_ending": 5,
+       "text": "m24|m25"
+      },
+      {
+       "barline_x_page": 3958.0,
+       "cell_ending": 6,
+       "text": "m25|m26"
+      },
+      {
+       "barline_x_page": 4361.0,
+       "cell_ending": 7,
+       "text": "m26|m27"
+      },
+      {
+       "barline_x_page": 4815.0,
+       "cell_ending": 8,
+       "text": "m27|m28"
+      },
+      {
+       "barline_x_page": 5210.0,
+       "cell_ending": 9,
+       "text": "m28|m29"
+      },
+      {
+       "barline_x_page": 5489.0,
+       "cell_ending": 10,
+       "text": "m29|"
+      }
+     ],
+     "size": [
+      3780,
+      320
+     ]
+    },
+    {
+     "page": 10,
+     "system": 0,
+     "staff_subject": "staff/10/0/3",
+     "crop_page_px": [
+      540,
+      1095,
+      1600,
+      1414
+     ],
+     "staff_lines_y": [
+      1225,
+      1252,
+      1280,
+      1308,
+      1334
+     ],
+     "barline_ticks": [
+      {
+       "barline_x_page": 1460.0,
+       "cell_ending": 0,
+       "text": "m30|m31"
+      }
+     ],
+     "size": [
+      1060,
+      319
+     ]
+    }
+   ],
+   "on_clef_box_page_px": [
+    1895.0,
+    4773.0,
+    1970.4,
+    4848.0
+   ],
+   "on_clef_row": "obs:096315 claimed_area clef_pagewide, cell 1, change=true, kind bass, witnesses detector_box + f_dot_places",
+   "kind": "bass (clefF)",
+   "score": "clef_pagewide row has no score (null); detector box glyph/3/1/3/1/17 score 0.4833",
+   "written_from": "m21 (change in cell 1 stands before the barline, governs from next bar)",
+   "off_at_this_place": "clef_pagewide refused (abs:096319, no_clusters, why f_no_dot_ink_in_both_spaces, candidate glyph/3/1/3/1/17; abs:096320 same for glyph/3/1/3/1/25 at x 1856.7); ink claimed only as generic detector clef area, kind None (boxes [1895.5,4770.6,1971.9,4855.0] and [1856.7,4770.6,1971.9,4855.8], strokes [40]); file keeps tenor until m30 = page 10 sys 0 cell 0 header bass [690.0,1221.5,775.5,1315.4]"
+  },
+  "p10": {
+   "page": 10,
+   "system": 1,
+   "staff": 3,
+   "part": "P4",
+   "earlier_bar": "m41",
+   "later_bar": "m45",
+   "crops": [
+    {
+     "page": 10,
+     "system": 1,
+     "staff_subject": "staff/10/1/3",
+     "crop_page_px": [
+      2040,
+      4476,
+      5560,
+      4797
+     ],
+     "staff_lines_y": [
+      4606,
+      4633,
+      4661,
+      4689,
+      4717
+     ],
+     "barline_ticks": [
+      {
+       "barline_x_page": 2146.0,
+       "cell_ending": 1,
+       "text": "m40|m41"
+      },
+      {
+       "barline_x_page": 2584.0,
+       "cell_ending": 2,
+       "text": "m41|m40"
+      },
+      {
+       "barline_x_page": 3442.0,
+       "cell_ending": 3,
+       "text": "m40|m41"
+      },
+      {
+       "barline_x_page": 3957.0,
+       "cell_ending": 4,
+       "text": "m41|m42"
+      },
+      {
+       "barline_x_page": 4481.0,
+       "cell_ending": 5,
+       "text": "m42|m43"
+      },
+      {
+       "barline_x_page": 4963.0,
+       "cell_ending": 6,
+       "text": "m43|m44"
+      },
+      {
+       "barline_x_page": 5490.0,
+       "cell_ending": 7,
+       "text": "m44|"
+      }
+     ],
+     "size": [
+      3520,
+      321
+     ]
+    },
+    {
+     "page": 25,
+     "system": 0,
+     "staff_subject": "staff/25/0/3",
+     "crop_page_px": [
+      540,
+      1247,
+      1600,
+      1568
+     ],
+     "staff_lines_y": [
+      1377,
+      1405,
+      1431,
+      1458,
+      1488
+     ],
+     "barline_ticks": [
+      {
+       "barline_x_page": 1427.0,
+       "cell_ending": 0,
+       "text": "m45|m46"
+      }
+     ],
+     "size": [
+      1060,
+      321
+     ]
+    }
+   ],
+   "on_clef_box_page_px": [
+    2489.0,
+    4609.0,
+    2556.7,
+    4684.0
+   ],
+   "on_clef_row": "obs:159535 claimed_area clef_pagewide, cell 2, change=true, kind bass, witnesses detector_box + f_dot_places",
+   "kind": "bass (clefF)",
+   "score": "clef_pagewide row has no score (null); detector box glyph/10/1/3/2/4 score 0.7655",
+   "written_from": "m41 (own bar: a pitch verdict cites the change row)",
+   "off_at_this_place": "clef_pagewide refused (abs:159541, no_clusters, why f_no_dot_ink_in_both_spaces, candidate glyph/10/1/3/2/4); ink claimed only as generic detector clef area, kind None ([2489.8,4603.2,2577.8,4691.7], strokes [24]); file keeps tenor (from m40) until m45 = page 25 sys 0 cell 0 bass change [1354.5,1373.9,1423.4,1458.6]"
+  }
+ },
+ "note": "P4 file numbers 40 and 41 each occur twice on page 10 system 1 (cells 1,2 and cells 3,4); the clef is at the first m41 (cell 2). Tick labels are bar ending|bar beginning."
+}

@@ -1,0 +1,10 @@
+r2 clef moves, Brahms p3 and p10, P4 (Bassoon), OFF vs ON of OMR_BARLINE_INK_FIRST. From the records only.
+Image rows: p3 (page 3 sys 1 from m20|m21, then page 10 sys 0 to m30|m31); p10 (page 10 sys 1 from m40|m41, then page 25 sys 0 to m45|m46).
+Orange = ON clef reader box (inner edge on the box). Ticks read "bar ending|bar beginning" in the file's numbers.
+p3 ON reads a bass clef (clefF) box [1895.0,4773.0,1970.4,4848.0], detector score 0.4833, witnesses detector box + f dots; OFF did not.
+OFF on that ink: the F reader refused it (f_no_dot_ink_in_both_spaces) and the ink stays a generic detector clef claim with no kind; tenor carries to m30.
+p10 ON reads a bass clef box [2489.0,4609.0,2556.7,4684.0], detector score 0.7655, same witnesses; OFF refused it the same way, kind None.
+The gather records differ only in 3 vs 4 claimed_area rows; the detector boxes are identical in both arms.
+Both clefs are printed at the end of the bar just before a barline; the file writes p3 from m21 (next bar), p10 from m41 (own bar).
+File numbers 40 and 41 each occur twice in P4 on page 10 sys 1 (cells 1,2 and 3,4).
+Not examined: what is printed; only the records.
