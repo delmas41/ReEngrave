@@ -204,6 +204,7 @@ class TestFiling(unittest.TestCase):
         _slash(img, 200)
         pm, pws = self._page(img)
         log = Log()
+        env = dict(env, **{PT.ENV_BY_INK: "0"})   # ROADMAP 2.373: these pin the box-owned filing (the fake page has no scale or ink); the by-ink owner is tested in its own file
         with mock.patch.dict(os.environ, env, clear=False):
             out = PT.gather_page_tremolo(log, pws, [], {}, {}, pm)
         return log, out
