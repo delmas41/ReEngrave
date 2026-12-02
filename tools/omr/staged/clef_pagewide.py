@@ -3,7 +3,7 @@
 PATH: STAGED. Step 1 (flag `OMR_CLEF_PAGEWIDE`, default ON) is a GATHER reader on the page-wide pass: it looks over every staff of
 the page for clef-shaped, clef-sized ink -- header clefs and clefs inside a system alike -- and CLAIMS that ink at kind `clef` in the
 claimed-area register (`claims.py`, owner `clef`, standing READ, source `clef_pagewide`), so the head / rest consult refuses a box on it
-(later readers may mark claimed ink, never take it; CLAUDE §3). Step 2 (flag `OMR_CLEF_CARRY`, default OFF) is EVALUATE: `restate_pitch`
+(later readers may mark claimed ink, never take it; CLAUDE §3). Step 2 (flag `OMR_CLEF_CARRY`, default ON) is EVALUATE: `restate_pitch`
 pitches each head from the clef printed LAST before it on its staff (`clef_in_force`).
 
 CONVENTION ASSUMED: a clef change is a clef glyph on ONE staff, at or just before a barline or before the first note it governs, often

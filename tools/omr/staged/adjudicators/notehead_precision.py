@@ -3719,7 +3719,7 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
 
 
 def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[str, Any]) -> Optional[Ruling]:
-    """ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default OFF). STAGED ADJUDICATE.
+    """ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default ON). STAGED ADJUDICATE.
 
     Sean, 2026-11-30: *"Because boxes can be put up randomly, I don't think they can help us identify what something is, but I do
     think they can help us tell what something is not."* -- *"something like a rule like that might prevent it from accidentally
@@ -4418,7 +4418,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
                 and len(tall.get("added") or ()) + int(tall.get("covered") or 0) == len(tall["steps"])):
             detail["tall_split"] = tall
             return Ruling(value=True, reason=_box_kind.REASON_TALL, used=tuple(used), detail=detail)
-    # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default OFF): a box twice a head's height is not ONE head -- HELD (unread), never
+    # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default ON): a box twice a head's height is not ONE head -- HELD (unread), never
     # written as one note, and never held where a head inside it would be lost. After every refusal: it speaks only where all would keep it.
     tall = _taller_than_one_head(ev, box_row, spacing, detail)
     if tall is not None:

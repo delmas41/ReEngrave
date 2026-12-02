@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 148 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 31 gaps; 243 flag predicates; 29 record calls this map cannot resolve.
+Today: 148 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 243 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -2083,12 +2083,9 @@ none
 - `page_stem` is filed only by code off by default, and nothing reads it -- at `page_stems.py:gather_page_stems (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))`
 - `wedge_band_position` is filed only by code off by default, and nothing reads it -- at `positions.py:gather_band_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default))`
 
-### STALE FLAG TEXT: a docstring says a flag's default is the opposite of what the code returns (4)
+### STALE FLAG TEXT: a docstring says a flag's default is the opposite of what the code returns (0)
 
-- `adjudicators/notehead_precision.py:_taller_than_one_head` says `OMR_ONE_HEAD_SIZE` is default OFF; the code returns ON
-- `adjudicators/rhythm.py:_rest_box_is_a_stem` says `OMR_REST_VALUE_BY_INK_HEIGHT` is default OFF; the code returns ON
-- `adjudicators/rhythm.py:_rest_value_from_ink_height` says `OMR_REST_VALUE_BY_INK_HEIGHT` is default OFF; the code returns ON
-- `clef_pagewide.py:<module>` says `OMR_CLEF_CARRY` is default OFF; the code returns ON
+none
 
 ## Record calls this map cannot resolve
 
