@@ -1,0 +1,37 @@
+ROADMAP 2.379 step 0 (lane-2.379, 2026-12-01) -- STAGED, the PAGE arc reader (`page_arcs.gather_page_arcs`, GATHER, claim-order entry 22 "slurs and
+ties read again on the page"); the SYSTEM arc trace (`arcs_system.gather_system_arcs` / `gather_arc_claim`) was not touched or looked at. Reading only;
+NOTHING BUILT -- the cause is not the one the row names, so the lane stopped as briefed.
+
+CAUSE (looked at on crops, out/print/arc-split-2379/). Sean's Brahms arc tile 20 (p21, system 1, staff 4; "slur; the box is a tiny bit short on the
+left-hand side") is one slur from the dotted quarter at x~3460 to the note at x~4085. The page arc reader reads it as two runs:
+  obs:046751  x 3460-3656, the slur's left part, which runs on PAST the barline (x~3632) and stops at x~3655;
+  obs:046763  x 3534-4084, which STARTS INSIDE THE LETTERS of "legato" (g, a, t, o), drops out of the "o" onto the slur at x~3657 and follows the slur
+              to the right note (this run is Sean's tile; its left end is in the word, hence "a tiny bit short").
+The split is where the slur TOUCHES THE LETTERS of "legato", not at the barline: the "g"'s descender and the final "o" are joined to the slur in ONE ink
+component (t20_comp.png). The word is claimed (`claimed_area` owner word, rect [3483,5056,3642,5108]), but `page_arcs.blank_mask` takes an area's ink
+only as COMPONENTS WHOLLY INSIDE the rectangle -- the letter+slur component is not, so the "g" and "o" stay as arc ink; and the word's rectangle (from
+the OCR box) ends at x 3642, before the "o" (3645-3675). The tracker (`page_arcs._track`, one column run feeds one track) then lets the track that came
+through the letters take the slur's continuation at the "o"; the slur's own track ends there, and the binder leaves the tile run's left end unbound
+(`continues_in_another_curve`, arc_claim.bind_end). The barline is incidental: the slur passes just over the barline's top end, ~0.8 sp left of the split,
+and the left run crosses it without a break.
+
+PROCESS LESSON: two rounds named this tile by the nearest landmark on the crop ("a hairpin traced as an arc", then "split at a barline") without looking
+at the ink at the split. Look at the ink components where a run stops before naming what stopped it.
+
+COUNT (5 saved pages through the r4on replay records: Brahms p11, p15, p21; Litolff p5, p13; 650 runs). `r5_split_census.py` lists every pair of runs on
+one staff where one run's end meets the other's ink (56 pairs), plus pairs whose ends face each other across a barline claim within 3 sp (6 more,
+R5_WIDE=1); every pair cropped and looked at on the sheets (sheet_b11/b15/l5/l13/wide.png, census/):
+  * one printed arc split AT A BARLINE: 0.
+  * one printed arc split where it touches a word's letters: 1 (tile 20).
+  * one curve lying along a staff line traced as two OVERLAPPING runs whose overlap spans a barline (both cross it): 1 (Litolff p13 s1 staff 4, l13_06.png);
+    Litolff p5 s0 staff 7 has several runs on one tie's ink. Neither is a barline split.
+  * the 6 "ends facing across a barline" pairs: all are two ties chained across a barline (a tie into the next bar's note, a new tie from it) -- rightly
+    two arcs; they are the "must stay separate" side of the row's rule.
+  * the rest: two arcs meeting at a note (tie chains, slur + tie), a tie stacked under a slur, a run continued onto a straight line or a beam.
+  Many single runs cross a barline unbroken (e.g. Brahms p11 pairs 00, 01, 03, 05, 06, 08, 11): the reader already traces THROUGH a carved barline.
+
+WHAT WOULD FIX TILE 20 (not built; for the manager): the word's claim holds its LETTERS' ink, not whole components -- where a letter touches a slur the
+crossing is both marks' (Sean 2026-12-01 "Both marks", letters named in the question), so the letters leave the trace and the slur's own run passes
+under them unbroken; and the word's area should cover all its letters (the OCR box cut the final "o"). That touches the word claim / blank_mask order,
+i.e. 2.378 stage 4 (claim gap `slur_trace_before_header_marks_and_words` is the system trace's side of the same crossing). A join of two runs across a
+barline (the row's build) would have changed nothing on these five pages.
