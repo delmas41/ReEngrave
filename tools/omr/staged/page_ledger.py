@@ -509,6 +509,20 @@ class GatherLedger:
                 return {int(i): str(h) for i, h in got2.items()}
         return {}
 
+    @staticmethod
+    def claimant_of_row(owner: str, reader: str) -> str:
+        """The claimant (a `CLAIM_ORDER` name) that files a row with this `owner` and row `reader`: among the claimants that READ at GATHER (not a detector box family) and
+        file that owner, the one whose `row_reader` is the row's (the clef and the clef slot, the key claim and the key object file one owner each); else the first. An owner no
+        such claimant files is named `?owner`. (Not `claim_order.claimant_of`: that is the SETTLE's identification by family, which calls a page rest "rest_box".)"""
+        from . import claim_order as CO
+        cands = [c for c in CO.CLAIM_ORDER if c.reader != CO.SETTLE and owner in c.owners]
+        if not cands:
+            return "?" + owner
+        for c in cands:
+            if c.row_reader and c.row_reader == reader:
+                return c.name
+        return cands[0].name
+
     def absorb(self, log: Any, step: str = "") -> int:
         """File every `Q.CLAIMED_AREA` row of the page the ledger has not seen yet, under the claimant that filed it (`claim_order.claimant_of`), in the order the log
         holds them. A rectangle row that a companion row (`header_ink.after`) REPLACES is skipped: the companion names the strokes. Returns the rows placed."""
@@ -523,9 +537,9 @@ class GatherLedger:
             self.seen.add(r.id)
             d = r.detail or {}
             owner = str(d.get("owner") or "")
-            claimant = CO.claimant_of(owner, str(r.id), str(getattr(r, "reader", "") or "")) or ("?" + owner)
-            if r.id in companions:
-                continue
+            if r.id in companions or r.value == "census" or str(d.get("unit") or "").endswith("census"):
+                continue                                              # a census row names no ink; a replaced rectangle row's companion names the strokes
+            claimant = self.claimant_of_row(owner, str(getattr(r, "reader", "") or ""))
             strokes = self.strokes_of_row(r, claimant)
             self.rows_by_claimant[claimant] = self.rows_by_claimant.get(claimant, 0) + 1
             if not strokes:

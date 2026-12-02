@@ -43,6 +43,8 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 DERIVED_CHECK = False
 ENV = "OMR_GATHER_LEDGER"
+#: where the ledger rides to the readers that will ask it (set by `run_page_pass` with the flag ON; never saved)
+LEDGER_ATTR = "gather_ledger"
 
 
 def ledger_enabled() -> bool:
@@ -302,6 +304,10 @@ def run_page_pass(ctx: Ctx, order: Optional[Sequence[str]] = None, *, only: Opti
             from . import page_ledger as PL
             res.ledger = PL.GatherLedger(ctx.page_map, int(getattr(getattr(ctx.pws, "page", None), "page_index", 0)))
             res.ledger.absorb(ctx.log, "before the pass")
+            try:
+                setattr(ctx.pws, LEDGER_ATTR, res.ledger)          # memory only, like the page map `header_ink.attach` hands on: the readers to come ask it (`pws.<LEDGER_ATTR>.left(rect)`)
+            except Exception:
+                pass
     for s in seq:
         if (not early and s in EARLY) or (only is not None and s not in only):
             continue
