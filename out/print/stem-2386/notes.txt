@@ -1,0 +1,76 @@
+ROADMAP 2.386 -- A PRINTED STEM IS FOUND FROM THE PAGE'S INK, NOT THE BAR'S CROP. Step 0 and build notes (STAGED ADJUDICATE). Branch `lane-2.386`.
+
+CAUSE AND PROCESS LESSON
+  The brief's cause (the bar crop cuts the stem off; fix: read the stem from the page map) does NOT survive the look. On the probe pages the page
+  stroke map holds NO stem for the head either, for all but 1 of the 20 real no-stem notes: the stem's ink is there, whole, but it is OWNED by
+  another mark's claim, and the one beam count reads only unowned uprights. 14 of 20 are held by an ACCIDENTAL (8 by a detector accidental
+  box, 6 by the page accidental-ink reader's area claim, 2.285); the rest are one each of: a head's own claim, a stem the search refuses as too
+  long / wrong end, a chord mate the staff-line eraser cut from its stem-mate, and one (1) where the page map holds a stem the cell map does not.
+  LESSON: "no stem found" was read as "the reader cannot see the stem". It never asked WHO HOLDS the ink it did see. The census of a no-stem
+  head must name the owner of every upright touching the head before a lane names a reader; a stroke an earlier claim holds is invisible to
+  every later reader by design (claim order), so a claim taking a stem is a loss no stem reader can recover.
+
+HOW IT WAS LOOKED AT (our look and the stroke rows; truth is Sean's 14 judged heads only)
+  Main be3261aee (2.381 + 2.382 ON). Each page re-adjudicated ALONE from the 20261127-night keyed slice (one page + the opening page;
+  `probe386.py`, a tap on `beam_strokes.beam_count`): every KEPT head whose count reads `silent` (no stem) or `stemless`, with (a) the cell
+  map's upright ink touching the head and its owner, (b) the SAME search `stems_by_ink` / `beam_count` run on the PAGE map (`Q.PAGE_STROKE`)
+  at the head's page box, page strokes carrying the owner their cell views settled to (2.284 link), (c) the exporter's fate and what the file
+  wrote. Pages: Brahms 4, 10; Litolff 15 (the replay lock was held by two other lanes all afternoon; the run over Brahms 3/5/16/23, Litolff
+  3/6/12/13 is queued behind it, `run_step0.sh`, and is OWED). Sort: `sort0.py`; sheet of 40 random (seed 2386): `look40.png` (orange = the
+  head box, blue = a stem the PAGE map finds); traces `trace_t21.png`, `trace_t7.png`, `trace_t16.png` (`trace_strokes.py`). Raw output:
+  /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1202/lane-2.386/.
+
+POPULATION (3 pages): 54 kept heads with no stem in the count. 20 are whole rests written as RESTS (the box is the rest block; correct, no
+  stem is printed), 1 a duplicate box, 3 not notes (Sean's 2.384 tile 23 "very strange ... no stem"; a flag piece; a slur piece written a HALF,
+  Litolff 15/1/9/6/5 -- 2.369's), the rest real notes (our look) plus 4 of Sean's judged heads. REAL NOTES, by why no stem was found (n = 20):
+    B  stem held by an ACCIDENTAL claim                                14
+       B1 a detector accidental BOX over the stem (a natural set tight to a chord; its box 3.5 sp wide)    5   (Sean t21 + mate; 15/0/3/18 x2; ...)
+       B2 the page map FUSES the stem with an accidental's upright elsewhere; the page ledger gives the
+          whole page stroke one owner (2.284's assumption "one page stroke is one mark" falsified)       3   (Sean t7, t17 + mate, chord on 15/1/8/8)
+       B3 the page accidental-ink reader's AREA claim (2.285, tier 0, before the heads) holds the stem   6   (15/0/0/18, 15/0/2/18, 15/0/7/21)
+    C  stem held by a head's own claim                                  1
+    D  a free upright the search refuses (8.6 / 6.8 sp, or two stems) 4   (15/0/1/9/6, 15/1/0/7/0 + /3, 15/0/3/18/1 several_stems)
+    E  chord mate cut from its stem-mate by the staff-line eraser       1   (Sean t16, Brahms 4/0/0/6/9: the stem touches the lower head only)
+    A  the PAGE map holds the stem the cell map does not                1   (Litolff 15/1/2/18/0; also Brahms 10/0/0/2/12, a duplicate box)
+  Sean's 14 judged heads: 4 are on these pages (t7, t16, t17, t21): B2, E, B2, B1. The other 10 are on the queued pages.
+
+ONE TRACE PER CAUSE
+  B1  Litolff p15 glyph/15/1/2/1/5 (Sean t21, "a quarter note"). Ink: the head body is cell stroke 18/page stroke 713 (a blob, 1.3 sp thick);
+      its down stem is page stroke 714 (cell stroke 18, 2.2 sp, at the head's left edge, touching the body). The natural before the chord
+      (page strokes 703 / 708, its two staggered uprights) is boxed twice: glyph 8 [678-691] and glyph 14 `accidentalNatural` [674-729 px],
+      3.5 sp wide, over the next heads and their stems. The accidental shape test takes ANY upright up to 3.7 sp (`ACC_STEM_MAX_SP`), so
+      stroke 714 is the natural's; `stems_by_ink` reads only `vertical` strokes, finds none, the count reads STEMLESS, 2.381 writes a blue
+      quarter. The page map holds the same owner (no help from it).
+  B2  Litolff p15 glyph/15/1/8/8/1 (Sean t7). The chord's up stem is page stroke 2007, 17.3 sp: one stroke from the chord to a flat
+      (glyph/15/1/6/8/4 `accidentalFlat` [1336-1350, 3111-3137]) on the staff above, collinear and touching. The flat's claim owns the page stroke;
+      the page ledger hands that one owner to every view, so the chord's own cell piece (9.1 sp) is the flat's. (Also over 9 sp: the chord-stem
+      rule 2.381 needs it free.) The cell link here has no cut fact (3-element `page_stroke`, read as a view).
+  B3  Litolff p15 glyph/15/0/2/18/4: the down stem (page 3479, 3.3 sp) is owned by `accidental_ink` (2.285's area claim of an accidental the
+      detector drew no box for); area claims at tier 0 decide before any shape test.
+  A   Litolff p15 glyph/15/1/2/18/0: the cell map holds no upright touching the head's ink; the page stroke 3745 (2.9 sp, free) hangs from the
+      head's left; the page search finds it (down stem, count read 0).
+  E   Brahms p4 glyph/4/0/0/6/9 (Sean t16, "a dotted quarter"): the head above the staff and its chord mate on the top line; the eraser took
+      the line between them, so they are two blobs not touching; the stem (page 3695, 4.4 sp) touches the mate only.
+
+WHAT A STEM IS (our words, put to Sean before it is a page fact): a straight thin upright stroke that stands ON its notehead's edge -- rising
+  from the head's right side or hanging from its left -- its ink touching the head's ink, and running on away from the head, about an octave
+  long unless it meets a beam or carries other heads of a chord. NEVER a barline (it runs staff to staff, past every head), never a letter's or
+  an accidental's stroke (they stand beside the note, apart from it), never over blank paper (a hair of paper only: 2.161), never a stroke that
+  stops at the head; a whole note has none.
+
+PRIOR WORK: prior_work.txt (LEGACY CV rung + reach; 2.161 bridge; 2.167; 2.204 parked; 2.306 page stems OFF, r19 unlanded; 2.260c M4a OFF;
+  2.318 one count with r4 CUT_TIP and INK_SIDE refused; 2.375/2.381 chord stems; 2.382 flat on a head; 2.242 accidental yields).
+
+BUILT (both default OFF; nothing landed)
+  1. `OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL` (cause B1) -- stroke_owner.py `stem_on_its_head`, wired in `own_strokes` beside 2.382:
+     "a stem stands on its notehead's edge: an upright whose ink touches a notehead's body, standing within the head's own width -- rising from
+     its right half or hanging from its left half -- and running on at least a space past it, is that note's stem; an accidental's box over it
+     does not take it." NEVER: an accidental's own upright beside the head (centre outside the body's ink), an upright that stops at the head,
+     a stroke reached only through the accidental's own ink, the page accidental-ink area claim (B3, owed), any other family.
+  2. `OMR_STEM_FROM_PAGE_INK` (cause A, the brief's) -- adjudicators/rhythm.py `_with_page_stem` / `_page_ink` (called at the end of
+     `_one_beam_count`): where the cell's strokes hold no stem for the head (silent `no_vertical_touches_the_head`, or stemless), the SAME
+     `beam_count` is run on the PAGE strokes around the head, page strokes carrying their settled owner (cell views through the 2.284 link, and
+     page claims naming them). A found stem's box / touches / beam ink are translated back into the cell's frame (the existing `_cell_frame`)
+     so the flag join (2.319 r2) and the beam rows read them. Nothing found on the page: the cell's reading stands. Never a value from it.
+  Functions changed: rhythm.py `_one_beam_count` (two lines) + new `stem_from_page_ink_enabled`, `_page_ink`, `_with_page_stem`;
+  stroke_owner.py new `stem_on_its_head`, `stem_on_its_head_enabled`, two lines in `own_strokes`. beam_strokes.py unchanged.
