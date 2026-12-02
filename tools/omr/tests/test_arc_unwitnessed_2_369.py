@@ -96,6 +96,12 @@ def test_on_every_unwitnessed_tile_reaches_the_binder():
 
 def _bind(c):
     us = c["usable"]
+    # the 2.369 arc-end flags landed ON 2026-12-01; this test is about the older behaviour, so they are pinned OFF explicitly
+    with mock.patch.dict(os.environ, {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}):
+        return _bind_pinned(c, us)
+
+
+def _bind_pinned(c, us):
     return PB.closest_binder({k: [tuple(p) for p in v] for k, v in c["others"].items()})(
         [dict(h) for h in c["heads"]], c["sp"], lambda k: us.get(k, True), c["end_pitch"], None, c["d"], c["unread"])
 

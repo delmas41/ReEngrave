@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-01 -- ROADMAP 2.369 round 3 landing: four arc flags ON (`OMR_ARC_SECOND_IS_NOT_BETWEEN`, `OMR_ARC_END_AT_STEM_INK`, `OMR_ARC_END_AT_REACHED_COLUMN`, `OMR_ARC_OWN_END_IS_NOT_A_NOTE`)
+
+Merged `lane-2.369-r3` (holds round 2); the four flags default ON (deny-list), `docs/flags-2026-09.md` rows, default tests; the 2.338 / 2.358 / 2.369-r1 arc-end tests pin the new flags OFF. Measured on the branch, not at landing: Litolff ties +10 slurs +13 -5, Brahms ties +8 slurs +2 -6, red bars unchanged, judged right->wrong 0, Sean's judged whole arcs right 37 -> 41. Also registered `claim_order_replay.py` in `reach.NOT_A_STAGE` (2.378 stage 4b left it out; eight registry tests were red on main). Round 4 not landed.
+
 ## 2026-12-01 -- ROADMAP 2.374 (rounds 1-3) landing: five flags ON (`OMR_GAP_UNREAD_ONLY`, `OMR_GAP_MATE_MARKED`, `OMR_CLEF_UNREAD_CARRY`, `OMR_DOT_HEAD_STEP_BY_CLASS`, `OMR_UNREAD_CARRY_ACCIDENTAL`)
 STAGED EXPORT / EVALUATE / INFER / ADJUDICATE: the red gap in a partial bar covers only the unread ink, a read note beside it stays written; a clef mark we could not read is a place to look, the carried clef's pitch is written GUESSED; a dot joins the head its class names; a head INFER pitched after an unread clef takes the key and its printed accidental. Sean said Yes 2026-12-01. Frozen sample: Litolff notes +18 -1, Brahms +33, judged right->wrong 0, newly red bars all unread before; Brahms p10/p4/p2 pitch tiles step right 21 of 21, alter right 9 of 9. Owed: a reader for a key change printed mid-staff.
 

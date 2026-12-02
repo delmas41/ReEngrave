@@ -33,13 +33,14 @@ class _Ev:
 
 
 def _on(**kw):
-    env = {PB.ENV_END_AT_INK_HEAD: "1", PB.ENV_JOIN_BY_HEIGHT: "1"}
+    # the 2.369 arc-end flags landed ON 2026-12-01; this test is about the older behaviour, so they are pinned OFF explicitly
+    env = {PB.ENV_END_AT_INK_HEAD: "1", PB.ENV_JOIN_BY_HEIGHT: "1", **{PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}}
     env.update(kw)
     return mock.patch.dict(os.environ, env)
 
 
 def _off():
-    return mock.patch.dict(os.environ, {PB.ENV_END_AT_INK_HEAD: "0", PB.ENV_JOIN_BY_HEIGHT: "0"})
+    return mock.patch.dict(os.environ, {PB.ENV_END_AT_INK_HEAD: "0", PB.ENV_JOIN_BY_HEIGHT: "0", **{PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}})
 
 
 # ── (i) ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -82,8 +83,11 @@ def _bind(f, ink_head_read):
     us = {h["key"]: (h["usable"] or (ink_head_read and h["key"] == f["ink_head"])) for h in f["heads"] if not h.get("tip")}
     unread = [u for u in f["unread"] if not (ink_head_read and str(u.get("ordinal", "")) == "narrowed:" + f["ink_head"])]
     others = f["others"] or {"left": [], "right": []}
-    return PB.closest_binder({k: [tuple(p) for p in v] for k, v in others.items()})(
-        [dict(h) for h in f["heads"]], f["sp"], lambda k: us.get(k, True), f["end_pitch"], None, f["d"], unread)
+    # 2.369 r3's flag landed ON 2026-12-01: tile 18's "other unread ink" lies inside the arc's own traced line and is now the arc, not a note (pinned OFF
+    # here so this control keeps the 2.358 behaviour it was built for)
+    with mock.patch.dict(os.environ, {PB.ENV_OWN_END_NOT_A_NOTE: "0"}):
+        return PB.closest_binder({k: [tuple(p) for p in v] for k, v in others.items()})(
+            [dict(h) for h in f["heads"]], f["sp"], lambda k: us.get(k, True), f["end_pitch"], None, f["d"], unread)
 
 
 class TestTheEndBindsToTheInkHead:
