@@ -79,7 +79,7 @@ def _window(d: Dict[str, Any], win, rect, named, extra) -> Dict[str, Any]:
         if r["quantity"] != "claimed_area" or "value" not in r:
             continue
         v = r["value"]
-        if isinstance(v, list) and len(v) == 4 and v[2] >= x0 and v[0] <= x1 and v[3] >= y0 and v[1] <= y1:
+        if isinstance(v, list) and len(v) == 4 and all(isinstance(t, (int, float)) for t in v) and v[2] >= x0 and v[0] <= x1 and v[3] >= y0 and v[1] <= y1:
             dd = r.get("detail") or {}
             rows.append(dict(value=v, detail={k: dd.get(k) for k in ("owner", "unit", "standing", "source", "text", "space_page_px", "scope", "cell") if k in dd}))
     starts = [float(r["value"][0]) for r in d["rows"] if r["quantity"] == "staff_extent"]
