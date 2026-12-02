@@ -29,6 +29,9 @@ CASES = {c["label"]: c for c in DATA}
 def _bind(case, on, monkeypatch):
     monkeypatch.setenv(PB.ENV_END_BY_INK, "1" if on else "0")
     monkeypatch.setenv(PB.ENV_WRITE, "1")
+    # the 2.369 arc-end flags landed ON 2026-12-01; this test is about the older behaviour, so they are pinned OFF explicitly
+    for k, v in {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}.items():
+        monkeypatch.setenv(k, v)
     usable = {h["key"]: h["usable"] for h in case["heads"]}
     heads = [{k: v for k, v in h.items() if k != "usable"} for h in case["heads"]]
     others = {k: [tuple(p) for p in v] for k, v in (case["others"] or {}).items()}

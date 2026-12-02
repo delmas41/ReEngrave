@@ -3151,6 +3151,13 @@ def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]
     return [u for u in _UNREAD_MEMO["pages"][pg] if list(u.get("staff") or ()) == [home.system, home.staff]]
 
 
+def second_flag_holds_the_refusal(between: Sequence[str], between_full: Sequence[str], by: Dict[str, Dict[str, Any]], d: Dict[str, Any], side: Any) -> bool:
+    """ROADMAP 2.369 r2 (a), `OMR_ARC_SECOND_IS_NOT_BETWEEN`: the flag took every "between" head for an end's second, but a head the arc does NOT pass over (it stands on the arc's
+    far side, or the side is unknown) was never "a note under a slur" -- the OFF path refused that arc and the flag may not turn the refusal into a tie (Litolff tile 2, Sean:
+    ledger lines). True = keep the refusal `same_pitch_heads_between`."""
+    return bool(between_full) and not between and not (side in ("above", "below") and _heads_under_the_arc(between_full, by, d, side))
+
+
 def _heads_under_the_arc(keys: Sequence[str], by: Dict[str, Dict[str, Any]], d: Dict[str, Any], side: str) -> bool:
     """ROADMAP 2.305 r9: every head of `keys` stands on the arc's NOTES' side of the straight line joining its two ink ends (a cup, `below`: above that line;
     a cap, `above`: below it) -- the arc is drawn over those notes. False where any stands on the far side, or the ends are not known. No number."""
@@ -3369,6 +3376,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     by = {h["key"]: h for h in heads}
     hl, hr = by[lk], by[rk]
     between = _arc_claim.heads_between(hl, hr, between_pool, usable)
+    # ROADMAP 2.369 r2 (a): `OMR_ARC_SECOND_IS_NOT_BETWEEN` only turns "a slur over notes" into the tie it is; a refusal never becomes a write by it (Litolff tile 2, Sean: ledger lines)
+    between_full = _arc_claim.heads_between(hl, hr, between_pool, usable, seconds=False) if _arc_claim.second_not_between_enabled() else between
     cya, cyb = hl["cy"], hr["cy"]
     ea = eb = None
     if end_pitch:
@@ -3508,6 +3517,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
         b.update(kind="slur", rule="page_binding_same_pitch_notes_between")
     elif between:
         b["why"] = "same_pitch_heads_between"
+    elif second_flag_holds_the_refusal(between, between_full, by, d, b.get("side")):
+        b["why"] = "same_pitch_heads_between"          # 2.369 r2 (a): the head taken for a chord's second stands off the arc's notes' side -- not this flag's case; the refusal stands
     else:
         def acc(h):
             return _accidental_state(ev, (rows[h["key"]], h["cell"], h["cx"], h["cy"], h["w"], h["h"]))
@@ -6790,7 +6801,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         for crow in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=R.Subject.from_key(home)):
             if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
                 cells_[crow.subject.cell or 0] = (float(crow.value[0]), float(crow.value[2]))
-        binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_)
+        binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_, ink_ends=not ws)
         b = _page_binding(ev, None, page_run=(d, home, "page_arc/%s" % r.id, r.id,
                                               lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
         # ROADMAP 2.305 r9 (page-facts: an arc is OVER its notes): which ends name no note of this staff because this staff's notes stand on the arc's far side
@@ -6814,7 +6825,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             # box's owner (or the run's own nearest-staff row) stand on the arc's FAR side -- that staff's notes are not this ink's (Litolff p13 run 31: the cup under
             # the upper staff's tie bound to the lower staff's twin-tie heads, 3.4 sp below its ends). The arc's own side names the other staff: bind there, ONCE; the
             # same binder decides or abstains. Only detector boxes owned by that staff are this run's witnesses (a box of the first staff keeps its own arc).
-            binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2)
+            binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2, ink_ends=not ws)
             b2 = _page_binding(ev, None, page_run=(d, near, "page_arc/%s" % r.id, r.id,
                                                    lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder2, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
             entry["owner_far_side"] = {"home": home, "ends": far}
@@ -6836,7 +6847,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         by_ink = {s_: (b[s_] or {}).get("reached") for s_ in ("left", "right") if (b[s_] or {}).get("by_ink")}
         if by_ink:
             entry["by_ink"] = by_ink          # ROADMAP 2.338: which ends the ink rule bound, and what ink each reached
-        if b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and by_ink and PB.end_by_ink_enabled():
+        if b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and by_ink and PB.any_end_by_ink():
             # ROADMAP 2.338 (the rule's boundary, named both ways: a tie sits beside the ONE head it ties, level with it; a slur covers the chord):
             #  * an end the ink rule bound by a chord member no reader read is no tie's end -- the tie's ONE head is the unread one, and the read member
             #    it is written on may read "same" while the arc is a slur over the chord;

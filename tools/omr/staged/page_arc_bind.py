@@ -77,6 +77,48 @@ def end_by_ink_enabled() -> bool:
     return _on(ENV_END_BY_INK)
 
 
+# ── ROADMAP 2.369 r2 (b): A SLUR THAT STOPS AT A STEM STOPS AT THAT NOTE ──────────────────────────────────────────────────────────────────────
+#
+# THE RULE (ours, a musician's words; it is the `end_far_beyond_head` half of 2.338's rule, alone): a slur or tie ends where its ink ends; where that ink touches
+# a note's STEM (a slur drawn on the stem side) or its head, the arc ends at that note, however far the stem runs from the head's middle. NEVER: an end over blank
+# paper (no stem or head ink at it) binds nothing; never the other half of 2.338 (two notes equally near, unread ink at the end: those refusals stand); a refused end
+# says how near the ink came (`reach_spaces`). A tie whose end reached a chord member nobody read stays unwritten (`ownership`, the same hold as 2.338).
+#
+# THE CAUSE (2.369 r2 step 0, Sean's 48): of the 8 whole arcs refused `end_far_beyond_head`, the ink of 5 ends AT A STEM (0.1-0.8 sp, crop-checked: l1, l4, l10,
+# b10, b18) -- the refusal measured from the head's BOX CENTRE (2.0 sp), and a slur on the stem side of a long stem stands 3-4 sp from it. The other 3 stop 1.2-3.2 sp
+# from any ink (a trace cut at a dynamic, a stem pair): they stay refused. 2.338 also asked the two-columns and unread-ink refusals again by ink; this flag does not.
+ENV_END_AT_STEM_INK = "OMR_ARC_END_AT_STEM_INK"
+
+
+def end_at_stem_ink_enabled() -> bool:
+    """`OMR_ARC_END_AT_STEM_INK` (ROADMAP 2.369 r2 (b)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return _flag_on(ENV_END_AT_STEM_INK)
+
+
+def far_end_by_ink() -> bool:
+    """The `end_far_beyond_head` refusal asked again by the ink the end reaches: 2.338's flag or this one."""
+    return end_by_ink_enabled() or end_at_stem_ink_enabled()
+
+
+# ROADMAP 2.369 r2 (d): the `two_columns_at_end` half of 2.338 alone. THE RULE (ours): where an arc's end stands between two notes, it belongs to the one whose head or stem
+# ink it touches; if it touches both, or neither, we do not choose. NEVER: a note chosen because it stands a little nearer (the refusal stands unless one note's ink is reached
+# and the other's is clearly farther -- `settle_by_ink`, the binder's own 0.5 sp margin). THE CAUSE (step 0, Sean's 48): 4 whole arcs stop at `two_columns_at_end` (Litolff 14, 15,
+# 16, Brahms 18 right); the end is measured to each note's head centre, and the two centres stand within 0.5 sp of each other as seen from it. Measured from the ink the
+# arc touches ONE of them within 1.0 sp, the other clearly farther, for Brahms 18 only (0.37 sp against 1.65 sp); for the other three no one note stands out so (they stay
+# refused) -- one of the 4 whole arcs, and only together with the far-end flag (its left end is `end_far_beyond_head`).
+ENV_END_AT_REACHED_COLUMN = "OMR_ARC_END_AT_REACHED_COLUMN"
+
+
+def end_at_reached_column_enabled() -> bool:
+    """`OMR_ARC_END_AT_REACHED_COLUMN` (ROADMAP 2.369 r2 (d)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return _flag_on(ENV_END_AT_REACHED_COLUMN)
+
+
+def any_end_by_ink() -> bool:
+    """An end bound by ink is written under the chord-member hold (`ownership`): any of the three flags."""
+    return end_by_ink_enabled() or end_at_stem_ink_enabled() or end_at_reached_column_enabled()
+
+
 # ── ROADMAP 2.358 (i): AN ARC ENDS AT A NOTE THE PAGE INK READ ───────────────────────────────────────────────────────────────────────────────
 #
 # THE RULE (ours, put in a musician's words): an arc's end rests on the note it reaches, and a note the file writes is a note an arc may end at --
@@ -138,6 +180,54 @@ ENV_NO_DETECTOR_BOX = "OMR_ARC_NEEDS_NO_DETECTOR_BOX"
 def needs_no_detector_box() -> bool:
     """`OMR_ARC_NEEDS_NO_DETECTOR_BOX` (ROADMAP 2.369), default ON since 2026-11-30 (an explicit 0/false/no/off/empty disables)."""
     return os.environ.get(ENV_NO_DETECTOR_BOX, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+# ── ROADMAP 2.369 r3 (a): THE ARC'S OWN END IS THE ARC, NOT A NOTE ───────────────────────────────────────────────────────────────────────────
+#
+# THE RULE (ours, in a musician's words): ink the arc's own line runs through is the arc -- the thick tip of a tie or slur where it meets a stem or comes
+# down beside its note is never "a note nobody read" standing at its end. NEVER: a blob beside the line (a head the arc stops short of, a barline crossing
+# a staff line) is set aside by this -- only ink whose centre lies inside the arc's own traced line at that x; never a head a box was drawn on (narrowed
+# heads, ledger columns and other staves' notes are not touched).
+#
+# THE CAUSE (2.369 r3, Sean's 48 scored from the file): 4 of his whole arcs (Brahms 3, 8, 13, 24) stay unwritten at `unread_ink_at_end`, and in all four
+# the "unread note" is the arc's own end blob -- its centre 0.05-0.18 spaces from the traced line (line half-width 0.16-0.19), touching a stem. The
+# guard (`arc_claim.unread_head_ink`) leaves out ink a CLAIM holds, and an unwitnessed run files no claim on its own strokes: the arc never took its own
+# ink, so the next reader took it for a note. The two Litolff cases at the same reason (5, 23) are barline/staff-line junctions 1.3 spaces off the line:
+# another cause, untouched. Acts only on runs no detector box witnesses (`ink_ends`, as the r2 flags: no arc the old path wrote is moved).
+ENV_OWN_END_NOT_A_NOTE = "OMR_ARC_OWN_END_IS_NOT_A_NOTE"
+#: spaces beyond the traced line's own half-width that still count as "inside the line" (the trace is sampled every few px; a tip thickens)
+OWN_LINE_SLACK_SPACES = 0.1
+
+
+def own_end_not_a_note_enabled() -> bool:
+    """`OMR_ARC_OWN_END_IS_NOT_A_NOTE` (ROADMAP 2.369 r3 (a)), default ON since 2026-12-01 (deny-list; `=0` opts out)."""
+    return _flag_on(ENV_OWN_END_NOT_A_NOTE)
+
+
+def on_own_line(u: Dict[str, Any], trace: Sequence[Sequence[float]], sp: float) -> bool:
+    """Whether the unread blob `u` (`cx`, `cy`) lies inside the arc's own traced line: the trace row nearest its x (within half a space) has its y band
+    (`[x, y_top, y_bottom]`, the line's measured thickness) around the blob's centre, give or take `OWN_LINE_SLACK_SPACES`."""
+    if not trace or sp <= 0:
+        return False
+    row = min(trace, key=lambda r: abs(float(r[0]) - float(u["cx"])))
+    if abs(float(row[0]) - float(u["cx"])) > 0.5 * sp:
+        return False
+    slack = OWN_LINE_SLACK_SPACES * sp
+    return float(row[1]) - slack <= float(u["cy"]) <= float(row[2]) + slack
+
+
+def not_own_line(unread: Optional[Sequence[Dict[str, Any]]], trace: Sequence[Sequence[float]], sp: float) -> Optional[List[Dict[str, Any]]]:
+    """`unread` without the page-ink blobs that are the arc's own line (`on_own_line`). Another staff's notes, ledger columns and heads held in doubt
+    (`narrowed:` items, a box was drawn there) are kept whatever their place."""
+    if unread is None:
+        return None
+    out = []
+    for u in unread:
+        blob = not u.get("other_staff") and not u.get("ledger") and not str(u.get("ordinal", "")).startswith("narrowed:")
+        if blob and on_own_line(u, trace, sp):
+            continue
+        out.append(u)
+    return out
 
 
 def pair_by_height(rights: Sequence[Dict[str, Any]], lefts: Sequence[Dict[str, Any]]) -> List[Tuple[int, int]]:
@@ -494,7 +584,7 @@ def far_side_ends(b: Dict[str, Any], d: Dict[str, Any], box_of: Any) -> List[str
     return far
 
 
-def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None):
+def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None, ink_ends: bool = True):
     """The `binder` `ownership._page_binding(page_run=...)` takes. Each end binds by Sean's rule (2026-11-15; `arc_claim._bind_end_by_rule`, ROADMAP 2.305 r6): the CLOSEST
     usable note of the staff, measured from where the ink ends, in either direction and with no reach number; two columns about equally near abstain; head-shaped ink no
     reader has read standing at the end at least about as near -> `unread_ink_at_end`; the half of an arc (`others`: the facing ends of the staff's other runs) stays
@@ -506,8 +596,20 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
     def binder(heads: List[Dict[str, Any]], sp: float, usable: Any, end_pitch: bool, alt: Any, d: Dict[str, Any],
                unread: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
         by_ink = end_by_ink_enabled()          # ROADMAP 2.338
+        # ROADMAP 2.369 r2 (b)/(d): the two narrow ink-end flags act only where `ink_ends` (the caller: a run NO detector box witnesses, so no arc the old path wrote is replaced or
+        # withdrawn -- measured: on a witnessed run they moved a tie to a chord's other note and held a printed tie's kind unread, Litolff p9 run 8 and p5 run 58). 2.338's flag is unchanged.
+        col_ink = ink_ends and end_at_reached_column_enabled()          # the `two_columns_at_end` half
+        far_ink = end_by_ink_enabled() or (ink_ends and end_at_stem_ink_enabled())          # ROADMAP 2.338 / 2.369 r2 (b): the `end_far_beyond_head` half
         side = AC.curve_side(d.get("trace"), sp)
         b = {"left": None, "right": None, "side": side, "by_rule": True}
+        width_sp = (float(d.get("x_right_ext", d["x_right_page"])) - float(d.get("x_left_ext", d["x_left_page"]))) / sp if sp > 0 else 0.0
+        if ink_ends and own_end_not_a_note_enabled() and unread and width_sp >= MIN_PIECE_SP:
+            # ROADMAP 2.369 r3 (a): the arc's own end blob is the arc, not an unread note at its end (a stretch under `MIN_PIECE_SP` is a tail, not an arc:
+            # its "own line" may be nothing but the blob -- measured, Litolff p15 run 053314, a 2.7-space stroke under a chord written as a slur)
+            kept = not_own_line(unread, d.get("trace") or (), sp)
+            if len(kept) != len(unread):
+                b["own_line_ink"] = len(unread) - len(kept)
+            unread = kept
         for s_, sgn, xk, yk in (("left", -1, "x_left_page", "y_left_page"), ("right", +1, "x_right_page", "y_right_page")):
             ex = float(d[xk])
             if not any((h["cx"] - ex) * sgn > -HEAD_BEHIND_END_SPACES * sp and (usable is None or usable(h["key"])) for h in heads) \
@@ -537,7 +639,8 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     if on is not None:
                         b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "was_two_columns": sorted(cand),
                                  "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
-            if by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END):
+            if (by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END)) \
+                    or (col_ink and b[s_].get("unbound") == "two_columns_at_end"):
                 # ROADMAP 2.338: the refusal asked again by ink -- exactly one note's head or stem ink reached (two columns), or the note reached and the
                 # unread ink not (unread ink at the end); otherwise the refusal stands
                 got = settle_by_ink(b[s_], heads, d, s_, sp, usable, unread)
@@ -583,7 +686,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # a stem's tip (the 2.75 rule) is a candidate in its own right and is exempt.
                 beyond = ((ey - hd["cy"]) if side == "below" else (hd["cy"] - ey) if side == "above" else abs(ey - hd["cy"])) / sp
                 if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip"):
-                    reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if by_ink else None
+                    reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if (by_ink or far_ink) else None
                     if reach is not None and reach[0] <= INK_REACH_SPACES:
                         # ROADMAP 2.338: far from the head's box centre, but the ink reaches the note -- its stem (a slur at the stem side), its head's ink,
                         # or a member of its chord nobody read (the chord is reached; `adjudicate_page_arc_binding` never lets such an end make a tie)
@@ -604,6 +707,15 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     b[s_]["outside_window"] = True          # the head stands outside 2.166's window: the end "stops short" (or overshoots) and the closest-note rule bound it
         if b["left"].get("head") is not None and b["left"].get("head") == b["right"].get("head"):
             b["left"] = b["right"] = {"unbound": "one_head_both_ends", "candidates": [b["left"]["head"]], "margin_spaces": None}
+        if b.get("own_line_ink"):
+            # ROADMAP 2.369 r3 (a), its hold: the guard this rule relaxes also kept the run from binding its OTHER end; where an end then binds a note farther from
+            # the ink than the ink's reach (`END_REACH_SPACES`, arcs-r2 fix 4's own hold) the note it would end at was not read -- cannot tell, never the far note
+            # (measured: Brahms p16 run 072942, Sean's slur tile 13, the stop bound 9.7 spaces past the ink to the next bar's note; its own note is fused to a barline)
+            for s_ in ("left", "right"):
+                # (an end the ink itself reaches -- `by_ink`, its stem or head touched -- is at its note however far the head's centre stands)
+                if b[s_].get("head") is not None and not b[s_].get("by_ink") and float(b[s_].get("distance_spaces") or 0.0) > END_REACH_SPACES:
+                    b[s_] = {"unbound": "far_note_after_own_line", "candidates": [b[s_]["head"]],
+                             "margin_spaces": round(END_REACH_SPACES - float(b[s_]["distance_spaces"]), 3)}
         return b
     return binder
 
