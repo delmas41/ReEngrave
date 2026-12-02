@@ -110,7 +110,7 @@ class TestTheSliverOnTheBarlinesEdgeP8:
 
     def test_no_piece_ink_is_given_back_to_a_rect_with_no_piece_against_the_rule(self):
         pm, _meta = _page_map("p8_sliver")
-        got = PL.piece_ink(pm, [], self.BOX, with_structure=True) if False else PL.piece_ink(pm, None, self.BOX, with_structure=True)
+        got = PL.piece_ink(pm, None, self.BOX, with_structure=True)
         # whatever pieces stand there, the rule is never handed whole to one that only lies near it
         assert got["given_back"].sum() < 0.5 * PL.label_share(pm, self.BOX)["barline"]
 
@@ -153,3 +153,40 @@ class TestTheCutKeepsWhatItTook:
         gained = int((yes["ink"] & ~no["ink"]).sum())
         assert 0 < gained < 10 * 4                                           # the pad pixels beside it, never the rule's whole width
         assert int(((st.bits & PS.BARLINE_BIT) > 0).sum()) == took[0]["ys"].size   # the label layer still holds the whole rule
+
+
+class TestTheReplaysPureParts:
+    """`claim_order_replay`: the order the header readers are called in, and the row comparison/merge (drawn rows; the page controls are in the FINDINGS)."""
+
+    def test_the_readers_are_called_in_claim_orders_order(self):
+        from tools.omr.staged import claim_order as CO
+        from tools.omr.staged import claim_order_replay as RP
+        order = RP.reader_order()
+        assert sorted(order) == sorted(RP.REREAD)
+        assert order == [c.reader for c in CO.CLAIM_ORDER if c.reader in RP.REREAD]
+
+    def _row(self, i, x, owner="clef"):
+        return {"id": "obs:%d" % i, "subject": "staff/1/0/0", "quantity": "claimed_area", "value": "k", "reader": "cv_claimed_register", "frame": "page",
+                "score": None, "detail": {"owner": owner, "x": x, "owner_row": "obs:1"}, "basis": []}
+
+    def test_equal_rows_are_equal_whatever_the_ids_and_a_changed_value_is_reported(self):
+        from tools.omr.staged import claim_order_replay as RP
+        old = {"observations": [self._row(3, 10)], "abstentions": []}
+        same = RP._compare([("cv_claimed_register", "claimed_area", "clef")], old, [self._row(90, 10)])
+        assert same["all_equal"]
+        diff = RP._compare([("cv_claimed_register", "claimed_area", "clef")], old, [self._row(90, 11)])     # the planted change: the control can fail
+        assert not diff["all_equal"] and diff["pairs"]["cv_claimed_register:claimed_area:clef"]["first_differences"][0]["diff"][0][0] == "/detail/x"
+
+    def test_a_reread_that_changes_nothing_gives_back_the_saved_rows_with_their_own_ids(self):
+        from tools.omr.staged import claim_order_replay as RP
+        from tools.omr.staged.review import rerun as RR
+        other = self._row(1, 5, "bracket")
+        old_row = self._row(3, 10)
+        keep = {"observations": [other], "abstentions": []}
+        rec = {"observations": [other, old_row], "abstentions": []}
+        fresh = {"observations": [dict(other), self._row(2, 10)], "abstentions": []}
+        out, info = RP._merge(rec, keep, {"observations": [old_row], "abstentions": []}, fresh, {"obs:1": "obs:1"}, RR)
+        assert [r["id"] for r in out["observations"]] == ["obs:1", "obs:3"] and info["verbatim"] == 1 and info["new_ids"] == 0
+        fresh["observations"][1] = self._row(2, 99)                                                    # a changed row is the fresh one, numbered after every saved id
+        out, info = RP._merge(rec, keep, {"observations": [old_row], "abstentions": []}, fresh, {"obs:1": "obs:1"}, RR)
+        assert info["new_ids"] == 1 and out["observations"][-1]["id"] == "obs:4" and out["observations"][-1]["detail"]["x"] == 99
