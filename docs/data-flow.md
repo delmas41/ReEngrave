@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 148 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 243 flag predicates; 29 record calls this map cannot resolve.
+Today: 148 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 245 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -77,6 +77,7 @@ The sign at a staff's start (and where it changes) that says which line is which
 - **read by EXPORT** (3): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
 - **read by tools** (1): `staff_family.py:families_of_record`
 - **written** (declared): `<clef>` at the start and at each change; a clef it cannot read leaves its bars red and their heads unwritten.
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Key signature -- `--mark key`
@@ -94,6 +95,7 @@ The sharps or flats after the clef, in their fixed order.
 - **read by INFER** (3): `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:part_key_census`
 - **read by EXPORT** (2): `export.py:_place_notes`, `export.py:build`
 - **written** (declared): `<key>`; the sounding `<alter>` of every note follows it.
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Time signature -- `--mark meter`
@@ -111,7 +113,7 @@ The two numbers (or C) that say how long a bar is.
 - **read by INFER** (6): `infer rule collapse_narrowed_by_bar`, `inferences.py:_missed_dot_basis`, `inferences.py:_missed_dot_guesses`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`
 - **read by EXPORT** (3): `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
 - **written** (declared): `<time>`; a change holds until the printed return.
-- **flags on its readers' paths** (as the code resolves them today): `gather._meter_ocr_at_bar_enabled()=OFF`, `positions.positions_enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather._meter_ocr_at_bar_enabled()=OFF`, `header_ink.enabled()=OFF`, `page_pass.ledger_enabled()=OFF`, `positions.positions_enabled()=OFF`
 - **open gaps** (2):
   - STARVED: `meter_ocr_at_bar` is read and every row that would file it is behind an off flag: gather.py:gather_meter_ocr_at_bars (after `if not _meter_ocr_at_bar_enabled(): return` (True by default))
   - OFF_FLAG: `meter_glyph_position` is filed only by code off by default, and nothing reads it
@@ -125,6 +127,7 @@ The clef-key-meter block at the start of each staff, claimed as one area.
 - **claims**: `leading_column` (stroke-owner tier 1 of 8, claim order 2 of 13 (barline_bracket)) OWNS its ink (a later box on it is refused); filed by `gather.py:gather_claimed_register`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **written** (declared): nothing of its own: it keeps other readers off the header's ink.
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Notehead -- `--mark notehead`
@@ -144,7 +147,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **read by EXPORT** (15): `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_not_a_head_owned_elsewhere`, `export.py:_notehead_page_boxes`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_plan_relocation` +7 more
 - **read by tools** (2): `bar_length.py:bar_length`, `head_extent.py:refused_as_head`
 - **written** (declared): one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented.
-- **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `second_hollow.enabled()=OFF`, `stem_end_heads.ink_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=OFF`, `second_hollow.enabled()=OFF`, `stem_end_heads.ink_enabled()=ON`
 - **old readers beside it** (declared; running derived): `gather.py:cluster_marks` still runs; `page_marks.py:link` still runs
 - **open gaps** (3):
   - STARVED: `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
@@ -181,7 +184,7 @@ The vertical line on a head; up on the right, down on the left.
 - **read by EVALUATE** (4): `consequences.py:_on_one_stem`, `consequences.py:_voice_count`, `consequences.py:share_stem_value`, `rule share_stem_value`
 - **read by EXPORT** (3): `export.py:_stem_boxes_by_cell`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`
 - **written** (declared): `<stem>` direction; every note on one stem shares one value.
-- **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `page_stems.enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=OFF`, `page_stems.enabled()=OFF`
 - **open gaps** (3):
   - UNREAD: `beam_stem_levels` is filed and read by no stage
   - OFF_FLAG: `page_stem` is filed only by code off by default, and nothing reads it
@@ -202,7 +205,7 @@ The thick bar joining stems; each beam halves the value.
 - **read by INFER** (9): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline` +1 more
 - **read by EXPORT** (6): `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_from_written_events`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:guess_of`, `export.py:head_ink_guess_of`
 - **written** (declared): `<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count cannot settle is narrowed and marked.
-- **flags on its readers' paths** (as the code resolves them today): `page_beams.enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `page_beams.enabled()=OFF`, `page_pass.ledger_enabled()=OFF`
 - **open gaps** (3):
   - UNREAD: `beam_stem_join` is filed and read by no stage
   - OFF_FLAG: `page_beam` is filed only by code off by default, and nothing reads it
@@ -270,7 +273,7 @@ A sharp, flat or natural in front of a head.
 - **read by EVALUATE** (3): `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `rule apply_printed_accidental`
 - **read by EXPORT** (2): `export.py:_accidental_census`, `export.py:_has_printed_accidental`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
-- **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Tie and slur -- `--mark arc`
@@ -288,7 +291,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
 - **read by EXPORT** (5): `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_arc_plan`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`, `export.py:_record_tie_pairs`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
-- **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.ledger_enabled()=OFF`
 - **old readers beside it** (declared; running derived): `arcs_system.py:gather_system_arcs` still runs, files only it: `system_arc`; `gather.py:gather_arc_claim` still runs; `adjudicate_arc_owner` still runs, files only it: `arc_owner`; `adjudicate_arc_kind` still runs, files only it: `arc_kind`; `adjudicate_tie_pair` still runs, files only it: `tie_pair`
 - **open gaps** (9):
   - OLD_FEEDS: old tie and slur reader `arcs_system.py:gather_system_arcs` still runs; what only the old path files (`system_arc`) is read by 3 later function(s)
@@ -355,7 +358,7 @@ A printed word in the music: legato, Allegro con brio.
 - **read by EVALUATE** (3): `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`, `rule pair_word_and_dynamic`
 - **read by EXPORT** (3): `export.py:_other_mark_boxes`, `export.py:_place_direction_words`, `export.py:to_musicxml`
 - **written** (declared): `<words>`: plain, blue when GUESSED, red when UNREAD.
-- **flags on its readers' paths** (as the code resolves them today): `gather._scan_gate_enabled()=OFF`, `gather.direction_text_enabled()=ON`, `positions.positions_enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather._scan_gate_enabled()=OFF`, `gather.direction_text_enabled()=ON`, `page_pass.ledger_enabled()=OFF`, `positions.positions_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Articulation -- `--mark articulation`
@@ -406,6 +409,7 @@ A slash through a stem that repeats the note.
 - **hands on** (facts): `stem_slash`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **read by ADJUDICATE** (2): `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/notehead_precision.py:_slash_read_under_box`
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Tuplet -- `--mark tuplet`
@@ -450,6 +454,7 @@ The bracket or brace that groups staves at the left.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_group_symbol` -> `group_symbol`; `adjudicate_staff_group` -> `staff_group`
 - **read by ADJUDICATE** (4): `adjudicators/identity.py:_constrained_slots`, `adjudicators/ownership.py:adjudicate_pedal_owner`, `adjudicators/structure.py:grand_staff_partner_staff`, `adjudicators/text.py:_canonical_grand_staff_owner`
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Repeat and ending -- `--mark repeat`
@@ -494,6 +499,7 @@ The name in the left margin that says which part a staff is.
 - **read by EXPORT** (1): `export.py:build`
 - **read by tools** (1): `staff_family.py:families_of_record`
 - **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted.
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Staff and system -- `--mark staff`
@@ -544,7 +550,7 @@ Marks the file does not yet write in full.
 Every stroke on the page, before it is any mark; who owns each stroke.
 
 - **found from**: box, box+ink, ink, record
-- **readers** (GATHER): `gather.py:gather_ink` [ink] runs; `gather.py:gather_cell_ink_pieces` [ink] runs; `gather.py:gather_stroke_map` [ink] runs; `gather.py:gather_glyph_strokes` [box+ink] runs; `page_strokes.py:gather_page_strokes` [ink] runs; `gather.py:_file_ink_claim` [record] runs; `page_claim_names.py:gather_page_claim_names` [record] OFF by default; `page_claim_names.py:gather_page_claim_boxes` [box] runs
+- **readers** (GATHER): `gather.py:gather_ink` [ink] runs; `gather.py:gather_cell_ink_pieces` [ink] runs; `gather.py:gather_stroke_map` [ink] runs; `gather.py:gather_glyph_strokes` [box+ink] runs; `page_strokes.py:gather_page_strokes` [ink] runs; `gather.py:_file_ink_claim` [record] runs; `page_claim_names.py:gather_page_claim_names` [record] OFF by default; `page_claim_names.py:gather_page_claim_boxes` [box] runs; `header_ink.py:after` [record] OFF by default
 - **claims**: nothing
 - **hands on** (facts): `cell_ink_pieces`, `glyph_strokes`, `ink`, `page_stroke`, `stroke`, `stroke_owner`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
@@ -555,7 +561,7 @@ Every stroke on the page, before it is any mark; who owns each stroke.
 - **read by EXPORT** (1): `export.py:_stroke_owner_census`
 - **read by tools** (2): `trace.py:empty_claims`, `trace.py:funnel`
 - **written** (declared): nothing of its own: it decides which mark each stroke belongs to.
-- **flags on its readers' paths** (as the code resolves them today): `hairpin_reach.enabled()=ON`, `page_claim_names.enabled()=OFF`, `page_claim_names.rests_enabled()=ON`, `page_strokes.claims_on()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `hairpin_reach.enabled()=ON`, `header_ink.enabled()=OFF`, `page_claim_names.enabled()=OFF`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=OFF`, `page_strokes.claims_on()=ON`
 - **open gaps**: none derived
 
 ### Detector boxes (every mark) -- `--mark box`
@@ -798,7 +804,7 @@ Which edition and movement this is; scanned or engraved.
 ### `claimed_area` (Q.CLAIMED_AREA) -- LIVE
 
 - `claimed_area` filed by: GATHER `gather.py:gather_barline_claim`, GATHER `gather.py:gather_meter_object`, GATHER `gather.py:_file_ink_claim`, GATHER `gather.py:gather_arc_claim`, GATHER `gather.py:gather_hairpin_claim`, GATHER `gather.py:gather_claimed_register`, GATHER `gather.py:gather_key_signature_claim`, GATHER `gather.py:gather_key_object`, GATHER `gather.py:gather_clef_slot_claim`, GATHER `gather.py:gather_clef_pagewide`, GATHER `gather.py:_gather_clef_header_by_ink`, GATHER `gather.py:gather_page_claims._file`, GATHER `page_accidental_ink.py:gather_page_accidental_ink`, GATHER `page_claim_names.py:gather_page_claim_boxes`, GATHER `page_heads.py:file_one_claims`, GATHER `page_tremolo.py:gather_page_tremolo`
-- `claimed_area` filed OFF by default: `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))
+- `claimed_area` filed OFF by default: `header_ink.py:after` (after `if not enabled() or fn_name not in FILES: return` (True by default)); `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))
 - `claimed_area` abstained by (not a producer): `gather.py:_file_ink_claim`, `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_arc_claim`, `gather.py:gather_barline_claim`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_hairpin_claim`, `gather.py:gather_key_object`, `gather.py:gather_meter_object`, `gather.py:gather_page_claims`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` declared in `wants` (not a read): `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_clef`, `adjudicate_duration`, `adjudicate_flag_is_not_a_flag`, `adjudicate_key_signature`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_stroke_owner`, `adjudicate_system_key`, `adjudicate_wedge_anchor`
 - `claimed_area` read by GATHER: `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_key_object`, `gather.py:gather_key_signature_claim`, `gather.py:gather_page_claims`, `page_accidental_ink.py:earlier_claims`, `page_accidental_ink.py:earlier_owners`, `page_accidental_ink.py:header_claims`, `page_arcs.py:gather_page_arcs`, `page_claim_names.py:gather_page_claim_boxes`, `page_heads.py:file_one_claims`
@@ -806,7 +812,8 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by EVALUATE: `consequences.py:_clef_candidates`, `consequences.py:_clef_changes`
 - `claimed_area` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
+- `claimed_area` read by tools: `page_ledger.py:GatherLedger.absorb`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `header_ink.py:_companions`, `header_ink.py:after`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
