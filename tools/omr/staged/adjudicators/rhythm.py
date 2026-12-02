@@ -8981,12 +8981,62 @@ def _whole_rest_ink_read(ev: Evidence) -> Tuple[Optional[str], Dict[str, Any]]:
     return None, info
 
 
+# ROADMAP 2.384 (flag `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE`, default OFF). STAGED ADJUDICATE.
+# CAUSE (Sean 2026-12-02, tiles 1, 3, 19 of out/print/not-notes-2384: three whole rests, each refused and then written as a pitched quarter): the
+# decision asks WHERE a whole rest hangs against one slot (under the 4th line, 5.5 +- 1) measured on the STAFF-WIDE lines (`_staff_step`), and how
+# TALL the detector's box is (<= 0.84 sp). A whole rest DISPLACED to another line (a second voice: Litolff p6 hangs under the 2nd line from the
+# bottom and under the bottom line; DECISIONS 2026-10-09 "a whole rest hanging off the bottom line") fails the slot; the same block beside a line
+# whose thickness the box takes in (Litolff p8: box 0.89 sp, ink 0.44) fails the height. On Litolff p6 0/0/9/1 the staff-wide lines put the block
+# 1.5 steps from where the bar's OWN lines at that x put it (0.94 against -0.6). What a whole rest IS is not a slot: it hangs from a line. 2.257 r2
+# reads that for a detector restWhole (`_rest_hangs_from_own_line`, page-wide lines); here it is read for a notehead-boxed block on the cell's own
+# grid (`Q.NOTEHEAD_STAFF_POSITION`: the box centre on the bar's own five lines; a position the reader moved to an ink or hole centre is NOT used).
+WHOLE_REST_LOCAL_HANG_ENV = "OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE"
+#: the five lines, as half-steps from the TOP line (the frame of `Q.NOTEHEAD_STAFF_POSITION`)
+_FIVE_LINES = (0.0, 2.0, 4.0, 6.0, 8.0)
+#: position-row detail keys that say the position is of the box's centre and nothing else
+_PLAIN_POSITION_KEYS = {"residual", "rounded"}
+
+
+def whole_rest_local_hang_enabled() -> bool:
+    return os.environ.get(WHOLE_REST_LOCAL_HANG_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool, Dict[str, Any]]:
+    """A flat block that HANGS from one of its own bar's five lines: its top edge on the line (within `WHOLE_REST_HANG_TOL_SP`), its bottom edge in the
+    space below (further than that from every line), as wide as 2.257's rest window. Never a block whose two edges both stand on lines (a head in a
+    space), never one with no local position, never one whose position was moved off the box centre."""
+    rows = ev.rows(Q.NOTEHEAD_STAFF_POSITION)
+    if not rows:
+        return False, {"local_hang": "no_local_position"}
+    r = rows[-1]
+    if set((r.detail or {}).keys()) - _PLAIN_POSITION_KEYS:
+        return False, {"local_hang": "position_not_of_the_box_centre"}
+    try:
+        p = float(r.value)
+        half_px = float(spacing) / 2.0
+        h_px = float(page_box[3]) - float(page_box[1])
+        w_sp = (float(page_box[2]) - float(page_box[0])) / float(spacing)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return False, {"local_hang": "no_local_position"}
+    if half_px <= 0 or h_px <= 0:
+        return False, {"local_hang": "no_local_position"}
+    top, bot = p - h_px / 2.0 / half_px, p + h_px / 2.0 / half_px
+    dt = min(abs(top - ln) for ln in _FIVE_LINES) / 2.0          # staff spaces
+    db = min(abs(bot - ln) for ln in _FIVE_LINES) / 2.0
+    h_sp = h_px / float(spacing)
+    ok = (WHOLE_REST_HANG_W_SP[0] <= w_sp <= WHOLE_REST_HANG_W_SP[1]
+          and WHOLE_REST_HANG_H_SP[0] <= h_sp <= WHOLE_REST_HANG_H_SP[1]
+          and dt <= WHOLE_REST_HANG_TOL_SP and db > WHOLE_REST_HANG_TOL_SP)
+    return ok, {"local_hang": "hangs" if ok else "not_hanging", "local_top_edge_sp": round(dt, 3), "local_bottom_edge_sp": round(db, 3),
+                "local_position": round(p, 3), "local_w_sp": round(w_sp, 2), "local_h_sp": round(h_sp, 2)}
+
+
 @decision(
     quantity=Q.NOTEHEAD_IS_A_WHOLE_REST,
     composed_from=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.REST),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.REST,
-           Q.HEAD_INK, Q.HEAD_STEM_REACH, Q.NOTEHEAD_STEM_CROSS_INK),
+           Q.HEAD_INK, Q.HEAD_STEM_REACH, Q.NOTEHEAD_STEM_CROSS_INK, Q.NOTEHEAD_STAFF_POSITION),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("shape_and_position_agree", "not_rest_shaped",
              "not_where_a_whole_rest_can_hang", "no_page_frame",
@@ -9087,13 +9137,18 @@ def adjudicate_notehead_is_a_whole_rest(ev: Evidence) -> Ruling:
                               "aspect": round(aspect, 3),
                               "staff_step": round(step, 3)}
 
-    if not _rest_shaped(h, aspect):
+    local_hang = False
+    if whole_rest_local_hang_enabled() and whole_rest_from_ink_enabled():
+        # 2.384: needs the ink read below (a stem, a hollow head or a tall ink still veto), so it is never asked without it
+        local_hang, _lh = _hangs_from_local_line(ev, page_box, spacing)
+        detail.update(_lh)
+    if not _rest_shaped(h, aspect) and not local_hang:
         return Ruling(value=False, reason="not_rest_shaped",
                       used=tuple(used), detail=detail)
 
     at_the_slot = abs(step - WHOLE_REST_STEP) <= WHOLE_REST_STEP_TOLERANCE
     neighbour = None
-    if not at_the_slot:
+    if not at_the_slot and not local_hang:
         # ⚠️ THE SAME STAFF'S OTHER BARS, never another staff's. A staff two
         # rows down is a different part with its own registration error and
         # its own music, so its rests say nothing about this one.
@@ -9126,8 +9181,8 @@ def adjudicate_notehead_is_a_whole_rest(ev: Evidence) -> Ruling:
                 used.append(b.id)
                 break
 
-    if at_the_slot or neighbour is not None:
-        detail["witness"] = "slot" if at_the_slot else "neighbouring_bar"
+    if at_the_slot or neighbour is not None or local_hang:
+        detail["witness"] = "slot" if at_the_slot else "neighbouring_bar" if neighbour is not None else "hangs_from_local_line"
         if neighbour is not None:
             detail["neighbour"] = neighbour
         if whole_rest_stem_rule_enabled() or whole_rest_from_ink_enabled():
