@@ -179,6 +179,12 @@ def gather_geometry(log: Log, pws: Any) -> Dict[int, Tuple[int, int]]:
     return local
 
 
+def _header_ink_left(binary: Any, pws: Any, cells: Sequence[Any], log: Log, fn_name: str) -> Any:
+    """ROADMAP 2.378 stage 4c: the raster a header reader looks at, `header_ink.what_is_left` (the same `binary` object with the flag OFF)."""
+    from . import header_ink as _HI
+    return _HI.what_is_left(binary, pws, cells, log, fn_name) if _HI.enabled() else binary
+
+
 def _spacing(staff: Any) -> Optional[float]:
     ys = list(staff.line_ys)
     if len(ys) < 2:
@@ -15090,6 +15096,7 @@ def gather_meter_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[in
     binary = getattr(getattr(pws, "page", None), "binary", None)
     if binary is None:
         return
+    binary = _header_ink_left(binary, pws, cells, log, "gather_meter_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline leaves
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     by_sys: Dict[int, Dict[int, Any]] = {}
     for st in pws.staves:
@@ -15582,6 +15589,7 @@ def gather_key_signature_claim(log: Log, pws: Any, cells: Sequence[Any], local: 
     binary = getattr(getattr(pws, "page", None), "binary", None)
     if binary is None:
         return
+    binary = _header_ink_left(binary, pws, cells, log, "gather_key_signature_claim")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline and the clef leave
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     by_sys: Dict[int, Dict[int, Any]] = {}
     for st in pws.staves:
@@ -15685,6 +15693,7 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
     binary = getattr(getattr(pws, "page", None), "binary", None)
     if binary is None:
         return
+    binary = _header_ink_left(binary, pws, cells, log, "gather_key_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline and the clef leave
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     if dossier is None:
         rows = log.rows(Q.DOSSIER_FACT, R.DOCUMENT)
@@ -18119,8 +18128,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             from . import page_beams as _pb_keep
             from . import page_claim_names as _pcn_keep
             from . import page_arcs as _pa_keep
-            if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled():   # ROADMAP 2.260c M4a / 2.269: the map is kept for the page beam reader and the claim names; otherwise it is dropped as before
+            from . import header_ink as _hi_keep
+            if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled() or _hi_keep.enabled():   # ROADMAP 2.260c M4a / 2.269 / 2.378 stage 4c: the map is kept for the page beam reader, the claim names and the header's own ink; otherwise it is dropped as before
                 page_map_pre = _pm_late
+        from . import header_ink as _header_ink
+        if _header_ink.enabled():                                # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): the header readers below name their own page strokes and read what is left
+            _header_ink.attach(pws, page_map_pre)
         # lane-arcs-claim-1029 (flag OMR_ARC_CLAIM, default ON): each traced curve claims the strokes it runs along as ONE owner, `arc` (no kind).
         # AFTER the stroke map and the glyph strokes, reads the curves `gather_system_arcs` traced; files `Q.CLAIMED_AREA` rows only.
         gather_arc_claim(log, cells, local, stroke_cells, arcs_summary, progress=progress, detections=detections)
@@ -18278,17 +18291,23 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_meter_ocr_at_bars(log, cells, local, detections)
         # ROADMAP 2.177 (flag OMR_METER_OBJECT, default ON since 2026-11-02): AFTER every meter reader (reads their rows); page raster.
         gather_meter_object(log, pws, cells, local, detections)
+        _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
         # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
         gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+        _header_ink.after(log, pws, "gather_clef_pagewide")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         # ROADMAP 2.181 (flag OMR_CLAIMED_REGISTER, default ON): AFTER the page-wide clef read (reads its rows); page raster.
         gather_claimed_register(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+        _header_ink.after(log, pws, "gather_claimed_register")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         # ROADMAP 2.183 (flag OMR_KEY_SIGNATURE_CLAIM, default ON): AFTER the register; page raster.
         gather_key_signature_claim(log, pws, cells, local, detections)
+        _header_ink.after(log, pws, "gather_key_signature_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
         gather_key_object(log, pws, cells, local, detections)
+        _header_ink.after(log, pws, "gather_key_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
         gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+        _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
         gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                              surya_fallback=surya_fallback,
                              ocr_fallback=ocr_fallback)
