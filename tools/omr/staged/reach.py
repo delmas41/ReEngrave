@@ -524,6 +524,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.378 stage 4b. The one-page replay: re-runs the barline claim and the page-wide header readers on ONE saved page into a scratch record and hands it to
     # the bench's reporter; test tooling only -- the pipeline never imports it, it names no quantity of its own and changes no default.
     "claim_order_replay.py",
+    # ROADMAP 2.378 stage 6b. One mark read twice, told apart from two different marks meeting: a count of the candidates a saved page settle dump lists, by `claim_order.same_mark`;
+    # test tooling -- the pipeline never imports it, it files no row, names no quantity and decides nothing.
+    "claim_order_marks.py",
     # ROADMAP 2.277. Claimed ink is final: the PURE measurement (the share of a box's own ink another claim holds; copies by position as one mark);
     # files no row, names no quantity, decides nothing (the stroke owner records it, the precision rules read it).
     "claim_final.py",

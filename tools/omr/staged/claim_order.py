@@ -76,7 +76,7 @@ import shutil
 import sys
 import tempfile
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import ast
@@ -208,6 +208,8 @@ class Claimant:
     ranked_over: Tuple[Tuple[str, str], ...] = ()   # ((other claimant, "module:predicate"), ...): an ORDER RULE that puts this one above `other` when the predicate is on
     note: str = ""
     row_reader: str = ""                        # 2.378 stage 2: the `reader` string of the rows it files (`record.READERS`), only where two claimants file ONE owner (the clef, the key): how the settle tells them apart
+    mark: str = ""                              # 2.378 stage 6b: the MARK it reads (a musician's word), filled from `MARKS` below; two claimants of one mark on one ink read it twice
+    of_record: bool = True                      # 2.378 stage 6b: False = a second reading of its mark, a witness that agrees or disagrees. DATA only: nothing in the pipeline reads it
 
     @property
     def read_at(self) -> str:
@@ -299,7 +301,70 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
     Claimant("beam", "beam (takes the ink nobody claimed)", ("beam",), SETTLE, SETTLE, "ink", ("beam",), CONSUMER, True, needs=("stem",)),
     Claimant("flag", "flag (takes the ink nobody claimed)", ("flag",), SETTLE, SETTLE, "ink", ("flag",), CONSUMER, True, needs=("stem",)),
 )
+
+# ROADMAP 2.378 stage 6b (2026-12-02): ONE READER OF RECORD PER MARK. The grouping lives HERE, once (`benchmarks/claim-order-2026-12/stage6_count.py` derives its own
+# from it): `name -> (mark, of_record, why)`. Two claimants of one mark meeting on one ink are ONE MARK READ TWICE (a reading and its witness: they agree, so moving
+# one past the other changes nothing); two of different marks are a real contention the order decides. NOTHING in the pipeline reads `of_record`: bench and readout only.
+# The design's witnesses (FINDINGS "Stage 6 design" section 3): the detector's time-signature, notehead, slur, dynamic and rest boxes, the per-staff key claim.
+MARKS: Dict[str, Tuple[str, bool, str]] = {
+    "meter_box": ("time signature", False, "the detector's box: where meter_object looks"),
+    "meter_object": ("time signature", True, "read once per staff"),
+    "barline": ("barline", True, ""),
+    "arc": ("slur/tie", True, "the reader whose claim holds the slur's ink today; the page arc reader becomes the one of record in lane 6g"),
+    "hairpin": ("hairpin", True, ""),
+    "clef": ("clef", True, "read from the page"),
+    "clef_slot": ("clef", False, "the fallback second reader where the page-wide read found none"),
+    "column": ("header column", True, ""),
+    "key_claim": ("key", False, "per-staff key claim: the witness of key_object"),
+    "key_object": ("key", True, "read once per system"),
+    "word": ("letters", True, "words, dynamic letters, bar numbers, instrument names"),
+    "bracket": ("bracket", True, ""),
+    "claim_names": ("claim names", True, "OFF"),
+    "page_rests": ("rest", True, "the rests' reader of record"),
+    "tremolo": ("tremolo slash", True, ""),
+    "accidental_ink": ("accidental", True, "reads only where the detector drew no accidental box"),
+    "whole_rest": ("rest", False, "the detector's box or the empty-bar blob"),
+    "head_ledger": ("notehead", False, "the detector's box: where page_heads looks"),
+    "page_heads": ("notehead", True, "read once on the page"),
+    "page_stems": ("stem", True, "OFF"),
+    "page_beams": ("beam", True, "OFF"),
+    "page_arcs": ("slur/tie", False, "files no claim today: a second reading until lane 6g"),
+    "accidental": ("accidental", True, "the detector's box"),
+    "arc_hairpin_box": ("slur/tie or hairpin", False, "the detector's box: a witness of the slur readers, or of the hairpin"),
+    "dynamic_text_box": ("letters", False, "the detector's box: a witness of word"),
+    "mark_dot_box": ("articulation/dot", True, "the detector's box; the only reader of its mark"),
+    "rest_box": ("rest", False, "the detector's box: a witness of page_rests"),
+    "stem": ("stem", True, "consumer"),
+    "beam": ("beam", True, "consumer"),
+    "flag": ("flag", True, "consumer"),
+}
+#: Names the settle files a candidate under when it names no claimant (the FAMILY: `claimant or family`): their mark, so a count by claimant stays whole.
+FAMILY_MARKS: Dict[str, str] = {"head": "notehead", "dynamic": "letters", "rest": "rest"}
+#: Marks that are two names for one piece of ink: the detector's slur-or-hairpin box reads the slur and the hairpin both.
+MARK_ALSO_SAME: Tuple[Tuple[str, str], ...] = (("slur/tie or hairpin", "slur/tie"), ("slur/tie or hairpin", "hairpin"))
+#: Claimants that read ONE key accidental under two names (the detector's accidental box on a header's key accidental): the same ink.
+SAME_INK_NAMES: Tuple[frozenset, ...] = (frozenset({"accidental", "key_claim", "key_object"}),)
+
+CLAIM_ORDER = tuple(replace(c, mark=MARKS[c.name][0], of_record=MARKS[c.name][1]) if c.name in MARKS else c for c in CLAIM_ORDER)
 NAMES: Tuple[str, ...] = tuple(c.name for c in CLAIM_ORDER)
+
+
+def mark_of(name: str, marks: Optional[Dict[str, str]] = None) -> str:
+    """The mark a claimant (or a family name the settle files a candidate under) reads; a name the table does not know is its own mark. `marks` = a control's override
+    `{name: mark}` (the planted control groups `rest_box` with `mark_dot_box`)."""
+    if marks and name in marks:
+        return marks[name]
+    if name in MARKS:
+        return MARKS[name][0]
+    return FAMILY_MARKS.get(name, name)
+
+
+def same_mark(a: str, b: str, marks: Optional[Dict[str, str]] = None) -> bool:
+    """True when two claimants read ONE mark: the same mark, or two names for one ink (`MARK_ALSO_SAME`, `SAME_INK_NAMES`). Two different marks are never merged."""
+    ma, mb = mark_of(a, marks), mark_of(b, marks)
+    if ma == mb or (ma, mb) in MARK_ALSO_SAME or (mb, ma) in MARK_ALSO_SAME:
+        return True
+    return any({a, b} <= g for g in SAME_INK_NAMES)
 
 #: Pairs that can stand on ONE ink (FINDINGS B.4). `(a, b, where)`. The check asks, of each pair, whether the one that comes LATER asks the earlier one first (d),
 #: and whether two tier-0 claimants of different key kinds have an order rule (e). Only what the code and Sean's tiles have shown; not every pair that could.
@@ -848,7 +913,8 @@ def render_list() -> str:
     for i, c in enumerate(CLAIM_ORDER, 1):
         by = "files no claim" if not c.owners else "claims " + {"rect": "by box", "ink": "by ink"}[c.unit] + (" (filed as %s)" % c.filed_as if c.filed_as and c.filed_as not in (c.unit, "page_ink") else "")
         tier = "consumer" if c.tier == CONSUMER else ("not settled" if c.tier is None else "tier %s" % c.tier)
-        L.append("%2d. %s -- %s; asks first: %s; %s; %s" % (i, c.word, by, ", ".join(c.asks) if c.asks else "nothing", "ON" if c.default_on else "OFF", tier))
+        mk = ("; reads the mark %s (%s)" % (c.mark, "reader of record" if c.of_record else "a second reading: a witness")) if c.mark else ""
+        L.append("%2d. %s -- %s; asks first: %s; %s; %s%s" % (i, c.word, by, ", ".join(c.asks) if c.asks else "nothing", "ON" if c.default_on else "OFF", tier, mk))
     L.append("")
     L.append("ACCEPTED GAPS (each is a place the code does not follow the order a musician would want; a fix deletes its line)")
     for gid, g in ACCEPTED_GAPS.items():
