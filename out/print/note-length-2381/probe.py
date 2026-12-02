@@ -151,6 +151,37 @@ def main(argv):
                                      stem=[(x.get("outcome"), x.get("reason")) for m in c for x in by_sub.get(m, []) if x.get("quantity") == "head_stem"],
                                      cls=[(boxes.get(m) or {}).get("cls") for m in c])
                                 for c in lost_vu])
+    def last(g, q):
+        xs = [x for x in by_sub.get(g, []) if x.get("quantity") == q]
+        return [xs[-1].get("outcome") or xs[-1].get("kind"), xs[-1].get("reason"), xs[-1].get("value")] if xs else None
+    def durwhy(g):
+        xs = [x for x in by_sub.get(g, []) if x.get("quantity") == "duration"]
+        if not xs or (xs[-1].get("outcome") == "decided" and fates.get(g) in ("written", "written_relocated")):
+            return None
+        det = xs[-1].get("detail") or {}
+        keep = {k: det.get(k) for k in ("one_beam_count", "flags_attached", "flag_levels", "stems_attached", "beam_evidence", "levels_certain",
+                                        "levels_possible", "head_fill_first", "head_ink", "hooks_over_class", "stem_tip", "beam_voices") if k in det}
+        keep["cands"] = xs[-1].get("candidates")
+        keep["margin"] = xs[-1].get("margin")
+        return json.loads(json.dumps(keep, default=str))
+    stemless = {}
+    for g in head_keys:
+        if not g.startswith("glyph/%d/" % page):
+            continue
+        xs = [x for x in by_sub.get(g, []) if x.get("quantity") == "duration"]
+        if not xs:
+            continue
+        det = xs[-1].get("detail") or {}
+        ob = det.get("one_beam_count") or {}
+        if ob.get("stemless"):
+            stemless[g] = dict(fate=fates.get(g), dur=[xs[-1].get("outcome"), xs[-1].get("reason"), xs[-1].get("value")],
+                               written=written.get(g), box=(boxes.get(g) or {}).get("box"), cls=(boxes.get(g) or {}).get("cls"),
+                               flags=det.get("flags_attached"), stem=last(g, "head_stem"), nn=last(g, "notehead_is_not_a_notehead"))
+    out["stemless"] = stemless
+    out["page_heads"] = {g: dict(fate=fates.get(g), box=(boxes.get(g) or {}).get("box"), cls=(boxes.get(g) or {}).get("cls"),
+                                 dur=last(g, "duration"), stem=last(g, "head_stem"), nn=last(g, "notehead_is_not_a_notehead"),
+                                 why=durwhy(g))
+                         for g in head_keys if g.startswith("glyph/%d/" % page)}
     pathlib.Path(outp).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(outp).write_text(json.dumps(out, indent=1, default=str))
     xp = pathlib.Path(outp).with_suffix(".musicxml")

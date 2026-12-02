@@ -12,7 +12,7 @@ from tools.omr.preprocessing import render_page  # noqa: E402
 _CACHE = {}
 
 
-def crop(plate, glyph, box, out, scale=None, B=7):
+def crop(plate, glyph, box, out, scale=None, B=7, half_w=7, half_h=5):
     pg = int(glyph.split("/")[1])
     key = (plate, pg)
     if key not in _CACHE:
@@ -24,7 +24,7 @@ def crop(plate, glyph, box, out, scale=None, B=7):
         scale = 40.0 / u                       # one staff space = 40 px in the tile
     x0b, y0b, x1b, y1b = [float(v) for v in box]
     cx, cy = (x0b + x1b) / 2, (y0b + y1b) / 2
-    x0, y0, x1, y1 = max(0, int(cx - 7 * u)), max(0, int(cy - 5 * u)), int(cx + 7 * u), int(cy + 5 * u)
+    x0, y0, x1, y1 = max(0, int(cx - half_w * u)), max(0, int(cy - half_h * u)), int(cx + half_w * u), int(cy + half_h * u)
     c = im.crop((x0, y0, x1, y1)).copy()
     c = c.resize((int(c.width * scale), int(c.height * scale)), Image.LANCZOS)
     bx = [(x0b - x0) * scale, (y0b - y0) * scale, (x1b - x0) * scale, (y1b - y0) * scale]
