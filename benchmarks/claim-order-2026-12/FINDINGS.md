@@ -873,7 +873,7 @@ Branch `lane-2.378-s4e` (from `lane-2.378-s4c` 48e5a9200; not on main). PATH: ST
 | Brahms p11 | nothing | 0 of 8 | none |
 | Brahms p15 | nothing (bytes differ, by-place diff empty) | 0 of 7 | none |
 | Litolff p2 | blue marks +7 (the same +7 as stage 4c: false third key slot from the clef's ink) | 0 of 48 | 0 of 40 |
-| Litolff p10 | see `replay_litolff_p10.txt` | see report | see report |
+| Litolff p10 | nothing | 0 of 34 | 0 of 14 |
 
 Page strokes that really changed owner (not renumbering) are 1-2 column strokes to unclaimed or word per page, as in 4c. The clef rows still differ (companion naming), but no written clef moved, so the clef reader losing the meter rows it used to hold changed nothing visible on these pages.
 
