@@ -1,0 +1,2 @@
+brahms p3: 4173 page strokes; header owners (clef, key, meter, column) hold saved [36, 106, 1, 9], flag ON [36, 106, 1, 7]
+     2  decided:leading_column -> unclaimed:None   e.g. strokes [360, 415]
