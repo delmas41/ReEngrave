@@ -1,0 +1,254 @@
+[
+ {
+  "tile": 1,
+  "plate": "litolff",
+  "glyph": "glyph/6/0/3/12/3",
+  "page": 6,
+  "system": 0,
+  "staff": 3,
+  "cell": 12,
+  "box_page_px": [
+   2479.265,
+   861.335,
+   2505.41,
+   883.7
+  ],
+  "detector_class": "noteheadBlackInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   2366,
+   806,
+   2618,
+   938
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, F3 half",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a hollow half-note head with a slash through it (probably a real half note, tremolo slash possible)"
+ },
+ {
+  "tile": 2,
+  "plate": "litolff",
+  "glyph": "glyph/6/0/2/10/3",
+  "page": 6,
+  "system": 0,
+  "staff": 2,
+  "cell": 10,
+  "box_page_px": [
+   2166.205,
+   714.3825,
+   2189.2,
+   736.905
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   2051,
+   659,
+   2303,
+   791
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, G4 eighth",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a real black notehead, middle of a beamed group of three"
+ },
+ {
+  "tile": 3,
+  "plate": "litolff",
+  "glyph": "glyph/9/0/1/0/6",
+  "page": 9,
+  "system": 0,
+  "staff": 1,
+  "cell": 0,
+  "box_page_px": [
+   578.552734375,
+   524.640625,
+   602.283203125,
+   547.73828125
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   464,
+   470,
+   716,
+   602
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, A-flat5 eighth",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a real black notehead in a beamed group"
+ },
+ {
+  "tile": 4,
+  "plate": "litolff",
+  "glyph": "glyph/4/0/4/8/5",
+  "page": 4,
+  "system": 0,
+  "staff": 4,
+  "cell": 8,
+  "box_page_px": [
+   1626.42,
+   1026.17,
+   1651.7775,
+   1044.44
+  ],
+  "detector_class": "noteheadHalfOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   1513,
+   969,
+   1765,
+   1101
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, C5 half",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a real hollow half-note head with stem"
+ },
+ {
+  "tile": 5,
+  "plate": "brahms",
+  "glyph": "glyph/12/0/11/0/14",
+  "page": 12,
+  "system": 0,
+  "staff": 11,
+  "cell": 0,
+  "box_page_px": [
+   956.375,
+   3058.998046875,
+   986.521484375,
+   3086.2734375
+  ],
+  "detector_class": "noteheadBlackInSpace",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   715,
+   2938,
+   1227,
+   3207
+  ],
+  "scale": 1.0938,
+  "line_px": 7,
+  "off_wrote": "a written note, B-flat3 half",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "unsure: small black blob under a stem, right of the key flats; real head or stem end"
+ },
+ {
+  "tile": 6,
+  "plate": "litolff",
+  "glyph": "glyph/6/0/2/10/10",
+  "page": 6,
+  "system": 0,
+  "staff": 2,
+  "cell": 10,
+  "box_page_px": [
+   2139.2725,
+   709.5,
+   2163.2125,
+   738.165
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   2025,
+   657,
+   2277,
+   789
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, G4 eighth",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a real black notehead in a beamed group"
+ },
+ {
+  "tile": 7,
+  "plate": "litolff",
+  "glyph": "glyph/9/0/1/0/4",
+  "page": 9,
+  "system": 0,
+  "staff": 1,
+  "cell": 0,
+  "box_page_px": [
+   538.84375,
+   541.09375,
+   564.15625,
+   564.349609375
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   425,
+   486,
+   677,
+   618
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, F5 eighth",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a real black notehead, first of a beamed group"
+ },
+ {
+  "tile": 8,
+  "plate": "litolff",
+  "glyph": "glyph/4/1/0/12/16",
+  "page": 4,
+  "system": 1,
+  "staff": 0,
+  "cell": 12,
+  "box_page_px": [
+   2138.875,
+   2125.1075,
+   2151.79,
+   2212.3625
+  ],
+  "detector_class": "restQuarter",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   2019,
+   2102,
+   2271,
+   2234
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written rest, quarter rest",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "NOT a rest: a tall thin dark stroke (stem / beam ink), the 2.372 'stem'"
+ },
+ {
+  "tile": 9,
+  "plate": "litolff",
+  "glyph": "glyph/6/0/2/10/5",
+  "page": 6,
+  "system": 0,
+  "staff": 2,
+  "cell": 10,
+  "box_page_px": [
+   2195.5,
+   712.4925000000001,
+   2221.015,
+   738.9525
+  ],
+  "detector_class": "noteheadBlackOnLine",
+  "box_is": "the detector's glyph_box, OFF arm's record (inner edge of the line)",
+  "crop_page_px": [
+   2082,
+   659,
+   2334,
+   791
+  ],
+  "scale": 2.2222,
+  "line_px": 7,
+  "off_wrote": "a written note, G4 eighth",
+  "gate_says": "ink owned by another claim (the gate removes it in the ON arm)",
+  "our_read": "a real black notehead in a beamed group"
+ }
+]
