@@ -15843,14 +15843,27 @@ def gather_key_change(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
                     pb = _page_box(c, d)
                     if pb is not None:
                         boxes.append((R.glyph(p, sys_idx, li, k, gi).to_key(), str(d.smufl_name), tuple(float(v) for v in pb)))
-                opening, first = KC.opening_marks(boxes, lines, sp)
-                if not opening:
-                    continue
+                window = KC.opening_window(boxes, lines, sp)
+                if window is None:
+                    continue                      # the detector drew no key-shaped box in this bar: nothing to look at
+                first = window[2]
+                slots = KC.opening_slots(KC.ink_pieces(binary, lines, sp, window[0], window[1]), boxes, window, sp)
                 marks = []
-                for gid, cls, pb in opening:
-                    tb = KO.measure_tail_box(binary, lines, sp, pb) or {}
-                    marks.append({"id": gid, "cls": cls, "box": [round(v, 1) for v in pb], "step": tb.get("step"),
-                                  "h": tb.get("h"), "shape_ink": tb.get("shape")})
+                for m in slots:
+                    tb = KO.measure_tail_box(binary, lines, sp, m["box"]) or {}
+                    marks.append(dict(m, box=[round(v, 1) for v in m["box"]], step=tb.get("step"), h=tb.get("h"), shape_ink=tb.get("shape")))
+                # a mark standing where no key accidental is ever printed (above or below every clef's fixed order: an ending's numeral,
+                # a neighbour's note) is not in the group
+                lo_step, hi_step = KC.slot_step_range()
+                marks = [m for m in marks if m["step"] is None or lo_step <= float(m["step"]) <= hi_step]
+                marks = KC.drop_twins(marks, sp)
+                # ink at either end that holds no accidental at all (a barline's repeat dots, a stem), boxed or not, is no mark of the group
+                while marks and KC.mark_shape(marks[0]) is None:
+                    marks.pop(0)
+                while marks and KC.mark_shape(marks[-1]) is None:
+                    marks.pop()
+                if len(marks) < 2:
+                    continue                      # one mark alone is a note's accidental (read_group's never): no row
                 if any(m["step"] is None for m in marks):
                     got = {"clean": False, "why": "no_ink_at_a_mark", "members": [m["id"] for m in marks], "count": 0,
                            "naturals": 0, "acc": None, "fifths": None, "fits": []}
@@ -15865,7 +15878,8 @@ def gather_key_change(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
                             space_page_px=round(sp, 3))
                 if got["clean"] and CL.key_active():
                     log.observe(R.staff(p, sys_idx, li), Q.CLAIMED_AREA, [round(v, 1) for v in area], reader=READERS.CV_KEY_CHANGE,
-                                frame=frame_cell(k), cell=k, owner=CL.OWNER_KEY, owner_row=got["members"][0], owner_glyph=got["members"][0],
+                                frame=frame_cell(k), cell=k, owner=CL.OWNER_KEY, owner_row=next((g for g in got["members"] if g.startswith("glyph/")), None),
+                                owner_glyph=next((g for g in got["members"] if g.startswith("glyph/")), None),
                                 unit="area", standing="READ", source="key_change", members=list(got["members"]), boxes_inside={},
                                 space_page_px=round(sp, 3))
                 if progress:

@@ -28,9 +28,9 @@ def test_flag_is_off_by_default(monkeypatch):
 
 # ── the real page: Brahms p10, system 1, the bar after the repeat (cell 3) ─────────────────────────────────────────────────────────
 
-def test_p10_change_reads_four_sharps_after_three_naturals_on_every_staff_that_prints_it():
+def test_p10_change_reads_two_sharps_after_three_naturals_on_every_staff_that_prints_it():
     """Sean (2026-11-30, tile 3): "I see the key change before 3 now. That is definitely a B natural." The group on each staff that
-    prints it is three naturals then four sharps: E major, fifths +4."""
+    prints it is three naturals then two sharps (F, C): D major, fifths +2 -- the D sharps of his tiles 4/10/17/18 are printed on their notes."""
     f = _fix()
     got = {}
     for st, g in f["groups"].items():
@@ -38,7 +38,7 @@ def test_p10_change_reads_four_sharps_after_three_naturals_on_every_staff_that_p
         got[st] = (r["clean"], r["naturals"], r["acc"], r["fifths"], r["why"])
     clean = {st: v for st, v in got.items() if v[0]}
     assert len(clean) > f["n_staves"] / 2, got
-    assert {v[3] for v in clean.values()} == {4}, got
+    assert {v[3] for v in clean.values()} == {2}, got
     assert all(v[1] == 3 and v[2] == "#" for v in clean.values()), got
 
 

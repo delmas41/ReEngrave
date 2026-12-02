@@ -44,10 +44,14 @@ def adjudicate_key_change(ev: Evidence) -> Ruling:
     for cell, rs in sorted(by_cell.items()):
         clean = [r for r in rs if (r.detail or {}).get("clean")]
         shown = {int((r.detail or {})["staff"]) for r in rs}
-        if len(shown) <= MAJORITY_SHARE * n_staves:
+        if len(shown) <= MAJORITY_SHARE * n_staves or not clean:
+            # fewer than most staves show a group, or not one staff reads one: no change is printed here that we can stand on (a chord's
+            # accidentals before its notes on many staves is not a key) -- nothing is marked
             below.append({"cell": cell, "shown": len(shown), "clean": len(clean)})
             continue
-        established = len(clean) > MAJORITY_SHARE * n_staves
+        # most staves show it (the change is printed at this bar), and most of THOSE read it clean (horns, trumpets and timpani print no
+        # key, so the staves that print it are the ones that can read it)
+        established = len(clean) > MAJORITY_SHARE * len(shown)
         read_counts = sorted({int((r.detail or {})["fifths"]) for r in clean})
         xs = sorted(float(r.value[0]) for r in rs)
         # a change at a line's end, after which no note stands on any staff showing it, governs no bar of this line
