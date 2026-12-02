@@ -1730,10 +1730,10 @@ def _refused_by_a_human(ev: Evidence, detail: Dict[str, Any]
     quantity=Q.LEDGER_IS_NOT_A_LEDGER,
     composed_from=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING,
                    Q.CELL_STAFF_SPACE, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+                   Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.CELL_STAFF_SPACE,
-           Q.HUMAN_BOX_VERDICT, Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+           Q.HUMAN_BOX_VERDICT, Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA),
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("ledgerLine",),
     reasons=HUMAN_REFUSAL_REASONS + ("inside_the_staff", "on_a_staff_line",
@@ -2036,7 +2036,8 @@ def _ink_owner_gate(ev: Evidence, family: str, box_row: Any, detail: Dict[str, A
         return None
     claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)   # every page claim filed on its page, staff or cell
     got = _IO.ask(ev, box_row, family, claims, strokes_of=lambda s: ev.rows(Q.GLYPH_STROKES, subject=s),
-                  refused_as_head=lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s))
+                  refused_as_head=((lambda s: None) if family == "ledger" else      # the ledger decider runs BEFORE the head decider (adjudicate.ORDER): no head verdict yet; a head claim is its own kind there
+                                   (lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s))))
     if not got:
         return None
     if got.get("set_aside"):
