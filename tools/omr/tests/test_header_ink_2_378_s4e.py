@@ -191,7 +191,7 @@ class TestTheOrderIsOnTheCodeAndOnTheList:
         assert "a2:asks_with:key_object>meter" in CO.findings()
 
     def test_the_replay_reads_in_the_order_the_flag_gives(self, monkeypatch):
-        monkeypatch.delenv(HI.ENV, raising=False)
+        monkeypatch.setenv(HI.ENV, "0")        # 2.378 landing: the default is ON since 2026-12-02; this test asserts the OFF arm
         off = RP.reader_order()
         monkeypatch.setenv(HI.ENV, "1")
         on = RP.reader_order()

@@ -48,8 +48,8 @@ LEDGER_ATTR = "gather_ledger"
 
 
 def ledger_enabled() -> bool:
-    """`OMR_GATHER_LEDGER` (ROADMAP 2.378 stage 6a), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced path."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_GATHER_LEDGER` (ROADMAP 2.378 stage 6a), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 class OrderRefused(ValueError):

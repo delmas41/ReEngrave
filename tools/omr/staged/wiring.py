@@ -248,6 +248,9 @@ KNOWN_GAPS: Dict[str, str] = {
         "For a tile to Sean, read by nothing in the pipeline."),
     "DETAIL Q.CLAIMED_AREA.twins": (
         "how many strokes the same owner had already named (one mark claimed by two readers: the key claim and the key object); counted, never a contest. Read by nothing."),
+    "DETAIL Q.CLAIMED_AREA.key_stem": (
+        "READ INSIDE GATHER, WHICH THIS QUESTION CANNOT SEE (ROADMAP 2.378 stage 4f, `OMR_HEADER_OWN_INK`, ON by default since 2026-12-02): `header_ink.stem_from_by` reads it to set the first key accidental's "
+        "stem aside from the clef's ink (called from `gather.gather_key_signature_claim` / `gather_key_object`). A GATHER file's mention is the write site, never a read, so a GATHER-to-GATHER read shows as unread."),
     "DETAIL Q.PAGE_BEAM_TIP.tip_clean": (
         "same as `Q.PAGE_BEAM.views_filed` above: the page beam reader's tip reading (M4a, `OMR_PAGE_BEAMS` OFF), read by nothing since 2.319."),
     "DETAIL Q.EMPTY_BAR_REST_SEARCH.bar_width_px": (

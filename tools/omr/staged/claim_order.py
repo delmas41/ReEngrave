@@ -208,7 +208,7 @@ class Claimant:
     ranked_over: Tuple[Tuple[str, str], ...] = ()   # ((other claimant, "module:predicate"), ...): an ORDER RULE that puts this one above `other` when the predicate is on
     note: str = ""
     row_reader: str = ""                        # 2.378 stage 2: the `reader` string of the rows it files (`record.READERS`), only where two claimants file ONE owner (the clef, the key): how the settle tells them apart
-    unit_with: Tuple[str, str] = ()             # 2.378 stage 4c: (unit, "module:predicate") -- what `unit` BECOMES when that flag is ON ("ink": the mark names its own page strokes). `unit` stays what the default does; the check asks the flag to be OFF by default
+    unit_with: Tuple[str, str] = ()             # 2.378 stage 4c: (unit, "module:predicate") -- what `unit` is when that flag is switched OFF ("rect": the OCR / header rectangle). `unit` states the DEFAULT, and the flag is ON by default since 2026-12-02 ("ink": the mark names its own page strokes); the check asks the flag to be ON by default
     mark: str = ""                              # 2.378 stage 6b: the MARK it reads (a musician's word), filled from `MARKS` below; two claimants of one mark on one ink read it twice
     of_record: bool = True                      # 2.378 stage 6b: False = a second reading of its mark, a witness that agrees or disagrees. DATA only: nothing in the pipeline reads it
 
@@ -233,20 +233,20 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              note="the trace ERASES its stroke from the cell raster (`gather_system_arcs`, before the cell stroke map): a mutation, so it cannot move after the cell readers"),
     Claimant("hairpin", "hairpin (the ink of its two arms)", ("hairpin",), "gather_hairpin_claim", GATHER, "ink", ("hairpin_trace",), 0, True,
              flag="tools.omr.staged.hairpin_reach:enabled", key_kind="obs", reads="gather_wedge_boxes", needs=("the hairpin read (wedge boxes)",)),
-    Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "rect", ("meter",), 0, True,
-             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
-    Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "rect", ("clef",), 0, True,
-             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
+    Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "ink", ("meter",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
+    Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "ink", ("clef",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
              asks=("key_signature", "meter", "leading_column", "bracket"), asks_from=("gather_clef_pagewide", "owned"),
              asks_note="reads the RAW page, not the page minus claimed ink; never asks the barline or the slur"),
-    Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "rect", ("leading_column",), 0, True,
-             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
-    Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "rect", ("key_signature",), 0, True,
-             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
-    Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "rect", ("key_signature",), 0, True,
-             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
-    Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "rect", ("clef",), 0, True,
-             unit_with=("ink", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
+    Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "ink", ("leading_column",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
+    Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "ink", ("key_signature",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
+    Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "ink", ("key_signature",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
+    Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "ink", ("clef",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
              row_reader="cv_clef_slot_claim"),
     Claimant("word", "words, dynamic letters, bar numbers, instrument names", ("word",), "gather_page_claims", GATHER, "rect", ("word",), 0, True,
              flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
@@ -893,8 +893,8 @@ def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequ
             if src is None or set(src) != set(c.asks):
                 out["x:asks:%s" % c.name] = "%s asks %s in its own source (%s), CLAIM_ORDER says %s" % (c.name, None if src is None else list(src), c.asks_from, list(c.asks))
         if derive_flags and c.unit_with:
-            if default_of(c.unit_with[1]):
-                out["x:unit_flag:%s" % c.name] = "%s says its claim becomes %r under %s, which is ON by default: then `unit` is that, not %r" % (c.name, c.unit_with[0], c.unit_with[1], c.unit)
+            if not default_of(c.unit_with[1]):
+                out["x:unit_flag:%s" % c.name] = "%s says its claim is %r with %s switched OFF, but that flag is OFF by default: then `unit` is %r only if it is ON" % (c.name, c.unit_with[0], c.unit_with[1], c.unit)
         if derive_flags and c.flag:
             got = default_of(c.flag)
             if got != c.default_on:

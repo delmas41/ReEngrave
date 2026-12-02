@@ -233,7 +233,7 @@ class TestOffIsIdenticalAndTheRowsAreFiledOnce:
         return log
 
     def test_flag_off_files_nothing_and_the_raster_is_the_same_object(self, monkeypatch):
-        monkeypatch.delenv(HI.ENV, raising=False)
+        monkeypatch.setenv(HI.ENV, "0")        # 2.378 landing: the default is ON since 2026-12-02; this test asserts the OFF arm
         pm, meta, idx = _page_map("p7_clef_rest")
         log, pws = self._log(meta), self._pws()
         HI.attach(pws, pm)

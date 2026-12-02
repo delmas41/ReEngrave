@@ -78,8 +78,8 @@ SET_ASIDE: Dict[str, Tuple[str, ...]] = {
 
 
 def enabled() -> bool:
-    """`OMR_HEADER_OWN_INK` (ROADMAP 2.378 stage 4c), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HEADER_OWN_INK` (ROADMAP 2.378 stage 4c), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 # ───────────────────────────── the pure core ─────────────────────────────

@@ -33,8 +33,9 @@ DATA = pathlib.Path(__file__).with_name("data_structure_layer_2_378_s4b.npz")
 
 @pytest.fixture(autouse=True)
 def _clean_env(monkeypatch):
-    for k in (PP.ENV, HI.ENV, CO.ENV_ORDER):
-        monkeypatch.delenv(k, raising=False)
+    monkeypatch.delenv(CO.ENV_ORDER, raising=False)
+    for k in (PP.ENV, HI.ENV):
+        monkeypatch.setenv(k, "0")             # 2.378 landing: the default is ON since 2026-12-02; this test asserts the OFF arm (the tests that want ON set it)
 
 
 def _gather_order(own_ink: bool):
@@ -258,9 +259,10 @@ class TestTheDriverMakesTheCallsInTheOrderGiven:
         res = PP.run_page_pass(self._ctx(None))
         assert res.ledger is None and "no page map" in res.note
 
-    def test_the_flag_defaults_off_and_is_an_allow_list(self, monkeypatch):
-        assert PP.ledger_enabled() is False
-        for v in ("", "maybe", "0", "false"):
+    def test_the_flag_defaults_on_and_an_explicit_off_disables(self, monkeypatch):
+        monkeypatch.delenv(PP.ENV, raising=False)
+        assert PP.ledger_enabled() is True                       # 2.378 landing: default ON since 2026-12-02
+        for v in ("", "0", "false", "off", "no"):
             monkeypatch.setenv(PP.ENV, v)
             assert PP.ledger_enabled() is False
         monkeypatch.setenv(PP.ENV, "1")

@@ -158,7 +158,9 @@ class TestTheCutKeepsWhatItTook:
 class TestTheReplaysPureParts:
     """`claim_order_replay`: the order the header readers are called in, and the row comparison/merge (drawn rows; the page controls are in the FINDINGS)."""
 
-    def test_the_readers_are_called_in_claim_orders_order(self):
+    def test_the_readers_are_called_in_claim_orders_order(self, monkeypatch):
+        from tools.omr.staged import header_ink as HI
+        monkeypatch.setenv(HI.ENV, "0")        # 2.378 landing: the default is ON since 2026-12-02; this test asserts the OFF arm
         from tools.omr.staged import claim_order as CO
         from tools.omr.staged import claim_order_replay as RP
         order = RP.reader_order()
