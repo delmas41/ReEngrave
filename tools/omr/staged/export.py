@@ -143,7 +143,7 @@ def partial_bars_mode() -> str:
     return "off"
 
 
-#: ROADMAP 2.374 (a), flag `OMR_GAP_UNREAD_ONLY`, default OFF (an allow-list: a typo leaves it OFF). STAGED EXPORT. THE RULE, as a musician says
+#: ROADMAP 2.374 (a), flag `OMR_GAP_UNREAD_ONLY`, default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables). STAGED EXPORT. THE RULE, as a musician says
 #: it: "a red gap marks the unread ink; a note that was read stays written beside it." The partial-bar planner's gap used to run over the
 #: boxes' CENTRES plus 0.6 of a head width each side, and every read head inside was dropped (counted, no raise): 25 of 31 judged notes
 #: Sean said were real were lost that way. With the flag the gap is the unread boxes' own span (their edges, no margin); a scrap box
@@ -154,18 +154,18 @@ GAP_UNREAD_ONLY_ENV = "OMR_GAP_UNREAD_ONLY"
 
 
 def gap_unread_only_enabled() -> bool:
-    """ROADMAP 2.374 (a). Only an explicit on-word is ON."""
-    return os.environ.get(GAP_UNREAD_ONLY_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.374 (a). Default ON since 2026-12-01; an explicit 0/false/no/off/empty disables."""
+    return os.environ.get(GAP_UNREAD_ONLY_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-#: ROADMAP 2.374 r2 (a2), default OFF, read only together with `OMR_GAP_UNREAD_ONLY`: an unread box standing straight above or below a read head
+#: ROADMAP 2.374 r2 (a2), default ON since 2026-12-01, read only together with `OMR_GAP_UNREAD_ONLY`: an unread box standing straight above or below a read head
 #: is marked red beside that head and never stretches the gap over it.
 GAP_MATE_MARKED_ENV = "OMR_GAP_MATE_MARKED"
 
 
 def gap_mate_marked_enabled() -> bool:
-    """ROADMAP 2.374 r2 (a2). Only an explicit on-word is ON."""
-    return os.environ.get(GAP_MATE_MARKED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.374 r2 (a2). Default ON since 2026-12-01; an explicit 0/false/no/off/empty disables."""
+    return os.environ.get(GAP_MATE_MARKED_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ROADMAP 2.173 (Sean, 2026-10-19: *"Written in red instead of held out is

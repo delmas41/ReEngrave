@@ -1539,24 +1539,24 @@ ENV_UNREAD_CARRY = "OMR_CLEF_UNREAD_CARRY"
 
 
 def unread_carry_enabled() -> bool:
-    """`OMR_CLEF_UNREAD_CARRY` (ROADMAP 2.374 (b)), default OFF, an allow-list (a typo leaves it OFF). THE RULE, as a musician says it: "a clef
+    """`OMR_CLEF_UNREAD_CARRY` (ROADMAP 2.374 (b)), default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables). THE RULE, as a musician says it: "a clef
     holds until a clef that was READ replaces it; a clef-shaped mark we could not read is a place to look, it is not a new clef and not
     silence." With it ON, a head `clef_in_force` stops at an unread mark is not left unpitched: EVALUATE files its pitch NARROWED between the
     carried clef's and the mark's family's own clefs (it never picks), INFER's `carry_clef_past_unread_mark` writes the carried clef's pitch
     GUESSED (blue), and the unread mark itself is still counted and marked. NEVER over a clef that was READ (a read change still changes the
     clef), never where no clef was read before the mark (nothing to carry)."""
-    return os.environ.get(ENV_UNREAD_CARRY, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_UNREAD_CARRY, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 ENV_UNREAD_CARRY_ACCIDENTAL = "OMR_UNREAD_CARRY_ACCIDENTAL"
 
 
 def unread_carry_accidental_enabled() -> bool:
-    """`OMR_UNREAD_CARRY_ACCIDENTAL` (ROADMAP 2.374 r3), default OFF, an allow-list (a typo leaves it OFF). THE RULE, as a musician says it: "a
+    """`OMR_UNREAD_CARRY_ACCIDENTAL` (ROADMAP 2.374 r3), default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables). THE RULE, as a musician says it: "a
     note sharps or flats exactly as the key and the accidental printed on or before it say, whoever named its letter." A head whose letter INFER
     wrote after an unread clef takes the key in force and its own printed accidental (and one printed earlier in its bar) as a decided note does;
     it stays GUESSED (blue). NEVER on a pitch still narrowed between two letters, never where the key itself was not read."""
-    return os.environ.get(ENV_UNREAD_CARRY_ACCIDENTAL, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_UNREAD_CARRY_ACCIDENTAL, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: the clefs a clef-shaped mark of each FAMILY may be (the family is seen, the kind is not): the pitch candidates beside the carried clef

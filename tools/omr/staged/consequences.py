@@ -1776,7 +1776,7 @@ UNREAD_CARRY_INFER_DECIDER_NAME = "infer:carry_clef_past_unread_mark"
 
 
 def _carry_pitched(log: Log, subject: Subject) -> List[str]:
-    """ROADMAP 2.374 r3 (flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default OFF): the ids of the pitches INFER wrote after an unread clef under `subject`,
+    """ROADMAP 2.374 r3 (flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default ON since 2026-12-01): the ids of the pitches INFER wrote after an unread clef under `subject`,
     declared so `evaluate.run_over` brings the two accidental rules back over them. Empty with the flag off (nothing is declared, nothing re-fires)."""
     from . import clef_pagewide as _CP
     if not _CP.unread_carry_accidental_enabled():

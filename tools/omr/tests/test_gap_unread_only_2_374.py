@@ -1,4 +1,4 @@
-"""ROADMAP 2.374 (a), STAGED EXPORT (`_partial_bar_plan`), flag `OMR_GAP_UNREAD_ONLY`, default OFF.
+"""ROADMAP 2.374 (a), STAGED EXPORT (`_partial_bar_plan`), flag `OMR_GAP_UNREAD_ONLY`, default ON since 2026-12-01 (these controls call `_partial_bar_plan` with it passed explicitly).
 
 THE RULE, as a musician says it: "a red gap marks the unread ink; a note that was read stays written beside it."
 
@@ -13,7 +13,16 @@ import json
 import pathlib
 import unittest
 
+import pytest
+
 from tools.omr.staged import export as E
+
+
+@pytest.fixture(autouse=True)
+def _round_one_alone(monkeypatch):
+    """2.374 round 1 is measured without round 2's `OMR_GAP_MATE_MARKED` (ON since 2026-12-01): pinned OFF here, explicitly; its own file tests it ON."""
+    monkeypatch.setenv("OMR_GAP_MATE_MARKED", "0")
+
 
 BARS = json.load(open(pathlib.Path(__file__).parent / "data" / "gap_2_374_dropped_bars.json"))
 VALUE = {"eighth note": 0.5, "quarter note": 1.0, "dotted quarter": 1.5, "dotted eighth note": 0.75, "16th note": 0.25, "dotted half": 3.0,

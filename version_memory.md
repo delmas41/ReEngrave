@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-01 -- ROADMAP 2.374 (rounds 1-3) landing: five flags ON (`OMR_GAP_UNREAD_ONLY`, `OMR_GAP_MATE_MARKED`, `OMR_CLEF_UNREAD_CARRY`, `OMR_DOT_HEAD_STEP_BY_CLASS`, `OMR_UNREAD_CARRY_ACCIDENTAL`)
+STAGED EXPORT / EVALUATE / INFER / ADJUDICATE: the red gap in a partial bar covers only the unread ink, a read note beside it stays written; a clef mark we could not read is a place to look, the carried clef's pitch is written GUESSED; a dot joins the head its class names; a head INFER pitched after an unread clef takes the key and its printed accidental. Sean said Yes 2026-12-01. Frozen sample: Litolff notes +18 -1, Brahms +33, judged right->wrong 0, newly red bars all unread before; Brahms p10/p4/p2 pitch tiles step right 21 of 21, alter right 9 of 9. Owed: a reader for a key change printed mid-staff.
+
 ## 2026-12-01 -- ROADMAP 2.378 stage 3 landing: the claim-order bench
 STAGED test tooling (`claim_order_bench.py`, `claim_order bench PLATE PAGE --order ... --move NAME --before OTHER`) plus one ADJUDICATE wiring change (`ink_consult.tier_of` / `held_by_earlier(order_rank=)`, `adjudicators/stroke_owner._ink_consult`: the consult follows the claim order in force; default order unchanged, exported file and settle identical to main on Brahms p8 and Litolff p2). The bench replays one saved page under two ownership orders in about a minute and reports written-file changes by place, Sean's judged marks, his claim tiles and the strokes that changed owner. No test re-run at landing: the merged tree is the tested branch tip (Sean 2026-12-01: tests only when necessary).
 

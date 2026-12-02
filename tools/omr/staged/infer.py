@@ -262,7 +262,7 @@ DYNAMIC_INK_PICK_SWITCH = Switch(DYNAMIC_INK_PICK_ENV, dynamic_ink_pick_enabled)
 
 
 def _unread_carry_enabled() -> bool:
-    """ROADMAP 2.374 (b): `OMR_CLEF_UNREAD_CARRY` (default OFF), read where it is defined, `clef_pagewide.unread_carry_enabled`."""
+    """ROADMAP 2.374 (b): `OMR_CLEF_UNREAD_CARRY` (default ON since 2026-12-01), read where it is defined, `clef_pagewide.unread_carry_enabled`."""
     from . import clef_pagewide as _CP
     return _CP.unread_carry_enabled()
 

@@ -427,7 +427,7 @@ INFER_RULES = {
     "collapse_narrowed_by_bar": (BEAMS, "D:infer", "the bar chooses among a narrowed note's own candidates when every other note is decided and the bar fills", "Sean 2026-10-17 (the two exceptions, CLAUDE s4)", "kept"),
     "collapse_slot_index_to_family_block": (STRUCT, "D:infer", "a short unnamed block takes the one slot left in the family", "Sean 2026-09-22 (strings always five)", "kept"),
     "fill_clef_gap": (KEYS, "D:infer", "an unread clef takes the clef its slot has in other systems", "Sean 2026-09-17 (identity)", "kept"),
-    "carry_clef_past_unread_mark": (KEYS, "D:infer", "a clef holds until a clef that was READ replaces it: a head after an unread clef-shaped mark is a labelled guess, never plain, never silence", "Sean 2026-11-30 (no-pitch sheet); ROADMAP 2.374 b, flag OFF", "kept"),
+    "carry_clef_past_unread_mark": (KEYS, "D:infer", "a clef holds until a clef that was READ replaces it: a head after an unread clef-shaped mark is a labelled guess, never plain, never silence", "Sean 2026-11-30 (no-pitch sheet); ROADMAP 2.374 b, flag ON 2026-12-01", "kept"),
     "fill_part_key": (KEYS, "D:infer", "an unread key takes the document majority, re-transposed by this staff's own offset", "Sean 2026-09-23; transposing staves 2026-10-22", "kept"),
     "collapse_dynamic_by_ink": (TEXT, "D:infer", "a dynamic with one unread letter takes the completion the ink supports", S_NONE, "kept"),
 }

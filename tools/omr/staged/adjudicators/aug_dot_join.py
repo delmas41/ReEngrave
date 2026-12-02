@@ -131,8 +131,8 @@ HEAD_CLASS_MAX_RESIDUAL = 0.35
 
 
 def head_step_by_class_enabled() -> bool:
-    """`OMR_DOT_HEAD_STEP_BY_CLASS`, DEFAULT OFF: only an explicit on-word enables it."""
-    return os.environ.get(HEAD_STEP_BY_CLASS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_DOT_HEAD_STEP_BY_CLASS`, default ON since 2026-12-01 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(HEAD_STEP_BY_CLASS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _step_by_class(pos: float, head_class: Optional[str]) -> Optional[int]:
