@@ -1548,6 +1548,17 @@ def unread_carry_enabled() -> bool:
     return os.environ.get(ENV_UNREAD_CARRY, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+ENV_UNREAD_CARRY_ACCIDENTAL = "OMR_UNREAD_CARRY_ACCIDENTAL"
+
+
+def unread_carry_accidental_enabled() -> bool:
+    """`OMR_UNREAD_CARRY_ACCIDENTAL` (ROADMAP 2.374 r3), default OFF, an allow-list (a typo leaves it OFF). THE RULE, as a musician says it: "a
+    note sharps or flats exactly as the key and the accidental printed on or before it say, whoever named its letter." A head whose letter INFER
+    wrote after an unread clef takes the key in force and its own printed accidental (and one printed earlier in its bar) as a decided note does;
+    it stays GUESSED (blue). NEVER on a pitch still narrowed between two letters, never where the key itself was not read."""
+    return os.environ.get(ENV_UNREAD_CARRY_ACCIDENTAL, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: the clefs a clef-shaped mark of each FAMILY may be (the family is seen, the kind is not): the pitch candidates beside the carried clef
 FAMILY_CLEFS = {"F": ("bass", "varbaritone"), "G": ("treble", "french"), "C": ("alto", "tenor")}
 
