@@ -180,7 +180,7 @@ def main(argv):
     out["stemless"] = stemless
     out["page_heads"] = {g: dict(fate=fates.get(g), box=(boxes.get(g) or {}).get("box"), cls=(boxes.get(g) or {}).get("cls"),
                                  dur=last(g, "duration"), stem=last(g, "head_stem"), nn=last(g, "notehead_is_not_a_notehead"),
-                                 why=durwhy(g))
+                                 why=durwhy(g), w=[(x["type"], x["dots"], x["blue"], x["rest"]) for x in written.get(g, [])])
                          for g in head_keys if g.startswith("glyph/%d/" % page)}
     pathlib.Path(outp).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(outp).write_text(json.dumps(out, indent=1, default=str))

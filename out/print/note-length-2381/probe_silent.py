@@ -17,14 +17,15 @@ import probe as P  # noqa: E402
 
 def classify(BS, strokes, head_box, side):
     reach = BS._head_reach(strokes, head_box)
+    own_ink = BS._head_ink_ordinals(strokes, head_box)
     hx, hy, hw, hh = (float(v) for v in head_box[:4])
     out = []
     for s in strokes:
-        if s.ordinal in reach and s.kind != "vertical":
-            continue
+        if s.ordinal in own_ink and s.kind != "vertical" and not (s.kind == "owned" and s.family not in ("head", "")):
+            continue                                    # the head's own ink (an upright another mark owns is kept: e.g. a stem read as an accidental)
         if s.box[3] < 2.5 * s.box[2]:
             continue                                    # not upright
-        if not (BS._covers_head(s, head_box) or any(j in reach for j, _c in s.touches)):
+        if not (BS._covers_head(s, head_box) or s.ordinal in reach or any(j in reach for j, _c in s.touches)):
             continue
         sp = s.space_px if s.space_px > 0 else 1.0
         cut = s.cut or ""
