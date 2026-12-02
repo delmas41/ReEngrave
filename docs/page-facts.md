@@ -378,6 +378,24 @@ machine-readable form.
   tremolo is not ink counted twice, and a check must not call it a contradiction; NEVER more than the
   crossing itself: the stem above and below is the stem's alone, the bar either side the slash's alone.
 
+- **Where a slur or tie crosses a stem, a barline or a letter, the crossing belongs to BOTH** (Sean,
+  2026-12-01: *"Both marks"*; asked: "Where a slur or tie crosses another printed mark (a note's
+  stem, a barline, or a letter of *dim.*), whose ink is the small patch where they cross? Is the
+  crossing both marks', or only the stem's, barline's or letter's?"; SCOPE: a slur or tie and the
+  stem, barline or letter it crosses -- ours to extend to nothing else). Neither mark loses the
+  patch to the other, and a check must not call it claimed twice; NEVER more than the crossing
+  itself. Nothing is built on this yet (ROADMAP 2.378 stage 4/5).
+
+- **Staff lines and barlines are seen first, and where a later mark overlaps a barline the overlapping ink is the LATER mark's**
+  (Sean, 2026-12-01: *"I would want things like staff lines and bar lines to be seen first, but where
+  something else overlaps that like say a sharp sign ... or a [clef] sign runs into a bar line the ink
+  where they cross over would need to belong to the new symbol not the old symbol ... if something
+  really needs the ink to be identified correctly. It should claim the ink."*; said on the proposed
+  barline -> clef/key/meter -> noteheads waterfall, ROADMAP 2.378 stage 4; SCOPE: staff lines and
+  barlines against any mark that overlaps them). Our reading (ours): a barline labels its ink for
+  later readers and is never cut away from a mark that touches it; the barline still stands as a
+  barline. The same rule as the staff-line fact below, now for barlines. Nothing is built on it yet.
+
 - **Where a mark crosses a staff line, the crossing ink is the MARK's** (Sean, 2026-11-10:
   *"In reality, those cross sections function as a member of both. But because the staff lines
   are so consistent, it doesn't really matter that they claim it. It does matter that it's

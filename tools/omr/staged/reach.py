@@ -518,6 +518,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.241. The claim-order check beside the capture readout: reads the same claims and asks whether the earliest READ layer
     # owns each piece of ink; files no row, names no quantity, decides nothing.
     "claim_order.py",
+    # ROADMAP 2.378 stage 3. The bench: replays ONE saved page under a claim order (a fresh process per order) and compares the written file, Sean's judged marks and the
+    # stroke owner's page settle between two orders; files no row, names no quantity, decides nothing, changes no default.
+    "claim_order_bench.py",
     # ROADMAP 2.277. Claimed ink is final: the PURE measurement (the share of a box's own ink another claim holds; copies by position as one mark);
     # files no row, names no quantity, decides nothing (the stroke owner records it, the precision rules read it).
     "claim_final.py",
