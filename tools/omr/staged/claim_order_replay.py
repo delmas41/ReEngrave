@@ -51,14 +51,16 @@ ENV_REREAD = "BENCH_REREAD"
 ENV_FLAGS = "BENCH_REREAD_FLAGS"
 #: the GATHER readers of the header pass, by function name, and how each is called (the arguments `gather.gather()` passes). Their ORDER is `CLAIM_ORDER`'s.
 REREAD: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register",
-                           "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim")
+                           "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim",
+                           # 2.378 stage 5: the word / bracket claims (one reader, `gather_page_claims`) and the page arc reader, both on the page map the replay builds
+                           "gather_page_claims", "gather_page_arcs")
 _ID = re.compile(r"\b(?:obs|abs|ver):\d+\b")
 
 
 def reader_order() -> List[str]:
     """`REREAD` in `CLAIM_ORDER`'s order (a claimant per reader; the clef slot and the clef share a family but are two claimants)."""
     from . import claim_order as CO
-    got = [c.reader for c in CO.CLAIM_ORDER if c.reader in REREAD]
+    got = list(dict.fromkeys(c.reader for c in CO.CLAIM_ORDER if c.reader in REREAD))       # the word and bracket claimants share one reader: called once
     missing = [r for r in REREAD if r not in got]
     if missing:
         raise RuntimeError("CLAIM_ORDER names no claimant for %s" % missing)
@@ -131,11 +133,17 @@ def detections_from_rows(rec: Dict[str, List[dict]], cells: Sequence[Any], local
 
 
 def _call(name: str, log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
-          stroke_cells: Dict[Any, Any]) -> None:
+          stroke_cells: Dict[Any, Any], page_map: Any = None) -> None:
     from . import gather as G
+    if name == "gather_page_arcs":                       # 2.378 stage 5: the page arc reader lives in its own module and reads the page map
+        from . import page_arcs as PA
+        PA.gather_page_arcs(log, pws, cells, local, page_map)
+        return
     fn = getattr(G, name)
     if name == "gather_barline_claim":
         fn(log, pws, cells, local)
+    elif name == "gather_page_claims":
+        fn(log, pws, cells, local, detections, page_map=page_map)
     elif name in ("gather_meter_object", "gather_key_signature_claim", "gather_key_object"):
         fn(log, pws, cells, local, detections)
     else:
@@ -143,7 +151,7 @@ def _call(name: str, log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, 
 
 
 def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
-             stroke_cells: Dict[Any, Any], *, dossier: Any = None, sources: Optional[Dict[str, str]] = None, with_seed: bool = False) -> List[str]:
+             stroke_cells: Dict[Any, Any], *, dossier: Any = None, sources: Optional[Dict[str, str]] = None, with_seed: bool = False, page_map: Any = None) -> List[str]:
     """The header pass: the same calls `gather.gather()` makes, in `CLAIM_ORDER`'s order. Returns the names called, in order."""
     from . import gather as G
     called: List[str] = []
@@ -151,7 +159,7 @@ def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[in
         G.gather_clef_seed(log, cells, local, dossier=dossier, sources=sources or {})
         called.append("gather_clef_seed")
     for name in reader_order():
-        _call(name, log, pws, cells, local, detections, stroke_cells)
+        _call(name, log, pws, cells, local, detections, stroke_cells, page_map)
         called.append(name)
     return called
 
@@ -174,6 +182,10 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     stroke_cells = G.gather_stroke_map(scratch, cells, local, detections=detections,
                                        page_shape=getattr(getattr(getattr(pws, "page", None), "binary", None), "shape", None), page_map=None)
     del scratch
+    # 2.378 stage 5: the page map the word claim and the page arc reader read, built once from the master cells and the slice's boxes (stage 4b: the same strokes the saved gather's map holds)
+    from . import barline_columns as BCOL
+    from . import page_strokes as PST
+    page_map = PST.map_page(pws, cells, local, detections, BCOL.fit_columns(pws) or None)
     t3 = time.time()
     has_seed = any(o.get("quantity") == "clef_seed" for o in rec["observations"] + rec["abstentions"])
     # PASS A (to learn which (reader, quantity) pairs the pass files): the pass over the whole saved log; its new rows name the pairs
@@ -182,7 +194,7 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     changed = json.loads(os.environ.get(ENV_FLAGS) or "[]")
     held = {k: os.environ.pop(k) for k in changed if k in os.environ}
     try:
-        run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
+        run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed, page_map=page_map)
     finally:
         os.environ.update(held)
     pairs = sorted({_key(r) for r in _rows(log_a) if r["id"] not in before})
@@ -193,7 +205,7 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     old = {k: [r for r in rec[k] if _key(r) in drop] for k in ("observations", "abstentions")}
     # PASS B: the slice without those rows, then the pass again
     log_b, id_map_b = RR.rebuild_gather({"observations": keep["observations"], "abstentions": keep["abstentions"], "verdicts": []})
-    run_pass(log_b, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
+    run_pass(log_b, pws, cells, local, detections, stroke_cells, with_seed=has_seed, page_map=page_map)
     t5 = time.time()
     fresh_rows = _as_saved(log_b.to_json())
     out, merged = _merge(rec, keep, old, fresh_rows, id_map_b, RR)
