@@ -1,0 +1,42 @@
+Trace of the six Brahms pitch-sheet tiles that do not match Sean (2026-11-30), 2026-12-01. Read-only: no pipeline run.
+
+ONE CAUSE, TWO SOURCES (STAGED, EVALUATE + INFER ordering):
+  Lane 2.374 (OMR_CLEF_UNREAD_CARRY) leaves the head's PITCH NARROWED in EVALUATE (restate_pitch -> consequences._unread_carry_pitch,
+  reason clef_mark_unread_carried); INFER carry_clef_past_unread_mark (inferences.py) writes the letter+octave later.
+  The two EVALUATE rules that put the alteration on a note, consequences.respell_accidental (key signature) and
+  consequences.apply_printed_accidental (printed glyph, carried to the barline), both start from a DECIDED Q.PITCH and return []
+  otherwise ("NO PITCH, NO ALTERATION"). After INFER, pipeline.py runs evaluate.run_over, which fires a rule only where its cause
+  or its declared reads_beyond_cause is an INFER-written verdict; only move_glyph declares one. So neither accidental rule is
+  re-fired for the head INFER pitched, Q.ACCIDENTAL is never written, and export (Q.ACCIDENTAL -> <alter>) writes the bare letter.
+  (Read from origin/lane-2.374-r2 code; not re-run. Where the head was never pitched in EVALUATE, nothing else can supply the alter.)
+
+GROUP A - printed sharp on the note (tiles 4, 10, 17, 18; Brahms p10 staff 10/1/3, bass):
+  The page prints a sharp right before the head. Record (20261130-night, GATHER+ADJUDICATE): the sharp is boxed (e.g. tile 4
+  glyph/10/1/3/3/11 accidentalSharp 0.73, accidental_staff_position 4.23 vs head 3.95), accidental_is_not_an_accidental decided
+  False, accidental_owner decided = the head, reason immediately_right_same_position, alteration '#'. Same for tile 10
+  (glyph/10/1/3/6/3) and 18 (glyph/10/1/3/7/5). Tile 17's sharp has no accidental_owner row on the extracted record (sharp not
+  owned there; not traced further). The alter is lost at EVALUATE: no decided pitch when apply_printed_accidental ran.
+  Separate second gap on the same bars: the key change printed mid-staff (three naturals + three sharps after the double bar) is
+  not read as a key; system_key/key_signature rows hold only the header (-3). Not the cause of the six, but it means the notes
+  after it get no key either way.
+
+GROUP B - flat in the key signature (tiles 21, 23; Brahms p4 staff 4/1/3 and p2 staff 2/1/12, header key -3 = Eb):
+  The printed key is READ (key_signature decided -3 on both staves; system_key decided -3), the A of the head is flatted by it,
+  nothing is printed on the note. Lost at the same place: respell_accidental never ran for a head with no decided pitch.
+  Also tile 5 (p2, written A, in Eb key) is very likely the same miss; the sheet check only tests an alter Sean named.
+
+HOW OTHER NOTES WERE COUNTED (approximate, upper-ish bound): heads in the cells where lane 2.374 gained notes on p2, p4, p10
+  (cells from out/lane-report/measure-1130/lane-2.374/unjudged.txt, 'note gained', unjudged only), from the 20261130-night record:
+  non-refused heads with a notehead_staff_position, letter from position (top line = A3, bass lettering for all three staves,
+  so the p2 tenor/bass split is approximate), plus decided accidental_owner rows. Result on those three pages, 74 heads in those
+  cells (about 61 gained):
+    printed accidental owned and dropped: p10 6 sharps + 1 flat; p4 5 naturals (a natural against Eb key does matter on later notes)
+    key-flat letter (B/E/A) with no glyph, Eb key in force: p2 4, p4 5  (p10 B: 8, but a B there is natural after the printed key change, so not counted)
+  So about 16 notes on three pages, 1 in 5. Whole lane 2.374 gain is +112 notes Brahms, +30 Litolff on the lane pages; the pool is
+  dozens, not hundreds. Not measured: notes carried by a printed accidental later in the bar, and the F/C of the new sharp key on p10.
+
+CROPS (one staff, header clef+key, grey cut bar, mid-staff key change/clef kept; orange 6 px ring, inner edge on the reader's own
+  notehead box; page raster 600 dpi from the IMSLP 317803 PDF):
+  tile04_printed_sharp_not_applied.png   group A
+  tile21_key_flat_not_applied.png        group B
+  tile23_key_flat_not_applied.png        group B (second instance)
