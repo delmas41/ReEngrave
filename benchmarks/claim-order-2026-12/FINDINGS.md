@@ -525,3 +525,258 @@ STAGED, ownership order only (the bench cannot change which reader LOOKS first: 
 - **The manager's look, not Sean's** (`accidental_order_notes.png`, `.json`: 21 of the 26 changed notes, the bench lists at most 8 a page; each tile one staff, the detector's own notehead box in thin red): on all 8 Brahms tiles the box stands on a sharp or a flat, not on a notehead (6 gained, 2 lost); on the Litolff tiles the box stands on a sharp where the tile is clear (12, 14-21) and tiles 9, 10, 11, 13 are too small to call. This agrees with Sean's 2026-11-30 sheet (14 of 21 boxes written as notes were part of a sharp or a natural).
 
 Our reading (ours): noteheads already claim before the accidentals the detector boxed, which is Sean's gut, and moving those changes nothing. The one place an accidental claims first -- the ink of an accidental the detector missed (2.285) -- must stay first: ranked after the heads, a notehead box standing on a sharp is written as a note. So the order stays as it is; nothing was changed. NOT VERIFIED: more than eight pages; the Litolff tiles named above; what happens when the READING order changes (stage 6).
+
+## Stage 4 design (2026-12-01): the first waterfall -- barlines label, header marks read what is left, boxes on held ink are dropped
+
+Branch `lane-2.378-s4-design` (from origin/main 46cb6112e). PATH: STAGED, GATHER (barline, clef, key, time signature) and ADJUDICATE (the box gate). A design and a count; NO pipeline code changed. Added: `stage4_count.py` (the count, reads saved files only), `stage4_crops.py` (12 crops for the manager), `stage4/` (the count's JSON, the crops and `crops.json`). No page was re-gathered or re-adjudicated: every exported file read here is a default-order file the bench had already written (the manager's gap sweep and the accidental test, `env.json` says `order_is_default`).
+
+### 1. For Sean (plain words)
+
+What will happen to a page, in order:
+1. The staff lines and the barlines are found first, as now. A barline no longer cuts its ink out of the page; it puts a label on it: "this is a barline". Where a clef, a sharp or a note runs into the barline, the overlapping bit is the clef's, the sharp's or the note's, as you said; the barline still stands whole as a barline.
+2. The clef, the key signature and the time signature are then read from what is left. A reader can look at a clef both with the barline taken away and with the overlapping bit given back, so a clef squeezed against a double bar is still a clef. Each one then holds its own ink, overlap included.
+3. A note or a rest that the detector boxed on ink one of those marks already holds is dropped.
+
+The page is still turned into pieces of ink only once. Each reader looks at those pieces and their labels. Nothing is re-read for each symbol.
+
+What you will see change:
+- First, the clefs. The bass clef after the double bar on Brahms p10 (your nine tiles) gets read, so those bars get their bass-clef pitches. The same goes for the Brahms p3 clef you confirmed.
+- Very few false notes go away, because very few are left. On 13 pages (about 9,800 written notes and rests) I found about five written marks standing on barline or clef ink: two thin slivers of a barline written as rests, a slur crossing a barline, part of a C clef, and a barline-and-beam crossing. Earlier work already removes most of these.
+
+What could go wrong:
+- A mark that only touches a barline or clef must keep its own ink. Two real marks on these pages, a black note beside a barline and an eighth rest just before a clef change, have part of their ink held today by the barline's or the clef's rough area. If step 3 came first, it would drop them. So step 3 comes last, after the barline and the clef hold their real ink rather than an area.
+- A clef the detector never boxed and no reader read is still invisible. Your "part of a tenor clef" note on Brahms p3 is such a case. Its ink is held by nothing.
+
+How it is proven: on marks you already answered. Those are the nine p10 bass-clef pitches, the p3 clef, tile 17 ("part of a barline"), the "part of a clef" and "part of a barline" boxes from your too-narrow and doubtful-note sheets, and the 24-tile "what does the gate remove" sheet. None of your answered marks may go from right to wrong.
+
+### 2. The problem, counted from the exported files
+
+**Pages.** 13 saved one-page slices, every one with a default-order exported file already on disk (no page re-run): Brahms p2, 3, 5, 6, 7, 8, 11, 13 (`out/claim-order-bench/gap-sweep/brahms.pN/default`, the manager's worktree) and p15, Litolff p2, 6, 10, 13 (`.../accidentals/<plate>.pN/default`). Brahms p10 (Sean's nine tiles) and p19 (his "most of a bass clef") have no saved slice. Command: `python3 benchmarks/claim-order-2026-12/stage4_count.py` (4 s; output `stage4/count.json`).
+
+**How "stands on" was measured: by ink, stroke by stroke, never by box overlap.** WRITTEN = a `<note rg=...>` in the exported MusicXML (`<rest/>` inside = a rest). The box's ink = the cell strokes its `Q.GLYPH_STROKES` row names (at least half of the stroke's ink inside the box), counted whole, plus the strokes it names as `partial`, counted by the share inside. An 8 px sliver box on a barline covers no whole stroke, so leaving out `partial` hid the stage-3 rest. Each stroke is weighted by its own ink (box area × fill).
+
+A stroke is HELD by mark X when any of these is true:
+- (1) its final owner is X. That is the page's one settle where the cell stroke is a view of its page stroke (link share ≥ 0.8, `is_view`), otherwise the cell's own settle (both from the bench's `settle.json`).
+- (2) it is contested with a claim of X among its candidates.
+- (3) its page link is a carved barline rule. This is pure ink, whatever the settle said.
+- (4) the clef reader's own ink claim names it.
+
+A fifth, separate measure: the stroke is covered by a detector clef, key or time-signature box that no claim of that mark holds (an unclaimed header mark). "Mostly" means more than half the box's ink.
+
+| | Brahms (9 pages) | Litolff (4 pages) |
+|---|---|---|
+| written notes / rests | 4,341 / 2,628 | 2,171 / 697 |
+| notes / rests on any barline ink | 2 / 3 | 12 / 2 |
+| notes / rests mostly on barline ink | **0 / 2** | **2 / 0** |
+| notes / rests on clef ink (mostly) | 1 (0) / 1 (0) | 1 (**1**) / 0 |
+| on key-signature ink | 0 | 0 |
+| on time-signature ink (all contested with a barline) | 0 / 2 (the same 2 slivers) | 0 / 1 |
+| mostly on an unclaimed detector clef box's ink | 3 / 1 | 1 / 1 |
+| not measured: rests whose rows name no stroke | 86 | 83 |
+
+(The 86 and 83 are mostly the empty-bar search's whole-rest blobs, keys ≥ 350000, plus detector rests with no `Q.GLYPH_STROKES` row. They are counted apart, never as clean. Partial-strokes-only boxes: Brahms 56 notes and 153 rests, Litolff 72 notes and 1 rest; they are inside the counts above.)
+
+**The manager's look at the 12 crops** (`stage4/NN_*.png`: one staff, one thin red box exactly on the detector's own box, nothing else; not Sean's):
+
+| crop | box | the count says | the look |
+|---|---|---|---|
+| 01 | Brahms p2 `2/0/5/1/4` rest | all ink contested barline / time-sig box | a sliver of the barline below the staff, not a rest |
+| 02 | Brahms p8 `8/1/5/9/3` rest | same (stage 3's case) | the barline's edge, not a rest |
+| 03 | Litolff p2 `2/0/7/4/12` note | 0.88 barline (owned and carved rule) | barline crossing a beam, no head |
+| 04 | Litolff p2 `2/1/7/12/2` note | 0.62 owned by the barline area | **a real black notehead** beside the barline |
+| 05 | Litolff p2 `2/1/3/3/3` note | 0.71 owned by the clef area | cannot tell from the crop |
+| 06 | Brahms p7 `7/0/3/1/9` rest | 0.46 owned by the clef area | **a real eighth rest** just before a bass clef change |
+| 07 | Brahms p8 `8/0/2/7/11` note | 0.41 owned by the barline | a tie or slur crossing the barline, no head |
+| 08-11 | Brahms p3 `3/1/3/1/5`, `3/0/10/3/6`, `3/1/12/2/7`, p6 `6/0/3/0/20` | mostly under a detector clef box no claim holds | real notes or rests; the detector's clef box is too wide |
+| 12 | Litolff p10 `10/1/4/3/3` note | all under a detector clef box no claim holds | the top of a C clef, written as a note |
+
+**Sean's judged marks on these pages:**
+- `glyph/3/0/12/9/21` (Brahms p3, chord-value sheet tile 9, *"part of a tenor clef"*) is WRITTEN, and NOTHING holds its ink: no clef claim, no detector clef box. The tenor clef there is unread. That is a reading miss, which no claim order can fix.
+- `glyph/11/1/3/5/14` (Brahms p11, tall-head tile 20, *"part of a bass clef, just missing the double dots"*) is not written today, and its ink is held by nothing either.
+- `glyph/19/0/12/3/9` (*"most of a bass clef"*) is on p19: no saved default file, not measured.
+- The too-narrow "barline piece" and "part of a (C) clef" tiles (Brahms 9, 17; Litolff 1, 5, 11, 21) were REFUSED boxes, not written marks. They are controls for "stays refused, now `claimed_by:` the right mark", not part of this count.
+
+**Read (ours).** The count is SMALL. Of about 9,800 written notes and rests on 13 pages, 5 stand mostly on ink a barline, clef, key signature or time signature holds. Of those, the look finds 3 false (01, 02, 03), 1 that cannot be told (05), and 1 more false where the held share is under half (07). One more false note stands on an unread C clef (12), and Sean's tenor-clef note is a sixth. The key signature and the time signature hold no written mark's ink at all.
+
+The reason it is small is in the tree. The register's consult (`adjudicators/claimed_by.consult`: clef, key, meter, header column, by each box's ink share inside the claim, measured on the raw page at GATHER, `boxes_inside`) and 2.371 part 1 (`OMR_HEAD_ON_ANOTHER_MARKS_INK`, ON) already refuse most boxes on header ink. So **the waterfall is justified by the clef reads (2.376), not by false notes.**
+
+Two crops (04, 06) show the other side: real marks whose ink today's AREA claims hold. That is the 2.253 risk measured. Step 3 must not obey today's rectangles.
+
+### 3. How ink is LABELLED, not cut
+
+**Today (the tree).**
+- **A page piece** (`page_strokes.map_page`) is one `stroke_map.Stroke` found by the cell map's finders, run once on a page canvas: each staff's band from its erased cell raster, the page raster elsewhere. It is stored in memory with its mask (`PageMap.masks`). It is filed as a `Q.PAGE_STROKE` row of geometry only: box, kind, length, thickness, ends, touches; NO mask, so a saved slice cannot rebuild a piece's pixels. The map is built at G15 (gather.py 18096), after the detector and before the arc trace. It is kept past the cell map only because the page-arc reader is ON (gather.py 18120-18123).
+- **The barline column is CUT before the pieces are made** (`carve_columns`, called by `map_page` with `barline_cols`). Along each fitted column, every ink pixel within the rule's measured width ±1 px (`CARVE_PAD_PX`), in rows that run ≥ 1 sp, is set WHITE. The removed pixels are filed as ONE `barline` page stroke, with a box and no mask.
+  - So the overlap pixels where a clef, sharp, head or slur crosses the rule go to the barline. The other mark's piece is the rest of it, and is often split in two by the cut.
+  - `PageLabels` paints the carved rule only where no stroke stands in its column box.
+  - The CELL stroke map is NOT carved (`gather_stroke_map` reads `cell.image_no_staff`, barline included). There a head or clef fused to a barline is one cell piece, linked to whichever page label holds most of its pixels (`link_cell_strokes`; pooled only at share ≥ 0.8).
+  - Measured on the page canvas (scratch probe, not committed; map rebuilt without detector boxes): Brahms p8, 27 rules, 815,341 px carved, 5,387 carved rows with a mark touching the cut on one side and 935 on both (a crossing). Litolff p2, 34 rules, 317,731 px, 3,946 and 121 rows.
+- **The clef reader reads neither map.** `gather_clef_pagewide` reads the RAW page (`CP._ink(pws.page.binary)`, gather.py 15918), barline and repeat dots included. So the page map's cut never helped it: 2.376's cause.
+- The key claim and object, the meter object and the header column also read `pws.page.binary`. Their claims are rectangles, settled per cell by the stroke's CENTRE inside the rectangle, or page-wide by the stroke WHOLLY inside it (`adjudicators/stroke_owner._areas` 92-116). The barline claim (`gather_barline_claim`) is a rectangle ±0.45 sp × the staff's height, per cell.
+- **On `lane-2.376`** (`barline_ink.ink_mask`), the barline's ink is the rule's whole columns over its unbroken run, the double bar's second rule and the repeat dots, EXCEPT rows where a staff line runs through (ink just left AND just right of the rule). The clef reader reads `ink & ~mask` (`barline_ink.unclaimed`), and a clef box is trimmed to the ink left in it (`trim_box`).
+  - The overlap pixels where a clef runs INTO the rule are therefore taken from the clef. That contradicts Sean's 2026-12-01 ruling (the overlap is the later mark's).
+  - On its p10/p3 controls the clef stands clear of the rule (the dots lie between), so it did not matter there (NOT VERIFIED pixel by pixel).
+- **What the ledger can record.**
+  - One owner per stroke: `stroke_owner.Ownership` state is decided / merged / contested / refused / unclaimed. "Merged" is several claims of ONE family. Two families cannot both own a stroke; two claimants on one stroke read as `contested`.
+  - `claim_final.MARK_ONLY` ("traces mark and never own") is empty under the ledger (`MARK_ONLY_LEDGER`), while `ink_owner.TRACE_OWNERS` says arcs and hairpins mark only. Two readers of one ledger give opposite answers (B.4.9).
+  - Nothing records a pixel-level overlap. The tremolo slash × stem "both" (2026-11-23) is carried by the stem reader's per-stroke mask, not by the ledger.
+
+**What Sean's three rulings require.**
+- Staff line (2026-11-10): the crossing is the MARK's, the line is one continuous line, never claimed twice.
+- Barline against a later mark (2026-12-01): the overlap is the LATER mark's, and the barline still stands whole.
+- Slur or tie against a stem, barline or letter (2026-12-01): BOTH, never more than the crossing.
+
+All three say a line keeps its identity while its crossing pixels are counted for the mark. None of them is "cut the line out".
+
+**The smallest change that carries them** (one flag; OFF is byte-identical):
+1. **A structure layer beside the pieces, not inside them.** `carve_columns` keeps doing what it does: the pieces are still made from the canvas with the rule removed, so heads stay apart from barlines and the OFF and ON pieces are identical. It also RETURNS the pixels it removed, as row runs per rule. `PageMap` gains `structure`: a page-px label image (uint8 bits: 1 = staff line, the band pixels the eraser removed, `raw & ~canvas` inside the bands; 2 = barline rule, the carved runs). It is built once per page at G15, in memory.
+2. **Ask for a piece with or without its labelled ink.** A pure function next to `page_ledger.box_page_ink` (2.373): `piece_ink(page_map, strokes, with_structure)`. Without the structure, it returns the strokes' masks (today's). With it, it adds back the labelled pixels the strokes cross: on a row where the piece's ink stands on both sides of the rule, the run between; where the piece touches one side, the rule pixels beyond the rule's own median width.
+   - This is 2.376's staff-line test turned around, and the same rule for staff lines and barlines.
+   - The clef reader gets the same choice on the raw page: `ink & ~structure` (2.376's `unclaimed`), and the overlap rows given back for a candidate it is measuring.
+3. **The ledger records overlap as a list, never as a second owner.**
+   - A claim row may carry `overlap: [[rule ordinal, px], ...]`: the labelled pixels it took as its own.
+   - The barline page stroke stays the barline's.
+   - The one ink number (`claim_readout ink`, 2.293) counts overlap px for the later mark and subtracts them from the rule, so no pixel is counted twice.
+   - For a slur crossing (Sean's "both") the same list carries `shared: true`, counted once, never as "claimed twice".
+   - `Ownership` is unchanged: still one owner per stroke.
+
+**Why no re-read per symbol.** The page is cut into pieces once, which takes 3.2-3.8 s for the map plus 7-10 s to load the page from the cell map (measured, Brahms p8 and Litolff p2, scratch probe). The structure layer adds one image op.
+
+Each later reader walks only its own candidates:
+- the barline: `system_pieces` per column, about 30 a page;
+- the clef: the staff's header window and C-bar scan, plus its clef-sized boxes;
+- the key run: the window right of the clef;
+- the meter: `find_column` per system.
+
+It asks the labels by lookup over the candidate's box, never by scanning the page. That is the cost they pay today, minus nothing and plus a lookup.
+
+**What changes with the flag ON / stays byte-identical OFF.** These functions change:
+- `page_strokes.carve_columns` (returns its runs) and `map_page` (keeps `structure`);
+- a new pure `piece_ink`;
+- `barline_ink.ink_mask` (overlap rows given back) and `unclaimed`;
+- `gather_clef_pagewide` (the with/without choice);
+- the claim rows of `gather_barline_claim`, the clef, the key claim and object and `gather_meter_object` (an `overlap` field, and page strokes named);
+- `claim_readout`'s ink number.
+
+OFF: `carve_columns` output and every `Q.PAGE_STROKE` row are unchanged (its extra return value is unused), and no claim row gains a field.
+
+### 4. The steps as lanes (each lands alone, each OFF behind one flag)
+
+**Lane 4a: the clef is read from what the barline leaves, with the overlap given back.** This is the 2.376 landing plus one amendment. It is **the cheapest and highest-value lane: do it first.**
+- *Rule:* a clef that touches a barline is still a clef. The barline's rule, a double bar's second rule and a repeat sign's dots are set aside before the clef is read. Where the clef's own ink runs into the rule, that bit is the clef's. NEVER: a staff line or a C clef's own bars are set aside as barline; a box that held only barline ink is read as a clef.
+- *Stage:* GATHER (the barline fact exists at G1).
+- *Changes:* `barline_ink.ink_mask` (the overlap rows given back to a touching mark) and `gather_clef_pagewide`.
+- *Reuses and waits on:* `lane-2.376` (`OMR_BARLINE_INK_FIRST`): its flag, controls and test data, never redesigned.
+- *Claim order:* the clef `Claimant` gains `asks=(... "barline")`. Delete `ACCEPTED_GAPS["clef_reads_barline_ink"]` (`d:clef>barline`).
+- *Control (real):* Sean's nine Brahms p10 bass-clef tiles (`out/print/ledger-sheets/answers_pitch_unread_clef_brahms.json`; pixels in `tools/omr/tests/data_barline_ink_2_376.npz`) and the p3 clef (`out/print/clef-barline-2376/answers_brahms_p3_clef.json`). The overlap amendment needs a real clef touching a rule: find one on p2, p3, p4 or p10, or it is NOT VERIFIED.
+- *Pages:* Brahms p10, p3, p2, p4; Litolff p11 (2.376's micro pages).
+- *Sean sees:* bass-clef pitches after the p10 double bar.
+
+**Lane 4b: the barline LABELS its ink.** The rule's own ink is named by page stroke and is see-through, replacing the ±0.45 sp rectangle.
+- *Rule:* a barline is a straight upright line through the whole staff. It holds that line's own ink and nothing beside it. Where another mark overlaps it, the overlap is that mark's and the barline still stands. NEVER: a head, stem or beam beside it; a bracket's line; ink taken by the column's x alone.
+- *Stage:* GATHER (G1 measure, G15 structure layer).
+- *Changes:*
+  - `gather_barline_claim` files `unit: page_ink` naming the rule's page strokes from 2.376's `system_pieces` (the barline's one measurement), with `see_through: true`;
+  - `page_strokes.carve_columns` / `map_page` gain the structure layer;
+  - `stroke_owner._layer_claims` reads it as a named-stroke claim.
+- *Reuses and waits on:* 4a (`barline_ink`); 2.373 (`page_ledger.labels_of`, `box_page_ink`, `BARLINE_INK`); 2.371 r2's `barline_first` rule.
+- *Claim order:* the barline `Claimant` unit `rect` → `ink`, moved above `meter_box`. Delete `ACCEPTED_GAPS["meter_box_beats_barline_by_key_string"]`. Shrink `layers_header_marks_and_brackets`.
+- *Control (real):* Brahms tile 17 (page stroke 4151, *"part of a barline"*; stage 2's fixture `claim_order_settle_2378_inputs.json.gz`) decided as the barline's. The two slivers (crops 01, 02) stop being written. The too-narrow "barline piece" tiles (Brahms 9, 17; Litolff 21) stay refused, now `claimed_by:barline`. **Crop 04 (a real head, our look) must keep its ink:** the test of "nothing beside it".
+- *Pages:* Brahms p8, p2; Litolff p2.
+- *Sean sees:* barline slivers no longer written as rests. The bench run is `claim_order bench` with the new order.
+
+**Lane 4c: clef, key signature and time signature hold their own ink, overlap included.**
+- *Rule:* a clef, a key signature's accidentals and a time signature's numbers each hold the ink of their own shape, read once on the page-wide pass, including where they cross a staff line or run into a barline. NEVER: ink outside the shape because it lies in the mark's rectangle (crop 06, a real eighth rest, our look); a note's head whose stem touches it.
+- *Stage:* GATHER (each reader files its page strokes).
+- *Changes:* `gather_clef_pagewide` (the clef already files `unit: ink` cell strokes, so add page strokes and overlap), `gather_key_signature_claim`, `gather_key_object`, `gather_meter_object`, `gather_clef_slot_claim`, `gather_claimed_register`. The rectangle stays as "where it looked".
+- *Reuses and waits on:* 2.269's `page_claim_names` (OFF, it translates rectangles to strokes); 2.373 r2's `area_claims_by_ink` / `stroke_extents`; 4b's structure layer.
+- *Claim order:*
+  - units `rect` → `ink` for clef, column, key_claim, key_object, clef_slot, meter_object;
+  - the clef's `owned` list in `gather_clef_pagewide` asks only what is filed before it (barline, meter), which deletes `ACCEPTED_GAPS["clef_asks_what_is_not_filed_yet"]`;
+  - `slur_trace_before_header_marks_and_words` becomes answerable (Sean ruled "both" for slur crossings) but is NOT deleted here: the shared crossing is stage 5's.
+- *Control (real):*
+  - the too-narrow "part of a (C) clef" tiles (Litolff 1, 5, 11) stay refused and are named by the clef;
+  - doubtful-notes tile 17 (`glyph/19/0/12/3/9`, *"most of a bass clef"*) and tall-head tile 20 (`glyph/11/1/3/5/14`) are refused by the clef IF the clef is read;
+  - every key-run tile of 2.183 / 2.243 keeps its answer;
+  - crop 06 must keep its rest.
+- *Pages:* Brahms p3, p7, p11, p19; Litolff p2, p10.
+- *Sean sees:* nothing he can name on most pages. Fewer notes on clef pieces where the clef is read.
+
+**Lane 4d: a note or rest box standing mostly on ink an earlier mark holds is dropped (by ink).**
+- *Rule:* a mark is not made from ink another mark already holds. NEVER: by box overlap; by a rectangle; a box whose own oval is most of its ink; a stem or barline the box merely touches counted as the box's.
+- *Stage:* ADJUDICATE (the fact is complete only after GATHER's claims).
+- *Changes:* `ink_owner.ask` (2.373) also counts the barline label (today `BARLINE_INK = -1` is left out as a "line" unless a claim names it) and the header marks' named strokes.
+- *Reuses and waits on:* the **2.373 landing** (`OMR_INK_OWNER_ASKED`, its `ask` gate, `box_page_ink`, `area_claims_by_ink`), plus 4b and 4c. Before them it would obey rectangles and drop crops 04 and 06.
+- *Claim order:* `page_heads` / `head_ledger` / `rest_box` asks gain barline, clef, key_signature and meter. No rank moves.
+- *Control (real):* Sean's 2026-11-30 gate sheet (`out/print/claimed-ink/gate_removes_24.png`: 23 of 24 right; tile 24, a piece of a real eighth rest, must not lose the rest); crops 04 and 06 kept (after Sean confirms them); crops 01, 02, 03, 07 and 12 dropped.
+- *Pages:* those of the gate sheet, plus Litolff p2, Brahms p7, p8.
+- *Sean sees:* the ~5 false marks gone.
+
+Order: **4a → 4b → 4c → 4d.** 4a waits only on Sean's yes for 2.376. 4b and 4c wait on 4a, and 4c on 2.373's primitives. 4d waits on the 2.373 landing and on 4b and 4c. Nothing here changes the rank of a claim except 4b's barline above `meter_box`.
+
+### 5. Testing in minutes without re-reading the page ("stage 6-lite")
+
+**What a saved slice holds** (`lane-2.369-r3-slices/<plate>/pN`; Brahms p8: 37,230 rows):
+- `Q.PAGE_STROKE` (geometry, no masks);
+- `Q.STROKE` with the link to the page stroke;
+- `Q.GLYPH_BOX` (every detector box of every pass, canonical and page px);
+- `Q.GLYPH_STROKES`;
+- `Q.CLAIMED_AREA` (with `boxes_inside`);
+- `Q.BARLINE_COLUMN`;
+- the OCR products as rows (`direction_word`, `margin_label`, `printed_bar_number`);
+- abstentions and verdicts.
+
+It holds no raster, no masks and no OCR cache.
+
+**What a replay of THESE readers needs:**
+- the page raster and the cells' erased rasters. `cell_map.load_prepared` serves them from the machine-local master: 7-10 s a page, measured.
+- the page map rebuilt, 3.2-3.8 s, measured without detector boxes; with `split_inputs` from the slice's `Q.GLYPH_BOX` rows the strokes must equal the slice's `Q.PAGE_STROKE` rows (the identity control);
+- then re-run only `barline_ink.attach`, `gather_barline_claim`, `gather_meter_object`, `gather_clef_pagewide`, `gather_claimed_register`, `gather_key_signature_claim`, `gather_key_object` and `gather_clef_slot_claim`. None of them calls OCR (the meter object reads the OCR rows already on the log). Cost: NOT measured, expected seconds.
+- the readers that ASK these claims re-run after them (from `CLAIM_ORDER.asks`): the heading words of `gather_page_claims`, `gather_page_claim_boxes`, `page_accidental_ink`, `page_heads.file_one_claims` and `page_arcs`, all reading rows and the page map.
+
+**The smallest harness.** `stage4_replay.py PLATE PAGE --arm OFF|ON`:
+1. `review.rerun.rebuild_gather` on the slice.
+2. Drop the rows those readers filed.
+3. Load the page and rebuild the map.
+4. Re-run them in GATHER order under the arm's flags.
+5. Hand the log to `claim_order_bench`'s existing per-order process: ADJUDICATE → EXPORT → the written-file diff by place, judged moves, claim tiles and ink owners.
+
+Expected cost per arm and page: ~15 s plus the bench's 40-80 s. Its identity control: the OFF arm reproduces the slice's claim rows and the bench's default exported file byte for byte.
+
+**What it cannot test:**
+- anything the detector never boxed (Sean's tenor clef), and a clef the reader refuses on the old rules (crop 12) unless 4a's rules reach it;
+- the cell readers that already ran on the old claims (`gather_stroke_map` is not affected; `Q.INK`, rest ink and the narrow-box readers read boxes);
+- the arc trace's erase (a mutation of the cell raster, G16);
+- a whole movement;
+- Brahms p10 and p19, which have no slice: a two-page gather each.
+
+### 6. Risks, and what would falsify the design
+
+- **An earlier claim inherits its box-size errors (2.253): measured here.** Crops 04 and 06 are real marks (our look) whose ink today's barline and clef RECTANGLES hold (0.62 and 0.46). Lane 4d before 4b and 4c would drop them. *Falsified if:* after 4b and 4c, a real mark Sean has judged still has most of its ink named by a barline or header claim.
+- **Marks that touch on purpose (2.377).** Readers that separate marks by connected ink fail where marks touch: a clef against a double bar, a head against a barline, a tie into a hairpin. The structure layer keeps pieces separate (the cut stays) and gives the overlap back by rows. *Falsified if:* a clef whose ink runs into the rule is still read wrong with the overlap given back (4a's amendment control), or the "rows beyond the rule's own width" test gives a neighbouring head's edge to the barline.
+- **The detector's boxes against the page-wide read.** The clef reader is still box-led for G and F clefs and shape-led only for C clefs. A clef whose box the reader refused files no claim (crop 12: a detector clef box on a C clef, no clef claim). A clef with no box and no C-bar pass is invisible (Sean's p3 tenor clef). The over-wide clef boxes of crops 08-11 sit on real notes; a claim by box would take them. That is why 4c claims by the shape's ink, never the box.
+- **Two plates.** The overlap test (rows on both sides; beyond the rule's median width) and the "mostly" share (`MOSTLY` 0.5, 2.373) are measurements on Brahms and Litolff. They may NARROW, not decide, until a third publisher confirms them (CLAUDE §4).
+- **2.376 cuts the overlap.** As built, its `ink_mask` takes the rule's full columns, so overlap pixels are taken from a touching clef. Lane 4a amends this before landing ON.
+- **Page facts and DECISIONS that may disagree. STOP, not picked.**
+  - (i) A slur or tie crossing a BARLINE is in two same-day scopes. The "Both marks" fact (2026-12-01) says the patch belongs to both. The "Staff lines and barlines ... the LATER mark's" fact (2026-12-01) says the overlap is the later mark's. They agree on "neither loses it and nothing is claimed twice". They differ on whether the patch is counted for both or for the slur. The design carries either (the `shared` flag); question 1 below.
+  - (ii) The 2026-11-10 staff-line fact says crossing ink is counted "for the mark, never for the staff". The tremolo and slur facts say "both". These are different marks, so no conflict, but a check must use the right word per pair.
+  - (iii) `page_strokes`' module doc ("the barline column is carved out first ... a head that touches a barline does not fuse with it") is code, not a page fact. The cut stays for separation; only who is counted for the overlap changes.
+
+### 7. Question for Sean (one; DECISIONS and page-facts grepped)
+
+Found and not asked:
+- whether a repeat sign's dots are the barline's: his 2026-11-29 too-narrow sheet, *"there's a lot of augmentation dots that should be claimed, and some of those bar lines and bracket should all be claimed already also"*, with "2 repeat-sign dots" among the boxes;
+- whether accidentals go before the notes: answered 12-01, *"Keep as is"*;
+- the staff-line crossing: answered 11-10.
+
+1. **"Where a slur or tie crosses a barline, is that the same as a clef or a sharp running into one: the little crossing patch counts for the slur, and the barline still stands whole? Or does the patch count for both the slur and the barline?"** (His two 12-01 answers: *"Both marks"* for a slur crossing a stem, barline or letter; *"the ink where they cross over would need to belong to the new symbol not the old symbol"* for a mark running into a barline.)
+
+### 8. NOT VERIFIED
+
+- 13 pages only; Brahms p10 and p19 have no saved slice and were not measured. No page was re-gathered; every count is from default-order files the bench had already written in another worktree, from the 20261127-night gather (not re-made on 46cb6112e).
+- "Held" uses today's settle. A cell piece fused across a barline links to whichever page label holds most of it, so a fused head + barline piece may be counted for the head. Rests with no stroke rows (86 Brahms, 83 Litolff) were not measured.
+- The crop calls are the manager's look, not Sean's. Crop 05 cannot be told. Crops 04 and 06 ("real") would need Sean before they become controls.
+- The canvas probe numbers (carved px, touching and crossing rows, map 3.2-3.8 s, load 7-10 s) come from a scratch script that rebuilt the map WITHOUT detector boxes (4,607 strokes against the slice's 4,127 on Brahms p8). Timing and rule counts are indicative, not the slice's map.
+- That 2.376's mask takes overlap pixels from a clef is read from its code (`ink_mask`), not seen on a case.
+- That the replayed GATHER readers call no OCR is read from their source (meter object reads OCR rows), not run. The harness of section 5 is not built.
+- The structure-layer rule for one-sided overlap ("rule pixels beyond its own median width") is a proposal, measured on nothing.
