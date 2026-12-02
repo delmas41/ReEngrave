@@ -1584,8 +1584,55 @@ def thin_beam_ends_at_its_stems(strokes: Sequence[StrokeView], s: StrokeView, si
             "thickness": round(s.thickness, 3)}
 
 
+# ── ROADMAP 2.381 (flag `OMR_CHORD_STEM_COUNT`, default OFF): A CHORD'S ONE LONG STEM IS EVERY ONE OF ITS HEADS' STEM, FOR ITS LENGTH TOO ──────────
+#: CAUSE (lane 2.381 step 0, Sean's chord-value sheet of 2026-11-30, Brahms p2 1/10/0 tiles 1/3/14 "eighth note"; the 20261127-night pages re-adjudicated
+#: on main): a chord spread over a wide range stands on ONE stem longer than any single note's stem (`ONE_STEM_MAX_SPACES`). `stems_by_ink` skips such a
+#: stroke (a barline is as long), so the one beam count finds "no stem" and -- with no beam over the column -- reads the head STEMLESS: zero beams,
+#: and `adjudicate_duration` DECIDES a quarter from a head whose stem it never saw (CLAUDE section 4: a value comes from a flag or beam seen on its stem;
+#: "cannot tell" is never "none", rule 8). 2.375 (`stem_ink_join.chord_stem`) already joins those heads to that stroke for the CHORD (`Q.HEAD_STEM`),
+#: so the two readers of one ink disagreed: the head stood on the stem for its chord and on none for its length.
+#: THE RULE, as a musician says it: a chord's stem is one stroke through its heads; it leaves them toward ONE free end, and what hangs at that end
+#: (beams, a flag) is the length of every head on it. The stroke is the head's stem only where its ink touches this head's ink AND another kept
+#: head's (2.375's `chord_stem`, never a barline: the barline reader claims it first and it runs through no heads), and exactly one of its ends
+#: stands in a head (the foot) while the other stands free (the tip).
+#: NEVER: a stroke whose both ends stand in heads (two voices' stems drawn in one line, or no free end -- `facing_heads`); two such strokes; a stroke
+#: whose free end contradicts the head's decided stem direction. Each refusal leaves the count as it was (silent / stemless), recorded nowhere new.
+CHORD_STEM_COUNT_ENV = "OMR_CHORD_STEM_COUNT"
+
+
+def chord_stem_count_enabled() -> bool:
+    """`OMR_CHORD_STEM_COUNT` (ROADMAP 2.381), default OFF (allow-list 1/true/yes/on). ADJUDICATE only."""
+    return os.environ.get(CHORD_STEM_COUNT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def chord_stem_with_tip(strokes: Sequence[StrokeView], head_box: Sequence[float], side: Optional[str],
+                        other_heads: Sequence[Sequence[float]]) -> Optional[Tuple[StrokeView, str]]:
+    """2.381: `(stroke, side)` of the ONE long chord stem through this head (see the block above), its side the direction of its free end; None
+    where there is none, two, no free end or the free end contradicts `side`."""
+    from . import stem_ink_join as _SIJ
+    tall = _SIJ.chord_stem(strokes, head_box, other_heads)
+    if len(tall) != 1:
+        return None
+    v = tall[0]
+    if _SIJ.facing_heads(strokes, v, None, other_heads, head_box, ends=True):
+        return None
+    boxes = [tuple(float(x) for x in hb[:4]) for hb in list(other_heads) + [head_box]]
+    y0, y1 = v.box[1], v.box[1] + v.box[3]
+
+    def in_a_head(y: float) -> bool:          # an end stands in a head: within half a head's height of it, in the stem's column (`facing_heads`' test)
+        return any(hb[1] - 0.5 * hb[3] <= y <= hb[1] + 1.5 * hb[3]
+                   and _SIJ._share(hb[0], hb[0] + hb[2], v.box[0] - 0.5 * hb[2], v.box[0] + v.box[2] + 0.5 * hb[2]) > 0 for hb in boxes)
+    top, bot = in_a_head(y0), in_a_head(y1)
+    if top == bot:
+        return None                           # both ends in heads, or neither: the foot is not on the ink
+    sd = "down" if top else "up"
+    if side in ("up", "down") and side != sd:
+        return None
+    return v, sd
+
+
 def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, object]], head_box: Sequence[float], side: Optional[str],
-               finder_stem: bool = True) -> Dict[str, object]:
+               finder_stem: bool = True, other_heads: Sequence[Sequence[float]] = ()) -> Dict[str, object]:
     """THE ONE BEAM COUNT of the stem(s) of the head at `head_box`. Pure.
 
     `{"state": "read" | "narrowed" | "silent", "certain", "possible", "why", "stems": [per stem], "side"}`; `silent` has no count (the stem was
@@ -1593,6 +1640,10 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
     narrowing (`stub`, `doubt`, `beamed_stem_uncounted`, `thick_at_stem`). Two stems (one each way, a unison of two voices) are read each on
     its own; the head's count is the lower to the higher (rule 8: never one voice's value for both)."""
     found = stems_by_ink(strokes, head_box, side)
+    if not found["stems"] and other_heads and chord_stem_count_enabled():
+        tall = chord_stem_with_tip(strokes, head_box, side, other_heads)       # 2.381: a chord's one long stem (block above)
+        if tall is not None:
+            found = {"stems": [tall], "why": ""}
     if not found["stems"]:
         if not finder_stem and found["why"] == "no_vertical_touches_the_head" and not beam_over_the_column(strokes, role_by_ord, head_box):
             # NO stem by either reader (the finder's and the ink's) and no beam over the head's column: a head with no stem carries no beam.
