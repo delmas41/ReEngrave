@@ -21,10 +21,14 @@ def _rest(case):
     return ink, SS.rest_value_by_height(case["class"], ink)
 
 
-def test_flags_default_off(monkeypatch):
+def test_flags_default_on(monkeypatch):
     monkeypatch.delenv(SS.REST_ENV, raising=False)
     monkeypatch.delenv(SS.HEAD_ENV, raising=False)
-    assert not SS.rest_enabled() and not SS.head_enabled()
+    assert SS.rest_enabled() and SS.head_enabled()          # default ON since 2026-12-01
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(SS.REST_ENV, off)
+        monkeypatch.setenv(SS.HEAD_ENV, off)
+        assert not SS.rest_enabled() and not SS.head_enabled()
     monkeypatch.setenv(SS.REST_ENV, "1")
     monkeypatch.setenv(SS.HEAD_ENV, "1")
     assert SS.rest_enabled() and SS.head_enabled()
