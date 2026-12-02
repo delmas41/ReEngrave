@@ -138,6 +138,46 @@ def is_line_remnant(stroke: Any) -> bool:
     return abs(a - line) <= LINE_STEP_TOL and abs(b - line) <= LINE_STEP_TOL
 
 
+#: ROADMAP 2.378 stage 4f -- THE FIRST ACCIDENTAL'S STEM IS THE KEY'S, NOT THE CLEF'S (FINDINGS "Stage 4f"). A thin upright run of ink (a stem: at most this wide, in spaces),
+#: carrying at least this much ink in each column (spaces: a flat's stem is about three spaces tall; a bass clef's dot is under one), standing against the RIGHT end of a clef's
+#: rectangle (its left edge no further than `STEM_NEAR_EDGE_SPACES` inside it), cut off from the rest of the clef's ink by blank paper at least `STEM_GAP_MIN_SPACES` wide
+#: (or a stroke of its own), is the first key accidental's stem. Measured on the stroke's own mask, never its box.
+STEM_MAX_WIDTH_SPACES = 0.4
+STEM_MIN_INK_SPACES = 2.0
+STEM_GAP_MIN_SPACES = 0.3
+STEM_NEAR_EDGE_SPACES = 0.6
+
+
+def key_stem(page_map: Any, i: int, rect: Sequence[float]) -> Optional[Dict[str, Any]]:
+    """`{"whole": bool, "x_from": page x}` where page stroke `i`, named by a CLEF whose rectangle is `rect`, ends in a thin upright run that is the first key accidental's stem
+    (module constants above): `whole` where the run is the entire stroke (a stroke of its own), else `x_from` is the page x where the run begins (a fused piece: the clef's
+    ink is left of it, the key's stem from it). None where the stroke's last run is not a stem. PURE; reads the stroke's mask only."""
+    m, mx, my = page_map.masks[i]
+    if getattr(m, "size", 0) == 0:
+        return None
+    s, sp = float(page_map.scale), float(page_map.sp)
+    cols = np.asarray(m).astype(bool).sum(axis=0).astype(float)
+    on = np.nonzero(cols)[0]
+    if on.size == 0:
+        return None
+    gap = max(1, int(round(STEM_GAP_MIN_SPACES * sp * s)))
+    runs: List[Tuple[int, int]] = []
+    start = prev = int(on[0])
+    for c in on[1:]:
+        if int(c) - prev - 1 >= gap:
+            runs.append((start, prev))
+            start = int(c)
+        prev = int(c)
+    runs.append((start, prev))
+    c0, c1 = runs[-1]
+    width = (c1 - c0 + 1) / s
+    ink_per_column = float(cols[c0:c1 + 1].mean()) / s
+    x_from = (float(mx) + c0) / s
+    if width > STEM_MAX_WIDTH_SPACES * sp or ink_per_column < STEM_MIN_INK_SPACES * sp or x_from < float(rect[2]) - STEM_NEAR_EDGE_SPACES * sp:
+        return None
+    return dict(whole=len(runs) == 1, x_from=x_from)
+
+
 def own_strokes(page_map: Any, rect: Sequence[float], owner: str, held: Optional[Mapping[int, str]] = None) -> Dict[str, Any]:
     """The page strokes that are a header mark's own ink (module doc): `{named, held_by, refused_near, twins}`. PURE. `held` = `{stroke: owner}` of what earlier
     header claims named; a stroke an earlier OTHER owner named is `held_by` (never named twice), the same owner's is a twin (named again, counted)."""
@@ -146,6 +186,7 @@ def own_strokes(page_map: Any, rect: Sequence[float], owner: str, held: Optional
     lines: List[int] = []
     held_by: List[List[Any]] = []
     near: List[List[Any]] = []
+    stems: List[List[Any]] = []
     twins = 0
     for i, sh in sorted(ink_shares(page_map, rect).items()):
         if getattr(page_map.strokes[i], "kind", "") == "barline":
@@ -163,8 +204,14 @@ def own_strokes(page_map: Any, rect: Sequence[float], owner: str, held: Optional
             continue
         if h is not None:
             twins += 1
+        if owner == OWNER_CLEF:
+            ks = key_stem(page_map, i, rect)
+            if ks is not None:                                      # stage 4f: the first accidental's stem is the key's ink, never the clef's
+                stems.append([i, None if ks["whole"] else round(float(ks["x_from"]), 1)])
+                if ks["whole"]:
+                    continue
         named.append(i)
-    return dict(named=named, held_by=held_by, refused_near=near, twins=twins, staff_line=lines)
+    return dict(named=named, held_by=held_by, refused_near=near, twins=twins, staff_line=lines, key_stem=stems)
 
 
 def overlap_of(page_map: Any, named: Sequence[int]) -> List[Dict[str, Any]]:
@@ -210,6 +257,20 @@ def named_by(log: Any, p: int, owners: Optional[Sequence[str]] = None) -> Dict[i
     return out
 
 
+def stem_from_by(log: Any, p: int) -> Dict[int, float]:
+    """`{page stroke: page x}` of the fused strokes a CLEF named whose ink from that x on is the first key accidental's stem (`key_stem`, stage 4f): the readers after the clef
+    set the stroke aside only left of that x."""
+    out: Dict[int, float] = {}
+    for r in _companions(log, p):
+        d = r.detail or {}
+        if d.get("owner") != OWNER_CLEF:
+            continue
+        for i, x in d.get("key_stem") or ():
+            if x is not None:
+                out[int(i)] = float(x)
+    return out
+
+
 def _is_filed_by(r: Any, spec: Mapping[str, Any]) -> bool:
     d = r.detail or {}
     return d.get("owner") == spec["owner"] and d.get("unit") == "area" and d.get("standing") == "READ" \
@@ -246,7 +307,7 @@ def after(log: Any, pws: Any, fn_name: str) -> int:
         log.observe(r.subject, Q.CLAIMED_AREA, list(got["named"]), reader=r.reader, frame="page", cell=d.get("cell"), owner=d.get("owner"), owner_row=r.id,
                     owner_glyph=None, unit=UNIT, standing="READ", source=SOURCE, how="ink_share_in_rectangle", page_strokes=list(got["named"]),
                     rect=[float(v) for v in r.value], replaces=r.id if got["named"] else None, held_by=got["held_by"], refused_near=got["refused_near"],
-                    twins=got["twins"], staff_line=got["staff_line"], overlap=overlap_of(pm, got["named"]))
+                    twins=got["twins"], staff_line=got["staff_line"], key_stem=got["key_stem"], overlap=overlap_of(pm, got["named"]))
         n += 1
     return n
 
@@ -258,7 +319,7 @@ def _bit_masks() -> Tuple[int, int]:
     return BARLINE_BIT, STAFF_LINE_BIT
 
 
-def left_in_window(binary: np.ndarray, page_map: Any, rect: Sequence[int], earlier: Sequence[int]) -> int:
+def left_in_window(binary: np.ndarray, page_map: Any, rect: Sequence[int], earlier: Sequence[int], stem_from: Optional[Mapping[int, float]] = None) -> int:
     """EDITS `binary` (0 = ink) inside one page-px window `(x0, y0, x1, y1)`: the barline's labelled ink is set white EXCEPT what the pieces standing against the rule
     are given back (`piece_ink`, the overlap that is theirs), and the ink of the `earlier` page strokes (the marks claimed before the reader) with THEIR overlap is
     set white. Returns the number of pixels set white. Pure but for `binary`."""
@@ -275,9 +336,15 @@ def left_in_window(binary: np.ndarray, page_map: Any, rect: Sequence[int], earli
     h, w = allp["ink"].shape
     rule = (st.bits[oy:oy + h, ox:ox + w] & BARLINE_BIT) > 0
     aside = rule & ~allp["given_back"]
-    if len(earlier):
-        mine = PL.piece_ink(page_map, pieces=list(earlier), rect=(x0, y0, x1, y1), with_structure=True)
+    cut = {int(i): float(x) for i, x in (stem_from or {}).items() if i in set(earlier)}
+    whole = [i for i in earlier if i not in cut]
+    if len(whole):
+        mine = PL.piece_ink(page_map, pieces=list(whole), rect=(x0, y0, x1, y1), with_structure=True)
         aside |= mine["ink"]
+    for i, x_cut in cut.items():                                    # stage 4f: a fused piece is the clef's left of its stem and the key's from it (ink, not a box)
+        part = PL.piece_ink(page_map, pieces=[i], rect=(x0, y0, x1, y1), with_structure=True)["ink"].copy()
+        part[:, (np.arange(part.shape[1]) + ox) >= int(np.floor(x_cut))] = False
+        aside |= part
     sub = binary[oy:oy + h, ox:ox + w]
     hit = aside & (sub == 0)
     sub[hit] = 255
@@ -296,6 +363,7 @@ def what_is_left(binary: Any, pws: Any, cells: Sequence[Any], log: Any, fn_name:
     p = int(getattr(pws.page, "page_index", 0))
     earlier_owners = SET_ASIDE.get(fn_name, ())
     held = named_by(log, p, earlier_owners) if earlier_owners else {}
+    stems = stem_from_by(log, p) if held else {}
     out = np.array(binary, copy=True)
     set_white = 0
     staves = {int(getattr(st, "staff_index", i)): st for i, st in enumerate(getattr(pws, "staves", ()))}
@@ -314,7 +382,7 @@ def what_is_left(binary: Any, pws: Any, cells: Sequence[Any], log: Any, fn_name:
         seen.add(win)
         boxes = _boxes(pm)
         mine = [i for i in held if boxes[i][2] >= win[0] and boxes[i][0] <= win[2] and boxes[i][3] >= win[1] and boxes[i][1] <= win[3]] if len(boxes) else []
-        set_white += left_in_window(out, pm, win, mine)
+        set_white += left_in_window(out, pm, win, mine, stems)
     if not set_white:
         return binary
     return out

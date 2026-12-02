@@ -34,6 +34,8 @@ CASES = {
     "p7_clef_rest": dict(plate="brahms", page=7, rect=(1430, 1400, 1660, 1560), subject="staff/7/0/3", owner="clef", glyph="glyph/7/0/3/1/9"),
     "p3_key": dict(plate="brahms", page=3, rect=(740, 440, 1000, 660), subject="staff/3/0/0", owner="key_signature", glyph=None),
     "l2_clef_line": dict(plate="litolff", page=2, rect=(330, 370, 500, 500), subject="staff/2/0/0", owner="clef", glyph=None),
+    # ROADMAP 2.378 stage 4f: Litolff p4 system 1 staff 0 (flute): the first flat's stem stands in a stroke of its own inside the clef's saved rectangle (key signature of three flats follows)
+    "l4_clef_flat": dict(plate="litolff", page=4, rect=(370, 2100, 560, 2300), subject="staff/4/1/0", owner="clef", glyph=None),
     "l2_head": dict(plate="litolff", page=2, rect=(2217, 3090, 2400, 3216), subject=None, owner=None, glyph="glyph/2/1/7/12/2"),
 }
 

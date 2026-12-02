@@ -305,3 +305,89 @@ class TestTheSettleReadsTheCompanionInsteadOfTheRectangle:
         empty = _row(Q.CLAIMED_AREA, "obs:000091", [], dict(owner="clef", unit="page_ink", standing="READ", cell=1, source="header_ink", replaces=None,
                                                              owner_row="obs:000010", page_strokes=[]))
         assert ADJ._header_ink_claims(ev, cell, [rect, empty]) == (set(), [])
+
+
+class TestTheFirstFlatsStemIsTheKeysNotTheClefsLitolffP2P4:
+    """ROADMAP 2.378 stage 4f (FINDINGS "Stage 4f"). Litolff prints the first flat's stem hard against the clef, and the page map gives it to the clef two ways:
+    p2 staff 0: ONE page stroke (141) holds the clef's body AND, after 8 px of blank paper, the first flat's stem (x 413-416); the clef's rectangle ends at 405.
+    p4 system 1 staff 0: the stem is a stroke of its own (260, x 435-439), inside the clef's rectangle (it ends at 440).
+    With the clef's ink set aside the key object lost that flat (three printed, two read) and the notes of two staves went blue. A thin upright run of ink standing against the
+    right end of the clef, cut off from the rest by blank paper, is the key's: never the clef's. NEVER: a clef's own body (a bass clef's dots, a treble clef's tail)."""
+    STEM_FUSED, CLEF_P2 = 141, 141
+    STEM_OWN, CLEF_P4 = 260, 184
+
+    def _raw(self, pm):
+        return np.array(pm.assembly.canvas, copy=True)
+
+    def _footprint(self, pm, i, win):
+        """The ink the page map holds under page stroke `i`, as a full-canvas mask (the ledger's own footprint, `page_ledger.piece_ink`)."""
+        from tools.omr.staged import page_ledger as PL
+        got = PL.piece_ink(pm, pieces=[i], rect=win, with_structure=False)
+        fp = np.zeros(pm.assembly.canvas.shape, bool)
+        ox, oy = got["origin"]
+        h, w = got["ink"].shape
+        fp[oy:oy + h, ox:ox + w] = got["ink"]
+        return fp
+
+    def test_p2_the_fused_piece_is_cut_at_the_blank_paper_before_the_stem(self):
+        pm, meta, idx = _page_map("l2_clef_line")
+        rect = meta["rows"][0]["rect"]
+        got, ords = _named(pm, rect, "clef", idx=idx)
+        assert ords == [self.CLEF_P2]                                          # still the clef's stroke: named once
+        (i, x_from), = got["key_stem"]
+        assert i == idx[self.STEM_FUSED]
+        assert rect[2] < x_from < rect[2] + 12                                 # the stem begins past the clef's rectangle (405), on its own ink (413)
+
+    def test_p2_the_stem_keeps_every_pixel_and_the_clefs_body_is_set_aside(self):
+        pm, meta, idx = _page_map("l2_clef_line")
+        rect = meta["rows"][0]["rect"]
+        got, _ = _named(pm, rect, "clef", idx=idx)
+        (i, x_from), = got["key_stem"]
+        fp = self._footprint(pm, idx[self.CLEF_P2], tuple(meta["rect"]))
+        cols = np.arange(fp.shape[1])[None, :] * np.ones((fp.shape[0], 1))
+        stem, body = fp & (cols >= int(np.floor(x_from))), fp & (cols < int(np.floor(x_from)))
+        assert stem.sum() > 100 and body.sum() > 1000                          # real ink on both sides of the blank paper
+        win = tuple(meta["rect"])
+        out = self._raw(pm)
+        HI.left_in_window(out, pm, win, [i], {i: x_from})
+        assert (out[stem] == 0).all()                                          # not one pixel of the first flat's stem went with the clef
+        assert (out[body] == 255).mean() > 0.95                                # the clef's body is set aside
+
+    def test_p2_the_control_fails_when_the_whole_piece_goes_to_the_clef(self):
+        pm, meta, idx = _page_map("l2_clef_line")
+        rect = meta["rows"][0]["rect"]
+        got, _ = _named(pm, rect, "clef", idx=idx)
+        (i, x_from), = got["key_stem"]
+        fp = self._footprint(pm, idx[self.CLEF_P2], tuple(meta["rect"]))
+        cols = np.arange(fp.shape[1])[None, :] * np.ones((fp.shape[0], 1))
+        stem = fp & (cols >= int(np.floor(x_from)))
+        out = self._raw(pm)
+        HI.left_in_window(out, pm, tuple(meta["rect"]), [i], {})                # the stage-4c way: the stroke is the clef's, whole
+        assert (out[stem] == 255).any()                                        # the first flat's stem is gone: the assertion above can fail
+
+    def test_p4_a_stem_of_its_own_inside_the_clefs_rectangle_is_not_the_clefs(self):
+        pm, meta, idx = _page_map("l4_clef_flat")
+        rect = meta["rows"][0]["rect"]
+        assert HI.ink_shares(pm, rect).get(idx[self.STEM_OWN], 0.0) >= HI.INSIDE_SHARE_MIN      # the stem really is inside the rectangle, by its own ink
+        got, ords = _named(pm, rect, "clef", idx=idx)
+        assert self.CLEF_P4 in ords and self.STEM_OWN not in ords
+        assert got["key_stem"] == [[idx[self.STEM_OWN], None]]
+
+    def test_p4_the_control_fails_when_no_stem_is_known(self, monkeypatch):
+        pm, meta, idx = _page_map("l4_clef_flat")
+        rect = meta["rows"][0]["rect"]
+        monkeypatch.setattr(HI, "key_stem", lambda *a, **k: None)              # PLANTED: the stage-4c naming, which knew no stem
+        _got, ords = _named(pm, rect, "clef", idx=idx)
+        assert self.STEM_OWN in ords
+
+    def test_a_real_bass_clef_is_never_refused_as_a_stem(self):
+        pm, meta, idx = _page_map("p7_clef_rest")
+        rect = meta["rows"][0]["rect"]
+        got, ords = _named(pm, rect, "clef", idx=idx)
+        assert 1020 in ords and got["key_stem"] == []
+
+    def test_only_a_clef_gives_up_a_stem(self):
+        pm, meta, idx = _page_map("l4_clef_flat")
+        rect = meta["rows"][0]["rect"]
+        got = HI.own_strokes(pm, rect, "key_signature", {})
+        assert got["key_stem"] == []

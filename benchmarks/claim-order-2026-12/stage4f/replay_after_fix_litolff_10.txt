@@ -1,0 +1,45 @@
+THE REPLAY (stage 4b): header pass re-read on litolff p10; control and arms
+arm reread: header rows 1026 saved / 1026 re-read; NOT equal: cv_page_arcs:page_arc:; exported file IS byte-identical to the saved one; re-read 49 s
+arm env: header rows 1026 saved / 1103 re-read; NOT equal: cv_claimed_register:claimed_area:clef, cv_claimed_register:claimed_area:leading_column, cv_key_object:claimed_area:key_signature, cv_key_signature_claim:claimed_area:key_signature, cv_page_arcs:page_arc:; exported file IS byte-identical to the saved one; re-read 49 s
+(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; only a line whose two sides name different claimants is a change of owner)
+
+claim-order bench: litolff page 10 (ownership order only; not the reading order)
+  order saved                              the default   [71 s]
+  order reread                             the default   [120 s]
+  order env                                the default   [121 s]
+
+reread  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3495 page strokes
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 1041 page strokes (contested 0, refused 1); witnesses settled to one owner 1040, left open or refused 1
+    two different marks: 145 page strokes (contested 21, refused 7)
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 1041 page strokes (contested 0, refused 1); witnesses settled to one owner 1040, left open or refused 1
+    two different marks: 145 page strokes (contested 21, refused 7)
+  SEAN'S JUDGED MARKS: 34 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 14 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+
+env  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 1080 of 3495 page strokes  (accidental_ink (1 owners) -> accidental_ink (1 owners): 31; column (1 owners) -> column (1 owners): 4; column -> word: 1; head_ledger (2 owners) -> head_ledger (2 owners): 361; head_ledger (3 owners) -> head_ledger (3 owners): 37; head_ledger (4 owners) -> head_ledger (4 owners): 1; key_claim (1 owners) -> key_claim (1 owners): 75; key_object (1 owners) -> key_object (1 owners): 4; page_heads (1 owners) -> page_heads (1 owners): 105; tremolo (1 owners) -> tremolo (1 owners): 21; word (1 owners) -> word (1 owners): 440)
+    of them: between two readings of ONE mark 1079, between two DIFFERENT marks 1, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 1041 page strokes (contested 0, refused 1); witnesses settled to one owner 1040, left open or refused 1
+    two different marks: 145 page strokes (contested 21, refused 7)
+  PAGE STROKES WHERE CLAIMANTS MEET, under env:
+    one mark read twice: 1041 page strokes (contested 0, refused 1); witnesses settled to one owner 1040, left open or refused 1
+    two different marks: 144 page strokes (contested 21, refused 7)
+    page stroke 127    column (1 owners) -> column (1 owners)
+    page stroke 134    column (1 owners) -> column (1 owners)
+    page stroke 160    column -> word
+    page stroke 161    word (1 owners) -> word (1 owners)
+    page stroke 186    word (1 owners) -> word (1 owners)
+    page stroke 188    word (1 owners) -> word (1 owners)
+    page stroke 190    word (1 owners) -> word (1 owners)
+    page stroke 191    word (1 owners) -> word (1 owners)
+  SEAN'S JUDGED MARKS: 34 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 14 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+
+outputs: /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.378-s4f-replay/r2/litolff_p10
