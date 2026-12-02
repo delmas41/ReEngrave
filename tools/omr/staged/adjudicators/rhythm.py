@@ -2891,14 +2891,55 @@ def _missed_dot_marks(fn):
     return wrapped
 
 
+#: ROADMAP 2.381 (flag `OMR_UNSEEN_STEM_IS_A_GUESS`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a filled head's length is
+#: read off its stem -- the flags or beams on it; where no stem was seen at all, the length was not read, so the note is written as a GUESS (blue),
+#: never plain. CAUSE (lane 2.381 step 0): the one beam count reads a head it finds no stem for as STEMLESS (zero beams), and `adjudicate_duration`
+#: then DECIDES a quarter from it (CLAUDE section 4; rule 8: cannot tell is never an answer). On the 23 pages of Sean's chord-value sheets 116 kept
+#: heads are written so; in a seeded 24 (our look) 2 are eighths (a chord with a flag, a beamed group), about 8 are no note at all (rest pieces,
+#: letters, a slur) and the rest quarters or halves whose stem the count never saw (a stem the cell crop cut, one an accidental claimed, ...).
+#: NEVER: a value changed (only its colour: the quarter stays the chosen candidate, an eighth beside it); a head with a flag or a beam read, or a
+#: stem found by either reader, touched; a value other than a filled head's quarter (with its dots) touched.
+UNSEEN_STEM_GUESS_ENV = "OMR_UNSEEN_STEM_IS_A_GUESS"
+UNSEEN_STEM_RULE = "length_read_without_a_stem"
+
+
+def unseen_stem_guess_enabled() -> bool:
+    """ROADMAP 2.381, `OMR_UNSEEN_STEM_IS_A_GUESS`, default OFF (allow-list 1/true/yes/on)."""
+    return os.environ.get(UNSEEN_STEM_GUESS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
+    """2.381: a DECIDED black-head value read where the one beam count saw NO stem (`stemless`) and nothing else spoke (no flag, no beam, no stem
+    the finder joined) is written GUESSED -- the value unchanged, an eighth beside it (`detail.head_ink_guess`, the channel EXPORT already draws
+    blue). Every other ruling unchanged."""
+    import dataclasses
+    v = ruling.value
+    if not unseen_stem_guess_enabled() or not isinstance(v, dict) or v.get("is_rest"):
+        return ruling
+    d = ruling.detail or {}
+    ob = d.get("one_beam_count") or {}
+    if (not ob.get("stemless") or d.get(HEAD_INK_GUESS_KEY) or d.get("flags_attached") or d.get("flag_levels")
+            or d.get("stems_attached") or int(v.get("beam_levels") or 0)):
+        return ruling
+    written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
+    if not written or abs(written / (2.0 - 0.5 ** dots) - 1.0) > 1e-9:
+        return ruling                                   # a filled head read a quarter (with its dots) only
+    plain = {k: v[k] for k in ("beats", "written", "dots", "beam_levels") if k in v}
+    eighth = _value_at(v, 0.5, 1.0)
+    eighth["beam_levels"] = 1
+    g = {"rule": UNSEEN_STEM_RULE, "candidates": [dict(plain, support=1.0), eighth], "chosen": plain, "head_ink": None,
+         "files_under": str(Q.DURATION), "marks_blue": True}
+    return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g})
+
+
 def _head_ink_marks(fn):
-    """2.220 m2: `adjudicate_duration`'s ruling, then `_with_head_ink_guess` (flag OFF: the ruling unchanged). `functools.wraps`, so the
-    wiring / inventory checks read the decision's own source."""
+    """2.220 m2: `adjudicate_duration`'s ruling, then `_with_head_ink_guess` (flag OFF: the ruling unchanged); 2.381 `_with_unseen_stem_guess`
+    (flag OFF: unchanged). `functools.wraps`, so the wiring / inventory checks read the decision's own source."""
     import functools
 
     @functools.wraps(fn)
     def wrapped(ev: Evidence) -> Ruling:
-        return _with_head_ink_guess(fn(ev))
+        return _with_unseen_stem_guess(_with_head_ink_guess(fn(ev)))
     return wrapped
 
 
