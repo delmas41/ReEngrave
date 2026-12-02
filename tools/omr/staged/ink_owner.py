@@ -338,6 +338,57 @@ def claim_not_obeyed(members: Sequence[str], mine: Sequence[Sequence[int]], memb
     return None
 
 
+# ROADMAP 2.373 r3 (Sean's gate-removes sheet r2, 2026-12-01: six REAL half notes removed -- "a half note" each). CAUSE, from the ON arm's rows: five
+# were removed by a WORD's area (an OCR box running over the music: the "Fag." margin label's box reaching into bar 1 of Litolff p4, "sempre A" reading
+# a note as a letter on p8), held "by ink" through `area_claims_by_ink` -- but the register had already ruled on that very claim for that very box
+# (2.221: a word over a head a stem stands on NARROWS, written blue, never dropped) and the gate asked it again without the register's rule; the
+# sixth (p4 tile 4) by a tremolo "slash" that is a tie leaving a half note on its stem, whose claim holds the head's rim pieces (a hollow head on a
+# line is cut into rim pieces, none of which encloses paper alone) -- 0.73 of the head's own ink. LESSON: one claim asked twice by two rules gives
+# two answers; and "most of its ink is the other mark's" cannot tell a piece of a mark from a whole head that TOUCHES the mark.
+#
+# THE RULE, as a musician says it: a notehead the page head reader read as a head (its own oval) is still a head where it touches a slash, a sharp
+# or a word: the ink they share belongs to both (Sean 2026-12-01 on crossings: "Both marks"); another mark's claim removes a "note" only where no
+# head was read there -- a piece of a sharp, a slash, a stem. And a claim the register's rule table already ruled on for this box is the
+# register's answer, never asked again here. NEVER: a head removed because the strokes it is made of are mostly another mark's; never a rest's or a
+# whole rest's claim set aside this way (head against rest is the 2.142 shape rule's), never a barline's.
+# Measured on Sean's judged marks in the 2026-12-01 measure records (ON arm): 4 of the 6 real half notes carry their own head reading, 0 of the 15
+# judged not-notes present there (12 accidental / slash pieces of the 11-30 sheet, a natural on a barline, a stem, a tremolo slash) carry one.
+#: claim owners a head box's own head reading never sets aside
+NOT_SET_ASIDE_BY_A_HEAD_READ = ("rest", "whole_rest", "barline")
+
+
+def own_head_read(me: str, page_ink: Sequence[Sequence[int]], claim_rows: Iterable[Any]) -> Optional[str]:
+    """ROADMAP 2.373 r3: the id of a READ page head claim (owner `head`, `page_strokes` named) that names the box `me` among its `members` and holds
+    some of the box's own ink (lines left out): the page head reader read this box's own oval. None otherwise. Pure."""
+    own = set(_own(page_ink))
+    if not own:
+        return None
+    for r in claim_rows:
+        d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
+        if str(d.get("owner") or "") != "head" or d.get("standing", "READ") != "READ":
+            continue
+        if str(me) not in {str(m) for m in d.get("members") or ()}:
+            continue
+        ps = {int(x[0] if isinstance(x, (list, tuple)) else x) for x in d.get("page_strokes") or ()}
+        if own & ps:
+            return str(r.get("id") if isinstance(r, dict) else getattr(r, "id", ""))
+    return None
+
+
+def head_read_sets_aside(ev: Any, box_row: Any, by: str) -> Optional[str]:
+    """ROADMAP 2.373 r3 (flag `OMR_INK_OWNER_ASKED`; OFF: None, nothing read): the head decider asks this before it obeys the page ledger's refusal
+    (`claim_final`) by the claim family `by`: the id of the box's own head reading where that refusal is set aside (`own_head_read`), else None."""
+    if not asked() or box_row is None or str(by or "") in NOT_SET_ASIDE_BY_A_HEAD_READ:
+        return None
+    from .record import Q, Scope
+    pi = next((((r.detail or {}).get("page_ink")) for r in ev.rows(Q.GLYPH_STROKES, subject=box_row.subject)
+               if (r.detail or {}).get("page_ink") is not None), None)
+    if pi is None:
+        return None
+    me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
+    return own_head_read(me, pi, ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject))
+
+
 def asked() -> bool:
     """`OMR_INK_OWNER_ASKED` (ROADMAP 2.373), default OFF: only an explicit 1/true/yes/on enables."""
     import os
@@ -388,10 +439,12 @@ def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List
 
 
 def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None, *,
-        strokes_of: Any = None, refused_as_head: Any = None) -> Optional[Dict[str, Any]]:
+        strokes_of: Any = None, refused_as_head: Any = None, register_ruled: Iterable[str] = ()) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.373, ADJUDICATE: the one question for one box, read from its decision's own evidence (it must declare `Q.GLYPH_STROKES` and
     `Q.CLAIMED_AREA`): the box's ink by page stroke, and every page claim filed on its page, staff or cell. None with the flag off, or where the box has
-    no `page_ink` fact (a record gathered before 2.373: said in `missing`, never read as "nothing claimed")."""
+    no `page_ink` fact (a record gathered before 2.373: said in `missing`, never read as "nothing claimed").
+    r3: `register_ruled` = the claim row ids the register's rule table already ruled on for this box (its finding's `used`): never asked again here; and
+    a head box the page head reader read (`own_head_read`) sets aside every claim but a rest's, a whole rest's or a barline's (module section above)."""
     if not asked() or box_row is None:
         return None
     from .record import Q, Scope, Subject
@@ -411,10 +464,14 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
     me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
     under = {int(e[0]) for e in pi}
     kept, set_aside = [], []
+    head_read = own_head_read(me, pi, claims) if family == "head" else None      # r3: the page head reader read this box's own oval
     for c in claims:
         d = c.detail or {}
         if not under & {int(x[0] if isinstance(x, (list, tuple)) else x) for x in (d.get("page_strokes") or ())}:
             continue                                   # a claim on none of this box's ink: nothing to ask of it
+        if head_read is not None and str(d.get("owner") or "") not in OWN_KINDS.get(family, ()) + NOT_SET_ASIDE_BY_A_HEAD_READ:
+            set_aside.append([c.id, str(d.get("owner") or ""), "own_head_read"])
+            continue                                   # r3: a head that touches the mark; the shared ink is both marks'
         members = [m for m in (d.get("members") or ()) if str(m) != me]
         if not members or str(d.get("owner") or "") in OWN_KINDS.get(family, ()):
             kept.append(c)
@@ -437,7 +494,13 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
             kept.append(c)
         else:
             set_aside.append([c.id, str(d.get("owner") or ""), why])
-    kept = kept + area_claims_by_ink(pi, claims)          # r2: the register's AREA claims, asked by ink (a stroke all of whose ink is inside)
+    # r2: the register's AREA claims, asked by ink (a stroke all of whose ink is inside) -- r3: never one the register already ruled on for this box
+    # (its rule table is that claim's answer: a word over a stemmed head narrows, 2.221), never over a head the page head reader read
+    ruled = {str(x) for x in register_ruled or ()}
+    if head_read is None:
+        kept = kept + area_claims_by_ink(pi, [c for c in claims if str(getattr(c, "id", "")) not in ruled])
+    else:
+        set_aside.extend([a["id"], a["detail"]["owner"], "own_head_read"] for a in area_claims_by_ink(pi, claims))
     got = box_on_claimed_ink(pi, claims_by_page_stroke(kept, own=OWN_KINDS.get(family, ())))
     if got is not None:
         got["glyph_strokes"] = [r.id for r in gs]

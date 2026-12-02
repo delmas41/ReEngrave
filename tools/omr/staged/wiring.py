@@ -1503,7 +1503,7 @@ def problems(rep: Dict[str, Any]) -> List[str]:
                else " (read by nothing)"))
     if rep["claim"]["missing"]:       # ONE line, the whole list: a decider added or wired changes it (`--check` red until KNOWN_GAPS says it)
         out.append("CLAIM mark deciders that never ask the ink gate (ink_owner.ask): " + ", ".join(rep["claim"]["missing"]))
-    out.extend(rep["claim_order"]["problems"])
+    out.extend((rep.get("claim_order") or {}).get("problems") or ())     # a partial report (one question) carries no claim order
     return out
 
 
