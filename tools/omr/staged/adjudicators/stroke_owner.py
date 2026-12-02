@@ -97,12 +97,8 @@ def _word_ink_cell_strokes(ev: Evidence, cell, d: Dict[str, Any]) -> Optional[Tu
     oi = d.get("own_ink")
     if not (isinstance(oi, dict) and oi.get("how") == "letters_by_ink"):
         return None
-    from .. import page_ledger as _PL
-    linked: Dict[int, List[int]] = {}
-    for o, ln in _links(ev, cell).items():
-        if ln[1] >= _PL.LINK_SHARE_MIN and _PL.is_view(ln):
-            linked.setdefault(int(ln[0]), []).append(int(o))
-    return tuple(sorted({o for pid in (oi.get("page_strokes") or ()) for o in linked.get(int(pid), ())}))
+    from .. import word_ink as _WI
+    return tuple(_WI.cell_pieces_of_letters(_links(ev, cell), oi.get("page_strokes") or ()))
 
 
 def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Claim]:

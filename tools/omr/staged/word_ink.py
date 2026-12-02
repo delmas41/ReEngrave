@@ -357,3 +357,15 @@ def share_on_letters(pm: Any, named: Sequence[int], binary: np.ndarray, box: Seq
     if not mine:
         return 0.0
     return float((window_mask(pm, mine, (xa, ya, xb, yb)) & ink).sum()) / float(n)
+
+
+def cell_pieces_of_letters(links: Mapping[int, Sequence[float]], named: Sequence[int]) -> List[int]:
+    """The cell strokes that are the word's letters, given the cell's links `{cell stroke: (page stroke, share, cover, cut)}` and the named page strokes.
+
+    THE RULE, as a musician says it: a piece of a letter is the letter's -- a cell piece most of whose OWN ink lies on a letter the word named. NEVER a piece most of whose ink
+    lies on something else (a piece the cell edge cut off a neighbour), never a piece of a stroke no word named. Boundary measured on Litolff p2: the `cr` of `cresc.` (Sean's claim
+    tile 2.288 r1 #10) was cut by the cell into pieces holding 75% and 100% of their ink on the named letters (kept); the pieces most of whose ink lay on a neighbour held
+    0.29-0.42 (left out). The ledger's link rule (80% of the piece's ink, and a whole or edge-cut view) is a rule for pooling a MARK across cells; a letter is small and named, so the
+    word's own cut is the register's (`INSIDE_SHARE_MIN`, half of the piece's own ink). Flag OFF: never called."""
+    want = {int(i) for i in named}
+    return sorted(int(o) for o, ln in links.items() if int(ln[0]) in want and float(ln[1]) >= INSIDE_SHARE_MIN)

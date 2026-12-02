@@ -236,5 +236,42 @@ class ARealWordElsewhere(unittest.TestCase):
         self.assertEqual(got["refused"], {})
 
 
+#: Litolff p2, the `cr` of `cresc.` (Sean's claim tile 2.288 r1 #10, "the CR from crescendo", agreed on the old rule). The REAL links of the cell (`stroke_owner._links`, read off the
+#: re-read record of `claim_order replay litolff 2 --env OMR_WORD_OWN_INK=1`): {cell stroke: (page stroke, share of the piece's ink on it, cover, cut by the cell edge)}.
+#: Cell 2/0/2/1 -- the `cr` is page strokes 677 and 678, and the cell cut each into a piece (47 -> 678 holds 75% of its ink there, 50 -> 677 sees 73% of the stroke).
+_CR_LINKS = {39: (627, 1.0, 1.0, 0.0), 40: (632, 1.0, 1.0, 0.0), 41: (633, 0.763, 0.798, 0.0), 42: (633, 0.68, 0.264, 0.0), 45: (633, 1.0, 0.194, 0.0), 46: (669, 1.0, 0.811, 0.0),
+             47: (678, 0.754, 1.0, 0.0), 48: (676, 1.0, 0.889, 0.0), 50: (677, 1.0, 0.727, 0.0), 51: (685, 0.75, 1.0, 0.0), 52: (684, 1.0, 0.515, 0.0), 57: (731, 1.0, 1.0, 0.0),
+             62: (775, 1.0, 1.0, 0.0), 63: (776, 1.0, 1.0, 0.0), 66: (820, 0.746, 1.0, 0.0), 73: (834, 1.0, 0.348, 1.0), 72: (4282, 1.0, 0.0, 0.0)}
+#: the page strokes the `cresc.` word row names there (`own_ink.page_strokes` of the two direction-word rows over this cell: 627 633 669 677 678 731 776 834 and 632 676 684 685 775 820 837)
+_CR_NAMED = (627, 633, 669, 677, 678, 731, 776, 834, 632, 676, 684, 685, 775, 820, 837)
+#: Litolff p2 cell 2/0/6/1 and 2/0/7/1: pieces the cell edge cut off a named stroke, most of whose ink lies on a NEIGHBOUR (the boundary's other side)
+_EDGE_LINKS = {8: (522, 0.393, 1.0, 1.0), 11: (487, 0.287, 0.238, 1.0), 13: (563, 0.422, 0.814, 1.0)}
+
+
+class TheLettersOfTheCellAreTheWords(unittest.TestCase):
+    """Tile 2.288 r1 #10 (Litolff p2 `cr` of `cresc.`): the word names the page strokes 677 and 678, and its cell pieces must be the word's too. With the flag ON the cell pieces
+    47 and 50 were left to the rest box beside them (the ledger's link rule drops a piece holding 75% of its ink on the stroke, and one the cell cut inside the crop), and
+    the claim tile went agrees -> contradicts. A piece of a letter is the letter's: where most of ITS ink lies on a named letter. NEVER a piece most of whose ink lies elsewhere."""
+
+    def test_the_pieces_of_the_cr_are_the_words(self):
+        got = WI.cell_pieces_of_letters(_CR_LINKS, _CR_NAMED)
+        for piece in (47, 50):
+            self.assertIn(piece, got, "cell piece %d of the `cr` is not the word's" % piece)
+        for piece in (41, 42, 45, 51, 52, 66):                       # the other cut pieces of named letters on this cell
+            self.assertIn(piece, got)
+
+    def test_the_old_link_rule_drops_them(self):                     # the control that can fail: the ledger's own rule on the same real links
+        from tools.omr.staged import page_ledger as PL
+        old = {o for o, ln in _CR_LINKS.items() if int(ln[0]) in _CR_NAMED and ln[1] >= PL.LINK_SHARE_MIN and PL.is_view(ln)}
+        self.assertNotIn(47, old)
+        self.assertNotIn(50, old)
+
+    def test_never_ink_that_is_not_a_named_letter(self):
+        got = WI.cell_pieces_of_letters(_CR_LINKS, _CR_NAMED)
+        self.assertNotIn(72, got)                                    # linked to a stroke no word named
+        got = WI.cell_pieces_of_letters(_EDGE_LINKS, (522, 487, 563))
+        self.assertEqual(got, [], "a piece with most of its ink on a neighbour is not the word's")
+
+
 if __name__ == "__main__":
     unittest.main()
