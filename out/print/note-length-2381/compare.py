@@ -24,7 +24,7 @@ def main(off_tag, on_tag):
     kinds = collections.Counter()
     lines = []
     judged = []
-    for f in sorted((HERE / on_tag).glob("*.json")):
+    for f in sorted(p for p in (HERE / on_tag).glob("*.json") if not p.name.endswith(".mini.json")):
         offp = HERE / off_tag / f.name
         if not offp.exists():
             continue

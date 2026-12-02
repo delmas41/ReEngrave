@@ -182,7 +182,11 @@ def main(argv):
                                  dur=last(g, "duration"), stem=last(g, "head_stem"), nn=last(g, "notehead_is_not_a_notehead"),
                                  why=durwhy(g), w=[(x["type"], x["dots"], x["blue"], x["rest"]) for x in written.get(g, [])])
                          for g in head_keys if g.startswith("glyph/%d/" % page)}
+    from tools.omr.staged.judged import _QUANTITIES as JQ     # Sean's judged answers are scored on this (lane_report's mini-record)
     pathlib.Path(outp).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(outp).with_suffix(".mini.json").write_text(json.dumps(
+        {"observations": [o for o in obs if o.get("quantity") == "glyph_box"], "abstentions": [],
+         "verdicts": [v for v in r["verdicts"] if v["quantity"] in JQ]}, default=str))
     pathlib.Path(outp).write_text(json.dumps(out, indent=1, default=str))
     xp = pathlib.Path(outp).with_suffix(".musicxml")
     xp.write_text(xml)
