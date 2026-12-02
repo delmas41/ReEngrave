@@ -351,7 +351,7 @@ def piece_ink(page_map: Any, pieces: Optional[Sequence[int]] = None, rect: Optio
             m = (ry >= y0) & (ry < y1)
             if not m.any():
                 continue
-            hw = rule["width_px"] / 2.0
+            hw = rule["rule_width_px"] / 2.0
             n_k = 0
             for y, xc in zip(ry[m], rule["xc"][m]):
                 lo, hi = max(0, int(xc) - int(hw) - 4 - x0), min(x1 - x0, int(xc) + int(hw) + 5 - x0)

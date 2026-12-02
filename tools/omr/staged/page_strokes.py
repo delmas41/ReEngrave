@@ -208,7 +208,7 @@ def carve_columns(canvas: np.ndarray, columns: Sequence[Dict[str, Any]], sp: flo
     """Take each column's rule out of `canvas` (in place); return one dict per column that had one: `box` (x0, y0, x1, y1 page px, half-open),
     `ink_px`, `width_px`, `rows`, plus the column's `system`, `slope`, `intercept`. See the module doc for what is carved.
     `removed` (ROADMAP 2.378 stage 4b, the structure layer): when a list is given, one dict per returned rule is appended to it, in the same order --
-    `ys`, `xs` (the page pixels the cut took, ink only) and `xc` (the fitted line's x on each carved row, `rows_y`), `width_px`; nothing else changes: the
+    `ys`, `xs` (the page pixels the cut took, ink only) and `xc` (the fitted line's x on each carved row, `rows_y`), `rule_width_px`; nothing else changes: the
     canvas and the returned dicts are the same with or without it."""
     H, W = canvas.shape
     out: List[Dict[str, Any]] = []
@@ -293,7 +293,7 @@ def carve_columns(canvas: np.ndarray, columns: Sequence[Dict[str, Any]], sp: flo
                 kk = np.nonzero(keep)[0]
                 removed.append(dict(ys=np.concatenate(took_y) if took_y else np.zeros(0, np.int32),
                                     xs=np.concatenate(took_x) if took_x else np.zeros(0, np.int32),
-                                    rows_y=ys[kk].astype(np.int32), xc=xc[kk].astype(np.int32), width_px=width))
+                                    rows_y=ys[kk].astype(np.int32), xc=xc[kk].astype(np.int32), rule_width_px=width))
     return out
 
 
@@ -314,7 +314,7 @@ class StructureLayer:
     """What the page map's raster took OUT of the pieces, kept as LABELS and never as owners (Sean 2026-12-01: staff lines and barlines are seen
     first and label their ink; where a clef, a sharp or a note runs into one, the overlap is that mark's). `bits` = one uint8 per page pixel
     (`STAFF_LINE_BIT` = ink the staff eraser took out of a band, `BARLINE_BIT` = ink the barline carve took out); `rules` = per carved rule (index =
-    `PageMap.barlines`): `ys`, `xs` (its carved pixels), `rows_y`, `xc` (the fitted line's x per carved row), `width_px`. In memory on the page map
+    `PageMap.barlines`): `ys`, `xs` (its carved pixels), `rows_y`, `xc` (the fitted line's x per carved row), `rule_width_px`. In memory on the page map
     only: no row of the record names it. Pieces and `Q.PAGE_STROKE` rows are exactly what they were without it."""
     bits: np.ndarray
     rules: List[Dict[str, Any]]

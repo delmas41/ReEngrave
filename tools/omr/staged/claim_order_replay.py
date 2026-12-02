@@ -46,6 +46,9 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 DERIVED_CHECK = False
 #: the env var that tells the bench's child to re-read the header pass before it adjudicates
 ENV_REREAD = "BENCH_REREAD"
+#: the names of the flags this arm changed (JSON list): the pass that learns WHICH rows the header pass files runs WITHOUT them, so a flag that turns a reader off
+#: still removes that reader's saved rows (otherwise the saved rows of a reader the changed arm no longer runs would stay in the record, and nothing would change)
+ENV_FLAGS = "BENCH_REREAD_FLAGS"
 #: the GATHER readers of the header pass, by function name, and how each is called (the arguments `gather.gather()` passes). Their ORDER is `CLAIM_ORDER`'s.
 REREAD: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register",
                            "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim")
@@ -176,7 +179,12 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     # PASS A (to learn which (reader, quantity) pairs the pass files): the pass over the whole saved log; its new rows name the pairs
     log_a, _ = RR.rebuild_gather(rec)
     before = _row_set(log_a)
-    run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
+    changed = json.loads(os.environ.get(ENV_FLAGS) or "[]")
+    held = {k: os.environ.pop(k) for k in changed if k in os.environ}
+    try:
+        run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
+    finally:
+        os.environ.update(held)
     pairs = sorted({_key(r) for r in _rows(log_a) if r["id"] not in before})
     del log_a
     t4 = time.time()
@@ -184,12 +192,14 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     keep = {k: [r for r in rec[k] if _key(r) not in drop] for k in ("observations", "abstentions")}
     old = {k: [r for r in rec[k] if _key(r) in drop] for k in ("observations", "abstentions")}
     # PASS B: the slice without those rows, then the pass again
-    log_b, _ = RR.rebuild_gather({"observations": keep["observations"], "abstentions": keep["abstentions"], "verdicts": []})
+    log_b, id_map_b = RR.rebuild_gather({"observations": keep["observations"], "abstentions": keep["abstentions"], "verdicts": []})
     run_pass(log_b, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
     t5 = time.time()
-    j = _as_saved(log_b.to_json())
-    out = {"observations": j["observations"], "abstentions": j["abstentions"], "verdicts": []}
-    rep = _compare(pairs, old, [r for r in _rows(log_b) if _key(r) in drop])
+    fresh_rows = _as_saved(log_b.to_json())
+    out, merged = _merge(rec, keep, old, fresh_rows, id_map_b, RR)
+    rep = _compare(pairs, old, merged["fresh"])
+    rep["rows_kept_verbatim"] = merged["verbatim"]
+    rep["rows_new_ids"] = merged["new_ids"]
     rep["seconds"] = dict(load=round(t1 - t0, 1), detections=round(t2 - t1, 1), stroke_maps=round(t3 - t2, 1), pass_a=round(t4 - t3, 1), pass_b=round(t5 - t4, 1),
                           total=round(time.time() - t0, 1))
     rep["called"] = reader_order()
@@ -200,6 +210,48 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
 def _as_saved(j: Any) -> Any:
     """A record as a slice holds it: through JSON (an int dict key is the string a saved file has), so fresh and saved rows are spelled alike."""
     return json.loads(json.dumps(j, default=str))
+
+
+def _merge(rec: Dict[str, List[dict]], keep: Dict[str, List[dict]], old: Dict[str, List[dict]], fresh: Dict[str, List[dict]], id_map_b: Dict[str, str],
+           RR: Any) -> Tuple[Dict[str, List[dict]], Dict[str, Any]]:
+    """The record the bench adjudicates: the slice's other rows verbatim; of the pass's rows, each one EQUAL to a saved row takes that saved row back as it was
+    (its id and everything it names), so a re-read that changes nothing is the saved record row for row, and the settle's owner keys are the same; a row that
+    differs or is new is the fresh one, numbered after every saved id, its references re-pointed to the ids the record holds."""
+    inv = {v: k for k, v in id_map_b.items()}                       # the rebuilt log's id -> the slice's id, for the rows kept
+    rows_b = sorted([(r, "obs") for r in fresh["observations"]] + [(r, "abs") for r in fresh["abstentions"]], key=lambda t: RR._row_no(t[0]["id"]))
+    new_rows = [(r, k) for r, k in rows_b if r["id"] not in inv]
+    bucket: Dict[str, List[Tuple[dict, str]]] = {}
+    for kind, name in (("observations", "obs"), ("abstentions", "abs")):
+        for r in old[kind]:
+            bucket.setdefault(_norm(r), []).append((r, name))
+    top = max([RR._row_no(r["id"]) for k in ("observations", "abstentions") for r in rec[k]] + [0])
+    idmap = dict(inv)
+    chosen: List[Tuple[dict, str, bool]] = []
+    n_fresh = 0
+    for r, kind in new_rows:
+        hit = bucket.get(_norm(r))
+        if hit:
+            o, okind = hit.pop(0)
+            idmap[r["id"]] = o["id"]
+            chosen.append((o, okind, True))
+        else:
+            top += 1
+            idmap[r["id"]] = "%s:%d" % (r["id"].split(":")[0], top)
+            chosen.append((r, kind, False))
+            n_fresh += 1
+    obs, abst = list(keep["observations"]), list(keep["abstentions"])
+    fresh_json: List[dict] = []
+    for r, kind, verbatim in chosen:
+        if not verbatim:
+            r = dict(r)
+            where = "row %s (%s)" % (r["id"], r["quantity"])
+            r["detail"] = RR.remap_row_ids(dict(r.get("detail") or {}), idmap, where=where)
+            r["value"] = RR.remap_row_ids(r.get("value"), idmap, where=where)
+            r["basis"] = list(RR.remap_row_ids(tuple(r.get("basis") or ()), idmap, where=where + " basis"))
+            r["id"] = idmap[r["id"]]
+        (obs if kind == "obs" else abst).append(r)
+        fresh_json.append(r)
+    return {"observations": obs, "abstentions": abst, "verdicts": []}, {"fresh": fresh_json, "verbatim": len(chosen) - n_fresh, "new_ids": n_fresh}
 
 
 def _rows(log: Any) -> List[Dict[str, Any]]:
@@ -249,7 +301,7 @@ def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, ca
     from . import claim_order_bench as B
     arms: List[Tuple[str, Dict[str, str]]] = [("saved", {}), ("reread", {ENV_REREAD: "1"})]
     if env:
-        arms.append(("env", dict(env, **{ENV_REREAD: "1"})))
+        arms.append(("env", dict(env, **{ENV_REREAD: "1", ENV_FLAGS: json.dumps(sorted(env))})))
     runs = []
     for label, extra in arms:                       # ONE process at a time, never in parallel
         runs.append(B.run_order(plate, page, label, B.default_names(), out, extra_env=extra))
@@ -269,7 +321,9 @@ def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, ca
                    % (r["label"], rep.get("rows_old", -1), rep.get("rows_new", -1),
                       "EVERY pair equal" if rep.get("all_equal") else "NOT equal: %s" % ", ".join(bad), "IS byte-identical to" if same else "DIFFERS from",
                       (rep.get("seconds") or {}).get("total", -1), ""))
-    lines = ["THE REPLAY (stage 4b): header pass re-read on %s p%d; control and arms" % (plate, page)] + ctl + [""] + lines
+    note = ["(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; "
+            "only a line whose two sides name different claimants is a change of owner)"] if env else []
+    lines = ["THE REPLAY (stage 4b): header pass re-read on %s p%d; control and arms" % (plate, page)] + ctl + note + [""] + lines
     (out / "summary.txt").write_text("\n".join(lines) + "\n")
     (out / "summary.json").write_text(json.dumps(dict(plate=plate, page=page, runs=runs, comparisons=cmps), indent=1, default=str))
     print("\n".join(lines))
