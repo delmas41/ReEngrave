@@ -256,7 +256,9 @@ OWN_KINDS = {"head": ("head", "stem"), "rest": ("rest", "whole_rest"),
              # a dynamic letter the detector boxed and the word reader ALSO read as a word is one mark read twice (2.383 first measure, Litolff p2: 162 real
              # p / f / ff / sf removed by "word" claims at 0.8-0.94 of their ink; Brahms 118): the word claim is the dynamic's twin, never its owner. A real
              # word over a dynamic box stays the register's (`ink_consult`) to rule, as before.
-             "dynamic": ("dynamic", "word", "head", "stem", "beam", "flag")}
+             # likewise a rest claim over a dynamic's ink: an f is shaped like a quarter rest, and head-or-rest-against-letter stays with the shape rules
+             # (second measure, Brahms p14 / p25: three real f removed at 1.0 of their ink by a rest claim)
+             "dynamic": ("dynamic", "word", "rest", "whole_rest", "head", "stem", "beam", "flag")}
 #: the mark families whose decider asks `ask` before it makes a mark (the ONE gate, ROADMAP 2.373); `wiring --check` reads the deciders' source
 GATED_FAMILIES = tuple(OWN_KINDS)
 #: the calls a decider's source must hold to be on the gate (`wiring` CLAIM question): the question itself, or a decider helper that asks it
