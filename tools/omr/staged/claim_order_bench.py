@@ -258,6 +258,12 @@ def _replay(plate: str, page: int, out: pathlib.Path) -> None:
     rec = LR.load_slices(sl)
     rec["verdicts"] = []
     boxes = {k: v for k, v in LR.glyph_boxes(rec["observations"]).items() if v["page"] == page}
+    reread_report = None
+    if os.environ.get("BENCH_REREAD") == "1":               # ROADMAP 2.378 stage 4b (claim_order_replay): the header pass re-read on the page, its rows replacing the slice's
+        from . import claim_order_replay as RP
+        rec, reread_report = RP.reread(rec, plate, page)
+        pathlib.Path(str(out / ("%s.p%d" % (plate, page))) + ".reread.json").parent.mkdir(parents=True, exist_ok=True)
+        pathlib.Path(str(out / ("%s.p%d" % (plate, page))) + ".reread.json").write_text(json.dumps(reread_report, indent=1, default=str))
     log0, _ = RR.rebuild_gather(rec)
     t1 = time.time()
     dump = settle_dump(log0, page)
@@ -308,13 +314,15 @@ def _replay(plate: str, page: int, out: pathlib.Path) -> None:
     print("%s p%d done %.0fs" % (plate, page, time.time() - t0))
 
 
-def run_order(plate: str, page: int, label: str, names: Sequence[str], out: pathlib.Path) -> Dict[str, Any]:
+def run_order(plate: str, page: int, label: str, names: Sequence[str], out: pathlib.Path, extra_env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """Run ONE order in a fresh process. The default order is the unset environment (production exactly); any other is a file in the run's directory."""
     d = out / label
     d.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env["OMR_SURYA_KEEP_ALIVE"] = "0"
     env.pop("OMR_CLAIM_ORDER_FILE", None)
+    env.pop("BENCH_REREAD", None)
+    env.update(extra_env or {})                             # the replay's arms (claim_order_replay): BENCH_REREAD and the changed arm's flags
     default = list(names) == default_names()
     if not default:
         f = d / "order.json"

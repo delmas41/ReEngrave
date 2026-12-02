@@ -203,9 +203,13 @@ def assemble(pws: Any, cells: Sequence[Any]) -> Assembly:
 
 # ───────────────────────────── 2. carve the barline columns ─────────────────────────────
 
-def carve_columns(canvas: np.ndarray, columns: Sequence[Dict[str, Any]], sp: float) -> List[Dict[str, Any]]:
+def carve_columns(canvas: np.ndarray, columns: Sequence[Dict[str, Any]], sp: float,
+                  removed: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
     """Take each column's rule out of `canvas` (in place); return one dict per column that had one: `box` (x0, y0, x1, y1 page px, half-open),
-    `ink_px`, `width_px`, `rows`, plus the column's `system`, `slope`, `intercept`. See the module doc for what is carved."""
+    `ink_px`, `width_px`, `rows`, plus the column's `system`, `slope`, `intercept`. See the module doc for what is carved.
+    `removed` (ROADMAP 2.378 stage 4b, the structure layer): when a list is given, one dict per returned rule is appended to it, in the same order --
+    `ys`, `xs` (the page pixels the cut took, ink only) and `xc` (the fitted line's x on each carved row, `rows_y`), `width_px`; nothing else changes: the
+    canvas and the returned dicts are the same with or without it."""
     H, W = canvas.shape
     out: List[Dict[str, Any]] = []
     gap = max(1, int(round(CARVE_GAP_BRIDGE_SPACES * sp)))
@@ -263,23 +267,92 @@ def carve_columns(canvas: np.ndarray, columns: Sequence[Dict[str, Any]], sp: flo
             continue
         width = int(np.median(runs[sel]))
         half = width / 2.0 + CARVE_PAD_PX
-        removed = 0
+        n_removed = 0
         x_lo, x_hi = W, 0
         y_lo, y_hi = H, 0
+        took_y: List[np.ndarray] = []
+        took_x: List[np.ndarray] = []
         for k in np.nonzero(keep)[0]:
             y, x = int(ys[k]), int(xc[k])
             a, b = max(0, int(np.floor(x - half))), min(W, int(np.ceil(x + half)) + 1)
             seg = canvas[y, a:b]
             n_ink = int((seg == 0).sum())
             if n_ink:
-                removed += n_ink
+                n_removed += n_ink
+                if removed is not None:
+                    hit = np.nonzero(seg == 0)[0] + a
+                    took_x.append(hit.astype(np.int32))
+                    took_y.append(np.full(hit.size, y, np.int32))
                 seg[:] = 255
                 x_lo, x_hi = min(x_lo, a), max(x_hi, b)
                 y_lo, y_hi = min(y_lo, y), max(y_hi, y + 1)
-        if removed:
-            out.append(dict(system=int(col["system"]), slope=slope, intercept=icpt, box=(x_lo, y_lo, x_hi, y_hi), ink_px=removed,
+        if n_removed:
+            out.append(dict(system=int(col["system"]), slope=slope, intercept=icpt, box=(x_lo, y_lo, x_hi, y_hi), ink_px=n_removed,
                             width_px=width, rows=int(keep.sum())))
+            if removed is not None:
+                kk = np.nonzero(keep)[0]
+                removed.append(dict(ys=np.concatenate(took_y) if took_y else np.zeros(0, np.int32),
+                                    xs=np.concatenate(took_x) if took_x else np.zeros(0, np.int32),
+                                    rows_y=ys[kk].astype(np.int32), xc=xc[kk].astype(np.int32), width_px=width))
     return out
+
+
+# ───────────────────────────── 2b. the structure layer (ROADMAP 2.378 stage 4b) ─────────────────────────────
+
+#: the label bits of `StructureLayer.bits`
+STAFF_LINE_BIT = 1
+BARLINE_BIT = 2
+#: a staff line's gaps (a stem or a head crossing it) are bridged up to this many spaces when the removed line ink is labelled
+LINE_BRIDGE_SPACES = 1.5
+#: ... and a removed stretch is a staff line's only on a level run at least this long (spaces): shorter than the 3 sp `assemble` asks of the uncovered margin, because
+#: a head, a clef or a barline cut breaks the line the eraser took into pieces a space or two long
+LINE_LABEL_RUN_SPACES = 0.8
+
+
+@dataclass
+class StructureLayer:
+    """What the page map's raster took OUT of the pieces, kept as LABELS and never as owners (Sean 2026-12-01: staff lines and barlines are seen
+    first and label their ink; where a clef, a sharp or a note runs into one, the overlap is that mark's). `bits` = one uint8 per page pixel
+    (`STAFF_LINE_BIT` = ink the staff eraser took out of a band, `BARLINE_BIT` = ink the barline carve took out); `rules` = per carved rule (index =
+    `PageMap.barlines`): `ys`, `xs` (its carved pixels), `rows_y`, `xc` (the fitted line's x per carved row), `width_px`. In memory on the page map
+    only: no row of the record names it. Pieces and `Q.PAGE_STROKE` rows are exactly what they were without it."""
+    bits: np.ndarray
+    rules: List[Dict[str, Any]]
+    staff_line_px: int
+    barline_px: int
+
+
+def build_structure(pws: Any, canvas: np.ndarray, removed: Sequence[Dict[str, Any]]) -> Optional[StructureLayer]:
+    """The labels (above) from the carved canvas: the barline pixels are the carve's own; a staff line pixel is a page ink pixel the band's
+    eraser blanked (raw ink, white on `canvas`, not a barline pixel) that lies on a level run of `LINE_LABEL_RUN_SPACES`, bridged across the gaps marks cut in it."""
+    import cv2
+    raw = getattr(getattr(pws, "page", None), "binary", None)
+    if raw is None:
+        return None
+    H, W = canvas.shape
+    bits = np.zeros((H, W), np.uint8)
+    n_bar = 0
+    for r in removed:
+        if r["ys"].size:
+            bits[r["ys"], r["xs"]] |= BARLINE_BIT
+            n_bar += int(r["ys"].size)
+    n_line = 0
+    for s, y0, y1 in bands(pws):
+        if y1 <= y0:
+            continue
+        sp = float(s.line_spacing_px)
+        gone = (raw[y0:y1] == 0) & (canvas[y0:y1] != 0) & ((bits[y0:y1] & BARLINE_BIT) == 0)
+        if not gone.any():
+            continue
+        k = max(3, int(round(LINE_LABEL_RUN_SPACES * sp)))
+        u8 = gone.astype(np.uint8)
+        lines = cv2.morphologyEx(u8, cv2.MORPH_OPEN, np.ones((1, k), np.uint8))
+        lines = cv2.dilate(lines, np.ones((3, 1), np.uint8))
+        lines = cv2.morphologyEx(lines, cv2.MORPH_CLOSE, np.ones((1, max(3, int(round(LINE_BRIDGE_SPACES * sp)))), np.uint8))
+        lab = lines.astype(bool) & gone
+        bits[y0:y1][lab] |= STAFF_LINE_BIT
+        n_line += int(lab.sum())
+    return StructureLayer(bits, list(removed), n_line, n_bar)
 
 
 # ───────────────────────────── 3. the detector boxes, in page px ─────────────────────────────
@@ -331,6 +404,7 @@ class PageMap:
     split_refused: Dict[str, int] = field(default_factory=dict)
     seconds: Dict[str, float] = field(default_factory=dict)
     nbytes: Dict[str, int] = field(default_factory=dict)
+    structure: Optional[StructureLayer] = field(default=None, repr=False)      # ROADMAP 2.378 stage 4b: the labels beside the pieces (memory only)
 
 
 def page_spacing(pws: Any) -> float:
@@ -349,7 +423,8 @@ def map_page(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], 
     t1 = time.time()
     sp = page_spacing(pws)
     cols = list(columns) if columns is not None else BC.fit_columns(pws)
-    barlines = carve_columns(asm.canvas, cols, sp)
+    took: List[Dict[str, Any]] = []
+    barlines = carve_columns(asm.canvas, cols, sp, took)
     t2 = time.time()
     keep, touch = split_inputs(cells, local, detections or {})
     scale = min(1.0, SM.TARGET_SP_PX / float(sp))
@@ -360,13 +435,17 @@ def map_page(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], 
     t3 = time.time()
     if res is None:
         return None
+    structure = build_structure(pws, asm.canvas, took)
+    t4 = time.time()
     staff_of = []
     for st in res.strokes:
         s = staff.staff_at(st.box[1] + st.box[3] / 2.0)
         staff_of.append((int(s.staff_index), local.get(s.staff_index, (s.system_index, 0))[1]))
     return PageMap(res.strokes, barlines, staff_of, scale, sp, asm, masks=res.masks, split_refused=res.split_refused,
-                   seconds=dict(assemble=round(t1 - t0, 2), carve=round(t2 - t1, 2), map=round(t3 - t2, 2)),
-                   nbytes=dict(canvas=int(asm.canvas.nbytes), masks=int(sum(m.nbytes for m, _x, _y in res.masks))))
+                   seconds=dict(assemble=round(t1 - t0, 2), carve=round(t2 - t1, 2), map=round(t3 - t2, 2), structure=round(t4 - t3, 2)),
+                   nbytes=dict(canvas=int(asm.canvas.nbytes), masks=int(sum(m.nbytes for m, _x, _y in res.masks)),
+                               structure=int(structure.bits.nbytes) if structure is not None else 0),
+                   structure=structure)
 
 
 # ───────────────────────────── 5. file it ─────────────────────────────
