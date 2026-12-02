@@ -1,0 +1,103 @@
+{
+ "flags": [
+  [
+   "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    12,
+    14
+   ],
+   "counts": {},
+   "hosts": [
+    1630,
+    1630
+   ],
+   "paired": 1630,
+   "red_bars": [
+    52,
+    52
+   ],
+   "notes_not_written": [
+    772,
+    772
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 2608,
+     "same": 2604,
+     "differ": 4,
+     "first_differ": [
+      "glyph/12/1/0/9/12",
+      "glyph/12/1/0/9/5",
+      "glyph/12/1/0/9/6",
+      "glyph/12/1/0/9/8"
+     ]
+    },
+    "on": {
+     "stored": 2608,
+     "same": 2604,
+     "differ": 4,
+     "first_differ": [
+      "glyph/12/1/0/9/12",
+      "glyph/12/1/0/9/5",
+      "glyph/12/1/0/9/6",
+      "glyph/12/1/0/9/8"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 175,
+    "matched": {
+     "off": {
+      "key": 378,
+      "place_no_mark": 25,
+      "place": 2
+     },
+     "on": {
+      "key": 378,
+      "place_no_mark": 25,
+      "place": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    104.7,
+    105.1
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM: read in staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: out/print/flat-stem-2382/sample_lB.json (a development control)"
+ ],
+ "tiles": {
+  "n": 1,
+  "cases": 0,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 240.5
+}

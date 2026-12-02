@@ -1,0 +1,118 @@
+{
+ "flags": [
+  [
+   "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "brahms": {
+   "pages": [
+    18,
+    23,
+    25
+   ],
+   "counts": {},
+   "hosts": [
+    3024,
+    3024
+   ],
+   "paired": 3024,
+   "red_bars": [
+    45,
+    45
+   ],
+   "notes_not_written": [
+    1176,
+    1176
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 5039,
+     "same": 4991,
+     "differ": 48,
+     "first_differ": [
+      "glyph/18/0/0/5/13",
+      "glyph/18/0/2/6/25",
+      "glyph/18/0/3/0/17",
+      "glyph/18/0/3/0/2",
+      "glyph/18/0/3/0/32",
+      "glyph/18/0/3/0/34",
+      "glyph/18/0/3/0/7",
+      "glyph/18/0/3/0/8",
+      "glyph/18/0/4/6/12",
+      "glyph/18/0/4/6/15"
+     ]
+    },
+    "on": {
+     "stored": 5039,
+     "same": 4991,
+     "differ": 48,
+     "first_differ": [
+      "glyph/18/0/0/5/13",
+      "glyph/18/0/2/6/25",
+      "glyph/18/0/3/0/17",
+      "glyph/18/0/3/0/2",
+      "glyph/18/0/3/0/32",
+      "glyph/18/0/3/0/34",
+      "glyph/18/0/3/0/7",
+      "glyph/18/0/3/0/8",
+      "glyph/18/0/4/6/12",
+      "glyph/18/0/4/6/15"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 234,
+    "matched": {
+     "off": {
+      "key": 381,
+      "place_no_mark": 29,
+      "place": 5,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 381,
+      "place_no_mark": 29,
+      "place": 5,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    284.8,
+    287.1
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM: read in staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: out/print/flat-stem-2382/sample_bC.json (a development control)"
+ ],
+ "tiles": {
+  "n": 1,
+  "cases": 0,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 637.3
+}

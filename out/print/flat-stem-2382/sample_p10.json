@@ -1,0 +1,2 @@
+{"what": "2.382 one-page control sample (Brahms p10, size-rules tile 9); same format as benchmarks/lane-report/sample.json", "seed": 2188, "n_per_plate": 1, "record_tag": "20261127-night",
+ "plates": {"litolff": {"candidates": [1], "pages": [], "context_pages": [1]}, "brahms": {"candidates": [0, 10], "pages": [10], "context_pages": [0]}}}

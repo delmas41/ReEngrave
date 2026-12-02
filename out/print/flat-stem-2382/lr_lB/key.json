@@ -1,0 +1,35 @@
+[
+ {
+  "kind": "note",
+  "page": 14,
+  "box": [
+   825.1275,
+   2759.67,
+   848.28,
+   2779.9875
+  ],
+  "rg": "glyph/14/1/4/2/0",
+  "value": "quarter",
+  "plate": "litolff",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 1,
+  "crop_origin": [
+   742,
+   2691
+  ],
+  "position": {
+   "page": 14,
+   "system": 1,
+   "staff": 4,
+   "cell": 2,
+   "page_box": [
+    825.1275,
+    2759.67,
+    848.28,
+    2779.9875
+   ]
+  },
+  "cell_map": null
+ }
+]

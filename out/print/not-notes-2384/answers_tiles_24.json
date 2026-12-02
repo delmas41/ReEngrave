@@ -1,0 +1,131 @@
+{
+ "sheet": "out/print/not-notes-2384/tiles_24.png",
+ "key": "out/print/not-notes-2384/tiles_24_key.json",
+ "asked": "What is the mark inside each orange box? (the notehead reader's own box)",
+ "date": "2026-12-02",
+ "by": "Sean",
+ "lane": "2.384",
+ "answers": [
+  {
+   "tile": 1,
+   "sean": "a whole note rest",
+   "kind_ours": "rest"
+  },
+  {
+   "tile": 2,
+   "sean": "part of an eighth note rest",
+   "kind_ours": "rest_piece"
+  },
+  {
+   "tile": 3,
+   "sean": "a whole note rest",
+   "kind_ours": "rest"
+  },
+  {
+   "tile": 4,
+   "sean": "a dotted quarter",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 5,
+   "sean": "a small part of an arc, a tie that's broken off at the bar line",
+   "kind_ours": "arc_piece"
+  },
+  {
+   "tile": 6,
+   "sean": "part of an F",
+   "kind_ours": "dynamic_piece"
+  },
+  {
+   "tile": 7,
+   "sean": "a quarter note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 8,
+   "sean": "a dotted quarter",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 9,
+   "sean": "a quarter note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 10,
+   "sean": "a box around a couple of accidentals, a little bit of a sharp and a little bit of a natural",
+   "kind_ours": "accidental_piece"
+  },
+  {
+   "tile": 11,
+   "sean": "a part of an F",
+   "kind_ours": "dynamic_piece"
+  },
+  {
+   "tile": 12,
+   "sean": "an eighth note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 13,
+   "sean": "a small part of an arc",
+   "kind_ours": "arc_piece"
+  },
+  {
+   "tile": 14,
+   "sean": "a part of an F in SF",
+   "kind_ours": "dynamic_piece"
+  },
+  {
+   "tile": 15,
+   "sean": "a quarter note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 16,
+   "sean": "a dotted quarter",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 17,
+   "sean": "a quarter",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 18,
+   "sean": "an eighth note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 19,
+   "sean": "a whole note rest",
+   "kind_ours": "rest"
+  },
+  {
+   "tile": 20,
+   "sean": "a quarter note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 21,
+   "sean": "a quarter note",
+   "kind_ours": "note"
+  },
+  {
+   "tile": 22,
+   "sean": "a sharp",
+   "kind_ours": "accidental"
+  },
+  {
+   "tile": 23,
+   "sean": "very strange. It looks like a note head, but there's no space for that in the bar. There's no stem on it or anything. It's probably just a mistake on the ink. Yeah, I don't know what that is.",
+   "kind_ours": "unknown"
+  },
+  {
+   "tile": 24,
+   "sean": "a quarter note",
+   "kind_ours": "note"
+  }
+ ],
+ "key_type": "list"
+}

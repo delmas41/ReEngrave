@@ -1,0 +1,138 @@
+{
+ "flags": [
+  [
+   "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "brahms": {
+   "pages": [
+    10
+   ],
+   "counts": {
+    "value": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 1
+    },
+    "flag": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    924,
+    924
+   ],
+   "paired": 924,
+   "red_bars": [
+    9,
+    8
+   ],
+   "notes_not_written": [
+    432,
+    432
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 1586,
+     "same": 1576,
+     "differ": 10,
+     "first_differ": [
+      "glyph/10/0/12/7/5",
+      "glyph/10/0/6/2/5",
+      "glyph/10/1/11/0/17",
+      "glyph/10/1/13/0/20",
+      "glyph/10/1/13/7/4",
+      "glyph/10/1/2/2/12",
+      "glyph/10/1/3/5/11",
+      "glyph/10/1/3/5/13",
+      "glyph/10/1/3/7/9",
+      "glyph/10/1/4/1/14"
+     ]
+    },
+    "on": {
+     "stored": 1586,
+     "same": 1575,
+     "differ": 11,
+     "first_differ": [
+      "glyph/10/0/12/7/5",
+      "glyph/10/0/6/2/5",
+      "glyph/10/0/6/2/6",
+      "glyph/10/1/11/0/17",
+      "glyph/10/1/13/0/20",
+      "glyph/10/1/13/7/4",
+      "glyph/10/1/2/2/12",
+      "glyph/10/1/3/5/11",
+      "glyph/10/1/3/5/13",
+      "glyph/10/1/3/7/9"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 208,
+    "matched": {
+     "off": {
+      "key": 378,
+      "place_no_mark": 31,
+      "place": 3,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 378,
+      "place_no_mark": 31,
+      "place": 3,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    87.0,
+    88.8
+   ],
+   "unjudged": {
+    "n": 2,
+    "judged": 0,
+    "no_place": 1,
+    "by_kind": {
+     "value": 1,
+     "flag": 1
+    },
+    "places": [
+     "brahms p10 10/0/6/2  flag gained eighth",
+     "brahms p10 10/0/6/2  value changed eighth (was quarter)"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM: read in staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: out/print/flat-stem-2382/sample_p10.json (a development control)"
+ ],
+ "tiles": {
+  "n": 2,
+  "cases": 1,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 213.7
+}

@@ -15812,6 +15812,93 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
                 print(f"  gather claimed area (key object) {ssub.to_key()}")
 
 
+def gather_key_change(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
+                      detections: Dict[str, List[Any]], *, progress: bool = False) -> None:
+    """`Q.KEY_CHANGE_GROUP` rows (and a READ key claim per clean group) -- ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE` (default ON since 2026-12-02).
+
+    PATH: STAGED GATHER, PAGE raster, once per system. AFTER `gather_key_object`. THE RULE (`key_change` module doc): a key change inside
+    the line is a tight group of sharps or flats in the fixed order (cancelling naturals first, if printed) at the opening of a bar,
+    before its first note. For every bar after the line's first and every staff, the key-shaped detector boxes standing in the bar's
+    opening are measured off the ink (`key_object.measure_tail_box`: step against the lines AT the mark, ink shape) and read as one group
+    (`key_change.read_group`). A row is filed only where at least one key-shaped mark stands in the opening (a bar with none says nothing:
+    ADJUDICATE counts the system's staves). Never: the bar's first note's own accidental (it hugs the note) is no member.
+
+    ⚠️ DECLINED, NOT DEFAULTED: no raster / no staff geometry is no row. Flag OFF files nothing at all."""
+    from . import claims as CL
+    from . import key_change as KC
+    from . import key_object as KO
+    if not KC.enabled():
+        return
+    binary = getattr(getattr(pws, "page", None), "binary", None)
+    if binary is None:
+        return
+    p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
+    by_sys: Dict[int, Dict[int, Any]] = {}
+    for st in pws.staves:
+        key = local.get(st.staff_index)
+        if key is not None:
+            by_sys.setdefault(key[0], {})[key[1]] = st
+    cells_of: Dict[int, Dict[int, Any]] = {}
+    for c in cells:
+        cells_of.setdefault(c.staff_index, {})[c.measure_index] = c
+    for sys_idx, members in sorted(by_sys.items()):
+        for li, st in sorted(members.items()):
+            sp = _spacing(st)
+            lines = list(st.line_ys)
+            if not sp or len(lines) < 5:
+                continue
+            for k, c in sorted(cells_of.get(st.staff_index, {}).items()):
+                if k < 1:
+                    continue                      # the header's own key is cell 0's (gather_key_object)
+                dets = detections.get(R.cell(p, sys_idx, li, k).to_key(), ())
+                boxes = []
+                for gi, d in enumerate(dets):
+                    pb = _page_box(c, d)
+                    if pb is not None:
+                        boxes.append((R.glyph(p, sys_idx, li, k, gi).to_key(), str(d.smufl_name), tuple(float(v) for v in pb)))
+                window = KC.opening_window(boxes, lines, sp)
+                if window is None:
+                    continue                      # the detector drew no key-shaped box in this bar: nothing to look at
+                first = window[2]
+                slots = KC.opening_slots(KC.ink_pieces(binary, lines, sp, window[0], window[1]), boxes, window, sp)
+                marks = []
+                for m in slots:
+                    tb = KO.measure_tail_box(binary, lines, sp, m["box"]) or {}
+                    marks.append(dict(m, box=[round(v, 1) for v in m["box"]], step=tb.get("step"), h=tb.get("h"), shape_ink=tb.get("shape")))
+                # a mark standing where no key accidental is ever printed (above or below every clef's fixed order: an ending's numeral,
+                # a neighbour's note) is not in the group
+                lo_step, hi_step = KC.slot_step_range()
+                marks = [m for m in marks if m["step"] is None or lo_step <= float(m["step"]) <= hi_step]
+                marks = KC.drop_twins(marks, sp)
+                # ink at either end that holds no accidental at all (a barline's repeat dots, a stem), boxed or not, is no mark of the group
+                while marks and KC.mark_shape(marks[0]) is None:
+                    marks.pop(0)
+                while marks and KC.mark_shape(marks[-1]) is None:
+                    marks.pop()
+                if len(marks) < 2:
+                    continue                      # one mark alone is a note's accidental (read_group's never): no row
+                if any(m["step"] is None for m in marks):
+                    got = {"clean": False, "why": "no_ink_at_a_mark", "members": [m["id"] for m in marks], "count": 0,
+                           "naturals": 0, "acc": None, "fifths": None, "fits": []}
+                else:
+                    got = KC.read_group(marks, sp)
+                x0 = min(m["box"][0] for m in marks)
+                area = [x0, min(m["box"][1] for m in marks), max(m["box"][2] for m in marks), max(m["box"][3] for m in marks)]
+                log.observe(R.system(p, sys_idx), Q.KEY_CHANGE_GROUP, area, reader=READERS.CV_KEY_CHANGE, frame=frame_cell(k),
+                            staff=li, cell=k, clean=got["clean"], why=got.get("why"), naturals=got.get("naturals"), acc=got.get("acc"),
+                            count=got.get("count"), fifths=got.get("fifths"), fits=got.get("fits"), members=got.get("members"),
+                            marks=marks, first_note_x=(round(first[0], 1) if first else None),
+                            space_page_px=round(sp, 3))
+                if got["clean"] and CL.key_active():
+                    log.observe(R.staff(p, sys_idx, li), Q.CLAIMED_AREA, [round(v, 1) for v in area], reader=READERS.CV_KEY_CHANGE,
+                                frame=frame_cell(k), cell=k, owner=CL.OWNER_KEY, owner_row=next((g for g in got["members"] if g.startswith("glyph/")), None),
+                                owner_glyph=next((g for g in got["members"] if g.startswith("glyph/")), None),
+                                unit="area", standing="READ", source="key_change", members=list(got["members"]), boxes_inside={},
+                                space_page_px=round(sp, 3))
+                if progress:
+                    print(f"  gather key change group staff/{p}/{sys_idx}/{li} cell {k}: {got.get('why')}")
+
+
 def gather_clef_slot_claim(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
                            detections: Dict[str, List[Any]], *, progress: bool = False,
                            stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]] = None) -> None:
@@ -15932,6 +16019,10 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
     ink = CP._ink(binary)
     if ink is None:
         return
+    # ROADMAP 2.376 (flag OMR_BARLINE_INK_FIRST, default ON since 2026-12-02): the barline claimed its ink first (`barline_ink.attach`, at the barline
+    # step); this reader reads the ink the barline has NOT claimed, and a detector box is measured on the mark's own ink (`trim_box`)
+    from . import barline_ink as BI
+    ink, bar_mask = BI.unclaimed(ink, pws)
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     cells_of: Dict[int, Dict[int, Any]] = {}
     for c in cells:
@@ -16010,6 +16101,14 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                 if not CL.is_clef_box(d.smufl_name, pb, sp):
                     continue
                 gkey = R.glyph(p, sys_idx, li, k, gi).to_key()
+                bar_px = 0
+                if bar_mask is not None:
+                    # 2.376: the box says where to look; the mark is the ink left in it once the barline has taken its own
+                    pb, bar_px = BI.trim_box(pb, ink, bar_mask, CP.local_lines(ink, lines, sp, pb[0]), sp)
+                    if pb[2] <= pb[0]:
+                        near.append({"x0": pb[0], "family": None, "why": BI.BOX_ON_BARLINE_INK, "box": gkey, "cls": str(d.smufl_name),
+                                     "barline_px": bar_px})
+                        continue
                 in_head = k == order[0] and (pb[0] - c.bbox_page_px[0]) / sp <= CP.HEADER_WINDOW_SPACES
                 ll = CP.local_lines(ink, head_lines if in_head else lines, sp, pb[0])
                 if not CP.on_this_staff(pb, ll, sp):
@@ -16046,7 +16145,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                     # box with ink past the staff and no curl seen is strong too (two witnesses disagree); every other G refusal is no clef
                     strong = bool(mid_f and got["passed"]) or got.get("why") == CP.G_BOX_NO_CURL
                     near.append({"x0": pb[0], "family": got["family"], "why": got["why"] or "f_read_near_its_cut", "box": gkey, "cls": str(d.smufl_name),
-                                 **({"g_fill": got["g_fill"]} if got.get("g_fill") else {}), **({"strong": True} if strong else {})})
+                                 **({"g_fill": got["g_fill"]} if got.get("g_fill") else {}), **({"strong": True} if strong else {}),
+                                 **({"barline_px": bar_px} if bar_px else {})})
                     if got.get("why") not in CP.NOT_A_CLEF:
                         # r5b/r8: a box whose ink is not a clef (Sean's r5 tile 10, "2 half notes in a chord"; a half note, an "fz",
                         # a barline under a `clef*` box) narrows nothing -- only a POSSIBLE clef's ink is claimed NARROWED
@@ -16065,7 +16165,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                 second = got.get("witness") or {"F": "f_dots", "G": "g_ink_past_the_staff"}.get(got["family"], "geometry")
                 found.append({"area": area, "family": got["family"], "kind": got["kind"], "line": got["line"],
                               "residual": got["residual"], "witnesses": ["detector_box", second],
-                              "shape": ({"g_fill": got["g_fill"]} if got.get("g_fill") else None), "box": gkey})
+                              "shape": ({"g_fill": got["g_fill"]} if got.get("g_fill") else None), "box": gkey,
+                              **({"barline_px": bar_px} if bar_px else {})})
         if CP.carry_enabled():
             x_head0 = mycells[order[0]].bbox_page_px[0] + CP.HEADER_WINDOW_SPACES * sp
             # 2.251 carry (a): an F clef with NO detector box -- its dot pair AND the page's own F body (two witnesses); READ at the
@@ -16142,6 +16243,7 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                         owner=CL.OWNER_CLEF, owner_row=None, owner_glyph=None, unit="area", standing="READ", source=CP.SOURCE,
                         change=bool(change), kind=f["kind"], family=f["family"], line=f["line"], residual=f["residual"],
                         witnesses=list(f["witnesses"]), detector_box=f["box"], shape=f["shape"], boxes_inside=inside,
+                        **({"barline_ink_px": f["barline_px"]} if f.get("barline_px") else {}),
                         space_page_px=round(sp, 3))
             if stroke_cells:
                 # 2.324: the same clef as a list of strokes (the 2.198 ink claim the register filed for its clef claims), once, here
@@ -16195,7 +16297,7 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                 log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(cell_at(float(n["x0"]))),
                             reason=reason, owner=CL.OWNER_CLEF, source=CP.SOURCE, why=n.get("why"), family=n.get("family"),
                             x_page=round(float(n["x0"]), 1), detector_box=n.get("box"), header=True, candidate=False,
-                            cls=n.get("cls"), g_fill=n.get("g_fill"))
+                            cls=n.get("cls"), g_fill=n.get("g_fill"), **({"barline_ink_px": n["barline_px"]} if n.get("barline_px") else {}))
                 continue
             # 2.251 carry (b): every near-miss is ink that MAY be a clef -- a carried clef stops there (`clef_pagewide.clef_in_force`),
             # unless it stands on a clef this reader did claim (a padded copy of the same box, the dots of a read F clef)
@@ -16208,6 +16310,7 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
             log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(cell_at(float(n["x0"]))),
                         reason=reason, owner=CL.OWNER_CLEF, source=CP.SOURCE, why=n.get("why"), family=n.get("family"),
                         x_page=round(float(n["x0"]), 1), detector_box=n.get("box"),
+                        **({"barline_ink_px": n["barline_px"]} if n.get("barline_px") else {}),
                         **({"candidate": bool(cand), "body_score": n.get("body_score"), "strong": bool(n.get("strong")),
                             "area": [round(float(v), 1) for v in n["area"]] if n.get("area") else None}
                            if CP.carry_enabled() else {}),
@@ -18000,6 +18103,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_systems(log, pws, getattr(pws, "used_bridging", True))
         gather_measures(log, pws, cells, local)
         gather_barline_claim(log, pws, cells, local)       # ROADMAP 2.221 m2 (flag ON; "0" files nothing)
+        # ROADMAP 2.376 (flag OMR_BARLINE_INK_FIRST, default ON since 2026-12-02): the barline's own ink -- its rule(s), a double bar's second rule, a repeat
+        # sign's dots -- measured ONCE here, at the barline step, before any clef / key / meter reader; the clef reader reads what is left
+        from . import barline_ink as _barline_ink
+        if _barline_ink.enabled():
+            from .stroke_map import split_joins_enabled as _sje
+            _barline_ink.attach(pws, local, {k: _left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None)
         from . import barline_columns as _barline_columns            # ROADMAP 2.260a M1 (flag OMR_BARLINE_COLUMN_FACT, default ON): the columns' tilted lines, a fact
         barline_cols = _barline_columns.gather_barline_columns(log, pws, progress=progress)
         # ⚠️ ROADMAP 2.13. Pure geometry + OCR, no detections needed --
@@ -18301,6 +18410,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_key_signature_claim(log, pws, cells, local, detections)
         # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
         gather_key_object(log, pws, cells, local, detections)
+        # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, default ON since 2026-12-02): a key change printed inside the line, AFTER the header key object.
+        gather_key_change(log, pws, cells, local, detections)
         # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
         gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
         gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,

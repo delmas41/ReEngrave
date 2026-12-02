@@ -1,0 +1,20 @@
+  slice litolff observations: 101898 rows kept (4s)
+  slice litolff abstentions: 13595 rows kept (4s)
+  slice litolff verdicts: 6200 rows kept (7s)
+LANE REPORT  OMR_FLAT_ON_A_HEAD_IS_ITS_STEM (OFF=0 ON=1)  --from adjudicate
+  OMR_FLAT_ON_A_HEAD_IS_ITS_STEM: read in staged/stroke_owner.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: out/print/flat-stem-2382/sample_lA.json (a development control)
+
+litolff  pages [4, 6]  (1551 notes+rests OFF, 1551 ON, 1551 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 59 -> 59 | notes not written 754 -> 754
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 19 / ON 19 of 2509 (e.g. glyph/4/1/0/12/1, glyph/4/1/0/12/16, glyph/4/1/1/13/1)
+  Sean's judged answers (212 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 4 (at another id than asked 0) | by id key, no position 387 | position but no mark here 23
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 1 (0 from the changes, 1 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 248 s

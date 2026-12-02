@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-02 -- ROADMAP 2.376 r2 landing: `OMR_BARLINE_INK_FIRST` default ON
+
+The barline claims its ink (rule, double bar's second rule, repeat dots) before the page-wide clef reader runs, so a bass clef standing against a barline is read as a clef instead of refused. Brahms p3/p10/p25 OFF vs ON: 0 notes lost, judged right->wrong 0, red bars 44->44, p3 33 and p10 5 pitches re-pitched, 22 blue marks cleared, p25 unchanged. Default test flipped (`test_barline_ink_first_2_376.py`), flags doc rows ON, claim-order gap text updated. Owed: no frozen-sample run; `OMR_HEADER_OWN_INK` on `integ-2.378-overnight` must merge this; p10 s1 bar numbers 40/41 twice in P4 (also with the flag OFF).
+
+## 2026-12-02 -- ROADMAP 2.380 + 2.382 landing: `OMR_KEY_CHANGE_MIDLINE` and `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM` default ON
+
+A key printed mid-staff is read as a key (Brahms p10+p11: 74 notes re-pitched, none gained or lost, red bars 27->27) and a flat whose ink joins a notehead is that note's stem and flag (Brahms p10: one quarter becomes a plain eighth); judged right->wrong 0 for both. Default tests flipped (`test_key_change_midline_2_380.py`, `test_flat_on_a_head_2_382.py`; the off-arm of the latter sets the flag to 0); flags doc rows ON; flow_map and rule page regenerated. Owed: see the two ROADMAP rows.
+
 ## 2026-12-02 -- ROADMAP 2.373 landing (rounds 1-3): `OMR_INK_OWNER_ASKED` and `OMR_SLASH_OWNS_ITS_INK` default ON
 
 The one ink gate (`ink_owner.ask`: a head, rest, accidental or dot box whose own ink is mostly an earlier page claim's is refused by that mark, by ink) and the slash that owns the strokes on its line are ON. Round 3: a head the page head reader read stays a head where it touches a slash, sharp or word; a claim the register already ruled on is never asked again. Sample check on the exported files: judged right->wrong 0, unwritten->wrong 0, Sean's six half notes written, every removal a judged not-note. Default test `FlagsDefaultOn` in `test_ink_owner_asked_2_373.py`; flags doc rows ON; flow_map regenerated. Owed, in the ROADMAP row: a tie read as a slash, word boxes, rests, seven deciders.
@@ -7074,3 +7082,6 @@ STAGED ADJUDICATE (arc bound on its own ink without a detector box; a too-narrow
 
 ## 2026-12-01 -- ROADMAP 2.372 (rounds 1-3) landing: size rules, two flags ON (`OMR_REST_VALUE_BY_INK_HEIGHT`, `OMR_ONE_HEAD_SIZE`)
 STAGED ADJUDICATE (`symbol_size.py`; a rest's value from how tall its ink stands, a quarter-rest box holding a stem is held, a notehead box twice a head's height is not one head). Round 2 sample: Brahms red bars 95 -> 89, Litolff 129 -> 129, one judged right->wrong, fixed in round 3 (stem hold only where clearly longer than any rest or no bar/hook beside it); Sean's two sheets: all 14 restored marks are quarter rests. No new gather at landing. Known, unfixed: tile 9's eighth is written as a quarter (stem-finding abstains).
+
+## 2026-12-02 -- ROADMAP 2.381 landing: note length from its own ink, two flags ON (`OMR_CHORD_STEM_COUNT`, `OMR_UNSEEN_STEM_IS_A_GUESS`)
+STAGED ADJUDICATE (`beam_strokes.chord_stem_with_tip`, `rhythm._with_unseen_stem_guess`; a chord's one long stem is every head's stem for its length; a filled-head quarter read with no stem seen is written blue with the eighth beside it, value unchanged). Lane measure on 23 pages: Brahms notes +4, 4 quarters -> blue eighths, Litolff 23 plain -> blue; judged right->wrong 0. No new gather at landing. Owed: stems cut by the bar crop, stems claimed as accidentals, "thick at the stem", ~15 newly blue marks that are not notes. Tests pinned: the 2.381 file's off-path tests set the flags to 0.
