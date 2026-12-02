@@ -819,3 +819,77 @@ Branch `lane-2.378-s4b` (from origin/main 4b788c746). PATH: STAGED GATHER (the l
   (And one spelling: an in-memory dict with int keys against the saved file's string keys made every `key_object` row differ; both sides now go through JSON.)
 - **What the replay cannot test:** anything the detector never boxed or the slice does not hold; the per-cell header readers `gather_key_signature`, `gather_meter`, `gather_meter_at_bars`, `gather_meter_ocr_at_bars` (they keep their saved rows; a flag on them does nothing here); the arc trace's erase (the cell stroke maps are built from the master's cells, which the arc erase has not touched; the header readers that take `stroke_cells` read them for the header cell only, and the control passing on three pages says that is no difference there, not that it never could be); any page with no slice (Brahms p10, p19); a whole movement; a lane that changes `detections` themselves.
 - **NOT VERIFIED:** `gather_meter_object` filed no row on any of the three pages, so its re-read is untested against saved rows (a page with a printed meter, Brahms p2 or p5, is the next control); `gather_clef_seed` was not re-run (no `clef_seed` rows in these slices; the dossier fact sheet is not on the replay's path; a slice that holds them would need it); `barline_ink.attach` (2.376): on `lane-2.376-r2` `gather_clef_pagewide` calls it itself and `gather()` calls it once before, so the replay needs the second call added when that lane lands (one line in `run_pass`, noted here, not guessed now); `--env OMR_BARLINE_INK_FIRST=1` was not run (the flag is not on main); one process at a time was kept, but the manager's sweep ran beside two of the runs, so seconds are upper bounds; the Brahms p3 and p8 controls and their identity are two plates of one publisher plus one Litolff page.
+
+## Stage 4c count (2026-12-01): how often is a clef, key signature or time signature itself wrong or unread in the written file, and why
+
+Branch `lane-2.378-s4c-count`. PATH: STAGED (the export of the default-order run; GATHER readers named below). A LOOK and a COUNT: no pipeline code changed, no page re-gathered or re-adjudicated. Added: `stage4c_header_count.py` (reads saved files only, about 10 s; output `stage4c/count.json` and `stage4c/count_summary.txt`), `stage4c_crops.py` (16 crops and `stage4c/crops.json`, which names whose box each crop draws) and `stage4c/sample_look_unclaimed_clef_boxes.png` (a 10-box sample sheet, not one of the 16). Pages: the same 13 as stage 4 (Brahms p2 3 5 6 7 8 11 13 15; Litolff p2 6 10 13). 317 staff-system starts map to a written part (231 Brahms, 86 Litolff); 3 staff-systems (Brahms p15 s1 st4, Litolff p6 s1 st5 and st6) are written by no part and are counted apart.
+
+### 1. The cause, and the process lesson
+
+**Cause.** The header readers do their one job: of 317 system-start clefs, 317 have a clef-reader claim and the file agrees with its own read on 315 (the two that differ are kind 1 below). The losses are every place ELSE a clef stands, and the cause is not "the barline took the clef's ink":
+1. **A clef change is written per BAR, not where it stands** (EXPORT `export.py:_clef_changes_by_bar` 705, used at `run.clef_from_bar` 980). The 13 files hold 31 clef changes, every one at a bar start, none after a note. So a clef the page reader READ in the middle of a bar, or just before the barline, is written from the START of its bar, and the marks to its left are written under the clef printed after them: 17 bars (14 Brahms, 3 Litolff), 56 written marks (notes and rests).
+2. **A clef the detector boxed is not turned into a read** (GATHER: the page reader `gather_clef_pagewide` 15895 READs 23 of the 27 change claims; the other 4 are detector-only claims of standing NARROWED whose ink nothing holds). Sean's judged Brahms p3 s1 st3 bass clef is one: found, never applied, no red mark, 44 marks after it written in tenor.
+3. **A clef nobody boxed and nothing found from ink**: Sean's judged tenor (Brahms p3 s0 st12; 3 marks after it) and bass (p11 s1 st3; 13 marks after it), carried wrongly and unmarked.
+The key signature and time signature at a system start are not where it goes wrong: the one verified miss is a key change printed at a line's end (below), and the time signature is never written on these pages (0 `<time>`), only marked unread.
+
+**Process lesson.** (a) A reader's hit rate on the header (317 of 317) says nothing about the clefs that matter: the pipeline has two shapes for a clef, a header (one per staff per system, read and written) and a change, whose reading is good but which has no place to be WRITTEN inside a bar. A count must follow a mark from reader to file, not stop at the claim. (b) 39 unclaimed detector clef boxes past the header look like a reading gap; a 10-box sample look found 0 clefs (stem ends, slur ends, note bits). A detector box is where to look, not a clef. (c) 21 of 22 detector time-signature boxes in a header sit inside the staff's own key-signature claim, and the two looked at are key flats: a class name is a hint, the ink says what it is. (d) `stage4_count.py` `HEADER_CLS` takes `keyboardPedalUp/Down/Ped` for a key (`cls.startswith("key")`); this script uses the three key classes only. `export.py` 9986 has the same prefix test (not checked).
+
+### 2. Who says it is right
+
+Only Sean's four judged clefs on these pages, and the print. `data/hand-truth/pages/` holds Brahms Breitkopf p0 only (none of the 13 pages). No judged meter or key tile maps to these pages (the judged index carries no position for them). Everything else is "no truth": 313 of 317 starts for the clef, all 317 for key and meter. A written-versus-read disagreement or a red mark is counted as that and never called right or wrong; "look" below is OURS (the crop), not Sean's.
+
+| Sean's judged clef | written | verdict |
+|---|---|---|
+| Brahms p3 s1 st3, bass clef before the first barline (12-01, x~1896) | stays C4 (tenor) for 9 bars, 44 marks after it; no red mark | WRONG, silent |
+| Brahms p3 s1 st12, bass clef (12-01, x 2512-2589) | read and written, from the start of its bar: 3 heads left of it are printed tenor, written bass | clef right, 3 marks wrong |
+| Brahms p3 s0 st12, part of a tenor clef (11-30) | F4 throughout; 3 marks after it; no mark | WRONG, silent |
+| Brahms p11 s1 st3, part of a bass clef (11-30) | header C4 throughout; 13 marks after it; no mark | WRONG, silent |
+
+3 of Sean's 4 judged mid-line clefs are wrong in the file, all silently (CLAUDE §4: nothing uncertain unmarked). Brahms p10 staff 10/1/3 and p19 are his too but have no saved slice (not counted).
+
+### 3. Counts by plate, mark and cause kind (`stage4c/count_summary.txt`)
+
+**Clef at a system start** (317): read 317; written differs from its own read 2 (Brahms p3 s0 st3, p5 s1 st3: both a change inside bar 1, kind 1; crops 05, 06). Litolff 0.
+
+**Clef changes** (27 claims: 23 READ by the page reader, 4 detector-only NARROWED):
+
+| kind | Brahms | Litolff | the look |
+|---|---|---|---|
+| read, written from the bar's own start, marks left of the clef under the wrong clef (kind 1) | 14 bars (11 mid-bar, 3 at a barline), 51 marks | 3 bars (at a barline), 5 marks | crops 01, 02, 05, 06 confirm |
+| read, written from the next bar (correct for a clef at a barline) | 0 | 3 | crops 07, 08 correct |
+| read at a bar's start, written at it | 0 | 3 | not looked at |
+| found (detector box, claim NARROWED), ink held by nothing, not written (kind 2) | 2 clefs (p3 s1 st3, two boxes; p2 s1 st12) | 1 (p13 s0 st10) | 01 and 10 are real bass clefs; 09 cannot be told, looks like a flat beside a barline |
+| never boxed, never found (kind 3) | 2 (Sean's p3 s0 st12, p11 s1 st3) | not known | crops 03, 04 |
+| the file's own `clef?` marks | 7 bars (p2 s1 st12 cells 4-8; p3 s0 st3 cells 9-10) | 0 | marked, not silent |
+
+Not found by this count (no truth): clefs nobody boxed and nobody judged. The detector's clef-class boxes past the header that no claim holds: 39 with their ink held by nothing (Brahms 11, Litolff 28), 5 on a barline's ink; 10 of the 39 were looked at (Litolff p13, Brahms p8; `sample_look_unclaimed_clef_boxes.png`): 0 clefs. The other 29 were not looked at.
+
+**Key signature.** System starts 317; the file writes a key for 309. Written key against the key object's own read count: differs on 11 (Brahms 6, Litolff 5). Written sign opposite to the detector's accidental class: 2 (Brahms p11 st2, both systems). A key written on a staff where nothing was read (from the part key): 19 (Brahms 16, Litolff 3), no truth. Nothing written: 8, all with no accidental found in the header (crop 14: none printed, consistent). Looks: crop 12 (Brahms p11 s0 st2) shows ONE flat printed and 4 sharps written, wrong; crop 13 (Litolff p2 s0 st9) is too shattered to count, cannot tell. **Mid-staff key change, past the header:** 79 detector key boxes (Brahms 66, Litolff 13), none read, 78 with their ink held by nothing. By the page rule (a change is on every staff at one bar) ONE cluster is a change: Brahms p11 system 2, bar 11, 58 boxes (keySharp, keyFlat, keyNatural) on 11 of 14 staves, claimed only by the detector's NARROWED `detector_key_run`, written key = the header's carried key on all 11 (crop 11: a printed key change, unread; kind 2). The other 21 groups are one box on one staff. Sean's p10 key change (B natural) is off these pages.
+
+**Time signature.** 0 `<time>` in 13 files (317 of 317 starts); the file writes the red `meter?` 26 times (2 per page, not per staff), so the loss is marked. Header: 22 detector time-signature boxes (Brahms 14, Litolff 8), 21 inside the staff's own key claim; the two looked at (crops 15, 16) are key flats. Past the header: 198 boxes; the largest group on one system is 3 of 14 staves (the page rule wants most staves), so 0 meter changes printed that the detector saw; 181 sit on another mark's ink. Truth: none. "Meter wrong" is 0 with no truth; "meter unread" is every start, marked; whether these mid-movement pages print a time signature at all is not settled.
+
+### 4. How much would "read what is left" (barline claims first) fix
+
+- Of the 3 judged wrong clefs: 0 shown, 1 possible. The p3 s1 st3 bass clef stands about 6 px from the barline with 4% of its ink the barline's (crop 01), exactly the geometry of p3 s1 st12, which IS read (crop 02); why st3 is not is untraced (the clef verdicts are not in the saved slices), and 2.376 r2 is the lane. The p3 s0 st12 tenor clef is fused with a notehead, not a barline (crop 03); the p11 bass clef stands apart (crop 04).
+- Of kind 1 (17 bars written from the bar's start): 0. It is an EXPORT placement fault, not an ink fault.
+- Of the detector-only clefs and the key change (kind 2): 0 by itself; the claims exist and are NARROWED, and the key change stands apart from any barline.
+- The case it exists for, Sean's nine p10 tiles (bass clef fused with the double bar, template 0.18 against the 0.5 cut), is on p10, which has no saved slice: not counted here.
+So on these 13 pages every wrong clef found is a placement fault or a plain reading miss; "read what is left" is shown to fix none and may fix one. What would fix them: write a clef change where it stands (EXPORT, 17 bars, 56 marks), and apply a clef the detector found (2.376's three judged cases).
+
+### 5. Prior work (read and cited)
+
+ROADMAP 2.324 (page-wide clef reader, ON, old clef readers retired; this count finds it reads 317 of 317 headers and 23 of 27 changes); 2.251 (`benchmarks/clef-change-2026-11`: "nowhere to put a clef change", found again here at the EXPORT end: the bar is the unit); 2.376 and its r2 (branch `origin/lane-2.376-r2`, not changed and not read for code: the barline mask is the whole rule, the clef read from what is left; its target is p10 and p25, and Sean's p3 answers of 12-01); 2.371 part 1 (a head on another mark's ink is refused, ON: why stage 4 found few false notes on header ink); the key rows 2.183 and 2.187 (key signature as one area claim, read once per system, ON) with `benchmarks/key-header-2026-11` and `key-object-counts-flats-2026-11`; the meter rows 2.348 (`meter?` marks a system whose meter was never decided; matches the 26 marks here) and `benchmarks/omr-meter-object-2026-10`. Page facts §2: only a clef stands before the key accidentals; flats and sharps come in the fixed order; a key or meter change is printed at one bar on every staff and HOLDS until the printed return (the rule that picked the p11 cluster and ruled out the 3-of-14 meter groups). Readers named from `flow_map --mark clef|key|meter`: `gather_clef_pagewide`, `gather_clef_slot_claim`, `_gather_clef_header_by_ink` 16206, `gather_key_object` 15660, `gather_key_signature_claim` 15558, `gather_meter_object` 15076, `_gather_meter_glyphs` 14010.
+
+### 6. NOT VERIFIED
+
+- 13 pages of one default-order run (the 20261127-night gather, written in the manager's worktree, not re-made on this tree); Brahms p10 and p19 have no slice. The saved slices hold note-side verdicts only: no clef, key or meter verdict is in them, so NO refusal reason word or margin for a header mark could be read. That was asked for and is not available; the only trace of a refusal is the claim's standing (NARROWED) and "ink held by nothing".
+- GUESSED (blue) header marks cannot be counted: the file carries colour only on the words `clef?` and `meter?`, never on a `<clef>`, `<key>` or `<time>`.
+- The part-to-staff map is checked against the note keys; the 19 keys written without a read (transposing staves, from the part key) are not judged.
+- "Marks left of the clef" is by detector-box centre against the claim's x; it counts rests and notes together and does not say how many change pitch.
+- 29 of 39 unclaimed clef boxes were not looked at. The p11 cluster, crop 12's one flat and every crop call are this lane's look, not Sean's; crops 09 and 13 cannot be told; crops 13 and 14 draw no box (the detector found none in the header).
+- Whether these pages print a time signature anywhere is not established; the whole-movement meter carry is not in a one-page run.
+- Sean's Brahms p10 key change (B natural, tiles 3 and 13) is off these pages; the same shape (detector key boxes read by nothing, written key carried) is the p11 cluster here.
+
+### 7. For the manager
+
+No tile is owed: crops 01, 02, 05, 06 and Sean's 12-01 answers settle kind 1. The one convention to put in a musician's words before it is a page fact: "when a clef is printed in the middle of a bar, the notes to its left stay in the old clef" (page-facts §2 says a change holds from where it is printed; the exporter writes it per bar).
