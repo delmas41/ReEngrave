@@ -3168,6 +3168,20 @@ def _voices_of_the_one_count(one_beam: Optional[Dict[str, Any]]) -> Optional[Dic
     return {k: v for k, v in per.items() if k in ("up", "down")} or None
 
 
+def _kept_other_heads(ev: Evidence, cell, head_box) -> List[Tuple[float, float, float, float]]:
+    """ROADMAP 2.381: the boxes of the bar's other heads ADJUDICATE kept as noteheads (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` decided False); a refused box (a
+    slash, a duplicate, a letter) is no head a chord stem joins. As `stem_value._head_stem_by_ink` collects them for 2.375."""
+    out = []
+    for r in _heads_in(ev, cell):
+        if r.subject == ev.subject:
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        hb = _xywh_head(r.value)
+        if hb is not None and nv is not None and nv.outcome is Outcome.DECIDED and nv.value is False and tuple(hb) != tuple(head_box):
+            out.append(hb)
+    return out
+
+
 def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True) -> Dict[str, Any]:
     """ROADMAP 2.318 r3. The head's beam count from the stroke map alone, as facts for `adjudicate_duration` to act on. Decides nothing.
     `state` is `read` (a count), `narrowed` (a range, `causes` say why) or `silent` (no stem in the map for this head: cannot tell)."""
@@ -3175,7 +3189,12 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     if not views or head_box is None:
         return {"state": "silent", "certain": None, "possible": None, "why": "no_strokes_in_cell", "stems": [], "rows": [], "cell_beams": 0}
     role = _BS.roles(views, face_join=True, trough=True, one_count=True)
-    got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
+    if _BS.chord_stem_count_enabled():
+        # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default OFF): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
+        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
+                             other_heads=_kept_other_heads(ev, cell, head_box))
+    else:
+        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
     by_o = {v.ordinal: v for v in views}
     rows: List[str] = []
     for st in got["stems"]:
