@@ -96,6 +96,30 @@ class TestWhatMustStayANote(_Flag):
         v = self.v(box=box, pos=5.0, bottom_line=2000.0 + 4 * SP + 0.5 * SP + 8)
         self.assertIsNot(v.value, True)
 
+    def test_a_head_in_the_space_under_the_staff_is_not_a_rest(self):
+        """Brahms p19 style: a head one space tall in the space below the bottom line (position 9.0): its top edge is on the bottom line, its bottom edge
+        on the first ledger POSITION -- the five-line staff alone would call that bottom edge 'in the space below' (db 1.0)."""
+        box = (1000.0, 2000.0, 1000.0 + 1.2 * SP, 2000.0 + 1.0 * SP)
+        v = self.v(box=box, pos=9.0, bottom_line=2000.0 - 0.1 * SP)
+        self.assertIsNot(v.value, True)
+
+    def test_the_real_eighth_head_on_a_line_of_2_288_r3_tile_4_stays_a_note(self):
+        """Sean 2026-11-10: Brahms p14 [2520,6851,2549,6884], "eighth note", once claimed as a whole rest. Box 1.05 x 1.19 sp, position 7.92 (the
+        bottom line): taller than any hanging block, and its top edge is half a space above the line."""
+        sp = 27.8
+        box = (2520.0, 6851.0, 2549.0, 6884.0)
+        log = Log()
+        log.observe(STAFF, Q.STAFF_LINES, [6851 + 20 - 3 * sp + i * sp for i in range(5)], reader=READERS.GEOMETRY, frame="page")
+        log.observe(STAFF, Q.STAFF_SPACING, sp, reader=READERS.GEOMETRY, frame="page")
+        g = R.glyph(0, 0, 0, 0, 1)
+        log.observe(g, Q.GLYPH_BOX, ("noteheadBlackOnLine", 7, 7, 999, 999), reader=READERS.DETECTOR, frame="cell:0", score=0.4,
+                    category="notehead", bbox_page_px=list(box))
+        log.observe(g, Q.NOTEHEAD_CLASS, "noteheadBlackOnLine", reader=READERS.DETECTOR, frame="cell:0", score=0.4)
+        log.observe(g, Q.NOTEHEAD_STAFF_POSITION, 7.92, reader=READERS.GEOMETRY, frame="cell:0", residual=0.08, rounded=8)
+        log.observe(g, Q.HEAD_INK, "filled", reader=READERS.CV_HEAD_INK, frame="page", margin=0.06, extent_sp=[1.2, 0.9])
+        v = _verdict(_run(log), g)
+        self.assertIsNot(v.value, True)
+
     def test_a_flat_box_on_a_line_is_not_a_rest(self):
         """A head ON a line (position 4.0), box 0.7 sp tall: its edges stand mid-space, neither on a line."""
         box = (1000.0, 2000.0, 1000.0 + 1.3 * SP, 2000.0 + 0.7 * SP)

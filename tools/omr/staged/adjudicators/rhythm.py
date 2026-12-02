@@ -9022,7 +9022,9 @@ def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool
         return False, {"local_hang": "no_local_position"}
     top, bot = p - h_px / 2.0 / half_px, p + h_px / 2.0 / half_px
     dt = min(abs(top - ln) for ln in _FIVE_LINES) / 2.0          # staff spaces
-    db = min(abs(bot - ln) for ln in _FIVE_LINES) / 2.0
+    # the bottom edge is off EVERY line, ledger positions (any even half-step beyond the staff) included: a head in the space under or over the
+    # staff has its two edges on a staff line and a ledger position, and is not a hanging block
+    db = abs(bot - 2.0 * round(bot / 2.0)) / 2.0
     h_sp = h_px / float(spacing)
     ok = (WHOLE_REST_HANG_W_SP[0] <= w_sp <= WHOLE_REST_HANG_W_SP[1]
           and WHOLE_REST_HANG_H_SP[0] <= h_sp <= WHOLE_REST_HANG_H_SP[1]
