@@ -1,0 +1,4 @@
+planted order: ['gather_barline_claim', 'gather_meter_object', 'gather_claimed_register', 'gather_clef_pagewide', 'gather_key_signature_claim', 'gather_key_object', 'gather_clef_slot_claim']
+all_equal: False | pairs not equal: ['cv_claimed_register:claimed_area:leading_column']
+  cv_claimed_register:claimed_area:leading_column {"old": 22, "new": 22, "equal": false, "n_only_old": 22, "n_only_new": 22} [{"subject": "staff/8/0/0", "diff": [["/detail/boxes_inside", "{'glyph/8/0/0/0/1': {'ink_px': 15985, 'inside_px': 3026, 'ink_share_inside': 0.1893, 'cls': 'staff', 'box_cover': 0.092,", "None"], ["/detail/prior", "True", "None"], ["/detail/right_edge", "own_clef", "None"], ["/detail/space_page_px", "27.75", "None"]]}]
+seconds: {'load': 10.3, 'detections': 0.0, 'stroke_maps': 8.1, 'pass_a': 12.3, 'pass_b': 9.4, 'total': 41.2}

@@ -1,0 +1,35 @@
+THE REPLAY (stage 4b): header pass re-read on brahms p3; control and arms
+arm reread: header rows 810 saved / 810 re-read; EVERY pair equal; exported file IS byte-identical to the saved one; re-read 70 s
+arm env: header rows 810 saved / 810 re-read; EVERY pair equal; exported file IS byte-identical to the saved one; re-read 85 s
+(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; only a line whose two sides name different claimants is a change of owner)
+
+claim-order bench: brahms page 3 (ownership order only; not the reading order)
+  order saved                              the default   [90 s]
+  order reread                             the default   [161 s]
+  order env                                the default   [177 s]
+
+reread  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 4173 page strokes
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 1227 page strokes (contested 2, refused 1); witnesses settled to one owner 1224, left open or refused 3
+    two different marks: 281 page strokes (contested 27, refused 8)
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 1227 page strokes (contested 2, refused 1); witnesses settled to one owner 1224, left open or refused 3
+    two different marks: 281 page strokes (contested 27, refused 8)
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+env  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 4173 page strokes
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 1227 page strokes (contested 2, refused 1); witnesses settled to one owner 1224, left open or refused 3
+    two different marks: 281 page strokes (contested 27, refused 8)
+  PAGE STROKES WHERE CLAIMANTS MEET, under env:
+    one mark read twice: 1227 page strokes (contested 2, refused 1); witnesses settled to one owner 1224, left open or refused 3
+    two different marks: 281 page strokes (contested 27, refused 8)
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
