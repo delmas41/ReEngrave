@@ -53,7 +53,7 @@ def _owners(cell, monkeypatch, on):
     if on:
         monkeypatch.setenv(SO.ENV_FLAT_ON_HEAD, "1")
     else:
-        monkeypatch.delenv(SO.ENV_FLAT_ON_HEAD, raising=False)
+        monkeypatch.setenv(SO.ENV_FLAT_ON_HEAD, "0")
     inks, claims = _cell(cell)
     return SO.own_strokes(inks, claims)
 
@@ -90,11 +90,12 @@ def test_only_a_flat_is_asked(monkeypatch):
     assert SO.flat_on_a_head(inks, relabelled) == {}
 
 
-def test_the_flag_is_off_by_default(monkeypatch):
+def test_the_flag_is_on_by_default(monkeypatch):
     monkeypatch.delenv(SO.ENV_FLAT_ON_HEAD, raising=False)
-    assert not SO.flat_on_a_head_enabled()
-    monkeypatch.setenv(SO.ENV_FLAT_ON_HEAD, "1")
     assert SO.flat_on_a_head_enabled()
+    for off in ("0", "false", "no", "off"):
+        monkeypatch.setenv(SO.ENV_FLAT_ON_HEAD, off)
+        assert not SO.flat_on_a_head_enabled()
 
 
 def test_a_natural_against_its_head_is_not_released(monkeypatch):

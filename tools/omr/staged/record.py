@@ -1490,7 +1490,7 @@ class Q(_Vocab):
     #: ROADMAP 2.85. VERDICT: which barlines of a system are repeats, and which
     #: way (`adjudicate_repeat_barlines`, voted across the system's staves).
     REPEAT_BARLINE = "repeat_barline"
-    #: ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`, OFF). ONE staff's group of key-shaped marks at the opening of a bar after the
+    #: ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`, ON since 2026-12-02). ONE staff's group of key-shaped marks at the opening of a bar after the
     #: line's first, filed on the SYSTEM with `detail{staff, cell, ...}` (`key_change.read_group`): naturals, kind, count, the clefs whose
     #: fixed order it fits. A measurement; decides nothing.
     KEY_CHANGE_GROUP = "key_change_group"

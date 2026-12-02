@@ -15813,7 +15813,7 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
 
 def gather_key_change(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
                       detections: Dict[str, List[Any]], *, progress: bool = False) -> None:
-    """`Q.KEY_CHANGE_GROUP` rows (and a READ key claim per clean group) -- ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE` (default OFF).
+    """`Q.KEY_CHANGE_GROUP` rows (and a READ key claim per clean group) -- ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE` (default ON since 2026-12-02).
 
     PATH: STAGED GATHER, PAGE raster, once per system. AFTER `gather_key_object`. THE RULE (`key_change` module doc): a key change inside
     the line is a tight group of sharps or flats in the fixed order (cancelling naturals first, if printed) at the opening of a bar,
@@ -18387,7 +18387,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_key_signature_claim(log, pws, cells, local, detections)
         # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
         gather_key_object(log, pws, cells, local, detections)
-        # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, default OFF): a key change printed inside the line, AFTER the header key object.
+        # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, default ON since 2026-12-02): a key change printed inside the line, AFTER the header key object.
         gather_key_change(log, pws, cells, local, detections)
         # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
         gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)

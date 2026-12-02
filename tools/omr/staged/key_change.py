@@ -1,4 +1,4 @@
-"""A key change printed after the start of a line -- ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE` (default OFF). STAGED.
+"""A key change printed after the start of a line -- ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE` (default ON since 2026-12-02). STAGED.
 
 THE RULE, as a musician says it: a key change printed inside a line is a tight group of sharps or flats in their fixed order, on the
 lines and spaces that order puts them, sometimes after the naturals that cancel the old key; it stands at the opening of a bar, before
@@ -33,8 +33,8 @@ ENV = "OMR_KEY_CHANGE_MIDLINE"
 
 
 def enabled() -> bool:
-    """`OMR_KEY_CHANGE_MIDLINE` (ROADMAP 2.380), default OFF (1/true/yes/on enables)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_KEY_CHANGE_MIDLINE` (ROADMAP 2.380), default ON since 2026-12-02 (`0`/false/no/off switches it off)."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: the four clefs whose slot tables are asked (the order fit is asked once per clef, as `gather_key_signature` does)

@@ -531,7 +531,7 @@ def accidental_not_whole(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dic
     return out
 
 
-# ── ROADMAP 2.382 (flag `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM`, default OFF): a flat never carries a notehead ────────────────────────────────────
+# ── ROADMAP 2.382 (flag `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM`, default ON since 2026-12-02): a flat never carries a notehead ────────────────────────────────────
 #: CAUSE (lane 2.382 step 0, size-rules tile 9, Brahms p10 `glyph/10/0/6/2/4`): the detector drew an `accidentalFlat` box over an eighth note's
 #: head, stem and flag (a down stem with its flag is a flat's shape: a vertical with a small bowl at its foot). The accidental's shape test is SIZE
 #: only (a vertical up to 3.7 sp, a small blob), so it took the stem (3.56 sp) and the flag; 2.242's `accidental_yields` gave the head its own blob
@@ -552,9 +552,9 @@ FLAT_BAR_MIN_THICK_SP = 0.15
 
 
 def flat_on_a_head_enabled() -> bool:
-    """`OMR_FLAT_ON_A_HEAD_IS_ITS_STEM` (ROADMAP 2.382), default OFF; only an explicit 1/true/yes/on enables it."""
+    """`OMR_FLAT_ON_A_HEAD_IS_ITS_STEM` (ROADMAP 2.382), default ON since 2026-12-02 (`0`/false/no/off switches it off)."""
     import os
-    return os.environ.get(ENV_FLAT_ON_HEAD, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_FLAT_ON_HEAD, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def flat_on_a_head(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dict[Tuple[str, int], str]:
@@ -791,7 +791,7 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
     from .stroke_map import accidental_whole_enabled            # 2.242: read at call time, as the 2.238 flag is
     acc_yield = accidental_yields(strokes, claims) if accidental_whole_enabled() else {}
     acc_small = accidental_not_whole(strokes, claims) if accidental_whole_enabled() else {}
-    acc_flat = flat_on_a_head(strokes, claims) if flat_on_a_head_enabled() else {}        # 2.382 (OFF by default)
+    acc_flat = flat_on_a_head(strokes, claims) if flat_on_a_head_enabled() else {}        # 2.382 (ON by default since 2026-12-02)
     if vetoes:
         clear = clear_keys(strokes, claims)
         vetoes = {k: v for k, v in vetoes.items() if not v.rival_must_be_clear or v.rival_key in clear}

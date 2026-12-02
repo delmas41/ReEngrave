@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-02 -- ROADMAP 2.380 + 2.382 landing: `OMR_KEY_CHANGE_MIDLINE` and `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM` default ON
+
+A key printed mid-staff is read as a key (Brahms p10+p11: 74 notes re-pitched, none gained or lost, red bars 27->27) and a flat whose ink joins a notehead is that note's stem and flag (Brahms p10: one quarter becomes a plain eighth); judged right->wrong 0 for both. Default tests flipped (`test_key_change_midline_2_380.py`, `test_flat_on_a_head_2_382.py`; the off-arm of the latter sets the flag to 0); flags doc rows ON; flow_map and rule page regenerated. Owed: see the two ROADMAP rows.
+
 ## 2026-12-02 -- ROADMAP 2.373 landing (rounds 1-3): `OMR_INK_OWNER_ASKED` and `OMR_SLASH_OWNS_ITS_INK` default ON
 
 The one ink gate (`ink_owner.ask`: a head, rest, accidental or dot box whose own ink is mostly an earlier page claim's is refused by that mark, by ink) and the slash that owns the strokes on its line are ON. Round 3: a head the page head reader read stays a head where it touches a slash, sharp or word; a claim the register already ruled on is never asked again. Sample check on the exported files: judged right->wrong 0, unwritten->wrong 0, Sean's six half notes written, every removal a judged not-note. Default test `FlagsDefaultOn` in `test_ink_owner_asked_2_373.py`; flags doc rows ON; flow_map regenerated. Owed, in the ROADMAP row: a tie read as a slash, word boxes, rests, seven deciders.

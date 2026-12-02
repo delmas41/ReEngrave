@@ -28,7 +28,7 @@ MAJORITY_SHARE = 0.5
     mode=Mode.ADDITIVE,
 )
 def adjudicate_key_change(ev: Evidence) -> Ruling:
-    """The key changes printed inside this system's line (ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE`; rows exist only with the flag on).
+    """The key changes printed inside this system's line (ROADMAP 2.380, flag `OMR_KEY_CHANGE_MIDLINE`; rows exist only with the flag on, which is the default since 2026-12-02).
 
     Value: `{"changes": [{cell, x, established, cautionary, staves: {staff: {state, fifths, candidates}}}]}` where state is `read`
     (DECIDED for that staff), `guessed` (written blue), `unread` (marked red) or `none_printed`."""

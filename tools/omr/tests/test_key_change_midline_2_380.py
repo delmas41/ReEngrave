@@ -1,4 +1,4 @@
-"""ROADMAP 2.380 -- a key change printed inside the line (STAGED; flag OMR_KEY_CHANGE_MIDLINE, OFF).
+"""ROADMAP 2.380 -- a key change printed inside the line (STAGED; flag OMR_KEY_CHANGE_MIDLINE, ON since 2026-12-02).
 
 The page controls are built from the REAL marks of Brahms p10 system 1 (the detector's boxes and the steps measured off the page's own ink,
 copied into `fixtures/key_change_2_380_p10.json` from the lane's one-page gather): the change Sean read (his tiles 3 and 13: B natural after
@@ -19,11 +19,12 @@ def _fix():
     return json.loads(FIX.read_text())
 
 
-def test_flag_is_off_by_default(monkeypatch):
+def test_flag_is_on_by_default(monkeypatch):
     monkeypatch.delenv(KC.ENV, raising=False)
-    assert KC.enabled() is False
-    monkeypatch.setenv(KC.ENV, "1")
     assert KC.enabled() is True
+    for off in ("0", "false", "no", "off"):
+        monkeypatch.setenv(KC.ENV, off)
+        assert KC.enabled() is False
 
 
 # ── the real page: Brahms p10, system 1, the bar after the repeat (cell 3) ─────────────────────────────────────────────────────────
