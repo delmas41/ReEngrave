@@ -401,3 +401,191 @@ def label_share(page_map: Any, rect: Sequence[float]) -> Dict[str, Any]:
                 out["barline_rules"][k] = int(m.sum())
     out["total"] = out["piece"] + out["barline"] + out["staff_line"]
     return out
+
+
+# ───────────────────────────── ROADMAP 2.378 stage 6a: the ledger at GATHER ─────────────────────────────
+#
+# Sean (2026-12-01): "what we need is the ability to have everything access the information and read it and then be able to move them around to see which
+# order they should be in"; "all readers get the info they need in the correct order".
+#
+# RULE, as a musician says it: every reader on the page-wide pass is handed the same page and the same running list of ink already held; a reader that
+# claims ink adds it to the list at once, so the next reader sees it. NEVER: a reader edits another's entry; a staff line or a barline's label becomes an
+# owner; the order lives in two places.
+#
+# `GatherLedger` is that running list, by PAGE stroke (`Q.PAGE_STROKE` ordinal; a carved barline rule stands at `len(strokes) + k`, as the record files it). It is
+# built by `page_pass.run_page_pass` (flag `OMR_GATHER_LEDGER`, default OFF) from the claim rows each step filed, in memory only: NO row of the record, NOTHING
+# READS IT YET (stage 6a), so the written file is the same with it ON or OFF. `left` is the question a reader will ask: what of this rectangle did nobody earlier
+# hold, with the staff lines and barlines seen through (stage 4b's `piece_ink`).
+#
+# HOW A ROW BECOMES STROKES (`strokes_of_row`; the same words the settle and `header_ink` use, never the rectangle's box alone):
+#   * a row that NAMES page strokes (`detail.page_strokes`, or a `page_ink` row whose value is the list): those strokes -- `how` "named";
+#   * a barline's rectangle: every carved rule that has carved ink inside it -- `how` "rule inside the rectangle";
+#   * any other rectangle (a header mark, a word, a bracket): the strokes holding at least half THEIR OWN ink inside it, never a staff line's remnant, never a
+#     carved rule (`header_ink.own_strokes`) -- `how` "ink share in the rectangle";
+#   * a row that names no page stroke (a slur or hairpin traced as `[[cell, ordinal]]`; a census row): not placed; counted per claimant in `unplaced`.
+# `overlap` (the labelled ink a header mark also holds, header_ink's overlap function) is filled for the header owners only (`OVERLAP_OWNERS`): it costs a piece_ink per
+# row, and nothing else needs it tonight. `shared` (Sean 2026-12-01: a slur crossing a stem / barline / letter is BOTH marks') is carried but never filled yet
+# (stage 5 does the crossings); `left(share_with=...)` is where a reader will say whose holds it shares.
+#
+# SEAM, lane 2.373 (not landed): `box_page_ink` / `area_claims_by_ink` / `ink_owner.py` plug in at `GatherLedger.box_family_hook`, a callable
+# `(ledger, claimant, row) -> {stroke: how}` that `strokes_of_row` calls for a row that no rule above places. Unset today; this lane neither uses nor copies them.
+
+#: the owners whose holds carry `overlap` (a clef, a column, a key, a time signature: the marks that stand across a staff line or against a barline)
+OVERLAP_OWNERS = ("clef", "leading_column", "key_signature", "meter")
+
+
+class Hold:
+    """One claimant's hold on one page stroke. Plain data; never edited after it is filed."""
+    def __init__(self, claimant: str, standing: str, how: str, row: str, overlap: Sequence[Any] = (), shared: Sequence[str] = ()) -> None:
+        self.claimant, self.standing, self.how, self.row = claimant, standing, how, row
+        self.labelled, self.shared = tuple(overlap), tuple(shared)          # `labelled`: the staff-line / barline ink this hold also stands across (the overlap, stage 4b)
+
+    def as_dict(self) -> Dict[str, Any]:
+        return dict(claimant=self.claimant, standing=self.standing, how=self.how, row=self.row, overlap=list(self.labelled), shared=list(self.shared))
+
+
+class GatherLedger:
+    """The running list of page ink held so far (module comment). Append-only: a claimant that comes later never edits an earlier entry; `held_by` is the FIRST
+    holder (the one who came earlier in the pass), `holders` is everyone, in the order they filed."""
+
+    #: SEAM for lane 2.373 (module comment): `(ledger, claimant, row) -> {page stroke ordinal: how}` or None. Unset today.
+    box_family_hook: Optional[Any] = None
+
+    def __init__(self, page_map: Any, page: int = 0) -> None:
+        self.pm = page_map
+        self.page = int(page)
+        self.n_strokes = len(getattr(page_map, "strokes", ()) or ())
+        self.holds: Dict[int, List[Hold]] = {}
+        self.seen: set = set()
+        self.unplaced: Dict[str, int] = {}
+        self.rows_by_claimant: Dict[str, int] = {}
+        self.steps: List[str] = []
+
+    # ── filing ──
+    def hold(self, stroke: int, claimant: str, *, standing: str = "READ", how: str = "named", row: str = "", overlap: Sequence[Any] = (), shared: Sequence[str] = ()) -> None:
+        self.holds.setdefault(int(stroke), []).append(Hold(claimant, standing, how, row, overlap, shared))
+
+    def held_by(self, stroke: int) -> Optional[str]:
+        h = self.holds.get(int(stroke))
+        return h[0].claimant if h else None
+
+    def holders(self, stroke: int) -> List[str]:
+        return [h.claimant for h in self.holds.get(int(stroke), ())]
+
+    def rule_ordinal(self, k: int) -> int:
+        """The page ordinal of carved barline rule `k` (`PageMap.barlines[k]`, filed after the strokes)."""
+        return self.n_strokes + int(k)
+
+    def strokes_of_row(self, row: Any, claimant: str) -> Dict[int, str]:
+        """`{page stroke ordinal: how}` the row holds (module comment). PURE of the ledger's holds."""
+        d = getattr(row, "detail", None) or {}
+        v = getattr(row, "value", None)
+        owner = str(d.get("owner") or "")
+        if v == "census" or str(d.get("unit") or "").endswith("census"):
+            return {}
+        named = d.get("page_strokes")
+        if isinstance(named, (list, tuple)):
+            return {int(i): "named" for i in named if isinstance(i, int)}
+        if d.get("unit") == "page_ink" and isinstance(v, (list, tuple)) and all(isinstance(i, int) for i in v):
+            return {int(i): "named" for i in v}
+        if d.get("unit") == "area" and isinstance(v, (list, tuple)) and len(v) == 4:
+            rect = [float(t) for t in v]
+            if owner == "barline":
+                st = getattr(self.pm, "structure", None)
+                out: Dict[int, str] = {}
+                if st is not None:
+                    for k, rule in enumerate(st.rules):
+                        xs, ys = rule["xs"], rule["ys"]
+                        if xs.size and bool(((xs >= rect[0]) & (xs < rect[2]) & (ys >= rect[1]) & (ys < rect[3])).any()):
+                            out[self.rule_ordinal(k)] = "rule inside the rectangle"
+                return out
+            from . import header_ink as HI
+            got = HI.own_strokes(self.pm, rect, owner)
+            return {int(i): "ink share in the rectangle" for i in got["named"]}
+        hook = self.box_family_hook
+        if hook is not None:
+            got2 = hook(self, claimant, row)
+            if got2:
+                return {int(i): str(h) for i, h in got2.items()}
+        return {}
+
+    def absorb(self, log: Any, step: str = "") -> int:
+        """File every `Q.CLAIMED_AREA` row of the page the ledger has not seen yet, under the claimant that filed it (`claim_order.claimant_of`), in the order the log
+        holds them. A rectangle row that a companion row (`header_ink.after`) REPLACES is skipped: the companion names the strokes. Returns the rows placed."""
+        from . import claim_order as CO
+        from . import record as R
+        from .record import Q, Scope
+        new = [r for r in log.rows(Q.CLAIMED_AREA, R.page(self.page), scope=Scope.SELF_AND_DESCENDANTS) if r.id not in self.seen]
+        companions = {(c.detail or {}).get("replaces") for c in new if (c.detail or {}).get("page_strokes") and (c.detail or {}).get("replaces")}
+        n = 0
+        self.steps.append(step)
+        for r in new:
+            self.seen.add(r.id)
+            d = r.detail or {}
+            owner = str(d.get("owner") or "")
+            claimant = CO.claimant_of(owner, str(r.id), str(getattr(r, "reader", "") or "")) or ("?" + owner)
+            if r.id in companions:
+                continue
+            strokes = self.strokes_of_row(r, claimant)
+            self.rows_by_claimant[claimant] = self.rows_by_claimant.get(claimant, 0) + 1
+            if not strokes:
+                self.unplaced[claimant] = self.unplaced.get(claimant, 0) + 1
+                continue
+            overlap: List[Any] = []
+            if owner in OVERLAP_OWNERS:                # measured here from the strokes, not read back from the companion row's `overlap` (that detail key is still read by nothing)
+                from .header_ink import overlap_of as _labelled_ink_of
+                real = [i for i in strokes if i < self.n_strokes]
+                overlap = _labelled_ink_of(self.pm, real) if real else []
+            for i, how in sorted(strokes.items()):
+                self.hold(i, claimant, standing=str(d.get("standing") or "READ"), how=how, row=str(r.id), overlap=overlap)
+            n += 1
+        return n
+
+    # ── asking ──
+    def left(self, rect: Sequence[float], see_through: Sequence[str] = ("staff", "barline"), share_with: Sequence[str] = ()) -> Dict[str, Any]:
+        """What of the page rectangle `rect` (x0, y0, x1, y1 page px) nobody earlier holds: `{pieces: [ordinals], held: {ordinal: [claimants]}, held_rules, ink,
+        given_back, origin, labels}`. A piece held by a claimant NOT named in `share_with` is `held` and left out; one held only by claimants in `share_with` stays
+        in (the crossing is both marks'). `see_through` ("staff", "barline"; any other word is refused): non-empty = the structure layer's overlap is given to the
+        pieces that stand across or against it (`piece_ink`) and `labels` says how much of the rectangle is labelled line / rule ink (`label_share`); the labels are
+        SEEN, never held, never an owner (not split by kind tonight: either word turns both on). Empty = the pieces' carved ink as today. Pure: the ledger is not changed."""
+        bad = [w for w in see_through if w not in ("staff", "barline")]
+        if bad:
+            raise ValueError("left(): see_through names 'staff' and 'barline', not %s" % bad)
+        base = piece_ink(self.pm, pieces=None, rect=rect, with_structure=False)
+        share = set(share_with)
+        free: List[int] = []
+        held: Dict[int, List[str]] = {}
+        for i in base["pieces"]:
+            who = [h.claimant for h in self.holds.get(int(i), ())]
+            if who and not set(who) <= share:
+                held[int(i)] = who
+            else:
+                free.append(int(i))
+        if free:
+            got = piece_ink(self.pm, pieces=free, rect=rect, with_structure=bool(see_through))
+        else:
+            got = dict(base, ink=np.zeros_like(base["ink"]), given_back=np.zeros_like(base["given_back"]), pieces=[])
+        labels = label_share(self.pm, rect) if see_through else None
+        rules: Dict[int, List[str]] = {}
+        if labels:
+            for k in labels.get("barline_rules", {}):
+                o = self.rule_ordinal(k)
+                if o in self.holds:
+                    rules[o] = self.holders(o)
+        return dict(pieces=free, held=held, held_rules=rules, ink=got["ink"], given_back=got["given_back"], origin=got["origin"], labels=labels)
+
+    # ── saying ──
+    def summary(self) -> Dict[str, Any]:
+        """A small, JSON-able account: strokes held per claimant (first holder), strokes held by two or more claimants, rows that named no stroke."""
+        first: Dict[str, int] = {}
+        multi = 0
+        for hs in self.holds.values():
+            first[hs[0].claimant] = first.get(hs[0].claimant, 0) + 1
+            if len({h.claimant for h in hs}) > 1:
+                multi += 1
+        return dict(strokes_held=len(self.holds), first_holder=dict(sorted(first.items())), held_by_two_or_more=multi,
+                    rows=dict(sorted(self.rows_by_claimant.items())), unplaced_rows=dict(sorted(self.unplaced.items())), steps=list(self.steps))
+
+    def dump(self) -> Dict[str, List[Dict[str, Any]]]:
+        """Every hold, by page stroke ordinal (string keys), for a saved report."""
+        return {str(i): [h.as_dict() for h in hs] for i, hs in sorted(self.holds.items())}

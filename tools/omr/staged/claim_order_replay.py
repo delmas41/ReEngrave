@@ -56,17 +56,13 @@ _ID = re.compile(r"\b(?:obs|abs|ver):\d+\b")
 
 
 def reader_order() -> List[str]:
-    """`REREAD` in `CLAIM_ORDER`'s order (a claimant per reader; the clef slot and the clef share a family but are two claimants)."""
-    from . import claim_order as CO
-    got = [c.reader for c in CO.CLAIM_ORDER if c.reader in REREAD]
+    """`REREAD` in the order the page-wide pass reads them: the driver's plan (`page_pass.plan`: `CLAIM_ORDER`'s order, `HEADER_ORDER_WITH`'s under `OMR_HEADER_OWN_INK`, or
+    the bench's `OMR_CLAIM_ORDER_FILE`). Stage 6a: the order is not decided here any more."""
+    from . import page_pass as PP
+    got = [s for s in PP.plan() if s in REREAD]
     missing = [r for r in REREAD if r not in got]
     if missing:
-        raise RuntimeError("CLAIM_ORDER names no claimant for %s" % missing)
-    from . import header_ink as HI
-    if HI.enabled():                                  # ROADMAP 2.378 stage 4e: with OMR_HEADER_OWN_INK ON the header is read clef, key, then time signature (`gather.gather`'s `_own_order` branch)
-        ent = {c.name: c for c in CO.CLAIM_ORDER}
-        hdr = [ent[n].reader for n in CO.HEADER_ORDER_WITH[1]]
-        got = [r for r in got if r not in hdr] + hdr
+        raise RuntimeError("the page pass has no step for %s" % missing)
     return got
 
 
@@ -135,32 +131,23 @@ def detections_from_rows(rec: Dict[str, List[dict]], cells: Sequence[Any], local
     return out
 
 
-def _call(name: str, log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
-          stroke_cells: Dict[Any, Any]) -> None:
-    from . import gather as G
-    fn = getattr(G, name)
-    if name == "gather_barline_claim":
-        fn(log, pws, cells, local)
-    elif name in ("gather_meter_object", "gather_key_signature_claim", "gather_key_object"):
-        fn(log, pws, cells, local, detections)
-    else:
-        fn(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+#: the last pass's ledger and step seconds (`page_pass.PassResult`), for the report; empty with `OMR_GATHER_LEDGER` OFF
+LAST: Dict[str, Any] = {}
 
 
 def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
              stroke_cells: Dict[Any, Any], *, dossier: Any = None, sources: Optional[Dict[str, str]] = None, with_seed: bool = False) -> List[str]:
-    """The header pass: the same calls `gather.gather()` makes, in `CLAIM_ORDER`'s order. Returns the names called, in order."""
-    from . import gather as G
-    called: List[str] = []
-    if with_seed:
-        G.gather_clef_seed(log, cells, local, dossier=dossier, sources=sources or {})
-        called.append("gather_clef_seed")
+    """The header pass: the page-wide driver (`page_pass.run_page_pass`, the one `gather.gather()` calls under `OMR_GATHER_LEDGER`), restricted to the steps this replay can
+    re-run (`REREAD`, and the clef seed where the slice holds its rows). Returns the names called, in order. ROADMAP 2.378 stage 6a: the calls, their arguments and their order
+    live in `page_pass`, so a lane that adds a reader to the pass does not edit this function."""
     from . import header_ink as HI
-    for name in reader_order():
-        _call(name, log, pws, cells, local, detections, stroke_cells)
-        HI.after(log, pws, name)                         # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK; nothing with it OFF): the reader's READ areas name their own page strokes
-        called.append(name)
-    return called
+    from . import page_pass as PP
+    ctx = PP.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources or {},
+                 page_map=getattr(pws, HI.ATTR, None))
+    res = PP.run_page_pass(ctx, only=set(REREAD) | ({"gather_clef_seed"} if with_seed else set()), early=True)
+    LAST.clear()
+    LAST.update(ledger=res.ledger, seconds=res.seconds, note=res.note)
+    return res.called
 
 
 def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str, List[dict]], Dict[str, Any]]:
@@ -177,7 +164,8 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     local = G._system_local(pws.staves)
     detections = detections_from_rows(rec, cells, local)
     from . import header_ink as HI
-    if HI.enabled():                                 # ROADMAP 2.378 stage 4c: the page map the header readers name strokes on (built as `gather` builds it; identity-checked in stage 4b)
+    from . import page_pass as PP
+    if HI.enabled() or PP.ledger_enabled():          # ROADMAP 2.378 stage 4c / 6a: the page map the header readers name strokes on and the ledger is filled from (built as `gather` builds it; identity-checked in stage 4b)
         from . import page_strokes as PS
         HI.attach(pws, PS.map_page(pws, cells, local, detections, None))
     t2 = time.time()
@@ -191,7 +179,7 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     log_a, _ = RR.rebuild_gather(rec)
     before = _row_set(log_a)
     changed = json.loads(os.environ.get(ENV_FLAGS) or "[]")
-    held = {k: os.environ.pop(k) for k in changed if k in os.environ}
+    held = {k: os.environ.pop(k) for k in list(changed) + [PP.ENV] if k in os.environ}         # (pass A learns the pairs only: no ledger there, 6a)
     try:
         run_pass(log_a, pws, cells, local, detections, stroke_cells, with_seed=has_seed)
     finally:
@@ -215,6 +203,10 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
                           total=round(time.time() - t0, 1))
     rep["called"] = reader_order()
     rep["clef_seed_reread"] = has_seed
+    if LAST.get("ledger") is not None:                                    # ROADMAP 2.378 stage 6a: what the page-wide pass held, by claimant, and each step's seconds
+        rep["ledger"] = LAST["ledger"].summary()
+        rep["ledger_dump"] = LAST["ledger"].dump()
+    rep["step_seconds"] = dict(LAST.get("seconds") or {})
     return out, rep
 
 
@@ -308,14 +300,35 @@ def _compare(pairs: Sequence[Tuple[str, str, str]], old: Dict[str, List[dict]], 
 
 # ── the command ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, cap: int) -> int:
+def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, cap: int, moves: Sequence[Tuple[str, str, str]] = ()) -> int:
     from . import claim_order_bench as B
-    arms: List[Tuple[str, Dict[str, str]]] = [("saved", {}), ("reread", {ENV_REREAD: "1"})]
+    arms: List[Tuple[str, Dict[str, str], List[str]]] = [("saved", {}, B.default_names()), ("reread", {ENV_REREAD: "1"}, B.default_names())]
     if env:
-        arms.append(("env", dict(env, **{ENV_REREAD: "1", ENV_FLAGS: json.dumps(sorted(env))})))
+        arms.append(("env", dict(env, **{ENV_REREAD: "1", ENV_FLAGS: json.dumps(sorted(env))}), B.default_names()))
+    if moves:                                       # ROADMAP 2.378 stage 6a: the page-wide pass re-read in the MOVED order, through the driver (the ledger on unless the arm says otherwise)
+        from . import page_pass as PP
+        menv = dict(env)
+        menv.setdefault(PP.ENV, "1")
+        saved_env = {k: os.environ.get(k) for k in menv}
+        os.environ.update(menv)
+        try:
+            names = PP.written_names()               # the written list as THIS arm's flags read it (under OMR_HEADER_OWN_INK the header block stands clef, key, time signature)
+            for name, how, other in moves:
+                names = B.move(names, name, **{how: other})
+            PP.plan(names)                           # refuses, naming both, an order that runs a step before something it needs
+        except (PP.OrderRefused, B.BenchError) as e:
+            print("replay refused: %s" % e, file=sys.stderr)
+            return 2
+        finally:
+            for k, v in saved_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        arms.append(("moved", dict(menv, **{ENV_REREAD: "1", ENV_FLAGS: json.dumps(sorted(menv))}), names))
     runs = []
-    for label, extra in arms:                       # ONE process at a time, never in parallel
-        runs.append(B.run_order(plate, page, label, B.default_names(), out, extra_env=extra))
+    for label, extra, names in arms:                # ONE process at a time, never in parallel
+        runs.append(B.run_order(plate, page, label, names, out, extra_env=extra))
     cmps = [B.compare(plate, page, runs[0], r) for r in runs[1:]]
     for r in runs:
         pathlib.Path(r["stem"] + ".record.json").unlink(missing_ok=True)
@@ -349,7 +362,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--env", action="append", default=[], metavar="NAME=VALUE", help="set for the changed arm's process (repeat)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--cap", type=int, default=8)
-    a = ap.parse_args(list(sys.argv[1:] if argv is None else argv))
+    ap.add_argument("--move", action="append", default=[], metavar="NAME", help="ROADMAP 2.378 stage 6a: re-read the page-wide pass with this claimant moved (with --before / --after OTHER)")
+    ap.add_argument("--before", action="append", default=[], metavar="OTHER")
+    ap.add_argument("--after", action="append", default=[], metavar="OTHER")
+    argv = list(sys.argv[1:] if argv is None else argv)
+    a = ap.parse_args(argv)
+    if len(a.move) != len(a.before) + len(a.after):
+        raise SystemExit("each --move needs its own --before or --after")
+    moves: List[Tuple[str, str, str]] = []
+    bi, ai = iter(a.before), iter(a.after)
+    pos = [i for i, x in enumerate(argv) if x in ("--before", "--after")]
+    for name, i in zip(a.move, pos):
+        moves.append((name, "before" if argv[i] == "--before" else "after", next(bi) if argv[i] == "--before" else next(ai)))
     env = {}
     for kv in a.env:
         k, _, v = kv.partition("=")
@@ -359,7 +383,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     from . import claim_order_bench as B
     out = pathlib.Path(a.out) if a.out else B.OUT_ROOT / ("%s.p%d.replay" % (a.plate, a.page)) / time.strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    return run_replay(a.plate, a.page, env, out, a.cap)
+    return run_replay(a.plate, a.page, env, out, a.cap, moves)
 
 
 if __name__ == "__main__":

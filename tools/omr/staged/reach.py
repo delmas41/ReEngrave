@@ -378,6 +378,8 @@ STAGE_OF_FILE = {
     "page_claim_names.py": "GATHER",
     # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
     "header_ink.py": "GATHER",
+    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
+    "page_pass.py": "GATHER",
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",

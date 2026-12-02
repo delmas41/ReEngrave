@@ -18278,86 +18278,96 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_beam_stroke_ink(log, cells, local, page_shape=getattr(getattr(getattr(pws, "page", None), "binary", None), "shape", None))
         # ⚠️ ROADMAP 2.140 (flag, default ON since 2026-11-02): beam strokes AT each stem's tip, read beside the stem.
         gather_beam_stem_levels(log, cells, local)
-        # ROADMAP 2.324 (landed ON 2026-11-21): the page-wide pass (`gather_clef_pagewide`, below) is the ONLY clef reader -- the per-cell
-        # detector read and the two-crop locator are retired (Sean 2026-11-19: "It should only be read once at a page level").
-        gather_clef_seed(log, cells, local, dossier=dossier, sources=sources)
-        gather_key_signature(log, pws, cells, local, detections)
-        gather_meter(log, pws, cells, local, detections)
-        # ⚠️ AFTER `gather_meter`, because it reads the SAME reader on a
-        # DIFFERENT crop and the header reading is the one a consumer reaches
-        # for first. On by default since ROADMAP 2.72 — see `METER_TEMPLATE_AT_BAR_ENV`.
-        gather_meter_at_bars(log, cells, local, detections)
-        # ⚠️ ROADMAP 2.29, BESIDE `gather_meter_at_bars` for the same reason
-        # `_bar_head_window` is shared: a second reader of the SAME mid-bar
-        # region, off by default (`METER_OCR_AT_BAR_ENV`) until priced.
-        gather_meter_ocr_at_bars(log, cells, local, detections)
-        # ROADMAP 2.177 (flag OMR_METER_OBJECT, default ON since 2026-11-02): AFTER every meter reader (reads their rows); page raster.
-        # ROADMAP 2.378 stage 4e (flag OMR_HEADER_OWN_INK, default OFF): on the page the clef stands first, the key signature after it, the time signature after the key. With the flag
-        # ON the time signature is read LAST of the header (below), from what the clef and the key leave; OFF it is read here, before the clef, exactly as before.
-        _own_order = _header_ink.enabled()
-        if not _own_order:
-            gather_meter_object(log, pws, cells, local, detections)
-            _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
-        # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
-        # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
-        gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
-        _header_ink.after(log, pws, "gather_clef_pagewide")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
-        # ROADMAP 2.181 (flag OMR_CLAIMED_REGISTER, default ON): AFTER the page-wide clef read (reads its rows); page raster.
-        gather_claimed_register(log, pws, cells, local, detections, stroke_cells=stroke_cells)
-        _header_ink.after(log, pws, "gather_claimed_register")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
-        # ROADMAP 2.183 (flag OMR_KEY_SIGNATURE_CLAIM, default ON): AFTER the register; page raster.
-        gather_key_signature_claim(log, pws, cells, local, detections)
-        _header_ink.after(log, pws, "gather_key_signature_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
-        # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
-        gather_key_object(log, pws, cells, local, detections)
-        _header_ink.after(log, pws, "gather_key_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
-        # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
-        gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
-        _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
-        if _own_order:
-            gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
-            _header_ink.after(log, pws, "gather_meter_object")
-        gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
-                             surya_fallback=surya_fallback,
-                             ocr_fallback=ocr_fallback)
-        gather_direction_words(log, pws, cells, local, detections,  # hard edge: last
-                               roster=roster, work_id=work_id)
-        # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
-        # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
-        gather_page_claims(log, pws, cells, local, detections, progress=progress)
-        # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
-        # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
-        from . import page_claim_names as _page_claim_names
-        _page_claim_names.gather_page_claim_names(log, pws, cells, local, page_map_pre, progress=progress)
-        # ROADMAP 2.269 step 3 (flag OMR_PAGE_CLAIM_BOXES, default OFF): the boxed dynamics (letters), whole rests and repeat dots name their page strokes by ink
-        # share, AFTER the page-wide claims and BEFORE the page beams read (ledgers and hollow-head ink are M6's, ROADMAP 2.260e).
-        _page_claim_names.gather_page_claim_boxes(log, pws, cells, local, detections, page_map_pre, progress=progress)
-        # ROADMAP 2.276 (flag OMR_PAGE_TREMOLO, default ON): every tremolo slash read ONCE on the page map and claimed (owner `tremolo`, layer "tremolo" in
-        # `claim_order.LAYERS`, BEFORE the head layer). The READ is handed the detector's head boxes (the micro test's winner); the CLAIM stands before the head claim.
-        from . import page_tremolo as _page_tremolo
-        _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
-        # ROADMAP 2.285 (flag OMR_ACCIDENTAL_OWN_INK, default ON): an accidental the detector drew no box for is read ONCE from its own ink by the family reader and claimed
-        # (owner `accidental_ink`, layer before the heads), AFTER every earlier page-wide claim it must not take and BEFORE the page heads claim.
-        from . import page_accidental_ink as _page_accidental_ink
-        _page_accidental_ink.gather_page_accidental_ink(log, pws, cells, local, detections, page_map_pre, progress=progress)
-        # ROADMAP 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER, needs OMR_PAGE_HEAD_ONE; default ON since the landing flip): one claim per head on the page strokes of its oval, layer `head` of
-        # `claim_order.LAYERS` -- AFTER every earlier page-wide claim (accidental ink last), BEFORE the page beams; ADJUDICATE's ledger settles it at the head tier.
-        _page_heads.file_one_claims(log, pws, _one_heads, progress=progress)
-        # ROADMAP 2.306 (flag OMR_PAGE_STEMS, default OFF): every head's stem read ONCE on the page map (the vertical stroke at its engraving side), claimed
-        # once (owner `stem`), each glyph key handed the cell `Q.STEM` row that IS that stroke (a view where the cell reader has none). AFTER every earlier
-        # page-wide claim and the head claims (CLAUDE §3: heads -> stems -> beams), AFTER `gather_cv_lines` (its rows), BEFORE the page beams.
-        from . import page_stems as _page_stems
-        _page_stems.gather_page_stems(log, pws, cells, local, page_map_pre, _one_heads, detections, progress=progress)
-        # ROADMAP 2.260c M4a (flag OMR_PAGE_BEAMS, default OFF), MOVED here by 2.269: the page map's strokes read for beams (roles, joined stems, tip levels),
-        # filed as `Q.PAGE_BEAM` / `Q.PAGE_BEAM_TIP`. AFTER `gather_cv_lines` (its `Q.STEM` rows), the page map and the claim names (a stroke another claim
-        # owns is no beam); reads no raster; NOTHING READS THE ROWS.
-        from . import page_beams as _page_beams
-        _page_beams.gather_page_beams(log, pws, cells, local, page_map_pre, detections, progress=progress)
-        # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
-        # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
-        # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
-        from . import page_arcs as _page_arcs
-        _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
+        # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the page-wide pass below -- the finds and the claims from the clef seed to the page arcs -- is called by ONE
+        # driver, `page_pass.run_page_pass`, in the order `claim_order.CLAIM_ORDER` gives (the time signature, clef, register, key claim, key object, clef slot, words, ... page arcs),
+        # with the running ledger of held ink filled after each step (nothing reads it). OFF = the call lines in the `else`, exactly as before; the test pins the two to the same
+        # sequence. A reader added to the pass is one entry in `page_pass.CALLS` and one claimant in `CLAIM_ORDER` (2.380's `gather_key_change` goes there, and its call line below).
+        from . import page_pass as _page_pass
+        if _page_pass.ledger_enabled():
+            _page_pass.run_page_pass(_page_pass.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources,
+                                                    roster=roster, work_id=work_id, pdf_path=pdf_path, surya_fallback=surya_fallback, ocr_fallback=ocr_fallback,
+                                                    page_map=page_map_pre, one_heads=_one_heads, progress=progress))
+        else:
+            # ROADMAP 2.324 (landed ON 2026-11-21): the page-wide pass (`gather_clef_pagewide`, below) is the ONLY clef reader -- the per-cell
+            # detector read and the two-crop locator are retired (Sean 2026-11-19: "It should only be read once at a page level").
+            gather_clef_seed(log, cells, local, dossier=dossier, sources=sources)
+            gather_key_signature(log, pws, cells, local, detections)
+            gather_meter(log, pws, cells, local, detections)
+            # ⚠️ AFTER `gather_meter`, because it reads the SAME reader on a
+            # DIFFERENT crop and the header reading is the one a consumer reaches
+            # for first. On by default since ROADMAP 2.72 — see `METER_TEMPLATE_AT_BAR_ENV`.
+            gather_meter_at_bars(log, cells, local, detections)
+            # ⚠️ ROADMAP 2.29, BESIDE `gather_meter_at_bars` for the same reason
+            # `_bar_head_window` is shared: a second reader of the SAME mid-bar
+            # region, off by default (`METER_OCR_AT_BAR_ENV`) until priced.
+            gather_meter_ocr_at_bars(log, cells, local, detections)
+            # ROADMAP 2.177 (flag OMR_METER_OBJECT, default ON since 2026-11-02): AFTER every meter reader (reads their rows); page raster.
+            # ROADMAP 2.378 stage 4e (flag OMR_HEADER_OWN_INK, default OFF): on the page the clef stands first, the key signature after it, the time signature after the key. With the flag
+            # ON the time signature is read LAST of the header (below), from what the clef and the key leave; OFF it is read here, before the clef, exactly as before.
+            _own_order = _header_ink.enabled()
+            if not _own_order:
+                gather_meter_object(log, pws, cells, local, detections)
+                _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
+            # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
+            gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+            _header_ink.after(log, pws, "gather_clef_pagewide")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            # ROADMAP 2.181 (flag OMR_CLAIMED_REGISTER, default ON): AFTER the page-wide clef read (reads its rows); page raster.
+            gather_claimed_register(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+            _header_ink.after(log, pws, "gather_claimed_register")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            # ROADMAP 2.183 (flag OMR_KEY_SIGNATURE_CLAIM, default ON): AFTER the register; page raster.
+            gather_key_signature_claim(log, pws, cells, local, detections)
+            _header_ink.after(log, pws, "gather_key_signature_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
+            gather_key_object(log, pws, cells, local, detections)
+            _header_ink.after(log, pws, "gather_key_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
+            gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
+            _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            if _own_order:
+                gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
+                _header_ink.after(log, pws, "gather_meter_object")
+            gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
+                                 surya_fallback=surya_fallback,
+                                 ocr_fallback=ocr_fallback)
+            gather_direction_words(log, pws, cells, local, detections,  # hard edge: last
+                                   roster=roster, work_id=work_id)
+            # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
+            # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
+            gather_page_claims(log, pws, cells, local, detections, progress=progress)
+            # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
+            # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
+            from . import page_claim_names as _page_claim_names
+            _page_claim_names.gather_page_claim_names(log, pws, cells, local, page_map_pre, progress=progress)
+            # ROADMAP 2.269 step 3 (flag OMR_PAGE_CLAIM_BOXES, default OFF): the boxed dynamics (letters), whole rests and repeat dots name their page strokes by ink
+            # share, AFTER the page-wide claims and BEFORE the page beams read (ledgers and hollow-head ink are M6's, ROADMAP 2.260e).
+            _page_claim_names.gather_page_claim_boxes(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.276 (flag OMR_PAGE_TREMOLO, default ON): every tremolo slash read ONCE on the page map and claimed (owner `tremolo`, layer "tremolo" in
+            # `claim_order.LAYERS`, BEFORE the head layer). The READ is handed the detector's head boxes (the micro test's winner); the CLAIM stands before the head claim.
+            from . import page_tremolo as _page_tremolo
+            _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.285 (flag OMR_ACCIDENTAL_OWN_INK, default ON): an accidental the detector drew no box for is read ONCE from its own ink by the family reader and claimed
+            # (owner `accidental_ink`, layer before the heads), AFTER every earlier page-wide claim it must not take and BEFORE the page heads claim.
+            from . import page_accidental_ink as _page_accidental_ink
+            _page_accidental_ink.gather_page_accidental_ink(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER, needs OMR_PAGE_HEAD_ONE; default ON since the landing flip): one claim per head on the page strokes of its oval, layer `head` of
+            # `claim_order.LAYERS` -- AFTER every earlier page-wide claim (accidental ink last), BEFORE the page beams; ADJUDICATE's ledger settles it at the head tier.
+            _page_heads.file_one_claims(log, pws, _one_heads, progress=progress)
+            # ROADMAP 2.306 (flag OMR_PAGE_STEMS, default OFF): every head's stem read ONCE on the page map (the vertical stroke at its engraving side), claimed
+            # once (owner `stem`), each glyph key handed the cell `Q.STEM` row that IS that stroke (a view where the cell reader has none). AFTER every earlier
+            # page-wide claim and the head claims (CLAUDE §3: heads -> stems -> beams), AFTER `gather_cv_lines` (its rows), BEFORE the page beams.
+            from . import page_stems as _page_stems
+            _page_stems.gather_page_stems(log, pws, cells, local, page_map_pre, _one_heads, detections, progress=progress)
+            # ROADMAP 2.260c M4a (flag OMR_PAGE_BEAMS, default OFF), MOVED here by 2.269: the page map's strokes read for beams (roles, joined stems, tip levels),
+            # filed as `Q.PAGE_BEAM` / `Q.PAGE_BEAM_TIP`. AFTER `gather_cv_lines` (its `Q.STEM` rows), the page map and the claim names (a stroke another claim
+            # owns is no beam); reads no raster; NOTHING READS THE ROWS.
+            from . import page_beams as _page_beams
+            _page_beams.gather_page_beams(log, pws, cells, local, page_map_pre, detections, progress=progress)
+            # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
+            # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
+            # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
+            from . import page_arcs as _page_arcs
+            _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries
