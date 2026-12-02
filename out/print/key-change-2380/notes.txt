@@ -1,0 +1,31 @@
+ROADMAP 2.380 step 0 -- key changes printed after the start of a line (STAGED), looked at 2026-12-01.
+
+HOW LOOKED: every page of both acceptance movements at low resolution (Brahms 1 mvt 1 PDF pages 0-26, Litolff Beethoven 5 mvt 1 not
+re-looked page by page: the movement prints no key change, and the 2.378 stage-4c count found only one-box groups there), then Brahms
+pp. 10, 11, 24, 26 at 75 dpi and the p10 change at 600 dpi. Notes at risk counted from the lane's one-page gather of p10 on main
+(a0c374f34; library/_shared-records/lane-2.380/p10.off.record.json).
+
+CASES (2 printed key changes past a line's start on the two plates; only ONE governs notes on its line):
+
+1. Brahms p10 (printed page 11), system 1, the bar after the repeat (cell 3, the "2." ending, bar 1 of the second ending).
+   PRINTED: double bar with repeat dots, then three naturals (B, E, A: cancelling C minor's flats) and two sharps (F, C): D major.
+   (A first look at 100 dpi read four sharps; the 600-dpi crop shows two -- the D sharps of Sean's tiles 4/10/17/18 are printed on
+   their own notes, which is why he called them "from printed accidentals".)
+   READ AS: nothing. The detector boxes the marks keySharp / keyNatural; the 2.183 key claim draws a NARROWED window; no reader turns
+   it into a key; every later note on the staff keeps the header's three flats.
+   STANDS BEFORE IT: the double bar (repeat end); on the bassoon a bass clef printed just before the double bar (Sean's weak-F tiles).
+   CANCELLING NATURALS: printed, on every staff that changes.
+   EVERY STAFF? 9 of 14: Fl, Ob, Fag, K-Fag, 1.Viol, 2.Viol, Br, Vcl, K-B. Not printed on Klar (B) -- its header is one flat and it
+   prints nothing here (its notes carry their own accidentals) -- nor on the two horns, trumpets, timpani (no key ever printed).
+   NOTES AT RISK, to the line's end, on the 9 staves that change: 304 pitched heads in the file; 140 of them are written against the
+   D-major key on main (84 F and 8 C without their sharp; 20 A, 18 B, 5 E, 1 D written FLAT; 4 F flat for sharp) -- all PLAIN.
+   Sean's tiles 3, 9, 13, 20 (bassoon B) are written B natural on main only because lane 2.374's guard skips the old key for notes
+   whose letter INFER wrote after an unread clef; a staff with a READ clef gets the old flats silently.
+   Crop: brahms_p10_s1_key_change_bar_cell3_all_staves.png
+
+2. Brahms p11 (printed page 12), system 1, at the line's END, after the last barline: naturals + three flats (the return to C minor),
+   printed as a courtesy before the next page. It governs no bar of its own line (p12's header reprints three flats).
+   Notes at risk on this line: 0. (2.378 stage 4c: 58 detector boxes on 11 of 14 staves, read by nothing.)
+   Crop: brahms_p11_s1_key_change_end_of_line.png
+
+Fewer than three real cases: the reader is built for the verified p10 case and the p11 line-end case is its "governs nothing" control.

@@ -47,8 +47,9 @@ def test_p10_bassoon_note_sharp_is_not_a_member_of_the_key():
     f = _fix()
     g = f["bassoon_opening"]
     boxes = [tuple([b[0], b[1], tuple(b[2])]) for b in g["boxes"]]
-    marks, first = KC.opening_marks(boxes, g["lines"], g["spacing"])
-    ids = {m[0] for m in marks}
+    window = KC.opening_window(boxes, g["lines"], g["spacing"])
+    slots = KC.opening_slots([], boxes, window, g["spacing"])
+    ids = {m["id"] for m in slots}
     assert not (ids & set(g["note_own_accidentals"])), (ids, g["note_own_accidentals"])
 
 
@@ -72,11 +73,14 @@ def test_control_out_of_order_group_is_unread():
 
 
 def test_control_group_off_its_slots_is_unread():
-    """CONTROL: the same real marks shifted two steps down the staff fit no clef's fixed order."""
+    """CONTROL: the same real marks with the last sharp moved two steps down the staff fit no clef's fixed order (a whole group moved by
+    whole steps can fit another clef -- the count never depends on the clef -- so one mark is moved)."""
     f = _fix()
     st, g = next((st, g) for st, g in f["groups"].items() if KC.read_group(g["marks"], g["spacing"])["clean"])
-    shifted = [dict(m, step=float(m["step"]) + 1.0) for m in g["marks"]]
-    assert KC.read_group(shifted, g["spacing"])["clean"] is False
+    moved = [dict(m) for m in g["marks"]]
+    moved[-1]["step"] = float(moved[-1]["step"]) + 2.0
+    r = KC.read_group(moved, g["spacing"])
+    assert r["clean"] is False and r["why"] == "off_the_fixed_slots"
 
 
 # ── EVALUATE / EXPORT bookkeeping ─────────────────────────────────────────────────────────────────────────────────────────────────
