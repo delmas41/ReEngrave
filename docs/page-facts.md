@@ -187,6 +187,12 @@ machine-readable form.
 - **Every beam lies within one bar** (Sean, 2026-11-04: *"Every beam is within a bar - horizontal is easy. Vertical is hard because beams can be outside of a cell or show up in multiple cells."*; scope: both acceptance plates, Brahms and Litolff): a beamed group never crosses a barline, so a beam's joined stems are in one bar. The hard direction is VERTICAL: a beam can stand above or below its own cell, or appear in two cells' padded crops; read it on the page and dedupe by page stroke, never trust one cell's piece (ROADMAP 2.260c M4).
 - An articulation belongs to the note whose notehead side faces it, opposite
   the stem (ROADMAP 2.12f).
+- **A hairpin begins where it is printed in the bar, whatever the ties do**
+  (Sean, 2026-12-01, asked "when a tie ends exactly where a hairpin starts, does
+  the hairpin always begin on that tied note?": *"the hairpin begins wherever it
+  is locationally in the bar - irregardless of ties"*; scope: general; ROADMAP
+  2.377). A tie touching a hairpin's point says nothing about where the hairpin
+  starts; its start is its own point's place in the bar.
 - A hairpin sits UNDER its staff, so a note between a staff and the hairpin
   beneath it belongs to that staff; a note BELOW the hairpin belongs to the
   staff below (Sean, 2026-10-31: *"hairpins are always below the staff any
@@ -371,6 +377,24 @@ machine-readable form.
   stem runs on through the slash; the slash is the whole slanted bar. That patch claimed by stem and
   tremolo is not ink counted twice, and a check must not call it a contradiction; NEVER more than the
   crossing itself: the stem above and below is the stem's alone, the bar either side the slash's alone.
+
+- **Where a slur or tie crosses a stem, a barline or a letter, the crossing belongs to BOTH** (Sean,
+  2026-12-01: *"Both marks"*; asked: "Where a slur or tie crosses another printed mark (a note's
+  stem, a barline, or a letter of *dim.*), whose ink is the small patch where they cross? Is the
+  crossing both marks', or only the stem's, barline's or letter's?"; SCOPE: a slur or tie and the
+  stem, barline or letter it crosses -- ours to extend to nothing else). Neither mark loses the
+  patch to the other, and a check must not call it claimed twice; NEVER more than the crossing
+  itself. Nothing is built on this yet (ROADMAP 2.378 stage 4/5).
+
+- **Staff lines and barlines are seen first, and where a later mark overlaps a barline the overlapping ink is the LATER mark's**
+  (Sean, 2026-12-01: *"I would want things like staff lines and bar lines to be seen first, but where
+  something else overlaps that like say a sharp sign ... or a [clef] sign runs into a bar line the ink
+  where they cross over would need to belong to the new symbol not the old symbol ... if something
+  really needs the ink to be identified correctly. It should claim the ink."*; said on the proposed
+  barline -> clef/key/meter -> noteheads waterfall, ROADMAP 2.378 stage 4; SCOPE: staff lines and
+  barlines against any mark that overlaps them). Our reading (ours): a barline labels its ink for
+  later readers and is never cut away from a mark that touches it; the barline still stands as a
+  barline. The same rule as the staff-line fact below, now for barlines. Nothing is built on it yet.
 
 - **Where a mark crosses a staff line, the crossing ink is the MARK's** (Sean, 2026-11-10:
   *"In reality, those cross sections function as a member of both. But because the staff lines
