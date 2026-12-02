@@ -1,0 +1,227 @@
+Trace of the 20261130-night vs 20261127-night losses (look only: nothing re-run). Records read by streaming: library/_shared-records/{beethoven5-litolff,brahms1-breitkopf}-mvt1-whole-{20261127,20261130}-night.record.json; exported files: overnight-20261130-night/compare/rank/*.symbols.json and *.report.json (whole-movement "-all").
+
+CAUSE KEY (each is a flag that moved from absent to ON between a93464fb2 and 56e733927 -- process.txt lists ELEVEN, not four):
+  G367    2.367 OMR_TIP_INK_IS_ITS_MARK
+  G368b   2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+  G368a   2.368a OMR_TWO_STEMS_ONE_VALUE
+  G370    2.370 OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM
+  G371    2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+  G365    2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  G369    2.369 OMR_ARC_NEEDS_NO_DETECTOR_BOX
+  GDIR    word reader (page 18 "cresc.") + 2.303 sibling-word rule
+  LOSS    2.365 beam ink freed (value now ambiguous)
+  VALCHG  duration changed by a beam reading
+  NONE    ?
+  NOTE: 2.371 p4 OMR_CENSUS_ASKS_THE_INK_OWNER reads only counted_marks (the census): it cannot move one written symbol and no row below traces to it.
+
+====================================================================================================
+LITOLFF -- WORDS (the exported file's <words>; note: 100% of the lost ones except one are OUR OWN red/blue marks, not printed words)
+counts by (side, kind, cause):
+  gained  arc (unread end)       G369    7   2.369 OMR_ARC_NEEDS_NO_DETECTOR_BOX
+  gained  bar sum                G365    1   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  gained  bar sum                G368a   5   2.368a OMR_TWO_STEMS_ONE_VALUE
+  gained  bar sum                G368b   1   2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+  gained  bar sum                G371    1   2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+  gained  bar sum                VALCHG  1   duration changed by a beam reading
+  gained  printed word           G365    1   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  gained  unread bar/note mark   G368a   1   2.368a OMR_TWO_STEMS_ONE_VALUE
+  gained  unread bar/note mark   G368b   2   2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+  gained  unread bar/note mark   LOSS    3   2.365 beam ink freed (value now ambiguous)
+  gained  unread bar/note mark   VALCHG  1   duration changed by a beam reading
+  lost    bar sum                G365    2   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  lost    bar sum                G368a   1   2.368a OMR_TWO_STEMS_ONE_VALUE
+  lost    bar sum                LOSS    2   2.365 beam ink freed (value now ambiguous)
+  lost    bar sum                VALCHG  1   duration changed by a beam reading
+  lost    unread bar/note mark   G365    3   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  lost    unread bar/note mark   G368a   8   2.368a OMR_TWO_STEMS_ONE_VALUE
+  lost    unread bar/note mark   G368b   1   2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+  lost    unread bar/note mark   G371    1   2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+  lost    unread bar/note mark   VALCHG  1   duration changed by a beam reading
+by place (side, part, bar, page, page/system/staff/cell, text, cause, note):
+  gained P4   m111  pg None cell 4/1/3/13     unread                                                       G368a  
+  gained P1   m18   pg 2    cell 2/0/0/1      crésc.                                                       G365   
+  gained P3   m45   pg 2    cell 2/1/2/11     arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P9   m35   pg 2    cell 2/1/8/1      does not add up: should hold 2, counted 1.5 (quarters)       G365   
+  gained P1   m110  pg 4    cell 4/1/0/12     does not add up: should hold 2, counted 1.5 / 3.5 (quarter   G368a  
+  gained P2   m111  pg 4    cell 4/1/1/13     unread                                                       G368b  
+  gained P2   m112  pg 4    cell 4/1/1/14     does not add up: should hold 2, counted 2 / 1 (quarters)     G368a  
+  gained P3   m91   pg 4    cell 4/0/2/8      arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P5   m94   pg 4    cell 4/0/4/11     arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P9   m86   pg 4    cell 4/0/7/3      arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P9   m115  pg 5    cell 5/0/6/2      arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P1   m155  pg 6    cell 6/0/0/10     unread note                                                  LOSS   
+  gained P1   m155  pg 6    cell 6/0/0/10     unread note                                                  LOSS   
+  gained P2   m155  pg 6    cell 6/0/1/10     unread                                                       LOSS   
+  gained P2   m167  pg 6    cell 6/1/1/9      does not add up: should hold 2, counted 2.5 (quarters)       G368b  
+  gained P1   m195  pg 7    cell 7/1/0/7      does not add up: should hold 2, counted 1.5 / 2.5 (quarter   G368a  
+  gained P3   m194  pg 7    cell 7/1/2/6      does not add up: should hold 2, counted 2.5 (quarters)       VALCHG 
+  gained P6   m174  pg 7    cell 7/0/5/3      does not add up: should hold 2, counted 1 (quarters)         G371   
+  gained P2   m241  pg 8    cell 8/1/1/13     does not add up: should hold 2, counted 1.5 (quarters)       G368a  
+  gained P2   m243  pg 8    cell 8/1/1/15     unread                                                       G368b  
+  gained P1   m362  pg 12   cell 12/1/0/9     does not add up: should hold 2, counted 2 / 1.5 (quarters)   G368a  
+  gained P7   m354  pg 12   cell 12/1/6/1     arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P4   m367  pg 13   cell 13/0/3/1     unread                                                       VALCHG 
+  gained P11  m491  pg 16   cell 16/1/10/2    tie from unread note                                         G369   arc newly witnessed (not_witnessed runs went to 0)
+  lost   P1   m114  pg None cell 5/0/0/1      unread                                                       G368a  
+  lost   P1   m362  pg None cell 12/1/0/9     unread                                                       G368a  
+  lost   P12  m382  pg None cell 13/1/10/0    does not add up: should hold 2, counted 0.5 (quarters)       G365   
+  lost   P2   m167  pg None cell 6/1/1/9      unread                                                       G368b  
+  lost   P2   m241  pg None cell 8/1/1/13     unread                                                       G368a  
+  lost   P4   m183  pg None cell 7/0/3/12     unread                                                       G368a  
+  lost   P5   m115  pg None cell 5/0/4/2      unread                                                       G365   
+  lost   P6   m47   pg None cell 2/1/5/13     unread                                                       G365   
+  lost   P6   m174  pg None cell 7/0/5/3      unread                                                       G371   
+  lost   P9   m35   pg 2    cell 2/1/8/1      unread                                                       G365   
+  lost   P1   m110  pg 4    cell 4/1/0/12     unread                                                       G368a  
+  lost   P10  m106  pg 4    cell 4/1/9/8      unread                                                       G368a  
+  lost   P2   m112  pg 4    cell 4/1/1/14     does not add up: should hold 2, counted 2 / 0.5 (quarters)   G368a  
+  lost   P1   m155  pg 6    cell 6/0/0/10     does not add up: should hold 2, counted 3 (quarters)         LOSS   
+  lost   P2   m155  pg 6    cell 6/0/1/10     does not add up: should hold 2, counted 1 (quarters)         LOSS   
+  lost   P1   m195  pg 7    cell 7/1/0/7      unread                                                       G368a  
+  lost   P3   m194  pg 7    cell 7/1/2/6      does not add up: should hold 2, counted 3 (quarters)         VALCHG 
+  lost   P1   m363  pg 12   cell 12/1/0/10    unread                                                       G368a  
+  lost   P11  m382  pg 13   cell 13/1/10/0    does not add up: should hold 2, counted 0.5 (quarters)       G365   
+  lost   P4   m367  pg 13   cell 13/0/3/1     unread note                                                  VALCHG 
+
+LITOLFF -- RED BARS ("does not add up")
+ STOPPED being red: 4
+   P11  m382  pg 13  cell 13/1/10/0    want 2.0 counted [0.5] events 1 (read 1 guessed 0) cause G365 2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+   P12  m382  pg 13  cell 13/1/10/0    want 2.0 counted [0.5] events 1 (read 1 guessed 0) cause G365 2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+   P1   m155  pg 6   cell 6/0/0/10     want 2.0 counted [3.0] events 3 (read 3 guessed 0) cause LOSS 2.365 beam ink freed (value now ambiguous)
+   P2   m155  pg 6   cell 6/0/1/10     want 2.0 counted [1.0] events 1 (read 1 guessed 0) cause LOSS 2.365 beam ink freed (value now ambiguous)
+ TURNED red: 7
+   P1   m362  pg 12  cell 12/1/0/9     want 2.0 counted [2.0, 1.5] events 7 (read 2 guessed 5) cause G368a 2.368a OMR_TWO_STEMS_ONE_VALUE
+   P9   m35   pg 2   cell 2/1/8/1      want 2.0 counted [1.5] events 3 (read 0 guessed 3) cause G365 2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+   P1   m110  pg 4   cell 4/1/0/12     want 2.0 counted [1.5, 3.5] events 6 (read 5 guessed 2) cause G368a 2.368a OMR_TWO_STEMS_ONE_VALUE
+   P2   m167  pg 6   cell 6/1/1/9      want 2.0 counted [2.5] events 4 (read 4 guessed 0) cause G368b 2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+   P6   m174  pg 7   cell 7/0/5/3      want 2.0 counted [1.0] events 1 (read 0 guessed 2) cause G371 2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+   P1   m195  pg 7   cell 7/1/0/7      want 2.0 counted [1.5, 2.5] events 7 (read 8 guessed 0) cause G368a 2.368a OMR_TWO_STEMS_ONE_VALUE
+   P2   m241  pg 8   cell 8/1/1/13     want 2.0 counted [1.5, 1.5] events 6 (read 6 guessed 0) cause G368a 2.368a OMR_TWO_STEMS_ONE_VALUE
+
+====================================================================================================
+BRAHMS -- WORDS (the exported file's <words>; note: 100% of the lost ones except one are OUR OWN red/blue marks, not printed words)
+counts by (side, kind, cause):
+  gained  arc (unread end)       G369    9   2.369 OMR_ARC_NEEDS_NO_DETECTOR_BOX
+  gained  bar sum                G365    1   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  gained  bar sum                G368b   2   2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+  gained  bar sum                G371    3   2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+  gained  printed word           GDIR    3   word reader (page 18 "cresc.") + 2.303 sibling-word rule
+  gained  unread bar/note mark   G368a   1   2.368a OMR_TWO_STEMS_ONE_VALUE
+  lost    arc (unread end)       G365    2   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  lost    arc (unread end)       G367    8   2.367 OMR_TIP_INK_IS_ITS_MARK
+  lost    bar sum                G367    3   2.367 OMR_TIP_INK_IS_ITS_MARK
+  lost    bar sum                G370    1   2.370 OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM
+  lost    bar sum                VALCHG  1   duration changed by a beam reading
+  lost    printed word           GDIR    1   word reader (page 18 "cresc.") + 2.303 sibling-word rule
+  lost    unread bar/note mark   G365    5   2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+  lost    unread bar/note mark   G367    11   2.367 OMR_TIP_INK_IS_ITS_MARK
+  lost    unread bar/note mark   G368a   2   2.368a OMR_TWO_STEMS_ONE_VALUE
+  lost    unread bar/note mark   G368b   8   2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+  lost    unread bar/note mark   G371    9   2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+by place (side, part, bar, page, page/system/staff/cell, text, cause, note):
+  gained P7   m112  pg None cell 6/1/5/5      unread                                                       G368a  
+  gained P1   m12   pg 1    cell 1/0/0/4      does not add up: should hold 3, counted 4 (quarters)         G365   
+  gained P13  m76   pg 4    cell 4/1/12/5     tie to unread note                                           G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P7   m120  pg 7    cell 7/0/5/4      arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P12  m137  pg 8    cell 8/0/8/0      arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P4   m143  pg 8    cell 8/0/3/6      slur from unread note                                        G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P13  m215  pg 11   cell 11/1/12/9    does not add up: should hold 3, counted 2.5 (quarters)       G371   
+  gained P6   m276  pg 14   cell 14/1/4/1     arc from unread note                                         G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P13  m307  pg 16   cell 16/0/12/2    does not add up: should hold 3, counted 2.25 (quarters)      G371   
+  gained P10  m349  pg 18   cell 18/1/9/4     Cresc.                                                       GDIR   
+  gained P11  m349  pg 18   cell 18/1/10/4    Cresc.                                                       GDIR   
+  gained P2   m340  pg 18   cell 18/0/1/2     arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P3   m349  pg 18   cell 18/1/2/4     Cresc.                                                       GDIR   
+  gained P6   m389  pg 20   cell 20/1/4/7     arc: tie or slur unread                                      G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P2   m418  pg 22   cell 22/0/1/7     tie from unread note                                         G369   arc newly witnessed (not_witnessed runs went to 0)
+  gained P12  m448  pg 23   cell 23/1/10/2    does not add up: should hold 3, counted 2.75 (quarters)      G371   
+  gained P12  m473  pg 24   cell 24/1/11/8    does not add up: should hold 3, counted 4 (quarters)         G368b  
+  gained P12  m475  pg 25   cell 25/0/11/1    does not add up: should hold 3, counted 3.5 (quarters)       G368b  
+  gained P5   m511  pg 26   cell 26/1/4/8     slur to unread note                                          G369   arc newly witnessed (not_witnessed runs went to 0)
+  lost   P1   m137  pg None cell 8/0/0/0      unread                                                       G371   
+  lost   P11  m472  pg None cell 24/1/10/7    unread                                                       G368b  
+  lost   P11  m500  pg None cell 26/0/9/6     unread                                                       G367   
+  lost   P12  m475  pg None cell 25/0/11/1    unread                                                       G368b  
+  lost   P13  m215  pg None cell 11/1/12/9    unread                                                       G371   
+  lost   P13  m229  pg None cell 12/0/12/12   unread                                                       G368b  
+  lost   P13  m307  pg None cell 16/0/12/2    unread                                                       G371   
+  lost   P14  m72   pg None cell 4/1/13/1     unread                                                       G367   
+  lost   P3   m128  pg None cell 7/1/2/3      unread                                                       G367   
+  lost   P4   m401  pg None cell 21/1/3/1     unread                                                       G367   
+  lost   P6   m32   pg None cell 2/1/5/3      unread                                                       G371   
+  lost   P7   m140  pg None cell 8/0/5/3      unread                                                       G367   
+  lost   P1   m12   pg 1    cell 1/0/0/4      slur to unread note                                          G365   neighbour cell not in the list
+  lost   P1   m12   pg 1    cell 1/0/0/4      slur to unread note                                          G365   neighbour cell not in the list
+  lost   P1   m12   pg 1    cell 1/0/0/4      unread note                                                  G365   
+  lost   P1   m12   pg 1    cell 1/0/0/4      unread note                                                  G365   
+  lost   P1   m12   pg 1    cell 1/0/0/4      unread note                                                  G365   
+  lost   P1   m12   pg 1    cell 1/0/0/4      unread note                                                  G365   
+  lost   P1   m12   pg 1    cell 1/0/0/4      unread note                                                  G365   
+  lost   P14  m49   pg 3    cell 3/1/13/0     does not add up: should hold 3, counted 3.75 (quarters)      G370   
+  lost   P14  m65   pg 4    cell 4/0/13/5     unread                                                       G367   
+  lost   P8   m90   pg 5    cell 5/1/7/2      does not add up: should hold 3, counted 1.5 (quarters)       G367   
+  lost   P8   m91   pg 5    cell 5/1/7/3      tie from unread note                                         G367   the unread end was the neighbour cell 5/1/7/2 (cause there)
+  lost   P2   m115  pg 6    cell 6/1/1/8      unread                                                       G367   
+  lost   P4   m105  pg 6    cell 6/0/3/7      tie to unread note                                           G367   neighbour cell not in the list
+  lost   P4   m105  pg 6    cell 6/0/3/7      unread                                                       G367   
+  lost   P12  m126  pg 7    cell 7/1/8/1      unread                                                       G368b  
+  lost   P3   m129  pg 7    cell 7/1/2/4      slur from unread note                                        G367   the unread end was the neighbour cell 7/1/2/3 (cause there)
+  lost   P3   m134  pg 7    cell 7/1/2/9      tie to unread note                                           G367   the unread end was the neighbour cell 7/1/2/10 (cause there)
+  lost   P3   m135  pg 7    cell 7/1/2/10     does not add up: should hold 3, counted 1.5 (quarters)       G367   
+  lost   P7   m118  pg 7    cell 7/0/5/2      tie to unread note                                           G367   the unread end was the neighbour cell 7/0/5/3 (cause there)
+  lost   P7   m119  pg 7    cell 7/0/5/3      unread                                                       G367   
+  lost   P2   m139  pg 8    cell 8/0/1/2      unread                                                       G371   
+  lost   P10  m206  pg 11   cell 11/1/9/0     unread                                                       G371   
+  lost   P10  m206  pg 11   cell 11/1/9/0     unread                                                       G371   
+  lost   P11  m258  pg 13   cell 13/1/10/5    does not add up: should hold 3, counted 1.5 (quarters)       G367   
+  lost   P11  m262  pg 13   cell 13/1/10/9    unread                                                       G367   
+  lost   P7   m260  pg 13   cell 13/1/6/7     unread                                                       G368a  
+  lost   P7   m260  pg 13   cell 13/1/6/7     unread                                                       G368a  
+  lost   P7   m262  pg 13   cell 13/1/6/9     unread                                                       G371   
+  lost   P11  m349  pg 18   cell 18/1/10/4    dyn.                                                         GDIR   
+  lost   P4   m338  pg 18   cell 18/0/3/0     does not add up: should hold 3, counted 3.75 (quarters)      VALCHG 
+  lost   P4   m402  pg 21   cell 21/1/3/2     tie from unread note                                         G367   the unread end was the neighbour cell 21/1/3/1 (cause there)
+  lost   P4   m402  pg 21   cell 21/1/3/2     slur from unread note                                        G367   the unread end was the neighbour cell 21/1/3/1 (cause there)
+  lost   P6   m392  pg 21   cell 21/0/4/1     tie to unread note                                           G367   the unread end was the neighbour cell 21/0/4/2 (cause there)
+  lost   P6   m393  pg 21   cell 21/0/4/2     unread                                                       G367   
+  lost   P12  m448  pg 23   cell 23/1/10/2    unread                                                       G371   
+  lost   P10  m472  pg 24   cell 24/1/9/7     unread                                                       G368b  
+  lost   P12  m473  pg 24   cell 24/1/11/8    unread note                                                  G368b  
+  lost   P12  m473  pg 24   cell 24/1/11/8    unread note                                                  G368b  
+  lost   P12  m474  pg 25   cell 25/0/11/0    unread                                                       G368b  
+
+BRAHMS -- RED BARS ("does not add up")
+ STOPPED being red: 5
+   P11  m258  pg 13  cell 13/1/10/5    want 3.0 counted [1.5] events 2 (read 3 guessed 0) cause G367 2.367 OMR_TIP_INK_IS_ITS_MARK
+   P4   m338  pg 18  cell 18/0/3/0     want 3.0 counted [3.75] events 5 (read 8 guessed 2) cause VALCHG duration changed by a beam reading
+   P14  m49   pg 3   cell 3/1/13/0     want 3.0 counted [3.75] events 5 (read 4 guessed 1) cause G370 2.370 OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM
+   P8   m90   pg 5   cell 5/1/7/2      want 3.0 counted [1.5] events 2 (read 1 guessed 1) cause G367 2.367 OMR_TIP_INK_IS_ITS_MARK
+   P3   m135  pg 7   cell 7/1/2/10     want 3.0 counted [1.5] events 1 (read 2 guessed 0) cause G367 2.367 OMR_TIP_INK_IS_ITS_MARK
+ TURNED red: 6
+   P1   m12   pg 1   cell 1/0/0/4      want 3.0 counted [4.0] events 8 (read 11 guessed 1) cause G365 2.365/2.366b OMR_BEAM_INK_NOT_HELD (+FALSE_HEAD)
+   P13  m215  pg 11  cell 11/1/12/9    want 3.0 counted [2.5] events 2 (read 2 guessed 0) cause G371 2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+   P13  m307  pg 16  cell 16/0/12/2    want 3.0 counted [2.25] events 3 (read 0 guessed 3) cause G371 2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+   P12  m448  pg 23  cell 23/1/10/2    want 3.0 counted [2.75] events 3 (read 0 guessed 3) cause G371 2.371 p1 OMR_HEAD_ON_ANOTHER_MARKS_INK
+   P12  m473  pg 24  cell 24/1/11/8    want 3.0 counted [4.0] events 6 (read 6 guessed 0) cause G368b 2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+   P12  m475  pg 25  cell 25/0/11/1    want 3.0 counted [3.5] events 6 (read 5 guessed 1) cause G368b 2.368b OMR_THIN_BEAM_ENDS_AT_ITS_STEMS
+
+
+====================================================================================================
+LITOLFF notes -2 / BRAHMS slurs -3, rests -2 (exported-file diff, place-matched)
+ Litolff note lost: P1 m155 D6 quarter (cell 6/0/0/10 glyph 4). CAUSE 2.365 (beam ink freed): the head sits under a beamed group (crop note-lost-or-value-changed); the old quarter was WRONG (these are beamed eighths), now narrowed and marked "unread note". CORRECTION (note gone, false value gone). P1 m155 A5/C6 are still wrong quarters; P2 m155 (cell 6/0/1/10) the box is a rest-shaped blob read as a quarter D4 before.
+ Litolff note lost: P4 m367 G3 eighth at onset 1/2 (cell 13/0/3/1 glyph 7). CAUSE 2.368a: glyph 2 (C4, one head, stem up with ONE flag, stem down) went eighth -> sixteenth (the up stem's beam count is read twice: beams [10,10]); the bar became a partial bar whose gap swallows the G3. REAL LOSS (wrong value + a note not written), seen on the crop at a larger window.
+ Brahms rests -2: P7 m260 quarter + eighth rest (cell 13/1/6/7). They are still in the file in voice 1 (now plain, no longer blue/guessed); the pair the diff calls lost is the voice-2 twin. NOT A LOSS. Cause 2.368a (unison two voices) + 2.368b: the bar is read.
+ Brahms slurs -3: P3 m79 start (4/1/2/8/9) and P3 m80 stop (5/0/2/0/14) = ONE slur across the system break p4->p5; P4 m297 stop (15/1/3/4/8). Records: page/4 run 103 and page/5 run 26 are "abstained: system_edge" in both nights, but in 20261127 five/395(Brahms)/253(Litolff) runs were "not_witnessed" and the slur was written by the detector-box tie path; with 2.369 not_witnessed went to 0 (all runs are page runs) and these ends no longer bind. The crops show real slurs. REAL LOSS (2 slurs), cause 2.369. (ROADMAP 2.379, a slur split at a barline, is the claimed lane for it.)
+ Brahms dynamics -2 (not asked, found): P10 m349 p and f -> see WORDS: the "piu f" text, cause word reader + 2.303 sibling rule; REAL LOSS of the f.
+
+CROPS (one staff, 600 dpi, one orange box 7 px, inner edge on the reader's own box: the detector's glyph box; for arcs the page-arc run's box; for words the direction-word / guessed-word box):
+ tip-ink-not-a-beam-2.367/ (6, Brahms): dotted heads whose stem tip ends at a hairpin arm; no beam. Reading no-beam is right. CORRECTION.
+ thin-beam-2.368b/ (7): real beamed eighths. CORRECTION.
+ one-head-two-stems-2.368a/ (8): eighths; right in 7 of 8, the 8th (Brahms p6 6/1/5/5) cannot tell.
+ head-on-another-marks-ink-2.371p1/ (7): the box sits on an augmentation dot (5), on part of a rest (1), on a staccato wedge (1): refused as the other mark's. CORRECTION; bar 8/0/0/0 (Brahms P1 m137) became a guessed whole-bar rest and the page shows a rest.
+ beam-ink-freed-2.365/ (5): beamed eighths. CORRECTION.
+ arcs-2.369/ (6): real ties/slurs now marked red "arc: tie or slur unread". CORRECTION (hidden arcs are now marked). 20/1/4/7 box is a long run; no arc inside the staff window (cannot tell).
+ note-lost-or-value-changed/ : Litolff P1 m155 (correction), P2 m155 (rest-shaped blob, correction), P4 m367 (13/0/3/1/2 box on the C4: REAL LOSS), P3 m194 (cannot tell, black blocks), Brahms P4 m338 (double beam: sixteenths, CORRECTION), Brahms P14 m49 glyph 9 + glyph 6 (2.370 short beam: correct sixteenth).
+ direction-word-Cresc/ (3): P3 "cresc." (printed word, now read: CORRECTION); P10 and P11 the boxed text is "piu f", not "cresc." -> two WRONG guessed (blue) words, "dyn." and p/f dynamics gone. REAL LOSS.
+ slurs-lost-brahms/ (3): real slurs. REAL LOSS.
+ extra tiles not kept in the folder are not needed; 10 further arc tiles were cut and dropped (more than 6).
