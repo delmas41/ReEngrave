@@ -52,6 +52,8 @@ HEAD_STEM_MIN_SPACES = 2.4
 #: the final letter beyond the rectangle: how far (spaces) past an edge to look, and the widest letter gap that still chains it to the word
 REACH_SPACES = 1.2
 GAP_SPACES = 0.45
+#: the stretch of the word's line (spaces) that decides whether a stroke beside the rectangle is level with it
+LINE_STRETCH_SPACES = 2.5
 #: a neighbour joins the word with the word's own height and weight: between these multiples of the named letters' median height / at most this multiple of their median thickness
 NEIGHBOUR_H_MIN, NEIGHBOUR_H_MAX = 0.4, 2.0
 NEIGHBOUR_THICK_MAX = 2.5
@@ -258,8 +260,12 @@ def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[T
         changed = False
         for i in list(rest):
             h = b[i, 3] - b[i, 1]
-            # beside a named letter on the same line: a letter gap away at most, and at least half of this stroke's height level with that letter
-            beside = [j for j in named if max(b[j, 0] - b[i, 2], b[i, 0] - b[j, 2]) <= GAP_SPACES * sp and min(b[j, 3], b[i, 3]) - max(b[j, 1], b[i, 1]) >= 0.5 * h]
+            # beside the word's line: a named letter a letter gap away at most, and at least half of this stroke's height level with the stretch of the line near it
+            # (the named strokes within `LINE_STRETCH_SPACES`, so a letter's own parts that are only a corner of it do not decide)
+            gap_of = {j: max(b[j, 0] - b[i, 2], b[i, 0] - b[j, 2]) for j in named}
+            near_j = [j for j in named if gap_of[j] <= LINE_STRETCH_SPACES * sp]
+            beside = bool(near_j) and min(gap_of[j] for j in near_j) <= GAP_SPACES * sp \
+                and min(max(b[j, 3] for j in near_j), b[i, 3]) - max(min(b[j, 1] for j in near_j), b[i, 1]) >= 0.5 * h
             if not beside:
                 continue
             if clip_right is not None and b[i, 0] > clip_right:

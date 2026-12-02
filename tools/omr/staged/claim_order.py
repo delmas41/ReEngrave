@@ -249,7 +249,8 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
              asks_note="only for a heading above the first staff or below the last, and it reads the arc traces' rows there; an in-staff word asks no claim",
              needs=("the dynamic letters", "the direction words", "the margin labels", "the printed bar numbers"),
-             note="the word reader blanks EVERY detector box before it looks (FINDINGS B.4.7)"),
+             note="the word reader blanks EVERY detector box before it looks (FINDINGS B.4.7); 2.378 stage 5 (OMR_WORD_OWN_INK, OFF): a direction word and an instrument name also name their LETTERS as page strokes on the same row "
+                  "(`detail.own_ink`; the settle and the page arc reader read those instead of the rectangle)"),
     Claimant("bracket", "brackets and braces", ("bracket",), "gather_page_claims", GATHER, "rect", ("bracket",), 0, True,
              flag="tools.omr.staged.claims:brackets_first_enabled", key_kind="obs", needs=("staff lines",)),
     Claimant("claim_names", "(off) every earlier rectangle turned into the strokes it holds", ("page_names",), "gather_page_claim_names", "page_claim_names", "ink", (), None, False,
