@@ -1,0 +1,20 @@
+  slice brahms observations: 210218 rows kept (9s)
+  slice brahms abstentions: 24359 rows kept (10s)
+  slice brahms verdicts: 14479 rows kept (20s)
+LANE REPORT  OMR_FLAT_ON_A_HEAD_IS_ITS_STEM (OFF=0 ON=1)  --from adjudicate
+  OMR_FLAT_ON_A_HEAD_IS_ITS_STEM: read in staged/stroke_owner.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: out/print/flat-stem-2382/sample_bB.json (a development control)
+
+brahms  pages [4, 5, 14]  (3116 notes+rests OFF, 3116 ON, 3116 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 48 -> 48 | notes not written 1535 -> 1535
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 18 / ON 18 of 5822 (e.g. glyph/14/0/11/1/8, glyph/14/1/8/1/19, glyph/14/1/9/0/14)
+  Sean's judged answers (235 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 14 (at another id than asked 4) | by id key, no position 378 | position but no mark here 20
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 1 (0 from the changes, 1 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 699 s

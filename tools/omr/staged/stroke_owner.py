@@ -531,6 +531,62 @@ def accidental_not_whole(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dic
     return out
 
 
+# ── ROADMAP 2.382 (flag `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM`, default OFF): a flat never carries a notehead ────────────────────────────────────
+#: CAUSE (lane 2.382 step 0, size-rules tile 9, Brahms p10 `glyph/10/0/6/2/4`): the detector drew an `accidentalFlat` box over an eighth note's
+#: head, stem and flag (a down stem with its flag is a flat's shape: a vertical with a small bowl at its foot). The accidental's shape test is SIZE
+#: only (a vertical up to 3.7 sp, a small blob), so it took the stem (3.56 sp) and the flag; 2.242's `accidental_yields` gave the head its own blob
+#: but not what hangs from it (the stem is under the 3.7 cut, so it was no "long vertical" for the flag rule). The accidental box never asked
+#: whether its ink is JOINED to a notehead.
+#: THE RULE, as a musician says it (Sean 2026-12-02: *"A flat never carries a notehead."*; page-facts): a flat-shaped mark whose ink is joined to a
+#: notehead's ink is that note's stem and flag, never an accidental; the flat claim lets go of every stroke that chain of ink reaches, and the
+#: note's stem and flag are read as they would be had no flat been drawn there.
+#: NEVER: a real flat standing as its own ink to the left of a head (its strokes touch no head's ink); a stroke the flat does not cover; a box of any
+#: other accidental class (the ruling is about the flat, and the detector's classes are not trusted to tell a natural from a sharp -- 2.201).
+#: "A notehead" here is a blob a head box holds that has a head's body (`HEAD_BODY_THICK_SP`, a disk a flat's bowl never is) -- the same ink
+#: `accidental_yields` already gives the head; the joining is `Ink.touches`, never a box edge (Sean 2026-11-18).
+ENV_FLAT_ON_HEAD = "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM"
+FLAT_ON_HEAD_WHY = "flat_on_a_head"
+#: a horizontal this thick (staff spaces) among the strokes is a bar: a natural's or a sharp's (a staff line's piece is 0.06-0.12; our look at the
+#: 18 flat boxes of the 20261127-night gather: the one natural touching its head had bars of 0.25-0.38, the 17 eighths none). Sean has not judged it.
+FLAT_BAR_MIN_THICK_SP = 0.15
+
+
+def flat_on_a_head_enabled() -> bool:
+    """`OMR_FLAT_ON_A_HEAD_IS_ITS_STEM` (ROADMAP 2.382), default OFF; only an explicit 1/true/yes/on enables it."""
+    import os
+    return os.environ.get(ENV_FLAT_ON_HEAD, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def flat_on_a_head(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dict[Tuple[str, int], str]:
+    """`{(accidental-flat box key, stroke ordinal): why}`: the strokes a flat box covers that are joined by ink (through strokes of its own cover,
+    never through a head's body) to a head's body the same box also covers (module note above). Pure; flag-gated by the caller."""
+    by_ord = {s.ordinal: s for s in strokes}
+    body = {o for c in claims if c.family == "head" and not c.area for o in c.covers
+            if o in by_ord and by_ord[o].kind == "blob" and by_ord[o].thickness >= HEAD_BODY_THICK_SP and shape_fit("head", by_ord[o])[0] != "no"}
+    out: Dict[Tuple[str, int], str] = {}
+    if not body:
+        return out
+    for c in claims:
+        if c.family != "accidental" or c.area or str(c.cls) != "accidentalFlat":
+            continue
+        cov = {o for o in c.covers if o in by_ord}
+        if not (cov & body):
+            continue                       # the flat's box holds no head's body: nothing it carries
+        reach = {o for o in cov if o not in body and any(j in body for j, _ct in by_ord[o].touches)}
+        todo = list(reach)
+        while todo:
+            o = todo.pop()
+            for j, _ct in by_ord[o].touches:
+                if j in cov and j not in reach and j not in body:
+                    reach.add(j)
+                    todo.append(j)
+        if any(by_ord[o].kind == "horizontal" and by_ord[o].thickness >= FLAT_BAR_MIN_THICK_SP for o in reach):
+            continue                       # a bar across the strokes is a natural's or a sharp's, never a flat's (nor a stem's and flag's): not asked
+        for o in reach:
+            out[(c.key, o)] = FLAT_ON_HEAD_WHY
+    return out
+
+
 # ── ROADMAP 2.365 (flag `OMR_BEAM_INK_NOT_HELD`, default ON since 2026-11-28): a beam's ink is not held by another mark's claim ──────────────────────────────
 #: CAUSE (lane 2.365 step 0, the 20261127-night records): 30 real notes (Sean's tiles 3-8, 11, 14, 17, 19-22, 24 and 9 judged eighths) went unwritten
 #: because the beam over their stems was held by a claim that never asked what a beam is -- an accidental box's ATTACHED stroke (the attached pass
@@ -735,6 +791,7 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
     from .stroke_map import accidental_whole_enabled            # 2.242: read at call time, as the 2.238 flag is
     acc_yield = accidental_yields(strokes, claims) if accidental_whole_enabled() else {}
     acc_small = accidental_not_whole(strokes, claims) if accidental_whole_enabled() else {}
+    acc_flat = flat_on_a_head(strokes, claims) if flat_on_a_head_enabled() else {}        # 2.382 (OFF by default)
     if vetoes:
         clear = clear_keys(strokes, claims)
         vetoes = {k: v for k, v in vetoes.items() if not v.rival_must_be_clear or v.rival_key in clear}
@@ -765,6 +822,8 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
                     fit, why = "no", "%s:%s" % (acc_yield[o], why)
                 if acc_small and c.family == "accidental" and (c.key, o) in acc_small:
                     fit, why = "no", "not_glyph_sized:%s:%s" % (acc_small[(c.key, o)], why)
+                if acc_flat and c.family == "accidental" and (c.key, o) in acc_flat:
+                    fit, why = "no", "%s:%s" % (acc_flat[(c.key, o)], why)
                 if veto is not None:
                     fit, why = "no", "veto:%s:%s" % (veto.rule, why)
                 if o in beams and (c.family in BEAM_RELEASED_FROM or c.key in false_heads):

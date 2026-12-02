@@ -1,0 +1,9 @@
+brahms 10d57d8a013a pages [0, 3, 6, 7, 10, 13, 16, 24] hits so far 8
+brahms 4b7e157585df pages [2, 4, 5, 8, 12, 14, 15, 18, 19, 21, 22, 23, 25] hits so far 21
+brahms 58bba1ca23dc pages [26] hits so far 21
+brahms 875dfcc82245 pages [9, 11] hits so far 21
+litolff 44f0e66ef9cc pages [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 16] hits so far 29
+litolff 55b16b101a1f pages [13] hits so far 29
+litolff 6105ffee2d3d pages [12, 14, 15] hits so far 35
+litolff c488a8b6f75c pages [5] hits so far 37
+SUMMARY {('brahms', 'accidentalFlat'): 13, ('brahms', 'accidentalDoubleSharp'): 2, ('brahms', 'accidentalSharp'): 5, ('brahms', 'accidentalNatural'): 1, ('litolff', 'accidentalDoubleSharp'): 4, ('litolff', 'accidentalFlat'): 5, ('litolff', 'accidentalNatural'): 2, ('litolff', 'keyFlat'): 1, ('litolff', 'accidentalSharp'): 4} accidental boxes {('brahms', False): 4449, ('brahms', True): 2690, ('litolff', False): 1258, ('litolff', True): 781}
