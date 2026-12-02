@@ -15,7 +15,7 @@ a startup failure rather than a run that does not terminate.
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import head_extent as _head_extent
 from . import record as R
@@ -1848,13 +1848,14 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
     a note carrying its own accidental is left alone.
     """
     fifths = key.value if isinstance(key.value, int) else None
-    if not fifths:
+    changes = _key_changes_of(log, subject)        # ROADMAP 2.380: [] with OMR_KEY_CHANGE_MIDLINE off or no change on this staff
+    if not fifths and not changes:
         return []                       # C major alters nothing
 
     sharps = ("F", "C", "G", "D", "A", "E", "B")
-    altered = set(sharps[:fifths] if fifths > 0
-                  else list(reversed(sharps))[:abs(fifths)])
-    accidental = "#" if fifths > 0 else "b"
+
+    def _altered(f: int):
+        return set(sharps[:f] if f > 0 else list(reversed(sharps))[:abs(f)]), ("#" if f > 0 else "b")
 
     out: List[Verdict] = []
     for pitch in log.verdicts(Q.PITCH, subject,
@@ -1862,6 +1863,20 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         if pitch.outcome is not Outcome.DECIDED or not isinstance(pitch.value, str):
             continue
         letter = pitch.value[0]
+        here, reason, change_row = fifths, "from_key_signature", None
+        if changes:
+            # ROADMAP 2.380: a key printed inside the line is the key from its bar on; an unread one leaves the note without the old key's
+            # alteration (EXPORT marks the bar red "key?") -- never the header's key silently
+            ch = _key_change_in_force(log, changes, pitch.subject)
+            if ch is not None:
+                if ch["state"] in ("read", "guessed"):
+                    here, change_row = ch["fifths"], ch.get("row")
+                    reason = "from_key_change" if ch["state"] == "read" else "from_key_change_guessed"
+                elif ch["state"] == "unread" or (ch["state"] == "none_printed" and fifths):
+                    continue
+        if not here:
+            continue
+        altered, accidental = _altered(here)
         if letter not in altered:
             continue
         # ⚠️⚠️ AN INLINE ACCIDENTAL OVERRIDES THE SIGNATURE, AND IN THE FIRST
@@ -1889,9 +1904,36 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
             continue        # ROADMAP 2.374 r3: the header's key is not the key in force after a key printed here that nobody read
         out.append(_verdict(
             log, pitch.subject, Q.ACCIDENTAL, accidental,
-            decider="respell_accidental", reason="from_key_signature",
-            basis=(pitch.id, key.id)))
+            decider="respell_accidental", reason=reason,
+            basis=(pitch.id, key.id) + ((change_row,) if change_row else ())))
     return out
+
+
+def _key_changes_of(log: Log, staff: Subject) -> List[Dict[str, Any]]:
+    """ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`): this staff's key changes printed inside its line, from its system's `Q.KEY_CHANGE`
+    verdict (`key_change.changes_for_staff`); [] with the flag off or no verdict."""
+    from . import key_change as _KC
+    if not _KC.enabled():
+        return []
+    sysub = staff.at(Kind.SYSTEM)
+    v = log.verdict(Q.KEY_CHANGE, sysub) if sysub is not None else None
+    if v is None or v.outcome is not Outcome.DECIDED:
+        return []
+    return _KC.changes_for_staff(v.value, staff.staff)
+
+
+def _key_change_in_force(log: Log, changes: Sequence[Dict[str, Any]], head: Subject) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.380: the key change in force at `head` -- the last one at or before its bar (and, in the change's own bar, left of the
+    head's own page x)."""
+    from . import key_change as _KC
+    cell = head.at(Kind.CELL)
+    k = cell.cell if cell is not None else None
+    hx = None
+    for row in log.rows(Q.GLYPH_BOX, head):
+        bp = (row.detail or {}).get("bbox_page_px")
+        if isinstance(bp, (list, tuple)) and len(bp) == 4:
+            hx = float(bp[0])
+    return _KC.in_force(changes, k, hx)
 
 
 def _letter_octave(pitch_value: Any) -> Optional[Tuple[str, int]]:

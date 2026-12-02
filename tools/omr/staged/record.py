@@ -1490,6 +1490,13 @@ class Q(_Vocab):
     #: ROADMAP 2.85. VERDICT: which barlines of a system are repeats, and which
     #: way (`adjudicate_repeat_barlines`, voted across the system's staves).
     REPEAT_BARLINE = "repeat_barline"
+    #: ROADMAP 2.380 (flag `OMR_KEY_CHANGE_MIDLINE`, OFF). ONE staff's group of key-shaped marks at the opening of a bar after the
+    #: line's first, filed on the SYSTEM with `detail{staff, cell, ...}` (`key_change.read_group`): naturals, kind, count, the clefs whose
+    #: fixed order it fits. A measurement; decides nothing.
+    KEY_CHANGE_GROUP = "key_change_group"
+    #: ROADMAP 2.380. VERDICT (`adjudicate_key_change`, per system): the bars at which the key changes inside the line and, per staff,
+    #: the key from there (read / guessed / unread / none_printed).
+    KEY_CHANGE = "key_change"
 
     # ── external facts (measurements, but not from THIS raster) ─────────────
     ROSTER_ENTRY = "roster_entry"            # the catalog's instrumentation
@@ -2467,6 +2474,8 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.85. Weighings of the three rows above -- inherited error.
     "ENDINGS": CLAIM.INTERPRETATION,
     "REPEAT_BARLINE": CLAIM.INTERPRETATION,
+    "KEY_CHANGE_GROUP": CLAIM.IDENTIFICATION,
+    "KEY_CHANGE": CLAIM.INTERPRETATION,
     #: ⚠️ A JUDGEMENT CALL, NAMED.
     #: ⚠️ THE PDF'S OWN TEXT OBJECTS, not a reading of ink -- "the PDF's own
     #: text, if any", the FREE rung of the identity cascade. It reads no
@@ -3078,6 +3087,8 @@ class READERS(_Vocab):
     #: `gather.gather_key_object` -- ROADMAP 2.187 (flag `OMR_KEY_PER_SYSTEM`, default ON). The key signature read as ONE system object: its
     #: count from the staves' agreement (and the dossier, where admitted), the slots placed on each staff from its own clef edge.
     CV_KEY_OBJECT = "cv_key_object"
+    #: ROADMAP 2.380: `gather.gather_key_change` -- a key printed inside the line, read off the detector's key-shaped boxes and the page raster.
+    CV_KEY_CHANGE = "cv_key_change"
     #: `gather.gather_clef_slot_claim` -- ROADMAP 2.208 (flag `OMR_CLEF_SLOT_CLAIM`, default OFF). A staff whose clef nothing located and the
     #: detector never boxed (a clef we carry from other systems) still has the clef's INK at its start: the slot between the system's clef
     #: offset and the key claim, drawn as the clef's claim (area, and strokes where the stroke map is on).
