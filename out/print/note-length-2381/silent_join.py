@@ -25,7 +25,7 @@ def fam(ink):
 def main(want=None):
     cnt = collections.Counter()
     lists = collections.defaultdict(list)
-    for f in sorted((HERE / "silent").glob("*.json")):
+    for f in sorted((HERE / "silent2").glob("*.json")):
         plate, pg = f.stem.split("-p")
         main_ = json.loads((HERE / "main" / f.name).read_text())
         ph = main_.get("page_heads") or {}
