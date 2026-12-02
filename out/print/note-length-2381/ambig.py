@@ -45,7 +45,7 @@ def main(tag, want=None):
         print("%3d %-8s %s" % (n, p, k))
     if want:
         for p, g, h in lists.get(want, []):
-            print(p, g, json.dumps(h)[:1500])
+            print(p, g, json.dumps(h))
 
 
 if __name__ == "__main__":
