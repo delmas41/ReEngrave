@@ -1,0 +1,1025 @@
+[
+ {
+  "file": "litolff_01.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/2/0/9/2/11",
+  "page": 2,
+  "box": [
+   812.88,
+   1798.48,
+   826.32,
+   1809.3600000000001
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/2/0/9/2/11"
+  ]
+ },
+ {
+  "file": "litolff_02.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/3/0/7/1/7",
+  "page": 3,
+  "box": [
+   702.56,
+   1508.88,
+   714.88,
+   1538.16
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/3/0/7/1/7"
+  ]
+ },
+ {
+  "file": "litolff_03.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/3/1/7/17/4",
+  "page": 3,
+  "box": [
+   2564.5225,
+   3492.71,
+   2579.17,
+   3514.2875
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/3/1/7/17/4"
+  ]
+ },
+ {
+  "file": "litolff_04.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/4/0/7/14/6",
+  "page": 4,
+  "box": [
+   2546.5225,
+   1463.0625,
+   2557.39,
+   1473.615
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/4/0/7/14/6"
+  ]
+ },
+ {
+  "file": "litolff_05.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/5/0/4/14/1",
+  "page": 5,
+  "box": [
+   2299.0275,
+   1228.06,
+   2312.1,
+   1239.085
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/5/0/4/14/1"
+  ]
+ },
+ {
+  "file": "litolff_06.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/5/0/5/11/0",
+  "page": 5,
+  "box": [
+   1908.165,
+   1467.66,
+   1919.0325,
+   1479.315
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/5/0/5/11/0"
+  ]
+ },
+ {
+  "file": "litolff_07.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/7/0/3/1/3",
+  "page": 7,
+  "box": [
+   674.16,
+   880.3199999999999,
+   683.28,
+   888.16
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/7/0/3/1/3"
+  ]
+ },
+ {
+  "file": "litolff_08.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/7/0/10/2/0",
+  "page": 7,
+  "box": [
+   862.935,
+   1855.02,
+   876.0075,
+   1869.9825
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/7/0/10/2/0"
+  ]
+ },
+ {
+  "file": "litolff_09.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/0/0/15/10",
+  "page": 8,
+  "box": [
+   1929.44,
+   447.44,
+   1942.1975,
+   459.40999999999997
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/0/0/15/10"
+  ]
+ },
+ {
+  "file": "litolff_10.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/0/5/0/7",
+  "page": 8,
+  "box": [
+   495.3175,
+   1204.105,
+   509.65,
+   1223.005
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/0/5/0/7"
+  ]
+ },
+ {
+  "file": "litolff_11.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/0/7/10/8",
+  "page": 8,
+  "box": [
+   1436.9675,
+   1441.05,
+   1451.4575,
+   1460.4225
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/0/7/10/8"
+  ]
+ },
+ {
+  "file": "litolff_12.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/1/6/4/0",
+  "page": 8,
+  "box": [
+   928.04,
+   2945.04,
+   943.08,
+   2954.96
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/1/6/4/0"
+  ]
+ },
+ {
+  "file": "litolff_13.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/1/10/10/4",
+  "page": 8,
+  "box": [
+   1382.92,
+   3553.6,
+   1395.4,
+   3594.88
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/1/10/10/4"
+  ]
+ },
+ {
+  "file": "litolff_14.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/9/1/1/6/22",
+  "page": 9,
+  "box": [
+   1633.7109375,
+   2377.6142578125,
+   1645.95703125,
+   2390.34375
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/9/1/1/6/22"
+  ]
+ },
+ {
+  "file": "litolff_15.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/10/0/1/13/6",
+  "page": 10,
+  "box": [
+   2527.0225,
+   623.1025,
+   2537.7325,
+   633.8125
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/10/0/1/13/6",
+   "glyph/10/0/1/13/7"
+  ]
+ },
+ {
+  "file": "litolff_16.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/10/1/10/2/3",
+  "page": 10,
+  "box": [
+   792.28,
+   3581.72,
+   808.12,
+   3601.24
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/10/1/10/2/3"
+  ]
+ },
+ {
+  "file": "litolff_17.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/10/1/10/3/2",
+  "page": 10,
+  "box": [
+   920.96,
+   3590.04,
+   935.04,
+   3605.08
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/10/1/10/3/2"
+  ]
+ },
+ {
+  "file": "litolff_18.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/0/7/6/4",
+  "page": 11,
+  "box": [
+   1173.96,
+   1476.03,
+   1188.995,
+   1491.065
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/0/7/6/4"
+  ]
+ },
+ {
+  "file": "litolff_19.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/1/7/6/3",
+  "page": 11,
+  "box": [
+   1275.005,
+   3063.02,
+   1289.0225,
+   3077.9825
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/1/7/6/3"
+  ]
+ },
+ {
+  "file": "litolff_20.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/12/0/0/7/10",
+  "page": 12,
+  "box": [
+   1405.3525,
+   462.7075,
+   1418.74,
+   475.3075
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/12/0/0/7/10"
+  ]
+ },
+ {
+  "file": "litolff_21.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/12/0/7/12/8",
+  "page": 12,
+  "box": [
+   2229.04,
+   1428.2,
+   2242.16,
+   1444.52
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/12/0/7/12/8"
+  ]
+ },
+ {
+  "file": "litolff_22.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/13/0/7/14/11",
+  "page": 13,
+  "box": [
+   2400.34,
+   1511.31,
+   2415.22,
+   1545.255
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/13/0/7/14/11"
+  ]
+ },
+ {
+  "file": "litolff_23.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/13/0/9/9/9",
+  "page": 13,
+  "box": [
+   1826.1625,
+   1830.92,
+   1836.4,
+   1841.0
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/13/0/9/9/9"
+  ]
+ },
+ {
+  "file": "litolff_24.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/14/0/10/0/8",
+  "page": 14,
+  "box": [
+   584.4,
+   1842.92,
+   596.88,
+   1854.44
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/14/0/10/0/8"
+  ]
+ },
+ {
+  "file": "litolff_25.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/14/1/3/3/2",
+  "page": 14,
+  "box": [
+   941.12,
+   2649.12,
+   954.4,
+   2672.8
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/14/1/3/3/2"
+  ]
+ },
+ {
+  "file": "litolff_26.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/14/1/8/8/9",
+  "page": 14,
+  "box": [
+   1712.5775,
+   3333.1225,
+   1726.28,
+   3345.4075
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/14/1/8/8/9"
+  ]
+ },
+ {
+  "file": "litolff_27.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/14/1/10/11/0",
+  "page": 14,
+  "box": [
+   2077.665,
+   3532.445,
+   2092.47,
+   3549.455
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/14/1/10/11/0",
+   "glyph/14/1/10/11/2"
+  ]
+ },
+ {
+  "file": "litolff_28.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/15/0/5/20/9",
+  "page": 15,
+  "box": [
+   2491.505,
+   1189.07,
+   2503.8575,
+   1227.6525
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/15/0/5/20/9"
+  ]
+ },
+ {
+  "file": "litolff_29.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/0/7/2/1",
+  "page": 16,
+  "box": [
+   742.35,
+   1407.1525,
+   755.895,
+   1420.0675
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/0/7/2/1"
+  ]
+ },
+ {
+  "file": "litolff_30.png",
+  "plate": "litolff",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/1/8/6/6",
+  "page": 16,
+  "box": [
+   1497.6925,
+   3273.705,
+   1509.9775,
+   3285.5175
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/1/8/6/6"
+  ]
+ },
+ {
+  "file": "brahms_01.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/1/0/10/0/26",
+  "page": 1,
+  "box": [
+   1789.40185546875,
+   3045.1650390625,
+   1814.7021484375,
+   3068.11181640625
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/1/0/10/0/26"
+  ]
+ },
+ {
+  "file": "brahms_02.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/3/0/0/3/26",
+  "page": 3,
+  "box": [
+   1696.6025,
+   552.915,
+   1712.975,
+   569.2875
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/3/0/0/3/26"
+  ]
+ },
+ {
+  "file": "brahms_03.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/3/0/2/3/5",
+  "page": 3,
+  "box": [
+   1698.2675,
+   1042.52,
+   1714.9175,
+   1058.3375
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/3/0/2/3/5"
+  ]
+ },
+ {
+  "file": "brahms_04.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/3/0/2/3/20",
+  "page": 3,
+  "box": [
+   1698.2675,
+   1068.605,
+   1715.4725,
+   1083.3125
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/3/0/2/3/20"
+  ]
+ },
+ {
+  "file": "brahms_05.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/5/1/13/3/8",
+  "page": 5,
+  "box": [
+   2451.4,
+   7075.0,
+   2470.375,
+   7096.175
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/5/1/13/3/8"
+  ]
+ },
+ {
+  "file": "brahms_06.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/6/1/0/4/24",
+  "page": 6,
+  "box": [
+   3506.9625,
+   3935.3125,
+   3520.1875,
+   3946.8125
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/6/1/0/4/24"
+  ]
+ },
+ {
+  "file": "brahms_07.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/1/2/10/5",
+  "page": 8,
+  "box": [
+   4542.72,
+   4651.44,
+   4557.84,
+   4668.24
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/1/2/10/5"
+  ]
+ },
+ {
+  "file": "brahms_08.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/1/9/9/9",
+  "page": 8,
+  "box": [
+   4430.05,
+   6638.8,
+   4437.75,
+   6662.45
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/1/9/9/9"
+  ]
+ },
+ {
+  "file": "brahms_09.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/8/1/10/9/4",
+  "page": 8,
+  "box": [
+   4428.155,
+   6971.285,
+   4437.8675,
+   6995.9825
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/8/1/10/9/4"
+  ]
+ },
+ {
+  "file": "brahms_10.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/10/1/2/2/22",
+  "page": 10,
+  "box": [
+   2560.7,
+   4370.1,
+   2574.45,
+   4385.775
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/10/1/2/2/22"
+  ]
+ },
+ {
+  "file": "brahms_11.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/0/9/3/18",
+  "page": 11,
+  "box": [
+   2560.825,
+   2738.275,
+   2588.05,
+   2765.775
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/0/9/3/18"
+  ]
+ },
+ {
+  "file": "brahms_12.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/1/10/1/7",
+  "page": 11,
+  "box": [
+   1475.56,
+   6224.76,
+   1496.28,
+   6247.16
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/1/10/1/7",
+   "glyph/11/1/9/1/1"
+  ]
+ },
+ {
+  "file": "brahms_13.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/1/9/9/8",
+  "page": 11,
+  "box": [
+   4890.6875,
+   6225.5925,
+   4912.61,
+   6247.7925
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/1/9/9/8"
+  ]
+ },
+ {
+  "file": "brahms_14.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/1/10/0/16",
+  "page": 11,
+  "box": [
+   1311.162109375,
+   6405.4853515625,
+   1331.9921875,
+   6426.701171875
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/1/10/0/16"
+  ]
+ },
+ {
+  "file": "brahms_15.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/11/1/11/8/7",
+  "page": 11,
+  "box": [
+   4464.6875,
+   6654.7525,
+   4488.83,
+   6677.23
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/11/1/11/8/7"
+  ]
+ },
+ {
+  "file": "brahms_16.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/12/0/2/6/5",
+  "page": 12,
+  "box": [
+   2830.19,
+   984.4300000000001,
+   2844.77,
+   1000.09
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/12/0/2/6/5"
+  ]
+ },
+ {
+  "file": "brahms_17.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/14/1/11/0/17",
+  "page": 14,
+  "box": [
+   987.017578125,
+   7230.703125,
+   999.2783203125,
+   7254.0380859375
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/14/1/11/0/17"
+  ]
+ },
+ {
+  "file": "brahms_18.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/15/1/0/2/0",
+  "page": 15,
+  "box": [
+   1919.6,
+   3806.115,
+   1938.9475,
+   3827.915
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/15/1/0/2/0"
+  ]
+ },
+ {
+  "file": "brahms_19.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/15/1/10/6/16",
+  "page": 15,
+  "box": [
+   3293.55,
+   6431.175,
+   3317.75,
+   6457.85
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/15/1/10/6/16"
+  ]
+ },
+ {
+  "file": "brahms_20.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/15/1/10/11/8",
+  "page": 15,
+  "box": [
+   5141.575,
+   6487.55,
+   5164.4,
+   6513.675
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/15/1/10/11/8"
+  ]
+ },
+ {
+  "file": "brahms_21.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/0/10/1/10",
+  "page": 16,
+  "box": [
+   1330.575,
+   2726.35,
+   1355.6,
+   2754.125
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/0/10/1/10"
+  ]
+ },
+ {
+  "file": "brahms_22.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/0/11/8/6",
+  "page": 16,
+  "box": [
+   3898.425,
+   3015.675,
+   3924.275,
+   3038.775
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/0/11/8/6"
+  ]
+ },
+ {
+  "file": "brahms_23.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/0/11/10/7",
+  "page": 16,
+  "box": [
+   4820.0,
+   3016.775,
+   4842.275,
+   3040.975
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/0/11/10/7"
+  ]
+ },
+ {
+  "file": "brahms_24.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/0/11/8/8",
+  "page": 16,
+  "box": [
+   3917.4,
+   3032.725,
+   3939.95,
+   3055.55
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/0/11/8/8"
+  ]
+ },
+ {
+  "file": "brahms_25.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/0/11/2/18",
+  "page": 16,
+  "box": [
+   1720.05,
+   3085.525,
+   1747.275,
+   3113.575
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/0/11/2/18"
+  ]
+ },
+ {
+  "file": "brahms_26.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/16/1/10/2/2",
+  "page": 16,
+  "box": [
+   1911.5,
+   6287.0,
+   1937.625,
+   6312.025
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/16/1/10/2/2"
+  ]
+ },
+ {
+  "file": "brahms_27.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/19/1/2/3/9",
+  "page": 19,
+  "box": [
+   2332.915,
+   4610.0225,
+   2359.0,
+   4632.5
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/19/1/2/3/9"
+  ]
+ },
+ {
+  "file": "brahms_28.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/23/1/4/0/4",
+  "page": 23,
+  "box": [
+   732.4384765625,
+   5195.14599609375,
+   759.55126953125,
+   5218.66552734375
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/23/1/4/0/4"
+  ]
+ },
+ {
+  "file": "brahms_29.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/24/0/13/5/9",
+  "page": 24,
+  "box": [
+   3463.2425,
+   3729.345,
+   3480.725,
+   3749.6025
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/24/0/13/5/9"
+  ]
+ },
+ {
+  "file": "brahms_30.png",
+  "plate": "brahms",
+  "cause": "too_narrow",
+  "glyph": "glyph/24/1/6/8/13",
+  "page": 24,
+  "box": [
+   5178.1075,
+   5626.89,
+   5193.37,
+   5645.4825
+  ],
+  "fate": "not_a_notehead:too_narrow",
+  "members": [
+   "glyph/24/1/6/8/13"
+  ]
+ }
+]

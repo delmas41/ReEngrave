@@ -1,0 +1,33 @@
+== brahms owned_no_twin n=22 sample=22
+   sample 15  (all  15)  owned_by_another_staff | glyph_owner:decided/page_owner
+   sample  5  (all   5)  not_a_notehead:too_narrow | glyph_owner:decided/page_owner
+   sample  1  (all   1)  owned_by_another_staff | glyph_owner:decided/ledger_note_first
+   sample  1  (all   1)  not_a_notehead:clipped_fragment | glyph_owner:decided/page_owner
+== brahms clipped n=42 sample=30
+   sample 30  (all  40)  not_a_notehead:clipped_fragment | not_note:decided/clipped_fragment
+== brahms other n=98 sample=30
+   sample  5  (all  13)  relocation_not_a_head_by_ink | not_note:decided/notehead
+   sample  5  (all  15)  not_a_notehead:stem_end_ink_unladdered | not_note:decided/stem_end_ink_unladdered
+   sample  4  (all  15)  relocation_on_another_mark | not_note:decided/notehead
+   sample  3  (all   7)  relocation_inside_owner_view | not_note:decided/notehead
+   sample  2  (all   4)  not_a_notehead:is_a_dot | not_note:decided/is_a_dot
+   sample  2  (all   3)  relocation_value_disagrees_with_its_chord | not_note:decided/notehead
+   sample  2  (all   6)  not_a_notehead:stem_end_ink_claimed | not_note:decided/stem_end_ink_claimed
+   sample  2  (all   4)  relocation_on_another_mark | not_note:decided/belongs_to_a_nearer_staff
+== brahms too_narrow n=217 sample=30
+   sample 30  (all 217)  not_a_notehead:too_narrow | not_note:decided/too_narrow
+== brahms value_undecided n=219 sample=30
+   sample 14  (all  78)  duration_narrowed | duration:narrowed/beams_ambiguous | ncand=2
+   sample  9  (all  76)  chord_value_undecided | duration:decided/head_and_marks | ncand=0
+   sample  2  (all  12)  duration_narrowed | duration:narrowed/flag_ink_unread | ncand=2
+   sample  2  (all  10)  duration_narrowed | duration:narrowed/flags_disagree | ncand=2
+   sample  1  (all  15)  duration_narrowed | duration:decided/head_and_marks | ncand=0
+   sample  1  (all   8)  not_a_notehead:clipped_fragment | duration:abstained/owned_by_another_staff | ncand=0
+   sample  1  (all   1)  duration_narrowed | duration:decided/hooks_counted | ncand=0
+== brahms dropped_at_render n=58 sample=30
+   sample 20  (all  42)  written | own
+   sample  7  (all  11)  owned_by_another_staff | owned
+   sample  3  (all   3)  not_a_notehead:clipped_fragment | own
+== brahms no_pitch n=65 sample=30
+   sample 15  (all  29)  no_pitch | position:decided/ledger_position
+   sample 15  (all  36)  no_pitch | position:none

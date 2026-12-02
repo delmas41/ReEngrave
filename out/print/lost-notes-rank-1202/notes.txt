@@ -1,0 +1,75 @@
+WHY PRINTED NOTES ARE STILL NOT WRITTEN -- ranking, 2026-12-02 (read-only; no gather, no code change in tools/)
+
+SOURCE: whole-movement run 20261130-night, main 56e733927 (STAGED).
+Census files (whole movement, "tag-all"):
+  /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/overnight-20261130-night/compare/rank/litolff.tag-all.symbols.json   key notes_census
+  /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/overnight-20261130-night/compare/rank/brahms.tag-all.symbols.json    key notes_census
+  (same numbers in compare/README on branch origin/overnight-20261130-night: Litolff 8410 of 8783, Brahms 15934 of 16655)
+Per-note lists: NOT in any saved file (counts only). I re-ran counted_marks.tapped_export (EXPORT over the saved verdicts, NO gather/adjudicate) on the two records with the 56e733927 tree
+(git archive of that commit, not the current tree) and keep_lists=True. Both reproduce the census EXACTLY (Litolff 8410/373, Brahms 15934/721), so the lists are the night's.
+Code: data/extract.py (extraction), data/analyze.py (sub-cause + seeded sample), data/cut.py, data/sheet.py, data/redbars.py. Sub-cause tables: data/litolff.analysis.txt, data/brahms.analysis.txt.
+
+1. THE CENSUS BY CAUSE (candidate lost printed notes; one note = a cluster of overlapping boxes)
+                     Litolff   Brahms   both    already addressed by a landing since the run?
+  value_undecided      171       219     390    PART: 2.375 (chord by stem ink) targets chord_value_undecided = 43 + 76 = ~119 of them. The rest (beams_ambiguous etc.) NOT.
+  too_narrow            75       217     292    no (and see 2: mostly not notes)
+  other                 54        98     152    no (and see 2: mostly not notes)
+  dropped_at_render     24        58      82    YES: 2.374 (read notes written)
+  no_pitch               8        65      73    YES: 2.374 (unread clef -> blue pitch)  [Brahms: 29 "ledger_position decided" + 36 "position none"]
+  clipped               29        42      71    no
+  owned_no_twin         12        22      34    no
+  total                373       721    1094
+Boxes named apart (never lost notes): Litolff duplicates 2384, non-note ink 672; Brahms duplicates 3687, non-note ink 3841 (same files).
+2.370-r2 (decided voices stand), arcs 2.369 r3, size rules 2.372: none of them is a cause row here (2.370-r2 touches bars, see 4).
+
+SUB-CAUSES (seeded random sample of 30 per cause per plate; a cause with 30 or fewer is taken whole; "all" = every cluster, from the same lists).
+Sub-cause = the exporter's fate word + the deciding reader's reason on that head's own verdict row.
+ value_undecided
+   Litolff (sample 30 of 171): duration_narrowed by `duration` beams_ambiguous (narrowed to two values) 16/30 (all: 91 of 171); chord_value_undecided 9/30 (all 44);
+      narrowed head_fill_from_ink 2/30 (all 7); flags_disagree 1/30 (6); whole_class_filled_or_stemmed abstained 1/30 (2); taller_than_a_head 1/30.
+   Brahms  (sample 30 of 219): beams_ambiguous narrowed 14/30 (all 78); chord_value_undecided 9/30 (all 76); flag_ink_unread narrowed 2/30 (12); flags_disagree 2/30 (10);
+      decided-but-bar-refused ("head_and_marks") 1/30 (15); owned_by_another_staff 1/30 (8).
+   In a musician's words: a head whose stem and beam are seen but whose count of beams cannot be told between two values (quarter or eighth), and a chord on one stem whose notes
+   would take different values; the exporter will not guess and writes neither.
+ too_narrow: 30/30 and 75/75 resp. 30/30 of 217 are `notehead_is_not_a_notehead` decided too_narrow (a box narrower than a head). Nothing else.
+ other: Litolff (30 of 54): wide_box_unread 7 (all 10), stem_end_ink_disagrees 6 (16), relocation_* (not a head by ink / on another mark / inside owner view) 14, stem_end_ink_unladdered 3, stem_end_ink_claimed 2.
+        Brahms (30 of 98): relocation_* 16 (all ~50), stem_end_ink_unladdered 5 (15), is_a_dot 2 (4), stem_end_ink_claimed 2 (6), other 5.
+ clipped: all `clipped_fragment` (Litolff 28 of 29, Brahms 30 of 30 sampled of 42); not looked at (not in the top three open).
+ dropped_at_render (addressed): Litolff 16 own-staff + 7 owned + 1; Brahms 20/30 own-staff, 7 owned, 3 clipped. A head placed then left out when its bar was refused.
+ no_pitch (addressed): Brahms 15/30 `notehead_position` decided ledger_position yet no_pitch, 15/30 no position verdict; Litolff 7 of 8 no position.
+ owned_no_twin: 24 of 34 are `glyph_owner` decided by page_owner, i.e. the head is given to the neighbouring staff and that staff writes no twin.
+
+2. LOOK AT THE CROPS (my own look, not Sean's; crops in out/print/lost-notes-rank-1202/<cause>/{litolff,brahms}_NN.png + key.json; orange 7 px box, inner edge on the reader's own head box; I looked at the
+   contact sheets of 24 per cause for value_undecided and other, 36 for too_narrow, not all 60 -- the unseen ones are not counted)
+  value_undecided  (24 looked at, tiles L01-12 + B07-18): 24 of 24 a real printed head. (In the 24-tile sheet of step 3 the pure random draw gave 2 non-notes of 24: tile 9 the letters of "espr.", tile 20 a beam bar.)
+      So value_undecided is REAL, about 90-100% of the cause.
+  too_narrow       (36 looked at, L01-12, L25-30, B01-18): 0 clear notes; ~33 not a note (stem pieces, a rehearsal letter H and I, the top or bottom piece of a head already written,
+      staccato and augmentation DOTS (Brahms B02-B04, B06, B10, B16), rest pieces); ~3 cannot tell (B01, B11-B15 small black lump beside a stem).
+      >>> A CENSUS ERROR, NOT A LOSS: 292 of the 1094 candidate-lost "notes" are marks that are not notes. (An earlier figure said 0 real of 24; this agrees.) <<<
+  other            (24 looked at, L01-12, B07-18): about 6 of 24 real (Litolff L01, L03, L08, L10, L12: hollow or black heads under a slur, cut by it; Brahms B10). The rest: beam bars, a slur, a flag,
+      a flat, a sharp, a dot, a clef curl, a numeral. >>> MOSTLY NOT NOTES: about 3 of 4 of the 152 are census errors. <<<
+
+3. THE SHEET FOR SEAN (single biggest REAL cause = value_undecided, 390)
+  out/print/lost-notes-rank-1202/sheet_top_cause_24.png   (24 tiles, 2 columns, random draw over both plates, seed "sheet-top-cause-1202"; about two bars of the one staff; nothing drawn but the box)
+  out/print/lost-notes-rank-1202/sheet_top_cause_24.key.json   (tile -> plate, page, system, staff, cell, box, cause, sub-cause, candidates, my read) -- keep from Sean.
+  Draw: 14 Brahms, 10 Litolff; sub-causes in the draw: chord_value_undecided 11, beams_ambiguous narrowed 7, flag_ink_unread 2, others 4. Tiles 9 and 20 are not notes (key says so); suggest dropping them and
+  re-drawing two, or leaving them as controls (a mark Sean will call "not a note").
+  The 11 chord tiles are the part 2.375 may already have changed: re-cut from a record after 2.375 if Sean should not see them.
+
+4. RED BARS AND UNREAD BARS (whole movement; coverage.json in compare/, keys bars_written_red, unread_empty_bars, unread_bar_marks, partial_bars)
+  Litolff: red bars 279 (counted too much 139, too little 120, mixed 20); unread empty bars 113; partial bars 134 with 147 unread gaps.
+  Brahms:  red bars 405 (counted too much 274, too little 115, mixed 16); unread empty bars 67; partial bars 159 with 174 unread gaps.
+  Sample of 20 red bars per plate (seeded; list files redbars/{litolff,brahms}_list.txt; my own look at each bar crop, 19 Litolff (one bar had no box) and 20 Brahms, some uncertain):
+   Litolff: (a) a REST printed and not written (eighth rest or quarter rest missing, bar counts too little) 9 of 19; (b) a WRONG VALUE (a hollow head read as black / a dot taken as an
+      augmentation dot / a guessed note value, one eighth rest written as a quarter rest) 7 of 19; (c) cannot tell (dense, overlapping marks) 3 of 19.
+   Brahms:  (a) a CHORD counted as separate one-after-another notes (stem-sharing notes added in time; bar counts too much, often dotted notes) 8 of 20; (b) a WRONG VALUE (dot, hollow head, beam not
+      seen on the lower stem) 7 of 20; (c) a whole rest counted as 4 beats beside a note, or a phantom note on non-note ink (Bb1 3.0), i.e. "a rest or mark counted twice" 2 of 20;
+      (d) two voices on a staff not placed against each other 3 of 20; one cannot tell.
+  Top three reasons a bar is red: 1. a note value too long or too short (wrong value) ; 2. chord notes added in time (Brahms) / a printed rest not written (Litolff); 3. two voices, a whole rest or a phantom mark counted on top.
+  The Litolff pattern (under counted by one rest) is where unread rests cost bars; the Brahms pattern (over counted) is chord and dot values. 2.370-r2 and 2.375 should move bars of types (a) in Brahms; untested here.
+  Caveat: these labels come from one look at a crop of the bar's written events plus its row list; ~15% cannot be told.
+
+5. ANYTHING I COULD NOT READ
+  - no per-note list exists in any saved compare file; it had to be rebuilt by an EXPORT-only re-run on the saved records (reproduced exactly).
+  - I did not view every sampled crop (value_undecided 24 of 60, other 24 of 60, too_narrow 36 of 60); clipped (71) and dropped/no_pitch crops not cut.
+  - sub-cause words on the `chord_value_undecided` heads rest on the exporter fate; the verdict row says only `head_and_marks` decided, so WHY the chord is undecided is not on the row.

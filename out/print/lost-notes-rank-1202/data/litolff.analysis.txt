@@ -1,0 +1,36 @@
+== litolff owned_no_twin n=12 sample=12
+   sample  9  (all   9)  owned_by_another_staff | glyph_owner:decided/page_owner
+   sample  1  (all   1)  not_a_notehead:clipped_fragment | glyph_owner:decided/ledger_owner_density
+   sample  1  (all   1)  not_a_notehead:stem_end_ink_disagrees | glyph_owner:decided/page_owner
+   sample  1  (all   1)  owned_by_another_staff | glyph_owner:decided/distance
+== litolff value_undecided n=171 sample=30
+   sample 14  (all  89)  duration_narrowed | duration:narrowed/beams_ambiguous | ncand=2
+   sample  8  (all  43)  chord_value_undecided | duration:decided/head_and_marks | ncand=0
+   sample  2  (all   7)  duration_narrowed | duration:narrowed/head_fill_from_ink | ncand=3
+   sample  2  (all   2)  duration_narrowed | duration:narrowed/beams_ambiguous | ncand=3
+   sample  1  (all   1)  chord_value_undecided | duration:narrowed/beams_ambiguous | ncand=2
+   sample  1  (all   1)  not_a_notehead:taller_than_a_head | duration:decided/head_and_marks | ncand=0
+   sample  1  (all   2)  duration_abstained | duration:abstained/whole_class_filled_or_stemmed | ncand=0
+   sample  1  (all   6)  duration_narrowed | duration:narrowed/flags_disagree | ncand=2
+== litolff clipped n=29 sample=29
+   sample 28  (all  28)  not_a_notehead:clipped_fragment | not_note:decided/clipped_fragment
+   sample  1  (all   1)  not_a_notehead:too_narrow | not_note:decided/too_narrow
+== litolff dropped_at_render n=24 sample=24
+   sample 16  (all  16)  written | own
+   sample  5  (all   5)  owned_by_another_staff | owned
+   sample  2  (all   2)  written | owned
+   sample  1  (all   1)  not_a_notehead:clipped_fragment | own
+== litolff other n=54 sample=30
+   sample  7  (all  10)  unread:wide_box_unread | not_note:abstained/wide_box_unread
+   sample  6  (all  16)  not_a_notehead:stem_end_ink_disagrees | not_note:decided/stem_end_ink_disagrees
+   sample  3  (all   5)  relocation_on_another_mark | not_note:decided/belongs_to_a_nearer_staff
+   sample  3  (all   4)  relocation_not_a_head_by_ink | not_note:decided/notehead
+   sample  3  (all   3)  not_a_notehead:stem_end_ink_unladdered | not_note:decided/stem_end_ink_unladdered
+   sample  3  (all   5)  relocation_not_a_head_by_ink | not_note:decided/belongs_to_a_nearer_staff
+   sample  2  (all   3)  not_a_notehead:stem_end_ink_claimed | not_note:decided/stem_end_ink_claimed
+   sample  1  (all   3)  relocation_inside_owner_view | not_note:decided/notehead
+== litolff too_narrow n=75 sample=30
+   sample 30  (all  75)  not_a_notehead:too_narrow | not_note:decided/too_narrow
+== litolff no_pitch n=8 sample=8
+   sample  7  (all   7)  no_pitch | position:none
+   sample  1  (all   1)  no_pitch | position:decided/ledger_position

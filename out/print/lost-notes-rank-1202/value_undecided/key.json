@@ -1,0 +1,1037 @@
+[
+ {
+  "file": "litolff_01.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/1/0/8/0/7",
+  "page": 1,
+  "box": [
+   965.9482421875,
+   2603.478515625,
+   987.7275390625,
+   2624.56640625
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/1/0/8/0/7"
+  ]
+ },
+ {
+  "file": "litolff_02.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/2/0/7/4/2",
+  "page": 2,
+  "box": [
+   1004.92,
+   1465.08,
+   1027.0,
+   1485.56
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/2/0/7/4/2"
+  ]
+ },
+ {
+  "file": "litolff_03.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/2/0/10/1/5",
+  "page": 2,
+  "box": [
+   673.07,
+   1918.5875,
+   697.7975,
+   1940.9525
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/2/0/10/1/5"
+  ]
+ },
+ {
+  "file": "litolff_04.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/4/1/2/13/16",
+  "page": 4,
+  "box": [
+   2376.3325,
+   2464.7025,
+   2400.115,
+   2487.6975
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/4/1/2/13/16"
+  ]
+ },
+ {
+  "file": "litolff_05.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/4/1/5/6/10",
+  "page": 4,
+  "box": [
+   1403.16,
+   2782.16,
+   1432.28,
+   2799.76
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/4/1/5/6/10",
+   "glyph/4/1/5/6/6"
+  ]
+ },
+ {
+  "file": "litolff_06.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/4/1/8/8/10",
+  "page": 4,
+  "box": [
+   1641.08,
+   3264.96,
+   1663.16,
+   3280.0
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/4/1/8/8/10"
+  ]
+ },
+ {
+  "file": "litolff_07.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/5/0/5/7/4",
+  "page": 5,
+  "box": [
+   1517.5975,
+   1476.3225,
+   1537.6,
+   1495.065
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/5/0/5/7/4"
+  ]
+ },
+ {
+  "file": "litolff_08.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/5/0/6/5/4",
+  "page": 5,
+  "box": [
+   1299.575,
+   1622.155,
+   1317.4,
+   1636.88
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/5/0/6/5/4"
+  ]
+ },
+ {
+  "file": "litolff_09.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/6/1/1/10/5",
+  "page": 6,
+  "box": [
+   2275.215,
+   2173.13,
+   2299.085,
+   2188.01
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/6/1/1/10/5"
+  ]
+ },
+ {
+  "file": "litolff_10.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/6/1/2/10/6",
+  "page": 6,
+  "box": [
+   2236.945,
+   2310.6025,
+   2257.8925,
+   2328.5575
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/6/1/2/10/6"
+  ]
+ },
+ {
+  "file": "litolff_11.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/6/1/3/8/2",
+  "page": 6,
+  "box": [
+   1925.755,
+   2390.36,
+   1946.525,
+   2411.905
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/6/1/2/8/2",
+   "glyph/6/1/3/8/2",
+   "glyph/6/1/3/8/4"
+  ]
+ },
+ {
+  "file": "litolff_12.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/6/1/7/10/10",
+  "page": 6,
+  "box": [
+   2277.1075,
+   3055.15,
+   2305.3,
+   3077.0425
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/6/1/7/10/10"
+  ]
+ },
+ {
+  "file": "litolff_13.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/7/1/5/12/2",
+  "page": 7,
+  "box": [
+   2076.1375,
+   2870.1025,
+   2098.1875,
+   2890.8925
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/7/1/5/12/2",
+   "glyph/7/1/6/12/2"
+  ]
+ },
+ {
+  "file": "litolff_14.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/8/0/0/15/4",
+  "page": 8,
+  "box": [
+   1916.9975,
+   364.91,
+   1941.41,
+   386.645
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/8/0/0/15/4"
+  ]
+ },
+ {
+  "file": "litolff_15.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/8/1/1/0/7",
+  "page": 8,
+  "box": [
+   616.255859375,
+   2090.326171875,
+   639.69140625,
+   2112.44140625
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/8/1/1/0/7"
+  ]
+ },
+ {
+  "file": "litolff_16.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/9/0/0/5/7",
+  "page": 9,
+  "box": [
+   1208.555,
+   338.9475,
+   1224.935,
+   351.8625
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/9/0/0/5/7"
+  ]
+ },
+ {
+  "file": "litolff_17.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/9/0/0/0/14",
+  "page": 9,
+  "box": [
+   610.509765625,
+   384.919921875,
+   630.91796875,
+   404.853515625
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/9/0/0/0/14"
+  ]
+ },
+ {
+  "file": "litolff_18.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/12/0/10/8/4",
+  "page": 12,
+  "box": [
+   1584.6725,
+   1804.2625,
+   1604.045,
+   1821.745
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/12/0/10/8/4"
+  ]
+ },
+ {
+  "file": "litolff_19.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/12/1/2/11/14",
+  "page": 12,
+  "box": [
+   2256.9775,
+   2432.4775,
+   2278.7125,
+   2475.3175
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/12/1/1/11/12",
+   "glyph/12/1/2/11/14"
+  ]
+ },
+ {
+  "file": "litolff_20.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/12/1/7/12/3",
+  "page": 12,
+  "box": [
+   2454.4925,
+   3127.4825,
+   2479.535,
+   3147.3275
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/12/1/7/12/3"
+  ]
+ },
+ {
+  "file": "litolff_21.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/13/0/1/8/10",
+  "page": 13,
+  "box": [
+   1663.305,
+   561.885,
+   1685.625,
+   584.825
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/13/0/1/8/10",
+   "glyph/13/0/1/8/3"
+  ]
+ },
+ {
+  "file": "litolff_22.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/13/0/7/12/10",
+  "page": 13,
+  "box": [
+   2195.585,
+   1504.645,
+   2211.395,
+   1514.565
+  ],
+  "fate": "duration_abstained",
+  "members": [
+   "glyph/13/0/7/12/10"
+  ]
+ },
+ {
+  "file": "litolff_23.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/13/1/6/9/11",
+  "page": 13,
+  "box": [
+   1733.775,
+   2954.92,
+   1753.15,
+   2984.06
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/13/1/6/9/11"
+  ]
+ },
+ {
+  "file": "litolff_24.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/13/1/8/8/14",
+  "page": 13,
+  "box": [
+   1572.9850000000001,
+   3279.9525,
+   1596.925,
+   3300.9
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/13/1/8/8/14"
+  ]
+ },
+ {
+  "file": "litolff_25.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/14/0/10/0/3",
+  "page": 14,
+  "box": [
+   590.3199999999999,
+   1777.64,
+   612.0799999999999,
+   1797.48
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/14/0/10/0/3",
+   "glyph/14/0/9/0/5"
+  ]
+ },
+ {
+  "file": "litolff_26.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/14/1/8/5/2",
+  "page": 14,
+  "box": [
+   1248.4075,
+   3336.43,
+   1268.2525,
+   3356.4325
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/14/1/8/5/2"
+  ]
+ },
+ {
+  "file": "litolff_27.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/15/0/0/9/5",
+  "page": 15,
+  "box": [
+   1425.205,
+   432.89,
+   1467.5725,
+   482.345
+  ],
+  "fate": "not_a_notehead:taller_than_a_head",
+  "members": [
+   "glyph/15/0/0/9/5",
+   "glyph/15/0/0/9/6",
+   "glyph/15/0/0/9/7"
+  ]
+ },
+ {
+  "file": "litolff_28.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/15/0/1/9/10",
+  "page": 15,
+  "box": [
+   1437.0175,
+   565.97,
+   1463.32,
+   587.705
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/15/0/1/9/10",
+   "glyph/15/0/1/9/7"
+  ]
+ },
+ {
+  "file": "litolff_29.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/16/0/0/2/12",
+  "page": 16,
+  "box": [
+   731.01,
+   329.7125,
+   753.5325,
+   348.9275
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/16/0/0/2/12"
+  ]
+ },
+ {
+  "file": "litolff_30.png",
+  "plate": "litolff",
+  "cause": "value_undecided",
+  "glyph": "glyph/16/0/0/2/10",
+  "page": 16,
+  "box": [
+   731.4825,
+   352.3925,
+   751.485,
+   369.245
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/16/0/0/2/10"
+  ]
+ },
+ {
+  "file": "brahms_01.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/2/0/1/2/1",
+  "page": 2,
+  "box": [
+   2727.6298828125,
+   722.30859375,
+   2765.958984375,
+   754.85791015625
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/2/0/0/2/0",
+   "glyph/2/0/1/2/1"
+  ]
+ },
+ {
+  "file": "brahms_02.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/2/1/3/0/0",
+  "page": 2,
+  "box": [
+   958.3330078125,
+   4790.48046875,
+   996.6767578125,
+   4822.8330078125
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/2/1/2/0/1",
+   "glyph/2/1/3/0/0"
+  ]
+ },
+ {
+  "file": "brahms_03.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/4/0/9/9/7",
+  "page": 4,
+  "box": [
+   4852.975,
+   2686.7,
+   4889.0,
+   2720.525
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/4/0/9/9/7"
+  ]
+ },
+ {
+  "file": "brahms_04.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/4/1/12/5/3",
+  "page": 4,
+  "box": [
+   3740.8625,
+   6818.975,
+   3779.5575,
+   6847.315
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/4/1/12/5/3"
+  ]
+ },
+ {
+  "file": "brahms_05.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/5/0/1/7/20",
+  "page": 5,
+  "box": [
+   5401.2724609375,
+   802.91162109375,
+   5430.22802734375,
+   827.47998046875
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/5/0/1/7/20"
+  ]
+ },
+ {
+  "file": "brahms_06.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/5/0/2/1/5",
+  "page": 5,
+  "box": [
+   1793.3974609375,
+   965.34326171875,
+   1834.6708984375,
+   998.3046875
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/5/0/2/1/5"
+  ]
+ },
+ {
+  "file": "brahms_07.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/5/1/9/6/8",
+  "page": 5,
+  "box": [
+   3946.5875,
+   6027.4925,
+   3986.645,
+   6062.645
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/5/1/9/6/8"
+  ]
+ },
+ {
+  "file": "brahms_08.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/6/0/5/1/8",
+  "page": 6,
+  "box": [
+   1813.1475,
+   1872.0625,
+   1842.305,
+   1894.265
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/6/0/5/1/8"
+  ]
+ },
+ {
+  "file": "brahms_09.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/6/1/3/5/5",
+  "page": 6,
+  "box": [
+   3993.765,
+   4940.0575,
+   4033.005,
+   4974.12
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/6/1/3/5/5"
+  ]
+ },
+ {
+  "file": "brahms_10.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/7/0/2/5/3",
+  "page": 7,
+  "box": [
+   3429.5675,
+   1065.805,
+   3467.03,
+   1097.1625
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/7/0/2/5/3"
+  ]
+ },
+ {
+  "file": "brahms_11.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/7/1/3/5/1",
+  "page": 7,
+  "box": [
+   3029.5775,
+   4839.47,
+   3067.83,
+   4871.57
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/7/1/3/5/1"
+  ]
+ },
+ {
+  "file": "brahms_12.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/8/0/2/2/8",
+  "page": 8,
+  "box": [
+   1640.175,
+   1250.625,
+   1680.05,
+   1286.65
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/8/0/2/2/8"
+  ]
+ },
+ {
+  "file": "brahms_13.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/11/0/9/6/8",
+  "page": 11,
+  "box": [
+   3581.625,
+   2679.7,
+   3617.925,
+   2703.9
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/11/0/9/6/8"
+  ]
+ },
+ {
+  "file": "brahms_14.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/11/1/9/3/3",
+  "page": 11,
+  "box": [
+   2261.72509765625,
+   6127.458984375,
+   2299.94580078125,
+   6156.12451171875
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/11/1/9/3/3"
+  ]
+ },
+ {
+  "file": "brahms_15.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/11/1/10/6/3",
+  "page": 11,
+  "box": [
+   3570.52,
+   6415.72,
+   3608.32,
+   6450.16
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/11/1/10/6/3"
+  ]
+ },
+ {
+  "file": "brahms_16.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/13/1/2/4/6",
+  "page": 13,
+  "box": [
+   2662.8275,
+   4512.945,
+   2701.4,
+   4540.9725
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/13/1/2/4/6"
+  ]
+ },
+ {
+  "file": "brahms_17.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/14/1/8/1/1",
+  "page": 14,
+  "box": [
+   1535.395,
+   6232.5575,
+   1575.18,
+   6266.62
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/14/1/8/1/1"
+  ]
+ },
+ {
+  "file": "brahms_18.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/15/1/9/5/7",
+  "page": 15,
+  "box": [
+   2833.15,
+   6171.575,
+   2873.85,
+   6196.875
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/15/1/9/5/7"
+  ]
+ },
+ {
+  "file": "brahms_19.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/15/1/10/7/0",
+  "page": 15,
+  "box": [
+   3717.1,
+   6484.8,
+   3753.675,
+   6515.6
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/15/1/10/7/0"
+  ]
+ },
+ {
+  "file": "brahms_20.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/15/1/12/4/2",
+  "page": 15,
+  "box": [
+   2513.625,
+   7010.175,
+   2554.05,
+   7040.975
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/15/1/12/4/2"
+  ]
+ },
+ {
+  "file": "brahms_21.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/17/0/11/2/3",
+  "page": 17,
+  "box": [
+   2671.369140625,
+   2952.83056640625,
+   2709.923828125,
+   2985.87744140625
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/17/0/11/2/3"
+  ]
+ },
+ {
+  "file": "brahms_22.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/18/0/11/1/10",
+  "page": 18,
+  "box": [
+   2077.06787109375,
+   3016.0048828125,
+   2116.82568359375,
+   3051.5029296875
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/18/0/10/1/10",
+   "glyph/18/0/11/1/10"
+  ]
+ },
+ {
+  "file": "brahms_23.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/19/1/7/7/6",
+  "page": 19,
+  "box": [
+   4676.225,
+   5932.25,
+   4711.7,
+   5946.0
+  ],
+  "fate": "not_a_notehead:clipped_fragment",
+  "members": [
+   "glyph/19/1/7/7/6",
+   "glyph/19/1/8/7/2"
+  ]
+ },
+ {
+  "file": "brahms_24.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/21/0/4/3/8",
+  "page": 21,
+  "box": [
+   2659.8,
+   1830.125,
+   2697.2,
+   1860.65
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/21/0/4/3/8",
+   "glyph/21/0/5/3/3"
+  ]
+ },
+ {
+  "file": "brahms_25.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/21/1/7/1/13",
+  "page": 21,
+  "box": [
+   1722.345,
+   6131.455,
+   1767.855,
+   6163.9225
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/21/1/7/1/13"
+  ]
+ },
+ {
+  "file": "brahms_26.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/22/0/3/1/3",
+  "page": 22,
+  "box": [
+   1365.85,
+   1420.9,
+   1403.8,
+   1456.65
+  ],
+  "fate": "chord_value_undecided",
+  "members": [
+   "glyph/22/0/3/1/3"
+  ]
+ },
+ {
+  "file": "brahms_27.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/23/1/8/6/16",
+  "page": 23,
+  "box": [
+   3759.4475,
+   6068.255,
+   3797.7425,
+   6100.1675
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/23/1/8/6/16"
+  ]
+ },
+ {
+  "file": "brahms_28.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/25/0/9/1/1",
+  "page": 25,
+  "box": [
+   1783.1575,
+   2755.7825,
+   1819.945,
+   2789.3
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/25/0/9/1/1"
+  ]
+ },
+ {
+  "file": "brahms_29.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/25/0/9/1/12",
+  "page": 25,
+  "box": [
+   1836.0225,
+   2844.0725,
+   1876.3525,
+   2875.6825
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/25/0/9/1/12"
+  ]
+ },
+ {
+  "file": "brahms_30.png",
+  "plate": "brahms",
+  "cause": "value_undecided",
+  "glyph": "glyph/25/1/3/7/11",
+  "page": 25,
+  "box": [
+   4528.825,
+   5226.975,
+   4562.375,
+   5243.75
+  ],
+  "fate": "duration_narrowed",
+  "members": [
+   "glyph/25/1/3/7/11"
+  ]
+ }
+]

@@ -1,0 +1,1024 @@
+[
+ {
+  "file": "litolff_01.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/2/0/7/10/3",
+  "page": 2,
+  "box": [
+   1654.04,
+   1476.44,
+   1702.52,
+   1521.4
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/2/0/7/10/3"
+  ]
+ },
+ {
+  "file": "litolff_02.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/2/1/5/12/2",
+  "page": 2,
+  "box": [
+   2260.22,
+   2763.0,
+   2323.6925,
+   2772.765
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/2/1/5/12/2"
+  ]
+ },
+ {
+  "file": "litolff_03.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/4/1/0/0/8",
+  "page": 4,
+  "box": [
+   511.225,
+   2281.6625,
+   534.22,
+   2303.3975
+  ],
+  "fate": "relocation_inside_owner_view",
+  "members": [
+   "glyph/4/1/0/0/8"
+  ]
+ },
+ {
+  "file": "litolff_04.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/4/1/3/3/8",
+  "page": 4,
+  "box": [
+   976.0125,
+   2601.845,
+   1030.1925,
+   2620.9025
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/4/1/3/3/8"
+  ]
+ },
+ {
+  "file": "litolff_05.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/4/1/4/14/12",
+  "page": 4,
+  "box": [
+   2529.0625,
+   2647.0,
+   2589.07,
+   2662.9075
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/4/1/4/14/12"
+  ]
+ },
+ {
+  "file": "litolff_06.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/5/0/4/6/11",
+  "page": 5,
+  "box": [
+   1340.725,
+   1213.4125,
+   1449.5575,
+   1223.8075
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/5/0/4/6/11"
+  ]
+ },
+ {
+  "file": "litolff_07.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/5/0/6/0/9",
+  "page": 5,
+  "box": [
+   487.315,
+   1668.345,
+   546.525,
+   1683.845
+  ],
+  "fate": "not_a_notehead:wider_than_a_head",
+  "members": [
+   "glyph/5/0/6/0/9",
+   "glyph/5/0/7/0/2"
+  ]
+ },
+ {
+  "file": "litolff_08.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/5/0/7/2/6",
+  "page": 5,
+  "box": [
+   835.0175,
+   1756.42,
+   862.895,
+   1800.52
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/5/0/7/2/6"
+  ]
+ },
+ {
+  "file": "litolff_09.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/6/1/2/12/3",
+  "page": 6,
+  "box": [
+   2570.27,
+   2279.26,
+   2621.615,
+   2329.975
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/6/1/2/12/3"
+  ]
+ },
+ {
+  "file": "litolff_10.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/7/0/0/2/4",
+  "page": 7,
+  "box": [
+   845.7675,
+   545.64,
+   873.645,
+   558.87
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/7/0/0/2/4",
+   "glyph/7/0/0/2/6"
+  ]
+ },
+ {
+  "file": "litolff_11.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/7/0/2/0/8",
+  "page": 7,
+  "box": [
+   547.6875,
+   803.6825,
+   566.9025,
+   824.0
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/7/0/2/0/8"
+  ]
+ },
+ {
+  "file": "litolff_12.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/7/0/6/0/10",
+  "page": 7,
+  "box": [
+   387.9825,
+   1421.38,
+   405.15,
+   1435.3975
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/7/0/6/0/10"
+  ]
+ },
+ {
+  "file": "litolff_13.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/7/0/9/6/4",
+  "page": 7,
+  "box": [
+   1291.78,
+   1632.0,
+   1325.3275,
+   1643.97
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/7/0/9/6/4"
+  ]
+ },
+ {
+  "file": "litolff_14.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/8/0/8/4/6",
+  "page": 8,
+  "box": [
+   852.9,
+   1634.3725,
+   881.7225,
+   1661.4625
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/8/0/8/4/6"
+  ]
+ },
+ {
+  "file": "litolff_15.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/8/1/0/4/6",
+  "page": 8,
+  "box": [
+   910.01,
+   1906.9925,
+   935.9975,
+   1929.9875
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/8/1/0/4/6"
+  ]
+ },
+ {
+  "file": "litolff_16.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/9/0/9/7/7",
+  "page": 9,
+  "box": [
+   1457.355,
+   1770.84,
+   1472.855,
+   1781.845
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/9/0/9/7/7"
+  ]
+ },
+ {
+  "file": "litolff_17.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/10/1/0/0/16",
+  "page": 10,
+  "box": [
+   371.045,
+   2033.065,
+   390.11,
+   2050.115
+  ],
+  "fate": "not_a_notehead:stem_end_ink_claimed",
+  "members": [
+   "glyph/10/1/0/0/16"
+  ]
+ },
+ {
+  "file": "litolff_18.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/10/1/2/9/7",
+  "page": 10,
+  "box": [
+   1906.79,
+   2461.5775,
+   1926.32,
+   2474.65
+  ],
+  "fate": "relocation_inside_owner_view",
+  "members": [
+   "glyph/10/1/2/9/7"
+  ]
+ },
+ {
+  "file": "litolff_19.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/11/0/2/6/2",
+  "page": 11,
+  "box": [
+   1163.83,
+   738.82,
+   1198.165,
+   806.0725
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/11/0/2/6/2"
+  ]
+ },
+ {
+  "file": "litolff_20.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/12/0/7/12/15",
+  "page": 12,
+  "box": [
+   2158.96,
+   1480.04,
+   2178.0,
+   1493.0
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/12/0/7/12/15"
+  ]
+ },
+ {
+  "file": "litolff_21.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/12/1/1/3/8",
+  "page": 12,
+  "box": [
+   1024.9925,
+   2433.72,
+   1047.83,
+   2468.8425
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/12/1/1/3/8"
+  ]
+ },
+ {
+  "file": "litolff_22.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/12/1/9/0/7",
+  "page": 12,
+  "box": [
+   380.056640625,
+   3329.0,
+   409.2939453125,
+   3340.08447265625
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/12/1/9/0/7"
+  ]
+ },
+ {
+  "file": "litolff_23.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/12/1/10/0/6",
+  "page": 12,
+  "box": [
+   440.94091796875,
+   3571.97705078125,
+   461.9853515625,
+   3593.021484375
+  ],
+  "fate": "not_a_notehead:stem_end_ink_claimed",
+  "members": [
+   "glyph/12/1/10/0/6"
+  ]
+ },
+ {
+  "file": "litolff_24.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/13/0/6/8/6",
+  "page": 13,
+  "box": [
+   1676.8625,
+   1309.195,
+   1705.37,
+   1335.8125
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/13/0/6/8/6"
+  ]
+ },
+ {
+  "file": "litolff_25.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/13/0/6/8/5",
+  "page": 13,
+  "box": [
+   1667.255,
+   1350.9325,
+   1694.66,
+   1372.6675
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/13/0/6/8/5"
+  ]
+ },
+ {
+  "file": "litolff_26.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/14/0/0/0/8",
+  "page": 14,
+  "box": [
+   386.9875,
+   345.9925,
+   404.9825,
+   362.92
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/14/0/0/0/8"
+  ]
+ },
+ {
+  "file": "litolff_27.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/14/0/9/2/2",
+  "page": 14,
+  "box": [
+   810.08,
+   1615.96,
+   836.64,
+   1623.16
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/14/0/9/2/2"
+  ]
+ },
+ {
+  "file": "litolff_28.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/14/0/11/0/2",
+  "page": 14,
+  "box": [
+   369.5625,
+   1928.0,
+   421.065,
+   1978.5575
+  ],
+  "fate": "unread:wide_box_unread",
+  "members": [
+   "glyph/14/0/11/0/2"
+  ]
+ },
+ {
+  "file": "litolff_29.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/14/1/4/9/7",
+  "page": 14,
+  "box": [
+   1881.9875,
+   2751.0075,
+   1901.99,
+   2765.97
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/14/1/4/9/7"
+  ]
+ },
+ {
+  "file": "litolff_30.png",
+  "plate": "litolff",
+  "cause": "other",
+  "glyph": "glyph/15/0/8/0/7",
+  "page": 15,
+  "box": [
+   391.375,
+   1587.3625,
+   407.2825,
+   1607.5225
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/15/0/8/0/7"
+  ]
+ },
+ {
+  "file": "brahms_01.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/0/0/11/7/0",
+  "page": 0,
+  "box": [
+   5424.765,
+   6088.155,
+   5475.72,
+   6119.4375
+  ],
+  "fate": "not_a_notehead:on_a_read_meter",
+  "members": [
+   "glyph/0/0/11/7/0"
+  ]
+ },
+ {
+  "file": "brahms_02.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/1/1/3/0/32",
+  "page": 1,
+  "box": [
+   943.02294921875,
+   4769.0,
+   980.2138671875,
+   4831.12109375
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/1/1/3/0/32"
+  ]
+ },
+ {
+  "file": "brahms_03.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/2/1/13/4/7",
+  "page": 2,
+  "box": [
+   3242.175,
+   6905.0,
+   3272.975,
+   6922.875
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/2/1/13/4/7"
+  ]
+ },
+ {
+  "file": "brahms_04.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/5/0/8/3/16",
+  "page": 5,
+  "box": [
+   2846.475,
+   2228.5,
+   2905.6,
+   2265.9
+  ],
+  "fate": "relocation_inside_owner_view",
+  "members": [
+   "glyph/5/0/8/3/16"
+  ]
+ },
+ {
+  "file": "brahms_05.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/5/1/3/0/26",
+  "page": 5,
+  "box": [
+   691.29736328125,
+   4619.0,
+   736.50927734375,
+   4646.32958984375
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/5/1/3/0/26"
+  ]
+ },
+ {
+  "file": "brahms_06.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/5/1/3/0/28",
+  "page": 5,
+  "box": [
+   688.2607421875,
+   4924.6865234375,
+   722.0009765625,
+   4945.94287109375
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/5/1/3/0/28"
+  ]
+ },
+ {
+  "file": "brahms_07.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/5/1/12/3/3",
+  "page": 5,
+  "box": [
+   2544.075,
+   6699.275,
+   2586.975,
+   6771.05
+  ],
+  "fate": "not_a_notehead:taller_than_a_filled_head",
+  "members": [
+   "glyph/5/1/12/3/3"
+  ]
+ },
+ {
+  "file": "brahms_08.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/6/0/0/0/31",
+  "page": 6,
+  "box": [
+   703.99609375,
+   516.01953125,
+   737.8544921875,
+   536.85546875
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/6/0/0/0/31"
+  ]
+ },
+ {
+  "file": "brahms_09.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/10/0/4/0/16",
+  "page": 10,
+  "box": [
+   718.22265625,
+   1636.83935546875,
+   746.0791015625,
+   1662.7060546875
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/10/0/4/0/16"
+  ]
+ },
+ {
+  "file": "brahms_10.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/10/1/6/1/2",
+  "page": 10,
+  "box": [
+   1615.4970703125,
+   5292.36865234375,
+   1650.65087890625,
+   5323.74560546875
+  ],
+  "fate": "relocation_value_disagrees_with_its_chord",
+  "members": [
+   "glyph/10/1/6/1/2"
+  ]
+ },
+ {
+  "file": "brahms_11.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/10/1/6/3/19",
+  "page": 10,
+  "box": [
+   2940.94140625,
+   5341.791015625,
+   2955.6044921875,
+   5356.03515625
+  ],
+  "fate": "not_a_notehead:is_a_dot",
+  "members": [
+   "glyph/10/1/6/3/19"
+  ]
+ },
+ {
+  "file": "brahms_12.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/10/1/7/6/6",
+  "page": 10,
+  "box": [
+   4716.32,
+   5430.0,
+   4746.0125,
+   5465.2425
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/10/1/7/6/6"
+  ]
+ },
+ {
+  "file": "brahms_13.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/12/0/4/0/12",
+  "page": 12,
+  "box": [
+   798.46484375,
+   1298.296875,
+   828.611328125,
+   1337.34375
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/12/0/4/0/12"
+  ]
+ },
+ {
+  "file": "brahms_14.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/13/0/5/4/11",
+  "page": 13,
+  "box": [
+   2669.2,
+   1857.8,
+   2710.175,
+   1880.625
+  ],
+  "fate": "relocation_inside_owner_view",
+  "members": [
+   "glyph/13/0/5/4/11"
+  ]
+ },
+ {
+  "file": "brahms_15.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/13/1/1/4/27",
+  "page": 13,
+  "box": [
+   2626.0225,
+   4429.48,
+   2660.9025,
+   4460.0
+  ],
+  "fate": "relocation_inside_owner_view",
+  "members": [
+   "glyph/13/1/1/4/27"
+  ]
+ },
+ {
+  "file": "brahms_16.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/14/0/6/2/6",
+  "page": 14,
+  "box": [
+   2164.725,
+   1991.625,
+   2184.8,
+   2007.3
+  ],
+  "fate": "not_a_notehead:is_a_dot",
+  "members": [
+   "glyph/14/0/6/2/6"
+  ]
+ },
+ {
+  "file": "brahms_17.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/16/0/4/8/15",
+  "page": 16,
+  "box": [
+   3867.075,
+   1401.95,
+   3905.025,
+   1437.975
+  ],
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "members": [
+   "glyph/16/0/4/8/15"
+  ]
+ },
+ {
+  "file": "brahms_18.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/17/0/4/3/11",
+  "page": 17,
+  "box": [
+   3234.14453125,
+   1284.162109375,
+   3264.294921875,
+   1304.1455078125
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/17/0/4/3/11"
+  ]
+ },
+ {
+  "file": "brahms_19.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/18/0/2/1/27",
+  "page": 18,
+  "box": [
+   1979.09326171875,
+   1117.91064453125,
+   2011.04150390625,
+   1139.91943359375
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/18/0/2/1/27"
+  ]
+ },
+ {
+  "file": "brahms_20.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/18/0/10/0/24",
+  "page": 18,
+  "box": [
+   993.865234375,
+   2986.8251953125,
+   1026.701171875,
+   3004.611328125
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/18/0/10/0/24"
+  ]
+ },
+ {
+  "file": "brahms_21.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/18/1/6/3/1",
+  "page": 18,
+  "box": [
+   3016.825,
+   5192.0,
+   3044.6,
+   5215.1
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/18/1/6/3/1"
+  ]
+ },
+ {
+  "file": "brahms_22.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/19/0/5/0/18",
+  "page": 19,
+  "box": [
+   787.8818359375,
+   1620.0,
+   814.65869140625,
+   1637.55859375
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/19/0/5/0/18"
+  ]
+ },
+ {
+  "file": "brahms_23.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/21/1/0/0/11",
+  "page": 21,
+  "box": [
+   732.873046875,
+   3940.1015625,
+   763.8359375,
+   3957.26171875
+  ],
+  "fate": "not_a_notehead:stem_end_ink_claimed",
+  "members": [
+   "glyph/21/1/0/0/11"
+  ]
+ },
+ {
+  "file": "brahms_24.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/22/0/0/0/17",
+  "page": 22,
+  "box": [
+   789.01953125,
+   431.931640625,
+   822.017578125,
+   449.79296875
+  ],
+  "fate": "not_a_notehead:stem_end_ink_claimed",
+  "members": [
+   "glyph/22/0/0/0/17"
+  ]
+ },
+ {
+  "file": "brahms_25.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/22/1/2/12/6",
+  "page": 22,
+  "box": [
+   5123.92,
+   4881.92,
+   5169.84,
+   4912.44
+  ],
+  "fate": "relocation_inside_owner_view",
+  "members": [
+   "glyph/22/1/2/12/6"
+  ]
+ },
+ {
+  "file": "brahms_26.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/23/0/6/0/2",
+  "page": 23,
+  "box": [
+   1002.810546875,
+   2014.859375,
+   1040.4189453125,
+   2044.8701171875
+  ],
+  "fate": "relocation_value_disagrees_with_its_chord",
+  "members": [
+   "glyph/23/0/6/0/2"
+  ]
+ },
+ {
+  "file": "brahms_27.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/24/0/12/0/18",
+  "page": 24,
+  "box": [
+   964.34228515625,
+   3325.0,
+   994.39208984375,
+   3352.35302734375
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/24/0/12/0/18"
+  ]
+ },
+ {
+  "file": "brahms_28.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/24/0/13/5/2",
+  "page": 24,
+  "box": [
+   3833.15,
+   3519.2775,
+   3865.0625,
+   3548.415
+  ],
+  "fate": "relocation_not_a_head_by_ink",
+  "members": [
+   "glyph/24/0/13/5/2"
+  ]
+ },
+ {
+  "file": "brahms_29.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/24/0/13/1/17",
+  "page": 24,
+  "box": [
+   1856.0974999999999,
+   3558.1275,
+   1889.12,
+   3576.9975
+  ],
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "members": [
+   "glyph/24/0/13/1/17"
+  ]
+ },
+ {
+  "file": "brahms_30.png",
+  "plate": "brahms",
+  "cause": "other",
+  "glyph": "glyph/26/0/0/8/7",
+  "page": 26,
+  "box": [
+   5240.35,
+   730.0250000000001,
+   5268.125,
+   747.075
+  ],
+  "fate": "relocation_on_another_mark",
+  "members": [
+   "glyph/26/0/0/8/7"
+  ]
+ }
+]
