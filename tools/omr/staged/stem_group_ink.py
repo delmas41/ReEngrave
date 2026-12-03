@@ -76,3 +76,42 @@ def direction_by_ink(stem_box: Sequence[float], boxes: Sequence[Sequence[float]]
     top = min(float(b[1]) for b in boxes)
     bottom = max(float(b[1]) + float(b[3]) for b in boxes)
     return "up" if (top - sy) > ((sy + sh) - bottom) else "down"
+
+
+# ── ROADMAP 2.386 r3 (flag `OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`, default OFF): A STEM THAT ENDS WITHIN ITS HEADS TELLS NO DIRECTION ─────────────────
+#
+# CAUSE (the 25 heads whose verdict and ink disagree, 15 left after the group-by-ink rule): the finder's stem box stops at the end heads of its chord (or
+# double stop) -- it runs from the top head's top to the bottom head's bottom and no further, Brahms p16 0/10/2/5: above the group -0.01 sp, below
+# -0.23 sp. `transcribe._stem_direction` compares "above" with "below" and answers up where above is the larger, so two numbers that are both zero
+# within the scan's noise still give an answer ("up", whichever is the less negative): a fallback that turns "cannot tell" into an answer (rule 8).
+# MEASURED on the step-0 rows, in staff spaces past the group's extent: ties (both ends) -0.65..+0.03 on 15 heads (up to 0.55 on one); a stem that
+# really leaves its heads runs past them by 0.90 sp or more on every other head (0.90, 0.93, 1.13, 1.20, ...). Nothing between 0.55 and 0.90; the cut
+# sits between them and NARROWS ONLY (this is a number from two plates, CLAUDE section 4).
+#
+# THE RULE, as a musician says it: a stem tells which way it runs by where it goes past the heads on it. A stem that ends where its heads end tells
+# nothing -- the head's stem is then found by its ink, whichever end the free tip is.
+# NEVER: where the stem runs a clear space past its heads either way, the old answer stands unchanged; this only ever turns an answer into "cannot tell",
+# never "cannot tell" into an answer, and it writes no value.
+ENV_OVERHANG = "OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG"
+#: staff spaces a stem must run past the heads on it (either end) to tell its direction; between the measured tie (<= 0.55) and real overhang (>= 0.90).
+OVERHANG_MIN_SPACES = 0.7
+
+
+def overhang_enabled() -> bool:
+    """`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG` (ROADMAP 2.386 r3), default OFF (1/true/yes/on). ADJUDICATE (`Q.STEM_DIRECTION`)."""
+    return os.environ.get(ENV_OVERHANG, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def space_of(strokes: Sequence[BS.StrokeView]) -> float:
+    """The cell's staff space in canonical px (the median over its strokes' own); 0.0 where none is filed."""
+    sp = sorted(s.space_px for s in strokes if s.space_px > 0)
+    return sp[len(sp) // 2] if sp else 0.0
+
+
+def runs_past(stem_box: Sequence[float], boxes: Sequence[Sequence[float]], space_px: float) -> bool:
+    """Does the stem run past the heads on it, at either end, by at least `OVERHANG_MIN_SPACES`? (x, y, w, h) boxes."""
+    sy, sh = float(stem_box[1]), float(stem_box[3])
+    top = min(float(b[1]) for b in boxes)
+    bottom = max(float(b[1]) + float(b[3]) for b in boxes)
+    above, below = (top - sy) / space_px, ((sy + sh) - bottom) / space_px
+    return max(above, below) >= OVERHANG_MIN_SPACES

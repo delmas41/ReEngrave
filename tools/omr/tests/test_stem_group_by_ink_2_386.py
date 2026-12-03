@@ -130,14 +130,14 @@ def test_the_flag_is_off_by_default(monkeypatch):
     assert G.enabled()
 
 
-# -- the wiring: the real `Q.STEM_DIRECTION` decision on the real rows of the control cell, flag OFF then ON ---------------------------------------
-def _direction(monkeypatch, on):
+# -- the wiring: the real `Q.STEM_DIRECTION` decision on the real rows of a control cell, flags OFF then ON ------------------------------------------
+def _direction(monkeypatch, on, key=CASE, cellid=(6, 0, 7, 0), glyph=2, env=G.ENV):
     from tools.omr.staged import adjudicate, adjudicators, record as R  # noqa: F401
-    monkeypatch.setenv(G.ENV, "1" if on else "0")
+    monkeypatch.setenv(env, "1" if on else "0")
     log = R.Log()
-    page, a, b, c = 6, 0, 7, 0
+    page, a, b, c = cellid
     cell = R.cell(page, a, b, c)
-    for r in FIX[CASE]:
+    for r in FIX[key]:
         n = int(r["subject"].split("/")[-1]) if r["quantity"] != "stem" else 0
         if r["quantity"] == "stem":
             log.observe(cell, R.Q.STEM, tuple(r["value"]), reader=R.READERS.CV_LINES, frame="cell:0", **(r.get("detail") or {}))
@@ -148,7 +148,7 @@ def _direction(monkeypatch, on):
             log.observe(R.glyph(page, a, b, c, n), R.Q.STROKE, r["value"], reader=R.READERS.CV_LINES, frame="cell:0", **r["detail"])
     log.freeze()
     adjudicate._ensure_decisions()
-    return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[R.Q.STEM_DIRECTION], R.glyph(page, a, b, c, 2))
+    return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[R.Q.STEM_DIRECTION], R.glyph(page, a, b, c, glyph))
 
 
 def test_wired_off_reads_up_on_reads_down(monkeypatch):
@@ -156,3 +156,27 @@ def test_wired_off_reads_up_on_reads_down(monkeypatch):
     assert off.value == "up"                      # the cause: the box group
     on = _direction(monkeypatch, on=True)
     assert on.value == "down" and on.detail["group_by_ink"]["dropped"]
+
+
+# -- r3: a stem that ends within its heads tells no direction (`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`) ---------------------------------------------
+B16 = dict(key="brahms:16/0/10/2", cellid=(16, 0, 10, 2), glyph=5, env=G.ENV_OVERHANG)     # OURS: the stem runs top head to bottom head, no further
+
+
+def test_a_stem_ending_in_its_heads_is_off_up_on_cannot_tell(monkeypatch):
+    off = _direction(monkeypatch, on=False, **B16)
+    assert off.value == "up"                      # the cause: "above" -0.01 sp beats "below" -0.23 sp, an answer from two zeros
+    on = _direction(monkeypatch, on=True, **B16)
+    assert on.outcome.name == "ABSTAINED" and on.reason == "stem_ends_in_its_heads"
+
+
+def test_a_stem_that_leaves_its_heads_keeps_its_answer(monkeypatch):
+    monkeypatch.setenv(G.ENV, "1")                # the heads by ink, as the rule is meant to run (by box the wide stray box makes a tie)
+    for kw in (dict(), dict(key="brahms:10/1/2/3", cellid=(10, 1, 2, 3), glyph=9)):
+        off = _direction(monkeypatch, on=False, env=G.ENV_OVERHANG, **kw)
+        on = _direction(monkeypatch, on=True, env=G.ENV_OVERHANG, **kw)
+        assert on.value == off.value and on.reason == off.reason
+
+
+def test_the_overhang_flag_is_off_by_default(monkeypatch):
+    monkeypatch.delenv(G.ENV_OVERHANG, raising=False)
+    assert not G.overhang_enabled()

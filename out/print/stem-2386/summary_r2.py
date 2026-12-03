@@ -1,4 +1,4 @@
-"""2.386 r2: OFF vs ON of OMR_STEM_GROUP_BY_INK on the pages run_r2.sh read -> SUMMARY (small).
+"""2.386 r2: OFF vs each ON arm (grp = OMR_STEM_GROUP_BY_INK, ovh = OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG, both) on the pages run_r2.sh read -> SUMMARY (small).
     python3 out/print/stem-2386/summary_r2.py RAWDIR OUT_SUMMARY.txt PLATE:PAGE [...]
 Per page: notes gained / lost / changed by kind (one line per changed glyph), and the judged tiles that went right -> wrong (must be 0)."""
 import collections
@@ -25,15 +25,15 @@ def judged(plate, rec, js):
 
 
 total_rw = 0
-for pp in pages:
+for pp, arm in [(pp, arm) for pp in pages for arm in ("grp", "ovh", "both")]:
     plate, page = pp.split(":")
     a = raw / ("%s-p%s-off" % (plate, page))
-    b = raw / ("%s-p%s-on" % (plate, page))
+    b = raw / ("%s-p%s-%s" % (plate, page, arm))
     try:
         A = json.loads(pathlib.Path(str(a) + ".notes.json").read_text())
         B = json.loads(pathlib.Path(str(b) + ".notes.json").read_text())
     except OSError:
-        lines.append("%s p%s: MISSING (an arm did not finish)" % (plate, page))
+        lines.append("%s p%s [%s]: MISSING (an arm did not finish)" % (plate, page, arm))
         continue
     gained, lost, changed = collections.Counter(), collections.Counter(), collections.Counter()
     rows = []
@@ -50,14 +50,14 @@ for pp in pages:
             changed["%s->%s" % (wa[0], wb[0])] += 1
         rows.append("    %s  %s -> %s" % (g, wa or "-", wb or "-"))
     ja = judged(plate, str(a) + ".record.json", raw / ("%s-p%s-off.judged.json" % (plate, page)))
-    jb = judged(plate, str(b) + ".record.json", raw / ("%s-p%s-on.judged.json" % (plate, page)))
+    jb = judged(plate, str(b) + ".record.json", raw / ("%s-p%s-%s.judged.json" % (plate, page, arm)))
     rw = []
     if ja is not None and jb is not None:
         rw = [k for k in ja if ja[k] == "right" and jb.get(k) == "wrong"]
         fixed = [k for k in ja if ja[k] == "wrong" and jb.get(k) == "right"]
     total_rw += len(rw)
-    lines.append("%s p%s: gained %s  lost %s  changed %s   judged right->wrong %s  wrong->right %s" % (
-        plate, page, dict(gained), dict(lost), dict(changed), len(rw) if ja is not None else "n/a (score failed)",
+    lines.append("%s p%s [%s]: gained %s  lost %s  changed %s   judged right->wrong %s  wrong->right %s" % (
+        plate, page, arm, dict(gained), dict(lost), dict(changed), len(rw) if ja is not None else "n/a (score failed)",
         len(fixed) if ja is not None and jb is not None else "n/a"))
     lines += rows
     lines += ["    judged right->wrong: %s" % k for k in rw]

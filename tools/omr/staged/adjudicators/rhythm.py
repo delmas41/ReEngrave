@@ -8604,6 +8604,9 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
     if not group:
         group = [_Shim(*head_box)]
     boxed = _legacy_stems._stem_direction(_Shim(sx, sy, sw, sh), group)
+    answer = boxed
+    used_boxes = [_xywh_head(h.value) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))] or [tuple(head_box)]
+    views = None
     if ev is not None and len(group) > 1 and _SGI.enabled():
         # ROADMAP 2.386 (`OMR_STEM_GROUP_BY_INK`, default OFF): the heads on a stem are the heads its INK touches, never the heads its box overlaps.
         views = _stroke_views(ev, cell)
@@ -8611,11 +8614,19 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
         keep = _SGI.heads_on_this_stem(views, head_box, pairs) if views else None
         if keep is not None:
             by_key = dict(pairs)
-            ink = _SGI.direction_by_ink((sx, sy, sw, sh), [by_key[k] for k in keep])
+            used_boxes = [by_key[k] for k in keep]
+            answer = _SGI.direction_by_ink((sx, sy, sw, sh), used_boxes)
             if note is not None:
-                note.update({"boxes": boxed, "ink": ink, "dropped": sorted(str(k) for k in by_key if k not in keep)})
-            return ink
-    return boxed
+                note.update({"boxes": boxed, "ink": answer, "dropped": sorted(str(k) for k in by_key if k not in keep)})
+    if ev is not None and _SGI.overhang_enabled():
+        # ROADMAP 2.386 (`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`, default OFF): a stem tells its direction only where it runs past the heads on it.
+        views = _stroke_views(ev, cell) if views is None else views
+        sp = _SGI.space_of(views)
+        if sp and not _SGI.runs_past((sx, sy, sw, sh), used_boxes, sp):
+            if note is not None:
+                note["ends_in_its_heads"] = True
+            return ""
+    return answer
 
 
 def _on_beam(head_box, beam) -> bool:
@@ -8791,7 +8802,7 @@ def _stems_on(head_box, stems):
     wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
-             "no_evidence", "stem_readers_disagree", "page_stem"),
+             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -8883,6 +8894,9 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
         # the stroke reading (engraving side + which end stands in the head) and the stem's projection onto the heads it carries disagree
         return Ruling.abstain("stem_readers_disagree", used=tuple(used), n_stems=len(mine), answers=sorted(answers | set(stem_info["directions"])),
                               stems_from_strokes=stem_info)
+    if "" in answers:
+        # 2.386 (`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`): the stem ends within its heads, so the boxes cannot say which way it runs (rule 8)
+        return Ruling.abstain("stem_ends_in_its_heads", used=tuple(used), n_stems=len(mine), group_by_ink=ink_group)
     if len(answers) != 1:
         # ⚠️ ABSTAIN RATHER THAN VOTE. A head met by two stems pointing
         # opposite ways is exactly the divisi/double-stop ambiguity this
