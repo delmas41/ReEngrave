@@ -1,0 +1,170 @@
+READOUT DIFF at GATHER + ADJUDICATE   20261130-night=/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/beethoven5-litolff-mvt1-whole-20261130-night.record.json
+                                      20261202-night=/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/beethoven5-litolff-mvt1-whole-20261202-night.record.json
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! PROVENANCE: the two records differ in
+!!   code      commit: 20261130-night='56e73392780cb4d07b5ed4301c4ed6589a95fa14'  20261202-night='9d71ce4907e7c2c214f3b739ded0b805af8b1c71'
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+== family (other classes): gathered 20261130-night 15168 / 20261202-night 15168; matched 15168 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   classes no export family claims: {'ledgerLine': 7659, 'staff': 2600, 'beam': 2563, 'arpeggiato': 1900, 'flag8thUp': 170, 'flag8thDown': 101, 'stem': 78, 'brace': 43} ...
+   ADJUDICATE ledger_is_not_a_ledger: 0 of 7659 changed answer, 1 same answer by another reason
+
+== family accidental: gathered 20261130-night 1511 / 20261202-night 1511; matched 1511 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   ADJUDICATE status 20261130-night -> 20261202-night: {'kept -> refused': 17, 'given_away -> refused': 1}
+   ADJUDICATE accidental_is_not_an_accidental: 18 of 1511 changed answer, 13 same answer by another reason
+          18  decided:false -> decided:true
+   ADJUDICATE accidental_owner: 1 of 1390 changed answer, 8 same answer by another reason
+           1  decided:"glyph/6/0/8/0/3" -> abstained:null
+   e.g. accidental_is_not_an_accidental: glyph/2/1/7/11/6 ~ glyph/2/1/7/11/6, glyph/2/1/7/12/5 ~ glyph/2/1/7/12/5, glyph/3/0/10/5/6 ~ glyph/3/0/10/5/6, glyph/3/1/7/9/2 ~ glyph/3/1/7/9/2, glyph/4/0/2/1/4 ~ glyph/4/0/2/1/4
+   e.g. accidental_owner: glyph/6/0/8/0/1 ~ glyph/6/0/8/0/1
+
+== family articulation: gathered 20261130-night 21 / 20261202-night 21; matched 21 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family clef: gathered 20261130-night 505 / 20261202-night 505; matched 505 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family dot: gathered 20261130-night 619 / 20261202-night 619; matched 619 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   ADJUDICATE dot_role: 0 of 619 changed answer, 2 same answer by another reason
+
+== family dynamic: gathered 20261130-night 1602 / 20261202-night 1602; matched 1602 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family fermata: gathered 20261130-night 178 / 20261202-night 178; matched 178 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family key: gathered 20261130-night 540 / 20261202-night 540; matched 540 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family note: gathered 20261130-night 12039 / 20261202-night 12039; matched 12039 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   ADJUDICATE status 20261130-night -> 20261202-night: {'kept -> refused': 26, 'abstained -> refused': 2, 'narrowed -> refused': 2, 'given_away -> refused': 1}
+   ADJUDICATE duration: 31 of 12039 changed answer, 2 same answer by another reason
+          16  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> abstained:null
+           6  narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.... -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0}
+           2  abstained:null -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0}
+           2  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1....
+           2  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "written": 0.5}
+           1  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> decided:{"beam_levels": 2, "beats": 0.25, "dots": 0, "written": 0.25}
+           1  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h... -> abstained:null
+           1  narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.... -> abstained:null
+   ADJUDICATE glyph_owner: 0 of 4616 changed answer, 6 same answer by another reason
+   ADJUDICATE head_stem: 268 of 12039 changed answer, 117 same answer by another reason
+         266  abstained:null -> decided:"<row>"
+           2  decided:"<row>" -> abstained:null
+   ADJUDICATE notehead_is_an_eighth_rest: 0 of 321 changed answer, 2 same answer by another reason
+   ADJUDICATE notehead_is_not_a_notehead: 75 of 12039 changed answer, 43 same answer by another reason
+          68  decided:false -> decided:true
+           5  narrowed:[false, true] -> decided:true
+           2  abstained:null -> decided:true
+   ADJUDICATE stem_value: 93 of 12039 changed answer, 206 same answer by another reason
+          53  abstained:null -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b...
+          17  abstained:null -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b...
+          11  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h... -> abstained:null
+           4  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b... -> abstained:null
+           4  decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b... -> abstained:null
+           4  abstained:null -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h...
+   e.g. notehead_is_not_a_notehead: glyph/1/0/0/15/1 ~ glyph/1/0/0/15/1, glyph/1/0/5/4/1 ~ glyph/1/0/5/4/1, glyph/2/0/0/11/2 ~ glyph/2/0/0/11/2, glyph/2/0/7/3/4 ~ glyph/2/0/7/3/4, glyph/2/0/7/4/12 ~ glyph/2/0/7/4/12
+   e.g. head_stem: glyph/1/0/7/11/3 ~ glyph/1/0/7/11/3, glyph/1/0/9/0/10 ~ glyph/1/0/9/0/10, glyph/2/0/0/5/3 ~ glyph/2/0/0/5/3, glyph/2/0/3/4/8 ~ glyph/2/0/3/4/8, glyph/2/0/5/1/2 ~ glyph/2/0/5/1/2
+   e.g. stem_value: glyph/2/0/5/1/2 ~ glyph/2/0/5/1/2, glyph/2/0/5/1/5 ~ glyph/2/0/5/1/5, glyph/2/1/3/9/1 ~ glyph/2/1/3/9/1, glyph/2/1/3/9/4 ~ glyph/2/1/3/9/4, glyph/2/1/5/13/1 ~ glyph/2/1/5/13/1
+   e.g. duration: glyph/2/0/7/4/5 ~ glyph/2/0/7/4/5, glyph/2/1/3/3/3 ~ glyph/2/1/3/3/3, glyph/3/0/9/0/4 ~ glyph/3/0/9/0/4, glyph/3/0/9/0/5 ~ glyph/3/0/9/0/5, glyph/4/0/8/0/5 ~ glyph/4/0/8/0/5
+
+== family ornament: gathered 20261130-night 3 / 20261202-night 3; matched 3 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family rest: gathered 20261130-night 2980 / 20261202-night 2980; matched 2980 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   ADJUDICATE status 20261130-night -> 20261202-night: {'kept -> refused': 2, 'narrowed -> refused': 1}
+   ADJUDICATE duration: 3 of 2980 changed answer
+           3  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "is_rest": true... -> abstained:null
+   ADJUDICATE rest_is_not_a_rest: 3 of 2980 changed answer, 58 same answer by another reason
+           3  decided:false -> decided:true
+   e.g. rest_is_not_a_rest: glyph/3/1/2/0/4 ~ glyph/3/1/2/0/4, glyph/4/1/0/12/16 ~ glyph/4/1/0/12/16, glyph/5/0/3/12/7 ~ glyph/5/0/3/12/7
+   e.g. duration: glyph/4/1/0/12/16 ~ glyph/4/1/0/12/16, glyph/7/0/0/14/0 ~ glyph/7/0/0/14/0, glyph/10/1/8/14/4 ~ glyph/10/1/8/14/4
+
+== family slur: gathered 20261130-night 1989 / 20261202-night 1989; matched 1989 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   ADJUDICATE arc_kind: 4 of 1989 changed answer
+           4  decided:"slur" -> decided:"tie"
+   ADJUDICATE tie_pair: 4 of 1989 changed answer
+           3  abstained:null -> decided:{"start": "glyph/3/0/1/1/3", "stop": "glyph/3/0/1/2/2"}
+           1  abstained:null -> decided:{"start": "glyph/3/0/4/1/4", "stop": "glyph/3/0/4/2/3"}
+   e.g. arc_kind: glyph/3/0/0/1/0 ~ glyph/3/0/0/1/0, glyph/3/0/0/2/13 ~ glyph/3/0/0/2/13, glyph/3/0/1/2/7 ~ glyph/3/0/1/2/7, glyph/3/0/4/2/8 ~ glyph/3/0/4/2/8
+   e.g. tie_pair: glyph/3/0/0/1/0 ~ glyph/3/0/0/1/0, glyph/3/0/0/2/13 ~ glyph/3/0/0/2/13, glyph/3/0/1/2/7 ~ glyph/3/0/1/2/7, glyph/3/0/4/2/8 ~ glyph/3/0/4/2/8
+
+== family tie: gathered 20261130-night 1523 / 20261202-night 1523; matched 1523 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+   ADJUDICATE arc_kind: 3 of 1523 changed answer
+           3  decided:"slur" -> decided:"tie"
+   ADJUDICATE tie_pair: 2 of 1523 changed answer, 3 same answer by another reason
+           1  abstained:null -> decided:{"start": "glyph/3/0/1/1/3", "stop": "glyph/3/0/1/2/2"}
+           1  abstained:null -> decided:{"start": "glyph/3/0/4/1/4", "stop": "glyph/3/0/4/2/3"}
+   e.g. arc_kind: glyph/3/0/1/1/1 ~ glyph/3/0/1/1/1, glyph/3/0/4/1/1 ~ glyph/3/0/4/1/1, glyph/12/0/2/4/8 ~ glyph/12/0/2/4/8
+   e.g. tie_pair: glyph/3/0/1/1/1 ~ glyph/3/0/1/1/1, glyph/3/0/4/1/1 ~ glyph/3/0/4/1/1
+
+== family time: gathered 20261130-night 84 / 20261202-night 84; matched 84 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family tuplet: gathered 20261130-night 12 / 20261202-night 12; matched 12 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== family wedge: gathered 20261130-night 1 / 20261202-night 1; matched 1 (0 in another bar); only 20261130-night 0, only 20261202-night 0
+
+== staves, bars, systems (ADJUDICATE, by key)
+   dynamic_anchor: 1 of 331 changed
+        staff/15/1/0: decided:[{"anchor": "glyph/15/1/0/5/6", "anchor_cell": 5, "carrier": "notehead", "detected_in_cell": 5, "letters": ["... -> decided:[{"anchor": "glyph/15/1/0/5/7", "anchor_cell": 5, "carrier": "notehead", "detected_in_cell": 5, "letters": ["...
+   key_change: 17 of 17 changed
+        system/3/0: none -> abstained:null
+        system/5/0: none -> abstained:null
+        system/5/1: none -> abstained:null
+   key_signature: 2 of 331 changed
+        staff/7/1/8: abstained:null -> decided:-3
+        staff/12/0/2: abstained:null -> decided:-1
+   page_arc_binding: 8 of 16 changed
+        page/5: decided:{"abstained": 65, "not_witnessed": 0, "runs": 121, "written": 56} -> decided:{"abstained": 61, "not_witnessed": 0, "runs": 121, "written": 60}
+        page/6: decided:{"abstained": 20, "not_witnessed": 0, "runs": 55, "written": 35} -> decided:{"abstained": 19, "not_witnessed": 0, "runs": 55, "written": 36}
+        page/7: decided:{"abstained": 17, "not_witnessed": 0, "runs": 31, "written": 14} -> decided:{"abstained": 15, "not_witnessed": 0, "runs": 31, "written": 16}
+   part_key: 1 of 1 changed
+        document: decided:{"changes": [], "document": [{"fifths": -3, "from": null, "read": 214, "rows": 214, "support": 207, "tally": ... -> decided:{"changes": [], "document": [{"fifths": -3, "from": null, "read": 215, "rows": 215, "support": 209, "tally": ...
+   stroke_owner: 135 of 5343 changed
+        cell/1/0/0/0: decided:{"contested": [], "owned": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, "...+42 more"]} -> decided:{"contested": [], "owned": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, "...+36 more"]}
+        cell/1/0/2/0: decided:{"contested": [], "owned": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, "...+20 more"]} -> decided:{"contested": [], "owned": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, "...+19 more"]}
+        cell/1/0/3/0: decided:{"contested": [], "owned": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, "...+21 more"]} -> decided:{"contested": [], "owned": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 13, 14, 15, 17, 23, "...+18 more"]}
+   voices: 5 of 5343 changed
+        cell/3/1/0/8: decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[1, 2, 4, 9]]} -> decided:{"n_voices": 2, "rest_own_voice": [9], "rests_displaced_by_position": {"9": "lower"}, "rests_in_every_voice":...
+        cell/4/1/3/3: decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[0, 3, 5, 6, 8, 9, ... -> decided:{"n_voices": 2, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[0, 3, 5, 6, 8, 9, ...
+        cell/11/0/0/9: decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[1, 3, 6, 8]]} -> decided:{"n_voices": 2, "rest_own_voice": [6], "rests_displaced_by_position": {"6": "lower"}, "rests_in_every_voice":...
+   (bar-level values that NAME glyph indexes (event, voices) change whenever the detector's output order changes; read the glyph lines above for what moved)
+
+== matched glyphs that changed (40 shown of 394)
+   glyph/1/0/0/15/1 ~ glyph/1/0/0/15/1 (iou 1.0): notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/1/0/5/4/1 ~ glyph/1/0/5/4/1 (iou 1.0): notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/1/0/7/11/3 ~ glyph/1/0/7/11/3 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/1/0/9/0/10 ~ glyph/1/0/9/0/10 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/0/5/3 ~ glyph/2/0/0/5/3 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/0/11/2 ~ glyph/2/0/0/11/2 (iou 1.0): notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/2/0/3/4/8 ~ glyph/2/0/3/4/8 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/5/1/2 ~ glyph/2/0/5/1/2 (iou 1.0): head_stem: abstained:null -> decided:"<row>"; stem_value: abstained:null -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b...
+   glyph/2/0/5/1/5 ~ glyph/2/0/5/1/5 (iou 1.0): head_stem: abstained:null -> decided:"<row>"; stem_value: abstained:null -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b...
+   glyph/2/0/6/1/6 ~ glyph/2/0/6/1/6 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/7/3/4 ~ glyph/2/0/7/3/4 (iou 1.0): status kept -> refused; notehead_is_not_a_notehead: narrowed:[false, true] -> decided:true
+   glyph/2/0/7/4/1 ~ glyph/2/0/7/4/1 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/7/4/2 ~ glyph/2/0/7/4/2 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/7/4/3 ~ glyph/2/0/7/4/3 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/7/4/5 ~ glyph/2/0/7/4/5 (iou 1.0): duration: abstained:null -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0}
+   glyph/2/0/7/4/8 ~ glyph/2/0/7/4/8 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/0/7/4/12 ~ glyph/2/0/7/4/12 (iou 1.0): status kept -> refused; notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/2/0/10/15/6 ~ glyph/2/0/10/15/6 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/1/5/7 ~ glyph/2/1/1/5/7 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/3/1/3 ~ glyph/2/1/3/1/3 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/3/3/3 ~ glyph/2/1/3/3/3 (iou 1.0): status kept -> refused; duration: decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> abstained:null; notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/2/1/3/4/8 ~ glyph/2/1/3/4/8 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/3/9/1 ~ glyph/2/1/3/9/1 (iou 1.0): head_stem: abstained:null -> decided:"<row>"; stem_value: abstained:null -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b...
+   glyph/2/1/3/9/4 ~ glyph/2/1/3/9/4 (iou 1.0): head_stem: abstained:null -> decided:"<row>"; stem_value: abstained:null -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b...
+   glyph/2/1/5/13/1 ~ glyph/2/1/5/13/1 (iou 1.0): head_stem: abstained:null -> decided:"<row>"; stem_value: abstained:null -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b...
+   glyph/2/1/5/13/2 ~ glyph/2/1/5/13/2 (iou 1.0): head_stem: abstained:null -> decided:"<row>"; stem_value: abstained:null -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b...
+   glyph/2/1/6/10/0 ~ glyph/2/1/6/10/0 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/6/14/2 ~ glyph/2/1/6/14/2 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/6/14/5 ~ glyph/2/1/6/14/5 (iou 1.0): head_stem: abstained:null -> decided:"<row>"
+   glyph/2/1/7/11/6 ~ glyph/2/1/7/11/6 (iou 1.0): status kept -> refused; accidental_is_not_an_accidental: decided:false -> decided:true
+   glyph/2/1/7/12/5 ~ glyph/2/1/7/12/5 (iou 1.0): status kept -> refused; accidental_is_not_an_accidental: decided:false -> decided:true
+   glyph/3/0/0/1/0 ~ glyph/3/0/0/1/0 (iou 1.0): arc_kind: decided:"slur" -> decided:"tie"; tie_pair: abstained:null -> decided:{"start": "glyph/3/0/1/1/3", "stop": "glyph/3/0/1/2/2"}
+   glyph/3/0/0/2/13 ~ glyph/3/0/0/2/13 (iou 1.0): arc_kind: decided:"slur" -> decided:"tie"; tie_pair: abstained:null -> decided:{"start": "glyph/3/0/1/1/3", "stop": "glyph/3/0/1/2/2"}
+   glyph/3/0/0/10/2 ~ glyph/3/0/0/10/2 (iou 1.0): notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/3/0/1/1/1 ~ glyph/3/0/1/1/1 (iou 1.0): arc_kind: decided:"slur" -> decided:"tie"; tie_pair: abstained:null -> decided:{"start": "glyph/3/0/1/1/3", "stop": "glyph/3/0/1/2/2"}
+   glyph/3/0/1/2/7 ~ glyph/3/0/1/2/7 (iou 1.0): arc_kind: decided:"slur" -> decided:"tie"; tie_pair: abstained:null -> decided:{"start": "glyph/3/0/1/1/3", "stop": "glyph/3/0/1/2/2"}
+   glyph/3/0/4/1/1 ~ glyph/3/0/4/1/1 (iou 1.0): arc_kind: decided:"slur" -> decided:"tie"; tie_pair: abstained:null -> decided:{"start": "glyph/3/0/4/1/4", "stop": "glyph/3/0/4/2/3"}
+   glyph/3/0/4/2/8 ~ glyph/3/0/4/2/8 (iou 1.0): arc_kind: decided:"slur" -> decided:"tie"; tie_pair: abstained:null -> decided:{"start": "glyph/3/0/4/1/4", "stop": "glyph/3/0/4/2/3"}
+   glyph/3/0/6/0/2 ~ glyph/3/0/6/0/2 (iou 1.0): notehead_is_not_a_notehead: decided:false -> decided:true
+   glyph/3/0/6/13/1 ~ glyph/3/0/6/13/1 (iou 1.0): notehead_is_not_a_notehead: decided:false -> decided:true
+
+563 differences at GATHER + ADJUDICATE (glyphs in one run only + matched glyphs that changed + structural verdicts that changed).

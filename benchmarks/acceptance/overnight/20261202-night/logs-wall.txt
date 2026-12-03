@@ -1,0 +1,2 @@
+wall (summary.txt)   BASE ref origin/main commit 56e73392780cb4d07b5ed4301c4ed6589a95fa14 through infer start 2026-12-01T10:47:10Z  | done 2026-12-01T16:46:10Z
+                     TAG  ref origin/main commit 9d71ce4907e7c2c214f3b739ded0b805af8b1c71 through infer start 2026-12-03T03:45:05Z  | done 2026-12-03T10:24:04Z total_wall_min 398

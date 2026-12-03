@@ -1,0 +1,75 @@
+== commits
+BASE 56e73392780cb4d07b5ed4301c4ed6589a95fa14  TAG 9d71ce4907e7c2c214f3b739ded0b805af8b1c71
+git log --oneline 56e733927..9d71ce490: 234 commits (45 merges, 189 non-merge)
+changed under tools/omr: 115 files changed, 15700 insertions(+), 247 deletions(-)
+files changed by area: tests 70, staged 45
+
+== ROADMAP items named in commit subjects (oldest first; a subject names it, the tree decides whether it is ON)
+  2.338   145213af3 2.369 r2 (d): OMR_ARC_END_AT_REACHED_COLUMN (OFF) -- the two-columns half of 2.338 alone; control Brahms 18 + three that stay refused
+  2.369   bae978d81 lane-2.373: merge origin/main into measure-2.369-2.371
+  2.370   196b95c51 2.370 r2: decided two voices that each fill the same time stay two voices (OMR_DECIDED_VOICES_STAND, OFF); real-bar controls
+  2.371   bae978d81 lane-2.373: merge origin/main into measure-2.369-2.371
+  2.372   993475b3e 2.372 build (OFF): rest value by ink height, notehead box twice a head's height held
+  2.373   bae978d81 lane-2.373: merge origin/main into measure-2.369-2.371
+  2.374   bfdbb7e2d 2.374 WIP (saved by the manager after an accidental interrupt): gap window, clef carry -- unfinished, untested
+  2.375   4fec6f806 lane-2.373: merge origin/main (2.374/2.375 claims, 11-30 DECISIONS)
+  2.376   312a702f2 ROADMAP 2.376 step 0: the clef reader reads the raw page; the barline claim never reaches it; p10's bass clef box holds the repeat dots
+  2.377   6ba9d1a4b ROADMAP 2.377: a hairpin claims its ink before an arc is traced -- claimed
+  2.378   31a06e1e4 ROADMAP 2.378: one map, one order, one bench -- claimed (step 0 read-only count)
+  2.379   796c83200 ROADMAP 2.379: a slur or tie split at a barline is one arc -- claimed
+  2.380   a0c374f34 ROADMAP 2.380 (mid-staff key change) and 2.381 (note length from its own ink) -- claimed
+  2.381   a0c374f34 ROADMAP 2.380 (mid-staff key change) and 2.381 (note length from its own ink) -- claimed
+  2.382   081714de0 ROADMAP 2.382-2.385 claimed (flat is a stem and flag; more deciders on the ink gate; non-notes written as notes; lost-notes census)
+  2.384   5f4b23d06 Sean 2026-12-02: 24-tile sheet (lane 2.384) -- 12 real notes, 3 whole rests, pieces of arcs, f, accidentals
+  2.385   081714de0 ROADMAP 2.382-2.385 claimed (flat is a stem and flag; more deciders on the ink gate; non-notes written as notes; lost-notes census)
+  2.386   be3261aee ROADMAP 2.386 (stem from the page's ink) and 2.387 (a read note is written) claimed
+  2.387   be3261aee ROADMAP 2.386 (stem from the page's ink) and 2.387 (a read note is written) claimed
+  3.04    9834c4ad0 2.372 r3: a quarter rest's straight stroke 3.04 sp is not a stem; a rest's own bar/hook beside it keeps it (judged right->wrong fix)
+  (20 items)
+
+== 'Land' commits (the ones that flip a default)
+  22b03ccc2 Land 2.370 r2 + 2.375: OMR_DECIDED_VOICES_STAND and OMR_CHORD_BY_STEM_INK default ON; flags doc, default test
+  0c56ac3ba Land 2.369 r2+r3: OMR_ARC_SECOND_IS_NOT_BETWEEN, OMR_ARC_END_AT_STEM_INK, OMR_ARC_END_AT_REACHED_COLUMN, OMR_ARC_OWN_END_IS_NOT_A_NOTE default ON; flags doc, default test
+  2f0e161f9 Land 2.374 (rounds 1-3): OMR_GAP_UNREAD_ONLY, OMR_GAP_MATE_MARKED, OMR_CLEF_UNREAD_CARRY, OMR_DOT_HEAD_STEP_BY_CLASS, OMR_UNREAD_CARRY_ACCIDENTAL default ON; flags doc, r
+  01a1c3aab Land 2.372 (rounds 1-3): OMR_REST_VALUE_BY_INK_HEIGHT and OMR_ONE_HEAD_SIZE default ON; flags doc, default test, ROADMAP, version_memory
+  77292d693 Land 2.373 (merge lane-2.373-r3): OMR_INK_OWNER_ASKED and OMR_SLASH_OWNS_ITS_INK default ON; flags doc rows, default test, docstrings
+
+== flag DEFAULTS that differ (same AST scanner on both trees; ON = the default state)
+flag                               BASE     TAG      GATHER? read in (TAG tree)
+OMR_ARC_SECOND_IS_NOT_BETWEEN      absent   ON       no      adjudicators/ownership.py, arc_claim.py
+OMR_BARLINE_INK_FIRST              absent   ON       YES     barline_ink.py, claim_order.py, claim_order_replay.py
+OMR_CHORD_BY_STEM_INK              absent   ON       no      adjudicators/stem_value.py, export.py, stem_ink_join.py
+OMR_CHORD_STEM_COUNT               absent   ON       no      adjudicators/rhythm.py, beam_strokes.py
+OMR_CLEF_UNREAD_CARRY              absent   ON       no      clef_pagewide.py, consequences.py, export.py
+OMR_DECIDED_VOICES_STAND           absent   ON       no      export.py
+OMR_DOT_HEAD_STEP_BY_CLASS         absent   ON       no      adjudicators/aug_dot_join.py
+OMR_FLAT_ON_A_HEAD_IS_ITS_STEM     absent   ON       no      stroke_owner.py
+OMR_GAP_MATE_MARKED                absent   ON       no      export.py
+OMR_GAP_UNREAD_ONLY                absent   ON       no      export.py
+OMR_GATHER_LEDGER                  absent   ON       YES     claim_order_replay.py, gather.py, page_ledger.py
+OMR_HEADER_OWN_INK                 absent   ON       YES     adjudicators/stroke_owner.py, claim_order.py, claim_order_replay.py
+OMR_INK_OWNER_ASKED                absent   ON       no      adjudicators/family_precision.py, adjudicators/notehead_precision.py, adjudicators/rhythm.py
+OMR_KEY_CHANGE_MIDLINE             absent   ON       YES     adjudicate.py, adjudicators/key_change.py, consequences.py
+OMR_ONE_HEAD_SIZE                  absent   ON       no      adjudicators/notehead_precision.py, adjudicators/rhythm.py, export.py
+OMR_REST_VALUE_BY_INK_HEIGHT       absent   ON       no      adjudicators/notehead_precision.py, adjudicators/rhythm.py, export.py
+OMR_SLASH_OWNS_ITS_INK             absent   ON       no      page_tremolo.py
+OMR_UNREAD_CARRY_ACCIDENTAL        absent   ON       no      clef_pagewide.py, consequences.py
+OMR_UNSEEN_STEM_IS_A_GUESS         absent   ON       no      adjudicators/rhythm.py
+OMR_WORD_OWN_INK                   absent   OFF      YES     adjudicators/stroke_owner.py, claim_order.py, gather.py
+(20 flags changed default; 206 flags seen by the scan at BASE, 226 at TAG)
+
+== every OMR_* NAME in non-test source: added since BASE (24) / gone (0)  [catches value flags the scan misses]
+  + OMR_ARC_END_AT_REACHED_COLUMN      staged/page_arc_bind.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: **ON** (roadmap 2.369 r2 (d), landed ON 2026-12-01, Sean "Land it"; set to 0/false/no/off to disable)
+  + OMR_ARC_END_AT_STEM_INK            staged/page_arc_bind.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: **ON** (roadmap 2.369 r2 (b), landed ON 2026-12-01, Sean "Land it"; set to 0/false/no/off to disable)
+  + OMR_ARC_OWN_END_IS_NOT_A_NOTE      staged/page_arc_bind.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: **ON** (roadmap 2.369 r3 (a), landed ON 2026-12-01, Sean "Land it"; set to 0/false/no/off to disable)
+  + OMR_CLAIM_ORDER_FILE               staged/adjudicators/stroke_owner.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: **unset** (a PATH, not a switch: no behaviour flag, no default flip; ROADMAP 2.378 stage 2, 2026-12-01)
+
+blind spot: a flag read through a path the scan cannot parse and already present at BASE is NOT listed even if its default moved.

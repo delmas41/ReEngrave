@@ -1,0 +1,35 @@
+== litolff  (old counter: 327 candidate lost notes; judged marks placed 250 of which {'sheet_box': 106, 'unplaced': 26, 'key_in_window': 52, 'tile_box': 92}; hand-labelled heads 0)
+   record: beethoven5-litolff-mvt1-whole-20261202-night.record.json
+1. CANDIDATE LOST NOTES BY REASON (old count; rated only from Sean's judged marks and his labelled page)
+reason              count  judged note-rate (n)                           est. real  evidenced  kind unknown
+value_undecided       160   82% (n=17: 14 note, 3 not)                    132               14           143
+too_narrow             75   13% (n=15: 2 note, 13 not)                    10                 2            60
+owned_no_twin          12  too few judged to rate (n=0: 0 note, 0 not)    unrated            0            12
+clipped                29  too few judged to rate (n=0: 0 note, 0 not)    unrated            0            29
+other                  51  too few judged to rate (n=0: 0 note, 0 not)    unrated            0            51
+TOTAL                 327  evidenced notes (floor, judged or hand-labelled) 16 | kind unknown (not in the total) 295 | rated estimate 142 + unrated candidates 92
+2. REFUSED BY DESIGN (head boxes; never in the lost-notes total)
+ink_gate_claimed_by    592    4% (n=28: 1 note, 27 not)
+named_non_note        165    0% (n=18: 0 note, 18 not)
+duplicate             770   93% (n=15: 14 note, 1 not)
+3. CONTROL (written boxes: his answers should say note; each not-note is a note the file writes that is not one -- a real fault, not a matching error)
+written              8482   95% (n=135: 128 note, 7 not)
+
+== brahms  (old counter: 517 candidate lost notes; judged marks placed 236 of which {'sheet_box': 107, 'unplaced': 43, 'key_in_window': 65, 'tile_box': 64}; hand-labelled heads 411)
+   record: brahms1-breitkopf-mvt1-whole-20261202-night.record.json
+1. CANDIDATE LOST NOTES BY REASON (old count; rated only from Sean's judged marks and his labelled page)
+reason              count  judged note-rate (n)                           est. real  evidenced  kind unknown
+value_undecided       174   64% (n=11: 7 note, 4 not)                     111                7           163
+clipped                37  too few judged to rate (n=1: 1 note, 0 not)    unrated            1            36
+owned_no_twin          16  too few judged to rate (n=1: 0 note, 1 not)    unrated            0            15
+other                 106  too few judged to rate (n=4: 0 note, 4 not)    unrated            0           102
+too_narrow            180  too few judged to rate (n=9: 0 note, 9 not)    unrated            0           171
+dropped_at_render       4  too few judged to rate (n=0: 0 note, 0 not)    unrated            0             4
+TOTAL                 517  evidenced notes (floor, judged or hand-labelled) 8 | kind unknown (not in the total) 491 | rated estimate 111 + unrated candidates 343
+2. REFUSED BY DESIGN (head boxes; never in the lost-notes total)
+ink_gate_claimed_by   3729    0% (n=39: 0 note, 39 not)
+named_non_note        174    0% (n=14: 0 note, 14 not)
+duplicate             269  too few judged to rate (n=3: 2 note, 1 not)
+3. CONTROL (written boxes: his answers should say note; each not-note is a note the file writes that is not one -- a real fault, not a matching error)
+written             16071   99% (n=150: 148 note, 2 not)
+

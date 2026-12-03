@@ -1,0 +1,8 @@
+overnight 20261202-night, commit 9d71ce4907e7c2c214f3b739ded0b805af8b1c71 (origin/main), through infer
+script: /Users/seanjohnson/Desktop/ReEngrave-measure-raw-1202/night/run_night.sh (regather_20260930.sh recipe, pinned worktree, shared lock)
+lock taken 03:43Z, gathers 03:45Z-10:24Z (2026-12-03), litolff 88 min, brahms 310 min, total wall 398 min; compare 10:24Z-11:32Z
+disk: 66 GB free at start, minimum 12 GB (after the Brahms gather); no abort
+base for compare: 20261130-night. Ranking: tools/omr/staged/lost_notes_rank.py from origin/lane-2.385 (not merged; run from a temporary copy, removed)
+EXPORTED-file counts (MusicXML from compare): litolff <note> 12752 of which rests 3367, tie starts 496, slur starts 259, hairpins 0, dynamics 501, words 774;
+  brahms <note> 24194 of which rests 7967, tie starts 1756, slur starts 996, hairpins 464, dynamics 992, words 1193
+files: README.txt (compare), judged-score-*.txt, lost-notes-rank-table.txt, run-log-tail.txt
