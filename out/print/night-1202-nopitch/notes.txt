@@ -1,0 +1,38 @@
+ROADMAP 2.395 (c) and (d): traces of the 20261202 night, Brahms, STAGED path. Reading only; no gather, no export run.
+Sources: saved records brahms1-breitkopf-mvt1-whole-{20261130,20261202}-night.record.json (read one at a time), the nights' own
+export symbol lists (compare/rank/brahms.tag-all.symbols.json, one note per rg glyph key) and rank/brahms.extract.json (per-head fate, 1202).
+Scripts were run from the session scratchpad; extracts here are small.
+
+(c) no_pitch ON BRAHMS
+ 12-02 record: 0 (pitch decided on all 19486 kept heads; export coverage has no no_pitch fate; lost-notes rank table has no no_pitch row).
+ The "about 65" is the 11-30 night: 67 kept heads with no pitch verdict at all (65 candidate-lost + 2 other), on FOUR staves, all one cause:
+ a clef-shaped mark with its kind unread (or a clef change not yet read) stopped the carry, and EVALUATE went silent after it.
+ Groups, largest first (page/system/staff, heads):
+   p10 s1 staff3 Bassoon   25   barline-touching bass clef after a double bar unread  -> 12-02: read, pitched by restate_pitch (position_and_clef_change). ROADMAP 2.376 (barline ink first, ON 12-01)
+   p2  s1 staff12 Cello    20   real bass clef after the tenor header, kind unread     -> 12-02: INFER carry_clef_past_unread_mark, GUESSED blue, bass picked from the mark's own kind. ROADMAP 2.374(b), ON 12-01
+   p4  s1 staff3 Bassoon   14   same (printed bass clef after a tenor clef)            -> INFER carry, blue. 2.374(b)
+   p3  s0 staff3 Bassoon    8   clef-shaped mark kind unread (C-shaped)                -> INFER carry_clef pick=carried_clef, blue. 2.374(b)
+ By the caller's categories: no clef known 0 (every staff has a header clef); unread key change 0; far head with no ledger count 0
+ (far_head_owner_ledger absent on most, but all had a clef); staff not named 0 (instrument Cello / Bassoon on all); other 67 = unread clef mark mid-staff.
+ 12-02 totals: 42 INFER-pitched (34 mark_read_below_the_bar + 8 carried_clef), 25 restate_pitch.
+ UNVERIFIED: that the 42 INFER pitches are right (2.374 says 23 of 24 judged by Sean written blue; p2/p4 picks bass, plausible on the crops).
+ Crops (orange = the group's heads; left strip = the staff's header clef and key, right = the bars; same staff):
+   p10_s1_staff3_25heads.png, p2_s1_staff12_20heads.png, p4_s1_staff3_14heads.png
+ Per-head table: nopitch_67_20261130.json (glyph, page, system, staff, 11-30 clef verdict, 12-02 pitch, decider, pick).
+
+(d) stem_value not_a_member  +599 (1263 -> 1862)
+ What it counts: adjudicate_stem_value (tools/omr/staged/adjudicators/stem_value.py ~line 1386): the head has a DECIDED head_stem verdict, but is not one
+ of the members of the stem's joined group (the members are only heads whose own verdict joins that stem and that are not refused as non-notes).
+ Net +599 is exact: 599 heads gained it, 0 lost it (all 1263 old ones keep it).
+ By their 11-30 verdict: 569 abstained no_stem (head_stem moved from no_stem to decided stem_by_head_ink, ROADMAP 2.375 OMR_CHORD_BY_STEM_INK, ON between the nights),
+ 14 decided stem_value_from_evidence, 10 lone_head, 4 stem_agrees, 2 narrowed. Those 30 became not_a_member because the head is now REFUSED as a non-note.
+ Of the 569: 298 are owned_by_another_staff copies, 271 are refused ink (barline, too narrow, clipped, duplicate): never notes in either night.
+ REAL BEHAVIOUR OR BOOKKEEPING: bookkeeping for 572 of 599 (written note identical or absent in both nights); it is NOT a 2.381 verdict
+ (2.381 OMR_CHORD_STEM_COUNT / OMR_UNSEEN_STEM_IS_A_GUESS change duration, not this reason). Not bookkeeping for 27: they were WRITTEN on 11-30 and are not written 12-02.
+ Cause of those 27 is NOT stem_value: the head's notehead_is_not_a_notehead verdict flipped false -> true:
+   12 claimed_by:page_claim, 12 claimed_by:accidental, 3 claimed_by:rest  (file not_a_member_27_written_then_gone.json, by glyph id).
+ 13 of the 27 carried absurd pitches on 11-30 (octave 13..16, e.g. B-13, C14, F16): ghosts, their removal is right. The other 14 look like real pitches
+ (E5, A4, C5 eighth blue, G4 half, B4 half, D5 half, D4, C5 ...): possibly real notes lost to a claim; NOT looked at on crops.
+ 20-note check (random, seed 2395, from the 599): sample20_not_a_member.txt. 19 same (written note absent in both nights), 1 differs
+ (glyph/6/1/2/1/10: quarter E5 written 11-30, gone 12-02: claimed_by:accidental).
+ Whole set of 599: 572 same, 27 differ.

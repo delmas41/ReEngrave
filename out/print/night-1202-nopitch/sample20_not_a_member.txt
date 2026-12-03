@@ -1,0 +1,20 @@
+glyph/6/0/7/2/22  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/6/1/2/1/10  1130: stem_value=('decided', 'stem_value_from_evidence') head_stem=one_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=one_stem | written 1130=[('quarter', 'E5', False)] 1202=None DIFF
+glyph/2/1/8/0/3  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/24/0/8/2/1  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/24/1/1/8/5  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/12/1/8/4/0  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/2/1/10/0/21  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/19/0/12/9/3  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/20/1/5/1/4  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/10/0/1/5/18  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/5/1/12/1/5  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/5/0/7/0/6  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/24/1/8/5/1  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/21/0/10/4/8  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/5/1/7/1/9  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/26/0/12/1/8  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/24/1/8/4/0  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/13/0/0/3/13  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/19/1/1/8/1  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
+glyph/4/0/12/2/3  1130: stem_value=('abstained', 'no_stem') head_stem=no_stem | 1202: stem_value=('abstained', 'not_a_member') head_stem=stem_by_head_ink | written 1130=None 1202=None SAME
