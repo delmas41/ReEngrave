@@ -1,0 +1,22 @@
+{
+ "sheet": "changes_12.png",
+ "key": "changes_12.key.json",
+ "asked": "What is the mark inside each orange box?",
+ "answered": "2026-12-03",
+ "by": "Sean",
+ "lane": "2.383 r2/r3, run A (OMR_WORD_OWN_INK=1; OFF vs OMR_INK_GATE_NAMED_INK + OMR_INK_GATE_MORE_DECIDERS), tree 0da24a946",
+ "answers": {
+  "1": "an eighth note",
+  "2": "an eighth note",
+  "3": "a unison eighth note",
+  "4": "2 half note heads a third apart. The box is around both heads",
+  "5": "a quarter note",
+  "6": "I can't tell because the tile cuts off the top, but it looks like an eighth note",
+  "7": "a quarter note rest",
+  "8": "a unison half note. That's actually really tricky and hard to see because the note above it is so low. The stem going up is very small and runs into multiple arcs. So at a quick glance, it might just look like a stem going down, but it actually has a stem going both directions on either side",
+  "9": "an eighth note",
+  "10": "an eighth note",
+  "11": "a quarter note rest",
+  "12": "an eighth note rest"
+ }
+}

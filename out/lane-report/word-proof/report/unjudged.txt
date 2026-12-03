@@ -1,0 +1,11 @@
+litolff p4 4/0/0/1  rest gained ?
+litolff p4 4/0/0/3  rest gained ?
+litolff p4 4/0/3/0  blue lost guessed
+litolff p4 4/0/3/0  blue lost guessed
+litolff p4 4/0/3/1  accidental gained natural
+litolff p4 4/0/3/1  blue lost guessed
+litolff p4 4/0/3/1  pitch changed A2 (was A-12)
+litolff p4 4/0/3/2  pitch changed A2 (was A-12)
+litolff p8 8/0/6/14  rest gained quarter
+litolff p8 8/0/6/14  value changed quarter (was half)
+brahms p8 8/1/10/4  words gained unread note

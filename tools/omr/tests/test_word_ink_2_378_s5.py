@@ -82,11 +82,11 @@ def _on_box(pm, box, ids, share=0.5):
 
 
 class OffIsOff(unittest.TestCase):
-    def test_the_flag_is_off_unless_asked_and_no_row_gains_a_field(self):
+    def test_the_flag_is_on_unless_switched_off_and_no_row_gains_a_field(self):
         old = os.environ.pop(WI.ENV, None)
         try:
-            self.assertFalse(WI.enabled())
-            for v in ("", "0", "off", "typo"):
+            self.assertTrue(WI.enabled())                         # 2.378: default ON since 2026-12-03 (Sean: "Switch on")
+            for v in ("", "0", "off", "false", "no"):
                 os.environ[WI.ENV] = v
                 self.assertFalse(WI.enabled(), v)
             os.environ[WI.ENV] = "1"
