@@ -2593,6 +2593,53 @@ def _head_reads_disagree(ev: Evidence, hi: Optional[Dict[str, Any]], head_first:
             "own_ink": "hollow", "own_slit": hi.get("slit"), "own_extent_sp": hi.get("extent_sp"), "head_ink_row": hi.get("row")}
 
 
+#: ROADMAP 2.400 (`OMR_WHITE_INSIDE_THE_HEAD`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a head with white paper
+#: inside its oval, standing on a stem, is a half note -- held, written blue with the quarter beside it, never plain. NEVER a head the box
+#: read BLACK (a READ black is never overturned, Sean 2026-10-28), never a head fused to a beam, a ledger line or a neighbouring head (the
+#: paper between two fused heads is not the inside of an oval), never a head with no stem (that is a whole note's question), never white
+#: that a staff line alone makes. CAUSE (lane report 2.400; the readings are the fixture `fixtures/white_inside_head_2_400.json`): the box fill's 0.18 cut is
+#: the hollow population's own minimum on ONE plate (Brahms: filled <= 0.06, hollow >= 0.18, nothing between); on Litolff the detector box
+#: sits on the head's upper rim, so a half's diagonal slit lands between the cuts (Litolff p5 `glyph/5/0/3/15/5`, Sean "a half note": box
+#: 0.1733). The box fill, the head's own ink and the class are three readings of ONE raster, not three witnesses. WHAT SEPARATES (both
+#: sides, Sean's judged marks on the 20261202 records: 58 halves read hollow by their own ink, 3 black heads, all on Brahms, all fused
+#: pairs or a dot's neighbour): the slit the head's OWN ink holds -- halves 0.36 and up, those 3 black heads 0.19-0.26 -- and the oval's
+#: width -- halves 1.46 sp and up, the 3 black heads 1.28-1.32. A CUT-OFF MEASURED ON TWO PLATES with 3 black counter-examples: it may
+#: only NARROW (GUESSED, blue), never decide.
+WHITE_INSIDE_THE_HEAD_ENV = "OMR_WHITE_INSIDE_THE_HEAD"
+WHITE_INSIDE_THE_HEAD_RULE = "white_inside_the_head"
+WHITE_INSIDE_SLIT_MIN = 0.30
+WHITE_INSIDE_WIDTH_MIN_SPACES = 1.4
+
+
+def white_inside_the_head_enabled() -> bool:
+    """ROADMAP 2.400, `OMR_WHITE_INSIDE_THE_HEAD`, default OFF (allow-list 1/true/yes/on)."""
+    return os.environ.get(WHITE_INSIDE_THE_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _white_inside_the_head(ev: Evidence, hi: Optional[Dict[str, Any]], head_first: Optional[Dict[str, Any]],
+                           refused: bool, refusal=None, has_stem: bool = False) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.400: the box read of a head-sized box said NOTHING (between its two populations: neither hollow nor black) while the
+    head's OWN trimmed ink (`Q.HEAD_INK`: one head, no foreign ink touching it, the 2.159 / 2.327 guards holding) holds white inside a
+    head-wide oval. Returns the same record `_head_reads_disagree` does (the caller holds the note, half chosen, blue), with `rule`.
+    None where the box read a black or a hollow (a READ black is never overturned), the box is not head-sized, the head has no stem of
+    its own, or the white is a sliver (a staff line's gap, the paper between fused heads: a narrow or faint opening)."""
+    if not has_stem or hi is None or hi.get("value") != "hollow" or refused or head_first is None:
+        return None
+    if head_first.get("fill") is not None or head_first.get("not_head_sized"):
+        return None
+    if not _own_ink_hollow_guards_hold(ev, refusal):
+        return None
+    rows = ev.rows(Q.HEAD_INK)
+    detail = (rows[-1].detail or {}) if rows else {}
+    ext = hi.get("extent_sp")
+    if hi.get("slit") is None or float(hi["slit"]) < WHITE_INSIDE_SLIT_MIN or detail.get("foreign_share"):
+        return None
+    if not ext or float(ext[0]) < WHITE_INSIDE_WIDTH_MIN_SPACES:
+        return None
+    return {"box_fill": None, "box_rows_share": head_first.get("rows_share"), "own_ink": "hollow", "own_slit": hi.get("slit"),
+            "own_extent_sp": ext, "head_ink_row": hi.get("row"), "has_stem": True, "rule": WHITE_INSIDE_THE_HEAD_RULE}
+
+
 #: ROADMAP 2.351 (`OMR_HEAD_FILL_OWN_INK`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: the box says where to
 #: look; the head's own ink says filled or hollow. 2.23's centre window is a fraction of the DETECTOR BOX, and 2.83 sized that box by
 #: its HEIGHT only, so a box wider than one head (a stem-end rescue box from a barline's ink to the head, a box over a head and its
@@ -4087,6 +4134,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             head_reads_disagree = _head_reads_disagree(ev, head_ink_read, head_first, refused, refusal)
             if head_reads_disagree is not None:
                 head_reads_disagree["has_stem"] = bool(first_stems)
+        head_reads_disagree = (_white_inside_the_head(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))   # ROADMAP 2.400
+                               if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
         if head_first is not None and head_first["fill"] == "hollow" and first_stems:
             base = _HEAD_BEATS["noteheadHalf"]
             hollow = True
@@ -4704,7 +4753,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         half, black = (_fill_candidates(("half", "black"), n_dots, ratio, ev, {"half": 1.0, "black": 1.0}))
         chosen, other = (half, black) if head_reads_disagree.get("box_fill") is None else (black, half)
         plain = {k: chosen.value[k] for k in ("beats", "written", "dots", "beam_levels")}
-        guess = {"rule": HEAD_READS_DISAGREE_RULE, "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
+        guess = {"rule": head_reads_disagree.get("rule", HEAD_READS_DISAGREE_RULE), "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
                  "candidates": [dict(plain, support=1.0), dict({k: other.value[k] for k in plain}, support=1.0)],
                  "head_ink": head_ink_read}
         return Ruling(value=plain, reason="head_reads_disagree", used=tuple(used),
