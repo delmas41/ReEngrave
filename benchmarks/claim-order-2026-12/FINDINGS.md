@@ -1422,3 +1422,32 @@ Why stroke 387 is unread: it was held by the OLD claim (the OCR rectangle [456, 
 **Crops** (`out/print/brahms-p5-slur/`, copy at the loving-hellman worktree): `a_slur_start_sys0_staff3.png` (the slur's system-0 end, thin blue box = the page arc's own traced box [5327.4, 1195.6, 5496.0, 1236.5], ordinal 192), `b_slur_stop_sys1_staff3.png` (its system-1 end, blue = the page arc's traced box [909.5, 4648.7, 982.7, 4671.7], ordinal 33; green = stroke 387, the ink of the `g` / stop of `Fag.` that the tight claim left over).
 
 **NOT VERIFIED.** No re-gather: that the slur is written again with the switch ON (the mechanism is shown on the saved rows and the real strokes; the whole chain through ADJUDICATE and EXPORT is not run); that the fix names 236 (Brahms p8) and 658 (Litolff p4), which I did not look at; that the fix moves nothing else on the 43 Brahms names (their letters named are more, never fewer: not counted). The masks of the control are bounded by the saved boxes, not the page map's own masks. Staff 5's start at 537 (the cause of the early minimum) is a staff-line reading I did not examine; the median makes it harmless but it is a detector / staff finder fact. Another source of "unread head-shaped ink" next to a word (a dynamic's letters, a bar number, a heading keep the OCR rectangle, `word_ink.SOURCES`) was not looked at.
+
+## Word switch proof (2026-12-03): `OMR_WORD_OWN_INK` ON against OFF on the 5g tree (`lane-2.378-word-proof`, 1a9a7790e)
+
+STAGED, GATHER (re-gathered, master cells, shared detector cache). Arms: ON = `OMR_HEADER_OWN_INK=1, OMR_GATHER_LEDGER=1, OMR_WORD_OWN_INK=1`; OFF = the saved "two-on" arm of the landing short check (`land-on/twoon/work/<plate>.on.*`, the same three switches with the word switch 0), copied READ ONLY. Pages: Litolff 2, 4, 8 (page 1 loaded, not counted), Brahms 5, 8 (page 0 loaded) from `short-sample.json`. Like with like: `git diff b2cfea3bd origin/lane-2.378-word -- tools/omr` is only the word step (gather.py one call, word_ink.py, word_ink_5c.py, the 5g test and fixture; word_ink.py's default is OFF here, and the OFF arm named the switch 0 anyway). Files: `out/lane-report/word-proof/` (run.sh, gather_on.py, cases*.py, crops*.py, report/report.txt, unjudged.txt); crops `out/print/word-proof/` (copy in the loving-hellman worktree).
+
+**Cause and lesson.** The word switch makes a word claim only the ink it names; what the word's rectangle used to hold is then free for the next reader. That frees what was wrongly held (five wins below) and also frees the sharp fused to the letters under the half note of "sempre piu p", which a reader then takes for a rest. Lesson: a claim that shrinks to the true ink must be proved on the ink it frees, not only on what it keeps; the proof is the crop of every changed place.
+
+**1. File changes (ON against OFF).**
+* Litolff (2, 4, 8): rests +3 -2, accidentals +1, note values ~1, pitches ~2, blue marks -3. Notes written 2255 -> 2258 (rests included); notes not written 851 -> 848. Ties, slurs, dynamics, articulations, words: no change. Red bars 56 -> 56.
+* Brahms (5, 8): words +1 only. Red bars 34 -> 34; notes not written 929 -> 929. Slurs 156 -> 156 (same host set), ties 340 -> 340.
+* Dynamics: Litolff 180 -> 180, Brahms 51 -> 51.
+
+**2. Sean's judged answers.** Litolff 227 tiles, Brahms 226: right->wrong 0, right->narrowed/gone 0, wrong->right 0, unwritten->wrong 0, invented->removed 0 (LANDING CHECK line of the report). Changed places no tile of his covers: 10 on Litolff, 1 on Brahms (all cropped below).
+
+**3. Red bars.** Only the count is in the arms' symbols (Litolff 56/56, Brahms 34/34); the per-bar list is not saved, so "each new bar" is NOT VERIFIED (count unchanged; none added net).
+
+**4. The named cases.**
+* Brahms p5 slur start 5/0/3/7 (note .../8 starts, m15) and stop 5/1/3/0 (note .../11 stops, m16): WRITTEN in both arms; the 5g cut fixed the loss. Crops K1, K2: the slur is printed arching over its notes at both ends.
+* Litolff p8 "iu" quarter rest (glyph 8/0/6/14/2, bar 93 of the new numbering): STILL PRESENT in ON, absent in OFF, so the known open fault stands. Crop G: the box holds the sharp fused to "i" and "u", not a rest. Consequence, crop H: the A half note under it (8/0/6/14/9) is written as a quarter (was half) and the "pp" dynamic is attached to the rest.
+* Litolff p8 half note beside the sharp (glyph 8/0/5/14/1, printed bar 119, written as bar 93 of the new numbering, P8): WRITTEN in both arms (C4 half, blue). The SHARP is written in neither arm (known: the sharp is fused to the letters, 5f). Crop I.
+* Litolff p4 bar 49 bassoon chord heads (glyph 4/0/3/0/7 and /10): WRITTEN in both arms. In ON their blue flag is gone (3/0 heads x2 and the 3/1 head: blue -3). Crops E1, E2, F show clear half-note heads; whether the READ promotion is right is not judged by Sean.
+* Litolff p1 metronome note: NOT a note in either arm (the page-1 host set, 253 hosts, is identical; none above staff 0). Crop L: the half note after "Allegro con brio." is outside every written host.
+* Litolff p4 whole rests staff 0 bars 2 and 4: GAINED (4/0/0/1, 4/0/0/3). Crops A, B: a whole rest hangs under the second line in each bar, as printed. The natural at bar 50 (4/0/3/1): GAINED (note A-12 -> A2 with the natural written). Crop C: a natural stands left of the head. Bar 51 head 4/0/3/2 A-12 -> A2 (tied from bar 50). Crop D.
+* Slurs or ties lost or gained anywhere: none (host sets identical, counts equal).
+* Brahms p8 8/1/10/4: a `words` row "unread note" gained on a dotted half head under "ppp" (staff 10, bar 43); the dynamic p was already there. Crop J: the print shows a real note, so marking it unread is true; nothing invented.
+
+**5. Verdict.** 0 judged right->wrong; every named case behaves as the earlier reading said; the only new fault is the one already open (the "iu" rest and the shortened half note), now seen on the 5g tree too. Word switch stays OFF until that fault is closed.
+
+**NOT VERIFIED.** The red-bar identity per bar; the OFF arm was read on tree b2cfea3bd, not re-read on 1a9a7790e (the diff between them is word-step only); the p4 blue->READ promotions and the bar 51 pitch carry are my reading of the crops, not Sean's; page 1 and the Brahms page 0 context pages are not counted; whole-movement not run; the crop of the p1 metronome box is placed by eye.

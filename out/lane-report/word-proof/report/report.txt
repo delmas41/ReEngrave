@@ -1,0 +1,31 @@
+LANE REPORT  OMR_HEADER_OWN_INK (OFF=1 ON=1), OMR_WORD_OWN_INK (OFF=0 ON=1), OMR_GATHER_LEDGER (OFF=1 ON=1)  --from gather
+  OMR_HEADER_OWN_INK: read in staged/adjudicators/stroke_owner.py, staged/claim_order.py, staged/claim_order_replay.py, staged/gather.py ... -> GATHER
+  OMR_WORD_OWN_INK: read in staged/adjudicators/stroke_owner.py, staged/claim_order.py, staged/gather.py, staged/page_arcs.py ... -> GATHER
+  OMR_GATHER_LEDGER: read in staged/claim_order_replay.py, staged/gather.py, staged/page_ledger.py, staged/page_pass.py ... -> GATHER
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a882368a901b877a8/out/lane-report/word-proof/short-sample.json (a development control)
+  cells LOADED from master cm-54ccb4729528 (litolff) for both arms
+  cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms
+
+litolff  pages [2, 4, 8]  (2255 notes+rests OFF, 2258 ON, 2255 paired)
+  file:   rests +3 -2 | accidentals +1 | note values ~1 | pitches ~2 | blue marks -3
+  red bars 56 -> 56 | notes not written 851 -> 848
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (227 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 11 (at another id than asked 2) | by id key, no position 393 | position but no mark here 16
+  NOT JUDGED: 10 changed places no tile of Sean's covers (0 are covered; 2 have no page place): accidental 1, blue 3, pitch 2, rest 3, value 1 -> unjudged.txt
+
+brahms  pages [5, 8]  (1702 notes+rests OFF, 1702 ON, 1702 paired)
+  file:   words +1
+  red bars 34 -> 34 | notes not written 929 -> 929
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (226 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 6 (at another id than asked 4) | by id key, no position 378 | position but no mark here 28
+  NOT JUDGED: 1 changed places no tile of Sean's covers (0 are covered; 0 have no page place): words 1 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 11 (8 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+unjudged tiles: 10, from the changed places Sean has not judged -> unjudged/ (tiles/, key.json outside)
+wall time 66 s
