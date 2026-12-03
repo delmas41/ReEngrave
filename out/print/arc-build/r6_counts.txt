@@ -1,0 +1,58 @@
+== brahms p15 wedges/slurs/ties (exported file, OFF vs ON)
+OFF {'note': 638, 'slur': 40, 'tie': 50, 'hairpin_start': 14, 'hairpin_stop': 14}
+ON  {'note': 639, 'slur': 40, 'tie': 50, 'hairpin_start': 21, 'hairpin_stop': 21}
+hairpins gained 7, lost 0 (starts matched by part, measure, kind)
+  + P11    Viola              bar 16    crescendo
+  + P13    Contrabass         bar 13    crescendo
+  + P5     Contrabassoon      bar 13    crescendo
+  + P5     Contrabassoon      bar 17    crescendo
+  + P5     Contrabassoon      bar 19    crescendo
+  + P9     Violin             bar 14    crescendo
+  + P9     Violin             bar 16    crescendo
+== notes by key (stamped replays) p15
+GAINED glyph/15/0/9/5/15 [('P11', '6', 'B-12', 'half', ())]
+wedge_box rows OFF 14 ON 21; claimed_area(hairpin) OFF 23 ON 33; ON-only 7, OFF-only 0
+  ON-only obs:033146 glyph/15/1/10/6/100002 crescendo [3079, 6540, 3245, 6568] arms=None reach=True
+  ON-only obs:033147 glyph/15/1/12/3/100003 crescendo [2010, 7088, 2196, 7124] arms=None reach=True
+  ON-only obs:033143 glyph/15/1/4/3/100003 crescendo [1991, 5034, 2175, 5071] arms=None reach=True
+  ON-only obs:033142 glyph/15/1/4/7/100002 crescendo [3570, 5032, 3749, 5066] arms=None reach=True
+  ON-only obs:033141 glyph/15/1/4/9/100001 crescendo [4282, 4956, 4469, 4994] arms=None reach=True
+  ON-only obs:033145 glyph/15/1/8/4/100002 crescendo [2344, 6073, 2550, 6104] arms=None reach=True
+  ON-only obs:033144 glyph/15/1/8/6/100001 crescendo [3098, 6065, 3313, 6099] arms=None reach=True
+== brahms p19 wedges/slurs/ties (exported file, OFF vs ON)
+OFF {'note': 1033, 'slur': 59, 'hairpin_start': 24, 'hairpin_stop': 24, 'tie': 69}
+ON  {'note': 1033, 'slur': 59, 'hairpin_start': 28, 'hairpin_stop': 28, 'tie': 69}
+hairpins gained 4, lost 0 (starts matched by part, measure, kind)
+  + P10    Violin             bar 3     diminuendo
+  + P11    Violin             bar 9     diminuendo
+  + P4     Bassoon            bar 9     diminuendo
+  + P7     Horn               bar 2     diminuendo
+== notes by key (stamped replays) p19
+wedge_box rows OFF 25 ON 30; claimed_area(hairpin) OFF 44 ON 54; ON-only 5, OFF-only 0
+  ON-only obs:052677 glyph/19/0/10/8/100002 diminuendo [4626, 2975, 4794, 2999] arms=None reach=True
+  ON-only obs:052673 glyph/19/0/3/8/100004 diminuendo [4638, 1411, 4792, 1440] arms=None reach=True
+  ON-only obs:052674 glyph/19/0/6/1/100001 diminuendo [1849, 2076, 2049, 2106] arms=None reach=True
+  ON-only obs:052675 glyph/19/0/9/1/100001 diminuendo [1821, 2748, 2045, 2775] arms=None reach=True
+  ON-only obs:052676 glyph/19/0/9/2/100002 diminuendo [2198, 2748, 2378, 2777] arms=None reach=True
+== brahms p26 wedges/slurs/ties (exported file, OFF vs ON)
+OFF {'note': 823, 'slur': 31, 'tie': 97, 'hairpin_start': 33, 'hairpin_stop': 33}
+ON  {'note': 823, 'slur': 31, 'tie': 97, 'hairpin_start': 39, 'hairpin_stop': 39}
+hairpins gained 6, lost 0 (starts matched by part, measure, kind)
+  + P1     Flute              bar 18    crescendo
+  + P11    Viola              bar 18    crescendo
+  + P2     Oboe               bar 18    crescendo
+  + P2     Oboe               bar 19    diminuendo
+  + P3     Clarinet           bar 18    crescendo
+  + P9     Violin             bar 18    crescendo
+== notes by key (stamped replays) p26
+wedge_box rows OFF 47 ON 53; claimed_area(hairpin) OFF 86 ON 98; ON-only 6, OFF-only 0
+  ON-only obs:046569 glyph/26/1/0/8/100001 crescendo [4747, 4061, 4888, 4102] arms=None reach=True
+  ON-only obs:046570 glyph/26/1/1/8/100002 crescendo [4761, 4285, 4886, 4326] arms=None reach=True
+  ON-only obs:046571 glyph/26/1/1/9/100003 diminuendo [4966, 4298, 5090, 4339] arms=None reach=True
+  ON-only obs:046574 glyph/26/1/10/8/100001 crescendo [4741, 6675, 4886, 6719] arms=None reach=True
+  ON-only obs:046572 glyph/26/1/2/8/100002 crescendo [4755, 4572, 4888, 4615] arms=None reach=True
+  ON-only obs:046573 glyph/26/1/8/8/100001 crescendo [4740, 6135, 4889, 6178] arms=None reach=True
+== brahms p15 OFF vs OFF2 (run-to-run)
+OFF {'note': 638, 'slur': 40, 'tie': 50, 'hairpin_start': 14, 'hairpin_stop': 14}
+ON  {'note': 638, 'slur': 40, 'tie': 50, 'hairpin_start': 14, 'hairpin_stop': 14}
+hairpins gained 0, lost 0 (starts matched by part, measure, kind)
