@@ -1936,13 +1936,26 @@ def _farhead_owner_enabled() -> bool:
 #: gathered before, so a page gets a different size (or `no_page_shape`) alone than among others. A musician's words: "a notehead is the
 #: same size all over one printing". NEVER a borrowed size silently: the row names its source (page / document / none).
 DOC_SHAPE_ENV = "OMR_FARHEAD_DOC_SHAPE"
+#: ROADMAP 2.388 r2. `OMR_FARHEAD_DOC_SHAPE=build:<path>` is the WHOLE-DOCUMENT run that WRITES the file: every page that cannot size its own
+#: heads is held, the run's pool of every page's clean heads is the document's (in whatever order the pages came), and
+#: `finish_far_head_ledger_positions` writes `<path>` once and reads the held pages with it. A plain `<path>` only READS (a one-page or
+#: five-page run). Nothing guesses: no file, or a run of one page, says `shape_source` none.
+DOC_SHAPE_BUILD_PREFIX = "build:"
+
+
+def _doc_shape_setting() -> Tuple[str, bool]:
+    """(path, build) from the flag's value; ("", False) = OFF."""
+    raw = os.environ.get(DOC_SHAPE_ENV, "").strip()
+    if raw.startswith(DOC_SHAPE_BUILD_PREFIX):
+        return raw[len(DOC_SHAPE_BUILD_PREFIX):].strip(), True
+    return raw, False
 
 
 def _doc_shape_fact() -> Tuple[bool, Optional[Dict[str, float]]]:
     """(flag on, the document's shape; None where the file is missing or unreadable -- never a default)."""
     import json
     import pathlib
-    path = os.environ.get(DOC_SHAPE_ENV, "").strip()
+    path, _build = _doc_shape_setting()
     if not path:
         return False, None
     try:
@@ -1967,6 +1980,8 @@ class FarHeadState:
     def __init__(self) -> None:
         self.pool: List[Dict[str, Any]] = []
         self.held: List[Tuple[Any, List[Dict[str, Any]]]] = []
+        #: ROADMAP 2.388 r2: set by a page of a SHARED (whole-document) state read under `build:<path>`; a lone page never sets it.
+        self.building: bool = False
 
 
 def _far_head_not_a_note_evidence(log: Log, jobs: Sequence[Dict[str, Any]],
@@ -2241,7 +2256,16 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
         # ROADMAP 2.388 (b) (flag OMR_FARHEAD_DOC_SHAPE, default OFF): a head's size comes from the page itself (8 or more clean heads)
         # or from the DOCUMENT's saved shape -- never from whichever pages were gathered earlier in this run. No pool, no holding:
         # with neither, the reader abstains `no_page_shape` and the row says the size source was none.
-        if ctx.shape is None and doc_shape is not None:
+        if _doc_shape_setting()[1] and not own_state:
+            # ROADMAP 2.388 r2: the whole-document run that WRITES the shape file. A page that sizes its own heads reads now; the others
+            # are held until every page's clean heads are in the pool (the document's, in any page order), then read with the written file.
+            state.building = True
+            state.pool.extend(ctx.samples)
+            if ctx.shape is None:
+                state.held.append((ctx, jobs))
+                census["held"] = len(jobs)
+                return census
+        elif ctx.shape is None and doc_shape is not None:
             ctx.adopt(doc_shape, "document")
         for job in jobs:
             census["observed" if _file_far_head_reading(log, job, ctx) else "abstained"] += 1
@@ -2277,6 +2301,18 @@ def finish_far_head_ledger_positions(log: Log, state: FarHeadState) -> None:
     """End of the run: a page still held has no head size to read with -- it
     ABSTAINS (`no_page_shape`), and is counted, rather than borrow one."""
     from ..annotate import far_head_reader as FH
+    if state.building:
+        # ROADMAP 2.388 r2: write the document's shape once, from every page's clean heads, then read the held pages with it. Below the
+        # minimum nothing is written and they abstain `no_page_shape` (source none) -- never a borrowed size.
+        path = _doc_shape_setting()[0]
+        shp = FH.write_document_shape(state.pool, path) if path else None
+        for hctx, hjobs in state.held:
+            if hctx.shape is None and shp is not None:
+                hctx.adopt(shp, f"document built n={len(state.pool)}")
+            for job in hjobs:
+                _file_far_head_reading(log, job, hctx)
+        state.held = []
+        return
     pooled = FH.pooled_shape(state.pool)
     for hctx, hjobs in state.held:
         if hctx.shape is None and pooled is not None:

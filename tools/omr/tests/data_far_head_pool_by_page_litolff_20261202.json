@@ -1,0 +1,118 @@
+{
+ "source": "beethoven5-litolff-mvt1-whole-20261202-night.record.json, rows of quantity far_head_ledger_position (observations' detail.shape_source)",
+ "note": "the record keeps no per-head measurement (long_sp, short_sp, tilt): only the size source each page's far heads were read with",
+ "pages": {
+  "1": {
+   "far_read": 18,
+   "far_abstained": 17,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "2": {
+   "far_read": 95,
+   "far_abstained": 130,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "3": {
+   "far_read": 71,
+   "far_abstained": 43,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "4": {
+   "far_read": 195,
+   "far_abstained": 240,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "5": {
+   "far_read": 124,
+   "far_abstained": 54,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "6": {
+   "far_read": 139,
+   "far_abstained": 152,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "7": {
+   "far_read": 152,
+   "far_abstained": 167,
+   "sources": [
+    "document pool n=9"
+   ]
+  },
+  "8": {
+   "far_read": 167,
+   "far_abstained": 109,
+   "sources": [
+    "document pool n=10"
+   ]
+  },
+  "9": {
+   "far_read": 71,
+   "far_abstained": 81,
+   "sources": [
+    "document pool n=10"
+   ]
+  },
+  "10": {
+   "far_read": 158,
+   "far_abstained": 154,
+   "sources": [
+    "document pool n=11"
+   ]
+  },
+  "11": {
+   "far_read": 53,
+   "far_abstained": 24,
+   "sources": [
+    "document pool n=12"
+   ]
+  },
+  "12": {
+   "far_read": 203,
+   "far_abstained": 230,
+   "sources": [
+    "document pool n=15"
+   ]
+  },
+  "13": {
+   "far_read": 182,
+   "far_abstained": 226,
+   "sources": [
+    "document pool n=15"
+   ]
+  },
+  "14": {
+   "far_read": 143,
+   "far_abstained": 154,
+   "sources": [
+    "document pool n=17"
+   ]
+  },
+  "15": {
+   "far_read": 214,
+   "far_abstained": 200,
+   "sources": [
+    "document pool n=20"
+   ]
+  },
+  "16": {
+   "far_read": 175,
+   "far_abstained": 134,
+   "sources": [
+    "page n=9"
+   ]
+  }
+ }
+}
