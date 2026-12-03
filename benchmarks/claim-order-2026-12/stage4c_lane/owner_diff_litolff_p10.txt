@@ -1,0 +1,2 @@
+litolff p10: 3495 page strokes; header owners (clef, key, meter, column) hold saved [40, 79, 3, 18], flag ON [40, 79, 3, 17]
+     1  decided:leading_column -> decided:word   e.g. strokes [160]

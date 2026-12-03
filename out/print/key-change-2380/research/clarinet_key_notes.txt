@@ -1,0 +1,62 @@
+Klar. (B) key after the printed double bar at the 2nd ending (Brahms 1 mvt 1, B&H imslp317803, PDF p10 = printed p11, bar 191)
+
+ANSWER: the B-flat clarinet staff keeps its ONE FLAT (written D minor) through bars 191-216; it never changes to the
+sharps the strings print, and it prints its own flat again at the return. Supported by the print; one source is
+indirect (see UNCERTAIN). Sean's own reading ("it stays with a B flat") is the one the print supports.
+
+EVIDENCE (who says it)
+1. THE PRINT (primary).
+ a) Heads of the next systems: p11 (printed p12) system 1 and system 2 both open Klar. (B) with ONE flat while the
+    strings print two sharps (D major). p12 (printed p13) opens with one flat as well. Crops:
+    p11_sys1_start_klar_with_1Viol_strip.png, p11_sys2_start_klar_with_1Viol_strip.png (nothing drawn).
+ b) Accidentals right after the double bar, bars 191-195, chord of 2-3 notes at the top of the staff (F5 top line,
+    G5, A5): ONE printed flat, on A5 (A-flat), re-printed in each bar the chord is struck (bars 193,194,195).
+    No natural sign stands on the F or G of the chord anywhere. Under one flat (B-flat): A-flat NEEDS its flat in
+    every bar (A is natural in the signature) = necessary; F, G plain = correct. Under four sharps (the written key
+    a concert D-major change implies, dossier fifths +4): F and G would be sharp, so the plain F/G would be wrong
+    and each would need a natural -- none is printed. The printed accidentals are exactly the one-flat set.
+    Crops: p10_klar_first_chord_after_double_bar_zoom.png, p10_lower_system_klar_with_1Viol_strip.png (clarinet
+    above, 1.Viol. below for comparison; the strip is 300 dpi, pitch reading is mine from the staff lines: top line y
+    790.9, spacing 5.03 in 110-dpi units).
+ c) THE RETURN (strongest single mark): at the end of printed p12 (bar 217, C minor again) the strings, flute, oboe,
+    bassoons print naturals + three flats; the clarinet prints a bare ONE FLAT and no cancelling naturals. Naturals
+    would be printed to cancel four sharps; none are, so the engraver's clarinet was in one flat all along. Crop:
+    p11_sys2_end_return_all_staves.png.
+ d) Horns (C, Es), trumpets (C), timpani: no key signature at the line start, at 191, or at 217, on any page seen
+    (p10-p12). They are consistent: a brass/timpani staff here has no signature at all; accidentals on its notes
+    stand alone (e.g. the Es-horn flats on p11).
+2. REFERENCE ENCODING (data/dossiers/brahms-sym1-mvt1.json, from the gradus .mxl, itself an encoder's reading):
+   Bb Clarinet 1/2 key_changes: bar 191 fifths +4, bar 217 fifths -1 (concert +2 / -3, transposed by 2 sharps).
+   That is the transposition-implied key, NOT what the print shows: the .mxl even emits F5 natural signs at 191 and
+   193-196 that the print does not have. Where the print and the encoding disagree the print wins (rule 7:
+   who says it is right). Horns in the dossier: Es horns +5 at 191, C horns none; trumpets +2 -- none printed either.
+   So the dossier's clarinet/horn/trumpet key plan is the concert plan transposed, not the printed one.
+3. CONVENTION SOURCES (web, generic search only).
+ - https://en.wikipedia.org/wiki/Key_signature : transposing instruments "will show a different key signature" (their
+   own written key); a signature holds "through the rest of the piece or until another key signature appears."
+   That is the general rule: absent a new printed signature, the last printed one holds.
+ - Horns/trumpets: only search summaries (Dolmetsch "Score Formats", MuseScore forum): crooked brass had no
+   signature. Not fetched in full: background only.
+ - NOT obtained: the IMSLP B-flat clarinet PART of this symphony (IMSLP lists a Clarinet 1 part in B-flat/A). Opening
+   it means downloading a PDF; I did not, no permission. It would be the best second witness (a different source).
+   The Simrock (imslp23098) and second B&H (516790) scans were not compared.
+
+UNCERTAIN
+ - Pitch reading of the chord (A-flat above F and G) is mine, from staff-line geometry; Sean should confirm in one
+   glance. It does not change the conclusion that no natural stands on the sharp-key notes.
+ - One page, one score, one publisher: a convention here, not a number.
+
+WHAT OUR READER SHOULD DO (proposal; nothing was changed)
+ - A staff that prints no new signature at a change that other staves print KEEPS ITS OWN last printed signature
+   (page-facts: "a change HOLDS until the printed return" applies per staff). Do not impose the system's change on it,
+   and never carry the concert-implied key (+4) onto it from the dossier transposition when the staff itself printed
+   nothing: the dossier transposition may supply the staff's STARTING written key, not a change nobody printed.
+ - The majority rule ("a majority of the system's staves is enough") should decide only that a CHANGE BAR exists at that
+   barline (position of the double bar); it must not assign the new key to the minority staves. A transposing or
+   brass staff outside the majority is simply not in the change, written plain; it is not abstained or marked unread
+   unless its own last signature was itself unread.
+ - When the same staff later prints a signature (here one flat at 217), read it as an ordinary printed key (no
+   cancelling naturals required); a bare reprint is not evidence of an earlier change.
+ - Scope: general for "a staff holds its own last printed key", this publisher/score (B&H Brahms 1) for the clarinet/brass
+   observation, to be confirmed on another score before it decides anything. Sean's ruling is needed to promote it to
+   page-facts (this note changes no page fact).

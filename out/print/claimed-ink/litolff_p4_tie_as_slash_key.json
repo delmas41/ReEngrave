@@ -1,0 +1,42 @@
+[
+ {
+  "tile": 1,
+  "image": "litolff_p4_tie_as_slash.png",
+  "plate": "litolff",
+  "page": 4,
+  "system": 0,
+  "staff": 4,
+  "part": "Horn (margin label \"Cor.\")",
+  "bar": "the bar holding the 3rd half note of the line shown; bar index not derived (cell not read from the record)",
+  "box_page_px": [
+   1629.0,
+   1008.0,
+   1663.0,
+   1036.0
+  ],
+  "whose_box": "the tremolo reader's own claim: claimed_area obs:108008 (reader cv_page_tremolo, how stem_slash), `area` rect; inner edge of the 6 px line exactly on it",
+  "reader_class": "cv_page_tremolo claimed_area (owner tremolo, standing READ)",
+  "reader_score": null,
+  "reader_score_note": "the claim row has no score; thickness_px 7.7, thickness_ratio 1.93, angle_deg 30.9, stem 2641 (stem_box [1647,981,5,115]), page_strokes [2588, 2654]",
+  "records": [
+   "library/_shared-records/beethoven5-litolff-mvt1-whole-20261130-night.record.json",
+   "ReEngrave-measure-raw-1201/out-2.373/work/litolff.off.gathered.record.json (same claim, same row)"
+  ],
+  "crop_body_page_px": [
+   1330,
+   940,
+   2040,
+   1160
+  ],
+  "crop_header_strip_page_px": [
+   335,
+   940,
+   480,
+   1160
+  ],
+  "scale": 2.4,
+  "line_px": 6,
+  "header_in_force": "treble clef, no key signature printed",
+  "other_tremolo_claim_on_page": "obs:108007, area [388,3537,425,3581], staff 4/1/10 (strings) at the line's start: its ink is the bass clef's body, not a tie; not cut"
+ }
+]

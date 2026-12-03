@@ -365,7 +365,10 @@ def compare(plate: str, page: int, base: Dict[str, Any], other: Dict[str, Any]) 
         claims = dict(ran=False, why=ca.get("why") or cb.get("why"))
     for k in ("hosts_a", "hosts_b"):
         wr.pop(k, None)
-    return dict(base=base["label"], other=other["label"], written=wr, ink_owner=own, judged=judged, claims=claims)
+    from . import claim_order_marks as MK                       # 2.378 stage 6b: one mark read twice, told apart from two different marks (a count of the dumps; decides nothing)
+    own["by_marks"] = MK.summarize_owner_changes(own)
+    return dict(base=base["label"], other=other["label"], written=wr, ink_owner=own, judged=judged, claims=claims,
+                meetings=dict(base=MK.meetings(sa["page_strokes"]), other=MK.meetings(sb["page_strokes"])))
 
 
 def judged_on_page(plate: str, page: int) -> int:
@@ -410,6 +413,16 @@ def render(plate: str, page: int, runs: Sequence[Dict[str, Any]], cmps: Sequence
         o = c["ink_owner"]
         L.append("  INK THAT CHANGED OWNER: %d of %d page strokes%s" % (o["n"], o["of"], "" if not o["pairs"] else "  (" + "; ".join(
             "%s: %d" % (k, n) for k, n in o["pairs"].items()) + ")"))
+        bm = o.get("by_marks")
+        if bm:                                                    # 2.378 stage 6b: of those, how many passed between ONE mark's readings and how many between two different marks
+            L.append("    of them: between two readings of ONE mark %d, between two DIFFERENT marks %d, to or from a state (contested, unclaimed) %d" % (
+                bm["one mark read twice"], bm["two different marks"], bm["state"]))
+        mt = c.get("meetings")
+        if mt:
+            from . import claim_order_marks as MK
+            for side in ("base", "other"):
+                L.append("  PAGE STROKES WHERE CLAIMANTS MEET, %s:" % ("under " + c["base"] if side == "base" else "under " + c["other"]))
+                L.extend("  " + ln for ln in MK.meetings_line(mt[side]))
         for s in o["strokes"][:cap]:
             L.append("    page stroke %-6s %s -> %s" % (s["stroke"], s["frm"], s["to"]))
         j = c["judged"]

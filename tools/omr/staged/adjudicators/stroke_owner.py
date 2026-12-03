@@ -89,10 +89,55 @@ def _claims(ev: Evidence, cell) -> List[SO.Claim]:
     return out
 
 
+def _header_ink_claims(ev: Evidence, cell, rows: Any) -> Tuple[set, List[SO.Claim]]:
+    """ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, `header_ink.after`): a header mark's companion row NAMES the page strokes that are its own ink. THE RULE: the
+    mark owns the cell strokes linked to the page strokes it names (the ledger's own link rule), INSTEAD of the cell strokes whose centre lies in its rectangle -- the cell
+    map fuses what the page map keeps apart (a rest touching a clef's tail). Returns (the ids of the rectangle rows the companions supersede, the claims). Where the companion
+    names no stroke the rectangle stands (`replaces` is None). With the flag OFF no companion row exists: `(set(), [])`, nothing changes. The claim keeps the RECTANGLE row's id as its
+    key and its reader, so it stands exactly where the rectangle's claim stood among the tier-0 claimants."""
+    idx = getattr(cell, "cell", None)
+    comp = [r for r in rows if (r.detail or {}).get("source") == "header_ink" and (r.detail or {}).get("unit") == "page_ink"
+            and (r.detail or {}).get("cell") == idx and (r.detail or {}).get("replaces")]
+    if not comp:
+        return set(), []
+    from .. import page_ledger as _PL
+    linked: Dict[int, List[int]] = {}
+    for o, ln in _links(ev, cell).items():
+        if ln[1] >= _PL.LINK_SHARE_MIN and _PL.is_view(ln):
+            linked.setdefault(int(ln[0]), []).append(int(o))
+    superseded, out = set(), []
+    for r in comp:
+        d = r.detail or {}
+        owner = str(d.get("owner") or "")
+        src = d.get("replaces")
+        superseded.add(src)
+        inside = tuple(sorted({o for pid in (d.get("page_strokes") or ()) for o in linked.get(int(pid), ())}))
+        if inside and owner in SO.AREA_OWNERS:
+            out.append(SO.Claim(src, owner, owner, inside, (), src, area=True, reader=str(getattr(r, "reader", "") or "")))
+    return superseded, out
+
+
+def _word_ink_cell_strokes(ev: Evidence, cell, d: Dict[str, Any]) -> Optional[Tuple[int, ...]]:
+    """ROADMAP 2.378 stage 5 (flag `OMR_WORD_OWN_INK`, `word_ink.name_letters`): a word row that NAMES its letters (`detail.own_ink.page_strokes`) owns the cell strokes
+    LINKED to those page strokes (the ledger's own link rule) INSTEAD of the cell strokes wholly inside its rectangle -- the OCR rectangle is where the reader looked, the
+    letters are the word's ink. Returns those cell strokes (empty where none of this cell's strokes is a letter), or None where the row names no letters (the flag OFF: no
+    row carries `own_ink`): the rectangle stands as before."""
+    oi = d.get("own_ink")
+    if not (isinstance(oi, dict) and oi.get("how") == "letters_by_ink"):
+        return None
+    from .. import word_ink as _WI
+    return tuple(_WI.cell_pieces_of_letters(_links(ev, cell), oi.get("page_strokes") or ()))
+
+
 def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Claim]:
     out: List[SO.Claim] = []
     idx = getattr(cell, "cell", None)
-    for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=cell):
+    area_rows = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    superseded, own_ink = _header_ink_claims(ev, cell, area_rows)
+    out += own_ink
+    for r in area_rows:
+        if r.id in superseded:
+            continue
         d = r.detail or {}
         # ROADMAP 2.221: a page-wide claim (a word / dynamic / bracket, filed ONCE on its system, `scope` "system", `cell` None) holds in
         # every cell its area meets
@@ -104,7 +149,10 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
         if owner not in SO.AREA_OWNERS or not (isinstance(v, (list, tuple)) and len(v) == 4):
             continue
         x0, y0, x1, y1 = (float(t) for t in v)
-        if page_wide:
+        own_letters = _word_ink_cell_strokes(ev, cell, d) if owner == "word" else None       # 2.378 stage 5: the word's letters, not its rectangle (None with the flag OFF)
+        if own_letters is not None:
+            inside = own_letters
+        elif page_wide:
             # a page-wide claim owns a stroke only WHOLLY inside it (+1 px): a stem crossing a word's box keeps its ink
             inside = tuple(o for o, pb in sorted(page.items())
                            if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1)

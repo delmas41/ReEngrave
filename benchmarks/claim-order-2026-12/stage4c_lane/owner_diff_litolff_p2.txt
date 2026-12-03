@@ -1,0 +1,3 @@
+litolff p2: 3388 page strokes; header owners (clef, key, meter, column) hold saved [52, 87, 0, 16], flag ON [52, 88, 0, 15]
+     1  decided:leading_column -> decided:word   e.g. strokes [156]
+     1  unclaimed:None -> decided:key_signature   e.g. strokes [297]

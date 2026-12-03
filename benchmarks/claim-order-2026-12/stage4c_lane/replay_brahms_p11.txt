@@ -1,0 +1,29 @@
+THE REPLAY (stage 4b): header pass re-read on brahms p11; control and arms
+arm reread: header rows 780 saved / 780 re-read; EVERY pair equal; exported file IS byte-identical to the saved one; re-read 60 s
+arm env: header rows 780 saved / 876 re-read; NOT equal: cv_claimed_register:claimed_area:clef, cv_claimed_register:claimed_area:leading_column, cv_key_object:claimed_area:key_signature, cv_key_signature_claim:claimed_area:key_signature; exported file IS byte-identical to the saved one; re-read 72 s
+(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; only a line whose two sides name different claimants is a change of owner)
+
+claim-order bench: brahms page 11 (ownership order only; not the reading order)
+  order saved                              the default   [78 s]
+  order reread                             the default   [138 s]
+  order env                                the default   [149 s]
+
+reread  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3599 page strokes
+  SEAN'S JUDGED MARKS: 8 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+env  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 938 of 3599 page strokes  (accidental_ink (1 owners) -> accidental_ink (1 owners): 57; column (1 owners) -> column (1 owners): 4; column -> unclaimed: 1; head_ledger (2 owners) -> head_ledger (2 owners): 429; head_ledger (3 owners) -> head_ledger (3 owners): 50; head_ledger (4 owners) -> head_ledger (4 owners): 1; key_claim (1 owners) -> key_claim (1 owners): 95; page_heads (1 owners) -> page_heads (1 owners): 26; tremolo (1 owners) -> tremolo (1 owners): 28; word (1 owners) -> word (1 owners): 247)
+    page stroke 512    column (1 owners) -> column (1 owners)
+    page stroke 514    column -> unclaimed
+    page stroke 515    column (1 owners) -> column (1 owners)
+    page stroke 531    word (1 owners) -> word (1 owners)
+    page stroke 541    word (1 owners) -> word (1 owners)
+    page stroke 546    word (1 owners) -> word (1 owners)
+    page stroke 558    word (1 owners) -> word (1 owners)
+    page stroke 561    word (1 owners) -> word (1 owners)
+  SEAN'S JUDGED MARKS: 8 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)

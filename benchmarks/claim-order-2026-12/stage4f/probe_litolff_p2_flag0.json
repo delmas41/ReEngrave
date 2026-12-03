@@ -1,0 +1,1953 @@
+{
+ "flag": null,
+ "staves": {
+  "0:0": {
+   "areas": [
+    {
+     "id": "obs:042285",
+     "reader": "cv_claimed_register",
+     "value": [
+      358.0,
+      381.0,
+      405.0,
+      511.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "treble",
+      "family": "G",
+      "line": 2,
+      "residual": null,
+      "witnesses": [
+       "detector_box",
+       "g_curl"
+      ],
+      "detector_box": "glyph/2/0/0/0/2",
+      "shape": {
+       "g_fill": {
+        "above": 0.211,
+        "below": 0.4
+       }
+      },
+      "space_page_px": 16.0
+     }
+    },
+    {
+     "id": "obs:042286",
+     "reader": "cv_claimed_register",
+     "value": [
+      7
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       0.875
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042349",
+     "reader": "cv_claimed_register",
+     "value": [
+      304.0,
+      316.0,
+      358.0,
+      540.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 16.0
+     }
+    },
+    {
+     "id": "obs:042371",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      405.0,
+      385.4,
+      465.1,
+      485.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/0/0/0/1",
+      "owner_glyph": "glyph/2/0/0/0/1",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/0/0/0/1",
+       "glyph/2/0/0/0/5"
+      ],
+      "clef": "obs:042285",
+      "slots": 2,
+      "witness_staves": null,
+      "space_page_px": 16.0
+     }
+    },
+    {
+     "id": "obs:042388",
+     "reader": "cv_key_object",
+     "value": [
+      405.0,
+      385.0,
+      465.1,
+      492.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.006,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "treble",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "extra_pieces": [
+        {
+         "cx": 407.0,
+         "rel": 0.125,
+         "src": "raster"
+        }
+       ],
+       "read_pieces": [
+        {
+         "cx": 419.5,
+         "step": 3.81,
+         "h": 2.81,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 0.963,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 1
+        },
+        {
+         "cx": 430.0,
+         "step": 1.2,
+         "h": 2.5,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 2
+        },
+        {
+         "cx": 451.5,
+         "step": 3.81,
+         "h": 3.19,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 16.0,
+      "tail_info": null
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046778",
+     "subject": "staff/2/0/0",
+     "outcome": "Outcome.DECIDED",
+     "value": -3,
+     "decider": "adjudicate_key_signature",
+     "reason": "markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 2,
+      "keysig_marker_classes": [
+       "keyFlat"
+      ],
+      "keysig_marker_slots": 2,
+      "keysig_run_slots": 2,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "key": 2
+      },
+      "header_ink_slots": 3,
+      "marker_slots": 2,
+      "slots_why": "agrees_or_not_more",
+      "fit_fifths": null,
+      "template_fifths": -3,
+      "corroborated_by": 1,
+      "concert_fifths": -3,
+      "instrument": "Flute",
+      "system_peers": 3,
+      "part_slot": 0,
+      "part_instrument": "Flute",
+      "agrees_with": "document_majority",
+      "expected_fifths": -3
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/0/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 571,
+      "y_center": 724,
+      "step": 2.46,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "unclear"
+     }
+    },
+    {
+     "subject": "staff/2/0/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 669,
+      "y_center": 818,
+      "step": 4.12,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  },
+  "0:1": {
+   "areas": [
+    {
+     "id": "obs:042287",
+     "reader": "cv_claimed_register",
+     "value": [
+      361.0,
+      536.0,
+      406.0,
+      650.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "treble",
+      "family": "G",
+      "line": 2,
+      "residual": null,
+      "witnesses": [
+       "detector_box",
+       "g_curl"
+      ],
+      "detector_box": "glyph/2/0/1/0/0",
+      "shape": {
+       "g_fill": {
+        "above": 0.239,
+        "below": 0.359
+       }
+      },
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042288",
+     "reader": "cv_claimed_register",
+     "value": [
+      4
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       1.0
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042350",
+     "reader": "cv_claimed_register",
+     "value": [
+      304.5,
+      486.0,
+      361.0,
+      675.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042372",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      406.0,
+      520.3,
+      466.3,
+      623.7
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/0/1/0/2",
+      "owner_glyph": "glyph/2/0/1/0/2",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/0/1/0/2",
+       "glyph/2/0/1/0/8",
+       "glyph/2/0/1/0/9",
+       "glyph/2/0/1/0/3",
+       "glyph/2/0/1/0/6",
+       "glyph/2/0/1/0/5"
+      ],
+      "clef": "obs:042287",
+      "slots": 3,
+      "witness_staves": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042389",
+     "reader": "cv_key_object",
+     "value": [
+      406.0,
+      520.6,
+      466.3,
+      627.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.006,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "treble",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 420.5,
+         "step": 3.12,
+         "h": 2.79,
+         "basis": "piece",
+         "shape": "unclear",
+         "bl": 0.296,
+         "tr": 0.741,
+         "margin": -0.046,
+         "slot": 1
+        },
+        {
+         "cx": 439.5,
+         "step": 1.85,
+         "h": 4.0,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 2
+        },
+        {
+         "cx": 453.0,
+         "step": 3.37,
+         "h": 3.37,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": null
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046779",
+     "subject": "staff/2/0/1",
+     "outcome": "Outcome.DECIDED",
+     "value": -3,
+     "decider": "adjudicate_key_signature",
+     "reason": "key_slots",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 6,
+      "keysig_marker_classes": [
+       "keyFlat",
+       "keyNatural",
+       "keySharp"
+      ],
+      "slots_replaces": "mixed_marker_kinds",
+      "slots_margin": 2.47,
+      "slots_devs": [
+       0.0,
+       0.85,
+       0.38
+      ],
+      "fit_fifths": -3,
+      "template_fifths": -3,
+      "corroborated_by": 2,
+      "concert_fifths": -3,
+      "instrument": "Oboe",
+      "system_peers": 3,
+      "part_slot": 1,
+      "part_instrument": "Oboe",
+      "agrees_with": "document_majority",
+      "expected_fifths": -3
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/0/1",
+     "value": "keyFlat",
+     "detail": {
+      "x": 491,
+      "y_center": 577,
+      "step": 3.18,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/2/0/1",
+     "value": "keyNatural",
+     "detail": {
+      "x": 606,
+      "y_center": 519,
+      "step": 1.86,
+      "detector_class": "keySharp",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "natural"
+     }
+    },
+    {
+     "subject": "staff/2/0/1",
+     "value": "keyFlat",
+     "detail": {
+      "x": 606,
+      "y_center": 521,
+      "step": 1.89,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "unclear"
+     }
+    },
+    {
+     "subject": "staff/2/0/1",
+     "value": "keyFlat",
+     "detail": {
+      "x": 607,
+      "y_center": 461,
+      "step": 0.72,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "unclear"
+     }
+    },
+    {
+     "subject": "staff/2/0/1",
+     "value": "keySharp",
+     "detail": {
+      "x": 607,
+      "y_center": 456,
+      "step": 0.61,
+      "detector_class": "keySharp",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "unclear"
+     }
+    },
+    {
+     "subject": "staff/2/0/1",
+     "value": "keyFlat",
+     "detail": {
+      "x": 688,
+      "y_center": 608,
+      "step": 3.35,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  },
+  "0:2": {
+   "areas": [
+    {
+     "id": "obs:042289",
+     "reader": "cv_claimed_register",
+     "value": [
+      362.0,
+      657.0,
+      419.0,
+      743.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "treble",
+      "family": "G",
+      "line": 2,
+      "residual": null,
+      "witnesses": [
+       "detector_box",
+       "detector_box"
+      ],
+      "detector_box": "glyph/2/0/2/0/1",
+      "shape": {
+       "g_fill": {
+        "above": 0.162,
+        "below": 0.189
+       }
+      },
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042290",
+     "reader": "cv_claimed_register",
+     "value": [
+      6,
+      8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       0.868,
+       0.585
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042351",
+     "reader": "cv_claimed_register",
+     "value": [
+      304.5,
+      605.0,
+      362.0,
+      825.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042373",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      419.0,
+      660.6,
+      436.5,
+      733.2
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/0/2/0/3",
+      "owner_glyph": "glyph/2/0/2/0/3",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/0/2/0/3"
+      ],
+      "clef": "obs:042289",
+      "slots": 1,
+      "witness_staves": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042390",
+     "reader": "cv_key_object",
+     "value": [
+      419.0,
+      652.2,
+      436.5,
+      746.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.006,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "treble",
+       "own_slots": 1,
+       "placed_slots": 2,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 422.5,
+         "step": 3.2,
+         "h": 2.6,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 1
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": null
+     }
+    },
+    {
+     "id": "obs:042391",
+     "reader": "cv_key_object",
+     "value": [
+      436.5,
+      652.2,
+      521.4,
+      746.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "NARROWED",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "placed",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.006,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "treble",
+       "own_slots": 1,
+       "placed_slots": 2,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 422.5,
+         "step": 3.2,
+         "h": 2.6,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 1
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": {
+       "slot_cx": {
+        "2": 438.6,
+        "3": 454.5,
+        "4": 470.3,
+        "5": 486.2,
+        "6": 502.0,
+        "7": 517.8
+       },
+       "spacing": 15.75,
+       "own": 1,
+       "N": 3
+      }
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046780",
+     "subject": "staff/2/0/2",
+     "outcome": "Outcome.DECIDED",
+     "value": -1,
+     "decider": "adjudicate_key_signature",
+     "reason": "markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 1,
+      "keysig_marker_classes": [
+       "keyFlat"
+      ],
+      "keysig_marker_slots": 1,
+      "keysig_run_slots": 1,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "key": 1
+      },
+      "header_ink_refused": "not_more_slots",
+      "slots_why": "fewer_than_system",
+      "fit_fifths": -1,
+      "template_fifths": null,
+      "corroborated_by": 1,
+      "part_slot": 2,
+      "part_instrument": "Clarinet",
+      "agrees_with": "part_majority",
+      "expected_fifths": -1
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/0/2",
+     "value": "keyFlat",
+     "detail": {
+      "x": 494,
+      "y_center": 583,
+      "step": 3.2,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  },
+  "0:3": {
+   "areas": [
+    {
+     "id": "obs:042293",
+     "reader": "cv_claimed_register",
+     "value": [
+      362.8,
+      843.0,
+      411.8,
+      899.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "bass",
+      "family": "F",
+      "line": 4,
+      "residual": null,
+      "witnesses": [
+       "detector_box",
+       "f_dot_places"
+      ],
+      "detector_box": "glyph/2/0/3/0/0",
+      "shape": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042294",
+     "reader": "cv_claimed_register",
+     "value": [
+      7
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       0.991
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042352",
+     "reader": "cv_claimed_register",
+     "value": [
+      304.5,
+      742.0,
+      362.8,
+      993.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042374",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      411.8,
+      822.3,
+      468.8,
+      922.5
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/0/3/0/2",
+      "owner_glyph": "glyph/2/0/3/0/2",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/0/3/0/2",
+       "glyph/2/0/3/0/3",
+       "glyph/2/0/3/0/4"
+      ],
+      "clef": "obs:042293",
+      "slots": 3,
+      "witness_staves": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042392",
+     "reader": "cv_key_object",
+     "value": [
+      411.8,
+      820.2,
+      468.8,
+      922.5
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.006,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "bass",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 422.5,
+         "step": 5.87,
+         "h": 2.67,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 1
+        },
+        {
+         "cx": 438.5,
+         "step": 2.69,
+         "h": 2.67,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 2
+        },
+        {
+         "cx": 454.5,
+         "step": 6.43,
+         "h": 2.48,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": null
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046781",
+     "subject": "staff/2/0/3",
+     "outcome": "Outcome.DECIDED",
+     "value": -3,
+     "decider": "adjudicate_key_signature",
+     "reason": "markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 3,
+      "keysig_marker_classes": [
+       "keyFlat"
+      ],
+      "keysig_marker_slots": 3,
+      "keysig_run_slots": 3,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "key": 3
+      },
+      "header_ink_refused": "not_more_slots",
+      "slots_why": "agrees_or_not_more",
+      "fit_fifths": -3,
+      "template_fifths": null,
+      "corroborated_by": 1,
+      "concert_fifths": -3,
+      "instrument": "Bassoon",
+      "system_peers": 3,
+      "part_slot": 3,
+      "part_instrument": "Bassoon",
+      "agrees_with": "document_majority",
+      "expected_fifths": -3
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/0/3",
+     "value": "keyFlat",
+     "detail": {
+      "x": 496,
+      "y_center": 892,
+      "step": 5.85,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/2/0/3",
+     "value": "keyFlat",
+     "detail": {
+      "x": 597,
+      "y_center": 743,
+      "step": 2.79,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/2/0/3",
+     "value": "keyFlat",
+     "detail": {
+      "x": 694,
+      "y_center": 920,
+      "step": 6.26,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  },
+  "0:9": {
+   "areas": [
+    {
+     "id": "obs:042308",
+     "reader": "cv_claimed_register",
+     "value": [
+      366.6,
+      1733.7,
+      417.6,
+      1812.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "alto",
+      "family": "C",
+      "line": 3,
+      "residual": 0.125,
+      "witnesses": [
+       "c_bar",
+       "c_bowls"
+      ],
+      "detector_box": null,
+      "shape": {
+       "bar_width_spaces": 0.75,
+       "bar_run_spaces": 4.344,
+       "bowl_fill_upper": 0.42,
+       "bowl_fill_lower": 0.513,
+       "bowl_asymmetry": 0.182,
+       "symmetry": 0.744,
+       "outside_top": 1738,
+       "outside_bottom": 1808,
+       "outside_middle": 1773.0
+      },
+      "space_page_px": 16.0
+     }
+    },
+    {
+     "id": "obs:042309",
+     "reader": "cv_claimed_register",
+     "value": [
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      13
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042358",
+     "reader": "cv_claimed_register",
+     "value": [
+      304.0,
+      1670.0,
+      366.6,
+      1862.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 16.0
+     }
+    },
+    {
+     "id": "obs:042378",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      417.6,
+      1708.7,
+      459.2,
+      1816.9
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/0/9/0/4",
+      "owner_glyph": "glyph/2/0/9/0/4",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/0/9/0/4",
+       "glyph/2/0/9/0/5"
+      ],
+      "clef": "obs:042308",
+      "slots": 1,
+      "witness_staves": null,
+      "space_page_px": 16.0
+     }
+    },
+    {
+     "id": "obs:042399",
+     "reader": "cv_key_object",
+     "value": [
+      417.6,
+      1709.0,
+      472.8,
+      1822.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.006,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "alto",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 429.5,
+         "step": 3.9,
+         "h": 2.62,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 1
+        },
+        {
+         "cx": 444.5,
+         "step": 0.81,
+         "h": 2.56,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 2
+        },
+        {
+         "cx": 458.5,
+         "step": 4.56,
+         "h": 3.81,
+         "basis": "piece",
+         "shape": "natural",
+         "bl": 0.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 16.0,
+      "tail_info": null
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046787",
+     "subject": "staff/2/0/9",
+     "outcome": "Outcome.ABSTAINED",
+     "value": null,
+     "decider": "adjudicate_key_signature",
+     "reason": "natural_markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 2,
+      "keysig_marker_classes": [
+       "keyNatural"
+      ],
+      "keysig_marker_slots": 1,
+      "keysig_run_slots": 1,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "accidental": 2
+      },
+      "slots_why": "natural_shaped_slot"
+     }
+    },
+    {
+     "id": "vrd:059794",
+     "subject": "staff/2/0/9",
+     "outcome": "Outcome.DECIDED",
+     "value": -2,
+     "decider": "infer:fill_part_key",
+     "reason": "key_from_other_systems",
+     "supersedes": "vrd:046787",
+     "detail": {
+      "slot": 9,
+      "fifths_offset": null,
+      "tier": "part_majority",
+      "abstained_because": "natural_markers",
+      "staff_read": null,
+      "document_segments": [
+       {
+        "from": null,
+        "fifths": -3,
+        "support": 6,
+        "read": 6,
+        "rows": 6,
+        "tally": {
+         "-3": 6
+        }
+       }
+      ],
+      "part_from_an_inference": false,
+      "inferred": true,
+      "rule": "fill_part_key",
+      "sideways": true,
+      "prior_outcome": "abstained",
+      "n_witnesses": 1,
+      "n_independent_witnesses": 1
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/0/9",
+     "value": "keyNatural",
+     "detail": {
+      "x": 616,
+      "y_center": 507,
+      "step": 1.51,
+      "detector_class": "accidentalFlat",
+      "detector_role": "accidental",
+      "cell_staff_space": 100.0,
+      "family_type": "natural"
+     }
+    },
+    {
+     "subject": "staff/2/0/9",
+     "value": "keyNatural",
+     "detail": {
+      "x": 617,
+      "y_center": 580,
+      "step": 2.97,
+      "detector_class": "accidentalFlat",
+      "detector_role": "accidental",
+      "cell_staff_space": 100.0,
+      "family_type": "natural"
+     }
+    }
+   ]
+  },
+  "1:0": {
+   "areas": [
+    {
+     "id": "obs:042313",
+     "reader": "cv_claimed_register",
+     "value": [
+      368.0,
+      2125.0,
+      415.0,
+      2238.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "treble",
+      "family": "G",
+      "line": 2,
+      "residual": null,
+      "witnesses": [
+       "detector_box",
+       "g_curl"
+      ],
+      "detector_box": "glyph/2/1/0/0/0",
+      "shape": {
+       "g_fill": {
+        "above": 0.254,
+        "below": 0.376
+       }
+      },
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042314",
+     "reader": "cv_claimed_register",
+     "value": [
+      13
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       1.0
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042360",
+     "reader": "cv_claimed_register",
+     "value": [
+      303.5,
+      2050.0,
+      368.0,
+      2270.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042380",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      415.0,
+      2107.6,
+      460.2,
+      2202.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/1/0/0/7",
+      "owner_glyph": "glyph/2/1/0/0/7",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/1/0/0/7",
+       "glyph/2/1/0/0/1"
+      ],
+      "clef": "obs:042313",
+      "slots": 2,
+      "witness_staves": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042401",
+     "reader": "cv_key_object",
+     "value": [
+      415.0,
+      2107.6,
+      474.7,
+      2222.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 2,
+        "10": 2
+       },
+       "pitch_spaces": 1.035,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "treble",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 428.5,
+         "step": 2.47,
+         "h": 2.73,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 0.889,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 1
+        },
+        {
+         "cx": 446.0,
+         "step": 4.27,
+         "h": 2.6,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 2
+        },
+        {
+         "cx": 461.0,
+         "step": 4.27,
+         "h": 2.6,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": null
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046789",
+     "subject": "staff/2/1/0",
+     "outcome": "Outcome.DECIDED",
+     "value": -3,
+     "decider": "adjudicate_key_signature",
+     "reason": "markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 2,
+      "keysig_marker_classes": [
+       "keyFlat"
+      ],
+      "keysig_marker_slots": 2,
+      "keysig_run_slots": 2,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "accidental": 1,
+       "key": 1
+      },
+      "header_ink_slots": 3,
+      "marker_slots": 2,
+      "slots_why": "slots_fit_neither_order",
+      "fit_fifths": null,
+      "template_fifths": -2,
+      "disagreeing_readers": [
+       {
+        "reader": "template",
+        "fifths": -2,
+        "n_accidentals": 2
+       }
+      ],
+      "corroborated_by": 0,
+      "concert_fifths": -3,
+      "instrument": "Flute",
+      "system_peers": 3,
+      "part_slot": 0,
+      "part_instrument": "Flute",
+      "agrees_with": "document_majority",
+      "expected_fifths": -3
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/1/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 526,
+      "y_center": 737,
+      "step": 2.5,
+      "detector_class": "accidentalFlat",
+      "detector_role": "accidental",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/2/1/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 644,
+      "y_center": 611,
+      "step": 0.04,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  },
+  "1:3": {
+   "areas": [
+    {
+     "id": "obs:042347",
+     "reader": "cv_claimed_register",
+     "value": [
+      355.0,
+      2551.2,
+      417.8,
+      2616.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "bass",
+      "family": "F",
+      "line": 4,
+      "residual": null,
+      "witnesses": [
+       "clef_column",
+       "f_dot_places"
+      ],
+      "detector_box": null,
+      "shape": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042348",
+     "reader": "cv_claimed_register",
+     "value": [
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:042363",
+     "reader": "cv_claimed_register",
+     "value": [
+      303.5,
+      2496.0,
+      355.0,
+      2685.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042383",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      417.8,
+      2534.4,
+      455.2,
+      2633.5
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/2/1/3/0/1",
+      "owner_glyph": "glyph/2/1/3/0/1",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/2/1/3/0/1",
+       "glyph/2/1/3/0/3"
+      ],
+      "clef": "obs:042347",
+      "slots": 2,
+      "witness_staves": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:042405",
+     "reader": "cv_key_object",
+     "value": [
+      417.8,
+      2534.2,
+      469.7,
+      2642.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 3,
+        "8": 3,
+        "9": 2,
+        "10": 2
+       },
+       "pitch_spaces": 1.035,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "bass",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 424.5,
+         "step": 4.49,
+         "h": 2.86,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 1
+        },
+        {
+         "cx": 441.5,
+         "step": 5.17,
+         "h": 3.62,
+         "basis": "piece",
+         "shape": "unclear",
+         "bl": 0.303,
+         "tr": 0.0,
+         "margin": -0.053,
+         "slot": 2
+        },
+        {
+         "cx": 453.0,
+         "step": 5.21,
+         "h": 3.62,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": null
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046792",
+     "subject": "staff/2/1/3",
+     "outcome": "Outcome.DECIDED",
+     "value": -3,
+     "decider": "adjudicate_key_signature",
+     "reason": "markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 2,
+      "keysig_marker_classes": [
+       "keyFlat"
+      ],
+      "keysig_marker_slots": 2,
+      "keysig_run_slots": 2,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "accidental": 2
+      },
+      "header_ink_slots": 3,
+      "marker_slots": 2,
+      "slots_why": "slots_fit_neither_order",
+      "fit_fifths": null,
+      "template_fifths": -3,
+      "corroborated_by": 1,
+      "concert_fifths": -3,
+      "instrument": "Bassoon",
+      "system_peers": 3,
+      "part_slot": 3,
+      "part_instrument": "Bassoon",
+      "agrees_with": "document_majority",
+      "expected_fifths": -3
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/2/1/3",
+     "value": "keyFlat",
+     "detail": {
+      "x": 513,
+      "y_center": 630,
+      "step": 4.63,
+      "detector_class": "accidentalFlat",
+      "detector_role": "accidental",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/2/1/3",
+     "value": "keyFlat",
+     "detail": {
+      "x": 621,
+      "y_center": 481,
+      "step": 1.75,
+      "detector_class": "accidentalFlat",
+      "detector_role": "accidental",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  }
+ }
+}

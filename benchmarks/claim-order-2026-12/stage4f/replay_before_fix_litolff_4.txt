@@ -1,0 +1,54 @@
+THE REPLAY (stage 4b): header pass re-read on litolff p4; control and arms
+arm reread: header rows 1033 saved / 1033 re-read; NOT equal: cv_page_arcs:page_arc:; exported file IS byte-identical to the saved one; re-read 53 s
+arm env: header rows 1033 saved / 1112 re-read; NOT equal: cv_claimed_register:claimed_area:clef, cv_claimed_register:claimed_area:leading_column, cv_key_object:claimed_area:key_signature, cv_key_signature_claim:claimed_area:key_signature, cv_page_arcs:page_arc:; exported file DIFFERS from the saved one; re-read 53 s
+(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; only a line whose two sides name different claimants is a change of owner)
+
+claim-order bench: litolff page 4 (ownership order only; not the reading order)
+  order saved                              the default   [82 s]
+  order reread                             the default   [134 s]
+  order env                                the default   [135 s]
+
+reread  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3383 page strokes
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 824 page strokes (contested 3, refused 1); witnesses settled to one owner 820, left open or refused 4
+    two different marks: 277 page strokes (contested 59, refused 11)
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 824 page strokes (contested 3, refused 1); witnesses settled to one owner 820, left open or refused 4
+    two different marks: 277 page strokes (contested 59, refused 11)
+  SEAN'S JUDGED MARKS: 32 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 20 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+
+env  against  saved
+  WRITTEN FILE: blue marks +38
+    blue         gained   guessed   page 4, system 1, staff 0, bar 2   glyph/4/1/0/2/1
+    blue         gained   guessed   page 4, system 1, staff 0, bar 2   glyph/4/1/0/2/0
+    blue         gained   guessed   page 4, system 1, staff 0, bar 6   glyph/4/1/0/6/5
+    blue         gained   guessed   page 4, system 1, staff 0, bar 6   glyph/4/1/0/6/7
+    blue         gained   guessed   page 4, system 1, staff 0, bar 8   glyph/4/1/0/8/1
+    blue         gained   guessed   page 4, system 1, staff 0, bar 9   glyph/4/1/0/9/1
+    blue         gained   guessed   page 4, system 1, staff 0, bar 9   glyph/4/1/0/9/0
+    blue         gained   guessed   page 4, system 1, staff 0, bar 10   glyph/4/1/0/10/5
+    blue         ... and 30 more (summary.json)
+  INK THAT CHANGED OWNER: 814 of 3383 page strokes  (accidental_ink (1 owners) -> accidental_ink (1 owners): 17; clef -> head_ledger: 1; column (1 owners) -> column (1 owners): 4; head_ledger (2 owners) -> head_ledger (2 owners): 428; head_ledger (3 owners) -> head_ledger (3 owners): 49; head_ledger (4 owners) -> head_ledger (4 owners): 5; key_claim (1 owners) -> key_claim (1 owners): 55; key_object (1 owners) -> key_object (1 owners): 33; key_object -> unclaimed: 1; page_heads (1 owners) -> page_heads (1 owners): 39; word (1 owners) -> word (1 owners): 182)
+    of them: between two readings of ONE mark 812, between two DIFFERENT marks 1, to or from a state (contested, unclaimed) 1
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 824 page strokes (contested 3, refused 1); witnesses settled to one owner 820, left open or refused 4
+    two different marks: 277 page strokes (contested 59, refused 11)
+  PAGE STROKES WHERE CLAIMANTS MEET, under env:
+    one mark read twice: 824 page strokes (contested 3, refused 1); witnesses settled to one owner 820, left open or refused 4
+    two different marks: 276 page strokes (contested 59, refused 11)
+    page stroke 119    column (1 owners) -> column (1 owners)
+    page stroke 128    column (1 owners) -> column (1 owners)
+    page stroke 138    word (1 owners) -> word (1 owners)
+    page stroke 140    word (1 owners) -> word (1 owners)
+    page stroke 183    word (1 owners) -> word (1 owners)
+    page stroke 186    word (1 owners) -> word (1 owners)
+    page stroke 190    word (1 owners) -> word (1 owners)
+    page stroke 198    word (1 owners) -> word (1 owners)
+  SEAN'S JUDGED MARKS: 32 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 20 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0
+
+outputs: /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.378-s4f-replay/r1/litolff_p4

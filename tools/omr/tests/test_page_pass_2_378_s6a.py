@@ -1,0 +1,388 @@
+"""ROADMAP 2.378 stage 6a -- ONE LEDGER AT GATHER AND ONE DRIVER FOR THE PAGE-WIDE CLAIMS (`page_pass.py`, `page_ledger.GatherLedger`; flag `OMR_GATHER_LEDGER`, default OFF).
+
+Sean (2026-12-01): "what we need is the ability to have everything access the information and read it and then be able to move them around to see which order they
+should be in". The cause: the order the page-wide readers ran in was the order of call lines in `gather.gather()`; the written list only described it.
+
+What each test pins, and how it is made to FAIL (CLAUDE rule 7):
+  * the driver's default plan IS `gather.gather()`'s call order, flag OFF and flag ON (`OMR_HEADER_OWN_INK`) -- read from the AST; a planted swap in the plan is caught by the
+    same comparison;
+  * an order that runs a step before something it needs is REFUSED with both names (a key object before the key claim; a find read before it ran; an ask the written list
+    does not have); the written list's own gaps stay accepted;
+  * `run_page_pass` makes the calls in the plan's order, leaves the early steps to their own call line unless asked, and fills the ledger only with the flag ON;
+  * the ledger is append-only (a later claimant never edits an earlier entry), a staff line / barline label is never an owner, `left` leaves out what an earlier claimant
+    holds and keeps what a sharing claimant holds;
+  * REAL (slow): Brahms tile 17 -- page stroke 4151 (`tools/omr/tests/data/claim_order_settle_2378_inputs.json.gz`), a carved barline rule -- is in the ledger as held by the
+    barline, and is NOT when the barline's rows are left out (the planted fault).
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import types
+
+import numpy as np
+import pytest
+
+from tools.omr.staged import claim_order as CO
+from tools.omr.staged import header_ink as HI
+from tools.omr.staged import page_ledger as PL
+from tools.omr.staged import page_pass as PP
+
+DATA = pathlib.Path(__file__).with_name("data_structure_layer_2_378_s4b.npz")
+
+
+@pytest.fixture(autouse=True)
+def _clean_env(monkeypatch):
+    monkeypatch.delenv(CO.ENV_ORDER, raising=False)
+    for k in (PP.ENV, HI.ENV):
+        monkeypatch.setenv(k, "0")             # 2.378 landing: the default is ON since 2026-12-02; this test asserts the OFF arm (the tests that want ON set it)
+
+
+def _gather_order(own_ink: bool):
+    """The page-pass steps in the order `gather.gather()`'s call lines make them (AST), the early ones left out."""
+    want = set(PP.CALLS) - set(PP.EARLY)
+    return [n for n, _ln in CO.gather_call_sequence(want, own_ink=own_ink)]
+
+
+def _driver_order(own_ink: bool, monkeypatch):
+    if own_ink:
+        monkeypatch.setenv(HI.ENV, "1")
+    return [s for s in PP.plan() if s not in PP.EARLY]
+
+
+# ───────────── the driver's order is the call lines' order ─────────────
+
+class TestTheDriversPlanIsTheCallOrder:
+    def test_default_plan_equals_the_call_lines_flag_off(self, monkeypatch):
+        assert _driver_order(False, monkeypatch) == _gather_order(False)
+
+    def test_plan_equals_the_call_lines_with_the_header_flag_on(self, monkeypatch):
+        got = _driver_order(True, monkeypatch)
+        assert got == _gather_order(True)
+        assert got.index("gather_clef_pagewide") < got.index("gather_key_object") < got.index("gather_meter_object")          # clef, key, then the time signature
+
+    def test_the_comparison_fails_on_a_planted_swap(self, monkeypatch):
+        seq = _driver_order(False, monkeypatch)
+        i, j = seq.index("gather_claimed_register"), seq.index("gather_key_signature_claim")
+        seq[i], seq[j] = seq[j], seq[i]
+        assert seq != _gather_order(False)                                         # the assertion above can fail
+
+    def test_every_claim_reader_is_on_the_driver_or_named_as_left_off(self):
+        left_off = {"gather_arc_claim", "gather_hairpin_claim"}                    # the trace's erase; the hairpin read between cell readers (FINDINGS "Stage 6a")
+        for c in CO.CLAIM_ORDER:
+            if c.reader in (CO.SETTLE, ""):
+                continue
+            assert c.reader in PP.CALLS or c.reader in left_off, c.name
+
+    def test_finds_stand_where_the_call_lines_have_them(self, monkeypatch):
+        seq = _driver_order(False, monkeypatch)
+        assert seq[:5] == ["gather_clef_seed", "gather_key_signature", "gather_meter", "gather_meter_at_bars", "gather_meter_ocr_at_bars"]
+        k = seq.index("gather_page_claims")
+        assert seq[k - 2:k] == ["gather_margin_labels", "gather_direction_words"]
+
+    def test_an_order_file_is_taken_literally(self, monkeypatch, tmp_path):
+        names = list(CO.NAMES)
+        names.remove("hairpin")
+        names.insert(names.index("meter_object"), "hairpin")                      # a claimant that is not on the pass: the pass does not change
+        f = tmp_path / "o.json"
+        f.write_text(json.dumps(names))
+        monkeypatch.setenv(CO.ENV_ORDER, str(f))
+        assert PP.plan() == PP.plan(PP.written_names())
+
+
+class TestTheDriversCallsAreTheCallLines:
+    """The ON path was never run in a gather (no gather tonight): so each step's ARGUMENTS are read from the driver's source and from `gather.gather()`'s call line (AST) and
+    must be the same expressions; and each call is bound against the real function's signature."""
+    NAMES = {"c.log": "log", "c.pws": "pws", "c.cells": "cells", "c.local": "local", "c.detections": "detections", "c.stroke_cells": "stroke_cells", "c.dossier": "dossier",
+             "c.roster": "roster", "c.work_id": "work_id", "c.pdf_path": "pdf_path", "c.surya_fallback": "surya_fallback", "c.ocr_fallback": "ocr_fallback",
+             "c.page_map": "page_map_pre", "c.one_heads": "_one_heads", "c.progress": "progress", "c.sources or {}": "sources"}
+
+    @staticmethod
+    def _driver_calls():
+        import ast
+        tree = ast.parse(pathlib.Path(PP.__file__).read_text())
+        for n in ast.walk(tree):
+            if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "CALLS":
+                return {k.value: v.body for k, v in zip(n.value.keys, n.value.values)}
+        raise AssertionError("page_pass.CALLS not found")
+
+    @staticmethod
+    def _gather_calls():
+        import ast
+        from tools.omr.staged import gather as G
+        tree = ast.parse(pathlib.Path(G.__file__).read_text())
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "gather")
+        out = {}
+        for n in ast.walk(fn):
+            if isinstance(n, ast.Call):
+                f = n.func
+                nm = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+                out.setdefault(nm, []).append(n)
+        return out
+
+    def _norm(self, call):
+        import ast
+        norm = lambda e: self.NAMES.get(ast.unparse(e), ast.unparse(e))                      # noqa: E731
+        return [norm(a) for a in call.args], {k.arg: norm(k.value) for k in call.keywords}
+
+    def test_each_step_passes_what_the_call_line_passes(self):
+        import ast
+        d, g = self._driver_calls(), self._gather_calls()
+        for step, dcall in d.items():
+            if step in PP.EARLY:
+                continue
+            want = [c for c in g.get(step, []) if isinstance(c, ast.Call)]
+            assert want, "gather.gather() has no call to %s" % step
+            mine = self._norm(dcall)
+            assert any(self._norm(w) == mine for w in want), (step, mine, [self._norm(w) for w in want])
+
+    def test_the_check_fails_when_an_argument_is_planted_wrong(self):
+        import ast
+        d, g = self._driver_calls(), self._gather_calls()
+        a, k = self._norm(d["gather_page_stems"])
+        assert (a[:-1] + ["detections"] + a[-1:], k) != self._norm(g["gather_page_stems"][0])      # a changed argument list is not the call line's
+
+    def test_each_call_binds_to_the_real_function(self, monkeypatch):
+        import inspect
+        got = {}
+
+        def rec(name):
+            def f(*a, **k):
+                got[name] = (a, k)
+            return f
+        ctx = PP.Ctx(log="L", pws="P", cells=[], local={}, detections={}, stroke_cells="S", dossier="D", sources={"x": "y"}, roster="R", work_id="W", pdf_path="F",
+                     page_map="M", one_heads="H")
+        monkeypatch.setattr(PP, "_g", lambda n: rec(n))
+        monkeypatch.setattr(PP, "_m", lambda mod, fn: rec(fn))
+        from tools.omr.staged import gather as G
+        import importlib
+        mods = {"gather_page_claim_names": "page_claim_names", "gather_page_claim_boxes": "page_claim_names", "gather_page_tremolo": "page_tremolo",
+                "gather_page_accidental_ink": "page_accidental_ink", "file_one_claims": "page_heads", "gather_page_stems": "page_stems", "gather_page_beams": "page_beams",
+                "gather_page_arcs": "page_arcs"}
+        for step, call in PP.CALLS.items():
+            call(ctx)
+            real = getattr(G, step) if step not in mods else getattr(importlib.import_module("tools.omr.staged." + mods[step]), step)
+            a, k = got[step]
+            inspect.signature(real).bind(*a, **k)                                                  # raises TypeError on a wrong shape
+        assert set(got) == set(PP.CALLS)
+
+
+# ───────────── refusals ─────────────
+
+class TestAnOrderThatBreaksANeedIsRefusedNamingBoth:
+    def _moved(self, name, before=None, after=None):
+        names = PP.written_names()
+        names.remove(name)
+        i = names.index(before) if before else names.index(after) + 1
+        names.insert(i, name)
+        return names
+
+    def test_the_key_object_before_the_key_claim(self):
+        with pytest.raises(PP.OrderRefused) as e:
+            PP.plan(self._moved("key_object", before="key_claim"))
+        assert "gather_key_object" in str(e.value) and "gather_key_signature_claim" in str(e.value) and "needs" in str(e.value)
+
+    def test_the_column_before_the_clef(self):
+        with pytest.raises(PP.OrderRefused) as e:
+            PP.plan(self._moved("column", before="clef"))
+        assert "gather_claimed_register" in str(e.value) and "gather_clef_pagewide" in str(e.value)
+
+    def test_a_find_read_before_it_ran(self):
+        bad = ["gather_meter_object", "gather_meter", "gather_meter_at_bars", "gather_meter_ocr_at_bars"]
+        got = PP.violations(bad)
+        assert [(s, n) for s, n, k, _w in got if k == "hard"] == [("gather_meter_object", f) for f in bad[1:]]
+        with pytest.raises(PP.OrderRefused) as e:
+            PP._check(bad, [])
+        assert "gather_meter_object" in str(e.value) and "gather_meter" in str(e.value)
+
+    def test_an_ask_the_written_list_does_not_have(self):
+        with pytest.raises(PP.OrderRefused) as e:                                  # the key object asks the time signature's claim: it must stay after it
+            PP.plan(self._moved("meter_object", after="key_object"))
+        assert "gather_meter_object" in str(e.value) and "does not have this gap" in str(e.value)
+
+    def test_the_written_lists_own_gaps_stay_accepted(self):
+        assert PP.plan(PP.written_names())                                         # the clef asks claims filed after it (accepted gap): not refused
+        assert any(k == "ask" for _s, _n, k, _w in PP.violations(PP.plan()))
+
+    def test_the_word_and_the_bracket_cannot_be_split(self):
+        names = PP.written_names()
+        names.remove("bracket")
+        names.insert(names.index("tremolo") + 1, "bracket")                        # tremolo (its own reader) between the word and the bracket
+        with pytest.raises(PP.OrderRefused) as e:
+            PP.plan(names)
+        assert "word" in str(e.value) and "bracket" in str(e.value)
+
+    def test_an_unknown_name_is_refused(self):
+        with pytest.raises(PP.OrderRefused):
+            PP.plan(["nonsense"])
+
+
+# ───────────── the driver makes the calls ─────────────
+
+class TestTheDriverMakesTheCallsInTheOrderGiven:
+    def _fake(self, monkeypatch):
+        calls = []
+        fake = {s: (lambda c, s=s: calls.append(s)) for s in PP.CALLS}
+        monkeypatch.setattr(PP, "CALLS", fake)
+        monkeypatch.setattr(HI, "after", lambda log, pws, name: calls.append("after:" + name))
+        return calls
+
+    def _ctx(self, page_map=None):
+        return PP.Ctx(log=None, pws=types.SimpleNamespace(page=types.SimpleNamespace(page_index=0)), cells=[], local={}, detections={}, page_map=page_map)
+
+    def test_calls_follow_the_plan_early_steps_left_to_their_own_line(self, monkeypatch):
+        calls = self._fake(monkeypatch)
+        res = PP.run_page_pass(self._ctx())
+        steps = [c for c in calls if not c.startswith("after:")]
+        assert steps == [s for s in PP.plan() if s not in PP.EARLY] == res.called
+        assert calls[calls.index("gather_clef_pagewide") + 1] == "after:gather_clef_pagewide"    # the header hook follows each step
+        assert res.ledger is None
+
+    def test_the_replay_runs_the_early_step_in_its_place_and_only_the_steps_it_asks_for(self, monkeypatch):
+        calls = self._fake(monkeypatch)
+        only = set(PP.REPLAYABLE)
+        res = PP.run_page_pass(self._ctx(), only=only, early=True)
+        assert res.called == [s for s in PP.plan() if s in only] and res.called[0] == "gather_barline_claim"
+
+    def test_a_moved_order_is_called_moved(self, monkeypatch):
+        calls = self._fake(monkeypatch)
+        names = PP.written_names()
+        names.remove("tremolo")
+        names.insert(names.index("word"), "tremolo")                               # a legal move: the tremolo reader needs the stems and the head boxes, no claim row
+        res = PP.run_page_pass(self._ctx(), names)
+        assert res.called.index("gather_page_tremolo") < res.called.index("gather_page_claims")
+        assert res.called != [s for s in PP.plan(PP.written_names()) if s not in PP.EARLY]
+
+    def test_with_the_flag_on_and_no_page_map_there_is_no_ledger_and_it_says_so(self, monkeypatch):
+        self._fake(monkeypatch)
+        monkeypatch.setenv(PP.ENV, "1")
+        res = PP.run_page_pass(self._ctx(None))
+        assert res.ledger is None and "no page map" in res.note
+
+    def test_the_flag_defaults_on_and_an_explicit_off_disables(self, monkeypatch):
+        monkeypatch.delenv(PP.ENV, raising=False)
+        assert PP.ledger_enabled() is True                       # 2.378 landing: default ON since 2026-12-02
+        for v in ("", "0", "false", "off", "no"):
+            monkeypatch.setenv(PP.ENV, v)
+            assert PP.ledger_enabled() is False
+        monkeypatch.setenv(PP.ENV, "1")
+        assert PP.ledger_enabled() is True
+
+
+# ───────────── the ledger, on real pixels (Brahms p8, the sliver on the barline's edge; stage 4b's fixture) ─────────────
+
+def _page_map(case="p8_sliver"):
+    z = np.load(DATA)
+    meta = json.loads(str(z["meta"]))[case]
+    x0, y0, x1, y1 = meta["rect"]
+    h, w = y1 - y0, x1 - x0
+    H, W = y1 + 5, x1 + 5
+    canvas = np.full((H, W), 255, np.uint8)
+    ink = np.unpackbits(z["%s/canvas" % case])[: h * w].reshape(h, w).astype(bool)
+    canvas[y0:y1, x0:x1][ink] = 0
+    bits = np.zeros((H, W), np.uint8)
+    bits[y0:y1, x0:x1] = z["%s/bits" % case]
+    masks = []
+    for m in meta["masks"]:
+        mh, mw = m["shape"]
+        arr = np.unpackbits(z["%s/mask_%d" % (case, m["ordinal"])])[: mh * mw].reshape(mh, mw).astype(bool)
+        masks.append((arr, m["mx"], m["my"]))
+    from tools.omr.staged import page_strokes as PS
+    rules = [dict(rows_y=np.array(r["rows_y"], np.int32), xc=np.array(r["xc"], np.int32), rule_width_px=r["rule_width_px"],
+                  ys=np.array(r["ys"], np.int32), xs=np.array(r["xs"], np.int32)) for r in meta["rules"]]
+    st = PS.StructureLayer(bits, rules, int(((bits & PS.STAFF_LINE_BIT) > 0).sum()), int(((bits & PS.BARLINE_BIT) > 0).sum()))
+    pm = types.SimpleNamespace(assembly=types.SimpleNamespace(canvas=canvas), structure=st, masks=masks, scale=meta["scale"], sp=meta["sp"], strokes=[None] * len(masks))
+    return pm, meta
+
+
+BOX = (4429.2, 5464.9, 4437.8, 5504.8)
+
+
+def _barline_row(rect):
+    return types.SimpleNamespace(id="obs:1", value=list(rect), reader="cv_barline", detail=dict(owner="barline", unit="area", standing="READ"))
+
+
+class TestTheLedger:
+    def test_a_barlines_rectangle_holds_the_rule_that_has_carved_ink_inside_it(self):
+        pm, _ = _page_map()
+        L = PL.GatherLedger(pm)
+        rect = (BOX[0] - 10, BOX[1] - 5, BOX[2] + 10, BOX[3] + 5)
+        got = L.strokes_of_row(_barline_row(rect), "barline")
+        assert got and all(i >= L.n_strokes for i in got) and set(got.values()) == {"rule inside the rectangle"}
+        paper = L.strokes_of_row(_barline_row((BOX[0] - 200, BOX[1], BOX[2] - 190, BOX[3])), "barline")
+        assert paper == {}                                                         # the control fails on paper: the rectangle 190 px to the left holds no rule
+
+    def test_the_ledger_is_append_only_the_first_holder_stays_the_first(self):
+        pm, _ = _page_map()
+        L = PL.GatherLedger(pm)
+        L.hold(0, "barline", how="rule inside the rectangle", row="obs:1")
+        L.hold(0, "clef", how="ink share in the rectangle", row="obs:9")
+        assert L.held_by(0) == "barline" and L.holders(0) == ["barline", "clef"]
+        assert [h.claimant for h in L.holds[0]] == ["barline", "clef"]
+        assert L.held_by(1) is None
+
+    def test_left_leaves_out_what_an_earlier_claimant_holds_and_keeps_what_a_sharing_claimant_holds(self):
+        pm, _ = _page_map()
+        rect = (BOX[0] - 30, BOX[1] - 30, BOX[2] + 30, BOX[3] + 30)
+        free = PL.GatherLedger(pm).left(rect)["pieces"]
+        assert free, "the window holds no piece: the fixture changed"
+        L = PL.GatherLedger(pm)
+        L.hold(free[0], "word")
+        got = L.left(rect)
+        assert free[0] not in got["pieces"] and got["held"][free[0]] == ["word"]
+        assert free[0] in L.left(rect, share_with=("word",))["pieces"]             # a crossing Sean said is both marks': shared
+        assert free[0] not in L.left(rect, share_with=("clef",))["pieces"]
+
+    def test_a_label_is_seen_never_held(self):
+        pm, _ = _page_map()
+        L = PL.GatherLedger(pm)
+        rect = (BOX[0] - 30, BOX[1] - 30, BOX[2] + 30, BOX[3] + 30)
+        seen = L.left(rect)
+        assert seen["labels"]["barline"] > 0 and L.holds == {}                    # the rule's ink is counted, and nothing in the ledger is the rule's until a CLAIM files it
+        assert seen["held_rules"] == {}
+        L.hold(L.rule_ordinal(0), "barline")
+        assert L.left(rect)["held_rules"] == {L.rule_ordinal(0): ["barline"]}
+        with pytest.raises(ValueError):
+            L.left(rect, see_through=("clef",))
+        assert L.left(rect, see_through=())["labels"] is None
+
+    def test_the_two_seams_for_lane_2_373_are_there_and_unset(self):
+        assert PL.GatherLedger.box_family_hook is None
+        pm, _ = _page_map()
+        L = PL.GatherLedger(pm)
+        row = types.SimpleNamespace(id="obs:2", value="x", reader="r", detail=dict(owner="dynamic", unit="box"))
+        assert L.strokes_of_row(row, "dynamic_text_box") == {}
+        L.box_family_hook = lambda ledger, claimant, r: {3: "box ink"}
+        assert L.strokes_of_row(row, "dynamic_text_box") == {3: "box ink"}
+
+
+# ───────────── REAL, slow: Brahms tile 17 ─────────────
+
+@pytest.mark.slow
+def test_brahms_tile_17_page_stroke_4151_is_held_by_the_barline_and_the_control_fails_without_its_rows():
+    """Page stroke 4151 on Brahms p8 (Sean's tile 17; `claim_order_settle_2378_inputs.json.gz`) is a carved barline rule: the ledger built from the page map and the saved
+    claim rows holds it for the barline. FAILS when the barline's rows are left out (the planted fault)."""
+    from tools.omr.staged import cell_map as CM
+    from tools.omr.staged import claim_order_bench as B
+    from tools.omr.staged import claim_order_replay as RP
+    from tools.omr.staged import gather as G
+    from tools.omr.staged import lane_report as LR
+    from tools.omr.staged import page_strokes as PS
+    from tools.omr.staged.review import rerun as RR
+    plate, page, stroke = "brahms", 8, 4151
+    rec = LR.load_slices(B.SLICES / plate / ("p%d" % page))
+    [(pws, cells)] = CM.load_prepared(LR.LIB / LR.PLATES[plate]["pdf"], [page])
+    local = G._system_local(pws.staves)
+    pm = PS.map_page(pws, cells, local, RP.detections_from_rows(rec, cells, local), None)
+    assert stroke >= len(pm.strokes) and stroke - len(pm.strokes) < len(pm.barlines)           # a carved rule, filed after the strokes
+    log, _ = RR.rebuild_gather(rec)
+    L = PL.GatherLedger(pm, page)
+    assert L.absorb(log, "saved rows") > 0
+    assert L.held_by(stroke) == "barline", L.holders(stroke)
+    assert L.summary()["first_holder"].get("barline", 0) >= 1
+    rec2 = {k: [r for r in rec[k] if (r.get("detail") or {}).get("owner") != "barline"] for k in ("observations", "abstentions")}
+    rec2["verdicts"] = []
+    log2, _ = RR.rebuild_gather(rec2)
+    L2 = PL.GatherLedger(pm, page)
+    L2.absorb(log2, "saved rows without the barline")
+    assert L2.held_by(stroke) is None                                                           # the planted fault: nothing holds it

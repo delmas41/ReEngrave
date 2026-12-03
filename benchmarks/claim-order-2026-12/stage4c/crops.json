@@ -1,0 +1,488 @@
+[
+ {
+  "n": 1,
+  "file": "01_brahms_p3_s1_st3_clef_judged_bass_before_barline.png",
+  "plate": "brahms",
+  "page": 3,
+  "sys": 1,
+  "staff": 3,
+  "tag": "clef_judged_bass_before_barline",
+  "why": "Sean 12-01: yes, a bass clef (printed just before the first barline). Detector box NARROWED, no clef claim holds the ink; written clef in force after it stays C4 (tenor).",
+  "box": [
+   1895.5,
+   4770.6,
+   1971.9,
+   4855.0
+  ],
+  "box_whose": "the detector's own box glyph/3/1/3/1/17 (clefF)",
+  "strips_page_x": [
+   [
+    622,
+    923
+   ],
+   [
+    1713,
+    2153
+   ]
+  ],
+  "y_range": [
+   4660,
+   4990
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 2,
+  "file": "02_brahms_p3_s1_st12_clef_judged_bass_read_written_from_bar_start.png",
+  "plate": "brahms",
+  "page": 3,
+  "sys": 1,
+  "staff": 12,
+  "tag": "clef_judged_bass_read_written_from_bar_start",
+  "why": "Sean 12-01: yes, a bass clef. The clef reader's own claim (clef_pagewide, READ, change) IS read and written, but from the START of its bar: the three heads left of it in this bar are printed tenor and written bass.",
+  "box": [
+   2512.2,
+   6792.1,
+   2588.6,
+   6879.9
+  ],
+  "box_whose": "the clef reader's own claim area (source clef_pagewide, READ)",
+  "strips_page_x": [
+   [
+    622,
+    927
+   ],
+   [
+    2330,
+    2770
+   ]
+  ],
+  "y_range": [
+   6684,
+   7014
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 3,
+  "file": "03_brahms_p3_s0_st12_clef_judged_tenor_unread.png",
+  "plate": "brahms",
+  "page": 3,
+  "sys": 0,
+  "staff": 12,
+  "tag": "clef_judged_tenor_unread",
+  "why": "Sean 11-30 (tile 9): part of a tenor clef. The box is the detector's box Sean judged; no clef claim, no clef box, no unread mark; staff written in F4 throughout.",
+  "box": [
+   4797.9,
+   3437.9,
+   4841.9,
+   3483.9
+  ],
+  "box_whose": "the detector's own box glyph/3/0/12/9/21 (noteheadHalfOnLine)",
+  "strips_page_x": [
+   [
+    624,
+    926
+   ],
+   [
+    4599,
+    5039
+   ]
+  ],
+  "y_range": [
+   3301,
+   3631
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 4,
+  "file": "04_brahms_p11_s1_st3_clef_judged_bass_unread.png",
+  "plate": "brahms",
+  "page": 11,
+  "sys": 1,
+  "staff": 3,
+  "tag": "clef_judged_bass_unread",
+  "why": "Sean 11-30 (tile 20): part of a bass clef. Held by nothing; not written; the staff stays in the header tenor clef.",
+  "box": [
+   3301.4,
+   4848.5,
+   3346.5,
+   4926.6
+  ],
+  "box_whose": "the detector's own box glyph/11/1/3/5/14 (noteheadBlackOnLine)",
+  "strips_page_x": [
+   [
+    630,
+    899
+   ],
+   [
+    3103,
+    3543
+   ]
+  ],
+  "y_range": [
+   4733,
+   5063
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 5,
+  "file": "05_brahms_p3_s0_st3_clef_read_mid_bar_written_at_bar_start.png",
+  "plate": "brahms",
+  "page": 3,
+  "sys": 0,
+  "staff": 3,
+  "tag": "clef_read_mid_bar_written_at_bar_start",
+  "why": "bass at the system start, the clef reader reads a tenor change at this x inside bar 1; the file writes C4 at the start of bar 1 (the exporter never writes a clef after a note); then 'clef?' on bars 10-11.",
+  "box": [
+   1092.9,
+   1229.8,
+   1164.0,
+   1356.2
+  ],
+  "box_whose": "the clef reader's own claim area (source clef_pagewide, READ)",
+  "strips_page_x": [
+   [
+    624,
+    1266
+   ]
+  ],
+  "y_range": [
+   1155,
+   1485
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 6,
+  "file": "06_brahms_p5_s1_st3_clef_read_mid_bar_in_bar_1_written_at_bar_start.png",
+  "plate": "brahms",
+  "page": 5,
+  "sys": 1,
+  "staff": 3,
+  "tag": "clef_read_mid_bar_in_bar_1_written_at_bar_start",
+  "why": "the header tenor clef is read from ink (no detector box); a bass clef is read later in the same first bar; the file writes only F4 for bar 1 (a clef change is written per bar).",
+  "box": [
+   683.9,
+   4690.8,
+   764.7,
+   4822.7
+  ],
+  "box_whose": "the clef reader's own claim area (source clef_pagewide, READ)",
+  "strips_page_x": [
+   [
+    619,
+    1179
+   ]
+  ],
+  "y_range": [
+   4619,
+   4946
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 7,
+  "file": "07_litolff_p6_s0_st3_clef_before_barline_written_next_bar_ok.png",
+  "plate": "litolff",
+  "page": 6,
+  "sys": 0,
+  "staff": 3,
+  "tag": "clef_before_barline_written_next_bar_ok",
+  "why": "clef reader READs a tenor clef just before the first barline of the system; the file writes F4 for bar 1 and C4 from bar 2: correct for a clef at a barline.",
+  "box": [
+   605.6,
+   818.8,
+   656.6,
+   892.7
+  ],
+  "box_whose": "the clef reader's own claim area (source clef_pagewide, READ)",
+  "strips_page_x": [
+   [
+    314,
+    768
+   ]
+  ],
+  "y_range": [
+   764,
+   984
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 8,
+  "file": "08_litolff_p10_s0_st3_clef_before_barline_written_next_bar.png",
+  "plate": "litolff",
+  "page": 10,
+  "sys": 0,
+  "staff": 3,
+  "tag": "clef_before_barline_written_next_bar",
+  "why": "clef reader READs a bass clef just before a barline; the file writes the new clef from the next bar (the 2.376 'clef at a barline' case).",
+  "box": [
+   1630.8,
+   853.6,
+   1688.1,
+   904.7
+  ],
+  "box_whose": "the detector's own box glyph/10/0/3/7/3 (clefF)",
+  "strips_page_x": [
+   [
+    320,
+    537
+   ],
+   [
+    1439,
+    1879
+   ]
+  ],
+  "y_range": [
+   790,
+   979
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 9,
+  "file": "09_litolff_p13_s0_st10_clef_detector_narrowed_not_written.png",
+  "plate": "litolff",
+  "page": 13,
+  "sys": 0,
+  "staff": 10,
+  "tag": "clef_detector_narrowed_not_written",
+  "why": "detector clefCTenor box, NARROWED claim only, 0.19 of its ink the barline's; the file keeps F4.",
+  "box": [
+   2289.6,
+   1824.6,
+   2322.5,
+   1861.9
+  ],
+  "box_whose": "the detector's own box glyph/13/0/10/13/2 (clefCTenor)",
+  "strips_page_x": [
+   [
+    323,
+    539
+   ],
+   [
+    2086,
+    2526
+   ]
+  ],
+  "y_range": [
+   1768,
+   1985
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 10,
+  "file": "10_brahms_p2_s1_st12_clef_detector_narrowed_unread_marked.png",
+  "plate": "brahms",
+  "page": 2,
+  "sys": 1,
+  "staff": 12,
+  "tag": "clef_detector_narrowed_unread_marked",
+  "why": "detector clefF box, NARROWED claim only; the file keeps C4 and writes 'clef?' on five bars.",
+  "box": [
+   3125.7,
+   6833.5,
+   3188.7,
+   6916.1
+  ],
+  "box_whose": "the detector's own box glyph/2/1/12/4/12 (clefF)",
+  "strips_page_x": [
+   [
+    620,
+    929
+   ],
+   [
+    2937,
+    3377
+   ]
+  ],
+  "y_range": [
+   6724,
+   7051
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 11,
+  "file": "11_brahms_p11_s1_st3_key_change_printed_end_of_line_unread.png",
+  "plate": "brahms",
+  "page": 11,
+  "sys": 1,
+  "staff": 3,
+  "tag": "key_change_printed_end_of_line_unread",
+  "why": "a key change printed on 10-11 of 14 staves at the end of system 2 (cluster of detector keySharp/keyFlat/keyNatural boxes); only NARROWED detector_key_run claims, none holds the ink; the written key stays the header's.",
+  "box": [
+   5312.1,
+   4856.5,
+   5339.3,
+   4947.2
+  ],
+  "box_whose": "the detector's own box glyph/11/1/3/10/1 (keySharp)",
+  "strips_page_x": [
+   [
+    630,
+    899
+   ],
+   [
+    5105,
+    5545
+   ]
+  ],
+  "y_range": [
+   4733,
+   5063
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 12,
+  "file": "12_brahms_p11_s0_st2_key_header_written_vs_detector.png",
+  "plate": "brahms",
+  "page": 11,
+  "sys": 0,
+  "staff": 2,
+  "tag": "key_header_written_vs_detector",
+  "why": "header key: the file writes 4 sharps; the detector found one flat box, the key object read 1 slot of 2.",
+  "box": [
+   794.5,
+   1021.8,
+   822.3,
+   1102.1
+  ],
+  "box_whose": "the union of the 1 detector key-accidental boxes in the header (keyFlat)",
+  "strips_page_x": [
+   [
+    629,
+    927
+   ]
+  ],
+  "y_range": [
+   918,
+   1248
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 13,
+  "file": "13_litolff_p2_s0_st9_key_header_written_vs_own_read.png",
+  "plate": "litolff",
+  "page": 2,
+  "sys": 0,
+  "staff": 9,
+  "tag": "key_header_written_vs_own_read",
+  "why": "header key: the file writes 2 flats; the key object read 3 slots on this staff.",
+  "box": null,
+  "box_whose": null,
+  "strips_page_x": [
+   [
+    316,
+    529
+   ]
+  ],
+  "y_range": [
+   1670,
+   1862
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 14,
+  "file": "14_brahms_p2_s0_st7_key_header_nothing_written.png",
+  "plate": "brahms",
+  "page": 2,
+  "sys": 0,
+  "staff": 7,
+  "tag": "key_header_nothing_written",
+  "why": "header key: nothing written for this staff (no part key); none_read.",
+  "box": null,
+  "box_whose": null,
+  "strips_page_x": [
+   [
+    618,
+    899
+   ]
+  ],
+  "y_range": [
+   1949,
+   2273
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 15,
+  "file": "15_brahms_p15_s0_st0_meter_header_box_not_written.png",
+  "plate": "brahms",
+  "page": 15,
+  "sys": 0,
+  "staff": 0,
+  "tag": "meter_header_box_not_written",
+  "why": "a detector time-signature box in the header, ink held by the meter; the file writes 'meter?' and no <time>.",
+  "box": [
+   837.9,
+   513.9,
+   867.0,
+   585.2
+  ],
+  "box_whose": "the detector's own box glyph/15/0/0/0/6 (timeSig1)",
+  "strips_page_x": [
+   [
+    634,
+    936
+   ]
+  ],
+  "y_range": [
+   390,
+   775
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ },
+ {
+  "n": 16,
+  "file": "16_litolff_p2_s1_st0_meter_header_box_not_written.png",
+  "plate": "litolff",
+  "page": 2,
+  "sys": 1,
+  "staff": 0,
+  "tag": "meter_header_box_not_written",
+  "why": "a detector time-signature box in the header, ink held by the meter; the file writes 'meter?' and no <time>.",
+  "box": [
+   448.9,
+   2159.3,
+   468.7,
+   2202.3
+  ],
+  "box_whose": "the detector's own box glyph/2/1/0/0/6 (timeSig4)",
+  "strips_page_x": [
+   [
+    315,
+    529
+   ]
+  ],
+  "y_range": [
+   2050,
+   2270
+  ],
+  "zoom": 2,
+  "left_strip": "the staff's header (clef and key signature in force at the start of this system)"
+ }
+]

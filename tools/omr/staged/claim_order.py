@@ -76,7 +76,7 @@ import shutil
 import sys
 import tempfile
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import ast
@@ -208,6 +208,9 @@ class Claimant:
     ranked_over: Tuple[Tuple[str, str], ...] = ()   # ((other claimant, "module:predicate"), ...): an ORDER RULE that puts this one above `other` when the predicate is on
     note: str = ""
     row_reader: str = ""                        # 2.378 stage 2: the `reader` string of the rows it files (`record.READERS`), only where two claimants file ONE owner (the clef, the key): how the settle tells them apart
+    unit_with: Tuple[str, str] = ()             # 2.378 stage 4c: (unit, "module:predicate") -- what `unit` is when that flag is switched OFF ("rect": the OCR / header rectangle). `unit` states the DEFAULT, and the flag is ON by default since 2026-12-02 ("ink": the mark names its own page strokes); the check asks the flag to be ON by default
+    mark: str = ""                              # 2.378 stage 6b: the MARK it reads (a musician's word), filled from `MARKS` below; two claimants of one mark on one ink read it twice
+    of_record: bool = True                      # 2.378 stage 6b: False = a second reading of its mark, a witness that agrees or disagrees. DATA only: nothing in the pipeline reads it
 
     @property
     def read_at(self) -> str:
@@ -230,29 +233,30 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              note="the trace ERASES its stroke from the cell raster (`gather_system_arcs`, before the cell stroke map): a mutation, so it cannot move after the cell readers"),
     Claimant("hairpin", "hairpin (the ink of its two arms)", ("hairpin",), "gather_hairpin_claim", GATHER, "ink", ("hairpin_trace",), 0, True,
              flag="tools.omr.staged.hairpin_reach:enabled", key_kind="obs", reads="gather_wedge_boxes", needs=("the hairpin read (wedge boxes)",)),
-    Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "rect", ("meter",), 0, True,
-             flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
-    Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "rect", ("clef",), 0, True,
-             flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
+    Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "ink", ("meter",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
+    Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "ink", ("clef",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
              asks=("key_signature", "meter", "leading_column", "bracket"), asks_from=("gather_clef_pagewide", "owned"),
              asks_note="reads the RAW page, not the page minus claimed ink; never asks the barline or the slur"),
-    Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "rect", ("leading_column",), 0, True,
-             flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
-    Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "rect", ("key_signature",), 0, True,
-             flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
-    Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "rect", ("key_signature",), 0, True,
-             flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
+    Claimant("column", "the header column (the left edge of the system)", ("leading_column",), "gather_claimed_register", GATHER, "ink", ("leading_column",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", asks=("clef",), needs=("clef",)),
+    Claimant("key_claim", "key signature (per staff)", ("key_signature",), "gather_key_signature_claim", GATHER, "ink", ("key_signature",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:key_enabled", key_kind="obs", asks=("clef",), needs=("clef", "column"), row_reader="cv_key_signature_claim"),
+    Claimant("key_object", "key signature (read once per system)", ("key_signature",), "gather_key_object", GATHER, "ink", ("key_signature",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.key_object:enabled", key_kind="obs", asks=("clef", "meter"), needs=("key_claim",), row_reader="cv_key_object"),
     Claimant("key_change", "a key change printed inside the line (read once per system)", ("key_signature",), "gather_key_change", GATHER, "rect", ("key_signature",), 0,
              True, flag="tools.omr.staged.key_change:enabled", key_kind="obs", needs=("key_claim",), row_reader="cv_key_change",
              note="ROADMAP 2.380 (ON since 2026-12-02): a group read clean at a bar's opening claims the rectangle of its own marks, standing READ"),
-    Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "rect", ("clef",), 0, True,
-             flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
+    Claimant("clef_slot", "clef, where the page-wide read found none", ("clef",), "gather_clef_slot_claim", GATHER, "ink", ("clef",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
              row_reader="cv_clef_slot_claim"),
     Claimant("word", "words, dynamic letters, bar numbers, instrument names", ("word",), "gather_page_claims", GATHER, "rect", ("word",), 0, True,
              flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
              asks_note="only for a heading above the first staff or below the last, and it reads the arc traces' rows there; an in-staff word asks no claim",
              needs=("the dynamic letters", "the direction words", "the margin labels", "the printed bar numbers"),
-             note="the word reader blanks EVERY detector box before it looks (FINDINGS B.4.7)"),
+             note="the word reader blanks EVERY detector box before it looks (FINDINGS B.4.7); 2.378 stage 5 (OMR_WORD_OWN_INK, OFF): a direction word and an instrument name also name their LETTERS as page strokes on the same row "
+                  "(`detail.own_ink`; the settle and the page arc reader read those instead of the rectangle)"),
     Claimant("bracket", "brackets and braces", ("bracket",), "gather_page_claims", GATHER, "rect", ("bracket",), 0, True,
              flag="tools.omr.staged.claims:brackets_first_enabled", key_kind="obs", needs=("staff lines",)),
     Claimant("claim_names", "(off) every earlier rectangle turned into the strokes it holds", ("page_names",), "gather_page_claim_names", "page_claim_names", "ink", (), None, False,
@@ -302,7 +306,81 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
     Claimant("beam", "beam (takes the ink nobody claimed)", ("beam",), SETTLE, SETTLE, "ink", ("beam",), CONSUMER, True, needs=("stem",)),
     Claimant("flag", "flag (takes the ink nobody claimed)", ("flag",), SETTLE, SETTLE, "ink", ("flag",), CONSUMER, True, needs=("stem",)),
 )
+
+# ROADMAP 2.378 stage 6b (2026-12-02): ONE READER OF RECORD PER MARK. The grouping lives HERE, once (`benchmarks/claim-order-2026-12/stage6_count.py` derives its own
+# from it): `name -> (mark, of_record, why)`. Two claimants of one mark meeting on one ink are ONE MARK READ TWICE (a reading and its witness: they agree, so moving
+# one past the other changes nothing); two of different marks are a real contention the order decides. NOTHING in the pipeline reads `of_record`: bench and readout only.
+# The design's witnesses (FINDINGS "Stage 6 design" section 3): the detector's time-signature, notehead, slur, dynamic and rest boxes, the per-staff key claim.
+MARKS: Dict[str, Tuple[str, bool, str]] = {
+    "meter_box": ("time signature", False, "the detector's box: where meter_object looks"),
+    "meter_object": ("time signature", True, "read once per staff"),
+    "barline": ("barline", True, ""),
+    "arc": ("slur/tie", True, "the reader whose claim holds the slur's ink today; the page arc reader becomes the one of record in lane 6g"),
+    "hairpin": ("hairpin", True, ""),
+    "clef": ("clef", True, "read from the page"),
+    "clef_slot": ("clef", False, "the fallback second reader where the page-wide read found none"),
+    "column": ("header column", True, ""),
+    "key_claim": ("key", False, "per-staff key claim: the witness of key_object"),
+    "key_object": ("key", True, "read once per system"),
+    "key_change": ("key", False, "a key change printed inside the line (2.380): a second reading of the key mark, a witness of key_object"),
+    "word": ("letters", True, "words, dynamic letters, bar numbers, instrument names"),
+    "bracket": ("bracket", True, ""),
+    "claim_names": ("claim names", True, "OFF"),
+    "page_rests": ("rest", True, "the rests' reader of record"),
+    "tremolo": ("tremolo slash", True, ""),
+    "accidental_ink": ("accidental", True, "reads only where the detector drew no accidental box"),
+    "whole_rest": ("rest", False, "the detector's box or the empty-bar blob"),
+    "head_ledger": ("notehead", False, "the detector's box: where page_heads looks"),
+    "page_heads": ("notehead", True, "read once on the page"),
+    "page_stems": ("stem", True, "OFF"),
+    "page_beams": ("beam", True, "OFF"),
+    "page_arcs": ("slur/tie", False, "files no claim today: a second reading until lane 6g"),
+    "accidental": ("accidental", True, "the detector's box"),
+    "arc_hairpin_box": ("slur/tie or hairpin", False, "the detector's box: a witness of the slur readers, or of the hairpin"),
+    "dynamic_text_box": ("letters", False, "the detector's box: a witness of word"),
+    "mark_dot_box": ("articulation/dot", True, "the detector's box; the only reader of its mark"),
+    "rest_box": ("rest", False, "the detector's box: a witness of page_rests"),
+    "stem": ("stem", True, "consumer"),
+    "beam": ("beam", True, "consumer"),
+    "flag": ("flag", True, "consumer"),
+}
+#: Names the settle files a candidate under when it names no claimant (the FAMILY: `claimant or family`): their mark, so a count by claimant stays whole.
+FAMILY_MARKS: Dict[str, str] = {"head": "notehead", "dynamic": "letters", "rest": "rest"}
+#: Marks that are two names for one piece of ink: the detector's slur-or-hairpin box reads the slur and the hairpin both.
+MARK_ALSO_SAME: Tuple[Tuple[str, str], ...] = (("slur/tie or hairpin", "slur/tie"), ("slur/tie or hairpin", "hairpin"))
+#: Claimants that read ONE key accidental under two names (the detector's accidental box on a header's key accidental): the same ink.
+SAME_INK_NAMES: Tuple[frozenset, ...] = (frozenset({"accidental", "key_claim", "key_object"}),)
+
+CLAIM_ORDER = tuple(replace(c, mark=MARKS[c.name][0], of_record=MARKS[c.name][1]) if c.name in MARKS else c for c in CLAIM_ORDER)
 NAMES: Tuple[str, ...] = tuple(c.name for c in CLAIM_ORDER)
+
+#: ROADMAP 2.378 stage 4e: the order of the HEADER claimants under `OMR_HEADER_OWN_INK` ON, as a musician reads the start of a staff: the clef, then the key signature, then the time
+#: signature (the numbers after the key). `(flag predicate, claimant names in the order they are read, what each asks first)`. The default list above still describes today
+#: (the time signature read BEFORE the clef and the key); the settle's rank is untouched by the flag. `check` derives the flag-ON call sequence from gather.gather()'s AST
+#: (the calls under `if _own_order:`) and asks it to be this one.
+HEADER_ORDER_WITH: Tuple[str, Tuple[str, ...], Dict[str, Tuple[str, ...]]] = (
+    "tools.omr.staged.header_ink:enabled",
+    ("clef", "column", "key_claim", "key_object", "key_change", "clef_slot", "meter_object"),
+    {"key_object": ("clef",), "meter_object": ("clef", "key_signature")},
+)
+
+
+def mark_of(name: str, marks: Optional[Dict[str, str]] = None) -> str:
+    """The mark a claimant (or a family name the settle files a candidate under) reads; a name the table does not know is its own mark. `marks` = a control's override
+    `{name: mark}` (the planted control groups `rest_box` with `mark_dot_box`)."""
+    if marks and name in marks:
+        return marks[name]
+    if name in MARKS:
+        return MARKS[name][0]
+    return FAMILY_MARKS.get(name, name)
+
+
+def same_mark(a: str, b: str, marks: Optional[Dict[str, str]] = None) -> bool:
+    """True when two claimants read ONE mark: the same mark, or two names for one ink (`MARK_ALSO_SAME`, `SAME_INK_NAMES`). Two different marks are never merged."""
+    ma, mb = mark_of(a, marks), mark_of(b, marks)
+    if ma == mb or (ma, mb) in MARK_ALSO_SAME or (mb, ma) in MARK_ALSO_SAME:
+        return True
+    return any({a, b} <= g for g in SAME_INK_NAMES)
 
 #: Pairs that can stand on ONE ink (FINDINGS B.4). `(a, b, where)`. The check asks, of each pair, whether the one that comes LATER asks the earlier one first (d),
 #: and whether two tier-0 claimants of different key kinds have an order rule (e). Only what the code and Sean's tiles have shown; not every pair that could.
@@ -596,13 +674,30 @@ def settle_reads_rank(root: Optional[pathlib.Path] = None) -> Dict[str, bool]:
     return out
 
 
-def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None) -> List[Tuple[str, int]]:
-    """`[(function name, line)]`, in source order, of every call to one of `names` inside `gather.gather()` -- the order the readers RUN in, read from the AST."""
+def _own_order_branch(test: ast.expr) -> Optional[bool]:
+    """True where an `if` test is the flag name `_own_order` (its body runs with `OMR_HEADER_OWN_INK` ON), False where it is `not _own_order`, else None."""
+    if isinstance(test, ast.Name) and test.id == "_own_order":
+        return True
+    if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Name) and test.operand.id == "_own_order":
+        return False
+    return None
+
+
+def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None, own_ink: bool = False) -> List[Tuple[str, int]]:
+    """`[(function name, line)]`, in source order, of every call to one of `names` inside `gather.gather()` -- the order the readers RUN in, read from the AST.
+    `own_ink` (ROADMAP 2.378 stage 4e): False = the order with `OMR_HEADER_OWN_INK` OFF (calls under `if _own_order:` left out), True = ON (calls under `if not _own_order:` left out)."""
     want = set(names)
     fn = _func(_tree(path or _STAGED_DIR / "gather.py"), "gather")
     if fn is None:
         raise RuntimeError("gather.gather() not found: the call order cannot be derived")
-    hits = sorted((n.lineno, n.col_offset, _callee(n)) for n in ast.walk(fn) if isinstance(n, ast.Call) and _callee(n) in want)
+    skip: Set[int] = set()
+    for n in ast.walk(fn):
+        if isinstance(n, ast.If):
+            branch = _own_order_branch(n.test)
+            if branch is not None and branch != own_ink:
+                for b in n.body:
+                    skip |= {id(c) for c in ast.walk(b)}
+    hits = sorted((n.lineno, n.col_offset, _callee(n)) for n in ast.walk(fn) if isinstance(n, ast.Call) and _callee(n) in want and id(n) not in skip)
     return [(nm, ln) for ln, _c, nm in hits]
 
 
@@ -702,6 +797,18 @@ def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequ
         for y in expected[i + 1:]:
             if x in pos and y in pos and pos[x] > pos[y]:
                 out["a:%s<%s" % (y, x)] = "gather.gather() calls %s BEFORE %s, but CLAIM_ORDER lists %s first" % (y, x, x)
+    # (a2) ROADMAP 2.378 stage 4e: with the flag ON the header claimants are READ in HEADER_ORDER_WITH's order (clef, key, then the time signature), and none asks a claim filed after it
+    _flag, _names, _asks = HEADER_ORDER_WITH
+    if calls is None and all(n in ent for n in _names):
+        on_seq = [nm for nm, _ln in gather_call_sequence({ent[n].reader for n in _names}, own_ink=True)]
+        want_on = [ent[n].reader for n in _names]
+        if on_seq != want_on:
+            out["a2:order_with"] = "gather.gather() with %s ON calls %s, but HEADER_ORDER_WITH lists %s" % (_flag, on_seq, want_on)
+        for n, owners in _asks.items():
+            for o in owners:
+                filed = [i for i, m in enumerate(_names) if o in ent[m].owners]
+                if not filed or min(filed) > _names.index(n):
+                    out["a2:asks_with:%s>%s" % (n, o)] = "%s asks for the %s claim with %s ON, but nothing filed it before %s runs" % (n, o, _flag, n)
     # where each claimant READS its mark and where it FILES, in the call sequence
     at = {nm: i for i, nm in enumerate(seq)}
 
@@ -789,6 +896,9 @@ def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequ
             src = asks_from_source(*c.asks_from)
             if src is None or set(src) != set(c.asks):
                 out["x:asks:%s" % c.name] = "%s asks %s in its own source (%s), CLAIM_ORDER says %s" % (c.name, None if src is None else list(src), c.asks_from, list(c.asks))
+        if derive_flags and c.unit_with:
+            if not default_of(c.unit_with[1]):
+                out["x:unit_flag:%s" % c.name] = "%s says its claim is %r with %s switched OFF, but that flag is OFF by default: then `unit` is %r only if it is ON" % (c.name, c.unit_with[0], c.unit_with[1], c.unit)
         if derive_flags and c.flag:
             got = default_of(c.flag)
             if got != c.default_on:
@@ -851,7 +961,13 @@ def render_list() -> str:
     for i, c in enumerate(CLAIM_ORDER, 1):
         by = "files no claim" if not c.owners else "claims " + {"rect": "by box", "ink": "by ink"}[c.unit] + (" (filed as %s)" % c.filed_as if c.filed_as and c.filed_as not in (c.unit, "page_ink") else "")
         tier = "consumer" if c.tier == CONSUMER else ("not settled" if c.tier is None else "tier %s" % c.tier)
-        L.append("%2d. %s -- %s; asks first: %s; %s; %s" % (i, c.word, by, ", ".join(c.asks) if c.asks else "nothing", "ON" if c.default_on else "OFF", tier))
+        if c.unit_with:
+            by += " (by %s with %s ON)" % ({"rect": "box", "ink": "ink"}[c.unit_with[0]], c.unit_with[1].split(":")[0].rsplit(".", 1)[-1])
+        mk = ("; reads the mark %s (%s)" % (c.mark, "reader of record" if c.of_record else "a second reading: a witness")) if c.mark else ""
+        L.append("%2d. %s -- %s; asks first: %s; %s; %s%s" % (i, c.word, by, ", ".join(c.asks) if c.asks else "nothing", "ON" if c.default_on else "OFF", tier, mk))
+    L.append("")
+    L.append("With %s ON the header is read in this order (ROADMAP 2.378 stage 4e; the list above is what runs with it OFF): %s" % (
+        HEADER_ORDER_WITH[0].split(":")[0].rsplit(".", 1)[-1], ", then ".join(HEADER_ORDER_WITH[1])))
     L.append("")
     L.append("ACCEPTED GAPS (each is a place the code does not follow the order a musician would want; a fix deletes its line)")
     for gid, g in ACCEPTED_GAPS.items():

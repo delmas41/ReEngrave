@@ -187,6 +187,7 @@ machine-readable form.
 - **Every beam lies within one bar** (Sean, 2026-11-04: *"Every beam is within a bar - horizontal is easy. Vertical is hard because beams can be outside of a cell or show up in multiple cells."*; scope: both acceptance plates, Brahms and Litolff): a beamed group never crosses a barline, so a beam's joined stems are in one bar. The hard direction is VERTICAL: a beam can stand above or below its own cell, or appear in two cells' padded crops; read it on the page and dedupe by page stroke, never trust one cell's piece (ROADMAP 2.260c M4).
 - An articulation belongs to the note whose notehead side faces it, opposite
   the stem (ROADMAP 2.12f).
+- **A staff that prints no new key keeps its own last printed key** (Sean 2026-12-02: *"make it a general rule"*; scope: general; evidence: Brahms 1 mvt 1, B-flat clarinet at the second ending, printed p11-12). Where other staves print a key change and one staff prints nothing, that staff stays in its last printed key until it prints another. The majority-of-staves rule says only that a change happens at that bar; it never gives the new key to a staff that printed none.
 - **A flat never carries a notehead** (Sean 2026-12-02: *"A flat never carries a notehead."*; scope: general). A flat-shaped mark joined by ink to a notehead is that note's stem and flag (an eighth), never an accidental.
 - **A hairpin begins where it is printed in the bar, whatever the ties do**
   (Sean, 2026-12-01, asked "when a tie ends exactly where a hairpin starts, does
