@@ -1,0 +1,11 @@
+lost_notes_r2.png: 24 tiles = all 20 Litolff notes lost to a tremolo (1-5), clef (6-9) or accidental-ink (10-20) claim, plus the 4 Brahms "chord value undecided" notes (21-24). No sampling needed (24 exactly).
+Tile 900x330, strip 260 px (clef + key from the staff's own line start, 20261202-night verdicts; part_key.changes: none Litolff; Brahms p12/p4 line-start key -3 = key in force), music part 636 px.
+Scale: 23.5 px per staff space (PDF rendered at 600 dpi-equivalent, not 300, so heads are readable). Orange box: 7 px ring, inner edge on the glyph_box of the notehead reader.
+MY LOOK (mine, not Sean's; from the sheet at reduced size) -- tile 1 real head; 2 unclear (thin sliver above staff); 3 piece of another mark (stem foot/flag); 4 unclear.
+5 real head (top of a chord); 6 real head; 7 real head (bass clef follows); 8 real head (clef change follows); 9 unclear (head under a chord/beam group).
+10 unclear (head in a cluster under cresc.); 11 real; 12 real; 13 real; 14 piece of another mark (sharp/flag next to alto clef bar).
+15 real (dense chord); 16 real; 17 real; 18 real (half head on stem); 19 piece of another mark (beam foot).
+20 real; 21 real (half head); 22 real; 23 real; 24 real (Brahms chord heads, both visible).
+Total of my look: 17 real heads, 4 unclear, 3 piece of another mark. Mid-line clef/key: no key change in part_key for any tile; mid-line clefs (7, 8, 14) show in the tile itself, no verdict records them.
+Owner = ink_owner.owner of the notehead_is_not_a_notehead verdict (tremolo / clef / accidental_ink); Brahms = exporter fate chord_value_undecided. Nov-30 pitch and value are in the key json.
+Scratch deleted; no code changed, no gather run.
