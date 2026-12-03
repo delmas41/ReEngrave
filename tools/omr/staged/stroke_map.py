@@ -445,6 +445,61 @@ def stem_tip_columns_enabled() -> bool:
     return os.environ.get(STEM_TIP_COLUMNS_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+# ───────────────────── ROADMAP 2.397: the window covers the beams (flag `OMR_TIP_WINDOW_COVERS_THE_BEAMS`, default OFF) ─────────────────────
+#: CAUSE (2.397, measured on the 20261202-night Brahms record, 13 of the thick-at-the-stem notes): the window above is hung on the END OF THE STEM'S OWN
+#: INK and reaches `TIP_COLUMN_OUTWARD_SPACES` beyond it, a reach sized for a stem that runs on to the beam's outer edge. Where the stroke map gave the
+#: beam's crossing to the beam stroke, the stem stroke ends at the beam's NEAR face (its box edge touches the beam stroke's box edge) and the beams stand
+#: OUTWARD of that end: two beams and the paper between them are 1.0-1.3 sp, and the window begins inside them (the first run is cut at the window's
+#: outer row, outer edge -1.0x, so "a bar at the stem's tip" is never found and both sides read `end`). Said as a musician reads it: the beams are
+#: counted on all the ink at the end of the stem, out to paper. GATHER hangs the window on the OUTER edge of that ink instead: the same columns, the
+#: same offsets, measured inward of the beams' outer edge, which is where the reader already expects the first bar to start.
+TIP_WINDOW_COVERS_BEAMS_ENV = "OMR_TIP_WINDOW_COVERS_THE_BEAMS"
+#: the paper the walk crosses to reach more beam ink: no wider than the paper between two beams (same figure as `beam_strokes.TWO_BAR_GAP_MAX_SPACES`);
+#: the first wider paper is the end of the beams -- whatever lies past it (a slur, a hairpin, a word, the next staff) is another mark and is not counted
+TIP_BEAMS_GAP_MAX_SPACES = 0.4
+#: never farther out than this (three beams and the paper between them are under 2.0 sp); a hard stop where ink runs on without paper
+TIP_BEAMS_REACH_MAX_SPACES = 2.0
+
+
+def tip_window_covers_beams_enabled() -> bool:
+    """`OMR_TIP_WINDOW_COVERS_THE_BEAMS` (ROADMAP 2.397), default OFF (allow-list: only 1/true/yes/on enable). GATHER only."""
+    return os.environ.get(TIP_WINDOW_COVERS_BEAMS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def beams_outer_reach(erased: np.ndarray, edge_l: float, edge_r: float, end_y: float, inward: int, sp: float,
+                      owner_ok: Optional[Any] = None) -> float:
+    """PURE (ROADMAP 2.397). How far (staff spaces) the ink at the end of a stem runs on OUTWARD of the end row `end_y`, along the stem's own columns
+    `edge_l`..`edge_r` (canonical px) on the full-resolution erased raster (0 = ink): each row counts as ink where at least half the stem's width is
+    ink (and `owner_ok(x, y)` holds at its middle, where given: only beam ink is walked, never another mark's). The walk crosses paper no wider than
+    `TIP_BEAMS_GAP_MAX_SPACES` to more ink and stops at the first wider paper or at `TIP_BEAMS_REACH_MAX_SPACES`. 0.0 where no ink follows the
+    end (the stem runs on to the beam's outer edge, or ends bare). `inward` as for `tip_columns`: +1 for a top end (outward is up)."""
+    H, W = erased.shape
+    xa, xb = max(0, int(math.floor(edge_l))), min(W, int(math.ceil(edge_r)))
+    if xb <= xa:
+        return 0.0
+    step = -1 if inward > 0 else 1
+    y = int(math.floor(end_y)) - 1 if inward > 0 else int(math.ceil(end_y))
+    gap_max = TIP_BEAMS_GAP_MAX_SPACES * sp
+    limit = TIP_BEAMS_REACH_MAX_SPACES * sp
+    mid = (xa + xb) // 2
+    last_ink = None
+    gap = 0
+    while 0 <= y < H and abs(y - end_y) <= limit:
+        row = erased[y, xa:xb] == 0
+        ink = row.sum() * 2 >= (xb - xa) and (owner_ok is None or bool(owner_ok(mid, y)))
+        if ink:
+            last_ink = y
+            gap = 0
+        else:
+            gap += 1
+            if gap > gap_max:
+                break
+        y += step
+    if last_ink is None:
+        return 0.0
+    return max(0.0, (end_y - last_ink) if inward > 0 else (last_ink + 1 - end_y)) / sp
+
+
 def _col_runs(col: np.ndarray) -> List[Tuple[int, int]]:
     """(first, last) row of every ink run in a boolean column."""
     if not col.any():
@@ -530,7 +585,16 @@ def _file_tip_columns(built: List[Any], erased: np.ndarray, sp_red: float, inv: 
             e = _stem_edges_near(m, x0, y0, top, sp_red, inv)
             if e is None:
                 continue
-            col = tip_columns(erased, e[0], e[1], e[2], 1 if top else -1, sp_c, owner)
+            reach = 0.0
+            if tip_window_covers_beams_enabled():
+                # 2.397: hang the window on the outer edge of the beam ink at the stem's end (only beam strokes are walked; `y` stays the stem's own end)
+                reach = beams_outer_reach(erased, e[0], e[1], e[2], 1 if top else -1, sp_c,
+                                          lambda x, y: 0 <= owner(x, y) < len(built) and built[owner(x, y)][1].kind == "horizontal")
+            anchor = e[2] - reach * sp_c if top else e[2] + reach * sp_c
+            col = tip_columns(erased, e[0], e[1], anchor, 1 if top else -1, sp_c, owner)
+            if reach > 0.0:
+                col["y"] = round(float(e[2]), 1)
+                col["reach"] = round(float(reach), 2)
             col["end"] = "top" if top else "bottom"
             st.tip_columns.append(col)
 
