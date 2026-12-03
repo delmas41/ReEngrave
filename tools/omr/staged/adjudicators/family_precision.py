@@ -1965,7 +1965,7 @@ def _ink_under_the_rung(ev: Evidence) -> Optional[Dict[str, Any]]:
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("accidental",),
     reasons=_human_only_reasons(Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL) + ("claimed_by:barline", "claimed_by:page_claim",
-                                                                      "eighth_rest_shaped_ink"),
+                                                                      "eighth_rest_shaped_ink", "double_sharp_has_no_head_beside"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_accidental_is_not_an_accidental(ev: Evidence) -> Ruling:
@@ -2003,6 +2003,22 @@ def adjudicate_accidental_is_not_an_accidental(ev: Evidence) -> Ruling:
                               detail={**detail, "rest_ink": rest_row.subject.to_key(),
                                       **{k: rd.get(k) for k in ("width_spaces", "height_spaces", "staff_step",
                                                                 "max_column_share", "column_profile")}})
+    if _ur.double_sharp_needs_a_head_enabled() and str(detail.get("class", "")).lower() == "accidentaldoublesharp":
+        # ROADMAP 2.389 (c, flag OMR_DOUBLE_SHARP_NEEDS_A_HEAD): a double sharp stands just left of a head at its height; none -> not an accidental
+        mine = ev.rows(Q.GLYPH_BOX)
+        bb = (mine[-1].detail or {}).get("bbox_page_px") if mine else None
+        sp = _cell_staff_space(ev)
+        cell = ev.subject.at(Kind.CELL)
+        val = mine[-1].value if mine else None
+        scale = (float(bb[2]) - float(bb[0])) / float(val[3]) if (bb and isinstance(val, (list, tuple)) and len(val) == 5 and val[3]) else None   # page px per canonical px
+        if bb and sp and scale and cell is not None:
+            heads = []
+            for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+                b = (r.detail or {}).get("bbox_page_px")
+                if r.subject != ev.subject and b and isinstance(r.value, (list, tuple)) and r.value and str(r.value[0]).startswith("notehead"):
+                    heads.append(b)
+            if _ur.accidental_has_no_head_beside(bb, heads, float(sp) * scale):
+                return Ruling(value=True, reason=_ur.DOUBLE_SHARP_REASON, used=tuple(used), detail={**detail, "heads_seen": len(heads)})
     return Ruling(value=False, reason="accidental", used=used, detail=detail)
 
 
