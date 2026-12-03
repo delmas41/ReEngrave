@@ -16501,11 +16501,13 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
 
     from . import word_ink as _WI
     from . import word_ink_5c as _WI5
+    from . import word_ink_5h as _WI5H
+    dyn_ink_on = bool(words_on and _WI5H.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5h (flag OMR_DYNAMIC_OWN_INK, default OFF)
     own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03)
     word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
     _box_by_key: Dict[str, Any] = {}
 
-    def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None, dynamic: bool = False) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
         letters hold (`word_ink.share_on_letters`: a notehead the rectangle runs over is not the word's). Returns (the row's `own_ink`, the new `boxes_inside`)."""
         if not _box_by_key:
@@ -16526,7 +16528,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # stage 5g: ... left of where MOST of the system's staves start, not of the one that starts leftmost (Brahms p5 `Fag.`: one staff starts 100 px left of the other thirteen)
             clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
-        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+        got = (_WI5H.name_dynamic_letters if dynamic else _WI.name_letters)(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)      # 5h: a dynamic = the same rule + a join by ink
         got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
         for i in got["named"]:
             word_held.setdefault(i, source)
@@ -16546,6 +16548,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                    cut_rect=got["rect"] if clip is not None else None, boxes_left_out=left_out)
         if got.get("metronome"):
             row["metronome_note_ink"] = got["metronome"]
+        if got.get("taken_back"):
+            row["taken_back"] = got["taken_back"]
         return row, kept
 
     def _file(sys_idx: int, area: Sequence[float], owner: str, source: str, *, own: Iterable[str] = (), standing: str = "READ",
@@ -16554,6 +16558,11 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
             area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
+        elif dyn_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source == _WI5H.SOURCE:
+            bi0 = bi
+            extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, dynamic=True)
+            area, extra["own_ink"], bi = _WI5H.filed_dynamic_area(area, extra["own_ink"], page_map, bi0, bi)        # stage 5h: a dynamic claims the paper its letters stand on, never the notes beside it
+            _count(_WI5H.census_key(extra["own_ink"]))
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
