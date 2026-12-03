@@ -1,0 +1,72 @@
+{
+ "page": 10,
+ "system": 1,
+ "cells_shown": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "key_change_cell": 3,
+ "bar": "first bar of the 2nd ending (volta '2.'); exported m18 per the lane-2.380 note (not re-derived: the saved p10 file numbers bars page-locally)",
+ "record": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.380/p10.on2.record.json",
+ "arm": "ON arm of OMR_KEY_CHANGE_MIDLINE (lane-2.380 p10.on2.record.json, final code)",
+ "image": "brahms_p10_second_ending_clarinet.png",
+ "staff": 2,
+ "part_id": 2,
+ "part_name": "Clarinet (margin label \"Klar. (B)\")",
+ "musicxml_part": "P3",
+ "box": null,
+ "whose_box": "none drawn: the key reader has NO box on this staff at this bar",
+ "reader_class": null,
+ "reader_score": null,
+ "key_change_verdict_staff_state": {
+  "state": "none_printed",
+  "fifths": null,
+  "candidates": [
+   2
+  ]
+ },
+ "key_change_group_rows_on_staff_at_cell3": 0,
+ "detector_key_marks_on_staff_at_cell3": 0,
+ "nearest_other_mark": {
+  "id": "glyph/10/1/2/3/5",
+  "cls": "accidentalFlat",
+  "box": [
+   2859.7,
+   4212.8,
+   2885.6,
+   4305.8
+  ],
+  "score": 0.766,
+  "what": "a flat on a note after the key position (x 2860, the key slot is x 2635-2730); not a key box"
+ },
+ "header_key_in_force": "one flat (part_key: fifths -1)",
+ "crop_body_page_px": [
+  1530,
+  4199,
+  4540,
+  4539
+ ],
+ "crop_header_strip_page_px": [
+  626,
+  4199,
+  950,
+  4539
+ ],
+ "scale": 1.0,
+ "dpi": 600,
+ "line_px": 6,
+ "size_px": [
+  3376,
+  340
+ ],
+ "staff_lines_y": [
+  4314,
+  4341,
+  4368,
+  4395,
+  4424
+ ]
+}

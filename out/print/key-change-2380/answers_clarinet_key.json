@@ -1,0 +1,13 @@
+{
+ "crops": [
+  "out/print/key-change-2380/brahms_p10_second_ending_clarinet.png",
+  "out/print/key-change-2380/brahms_p10_whole_page.png",
+  "out/print/key-change-2380/research/p11_sys1_start_klar_with_1Viol_strip.png",
+  "out/print/key-change-2380/research/p11_sys2_end_return_all_staves.png"
+ ],
+ "asked": "Record as a general rule -- a staff that prints no new key keeps its own last printed key -- or only for this score?",
+ "date": "2026-12-02",
+ "by": "Sean",
+ "answer": "make it a general rule",
+ "earlier": "There's no key signature, which means either it stays with a B flat, which may make sense because it's a B flat clarinet ... But I don't know for sure."
+}
