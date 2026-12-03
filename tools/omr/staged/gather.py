@@ -1930,6 +1930,28 @@ def _farhead_owner_enabled() -> bool:
         not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.388 (b). Flag `OMR_FARHEAD_DOC_SHAPE` = the path of a JSON file holding the DOCUMENT's head shape
+#: `{"width_sp", "height_sp", "tilt_deg"}` (the median of every page's clean on-line heads, written once per document with
+#: `far_head_reader.write_document_shape`). Unset / empty = OFF (the running pool of `FarHeadState`). CAUSE: the pool is whatever pages were
+#: gathered before, so a page gets a different size (or `no_page_shape`) alone than among others. A musician's words: "a notehead is the
+#: same size all over one printing". NEVER a borrowed size silently: the row names its source (page / document / none).
+DOC_SHAPE_ENV = "OMR_FARHEAD_DOC_SHAPE"
+
+
+def _doc_shape_fact() -> Tuple[bool, Optional[Dict[str, float]]]:
+    """(flag on, the document's shape; None where the file is missing or unreadable -- never a default)."""
+    import json
+    import pathlib
+    path = os.environ.get(DOC_SHAPE_ENV, "").strip()
+    if not path:
+        return False, None
+    try:
+        d = json.loads(pathlib.Path(path).read_text())
+        return True, {k: float(d[k]) for k in ("width_sp", "height_sp", "tilt_deg")}
+    except (OSError, ValueError, KeyError, TypeError):
+        return True, None
+
+
 class FarHeadState:
     """What the far-head reader carries ACROSS the pages of one gather.
 
@@ -1991,9 +2013,10 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
                 else ABSTAIN.LEDGER_NOT_READ)
         # lane-farhead-not-a-note: `ledger_reason` is `not_a_note:<why>` where the record's own evidence says the box
         # is something else; it abstains (never a position, never a deletion) and the reason is on the row
+        _src = ({"shape_source": getattr(page_ctx, "shape_source", None) or "none"} if _doc_shape_fact()[0] else {})
         log.abstain(g, Q.FAR_HEAD_LEDGER_POSITION, reader=READERS.LEDGER_FARHEAD,
                     frame=frame, reason=word, ledger_reason=res["reason"],
-                    geometry_position=job["geometry_position"])
+                    geometry_position=job["geometry_position"], **_src)
         _file_owner_ledger_readings(log, job, page_ctx, res)
         return False
     log.observe(g, Q.FAR_HEAD_LEDGER_POSITION, int(res["pos"]),
@@ -2213,6 +2236,16 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
     ctx = FH.FarHeadPage(gray, heads, page_boxes, used_staves,
                          not_a_note=_far_head_not_a_note_evidence(log, jobs, cell_by_key))
+    doc_mode, doc_shape = _doc_shape_fact()
+    if doc_mode:
+        # ROADMAP 2.388 (b) (flag OMR_FARHEAD_DOC_SHAPE, default OFF): a head's size comes from the page itself (8 or more clean heads)
+        # or from the DOCUMENT's saved shape -- never from whichever pages were gathered earlier in this run. No pool, no holding:
+        # with neither, the reader abstains `no_page_shape` and the row says the size source was none.
+        if ctx.shape is None and doc_shape is not None:
+            ctx.adopt(doc_shape, "document")
+        for job in jobs:
+            census["observed" if _file_far_head_reading(log, job, ctx) else "abstained"] += 1
+        return census
     state.pool.extend(ctx.samples)
     pooled = FH.pooled_shape(state.pool)
     if ctx.shape is None and pooled is not None:

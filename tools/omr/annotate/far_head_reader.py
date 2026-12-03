@@ -621,6 +621,17 @@ def pooled_shape(samples: Sequence[Dict[str, Any]]) -> Optional[Dict[str, float]
     return dict(width_sp=med("long_sp"), height_sp=med("short_sp"), tilt_deg=med("tilt"))
 
 
+def write_document_shape(samples_all_pages: Sequence[Dict[str, Any]], path: str) -> Optional[Dict[str, float]]:
+    """ROADMAP 2.388 (b): write the DOCUMENT's head shape (the median over every page's clean on-line heads; `FarHeadPage.samples` of each
+    page) to `path`, the file `OMR_FARHEAD_DOC_SHAPE` names. None, nothing written, below `MIN_PAGE_SHAPE_HEADS`."""
+    import json
+    shp = pooled_shape(samples_all_pages)
+    if shp is not None:
+        with open(path, "w") as fh:
+            json.dump(shp, fh)
+    return shp
+
+
 class FarHeadPage:
     """Everything the reader needs from ONE page, measured once.
 
