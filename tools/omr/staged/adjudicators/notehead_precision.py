@@ -3866,7 +3866,9 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                   # lane-stem-end-head round 2: an ink-only stem-end head's strokes, against every ink claim -- `_stem_end_ink_claimed`.
                   Q.GLYPH_STROKES,
                   # lane-stem-end-head round 3: a stem-end box's own head-ink read -- `_stem_end_box_ink_disagrees`.
-                  Q.HEAD_INK),
+                  Q.HEAD_INK,
+                  # ROADMAP 2.383 r2 (flag `OMR_INK_GATE_MORE_DECIDERS`): the head asks the READ dynamic boxes' ink -- `ink_owner.dynamic_ink_claims`.
+                  Q.PAGE_MARK),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.CELL_BOX, Q.CELL_STAFF_SPACE,
           Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_CONF,
@@ -3879,7 +3881,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           Q.BEAM_STROKE, Q.BEAM_STROKE_INK, Q.LETTER_LOOK_COVER, Q.REST,
           Q.UNBOXED_REST_SHAPE, Q.HEAD_OVAL, Q.ARC_BOX, Q.CLAIMED_AREA,
           Q.METER_TEMPLATE, Q.METER_OCR, Q.METER_TEMPLATE_AT_BAR, Q.METER_OCR_AT_BAR,
-          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK,
+          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK, Q.PAGE_MARK,
           # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): the box's own strokes and the measured edition -- `_taller_than_one_head`.
           Q.STROKE, Q.DOCUMENT_IDENTITY),
     subjects_from=Q.NOTEHEAD_CLASS,

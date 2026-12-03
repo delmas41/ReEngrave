@@ -112,7 +112,11 @@ class InkOwners:
             owner = str(d["owner"])
             own = Owner(owner, "page_claim", c["id"], owner in TRACE_OWNERS)
             named = d.get("page_strokes")
-            if d.get("unit") in ("page_ink", "ink") and named:
+            word_named = named_strokes(d) if named_asked() else None          # ROADMAP 2.383 r2: a word that names its letters owns those, never its rectangle
+            if word_named is not None and not named:
+                for x in word_named:
+                    self._add_page(int(x), own)
+            elif d.get("unit") in ("page_ink", "ink") and named:
                 for x in named:
                     self._add_page(int(x[0] if isinstance(x, (list, tuple)) else x), own)
             elif d.get("unit") == "ink":
@@ -308,7 +312,7 @@ def inside_ink_of(mine: Sequence[Sequence[int]], theirs: Sequence[Sequence[int]]
     return bool(om) and om <= {int(e[0]) for e in theirs or ()}
 
 
-def area_claims_by_ink(page_ink: Sequence[Sequence[Any]], claim_rows: Iterable[Any]) -> List[Dict[str, Any]]:
+def area_claims_by_ink(page_ink: Sequence[Sequence[Any]], claim_rows: Iterable[Any], *, skip_named: bool = False) -> List[Dict[str, Any]]:
     """ROADMAP 2.373 r2 -- THE REGISTER'S CLAIMS ASKED BY INK. A claim filed as an AREA (clef, key, meter, word, bracket, header column, barline:
     `unit` area, no page strokes named) holds a page stroke under the box when ALL of that stroke's ink lies inside the area (its whole extent, +1 px:
     the stroke owner's own area rule) -- never a stroke the area only crosses, never by the box. Returns claim dicts in `claims_by_page_stroke`'s shape
@@ -322,6 +326,8 @@ def area_claims_by_ink(page_ink: Sequence[Sequence[Any]], claim_rows: Iterable[A
         d = (r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}
         if d.get("page_strokes") or d.get("unit") not in (None, "area") or not d.get("owner") or d.get("standing", "READ") != "READ":
             continue
+        if skip_named and (d.get("named_ink") or named_strokes(d) is not None):
+            continue                                   # ROADMAP 2.383 r2: a row that names its ink is read by that ink, never by its rectangle
         val = r.get("value") if isinstance(r, dict) else getattr(r, "value", None)
         rect = val if isinstance(val, (list, tuple)) and len(val) == 4 else d.get("area")
         if not (isinstance(rect, (list, tuple)) and len(rect) == 4 and all(isinstance(t, (int, float)) for t in rect)):
@@ -412,6 +418,43 @@ def more_asked() -> bool:
     return asked() and os.environ.get(ENV_MORE, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+ENV_NAMED = "OMR_INK_GATE_NAMED_INK"
+
+
+def named_asked() -> bool:
+    """`OMR_INK_GATE_NAMED_INK` (ROADMAP 2.383 r2), default OFF: the gate answers by the ink a WORD names (`detail.own_ink`, filed with `OMR_WORD_OWN_INK`), never by the
+    word's rectangle. Needs `OMR_INK_OWNER_ASKED` ON. With `OMR_WORD_OWN_INK` OFF no row names its letters and nothing changes."""
+    import os
+    return asked() and os.environ.get(ENV_NAMED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def named_strokes(d: Dict[str, Any]) -> Optional[List[int]]:
+    """The page strokes a word row NAMES as its letters (`detail.own_ink`, how `letters_by_ink`; empty for a word that names none), or None where the row names no ink
+    (every row with `OMR_WORD_OWN_INK` OFF: its rectangle is all there is). Pure."""
+    oi = (d or {}).get("own_ink")
+    if not (isinstance(oi, dict) and oi.get("how") == "letters_by_ink"):
+        return None
+    return [int(x[0] if isinstance(x, (list, tuple)) else x) for x in oi.get("page_strokes") or ()]
+
+
+class _View:
+    """A claim row as the gate reads it: the row's own id / value / subject, its detail with `page_strokes` set to the NAMED ink (ROADMAP 2.383 r2)."""
+
+    def __init__(self, row: Any, detail: Dict[str, Any]):
+        self.id, self.value, self.subject, self.detail = getattr(row, "id", ""), getattr(row, "value", None), getattr(row, "subject", None), detail
+
+
+def named_view(row: Any) -> Any:
+    """ROADMAP 2.383 r2. THE RULE, as a musician says it: a word claims the letters it names, never the paper or the notes in the box around them. A claim row that names its
+    ink is read by that ink (`page_strokes` = the named strokes, `named_ink` true, even when it names none); any other row is returned as it was. NEVER the rectangle of a
+    row that names its letters: a stroke inside it that is not named is not the word's. Pure."""
+    d = (row.get("detail") if isinstance(row, dict) else getattr(row, "detail", None)) or {}
+    n = named_strokes(d)
+    if n is None or d.get("page_strokes"):
+        return row
+    return _View(row, dict(d, page_strokes=n, named_ink=True))
+
+
 def asked() -> bool:
     """`OMR_INK_OWNER_ASKED` (ROADMAP 2.373), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
     import os
@@ -461,6 +504,46 @@ def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List
             "margin": round(share - MOSTLY, 3), "claims": ids[k]}
 
 
+# ROADMAP 2.383 r2 -- THE HEAD ASKS THE DYNAMIC'S INK (flag `OMR_INK_GATE_MORE_DECIDERS`). Sean's 24-tile sheet (2026-12-02, `out/print/not-notes-2384/answers_tiles_24.json`): tiles 6 and 11
+# "part of an F", tile 14 "part of an F in SF" were written as notes -- the gate asked a head only about CLAIMED_AREA rows, and a dynamic letter files no such row (its ink is the
+# detector's dynamic box, read by the page-wide pass as a page mark of the family `dynamic`). His 12 real notes on the same sheet are the keep-control.
+#
+# THE RULE, as a musician says it: a piece of a dynamic letter that stands clear of any note is never a notehead; a real note that a letter's tail touches stays a note.
+# Asked by ink: more than half of the box's own ink is page strokes a read dynamic box holds (the gate's ordinary share), and the box has no stem of its own. NEVER a box with a
+# stem the letter does not hold (a note a letter merely touches), never a dynamic box the page-wide pass did not read as a dynamic (a box on a note head is not a letter). CONVENTION
+# ASSUMED: a stemless piece welded to a read letter is the letter's; WHAT WOULD FALSIFY IT: a stemless head (a whole or half note) that a letter touches and Sean calls a note --
+# the 12 real notes of the sheet are all stemmed. NOT CONFIRMED beyond two plates.
+
+def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]]) -> List[Any]:
+    """Pseudo claim rows (owner `dynamic`, `page_strokes` = the ink of each READ dynamic box of the box's own cell) for a head box, or [] where the box has a stem of its own
+    (a page stroke flagged a line that no dynamic box holds) or no dynamic box of its cell was read. Reads declared rows only; the caller asks the flag."""
+    from .record import Q, Scope
+    try:
+        cell = box_row.subject.parent()
+    except Exception:
+        return []
+    if cell is None:
+        return []
+    out: List[Any] = []
+    held: Set[int] = set()
+    for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        v = r.value
+        if r.subject == box_row.subject or not (isinstance(v, (list, tuple)) and str(v[0]).startswith("dynamic")):
+            continue
+        if not any(str((m.detail or {}).get("family") or "") == "dynamic" for m in ev.rows(Q.PAGE_MARK, subject=r.subject)):
+            continue                                   # the page-wide pass did not read this box as a dynamic: no letter's ink
+        mi = next((((g.detail or {}).get("page_ink")) for g in ev.rows(Q.GLYPH_STROKES, subject=r.subject) if (g.detail or {}).get("page_ink") is not None), None)
+        strokes = sorted({int(e[0]) for e in mi or ()})
+        if strokes:
+            held.update(strokes)
+            out.append(_View(r, {"owner": "dynamic", "page_strokes": strokes, "standing": "READ", "unit": "page_ink"}))
+    if not out:
+        return []
+    if any(len(e) > 2 and bool(e[2]) and int(e[0]) not in held for e in page_ink or ()):
+        return []                                      # a stem the letter does not hold: a note the letter touches
+    return out
+
+
 def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None, *,
         strokes_of: Any = None, refused_as_head: Any = None, register_ruled: Iterable[str] = ()) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.373, ADJUDICATE: the one question for one box, read from its decision's own evidence (it must declare `Q.GLYPH_STROKES` and
@@ -482,6 +565,12 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
         return {"missing": "page_ink", "refuse": False}
     if claims is None:
         claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)
+    named = named_asked()
+    if named:
+        claims = [named_view(c) for c in claims]                          # ROADMAP 2.383 r2: a word that names its letters is asked by them, never by its rectangle
+    dyn_claims = dynamic_ink_claims(ev, box_row, pi) if family == "head" and more_asked() else []      # ROADMAP 2.383 r2: the head asks the dynamic's ink too
+    if dyn_claims:
+        claims = list(claims) + dyn_claims
     # a claim must be right before it is obeyed (module section above): a claim filed from boxes (a page head claim's `members`) is set aside where
     # every one was refused as a head, or one is a twin of this box on the same ink
     me = box_row.subject.to_key() if hasattr(box_row.subject, "to_key") else str(box_row.subject)
@@ -492,7 +581,7 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
         d = c.detail or {}
         if not under & {int(x[0] if isinstance(x, (list, tuple)) else x) for x in (d.get("page_strokes") or ())}:
             continue                                   # a claim on none of this box's ink: nothing to ask of it
-        if head_read is not None and str(d.get("owner") or "") not in OWN_KINDS.get(family, ()) + NOT_SET_ASIDE_BY_A_HEAD_READ:
+        if head_read is not None and str(d.get("owner") or "") not in OWN_KINDS.get(family, ()) + NOT_SET_ASIDE_BY_A_HEAD_READ + (("dynamic",) if dyn_claims else ()):
             set_aside.append([c.id, str(d.get("owner") or ""), "own_head_read"])
             continue                                   # r3: a head that touches the mark; the shared ink is both marks'
         members = [m for m in (d.get("members") or ()) if str(m) != me]
@@ -521,9 +610,9 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
     # (its rule table is that claim's answer: a word over a stemmed head narrows, 2.221), never over a head the page head reader read
     ruled = {str(x) for x in register_ruled or ()}
     if head_read is None:
-        kept = kept + area_claims_by_ink(pi, [c for c in claims if str(getattr(c, "id", "")) not in ruled])
+        kept = kept + area_claims_by_ink(pi, [c for c in claims if str(getattr(c, "id", "")) not in ruled], skip_named=named)
     else:
-        set_aside.extend([a["id"], a["detail"]["owner"], "own_head_read"] for a in area_claims_by_ink(pi, claims))
+        set_aside.extend([a["id"], a["detail"]["owner"], "own_head_read"] for a in area_claims_by_ink(pi, claims, skip_named=named))
     got = box_on_claimed_ink(pi, claims_by_page_stroke(kept, own=OWN_KINDS.get(family, ())))
     if got is not None:
         got["glyph_strokes"] = [r.id for r in gs]
