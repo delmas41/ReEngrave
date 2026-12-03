@@ -316,7 +316,10 @@ machine-readable form.
   notehead always has ledgers), so "no rungs found either way" is always OUR
   failure -- a missed rung, a misread head, or a note that is not far:
   abstain and count it, and a clean empty reading at a step the owner would
-  need refutes that owner.
+  need refutes that owner. **The head is still written, blue** (Sean,
+  2026-12-03: *"Stay blue"*, asked blue or red; scope general): the ledger
+  COUNT abstains and is counted; the note is written GUESSED with its
+  candidates (landed 2026-11-02, 2.248 r4), never plain and never red.
 - **Measure against the staff LOCALLY** (Sean, 2026-09-30: *"scans will shift
   the geometry, and therefore anything that uses geometry compared to the
   staff needs to be measuring locally instead of globally"*): a scanned staff
