@@ -2604,6 +2604,8 @@ def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stat
         count("written_one_stem_agrees", len(known))
         return hold
     if len(stems) > 1:
+        if other_stem_is_another_event_enabled():
+            return hold + _hold_the_stray_stems(known, st)          # ROADMAP 2.398 (`OMR_OTHER_STEM_IS_ANOTHER_EVENT`)
         count("held_two_stems_differ", len(known))
         return hold + [id(h) for h in known]
     from . import staff_family as _SF
@@ -2629,6 +2631,48 @@ def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stat
             count("written_dot_not_shared_guessed")
     count("written_string_own_values", len(known))
     return hold
+
+
+OTHER_STEM_ENV = "OMR_OTHER_STEM_IS_ANOTHER_EVENT"
+
+
+def other_stem_is_another_event_enabled() -> bool:
+    """ROADMAP 2.398, `OMR_OTHER_STEM_IS_ANOTHER_EVENT`, default OFF (only 1/true/yes/on enables it)."""
+    return os.environ.get(OTHER_STEM_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _hold_the_stray_stems(known: Sequence[Dict[str, Any]], st: Dict[str, int]) -> List[int]:
+    """ROADMAP 2.398 (`OMR_OTHER_STEM_IS_ANOTHER_EVENT`). `known`: the heads of one x-group that stand on MORE THAN ONE stem and whose written
+    values differ. Returns the ids to HOLD.
+
+    The heads on one stem are one chord and take that stem's value; a head on a different stem is another event (another voice), never a
+    member of that chord. This bar is written as one x-group (the two-stems writer declined it, 2.314 r4), so a second event cannot be written
+    beside the chord without being merged into it: the heads of the other stems are HELD, each counted, and the chord is written.
+    The chord is the stem that has MORE heads than any other and whose heads all agree in (beats, type, dots) -- Brahms p12 bar 231: two heads
+    on one stem (a dotted quarter, Sean: a real note) and the hook of a printed f on a stem of its own.
+    NEVER: a tie in head count (two stems of one head each, or two chords of equal size) -- nothing is chosen, all held as before; a stem whose
+    own heads disagree; a head carrying two stems (a unison, 2.368: `unison_head` / `unison_twin`), which stays one printed head held whole.
+    Wind and brass: the chord's one value is the stem's, and its heads agree here, so the shared-value rule (page-facts) is kept, never weakened."""
+    def count(word: str, n: int = 1) -> None:
+        st["stem_chord_" + word] = st.get("stem_chord_" + word, 0) + n
+
+    everyone = [id(h) for h in known]
+    if any(h.get("unison_head") or h.get("unison_twin") for h in known):
+        count("held_two_stems_differ", len(known))
+        return everyone
+    by_stem: Dict[str, List[Dict[str, Any]]] = {}
+    for h in known:
+        by_stem.setdefault(h["stem_id"], []).append(h)
+    ranked = sorted(by_stem.values(), key=len, reverse=True)
+    chord = ranked[0]
+    agree = len({(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in chord}) == 1
+    if len(chord) < 2 or len(chord) == len(ranked[1]) or not agree or any(h.get("guess") for h in chord):
+        count("held_two_stems_differ", len(known))
+        return everyone
+    stray = [h for s in ranked[1:] for h in s]
+    count("held_other_stem_head", len(stray))
+    count("written_chord_beside_other_stem", len(chord))
+    return [id(h) for h in stray]
 
 
 def _decide_two_stems_bars(rec: Record, runs: Dict[str, "StaffRun"]) -> None:
