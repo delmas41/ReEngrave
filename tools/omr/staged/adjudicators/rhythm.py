@@ -8981,7 +8981,7 @@ def _whole_rest_ink_read(ev: Evidence) -> Tuple[Optional[str], Dict[str, Any]]:
     return None, info
 
 
-# ROADMAP 2.384 (flag `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE`, default OFF). STAGED ADJUDICATE.
+# ROADMAP 2.384 (flag `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE`, default ON since 2026-12-02). STAGED ADJUDICATE.
 # CAUSE (Sean 2026-12-02, tiles 1, 3, 19 of out/print/not-notes-2384: three whole rests, each refused and then written as a pitched quarter): the
 # decision asks WHERE a whole rest hangs against one slot (under the 4th line, 5.5 +- 1) measured on the STAFF-WIDE lines (`_staff_step`), and how
 # TALL the detector's box is (<= 0.84 sp). A whole rest DISPLACED to another line (a second voice: Litolff p6 hangs under the 2nd line from the
@@ -9000,7 +9000,7 @@ WHOLE_REST_ALONE_SHARE_MIN = 0.85
 
 
 def whole_rest_local_hang_enabled() -> bool:
-    return os.environ.get(WHOLE_REST_LOCAL_HANG_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(WHOLE_REST_LOCAL_HANG_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool, Dict[str, Any]]:

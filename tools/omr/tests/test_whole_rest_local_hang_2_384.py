@@ -1,4 +1,4 @@
-"""ROADMAP 2.384: a whole rest hangs from one of the bar's own lines, wherever on the staff (flag `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE`, default OFF).
+"""ROADMAP 2.384: a whole rest hangs from one of the bar's own lines, wherever on the staff (flag `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE`, default ON since 2026-12-02).
 
 Sean 2026-12-02, `out/print/not-notes-2384` tiles 1, 3, 19: three whole rests the decision refused. The numbers below are the three marks' own (page
 box, local position, the page-wide lines the old decision measured against), read off the 20261127-night record. Each refusal test carries the
@@ -151,6 +151,12 @@ class TestWhatMustStayANote(_Flag):
     def test_the_hang_needs_the_ink_read_flag_beside_it(self):
         os.environ[rhythm.WHOLE_REST_FROM_INK_ENV] = "0"
         self.assertEqual(self.v(**TILE_19).reason, "not_where_a_whole_rest_can_hang")
+
+    def test_the_flag_is_on_by_default_and_a_deny_word_turns_it_off(self):
+        os.environ.pop(rhythm.WHOLE_REST_LOCAL_HANG_ENV, None)
+        self.assertTrue(rhythm.whole_rest_local_hang_enabled())
+        os.environ[rhythm.WHOLE_REST_LOCAL_HANG_ENV] = "0"
+        self.assertFalse(rhythm.whole_rest_local_hang_enabled())
 
 
 if __name__ == "__main__":
