@@ -1,0 +1,314 @@
+{
+ "record": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/brahms1-breitkopf-mvt1-whole-20261130-night.record.json",
+ "census_old": {
+  "written": 16005,
+  "candidate_lost": 645,
+  "printed": 16650,
+  "fraction_written": 0.9612612612612612,
+  "candidate_lost_by_cause": {
+   "value_undecided": 202,
+   "no_pitch": 65,
+   "dropped_at_render": 4,
+   "owned_no_twin": 22,
+   "clipped": 41,
+   "too_narrow": 213,
+   "other": 98
+  }
+ },
+ "reasons": {
+  "owned_no_twin": {
+   "candidates": 22,
+   "evidence": {
+    "not_note": 2,
+    "unknown": 20
+   },
+   "sources": {
+    "hand_truth": 1,
+    "judged": 1
+   },
+   "by_fate": {
+    "owned_by_another_staff": 20,
+    "not_a_notehead:too_narrow": 2
+   },
+   "judged": {
+    "n": 2,
+    "note": 0,
+    "not_note": 2,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 20
+  },
+  "clipped": {
+   "candidates": 41,
+   "evidence": {
+    "note": 1,
+    "unknown": 40
+   },
+   "sources": {
+    "hand_truth": 1
+   },
+   "by_fate": {
+    "not_a_notehead:clipped_fragment": 39,
+    "not_a_notehead:too_narrow": 2
+   },
+   "judged": {
+    "n": 1,
+    "note": 1,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 1,
+   "kind_unknown": 40
+  },
+  "other": {
+   "candidates": 98,
+   "evidence": {
+    "not_note": 6,
+    "unknown": 92
+   },
+   "sources": {
+    "hand_truth": 5,
+    "judged": 1
+   },
+   "by_fate": {
+    "not_a_notehead:on_a_read_meter": 7,
+    "relocation_on_another_mark": 19,
+    "not_a_notehead:taller_than_a_filled_head": 7,
+    "relocation_not_a_head_by_ink": 17,
+    "not_a_notehead:stem_end_ink_unladdered": 15,
+    "relocation_inside_owner_view": 9,
+    "unread:wide_box_unread": 3,
+    "not_a_notehead:is_a_dot": 4,
+    "relocation_value_disagrees_with_its_chord": 3,
+    "not_a_notehead:on_a_barline": 1,
+    "not_a_notehead:stem_end_ink_disagrees": 5,
+    "not_a_notehead:stem_end_ink_claimed": 6,
+    "ink_straddles_a_stem": 1,
+    "owner_not_read": 1
+   },
+   "judged": {
+    "n": 6,
+    "note": 0,
+    "not_note": 6,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 92
+  },
+  "too_narrow": {
+   "candidates": 213,
+   "evidence": {
+    "not_note": 11,
+    "unknown": 201,
+    "conflict": 1
+   },
+   "sources": {
+    "hand_truth": 1,
+    "judged": 11
+   },
+   "by_fate": {
+    "not_a_notehead:too_narrow": 213
+   },
+   "judged": {
+    "n": 11,
+    "note": 0,
+    "not_note": 11,
+    "rate": 0.0
+   },
+   "rate": 0.0,
+   "estimated_real": 0,
+   "evidenced_notes": 0,
+   "kind_unknown": 202
+  },
+  "value_undecided": {
+   "candidates": 202,
+   "evidence": {
+    "unknown": 185,
+    "note": 11,
+    "not_note": 6
+   },
+   "sources": {
+    "judged": 17
+   },
+   "by_fate": {
+    "duration_narrowed": 106,
+    "chord_value_undecided": 59,
+    "owned_by_another_staff": 26,
+    "duration_abstained": 3,
+    "not_a_notehead:clipped_fragment": 7,
+    "not_a_notehead:too_narrow": 1
+   },
+   "judged": {
+    "n": 17,
+    "note": 11,
+    "not_note": 6,
+    "rate": 0.6470588235294118
+   },
+   "rate": 0.6470588235294118,
+   "estimated_real": 131,
+   "evidenced_notes": 11,
+   "kind_unknown": 185
+  },
+  "dropped_at_render": {
+   "candidates": 4,
+   "evidence": {
+    "unknown": 4
+   },
+   "sources": {},
+   "by_fate": {
+    "written": 4
+   },
+   "judged": {
+    "n": 0,
+    "note": 0,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 4
+  },
+  "no_pitch": {
+   "candidates": 65,
+   "evidence": {
+    "note": 24,
+    "unknown": 41
+   },
+   "sources": {
+    "judged": 24
+   },
+   "by_fate": {
+    "owned_by_another_staff": 25,
+    "no_pitch": 40
+   },
+   "judged": {
+    "n": 24,
+    "note": 24,
+    "not_note": 0,
+    "rate": 1.0
+   },
+   "rate": 1.0,
+   "estimated_real": 65,
+   "evidenced_notes": 24,
+   "kind_unknown": 41
+  }
+ },
+ "refused": {
+  "ink_gate_claimed_by": {
+   "boxes": 3336,
+   "judged": {
+    "n": 11,
+    "note": 0,
+    "not_note": 11,
+    "rate": 0.0
+   }
+  },
+  "named_non_note": {
+   "boxes": 227,
+   "judged": {
+    "n": 14,
+    "note": 0,
+    "not_note": 14,
+    "rate": 0.0
+   }
+  },
+  "duplicate": {
+   "boxes": 354,
+   "judged": {
+    "n": 11,
+    "note": 2,
+    "not_note": 9,
+    "rate": 0.18181818181818182
+   }
+  }
+ },
+ "control": {
+  "written": {
+   "boxes": 16020,
+   "judged": {
+    "n": 133,
+    "note": 120,
+    "not_note": 13,
+    "rate": 0.9022556390977443
+   }
+  }
+ },
+ "judged_by_fate": {
+  "too_narrow:not_a_notehead:too_narrow": {
+   "not_note": 21,
+   "note": 1
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:rest": {
+   "not_note": 1
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:beam": {
+   "not_note": 2
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:dot": {
+   "not_note": 3
+  },
+  "value_undecided:chord_value_undecided": {
+   "note": 11,
+   "not_note": 6
+  },
+  "written:written": {
+   "not_note": 13,
+   "note": 120
+  },
+  "no_pitch:no_pitch": {
+   "note": 24
+  },
+  "owned_no_twin:owned_by_another_staff": {
+   "not_note": 1
+  },
+  "duplicate:not_a_notehead:is_a_rest_twin": {
+   "not_note": 8
+  },
+  "named_non_note:not_a_notehead:is_a_rest_shape": {
+   "not_note": 1
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:meter": {
+   "not_note": 1
+  },
+  "named_non_note:not_a_notehead:is_an_arc_tail": {
+   "not_note": 12
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:barline": {
+   "not_note": 4
+  },
+  "other:not_a_notehead:taller_than_a_filled_head": {
+   "not_note": 1
+  },
+  "duplicate:not_a_notehead:belongs_to_a_nearer_staff": {
+   "not_note": 1
+  },
+  "clipped:not_a_notehead:clipped_fragment": {
+   "note": 1
+  },
+  "duplicate:mark_group_duplicate": {
+   "note": 1
+  },
+  "named_non_note:not_a_notehead:on_a_dynamic_letter": {
+   "not_note": 1
+  },
+  "duplicate:not_a_notehead:notehead_is_a_duplicate_box": {
+   "note": 1
+  }
+ },
+ "judged_marks_placed": {
+  "sheet_box": 107,
+  "unplaced": 43,
+  "key_in_window": 65,
+  "tile_box": 64
+ },
+ "judged_marks_used": 236,
+ "hand_truth_heads_used": 411
+}
