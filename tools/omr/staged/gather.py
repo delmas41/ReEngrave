@@ -16534,7 +16534,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
 
     from . import word_ink as _WI
     from . import word_ink_5c as _WI5
-    own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF)
+    own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03)
     word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
     _box_by_key: Dict[str, Any] = {}
 
@@ -16556,8 +16556,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                       and isinstance(r.value, (list, tuple)) and len(r.value) == 4]
         clip = None
         if source == "margin_label":                      # an instrument name stands LEFT of the staff: its rectangle is cut at the staff's start (`Fag.` over bars 1-2, Litolff p4)
-            starts = [float(st.x_start) - 0.3 * float(_sp(sys_idx)) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")]
-            clip = min(starts) if starts else None
+            # stage 5g: ... left of where MOST of the system's staves start, not of the one that starts leftmost (Brahms p5 `Fag.`: one staff starts 100 px left of the other thirteen)
+            clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
         got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
         got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
