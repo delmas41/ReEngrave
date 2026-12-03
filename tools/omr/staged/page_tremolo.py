@@ -175,6 +175,46 @@ def head_end_verdict(ink: Any, stem: Tuple[float, float, float, float], slash_y:
     return "refuse" if slash_y >= y + h - END_ZONE_SP * sp else "ok"
 
 
+#: ROADMAP 2.389 (b) (flag `OMR_SLASH_NO_PAPER`, default OFF). CAUSE (Sean 2026-12-02, the Litolff p4 horn staff tile: "that is a half note but the box is
+#: way too big"): the finder asks only for ink out of BOTH sides of a stem on one thick line at an angle. A hollow head hung on a stem with a tie leaving
+#: from the stem's other side gives exactly that: the head's rim on the left, the tie's first inch on the right -- one "thick angled line" (angle 30, ratio
+#: 1.7) at mid-stem, away from either end, so the stem-end test abstains. Nothing in the finder asks whether the ink ENCLOSES PAPER. RULE (as a musician
+#: says it): a tremolo slash is a short thick solid stroke across a stem; it is never the rim of a hollow notehead, and never a tie's end arriving at one.
+#: So the paper a head's hole holds, standing right beside the candidate, says the candidate is that head's ink: a slash with a piece of enclosed
+#: paper (not the staff's, not the page's) within `PAPER_PAD_SP` of its box is refused. The cut `PAPER_MIN_SP2` is measured on Sean's real slashes (hole
+#: 0.00-0.03 sp2: a pinhole between a slash and a ledger line) against the p4 head (0.15-0.29 sp2); NOT CONFIRMED on a Brahms slash close under a
+#: hollow head (the stem-end test refuses those first).
+NO_PAPER_ENV = "OMR_SLASH_NO_PAPER"
+PAPER_PAD_SP = 0.5
+PAPER_MIN_SP2 = 0.1
+
+
+def no_paper_enabled() -> bool:
+    """`OMR_SLASH_NO_PAPER` (ROADMAP 2.389 b), default OFF; 1/true/yes/on enables."""
+    return os.environ.get(NO_PAPER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def encloses_paper(ink: Any, box: Sequence[float], sp: float) -> float:
+    """The area (spaces squared) of the largest paper hole wholly enclosed by ink within `PAPER_PAD_SP` of `box` `(x0, y0, x1, y1)`: 0.0 where none.
+    A paper region that touches the padded window's edge is open paper, not a hole. Pure."""
+    import numpy as np
+    import cv2
+    x0, y0, x1, y1 = (float(v) for v in box)
+    H, W = ink.shape
+    p = int(round(PAPER_PAD_SP * sp))
+    a, b, c, d = max(0, int(x0) - p), max(0, int(y0) - p), min(W, int(x1) + p), min(H, int(y1) + p)
+    sub = (~ink[b:d, a:c]).astype(np.uint8)
+    if sub.size == 0:
+        return 0.0
+    n, _lab, st, _c = cv2.connectedComponentsWithStats(sub, 4)
+    best = 0.0
+    for i in range(1, n):
+        x, y, w, h, area = (int(v) for v in st[i])
+        if x > 0 and y > 0 and x + w < sub.shape[1] and y + h < sub.shape[0]:
+            best = max(best, area / float(sp * sp))
+    return best
+
+
 def held_share(box: Sequence[float], held: Sequence[Tuple[float, float, float, float]]) -> float:
     """The largest share of `box` `(x0, y0, x1, y1)` that lies inside one box of `held` (`(x, y, w, h)` page px). Pure."""
     area = max(1e-9, (box[2] - box[0]) * (box[3] - box[1]))
@@ -212,6 +252,9 @@ def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, fl
                 reasons["end:" + verdict] = reasons.get("end:" + verdict, 0) + 1
                 if verdict == "refuse":
                     reasons["at_head_end"] = reasons.get("at_head_end", 0) + 1
+                    continue
+                if no_paper_enabled() and encloses_paper(read_ink, s["box"], sp) >= PAPER_MIN_SP2:
+                    reasons["encloses_paper"] = reasons.get("encloses_paper", 0) + 1            # ROADMAP 2.389 (b): a head's own rim, never a slash
                     continue
                 d = {kk: v for kk, v in s.items() if not kk.startswith("_")}
                 d["stem"] = ordn
