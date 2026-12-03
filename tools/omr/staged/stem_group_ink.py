@@ -146,3 +146,58 @@ def tip_by_beam(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> 
     """"up" / "down" where the one stem the head's ink holds ends at a beam at exactly one of its two ends; None otherwise (no stem, several, none or both)."""
     got = _beam_tip(strokes, head_box)
     return got[0] if got else None
+
+
+# ── ROADMAP 2.386 r5: ...AND THE FLAT INK AT A STEM'S FOOT IS NOT A BEAM WHERE IT SPANS TWO STEMS CLOSER THAN A HEAD IS WIDE ──────────────────────────
+#
+# CAUSE (Sean's tile 2, Brahms p16 0/11/2, head glyph 12: "a dotted quarter"; the overhang flag wrote a dotted eighth, off wrote it right): the stem
+# hangs from head 12 and ends at the lower head of a second voice whose own stem stands 0.35 sp beside it (strokes 29 and 30). That head's ink (stroke 27,
+# flat, 0.6 sp thick, 1.5 sp long, touching both stems) is read as a BEAM at the foot (`_ends_at_a_beam`: a flat stroke of beam thickness the stem
+# touches). The boxed direction said "up" (the group's extent runs the other way: two voices, one box), the beam said "down", they disagreed, the
+# answer was withdrawn, and each head then searched its stem by ink and counted that head ink as a beam: an eighth. Off, the wrong "up" sent the beam
+# search to the free top, where there is none: a quarter, right by accident.
+# THE RULE, as a musician says it: flat ink that spans two stems standing closer together than a head is wide is a head's ink, not a beam (beamed
+# notes stand a head's width or more apart). A stem whose only "beam" is that ink has no beam tip, so the withdrawal has nothing to stand on and the
+# old answer stands as it did before this flag.
+# NEVER: not where the flat ink joins stems a head's width or more apart (a beam); it does not tell the direction (the old answer stands, right or
+# wrong) and it writes no value; the head ink's own claim (`stroke_owner`) and the beam reader's refusal of it are not touched here.
+#: staff spaces: two stems nearer than this are one chord's (two voices on one head column), never two notes of a beamed group.
+TWO_STEMS_ONE_HEAD_SPACES = 1.0
+#: staff spaces: the flat ink counts as at the stem's end when the end is within a head's height of it (the head's ink sits at the foot, not on the tip).
+HEAD_HEIGHT_SPACES = 1.0
+
+
+def _centre_x(v: BS.StrokeView) -> float:
+    return v.box[0] + v.box[2] / 2.0
+
+
+def flat_ink_spans_close_stems(strokes: Sequence[BS.StrokeView], stem: BS.StrokeView, end_y: float) -> bool:
+    """Does the flat ink at `stem`'s end (the stroke `_ends_at_a_beam` takes for a beam) also touch another upright standing nearer than a head is wide?"""
+    sp = stem.space_px if stem.space_px > 0 else 1.0
+    touching = {j for j, _c in stem.touches}
+    by_o = {s.ordinal: s for s in strokes}
+    for s in strokes:
+        if not (s.ordinal in touching and s.kind == "horizontal" and BS.BEAM_MIN_THICKNESS_SP <= s.thickness <= BS.BEAM_ONE_MAX_THICKNESS_SPACES
+                and s.box[1] - HEAD_HEIGHT_SPACES * sp <= end_y <= s.box[1] + s.box[3] + HEAD_HEIGHT_SPACES * sp):
+            continue
+        for j, _c in s.touches:
+            o = by_o.get(j)
+            if o is None or o.ordinal == stem.ordinal or o.kind != "vertical" or o.length < 1.5:        # a stem, not a tick
+                continue
+            if abs(_centre_x(o) - _centre_x(stem)) < TWO_STEMS_ONE_HEAD_SPACES * sp:
+                return True
+    return False
+
+
+def tip_ink_is_a_head(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> bool:
+    """True where the one stem the head's ink holds ends, at exactly one end, at flat ink that spans two close stems (a head's, not a beam)."""
+    got = BS.stems_by_ink(strokes, head_box, None)
+    ords = {st.ordinal: st for st, _sd in got["stems"]}
+    if len(ords) != 1:
+        return False
+    v = next(iter(ords.values()))
+    for sd in ("up", "down"):
+        far = BS._chain(strokes, v, sd)
+        if flat_ink_spans_close_stems(strokes, far, BS._far_end(far, sd)[1]):
+            return True
+    return False

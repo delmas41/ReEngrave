@@ -8631,6 +8631,11 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
                 if note is not None:
                     note["tip_by_beam"] = beam_side
                 return answer
+            # 2.386 r5: flat ink that spans two stems closer than a head is wide is a head's, not a beam: there is no beam tip, so nothing withdraws
+            if views and _SGI.tip_ink_is_a_head(views, head_box):
+                if note is not None:
+                    note["tip_ink_is_a_head"] = True
+                return answer
             return ""
     return answer
 
