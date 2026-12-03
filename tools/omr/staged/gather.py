@@ -16501,7 +16501,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
 
     from . import word_ink as _WI
     from . import word_ink_5c as _WI5
-    own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF)
+    own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03)
     word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
     _box_by_key: Dict[str, Any] = {}
 
