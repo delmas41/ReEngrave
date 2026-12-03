@@ -115,3 +115,34 @@ def runs_past(stem_box: Sequence[float], boxes: Sequence[Sequence[float]], space
     bottom = max(float(b[1]) + float(b[3]) for b in boxes)
     above, below = (top - sy) / space_px, ((sy + sh) - bottom) / space_px
     return max(above, below) >= OVERHANG_MIN_SPACES
+
+
+# ── ROADMAP 2.386 r4: ...EXCEPT WHERE A BEAM SITS AT ONE END OF THE STEM ───────────────────────────────────────────────────────────────────────────
+#
+# CAUSE (Sean's 24 tiles, 2026-12-03: six real notes lost, Litolff p6 6/1/7/6, 6/1/7/4, 6/0/6/11 ...): in a beamed group the stem ENDS AT ITS BEAM, and on
+# a chord whose lower head sits at that end the stem box stops where the beam starts -- no clear space past the heads, though the stem has a plain tip.
+# Withdrawing the direction left each head of the stem to find the stem on its own: the upper head still read its beam (eighth), the lower found the
+# stem running the other way with no beam there (quarter), and a stem whose heads disagree writes no chord at all (`chord_value_undecided`).
+# THE RULE, as a musician says it: a stem that ends at a beam has its tip there, whatever the heads do at its ends; the beam says which way it runs.
+# NEVER: not where beams stand at both ends or neither (nothing tells); not over a different old answer (a beam that disagrees with it withdraws the
+# answer, as before); it moves no value, it only keeps a direction the ink already supports.
+def _beam_tip(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]):
+    """(side, tip_y, space_px) where the one stem the head's ink holds ends at a beam at exactly one of its two ends; None otherwise."""
+    got = BS.stems_by_ink(strokes, head_box, None)
+    ords = {st.ordinal: st for st, _sd in got["stems"]}
+    if len(ords) != 1:
+        return None
+    v = next(iter(ords.values()))
+    at = []
+    for sd in ("up", "down"):
+        far = BS._chain(strokes, v, sd)
+        y = BS._far_end(far, sd)[1]
+        if BS._ends_at_a_beam(strokes, far, y):
+            at.append((sd, y, far.space_px if far.space_px > 0 else 1.0))
+    return at[0] if len(at) == 1 else None
+
+
+def tip_by_beam(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> Optional[str]:
+    """"up" / "down" where the one stem the head's ink holds ends at a beam at exactly one of its two ends; None otherwise (no stem, several, none or both)."""
+    got = _beam_tip(strokes, head_box)
+    return got[0] if got else None

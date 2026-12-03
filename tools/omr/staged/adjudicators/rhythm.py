@@ -8625,6 +8625,12 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
         if sp and not _SGI.runs_past((sx, sy, sw, sh), used_boxes, sp):
             if note is not None:
                 note["ends_in_its_heads"] = True
+            # 2.386 r4: a stem that ends at a beam has its tip there (the ink's own witness); the old answer stands only where they agree
+            beam_side = _SGI.tip_by_beam(views, head_box) if views else None
+            if beam_side is not None and beam_side == answer:
+                if note is not None:
+                    note["tip_by_beam"] = beam_side
+                return answer
             return ""
     return answer
 
