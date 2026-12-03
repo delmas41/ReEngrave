@@ -1,0 +1,15 @@
+litolff p6 6/0/0/9  blue lost guessed
+litolff p6 6/0/0/9  blue gained guessed
+litolff p6 6/0/0/9  note lost quarter
+litolff p6 6/0/0/9  rest gained ?
+litolff p6 6/1/1/9  beam gained begin
+litolff p6 6/1/1/9  beam gained end
+litolff p6 6/1/1/9  blue lost guessed
+litolff p6 6/1/1/9  blue gained guessed
+litolff p6 6/1/1/9  flag lost eighth
+litolff p6 6/1/1/9  flag lost eighth
+litolff p6 6/1/1/9  note lost quarter
+litolff p6 6/1/1/9  rest gained whole
+litolff p8 8/0/8/7  blue lost guessed
+litolff p8 8/0/8/7  note lost quarter
+litolff p8 8/0/8/7  rest gained ?

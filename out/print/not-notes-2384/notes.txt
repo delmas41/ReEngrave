@@ -1,0 +1,66 @@
+ROADMAP 2.384 -- A REST BLOCK, A LETTER PIECE OR AN ARC IS NEVER WRITTEN AS A NOTE. Step 0 (look only; STAGED ADJUDICATE + EXPORT). Branch `lane-2.384`
+(origin/main + origin/lane-2.381). Nothing built yet: see "WHY NOTHING IS BUILT". Truth here is OUR look at crops, none of it judged; the 24-tile sheet asks Sean.
+
+CAUSE AND PROCESS LESSON
+  The premise ("~15 of the 33 marks 2.381 turned blue are rest blocks written as pitched quarters") does not survive a look. The mixed bag is five
+  different marks, owned by four different lanes, and the rest block -- the one this lane was opened for -- is the kind the pipeline ALREADY handles:
+  `adjudicate_notehead_is_a_whole_rest` reads a rest-shaped block that stands where a rest hangs (shape and slot agree, or a neighbouring bar's
+  rest at the same height) and EXPORT writes it as a REST (2.270, `_whole_rest_ink_was_read`). All 6 rest blocks in the random 40 are written as
+  plain rests (5 checked on the exported file's `<rest>`, 1 on the decided verdict). What is NOT recognised is the same block off the slot
+  (verdict "not_where_a_whole_rest_can_hang", staff step 0.9-2.3) -- then `duration` DECIDES a quarter from a head with no stem, which is 2.381's
+  cause (no stem seen read as "zero beams"), now only made visible as blue. LESSON: a count taken from a sheet of "what changed colour" is a count
+  of what one lane touched, not of one defect; sort a random sample of the whole population before naming a lane (CLAUDE rule 7, "check a count").
+
+SORT OF A RANDOM 40 (seed 2384) of the 226 kept heads 2.381 found "written on no stem by ink" (population.json, sample40.json, look40_a/b.png)
+  real note whose stem we miss (a stem is printed; chord stem, beam, flag, hollow head)   24
+  rest block (half / whole rest, filled block, flat edge on or under a line)                6   all written as rests already
+  small piece of a stem / flag / beam (a few px of black beside a head)                      5
+  piece of an accidental (flat bowl, sharp)                                                   3
+  piece of a slur / hairpin / tie                                                            2
+  piece of a letter (f / ff)                                                                  0 in the 40 (3 of the 33 newly blue; see below)
+  (A7 first read as a rest block, re-read as a head welded to a line: real.)  Boxes of the 6 rests: 0.67-0.77 sp tall, 1.4-1.7 sp wide. Real heads
+  in the same 40 are 0.67-1.4 tall (a beamed head trimmed to 0.67): HEIGHT ALONE DOES NOT SEPARATE a rest from a head.
+  THE 33 NEWLY BLUE (newly_blue.png), by trace: 3 letter pieces (Brahms p2 0/0/2/20 "ff"; Litolff p13 0/7/10/7 and 0/7/14/13 "f"), 1 slur piece
+  (Litolff p14 0/1/7/13), about 4 off-slot blocks (Litolff p6 0/0/9/1, p6 0/0/5/12/7?, p6 1/1/9/7, p8 0/8/7/0 -- verdict false), the rest real notes.
+
+ONE TRACE PER KIND (trace.py / trace2.py, one page re-adjudicated alone from the 20261127-night slice; trace_*.txt)
+  REST BLOCK, recognised: Litolff p13 1/6/6/2. Box: detector noteheadBlackInSpace, score 0.30, 24x11 px (1.56 x 0.69 sp), NO rest box drawn.
+    `notehead_is_a_whole_rest` decided TRUE, shape_and_position_agree, staff step 5.37, ink read. Written as a rest. Correct. (Head ink said
+    "too_small"; `notehead_is_not_a_notehead` still said head: the two deciders do not consult each other; EXPORT's rest wins.)
+  REST BLOCK, not recognised: Litolff p6 0/0/9/1. Box noteheadBlackInSpace 0.44, 1.49 x 0.74 sp, filled, no stem, nothing overlapping; whole-rest
+    verdict FALSE "not_where_a_whole_rest_can_hang" (step 0.94); duration decided a quarter; written a pitched quarter, blue. Identity unconfirmed
+    (a half rest? a displaced whole rest?): the tiles ask.
+  LETTER PIECE: Brahms p2 0/0/2/20. Box noteheadBlackOnLine 0.32, 1.32 x 0.60 sp on the "ff". The dynamic readers drew dynamicF boxes (0.71-0.73)
+    and the page dynamic claim holds that ink (page_mark family dynamic). The ink gate on main (`OMR_INK_OWNER_ASKED`) asks only tremolo,
+    accidental, rest, whole-rest claims: it did NOT ask the dynamic's. Its mate 2/0/0/2/21 on the same letter is refused `on_a_dynamic_letter`
+    (a per-letter disc test); 2/20 passes it. Litolff p13 0/7/10/7: a dynamicF box 0.76 stands over it, its strokes shared 0.9 with the letter's
+    claim; again not asked. 0/7/14/13: NO dynamic box was drawn at all (a missed letter) -- the head is the only reading of that ink.
+    => OWNED BY 2.383 (dynamics on the ink gate). The missed-letter case is the dynamic reader's.
+  ARC PIECE: Litolff p14 0/1/7/13. Box noteheadBlackOnLine 0.26, 1.26 x 0.82 sp; a `tie` box overlaps, arc page claim holds its ink; `head_ink`
+    says NO head ink in the box ("no_head_ink") and the head is still decided and written. The ink gate never asks an arc's trace (by 2.373's
+    rule). => OWNED BY 2.369 r5 (arcs). Not touched.
+  PIECE OF AN ACCIDENTAL / SMALL STEM-FLAG PIECE: the flat-bowl case (tiles 14/15 of the 40) => 2.382 (a flat never carries a notehead).
+
+STATE THE MARKS IN POSITIVE TERMS (OUR reading, to be put to Sean)
+  A rest block: a filled rectangle, wider than it is tall, hanging under a staff line (whole rest) or sitting on one (half rest), as wide as a head
+  or a little wider, flat on its long edge, standing as its own ink with no stem. A notehead: a filled or open oval about a space tall, a stem
+  touching it by ink (except a whole note). A piece of a letter: black that continues into a curved stroke of the f's own claimed ink.
+
+WHY NOTHING IS BUILT YET
+  (1) The largest not-a-note kinds (letter, arc, accidental, small pieces) belong to 2.383, 2.369 r5, 2.382 -- not rebuilt here.
+  (2) The rest-block kind is already read and written correctly where shape and slot agree. The residue (off-slot blocks, 4 of 33, identity
+      unconfirmed) needs a convention we do not have: whether a 1.5 x 0.75 sp block standing at the second line of a Litolff staff is a half rest /
+      displaced whole rest. A rule on shape alone cannot be told from the real heads above (a Brahms beamed head trims to the same height), and the
+      f piece Brahms 2/20 has the same shape (aspect 2.2, step 0.2) -- so a shape rule would "fix" it by luck. CONVENTION NOT CONFIRMED: tiles_24.png.
+  (3) The lane's second claim (Litolff red bars "a printed rest is not written" are this ink) is NOT supported by the sample: every recognised rest
+      block was written as a rest. Not checked on the `trace-lost-notes-rank-1202` red bars themselves (owed, cheap: list those bars' glyphs and run
+      trace2.py on them).
+
+OWED
+  Sean: tiles_24.png / tiles_24_key.json (24 of the 33 newly blue, one staff per tile, clef + key beside the window, one 7 px box whose inner edge
+    is the detector's own box): "what is the mark in each box -- a note, a rest (which), part of a letter, part of a slur or tie, something else?"
+  Then, only for the answer "rest": a rule at ADJUDICATE `notehead_is_a_whole_rest` (the off-slot block, measured on the ink rect against the
+    staff's own lines, as 2.257 `_rest_hangs_from_own_line` already does for a detector restWhole), OFF behind one flag, never for ink with a
+    stem touching it, never for ink the dynamic / arc claims. Controls from Sean's real answered marks.
+  2.383: the ink gate to ask the dynamic claim (Brahms 2/20 and Litolff 13 0/7/10/7 are real cases).
+  Machine note: I removed /private/tmp/claude-501/reengrave-replay.lock once by mistake (another session's) and recreated it at once.
