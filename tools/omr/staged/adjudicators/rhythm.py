@@ -57,6 +57,7 @@ from . import ownership as _own
 from . import aug_dot_join as _aug_join
 from .. import bar_length as _BL
 from .. import beam_strokes as _BS
+from .. import stem_group_ink as _SGI
 
 
 #: Notehead class -> written value in beats, before dots and beams.
@@ -8588,7 +8589,7 @@ class _Shim:
         self.width_canonical, self.height_canonical = w, h
 
 
-def _project(stem_row, heads, head_box) -> str:
+def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
     """The direction of ONE stem, from the whole group of heads it carries.
 
     ⚠️ FACTORED OUT RATHER THAN DUPLICATED. The beam-mate tier below needs the
@@ -8602,7 +8603,19 @@ def _project(stem_row, heads, head_box) -> str:
              if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))]
     if not group:
         group = [_Shim(*head_box)]
-    return _legacy_stems._stem_direction(_Shim(sx, sy, sw, sh), group)
+    boxed = _legacy_stems._stem_direction(_Shim(sx, sy, sw, sh), group)
+    if ev is not None and len(group) > 1 and _SGI.enabled():
+        # ROADMAP 2.386 (`OMR_STEM_GROUP_BY_INK`, default OFF): the heads on a stem are the heads its INK touches, never the heads its box overlaps.
+        views = _stroke_views(ev, cell)
+        pairs = [(h.subject.glyph, _xywh_head(h.value)) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))]
+        keep = _SGI.heads_on_this_stem(views, head_box, pairs) if views else None
+        if keep is not None:
+            by_key = dict(pairs)
+            ink = _SGI.direction_by_ink((sx, sy, sw, sh), [by_key[k] for k in keep])
+            if note is not None:
+                note.update({"boxes": boxed, "ink": ink, "dropped": sorted(str(k) for k in by_key if k not in keep)})
+            return ink
+    return boxed
 
 
 def _on_beam(head_box, beam) -> bool:
@@ -8861,8 +8874,9 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
     heads = _heads_in(ev, cell)
 
     answers, used = set(), [box[-1].id]
+    ink_group: Dict[str, Any] = {}
     for s in mine:
-        answers.add(_project(s, heads, head_box))
+        answers.add(_project(s, heads, head_box, ev=ev, cell=cell, note=ink_group))
         used.append(s.id)
 
     if stem_info is not None and len(answers) == 1 and stem_info.get("directions") and set(stem_info["directions"]) != answers:
@@ -8881,7 +8895,8 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
 
     return Ruling(value=answers.pop(), reason="stem_projection",
                   used=tuple(used),
-                  detail={"n_stems": len(mine), "heads_on_stem": len(heads), **({"stems_from_strokes": stem_info} if stem_info else {})})
+                  detail={"n_stems": len(mine), "heads_on_stem": len(heads), **({"stems_from_strokes": stem_info} if stem_info else {}),
+                          **({"group_by_ink": ink_group} if ink_group else {})})
 
 
 # ─────────────────────────────────────────────────────────────────────────────
