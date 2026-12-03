@@ -1,0 +1,60 @@
+ROADMAP 2.385 -- THE LOST-NOTES CENSUS COUNTS ONLY NOTES (measuring tool; no reader, adjudicator or exporter changed; no gather, no re-adjudication)
+2026-12-02, lane-2.385, STAGED export census. Tool: tools/omr/staged/lost_notes_rank.py. Test: tools/omr/tests/test_lost_notes_rank_2_385.py.
+Table: out/print/lost-notes-rank/2385_ranking.txt. Extracts (per head box: page, box, exporter fate; the census's own cluster lists): out/print/lost-notes-rank/data/*.extract.json.
+
+CAUSE AND PROCESS LESSON
+Cause: "a printed note not written" was never a statement about the page. counted_marks.note_census takes every detector NOTEHEAD box of the record as a printed note,
+then takes away the boxes that were written, are a twin of a written box, or were refused under a NAMED non-note word (rest, beam piece, claimed_by:*, a dot the file
+attaches ...). Whatever is left with no twin -- including a box the exporter can only word as "too narrow", "clipped" or a relocation/stem-end refusal -- is a
+"candidate lost note". So the count measured the DETECTOR's boxes and the exporter's vocabulary. Where the gate could not name the ink under a box, the box was a note.
+Lesson (rule 7, "who says it's right"): a census whose unit is our own reader's box needs an outside witness before its buckets are ranked. Sean's judged marks and his
+hand-labelled page are that witness; the ranking now carries them per reason, and says "too few judged to rate" where they do not reach.
+
+STEP 0 -- REPRODUCED
+Records: library/_shared-records/{beethoven5-litolff,brahms1-breitkopf}-mvt1-whole-20261130-night.record.json, EXPORT over the saved verdicts (counted_marks.tapped_export) on
+the night's own tree (56e733927, git archive in the scratchpad). Litolff 8410 written / 373 candidates (value_undecided 171, no_pitch 8, dropped_at_render 24, owned_no_twin 12,
+clipped 29, too_narrow 75, other 54); Brahms 15934 / 721 (219, 65, 58, 22, 42, 217, 98). Both equal the night's census and the 2026-12-02 ranking, cause by cause.
+On the current main tree Litolff gives 345 (dropped_at_render 24 -> 1, value_undecided 171 -> 166: 2.374 landed); that is out/print/lost-notes-rank/data/litolff.main.extract.json.
+
+HOW A CANDIDATE NOW COUNTS AS A NOTE (each source named)
+ judged       Sean's answers: (a) benchmarks/acceptance/judged-tiles.json (built from out/print/**/answers.json): a duration or "is a note" = NOTE; "not a note", a rest = NOT.
+              A tile is placed on a head only by a mark-sized tile box overlapping the head's ink, or (older tiles that boxed a two-bar window) by its glyph key where that head's
+              centre lies in the window (judged.box_matches). 26 Litolff / 43 Brahms such answers could not be placed and are used nowhere.
+              (b) his note-or-not sheets that build_index does not read (it globs answers.json only; these are answers_<sheet>.json): ledger-sheets (too_narrow, chord_value_undecided,
+              dropped_at_render, no_pitch), claimed-ink gate_removes, extra-notes Litolff N, small-marks tremolo_or_note. Each tile's box is the reader's own head box from the sheet's
+              manifest. His words stay verbatim in the row; OUR parse (classify_words) is conservative: grace notes and "a stem of ..." are counted apart, never as note or not.
+              Two sheets on the same ink with the same verdict count once.
+ hand_truth   data/hand-truth/pages/imslp317803/0.json (Brahms page 0, labeler sean, state `labeling`): a head he labelled under the candidate = NOTE; a candidate in a cell he swept
+              (`inspected`) with no head labelled under it = NOT. Page 0 holds 12 of the 721 Brahms candidates, 2 settled by it. (Alignment checked: 403 of 411 written heads on page 0
+              sit under a labelled head.)
+ anything else  "kind unknown": a separate column, NEVER added into the lost-notes total.
+Rate of a reason = notes / (notes + not-notes) among that reason's candidates that the evidence settles; printed only from 10 such candidates, else "too few judged to rate".
+Estimated real = count * rate, or "unrated". The sheets were random draws (seeded) of the group as it stood on 11-27; those still candidates now are a random draw of the candidates now.
+
+RESULT (night 20261130, STAGED) -- see 2385_ranking.txt for every number
+Litolff (373 old): value_undecided 171, 81% real (n=26) -> ~138; dropped_at_render 24, 100% (n=20) -> 24; too_narrow 75, 13% (n=15, 2 notes) -> ~10;
+  unrated: other 54, clipped 29, owned_no_twin 12, no_pitch 8 (103 candidates). Evidenced notes (floor) 43; kind unknown 312.
+Brahms (721 old): value_undecided 219, 73% (n=26) -> ~160; no_pitch 65, 100% (n=24) -> 65; dropped_at_render 58, 100% (n=24) -> 58; too_narrow 217, 0 of 11 -> 0 (95% upper bound, rule of three, about 27%: the
+  true rate may still be that high); unrated: other 98 (0 of 6), clipped 42 (1 of 1), owned_no_twin 22 (0 of 2) (162 candidates). Evidenced notes (floor) 68; kind unknown 627.
+dropped_at_render and no_pitch are the two that 2.374 addressed on main; value_undecided is the one true lost-notes group both plates share, as the earlier crop look said.
+The old total 1094 is not a count of notes: rated estimate 455 + 265 unrated candidates; the remaining ~370 are rated not-notes.
+
+REFUSED BY DESIGN (never in the total; boxes, Sean's answers on them): ink gate's claimed_by:* Litolff 475 (0 of 10 notes), Brahms 3336 (0 of 11); named non-note refusals 215 (0 of 18),
+227 (0 of 14); duplicates 803 (14 of 15 note), 354 (2 of 11: the matching of a mark to a duplicate box beside a written head is the weakest line; do not read it as a rate).
+
+CONTROL THAT FAILS ON PURPOSE: Sean's answers on WRITTEN boxes are not all "note": Litolff 19 of 121, Brahms 12 of 101 are not-notes the night's file wrote (sharp, tremolo slash, rest
+and beam pieces: the 2.373 gate_removes tiles, 2.145 rests). That is a real invented-notes count, not a matching error (all at IoU 0.93-1.00 with the head box the file wrote); it is
+drawn from sheets cut to show removals, so it is not a rate for the whole file.
+
+WHERE SEAN'S TILES WOULD BUY THE MOST (unrated, in candidates): `other` 152 (54 + 98; the earlier crop look said ~3 in 4 are not notes -- ours, unconfirmed), `clipped` 71, `owned_no_twin` 34,
+`no_pitch` on Litolff 8; and 'kind unknown' inside the rated groups: value_undecided 145 + 193 (the rate is 73-81% on 26 each; a second sheet drawn from the beams_ambiguous part would
+tighten it), too_narrow Brahms 206 (0 of 11).
+
+CAVEATS
+ - Placement of old tiles (key_in_window) rests on a glyph key surviving between gathers; used only where the head's centre lies inside the tile's window.
+ - The rates are over small n; the table prints n beside every one. Nothing here changes a default or a reader.
+ - The earlier lane's crop look (value_undecided 171/219 real; too_narrow 0 of 36; other ~6 of 24) is OUR reading; this table uses his answers and his labelled page only, and agrees in direction.
+
+SAME EXPORT ON THE CURRENT MAIN TREE (not the night's): out/print/lost-notes-rank/2385_ranking_main_tree.txt -- Litolff 345 (value_undecided 166, too_narrow 75, other 54, clipped 29, owned 12, no_pitch 8, dropped 1), Brahms 645 (value_undecided 202, too_narrow 213, other 98, no_pitch 65, owned 22, clipped 41, dropped 4); rates as above (value_undecided 77% n=22 / 65% n=17).
+STEP 0 numbers (night tree) are the primary table.
+REGISTRATION: tools/omr/staged/reach.py lists lost_notes_rank.py; check TOTAL open=240 (main 240), wiring --check 85 problems 0 unaccounted.
