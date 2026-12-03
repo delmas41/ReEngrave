@@ -748,6 +748,85 @@ def beam_joins_stem_ends(s: Ink, by_ord: Dict[int, Ink], head_ink: Optional[set]
     return False
 
 
+# ── ROADMAP 2.396 (flag `OMR_HEAD_CLAIMS_ITS_OWN_INK`, default OFF): a head's ink is the whole oval, wherever its box was drawn ─────────────────
+#: CAUSE (Brahms p16 cell 0/11/2, glyph 11, the lower head of a second voice, Sean's "dotted quarter"; 2.386 r5): the detector box is narrower than the
+#: head's ink (its right edge stops 15 px short of the oval). Under a stem the head's ink is cut in pieces; the box held 0.93 of the left piece and
+#: 0.485 of the flat middle piece, and a box COVERS a stroke only at `COVER_SHARE_MIN` (0.5): the middle piece fell 0.015 short and was claimed by no
+#: one. The ATTACH pass could not take it (it asks two owned strokes touched; this piece touches the head's own blob and two stems). Unowned, the beam
+#: reader counted it as a beam: a head's ink read as the note's first beam level.
+#: THE RULE, as a musician says it: a notehead's ink is the whole oval, wherever the box was drawn. A flat piece the box only partly holds, that
+#: touches the head's own ink, stands within the head's size when joined to it, and is nobody's, is the head's.
+#: NEVER: a beam (it runs on to another stem a head's width or more away, or ends the stems it joins), a stem (a vertical), a ledger line (thin), an
+#: accidental or another head's ink (a piece another claim covers, another head's ink it touches, or one that makes the oval wider than a head).
+#: The numbers stand beside the rule: a piece at least `OWN_INK_SHARE_MIN` of it inside the box (the ATTACH cut), at most `OWN_INK_MAX_W_SP` x
+#: `OWN_INK_MAX_H_SP` joined to the head's own ink, two stems closer than `OWN_INK_STEM_APART_SP` count as one voice's pair, not a beam's two.
+#: CONVENTION ASSUMED; WHAT WOULD FALSIFY IT: a head printed wider than 1.7 sp, or two notes' beam pieces that touch a head and each other closer than
+#: a head's width. NOT CONFIRMED by Sean beyond the one cell.
+ENV_HEAD_OWN_INK = "OMR_HEAD_CLAIMS_ITS_OWN_INK"
+OWN_INK_SHARE_MIN = ATTACH_SHARE_MIN
+OWN_INK_MAX_W_SP = 1.7
+OWN_INK_MAX_H_SP = 1.3
+OWN_INK_STEM_APART_SP = 1.0
+OWN_INK_MIN_STEM_SP = 1.0
+
+
+def head_own_ink_enabled() -> bool:
+    """`OMR_HEAD_CLAIMS_ITS_OWN_INK` (ROADMAP 2.396), default OFF (`1`/true/yes/on switches it on)."""
+    import os
+    return os.environ.get(ENV_HEAD_OWN_INK, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def head_own_ink(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dict[str, Tuple[int, ...]]:
+    """`{head box key: the strokes its own oval adds beyond its cover}` (module note above). Pure; flag-gated by the caller.
+
+    A stroke joins a head box's cover when: no claim covers it; the box holds at least `OWN_INK_SHARE_MIN` of it and no other head box holds more; it
+    is a head's piece by shape (`shape_fit` "clear": a flat or blob piece, never a vertical, never a thin ledger line); it touches ink the box already
+    covers; joined to the non-vertical ink the box covers it stays within one head's size; it touches no other head's ink; and it is no beam: the stems
+    it touches are not two a head's width or more apart (two stems closer than that are two voices' stems at one foot, not a beam's two;
+    2.365's "stems end on it" test cannot tell them and calls this a beam, so it is not asked here)."""
+    by_ord = {s.ordinal: s for s in strokes}
+    # a stroke is "nobody's" when no claim that fits it holds it: a box that covers it and is REFUSED by the shape (a tie box over a flat piece) holds nothing
+    covered = {o for c in claims for o in c.covers if o in by_ord and (c.area or shape_fit(c.family, by_ord[o], c.cls)[0] != "no")}
+    heads = [c for c in claims if c.family == "head" and not c.area and not c.members]
+    best: Dict[int, Tuple[float, str]] = {}
+    for c in heads:
+        for o, share in c.partial:
+            if o in by_ord and o not in covered and share >= OWN_INK_SHARE_MIN and (o not in best or share > best[o][0]):
+                best[o] = (share, c.key)
+    out: Dict[str, List[int]] = {}
+    for o, (_share, key) in sorted(best.items()):
+        s = by_ord[o]
+        c = next(h for h in heads if h.key == key)
+        if shape_fit("head", s)[0] != "clear" or s.kind == "vertical" or s.thickness <= LEDGER_MAX_THICK_SP:
+            continue
+        mine = {j for j in c.covers if j in by_ord}
+        if not any(j in mine for j, _t in s.touches):
+            continue
+        if any(j in other.covers for other in heads if other.key != key for j, _t in s.touches):
+            continue                                                  # another head's ink touches it: not this head's alone
+        body = [by_ord[j] for j in mine if by_ord[j].kind != "vertical" and by_ord[j].thickness > LEDGER_MAX_THICK_SP] + [s]
+        sp = s.space_px if s.space_px > 0 else 1.0
+        x0, x1 = min(b.box[0] for b in body), max(b.box[0] + b.box[2] for b in body)
+        y0, y1 = min(b.box[1] for b in body), max(b.box[1] + b.box[3] for b in body)
+        if (x1 - x0) / sp > OWN_INK_MAX_W_SP or (y1 - y0) / sp > OWN_INK_MAX_H_SP:
+            continue
+        stems = sorted(by_ord[j].box[0] + by_ord[j].box[2] / 2.0 for j, _t in s.touches
+                       if j in by_ord and by_ord[j].kind == "vertical" and by_ord[j].length >= OWN_INK_MIN_STEM_SP)
+        if len(stems) >= 2 and stems[-1] - stems[0] >= OWN_INK_STEM_APART_SP * sp:
+            continue                                                  # it joins two stems a head's width or more apart: a beam
+        out.setdefault(key, []).append(o)
+    return {k: tuple(v) for k, v in out.items()}
+
+
+def with_head_own_ink(strokes: Sequence[Ink], claims: Sequence[Claim]) -> List[Claim]:
+    """`claims` with each head box's cover widened by `head_own_ink` (a new Claim; the rest unchanged). Called from `own_strokes` behind the flag."""
+    add = head_own_ink(strokes, claims)
+    if not add:
+        return list(claims)
+    from dataclasses import replace
+    return [replace(c, covers=tuple(c.covers) + add[c.key]) if (c.key in add and c.family == "head" and not c.area) else c for c in claims]
+
+
 def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence[Sequence[str]] = TIERS, *,
                 acc_bar_clear_of_note: bool = False, vetoes: Optional[Dict[str, Veto]] = None,
                 beam_ink_free: bool = False, false_heads: frozenset = frozenset(), rank: Optional[object] = None) -> Dict[int, Ownership]:
@@ -767,6 +846,8 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
     `(tier, key)`, each candidate carries the name of its claimant (`claimant`), and the "a later claim sees what the earlier ones own" step reads the rank of the
     heads. None = the order `tiers` gives, exactly as before (a control that breaks `tiers`, a fixture). The families' tier still says which claims are area
     claims that decide first (tier 0): that is a fact of the family, not of the order."""
+    if head_own_ink_enabled():
+        claims = with_head_own_ink(strokes, claims)                  # 2.396: a head's ink is its whole oval (flag OMR_HEAD_CLAIMS_ITS_OWN_INK, OFF)
     by_ord = {s.ordinal: s for s in strokes}
     beams: set = set()
     if beam_ink_free:
