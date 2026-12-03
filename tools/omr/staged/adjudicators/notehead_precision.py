@@ -620,7 +620,7 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
     BY that claim (the reason a literal per owner, so the vocabulary check reads it; the owner and its share in the detail). None otherwise.
     r3: `register` = the register's finding for this box (`claimed_by.Finding`, a narrowing here): the claims it ruled on are its answer, never asked again."""
     from .. import ink_owner as _IO
-    got = _IO.ask(ev, box_row, "head", register_ruled=tuple(getattr(register, "used", ()) or ()))
+    got = _IO.ask(ev, box_row, "head", register_ruled=tuple(getattr(register, "used", ()) or ()), marks_of=lambda sub: ev.rows(Q.PAGE_MARK, subject=sub))
     if not got or not got.get("refuse"):
         return None
     detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
