@@ -1,0 +1,19 @@
+LANE REPORT  OMR_HEADER_OWN_INK (OFF=0 ON=1), OMR_WORD_OWN_INK (OFF=0 ON=1), OMR_GATHER_LEDGER (OFF=0 ON=1)  --from gather
+  OMR_HEADER_OWN_INK: read in staged/adjudicators/stroke_owner.py, staged/claim_order.py, staged/claim_order_replay.py, staged/gather.py ... -> GATHER
+  OMR_WORD_OWN_INK: read in staged/adjudicators/stroke_owner.py, staged/claim_order.py, staged/gather.py, staged/page_arcs.py ... -> GATHER
+  OMR_GATHER_LEDGER: read in staged/claim_order_replay.py, staged/gather.py, staged/page_ledger.py, staged/page_pass.py ... -> GATHER
+  cells LOADED from master cm-54ccb4729528 (litolff) for both arms
+
+litolff  pages [2, 4, 6, 8, 9, 10, 11, 16]  (5688 notes+rests OFF, 5688 ON, 5685 paired)
+  file:   notes -3 | rests +3 -2 | accidentals +1 | ties +1 | note values ~1 | pitches ~2 | blue marks +3 -5 | words +2
+  red bars 127 -> 128 | notes not written 2030 -> 2030
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (311 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 22 (at another id than asked 2) | by id key, no position 403 | position but no mark here 5
+  NOT JUDGED: 19 changed places no tile of Sean's covers (0 are covered; 4 have no page place): accidental 1, blue 8, note 3, pitch 2, rest 3, tie 1, value 1 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 28 s

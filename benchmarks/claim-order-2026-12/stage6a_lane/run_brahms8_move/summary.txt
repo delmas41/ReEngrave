@@ -1,0 +1,36 @@
+THE REPLAY (stage 4b): header pass re-read on brahms p8; control and arms
+arm reread: header rows 667 saved / 667 re-read; EVERY pair equal; exported file IS byte-identical to the saved one; re-read 42 s
+arm moved: header rows 667 saved / 667 re-read; EVERY pair equal; exported file IS byte-identical to the saved one; re-read 50 s
+
+claim-order bench: brahms page 8 (ownership order only; not the reading order)
+  order saved                              the default   [39 s]
+  order reread                             the default   [81 s]
+  order moved                              barline now stands just after clef_slot, before word   [90 s]
+
+reread  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 3009 page strokes
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 852 page strokes (contested 0, refused 0); witnesses settled to one owner 852, left open or refused 0
+    two different marks: 166 page strokes (contested 19, refused 6)
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 852 page strokes (contested 0, refused 0); witnesses settled to one owner 852, left open or refused 0
+    two different marks: 166 page strokes (contested 19, refused 6)
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+moved  against  saved
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 2 of 3009 page strokes  (barline -> arc: 2)
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 2, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 852 page strokes (contested 0, refused 0); witnesses settled to one owner 852, left open or refused 0
+    two different marks: 166 page strokes (contested 19, refused 6)
+  PAGE STROKES WHERE CLAIMANTS MEET, under moved:
+    one mark read twice: 852 page strokes (contested 0, refused 0); witnesses settled to one owner 852, left open or refused 0
+    two different marks: 166 page strokes (contested 19, refused 6)
+    page stroke 3520   barline -> arc
+    page stroke 3746   barline -> arc
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)

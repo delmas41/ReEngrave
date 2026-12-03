@@ -1,0 +1,14 @@
+steps tried: ['gather_page_claims', 'gather_page_claim_names', 'gather_page_claim_boxes', 'gather_page_tremolo', 'gather_page_accidental_ink', 'file_one_claims', 'gather_page_stems', 'gather_page_beams', 'gather_page_arcs']
+all_equal: False | rows saved 901 re-read 758
+ cv_claimed_register:claimed_area:page_boxes                    old    1 new    1 NOT EQUAL [{"subject": "page/8", "diff": [["/detail/accidental_reading/boxed", "11", "0"], ["/detail/accidental_reading/unboxed", "2", "1"], ["/detail/existing_claims", "823", "1046"], ["/detail/named", "726", "0"]]}]
+ cv_page_accidental_ink:claimed_area:accidental_ink             old    4 new    4 EQUAL
+ cv_page_arcs:page_arc:                                         old  352 new  352 NOT EQUAL [{"subject": "page/8", "diff": [["/detail/peak_rss_gb", "17.03", "8.14"], ["/detail/seconds", "11.42", "8.57"], ["/detail/seconds_runs", "10.53", "7.83"]]}]
+ cv_page_claims:claimed_area:bracket                            old    8 new    8 EQUAL
+ cv_page_claims:claimed_area:page_claims                        old    1 new    1 EQUAL
+ cv_page_claims:claimed_area:word                               old   69 new   69 EQUAL
+ cv_page_heads:claimed_area:head                                old  311 new  311 EQUAL
+ cv_page_heads:claimed_area:page_head_one                       old    1 new    1 NOT EQUAL [{"subject": "page/8", "diff": [["/detail/marked_earlier_claim", "24", "0"], ["/detail/seconds", "7.48", "7.82"]]}]
+ cv_page_tremolo:claimed_area:tremolo                           old    7 new    7 EQUAL
+ geometry:accidental_staff_position:                            old  147 new    4 NOT EQUAL []
+step seconds: {'gather_page_claims': 1.48, 'gather_page_claim_names': 0.0, 'gather_page_claim_boxes': 2.27, 'gather_page_tremolo': 1.25, 'gather_page_accidental_ink': 2.06, 'file_one_claims': 0.02, 'gather_page_stems': 0.0, 'gather_page_beams': 0.0, 'gather_page_arcs': 8.58}
+seconds: {'load': 9.5, 'detections': 6.2, 'stroke_maps': 8.1, 'pass_a': 28.2, 'pass_b': 20.2, 'total': 73.3}

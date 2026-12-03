@@ -1,0 +1,240 @@
+
+== brahms: 16 pages [2, 3, 5, 6, 7, 8, 11, 13, 15, 16, 17, 18, 19, 21, 23, 26]  page strokes 62536  ink 36257213 px
+  state (strokes / share of ink):
+    decided     40366   63.3%
+    unclaimed   13753   23.1%
+    merged       4847    4.2%
+    refused_claims   3012    8.9%
+    contested     558    0.4%
+  unclaimed ink by the stroke's shape (share of ALL ink):
+     14.9%  vertical
+      5.5%  horizontal
+      2.2%  blob
+      0.5%  curve
+      0.0%  barline
+  decided ink, by how its holder got it:
+     41.0%  detector box chosen at the settle
+     13.4%  named ink filed at GATHER
+     12.3%  rectangle filed at GATHER
+      0.6%  named ink filed at GATHER, settled as a rectangle
+      0.1%  other
+  decided ink by claimant:
+     25.0%   12419 strokes  head_ledger
+     10.2%    5099 strokes  arc
+      5.0%     655 strokes  clef
+      4.8%    2379 strokes  accidental
+      4.7%    8742 strokes  rest_box
+      3.0%     497 strokes  hairpin
+      2.7%     213 strokes  column
+      2.4%    3666 strokes  word
+      2.4%    1084 strokes  whole_rest
+      2.3%    4866 strokes  mark_dot_box
+      1.8%    1609 strokes  key_claim
+      1.1%    1990 strokes  dynamic_text_box
+      0.7%     434 strokes  arc_hairpin_box
+      0.5%     475 strokes  accidental_ink
+      0.3%     350 strokes  barline
+      0.2%     224 strokes  page_heads
+      0.2%     129 strokes  key_object
+      0.1%     170 strokes  tremolo
+      0.1%     114 strokes  rest
+      0.0%      55 strokes  dynamic
+      0.0%      21 strokes  meter_box
+      0.0%      11 strokes  head
+      0.0%      11 strokes  clef_slot
+  page strokes where two or more claimants meet:
+    one mark, read twice: 16863 strokes, 32.3% of ink; decided 16766, merged 49, contested 30, refused_claims 18
+    two different marks: 5243 strokes, 9.4% of ink; decided 4157, contested 484, merged 445, refused_claims 157
+  where DIFFERENT marks meet, what kind of claims meet (strokes, of them contested, share of ink):
+    a rectangle among them: 798 strokes, contested 33, 3.2% of ink
+    named ink against a detector box: 1751 strokes, contested 56, 3.6% of ink
+    only detector boxes: 2691 strokes, contested 395, 2.6% of ink
+    only named ink: 3 strokes, contested 0, 0.0% of ink
+  claimants meeting on one page stroke (pair: strokes, share of ink; who holds it today):
+    head_ledger x page_heads: 9567 (22.13%); head_ledger 9381, contested 75, arc_hairpin_box 36, refused_claims 17, dynamic 11, dynamic_text_box 10, rest 10, word 8, clef 5, mark_dot_box 4, key_object 4, page_heads 3, tremolo 1, accidental 1, clef_slot 1
+    arc x arc_hairpin_box: 4927 (9.83%); arc 4915, barline 11, contested 1
+    dynamic_text_box x word: 2272 (1.25%); word 2246, barline 11, contested 6, key_claim 5, column 4
+    key_claim x key_object: 1607 (1.84%); key_claim 1592, contested 14, arc 1
+    accidental x key_object: 1582 (1.82%); key_claim 1525, key_object 45, contested 12
+    accidental x key_claim: 1553 (1.79%); key_claim 1537, contested 13, column 2, clef 1
+    arc_hairpin_box x head_ledger: 1501 (2.95%); head_ledger 1261, contested 109, arc_hairpin_box 57, refused_claims 31, mark_dot_box 11, tremolo 7, accidental_ink 7, clef_slot 5, rest 4, dynamic 3, clef 2, key_object 1, arc 1, accidental 1, dynamic_text_box 1
+    arc_hairpin_box x page_heads: 1217 (2.64%); head_ledger 1124, arc_hairpin_box 46, contested 27, page_heads 14, arc 3, key_object 1, word 1, clef_slot 1
+    arc_hairpin_box x mark_dot_box: 864 (0.47%); mark_dot_box 737, arc_hairpin_box 51, contested 34, barline 13, refused_claims 12, accidental_ink 7, accidental 4, arc 2, word 2, key_claim 1, rest_box 1
+    arc_hairpin_box x rest_box: 485 (0.27%); rest_box 421, arc_hairpin_box 32, contested 15, refused_claims 6, rest 5, accidental 3, barline 3
+    accidental x arc_hairpin_box: 392 (0.59%); accidental 226, key_claim 101, contested 31, barline 12, refused_claims 7, arc_hairpin_box 5, rest_box 3, head_ledger 2, arc 1, rest 1, clef 1, key_object 1, column 1
+    head_ledger x rest_box: 250 (0.20%); contested 84, head_ledger 67, rest 59, rest_box 22, refused_claims 16, accidental_ink 2
+    accidental x rest_box: 189 (0.24%); contested 106, accidental 28, rest_box 27, key_claim 19, rest 8, refused_claims 1
+    accidental x mark_dot_box: 177 (0.30%); accidental 110, contested 25, mark_dot_box 19, key_claim 9, barline 8, refused_claims 2, rest_box 2, key_object 2
+    head_ledger x mark_dot_box: 156 (0.09%); mark_dot_box 70, contested 67, head_ledger 15, accidental 2, key_object 1, barline 1
+    arc_hairpin_box x whole_rest: 143 (0.30%); whole_rest 132, refused_claims 4, arc 4, contested 1, head_ledger 1, page_heads 1
+    arc_hairpin_box x dynamic_text_box: 117 (0.06%); word 37, dynamic_text_box 36, arc_hairpin_box 27, barline 11, contested 3, accidental 1, head_ledger 1, refused_claims 1
+    arc_hairpin_box x key_object: 109 (0.13%); key_claim 100, key_object 6, contested 2, arc 1
+    arc_hairpin_box x key_claim: 108 (0.13%); key_claim 103, arc 3, contested 1, column 1
+    bracket x column: 101 (2.47%); column 100, barline 1
+    arc_hairpin_box x word: 99 (0.06%); word 80, barline 12, arc 6, contested 1
+    arc_hairpin_box x barline: 93 (0.01%); barline 90, contested 3
+    dynamic x head_ledger: 77 (0.05%); dynamic 43, dynamic_text_box 25, word 6, contested 3
+    dynamic_text_box x head_ledger: 76 (0.06%); dynamic 31, dynamic_text_box 29, head_ledger 5, word 5, contested 4, refused_claims 2
+    head_ledger x rest: 73 (0.04%); rest 72, rest_box 1
+  of those, DIFFERENT marks meeting (top 20):
+    arc_hairpin_box x head_ledger: 1501 (2.95%); head_ledger 1261, contested 109, arc_hairpin_box 57, refused_claims 31, mark_dot_box 11
+    arc_hairpin_box x page_heads: 1217 (2.64%); head_ledger 1124, arc_hairpin_box 46, contested 27, page_heads 14, arc 3
+    arc_hairpin_box x mark_dot_box: 864 (0.47%); mark_dot_box 737, arc_hairpin_box 51, contested 34, barline 13, refused_claims 12
+    arc_hairpin_box x rest_box: 485 (0.27%); rest_box 421, arc_hairpin_box 32, contested 15, refused_claims 6, rest 5
+    accidental x arc_hairpin_box: 392 (0.59%); accidental 226, key_claim 101, contested 31, barline 12, refused_claims 7
+    head_ledger x rest_box: 250 (0.20%); contested 84, head_ledger 67, rest 59, rest_box 22, refused_claims 16
+    accidental x rest_box: 189 (0.24%); contested 106, accidental 28, rest_box 27, key_claim 19, rest 8
+    accidental x mark_dot_box: 177 (0.30%); accidental 110, contested 25, mark_dot_box 19, key_claim 9, barline 8
+    head_ledger x mark_dot_box: 156 (0.09%); mark_dot_box 70, contested 67, head_ledger 15, accidental 2, key_object 1
+    arc_hairpin_box x whole_rest: 143 (0.30%); whole_rest 132, refused_claims 4, arc 4, contested 1, head_ledger 1
+    arc_hairpin_box x dynamic_text_box: 117 (0.06%); word 37, dynamic_text_box 36, arc_hairpin_box 27, barline 11, contested 3
+    arc_hairpin_box x key_object: 109 (0.13%); key_claim 100, key_object 6, contested 2, arc 1
+    arc_hairpin_box x key_claim: 108 (0.13%); key_claim 103, arc 3, contested 1, column 1
+    bracket x column: 101 (2.47%); column 100, barline 1
+    arc_hairpin_box x word: 99 (0.06%); word 80, barline 12, arc 6, contested 1
+    arc_hairpin_box x barline: 93 (0.01%); barline 90, contested 3
+    dynamic x head_ledger: 77 (0.05%); dynamic 43, dynamic_text_box 25, word 6, contested 3
+    dynamic_text_box x head_ledger: 76 (0.06%); dynamic 31, dynamic_text_box 29, head_ledger 5, word 5, contested 4
+    head_ledger x rest: 73 (0.04%); rest 72, rest_box 1
+    mark_dot_box x word: 69 (0.04%); word 63, barline 6
+  bench seconds per order replay: n=80 min 37 median 82 max 167
+  claim rows on the slices (reader, owner, unit):
+      9112  ('cv_page_heads', 'head', 'page_ink')
+      7738  ('cv_claimed_register', 'barline', 'area')
+      2973  ('cv_claimed_register', 'arc', 'ink')
+      2945  ('cv_claimed_register', 'rest', 'page_ink')
+      1135  ('cv_page_claims', 'word', 'area')
+       978  ('cv_claimed_register', 'whole_rest', 'page_ink')
+       699  ('cv_claimed_register', 'hairpin', 'ink')
+       452  ('cv_key_object', 'key_signature', 'area')
+       443  ('cv_claimed_register', 'clef', 'ink')
+       442  ('cv_claimed_register', 'clef', 'area')
+       416  ('cv_claimed_register', 'leading_column', 'area')
+       333  ('cv_key_signature_claim', 'key_signature', 'area')
+       208  ('cv_page_tremolo', 'tremolo', 'page_ink')
+       185  ('cv_page_accidental_ink', 'accidental_ink', 'page_ink')
+       145  ('cv_page_claims', 'bracket', 'area')
+        16  ('cv_claimed_register', 'census', 'page_ink_census')
+        16  ('cv_page_heads', 'census', 'page_ink_census')
+         1  ('cv_clef_slot_claim', 'clef', 'area')
+
+== litolff: 14 pages [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16]  page strokes 41869  ink 8104973 px
+  state (strokes / share of ink):
+    decided     25069   53.9%
+    unclaimed   10125   27.3%
+    refused_claims   3779   14.8%
+    merged       2297    3.3%
+    contested     599    0.8%
+  unclaimed ink by the stroke's shape (share of ALL ink):
+     20.2%  vertical
+      3.6%  blob
+      3.2%  horizontal
+      0.2%  curve
+  decided ink, by how its holder got it:
+     35.2%  detector box chosen at the settle
+     13.8%  rectangle filed at GATHER
+      6.6%  named ink filed at GATHER
+      1.3%  named ink filed at GATHER, settled as a rectangle
+      0.3%  other
+  decided ink by claimant:
+     23.1%    9827 strokes  head_ledger
+      6.5%     646 strokes  clef
+      5.3%    2209 strokes  arc
+      4.0%    1325 strokes  whole_rest
+      3.6%    3310 strokes  rest_box
+      2.7%    2941 strokes  word
+      2.5%    1215 strokes  accidental
+      2.0%     195 strokes  column
+      1.5%     947 strokes  key_claim
+      1.3%     685 strokes  page_heads
+      1.2%    1292 strokes  dynamic_text_box
+      0.9%     449 strokes  accidental_ink
+      0.7%     878 strokes  mark_dot_box
+      0.5%     543 strokes  barline
+      0.5%     270 strokes  key_object
+      0.4%     224 strokes  tremolo
+      0.3%     139 strokes  arc_hairpin_box
+      0.1%     115 strokes  dynamic
+      0.1%      90 strokes  rest
+      0.1%      26 strokes  head
+      0.0%      29 strokes  clef_slot
+      0.0%       8 strokes  meter_box
+      0.0%       1 strokes  hairpin
+      0.0%       2 strokes  mark
+  page strokes where two or more claimants meet:
+    one mark, read twice: 11071 strokes, 25.1% of ink; decided 10957, merged 86, refused_claims 22, contested 6
+    two different marks: 2560 strokes, 5.7% of ink; decided 1745, contested 530, merged 158, refused_claims 127
+  where DIFFERENT marks meet, what kind of claims meet (strokes, of them contested, share of ink):
+    a rectangle among them: 741 strokes, contested 39, 2.3% of ink
+    named ink against a detector box: 907 strokes, contested 117, 2.0% of ink
+    only detector boxes: 911 strokes, contested 374, 1.4% of ink
+    only named ink: 1 strokes, contested 0, 0.0% of ink
+  claimants meeting on one page stroke (pair: strokes, share of ink; who holds it today):
+    head_ledger x page_heads: 6290 (17.60%); head_ledger 6056, contested 107, arc_hairpin_box 24, refused_claims 22, key_object 19, dynamic 12, dynamic_text_box 10, key_claim 10, word 8, page_heads 7, mark_dot_box 6, clef 3, accidental 2, arc 2, rest 2
+    dynamic_text_box x word: 2182 (1.67%); word 2175, barline 5, column 2
+    arc x arc_hairpin_box: 2109 (5.17%); arc 2101, barline 8
+    key_claim x key_object: 961 (1.56%); key_claim 937, contested 22, arc 2
+    accidental x key_object: 867 (1.44%); key_claim 826, key_object 25, contested 16
+    accidental x key_claim: 849 (1.39%); key_claim 833, contested 16
+    mark_dot_box x rest_box: 316 (0.37%); contested 239, rest_box 43, refused_claims 20, barline 10, key_object 3, rest 1
+    arc_hairpin_box x head_ledger: 267 (0.39%); head_ledger 152, arc_hairpin_box 55, refused_claims 22, contested 18, arc 5, dynamic 3, barline 3, tremolo 3, rest_box 2, accidental_ink 1, accidental 1, key_object 1, rest 1
+    dynamic_text_box x head_ledger: 166 (0.20%); dynamic 81, dynamic_text_box 42, contested 23, head_ledger 15, word 4, refused_claims 1
+    dynamic x head_ledger: 164 (0.19%); dynamic 96, dynamic_text_box 36, contested 29, word 3
+    dynamic x dynamic_text_box: 157 (0.19%); dynamic 91, dynamic_text_box 40, contested 23, word 3
+    head_ledger x rest_box: 149 (0.17%); head_ledger 46, rest_box 41, contested 25, rest 20, refused_claims 8, accidental_ink 6, key_object 2, barline 1
+    arc_hairpin_box x page_heads: 138 (0.20%); head_ledger 72, arc_hairpin_box 30, page_heads 20, contested 10, dynamic 2, arc 2, key_object 1, key_claim 1
+    head_ledger x tremolo: 129 (0.24%); tremolo 126, clef 3
+    head_ledger x whole_rest: 126 (0.42%); contested 89, head_ledger 30, whole_rest 4, tremolo 1, word 1, refused_claims 1
+    page_heads x whole_rest: 126 (0.45%); contested 49, page_heads 44, head_ledger 30, whole_rest 2, word 1
+    head_ledger x mark_dot_box: 114 (0.25%); head_ledger 42, contested 32, mark_dot_box 16, refused_claims 12, key_object 6, barline 2, accidental_ink 2, arc_hairpin_box 1, rest 1
+    head_ledger x rest: 88 (0.12%); rest 64, contested 18, accidental_ink 5, barline 1
+    accidental x mark_dot_box: 86 (0.18%); accidental 40, contested 18, key_claim 13, barline 7, refused_claims 5, key_object 2, mark_dot_box 1
+    clef x head_ledger: 75 (0.16%); clef 70, contested 5
+    key_object x mark_dot_box: 75 (0.15%); key_object 49, key_claim 25, contested 1
+    barline x mark_dot_box: 75 (0.00%); barline 75
+    dynamic_text_box x page_heads: 71 (0.08%); contested 22, page_heads 21, dynamic_text_box 10, head_ledger 9, dynamic 7, word 1, arc_hairpin_box 1
+    accidental_ink x head_ledger: 61 (0.18%); accidental_ink 61
+    accidental x rest_box: 56 (0.12%); contested 20, key_claim 18, rest_box 9, accidental 8, barline 1
+  of those, DIFFERENT marks meeting (top 20):
+    mark_dot_box x rest_box: 316 (0.37%); contested 239, rest_box 43, refused_claims 20, barline 10, key_object 3
+    arc_hairpin_box x head_ledger: 267 (0.39%); head_ledger 152, arc_hairpin_box 55, refused_claims 22, contested 18, arc 5
+    dynamic_text_box x head_ledger: 166 (0.20%); dynamic 81, dynamic_text_box 42, contested 23, head_ledger 15, word 4
+    dynamic x head_ledger: 164 (0.19%); dynamic 96, dynamic_text_box 36, contested 29, word 3
+    head_ledger x rest_box: 149 (0.17%); head_ledger 46, rest_box 41, contested 25, rest 20, refused_claims 8
+    arc_hairpin_box x page_heads: 138 (0.20%); head_ledger 72, arc_hairpin_box 30, page_heads 20, contested 10, dynamic 2
+    head_ledger x tremolo: 129 (0.24%); tremolo 126, clef 3
+    head_ledger x whole_rest: 126 (0.42%); contested 89, head_ledger 30, whole_rest 4, tremolo 1, word 1
+    page_heads x whole_rest: 126 (0.45%); contested 49, page_heads 44, head_ledger 30, whole_rest 2, word 1
+    head_ledger x mark_dot_box: 114 (0.25%); head_ledger 42, contested 32, mark_dot_box 16, refused_claims 12, key_object 6
+    head_ledger x rest: 88 (0.12%); rest 64, contested 18, accidental_ink 5, barline 1
+    accidental x mark_dot_box: 86 (0.18%); accidental 40, contested 18, key_claim 13, barline 7, refused_claims 5
+    clef x head_ledger: 75 (0.16%); clef 70, contested 5
+    key_object x mark_dot_box: 75 (0.15%); key_object 49, key_claim 25, contested 1
+    barline x mark_dot_box: 75 (0.00%); barline 75
+    dynamic_text_box x page_heads: 71 (0.08%); contested 22, page_heads 21, dynamic_text_box 10, head_ledger 9, dynamic 7
+    accidental_ink x head_ledger: 61 (0.18%); accidental_ink 61
+    accidental x rest_box: 56 (0.12%); contested 20, key_claim 18, rest_box 9, accidental 8, barline 1
+    key_object x rest_box: 56 (0.11%); key_object 29, key_claim 25, contested 2
+    column x word: 55 (0.03%); column 55
+  bench seconds per order replay: n=70 min 26 median 59 max 89
+  claim rows on the slices (reader, owner, unit):
+      9311  ('cv_claimed_register', 'barline', 'area')
+      6086  ('cv_page_heads', 'head', 'page_ink')
+      1410  ('cv_claimed_register', 'arc', 'ink')
+      1249  ('cv_claimed_register', 'whole_rest', 'page_ink')
+       937  ('cv_claimed_register', 'rest', 'page_ink')
+       690  ('cv_page_claims', 'word', 'area')
+       336  ('cv_key_object', 'key_signature', 'area')
+       333  ('cv_claimed_register', 'clef', 'ink')
+       331  ('cv_claimed_register', 'clef', 'area')
+       296  ('cv_claimed_register', 'leading_column', 'area')
+       248  ('cv_key_signature_claim', 'key_signature', 'area')
+       188  ('cv_page_accidental_ink', 'accidental_ink', 'page_ink')
+       122  ('cv_page_tremolo', 'tremolo', 'page_ink')
+        34  ('cv_page_claims', 'bracket', 'area')
+        14  ('cv_claimed_register', 'census', 'page_ink_census')
+        14  ('cv_page_heads', 'census', 'page_ink_census')
+         4  ('cv_claimed_register', 'hairpin', 'ink')
+         2  ('cv_clef_slot_claim', 'clef', 'area')
+
+wrote /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a2cf0331584fbff5f/benchmarks/claim-order-2026-12/stage6/count.json

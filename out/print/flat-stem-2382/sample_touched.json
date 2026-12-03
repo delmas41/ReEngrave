@@ -1,0 +1,2 @@
+{"what": "2.382 development sample: the pages on which the step-0 count found a flat box joined to a head's body (out/print/flat-stem-2382/count.json); same format as benchmarks/lane-report/sample.json", "seed": 2188, "n_per_plate": 10, "record_tag": "20261127-night",
+ "plates": {"litolff": {"candidates": [1, 4, 6, 12, 14], "pages": [4, 6, 12, 14], "context_pages": [1]}, "brahms": {"candidates": [0, 3, 4, 5, 6, 10, 14, 18, 23, 25], "pages": [3, 4, 5, 6, 10, 14, 18, 23, 25], "context_pages": [0]}}}

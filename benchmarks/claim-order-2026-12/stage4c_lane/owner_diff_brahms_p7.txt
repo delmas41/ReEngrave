@@ -1,0 +1,2 @@
+brahms p7: 3214 page strokes; header owners (clef, key, meter, column) hold saved [24, 102, 4, 11], flag ON [24, 102, 4, 11]
+  no stroke changed state or family

@@ -1,0 +1,115 @@
+{
+ "flags": [
+  [
+   "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    4,
+    6
+   ],
+   "counts": {},
+   "hosts": [
+    1551,
+    1551
+   ],
+   "paired": 1551,
+   "red_bars": [
+    59,
+    59
+   ],
+   "notes_not_written": [
+    754,
+    754
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 2509,
+     "same": 2490,
+     "differ": 19,
+     "first_differ": [
+      "glyph/4/1/0/12/1",
+      "glyph/4/1/0/12/16",
+      "glyph/4/1/1/13/1",
+      "glyph/4/1/1/13/4",
+      "glyph/4/1/1/13/5",
+      "glyph/4/1/2/12/2",
+      "glyph/4/1/2/12/3",
+      "glyph/4/1/2/12/4",
+      "glyph/4/1/9/8/10",
+      "glyph/6/0/0/10/4"
+     ]
+    },
+    "on": {
+     "stored": 2509,
+     "same": 2490,
+     "differ": 19,
+     "first_differ": [
+      "glyph/4/1/0/12/1",
+      "glyph/4/1/0/12/16",
+      "glyph/4/1/1/13/1",
+      "glyph/4/1/1/13/4",
+      "glyph/4/1/1/13/5",
+      "glyph/4/1/2/12/2",
+      "glyph/4/1/2/12/3",
+      "glyph/4/1/2/12/4",
+      "glyph/4/1/9/8/10",
+      "glyph/6/0/0/10/4"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 212,
+    "matched": {
+     "off": {
+      "key": 387,
+      "place_no_mark": 23,
+      "place": 4
+     },
+     "on": {
+      "key": 387,
+      "place_no_mark": 23,
+      "place": 4
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    108.9,
+    101.6
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_FLAT_ON_A_HEAD_IS_ITS_STEM: read in staged/stroke_owner.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: out/print/flat-stem-2382/sample_lA.json (a development control)"
+ ],
+ "tiles": {
+  "n": 1,
+  "cases": 0,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 247.5
+}

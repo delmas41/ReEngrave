@@ -1073,9 +1073,25 @@ def line_arc_ink(small_raw: np.ndarray, model: Sequence[Dict[str, Any]], sp: flo
     return band
 
 
+def word_letters_of_rows(rows: Sequence[Tuple[str, str, Any, Dict[str, Any]]]) -> Tuple[List[int], List[Tuple[float, ...]]]:
+    """ROADMAP 2.378 stage 5 (flag `OMR_WORD_OWN_INK`, `word_ink`): `(page strokes, rectangles)` of the word claim rows that NAME their letters (`detail.own_ink`, filed by
+    `gather.gather_page_claims`). The rectangles are where those words looked: a word that names its letters is blanked by its letters' ink (`read_runs(ink_blank=...)`),
+    never by the ink components wholly inside its rectangle (`blank_mask`). `([], [])` with the flag OFF (no row carries `own_ink`)."""
+    named: List[int] = []
+    rects: List[Tuple[float, ...]] = []
+    for q, _subject, value, det in rows:
+        det = det or {}
+        oi = det.get("own_ink")
+        if q == "claimed_area" and det.get("owner") == "word" and det.get("unit") == "area" and isinstance(oi, dict) and oi.get("how") == "letters_by_ink":
+            v = json.loads(value) if isinstance(value, str) else value
+            rects.append(tuple(float(t) for t in v))
+            named += [int(i) for i in oi.get("page_strokes") or ()]
+    return sorted(set(named)), rects
+
+
 def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxes: Sequence[Tuple[str, Sequence[float]]],
               areas: Sequence[Tuple[str, Sequence[float]]], *, blank: Optional[np.ndarray] = None, keep_rejected: bool = False, extend: bool = True,
-              raw: Optional[np.ndarray] = None, arc_boxes: Optional[Sequence[Dict[str, Any]]] = None) -> Dict[str, Any]:
+              raw: Optional[np.ndarray] = None, arc_boxes: Optional[Sequence[Dict[str, Any]]] = None, ink_blank: Optional[np.ndarray] = None) -> Dict[str, Any]:
     """The runs of the page ink (module doc). `canvas`: 0 = ink, page px. Returns `{runs, why, tracks, scale, sp, blanked}`; each run has `pts` (page px,
     ~one per 2 reduced px), `box`, `width_sp`, `sagitta_sp`, `thick_sp`, `resid_sp`, `inked`, `chord_deg`, `half` (half its thickness, page px)."""
     import cv2
@@ -1083,6 +1099,8 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
     boxes = unclaimed_header_boxes_dropped(boxes, areas)
     if blank is None:
         blank = blank_mask(ink, boxes, areas, sp_page)
+    if ink_blank is not None:
+        blank = blank | ink_blank          # 2.378 stage 5: the ink of the words' own letters (never a stroke that is a slur's own piece), blanked as the claims before the arcs
     ink2 = ink & ~blank
     scale = min(1.0, TARGET_SP_PX / sp_page)
     small = cv2.resize(ink2.astype(np.uint8) * 255, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) > 96 if scale < 1 else ink2
@@ -1099,6 +1117,8 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
     # a track may wait out, and an arc be carried on through, only what a WORD or a dynamic claims (the marks an arc passes THROUGH); a head, an accidental,
     # a rest, a flag is where an arc ENDS, and a track that waited across heads linked their edges into fake runs
     cross = blank_mask(ink, [(c, b) for c, b in boxes if c.startswith(CROSS_CLASSES)], areas, sp_page, glyphs=False)
+    if ink_blank is not None:
+        cross = cross | ink_blank
     cross_s = cv2.resize(cross.astype(np.uint8) * 255, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) > 32 if scale < 1 else cross
     tracks = _track(cols, sp, small.shape[1], cross_s if (band_s is None or not LINE_WAIT) else (cross_s | band_s))
     lines = np.array(sorted(y * scale for y in line_ys))
@@ -1358,10 +1378,16 @@ def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, 
     for r in log.rows(Q.CLAIMED_AREA, sub, scope=Scope.SELF_AND_DESCENDANTS):
         rows.append(("claimed_area", "", r.value, r.detail))
     boxes, areas, arc_boxes = inputs_from_rows(rows)
+    ink_blank = None
+    letters, rects = word_letters_of_rows(rows)           # 2.378 stage 5 (flag OMR_WORD_OWN_INK): a word that names its letters blanks them, not its rectangle's components
+    if rects:
+        from . import word_ink as _WI
+        areas = [(o, a) for o, a in areas if not (o == "word" and tuple(float(t) for t in a) in rects)]
+        ink_blank = _WI.ink_mask(page_map, letters, canvas.shape, canvas == 0)
     boxes = unclaimed_header_boxes_dropped(boxes, areas)
     sp_page = float(page_map.sp)
     line_ys = [float(y) for s in pws.staves for y in s.line_ys]
-    res = read_runs(canvas, sp_page, line_ys, boxes, areas, raw=getattr(getattr(pws, "page", None), "binary", None), arc_boxes=arc_boxes)
+    res = read_runs(canvas, sp_page, line_ys, boxes, areas, raw=getattr(getattr(pws, "page", None), "binary", None), arc_boxes=arc_boxes, ink_blank=ink_blank)
     runs = res["runs"]
     by_run, alone = witnesses_of(runs, arc_boxes, sp_page)
     t_runs = time.time()
@@ -1385,6 +1411,8 @@ def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, 
     if alone:
         ink = canvas == 0
         blank = blank_mask(ink, boxes, areas, sp_page)
+        if ink_blank is not None:
+            blank = blank | ink_blank
     for b in alone:
         s = seed_read(canvas, sp_page, line_ys, b["box"], blank)
         if s is not None:

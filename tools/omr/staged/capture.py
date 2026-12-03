@@ -296,6 +296,11 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "(hooks in staff spaces). Scoreless: morphology returns no "
         "confidence. Consumed by `adjudicate_endings`.",
         None),
+    "KEY_CHANGE_GROUP": (
+        RAW_INK,
+        "ROADMAP 2.380 -- one staff's group of key-shaped marks at the opening of a bar after the line's first (page px, "
+        "`detail{staff, cell, naturals, acc, count, fits, clean}`). Scoreless. Consumed by `adjudicate_key_change`.",
+        None),
     "REPEAT_DOTS": (
         RAW_INK,
         "ROADMAP 2.85 -- the two dots of a repeat sign beside one barline on "
@@ -997,6 +1002,7 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_CLAIMED_REGISTER": ("staged/gather.py", "gather_claimed_register"),
     "CV_KEY_SIGNATURE_CLAIM": ("staged/gather.py", "gather_key_signature_claim"),
     "CV_KEY_OBJECT": ("staged/gather.py", "gather_key_object"),
+    "CV_KEY_CHANGE": ("staged/gather.py", "gather_key_change"),
     "CV_CLEF_SLOT_CLAIM": ("staged/gather.py", "gather_clef_slot_claim"),
     "CV_PAGE_CLAIMS": ("staged/gather.py", "gather_page_claims"),
     # ⚠️ ROADMAP 2.56. Reads the page's ORIGINAL raster (`pws.page.rgb`, the

@@ -1,0 +1,57 @@
+ROADMAP 2.382 -- A FLAT NEVER CARRIES A NOTEHEAD. Notes (STAGED ADJUDICATE; lane branch `lane-2.382`, merged with origin/lane-2.381).
+
+RULE (Sean 2026-12-02: "A flat never carries a notehead."; page-facts): a flat-shaped mark whose ink is joined to a notehead's ink is that note's
+  stem and flag, never an accidental. NEVER: a real flat standing as its own ink to the left of a head is untouched.
+  Boundary named: a flat standing FREE left of the head (accidental) vs a flat-shape whose strokes touch the head's body (stem + flag).
+
+CAUSE (step 0, Brahms p10, size-rules tile 9; `probe_tile9.py`, looked at on the crop `out/print/note-length-2381/brahms_size9_10-0-6-2-5.png`):
+  GATHER drew three boxes on one eighth (down stem, head, flag at the foot): a tall noteheadBlackInSpace (/5), a head box (/6), a flag8thDown (/7)
+  AND an `accidentalFlat` (/4) over all of it. The mark is the eighth: a down stem with a flag looks like a flat (a vertical with a small bowl
+  at its foot). The stage that gives the ink away is ADJUDICATE `stroke_owner` (the one owner per stroke): the accidental family's shape test is
+  SIZE only (a vertical up to 3.7 sp, a small blob), so the 3.56 sp stem (stroke 20), the flag's body (22, 1.57 x 0.26) and a thin 2.2 sp vertical
+  (23) were decided `accidental`; 2.242's `accidental_yields` gave the head only its own blob (21, "yields_to_a_head_body") and its flag-on-a-stem
+  yield needs a vertical LONGER than 3.7 sp, so this one slipped under it. The head then has no stem and no flag in the ledger: the beam count
+  reads it stemless, a quarter. The detector box is not the fault (it drew boxes for the real marks); the accidental family never asked whether its
+  ink is JOINED to a notehead.
+PROCESS LESSON: a claim decided by a mark's SIZE, with no question about what its ink touches, hands over the neighbours' ink. 2.242 asked it
+  for the head's blob and for ink hanging from a stem longer than a flat's, and left the seam between (a stem a hair shorter). A family's
+  shape test should name what the family never touches (a flat's bowl never touches a head's body), not only what size it is.
+
+BUILT (OFF, `OMR_FLAT_ON_A_HEAD_IS_ITS_STEM`): `stroke_owner.flat_on_a_head` (pure) + a fit `no` / why `flat_on_a_head:<shape>` at the accidental's claim
+  in `own_strokes`. A flat box that holds a head's body (a blob a head box also holds, `HEAD_BODY_THICK_SP`) lets go of every stroke its ink joins to
+  that body (`Ink.touches`, chain through its own cover); the released strokes go to the consumers: the stem and flag readers.
+  The flag is not a new decision: the flag is READ by the beam count/flag reader on the released ink; it is written plain only where that reader's
+  own bar is met, else blue (2.381's `OMR_UNSEEN_STEM_IS_A_GUESS` etc. apply unchanged).
+
+PRIOR WORK (what the old system did here / tried and dropped). LEGACY had no rule for it: its accidental reader was a box-in-a-cell reader with a
+  per-cell count and "accidental box absorbed into its stronger twin" (docs/ink-rules.md, 1,404 fires) -- a flat box over a flagged stem was
+  a twin of the head box and was merged into it. 2.201 gave accidentals one family and measured its STEM_MAX_SP 3.7; 2.242 (OMR_ACCIDENTAL_WHOLE, ON)
+  made one accidental one piece and added `accidental_yields` (a head's body; ink hanging from a stem longer than 3.7) and `accidental_not_whole`
+  (a lone blob that is not the glyph's size); 2.238 OMR_OWNER_SHAPE vetoed boxes whose shape failed their class; 2.373 OMR_INK_OWNER_ASKED refuses a
+  head/rest/accidental box whose own ink an earlier page-wide reader claimed (it never asks what a flat touches). Dropped: nothing for this
+  case; the class cannot bound the ink (2.242: double-sharp boxes hold naturals and sharps), which is why this rule asks the ink and only of a flat.
+
+COUNT (step 0, `count.py` / `count.json`, the 20261127-night gather rows, 24 Brahms + 16 Litolff pages; the pure rule on each cell's strokes, no area
+  claims, so key-signature flats show as hits here that the real settle gives to the key area): of ~7,100 Brahms and ~2,000 Litolff accidental boxes,
+  3,471 are `accidentalFlat`; the rule reaches 18 of them (13 Brahms, 5 Litolff) = 0.5%. Looked at ALL 18 on `hits_flat.png` (our look, not Sean's):
+  Brahms 12 of 13 and about 2 of the 5 Litolff are an eighth (head + stem + flag) boxed as a flat (the premise holds); 1 Brahms (p6 6/1/6/2) is a
+  natural sign standing against its head (a real accidental, bars 0.25-0.38 sp thick) and ~3 Litolff are flats of the key signature / after the clef
+  (the key area owns that ink, so the settle leaves them alone). The natural is kept by a NEVER added after the look: a bar across the strokes
+  (a thick horizontal) is not a flat; real-cell control `test_a_natural_against_its_head_is_not_released` (fails without the guard).
+  Other classes (sharp / natural / double sharp / key flat) reached by the same chain test: 19, NOT asked by the rule (it is Sean's ruling about a flat).
+  The free side: `free_flat_10-1-2-3-5.png` (a real flat, no head's ink on it) stays a flat: control `test_a_free_standing_flat_stays_a_flat`.
+  NOT looked at: flats that stand close to a head and touch nothing (not reached by the rule by construction). Nothing here is Sean-judged.
+  (The first count had a page-index bug -- system read as page -- found by its own implausibly low total and fixed before any number was used.)
+
+EXPORTED FILE, ON vs OFF, adjudicate-only replay of the touched pages (lane_report, tag 20261127-night; OFF = same tree, flag off):
+  Brahms p10 (tile 9): note 10/0/6/2/6 quarter -> eighth (one flag gained, one value changed), plain (decided: the beam count reads the flag on the
+    released ink); the bar's "does not add up: should hold 3, counted 3.5" words are gone (red bars 9 -> 8).
+  Brahms p3 p6 | p4 p5 p14 | p18 p23 p25; Litolff p4 p6 | p12 p14: NOTHING CHANGED in the exported file. Why (looked at p25 glyph 25/0/3/4/24): there the
+    stem-tip reader already counts the hook (`hooks_counted`, an eighth) beside the accidental's claim; the rule changes the file only where the stroke
+    map was the note's only witness (tile 9: a tall head box, no stem found).
+  Judged right->wrong 0 on every chunk (175-235 of Sean's judged tiles per chunk; right->narrowed/gone 0; unwritten->wrong 0).
+  CONTROL LINE: "neither arm reproduces the saved record" on every chunk (4-48 of 2,500-5,800 verdicts differ): the tree is later than the night record
+    (2.372, 2.373 are in); OFF and ON are the same tree, so the ON-OFF differences are the flag's alone.
+  Machine: the lock was held by another lane for 2+ hours; the count (one niced process reading saved rows, no pipeline) and the replays (<= 3 pages,
+    one arm at a time) ran beside it as small checks, not under the lock.
+  Not run: the frozen sample, a whole movement, the fast tier (only test_flat_on_a_head_2_382 + stroke_owner_2_205 + accidental_whole_2_242: 62 passed).

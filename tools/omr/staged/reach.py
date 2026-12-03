@@ -376,6 +376,13 @@ STAGE_OF_FILE = {
     "page_accidental_ink.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_claim_names.py": "GATHER",
+    # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
+    "header_ink.py": "GATHER",
+    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
+    "page_pass.py": "GATHER",
+    # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
+    "word_ink.py": "GATHER",
+    "word_ink_5c.py": "GATHER",
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",
@@ -451,6 +458,8 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.375. Pure helper: a head's stem by the ink it touches, over the stroke views `stem_value.adjudicate_head_stem` builds from
     # `Q.STROKE` / `Q.STROKE_OWNER`; files no row, names no quantity, decides nothing of its own.
     "stem_ink_join.py",
+    # ROADMAP 2.376. Pure numpy/cv2 helper: the barline's own ink (`attach` at the barline step, `unclaimed` for the page-wide clef reader); files no row, names no quantity.
+    "barline_ink.py",
     # ROADMAP 2.195. Pure numpy/cv2 helpers for `gather.gather_stroke_map` (the run analysis, the local staff): files no row, names no quantity.
     "stroke_map.py",
     # ROADMAP 2.202. Pure helpers for `rhythm._beams_from_strokes` (a stroke's role by its measured fields, what a beam box stands on, the strokes
@@ -507,6 +516,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.378 stage 4b. The one-page replay: re-runs the barline claim and the page-wide header readers on ONE saved page into a scratch record and hands it to
     # the bench's reporter; test tooling only -- the pipeline never imports it, it names no quantity of its own and changes no default.
     "claim_order_replay.py",
+    # ROADMAP 2.378 stage 6b. One mark read twice, told apart from two different marks meeting: a count of the candidates a saved page settle dump lists, by `claim_order.same_mark`;
+    # test tooling -- the pipeline never imports it, it files no row, names no quantity and decides nothing.
+    "claim_order_marks.py",
     # ROADMAP 2.277. Claimed ink is final: the PURE measurement (the share of a box's own ink another claim holds; copies by position as one mark);
     # files no row, names no quantity, decides nothing (the stroke owner records it, the precision rules read it).
     "claim_final.py",
@@ -713,6 +725,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.256. `key_header_ink.py` is PURE (the staff's `cv_key_object` claim rows and the marker slot count in, a raised slot count out; the
     # flag): it files no row and names no quantity -- `adjudicators/header._staff_reading` calls it.
     "key_header_ink.py",
+    # ROADMAP 2.380. `key_change.py` is PURE (measured marks in, a group reading out; a verdict value in, a staff's changes out; the flag): it
+    # files no row -- `gather.gather_key_change` is its stage, `consequences.respell_accidental` and `export` read the verdict through it.
+    "key_change.py",
     # ROADMAP 2.299. `key_kind_slots.py` is PURE (the staff's `cv_key_object` claim rows and its READ clef in; a kind, a count and a margin out; the flag):
     # it files no row and names no quantity -- `adjudicators/header._staff_reading` calls it.
     "key_kind_slots.py",

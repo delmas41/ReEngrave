@@ -1,0 +1,6127 @@
+{
+ "plate": "litolff",
+ "page": 2,
+ "runs": [
+  {
+   "label": "saved",
+   "dir": "benchmarks/claim-order-2026-12/stage6a_lane/run_litolff2_own/saved",
+   "stem": "benchmarks/claim-order-2026-12/stage6a_lane/run_litolff2_own/saved/litolff.p2",
+   "names": [
+    "meter_box",
+    "barline",
+    "arc",
+    "hairpin",
+    "meter_object",
+    "clef",
+    "column",
+    "key_claim",
+    "key_object",
+    "clef_slot",
+    "word",
+    "bracket",
+    "claim_names",
+    "page_rests",
+    "tremolo",
+    "accidental_ink",
+    "whole_rest",
+    "head_ledger",
+    "page_heads",
+    "page_stems",
+    "page_beams",
+    "page_arcs",
+    "accidental",
+    "arc_hairpin_box",
+    "dynamic_text_box",
+    "mark_dot_box",
+    "rest_box",
+    "stem",
+    "beam",
+    "flag"
+   ],
+   "default": true,
+   "seconds_wall": 74.2,
+   "env": {
+    "order_names": [
+     "meter_box",
+     "barline",
+     "arc",
+     "hairpin",
+     "meter_object",
+     "clef",
+     "column",
+     "key_claim",
+     "key_object",
+     "clef_slot",
+     "word",
+     "bracket",
+     "claim_names",
+     "page_rests",
+     "tremolo",
+     "accidental_ink",
+     "whole_rest",
+     "head_ledger",
+     "page_heads",
+     "page_stems",
+     "page_beams",
+     "page_arcs",
+     "accidental",
+     "arc_hairpin_box",
+     "dynamic_text_box",
+     "mark_dot_box",
+     "rest_box",
+     "stem",
+     "beam",
+     "flag"
+    ],
+    "order_is_default": true,
+    "env": {
+     "OMR_SURYA_KEEP_ALIVE": "0"
+    },
+    "seconds": 71.7,
+    "seconds_to_gather": 5.0,
+    "seconds_claims": 28.8
+   }
+  },
+  {
+   "label": "reread",
+   "dir": "benchmarks/claim-order-2026-12/stage6a_lane/run_litolff2_own/reread",
+   "stem": "benchmarks/claim-order-2026-12/stage6a_lane/run_litolff2_own/reread/litolff.p2",
+   "names": [
+    "meter_box",
+    "barline",
+    "arc",
+    "hairpin",
+    "meter_object",
+    "clef",
+    "column",
+    "key_claim",
+    "key_object",
+    "clef_slot",
+    "word",
+    "bracket",
+    "claim_names",
+    "page_rests",
+    "tremolo",
+    "accidental_ink",
+    "whole_rest",
+    "head_ledger",
+    "page_heads",
+    "page_stems",
+    "page_beams",
+    "page_arcs",
+    "accidental",
+    "arc_hairpin_box",
+    "dynamic_text_box",
+    "mark_dot_box",
+    "rest_box",
+    "stem",
+    "beam",
+    "flag"
+   ],
+   "default": true,
+   "seconds_wall": 104.6,
+   "env": {
+    "order_names": [
+     "meter_box",
+     "barline",
+     "arc",
+     "hairpin",
+     "meter_object",
+     "clef",
+     "column",
+     "key_claim",
+     "key_object",
+     "clef_slot",
+     "word",
+     "bracket",
+     "claim_names",
+     "page_rests",
+     "tremolo",
+     "accidental_ink",
+     "whole_rest",
+     "head_ledger",
+     "page_heads",
+     "page_stems",
+     "page_beams",
+     "page_arcs",
+     "accidental",
+     "arc_hairpin_box",
+     "dynamic_text_box",
+     "mark_dot_box",
+     "rest_box",
+     "stem",
+     "beam",
+     "flag"
+    ],
+    "order_is_default": true,
+    "env": {
+     "OMR_SURYA_KEEP_ALIVE": "0"
+    },
+    "seconds": 102.1,
+    "seconds_to_gather": 36.2,
+    "seconds_claims": 28.8
+   }
+  },
+  {
+   "label": "env",
+   "dir": "benchmarks/claim-order-2026-12/stage6a_lane/run_litolff2_own/env",
+   "stem": "benchmarks/claim-order-2026-12/stage6a_lane/run_litolff2_own/env/litolff.p2",
+   "names": [
+    "meter_box",
+    "barline",
+    "arc",
+    "hairpin",
+    "meter_object",
+    "clef",
+    "column",
+    "key_claim",
+    "key_object",
+    "clef_slot",
+    "word",
+    "bracket",
+    "claim_names",
+    "page_rests",
+    "tremolo",
+    "accidental_ink",
+    "whole_rest",
+    "head_ledger",
+    "page_heads",
+    "page_stems",
+    "page_beams",
+    "page_arcs",
+    "accidental",
+    "arc_hairpin_box",
+    "dynamic_text_box",
+    "mark_dot_box",
+    "rest_box",
+    "stem",
+    "beam",
+    "flag"
+   ],
+   "default": true,
+   "seconds_wall": 111.1,
+   "env": {
+    "order_names": [
+     "meter_box",
+     "barline",
+     "arc",
+     "hairpin",
+     "meter_object",
+     "clef",
+     "column",
+     "key_claim",
+     "key_object",
+     "clef_slot",
+     "word",
+     "bracket",
+     "claim_names",
+     "page_rests",
+     "tremolo",
+     "accidental_ink",
+     "whole_rest",
+     "head_ledger",
+     "page_heads",
+     "page_stems",
+     "page_beams",
+     "page_arcs",
+     "accidental",
+     "arc_hairpin_box",
+     "dynamic_text_box",
+     "mark_dot_box",
+     "rest_box",
+     "stem",
+     "beam",
+     "flag"
+    ],
+    "order_is_default": true,
+    "env": {
+     "OMR_SURYA_KEEP_ALIVE": "0",
+     "OMR_GATHER_LEDGER": "1",
+     "OMR_HEADER_OWN_INK": "1"
+    },
+    "seconds": 108.4,
+    "seconds_to_gather": 42.9,
+    "seconds_claims": 27.9
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "base": "saved",
+   "other": "reread",
+   "written": {
+    "counts": {},
+    "changes": [],
+    "hosts": [
+     776,
+     776
+    ],
+    "paired": 776,
+    "line": "NOTHING CHANGED in the exported file",
+    "n_changes": 0
+   },
+   "ink_owner": {
+    "n": 0,
+    "of": 3388,
+    "pairs": {},
+    "strokes": [],
+    "by_marks": {
+     "one mark read twice": 0,
+     "two different marks": 0,
+     "state": 0
+    }
+   },
+   "judged": {
+    "scored": 48,
+    "matched": {
+     "off": {
+      "key": 372,
+      "file_page_arc": 7,
+      "place_no_mark": 21,
+      "place": 1
+     },
+     "on": {
+      "key": 372,
+      "file_page_arc": 7,
+      "place_no_mark": 21,
+      "place": 1
+     }
+    },
+    "right_wrong": [],
+    "right_lost": [],
+    "wrong_right": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "same_music": 0
+   },
+   "claims": {
+    "ran": true,
+    "tiles": 40,
+    "scored": 34,
+    "right_wrong": [],
+    "right_lost": [],
+    "wrong_right": [],
+    "other": []
+   },
+   "meetings": {
+    "base": {
+     "one mark read twice": {
+      "strokes": 1017,
+      "contested": 1,
+      "refused": 3,
+      "agree": 1013,
+      "disagree": 4,
+      "by_pair": {
+       "head_ledger|page_heads": 398,
+       "dynamic_text_box|word": 410,
+       "arc|arc_hairpin_box": 142,
+       "accidental|key_claim|key_object": 59,
+       "key_claim|key_object": 8
+      },
+      "contested_by_pair": {
+       "head_ledger|page_heads": 1
+      }
+     },
+     "two different marks": {
+      "strokes": 215,
+      "contested": 41,
+      "refused": 10,
+      "agree": 164,
+      "disagree": 51,
+      "by_pair": {
+       "arc_hairpin_box|dynamic_text_box": 1,
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 5,
+       "head_ledger|rest_box": 27,
+       "beam|rest_box": 1,
+       "mark_dot_box|rest_box": 17,
+       "accidental_ink|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 7,
+       "bracket|column": 3,
+       "clef|head_ledger": 6,
+       "column|word": 6,
+       "head_ledger|mark_dot_box": 4,
+       "arc_hairpin_box|mark_dot_box": 3,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "arc_hairpin_box|head_ledger|rest_box": 2,
+       "bracket|clef": 1,
+       "dynamic_text_box|head_ledger|page_heads": 3,
+       "dynamic_text_box|rest_box": 3,
+       "beam|dynamic_text_box": 1,
+       "dynamic_text_box|head_ledger": 4,
+       "dynamic|dynamic_text_box|head_ledger": 12,
+       "beam|head_ledger": 3,
+       "arc_hairpin_box|clef": 2,
+       "dynamic_text_box|page_heads": 1,
+       "dynamic|whole_rest": 1,
+       "arc|arc_hairpin_box|hairpin": 1,
+       "arc_hairpin_box|head_ledger": 9,
+       "accidental|clef": 1,
+       "accidental|arc_hairpin_box|key_claim|key_object": 3,
+       "arc|barline": 2,
+       "arc_hairpin_box|page_heads": 6,
+       "head_ledger|key_object": 1,
+       "dynamic|dynamic_text_box|rest_box": 6,
+       "head_ledger|key_object|page_heads": 1,
+       "arc_hairpin_box|whole_rest": 3,
+       "arc_hairpin_box|key_claim|key_object": 3,
+       "key_claim|key_object|meter_box": 3,
+       "accidental|key_claim|key_object|mark_dot_box": 1,
+       "key_object|mark_dot_box": 3,
+       "key_claim|key_object|rest_box": 2,
+       "dynamic|head_ledger": 2,
+       "key_object|rest_box": 1,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "mark_dot_box|page_heads": 1,
+       "head_ledger|whole_rest": 2,
+       "arc_hairpin_box|head_ledger|page_heads": 12,
+       "head_ledger|mark_dot_box|page_heads": 1,
+       "head_ledger|tremolo": 12,
+       "head_ledger|page_heads|rest_box": 1,
+       "page_heads|whole_rest": 2,
+       "barline|mark_dot_box": 2,
+       "barline|mark_dot_box|word": 1,
+       "barline|rest_box": 1,
+       "barline|dynamic_text_box|word": 1,
+       "arc_hairpin_box|barline|mark_dot_box": 2,
+       "arc|barline|rest_box": 1,
+       "head_ledger|page_heads|rest": 2,
+       "arc_hairpin_box|dynamic_text_box|word": 1,
+       "head_ledger|rest": 2,
+       "rest_box|word": 2,
+       "barline|head_ledger": 1
+      },
+      "contested_by_pair": {
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 4,
+       "mark_dot_box|rest_box": 13,
+       "head_ledger|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 5,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "dynamic_text_box|rest_box": 3,
+       "key_claim|key_object|meter_box": 3,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "head_ledger|whole_rest": 1,
+       "arc_hairpin_box|head_ledger": 1,
+       "arc_hairpin_box|page_heads": 1,
+       "arc_hairpin_box|head_ledger|page_heads": 1,
+       "head_ledger|page_heads|rest": 2
+      }
+     }
+    },
+    "other": {
+     "one mark read twice": {
+      "strokes": 1017,
+      "contested": 1,
+      "refused": 3,
+      "agree": 1013,
+      "disagree": 4,
+      "by_pair": {
+       "head_ledger|page_heads": 398,
+       "dynamic_text_box|word": 410,
+       "arc|arc_hairpin_box": 142,
+       "accidental|key_claim|key_object": 59,
+       "key_claim|key_object": 8
+      },
+      "contested_by_pair": {
+       "head_ledger|page_heads": 1
+      }
+     },
+     "two different marks": {
+      "strokes": 215,
+      "contested": 41,
+      "refused": 10,
+      "agree": 164,
+      "disagree": 51,
+      "by_pair": {
+       "arc_hairpin_box|dynamic_text_box": 1,
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 5,
+       "head_ledger|rest_box": 27,
+       "beam|rest_box": 1,
+       "mark_dot_box|rest_box": 17,
+       "accidental_ink|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 7,
+       "bracket|column": 3,
+       "clef|head_ledger": 6,
+       "column|word": 6,
+       "head_ledger|mark_dot_box": 4,
+       "arc_hairpin_box|mark_dot_box": 3,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "arc_hairpin_box|head_ledger|rest_box": 2,
+       "bracket|clef": 1,
+       "dynamic_text_box|head_ledger|page_heads": 3,
+       "dynamic_text_box|rest_box": 3,
+       "beam|dynamic_text_box": 1,
+       "dynamic_text_box|head_ledger": 4,
+       "dynamic|dynamic_text_box|head_ledger": 12,
+       "beam|head_ledger": 3,
+       "arc_hairpin_box|clef": 2,
+       "dynamic_text_box|page_heads": 1,
+       "dynamic|whole_rest": 1,
+       "arc|arc_hairpin_box|hairpin": 1,
+       "arc_hairpin_box|head_ledger": 9,
+       "accidental|clef": 1,
+       "accidental|arc_hairpin_box|key_claim|key_object": 3,
+       "arc|barline": 2,
+       "arc_hairpin_box|page_heads": 6,
+       "head_ledger|key_object": 1,
+       "dynamic|dynamic_text_box|rest_box": 6,
+       "head_ledger|key_object|page_heads": 1,
+       "arc_hairpin_box|whole_rest": 3,
+       "arc_hairpin_box|key_claim|key_object": 3,
+       "key_claim|key_object|meter_box": 3,
+       "accidental|key_claim|key_object|mark_dot_box": 1,
+       "key_object|mark_dot_box": 3,
+       "key_claim|key_object|rest_box": 2,
+       "dynamic|head_ledger": 2,
+       "key_object|rest_box": 1,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "mark_dot_box|page_heads": 1,
+       "head_ledger|whole_rest": 2,
+       "arc_hairpin_box|head_ledger|page_heads": 12,
+       "head_ledger|mark_dot_box|page_heads": 1,
+       "head_ledger|tremolo": 12,
+       "head_ledger|page_heads|rest_box": 1,
+       "page_heads|whole_rest": 2,
+       "barline|mark_dot_box": 2,
+       "barline|mark_dot_box|word": 1,
+       "barline|rest_box": 1,
+       "barline|dynamic_text_box|word": 1,
+       "arc_hairpin_box|barline|mark_dot_box": 2,
+       "arc|barline|rest_box": 1,
+       "head_ledger|page_heads|rest": 2,
+       "arc_hairpin_box|dynamic_text_box|word": 1,
+       "head_ledger|rest": 2,
+       "rest_box|word": 2,
+       "barline|head_ledger": 1
+      },
+      "contested_by_pair": {
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 4,
+       "mark_dot_box|rest_box": 13,
+       "head_ledger|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 5,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "dynamic_text_box|rest_box": 3,
+       "key_claim|key_object|meter_box": 3,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "head_ledger|whole_rest": 1,
+       "arc_hairpin_box|head_ledger": 1,
+       "arc_hairpin_box|page_heads": 1,
+       "arc_hairpin_box|head_ledger|page_heads": 1,
+       "head_ledger|page_heads|rest": 2
+      }
+     }
+    }
+   }
+  },
+  {
+   "base": "saved",
+   "other": "env",
+   "written": {
+    "counts": {
+     "blue": {
+      "gained": 7,
+      "lost": 0,
+      "changed": 0
+     }
+    },
+    "changes": [
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/2/2",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 2"
+     },
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/5/1",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 5"
+     },
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/5/1",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 5"
+     },
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/5/5",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 5"
+     },
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/5/5",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 5"
+     },
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/5/6",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 5"
+     },
+     {
+      "kind": "blue",
+      "side": "gained",
+      "value": "guessed",
+      "was": null,
+      "rg": "glyph/2/0/0/5/6",
+      "page": 2,
+      "place": "page 2, system 0, staff 0, bar 5"
+     }
+    ],
+    "hosts": [
+     776,
+     776
+    ],
+    "paired": 776,
+    "line": "blue marks +7",
+    "n_changes": 7
+   },
+   "ink_owner": {
+    "n": 1050,
+    "of": 3388,
+    "pairs": {
+     "accidental_ink (1 owners) -> accidental_ink (1 owners)": 25,
+     "column (1 owners) -> column (1 owners)": 4,
+     "column -> word": 1,
+     "head_ledger (2 owners) -> head_ledger (2 owners)": 337,
+     "head_ledger (3 owners) -> head_ledger (3 owners)": 48,
+     "head_ledger (4 owners) -> head_ledger (4 owners)": 12,
+     "head_ledger (5 owners) -> head_ledger (5 owners)": 1,
+     "key_claim (1 owners) -> key_claim (1 owners)": 76,
+     "key_object (1 owners) -> key_object (1 owners)": 11,
+     "page_heads (1 owners) -> page_heads (1 owners)": 46,
+     "tremolo (1 owners) -> tremolo (1 owners)": 12,
+     "unclaimed -> key_object": 1,
+     "word (1 owners) -> word (1 owners)": 476
+    },
+    "strokes": [
+     {
+      "stroke": "121",
+      "frm": "column (1 owners)",
+      "to": "column (1 owners)"
+     },
+     {
+      "stroke": "128",
+      "frm": "column (1 owners)",
+      "to": "column (1 owners)"
+     },
+     {
+      "stroke": "156",
+      "frm": "column",
+      "to": "word"
+     },
+     {
+      "stroke": "173",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "174",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "175",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "184",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "190",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "201",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "202",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "204",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "205",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "208",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "209",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "210",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "211",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "212",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "213",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "214",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "215",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "216",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "218",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "219",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "220",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "221",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "222",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "223",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "224",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "225",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "226",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "227",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "228",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "229",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "230",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "231",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "232",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "233",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "234",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "235",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "236",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "237",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "239",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "240",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "241",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "242",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "243",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "244",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "245",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "246",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "248",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "249",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "250",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "251",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "252",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "253",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "255",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "256",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "257",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "258",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "259",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "260",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "261",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "262",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "264",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "265",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "266",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "267",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "268",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "269",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "270",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "271",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "272",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "273",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "274",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "275",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "276",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "277",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "278",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "279",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "280",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "281",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "282",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "283",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "284",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "286",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "287",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "288",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "289",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "290",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "291",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "292",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "293",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "294",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "295",
+      "frm": "key_object (1 owners)",
+      "to": "key_object (1 owners)"
+     },
+     {
+      "stroke": "296",
+      "frm": "key_claim (1 owners)",
+      "to": "key_claim (1 owners)"
+     },
+     {
+      "stroke": "297",
+      "frm": "unclaimed",
+      "to": "key_object"
+     },
+     {
+      "stroke": "315",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "316",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "329",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "330",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "331",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "334",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "345",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "348",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "349",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "351",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "361",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "383",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "387",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "402",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "403",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "410",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "411",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "416",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "422",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "433",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "464",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "478",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "479",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "484",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "486",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "487",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "490",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "493",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "494",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "495",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "496",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "497",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "498",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "502",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "506",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "508",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "514",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "515",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "520",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "524",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "526",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "527",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "530",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "531",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "533",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "536",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "540",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "542",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "549",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "551",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "555",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "556",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "561",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "563",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "566",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "567",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "569",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "570",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "571",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "579",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "580",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "581",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "583",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "585",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "592",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "596",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "600",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "601",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "604",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "612",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "615",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "619",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "622",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "625",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "626",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "627",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "628",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "632",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "638",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "639",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "641",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "647",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "650",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "653",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "654",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "661",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "663",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "664",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "669",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "670",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "671",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "676",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "677",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "680",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "681",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "683",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "692",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "695",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "696",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "697",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "698",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "700",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "702",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "705",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "706",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "708",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "709",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "712",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "713",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "714",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "717",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "722",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "725",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "726",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "727",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "731",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "741",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "742",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "746",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "757",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "765",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "768",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "769",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "771",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "773",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "775",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "776",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "777",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "778",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "781",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "790",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "791",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "795",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "803",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "807",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "810",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "817",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "819",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "821",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "834",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "835",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "836",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "837",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "842",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "848",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "852",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "853",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "854",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "855",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "858",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "859",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "863",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "870",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "874",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "875",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "876",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "877",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "880",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "884",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "889",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "893",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "894",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "898",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "899",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "906",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "912",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "913",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "916",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "918",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "921",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "926",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "930",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "933",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "934",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "937",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "940",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "941",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "947",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "949",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "951",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "952",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "953",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "954",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "956",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "959",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "968",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "971",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "972",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "976",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "982",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "984",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "986",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "989",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "993",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "994",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "996",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1002",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1007",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1008",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1010",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1012",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1022",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1023",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1028",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1029",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1043",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1059",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1065",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1066",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1105",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1112",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1115",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1117",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1119",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1120",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1131",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1132",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1135",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1137",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1141",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1151",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1153",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1155",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "1156",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "1157",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1158",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "1159",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1160",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "1161",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "1162",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "1167",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1169",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1172",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "1173",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1181",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1185",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1189",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1190",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1191",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1216",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1233",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1234",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1285",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1303",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1304",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1318",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1322",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1323",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1327",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1331",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1332",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1333",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1334",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1336",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "1337",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1341",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1342",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1345",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1350",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1351",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1352",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1353",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1356",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "1358",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1359",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1360",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1361",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1363",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1366",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1368",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "1377",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1430",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1464",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1465",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1467",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1470",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1471",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1493",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1497",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1502",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1505",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1509",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1516",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1523",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1544",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1550",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1552",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1576",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1579",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1581",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1586",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1587",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1589",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1593",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1597",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1600",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1610",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1631",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1640",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1662",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1663",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1665",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1666",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1669",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1700",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1701",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1706",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1712",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1713",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1717",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1733",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1734",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1735",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1745",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1750",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1751",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1754",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1757",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1762",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1763",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1765",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1770",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1778",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1782",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1783",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1793",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1797",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1799",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1808",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1810",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1816",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1820",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1822",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1824",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1825",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1829",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1832",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1835",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1836",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1838",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1839",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1840",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1841",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1843",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1844",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1846",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1849",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1851",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1852",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1859",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1878",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1882",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1883",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1884",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1906",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1909",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1913",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1915",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1916",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1917",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1918",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1919",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1920",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1921",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1922",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1924",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1925",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1926",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1927",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1929",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1930",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1931",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1933",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1934",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1935",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1937",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1939",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1940",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1941",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1942",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1943",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1944",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1945",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1947",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1951",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1952",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1953",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1954",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1959",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1962",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1967",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "1971",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1972",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1976",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1977",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1978",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1981",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1983",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1992",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1993",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1994",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1995",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "1997",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "1998",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2007",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2009",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2013",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2014",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2015",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2019",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2024",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2030",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2031",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2035",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2036",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2039",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2040",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2042",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2047",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2048",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2062",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2074",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2088",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2090",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2120",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2137",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2138",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2182",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2187",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2196",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2197",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2201",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2208",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2212",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2213",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2218",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2219",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2235",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2237",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2238",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2249",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2256",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2268",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2280",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2290",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2291",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2297",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2298",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2299",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2300",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2303",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2306",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2307",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2309",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2316",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2317",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2318",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2319",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2321",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2323",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2325",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2329",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2330",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2334",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2340",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2341",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2345",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2349",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2355",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2356",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2357",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2366",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2374",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2378",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2383",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2386",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2388",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2395",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2399",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2401",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2402",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2404",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2409",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2417",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2429",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2440",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2447",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2457",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2458",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2468",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2469",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2470",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2473",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2479",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2482",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2483",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2484",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2485",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2486",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2487",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2488",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2489",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2494",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2495",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2501",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2504",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2505",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2507",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2512",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2513",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2514",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2515",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2516",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2517",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2518",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2519",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2520",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2521",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2525",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2526",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2527",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2529",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2530",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2533",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2534",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2535",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2536",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2540",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2541",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2544",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2546",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2547",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2550",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2552",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2556",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2559",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2560",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2561",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2562",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2563",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2568",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2573",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2575",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2578",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2579",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2582",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2583",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2584",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2586",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2590",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2591",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2592",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2593",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2597",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2603",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2606",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2607",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2610",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2611",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2612",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2613",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2615",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2637",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2640",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2652",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2665",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2675",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2679",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2680",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2693",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2695",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2696",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2697",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2698",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2701",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2703",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2704",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2706",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2707",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2709",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2710",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2712",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2713",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2714",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2718",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2719",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2720",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2721",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2724",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2725",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2729",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2731",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2734",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2736",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2737",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2738",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2739",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2740",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2741",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2742",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2746",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "2748",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2749",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2754",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2758",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2765",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2766",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2768",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2772",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2773",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2775",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2784",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2785",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2786",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2787",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2789",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2796",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2801",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2802",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2804",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2805",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2809",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2812",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2814",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2818",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2824",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2829",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2832",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2839",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2844",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2853",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2854",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2869",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2885",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2888",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2889",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2892",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2894",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2898",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2912",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2921",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2922",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2924",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2925",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2926",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2927",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2929",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2930",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2933",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2937",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2944",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2951",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "2953",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2958",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2960",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2962",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2966",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2967",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2970",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2971",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2974",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2975",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2976",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2978",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2981",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2985",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2986",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2987",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2988",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2989",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2990",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "2993",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2994",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "2995",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "2999",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3002",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3003",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3005",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3008",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3012",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3014",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3016",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3018",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3023",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3026",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3028",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3030",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3033",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3039",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3044",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3053",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3057",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3061",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3065",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3067",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3072",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3074",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3078",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3079",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3083",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3084",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3090",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3093",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3106",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3108",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3110",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3122",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3149",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3157",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3177",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3180",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3183",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3191",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3192",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3193",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3197",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3198",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3200",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3204",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3206",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3207",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3208",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3211",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3213",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3214",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3217",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3218",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3221",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3222",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3223",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3224",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3227",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3228",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3230",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3232",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3235",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3238",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3244",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3245",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3248",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3249",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3250",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3251",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3253",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3254",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3256",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3257",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3258",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3262",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3265",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3270",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3272",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3276",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3277",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3278",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3279",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3280",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3281",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3283",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3285",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3288",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3291",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3292",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3294",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3297",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3301",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3306",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3311",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3312",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3317",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3320",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3322",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3323",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3326",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3328",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3329",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3334",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3335",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3337",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3340",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3343",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3349",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3353",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3356",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3357",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3362",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3393",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3397",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3404",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3440",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3442",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3453",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3463",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3484",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3503",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3505",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3507",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3512",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3514",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3518",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3520",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3521",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3523",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3525",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3528",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3531",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3534",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3535",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3544",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3554",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3558",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3560",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3587",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3588",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3613",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3615",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3618",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3620",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3647",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3648",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3651",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3652",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3666",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3670",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3673",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3675",
+      "frm": "head_ledger (5 owners)",
+      "to": "head_ledger (5 owners)"
+     },
+     {
+      "stroke": "3677",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3678",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3680",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3683",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3684",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3687",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3688",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3689",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3691",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3693",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3695",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3696",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3698",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3701",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3704",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3707",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3708",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3709",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3710",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3712",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3717",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3722",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3723",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3728",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3733",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3734",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3735",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3750",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3759",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3764",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3769",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3772",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3774",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3775",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3780",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3815",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3819",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3820",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3828",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3838",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3841",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3844",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3851",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3855",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3856",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3857",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3862",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3868",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3873",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3875",
+      "frm": "head_ledger (4 owners)",
+      "to": "head_ledger (4 owners)"
+     },
+     {
+      "stroke": "3876",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3877",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3878",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3887",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3889",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3891",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3899",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3903",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3910",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "3914",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3915",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3926",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3930",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3934",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3937",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3938",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3941",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3943",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3944",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3947",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3949",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3950",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3953",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3954",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3957",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3960",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3964",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3968",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3970",
+      "frm": "word (1 owners)",
+      "to": "word (1 owners)"
+     },
+     {
+      "stroke": "3988",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3989",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3990",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3991",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3992",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "3993",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "3995",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "3996",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4012",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4025",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "4026",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4036",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "4042",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4044",
+      "frm": "accidental_ink (1 owners)",
+      "to": "accidental_ink (1 owners)"
+     },
+     {
+      "stroke": "4049",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "4050",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "4057",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4078",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4082",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "4094",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4095",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4099",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4107",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4120",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4124",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4125",
+      "frm": "page_heads (1 owners)",
+      "to": "page_heads (1 owners)"
+     },
+     {
+      "stroke": "4126",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4127",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4130",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4137",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4140",
+      "frm": "tremolo (1 owners)",
+      "to": "tremolo (1 owners)"
+     },
+     {
+      "stroke": "4179",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4184",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4188",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4190",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4191",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4216",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4220",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4228",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4231",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4237",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "4244",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4255",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4256",
+      "frm": "head_ledger (3 owners)",
+      "to": "head_ledger (3 owners)"
+     },
+     {
+      "stroke": "4257",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4259",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4261",
+      "frm": "head_ledger (2 owners)",
+      "to": "head_ledger (2 owners)"
+     },
+     {
+      "stroke": "4280",
+      "frm": "column (1 owners)",
+      "to": "column (1 owners)"
+     },
+     {
+      "stroke": "4298",
+      "frm": "column (1 owners)",
+      "to": "column (1 owners)"
+     }
+    ],
+    "by_marks": {
+     "one mark read twice": 1048,
+     "two different marks": 1,
+     "state": 1
+    }
+   },
+   "judged": {
+    "scored": 48,
+    "matched": {
+     "off": {
+      "key": 372,
+      "file_page_arc": 7,
+      "place_no_mark": 21,
+      "place": 1
+     },
+     "on": {
+      "key": 372,
+      "file_page_arc": 7,
+      "place_no_mark": 21,
+      "place": 1
+     }
+    },
+    "right_wrong": [],
+    "right_lost": [],
+    "wrong_right": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "same_music": 0
+   },
+   "claims": {
+    "ran": true,
+    "tiles": 40,
+    "scored": 34,
+    "right_wrong": [],
+    "right_lost": [],
+    "wrong_right": [],
+    "other": []
+   },
+   "meetings": {
+    "base": {
+     "one mark read twice": {
+      "strokes": 1017,
+      "contested": 1,
+      "refused": 3,
+      "agree": 1013,
+      "disagree": 4,
+      "by_pair": {
+       "head_ledger|page_heads": 398,
+       "dynamic_text_box|word": 410,
+       "arc|arc_hairpin_box": 142,
+       "accidental|key_claim|key_object": 59,
+       "key_claim|key_object": 8
+      },
+      "contested_by_pair": {
+       "head_ledger|page_heads": 1
+      }
+     },
+     "two different marks": {
+      "strokes": 215,
+      "contested": 41,
+      "refused": 10,
+      "agree": 164,
+      "disagree": 51,
+      "by_pair": {
+       "arc_hairpin_box|dynamic_text_box": 1,
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 5,
+       "head_ledger|rest_box": 27,
+       "beam|rest_box": 1,
+       "mark_dot_box|rest_box": 17,
+       "accidental_ink|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 7,
+       "bracket|column": 3,
+       "clef|head_ledger": 6,
+       "column|word": 6,
+       "head_ledger|mark_dot_box": 4,
+       "arc_hairpin_box|mark_dot_box": 3,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "arc_hairpin_box|head_ledger|rest_box": 2,
+       "bracket|clef": 1,
+       "dynamic_text_box|head_ledger|page_heads": 3,
+       "dynamic_text_box|rest_box": 3,
+       "beam|dynamic_text_box": 1,
+       "dynamic_text_box|head_ledger": 4,
+       "dynamic|dynamic_text_box|head_ledger": 12,
+       "beam|head_ledger": 3,
+       "arc_hairpin_box|clef": 2,
+       "dynamic_text_box|page_heads": 1,
+       "dynamic|whole_rest": 1,
+       "arc|arc_hairpin_box|hairpin": 1,
+       "arc_hairpin_box|head_ledger": 9,
+       "accidental|clef": 1,
+       "accidental|arc_hairpin_box|key_claim|key_object": 3,
+       "arc|barline": 2,
+       "arc_hairpin_box|page_heads": 6,
+       "head_ledger|key_object": 1,
+       "dynamic|dynamic_text_box|rest_box": 6,
+       "head_ledger|key_object|page_heads": 1,
+       "arc_hairpin_box|whole_rest": 3,
+       "arc_hairpin_box|key_claim|key_object": 3,
+       "key_claim|key_object|meter_box": 3,
+       "accidental|key_claim|key_object|mark_dot_box": 1,
+       "key_object|mark_dot_box": 3,
+       "key_claim|key_object|rest_box": 2,
+       "dynamic|head_ledger": 2,
+       "key_object|rest_box": 1,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "mark_dot_box|page_heads": 1,
+       "head_ledger|whole_rest": 2,
+       "arc_hairpin_box|head_ledger|page_heads": 12,
+       "head_ledger|mark_dot_box|page_heads": 1,
+       "head_ledger|tremolo": 12,
+       "head_ledger|page_heads|rest_box": 1,
+       "page_heads|whole_rest": 2,
+       "barline|mark_dot_box": 2,
+       "barline|mark_dot_box|word": 1,
+       "barline|rest_box": 1,
+       "barline|dynamic_text_box|word": 1,
+       "arc_hairpin_box|barline|mark_dot_box": 2,
+       "arc|barline|rest_box": 1,
+       "head_ledger|page_heads|rest": 2,
+       "arc_hairpin_box|dynamic_text_box|word": 1,
+       "head_ledger|rest": 2,
+       "rest_box|word": 2,
+       "barline|head_ledger": 1
+      },
+      "contested_by_pair": {
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 4,
+       "mark_dot_box|rest_box": 13,
+       "head_ledger|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 5,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "dynamic_text_box|rest_box": 3,
+       "key_claim|key_object|meter_box": 3,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "head_ledger|whole_rest": 1,
+       "arc_hairpin_box|head_ledger": 1,
+       "arc_hairpin_box|page_heads": 1,
+       "arc_hairpin_box|head_ledger|page_heads": 1,
+       "head_ledger|page_heads|rest": 2
+      }
+     }
+    },
+    "other": {
+     "one mark read twice": {
+      "strokes": 1016,
+      "contested": 1,
+      "refused": 3,
+      "agree": 1012,
+      "disagree": 4,
+      "by_pair": {
+       "head_ledger|page_heads": 398,
+       "dynamic_text_box|word": 410,
+       "arc|arc_hairpin_box": 141,
+       "accidental|key_claim|key_object": 59,
+       "key_claim|key_object": 8
+      },
+      "contested_by_pair": {
+       "head_ledger|page_heads": 1
+      }
+     },
+     "two different marks": {
+      "strokes": 216,
+      "contested": 41,
+      "refused": 10,
+      "agree": 165,
+      "disagree": 51,
+      "by_pair": {
+       "arc_hairpin_box|dynamic_text_box": 1,
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 5,
+       "head_ledger|rest_box": 27,
+       "beam|rest_box": 1,
+       "mark_dot_box|rest_box": 17,
+       "accidental_ink|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 7,
+       "bracket|column": 3,
+       "clef|head_ledger": 6,
+       "column|word": 5,
+       "head_ledger|mark_dot_box": 4,
+       "arc_hairpin_box|mark_dot_box": 3,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "arc_hairpin_box|head_ledger|rest_box": 2,
+       "bracket|clef": 1,
+       "dynamic_text_box|head_ledger|page_heads": 3,
+       "dynamic_text_box|rest_box": 3,
+       "beam|dynamic_text_box": 1,
+       "dynamic_text_box|head_ledger": 4,
+       "dynamic|dynamic_text_box|head_ledger": 12,
+       "beam|head_ledger": 3,
+       "arc_hairpin_box|clef": 2,
+       "dynamic_text_box|page_heads": 1,
+       "dynamic|whole_rest": 1,
+       "arc|arc_hairpin_box|hairpin": 1,
+       "arc_hairpin_box|head_ledger": 9,
+       "accidental|clef": 1,
+       "accidental|arc_hairpin_box|key_claim|key_object": 3,
+       "arc|barline": 2,
+       "arc_hairpin_box|page_heads": 6,
+       "head_ledger|key_object": 1,
+       "dynamic|dynamic_text_box|rest_box": 6,
+       "head_ledger|key_object|page_heads": 1,
+       "arc_hairpin_box|whole_rest": 3,
+       "arc_hairpin_box|key_claim|key_object": 3,
+       "key_claim|key_object|meter_box": 3,
+       "accidental|key_claim|key_object|mark_dot_box": 1,
+       "key_object|mark_dot_box": 3,
+       "key_claim|key_object|rest_box": 2,
+       "dynamic|head_ledger": 2,
+       "key_object|rest_box": 1,
+       "key_object|meter_box": 1,
+       "arc|arc_hairpin_box|key_object": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "mark_dot_box|page_heads": 1,
+       "head_ledger|whole_rest": 2,
+       "arc_hairpin_box|head_ledger|page_heads": 12,
+       "head_ledger|mark_dot_box|page_heads": 1,
+       "head_ledger|tremolo": 12,
+       "head_ledger|page_heads|rest_box": 1,
+       "page_heads|whole_rest": 2,
+       "barline|mark_dot_box": 2,
+       "barline|mark_dot_box|word": 1,
+       "barline|rest_box": 1,
+       "barline|dynamic_text_box|word": 1,
+       "arc_hairpin_box|barline|mark_dot_box": 2,
+       "arc|barline|rest_box": 1,
+       "head_ledger|page_heads|rest": 2,
+       "arc_hairpin_box|dynamic_text_box|word": 1,
+       "head_ledger|rest": 2,
+       "rest_box|word": 2,
+       "beam|clef": 1,
+       "barline|head_ledger": 1
+      },
+      "contested_by_pair": {
+       "dynamic|dynamic_text_box|head_ledger|page_heads": 4,
+       "mark_dot_box|rest_box": 13,
+       "head_ledger|rest_box": 1,
+       "head_ledger|page_heads|whole_rest": 5,
+       "arc_hairpin_box|head_ledger|mark_dot_box": 1,
+       "dynamic_text_box|rest_box": 3,
+       "key_claim|key_object|meter_box": 3,
+       "key_object|meter_box": 1,
+       "dynamic_text_box|mark_dot_box": 4,
+       "head_ledger|whole_rest": 1,
+       "arc_hairpin_box|head_ledger": 1,
+       "arc_hairpin_box|page_heads": 1,
+       "arc_hairpin_box|head_ledger|page_heads": 1,
+       "head_ledger|page_heads|rest": 2
+      }
+     }
+    }
+   }
+  }
+ ]
+}

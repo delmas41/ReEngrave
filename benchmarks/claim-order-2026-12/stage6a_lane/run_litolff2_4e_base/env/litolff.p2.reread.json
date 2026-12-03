@@ -1,0 +1,246 @@
+{
+ "pairs": {
+  "cv_claimed_register:claimed_area:barline": {
+   "old": 704,
+   "new": 704,
+   "equal": true
+  },
+  "cv_claimed_register:claimed_area:clef": {
+   "old": 64,
+   "new": 88,
+   "equal": false,
+   "n_only_old": 0,
+   "n_only_new": 24,
+   "first_differences": []
+  },
+  "cv_claimed_register:claimed_area:leading_column": {
+   "old": 22,
+   "new": 44,
+   "equal": false,
+   "n_only_old": 0,
+   "n_only_new": 22,
+   "first_differences": []
+  },
+  "cv_key_object:claimed_area:key_signature": {
+   "old": 27,
+   "new": 43,
+   "equal": false,
+   "n_only_old": 27,
+   "n_only_new": 43,
+   "first_differences": [
+    {
+     "subject": "staff/2/0/0",
+     "diff": [
+      [
+       "/detail/boxes_inside/glyph/2/0/0/0/0/ink_px",
+       "4349",
+       "1878"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/0/0/0/ink_share_inside",
+       "0.2391",
+       "0.4473"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/0/0/0/inside_px",
+       "1040",
+       "840"
+      ],
+      [
+       "/detail/key_object/extra_pieces",
+       "[{'cx': 407.0, 'rel': 0.125, 'src': 'raster'}]",
+       "None"
+      ],
+      [
+       "/detail/key_object/own_slots",
+       "3",
+       "2"
+      ],
+      [
+       "/detail/key_object/pitch_spaces",
+       "1.006",
+       "1.005"
+      ],
+      [
+       "/detail/key_object/placed_slots",
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "subject": "staff/2/0/1",
+     "diff": [
+      [
+       "/detail/boxes_inside/glyph/2/0/1/0/1/ink_px",
+       "4170",
+       "2055"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/1/0/1/ink_share_inside",
+       "0.2954",
+       "0.5995"
+      ],
+      [
+       "/detail/key_object/pitch_spaces",
+       "1.006",
+       "1.005"
+      ],
+      [
+       "/detail/key_object/read_pieces[0]/basis",
+       "piece",
+       "box"
+      ],
+      [
+       "/detail/key_object/read_pieces[0]/bl",
+       "0.296",
+       "None"
+      ],
+      [
+       "/detail/key_object/read_pieces[0]/cx",
+       "420.5",
+       "414.5"
+      ],
+      [
+       "/detail/key_object/read_pieces[0]/margin",
+       "-0.046",
+       "None"
+      ]
+     ]
+    },
+    {
+     "subject": "staff/2/0/2",
+     "diff": [
+      [
+       "/detail/boxes_inside/glyph/2/0/2/0/2/ink_px",
+       "4829",
+       "2524"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/2/0/2/ink_share_inside",
+       "0.0665",
+       "0.1022"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/2/0/2/inside_px",
+       "321",
+       "258"
+      ],
+      [
+       "/detail/key_object/pitch_spaces",
+       "1.006",
+       "1.005"
+      ],
+      [
+       "/detail/key_object/read_pieces[0]/h",
+       "2.6",
+       "2.54"
+      ],
+      [
+       "/detail/key_object/read_pieces[0]/step",
+       "3.2",
+       "3.07"
+      ],
+      [
+       "/detail/key_object/system_counts/0",
+       "3",
+       "2"
+      ],
+      [
+       "/detail/key_object/system_counts/5",
+       "1",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "cv_key_signature_claim:claimed_area:key_signature": {
+   "old": 17,
+   "new": 32,
+   "equal": false,
+   "n_only_old": 15,
+   "n_only_new": 30,
+   "first_differences": [
+    {
+     "subject": "staff/2/0/0",
+     "diff": [
+      [
+       "/detail/boxes_inside/glyph/2/0/0/0/0/ink_px",
+       "4349",
+       "1878"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/0/0/0/ink_share_inside",
+       "0.2391",
+       "0.4473"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/0/0/0/inside_px",
+       "1040",
+       "840"
+      ]
+     ]
+    },
+    {
+     "subject": "staff/2/0/1",
+     "diff": [
+      [
+       "/detail/boxes_inside/glyph/2/0/1/0/1/ink_px",
+       "4170",
+       "2055"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/1/0/1/ink_share_inside",
+       "0.2954",
+       "0.5995"
+      ]
+     ]
+    },
+    {
+     "subject": "staff/2/0/2",
+     "diff": [
+      [
+       "/detail/boxes_inside/glyph/2/0/2/0/2/ink_px",
+       "4829",
+       "2524"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/2/0/2/ink_share_inside",
+       "0.0665",
+       "0.1022"
+      ],
+      [
+       "/detail/boxes_inside/glyph/2/0/2/0/2/inside_px",
+       "321",
+       "258"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "all_equal": false,
+ "rows_old": 834,
+ "rows_new": 911,
+ "rows_kept_verbatim": 792,
+ "rows_new_ids": 119,
+ "seconds": {
+  "load": 6.5,
+  "detections": 5.0,
+  "stroke_maps": 7.2,
+  "pass_a": 8.9,
+  "pass_b": 7.1,
+  "total": 35.9
+ },
+ "called": [
+  "gather_barline_claim",
+  "gather_clef_pagewide",
+  "gather_claimed_register",
+  "gather_key_signature_claim",
+  "gather_key_object",
+  "gather_clef_slot_claim",
+  "gather_meter_object"
+ ],
+ "clef_seed_reread": false
+}

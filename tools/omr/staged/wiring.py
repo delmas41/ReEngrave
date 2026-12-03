@@ -238,6 +238,19 @@ KNOWN_GAPS: Dict[str, str] = {
         "views over the cell reader's strokes (`OMR_PAGE_BEAMS_RETIRE_A`); the one beam count groups beams from the stroke map and reads neither. "
         "Its producer `page_beams.gather_page_beam_views` (flag `OMR_PAGE_BEAMS`, default OFF) is a GATHER change to remove, left to the "
         "page-beam reader's own row (M4b-e) rather than taken out by a landing with no re-gather."),
+    # ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, default OFF): the companion rows `header_ink.after` files say, beside the strokes they name, what the mark also holds
+    # (`overlap`), the strokes it stood against by half or more that an earlier mark held (`twins`) and the near misses (`refused_near`: a refusal says how close it came).
+    "DETAIL Q.CLAIMED_AREA.overlap": (
+        "WRITTEN FOR THE ONE-INK READOUT, NOT READ YET: the labelled ink (a staff line, a barline's rule) a header mark's own page strokes stand across or against "
+        "(`page_ledger.piece_ink`); `claim_readout ink` (2.293) is to count it for the later mark and subtract it from the rule (stage 4b's design, not built); a tile is the other reader."),
+    "DETAIL Q.CLAIMED_AREA.refused_near": (
+        "a refusal says how close it came (CLAUDE §4): the page strokes with a fifth to a half of their ink inside a header mark's rectangle, which `header_ink` did NOT name. "
+        "For a tile to Sean, read by nothing in the pipeline."),
+    "DETAIL Q.CLAIMED_AREA.twins": (
+        "how many strokes the same owner had already named (one mark claimed by two readers: the key claim and the key object); counted, never a contest. Read by nothing."),
+    "DETAIL Q.CLAIMED_AREA.key_stem": (
+        "READ INSIDE GATHER, WHICH THIS QUESTION CANNOT SEE (ROADMAP 2.378 stage 4f, `OMR_HEADER_OWN_INK`, ON by default since 2026-12-02): `header_ink.stem_from_by` reads it to set the first key accidental's "
+        "stem aside from the clef's ink (called from `gather.gather_key_signature_claim` / `gather_key_object`). A GATHER file's mention is the write site, never a read, so a GATHER-to-GATHER read shows as unread."),
     "DETAIL Q.PAGE_BEAM_TIP.tip_clean": (
         "same as `Q.PAGE_BEAM.views_filed` above: the page beam reader's tip reading (M4a, `OMR_PAGE_BEAMS` OFF), read by nothing since 2.319."),
     "DETAIL Q.EMPTY_BAR_REST_SEARCH.bar_width_px": (

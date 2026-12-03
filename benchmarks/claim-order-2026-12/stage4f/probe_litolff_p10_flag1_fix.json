@@ -1,0 +1,444 @@
+{
+ "flag": "1",
+ "staves": {
+  "0:0": {
+   "areas": [
+    {
+     "id": "obs:044757",
+     "reader": "cv_claimed_register",
+     "value": [
+      373.0,
+      395.0,
+      420.0,
+      507.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "change": false,
+      "kind": "treble",
+      "family": "G",
+      "line": 2,
+      "residual": null,
+      "witnesses": [
+       "detector_box",
+       "g_curl"
+      ],
+      "detector_box": "glyph/10/0/0/0/0",
+      "shape": {
+       "g_fill": {
+        "above": 0.251,
+        "below": 0.398
+       }
+      },
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:044758",
+     "reader": "cv_claimed_register",
+     "value": [
+      9
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "ink",
+      "standing": "READ",
+      "source": "clef_pagewide",
+      "shares": [
+       1.0
+      ],
+      "cover_min": 0.5
+     }
+    },
+    {
+     "id": "obs:044810",
+     "reader": "cv_claimed_register",
+     "value": [
+      308.5,
+      321.0,
+      373.0,
+      541.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": null,
+      "owner_glyph": null,
+      "unit": "area",
+      "standing": "READ",
+      "prior": true,
+      "right_edge": "own_clef",
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:046083",
+     "reader": "cv_claimed_register",
+     "value": [
+      165
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "clef",
+      "owner_row": "obs:044757",
+      "owner_glyph": null,
+      "unit": "page_ink",
+      "standing": "READ",
+      "source": "header_ink",
+      "how": "ink_share_in_rectangle",
+      "page_strokes": [
+       165
+      ],
+      "rect": [
+       373.0,
+       395.0,
+       420.0,
+       507.0
+      ],
+      "replaces": "obs:044757",
+      "held_by": [],
+      "refused_near": [],
+      "twins": 0,
+      "staff_line": [],
+      "key_stem": [],
+      "overlap": []
+     }
+    },
+    {
+     "id": "obs:046106",
+     "reader": "cv_claimed_register",
+     "value": [
+      105,
+      140,
+      144,
+      145,
+      147,
+      148,
+      149
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "leading_column",
+      "owner_row": "obs:044810",
+      "owner_glyph": null,
+      "unit": "page_ink",
+      "standing": "READ",
+      "source": "header_ink",
+      "how": "ink_share_in_rectangle",
+      "page_strokes": [
+       105,
+       140,
+       144,
+       145,
+       147,
+       148,
+       149
+      ],
+      "rect": [
+       308.5,
+       321.0,
+       373.0,
+       541.0
+      ],
+      "replaces": "obs:044810",
+      "held_by": [],
+      "refused_near": [],
+      "twins": 0,
+      "staff_line": [],
+      "key_stem": [],
+      "overlap": []
+     }
+    },
+    {
+     "id": "obs:046128",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      420.0,
+      381.0,
+      482.5,
+      488.0
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "glyph/10/0/0/0/2",
+      "owner_glyph": "glyph/10/0/0/0/2",
+      "unit": "area",
+      "standing": "READ",
+      "source": "detector_key_run",
+      "members": [
+       "glyph/10/0/0/0/2",
+       "glyph/10/0/0/0/1",
+       "glyph/10/0/0/0/5"
+      ],
+      "clef": "obs:044757",
+      "slots": 3,
+      "witness_staves": null,
+      "space_page_px": 15.75
+     }
+    },
+    {
+     "id": "obs:046144",
+     "reader": "cv_key_signature_claim",
+     "value": [
+      229,
+      253,
+      279,
+      301,
+      317,
+      332
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "obs:046128",
+      "owner_glyph": null,
+      "unit": "page_ink",
+      "standing": "READ",
+      "source": "header_ink",
+      "how": "ink_share_in_rectangle",
+      "page_strokes": [
+       229,
+       253,
+       279,
+       301,
+       317,
+       332
+      ],
+      "rect": [
+       420.0,
+       381.0,
+       482.5,
+       488.0
+      ],
+      "replaces": "obs:046128",
+      "held_by": [],
+      "refused_near": [],
+      "twins": 0,
+      "staff_line": [],
+      "key_stem": [],
+      "overlap": []
+     }
+    },
+    {
+     "id": "obs:046160",
+     "reader": "cv_key_object",
+     "value": [
+      420.0,
+      381.0,
+      482.5,
+      493.8
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": null,
+      "unit": "area",
+      "standing": "READ",
+      "source": "system_key_object",
+      "slots": 3,
+      "part": "read",
+      "key_object": {
+       "system_count": 3,
+       "basis": "two_staves",
+       "dossier": "silent",
+       "allowed_counts": null,
+       "system_counts": {
+        "0": 3,
+        "1": 3,
+        "2": 1,
+        "3": 3,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 3,
+        "8": 4,
+        "9": 3,
+        "10": 3
+       },
+       "pitch_spaces": 1.162,
+       "clef_edge": "clef_pagewide",
+       "clef_measured": "treble",
+       "own_slots": 3,
+       "placed_slots": 0,
+       "more_than_system": false,
+       "read_pieces": [
+        {
+         "cx": 430.5,
+         "step": 3.05,
+         "h": 3.24,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 1
+        },
+        {
+         "cx": 450.0,
+         "step": 0.01,
+         "h": 2.6,
+         "basis": "box",
+         "shape": "unread",
+         "bl": null,
+         "tr": null,
+         "margin": null,
+         "slot": 2
+        },
+        {
+         "cx": 470.0,
+         "step": 4.37,
+         "h": 2.67,
+         "basis": "piece",
+         "shape": "flat",
+         "bl": 1.0,
+         "tr": 0.0,
+         "margin": 0.25,
+         "slot": 3
+        }
+       ]
+      },
+      "space_page_px": 15.75,
+      "tail_info": null
+     }
+    },
+    {
+     "id": "obs:046185",
+     "reader": "cv_key_object",
+     "value": [
+      229,
+      253,
+      279,
+      301,
+      317,
+      332
+     ],
+     "detail": {
+      "cell": 0,
+      "owner": "key_signature",
+      "owner_row": "obs:046160",
+      "owner_glyph": null,
+      "unit": "page_ink",
+      "standing": "READ",
+      "source": "header_ink",
+      "how": "ink_share_in_rectangle",
+      "page_strokes": [
+       229,
+       253,
+       279,
+       301,
+       317,
+       332
+      ],
+      "rect": [
+       420.0,
+       381.0,
+       482.5,
+       493.8
+      ],
+      "replaces": "obs:046160",
+      "held_by": [],
+      "refused_near": [],
+      "twins": 6,
+      "staff_line": [],
+      "key_stem": [],
+      "overlap": []
+     }
+    }
+   ],
+   "verdicts": [
+    {
+     "id": "vrd:046387",
+     "subject": "staff/10/0/0",
+     "outcome": "Outcome.DECIDED",
+     "value": -3,
+     "decider": "adjudicate_key_signature",
+     "reason": "markers",
+     "supersedes": null,
+     "detail": {
+      "keysig_marker_ink": 3,
+      "keysig_marker_classes": [
+       "keyFlat"
+      ],
+      "keysig_marker_slots": 3,
+      "keysig_run_slots": 3,
+      "cell_staff_space": 100.0,
+      "keysig_marker_roles": {
+       "key": 3
+      },
+      "header_ink_refused": "not_more_slots",
+      "slots_why": "agrees_or_not_more",
+      "fit_fifths": -3,
+      "template_fifths": -2,
+      "disagreeing_readers": [
+       {
+        "reader": "template",
+        "fifths": -2,
+        "n_accidentals": 2
+       }
+      ],
+      "corroborated_by": 1,
+      "concert_fifths": -3,
+      "instrument": "Flute",
+      "system_peers": 3,
+      "part_slot": 0,
+      "part_instrument": "Flute",
+      "agrees_with": "document_majority",
+      "expected_fifths": -3
+     }
+    }
+   ],
+   "markers": [
+    {
+     "subject": "staff/10/0/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 518,
+      "y_center": 764,
+      "step": 3.0,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/10/0/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 642,
+      "y_center": 610,
+      "step": -0.03,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    },
+    {
+     "subject": "staff/10/0/0",
+     "value": "keyFlat",
+     "detail": {
+      "x": 759,
+      "y_center": 822,
+      "step": 4.23,
+      "detector_class": "keyFlat",
+      "detector_role": "key",
+      "cell_staff_space": 100.0,
+      "family_type": "flat"
+     }
+    }
+   ]
+  }
+ },
+ "key_stem_rows": []
+}

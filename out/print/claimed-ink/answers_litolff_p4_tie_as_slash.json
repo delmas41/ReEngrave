@@ -1,0 +1,9 @@
+{
+ "tile": "out/print/claimed-ink/litolff_p4_tie_as_slash.png",
+ "key": "out/print/claimed-ink/litolff_p4_tie_as_slash_key.json",
+ "asked": "What is the mark inside the orange box? (the tremolo reader's own box, Litolff p4, horn staff, system 0, obs:108008)",
+ "date": "2026-12-02",
+ "by": "Sean",
+ "answer": "that is a half note but the box is way too big",
+ "kind_ours": "note (half); not a tremolo slash"
+}
