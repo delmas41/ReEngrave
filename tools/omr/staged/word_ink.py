@@ -76,8 +76,8 @@ SOURCES = ("direction_word", "margin_label")
 
 
 def enabled() -> bool:
-    """`OMR_WORD_OWN_INK` (ROADMAP 2.378 stage 5), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
-    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+    """`OMR_WORD_OWN_INK` (ROADMAP 2.378 stage 5), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
+    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
 # ───────────────────────────── the page map, as arrays ─────────────────────────────
