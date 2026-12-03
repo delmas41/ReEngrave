@@ -301,7 +301,10 @@ def detect_hairpins(
 #: least `REACH_LINE_MIN_W_SP` long; the two arms open symmetrically about a near-level middle line (`ARMS_MAX_AXIS_DEG`). Set on Brahms
 #: p15 -- NOT CONFIRMED on another page or publisher.
 ARMS_THIN_SP = 0.45           # Brahms p15 arms are 8-10 px at 27 px a space (0.3-0.37 sp); a beam is thicker AND parallel
-ARMS_MAX_RMS_SP = 0.04          # Brahms p15: the arms of 5 hairpins 0.009-0.018; a tie under a slur from one head 0.078
+ARMS_MAX_RMS_SP = 0.03          # Brahms p15/p19/p26 (2.369 r6): the arms of 18 printed hairpins (and 40 more read by the other passes) 0.006-0.022; the three curve
+                                # pieces r5b boxed as hairpins 0.037-0.040; a tie under a slur from one head 0.078. (r5b's 0.04 sat ON the curves.)
+ARMS_MAX_BOW_SP = 0.12          # ...and the arm's own bow against its chord (the sagitta of its centreline over the stretch): the same 58 hairpin arms 0.003-0.095, the three
+                                # curve pieces 0.155-0.475. A hairpin's arm is a straight line; a slur's or tie's bowl is a curve whatever stretch of it is taken.
 ARMS_MIN_STRETCH_SP = 2.5
 ARMS_APEX_REACH_SP = 5.0       # a narrow hairpin's arms run joined for 3+ sp before they part (Brahms p15 Viol. I: 3.0 sp)
 ARMS_APEX_INK_SHARE = 0.8      # ...and there they are one stroke on their middle line
@@ -325,6 +328,14 @@ def _robust_line(xs: np.ndarray, ys: np.ndarray) -> tuple[float, float, float]:
         a, b = np.polyfit(xs[keep], ys[keep], 1)
         xs, ys = xs[keep], ys[keep]
     return float(a), float(b), float(np.sqrt(((ys - (a * xs + b)) ** 2).mean()))
+
+
+def _bow(xs: np.ndarray, ys: np.ndarray) -> float:
+    """The sagitta (pixels) of the centreline `ys` over `xs`: the quadratic term's height over the stretch -- 0 for a straight arm, the bowl's depth for a curve."""
+    if xs.size < 8:
+        return 0.0
+    a = np.polyfit(xs - xs.mean(), ys, 2)
+    return float(abs(a[0]) * (xs.max() - xs.min()) ** 2 / 4.0)
 
 
 def find_arms(mask: np.ndarray, spacing: float, why: list | None = None, mouth_must_end: bool = True) -> list[dict[str, Any]]:
@@ -377,6 +388,10 @@ def find_arms(mask: np.ndarray, spacing: float, why: list | None = None, mouth_m
         if rms > ARMS_MAX_RMS_SP * sp:
             refuse("arm_not_straight", rms_sp=rms / sp)
             continue                    # an arm is straight over its whole stretch: a curve's bowl is not
+        bow = max(_bow(xf, tops[xs]), _bow(xf, bots[xs])) / sp
+        if bow > ARMS_MAX_BOW_SP:
+            refuse("arm_bowed", bow_sp=bow, rms_sp=rms / sp)
+            continue                    # 2.369 r6: a curve piece whose short stretch happens to fit a line (rms alone passed three) still BOWS against its chord
         opening = sb - st               # the gap between the arms grows by this per column (> 0: opens to the right)
         if abs(opening) < 1e-6:
             continue                    # parallel strokes (a beam pair, two ledger lines) never meet
