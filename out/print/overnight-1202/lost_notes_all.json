@@ -1,0 +1,2261 @@
+[
+{
+"plate": "litolff",
+"page": 4,
+"sys": "1",
+"staff": "0",
+"part": "P1",
+"measure": "110",
+"pitch": "G6",
+"value": "eighth",
+"rg": "glyph/4/1/0/12/2",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2255.425,
+2095.97,
+2282.3575,
+2118.02
+]
+},
+{
+"plate": "litolff",
+"page": 8,
+"sys": "1",
+"staff": "0",
+"part": "P1",
+"measure": "228",
+"pitch": "D6",
+"value": "eighth",
+"rg": "glyph/8/1/0/0/12",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+583.7431640625,
+1885.890625,
+608.4990234375,
+1906.685546875
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"sys": "1",
+"staff": "0",
+"part": "P1",
+"measure": "457",
+"pitch": "F5",
+"value": "quarter",
+"rg": "glyph/15/1/0/5/6",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1030.065,
+2192.83,
+1053.375,
+2213.4625
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "153",
+"pitch": "G14",
+"value": "eighth",
+"rg": "glyph/6/0/2/8/1",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1850.8325,
+716.745,
+1874.7725,
+741.0
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "153",
+"pitch": "E5",
+"value": "eighth",
+"rg": "glyph/6/0/2/8/15",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1850.8325,
+677.685,
+1875.0875,
+697.3725
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "155",
+"pitch": "F4",
+"value": "quarter",
+"rg": "glyph/6/0/2/10/7",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2101.0,
+724.935,
+2120.845,
+743.835
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "155",
+"pitch": "A4",
+"value": "quarter",
+"rg": "glyph/6/0/2/10/11",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2101.0,
+706.035,
+2136.595,
+728.2425000000001
+]
+},
+{
+"plate": "litolff",
+"page": 7,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "187",
+"pitch": "A4",
+"value": "quarter",
+"rg": "glyph/7/0/2/16/1",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2483.405,
+738.635,
+2506.4,
+757.3775
+]
+},
+{
+"plate": "litolff",
+"page": 12,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "339",
+"pitch": "G4",
+"value": "quarter",
+"rg": "glyph/12/0/2/1/3",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+674.0425,
+759.36,
+695.305,
+780.78
+]
+},
+{
+"plate": "litolff",
+"page": 12,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "343",
+"pitch": "F4",
+"value": "half",
+"rg": "glyph/12/0/2/5/12",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"narrowed",
+null,
+"stem_end_ink_only",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1130.0625,
+768.9675,
+1153.0575,
+786.9225
+]
+},
+{
+"plate": "litolff",
+"page": 12,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "348",
+"pitch": "E5",
+"value": "quarter",
+"rg": "glyph/12/0/2/10/5",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1778.315,
+714.0,
+1798.6325,
+731.1675
+]
+},
+{
+"plate": "litolff",
+"page": 2,
+"sys": "1",
+"staff": "3",
+"part": "P4",
+"measure": "37",
+"pitch": "F3",
+"value": "quarter",
+"rg": "glyph/2/1/3/3/3",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+959.4025,
+2562.6225,
+986.335,
+2582.1525
+]
+},
+{
+"plate": "litolff",
+"page": 4,
+"sys": "1",
+"staff": "3",
+"part": "P4",
+"measure": "106",
+"pitch": "B-13",
+"value": "quarter",
+"rg": "glyph/4/1/3/8/3",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1659.575,
+2594.6,
+1684.6175,
+2615.2325
+]
+},
+{
+"plate": "litolff",
+"page": 6,
+"sys": "0",
+"staff": "3",
+"part": "P4",
+"measure": "157",
+"pitch": "E-13",
+"value": "quarter",
+"rg": "glyph/6/0/3/12/1",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2442.095,
+868.7375,
+2463.2,
+895.04
+]
+},
+{
+"plate": "litolff",
+"page": 14,
+"sys": "0",
+"staff": "3",
+"part": "P4",
+"measure": "410",
+"pitch": "F3",
+"value": "quarter",
+"rg": "glyph/14/0/3/12/1",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2224.32,
+839.48,
+2246.4,
+859.8
+]
+},
+{
+"plate": "litolff",
+"page": 15,
+"sys": "1",
+"staff": "3",
+"part": "P4",
+"measure": "470",
+"pitch": "A-13",
+"value": "half",
+"rg": "glyph/15/1/3/18/13",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2396.605,
+2659.7825,
+2424.325,
+2677.1075
+]
+},
+{
+"plate": "litolff",
+"page": 10,
+"sys": "1",
+"staff": "6",
+"part": "P7",
+"measure": "299",
+"pitch": "B3",
+"value": "half",
+"rg": "glyph/10/1/6/11/3",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2196.6475,
+2924.29,
+2227.5175,
+2932.3225
+]
+},
+{
+"plate": "litolff",
+"page": 2,
+"sys": "0",
+"staff": "7",
+"part": "P8",
+"measure": "20",
+"pitch": "E-14",
+"value": "half",
+"rg": "glyph/2/0/7/3/4",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"narrowed",
+null,
+"stem_end_ink_only",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+870.08,
+1501.08,
+897.12,
+1520.12
+]
+},
+{
+"plate": "litolff",
+"page": 7,
+"sys": "0",
+"staff": "7",
+"part": "P8",
+"measure": "173",
+"pitch": "G4",
+"value": "half",
+"rg": "glyph/7/0/7/2/2",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+851.595,
+1484.0875,
+867.5025,
+1500.625
+]
+},
+{
+"plate": "litolff",
+"page": 12,
+"sys": "0",
+"staff": "7",
+"part": "P8",
+"measure": "345",
+"pitch": "D5",
+"value": "half",
+"rg": "glyph/12/0/7/7/5",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"narrowed",
+null,
+"stem_end_ink_only",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1353.96,
+1391.08,
+1377.96,
+1410.12
+]
+},
+{
+"plate": "litolff",
+"page": 13,
+"sys": "0",
+"staff": "8",
+"part": "P9",
+"measure": "381",
+"pitch": "E-14",
+"value": "half",
+"rg": "glyph/13/0/8/15/5",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"narrowed",
+null,
+"stem_end_ink_only",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2511.96,
+1654.0,
+2529.88,
+1670.0
+]
+},
+{
+"plate": "litolff",
+"page": 14,
+"sys": "0",
+"staff": "8",
+"part": "P9",
+"measure": "400",
+"pitch": "C5",
+"value": "quarter",
+"rg": "glyph/14/0/8/2/6",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+748.16,
+1569.16,
+765.12,
+1580.52
+]
+},
+{
+"plate": "litolff",
+"page": 16,
+"sys": "0",
+"staff": "8",
+"part": "P9",
+"measure": "474",
+"pitch": "E-15",
+"value": "half",
+"rg": "glyph/16/0/8/2/4",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+747.705,
+1498.07,
+767.865,
+1528.1525
+]
+},
+{
+"plate": "litolff",
+"page": 7,
+"sys": "0",
+"staff": "9",
+"part": "P10",
+"measure": "172",
+"pitch": "B13",
+"value": "eighth",
+"rg": "glyph/7/0/9/1/8",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+713.0,
+1724.61,
+746.2325,
+1740.99
+]
+},
+{
+"plate": "litolff",
+"page": 13,
+"sys": "1",
+"staff": "10",
+"part": "P11",
+"measure": "393",
+"pitch": "A-12",
+"value": "half",
+"rg": "glyph/13/1/10/11/5",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1989.4375,
+3565.06,
+2008.6525,
+3588.685
+]
+},
+{
+"plate": "litolff",
+"page": 13,
+"sys": "1",
+"staff": "10",
+"part": "P11",
+"measure": "395",
+"pitch": "E-13",
+"value": "quarter",
+"rg": "glyph/13/1/10/13/3",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2168.87,
+3529.6225,
+2188.5575,
+3558.6025
+]
+},
+{
+"plate": "litolff",
+"page": null,
+"sys": "",
+"staff": "",
+"part": null,
+"measure": null,
+"pitch": null,
+"value": "half A-12",
+"rg": null,
+"group": "NOHEAD",
+"fate": "NOHEAD",
+"tag_notnote": null,
+"base_notnote": null,
+"judged": "unknown",
+"box": null
+},
+{
+"plate": "litolff",
+"page": null,
+"sys": "",
+"staff": "",
+"part": null,
+"measure": null,
+"pitch": null,
+"value": "quarter E-13",
+"rg": null,
+"group": "NOHEAD",
+"fate": "NOHEAD",
+"tag_notnote": null,
+"base_notnote": null,
+"judged": "unknown",
+"box": null
+},
+{
+"plate": "litolff",
+"page": null,
+"sys": "",
+"staff": "",
+"part": null,
+"measure": null,
+"pitch": null,
+"value": "quarter F3",
+"rg": null,
+"group": "NOHEAD",
+"fate": "NOHEAD",
+"tag_notnote": null,
+"base_notnote": null,
+"judged": "unknown",
+"box": null
+},
+{
+"plate": "brahms",
+"page": 12,
+"sys": "1",
+"staff": "0",
+"part": "P1",
+"measure": "231",
+"pitch": "B-15",
+"value": "quarter",
+"rg": "glyph/12/1/0/0/15",
+"group": "chord value undecided",
+"fate": "chord_value_undecided",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1177.24267578125,
+3958.99755859375,
+1219.0107421875,
+3994.8515625
+]
+},
+{
+"plate": "brahms",
+"page": 12,
+"sys": "1",
+"staff": "0",
+"part": "P1",
+"measure": "231",
+"pitch": "D-16",
+"value": "quarter",
+"rg": "glyph/12/1/0/0/6",
+"group": "chord value undecided",
+"fate": "chord_value_undecided",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1179.830078125,
+3929.42724609375,
+1217.16259765625,
+3961.21533203125
+]
+},
+{
+"plate": "brahms",
+"page": 13,
+"sys": "0",
+"staff": "0",
+"part": "P1",
+"measure": "249",
+"pitch": "F16",
+"value": "quarter",
+"rg": "glyph/13/0/0/8/10",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4003.6,
+446.525,
+4045.4,
+482.275
+]
+},
+{
+"plate": "brahms",
+"page": 25,
+"sys": "0",
+"staff": "0",
+"part": "P1",
+"measure": "477",
+"pitch": "A-16",
+"value": "quarter",
+"rg": "glyph/25/0/0/3/2",
+"group": "taller than one head",
+"fate": "unread:taller_than_one_head",
+"tag_notnote": [
+"abstained",
+null,
+"taller_than_one_head",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2374.275,
+343.6,
+2420.75,
+401.075
+]
+},
+{
+"plate": "brahms",
+"page": 4,
+"sys": "0",
+"staff": "1",
+"part": "P2",
+"measure": "70",
+"pitch": "F5",
+"value": "half",
+"rg": "glyph/4/0/1/10/10",
+"group": "chord value undecided",
+"fate": "chord_value_undecided",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+5125.8725,
+737.905,
+5170.2725,
+770.3725
+]
+},
+{
+"plate": "brahms",
+"page": 4,
+"sys": "0",
+"staff": "1",
+"part": "P2",
+"measure": "70",
+"pitch": "B5",
+"value": "half",
+"rg": "glyph/4/0/1/10/12",
+"group": "chord value undecided",
+"fate": "chord_value_undecided",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+5127.815,
+699.8875,
+5170.2725,
+732.6324999999999
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "1",
+"staff": "1",
+"part": "P2",
+"measure": "213",
+"pitch": "E5",
+"value": "quarter",
+"rg": "glyph/11/1/1/7/9",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4145.89453125,
+4380.5576171875,
+4179.3349609375,
+4417.5908203125
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"sys": "1",
+"staff": "2",
+"part": "P3",
+"measure": "108",
+"pitch": "E5",
+"value": "quarter",
+"rg": "glyph/6/1/2/1/10",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1791.51318359375,
+4618.646484375,
+1826.0537109375,
+4650.7392578125
+]
+},
+{
+"plate": "brahms",
+"page": 14,
+"sys": "1",
+"staff": "2",
+"part": "P3",
+"measure": "278",
+"pitch": "E4",
+"value": "quarter",
+"rg": "glyph/14/1/2/3/9",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2691.1,
+4768.175,
+2728.5,
+4809.7
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "286",
+"pitch": "F14",
+"value": "quarter",
+"rg": "glyph/15/0/2/2/2",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2233.490234375,
+1078.02197265625,
+2267.73095703125,
+1102.67529296875
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"sys": "0",
+"staff": "2",
+"part": "P3",
+"measure": "308",
+"pitch": "F5",
+"value": "quarter",
+"rg": "glyph/16/0/2/3/18",
+"group": "taller than one head",
+"fate": "unread:taller_than_one_head",
+"tag_notnote": [
+"abstained",
+null,
+"taller_than_one_head",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2292.59,
+928.125,
+2327.7425,
+1016.415
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"sys": "1",
+"staff": "2",
+"part": "P3",
+"measure": "368",
+"pitch": "D5",
+"value": "half",
+"rg": "glyph/19/1/2/4/15",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"narrowed",
+null,
+"stem_end_ink_only",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2811.1325,
+4585.88,
+2842.2125,
+4617.7925
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"sys": "0",
+"staff": "3",
+"part": "P4",
+"measure": "12",
+"pitch": "A-13",
+"value": "eighth",
+"rg": "glyph/1/0/3/4/7",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+3743.103515625,
+1342.392578125,
+3779.4375,
+1376.669921875
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"sys": "0",
+"staff": "3",
+"part": "P4",
+"measure": "12",
+"pitch": "B-13",
+"value": "eighth",
+"rg": "glyph/1/0/3/4/0",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+3707.455078125,
+1327.6533203125,
+3746.8740234375,
+1361.2451171875
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"sys": "1",
+"staff": "3",
+"part": "P4",
+"measure": "50",
+"pitch": "C4",
+"value": "16th",
+"rg": "glyph/3/1/3/1/5",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1862.725,
+4779.35,
+1902.05,
+4812.075
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"sys": "1",
+"staff": "3",
+"part": "P4",
+"measure": "110",
+"pitch": "E-13",
+"value": "quarter",
+"rg": "glyph/6/1/3/3/18",
+"group": "taller than one head",
+"fate": "unread:taller_than_one_head",
+"tag_notnote": [
+"abstained",
+null,
+"taller_than_one_head",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2731.3828125,
+4956.78515625,
+2759.197265625,
+5027.28515625
+]
+},
+{
+"plate": "brahms",
+"page": 14,
+"sys": "0",
+"staff": "3",
+"part": "P4",
+"measure": "266",
+"pitch": "E-13",
+"value": "quarter",
+"rg": "glyph/14/0/3/1/5",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1629.375,
+1285.7,
+1665.4,
+1314.3
+]
+},
+{
+"plate": "brahms",
+"page": 17,
+"sys": "0",
+"staff": "3",
+"part": "P4",
+"measure": "328",
+"pitch": "G3",
+"value": "eighth",
+"rg": "glyph/17/0/3/2/16",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2354.669921875,
+1158.40234375,
+2392.5361328125,
+1186.6298828125
+]
+},
+{
+"plate": "brahms",
+"page": 24,
+"sys": "1",
+"staff": "3",
+"part": "P4",
+"measure": "467",
+"pitch": "E4",
+"value": "eighth",
+"rg": "glyph/24/1/3/2/7",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2425.35,
+4761.625,
+2464.675,
+4795.725
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"sys": "1",
+"staff": "4",
+"part": "P6",
+"measure": "108",
+"pitch": "A4",
+"value": "half",
+"rg": "glyph/6/1/4/1/12",
+"group": "ink gate: claimed by rest",
+"fate": "not_a_notehead:claimed_by:rest",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:rest",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1548.25,
+5244.45,
+1584.825,
+5276.9
+]
+},
+{
+"plate": "brahms",
+"page": 7,
+"sys": "0",
+"staff": "5",
+"part": "P7",
+"measure": "124",
+"pitch": "D5",
+"value": "quarter",
+"rg": "glyph/7/0/5/8/0",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+5242.8310546875,
+1914.91650390625,
+5280.970703125,
+1949.66015625
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "1",
+"staff": "9",
+"part": "P10",
+"measure": "206",
+"pitch": "C14",
+"value": "quarter",
+"rg": "glyph/11/1/9/0/10",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+926.5771484375,
+6225.703125,
+954.3505859375,
+6257.7197265625
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "1",
+"staff": "9",
+"part": "P10",
+"measure": "206",
+"pitch": "F14",
+"value": "quarter",
+"rg": "glyph/11/1/9/0/13",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1259.0869140625,
+6187.5146484375,
+1298.046875,
+6209.501953125
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "1",
+"staff": "9",
+"part": "P10",
+"measure": "214",
+"pitch": "C15",
+"value": "half",
+"rg": "glyph/11/1/9/8/14",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4444.1525,
+6117.9225,
+4479.1175,
+6148.17
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"sys": "0",
+"staff": "7",
+"part": "P10",
+"measure": "284",
+"pitch": "E-15",
+"value": "quarter",
+"rg": "glyph/15/0/7/0/10",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1164.72607421875,
+2270.35400390625,
+1198.4130859375,
+2302.87939453125
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"sys": "1",
+"staff": "8",
+"part": "P10",
+"measure": "367",
+"pitch": "C5",
+"value": "eighth",
+"rg": "glyph/19/1/8/3/17",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2413.825,
+6011.0,
+2446.55,
+6038.225
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"sys": "1",
+"staff": "7",
+"part": "P11",
+"measure": "111",
+"pitch": "C5",
+"value": "eighth",
+"rg": "glyph/6/1/7/4/9",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+3340.005,
+6132.8825,
+3374.6125,
+6161.495
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "0",
+"staff": "10",
+"part": "P11",
+"measure": "203",
+"pitch": "B4",
+"value": "half",
+"rg": "glyph/11/0/10/8/15",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"narrowed",
+null,
+"stem_end_ink_only",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4656.105,
+2909.0575,
+4681.9925,
+2930.04
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "1",
+"staff": "10",
+"part": "P11",
+"measure": "207",
+"pitch": "G4",
+"value": "half",
+"rg": "glyph/11/1/10/1/3",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1516.44,
+6405.08,
+1553.68,
+6427.76
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"sys": "1",
+"staff": "9",
+"part": "P11",
+"measure": "302",
+"pitch": "C5",
+"value": "quarter",
+"rg": "glyph/15/1/9/9/20",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4282.05,
+6117.95,
+4320.825,
+6176.25
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"sys": "0",
+"staff": "10",
+"part": "P11",
+"measure": "307",
+"pitch": "D5",
+"value": "half",
+"rg": "glyph/16/0/10/2/5",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1767.35,
+2741.2,
+1795.95,
+2774.2
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"sys": "0",
+"staff": "10",
+"part": "P11",
+"measure": "312",
+"pitch": "A-14",
+"value": "quarter",
+"rg": "glyph/16/0/10/7/6",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+3752.675,
+2776.95,
+3780.45,
+2799.225
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"sys": "0",
+"staff": "10",
+"part": "P11",
+"measure": "315",
+"pitch": "B-14",
+"value": "half",
+"rg": "glyph/16/0/10/10/7",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4644.275,
+2766.225,
+4665.45,
+2789.6
+]
+},
+{
+"plate": "brahms",
+"page": 7,
+"sys": "0",
+"staff": "8",
+"part": "P12",
+"measure": "119",
+"pitch": "B-13",
+"value": "half",
+"rg": "glyph/7/0/8/3/6",
+"group": "ink gate: claimed by rest",
+"fate": "not_a_notehead:claimed_by:rest",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:rest",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2616.5,
+2845.375,
+2651.7,
+2871.775
+]
+},
+{
+"plate": "brahms",
+"page": 12,
+"sys": "0",
+"staff": "11",
+"part": "P12",
+"measure": "217",
+"pitch": "B-13",
+"value": "half",
+"rg": "glyph/12/0/11/0/14",
+"group": "ink gate: claimed by page claim (tremolo/clef)",
+"fate": "not_a_notehead:claimed_by:page_claim",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:page_claim",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+956.375,
+3058.998046875,
+986.521484375,
+3086.2734375
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"sys": "0",
+"staff": "9",
+"part": "P12",
+"measure": "286",
+"pitch": "B-13",
+"value": "quarter",
+"rg": "glyph/15/0/9/2/3",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2264.99169921875,
+2838.068359375,
+2298.6845703125,
+2871.76123046875
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"sys": "1",
+"staff": "10",
+"part": "P12",
+"measure": "302",
+"pitch": "D4",
+"value": "quarter",
+"rg": "glyph/15/1/10/9/9",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+4227.325,
+6400.375,
+4261.975,
+6432.825
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"sys": "0",
+"staff": "11",
+"part": "P12",
+"measure": "307",
+"pitch": "D4",
+"value": "quarter",
+"rg": "glyph/16/0/11/2/17",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1696.675,
+2988.45,
+1734.35,
+3016.225
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"sys": "0",
+"staff": "10",
+"part": "P13",
+"measure": "103",
+"pitch": "E-13",
+"value": "quarter",
+"rg": "glyph/6/0/10/5/15",
+"group": "ink gate: claimed by rest",
+"fate": "not_a_notehead:claimed_by:rest",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:rest",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+3928.10986328125,
+3307.65869140625,
+3960.509765625,
+3336.39599609375
+]
+},
+{
+"plate": "brahms",
+"page": 21,
+"sys": "1",
+"staff": "9",
+"part": "P13",
+"measure": "401",
+"pitch": "E-13",
+"value": "quarter",
+"rg": "glyph/21/1/9/1/15",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1546.2425,
+6749.7025,
+1579.4875,
+6780.2225
+]
+},
+{
+"plate": "brahms",
+"page": 10,
+"sys": "1",
+"staff": "13",
+"part": "P14",
+"measure": "189",
+"pitch": "E-13",
+"value": "eighth",
+"rg": "glyph/10/1/13/0/20",
+"group": "taller than one head",
+"fate": "unread:taller_than_one_head",
+"tag_notnote": [
+"abstained",
+null,
+"taller_than_one_head",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1403.94580078125,
+7022.37939453125,
+1433.62646484375,
+7099.279296875
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"sys": "1",
+"staff": "13",
+"part": "P14",
+"measure": "206",
+"pitch": "C13",
+"value": "quarter",
+"rg": "glyph/11/1/13/0/14",
+"group": "ink gate: claimed by accidental",
+"fate": "not_a_notehead:claimed_by:accidental",
+"tag_notnote": [
+"decided",
+true,
+"claimed_by:accidental",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+1238.642578125,
+7057.041015625,
+1273.359375,
+7080.5712890625
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"sys": "0",
+"staff": "9",
+"part": "P10",
+"measure": "9",
+"pitch": "A-15",
+"value": "eighth",
+"rg": "glyph/1/0/9/1/5",
+"group": "written elsewhere (place moved)",
+"fate": "written",
+"tag_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"base_notnote": [
+"decided",
+false,
+"notehead",
+"adjudicate_notehead_is_not_a_notehead"
+],
+"judged": "unknown",
+"box": [
+2220.044921875,
+2694.8642578125,
+2259.5634765625,
+2727.314453125
+]
+}
+]

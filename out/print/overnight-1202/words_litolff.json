@@ -1,0 +1,427 @@
+[
+{
+"kind": "words",
+"side": "lost",
+"page": 5,
+"cx": 2299.1549999999997,
+"cy": 980.1125,
+"box": [
+2284.12,
+972.44,
+2314.19,
+987.785
+],
+"rg": "glyph/5/0/3/14/4",
+"value": "arc to unread note"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 14,
+"cx": 930.4124999999999,
+"cy": 361.01375,
+"box": [
+916.0775,
+348.4325,
+944.7475,
+373.595
+],
+"rg": "glyph/14/0/0/3/6",
+"value": "arc: tie or slur unread"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 5,
+"cx": 1727.2875,
+"cy": 2360.1625,
+"box": [
+1716.05,
+2351.56,
+1738.525,
+2368.765
+],
+"rg": "glyph/5/1/0/8/13",
+"value": "arc: tie or slur unread"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 7,
+"cx": 687.56375,
+"cy": 716.9000000000001,
+"box": [
+675.0425,
+707.9225,
+700.085,
+725.8775
+],
+"rg": "glyph/7/0/2/1/6",
+"value": "arc: tie or slur unread"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 9,
+"cx": 1132.13875,
+"cy": 928.2475,
+"box": [
+1119.9325,
+917.2225,
+1144.345,
+939.2725
+],
+"rg": "glyph/9/0/3/4/2",
+"value": "arc: tie or slur unread"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 4,
+"cx": 2211.71875,
+"cy": 2108.4125000000004,
+"box": null,
+"rg": "glyph/4/1/0/12/1",
+"value": "does not add up: should hold 2, counted 0.5 / 2.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 4,
+"cx": 906.87,
+"cy": 2629.7225,
+"box": null,
+"rg": "glyph/4/1/3/3/0",
+"value": "does not add up: should hold 2, counted 1 (quarters)"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 5,
+"cx": 2377.705,
+"cy": 974.2225,
+"box": null,
+"rg": "glyph/5/0/3/15/5",
+"value": "does not add up: should hold 2, counted 1 (quarters)"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 2,
+"cx": 916.3262500000001,
+"cy": 2558.8424999999997,
+"box": null,
+"rg": "glyph/2/1/3/3/0",
+"value": "does not add up: should hold 2, counted 1 (quarters)"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 14,
+"cx": 2177.44,
+"cy": 855.8,
+"box": null,
+"rg": "glyph/14/0/3/12/6",
+"value": "does not add up: should hold 2, counted 1 (quarters)"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 8,
+"cx": 536.29443359375,
+"cy": 2118.96044921875,
+"box": null,
+"rg": "glyph/8/1/1/0/1",
+"value": "does not add up: should hold 2, counted 1.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 15,
+"cx": 2433.7749999999996,
+"cy": 2633.40125,
+"box": null,
+"rg": "glyph/15/1/3/18/0",
+"value": "does not add up: should hold 2, counted 1.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 4,
+"cx": 2145.3325,
+"cy": 2168.735,
+"box": null,
+"rg": "glyph/4/1/0/12/16",
+"value": "does not add up: should hold 2, counted 1.5 / 3.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 8,
+"cx": 534.47900390625,
+"cy": 1969.73046875,
+"box": null,
+"rg": "glyph/8/1/0/0/15",
+"value": "does not add up: should hold 2, counted 2 / 1.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 6,
+"cx": 1779.05,
+"cy": 713.05,
+"box": null,
+"rg": "glyph/6/0/2/8/350000",
+"value": "does not add up: should hold 2, counted 2.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 15,
+"cx": 1041.72,
+"cy": 2203.14625,
+"box": null,
+"rg": "glyph/15/1/0/5/6",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 13,
+"cx": 2178.71375,
+"cy": 3544.1125,
+"box": null,
+"rg": "glyph/13/1/10/13/3",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 6,
+"cx": 2110.9224999999997,
+"cy": 734.385,
+"box": null,
+"rg": "glyph/6/0/2/10/7",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 12,
+"cx": 659.5525,
+"cy": 771.72375,
+"box": null,
+"rg": "glyph/12/0/2/1/7",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 12,
+"cx": 1141.56,
+"cy": 777.9449999999999,
+"box": null,
+"rg": "glyph/12/0/2/5/12",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 12,
+"cx": 1788.47375,
+"cy": 722.58375,
+"box": null,
+"rg": "glyph/12/0/2/10/5",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 6,
+"cx": 2452.6475,
+"cy": 881.88875,
+"box": null,
+"rg": "glyph/6/0/3/12/1",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 14,
+"cx": 756.64,
+"cy": 1574.8400000000001,
+"box": null,
+"rg": "glyph/14/0/8/2/6",
+"value": "does not add up: should hold 2, counted 3 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 15,
+"cx": 2410.465,
+"cy": 2668.4449999999997,
+"box": null,
+"rg": "glyph/15/1/3/18/13",
+"value": "does not add up: should hold 2, counted 3.5 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 7,
+"cx": 2466.08,
+"cy": 745.0925,
+"box": null,
+"rg": "glyph/7/0/2/16/6",
+"value": "does not add up: should hold 2, counted 4 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 2,
+"cx": 883.6,
+"cy": 1510.6,
+"box": null,
+"rg": "glyph/2/0/7/3/4",
+"value": "does not add up: should hold 2, counted 4 (quarters)"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 14,
+"cx": 584.78625,
+"cy": 1948.0025,
+"box": [
+573.525,
+1943.2775,
+596.0475,
+1952.7275
+],
+"rg": "glyph/14/0/11/0/0",
+"value": "unread note"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 5,
+"cx": 2379.72875,
+"cy": 854.54375,
+"box": [
+2365.6325,
+840.1325,
+2393.825,
+868.955
+],
+"rg": "glyph/5/0/2/15/4",
+"value": "unread note"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": 12,
+"cx": 1209.4425,
+"cy": 756.6825,
+"box": [
+1196.8425,
+747.075,
+1222.0425,
+766.29
+],
+"rg": "glyph/12/0/2/5/5",
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": 4,
+"cx": 906.87,
+"cy": 2629.7225,
+"box": [
+894.9,
+2618.6975,
+918.84,
+2640.7475
+],
+"rg": "glyph/4/1/3/3/0",
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "gained",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+},
+{
+"kind": "words",
+"side": "lost",
+"page": null,
+"cx": null,
+"cy": null,
+"box": null,
+"rg": null,
+"value": "unread"
+}
+]

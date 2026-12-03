@@ -1,0 +1,58 @@
+LOSSES 20261202-night vs 20261130-night (both exported by tree 9d71ce490). Read-only look; no code changed, nothing re-run.
+Diff = lane_report.diff_arms on the saved *-all.symbols.json (reproduces the compare's counts exactly). Reasons = verdicts in the two records
+(streamed), exporter fate from the rank extract. "My look" is mine, not Sean's. Per-item lists: lost_notes_all.json, lost_slurs_all.json,
+lost_rests_all.json, pitches_changed_*.json, words_litolff.json.
+
+1. LOST NOTES: Litolff 29, Brahms 43 (72)                                   [owner of the reason]
+   reason (new record)                                       Lit  Bra
+   ink gate: ink owned by accidental_ink (claimed_by:accid.)  11   16   2.373 OMR_INK_OWNER_ASKED (share>=0.99: 5 / 6; partial: 6 / 10)
+   ink gate: page_claim, owner tremolo                          5    6   2.373 OMR_SLASH_OWNS_ITS_INK (whole box inked by a slash claim)
+   ink gate: page_claim, owner clef                             4    1   page-wide clef claim (2.324 reader, 2.376/2.378 order)
+   ink gate: page_claim, no owner named (partial)               0    5   2.373 / page pass
+   ink gate: claimed_by:rest                                    0    3   2.373
+   taller_than_one_head (notehead unread, duration abstained)   0    4   2.372 OMR_ONE_HEAD_SIZE
+   chord_value_undecided (EXPORT, chord heads on one stem)      0    4   2.375 OMR_CHORD_BY_STEM_INK
+   same box still written, other onset/voice (place moved)     6    4   2.370 r2 voices -- NOT a loss (note is in the file)
+   loose notes with no box (P12 bars 393/395)                   3    0   one A-flat2 half and one E-flat3 quarter gone, F3 -> F-sharp3
+   Sean's judged marks: 0 of the 72 sit on a judged tile. Class rate from his tiles (lost-notes-rank-table.txt): ink-gate removals are
+   not notes 27/28 Litolff, 39/39 Brahms. Arithmetic (weak witness): of 72, 14 Lit + 16 Bra sit in a bar that read "does not add up"
+   in 1130 and adds up now (accidental claims 9 Lit / 8 Bra, rest claims 3 Bra, taller 2 Bra, page_claim 3 Bra, moved 5 Lit / 3 Bra).
+   My look (sheet lost_notes_24.png, key beside it, 24 stratified random, seed 1202): 8 real, 3 unclear, 13 not a note.
+   Real: 7, 9 (Brahms p12 chord, value undecided), 10, 16, 22 (moved, still in file), 21, 23, 24 (Litolff p7 tremolo claim, p14 clef claim,
+   p15 accidental claim: whole head). Not notes: rests pieces, stems, sharps/flats, the rehearsal letter P (1-6, 11-15, 17, 18).
+   So of the claim-gate losses: Brahms ~0 real in 12 sampled; Litolff 3 real of 6 sampled (tile 19/20 unclear). Tile 8: box lies in
+   the clef/key strip, only its edge shows (unclear).
+
+2. LOST SLURS Brahms 35 / Litolff 5 (host rg of the slur end; arcs matched through page_arc_binding runs, base vs new)
+   slur became tie, same two ends (a re-read, not a loss)     Bra 16   Lit 2   (gained ties within 60 px of the lost slur: Bra 27 of 35, Lit 5 of 5)
+   arc run gone in the new record (witness ink no longer a run) Bra 6 (p19 x4 = two chord-note arcs' ends, p26 x2 = one long arc)   owner: arcs 2.369 r3 / ink gate 2.373 (not proved)
+   base run not found at the host (no run within 40 px)         Bra 7   Lit 1   unmatched; a lost slur whose arc I cannot name
+   slur kept, host note re-placed (pairing)                     Bra 4   Lit 2   still written; place pairing, not a loss
+   run abstained: same_pitch_accidental_unknown                 Bra 1   2.374 unread-carry accidental
+   end host note not written: taller_than_one_head              Bra 1   2.372
+   Gained ties +67 (-5) Brahms and +14 Litolff are mostly these. Sheet lost_slurs_12.png: 12 that did not become ties; 6-9 are one arc.
+   My look: 11 of the 12 are real arcs drawn on the page (tile 2 and 3 small caps of an arc; 12 faint).
+   LOST RESTS Brahms 22 / Litolff 3
+   same rest written, other onset/voice (moved)                 Bra 9   Lit 0   2.370 r2 voices, not a loss
+   rest_is_not_a_rest claimed_by:page_claim (owners: head 4, tremolo 3 Bra; head 2, word 1 Lit)  Bra 7 (5 + 2 also tall)  Lit 3 (2 also tall)  2.373 page pass
+   duration abstained taller_than_one_rest (rest still a rest)  Bra 4   Lit 0   2.372 size rules (rest height)
+   taller_than_one_rest + rest_holds_a_stem (narrowed)          Bra 2   2.372 / 2.382
+   Sean has judged none of these rests. Not looked at on crops (time).
+
+3. LOST WORDS Litolff 25: none is printed text. All are EXPORT's own red marker words (loose symbols).
+   "does not add up: should hold 2, counted N" 15 (bars that now add up: 14 of the 29 lost-note bars; 7 new ones appear elsewhere)
+   "unread" 7 (bars now read), "unread note" 2, "arc to unread note" 1. Gained 13: add-up 7, "arc: tie or slur unread" 4, "unread" 2.
+   Not dynamics (dynamics diff is 0), not false clef/key words. Printed words (cresc., dimin.) unchanged.
+
+4. BRAHMS PITCHES CHANGED 113: page 10 = 66 (65 accidental 0->sharp 51, flat->natural 14, bars 190-194, all parts: the key change; + 1 other);
+   page 3 = 33 (P4 bars 51-58: 26 clef step/octave shifts + 6 'other' alto-type A-flat->D = 32 clef; + P2 bar 57 B-flat->B natural);
+   so key ~65 (expected ~74), clef ~33 (expected ~38). Neither: 14 -- single-accidental changes on pages 4,5,6,8,9,11,12,15,16(2),19(3)
+   + two with no bar (p14 F3->E-flat3, p19 E1-5->D5). Likely 2.374 unread-carry accidental / 2.373 accidental ownership; not traced.
+   Litolff 8: p6 bars 153-157 (+0->sharp x5, 2 re-spelled), p13 bar 395 F3->F-sharp3, p2 one step shift: these sit on lost-note bars.
+   Direction (new right or old right) not looked at for any.
+
+5. LITOLFF HAIRPINS: 0 in both runs because the plate prints crescendos as words ("cresc.", "dimin."; ~45 in the file); pages 7, 13, 16 show no wedge.
+   The record holds 3 wedge rows in the whole movement, all abstained (tip_unbound 2, no_page_frame 1): the reader finds nothing to write, correctly.
+
+FIX WORTH MOST: (a) Litolff page_claim by tremolo/clef and accidental claims taking whole real heads (20 notes, 3 of 6 looked at real; Sean's 1/28 rate says
+otherwise, so show him these 9 first); (b) Brahms p19/p26 arcs whose run vanished (6) and the 7 unmatched; (c) Brahms 4 chord notes (2 chords) undecided.

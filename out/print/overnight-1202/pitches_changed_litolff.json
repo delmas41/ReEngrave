@@ -1,0 +1,74 @@
+[
+{
+"page": 6,
+"part": "P3",
+"measure": "155",
+"was": "G4",
+"now": "G14",
+"t": "accidental changed (+0 -> +1)",
+"rg": "glyph/6/0/2/10/10"
+},
+{
+"page": 6,
+"part": "P3",
+"measure": "155",
+"was": "G4",
+"now": "G14",
+"t": "accidental changed (+0 -> +1)",
+"rg": "glyph/6/0/2/10/3"
+},
+{
+"page": 6,
+"part": "P3",
+"measure": "155",
+"was": "G4",
+"now": "G14",
+"t": "accidental changed (+0 -> +1)",
+"rg": "glyph/6/0/2/10/5"
+},
+{
+"page": 6,
+"part": "P4",
+"measure": "157",
+"was": "F3",
+"now": "F13",
+"t": "accidental changed (+0 -> +1)",
+"rg": "glyph/6/0/3/12/3"
+},
+{
+"page": 13,
+"part": "P11",
+"measure": "395",
+"was": "F3",
+"now": "F13",
+"t": "accidental changed (+0 -> +1)",
+"rg": "glyph/13/1/10/13/0"
+},
+{
+"page": 6,
+"part": "P3",
+"measure": "153",
+"was": "A4",
+"now": "G14",
+"t": "other",
+"rg": "glyph/6/0/2/8/2"
+},
+{
+"page": 6,
+"part": "P3",
+"measure": "153",
+"was": "F4",
+"now": "E5",
+"t": "step/octave moved (clef)",
+"rg": "glyph/6/0/2/8/6"
+},
+{
+"page": 2,
+"part": null,
+"measure": null,
+"was": "C5",
+"now": "G5",
+"t": "step/octave moved (clef)",
+"rg": "glyph/2/0/7/4/8"
+}
+]

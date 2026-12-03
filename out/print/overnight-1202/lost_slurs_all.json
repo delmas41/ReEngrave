@@ -1,0 +1,602 @@
+[
+{
+"plate": "litolff",
+"page": 3,
+"rg": "glyph/3/0/1/2/1",
+"end": "stop",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": true,
+"box": [
+816.19,
+586.865,
+838.24,
+607.34
+]
+},
+{
+"plate": "litolff",
+"page": 3,
+"rg": "glyph/3/0/4/1/4",
+"end": "start",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+669.44,
+1019.6,
+691.52,
+1038.32
+]
+},
+{
+"plate": "litolff",
+"page": 3,
+"rg": "glyph/3/0/4/2/0",
+"end": "stop",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+821.28,
+1028.56,
+842.88,
+1050.16
+]
+},
+{
+"plate": "litolff",
+"page": 10,
+"rg": "glyph/10/1/4/6/3",
+"end": "start",
+"label": "slur kept, host re-placed (pairing)",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+1392.8475,
+2661.1725,
+1414.11,
+2682.2775
+]
+},
+{
+"plate": "litolff",
+"page": 10,
+"rg": "glyph/10/1/4/7/2",
+"end": "stop",
+"label": "slur kept, host re-placed (pairing)",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+1539.2925,
+2671.725,
+1560.555,
+2692.83
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"rg": "glyph/6/1/3/3/18",
+"end": "stop",
+"label": "end host note not written (taller_than_one_head)",
+"cls3": null,
+"tie_at_place": false,
+"box": [
+2731.3828125,
+4956.78515625,
+2759.197265625,
+5027.28515625
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/0/0/4/21",
+"end": "start",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+3838.39453125,
+504.2314453125,
+3876.4423828125,
+537.48046875
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/0/0/4/20",
+"end": "start",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+3871.6435546875,
+519.3134765625,
+3910.7197265625,
+549.8203125
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/0/0/4/33",
+"end": "stop",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+3955.2802734375,
+501.4892578125,
+3992.9853515625,
+537.1376953125
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/0/0/4/13",
+"end": "stop",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+3989.21484375,
+517.9423828125,
+4026.919921875,
+551.5341796875
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/1/0/7/5",
+"end": "start",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+4203.575,
+4062.9,
+4239.05,
+4096.45
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/1/0/8/6",
+"end": "stop",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+4376.95,
+4063.725,
+4414.625,
+4096.725
+]
+},
+{
+"plate": "brahms",
+"page": 9,
+"rg": "glyph/9/0/0/6/10",
+"end": "start",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4141.4125,
+505.2775,
+4177.9275,
+536.615
+]
+},
+{
+"plate": "brahms",
+"page": 9,
+"rg": "glyph/9/0/0/6/10",
+"end": "start",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4141.4125,
+505.2775,
+4177.9275,
+536.615
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/1/1/7/10",
+"end": "start",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4236.3,
+4365.9,
+4273.425,
+4398.35
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/1/1/7/10",
+"end": "start",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4236.3,
+4365.9,
+4273.425,
+4398.35
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/1/1/8/12",
+"end": "stop",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4408.85,
+4364.525,
+4445.975,
+4396.425
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/1/1/8/12",
+"end": "stop",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4408.85,
+4364.525,
+4445.975,
+4396.425
+]
+},
+{
+"plate": "brahms",
+"page": 10,
+"rg": "glyph/10/1/1/7/16",
+"end": "start",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": true,
+"box": [
+5385.125,
+4100.125,
+5422.25,
+4130.925
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"rg": "glyph/11/0/1/0/13",
+"end": "stop",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": true,
+"box": [
+932.53125,
+813.5859375,
+972.171875,
+846.84375
+]
+},
+{
+"plate": "brahms",
+"page": 18,
+"rg": "glyph/18/0/1/0/8",
+"end": "start",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": false,
+"box": [
+1324.9609375,
+757.1181640625,
+1364.181640625,
+791.7783203125
+]
+},
+{
+"plate": "brahms",
+"page": 18,
+"rg": "glyph/18/0/1/1/10",
+"end": "stop",
+"label": "run abstained: same_pitch_accidental_unknown",
+"cls3": "run abstained: same_pitch_accidental_unknown",
+"tie_at_place": false,
+"box": [
+1640.44189453125,
+730.5849609375,
+1674.875,
+765.373046875
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"rg": "glyph/19/0/1/5/10",
+"end": "start",
+"label": "run gone in tag",
+"cls3": "run gone in tag (witness ink no longer a run)",
+"tie_at_place": true,
+"box": [
+3384.3,
+835.925,
+3421.425,
+863.975
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"rg": "glyph/19/0/1/5/10",
+"end": "start",
+"label": "run gone in tag",
+"cls3": "run gone in tag (witness ink no longer a run)",
+"tie_at_place": true,
+"box": [
+3384.3,
+835.925,
+3421.425,
+863.975
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"rg": "glyph/19/0/1/6/10",
+"end": "stop",
+"label": "run gone in tag",
+"cls3": "run gone in tag (witness ink no longer a run)",
+"tie_at_place": true,
+"box": [
+3568.225,
+835.375,
+3604.8,
+865.35
+]
+},
+{
+"plate": "brahms",
+"page": 19,
+"rg": "glyph/19/0/1/6/10",
+"end": "stop",
+"label": "run gone in tag",
+"cls3": "run gone in tag (witness ink no longer a run)",
+"tie_at_place": true,
+"box": [
+3568.225,
+835.375,
+3604.8,
+865.35
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"rg": "glyph/11/0/2/1/14",
+"end": "start",
+"label": "slur kept, host re-placed (pairing)",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+1571.025,
+1036.25,
+1611.175,
+1076.4
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"rg": "glyph/11/0/2/2/1",
+"end": "stop",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+1743.3,
+1037.625,
+1780.7,
+1072.0
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"rg": "glyph/11/0/2/2/1",
+"end": "start",
+"label": "became tie",
+"cls3": "slur became tie (same ends)",
+"tie_at_place": true,
+"box": [
+1743.3,
+1037.625,
+1780.7,
+1072.0
+]
+},
+{
+"plate": "brahms",
+"page": 11,
+"rg": "glyph/11/0/2/2/5",
+"end": "stop",
+"label": "slur kept, host re-placed (pairing)",
+"cls3": null,
+"tie_at_place": false,
+"box": [
+1938.825,
+1037.35,
+1974.575,
+1071.725
+]
+},
+{
+"plate": "brahms",
+"page": 23,
+"rg": "glyph/23/0/2/2/3",
+"end": "start",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": true,
+"box": [
+2149.4,
+1067.52,
+2187.76,
+1103.08
+]
+},
+{
+"plate": "brahms",
+"page": 23,
+"rg": "glyph/23/0/2/3/3",
+"end": "stop",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": true,
+"box": [
+2343.52,
+1067.24,
+2382.72,
+1100.28
+]
+},
+{
+"plate": "brahms",
+"page": 0,
+"rg": "glyph/0/0/5/6/2",
+"end": "start",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": false,
+"box": [
+4720.09375,
+3735.34375,
+4762.71875,
+3774.1875
+]
+},
+{
+"plate": "brahms",
+"page": 26,
+"rg": "glyph/26/0/5/0/4",
+"end": "start",
+"label": "run gone in tag",
+"cls3": "run gone in tag (witness ink no longer a run)",
+"tie_at_place": true,
+"box": [
+998.79443359375,
+1684.02978515625,
+1042.4248046875,
+1716.26123046875
+]
+},
+{
+"plate": "brahms",
+"page": 26,
+"rg": "glyph/26/0/5/1/10",
+"end": "stop",
+"label": "run gone in tag",
+"cls3": "run gone in tag (witness ink no longer a run)",
+"tie_at_place": true,
+"box": [
+1491.1275,
+1696.6975,
+1526.0925,
+1731.1075
+]
+},
+{
+"plate": "brahms",
+"page": 5,
+"rg": "glyph/5/1/9/7/7",
+"end": "start",
+"label": "slur kept, host re-placed (pairing)",
+"cls3": null,
+"tie_at_place": false,
+"box": [
+4368.55,
+6177.64,
+4408.0625,
+6211.975
+]
+},
+{
+"plate": "brahms",
+"page": 9,
+"rg": "glyph/9/0/0/7/7",
+"end": "stop",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4331.68701171875,
+504.98046875,
+4364.33935546875,
+537.31884765625
+]
+},
+{
+"plate": "brahms",
+"page": 9,
+"rg": "glyph/9/0/0/7/7",
+"end": "stop",
+"label": "became tie",
+"cls3": null,
+"tie_at_place": true,
+"box": [
+4331.68701171875,
+504.98046875,
+4364.33935546875,
+537.31884765625
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"rg": "glyph/6/1/3/2/5",
+"end": "start",
+"label": "slur kept, host re-placed (pairing)",
+"cls3": null,
+"tie_at_place": false,
+"box": [
+2450.85595703125,
+4926.87451171875,
+2491.833984375,
+4956.45263671875
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/0/5/0/21",
+"end": "stop",
+"label": "base run not matched",
+"cls3": "no base run within 40px",
+"tie_at_place": false,
+"box": [
+988.6181640625,
+1970.6083984375,
+1033.92333984375,
+2004.14599609375
+]
+}
+]

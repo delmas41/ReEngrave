@@ -1,0 +1,702 @@
+[
+{
+"plate": "litolff",
+"page": 4,
+"rg": "glyph/4/1/0/12/16",
+"part": "P1",
+"measure": "110",
+"onset": "0",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2138.875,
+2125.1075,
+2151.79,
+2212.3625
+]
+},
+{
+"plate": "litolff",
+"page": 3,
+"rg": "glyph/3/1/2/0/4",
+"part": "P4",
+"measure": "65",
+"onset": "0",
+"voice": "1",
+"value": "?",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+565.75,
+2660.025,
+587.45,
+2670.1
+]
+},
+{
+"plate": "litolff",
+"page": 4,
+"rg": "glyph/4/1/0/12/16",
+"part": "P1",
+"measure": "110",
+"onset": "0",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2138.875,
+2125.1075,
+2151.79,
+2212.3625
+]
+},
+{
+"plate": "brahms",
+"page": 23,
+"rg": "glyph/23/0/1/2/5",
+"part": "P2",
+"measure": "438",
+"onset": "0",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+1926.8925,
+798.9375,
+1956.03,
+873.03
+]
+},
+{
+"plate": "brahms",
+"page": 26,
+"rg": "glyph/26/0/1/6/6",
+"part": "P2",
+"measure": "500",
+"onset": "2",
+"voice": "1",
+"value": "quarter",
+"tag_written": true,
+"tag_as": "P2/500/3/2/1 quarter",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+4258.775,
+735.05,
+4284.9,
+804.625
+]
+},
+{
+"plate": "brahms",
+"page": 5,
+"rg": "glyph/5/1/2/7/15",
+"part": "P3",
+"measure": "95",
+"onset": "3/2",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+4366.65,
+4503.9,
+4378.2,
+4604.275
+]
+},
+{
+"plate": "brahms",
+"page": 15,
+"rg": "glyph/15/1/2/7/10",
+"part": "P3",
+"measure": "300",
+"onset": "1",
+"voice": "1",
+"value": "eighth",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+3643.49,
+4373.02,
+3677.24,
+4422.43
+]
+},
+{
+"plate": "brahms",
+"page": 24,
+"rg": "glyph/24/1/3/7/1",
+"part": "P4",
+"measure": "472",
+"onset": "1/2",
+"voice": "1",
+"value": "eighth",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+4661.95,
+4860.075,
+4700.45,
+4915.075
+]
+},
+{
+"plate": "brahms",
+"page": 18,
+"rg": "glyph/18/0/4/6/12",
+"part": "P5",
+"measure": "344",
+"onset": "3/2",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+5153.1884765625,
+1468.2919921875,
+5170.775390625,
+1572.83642578125
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/0/7/4/0",
+"part": "P8",
+"measure": "42",
+"onset": "7/2",
+"voice": "1",
+"value": "eighth",
+"tag_written": true,
+"tag_as": "P8/42/3/1 eighth",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+2557.925,
+2165.35,
+2590.375,
+2218.15
+]
+},
+{
+"plate": "brahms",
+"page": 24,
+"rg": "glyph/24/1/8/0/4",
+"part": "P9",
+"measure": "465",
+"onset": "2",
+"voice": "1",
+"value": "quarter",
+"tag_written": true,
+"tag_as": "P9/465/3/2/1 quarter",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+1215.275390625,
+5991.306640625,
+1240.79296875,
+6071.0
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/0/9/1/0",
+"part": "P10",
+"measure": "9",
+"onset": "3",
+"voice": "1",
+"value": "eighth",
+"tag_written": true,
+"tag_as": "P10/9/5/2/1 eighth",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+2398.3603515625,
+2769.724609375,
+2431.7744140625,
+2820.48828125
+]
+},
+{
+"plate": "brahms",
+"page": 1,
+"rg": "glyph/1/1/8/2/19",
+"part": "P10",
+"measure": "17",
+"onset": "2",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2450.22412109375,
+5985.98779296875,
+2465.84765625,
+6081.00439453125
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/0/9/5/12",
+"part": "P10",
+"measure": "43",
+"onset": "0",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"narrowed",
+"rest_holds_a_stem"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2690.2475,
+2636.6925,
+2731.04,
+2737.7025
+]
+},
+{
+"plate": "brahms",
+"page": 3,
+"rg": "glyph/3/0/9/8/10",
+"part": "P10",
+"measure": "46",
+"onset": "5/2",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+4435.9175,
+2627.535,
+4450.07,
+2739.09
+]
+},
+{
+"plate": "brahms",
+"page": 26,
+"rg": "glyph/26/0/8/8/13",
+"part": "P10",
+"measure": "502",
+"onset": "7/2",
+"voice": "1",
+"value": "eighth",
+"tag_written": true,
+"tag_as": "P10/502/5/2/1 eighth",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+5420.475,
+2451.775,
+5454.3,
+2506.5
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"rg": "glyph/6/0/8/3/2",
+"part": "P11",
+"measure": "101",
+"onset": "1/2",
+"voice": "1",
+"value": "eighth",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+2511.0925,
+2765.525,
+2544.8825,
+2819.2075
+]
+},
+{
+"plate": "brahms",
+"page": 6,
+"rg": "glyph/6/0/9/3/10",
+"part": "P12",
+"measure": "101",
+"onset": "0",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2432.325,
+3033.0,
+2446.9,
+3139.15
+]
+},
+{
+"plate": "brahms",
+"page": 16,
+"rg": "glyph/16/0/11/4/17",
+"part": "P12",
+"measure": "309",
+"onset": "2",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"claimed_by:page_claim"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+2658.1,
+2994.775,
+2671.85,
+3031.35
+]
+},
+{
+"plate": "brahms",
+"page": 8,
+"rg": "glyph/8/0/9/4/13",
+"part": "P13",
+"measure": "141",
+"onset": "1",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2518.3675,
+3175.9975,
+2532.52,
+3286.165
+]
+},
+{
+"plate": "brahms",
+"page": 5,
+"rg": "glyph/5/0/13/2/10",
+"part": "P14",
+"measure": "82",
+"onset": "2",
+"voice": "1",
+"value": "quarter",
+"tag_written": false,
+"tag_as": "",
+"tag_q": {
+"rest_is_not_a_rest": [
+"narrowed",
+"rest_holds_a_stem"
+],
+"duration": [
+"abstained",
+"taller_than_one_rest"
+]
+},
+"box": [
+2251.0875,
+3561.4725,
+2276.1575,
+3657.3925
+]
+},
+{
+"plate": "brahms",
+"page": 5,
+"rg": "glyph/5/1/13/1/6",
+"part": "P14",
+"measure": "89",
+"onset": "0",
+"voice": "1",
+"value": "eighth",
+"tag_written": true,
+"tag_as": "P14/89/1/2/1 eighth",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+1445.775,
+7068.95,
+1479.05,
+7132.475
+]
+},
+{
+"plate": "brahms",
+"page": 24,
+"rg": "glyph/24/0/13/6/1",
+"part": "P14",
+"measure": "462",
+"onset": "3/2",
+"voice": "1",
+"value": "eighth",
+"tag_written": true,
+"tag_as": "P14/462/1/2/1 eighth",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+4032.225,
+3668.0175,
+4060.2525,
+3716.3025
+]
+},
+{
+"plate": "brahms",
+"page": 26,
+"rg": "glyph/26/0/12/1/2",
+"part": "P14",
+"measure": "495",
+"onset": "2",
+"voice": "1",
+"value": "quarter",
+"tag_written": true,
+"tag_as": "P14/495/3/2/1 quarter",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+1751.7,
+3412.1575,
+1785.555,
+3495.685
+]
+},
+{
+"plate": "brahms",
+"page": 4,
+"rg": "glyph/4/1/3/8/5",
+"part": "P4",
+"measure": "79",
+"onset": "0",
+"voice": "1",
+"value": "eighth",
+"tag_written": true,
+"tag_as": "P4/79/1/2/1 eighth",
+"tag_q": {
+"rest_is_not_a_rest": [
+"decided",
+"rest"
+],
+"duration": [
+"decided",
+"rest_class"
+]
+},
+"box": [
+5090.795,
+4886.0175,
+5122.1325,
+4937.52
+]
+}
+]
