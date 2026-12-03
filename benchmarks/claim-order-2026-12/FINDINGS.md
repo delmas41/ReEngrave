@@ -1499,7 +1499,7 @@ Branch `lane-2.378-s5b` (from `origin/lane-2.378-land-on` c6e0962ef, with `lane-
 
 **What gives up ink (counted pages only).**
 - Litolff: 14 dynamics, 27 strokes (25 to a stem box, 2 to a beam box). No direction word or instrument name gives up anything.
-- Brahms p5, p8: 1 direction word (`pp cresc. molto`, 2 strokes to a beam box, 29 letters kept) and 3 dynamics (7 strokes: 5 stems, 1 head... see crops). Brahms p0 (context, uncounted): `FF -F` gives up 2 strokes to heads.
+- Brahms p5, p8: 1 direction word (`pp cresc. molto`, 2 strokes to a beam box, 29 letters kept) and 3 dynamics (7 strokes: 6 to stem boxes, 1 to a head box). Brahms p0 (context, uncounted): `FF -F` gives up 2 strokes to heads.
 - Where the ink went: every one of the 27 Litolff and 7 Brahms dynamic give-ups lies wholly inside the dynamic's KEPT rectangle, so the register's by-ink area rule (`ink_owner.area_claims_by_ink`, fenced) can still hold it for the dynamic; only `stroke_owner._areas` lets go. Of the cell strokes linked to the given-up page strokes: Litolff 28 (OFF: all owned by the word; ON: 18 owned by something else, 10 owned by no one), Brahms 15 (5 owned by something else, 10 by no one). Whether a note reader then reads the 20 unowned strokes is NOT shown by the records. For the one direction word the filed rectangle (5d) holds none of the given-up strokes (`yielded_inside_filed_area` empty).
 - Words that name no ink: none new. Litolff 27 and Brahms 47 direction-word fragments name no letter and file a 2 px box, identical in the OFF arm (5d, not this rule). Brahms p23 `a 2` is not on these pages.
 
