@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **593 rule exits** are sorted (628 declared reasons on 64 decisions, less 69 positive exits and 64 stubs, plus 29 EVALUATE/INFER/post-pass rules and 69 guard modules): **186 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **177 OTHER** (D), **108 UNSURE** (U).
+1. **598 rule exits** are sorted (628 declared reasons on 64 decisions, less 69 positive exits and 64 stubs, plus 29 EVALUATE/INFER/post-pass rules and 74 guard modules): **186 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **177 OTHER** (D), **113 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **108 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **113 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -349,6 +349,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `claim_final.py` | U | NOT YET CLASSIFIED | - | open |
 | `claim_order.py` | U | NOT YET CLASSIFIED | - | open |
 | `claim_order_bench.py` | U | NOT YET CLASSIFIED | - | open |
+| `claim_order_marks.py` | U | NOT YET CLASSIFIED | - | open |
 | `claim_order_replay.py` | U | NOT YET CLASSIFIED | - | open |
 | `claims.py` | C | the claimed-area register: who owns which ink (clef, leading column, key, meter) | 2.181 | retires with 2.205 |
 | `clef_pagewide.py` | U | NOT YET CLASSIFIED | - | open |
@@ -364,6 +365,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `head_hole_position.py` | U | NOT YET CLASSIFIED | - | open |
 | `head_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `head_oval.py` | C | does a notehead box hold a head-shaped oval? (boxes at a bar's left edge were tie ends or barlines) | Sean 2026-10-17 (2.164) | retires with 2.205 |
+| `header_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_attachment.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_owner.py` | U | NOT YET CLASSIFIED | - | open |
 | `key_header_ink.py` | U | NOT YET CLASSIFIED | - | open |
@@ -385,6 +387,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `page_ledger.py` | U | NOT YET CLASSIFIED | - | open |
 | `page_marks.py` | C | cells are views, the page is the ledger: boxes of one family from two padded cells on the same page ink are ONE page mark (records ids, decides nothing yet) | Sean 2026-10-30 (2.240 crops 2, 3) | open: step 2 (one owner per page mark) reads it |
 | `page_owner.py` | A | one owner staff per page mark: the staff's own lines, then the ledger lines, the stem a second witness, never nearness; arcs and hairpins read page-wide once (records, decides nothing yet) | Sean 2026-10-28/30 (2.216 option B; 2.240 step-1 tiles) | open: step 3 retires the cell-copy rules where it agrees, on tiles |
+| `page_pass.py` | U | NOT YET CLASSIFIED | - | open |
 | `page_stems.py` | U | NOT YET CLASSIFIED | - | open |
 | `page_strokes.py` | C | the PAGE stroke map: the cell finders on one raster assembled from each staff's erased band + the page, barline columns carved out first; records, decides nothing | Sean 2026-11-03 (2.260a M2) | open: M3 / M4 read it |
 | `page_tremolo.py` | U | NOT YET CLASSIFIED | - | open |
@@ -396,6 +399,8 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stem_strokes.py` | U | NOT YET CLASSIFIED | - | open |
 | `stroke_map.py` | U | NOT YET CLASSIFIED | - | open |
 | `symbol_size.py` | U | NOT YET CLASSIFIED | - | open |
+| `word_ink.py` | U | NOT YET CLASSIFIED | - | open |
+| `word_ink_5c.py` | U | NOT YET CLASSIFIED | - | open |
 | `adjudicators/aug_dot_join.py` | A | a dot seen beside a note must not leave it written plain | Sean 2026-10-14 (2.127) | kept |
 | `adjudicators/claim_final.py` | U | NOT YET CLASSIFIED | - | open |
 | `adjudicators/claimed_by.py` | C | the ONE consult of the claimed-area register: a head or rest box on ink a clef / leading column / key already owns is refused | Sean 2026-10-20 claimed-area plan (2.181, default ON) | retires with 2.205 |
@@ -443,6 +448,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`claim_final.py`**: not classified.
 - **`claim_order.py`**: not classified.
 - **`claim_order_bench.py`**: not classified.
+- **`claim_order_marks.py`**: not classified.
 - **`claim_order_replay.py`**: not classified.
 - **`clef_pagewide.py`**: not classified.
 - **`conservation.py`**: not classified.
@@ -451,6 +457,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`head_extent.py`**: not classified.
 - **`head_hole_position.py`**: not classified.
 - **`head_ink.py`**: not classified.
+- **`header_ink.py`**: not classified.
 - **`ink_attachment.py`**: not classified.
 - **`ink_owner.py`**: not classified.
 - **`key_header_ink.py`**: not classified.
@@ -461,6 +468,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`page_arcs.py`**: not classified.
 - **`page_heads.py`**: not classified.
 - **`page_ledger.py`**: not classified.
+- **`page_pass.py`**: not classified.
 - **`page_stems.py`**: not classified.
 - **`page_tremolo.py`**: not classified.
 - **`second_hollow.py`**: a SECOND detector at GATHER for hollow heads only.
@@ -468,6 +476,8 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`stem_strokes.py`**: not classified.
 - **`stroke_map.py`**: not classified.
 - **`symbol_size.py`**: not classified.
+- **`word_ink.py`**: not classified.
+- **`word_ink_5c.py`**: not classified.
 - **`adjudicators/claim_final.py`**: not classified.
 
 ## How this page stays true

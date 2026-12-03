@@ -1,0 +1,61 @@
+{
+ "pairs": {
+  "cv_claimed_register:claimed_area:barline": {
+   "old": 644,
+   "new": 644,
+   "equal": true
+  },
+  "cv_claimed_register:claimed_area:clef": {
+   "old": 88,
+   "new": 88,
+   "equal": true
+  },
+  "cv_claimed_register:claimed_area:leading_column": {
+   "old": 28,
+   "new": 28,
+   "equal": true
+  },
+  "cv_key_object:claimed_area:key_signature": {
+   "old": 30,
+   "new": 30,
+   "equal": true
+  },
+  "cv_key_signature_claim:claimed_area:key_signature": {
+   "old": 20,
+   "new": 20,
+   "equal": true
+  }
+ },
+ "all_equal": true,
+ "rows_old": 810,
+ "rows_new": 810,
+ "rows_kept_verbatim": 810,
+ "rows_new_ids": 0,
+ "seconds": {
+  "load": 10.4,
+  "detections": 0.0,
+  "stroke_maps": 10.3,
+  "pass_a": 25.3,
+  "pass_b": 22.5,
+  "total": 70.4
+ },
+ "called": [
+  "gather_barline_claim",
+  "gather_meter_object",
+  "gather_clef_pagewide",
+  "gather_claimed_register",
+  "gather_key_signature_claim",
+  "gather_key_object",
+  "gather_clef_slot_claim"
+ ],
+ "clef_seed_reread": false,
+ "step_seconds": {
+  "gather_barline_claim": 0.83,
+  "gather_meter_object": 1.05,
+  "gather_clef_pagewide": 14.02,
+  "gather_claimed_register": 0.47,
+  "gather_key_signature_claim": 0.27,
+  "gather_key_object": 0.96,
+  "gather_clef_slot_claim": 0.0
+ }
+}

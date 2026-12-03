@@ -9,6 +9,21 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
+STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
+
+## 2026-12-02 -- ROADMAP 2.378 landing: `OMR_HEADER_OWN_INK` and `OMR_GATHER_LEDGER` default ON; `OMR_WORD_OWN_INK` built, OFF
+
+Sean: *"Yes. Run it."* (land on if clean), then *"Short Check"*. Landed from `lane-2.378-land-final` (48cb0081e): clef, key and time
+signature each name their own ink and the next reads what is left, in page order (stages 4c/4e/4f); the page-wide readers run from ONE
+driver off the one claim list with one ledger of what is left (6a, `page_pass.py`); the list says which claimants are one mark read
+twice (6b); `key_change` (2.380) and barline-ink-first (2.376) merged in without collision. Short check, Litolff 2/4/8 and Brahms 5/8,
+header + driver ON against OFF: judged right->wrong 0 (227 + 226); Brahms file unchanged; Litolff notes -2 (both the ball of a mid-bar
+bass clef), ties +1, words +1, one new red bar (p2 bar 37, honestly a beat short), dynamics unchanged. Fast tier on the merged tree
+12070 passed. `OMR_WORD_OWN_INK` (stage 5 + fixes 5c metronome note / instrument-name claim, 5d every word files its letters' bounds)
+stays OFF: with it ON a rest is read on letters fused with a sharp (Litolff p8) and a Brahms p5 slur is lost. NOT measured: a whole
+movement; Brahms beyond p5/p8. Record: `benchmarks/claim-order-2026-12/FINDINGS.md` "Landing run".
+
 ## 2026-12-02 -- ROADMAP 2.376 r2 landing: `OMR_BARLINE_INK_FIRST` default ON
 
 The barline claims its ink (rule, double bar's second rule, repeat dots) before the page-wide clef reader runs, so a bass clef standing against a barline is read as a clef instead of refused. Brahms p3/p10/p25 OFF vs ON: 0 notes lost, judged right->wrong 0, red bars 44->44, p3 33 and p10 5 pitches re-pitched, 22 blue marks cleared, p25 unchanged. Default test flipped (`test_barline_ink_first_2_376.py`), flags doc rows ON, claim-order gap text updated. Owed: no frozen-sample run; `OMR_HEADER_OWN_INK` on `integ-2.378-overnight` must merge this; p10 s1 bar numbers 40/41 twice in P4 (also with the flag OFF).

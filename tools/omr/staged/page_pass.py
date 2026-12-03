@@ -1,0 +1,321 @@
+"""ROADMAP 2.378 stage 6a -- ONE DRIVER FOR THE PAGE-WIDE CLAIMS, AND THE LEDGER IT FILLS (STAGED GATHER; flag `OMR_GATHER_LEDGER`, default OFF).
+
+    benchmarks/claim-order-2026-12/FINDINGS.md "Stage 6 design" lane 6a, and "Stage 6a".
+
+Sean (2026-12-01): "what we need is the ability to have everything access the information and read it and then be able to move them around to see which
+order they should be in"; "all readers get the info they need in the correct order"; and the page is not re-read for each symbol.
+
+THE CAUSE. The order the page-wide readers run in was the order of call lines inside `gather.gather()`; the written list `claim_order.CLAIM_ORDER` only DESCRIBED it
+and a check compared the two. A reader could not be moved without editing `gather()`, and the one-page replay had to be taught every lane by hand (stages 4c, 4e and 5
+each edited `claim_order_replay.run_pass`). Here the order is the list, once: `run_page_pass` makes the calls in the order the list gives, and BOTH `gather.gather()`
+(under the flag) and the replay call it.
+
+THE RULE, as a musician says it. Every reader on the page-wide pass is handed the same page and the same running list of ink already held (`page_ledger.GatherLedger`);
+a reader that claims ink adds it to the list at once, so the next reader sees it. NEVER: a reader edits another's entry; a staff line or a barline's label becomes an owner;
+the order lives in two places.
+
+WHAT IS HERE.
+  `Step`        one reader function the pass calls: a CLAIM step (a `CLAIM_ORDER` claimant's reader, several claimants to one function where the code is one function:
+                `gather_page_claims` files the word AND the bracket) or a FIND step (reads, claims nothing: the meter's three header readers, the margin labels, the direction
+                words). What a step is called with is `CALLS`: data about HOW, never about WHEN.
+  `plan(order)` the steps in the order the list gives: the claim steps follow `order` (default: `claim_order.CLAIM_ORDER`'s, or `HEADER_ORDER_WITH`'s under
+                `OMR_HEADER_OWN_INK`; with `OMR_CLAIM_ORDER_FILE` set, that file), the finds stand where `FIND_PLACE` says. It REFUSES (`OrderRefused`, both names in the
+                message) an order that runs a step before something it needs: a hard need (`Claimant.needs` naming another claimant; a find the step reads) always; an
+                ask (`Claimant.asks`: a claim row it consults) only where the order ADDS a gap the written list does not already have (the accepted gaps stay accepted).
+  `run_page_pass(ctx, ...)` calls the plan, hooks `header_ink.after` after each step (a no-op with its flag OFF), and with `OMR_GATHER_LEDGER` ON fills the ledger after each
+                step. NOTHING READS THE LEDGER (stage 6a): the record is the same with the flag ON or OFF.
+
+WHICH STEPS ARE ON THE DRIVER (and which are left on a plain call line, and why: FINDINGS "Stage 6a"). On: the five prelude finds, the header block (time signature, clef,
+register, key claim, key object, clef slot), the margin labels and direction words, the word / bracket claim, the claim names, the page rests, the tremolo slashes, the missed
+accidentals, the page head claims, the stems, the beams and the page arcs. `gather_barline_claim` is a step the REPLAY runs; `gather()` leaves it on its own call line (it runs
+before the detector, the columns and the page map exist: `early`). Left off: the slur trace and its claim (the trace ERASES its stroke from the cell raster that every cell reader
+after it reads), the hairpin read and claim (between cell readers), and every detector-box family (decided at the settle, not at GATHER).
+
+2.380 (a key change printed mid-staff) adds one entry here: a CLAIM step `gather_key_change` after `gather_key_object` (see `CALLS`; its claimant goes in `claim_order.CLAIM_ORDER`).
+2.373 plugs its box-family claims into `GatherLedger.box_family_hook`, not here.
+"""
+from __future__ import annotations
+
+import os
+import time
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+
+DERIVED_CHECK = False
+ENV = "OMR_GATHER_LEDGER"
+#: where the ledger rides to the readers that will ask it (set by `run_page_pass` with the flag ON; never saved)
+LEDGER_ATTR = "gather_ledger"
+
+
+def ledger_enabled() -> bool:
+    """`OMR_GATHER_LEDGER` (ROADMAP 2.378 stage 6a), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+class OrderRefused(ValueError):
+    """An order that runs a step before something it needs. The message names both."""
+
+
+@dataclass
+class Ctx:
+    """What every step is handed: the page and the readers' common inputs. `page_map` is the page stroke map (None where it was not built); `one_heads` the page head read."""
+    log: Any
+    pws: Any
+    cells: Sequence[Any]
+    local: Dict[int, Tuple[int, int]]
+    detections: Dict[str, List[Any]]
+    stroke_cells: Any = None
+    dossier: Any = None
+    sources: Optional[Dict[str, str]] = None
+    roster: Any = None
+    work_id: Optional[str] = None
+    pdf_path: Any = None
+    surya_fallback: bool = False
+    ocr_fallback: bool = False
+    page_map: Any = None
+    one_heads: Any = None
+    progress: bool = False
+
+
+def _g(name: str) -> Callable[..., Any]:
+    from . import gather as G
+    return getattr(G, name)
+
+
+def _m(mod: str, fn: str) -> Callable[..., Any]:
+    import importlib
+    return getattr(importlib.import_module("%s.%s" % (__package__, mod)), fn)
+
+
+# How each step is CALLED: the arguments `gather.gather()` passes today (one line each; the order is NOT here). A new reader on the pass is one entry here and one claimant in CLAIM_ORDER.
+CALLS: Dict[str, Callable[[Ctx], None]] = {
+    "gather_barline_claim": lambda c: _g("gather_barline_claim")(c.log, c.pws, c.cells, c.local),
+    "gather_clef_seed": lambda c: _g("gather_clef_seed")(c.log, c.cells, c.local, dossier=c.dossier, sources=c.sources or {}),
+    "gather_key_signature": lambda c: _g("gather_key_signature")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_meter": lambda c: _g("gather_meter")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_meter_at_bars": lambda c: _g("gather_meter_at_bars")(c.log, c.cells, c.local, c.detections),
+    "gather_meter_ocr_at_bars": lambda c: _g("gather_meter_ocr_at_bars")(c.log, c.cells, c.local, c.detections),
+    "gather_meter_object": lambda c: _g("gather_meter_object")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_clef_pagewide": lambda c: _g("gather_clef_pagewide")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
+    "gather_claimed_register": lambda c: _g("gather_claimed_register")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
+    "gather_key_signature_claim": lambda c: _g("gather_key_signature_claim")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_key_object": lambda c: _g("gather_key_object")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_key_change": lambda c: _g("gather_key_change")(c.log, c.pws, c.cells, c.local, c.detections),             # ROADMAP 2.380 (landed ON 2026-12-02): after the header key object
+    "gather_clef_slot_claim": lambda c: _g("gather_clef_slot_claim")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
+    "gather_margin_labels": lambda c: _g("gather_margin_labels")(c.log, c.pws, c.cells, c.local, pdf_path=c.pdf_path, surya_fallback=c.surya_fallback, ocr_fallback=c.ocr_fallback),
+    "gather_direction_words": lambda c: _g("gather_direction_words")(c.log, c.pws, c.cells, c.local, c.detections, roster=c.roster, work_id=c.work_id),
+    "gather_page_claims": lambda c: _g("gather_page_claims")(c.log, c.pws, c.cells, c.local, c.detections, progress=c.progress, page_map=c.page_map),
+    "gather_page_claim_names": lambda c: _m("page_claim_names", "gather_page_claim_names")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),
+    "gather_page_claim_boxes": lambda c: _m("page_claim_names", "gather_page_claim_boxes")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
+    "gather_page_tremolo": lambda c: _m("page_tremolo", "gather_page_tremolo")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
+    "gather_page_accidental_ink": lambda c: _m("page_accidental_ink", "gather_page_accidental_ink")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
+    "file_one_claims": lambda c: _m("page_heads", "file_one_claims")(c.log, c.pws, c.one_heads, progress=c.progress),
+    "gather_page_stems": lambda c: _m("page_stems", "gather_page_stems")(c.log, c.pws, c.cells, c.local, c.page_map, c.one_heads, c.detections, progress=c.progress),
+    "gather_page_beams": lambda c: _m("page_beams", "gather_page_beams")(c.log, c.pws, c.cells, c.local, c.page_map, c.detections, progress=c.progress),
+    "gather_page_arcs": lambda c: _m("page_arcs", "gather_page_arcs")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),
+}
+
+#: FIND steps (read, claim nothing) and where each stands. "first" = the prelude, in this table's order (they read the raster and the detector's boxes, no claim row);
+#: ("before", step) = immediately before that step. A find is not in `CLAIM_ORDER`; its place is data HERE and `test_page_pass_2_378_s6a` pins it to `gather.gather()`'s call lines.
+FIND_PLACE: Dict[str, Any] = {
+    "gather_clef_seed": "first",
+    "gather_key_signature": "first",
+    "gather_meter": "first",
+    "gather_meter_at_bars": "first",
+    "gather_meter_ocr_at_bars": "first",
+    "gather_margin_labels": ("before", "gather_page_claims"),
+    "gather_direction_words": ("before", "gather_page_claims"),
+}
+#: the finds a claim step READS the rows of (a true dependency, checked against the readers' `log.rows(Q.X)` calls: `gather_meter_object` reads the meter template / OCR rows;
+#: `gather_page_claims` reads the direction words and the margin labels). The per-cell key reader and the clef seed are read by nothing on the pass (ADJUDICATE reads them).
+NEEDS_FIND: Dict[str, Tuple[str, ...]] = {
+    "gather_meter_object": ("gather_meter", "gather_meter_at_bars", "gather_meter_ocr_at_bars"),
+    "gather_page_claims": ("gather_margin_labels", "gather_direction_words"),
+}
+#: a step that `gather.gather()` does NOT call through the driver: it runs earlier on its own call line (the replay runs it, in its place in the order)
+EARLY: Tuple[str, ...] = ("gather_barline_claim",)
+#: the steps the replay can re-run from a saved slice and the page (FINDINGS "Stage 6a"): the barline claim and the header block, and the clef seed where the slice holds its rows.
+#: Everything else needs the OCR, the detector or the arc trace's erase (finds), or the page head read (memory only), and keeps its saved rows.
+REPLAYABLE: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim",
+                               "gather_key_object", "gather_clef_slot_claim")
+
+
+@dataclass(frozen=True)
+class Step:
+    name: str
+    kind: str                                   # "claim" | "find"
+    claimants: Tuple[str, ...] = ()
+
+
+def _co() -> Any:
+    from . import claim_order as CO
+    return CO
+
+
+def claim_steps() -> Dict[str, Step]:
+    """The claim steps, derived from `CLAIM_ORDER`: one per reader function on the driver, with the claimants that file through it."""
+    CO = _co()
+    out: Dict[str, List[str]] = {}
+    for c in CO.CLAIM_ORDER:
+        if c.reader in CALLS and c.reader not in FIND_PLACE:
+            out.setdefault(c.reader, []).append(c.name)
+    return {k: Step(k, "claim", tuple(v)) for k, v in out.items()}
+
+
+def default_names() -> List[str]:
+    """The claimant names in the order a default run reads them: `CLAIM_ORDER`'s, with the header claimants in `HEADER_ORDER_WITH`'s order (in the slots they hold) where
+    `OMR_HEADER_OWN_INK` is ON; `OMR_CLAIM_ORDER_FILE`, when set, replaces all of it (an explicit order is taken literally)."""
+    CO = _co()
+    path = os.environ.get(CO.ENV_ORDER, "").strip()
+    if path:
+        return [c.name for c in CO.load_order_file(path)]
+    return written_names()
+
+
+def written_names() -> List[str]:
+    """`default_names()` without any order file: the written list as a default run reads it (the baseline an order's gaps are measured against)."""
+    CO = _co()
+    names = list(CO.NAMES)
+    flag, seq, _asks = CO.HEADER_ORDER_WITH
+    if _flag_on(flag):
+        slots = sorted(names.index(n) for n in seq)
+        for slot, n in zip(slots, seq):
+            names[slot] = n
+    return names
+
+
+def _flag_on(spec: str) -> bool:
+    import importlib
+    mod, _, fn = spec.partition(":")
+    m = importlib.import_module(mod if mod.startswith("tools.") else "%s.%s" % (__package__, mod))
+    return bool(getattr(m, fn)())
+
+
+def _asked_owners(c: Any) -> Tuple[str, ...]:
+    CO = _co()
+    flag, _seq, asks = CO.HEADER_ORDER_WITH
+    if c.name in asks and _flag_on(flag):
+        return tuple(asks[c.name])
+    return tuple(c.asks)
+
+
+def plan(order: Optional[Sequence[str]] = None, *, check: bool = True) -> List[str]:
+    """The step names in the order a run makes its calls. `order` = claimant names (default: `default_names()`). Raises `OrderRefused` where a step would run before something it needs."""
+    names = list(default_names() if order is None else order)
+    out = _plan_of(names)
+    if check:
+        _check(out, names)
+    return out
+
+
+def _plan_of(names: Sequence[str]) -> List[str]:
+    """The steps for the claimant order `names`, finds placed; no need check."""
+    CO = _co()
+    unknown = [n for n in names if n not in CO.NAMES]
+    if unknown:
+        raise OrderRefused("the order names %s, which CLAIM_ORDER does not list" % unknown)
+    steps = claim_steps()
+    by_claimant = {n: s for s, st in steps.items() for n in st.claimants}
+    proj = [by_claimant[n] for n in names if n in by_claimant]           # the driven claimants, in the order given
+    seq: List[str] = []
+    for s in proj:
+        if s in seq:
+            if seq[-1] != s:
+                raise OrderRefused("%s files %s in ONE call; the order puts another reader between them, which this driver cannot do (name them together)"
+                                   % (s, " and ".join(steps[s].claimants)))
+            continue
+        seq.append(s)
+    out: List[str] = [f for f, where in FIND_PLACE.items() if where == "first"]
+    for s in seq:
+        out += [f for f, where in FIND_PLACE.items() if isinstance(where, tuple) and where[1] == s]
+        out.append(s)
+    return out
+
+
+def _needs(step: str, steps: Dict[str, Step]) -> List[Tuple[str, str, str]]:
+    """`[(needed step, kind "hard"|"ask", why)]` of one claim step."""
+    CO = _co()
+    out: List[Tuple[str, str, str]] = []
+    for f in NEEDS_FIND.get(step, ()):
+        out.append((f, "hard", "it reads the rows of %s" % f))
+    by_claimant = {n: s for s, st in steps.items() for n in st.claimants}
+    ent = {c.name: c for c in CO.CLAIM_ORDER}
+    owner_claimants: Dict[str, List[str]] = {}
+    for c in CO.CLAIM_ORDER:
+        if c.reader in CALLS and c.reader not in FIND_PLACE:
+            for o in c.owners:
+                owner_claimants.setdefault(o, []).append(c.name)
+    if step in steps:
+        for n in steps[step].claimants:
+            c = ent[n]
+            for need in c.needs:
+                if need in by_claimant and by_claimant[need] != step:
+                    out.append((by_claimant[need], "hard", "%s needs %s" % (n, need)))
+            for o in _asked_owners(c):
+                for cn in owner_claimants.get(o, ()):
+                    if by_claimant[cn] != step:
+                        out.append((by_claimant[cn], "ask", "%s asks the %s claim (%s)" % (n, o, cn)))
+    return out
+
+
+def violations(seq: Sequence[str]) -> List[Tuple[str, str, str, str]]:
+    """`[(step, needed step, kind, why)]` where `step` stands in `seq` BEFORE a step it needs. A needed step that is not in `seq` is satisfied (it ran earlier, or is not on the pass)."""
+    steps = claim_steps()
+    pos = {s: i for i, s in enumerate(seq)}
+    out: List[Tuple[str, str, str, str]] = []
+    for s in seq:
+        for need, kind, why in _needs(s, steps):
+            if need in pos and pos[need] > pos[s]:
+                out.append((s, need, kind, why))
+    return out
+
+
+def _check(seq: Sequence[str], names: Sequence[str]) -> None:
+    base = {(s, n) for s, n, k, _w in violations(_plan_of(written_names())) if k == "ask"}
+    steps = claim_steps()
+    for s, need, kind, why in violations(seq):
+        if kind == "ask" and (s, need) in base:
+            continue                                       # a gap the written list already has (an accepted gap): stays accepted, never added to
+        word = "needs" if kind == "hard" else "asks the claim of"
+        raise OrderRefused("this order runs %s (%s) BEFORE %s, which it %s: %s%s" % (
+            s, "+".join(steps[s].claimants) if s in steps else "a find", need, word, why,
+            "" if kind == "hard" else " (the written list's own order does not have this gap)"))
+
+
+@dataclass
+class PassResult:
+    called: List[str] = field(default_factory=list)
+    ledger: Any = None
+    seconds: Dict[str, float] = field(default_factory=dict)
+    note: str = ""
+
+
+def run_page_pass(ctx: Ctx, order: Optional[Sequence[str]] = None, *, only: Optional[Set[str]] = None, early: bool = False) -> PassResult:
+    """Make the page-wide calls in the order the list gives (`plan`). `only` = run just these steps (the replay: the others keep their saved rows); `early` False = leave
+    the `EARLY` steps to their own call line (`gather()`), True = run them in their place (the replay). After each step: `header_ink.after` (a no-op with its flag OFF) and,
+    with `OMR_GATHER_LEDGER` ON and a page map, `GatherLedger.absorb`. Returns what was called, the ledger and the seconds each step took."""
+    from . import header_ink as HI
+    seq = plan(order)
+    res = PassResult()
+    if ledger_enabled():
+        if ctx.page_map is None:
+            res.note = "no page map: no ledger"
+        else:
+            from . import page_ledger as PL
+            res.ledger = PL.GatherLedger(ctx.page_map, int(getattr(getattr(ctx.pws, "page", None), "page_index", 0)))
+            res.ledger.absorb(ctx.log, "before the pass")
+            try:
+                setattr(ctx.pws, LEDGER_ATTR, res.ledger)          # memory only, like the page map `header_ink.attach` hands on: the readers to come ask it (`pws.<LEDGER_ATTR>.left(rect)`)
+            except Exception:
+                pass
+    for s in seq:
+        if (not early and s in EARLY) or (only is not None and s not in only):
+            continue
+        t0 = time.time()
+        CALLS[s](ctx)
+        HI.after(ctx.log, ctx.pws, s)                       # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK; nothing with it OFF): the reader's READ areas name their own page strokes
+        if res.ledger is not None:
+            res.ledger.absorb(ctx.log, s)
+        res.called.append(s)
+        res.seconds[s] = round(time.time() - t0, 2)
+    return res

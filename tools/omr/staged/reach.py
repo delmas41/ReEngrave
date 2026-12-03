@@ -376,6 +376,13 @@ STAGE_OF_FILE = {
     "page_accidental_ink.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_claim_names.py": "GATHER",
+    # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
+    "header_ink.py": "GATHER",
+    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
+    "page_pass.py": "GATHER",
+    # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default OFF): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
+    "word_ink.py": "GATHER",
+    "word_ink_5c.py": "GATHER",
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",
@@ -509,6 +516,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.378 stage 4b. The one-page replay: re-runs the barline claim and the page-wide header readers on ONE saved page into a scratch record and hands it to
     # the bench's reporter; test tooling only -- the pipeline never imports it, it names no quantity of its own and changes no default.
     "claim_order_replay.py",
+    # ROADMAP 2.378 stage 6b. One mark read twice, told apart from two different marks meeting: a count of the candidates a saved page settle dump lists, by `claim_order.same_mark`;
+    # test tooling -- the pipeline never imports it, it files no row, names no quantity and decides nothing.
+    "claim_order_marks.py",
     # ROADMAP 2.277. Claimed ink is final: the PURE measurement (the share of a box's own ink another claim holds; copies by position as one mark);
     # files no row, names no quantity, decides nothing (the stroke owner records it, the precision rules read it).
     "claim_final.py",
