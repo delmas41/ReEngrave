@@ -628,6 +628,19 @@ def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def no_stem_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF): a decided quarter of a BLACK head whose stem reader (`head_stem`) abstained
+    (no stem found for the head) is written GUESSED (blue, the eighth beside it), value unchanged -- the pure rule is `rhythm.no_stem_found_guess`.
+    Applied here because the stem verdict is filed after the duration. None with the flag OFF."""
+    from .adjudicators import rhythm as _R
+    if not _R.no_stem_seen_enabled():
+        return None
+    g = _R.no_stem_found_guess(rec.verdict(Q.DURATION, sub), rec.verdict(Q.HEAD_STEM, sub))
+    if g is None:
+        return None
+    return {"stage": "ADJUDICATE", "rule": g["rule"], "quantity": Q.DURATION, "candidates": list(g["candidates"]), "chosen": dict(g["chosen"])}
+
+
 def far_unread_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.248 r3 (flag `OMR_FARHEAD_UNREAD_GUESSED`): a far head whose ledger count ABSTAINED -- its pitch is the box centre's step,
     carried by `consequences.restate_pitch` with the box- and ink-centre steps as candidates -- written GUESSED (blue). Only a PITCH verdict
@@ -665,7 +678,7 @@ def unread_carry_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
 
 def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
-         or far_unread_guess_of(rec, sub) or unread_carry_guess_of(rec, sub))
+         or far_unread_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
