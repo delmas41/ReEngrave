@@ -3,7 +3,7 @@ import collections
 import pathlib
 import re
 
-W = pathlib.Path(__file__).resolve().parent / "lane_report" / "work"
+W = pathlib.Path(__file__).resolve().parent / "lane_report2" / "work"
 for plate in ("litolff", "brahms"):
     d = {}
     for arm in ("off", "on"):

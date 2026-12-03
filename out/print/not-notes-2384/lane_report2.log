@@ -1,0 +1,28 @@
+queued Wed Dec  2 15:56:55 MST 2026
+locked Wed Dec  2 17:48:09 MST 2026
+LANE REPORT  OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE (OFF=0 ON=1)  --from adjudicate
+  OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE: read in staged/adjudicators/rhythm.py -> ADJUDICATE..EXPORT
+
+litolff  pages [2, 4, 6, 8, 9, 10, 11, 16]  (5786 notes+rests OFF, 5786 ON, 5786 paired)
+  file:   notes -4 | rests +4 | flags -2 | beams +2 | blue marks +2 -3 | words +1 -4
+  red bars 131 -> 128 | notes not written 2024 -> 2024
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 36 / ON 36 of 9126 (e.g. glyph/10/1/8/14/4, glyph/2/0/0/1/0, glyph/2/0/0/1/1)
+  Sean's judged answers (311 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 22 (at another id than asked 2) | by id key, no position 403 | position but no mark here 5
+  NOT JUDGED: 15 changed places no tile of Sean's covers (0 are covered; 7 have no page place): beam 2, blue 5, flag 2, note 3, rest 3 -> unjudged.txt
+
+brahms  pages [0, 4, 5, 8, 12, 14, 19, 25]  (6862 notes+rests OFF, 6862 ON, 6862 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 97 -> 97 | notes not written 2890 -> 2890
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 61 / ON 61 of 12360 (e.g. glyph/12/0/12/12/5, glyph/12/0/12/12/6, glyph/12/1/11/5/7)
+  Sean's judged answers (263 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 21 (at another id than asked 4) | by id key, no position 382 | position but no mark here 13
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 8 (5 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 1635 s
+done Wed Dec  2 18:15:25 MST 2026
