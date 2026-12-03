@@ -260,6 +260,19 @@ def eighth_rest_under_box(ev: Evidence, box_bb, shaped=eighth_rest_shaped) -> An
     return None
 
 
+def refused_as_a_rest_piece(v: Any) -> bool:
+    """ROADMAP 2.383 r3: a `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` verdict that is DECIDED True by the ink gate with the owner `rest` (`ink_owner.rest_ink_claims`): the box was a piece of a rest's
+    stroke. Pure."""
+    from ..record import Outcome
+    return bool(v is not None and v.outcome is Outcome.DECIDED and v.value is True and ((v.detail or {}).get("ink_owner") or {}).get("owner") == "rest")
+
+
+def _head_is_a_rest_piece(ev: Evidence, subject) -> bool:
+    """Flag `OMR_INK_GATE_MORE_DECIDERS` (OFF: False, nothing read): is this notehead box refused as a piece of a rest's stroke?"""
+    from .. import ink_owner as _IO
+    return _IO.more_asked() and refused_as_a_rest_piece(ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=subject))
+
+
 def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
     """ROADMAP 2.334: the cluster's cover once every wrong-kind box on it has
     given way -- an accidental box refused as `eighth_rest_shaped_ink`, a
@@ -309,6 +322,9 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
                     and (q != Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL or v.reason == "eighth_rest_shaped_ink")):
                 gave.append(r.subject.to_key())
                 continue
+        if low.startswith("notehead") and _head_is_a_rest_piece(ev, r.subject):
+            gave.append(r.subject.to_key())          # ROADMAP 2.383 r3: a notehead box the ink gate refused as a piece of this very rest
+            continue
         stand.append(b)
     if not gave:
         return None
@@ -371,7 +387,8 @@ def _shape_refusal(ruling: Ruling, w, h, step, mass_y, col, prof,
     # ROADMAP 2.334 (OMR_REST_BOXED_AS_OTHER, read only while it is ON): the
     # boxes on the ink and the refusals that say a box was the wrong kind.
     wants=(Q.UNBOXED_REST_SHAPE, Q.GLYPH_BOX, Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
-           Q.LEDGER_IS_NOT_A_LEDGER, Q.REST_IS_NOT_A_REST, Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO),
+           Q.LEDGER_IS_NOT_A_LEDGER, Q.REST_IS_NOT_A_REST, Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),     # ROADMAP 2.383 r3 (OMR_INK_GATE_MORE_DECIDERS): a notehead box refused as a piece of this rest gives way
     subjects_from=Q.UNBOXED_REST_SHAPE,
     reasons=("rest8th_shape", "restQuarter_shape", "already_read_as_a_glyph",
              "stem_stroke_not_a_rest", "thin_stroke_not_a_rest",

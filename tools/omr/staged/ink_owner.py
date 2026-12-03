@@ -514,9 +514,10 @@ def box_on_claimed_ink(page_ink: Sequence[Sequence[int]], owners: Dict[int, List
 # ASSUMED: a stemless piece welded to a read letter is the letter's; WHAT WOULD FALSIFY IT: a stemless head (a whole or half note) that a letter touches and Sean calls a note --
 # the 12 real notes of the sheet are all stemmed. NOT CONFIRMED beyond two plates.
 
-def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]]) -> List[Any]:
-    """Pseudo claim rows (owner `dynamic`, `page_strokes` = the ink of each READ dynamic box of the box's own cell) for a head box, or [] where the box has a stem of its own
-    (a page stroke flagged a line that no dynamic box holds) or no dynamic box of its cell was read. Reads declared rows only; the caller asks the flag."""
+def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner: str, prefix: str, skip: Sequence[str] = (), whole_only: bool = False) -> List[Any]:
+    """Pseudo claim rows (owner `owner`, `page_strokes` = the ink of each READ box of the head's own cell whose class starts with `prefix`, the page-wide pass's family `owner`),
+    or [] where the head has a stem of its own (a page stroke flagged a line that no such box holds), no such box was read, or (`whole_only`) the head's own ink is not wholly
+    inside one such box's ink. Reads declared rows only; the caller asks the flag."""
     from .record import Q, Scope
     try:
         cell = box_row.subject.parent()
@@ -526,22 +527,73 @@ def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]])
         return []
     out: List[Any] = []
     held: Set[int] = set()
+    mine = {int(e[0]) for e in page_ink or () if not (len(e) > 2 and bool(e[2])) and int(e[0]) >= 0}
     for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         v = r.value
-        if r.subject == box_row.subject or not (isinstance(v, (list, tuple)) and str(v[0]).startswith("dynamic")):
+        if r.subject == box_row.subject or not (isinstance(v, (list, tuple)) and str(v[0]).startswith(prefix)) or str(v[0]) in skip:
             continue
-        if not any(str((m.detail or {}).get("family") or "") == "dynamic" for m in ev.rows(Q.PAGE_MARK, subject=r.subject)):
-            continue                                   # the page-wide pass did not read this box as a dynamic: no letter's ink
+        if not any(str((m.detail or {}).get("family") or "") == owner for m in ev.rows(Q.PAGE_MARK, subject=r.subject)):
+            continue                                   # the page-wide pass did not read this box as that mark: no ink of its
         mi = next((((g.detail or {}).get("page_ink")) for g in ev.rows(Q.GLYPH_STROKES, subject=r.subject) if (g.detail or {}).get("page_ink") is not None), None)
-        strokes = sorted({int(e[0]) for e in mi or ()})
+        strokes = sorted({int(e[0]) for e in mi or () if int(e[0]) >= 0})
+        if whole_only and not (mine and mine <= set(strokes)):
+            continue
         if strokes:
             held.update(strokes)
-            out.append(_View(r, {"owner": "dynamic", "page_strokes": strokes, "standing": "READ", "unit": "page_ink"}))
+            out.append(_View(r, {"owner": owner, "page_strokes": strokes, "standing": "READ", "unit": "page_ink"}))
     if not out:
         return []
     if any(len(e) > 2 and bool(e[2]) and int(e[0]) not in held for e in page_ink or ()):
-        return []                                      # a stem the letter does not hold: a note the letter touches
+        return []                                      # a stem the mark does not hold: a note the mark touches
     return out
+
+
+def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]]) -> List[Any]:
+    """The READ dynamic boxes' ink of the head's cell as claims of owner `dynamic` (module section above)."""
+    return _mark_claims(ev, box_row, page_ink, "dynamic", "dynamic")
+
+
+# ROADMAP 2.383 r3 -- A PIECE OF A REST'S STROKE IS NEVER A NOTEHEAD (flag `OMR_INK_GATE_MORE_DECIDERS`). Sean's tile 2 (24-tile sheet 2026-12-02, Brahms p23 glyph/23/1/2/4/16): "part of an eighth note rest",
+# a `noteheadBlackInSpace` box on an eighth rest. THE RULE, as a musician says it: a piece of a rest's stroke that stands clear of any stem is never a notehead; the rest is still written as a rest.
+# Asked by ink: every stroke of the box's own ink is a stroke of a READ rest box of its cell, and the box has no stem of its own. NEVER a whole or half rest block (head against block is the
+# whole-rest shape rule's, Sean's 2026-11-30 tiles 21, 23, 24: there the REST is right and a twin HEAD claim is the false one -- a claim must be right before it is obeyed); never a rest box the
+# page-wide pass did not read as a rest; never a head with a stem the rest does not hold. CONVENTION ASSUMED: a stemless head wholly inside a read quarter / eighth / shorter rest's ink is that
+# rest's; WHAT WOULD FALSIFY IT: a real stemless note under a false quarter-rest box (the 12 real notes of the sheet are stemmed).
+REST_BLOCKS = ("restWhole", "restHalf", "restDoubleWhole", "restLonga", "restMaxima")
+
+
+#: the cluster's box is cut in the cell's reduced frame, a stroke's extent in the page's: a pixel or two apart (tile 2: 1.3 px). OURS, measured on this one case; NOT CONFIRMED beyond it.
+CLUSTER_SLACK_PX = 2.0
+
+
+def rest_cluster_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[Any]]) -> List[Any]:
+    """The rest-shaped ink clusters of the head's cell (GATHER's `Q.UNBOXED_REST_SHAPE`: ink no rest box accounts for, read for an eighth or a quarter rest's shape and place by
+    `unboxed_rest.eighth_rest_shaped` / `quarter_rest_shaped`) as claims of owner `rest`, where EVERY stroke of the head's own ink lies wholly inside the cluster's ink extent
+    (+1 px: the gate's area rule, by ink) and no line stroke of the head runs past it (a note's stem). Sean's tile 2: the detector drew no rest box on the eighth rest, only a notehead box and a double sharp."""
+    from .record import Q, Scope
+    from .adjudicators import unboxed_rest as UR
+    try:
+        cell = box_row.subject.parent()
+    except Exception:
+        return []
+    own = [e for e in page_ink or () if int(e[0]) >= 0]          # a rest's long tail is a LINE stroke: it counts, and must lie inside the cluster too (a note's stem runs past it)
+    if cell is None or not own or any(len(e) < 7 for e in own):
+        return []
+    out: List[Any] = []
+    for r in ev.rows(Q.UNBOXED_REST_SHAPE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        d = r.detail or {}
+        bb = d.get("bbox_page_px")
+        if not bb or not (UR.eighth_rest_shaped(d) or UR.quarter_rest_shaped(d)):
+            continue
+        if all(bb[0] - CLUSTER_SLACK_PX <= e[3] and e[5] <= bb[2] + CLUSTER_SLACK_PX and bb[1] - CLUSTER_SLACK_PX <= e[4] and e[6] <= bb[3] + CLUSTER_SLACK_PX for e in own):
+            out.append(_View(r, {"owner": "rest", "page_strokes": sorted(int(e[0]) for e in own), "standing": "READ", "unit": "page_ink"}))
+    return out
+
+
+def rest_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]]) -> List[Any]:
+    """The READ rest boxes' ink (never a whole / half block) of the head's cell as claims of owner `rest`, only where the head's own ink lies wholly inside one of them, and the
+    rest-shaped ink clusters no rest box covers (`rest_cluster_claims`) (module section above)."""
+    return _mark_claims(ev, box_row, page_ink, "rest", "rest", skip=REST_BLOCKS, whole_only=True) + rest_cluster_claims(ev, box_row, page_ink)
 
 
 def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None, *,
@@ -568,7 +620,7 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
     named = named_asked()
     if named:
         claims = [named_view(c) for c in claims]                          # ROADMAP 2.383 r2: a word that names its letters is asked by them, never by its rectangle
-    dyn_claims = dynamic_ink_claims(ev, box_row, pi) if family == "head" and more_asked() else []      # ROADMAP 2.383 r2: the head asks the dynamic's ink too
+    dyn_claims = (dynamic_ink_claims(ev, box_row, pi) + rest_ink_claims(ev, box_row, pi)) if family == "head" and more_asked() else []      # 2.383 r2 / r3: the head asks a dynamic's and a rest's ink too
     if dyn_claims:
         claims = list(claims) + dyn_claims
     # a claim must be right before it is obeyed (module section above): a claim filed from boxes (a page head claim's `members`) is set aside where
@@ -581,7 +633,7 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
         d = c.detail or {}
         if not under & {int(x[0] if isinstance(x, (list, tuple)) else x) for x in (d.get("page_strokes") or ())}:
             continue                                   # a claim on none of this box's ink: nothing to ask of it
-        if head_read is not None and str(d.get("owner") or "") not in OWN_KINDS.get(family, ()) + NOT_SET_ASIDE_BY_A_HEAD_READ + (("dynamic",) if dyn_claims else ()):
+        if head_read is not None and str(d.get("owner") or "") not in OWN_KINDS.get(family, ()) + NOT_SET_ASIDE_BY_A_HEAD_READ + (("dynamic", "rest") if dyn_claims else ()):
             set_aside.append([c.id, str(d.get("owner") or ""), "own_head_read"])
             continue                                   # r3: a head that touches the mark; the shared ink is both marks'
         members = [m for m in (d.get("members") or ()) if str(m) != me]
