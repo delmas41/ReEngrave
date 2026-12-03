@@ -1,0 +1,56 @@
+2.395(a) -- the five real notes the 20261202-night run "lost" (Sean's night-1202 sheets: Brahms 9, 11, 18; Litolff 16, 19)
+READING ONLY. No gather, no page re-adjudication, no lane_report. Matched BY GLYPH ID in both whole-movement records (streamed, one at a time)
+and in the exported-file listings (rank/*.symbols.json, hosts keyed by rg) and the exporter-fate extract (rank/*.extract.json, 20261202 run).
+Crops (thin orange box = the note Sean answered; thin blue box = the mark that took / held back ink): *.png here, made by crop.py
+(pipeline's own render + deskew; boxes are the run's page pixels).
+
+ANSWER IN ONE LINE
+Four of the five are NOT lost: the same glyph id is written in BOTH runs with the same pitch, value and colour. The sheet's "LOST" came from the
+place-matched diff pairing the note against a different note of the bar after the bar's content changed (an onset moved). Only Brahms tile 18 is truly gone.
+The earlier trace's "48 lost notes removed by the ink gate" is right for the neighbours, not for these four boxes.
+
+PER NOTE (glyph id; verdicts in 11-30 vs 12-02; first difference; reason; claimer; switch)
+Litolff 16  glyph/12/0/2/1/3  P3 bar 339  quarter G4 (Sean: a quarter note)
+  Record rows (notehead_is_not_a_notehead, duration, stem_value, pitch, head_stem): identical in both runs (only row ids move).
+  Written 11-30: onset 1, 12-02: onset 0, same G4 quarter, not blue. Exporter fate 12-02: written.
+  What changed: its place-twin glyph/12/0/2/1/7 (box 649,749-670,793, tall, an accidental: the sharp left of the chord) was written as a second G4 quarter on 11-30
+  (bar "does not add up: should hold 2, counted 3") and is 'claimed_by:accidental' on 12-02. Remaining notes shift one place earlier.
+  Switch: OMR_INK_OWNER_ASKED (2.373), correctly. Crop litolff_16_p12_bar339.png (blue = the sharp).
+Litolff 19  glyph/6/0/2/8/15  P3 bar 153  eighth E5 (Sean: an eighth note)
+  Rows identical in both runs. Written both runs, E5 eighth, onset 3/2 -> 1. Fate 12-02: written.
+  What changed: glyph/6/0/2/8/5 (F4) and /7 (A4), boxes at x 1802-1824 left of the chord (the sharp's pieces), written as eighths 11-30, 'claimed_by:accidental'
+  12-02; bar now adds up. Switch: OMR_INK_OWNER_ASKED (2.373), correctly. Crop litolff_19_p6_bar153.png.
+Brahms 9    glyph/24/1/3/2/7   P4 bar 467  eighth E4 (Sean: an eighth note)
+  Rows identical (head_stem row id only). Written both, E4 eighth, onset 4 -> 5/2. Fate 12-02: written.
+  What changed: the bar is now two voices (a quarter rest and the B-flat dotted note stand in voice 2; "does not add up" gone). Not a loss, not an ink-gate drop.
+  Switch: 2.370 r2 voices (place moved), not the ink gate. Crop brahms_9_p24_bar467.png (no blue: nothing took its ink).
+Brahms 11   glyph/7/0/5/8/0    P7 bar 124  dotted quarter D5 (Sean: a dotted quarter)
+  Rows identical. Written both, D5 dotted quarter, chord with G4. Fate 12-02: written. onset 3 -> 3/2.
+  What changed: glyph/7/0/5/8/16 (box 5204,1901-5238,1972, 71 px tall: the natural+sharp stack left of the chord) was written as a D5 dotted quarter on 11-30;
+  on 12-02 it is 'unread: taller_than_one_head' and the bar carries one red "unread note" (the stack is accidentals, so that red mark is itself a false "note").
+  Switch: 2.372 OMR_ONE_HEAD_SIZE. Crop brahms_11_p7_bar124.png (blue = the accidental stack).
+Brahms 18   glyph/12/1/0/0/6   P1 bar 231  dotted quarter chord D-flat6 with glyph/.../15 B-flat5 (Sean: a dotted quarter)  -- REALLY DROPPED
+  Notehead decider, ink owner, duration (1.5, dots 1), stem_value (decided, the two heads agree), pitch, head_stem: IDENTICAL in both runs, for both heads.
+  Exporter fate 12-02: chord_value_undecided (both heads). First difference is NOT on these two heads: it is on a THIRD head in the same x column,
+  glyph/12/1/0/0/14 (box 1184,4118-1214,4136), whose head_stem row went null -> stem 'obs:713023' (reason stem_by_head_ink, stroke 63, stroke_side down).
+  What glyph 14 is: the top hook of the printed dynamic f below the staff (letter glyph/12/1/0/0/11, class dynamicF; notehead_letter_ink 0.727 of the head's ink is that letter).
+  11-30: 14 had no stem -> held ALONE, the real chord (stem 1) was written. 12-02: 14 has a stem of its own (the f's stroke) -> two stems with different values in one x group ->
+  export._settle_by_stem returns 'held_two_stems_differ' and holds ALL THREE heads. The bar is left with its two rests and a red "unread".
+  Claiming mark: none -- no claim takes the f's hook as a letter's, so the false head survives and now owns a stem. Crop brahms_18_p12_bar231.png (blue = the f hook head and the f).
+  Switch: OMR_CHORD_BY_STEM_INK (2.375, ON by default since 2026-12-01; not in the manager's list of switches), reading a stem by head ink (stem_ink_join) and a chord as the heads on one stem.
+
+WHO OWNS THE FIX; WOULD IT RESTORE (read from code and tests, nothing run)
+- Litolff 16, 19; Brahms 9, 11: nothing to restore; no row owns a fix. (2.385's rank tool and the lane_report both key "lost" by place; these were place pairs.)
+  The real removals beside them (sharp pieces, accidental stack) are correct.
+- Brahms 18: 2.383 r4 (origin/lane-2.383-r4, flag OMR_INK_GATE_MORE_DECIDERS, default OFF) would very probably restore it WITH THE FLAG ON, not tested on this glyph:
+  the r4 `ink_owner._mark_claims(inside_box=True, mostly=True)` makes the head ask the read dynamic's ink; r4 keeps a stem only where most of it stands inside the letter's box
+  (`stroke_share_in_box`), and glyph 14's stem is the f's own stroke (~50 px of the f's 63 px box). Then 14 is 'claimed_by:dynamic', takes no stem, and the chord is written as on 11-30.
+  Gaps: (1) the r4 fixture and tests have NO Brahms p12 cell 0/0 rows (REAL_NOTES / PIECES list others); it needs a real control from this cell (glyph 14 refused; glyphs 6 and 15 kept);
+  (2) the switch is OFF on the branch and on main. 2.389 (small faults: slur count, tremolo slash, double sharp) and 2.386 (stems missed) do not touch it; 2.392 (a dynamic letter no reader names) does not apply: this f IS read.
+- A second, separate fault is owned by nobody: `export._settle_by_stem` holds the REAL chord together with a stray head that stands on another stem. Never hold a chord whose heads
+  all agree and share one stem because a different-stem head of another value stands in its x column (two voices, never one chord; hold the stray, not the chord).
+  Not changed here (EXPORT; fenced).
+
+PROCESS LESSON
+A diff keyed by place says "lost" where the note is still written and only the bar around it changed; four of Sean's five "lost real notes" were still in the file. The rows of the glyph itself are the
+check (identical in both runs), and the exporter fate says where the one real drop happened -- at EXPORT, caused by a different head. A new rule that gives a stray mark a stem (2.375) turns "one stray held" into "the chord held".
