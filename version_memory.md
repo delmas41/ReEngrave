@@ -12,6 +12,17 @@ measurement; this file is the WHEN and WHAT of each commit.
 ## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
 STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
 
+## 2026-12-03 -- ROADMAP 2.378 stage 5 landing: `OMR_WORD_OWN_INK` default ON
+
+Sean: *"Switch on"* (asked: may the word switch go on with the *più* bar as a known open case). A word, dynamic word or instrument name
+claims the ink of the letters it names, never its OCR rectangle; an instrument name is cut at the median staff start (5g: fixes a Brahms
+p5 slur that took the loose *g.* of *Fag.* for a note). Proof, Litolff 2/4/8 and Brahms 5/8, word ON against OFF
+(`lane-2.378-word-proof`): judged right->wrong 0, wrong->right 0; no slur, tie or dynamic gained or lost; red bars unchanged; Litolff p4
+gains two whole rests and a natural (crops looked at by the manager, not judged by Sean). Fast tier on the merged tree 12099 passed, 0
+failed. KNOWN OPEN CASE: Litolff p8 near bar 93, a sharp fused with the letters of *più* is read as a quarter rest and shortens the half
+note beside it (with the switch off the sharp is unread and the note is C natural for C sharp); the repair is upstream
+(`stroke_map.split_pieces`, `page_accidental_ink.read_page`), FINDINGS Stage 5e/5f. NOT measured: a whole movement.
+
 ## 2026-12-02 -- ROADMAP 2.378 landing: `OMR_HEADER_OWN_INK` and `OMR_GATHER_LEDGER` default ON; `OMR_WORD_OWN_INK` built, OFF
 
 Sean: *"Yes. Run it."* (land on if clean), then *"Short Check"*. Landed from `lane-2.378-land-final` (48cb0081e): clef, key and time
