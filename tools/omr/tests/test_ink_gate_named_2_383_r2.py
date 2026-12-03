@@ -118,9 +118,10 @@ class _Subj:
         return hash(self.k)
 
 
-def _ev(dyn_family="dynamic", dyn_strokes=((10, 80, False), (11, 60, False))):
+def _ev(dyn_family="dynamic", dyn_strokes=((10, 80, False, 10, 10, 30, 30), (11, 60, False, 40, 10, 60, 30))):
+    """r4: a stroke is filed with its extent (id, px, line, x0, y0, x1, y1) and the dynamic box with its `bbox_page_px` (0, 0, 100, 100): the gate reads where the ink stands."""
     head, dyn = _Subj("head"), _Subj("dyn")
-    boxes = [_Row(subject=head, value=["noteheadBlackOnLine", 0, 0, 1, 1], id="b0"), _Row(subject=dyn, value=["dynamicF", 0, 0, 1, 1], id="b1")]
+    boxes = [_Row(subject=head, value=["noteheadBlackOnLine", 0, 0, 1, 1], id="b0"), _Row(subject=dyn, value=["dynamicF", 0, 0, 1, 1], id="b1", detail={"bbox_page_px": [0, 0, 100, 100]})]
     marks = [_Row(subject=dyn, detail={"family": dyn_family})]
     strokes = [_Row(subject=dyn, id="s1", detail={"page_ink": [list(e) for e in dyn_strokes]})]
     return _Ev(boxes, marks, strokes), _Row(subject=head, id="b0", value=["noteheadBlackOnLine", 0, 0, 1, 1])

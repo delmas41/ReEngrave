@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-03 -- ROADMAP 2.383 r4 (OFF): why the ink gate removed real notes
+
+STAGED ADJUDICATE `ink_owner._mark_claims`: a read dynamic's / rest's claim was every stroke its box touched and "the head has a stem of its own" was asked of that same set, so a stem welded to an f's hook or a thin / bar-long rest box over a note held it. Now by ink: a line stroke is the mark's own only where most of it stands inside the mark's box (`stroke_share_in_box`), a stem a read flag or beam also holds is the note's, a stroke mostly outside a letter's box is not the letter's, `restHBar` is a block. Real-row controls `test_ink_gate_r4_2_383.py` (fail on r3, pass now). Flags stay OFF; no gather run.
+
 ## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
 STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
 
