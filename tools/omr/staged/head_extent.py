@@ -254,3 +254,62 @@ def refused_as_head(log: Any, subject: Any) -> bool:
     from .record import Q, Outcome
     v = log.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject)
     return v is not None and v.outcome == Outcome.DECIDED and v.value is True
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.388: a far head with NO ledger line seen is REFUSED and COUNTED, never written (STAGED EXPORT; the verdict is EVALUATE's)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# CAUSE (benchmarks/claim-order-2026-12/FINDINGS.md Stage 5c): `notehead_precision.UNLADDERED_SHIPS = False` governs ONE thing only -- whether
+# ADJUDICATE's `notehead_is_not_a_notehead` says True for a low-confidence head whose boxed ladder is empty. It never decided what EXPORT
+# writes. The head that rule does not refuse reaches EVALUATE `consequences.restate_pitch`, whose far-head branch (`OMR_FARHEAD_UNREAD_GUESSED`,
+# default ON, 2.248 r3) files a DECIDED pitch from the box centre, reason `position_and_clef_ledger_unread`; `export.far_unread_guess_of` writes
+# it blue. "Marked", not "refused" -- page-facts' "no far note without a ledger line" was met by a label, and the value existed with nothing
+# reading it as a reason to hold the head back.
+#
+# THE RULE (a musician's words): a note far above or below the staff stands on short ledger lines; a far mark with no ledger line under or
+# over it is not a note we can place, so it is shown as unread and counted, never as a note. NEVER a head that has its ledger lines (any
+# reader saw one), NEVER a head inside the staff, NEVER a head whose ledger lines we did not look at (cannot tell is not "none").
+#
+# CONVENTION ASSUMED: Sean 2026-10-28 (page-facts): there is no far note without a ledger line. WHAT WOULD FALSIFY IT: a far head Sean judges
+# a real note whose ledger lines both witnesses missed (the boxed-ladder's recall failure is why `UNLADDERED_SHIPS` stayed False). NOT CONFIRMED:
+# the witness pair (boxed `glyph_ladder` + the CV `ledger_rung_ink`, two readers of two sources) has not been measured on Sean's tiles.
+NO_LEDGER_REFUSED_ENV = "OMR_FARHEAD_NO_LEDGER_REFUSED"
+NO_LEDGER_REFUSED_REASON = "unread:far_head_no_ledger"
+#: A musician: a note ONE line out sits on its ledger line, and the line is hidden behind the head -- we cannot tell "no line" there (Sean's
+#: 2.248 r4 tile 1, Litolff p10 `glyph/10/1/8/7/4`, a real C4 on its first ledger line: both witnesses saw none). From two lines out, the line(s) between the staff and the head stand in the clear and must show. The number
+#: stands beside the rule: it is the first count at which a rung is free of the head.
+NO_LEDGER_MIN_EXPECTED = 2
+
+
+def no_ledger_refused_enabled() -> bool:
+    """Default OFF: allow-list ("1"/"true"/"yes"/"on")."""
+    return os.environ.get(NO_LEDGER_REFUSED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def no_ledger_line_seen(rec: Any, subject: str) -> Optional[Dict[str, Any]]:
+    """EXPORT-side (an `export.Record`). The evidence that NO ledger line was seen for this far head, or None.
+
+    Both independent readers must have LOOKED and found nothing: the detector's boxed ladder (`glyph_ladder`: rungs expected, none found)
+    and the CV ink reader (`ledger_rung_ink`: no run at any expected step). Any reading that DID see a rung -- a ladder rung, a CV run, a
+    far-head ledger position, an owner-ledger count toward any staff -- or a side that never looked, returns None (a head we cannot say has
+    no ledger lines is kept as before, written blue)."""
+    from .record import Q
+    for q in (Q.FAR_HEAD_LEDGER_POSITION, Q.FAR_HEAD_OWNER_LEDGER):
+        if rec.obs(q, subject):
+            return None                                           # a ledger count was observed: its ledger lines were seen
+    ladders = rec.obs(Q.GLYPH_LADDER, subject)
+    cv = rec.obs(Q.LEDGER_RUNG_INK, subject)
+    if not ladders or not cv:
+        return None                                               # a reader that did not look has not seen "none"
+    expected = 0
+    for o in ladders:
+        det = o.get("detail") or {}
+        if o.get("value") is True or int(det.get("found") or 0) > 0 or det.get("rungs"):
+            return None
+        expected = max(expected, int(det.get("expected") or 0))
+    if expected < NO_LEDGER_MIN_EXPECTED:
+        return None                                               # one line out: its only ledger runs behind the head itself
+    if any(o.get("value") is True for o in cv):
+        return None
+    return {"ladder_expected": expected, "ladder_found": 0, "cv_steps_read": len(cv), "cv_runs_found": 0}

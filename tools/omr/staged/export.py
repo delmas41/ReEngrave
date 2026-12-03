@@ -58,6 +58,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import export as _legacy
 from . import export_unison as _export_unison
+from . import head_extent as _head_extent_2388      # ROADMAP 2.388: the no-ledger refusal's flag and witness
 from ..voicing import group_chords_in_measure, split_events_into_voices
 from . import one_chord
 from . import adjudicate as A
@@ -1876,6 +1877,14 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         # quantity at all; asking for one now would keep them out for a
         # second, subtler reason.
         pitch = None if is_rest else rec.value(Q.PITCH, sub)
+        if (pitch is not None and _head_extent_2388.no_ledger_refused_enabled()
+                and far_unread_guess_of(rec, sub) is not None and _head_extent_2388.no_ledger_line_seen(rec, sub) is not None):
+            # ROADMAP 2.388 (flag `OMR_FARHEAD_NO_LEDGER_REFUSED`, default OFF): page-facts, a far head is placed by its ledger lines only and
+            # none was seen by either reader (boxed ladder, CV rung ink). EVALUATE's far-unread pitch (box centre; candidates and the ledger
+            # abstention stay on that verdict) is NOT written blue: the head is refused, counted under its own name, and filed as an UNREAD
+            # glyph of its bar (red) -- the same path as `unread:wide_box_unread`. Never a head with a ledger line seen, never inside the staff.
+            _drop(_head_extent_2388.NO_LEDGER_REFUSED_REASON, s)
+            continue
         if pitch is not None and unread_carry_guess_of(rec, sub) is not None:
             # ROADMAP 2.374 (b): a head pitched under the clef read BEFORE an unread clef-shaped mark is written blue, and the mark is never
             # hidden: the bar carries the same red "clef?" a bar of unpitched heads carries
@@ -8381,6 +8390,7 @@ _DROPPED_HEAD_REASON_WORDS = {
     "chord_value_undecided": "chord value not read", "no_pitch": "pitch not read",
     "owned_by_another_staff": "staff not decided", "unread:wide_box_unread": "head not read",
     "unread:taller_than_one_head": "not one head", "unread:taller_than_one_rest": "not one rest",
+    "unread:far_head_no_ledger": "no ledger line seen",
     "relocation_inside_owner_view": "its staff drew no head here",
 }
 #: refusals that say the box is not a whole head (the two measured scrap classes) -- never a dropped note
