@@ -16502,6 +16502,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     from . import word_ink as _WI
     from . import word_ink_5c as _WI5
     own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03)
+    from . import dynamic_ink as _DI
+    dyn_every = bool(own_ink_on and _DI.enabled())        # ROADMAP 2.392 (flag OMR_DYNAMIC_CLAIMS_EVERY_LETTER, default OFF): a dynamic holds every letter's ink, named by ink
     word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
     _box_by_key: Dict[str, Any] = {}
 
@@ -16526,8 +16528,11 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # stage 5g: ... left of where MOST of the system's staves start, not of the one that starts leftmost (Brahms p5 `Fag.`: one staff starts 100 px left of the other thirteen)
             clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
-        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
-        got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
+        if dyn_every and source == _DI.SOURCE:
+            got = _DI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held)      # ROADMAP 2.392: the dynamic's letters, and the ink joined to them
+        else:
+            got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+            got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
         for i in got["named"]:
             word_held.setdefault(i, source)
         kept: Dict[str, Any] = {}
@@ -16544,6 +16549,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                 left_out[key] = round(sh, 3)
         row = dict(how="letters_by_ink", page_strokes=got["named"], grown=got["grown"], refused=got["refused"], near=got["near"],
                    cut_rect=got["rect"] if clip is not None else None, boxes_left_out=left_out)
+        if got.get("connected") is not None and dyn_every and source == _DI.SOURCE:
+            row["connected"] = got["connected"]                # ROADMAP 2.392: the strokes added because they touch a named letter
         if got.get("metronome"):
             row["metronome_note_ink"] = got["metronome"]
         return row, kept
@@ -16551,8 +16558,11 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     def _file(sys_idx: int, area: Sequence[float], owner: str, source: str, *, own: Iterable[str] = (), standing: str = "READ",
               **extra: Any) -> None:
         bi = _inside(sys_idx, area, own)
-        if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
+        if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and (source in _WI.SOURCES or (dyn_every and source == _DI.SOURCE)):
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
+            if dyn_every and source == _DI.SOURCE and not extra["own_ink"]["page_strokes"]:
+                _count(f"word:{source}:all_ink_on_a_note")          # ROADMAP 2.392: every stroke is a stemmed note's or no letter's: nothing is claimed (counted, never invented)
+                return
             area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
@@ -16590,6 +16600,11 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         accidental, dot, ledger): a letter's claim MARKS a notehead or stem it overlaps and never TAKES it (plan 2026-10-28 §9-10; 2.221 census:
         a head on a dynamic letter was a real note 1 in 5). Nothing left = counted, not claimed."""
         from . import hairpin_reach as _hr
+        if dyn_every and source == _DI.SOURCE:
+            # ROADMAP 2.392: a dynamic's letters are named by INK (`dynamic_ink.name_letters`, a notehead with a stem of its own left to its note), never cut by the note-family boxes that lie on them
+            _count(f"word:{source}:{why}:claimed_by_ink")
+            _file(sys_idx, area, CL.OWNER_WORD, source, inside_staff=(why != "outside_staff"), **extra)
+            return
         boxes = [b for b, _n in _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES))]
         areas, spared = _hr.word_area_sparing_heads(binary, area, boxes, _sp(sys_idx))
         if spared:
