@@ -1,0 +1,307 @@
+{
+ "flags": [
+  [
+   "OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    2,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "counts": {
+    "note": {
+     "gained": 0,
+     "lost": 6,
+     "changed": 0
+    },
+    "accidental": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 2,
+     "lost": 1,
+     "changed": 1
+    },
+    "blue": {
+     "gained": 3,
+     "lost": 5,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 0,
+     "lost": 2,
+     "changed": 0
+    },
+    "rest": {
+     "gained": 5,
+     "lost": 0,
+     "changed": 0
+    },
+    "words": {
+     "gained": 2,
+     "lost": 5,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    5786,
+    5785
+   ],
+   "paired": 5785,
+   "red_bars": [
+    131,
+    128
+   ],
+   "notes_not_written": [
+    2024,
+    2025
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 9126,
+     "same": 9090,
+     "differ": 36,
+     "first_differ": [
+      "glyph/10/1/8/14/4",
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4"
+     ]
+    },
+    "on": {
+     "stored": 9126,
+     "same": 9090,
+     "differ": 36,
+     "first_differ": [
+      "glyph/10/1/8/14/4",
+      "glyph/2/0/0/1/0",
+      "glyph/2/0/0/1/1",
+      "glyph/2/0/0/1/15",
+      "glyph/2/0/0/1/3",
+      "glyph/2/0/0/1/4",
+      "glyph/2/1/5/13/0",
+      "glyph/2/1/5/13/1",
+      "glyph/2/1/5/13/2",
+      "glyph/2/1/5/13/4"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 311,
+    "matched": {
+     "off": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     },
+     "on": {
+      "key": 403,
+      "place": 22,
+      "place_moved_id": 2,
+      "place_no_mark": 5
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    597.2,
+    598.2
+   ],
+   "unjudged": {
+    "n": 24,
+    "judged": 0,
+    "no_place": 9,
+    "by_kind": {
+     "note": 5,
+     "accidental": 1,
+     "beam": 4,
+     "blue": 8,
+     "flag": 2,
+     "rest": 4
+    },
+    "places": [
+     "litolff p6 6/0/0/9  blue lost guessed",
+     "litolff p6 6/0/0/9  blue gained guessed",
+     "litolff p6 6/0/0/9  note lost quarter",
+     "litolff p6 6/0/0/9  rest gained ?",
+     "litolff p6 6/0/5/12  blue lost guessed",
+     "litolff p6 6/0/5/12  blue gained guessed",
+     "litolff p6 6/0/5/12  note lost quarter",
+     "litolff p6 6/0/5/12  rest gained whole",
+     "litolff p6 6/1/1/9  beam gained begin",
+     "litolff p6 6/1/1/9  beam gained end",
+     "litolff p6 6/1/1/9  blue lost guessed",
+     "litolff p6 6/1/1/9  blue gained guessed",
+     "litolff p6 6/1/1/9  flag lost eighth",
+     "litolff p6 6/1/1/9  flag lost eighth",
+     "litolff p6 6/1/1/9  note lost quarter",
+     "litolff p6 6/1/1/9  rest gained whole",
+     "litolff p8 8/0/8/7  blue lost guessed",
+     "litolff p8 8/0/8/7  note lost quarter",
+     "litolff p8 8/0/8/7  rest gained ?",
+     "litolff p10 10/0/7/9  accidental lost natural",
+     "litolff p10 10/0/7/9  beam lost begin",
+     "litolff p10 10/0/7/9  beam changed begin (was continue)",
+     "litolff p10 10/0/7/9  blue lost guessed",
+     "litolff p10 10/0/7/9  note lost eighth"
+    ]
+   }
+  },
+  "brahms": {
+   "pages": [
+    0,
+    4,
+    5,
+    8,
+    12,
+    14,
+    19,
+    25
+   ],
+   "counts": {
+    "note": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    },
+    "dot": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    6862,
+    6861
+   ],
+   "paired": 6861,
+   "red_bars": [
+    97,
+    97
+   ],
+   "notes_not_written": [
+    2890,
+    2891
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 12360,
+     "same": 12299,
+     "differ": 61,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/12/1/11/5/7",
+      "glyph/12/1/12/4/10",
+      "glyph/14/0/11/1/8",
+      "glyph/14/1/8/1/19",
+      "glyph/14/1/9/0/14",
+      "glyph/19/0/12/1/9",
+      "glyph/19/0/12/2/8",
+      "glyph/19/0/13/1/9"
+     ]
+    },
+    "on": {
+     "stored": 12360,
+     "same": 12299,
+     "differ": 61,
+     "first_differ": [
+      "glyph/12/0/12/12/5",
+      "glyph/12/0/12/12/6",
+      "glyph/12/1/11/5/7",
+      "glyph/12/1/12/4/10",
+      "glyph/14/0/11/1/8",
+      "glyph/14/1/8/1/19",
+      "glyph/14/1/9/0/14",
+      "glyph/19/0/12/1/9",
+      "glyph/19/0/12/2/8",
+      "glyph/19/0/13/1/9"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 263,
+    "matched": {
+     "off": {
+      "key": 382,
+      "place": 21,
+      "place_moved_id": 4,
+      "place_no_mark": 13
+     },
+     "on": {
+      "key": 382,
+      "place": 21,
+      "place_moved_id": 4,
+      "place_no_mark": 13
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    930.4,
+    929.1
+   ],
+   "unjudged": {
+    "n": 2,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {
+     "note": 1,
+     "dot": 1
+    },
+    "places": [
+     "brahms p12 12/0/10/2  dot lost .",
+     "brahms p12 12/0/10/2  note lost half"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE: read in staged/adjudicators/rhythm.py -> ADJUDICATE..EXPORT"
+ ],
+ "tiles": {
+  "n": 11,
+  "cases": 8,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 1678.7
+}
