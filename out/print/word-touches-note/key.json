@@ -1,0 +1,695 @@
+{
+ "touching": [
+  {
+   "number": 1,
+   "id": "touch-0",
+   "plate": "brahms",
+   "page": 13,
+   "text": "a 2",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "beam"
+   ],
+   "rect": [
+    1536.0,
+    1795.0,
+    1621.0,
+    1841.0
+   ],
+   "png": "brahms-p13-000-touch.png"
+  },
+  {
+   "number": 2,
+   "id": "touch-1",
+   "plate": "litolff",
+   "page": 2,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1943.8,
+    2764.3,
+    1989.0,
+    2816.2
+   ],
+   "png": "litolff-p2-018-touch.png"
+  },
+  {
+   "number": 3,
+   "id": "touch-2",
+   "plate": "brahms",
+   "page": 5,
+   "text": "Cresc",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    2574.0,
+    1831.0,
+    2775.0,
+    1875.0
+   ],
+   "png": "brahms-p5-000-touch.png"
+  },
+  {
+   "number": 4,
+   "id": "touch-3",
+   "plate": "litolff",
+   "page": 8,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head",
+    "stem"
+   ],
+   "rect": [
+    576.0,
+    2284.0,
+    628.0,
+    2352.0
+   ],
+   "png": "litolff-p8-007-touch.png"
+  },
+  {
+   "number": 5,
+   "id": "touch-4",
+   "plate": "brahms",
+   "page": 16,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    3846.0,
+    6363.0,
+    3931.0,
+    6437.0
+   ],
+   "png": "brahms-p16-000-touch.png"
+  },
+  {
+   "number": 6,
+   "id": "touch-5",
+   "plate": "litolff",
+   "page": 13,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    2170.8,
+    1775.3,
+    2225.3,
+    1820.4
+   ],
+   "png": "litolff-p13-005-touch.png"
+  },
+  {
+   "number": 7,
+   "id": "touch-6",
+   "plate": "brahms",
+   "page": 2,
+   "text": "sf",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "flag"
+   ],
+   "rect": [
+    918.4,
+    4511.6,
+    996.7,
+    4585.1
+   ],
+   "png": "brahms-p2-005-touch.png"
+  },
+  {
+   "number": 8,
+   "id": "touch-7",
+   "plate": "litolff",
+   "page": 13,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    516.6,
+    3345.5,
+    569.7,
+    3397.9
+   ],
+   "png": "litolff-p13-007-touch.png"
+  },
+  {
+   "number": 9,
+   "id": "touch-8",
+   "plate": "brahms",
+   "page": 23,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    1202.2,
+    1140.2,
+    1300.6,
+    1213.6
+   ],
+   "png": "brahms-p23-005-touch.png"
+  },
+  {
+   "number": 10,
+   "id": "touch-9",
+   "plate": "litolff",
+   "page": 3,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1012.6,
+    1092.6,
+    1076.5,
+    1141.7
+   ],
+   "png": "litolff-p3-004-touch.png"
+  },
+  {
+   "number": 11,
+   "id": "touch-10",
+   "plate": "brahms",
+   "page": 18,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1160.9,
+    4565.1,
+    1231.7,
+    4638.3
+   ],
+   "png": "brahms-p18-001-touch.png"
+  },
+  {
+   "number": 12,
+   "id": "touch-11",
+   "plate": "litolff",
+   "page": 7,
+   "text": "piuf",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "flag",
+    "stem"
+   ],
+   "rect": [
+    1069.0,
+    1885.0,
+    1166.0,
+    1942.0
+   ],
+   "png": "litolff-p7-000-touch.png"
+  },
+  {
+   "number": 13,
+   "id": "touch-12",
+   "plate": "brahms",
+   "page": 26,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head",
+    "stem"
+   ],
+   "rect": [
+    3808.2,
+    6394.9,
+    3866.6,
+    6495.9
+   ],
+   "png": "brahms-p26-010-touch.png"
+  },
+  {
+   "number": 14,
+   "id": "touch-13",
+   "plate": "litolff",
+   "page": 8,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1541.6,
+    2451.3,
+    1607.5,
+    2502.1
+   ],
+   "png": "litolff-p8-010-touch.png"
+  },
+  {
+   "number": 15,
+   "id": "touch-14",
+   "plate": "brahms",
+   "page": 3,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    2167.1,
+    2754.0,
+    2255.9,
+    2827.3
+   ],
+   "png": "brahms-p3-002-touch.png"
+  },
+  {
+   "number": 16,
+   "id": "touch-15",
+   "plate": "litolff",
+   "page": 11,
+   "text": "cresc.",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1928.0,
+    2455.0,
+    2023.0,
+    2477.0
+   ],
+   "png": "litolff-p11-000-touch.png"
+  },
+  {
+   "number": 17,
+   "id": "touch-17",
+   "plate": "litolff",
+   "page": 2,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1211.8,
+    2624.7,
+    1256.2,
+    2671.9
+   ],
+   "png": "litolff-p2-008-touch.png"
+  },
+  {
+   "number": 18,
+   "id": "touch-18",
+   "plate": "brahms",
+   "page": 2,
+   "text": "Cresc.",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "beam"
+   ],
+   "rect": [
+    1004.0,
+    2771.0,
+    1162.0,
+    2809.0
+   ],
+   "png": "brahms-p2-000-touch.png"
+  },
+  {
+   "number": 19,
+   "id": "touch-19",
+   "plate": "litolff",
+   "page": 2,
+   "text": "",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1651.1,
+    2628.3,
+    1696.6,
+    2676.4
+   ],
+   "png": "litolff-p2-012-touch.png"
+  },
+  {
+   "number": 20,
+   "id": "touch-20",
+   "plate": "brahms",
+   "page": 2,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    2660.5,
+    2406.6,
+    2728.5,
+    2483.4
+   ],
+   "png": "brahms-p2-004-touch.png"
+  },
+  {
+   "number": 21,
+   "id": "touch-21",
+   "plate": "litolff",
+   "page": 13,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    1560.2,
+    2644.4,
+    1623.6,
+    2692.6
+   ],
+   "png": "litolff-p13-010-touch.png"
+  },
+  {
+   "number": 22,
+   "id": "touch-22",
+   "plate": "brahms",
+   "page": 8,
+   "text": "cresc. molto",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    4770.0,
+    6794.0,
+    5120.0,
+    6846.0
+   ],
+   "png": "brahms-p8-007-touch.png"
+  },
+  {
+   "number": 23,
+   "id": "touch-23",
+   "plate": "litolff",
+   "page": 2,
+   "text": "cr\u00e9sc.",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "stem"
+   ],
+   "rect": [
+    684.0,
+    625.0,
+    779.0,
+    647.0
+   ],
+   "png": "litolff-p2-000-touch.png"
+  },
+  {
+   "number": 24,
+   "id": "touch-24",
+   "plate": "brahms",
+   "page": 7,
+   "text": "P dolce",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "beam"
+   ],
+   "rect": [
+    4238.0,
+    3228.0,
+    4290.0,
+    3273.0
+   ],
+   "png": "brahms-p7-000-touch.png"
+  }
+ ],
+ "rectangle-only": [
+  {
+   "number": 1,
+   "id": "rect_only-0",
+   "plate": "brahms",
+   "page": 6,
+   "text": "ff f",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "beam",
+    "head"
+   ],
+   "rect": [
+    3709.0,
+    6461.0,
+    3936.0,
+    6620.0
+   ],
+   "png": "brahms-p6-008-rect_only.png"
+  },
+  {
+   "number": 2,
+   "id": "rect_only-1",
+   "plate": "litolff",
+   "page": 4,
+   "text": "Fag.",
+   "group": "name",
+   "source": "margin_label",
+   "parts": [
+    "head",
+    "stem"
+   ],
+   "rect": [
+    265.0,
+    808.0,
+    721.0,
+    962.0
+   ],
+   "png": "litolff-p4-002-rect_only.png"
+  },
+  {
+   "number": 3,
+   "id": "rect_only-2",
+   "plate": "brahms",
+   "page": 21,
+   "text": "poco f",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    1410.0,
+    6290.0,
+    1557.0,
+    6414.0
+   ],
+   "png": "brahms-p21-003-rect_only.png"
+  },
+  {
+   "number": 4,
+   "id": "rect_only-3",
+   "plate": "litolff",
+   "page": 12,
+   "text": "Ob.",
+   "group": "name",
+   "source": "margin_label",
+   "parts": [
+    "beam"
+   ],
+   "rect": [
+    272.0,
+    605.0,
+    1034.0,
+    672.0
+   ],
+   "png": "litolff-p12-001-rect_only.png"
+  },
+  {
+   "number": 5,
+   "id": "rect_only-4",
+   "plate": "brahms",
+   "page": 15,
+   "text": "a poco Cresc",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    4604.0,
+    4993.0,
+    5000.0,
+    5047.0
+   ],
+   "png": "brahms-p15-002-rect_only.png"
+  },
+  {
+   "number": 6,
+   "id": "rect_only-5",
+   "plate": "litolff",
+   "page": 7,
+   "text": "piu",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    1046.0,
+    774.0,
+    1178.0,
+    846.0
+   ],
+   "png": "litolff-p7-001-rect_only.png"
+  },
+  {
+   "number": 7,
+   "id": "rect_only-6",
+   "plate": "brahms",
+   "page": 8,
+   "text": "P dolce",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    1525.0,
+    2249.0,
+    1606.0,
+    2285.0
+   ],
+   "png": "brahms-p8-001-rect_only.png"
+  },
+  {
+   "number": 8,
+   "id": "rect_only-7",
+   "plate": "litolff",
+   "page": 16,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    839.8,
+    2854.7,
+    920.7,
+    2903.4
+   ],
+   "png": "litolff-p16-004-rect_only.png"
+  },
+  {
+   "number": 9,
+   "id": "rect_only-8",
+   "plate": "brahms",
+   "page": 15,
+   "text": "poco a p",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "beam"
+   ],
+   "rect": [
+    4434.0,
+    6012.0,
+    4522.0,
+    6100.0
+   ],
+   "png": "brahms-p15-004-rect_only.png"
+  },
+  {
+   "number": 10,
+   "id": "rect_only-9",
+   "plate": "litolff",
+   "page": 6,
+   "text": "Cresc.",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "beam"
+   ],
+   "rect": [
+    1950.0,
+    3126.0,
+    2063.0,
+    3175.0
+   ],
+   "png": "litolff-p6-000-rect_only.png"
+  },
+  {
+   "number": 11,
+   "id": "rect_only-10",
+   "plate": "brahms",
+   "page": 3,
+   "text": "ff",
+   "group": "dynamic",
+   "source": "dynamic_letters",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    2225.4,
+    3255.2,
+    2319.2,
+    3325.3
+   ],
+   "png": "brahms-p3-003-rect_only.png"
+  },
+  {
+   "number": 12,
+   "id": "rect_only-11",
+   "plate": "litolff",
+   "page": 8,
+   "text": "sempre A",
+   "group": "word",
+   "source": "direction_word",
+   "parts": [
+    "head"
+   ],
+   "rect": [
+    1613.0,
+    1247.0,
+    1871.0,
+    1330.0
+   ],
+   "png": "litolff-p8-000-rect_only.png"
+  }
+ ]
+}

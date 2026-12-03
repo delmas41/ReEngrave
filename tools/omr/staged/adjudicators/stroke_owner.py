@@ -129,6 +129,17 @@ def _word_ink_cell_strokes(ev: Evidence, cell, d: Dict[str, Any]) -> Optional[Tu
     return tuple(_WI.cell_pieces_of_letters(_links(ev, cell), oi.get("page_strokes") or ()))
 
 
+def _word_yield_cell_strokes(ev: Evidence, cell, d: Dict[str, Any]) -> Tuple[int, ...]:
+    """ROADMAP 2.378 stage 5b (flag `OMR_WORD_YIELDS_TOUCH`, `word_ink.yield_touch`): the cell strokes a word's or dynamic's row GIVES UP because their ink touches a note part
+    (`detail.yield_touch.page_strokes`, the page strokes; a cell piece is one of them where most of its own ink lies on it, the same cut `word_ink.cell_pieces_of_letters` uses).
+    Empty where the row carries no such fact (the flag OFF: no row has it)."""
+    yt = d.get("yield_touch")
+    if not (isinstance(yt, dict) and yt.get("page_strokes")):
+        return ()
+    from .. import word_ink as _WI
+    return tuple(_WI.cell_pieces_of_letters(_links(ev, cell), yt.get("page_strokes") or ()))
+
+
 def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Claim]:
     out: List[SO.Claim] = []
     idx = getattr(cell, "cell", None)
@@ -158,6 +169,10 @@ def _areas(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]]) -> List[SO.Cl
                            if x0 - 1 <= pb[0] and pb[2] <= x1 + 1 and y0 - 1 <= pb[1] and pb[3] <= y1 + 1)
         else:
             inside = tuple(o for o, pb in sorted(page.items()) if x0 <= (pb[0] + pb[2]) / 2.0 <= x1 and y0 <= (pb[1] + pb[3]) / 2.0 <= y1)
+        if owner == "word" and inside:
+            gave = _word_yield_cell_strokes(ev, cell, d)            # 2.378 stage 5b: the ink that touches a note is the note's (empty with the flag OFF)
+            if gave:
+                inside = tuple(o for o in inside if o not in set(gave))
         if inside:
             out.append(SO.Claim(r.id, owner, owner, inside, (), r.id, area=True, reader=str(getattr(r, "reader", "") or "")))
     if page_claim_takes_its_strokes():

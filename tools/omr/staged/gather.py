@@ -16526,8 +16526,12 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # stage 5g: ... left of where MOST of the system's staves start, not of the one that starts leftmost (Brahms p5 `Fag.`: one staff starts 100 px left of the other thirteen)
             clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
-        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+        # ROADMAP 2.378 stage 5b (flag OMR_WORD_YIELDS_TOUCH, default OFF): the system's head / flag / beam / stem boxes, so a letter whose ink touches a note part gives that ink up
+        parts = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.NOTE_PART_CLASSES))] if _WI.yields_enabled() else None
+        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip, note_parts=parts)
         got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
+        if parts is not None and got.get("metronome"):
+            got["yielded"] = [y for y in got["yielded"] if int(y[0]) not in set(got["metronome"])]      # the tempo mark's own note symbol is the word's ink, never a note's: nothing it holds is "given up"
         for i in got["named"]:
             word_held.setdefault(i, source)
         kept: Dict[str, Any] = {}
@@ -16546,6 +16550,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                    cut_rect=got["rect"] if clip is not None else None, boxes_left_out=left_out)
         if got.get("metronome"):
             row["metronome_note_ink"] = got["metronome"]
+        if parts is not None:
+            row["yielded"] = got["yielded"]            # [stroke, the note part's kind, the note part's stroke, contact in spaces]: what the word gave up, and to what
         return row, kept
 
     def _file(sys_idx: int, area: Sequence[float], owner: str, source: str, *, own: Iterable[str] = (), standing: str = "READ",
@@ -16554,6 +16560,16 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
             area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
+            if extra["own_ink"].get("yielded"):
+                # stage 5b x 5d: the filed rectangle is the tight bounds of the letters the word KEPT; a stroke the word gave up that still lies wholly inside those bounds would be held by the
+                # register's area rule (`ink_owner.area_claims_by_ink`), against the give-up. Recorded, never hidden.
+                _bx = _WI._boxes(page_map)
+                extra["own_ink"]["yielded_inside_filed_area"] = [int(y[0]) for y in extra["own_ink"]["yielded"]
+                                                                 if 0 <= int(y[0]) < len(_bx) and area[0] - 1 <= _bx[int(y[0])][0] and _bx[int(y[0])][2] <= area[2] + 1
+                                                                 and area[1] - 1 <= _bx[int(y[0])][1] and _bx[int(y[0])][3] <= area[3] + 1]
+        elif owner == CL.OWNER_WORD and standing == "READ" and source == "dynamic_letters" and _WI.yields_enabled() and page_map is not None and getattr(page_map, "strokes", None):
+            # ROADMAP 2.378 stage 5b (flag OMR_WORD_YIELDS_TOUCH, default OFF): a dynamic keeps its rectangle, but the page strokes inside it whose ink touches a note part are the note's
+            extra["yield_touch"] = _WI.yield_touch(page_map, area, _sp(sys_idx), [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.NOTE_PART_CLASSES))])
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
