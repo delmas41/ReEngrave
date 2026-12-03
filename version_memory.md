@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-02 -- ROADMAP 2.385 landing: `lost_notes_rank.py`, the lost-notes count rated only on Sean's judged marks
+Measuring tool only (STAGED EXPORT over a saved record through `counted_marks.tapped_export`, then a table; registered in `reach.NOT_A_STAGE`): files no row, decides nothing, changes no byte of the exported file. Landed from `lane-2.385` (29cd1ddff). Its ranking (`out/print/lost-notes-rank/`) is what opened 2.386 (a printed stem found from the page's ink) and 2.387 (a note that was read is written). No reader changed, no default flipped.
+
 ## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
 STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
 
