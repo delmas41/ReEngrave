@@ -1,0 +1,94 @@
+2.383 r4 measure, tree d77257a57, started Thu Dec  3 14:54:49 MST 2026
+LANE REPORT  OMR_INK_GATE_NAMED_INK (OFF=0 ON=1), OMR_INK_GATE_MORE_DECIDERS (OFF=0 ON=1)  --from gather
+  OMR_INK_GATE_NAMED_INK: read in staged/ink_owner.py -> ADJUDICATE..EXPORT
+  OMR_INK_GATE_MORE_DECIDERS: read in staged/adjudicators/family_precision.py, staged/adjudicators/notehead_precision.py, staged/adjudicators/unboxed_rest.py, staged/ink_owner.py ... -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-afd48bcd723c93dd7/out/lane-report/2383-r4/sample.json (a development control)
+  cells LOADED from master cm-54ccb4729528 (litolff) for both arms
+  cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms
+litolff  pages [2, 4, 13]  (2479 notes+rests OFF, 2478 ON, 2471 paired)
+  file:   notes +4 -11 | rests +8 -1 | flags +1 -2 | beams +3 -3 ~4 | ties +4 | slurs -2 | blue marks +3 -11 | words +5 -11
+  red bars 73 -> 75 | notes not written 1078 -> 1083
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (240 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 10 (at another id than asked 2) | by id key, no position 393 | position but no mark here 17
+  NOT JUDGED: 59 changed places no tile of Sean's covers (0 are covered; 14 have no page place): beam 10, blue 14, flag 3, note 14, rest 7, slur 2, tie 4, words 5 -> unjudged.txt
+brahms  pages [2, 5]  (1771 notes+rests OFF, 1770 ON, 1766 paired)
+  file:   notes +3 -5 | rests +1 | flags +3 -3 | beams +2 -2 ~1 | note values ~2 | blue marks -2 | words +1 -2
+  red bars 29 -> 28 | notes not written 1108 -> 1110
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (227 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 6 (at another id than asked 4) | by id key, no position 380 | position but no mark here 28
+  NOT JUDGED: 24 changed places no tile of Sean's covers (0 are covered; 3 have no page place): beam 5, blue 2, flag 6, note 8, rest 1, value 2 -> unjudged.txt
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 9177 s
+-- tiles of the 24-tile sheet (by place)
+tile  6 brahms   p2  OFF note written  ON no note       (piece of an F: must be no note ON)
+tile 11 litolff  p13 OFF note written  ON no note       (piece of an F: must be no note ON)
+tile 14 litolff  p13 OFF note written  ON note written  (piece of an F: must be no note ON)  <-- STILL A NOTE
+tile 22 litolff  p13 OFF no note       ON no note       (not a note or a rest (not asked of this lane))
+real notes lost: 0 (must be 0)
+-- judged score litolff off
+rhythm-leftovers-2                         3         0         0         1         0         1
+rhythm-leftovers-3                         4         0         0         0         0         0
+rhythm-leftovers-review                    4         0         0         0         1         0
+stem-finder/round2                         0         0         0         0         0         6
+TOTAL                                     74         4         2         2       180       158
+matched: by place 10 (2 at another id than the one asked) | by id key, no position 393 | position but no mark here 17 | arc answers scored on the page arc the file writes at their place 0
+-- judged score litolff on
+rhythm-leftovers-2                         3         0         0         1         0         1
+rhythm-leftovers-3                         4         0         0         0         0         0
+rhythm-leftovers-review                    4         0         0         0         1         0
+stem-finder/round2                         0         0         0         0         0         6
+TOTAL                                     74         4         2         2       180       158
+matched: by place 10 (2 at another id than the one asked) | by id key, no position 393 | position but no mark here 17 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms off
+dynamic-not-a-head-review                  0         0         0         0         0         1
+rhythm-leftovers-2                         0         0         0         0         5         0
+rhythm-leftovers-3                         3         0         0         0         0         0
+rhythm-leftovers-review                    3         0         0         0         2         0
+TOTAL                                     57         3         0         0       187       167
+matched: by place 6 (4 at another id than the one asked) | by id key, no position 380 | position but no mark here 28 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms on
+dynamic-not-a-head-review                  0         0         0         0         0         1
+rhythm-leftovers-2                         0         0         0         0         5         0
+rhythm-leftovers-3                         3         0         0         0         0         0
+rhythm-leftovers-review                    3         0         0         0         2         0
+TOTAL                                     57         3         0         0       187       167
+matched: by place 6 (4 at another id than the one asked) | by id key, no position 380 | position but no mark here 28 | arc answers scored on the page arc the file writes at their place 0
+-- gate removals litolff
+litolff page 13 arpeggiato   removed 3: claimed_by:page_claim by rest x3
+    glyph/13/0/3/6/9  box [1439, 901, 1457, 935]  by rest share 1.0
+    glyph/13/0/5/6/5  box [1443, 1201, 1463, 1240]  by rest share 1.0
+    glyph/13/1/3/13/6  box [2235, 2573, 2254, 2623]  by rest share 1.0
+litolff page 2 arpeggiato   removed 3: claimed_by:page_claim by rest x2; claimed_by:page_claim by word x1
+    glyph/2/0/3/1/18  box [684, 742, 703, 767]  by word share 1.0
+    glyph/2/0/4/2/4  box [830, 1020, 847, 1070]  by rest share 1.0
+    glyph/2/1/5/10/7  box [2028, 2839, 2046, 2884]  by rest share 1.0
+litolff page 4 arpeggiato   removed 1: claimed_by:page_claim by rest x1
+    glyph/4/1/9/0/10  box [567, 3396, 587, 3447]  by rest share 1.0
+-- gate removals brahms
+brahms page 5 ledger       removed 1: claimed_by:page_claim by word x1
+    glyph/5/0/3/5/27  box [3784, 1246, 3836, 1255]  by word share 1.0
+-- BY GLYPH ID
+== litolff: notes written OFF not ON (lost) 6 ; ON not OFF (gained) 0 ; red bars 73 -> 75
+  LOST   glyph/13/0/0/5/6 page 13 P1 bar 84  wrote quarter C5 beam=None
+  LOST   glyph/13/0/7/10/7 page 13 P8 bar 89  wrote quarter G4 BLUE beam=None
+  LOST   glyph/13/0/8/6/4 page 13 P9 bar 85  wrote quarter C5 beam=None
+  LOST   glyph/13/1/4/8/12 page 13 P5 bar 103  wrote quarter C5 BLUE beam=None
+  LOST   glyph/2/0/10/15/6 page 2 P11 bar 32  wrote eighth E-13 BLUE beam=None
+  LOST   glyph/4/1/1/8/1 page 4 P2 bar 72  wrote quarter E-15 BLUE beam=None
+== brahms: notes written OFF not ON (lost) 2 ; ON not OFF (gained) 0 ; red bars 29 -> 28
+  LOST   glyph/2/0/0/2/20 page 2 P1 bar 10  wrote quarter E-14 BLUE beam=None
+  LOST   glyph/5/0/5/0/15 page 5 P6 bar 23  wrote quarter C4 BLUE beam=None
+== named glyph ids
+  glyph/13/1/5/8/2 OFF: glyph/13/1/5/8/2 page 13 P6 bar 103  wrote eighth C4 BLUE beam=['begin'] | ON: glyph/13/1/5/8/2 page 13 P6 bar 103  wrote eighth C4 BLUE beam=['begin']
+  glyph/2/1/9/11/2 OFF: NOT a note | ON: NOT a note
+  tile 6 brahms glyph/2/0/0/2/20 OFF: note by id True ; note by place overlap ['glyph/2/0/0/2/20']
+  tile 6 brahms glyph/2/0/0/2/20 ON: note by id False ; note by place overlap []
+  tile 11 litolff glyph/13/0/7/10/7 OFF: note by id True ; note by place overlap ['glyph/13/0/7/10/7']
+  tile 11 litolff glyph/13/0/7/10/7 ON: note by id False ; note by place overlap []
+sheet: 8 tiles -> /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-afd48bcd723c93dd7/out/lane-report/2383-r4/changes_by_id_12.png
+finished Thu Dec  3 17:28:20 MST 2026
