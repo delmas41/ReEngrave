@@ -1957,11 +1957,11 @@ def _ink_under_the_rung(ev: Evidence) -> Optional[Dict[str, Any]]:
 @decision(
     quantity=Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
     composed_from=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+                   Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_STAFF_SPACE),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
            Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.UNBOXED_REST_SHAPE,
-           Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),     # ROADMAP 2.373: the one gate, asked by ink
+           Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_STAFF_SPACE),     # 2.389 r2: the double-sharp rule reads the cell's staff space; ROADMAP 2.373: the one gate, asked by ink
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("accidental",),
     reasons=_human_only_reasons(Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL) + ("claimed_by:barline", "claimed_by:page_claim",

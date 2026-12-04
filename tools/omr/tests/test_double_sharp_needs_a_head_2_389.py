@@ -53,5 +53,30 @@ class TestADoubleSharpWithNoHeadBesideIsNotOne(unittest.TestCase):
         self.assertEqual(U.DOUBLE_SHARP_REASON, "double_sharp_has_no_head_beside")
 
 
+# -- r2: the first real page (Litolff p4) crashed `UndeclaredEvidence`: the double-sharp rule read `Q.CELL_STAFF_SPACE`, which the decision did not declare --
+# Control: the REAL Brahms p23 cell-4 boxes above, run through the real decision with the flag ON (fails before r2 with UndeclaredEvidence).
+class TestTheDecisionDeclaresWhatItReads(unittest.TestCase):
+    def _run(self, box, heads):
+        from tools.omr.staged import adjudicate, record as R
+        adjudicate._ensure_decisions()
+        log = R.Log()
+        page, a, b, c = 23, 0, 2, 4
+        cell = R.cell(page, a, b, c)
+        log.observe(cell, R.Q.CELL_STAFF_SPACE, SP, reader=R.READERS.DETECTOR, frame="cell:0")
+        for n, hb in heads.items():
+            log.observe(R.glyph(page, a, b, c, n), R.Q.GLYPH_BOX, ("noteheadBlack", hb[0], hb[1], hb[2] - hb[0], hb[3] - hb[1]),
+                        reader=R.READERS.DETECTOR, frame="cell:0", score=0.8, category="notehead", bbox_page_px=list(hb))
+        me = R.glyph(page, a, b, c, 19)
+        log.observe(me, R.Q.GLYPH_BOX, ("accidentalDoubleSharp", box[0], box[1], box[2] - box[0], box[3] - box[1]),
+                    reader=R.READERS.DETECTOR, frame="cell:0", score=0.3, category="accidental", bbox_page_px=list(box))
+        log.freeze()
+        with mock.patch.dict(os.environ, {U.DOUBLE_SHARP_ENV: "1"}):
+            return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[R.Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL], me)
+
+    def test_the_real_box_19_is_refused_with_the_flag_on(self):
+        got = self._run(DOUBLE_SHARP_19, HEADS)
+        self.assertEqual(got.reason, U.DOUBLE_SHARP_REASON)
+
+
 if __name__ == "__main__":
     unittest.main()
