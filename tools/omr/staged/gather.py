@@ -16944,7 +16944,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                     s = _system_of(blk)
                     if s is not None:
                         _file(s, blk, CL.OWNER_WORD, "page_heading", standing="GUESSED", category="heading")
-    if brackets_on:
+    from . import bracket_ink as _BI      # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default OFF): with it ON the bracket was filed already by `gather_bracket_claim`, early, with its ink named
+    if brackets_on and not _BI.filed_early(pws, log):
         det_by_sys: Dict[int, List[Tuple[List[float], str]]] = {}
         start_of: Dict[int, List[float]] = {}
         for st in pws.staves:
@@ -18279,6 +18280,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.260b M3 (flag OMR_PAGE_CLAIMS): the PAGE stroke map is built HERE, before the arcs are traced and erased from the cells,
             # so a tie or slur is on the map whole and the arc's claim can name its page strokes
             page_map_pre = _page_strokes.gather_page_strokes(log, pws, cells, local, detections, barline_cols or None, progress=progress)
+        # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default OFF; a no-op OFF): a bracket or brace holds its own ink, read RIGHT AFTER THE BARLINES (the barline claim above) and BEFORE
+        # the clefs, the key and the header column -- the first moment the page map exists. With the flag OFF the bracket is filed by `gather_page_claims` as before.
+        from . import bracket_ink as _bracket_ink
+        _bracket_ink.gather_bracket_claim(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)
         # ROADMAP 2.378 stage 6g (flag OMR_GATHER_LEDGER_EARLY, default OFF): the trace, its claim and the hairpin read and claim are called THROUGH the page-wide driver on their own lines below
         # (same place, same arguments; the claim rows go on the running ledger as they are filed). OFF = the call lines in the `else`, exactly as before.
         from . import page_pass as _page_pass_early

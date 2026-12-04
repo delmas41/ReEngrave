@@ -103,6 +103,8 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_wedge_boxes": lambda c: _g("gather_wedge_boxes")(c.log, c.pws, c.cells, c.local, c.detections),
     "gather_hairpin_claim": lambda c: _g("gather_hairpin_claim")(c.log, c.cells, c.local, c.stroke_cells, detections=c.detections),
     "gather_barline_claim": lambda c: _g("gather_barline_claim")(c.log, c.pws, c.cells, c.local),
+    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default OFF): the bracket, read right after the barline claim; `gather()` calls it on its own line (an `EARLY` step), the replay in its place
+    "gather_bracket_claim": lambda c: _m("bracket_ink", "gather_bracket_claim")(c.log, c.pws, c.cells, c.local, c.detections, progress=c.progress, page_map=c.page_map),
     "gather_clef_seed": lambda c: _g("gather_clef_seed")(c.log, c.cells, c.local, dossier=c.dossier, sources=c.sources or {}),
     "gather_key_signature": lambda c: _g("gather_key_signature")(c.log, c.pws, c.cells, c.local, c.detections),
     "gather_meter": lambda c: _g("gather_meter")(c.log, c.pws, c.cells, c.local, c.detections),
@@ -155,7 +157,7 @@ RESULT_ATTR: Dict[str, str] = {"gather_system_arcs": "arcs_summary"}
 #: the steps `run_page_pass` leaves to their own call line in `gather()` (the replay runs them, in their place in the order). The barline claim is called directly there; ROADMAP 2.378
 #: stage 6g: the other four are called THROUGH the driver (`run_early`, flag `OMR_GATHER_LEDGER_EARLY`) on their existing lines -- the trace before the cell ink readers (its erase), the
 #: arc claim after the stroke map, the wedge read after the dynamic letters and before the direction words, the hairpin claim after it.
-EARLY: Tuple[str, ...] = ("gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim")
+EARLY: Tuple[str, ...] = ("gather_barline_claim", "gather_bracket_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim")
 #: the steps the replay can re-run from a saved slice and the page (FINDINGS "Stage 6a"): the barline claim and the header block, and the clef seed where the slice holds its rows.
 #: Everything else needs the OCR, the detector or the arc trace's erase (finds), or the page head read (memory only), and keeps its saved rows.
 REPLAYABLE: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim",
@@ -179,9 +181,19 @@ def claim_steps() -> Dict[str, Step]:
     CO = _co()
     out: Dict[str, List[str]] = {}
     for c in CO.CLAIM_ORDER:
-        if c.reader in CALLS and c.reader not in FIND_PLACE:
-            out.setdefault(c.reader, []).append(c.name)
+        rd = step_reader(c)
+        if rd in CALLS and rd not in FIND_PLACE:
+            out.setdefault(rd, []).append(c.name)
     return {k: Step(k, "claim", tuple(v)) for k, v in out.items()}
+
+
+def step_reader(c: Any) -> str:
+    """The step a claimant is filed through: its `reader`, except the bracket under `OMR_BRACKET_OWN_INK` (ROADMAP 2.378 stage 6c), which is `gather_bracket_claim` -- the words'
+    function (`gather_page_claims`) then files the words alone, so the bracket can stand where the order puts it (`claim_order.BRACKET_ORDER_WITH`)."""
+    CO = _co()
+    if c.name == CO.BRACKET_ORDER_WITH[1] and CO.bracket_first_on():
+        return "gather_bracket_claim"
+    return c.reader
 
 
 def default_names() -> List[str]:

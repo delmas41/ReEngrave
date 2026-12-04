@@ -248,6 +248,8 @@ def _replay(plate: str, page: int, out: pathlib.Path) -> None:
     from . import lane_report as LR
     from .review import rerun as RR
     names = list(CO.ranking().names)
+    if CO.bracket_first_on() and not os.environ.get(CO.ENV_ORDER):
+        names = list(CO.NAMES)          # ROADMAP 2.378 stage 6c: under OMR_BRACKET_OWN_INK the settle's rank is the written list with the bracket right after the barline (production's order under the flag), asked for as the default
     want = os.environ.get(ENV_EXPECT)
     if want is not None and json.loads(want) != names:
         raise SystemExit("the order that reached the settle is not the order asked for: asked %s, settle has %s" % (want, names))
