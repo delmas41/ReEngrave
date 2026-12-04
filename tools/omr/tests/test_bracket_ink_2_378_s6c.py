@@ -10,7 +10,6 @@ THE CONTROLS (slow: the saved page `library/_shared-records/lane-2.378-slices-20
 Sean's Brahms too-narrow tile 12 (`glyph/22/1/3/0/18`, "part of a staff bracket") is the real-pixel case of the one-page replay in FINDINGS "Stage 6c"; Brahms p22 has no saved slice
 in this set, so its control is in that section, not here.
 """
-import ast
 import os
 import pathlib
 import unittest
@@ -106,12 +105,6 @@ class TestTheOrderOn(unittest.TestCase):
         for later in ("gather_system_arcs", "gather_clef_pagewide", "gather_claimed_register", "gather_page_claims"):
             self.assertLess(seq.index("gather_bracket_claim"), seq.index(later), later)
 
-    def test_the_branch_in_gather_page_claims_asks_whether_the_early_step_filed(self):
-        src = (STAGED / "gather.py").read_text()
-        fn = next(n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef) and n.name == "gather_page_claims")
-        seg = ast.get_source_segment(src, fn)
-        self.assertIn("if brackets_on and not _BI.filed_early(pws, log):", seg)
-
     def test_filed_early_is_per_log(self):
         from tools.omr.staged import bracket_ink as BI
 
@@ -125,11 +118,31 @@ class TestTheOrderOn(unittest.TestCase):
 
 
 class TestTheSettleReadsASystemCompanion(unittest.TestCase):
-    def test_source_names_the_system_scope_companion(self):
-        src = (STAGED / "adjudicators" / "stroke_owner.py").read_text()
-        fn = next(n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef) and n.name == "_header_ink_claims")
-        seg = ast.get_source_segment(src, fn)
-        self.assertIn('"scope") == "system"', seg)
+    """Behaviour, not source: a companion row filed on the SYSTEM (`scope` "system", `cell` None) that replaces its rectangle row gives the bracket the cell strokes linked to the page
+    strokes it names, in a cell the rectangle's own cell index does not match; a companion of cell None WITHOUT the system scope is not read."""
+    def _claims(self, scope):
+        import types
+        from tools.omr.staged import page_ledger as PL
+        from tools.omr.staged.adjudicators import stroke_owner as A
+        row = types.SimpleNamespace(id="obs:2", reader="cv_page_claims", detail=dict(
+            source="header_ink", unit="page_ink", cell=None, scope=scope, owner="bracket", replaces="obs:1", page_strokes=[10]))
+        cell = types.SimpleNamespace(cell=3)
+        real_links, real_view = A._links, PL.is_view
+        A._links = lambda ev, c: {7: (10, 1.0, 1.0, 0.0), 8: (11, 1.0, 1.0, 0.0)}
+        PL.is_view = lambda ln: True
+        try:
+            return A._header_ink_claims(None, cell, [row])
+        finally:
+            A._links, PL.is_view = real_links, real_view
+
+    def test_a_system_companion_is_read_in_every_cell(self):
+        superseded, claims = self._claims("system")
+        self.assertEqual(superseded, {"obs:1"})
+        self.assertEqual([(c.family, tuple(c.strokes) if hasattr(c, "strokes") else None) for c in claims][0][0], "bracket")
+
+    def test_a_cell_less_companion_without_the_system_scope_is_not_read(self):
+        superseded, claims = self._claims(None)
+        self.assertEqual((superseded, claims), (set(), []))
 
 
 # ───────────────────────────── the real-page controls (slow: library, master cell map) ─────────────────────────────

@@ -248,13 +248,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "For a tile to Sean, read by nothing in the pipeline."),
     "DETAIL Q.CLAIMED_AREA.twins": (
         "how many strokes the same owner had already named (one mark claimed by two readers: the key claim and the key object); counted, never a contest. Read by nothing."),
-    # ROADMAP 2.378 stage 6c (flag `OMR_BRACKET_OWN_INK`, default OFF): the bracket's companion row says which page strokes inside its rectangle it did NOT name because they stand wholly right of the long line that joins the staves
-    # (a refusal says how close it came, CLAUDE §4), and where that line ends.
-    "DETAIL Q.CLAIMED_AREA.right_of_line": (
-        "a refusal says how close it came (CLAUDE §4): the page strokes inside a bracket's rectangle that stand wholly right of the line that joins the staves (the left tip of a clef the rectangle runs over, Litolff p2 page stroke 154), "
-        "which `bracket_ink.name_ink` did NOT name. For a tile to Sean and the FINDINGS count, read by nothing in the pipeline."),
-    "DETAIL Q.CLAIMED_AREA.line_right": (
-        "the page x of the right edge of the long line `bracket_ink.line_right_edge` found inside a bracket's rectangle (None where there is none, nothing cut): the boundary `right_of_line` was cut at. Read by nothing in the pipeline."),
     "DETAIL Q.CLAIMED_AREA.key_stem": (
         "READ INSIDE GATHER, WHICH THIS QUESTION CANNOT SEE (ROADMAP 2.378 stage 4f, `OMR_HEADER_OWN_INK`, ON by default since 2026-12-02): `header_ink.stem_from_by` reads it to set the first key accidental's "
         "stem aside from the clef's ink (called from `gather.gather_key_signature_claim` / `gather_key_object`). A GATHER file's mention is the write site, never a read, so a GATHER-to-GATHER read shows as unread."),
