@@ -180,3 +180,27 @@ def test_a_stem_that_leaves_its_heads_keeps_its_answer(monkeypatch):
 def test_the_overhang_flag_is_off_by_default(monkeypatch):
     monkeypatch.delenv(G.ENV_OVERHANG, raising=False)
     assert not G.overhang_enabled()
+
+
+# -- r6: the 2.386 crash on the first real page (Litolff p6, p12, p15): a stem the ink found for this head, with no head the finder's box overlaps on it --
+# CAUSE: `heads_on_this_stem` returned [] (every head the box overlaps was dropped and this head was not among them) and `direction_by_ink` did
+# `min()` of nothing. Control: the REAL Litolff 6/0/7/0 rows -- the stem is this head's by ink, the only boxes it overlaps are the stray wide box.
+def test_r6_no_head_on_the_stem_is_no_direction_not_a_crash():
+    stem, group, h = _case()
+    assert G.heads_on_this_stem(_views(CASE), h[HEAD], [(WIDE, h[WIDE])]) == []     # the real case that reached direction_by_ink with nothing
+    assert G.direction_by_ink(stem, []) == ""                                          # fails before r6: ValueError (min of an empty sequence)
+
+
+def test_r6_wired_a_stem_with_no_head_on_it_abstains(monkeypatch):
+    import types
+    from tools.omr.staged.adjudicators import rhythm
+    real = rhythm._heads_in
+
+    def only_the_stray_box(ev, cell):
+        rows = [r for r in real(ev, cell) if str(r.subject.glyph) != str(T_HEAD_GLYPH)] if False else real(ev, cell)
+        wide = next(r for r in rows if r.subject.glyph == 18)
+        return [wide, types.SimpleNamespace(value=wide.value, subject=types.SimpleNamespace(glyph=19))]
+    T_HEAD_GLYPH = 2
+    monkeypatch.setattr(rhythm, "_heads_in", only_the_stray_box)
+    on = _direction(monkeypatch, on=True)
+    assert on.outcome.name == "ABSTAINED" and on.reason == "stem_has_no_head"

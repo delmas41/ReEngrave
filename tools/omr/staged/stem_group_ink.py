@@ -72,6 +72,8 @@ def heads_on_this_stem(strokes: Sequence[BS.StrokeView], head_box: Sequence[floa
 def direction_by_ink(stem_box: Sequence[float], boxes: Sequence[Sequence[float]]) -> str:
     """The stem's direction from the heads on it: up where it runs further above them than below (the same comparison `transcribe._stem_direction`
     makes -- never a second rule for direction). `stem_box` and `boxes` are (x, y, w, h)."""
+    if not boxes:
+        return ""      # a stem with no head on it tells no direction (rule 8); never "up"/"down" by default
     sy, sh = float(stem_box[1]), float(stem_box[3])
     top = min(float(b[1]) for b in boxes)
     bottom = max(float(b[1]) + float(b[3]) for b in boxes)

@@ -8612,6 +8612,12 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
         views = _stroke_views(ev, cell)
         pairs = [(h.subject.glyph, _xywh_head(h.value)) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))]
         keep = _SGI.heads_on_this_stem(views, head_box, pairs) if views else None
+        if keep is not None and not keep:
+            # 2.386 r6: this head's own ink holds a stem, but no head the finder's box overlaps stands on it (the stem came from the ink, the box
+            # belongs to a neighbour): a stem with no head on it tells no direction -- abstain, never up or down (rule 8)
+            if note is not None:
+                note["no_head_on_stem"] = True
+            return ""
         if keep is not None:
             by_key = dict(pairs)
             used_boxes = [by_key[k] for k in keep]
@@ -8813,7 +8819,7 @@ def _stems_on(head_box, stems):
     wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
-             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads"),
+             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -8907,7 +8913,7 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
                               stems_from_strokes=stem_info)
     if "" in answers:
         # 2.386 (`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`): the stem ends within its heads, so the boxes cannot say which way it runs (rule 8)
-        return Ruling.abstain("stem_ends_in_its_heads", used=tuple(used), n_stems=len(mine), group_by_ink=ink_group)
+        return Ruling.abstain("stem_has_no_head" if ink_group.get("no_head_on_stem") else "stem_ends_in_its_heads", used=tuple(used), n_stems=len(mine), group_by_ink=ink_group)
     if len(answers) != 1:
         # ⚠️ ABSTAIN RATHER THAN VOTE. A head met by two stems pointing
         # opposite ways is exactly the divisi/double-stop ambiguity this
