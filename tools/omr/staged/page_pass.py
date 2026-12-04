@@ -43,6 +43,8 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 DERIVED_CHECK = False
 ENV = "OMR_GATHER_LEDGER"
+#: ROADMAP 2.378 stage 6g (default OFF): `gather.gather()` calls the `EARLY` steps through this driver (`run_early`) on their existing call lines; OFF = those call lines, byte-identical
+ENV_EARLY = "OMR_GATHER_LEDGER_EARLY"
 #: where the ledger rides to the readers that will ask it (set by `run_page_pass` with the flag ON; never saved)
 LEDGER_ATTR = "gather_ledger"
 
@@ -50,6 +52,11 @@ LEDGER_ATTR = "gather_ledger"
 def ledger_enabled() -> bool:
     """`OMR_GATHER_LEDGER` (ROADMAP 2.378 stage 6a), default ON since 2026-12-02 (an explicit 0/false/no/off/empty disables)."""
     return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def early_enabled() -> bool:
+    """`OMR_GATHER_LEDGER_EARLY` (ROADMAP 2.378 stage 6g), default OFF (set to 1/true/yes/on to route the slur trace, its claim, the hairpin read and its claim through the driver)."""
+    return os.environ.get(ENV_EARLY, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
 class OrderRefused(ValueError):
@@ -75,6 +82,7 @@ class Ctx:
     page_map: Any = None
     one_heads: Any = None
     progress: bool = False
+    arcs_summary: Any = None             # what `gather_system_arcs` returned (the arc claim reads it); set by `run_early`
 
 
 def _g(name: str) -> Callable[..., Any]:
@@ -88,7 +96,12 @@ def _m(mod: str, fn: str) -> Callable[..., Any]:
 
 
 # How each step is CALLED: the arguments `gather.gather()` passes today (one line each; the order is NOT here). A new reader on the pass is one entry here and one claimant in CLAIM_ORDER.
-CALLS: Dict[str, Callable[[Ctx], None]] = {
+CALLS: Dict[str, Callable[[Ctx], Any]] = {
+    # ROADMAP 2.378 stage 6g: the four page-wide readers that stand EARLY in `gather()` (see `EARLY`); each is called on its own call line through `run_early`
+    "gather_system_arcs": lambda c: _m("arcs_system", "gather_system_arcs")(c.log, c.pws, c.cells, c.local, c.detections, progress=c.progress, page_map=c.page_map),
+    "gather_arc_claim": lambda c: _g("gather_arc_claim")(c.log, c.cells, c.local, c.stroke_cells, c.arcs_summary, progress=c.progress, detections=c.detections),
+    "gather_wedge_boxes": lambda c: _g("gather_wedge_boxes")(c.log, c.pws, c.cells, c.local, c.detections),
+    "gather_hairpin_claim": lambda c: _g("gather_hairpin_claim")(c.log, c.cells, c.local, c.stroke_cells, detections=c.detections),
     "gather_barline_claim": lambda c: _g("gather_barline_claim")(c.log, c.pws, c.cells, c.local),
     "gather_clef_seed": lambda c: _g("gather_clef_seed")(c.log, c.cells, c.local, dossier=c.dossier, sources=c.sources or {}),
     "gather_key_signature": lambda c: _g("gather_key_signature")(c.log, c.pws, c.cells, c.local, c.detections),
@@ -125,15 +138,24 @@ FIND_PLACE: Dict[str, Any] = {
     "gather_meter_ocr_at_bars": "first",
     "gather_margin_labels": ("before", "gather_page_claims"),
     "gather_direction_words": ("before", "gather_page_claims"),
+    "gather_system_arcs": ("before", "gather_arc_claim"),            # ROADMAP 2.378 stage 6g: the trace (and its erase) is read, then the arc claims its ink
+    "gather_wedge_boxes": ("before", "gather_hairpin_claim"),        # the hairpin read, then the hairpin claims its ink
 }
 #: the finds a claim step READS the rows of (a true dependency, checked against the readers' `log.rows(Q.X)` calls: `gather_meter_object` reads the meter template / OCR rows;
 #: `gather_page_claims` reads the direction words and the margin labels). The per-cell key reader and the clef seed are read by nothing on the pass (ADJUDICATE reads them).
 NEEDS_FIND: Dict[str, Tuple[str, ...]] = {
     "gather_meter_object": ("gather_meter", "gather_meter_at_bars", "gather_meter_ocr_at_bars"),
     "gather_page_claims": ("gather_margin_labels", "gather_direction_words"),
+    "gather_arc_claim": ("gather_system_arcs",),                    # ROADMAP 2.378 stage 6g: the arc claim reads the curves the trace returned
+    "gather_hairpin_claim": ("gather_wedge_boxes",),                # the hairpin claim reads the wedge read's rows
+    "gather_direction_words": ("gather_wedge_boxes",),              # the direction words subtract every detection, the wedge boxes among them: the wedge read stays before them
 }
-#: a step that `gather.gather()` does NOT call through the driver: it runs earlier on its own call line (the replay runs it, in its place in the order)
-EARLY: Tuple[str, ...] = ("gather_barline_claim",)
+#: what a step RETURNS that a later step is handed: the `Ctx` attribute it is stored in (`run_early` and `run_page_pass` set it)
+RESULT_ATTR: Dict[str, str] = {"gather_system_arcs": "arcs_summary"}
+#: the steps `run_page_pass` leaves to their own call line in `gather()` (the replay runs them, in their place in the order). The barline claim is called directly there; ROADMAP 2.378
+#: stage 6g: the other four are called THROUGH the driver (`run_early`, flag `OMR_GATHER_LEDGER_EARLY`) on their existing lines -- the trace before the cell ink readers (its erase), the
+#: arc claim after the stroke map, the wedge read after the dynamic letters and before the direction words, the hairpin claim after it.
+EARLY: Tuple[str, ...] = ("gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim")
 #: the steps the replay can re-run from a saved slice and the page (FINDINGS "Stage 6a"): the barline claim and the header block, and the clef seed where the slice holds its rows.
 #: Everything else needs the OCR, the detector or the arc trace's erase (finds), or the page head read (memory only), and keeps its saved rows.
 REPLAYABLE: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim",
@@ -290,6 +312,40 @@ class PassResult:
     note: str = ""
 
 
+def _ledger_of(ctx: Ctx) -> Any:
+    """The ledger of this page: the one already on `pws` for this page map (the early steps made it), else a new one when `OMR_GATHER_LEDGER` is ON and there is a page map, else None."""
+    if not ledger_enabled() or ctx.page_map is None:
+        return None
+    have = getattr(ctx.pws, LEDGER_ATTR, None)
+    if have is not None and getattr(have, "pm", None) is ctx.page_map and getattr(have, "_log_of_pass", None) is ctx.log:
+        return have                                        # the same page map AND the same log: the early steps filed it (a replay's second arm never inherits a first arm's)
+    from . import page_ledger as PL
+    led = PL.GatherLedger(ctx.page_map, int(getattr(getattr(ctx.pws, "page", None), "page_index", 0)))
+    led._log_of_pass = ctx.log
+    led.absorb(ctx.log, "before the pass")
+    try:
+        setattr(ctx.pws, LEDGER_ATTR, led)                 # memory only, like the page map `header_ink.attach` hands on: the readers to come ask it (`pws.<LEDGER_ATTR>.left(rect)`)
+    except Exception:
+        pass
+    return led
+
+
+def run_early(ctx: Ctx, step: str) -> None:
+    """ROADMAP 2.378 stage 6g: make ONE `EARLY` step's call (`gather()` calls this on the step's own line with `OMR_GATHER_LEDGER_EARLY` ON), keep what it returns for the step after it
+    (`RESULT_ATTR`) and, with `OMR_GATHER_LEDGER` ON and a page map, file the claim rows it made on the running ledger. The step's place in the order is its call line's; this only makes
+    the call and the ledger entry. `header_ink.after` follows as for every step (a no-op for these)."""
+    if step not in EARLY:
+        raise OrderRefused("%s is not an early step of the page pass" % step)
+    from . import header_ink as HI
+    led = _ledger_of(ctx)
+    out = CALLS[step](ctx)
+    if step in RESULT_ATTR:
+        setattr(ctx, RESULT_ATTR[step], out)
+    HI.after(ctx.log, ctx.pws, step)
+    if led is not None:
+        led.absorb(ctx.log, step)
+
+
 def run_page_pass(ctx: Ctx, order: Optional[Sequence[str]] = None, *, only: Optional[Set[str]] = None, early: bool = False) -> PassResult:
     """Make the page-wide calls in the order the list gives (`plan`). `only` = run just these steps (the replay: the others keep their saved rows); `early` False = leave
     the `EARLY` steps to their own call line (`gather()`), True = run them in their place (the replay). After each step: `header_ink.after` (a no-op with its flag OFF) and,
@@ -301,18 +357,17 @@ def run_page_pass(ctx: Ctx, order: Optional[Sequence[str]] = None, *, only: Opti
         if ctx.page_map is None:
             res.note = "no page map: no ledger"
         else:
-            from . import page_ledger as PL
-            res.ledger = PL.GatherLedger(ctx.page_map, int(getattr(getattr(ctx.pws, "page", None), "page_index", 0)))
-            res.ledger.absorb(ctx.log, "before the pass")
-            try:
-                setattr(ctx.pws, LEDGER_ATTR, res.ledger)          # memory only, like the page map `header_ink.attach` hands on: the readers to come ask it (`pws.<LEDGER_ATTR>.left(rect)`)
-            except Exception:
-                pass
+            had = getattr(ctx.pws, LEDGER_ATTR, None)
+            res.ledger = _ledger_of(ctx)                           # a ledger the early steps began (same page map, same log) is carried on; else a new one, as before
+            if res.ledger is had and had is not None:
+                res.ledger.absorb(ctx.log, "before the pass")
     for s in seq:
         if (not early and s in EARLY) or (only is not None and s not in only):
             continue
         t0 = time.time()
-        CALLS[s](ctx)
+        out = CALLS[s](ctx)
+        if s in RESULT_ATTR:
+            setattr(ctx, RESULT_ATTR[s], out)
         HI.after(ctx.log, ctx.pws, s)                       # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK; nothing with it OFF): the reader's READ areas name their own page strokes
         if res.ledger is not None:
             res.ledger.absorb(ctx.log, s)
