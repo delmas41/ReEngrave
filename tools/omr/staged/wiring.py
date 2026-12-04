@@ -409,12 +409,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "system resolve into one family or six*, which is the question "
         "`BRACKET_COLUMN_MIN_EVIDENCE` exists to make answerable (without "
         "that floor a 25-staff Bruckner system manufactured ELEVEN groups)."),
-    "DETAIL Q.DIRECTION_WORD.gate": (
-        "why `OMR_DIRECTION_TEXT_SCAN_GATE` skipped this page. ⚠️ It is the "
-        "reason string for an OUT_OF_SCOPE abstention, so the ABSTENTION is "
-        "consumed and the explanation is not — a reader can tell the word "
-        "reader did not run and cannot tell whether it was skipped, absent or "
-        "refused without reading the note."),
     "DETAIL Q.DIRECTION_WORD.readers_run": (
         "which OCR rungs actually ran for this word, beside "
         "`winning_reader`. The ranked next step of the direction work is to "

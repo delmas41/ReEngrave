@@ -18279,7 +18279,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.260b M3 (flag OMR_PAGE_CLAIMS): the PAGE stroke map is built HERE, before the arcs are traced and erased from the cells,
             # so a tie or slur is on the map whole and the arc's claim can name its page strokes
             page_map_pre = _page_strokes.gather_page_strokes(log, pws, cells, local, detections, barline_cols or None, progress=progress)
-        # ROADMAP 2.378 stage 6g (flag OMR_GATHER_LEDGER_EARLY, default OFF): the trace, its claim and the hairpin read and claim are called THROUGH the page-wide driver on their own lines below
+        # ROADMAP 2.378 stage 6g (flag OMR_GATHER_LEDGER_EARLY, default ON since 2026-12-04): the trace, its claim and the hairpin read and claim are called THROUGH the page-wide driver on their own lines below
         # (same place, same arguments; the claim rows go on the running ledger as they are filed). OFF = the call lines in the `else`, exactly as before.
         from . import page_pass as _page_pass_early
         if _page_pass_early.early_enabled():

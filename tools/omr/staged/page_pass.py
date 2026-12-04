@@ -43,7 +43,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 DERIVED_CHECK = False
 ENV = "OMR_GATHER_LEDGER"
-#: ROADMAP 2.378 stage 6g (default OFF): `gather.gather()` calls the `EARLY` steps through this driver (`run_early`) on their existing call lines; OFF = those call lines, byte-identical
+#: ROADMAP 2.378 stage 6g (default ON since 2026-12-04, Sean: "Land both on"; an explicit 0/false/no/off/empty disables): `gather.gather()` calls the `EARLY` steps through this driver (`run_early`) on their existing call lines; OFF = those call lines, byte-identical
 ENV_EARLY = "OMR_GATHER_LEDGER_EARLY"
 #: where the ledger rides to the readers that will ask it (set by `run_page_pass` with the flag ON; never saved)
 LEDGER_ATTR = "gather_ledger"
@@ -55,8 +55,8 @@ def ledger_enabled() -> bool:
 
 
 def early_enabled() -> bool:
-    """`OMR_GATHER_LEDGER_EARLY` (ROADMAP 2.378 stage 6g), default OFF (set to 1/true/yes/on to route the slur trace, its claim, the hairpin read and its claim through the driver)."""
-    return os.environ.get(ENV_EARLY, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_GATHER_LEDGER_EARLY` (ROADMAP 2.378 stage 6g), default ON since 2026-12-04 (an explicit 0/false/no/off/empty disables; ON routes the slur trace, its claim, the hairpin read and its claim through the driver)."""
+    return os.environ.get(ENV_EARLY, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 class OrderRefused(ValueError):
@@ -153,7 +153,7 @@ NEEDS_FIND: Dict[str, Tuple[str, ...]] = {
 #: what a step RETURNS that a later step is handed: the `Ctx` attribute it is stored in (`run_early` and `run_page_pass` set it)
 RESULT_ATTR: Dict[str, str] = {"gather_system_arcs": "arcs_summary"}
 #: the steps `run_page_pass` leaves to their own call line in `gather()` (the replay runs them, in their place in the order). The barline claim is called directly there; ROADMAP 2.378
-#: stage 6g: the other four are called THROUGH the driver (`run_early`, flag `OMR_GATHER_LEDGER_EARLY`) on their existing lines -- the trace before the cell ink readers (its erase), the
+#: stage 6g: the other four are called THROUGH the driver (`run_early`, flag `OMR_GATHER_LEDGER_EARLY`, default ON) on their existing lines -- the trace before the cell ink readers (its erase), the
 #: arc claim after the stroke map, the wedge read after the dynamic letters and before the direction words, the hairpin claim after it.
 EARLY: Tuple[str, ...] = ("gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim")
 #: the steps the replay can re-run from a saved slice and the page (FINDINGS "Stage 6a"): the barline claim and the header block, and the clef seed where the slice holds its rows.

@@ -226,7 +226,7 @@ class TestAnOrderThatBreaksANeedIsRefusedNamingBoth:
 # ───────────── stage 6g: the four early readers are on the driver, in their own places ─────────────
 
 class TestTheEarlyStepsAreOnTheDriverInTheirOwnPlaces:
-    """ROADMAP 2.378 stage 6g (flag `OMR_GATHER_LEDGER_EARLY`, default OFF). The slur trace, the arc claim, the wedge read and the hairpin claim are listed on the driver; `gather()` calls
+    """ROADMAP 2.378 stage 6g (flag `OMR_GATHER_LEDGER_EARLY`, default ON since 2026-12-04). The slur trace, the arc claim, the wedge read and the hairpin claim are listed on the driver; `gather()` calls
     them through it on their existing lines. Rule: every reader on the page-wide pass is called from the one list, in the list's order. NEVER a call moved across the arc erase or across
     the direction words."""
     STEPS = ("gather_barline_claim",) + EARLY_DRIVEN
@@ -303,13 +303,13 @@ class TestTheEarlyStepsAreOnTheDriverInTheirOwnPlaces:
                     found[step] = {getattr(o.func, "attr", getattr(o.func, "id", "")) for o in off}
         assert set(found) == set(EARLY_DRIVEN) and all(step in off for step, off in found.items())
 
-    def test_the_flag_defaults_off(self, monkeypatch):
+    def test_the_flag_defaults_on(self, monkeypatch):
         monkeypatch.delenv(PP.ENV_EARLY, raising=False)
-        assert PP.early_enabled() is False
+        assert PP.early_enabled() is True
         for v in ("1", "true", "on", "yes"):
             monkeypatch.setenv(PP.ENV_EARLY, v)
             assert PP.early_enabled() is True
-        for v in ("", "0", "off"):
+        for v in ("", "0", "off", "no", "false"):
             monkeypatch.setenv(PP.ENV_EARLY, v)
             assert PP.early_enabled() is False
 

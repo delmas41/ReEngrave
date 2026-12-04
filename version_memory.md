@@ -15,6 +15,16 @@ Measuring tool only (STAGED EXPORT over a saved record through `counted_marks.ta
 ## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
 STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
 
+## 2026-12-04 -- ROADMAP 2.378 stages 6g and 6h landing: `OMR_GATHER_LEDGER_EARLY` default ON
+
+Sean: *"Land both on"*. 6g (STAGED GATHER, `page_pass.py`, `gather.py`): the slur trace, the arc claim, the wedge read and the hairpin claim are now called through the
+one page-wide driver on their own lines (`run_early`), and the arc and hairpin claims go on the running ledger as they are filed; no reader function changed, nothing reads the
+ledger yet. `OMR_GATHER_LEDGER_EARLY` reads its default like `OMR_GATHER_LEDGER` (an explicit 0/false/no/off/empty disables). Proof from the lane (not re-measured at landing): OFF
+against ON on Brahms p8 and Litolff p2, record row for row identical and MusicXML byte-identical (one timing field differs on Litolff). 6h (replay): the bench pages were re-saved
+(`library/_shared-records/lane-2.378-slices-20261203/`); the replay names its slice set and says CANNOT TELL. Landing: both lane branches merged clean; flag row, docstrings, the
+default test and `docs/data-flow.md` updated; one stale `wiring.KNOWN_GAPS` entry (`DETAIL Q.DIRECTION_WORD.gate`) removed, the check no longer reports it as a gap. OPEN: the re-read
+is not row-equal on the new Litolff p4 slice for `cv_claimed_register:claimed_area:clef` and `cv_page_arcs:page_arc` (not traced); the hairpin claim rows name no page strokes.
+
 ## 2026-12-03 -- ROADMAP 2.378 stage 5 landing: `OMR_WORD_OWN_INK` default ON
 
 Sean: *"Switch on"* (asked: may the word switch go on with the *più* bar as a known open case). A word, dynamic word or instrument name
