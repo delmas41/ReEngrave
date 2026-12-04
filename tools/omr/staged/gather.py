@@ -18279,7 +18279,15 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.260b M3 (flag OMR_PAGE_CLAIMS): the PAGE stroke map is built HERE, before the arcs are traced and erased from the cells,
             # so a tie or slur is on the map whole and the arc's claim can name its page strokes
             page_map_pre = _page_strokes.gather_page_strokes(log, pws, cells, local, detections, barline_cols or None, progress=progress)
-        arcs_summary = _arcs_system.gather_system_arcs(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)
+        # ROADMAP 2.378 stage 6g (flag OMR_GATHER_LEDGER_EARLY, default OFF): the trace, its claim and the hairpin read and claim are called THROUGH the page-wide driver on their own lines below
+        # (same place, same arguments; the claim rows go on the running ledger as they are filed). OFF = the call lines in the `else`, exactly as before.
+        from . import page_pass as _page_pass_early
+        if _page_pass_early.early_enabled():
+            _early_ctx = _page_pass_early.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, progress=progress, page_map=page_map_pre)
+            _page_pass_early.run_early(_early_ctx, "gather_system_arcs")
+            arcs_summary = _early_ctx.arcs_summary
+        else:
+            arcs_summary = _arcs_system.gather_system_arcs(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)
         # ROADMAP 2.195 (flag OMR_STROKE_MAP, default ON; producer only, nothing reads it): the strokes of each cell, AFTER the arc erase (the
         # raster the CV readers read) and before every ink reader. Reads the raster alone, so its place is fixed by that, not by a row.
         stroke_cells = gather_stroke_map(log, cells, local, progress=progress, detections=detections,
@@ -18313,7 +18321,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _header_ink.attach(pws, page_map_pre)
         # lane-arcs-claim-1029 (flag OMR_ARC_CLAIM, default ON): each traced curve claims the strokes it runs along as ONE owner, `arc` (no kind).
         # AFTER the stroke map and the glyph strokes, reads the curves `gather_system_arcs` traced; files `Q.CLAIMED_AREA` rows only.
-        gather_arc_claim(log, cells, local, stroke_cells, arcs_summary, progress=progress, detections=detections)
+        if _page_pass_early.early_enabled():
+            _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
+            _page_pass_early.run_early(_early_ctx, "gather_arc_claim")
+        else:
+            gather_arc_claim(log, cells, local, stroke_cells, arcs_summary, progress=progress, detections=detections)
         # ROADMAP 2.201 (flag OMR_ACCIDENTAL_FAMILY, default ON; needs OMR_STROKE_MAP): every accidental-family box (accidental* and key*) measured as
         # ONE family -- extent along its own strokes, type from them -- before the two readers of it (`gather_accidental_positions`, the key markers).
         gather_accidental_family(cells, local, detections, stroke_cells)
@@ -18355,10 +18367,18 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # direction text, which subtracts every detection from the page: these
         # two read the SAME band and the ordering between them is real.
         gather_dynamic_letters(log, pws, cells, local, detections)
-        gather_wedge_boxes(log, pws, cells, local, detections)
+        if _page_pass_early.early_enabled():
+            _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
+            _page_pass_early.run_early(_early_ctx, "gather_wedge_boxes")
+        else:
+            gather_wedge_boxes(log, pws, cells, local, detections)
         # ROADMAP 2.254 r2 (flag OMR_HAIRPIN_REACH, default OFF): each CV hairpin read claims the strokes along its two arms (`unit: ink`, owner
         # `hairpin`) in every cell it crosses, so no beam / stem / flag reader takes them. AFTER the wedge read and the stroke map.
-        gather_hairpin_claim(log, cells, local, stroke_cells, detections=detections)     # 2.284b: the page's mark boxes (flag ON only)
+        if _page_pass_early.early_enabled():
+            _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
+            _page_pass_early.run_early(_early_ctx, "gather_hairpin_claim")
+        else:
+            gather_hairpin_claim(log, cells, local, stroke_cells, detections=detections)     # 2.284b: the page's mark boxes (flag ON only)
         # ⚠️ AFTER detection, and now WITH it: the notehead gate on the pair
         # rule needs this cell's heads, and `gather_detections` above already
         # holds them. The order was always right; what was missing is that
