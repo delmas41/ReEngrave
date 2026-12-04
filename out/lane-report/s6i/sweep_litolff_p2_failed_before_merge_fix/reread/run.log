@@ -1,0 +1,24 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/claim_order_bench.py", line 555, in <module>
+    sys.exit(main())
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/claim_order_bench.py", line 511, in main
+    _replay(argv[1], int(argv[2]), pathlib.Path(argv[3]))
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/claim_order_bench.py", line 271, in _replay
+    log0, _ = RR.rebuild_gather(rec)
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/review/rerun.py", line 151, in rebuild_gather
+    detail = remap_row_ids(dict(r.get("detail") or {}), id_map,
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/review/rerun.py", line 110, in remap_row_ids
+    return {again(k): again(v) for k, v in x.items()}
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/review/rerun.py", line 110, in <dictcomp>
+    return {again(k): again(v) for k, v in x.items()}
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/review/rerun.py", line 97, in again
+    return remap_row_ids(v, id_map, where=where,
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/review/rerun.py", line 105, in remap_row_ids
+    raise DanglingRowId(
+tools.omr.staged.review.rerun.DanglingRowId: row obs:056447 (claimed_area) names 'obs:056408', which this replay cannot re-point (neither an earlier GATHER row nor a verdict of the record being rebuilt)

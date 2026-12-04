@@ -1,0 +1,16 @@
+claim-order bench: brahms page 5 (ownership order only; not the reading order)
+  order reread                             the default   [300 s]
+  order m11_clef_before_meter_box          a custom order (11 claimants stand elsewhere)   [300 s]
+
+m11_clef_before_meter_box  against  reread
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 0 of 5132 page strokes
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 1178 page strokes (contested 1, refused 6); witnesses settled to one owner 1171, left open or refused 7
+    two different marks: 422 page strokes (contested 65, refused 12)
+  PAGE STROKES WHERE CLAIMANTS MEET, under m11_clef_before_meter_box:
+    one mark read twice: 1178 page strokes (contested 1, refused 6); witnesses settled to one owner 1171, left open or refused 7
+    two different marks: 422 page strokes (contested 65, refused 12)
+  SEAN'S JUDGED MARKS: 21 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 4 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0

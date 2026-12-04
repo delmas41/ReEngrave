@@ -107,9 +107,23 @@ def _diff(a: Any, b: Any, path: str = "") -> List[Tuple[str, Any, Any]]:
     return [] if _ID.sub("#", json.dumps(a, default=str, sort_keys=True)) == _ID.sub("#", json.dumps(b, default=str, sort_keys=True)) else [(path, a, b)]
 
 
+#: run-time stamps a reader writes into a row's detail (the page arc reader's census row): the machine's load, not a reading. Set aside when two rows are compared (stage 6i).
+RUN_TIME_KEYS = frozenset(("seconds", "seconds_runs", "peak_rss_gb"))
+
+
+def _strip_run_time(x: Any) -> Any:
+    if isinstance(x, dict):
+        return {k: _strip_run_time(v) for k, v in x.items() if k not in RUN_TIME_KEYS}
+    if isinstance(x, list):
+        return [_strip_run_time(v) for v in x]
+    return x
+
+
 def _norm(row: Dict[str, Any]) -> str:
-    """A row without its id and without the ids it names (`obs:12` -> `obs:#`): two gathers number rows differently, the content is what is compared."""
+    """A row without its id and without the ids it names (`obs:12` -> `obs:#`): two gathers number rows differently, the content is what is compared.
+    Run-time stamps (`RUN_TIME_KEYS`) are not content (stage 6i: the page-arc census row differed between two reads of one page by `seconds` and `peak_rss_gb` alone)."""
     d = {k: row.get(k) for k in ("subject", "quantity", "value", "reader", "frame", "score", "detail", "reason", "note")}
+    d["detail"] = _strip_run_time(d["detail"])
     return _ID.sub("obs:#", json.dumps(d, sort_keys=True, default=str))
 
 
@@ -249,14 +263,36 @@ def _merge(rec: Dict[str, List[dict]], keep: Dict[str, List[dict]], old: Dict[st
             bucket.setdefault(_norm(r), []).append((r, name))
     top = max([RR._row_no(r["id"]) for k in ("observations", "abstentions") for r in rec[k]] + [0])
     idmap = dict(inv)
-    chosen: List[Tuple[dict, str, bool]] = []
-    n_fresh = 0
+    picks: List[Tuple[dict, str, Optional[dict]]] = []          # (fresh row, its kind, the saved row it equals or None)
     for r, kind in new_rows:
         hit = bucket.get(_norm(r))
         if hit:
-            o, okind = hit.pop(0)
+            o, _okind = hit.pop(0)
+            picks.append((r, kind, o))
+        else:
+            picks.append((r, kind, None))
+    # ROADMAP 2.378 stage 6i: a saved row taken back verbatim names, in its own body, other saved rows of the pass (a header_ink READ area names the clef claim it replaces). If a row it
+    # names was NOT taken back (its fresh twin differs, so it got a new id), the verbatim row would point at a row the record no longer holds and the rebuild raises DanglingRowId
+    # (Litolff p2, 2026-12-04). Such a row is taken as the FRESH row instead, its references re-pointed; repeated until no verbatim row names a dropped one.
+    saved_ids = {o["id"] for _r, _k, o in picks if o is not None}
+    gone = {x["id"] for k in ("observations", "abstentions") for x in old[k]} - saved_ids
+    changed = True
+    while changed:
+        changed = False
+        for i, (r, kind, o) in enumerate(picks):
+            if o is None:
+                continue
+            named = set(_ID.findall(json.dumps([o.get("detail"), o.get("value"), o.get("basis")], default=str)))
+            if named & gone:
+                picks[i] = (r, kind, None)
+                gone.add(o["id"])
+                changed = True
+    chosen: List[Tuple[dict, str, bool]] = []
+    n_fresh = 0
+    for r, kind, o in picks:
+        if o is not None:
             idmap[r["id"]] = o["id"]
-            chosen.append((o, okind, True))
+            chosen.append((o, "obs" if o["id"].startswith("obs:") else "abs", True))
         else:
             top += 1
             idmap[r["id"]] = "%s:%d" % (r["id"].split(":")[0], top)

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/benchmarks/claim-order-2026-12/stage6i_sweep.py", line 155, in <module>
+    sys.exit(main())
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/benchmarks/claim-order-2026-12/stage6i_sweep.py", line 91, in main
+    runs["reread"] = B.run_order(a.plate, a.page, "reread", base_names, out, extra_env={RP.ENV_REREAD: "1"})
+  File "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/tools/omr/staged/claim_order_bench.py", line 345, in run_order
+    raise BenchError("the replay of order %r failed (%s); log: %s" % (label, tail, d / "run.log"))
+tools.omr.staged.claim_order_bench.BenchError: the replay of order 'reread' failed (tools.omr.staged.review.rerun.DanglingRowId: row obs:056447 (claimed_area) names 'obs:056408', which this replay cannot re-point (neither an earlier GATHER row nor a verdict of the record being rebuilt)); log: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-abb96d4c4000e6aa3/out/lane-report/s6i/sweep_litolff_p2/reread/run.log

@@ -1,0 +1,18 @@
+claim-order bench: brahms page 8 (ownership order only; not the reading order)
+  order reread                             the default   [123 s]
+  order m01_barline_before_meter_box       a custom order (9 claimants stand elsewhere)   [127 s]
+
+m01_barline_before_meter_box  against  reread
+  WRITTEN FILE: rests -1
+    rest         lost     quarter   page 8, system 1, staff 5, bar 9   glyph/8/1/5/9/3
+  INK THAT CHANGED OWNER: 1 of 3009 page strokes  (contested -> barline: 1)
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 0, to or from a state (contested, unclaimed) 1
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 862 page strokes (contested 0, refused 0); witnesses settled to one owner 862, left open or refused 0
+    two different marks: 168 page strokes (contested 19, refused 6)
+  PAGE STROKES WHERE CLAIMANTS MEET, under m01_barline_before_meter_box:
+    one mark read twice: 862 page strokes (contested 0, refused 0); witnesses settled to one owner 862, left open or refused 0
+    two different marks: 168 page strokes (contested 18, refused 6)
+    page stroke 4151   contested -> barline
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)

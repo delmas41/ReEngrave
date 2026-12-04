@@ -1,0 +1,17 @@
+SLICES: NEW set /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.378-slices-20261203 -- saved 20261203, commit 9aa15d8d1; page_ink on 2774 of 2774 boxes
+litolff p2: 15 single moves the driver's rules allow (of the 7 replayable claimants); baseline = the reread arm in the default order
+  move  1: barline before meter_box
+  move  2: barline before hairpin
+  move  3: barline before clef
+  move  4: barline before column
+  move  5: barline before key_claim
+  move  6: barline before key_object
+  move  7: barline before key_change
+  move  8: barline before clef_slot
+  move  9: barline before meter_object
+  move 10: barline before word
+  move 11: clef before meter_box
+  move 12: clef before barline
+  move 13: clef before arc
+  move 14: clef before hairpin
+  move 15: key_object before clef_slot

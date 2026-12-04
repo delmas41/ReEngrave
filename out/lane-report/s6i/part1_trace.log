@@ -1,0 +1,3 @@
+A_replay_as_is NOT equal: cv_claimed_register:claimed_area:clef, cv_page_arcs:page_arc:
+B_after_the_arc_erase NOT equal: cv_claimed_register:claimed_area:clef, cv_page_arcs:page_arc:
+exit 0

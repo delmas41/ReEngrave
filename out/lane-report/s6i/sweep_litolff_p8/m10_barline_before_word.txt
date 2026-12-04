@@ -1,0 +1,17 @@
+claim-order bench: litolff page 8 (ownership order only; not the reading order)
+  order reread                             the default   [129 s]
+  order m10_barline_before_word            a custom order (10 claimants stand elsewhere)   [128 s]
+
+m10_barline_before_word  against  reread
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 1 of 3349 page strokes  (barline -> arc: 1)
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 1, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 1024 page strokes (contested 0, refused 0); witnesses settled to one owner 1024, left open or refused 0
+    two different marks: 114 page strokes (contested 21, refused 10)
+  PAGE STROKES WHERE CLAIMANTS MEET, under m10_barline_before_word:
+    one mark read twice: 1024 page strokes (contested 0, refused 0); witnesses settled to one owner 1024, left open or refused 0
+    two different marks: 114 page strokes (contested 21, refused 10)
+    page stroke 3660   barline -> arc
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: 11 on this page: right->wrong 0, right->lost 0, wrong->right 0, other moves 0

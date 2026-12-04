@@ -1,0 +1,18 @@
+claim-order bench: brahms page 8 (ownership order only; not the reading order)
+  order reread                             the default   [123 s]
+  order m03_barline_before_clef            a custom order (10 claimants stand elsewhere)   [128 s]
+
+m03_barline_before_clef  against  reread
+  WRITTEN FILE: NOTHING CHANGED in the exported file
+  INK THAT CHANGED OWNER: 2 of 3009 page strokes  (barline -> arc: 2)
+    of them: between two readings of ONE mark 0, between two DIFFERENT marks 2, to or from a state (contested, unclaimed) 0
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 862 page strokes (contested 0, refused 0); witnesses settled to one owner 862, left open or refused 0
+    two different marks: 168 page strokes (contested 19, refused 6)
+  PAGE STROKES WHERE CLAIMANTS MEET, under m03_barline_before_clef:
+    one mark read twice: 862 page strokes (contested 0, refused 0); witnesses settled to one owner 862, left open or refused 0
+    two different marks: 168 page strokes (contested 19, refused 6)
+    page stroke 3520   barline -> arc
+    page stroke 3746   barline -> arc
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)

@@ -1,0 +1,34 @@
+SLICES: NEW set /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.378-slices-20261203 -- saved 20261203, commit 9aa15d8d1; page_ink on 4795 of 4795 boxes
+brahms p5: 15 single moves the driver's rules allow (of the 7 replayable claimants); baseline = the reread arm in the default order
+  move  1: barline before meter_box
+  move  2: barline before hairpin
+  move  3: barline before clef
+  move  4: barline before column
+  move  5: barline before key_claim
+  move  6: barline before key_object
+  move  7: barline before key_change
+  move  8: barline before clef_slot
+  move  9: barline before meter_object
+  move 10: barline before word
+  move 11: clef before meter_box
+  move 12: clef before barline
+  move 13: clef before arc
+  move 14: clef before hairpin
+  move 15: key_object before clef_slot
+control: reread (default order) exported file IS byte-identical to the saved one
+move  1: barline      before meter_box      | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 0 of 5132 | can tell | 304 s
+move  2: barline      before hairpin        | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 310 s
+move  3: barline      before clef           | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 302 s
+move  4: barline      before column         | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 298 s
+move  5: barline      before key_claim      | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 297 s
+move  6: barline      before key_object     | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 298 s
+move  7: barline      before key_change     | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 298 s
+move  8: barline      before clef_slot      | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 298 s
+move  9: barline      before meter_object   | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 298 s
+move 10: barline      before word           | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 1 of 5132 | can tell | 302 s
+move 11: clef         before meter_box      | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 0 of 5132 | can tell | 300 s
+move 12: clef         before barline        | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 0 of 5132 | can tell | 298 s
+move 13: clef         before arc            | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 0 of 5132 | can tell | 300 s
+move 14: clef         before hairpin        | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 0 of 5132 | can tell | 297 s
+move 15: key_object   before clef_slot      | NOTHING CHANGED | judged right->wrong 0 (of 21 on page) lost 0 | claim tiles right->wrong 0 | strokes changing owner 0 of 5132 | can tell | 298 s
+done in 5174 s
