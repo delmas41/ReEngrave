@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 135 LIVE, 23 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 43 gaps; 254 flag predicates; 29 record calls this map cannot resolve.
+Today: 135 LIVE, 23 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 43 gaps; 255 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1883,7 +1883,7 @@ Which edition and movement this is; scanned or engraved.
 - `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
 - `stroke` read by ADJUDICATE: `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/stem_value.py:_ink_join_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
 - `stroke` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `gather.py:hairpin_page_strokes`
 - `stroke` belongs to: `--mark ink`
 
 ### `stroke_owner` (Q.STROKE_OWNER) -- LIVE
