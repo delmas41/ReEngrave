@@ -1,0 +1,11 @@
+litolff: lock taken after 0s, 22:31:53, load 3.20 4.48 4.39
+litolff: rc=0, 730 s, lock released 22:44:03
+saved litolff p2: page_ink on 2774 of 2774 glyph_strokes rows
+saved litolff p4: page_ink on 3180 of 3180 glyph_strokes rows
+saved litolff p8: page_ink on 2502 of 2502 glyph_strokes rows
+brahms: lock taken after 0s, 22:44:03, load 5.77 5.05 4.80
+brahms: rc=0, 1698 s, lock released 23:12:21
+saved brahms p0: page_ink on 1801 of 1801 glyph_strokes rows
+saved brahms p5: page_ink on 4795 of 4795 glyph_strokes rows
+saved brahms p8: page_ink on 2771 of 2771 glyph_strokes rows
+DONE

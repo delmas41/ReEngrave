@@ -48,7 +48,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT_ROOT = ROOT / "out" / "claim-order-bench"
-SLICES = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.369-r3-slices")
+SLICES = pathlib.Path(os.environ.get("BENCH_SLICES") or "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.369-r3-slices")   # 6h: the replay names its own root
 ENV_EXPECT = "BENCH_EXPECT_ORDER"     # the names the parent asked for, handed to the child so it can refuse if the settle was given another order
 CAP = 8                               # places printed per kind of change
 
@@ -258,6 +258,10 @@ def _replay(plate: str, page: int, out: pathlib.Path) -> None:
     rec = LR.load_slices(sl)
     rec["verdicts"] = []
     boxes = {k: v for k, v in LR.glyph_boxes(rec["observations"]).items() if v["page"] == page}
+    gate = None
+    if os.environ.get("BENCH_GATE_COUNT") == "1":           # 2.378 stage 6h (claim_order_replay): count the ink-owner gate's answers, so a slice without `page_ink` is told, not read as "nothing claimed"
+        from . import claim_order_replay as RP
+        gate = RP.install_gate_counter()
     reread_report = None
     if os.environ.get("BENCH_REREAD") == "1":               # ROADMAP 2.378 stage 4b (claim_order_replay): the header pass re-read on the page, its rows replacing the slice's
         from . import claim_order_replay as RP
@@ -277,6 +281,8 @@ def _replay(plate: str, page: int, out: pathlib.Path) -> None:
         xml, report = E.to_musicxml(result)
     out.mkdir(parents=True, exist_ok=True)
     stem = out / ("%s.p%d" % (plate, page))
+    if gate is not None:
+        pathlib.Path(str(stem) + ".gate.json").write_text(json.dumps(gate.counts()))
     pathlib.Path(str(stem) + ".musicxml").write_text(xml)
     pathlib.Path(str(stem) + ".boxes.json").write_text(json.dumps(boxes))
     pathlib.Path(str(stem) + ".settle.json").write_text(json.dumps(dump, sort_keys=True, indent=0, default=str))
