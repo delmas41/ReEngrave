@@ -1,0 +1,9 @@
+Thu Dec  3 05:14:23 MST 2026 lock taken for litolff
+  gather litolff on pages [1, 2, 4, 8] ...
+litolff out/lane-report/word-proof/work/litolff.on.gathered.record.json
+Thu Dec  3 05:31:31 MST 2026 lock released after litolff
+Thu Dec  3 05:31:31 MST 2026 lock taken for brahms
+  gather brahms on pages [0, 5, 8] ...
+brahms out/lane-report/word-proof/work/brahms.on.gathered.record.json
+Thu Dec  3 06:02:29 MST 2026 lock released after brahms
+FINISHED
