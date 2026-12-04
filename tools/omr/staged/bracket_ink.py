@@ -208,8 +208,7 @@ def gather_bracket_claim(log: Any, pws: Any, cells: Sequence[Any], local: Dict[i
         # the SAME companion row a header mark files (`header_ink.after`): the header column, read next, finds these strokes held; the settle reads the strokes, not the rectangle
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, list(got["named"]), reader=READERS.CV_PAGE_CLAIMS, frame="page", cell=None, scope="system", owner=OWNER, owner_row=row.id,
                     owner_glyph=None, unit=HI.UNIT, standing="READ", source=HI.SOURCE, how="ink_share_in_rectangle", page_strokes=list(got["named"]),
-                    rect=[round(float(v), 1) for v in area], replaces=row.id if got["named"] else None, held_by=got["held_by"], refused_near=got["refused_near"],
-                    twins=got["twins"], staff_line=got["staff_line"], key_stem=[], overlap=HI.overlap_of(page_map, got["named"]),
+                    rect=[round(float(v), 1) for v in area], replaces=row.id if got["named"] else None, held_by=got["held_by"], staff_line=got["staff_line"],
                     right_of_line=got["right_of_line"], line_right=got["line_right"])
         _count("bracket:ink_named" if got["named"] else "bracket:ink_named_none_rectangle_stands")
 
