@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 137 LIVE, 21 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 43 gaps; 253 flag predicates; 29 record calls this map cannot resolve.
+Today: 137 LIVE, 21 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 43 gaps; 254 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -301,7 +301,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
 - **read by EXPORT** (5): `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_arc_plan`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`, `export.py:_record_tie_pairs`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
-- **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.ledger_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.early_enabled()=OFF`, `page_pass.ledger_enabled()=ON`
 - **old readers beside it** (declared; running derived): `arcs_system.py:gather_system_arcs` still runs, files only it: `system_arc`; `gather.py:gather_arc_claim` still runs; `adjudicate_arc_owner` still runs, files only it: `arc_owner`; `adjudicate_arc_kind` still runs, files only it: `arc_kind`; `adjudicate_tie_pair` still runs, files only it: `tie_pair`
 - **open gaps** (10):
   - STARVED: `page_arc` is read and every row that would file it is behind an off flag: page_arcs.py:gather_page_arcs (called only from gather.py:gather where else of `if _page_pass.ledger_enabled()` (True by default))
@@ -329,7 +329,7 @@ The opening or closing wedge between staves (crescendo / diminuendo).
 - **read by ADJUDICATE** (2): `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_hairpin_separates`
 - **read by EXPORT** (2): `export.py:_place_wedges`, `export.py:to_musicxml`
 - **written** (declared): `<wedge>` on two written notes, where the anchor is decided.
-- **flags on its readers' paths** (as the code resolves them today): `gather.wedge_rescue_enabled()=ON`, `positions.positions_enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather.wedge_rescue_enabled()=ON`, `page_pass.early_enabled()=OFF`, `positions.positions_enabled()=OFF`
 - **open gaps** (1):
   - OFF_FLAG: `wedge_band_position` is filed only by code off by default, and nothing reads it
 
