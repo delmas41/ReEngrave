@@ -1564,7 +1564,7 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_measures": "ink", G + "gather_barline_claim": "ink", "barline_columns.py:gather_barline_columns": "ink"},
          ("adjudicate_measure_partition",), ("barline",), (), "the `<measure>` boundaries."),
     Mark("bracket", "Bracket and brace", "The bracket or brace that groups staves at the left.",
-         {G + "_gather_bracket_blocks": "ink", G + "gather_page_claims": "record"}, ("adjudicate_staff_group", "adjudicate_group_symbol"),
+         {G + "_gather_bracket_blocks": "ink", G + "gather_page_claims": "record", "bracket_ink.py:gather_bracket_claim": "ink"}, ("adjudicate_staff_group", "adjudicate_group_symbol"),
          ("bracket",), (), ""),
     Mark("repeat", "Repeat and ending", "Repeat dots at a barline; the 1st / 2nd ending brackets.",
          {G + "gather_repeat_dots": "ink", G + "gather_volta_brackets": "ink", G + "gather_volta_numerals": "text"},
