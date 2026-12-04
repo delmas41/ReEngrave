@@ -38,6 +38,10 @@ def _clean_env(monkeypatch):
         monkeypatch.setenv(k, "0")             # 2.378 landing: the default is ON since 2026-12-02; this test asserts the OFF arm (the tests that want ON set it)
 
 
+#: the early steps `gather()` calls THROUGH the driver (stage 6g); the barline claim stays a direct call
+EARLY_DRIVEN = ("gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim")
+
+
 def _gather_order(own_ink: bool):
     """The page-pass steps in the order `gather.gather()`'s call lines make them (AST), the early ones left out."""
     want = set(PP.CALLS) - set(PP.EARLY)
@@ -67,12 +71,13 @@ class TestTheDriversPlanIsTheCallOrder:
         seq[i], seq[j] = seq[j], seq[i]
         assert seq != _gather_order(False)                                         # the assertion above can fail
 
-    def test_every_claim_reader_is_on_the_driver_or_named_as_left_off(self):
-        left_off = {"gather_arc_claim", "gather_hairpin_claim"}                    # the trace's erase; the hairpin read between cell readers (FINDINGS "Stage 6a")
-        for c in CO.CLAIM_ORDER:
+    def test_every_claim_reader_is_on_the_driver(self):
+        for c in CO.CLAIM_ORDER:                                                   # stage 6g: the arc and hairpin claims are on the driver too (as early steps); nothing is "left off"
             if c.reader in (CO.SETTLE, ""):
                 continue
-            assert c.reader in PP.CALLS or c.reader in left_off, c.name
+            assert c.reader in PP.CALLS, c.name
+            if c.reads:
+                assert c.reads in PP.CALLS, (c.name, c.reads)                     # and the read each claim stands on (the slur trace, the wedge read)
 
     def test_finds_stand_where_the_call_lines_have_them(self, monkeypatch):
         seq = _driver_order(False, monkeypatch)
@@ -95,7 +100,8 @@ class TestTheDriversCallsAreTheCallLines:
     must be the same expressions; and each call is bound against the real function's signature."""
     NAMES = {"c.log": "log", "c.pws": "pws", "c.cells": "cells", "c.local": "local", "c.detections": "detections", "c.stroke_cells": "stroke_cells", "c.dossier": "dossier",
              "c.roster": "roster", "c.work_id": "work_id", "c.pdf_path": "pdf_path", "c.surya_fallback": "surya_fallback", "c.ocr_fallback": "ocr_fallback",
-             "c.page_map": "page_map_pre", "c.one_heads": "_one_heads", "c.progress": "progress", "c.sources or {}": "sources"}
+             "c.page_map": "page_map_pre", "c.one_heads": "_one_heads", "c.progress": "progress", "c.sources or {}": "sources",
+             "c.arcs_summary": "arcs_summary"}
 
     @staticmethod
     def _driver_calls():
@@ -129,8 +135,8 @@ class TestTheDriversCallsAreTheCallLines:
         import ast
         d, g = self._driver_calls(), self._gather_calls()
         for step, dcall in d.items():
-            if step in PP.EARLY:
-                continue
+            if step in PP.EARLY and step not in EARLY_DRIVEN:
+                continue                                                           # the barline claim: called directly, never through the driver
             want = [c for c in g.get(step, []) if isinstance(c, ast.Call)]
             assert want, "gather.gather() has no call to %s" % step
             mine = self._norm(dcall)
@@ -158,7 +164,7 @@ class TestTheDriversCallsAreTheCallLines:
         import importlib
         mods = {"gather_page_claim_names": "page_claim_names", "gather_page_claim_boxes": "page_claim_names", "gather_page_tremolo": "page_tremolo",
                 "gather_page_accidental_ink": "page_accidental_ink", "file_one_claims": "page_heads", "gather_page_stems": "page_stems", "gather_page_beams": "page_beams",
-                "gather_page_arcs": "page_arcs"}
+                "gather_page_arcs": "page_arcs", "gather_system_arcs": "arcs_system"}
         for step, call in PP.CALLS.items():
             call(ctx)
             real = getattr(G, step) if step not in mods else getattr(importlib.import_module("tools.omr.staged." + mods[step]), step)
@@ -215,6 +221,176 @@ class TestAnOrderThatBreaksANeedIsRefusedNamingBoth:
     def test_an_unknown_name_is_refused(self):
         with pytest.raises(PP.OrderRefused):
             PP.plan(["nonsense"])
+
+
+# ───────────── stage 6g: the four early readers are on the driver, in their own places ─────────────
+
+class TestTheEarlyStepsAreOnTheDriverInTheirOwnPlaces:
+    """ROADMAP 2.378 stage 6g (flag `OMR_GATHER_LEDGER_EARLY`, default OFF). The slur trace, the arc claim, the wedge read and the hairpin claim are listed on the driver; `gather()` calls
+    them through it on their existing lines. Rule: every reader on the page-wide pass is called from the one list, in the list's order. NEVER a call moved across the arc erase or across
+    the direction words."""
+    STEPS = ("gather_barline_claim",) + EARLY_DRIVEN
+
+    def _gather_early(self):
+        return [n for n, _ln in CO.gather_call_sequence(set(self.STEPS))]
+
+    def test_the_list_names_the_four_and_puts_them_in_the_call_lines_order(self):
+        assert set(EARLY_DRIVEN) <= set(PP.EARLY) <= set(PP.CALLS)
+        got = [s for s in PP.plan() if s in self.STEPS]
+        assert got == self._gather_early() == ["gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim"]
+
+    def test_the_comparison_fails_on_a_planted_swap(self):
+        got = [s for s in PP.plan() if s in self.STEPS]
+        i, j = got.index("gather_wedge_boxes"), got.index("gather_hairpin_claim")
+        got[i], got[j] = got[j], got[i]                                            # the hairpin claim before the wedge read
+        assert got != self._gather_early()
+
+    def test_the_wedge_read_stands_between_the_dynamic_letters_and_the_direction_words(self):
+        seq = PP.plan()
+        assert seq.index("gather_wedge_boxes") < seq.index("gather_direction_words")
+        from tools.omr.staged import gather as G
+        names = [n for n, _ln in CO.gather_call_sequence({"gather_dynamic_letters", "gather_wedge_boxes", "gather_direction_words"})]
+        assert names == ["gather_dynamic_letters", "gather_wedge_boxes", "gather_direction_words"]
+        assert G.gather_wedge_boxes                                                # the reader is still the one in gather.py
+
+    def test_the_hairpin_claim_before_the_wedge_read_is_refused_naming_both(self):
+        with pytest.raises(PP.OrderRefused) as e:
+            PP._check(["gather_hairpin_claim", "gather_wedge_boxes"], [])
+        assert "gather_hairpin_claim" in str(e.value) and "gather_wedge_boxes" in str(e.value)
+
+    def test_the_arc_claim_before_the_trace_is_refused_naming_both(self):
+        with pytest.raises(PP.OrderRefused) as e:
+            PP._check(["gather_arc_claim", "gather_system_arcs"], [])
+        assert "gather_arc_claim" in str(e.value) and "gather_system_arcs" in str(e.value)
+
+    def test_the_wedge_read_after_the_direction_words_is_refused(self):
+        with pytest.raises(PP.OrderRefused) as e:
+            PP._check(["gather_direction_words", "gather_wedge_boxes"], [])
+        assert "gather_direction_words" in str(e.value) and "gather_wedge_boxes" in str(e.value)
+        names = PP.written_names()
+        names.remove("hairpin")
+        names.insert(names.index("word") + 1, "hairpin")                           # a written order that files the hairpin after the words puts its read after them too
+        with pytest.raises(PP.OrderRefused):
+            PP.plan(names)
+
+    def test_the_written_order_is_accepted(self):
+        assert PP.plan(PP.written_names())
+
+    def test_each_early_step_passes_what_its_call_line_passes_and_gather_keeps_its_off_line(self):
+        import ast
+        d, g = TestTheDriversCallsAreTheCallLines._driver_calls(), TestTheDriversCallsAreTheCallLines._gather_calls()
+        norm = TestTheDriversCallsAreTheCallLines()._norm
+        for step in EARLY_DRIVEN:
+            direct = [c for c in g.get(step, []) if isinstance(c, ast.Call)]
+            assert direct, "the OFF call line of %s is gone from gather.gather()" % step
+            assert any(norm(w) == norm(d[step]) for w in direct), (step, norm(d[step]), [norm(w) for w in direct])
+        runs = [c for c in g.get("run_early", []) if c.args and isinstance(c.args[1], ast.Constant)]
+        assert sorted(c.args[1].value for c in runs) == sorted(EARLY_DRIVEN)         # each is also called through the driver, once, on its own line
+
+    def test_the_driver_call_stands_on_the_same_line_as_the_off_call(self):
+        """Each `run_early(ctx, step)` sits in the `if` whose `else` holds the old call line: same place in `gather()`, so no reader is moved across the arc erase or the direction words."""
+        import ast
+        from tools.omr.staged import gather as G
+        tree = ast.parse(pathlib.Path(G.__file__).read_text())
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "gather")
+        found = {}
+        for n in ast.walk(fn):
+            if isinstance(n, ast.If) and ast.unparse(n.test).endswith("early_enabled()"):
+                on = [c for b in n.body for c in ast.walk(b) if isinstance(c, ast.Call) and getattr(c.func, "attr", "") == "run_early"]
+                off = [c for b in n.orelse for c in ast.walk(b) if isinstance(c, ast.Call)]
+                for c in on:
+                    step = c.args[1].value
+                    found[step] = {getattr(o.func, "attr", getattr(o.func, "id", "")) for o in off}
+        assert set(found) == set(EARLY_DRIVEN) and all(step in off for step, off in found.items())
+
+    def test_the_flag_defaults_off(self, monkeypatch):
+        monkeypatch.delenv(PP.ENV_EARLY, raising=False)
+        assert PP.early_enabled() is False
+        for v in ("1", "true", "on", "yes"):
+            monkeypatch.setenv(PP.ENV_EARLY, v)
+            assert PP.early_enabled() is True
+        for v in ("", "0", "off"):
+            monkeypatch.setenv(PP.ENV_EARLY, v)
+            assert PP.early_enabled() is False
+
+
+class TestRunEarlyMakesTheCallAndFilesTheClaimOnTheLedger:
+    class _Log:
+        def __init__(self):
+            self.rows_now = []
+
+        def rows(self, *a, **k):
+            return list(self.rows_now)
+
+    def _fake(self, monkeypatch, log):
+        calls = []
+
+        def trace(c):
+            calls.append("trace")
+            return {"curves": 3}
+
+        def arc(c):
+            calls.append(("arc", c.arcs_summary))
+            log.rows_now.append(types.SimpleNamespace(id="obs:7", value=[0, 1], reader="cv_arc_claim", detail=dict(owner="arc", unit="page_ink", standing="READ", page_strokes=[0, 1])))
+
+        fake = dict(PP.CALLS)
+        fake["gather_system_arcs"], fake["gather_arc_claim"] = trace, arc
+        monkeypatch.setattr(PP, "CALLS", fake)
+        monkeypatch.setattr(PP, "ledger_enabled", lambda: True)
+        monkeypatch.setattr(HI, "after", lambda log, pws, name: calls.append("after:" + name))
+        return calls
+
+    def _ctx(self, log):
+        pm = types.SimpleNamespace(strokes=[None] * 4, structure=None)
+        return PP.Ctx(log=log, pws=types.SimpleNamespace(page=types.SimpleNamespace(page_index=0)), cells=[], local={}, detections={}, page_map=pm)
+
+    def test_the_trace_result_reaches_the_claim_and_the_arc_claim_is_on_the_ledger(self, monkeypatch):
+        log = self._Log()
+        calls = self._fake(monkeypatch, log)
+        ctx = self._ctx(log)
+        PP.run_early(ctx, "gather_system_arcs")
+        PP.run_early(ctx, "gather_arc_claim")
+        assert calls == ["trace", "after:gather_system_arcs", ("arc", {"curves": 3}), "after:gather_arc_claim"]
+        led = getattr(ctx.pws, PP.LEDGER_ATTR)
+        assert led.held_by(0) == "arc" and led.held_by(1) == "arc" and led.held_by(2) is None
+        assert "gather_arc_claim" in led.steps
+
+    def test_the_pass_that_follows_carries_the_same_ledger_so_the_header_and_word_steps_find_the_arc_claim(self, monkeypatch):
+        log = self._Log()
+        calls = self._fake(monkeypatch, log)
+        ctx = self._ctx(log)
+        PP.run_early(ctx, "gather_system_arcs")
+        PP.run_early(ctx, "gather_arc_claim")
+        early = getattr(ctx.pws, PP.LEDGER_ATTR)
+        seen = {}
+        fake = {k: (lambda c: None) for k in PP.CALLS}
+        fake["gather_clef_pagewide"] = lambda c: seen.setdefault("held", getattr(c.pws, PP.LEDGER_ATTR).held_by(0))
+        monkeypatch.setattr(PP, "CALLS", fake)
+        res = PP.run_page_pass(ctx)
+        assert res.ledger is early and seen["held"] == "arc"                      # the arc claim is held when the clef (header) step runs
+        assert "gather_arc_claim" not in res.called                                # not called twice
+
+    def test_a_second_log_never_inherits_the_first_ledger(self, monkeypatch):
+        log, log2 = self._Log(), self._Log()
+        self._fake(monkeypatch, log)
+        ctx = self._ctx(log)
+        PP.run_early(ctx, "gather_arc_claim")
+        ctx2 = PP.Ctx(log=log2, pws=ctx.pws, cells=[], local={}, detections={}, page_map=ctx.page_map)
+        first = getattr(ctx.pws, PP.LEDGER_ATTR)
+        second = PP._ledger_of(ctx2)
+        assert second is not first and second._log_of_pass is log2
+
+    def test_without_the_ledger_flag_the_call_is_made_and_no_ledger_exists(self, monkeypatch):
+        log = self._Log()
+        calls = self._fake(monkeypatch, log)
+        monkeypatch.setattr(PP, "ledger_enabled", lambda: False)
+        ctx = self._ctx(log)
+        PP.run_early(ctx, "gather_system_arcs")
+        assert calls[0] == "trace" and getattr(ctx.pws, PP.LEDGER_ATTR, None) is None
+
+    def test_a_step_that_is_not_early_is_refused(self):
+        with pytest.raises(PP.OrderRefused):
+            PP.run_early(self._ctx(self._Log()), "gather_page_claims")
 
 
 # ───────────── the driver makes the calls ─────────────
