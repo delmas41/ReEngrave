@@ -1,0 +1,12018 @@
+{
+"plate": "litolff",
+"page": 1,
+"strokes": {
+"339": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013482"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"340": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013492"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"341": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013492"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"342": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013492"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"343": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013481"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"344": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013481"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"345": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013465"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"346": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013453"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"347": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013446"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"348": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013462"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"349": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013459"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"350": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013455"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"351": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013442"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"352": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013444"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"353": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013448"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"354": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013451"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"355": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013457"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"356": {
+"state": "decided",
+"family": "clef",
+"owners": [
+"obs:013439"
+],
+"by": "area",
+"claimants": [
+"clef"
+]
+},
+"357": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013511"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"358": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013511"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"359": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"360": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013506"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"361": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013508"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"362": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013510"
+],
+"by": "area",
+"claimants": [
+"key_claim",
+"key_object"
+]
+},
+"363": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"364": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013505"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"365": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013506"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"366": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013507"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"368": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013509"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"369": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013524"
+],
+"by": "area",
+"claimants": [
+"key_object"
+]
+},
+"371": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013509"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"372": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013510"
+],
+"by": "area",
+"claimants": [
+"key_claim",
+"key_object"
+]
+},
+"373": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"374": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"375": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013507"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"377": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013505"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"379": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013509"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"380": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013509"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"383": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013507"
+],
+"by": "area",
+"claimants": [
+"key_claim",
+"key_object"
+]
+},
+"384": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013508"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"385": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013511"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"386": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013505"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"387": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013506"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"389": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013510"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"390": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013510"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"391": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"key_claim",
+"key_object"
+]
+},
+"392": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013509"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"394": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013508"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"395": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013511"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"396": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013526"
+],
+"by": "area",
+"claimants": [
+"key_object"
+]
+},
+"397": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013510"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"398": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013510"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"399": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"key_claim",
+"key_object"
+]
+},
+"400": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013505"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"403": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013505"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"404": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013508"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"405": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013511"
+],
+"by": "area",
+"claimants": [
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"407": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013526"
+],
+"by": "area",
+"claimants": [
+"key_object"
+]
+},
+"409": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"410": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013523"
+],
+"by": "area",
+"claimants": [
+"key_object"
+]
+},
+"411": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013508"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"412": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013509"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object"
+]
+},
+"416": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013505"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"418": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013508"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"421": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013513"
+],
+"by": "area",
+"claimants": [
+"accidental",
+"key_claim",
+"key_object",
+"rest_box"
+]
+},
+"423": {
+"state": "decided",
+"family": "key_signature",
+"owners": [
+"obs:013523"
+],
+"by": "area",
+"claimants": [
+"key_object"
+]
+},
+"424": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"425": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013554"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"426": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"429": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"430": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"431": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"head_ledger",
+"meter_object",
+"rest_box"
+]
+},
+"432": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"433": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013549"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"440": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"442": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013549"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"443": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013550"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"444": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"445": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/7/0/9",
+"obs:013551"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"446": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013552"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"447": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/9/0/15",
+"obs:013553"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"449": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/11/0/12",
+"obs:013555"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"452": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013546"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"455": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/9/0/15",
+"obs:013553"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"456": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013554"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"459": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/1/0/5",
+"glyph/1/0/1/0/6",
+"glyph/1/0/1/0/7",
+"obs:013545"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"467": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/1/0/5",
+"glyph/1/0/1/0/6",
+"glyph/1/0/1/0/7",
+"obs:013545"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"468": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"469": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"470": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/7/0/9",
+"obs:013551"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"474": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"475": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"481": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/9/0/15",
+"obs:013553"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"484": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/11/0/12",
+"obs:013555"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"486": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013546"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"487": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"489": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"492": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"496": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013554"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"497": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/1/0/5",
+"glyph/1/0/1/0/7",
+"obs:013545"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"498": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"500": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013552"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"504": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"509": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/9/0/15",
+"obs:013553"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"510": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/11/0/12",
+"obs:013555"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"512": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013546"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"521": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013549"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"522": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"525": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"530": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013552"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"531": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"532": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/1/0/6",
+"glyph/1/0/1/0/7",
+"obs:013545"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"533": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"538": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"540": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"544": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013546"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"546": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013552"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"547": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/11/0/12",
+"obs:013555"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"548": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"552": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"556": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/1/0/6",
+"obs:013545"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"557": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"559": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013546"
+],
+"by": "area",
+"claimants": [
+"meter_object",
+"rest_box"
+]
+},
+"561": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013554"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"562": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013548"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"563": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"565": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013550"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"569": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"570": {
+"state": "merged",
+"family": "meter",
+"owners": [
+"glyph/1/0/11/0/12",
+"obs:013555"
+],
+"by": "shape",
+"claimants": [
+"meter_box",
+"meter_object"
+]
+},
+"571": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013544"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"572": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"obs:013547"
+],
+"by": "area",
+"claimants": [
+"meter_object"
+]
+},
+"576": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"577": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"578": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"579": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"580": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"581": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"582": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"583": {
+"state": "contested",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": [
+"None",
+"head_ledger",
+"page_heads"
+]
+},
+"584": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/0/9"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"585": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/10/0/15"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"586": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"587": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/2/0/2"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"588": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"589": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"590": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"591": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"592": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"594": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"595": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"596": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"597": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"598": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"600": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/0/9"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"601": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"603": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"604": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"605": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"607": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"609": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"610": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/2/0/2"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"611": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"612": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"613": {
+"state": "merged",
+"family": "rest",
+"owners": [
+"glyph/1/0/10/0/15",
+"glyph/1/0/10/0/9"
+],
+"by": "shape",
+"claimants": [
+"rest_box"
+]
+},
+"615": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/0/9"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"616": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"617": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/2/0/2"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"618": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"619": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"620": {
+"state": "merged",
+"family": "rest",
+"owners": [
+"glyph/1/0/10/0/15",
+"glyph/1/0/10/0/9"
+],
+"by": "shape",
+"claimants": [
+"rest_box"
+]
+},
+"621": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"623": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"624": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"625": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013927",
+"glyph/1/0/7/0/4"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"626": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013928",
+"glyph/1/0/8/0/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"627": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"628": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"630": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013929",
+"glyph/1/0/10/0/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"631": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"633": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"634": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"635": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"636": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"637": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"638": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"639": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"640": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"641": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013932",
+"glyph/1/0/9/0/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"642": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"643": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"644": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"645": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"646": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"648": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"650": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"651": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013794"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"652": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"653": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"655": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"656": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"657": {
+"state": "merged",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/8/0/2",
+"glyph/1/0/8/0/4"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"658": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"659": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013930",
+"glyph/1/0/11/0/8"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"660": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"661": {
+"state": "merged",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/3/0/1",
+"glyph/1/0/3/0/2"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"662": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"663": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013931",
+"glyph/1/0/2/0/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"664": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"665": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"666": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"667": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013794"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"668": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"669": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/3/0/6"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"670": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"673": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/0/3"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"674": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/0/3"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"675": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"676": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"677": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"678": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"679": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"680": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/0/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"681": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"682": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"684": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"686": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/0/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"687": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013794"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"page_heads",
+"word"
+]
+},
+"688": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"689": {
+"state": "merged",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/11/0/3",
+"glyph/1/0/11/0/4"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"690": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"691": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/0/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"692": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"693": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"694": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"696": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"699": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"700": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"701": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"702": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"703": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"704": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"705": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013794"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"706": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"707": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"708": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"709": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"711": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"712": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"713": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"715": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"716": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"718": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"719": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"720": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"721": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"722": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"724": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"725": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"726": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013793"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"727": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"728": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"729": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"730": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013794"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"page_heads",
+"word"
+]
+},
+"731": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013789"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"732": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013790"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"734": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013933",
+"glyph/1/0/7/0/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"735": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"737": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013934",
+"glyph/1/0/8/0/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"738": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/0/8"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"739": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"740": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013794"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"741": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013936",
+"glyph/1/0/10/0/4"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"742": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"744": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"745": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/11/0/4"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"747": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"748": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013937"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box",
+"page_heads"
+]
+},
+"749": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013791"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"750": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013935",
+"glyph/1/0/11/0/10"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"751": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/7/0/3"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"752": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"753": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013938",
+"glyph/1/0/2/0/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"755": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"756": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"757": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"759": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013792"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"760": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"761": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"762": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"763": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/0/8"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"764": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"765": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"766": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"767": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"768": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"769": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"770": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"771": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013940",
+"glyph/1/0/8/0/7"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"772": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013941",
+"glyph/1/0/9/0/9"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"773": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"774": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"775": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"776": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"777": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013942",
+"glyph/1/0/10/0/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"778": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013944",
+"glyph/1/0/7/0/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"779": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013939",
+"glyph/1/0/11/0/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"780": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013943",
+"glyph/1/0/2/0/11"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"782": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"785": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"786": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"789": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"790": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"791": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"794": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"795": {
+"state": "decided",
+"family": "accidental",
+"owners": [
+"glyph/1/0/8/0/15"
+],
+"by": "single",
+"claimants": [
+"accidental"
+]
+},
+"796": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013940",
+"glyph/1/0/8/0/7"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"797": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"798": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"799": {
+"state": "decided",
+"family": "accidental",
+"owners": [
+"glyph/1/0/10/0/10"
+],
+"by": "single",
+"claimants": [
+"accidental"
+]
+},
+"800": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/0/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"801": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"802": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"803": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"806": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"807": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"808": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"810": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"811": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"812": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"813": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"815": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/1/0"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"mark_dot_box"
+]
+},
+"816": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"817": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"820": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"821": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"822": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"823": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/11/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"824": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"826": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"827": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"830": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"831": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"833": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"834": {
+"state": "merged",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/1/1",
+"glyph/1/0/9/1/0"
+],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"835": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/1/6"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"836": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"837": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"838": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"839": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"840": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013947",
+"glyph/1/0/7/1/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"841": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013948",
+"glyph/1/0/8/1/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"842": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013945",
+"glyph/1/0/9/1/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"843": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"844": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013946"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"845": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"846": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"847": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013947"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"848": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013947",
+"glyph/1/0/7/1/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"849": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/7/1/2"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"mark_dot_box"
+]
+},
+"851": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013948",
+"glyph/1/0/8/1/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"852": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"853": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/3/1/3"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"mark_dot_box"
+]
+},
+"854": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/1/1"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"whole_rest"
+]
+},
+"855": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"856": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/1/6"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"857": {
+"state": "merged",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/1/1",
+"glyph/1/0/11/1/0"
+],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"858": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013949",
+"glyph/1/0/2/1/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"859": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"860": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"861": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/1/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"863": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013946"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"864": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/1/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"865": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"found_whole_rest/obs:002381"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"866": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/1/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"867": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/1/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"868": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"869": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"870": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"872": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"874": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013945",
+"glyph/1/0/9/1/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"876": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/2/1/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"877": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"878": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"880": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"882": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013946"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"883": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"884": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013949",
+"glyph/1/0/2/1/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"885": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"886": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"887": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"888": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/1/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"889": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"890": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"891": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/1/0"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"mark_dot_box"
+]
+},
+"892": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"893": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"894": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/11/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"895": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"896": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"897": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013948",
+"glyph/1/0/8/1/6"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"898": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"899": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"900": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"902": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"903": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"904": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"905": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"906": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"907": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"909": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"910": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"912": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"913": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"915": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/11/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"917": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"918": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"919": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"920": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"921": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"922": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/1/0"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"mark_dot_box"
+]
+},
+"923": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"924": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"925": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/1/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"930": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"931": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"932": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"933": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"934": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"935": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"936": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/2/2"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"937": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/10/2/6"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"938": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/2/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"939": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"940": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/2/2/3"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"941": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/2/3"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"944": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"945": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/2/2"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"946": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"947": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/2/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"948": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"949": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/2/2"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"950": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"951": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/2/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"952": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/2/2/3"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"953": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/2/3"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"956": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"959": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/2/2/3"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"960": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"961": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"962": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/2/3"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"963": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"964": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"966": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"967": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"970": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013952",
+"glyph/1/0/10/2/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"971": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"972": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"973": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013954"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"974": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013951",
+"glyph/1/0/9/2/1",
+"glyph/1/0/9/2/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"975": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013951",
+"glyph/1/0/9/2/1",
+"glyph/1/0/9/2/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"976": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013951",
+"glyph/1/0/9/2/1",
+"glyph/1/0/9/2/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"977": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"978": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"979": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/2/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"980": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013955",
+"glyph/1/0/7/2/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"982": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/2/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"983": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/2/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"984": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/3/2/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"985": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/2/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"986": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/2/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"987": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013950",
+"glyph/1/0/11/2/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"988": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"989": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"990": {
+"state": "merged",
+"family": "head",
+"owners": [
+"glyph/1/0/9/2/1",
+"glyph/1/0/9/2/5"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"991": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013953",
+"glyph/1/0/2/2/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"992": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"993": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"994": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"995": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"996": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"998": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"999": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1000": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1001": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1002": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1004": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1005": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1008": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1009": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1010": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1011": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1012": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013958",
+"glyph/1/0/7/2/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1013": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013959",
+"glyph/1/0/10/2/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1014": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013960",
+"glyph/1/0/9/2/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1017": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013956",
+"glyph/1/0/11/2/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1018": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013957",
+"glyph/1/0/2/2/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1020": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1023": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1024": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1026": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1028": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1029": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1030": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1032": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1033": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1034": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1035": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1036": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1037": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1038": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013962",
+"glyph/1/0/11/2/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1039": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1040": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013965",
+"glyph/1/0/7/2/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1043": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1044": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1045": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1047": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1048": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013967",
+"glyph/1/0/8/2/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1049": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013966",
+"glyph/1/0/9/2/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1051": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1053": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013963",
+"glyph/1/0/2/2/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1054": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1055": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013964",
+"glyph/1/0/11/2/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1058": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1059": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1062": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1063": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1065": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1066": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1067": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1069": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1070": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1071": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1072": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1075": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1077": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013776"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1078": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013775"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1081": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"mark_dot_box",
+"word"
+]
+},
+"1084": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013968"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1089": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013969",
+"glyph/1/0/4/3/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1091": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/4/3/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1093": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013968"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1095": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1096": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"found_whole_rest/obs:002399"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1097": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013970",
+"glyph/1/0/7/3/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1099": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1100": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/3/3/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1101": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/3/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1102": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013972",
+"glyph/1/0/8/3/2",
+"glyph/1/0/9/3/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1104": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013971"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1105": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013971"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1106": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/3/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1107": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1110": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013969",
+"glyph/1/0/3/3/2",
+"glyph/1/0/4/3/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1111": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/3/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1114": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/3/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1115": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013971"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1117": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/4/3/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1118": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008638"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1121": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"head_ledger",
+"page_heads",
+"word"
+]
+},
+"1122": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013970",
+"glyph/1/0/7/3/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1123": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008634"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1124": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013972",
+"glyph/1/0/8/3/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1125": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1126": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1127": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"head_ledger",
+"page_heads",
+"word"
+]
+},
+"1128": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1129": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1130": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1131": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008620"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1132": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1133": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1137": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1138": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1140": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"head_ledger",
+"page_heads",
+"word"
+]
+},
+"1141": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008638"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1143": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1144": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1145": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1146": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1147": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1148": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1152": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1155": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1160": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1163": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1170": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1178": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/9/4/6"
+],
+"by": "single",
+"claimants": [
+"arc_hairpin_box"
+]
+},
+"1188": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1189": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1190": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1191": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1192": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1193": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1194": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1195": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1196": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1197": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1198": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1199": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1200": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1201": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1202": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/11/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1203": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1204": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1206": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1207": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1210": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1211": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1212": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1213": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1214": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1215": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/4/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1216": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1217": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1219": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013974"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1221": {
+"state": "contested",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger",
+"mark_dot_box"
+]
+},
+"1222": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013974"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1223": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1224": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/4/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1225": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/3/4/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1226": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/4/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1227": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013976",
+"glyph/1/0/7/4/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1230": {
+"state": "contested",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": [
+"head_ledger",
+"whole_rest"
+]
+},
+"1231": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"found_whole_rest/obs:002432"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1232": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1235": {
+"state": "merged",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/4/1",
+"glyph/1/0/11/4/0"
+],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1236": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013974"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1238": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008620"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1240": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013974"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1241": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1242": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1243": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1245": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1246": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1247": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013976",
+"glyph/1/0/7/4/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1250": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1251": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1252": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1253": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1254": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1257": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1258": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1260": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1261": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1262": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1263": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1264": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1265": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1266": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/11/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1267": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1269": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/8/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1270": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1271": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1272": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1274": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/1/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1275": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/4/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1276": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/5/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1277": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1278": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/3/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1279": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/6/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1280": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/9/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1281": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/2/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1282": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1284": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/0/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1285": {
+"state": "decided",
+"family": "meter",
+"owners": [
+"glyph/1/0/3/4/1"
+],
+"by": "single",
+"claimants": [
+"meter_box"
+]
+},
+"1286": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1287": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/10/4/1"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1289": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1290": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1291": {
+"state": "decided",
+"family": "mark",
+"owners": [
+"glyph/1/0/7/4/0"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1298": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1302": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1303": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1304": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1305": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1306": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1308": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1309": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1310": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1319": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1320": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1321": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1322": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1324": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/8/5/4"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1327": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013795"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1328": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013774"
+],
+"by": "area",
+"claimants": [
+"word"
+]
+},
+"1329": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1331": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/3/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1332": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/10/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1333": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1334": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/7/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1335": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013977",
+"glyph/1/0/8/5/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1336": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013795"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1337": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013795"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1338": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/9/5/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1339": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1340": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1341": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1342": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1344": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/5/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1353": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1354": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013795"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1355": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1356": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013978",
+"glyph/1/0/8/5/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1368": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1371": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013979",
+"glyph/1/0/8/5/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1377": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1387": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013796"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1388": {
+"state": "merged",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/10/6/0",
+"glyph/1/0/11/6/1",
+"glyph/1/0/11/6/2"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1389": {
+"state": "decided",
+"family": "ledger",
+"owners": [
+"glyph/1/0/10/6/3"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1392": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013980",
+"glyph/1/0/8/6/1",
+"glyph/1/0/8/6/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1393": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1394": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/3/6/0"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1395": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013796"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1396": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013980",
+"glyph/1/0/8/6/1",
+"glyph/1/0/8/6/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1397": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/6/6"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1399": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/8/6/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1402": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/10/6/0"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1404": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1405": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/6/6"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1406": {
+"state": "merged",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/10/6/0",
+"glyph/1/0/11/6/1",
+"glyph/1/0/11/6/2",
+"glyph/1/0/11/6/3"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1409": {
+"state": "merged",
+"family": "head",
+"owners": [
+"glyph/1/0/10/6/4",
+"glyph/1/0/9/6/7"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1412": {
+"state": "merged",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/11/6/1",
+"glyph/1/0/11/6/2",
+"glyph/1/0/11/6/3"
+],
+"by": "shape",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1420": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1421": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013796"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1422": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1425": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box"
+]
+},
+"1426": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/6/4"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1427": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/11/6/3"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1428": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013797"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1429": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1430": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1431": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008640"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1432": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008662"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1434": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1435": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013797"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1437": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box"
+]
+},
+"1438": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/7/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1439": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013982",
+"glyph/1/0/9/6/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1440": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1441": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013797"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1442": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1443": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/9/6/1"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1444": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1445": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1446": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008627"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1449": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1450": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/6/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1452": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/6/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1455": {
+"state": "decided",
+"family": "dynamic",
+"owners": [
+"glyph/1/0/9/6/1"
+],
+"by": "single",
+"claimants": [
+"dynamic_text_box"
+]
+},
+"1456": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008626"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1457": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008640"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1458": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1459": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008650"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1462": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013983",
+"glyph/1/0/9/6/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1463": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008621"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1472": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1474": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013984",
+"glyph/1/0/9/6/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1486": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008621"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1491": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/7/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1496": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1497": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1498": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1499": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013985",
+"glyph/1/0/8/7/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1500": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/7/4"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1503": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1504": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1510": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/7/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1515": {
+"state": "decided",
+"family": "dot",
+"owners": [
+"glyph/1/0/5/7/1"
+],
+"by": "single",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1516": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/7/4"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1521": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/7/4"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1522": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013985",
+"glyph/1/0/8/7/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1525": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1527": {
+"state": "merged",
+"family": "head",
+"owners": [
+"glyph/1/0/3/7/2",
+"glyph/1/0/3/7/3"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1528": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/7/4"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1529": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013798"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1530": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008642"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1532": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1533": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1534": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008628"
+],
+"by": "area",
+"claimants": [
+"arc"
+]
+},
+"1535": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1536": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1537": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008651"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1538": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/7/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1539": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013798"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1540": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013798"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1541": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008652"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1542": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013798"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1543": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/7/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1544": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013986",
+"glyph/1/0/7/7/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1545": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/7/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1546": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/7/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1547": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/7/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1548": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/7/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1549": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/7/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1550": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008629"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1552": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008642"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1553": {
+"state": "decided",
+"family": "word",
+"owners": [
+"obs:013798"
+],
+"by": "area",
+"claimants": [
+"dynamic_text_box",
+"word"
+]
+},
+"1557": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008628"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1558": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008641"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1559": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008651"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1560": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1562": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013987",
+"glyph/1/0/7/7/4"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1563": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008622"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1566": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1570": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013988",
+"glyph/1/0/7/7/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1591": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008641"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1592": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008622"
+],
+"by": "area",
+"claimants": [
+"arc"
+]
+},
+"1593": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1595": {
+"state": "merged",
+"family": "arc",
+"owners": [
+"glyph/1/0/10/8/0",
+"glyph/1/0/9/8/2"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger"
+]
+},
+"1596": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1598": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1599": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/8/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1600": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1601": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/9/8/1"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger",
+"page_heads"
+]
+},
+"1602": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013991"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1603": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/8/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1604": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013989",
+"glyph/1/0/7/8/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1605": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013990",
+"glyph/1/0/10/8/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1606": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/8/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1608": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/8/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1612": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1615": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/8/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1616": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/8/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1618": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013989",
+"glyph/1/0/7/8/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1619": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/9/8/1"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger",
+"page_heads"
+]
+},
+"1620": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/8/3"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1622": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008643"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1623": {
+"state": "merged",
+"family": "arc",
+"owners": [
+"glyph/1/0/10/8/0",
+"glyph/1/0/9/8/2"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger",
+"page_heads"
+]
+},
+"1625": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008654"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1628": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1629": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008656"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1630": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013989",
+"glyph/1/0/7/8/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1631": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/8/6"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1635": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008643"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1636": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/8/6"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger"
+]
+},
+"1637": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/8/1"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger"
+]
+},
+"1638": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1639": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008635"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1641": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1642": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1644": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008635"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1658": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1663": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/9/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1665": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008644"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1666": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013993",
+"glyph/1/0/8/9/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1667": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1668": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1671": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1672": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008654"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1673": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013994",
+"glyph/1/0/10/9/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1674": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008635"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1675": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008623"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1676": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1677": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1678": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013995",
+"glyph/1/0/9/9/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1679": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013996"
+],
+"by": "shape",
+"claimants": [
+"page_heads",
+"whole_rest"
+]
+},
+"1680": {
+"state": "merged",
+"family": "head",
+"owners": [
+"glyph/1/0/10/9/1",
+"glyph/1/0/9/9/5",
+"glyph/1/0/9/9/6"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1682": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/9/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1683": {
+"state": "merged",
+"family": "head",
+"owners": [
+"glyph/1/0/10/9/1",
+"glyph/1/0/9/9/5",
+"glyph/1/0/9/9/6"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1684": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013994",
+"glyph/1/0/10/9/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1685": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/9/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1687": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/9/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1688": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1689": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1690": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1691": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013997",
+"glyph/1/0/8/9/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1692": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1693": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1694": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1695": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1696": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1697": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1698": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/9/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1699": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1700": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/9/0"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1701": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/9/0"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1703": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/9/0"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1704": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/9/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1705": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/9/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1706": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013998",
+"glyph/1/0/8/9/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1707": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/9/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1709": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/9/0"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1710": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/9/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1711": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/9/9/0"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1712": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/9/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1713": {
+"state": "decided",
+"family": "rest",
+"owners": [
+"glyph/1/0/7/9/1"
+],
+"by": "single",
+"claimants": [
+"rest_box"
+]
+},
+"1714": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1715": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:013999",
+"glyph/1/0/8/9/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1716": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1719": {
+"state": "merged",
+"family": "accidental",
+"owners": [
+"glyph/1/0/10/10/1",
+"glyph/1/0/10/10/3"
+],
+"by": "shape",
+"claimants": [
+"accidental"
+]
+},
+"1720": {
+"state": "decided",
+"family": "accidental",
+"owners": [
+"glyph/1/0/3/10/2"
+],
+"by": "single",
+"claimants": [
+"accidental"
+]
+},
+"1721": {
+"state": "merged",
+"family": "accidental",
+"owners": [
+"glyph/1/0/10/10/1",
+"glyph/1/0/10/10/3"
+],
+"by": "shape",
+"claimants": [
+"accidental"
+]
+},
+"1723": {
+"state": "decided",
+"family": "accidental",
+"owners": [
+"glyph/1/0/3/10/2"
+],
+"by": "single",
+"claimants": [
+"accidental"
+]
+},
+"1724": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1725": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1727": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014001",
+"glyph/1/0/8/10/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1728": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014000",
+"glyph/1/0/10/10/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1729": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1730": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1731": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014000",
+"glyph/1/0/10/10/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1732": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008645"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1733": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/10/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1734": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1736": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014002",
+"glyph/1/0/3/10/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1737": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1738": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014001",
+"glyph/1/0/8/10/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1739": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1741": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1742": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/10/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1743": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008658"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1744": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014003",
+"glyph/1/0/9/10/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1745": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/10/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1746": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1747": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/7/10/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1748": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/10/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1749": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1750": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/10/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1751": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/10/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1752": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/10/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1753": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/10/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1754": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/10/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1755": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008645"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1756": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008631"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1757": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008658"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1758": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1759": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1761": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014004",
+"glyph/1/0/9/10/4"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1762": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008624"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1763": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1764": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014005",
+"glyph/1/0/9/10/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1767": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008645"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1769": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1771": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008631"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1772": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1773": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014007"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1774": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014007",
+"glyph/1/0/9/11/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1775": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014008",
+"glyph/1/0/7/11/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1777": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014006",
+"glyph/1/0/10/11/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1778": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014006",
+"glyph/1/0/10/11/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1779": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014009",
+"glyph/1/0/8/11/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1781": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1782": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1783": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/11/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1785": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014009",
+"glyph/1/0/8/11/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1786": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008659"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1787": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014010",
+"glyph/1/0/3/11/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1789": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1790": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1791": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008659"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1792": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/11/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1793": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1794": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/11/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1795": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1796": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1798": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1799": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014011",
+"glyph/1/0/7/11/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1800": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/11/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1801": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"found_whole_rest/obs:002375"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1802": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/11/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1803": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/11/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1804": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/11/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1805": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008631"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1806": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1807": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/11/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1808": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/3/11/3"
+],
+"by": "single",
+"claimants": [
+"arc_hairpin_box"
+]
+},
+"1809": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1810": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/11/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1811": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/11/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1812": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/11/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1813": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008631"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1814": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1815": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/11/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1817": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000211"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"1818": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1819": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1820": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1821": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1823": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014012",
+"glyph/1/0/10/12/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1825": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1826": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1827": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014012",
+"glyph/1/0/10/12/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1828": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1829": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1830": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014013"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1831": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014013"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1832": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1833": {
+"state": "decided",
+"family": "ledger",
+"owners": [
+"glyph/1/0/7/12/3"
+],
+"by": "shape",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1835": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/12/0"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1836": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1837": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/12/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1838": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1845": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1846": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1848": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1849": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box"
+]
+},
+"1850": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1851": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/7/12/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1852": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1853": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014015",
+"glyph/1/0/3/12/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1854": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014014",
+"glyph/1/0/7/12/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1856": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1857": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/12/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1858": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1859": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014015",
+"glyph/1/0/3/12/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1860": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008636"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1863": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008631"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1864": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box"
+]
+},
+"1866": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008632"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1873": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1877": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1883": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1885": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1886": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1889": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014017"
+],
+"by": "single",
+"claimants": [
+"page_heads"
+]
+},
+"1890": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014016",
+"glyph/1/0/10/13/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1891": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1892": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014018",
+"glyph/1/0/7/13/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1895": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1896": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/13/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1897": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008631"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1900": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1901": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1902": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1904": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014019",
+"glyph/1/0/3/13/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1905": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1906": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014020",
+"glyph/1/0/7/13/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1907": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/13/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1908": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/13/0"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1909": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/13/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1910": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/13/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1911": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1912": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"found_whole_rest/obs:002377"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1914": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1915": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/13/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1916": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014021",
+"glyph/1/0/7/13/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1917": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/13/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1918": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1919": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014022",
+"glyph/1/0/7/13/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1921": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008660"
+],
+"by": "area",
+"claimants": [
+"arc"
+]
+},
+"1922": {
+"state": "decided",
+"family": "ledger",
+"owners": [
+"glyph/1/0/10/14/1"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1923": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1924": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1925": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1926": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014024",
+"glyph/1/0/8/14/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1927": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/14/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1928": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1929": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014023",
+"glyph/1/0/9/14/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1930": {
+"state": "contested",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger",
+"page_heads"
+]
+},
+"1931": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/14/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1932": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014025",
+"glyph/1/0/7/14/2"
+],
+"by": "page_head",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger",
+"page_heads"
+]
+},
+"1933": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/14/3"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1936": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1937": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1938": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1939": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1940": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1941": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1943": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014027",
+"glyph/1/0/8/14/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1945": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014026",
+"glyph/1/0/9/14/2",
+"glyph/1/0/9/14/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1947": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008637"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1948": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1949": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1950": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1951": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1952": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1953": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1954": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1955": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/2/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1956": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014029",
+"glyph/1/0/8/14/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1957": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008637"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1958": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014028",
+"glyph/1/0/9/14/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1959": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/0/14/0"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"1960": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1961": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1962": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014031",
+"glyph/1/0/8/14/3",
+"glyph/1/0/8/14/5"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1963": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014030",
+"glyph/1/0/9/14/4"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1965": {
+"state": "merged",
+"family": "head",
+"owners": [
+"glyph/1/0/8/14/3",
+"glyph/1/0/8/14/5"
+],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1966": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008637"
+],
+"by": "area",
+"claimants": [
+"arc"
+]
+},
+"1967": {
+"state": "merged",
+"family": "accidental",
+"owners": [
+"glyph/1/0/10/14/0",
+"glyph/1/0/10/14/2"
+],
+"by": "shape",
+"claimants": [
+"accidental"
+]
+},
+"1968": {
+"state": "decided",
+"family": "accidental",
+"owners": [
+"glyph/1/0/10/14/2"
+],
+"by": "shape",
+"claimants": [
+"accidental"
+]
+},
+"1969": {
+"state": "merged",
+"family": "accidental",
+"owners": [
+"glyph/1/0/10/14/0",
+"glyph/1/0/10/14/2"
+],
+"by": "shape",
+"claimants": [
+"accidental"
+]
+},
+"1970": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1971": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/9/15/0"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger"
+]
+},
+"1972": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/9/15/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1973": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014032",
+"glyph/1/0/8/15/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1974": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1976": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1977": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "beam",
+"claimants": [
+"None"
+]
+},
+"1981": {
+"state": "decided",
+"family": "arc",
+"owners": [
+"glyph/1/0/9/15/0"
+],
+"by": "shape",
+"claimants": [
+"arc_hairpin_box",
+"head_ledger"
+]
+},
+"1982": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014034",
+"glyph/1/0/10/15/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1983": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1984": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014034",
+"glyph/1/0/10/15/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1985": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014033",
+"glyph/1/0/7/15/2"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1987": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/10/15/0"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1988": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"head_ledger"
+]
+},
+"1990": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008647"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1992": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/8/15/2"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"1993": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008646"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"1995": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"1996": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014035",
+"glyph/1/0/3/15/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"1997": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"1999": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"2000": {
+"state": "decided",
+"family": "head",
+"owners": [
+"glyph/1/0/3/15/1"
+],
+"by": "single",
+"claimants": [
+"head_ledger"
+]
+},
+"2001": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014036",
+"glyph/1/0/7/15/0"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"2002": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008646"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"2003": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/11/15/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"2004": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"2005": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/6/15/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"2006": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008647"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"2007": {
+"state": "contested",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": [
+"head_ledger",
+"whole_rest"
+]
+},
+"2008": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/5/15/2"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"2009": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/1/15/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"2010": {
+"state": "decided",
+"family": "whole_rest",
+"owners": [
+"glyph/1/0/4/15/1"
+],
+"by": "single",
+"claimants": [
+"whole_rest"
+]
+},
+"2011": {
+"state": "unclaimed",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": []
+},
+"2012": {
+"state": "contested",
+"family": null,
+"owners": [],
+"by": "",
+"claimants": [
+"head_ledger",
+"whole_rest"
+]
+},
+"2013": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014037",
+"glyph/1/0/7/15/1"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"2014": {
+"state": "refused_claims",
+"family": null,
+"owners": [],
+"by": "shape",
+"claimants": [
+"mark_dot_box"
+]
+},
+"2015": {
+"state": "decided",
+"family": "head",
+"owners": [
+"page_head/obs:014038",
+"glyph/1/0/7/15/3"
+],
+"by": "page_head",
+"claimants": [
+"head_ledger",
+"page_heads"
+]
+},
+"2017": {
+"state": "decided",
+"family": "arc_trace",
+"owners": [
+"obs:008647"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box"
+]
+},
+"2019": {
+"state": "decided",
+"family": "leading_column",
+"owners": [
+"obs:013482"
+],
+"by": "area",
+"claimants": [
+"column"
+]
+},
+"2020": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000093"
+],
+"by": "area",
+"claimants": [
+"barline",
+"rest_box"
+]
+},
+"2021": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000095"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2022": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000097"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2023": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000099"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2024": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000101"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2025": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000103"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2026": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000105"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2027": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000107"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2028": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000109"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2029": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000111"
+],
+"by": "area",
+"claimants": [
+"barline",
+"rest_box"
+]
+},
+"2030": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000114"
+],
+"by": "area",
+"claimants": [
+"arc",
+"arc_hairpin_box",
+"barline"
+]
+},
+"2031": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000116"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2032": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000118"
+],
+"by": "area",
+"claimants": [
+"barline",
+"mark_dot_box"
+]
+},
+"2033": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000152"
+],
+"by": "area",
+"claimants": [
+"barline",
+"rest_box"
+]
+},
+"2034": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000122"
+],
+"by": "area",
+"claimants": [
+"barline"
+]
+},
+"2035": {
+"state": "decided",
+"family": "barline",
+"owners": [
+"obs:000123"
+],
+"by": "area",
+"claimants": [
+"barline",
+"mark_dot_box"
+]
+}
+}
+}
