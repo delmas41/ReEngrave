@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-04 -- ROADMAP 2.378 stage 6j landing: the check's open items worked down (261 -> 242), no flag
+STAGED derived checks only (`flow_map.py` follows the page-pass driver's late-bound call table; `claim_order_bench`/`claim_order_replay` marked `DERIVED_CHECK`; source-text tests made behavioural). Sean: "Land them". Merge conflict only in `docs/data-flow.md` (regenerated); the git merge silently dropped the branch's restored `KNOWN_GAPS` entry `DETAIL Q.DIRECTION_WORD.gate` (main had removed it, branch unchanged), re-added by hand. Fast tier 12128 passed 0 failed; `check` TOTAL 242. No gather.
+
 ## 2026-12-03 -- manager session: ten lanes built OFF, three rulings, page reads (no landing)
 
 Nothing turned ON. Sean lifted the build-lane cap through Sunday 2026-12-06 (machine rules unchanged) and the four October
