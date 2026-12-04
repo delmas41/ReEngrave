@@ -79,6 +79,19 @@ class TestTheOrderOn(unittest.TestCase):
             self.assertLess(r.rank["bracket"], r.rank["column"])
             self.assertLess(r.rank["bracket"], r.rank["word"])
 
+    def test_the_driver_plan_has_the_bracket_step_right_after_the_barline_only_with_the_flag(self):
+        """The replay runs the plan: with the flag ON the bracket is `gather_bracket_claim`, right after the barline claim and before the header; OFF the plan has no such step and the
+        words' function files the bracket (a replay that ran both would file it twice: the first replay of this lane did)."""
+        from tools.omr.staged import page_pass as PP
+        with _Env(OMR_BRACKET_OWN_INK="1", OMR_CLAIM_ORDER_FILE=None):
+            plan = PP.plan()
+            self.assertEqual(plan[plan.index("gather_barline_claim") + 1], "gather_bracket_claim")
+            self.assertLess(plan.index("gather_bracket_claim"), plan.index("gather_clef_pagewide"))
+            self.assertIn("gather_page_claims", plan)                        # the words still stand where they did
+            self.assertEqual(plan.count("gather_page_claims"), 1)
+        with _Env(OMR_BRACKET_OWN_INK=None, OMR_CLAIM_ORDER_FILE=None):
+            self.assertNotIn("gather_bracket_claim", PP.plan())
+
     def test_the_written_list_is_untouched(self):
         from tools.omr.staged import claim_order as CO
         names = list(CO.NAMES)

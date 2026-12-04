@@ -215,6 +215,10 @@ def written_names() -> List[str]:
         slots = sorted(names.index(n) for n in seq)
         for slot, n in zip(slots, seq):
             names[slot] = n
+    if CO.bracket_first_on():                          # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK): the bracket stands right after the barline (`BRACKET_ORDER_WITH`)
+        _flag_b, moved, after = CO.BRACKET_ORDER_WITH
+        names.remove(moved)
+        names.insert(names.index(after) + 1, moved)
     return names
 
 
