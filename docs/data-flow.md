@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 150 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 254 flag predicates; 29 record calls this map cannot resolve.
+Today: 150 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 255 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -37,7 +37,7 @@ Stroke-owner tiers (`stroke_owner.TIERS`, then the consumers stem/beam/flag) and
 - `arc_trace`: tier 1, layer 5 arc_hairpin, owns
 - `barline`: tier 1, layer 2 barline_bracket, owns; filed by `gather.py:gather_barline_claim`
 - `word`: tier 1, layer 4 word_dynamic, owns, register consult
-- `bracket`: tier 1, layer 2 barline_bracket, owns, register consult
+- `bracket`: tier 1, layer 2 barline_bracket, owns, register consult; filed by `bracket_ink.py:gather_bracket_claim._file`
 - `hairpin_trace`: tier 1, layer 5 arc_hairpin, owns
 - `whole_rest`: tier 2, layer 6 whole_rest, owns, claimed from a detector box's strokes
 - `head`: tier 3, layer 9 head, owns, claimed from a detector box's strokes; filed by `page_heads.py:file_one_claims`
@@ -448,8 +448,8 @@ The vertical line that ends a bar.
 The bracket or brace that groups staves at the left.
 
 - **found from**: ink, record
-- **readers** (GATHER): `gather.py:_gather_bracket_blocks` [ink] runs; `gather.py:gather_page_claims` [record] runs
-- **claims**: `bracket` (stroke-owner tier 1 of 8, claim order 2 of 13 (barline_bracket)) OWNS its ink (a later box on it is refused)
+- **readers** (GATHER): `gather.py:_gather_bracket_blocks` [ink] runs; `gather.py:gather_page_claims` [record] runs; `bracket_ink.py:gather_bracket_claim` [ink] runs
+- **claims**: `bracket` (stroke-owner tier 1 of 8, claim order 2 of 13 (barline_bracket)) OWNS its ink (a later box on it is refused); filed by `bracket_ink.py:gather_bracket_claim._file`
 - **hands on** (facts): `bracket_block`, `group_symbol`, `staff_group`, `systemic_column` (NOT-IN-USE)
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_group_symbol` -> `group_symbol`; `adjudicate_staff_group` -> `staff_group`
@@ -803,9 +803,9 @@ Which edition and movement this is; scanned or engraved.
 
 ### `claimed_area` (Q.CLAIMED_AREA) -- LIVE
 
-- `claimed_area` filed by: GATHER `gather.py:gather_barline_claim`, GATHER `gather.py:gather_meter_object`, GATHER `gather.py:_file_ink_claim`, GATHER `gather.py:gather_arc_claim`, GATHER `gather.py:gather_hairpin_claim`, GATHER `gather.py:gather_claimed_register`, GATHER `gather.py:gather_key_signature_claim`, GATHER `gather.py:gather_key_object`, GATHER `gather.py:gather_key_change`, GATHER `gather.py:gather_clef_slot_claim`, GATHER `gather.py:gather_clef_pagewide`, GATHER `gather.py:_gather_clef_header_by_ink`, GATHER `gather.py:gather_page_claims._file`, GATHER `header_ink.py:after`, GATHER `page_accidental_ink.py:gather_page_accidental_ink`, GATHER `page_claim_names.py:gather_page_claim_boxes`, GATHER `page_heads.py:file_one_claims`, GATHER `page_tremolo.py:gather_page_tremolo`
+- `claimed_area` filed by: GATHER `bracket_ink.py:gather_bracket_claim._file`, GATHER `gather.py:gather_barline_claim`, GATHER `gather.py:gather_meter_object`, GATHER `gather.py:_file_ink_claim`, GATHER `gather.py:gather_arc_claim`, GATHER `gather.py:gather_hairpin_claim`, GATHER `gather.py:gather_claimed_register`, GATHER `gather.py:gather_key_signature_claim`, GATHER `gather.py:gather_key_object`, GATHER `gather.py:gather_key_change`, GATHER `gather.py:gather_clef_slot_claim`, GATHER `gather.py:gather_clef_pagewide`, GATHER `gather.py:_gather_clef_header_by_ink`, GATHER `gather.py:gather_page_claims._file`, GATHER `header_ink.py:after`, GATHER `page_accidental_ink.py:gather_page_accidental_ink`, GATHER `page_claim_names.py:gather_page_claim_boxes`, GATHER `page_heads.py:file_one_claims`, GATHER `page_tremolo.py:gather_page_tremolo`
 - `claimed_area` filed OFF by default: `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))
-- `claimed_area` abstained by (not a producer): `gather.py:_file_ink_claim`, `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_arc_claim`, `gather.py:gather_barline_claim`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_hairpin_claim`, `gather.py:gather_key_object`, `gather.py:gather_meter_object`, `gather.py:gather_page_claims`, `page_claim_names.py:gather_page_claim_names`
+- `claimed_area` abstained by (not a producer): `bracket_ink.py:gather_bracket_claim`, `gather.py:_file_ink_claim`, `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_arc_claim`, `gather.py:gather_barline_claim`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_hairpin_claim`, `gather.py:gather_key_object`, `gather.py:gather_meter_object`, `gather.py:gather_page_claims`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_clef`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_flag_is_not_a_flag`, `adjudicate_key_signature`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_stroke_owner`, `adjudicate_system_key`, `adjudicate_wedge_anchor`
 - `claimed_area` read by GATHER: `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_key_object`, `gather.py:gather_key_signature_claim`, `gather.py:gather_page_claims`, `gather.py:gather_page_claims._own_ink`, `header_ink.py:_companions`, `header_ink.py:after`, `page_accidental_ink.py:earlier_claims`, `page_accidental_ink.py:earlier_owners`, `page_accidental_ink.py:header_claims`, `page_arcs.py:gather_page_arcs`, `page_claim_names.py:gather_page_claim_boxes`, `page_heads.py:file_one_claims`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
 - `claimed_area` read by ADJUDICATE: `adjudicators/claimed_by.py:consult`, `adjudicators/clef.py:_pagewide_terms`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_key_slot_refusal`, `adjudicators/family_precision.py:_rest_on_an_accidentals_ink`, `adjudicators/header.py:_staff_reading`, `adjudicators/identity.py:_clef_read_at`, `adjudicators/key_slots.py:meter_rows_outside_key_slots`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/stroke_owner.py:_arc_claims`, `adjudicators/stroke_owner.py:_areas`, `adjudicators/stroke_owner.py:_hairpin_claims`, `adjudicators/stroke_owner.py:_layer_claims`, `adjudicators/stroke_owner.py:_page_head_claims`

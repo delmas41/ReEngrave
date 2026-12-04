@@ -162,7 +162,9 @@ def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[in
     from . import page_pass as PP
     ctx = PP.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources or {},
                  page_map=page_map if page_map is not None else getattr(pws, HI.ATTR, None))
-    res = PP.run_page_pass(ctx, only=set(REREAD) | ({"gather_clef_seed"} if with_seed else set()), early=True)
+    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default OFF): the bracket step stands right after the barline in the plan under the flag (`page_pass.step_reader`) and is not in the plan
+    # without it, so naming it here costs nothing OFF
+    res = PP.run_page_pass(ctx, only=set(REREAD) | {"gather_bracket_claim"} | ({"gather_clef_seed"} if with_seed else set()), early=True)
     LAST.clear()
     LAST.update(ledger=res.ledger, seconds=res.seconds, note=res.note)
     return res.called
