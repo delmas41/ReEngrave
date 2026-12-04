@@ -1,0 +1,36 @@
+[
+ {
+  "n": 1,
+  "what": "the sharp fused with sempre piu, claimed in ON as a sharp (staff 5, cell 14, page 8); page box",
+  "box": [
+   1795,
+   1242,
+   1817,
+   1289
+  ],
+  "crop_origin": [
+   1711,
+   1186
+  ],
+  "page": 8,
+  "plate": "litolff",
+  "read": "2.390"
+ },
+ {
+  "n": 2,
+  "what": "the quarter rest OFF wrote on the same ink (glyph/8/0/6/14/2); gone in ON",
+  "box": [
+   1790.7,
+   1270.6,
+   1820.9,
+   1315.0
+  ],
+  "crop_origin": [
+   1711,
+   1214
+  ],
+  "page": 8,
+  "plate": "litolff",
+  "read": "2.390"
+ }
+]
