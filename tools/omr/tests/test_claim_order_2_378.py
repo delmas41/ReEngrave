@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 1 -- the claim order as data, and the derived check that holds the code to it. Fast tier: reads source (AST), files no row, runs no gather.
+"""ROADMAP 2.378 stage 1 -- the claim order as data, and the derived check that holds the code to it. Fast tier: files no row, runs no gather.
 
 Every control here is shown to FAIL where it is planted and to PASS on the real tree. The real tree's disagreements are `ACCEPTED_GAPS`; a control that
 removes one gap line must see its own finding go red, and a gap nothing finds any more must go red as STALE.
@@ -112,19 +112,22 @@ def test_a_a_swapped_gather_call_sequence_is_red_and_names_the_pair():
 
 
 def test_a_the_sequence_is_read_from_the_file_given_not_from_a_list(tmp_path):
-    """Swap two call lines in a COPY of gather.py: the derived sequence follows the copy, so (a) turns red from the code alone."""
-    src = (ROOT / "tools/omr/staged/gather.py").read_text().splitlines()
-    i = next(k for k, l in enumerate(src) if l.strip().startswith("gather_meter_object("))
-    j = next(k for k, l in enumerate(src) if l.strip().startswith("gather_clef_pagewide("))
+    """Swap two calls in a file the derivation is GIVEN: the derived sequence follows that file, so (a) turns red from the code alone. The file is written here from the real
+    derived sequence (a `gather()` of plain calls, two of them exchanged), so the test reads no source of the tree and cannot go stale with `gather.py`'s own layout."""
+    names = set(_readers()) | {c.reads for c in CO.CLAIM_ORDER if c.reads}
+    real = [n for n, _ in CO.gather_call_sequence(names)]
+    i, j = real.index("gather_meter_object"), real.index("gather_clef_pagewide")
     assert i < j
-    ind = lambda l: l[:len(l) - len(l.lstrip())]
-    src[i], src[j] = ind(src[i]) + src[j].strip(), ind(src[j]) + src[i].strip()          # 2.378 stage 4e: the meter call now sits inside `if not _own_order:`, so each keeps its own indent
-    p = tmp_path / "gather_copy.py"
-    p.write_text("\n".join(src))
-    seq = [n for n, _ in CO.gather_call_sequence(set(_readers()) | {c.reads for c in CO.CLAIM_ORDER if c.reads}, path=p)]
-    assert seq.index("gather_clef_pagewide") < seq.index("gather_meter_object")
+    given = list(real)
+    given[i], given[j] = given[j], given[i]
+    p = tmp_path / "gather_given.py"
+    p.write_text("def gather():\n" + "".join("    %s()\n" % n for n in given))
+    seq = [n for n, _ in CO.gather_call_sequence(names, path=p)]
+    assert seq == given and seq.index("gather_clef_pagewide") < seq.index("gather_meter_object")
     bad = CO.check(calls=seq, derive_flags=False)
     assert any("CLAIM_ORDER a:gather_clef_pagewide<gather_meter_object" in p_ for p_ in bad), bad
+    p.write_text("def gather():\n" + "".join("    %s()\n" % n for n in real))              # the control: the unswapped file is the real order, and passes
+    assert [n for n, _ in CO.gather_call_sequence(names, path=p)] == real
 
 
 def test_a_a_reader_called_twice_cannot_be_placed():

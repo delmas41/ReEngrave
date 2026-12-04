@@ -1,11 +1,11 @@
-"""ROADMAP 2.378 stage 6a -- ONE LEDGER AT GATHER AND ONE DRIVER FOR THE PAGE-WIDE CLAIMS (`page_pass.py`, `page_ledger.GatherLedger`; flag `OMR_GATHER_LEDGER`, default OFF).
+"""ROADMAP 2.378 stage 6a -- ONE LEDGER AT GATHER AND ONE DRIVER FOR THE PAGE-WIDE CLAIMS (`page_pass.py`, `page_ledger.GatherLedger`; flag `OMR_GATHER_LEDGER`, default ON since 2026-12-02).
 
 Sean (2026-12-01): "what we need is the ability to have everything access the information and read it and then be able to move them around to see which order they
 should be in". The cause: the order the page-wide readers ran in was the order of call lines in `gather.gather()`; the written list only described it.
 
 What each test pins, and how it is made to FAIL (CLAUDE rule 7):
-  * the driver's default plan IS `gather.gather()`'s call order, flag OFF and flag ON (`OMR_HEADER_OWN_INK`) -- read from the AST; a planted swap in the plan is caught by the
-    same comparison;
+  * the driver's default plan IS `gather.gather()`'s call order, flag OFF and flag ON (`OMR_HEADER_OWN_INK`) -- from a real run of `gather()` with every reader replaced by a recorder (stage 6j: no source is read); a planted swap in
+    the plan is caught by the same comparison, and so is a changed argument or a dropped step;
   * an order that runs a step before something it needs is REFUSED with both names (a key object before the key claim; a find read before it ran; an ask the written list
     does not have); the written list's own gaps stay accepted;
   * `run_page_pass` makes the calls in the plan's order, leaves the early steps to their own call line unless asked, and fills the ledger only with the flag ON;
@@ -42,10 +42,65 @@ def _clean_env(monkeypatch):
 EARLY_DRIVEN = ("gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim")
 
 
-def _gather_order(own_ink: bool):
-    """The page-pass steps in the order `gather.gather()`'s call lines make them (AST), the early ones left out."""
+def _recorded_gather(monkeypatch, *, ledger: bool, early: bool = False, own_ink: bool = False, planted=None):
+    """The readers `gather.gather()` calls on one page, with the arguments they were handed, in the order they were called: a REAL run of `gather()` with every `gather_*` reader of
+    the staged package replaced by a recorder (it returns a fresh stand-in object and files nothing). Each argument is named by where it came from (`pws`, `cells`, `log`, the reader
+    whose return it is, or its value for a plain one), so the same objects in the same places compare equal across runs. `ledger` / `early` / `own_ink` set `OMR_GATHER_LEDGER`,
+    `OMR_GATHER_LEDGER_EARLY` and `OMR_HEADER_OWN_INK`; `planted` = `{reader: replacement}` swapped into `page_pass.CALLS` for the run (the control that can fail)."""
+    import importlib
+    import pkgutil
+    from unittest import mock
+    import tools.omr.staged as SP
+    from tools.omr.staged import gather as G
+    from tools.omr.staged.record import Log
+    monkeypatch.setenv(PP.ENV, "1" if ledger else "0")
+    monkeypatch.setenv(PP.ENV_EARLY, "1" if early else "0")
+    monkeypatch.setenv(HI.ENV, "1" if own_ink else "0")
+    calls, names, keep = [], {}, []
+
+    def label(x):
+        if x is None or isinstance(x, (bool, int, float, str)):
+            return repr(x)
+        if id(x) not in names:
+            names[id(x)] = "obj%d:%s" % (len(names), type(x).__name__)
+        return names[id(x)]
+
+    def recorder(name):
+        def f(*a, **k):
+            calls.append((name, tuple(label(v) for v in a), tuple(sorted((kk, label(v)) for kk, v in k.items()))))
+            ret = mock.MagicMock(name=name)
+            keep.append(ret)
+            names[id(ret)] = "ret:" + name
+            return ret
+        return f
+    patches = []
+    for mi in [None] + [m for m in pkgutil.iter_modules(SP.__path__) if not m.ispkg and m.name not in ("check", "flow_map", "wiring", "reach")]:
+        try:
+            m = G if mi is None else importlib.import_module("tools.omr.staged." + mi.name)
+        except Exception:                                          # a module that does not import here is not one gather() calls
+            continue
+        for n, v in list(vars(m).items()):
+            if (n.startswith("gather_") or n == "file_one_claims") and callable(v) and getattr(v, "__module__", None) == m.__name__:
+                patches.append(mock.patch.object(m, n, recorder(n)))
+    if planted:
+        patches.append(mock.patch.dict(PP.CALLS, planted))
+    for p in patches:
+        p.start()
+    try:
+        pws, cells, log = mock.MagicMock(name="pws"), [mock.MagicMock(name="cell")], Log()
+        keep.extend([pws, cells, log])
+        names[id(pws)], names[id(cells)], names[id(log)] = "pws", "cells", "log"
+        G.gather([(pws, cells)], log=log)
+    finally:
+        for p in reversed(patches):
+            p.stop()
+    return calls
+
+
+def _gather_order(monkeypatch, own_ink: bool):
+    """The page-pass steps in the order `gather.gather()`'s own call lines make them (a real run, `OMR_GATHER_LEDGER` OFF), the early ones left out."""
     want = set(PP.CALLS) - set(PP.EARLY)
-    return [n for n, _ln in CO.gather_call_sequence(want, own_ink=own_ink)]
+    return [c[0] for c in _recorded_gather(monkeypatch, ledger=False, own_ink=own_ink) if c[0] in want]
 
 
 def _driver_order(own_ink: bool, monkeypatch):
@@ -58,18 +113,18 @@ def _driver_order(own_ink: bool, monkeypatch):
 
 class TestTheDriversPlanIsTheCallOrder:
     def test_default_plan_equals_the_call_lines_flag_off(self, monkeypatch):
-        assert _driver_order(False, monkeypatch) == _gather_order(False)
+        assert _driver_order(False, monkeypatch) == _gather_order(monkeypatch, False)
 
     def test_plan_equals_the_call_lines_with_the_header_flag_on(self, monkeypatch):
         got = _driver_order(True, monkeypatch)
-        assert got == _gather_order(True)
+        assert got == _gather_order(monkeypatch, True)
         assert got.index("gather_clef_pagewide") < got.index("gather_key_object") < got.index("gather_meter_object")          # clef, key, then the time signature
 
     def test_the_comparison_fails_on_a_planted_swap(self, monkeypatch):
         seq = _driver_order(False, monkeypatch)
         i, j = seq.index("gather_claimed_register"), seq.index("gather_key_signature_claim")
         seq[i], seq[j] = seq[j], seq[i]
-        assert seq != _gather_order(False)                                         # the assertion above can fail
+        assert seq != _gather_order(monkeypatch, False)                            # the assertion above can fail
 
     def test_every_claim_reader_is_on_the_driver(self):
         for c in CO.CLAIM_ORDER:                                                   # stage 6g: the arc and hairpin claims are on the driver too (as early steps); nothing is "left off"
@@ -96,57 +151,35 @@ class TestTheDriversPlanIsTheCallOrder:
 
 
 class TestTheDriversCallsAreTheCallLines:
-    """The ON path was never run in a gather (no gather tonight): so each step's ARGUMENTS are read from the driver's source and from `gather.gather()`'s call line (AST) and
-    must be the same expressions; and each call is bound against the real function's signature."""
-    NAMES = {"c.log": "log", "c.pws": "pws", "c.cells": "cells", "c.local": "local", "c.detections": "detections", "c.stroke_cells": "stroke_cells", "c.dossier": "dossier",
-             "c.roster": "roster", "c.work_id": "work_id", "c.pdf_path": "pdf_path", "c.surya_fallback": "surya_fallback", "c.ocr_fallback": "ocr_fallback",
-             "c.page_map": "page_map_pre", "c.one_heads": "_one_heads", "c.progress": "progress", "c.sources or {}": "sources",
-             "c.arcs_summary": "arcs_summary"}
+    """The driver's calls are the call lines' calls, by BEHAVIOUR: one real run of `gather.gather()` with the driver OFF (the call lines in the `else`) and one with it ON make the same
+    reader calls, with the same objects in the same places, in the same order -- for each header flag and with the early steps on their own lines and through the driver. And each
+    call is bound against the real function's signature."""
 
     @staticmethod
-    def _driver_calls():
-        import ast
-        tree = ast.parse(pathlib.Path(PP.__file__).read_text())
-        for n in ast.walk(tree):
-            if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "CALLS":
-                return {k.value: v.body for k, v in zip(n.value.keys, n.value.values)}
-        raise AssertionError("page_pass.CALLS not found")
-
-    @staticmethod
-    def _gather_calls():
-        import ast
-        from tools.omr.staged import gather as G
-        tree = ast.parse(pathlib.Path(G.__file__).read_text())
-        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "gather")
+    def _by_step(calls):
         out = {}
-        for n in ast.walk(fn):
-            if isinstance(n, ast.Call):
-                f = n.func
-                nm = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
-                out.setdefault(nm, []).append(n)
+        for c in calls:
+            out.setdefault(c[0], []).append(c)
         return out
 
-    def _norm(self, call):
-        import ast
-        norm = lambda e: self.NAMES.get(ast.unparse(e), ast.unparse(e))                      # noqa: E731
-        return [norm(a) for a in call.args], {k.arg: norm(k.value) for k in call.keywords}
+    def test_the_driver_makes_the_call_lines_calls_with_the_same_arguments(self, monkeypatch):
+        for own in (False, True):
+            off = _recorded_gather(monkeypatch, ledger=False, own_ink=own)
+            for early in (False, True):
+                on = _recorded_gather(monkeypatch, ledger=True, early=early, own_ink=own)
+                assert on == off, (own, early, [(a, b) for a, b in zip(on, off) if a != b][:1])
+        assert {c[0] for c in off} >= set(PP.CALLS)                                  # positive control: every step the driver lists was reached by the run
 
-    def test_each_step_passes_what_the_call_line_passes(self):
-        import ast
-        d, g = self._driver_calls(), self._gather_calls()
-        for step, dcall in d.items():
-            if step in PP.EARLY and step not in EARLY_DRIVEN:
-                continue                                                           # the barline claim: called directly, never through the driver
-            want = [c for c in g.get(step, []) if isinstance(c, ast.Call)]
-            assert want, "gather.gather() has no call to %s" % step
-            mine = self._norm(dcall)
-            assert any(self._norm(w) == mine for w in want), (step, mine, [self._norm(w) for w in want])
+    def test_the_check_fails_when_an_argument_is_planted_wrong(self, monkeypatch):
+        off = _recorded_gather(monkeypatch, ledger=False)
+        wrong = _recorded_gather(monkeypatch, ledger=True, planted={"gather_page_stems": lambda c: PP._m("page_stems", "gather_page_stems")(
+            c.log, c.pws, c.cells, c.local, c.detections, c.page_map, c.one_heads, progress=c.progress)})
+        assert wrong != off                                                          # a changed argument list is not the call line's
 
-    def test_the_check_fails_when_an_argument_is_planted_wrong(self):
-        import ast
-        d, g = self._driver_calls(), self._gather_calls()
-        a, k = self._norm(d["gather_page_stems"])
-        assert (a[:-1] + ["detections"] + a[-1:], k) != self._norm(g["gather_page_stems"][0])      # a changed argument list is not the call line's
+    def test_the_check_fails_when_a_step_is_dropped_from_the_driver(self, monkeypatch):
+        off = _recorded_gather(monkeypatch, ledger=False)
+        dropped = _recorded_gather(monkeypatch, ledger=True, planted={"gather_page_beams": lambda c: None})
+        assert dropped != off and not any(c[0] == "gather_page_beams" for c in dropped)
 
     def test_each_call_binds_to_the_real_function(self, monkeypatch):
         import inspect
@@ -231,27 +264,26 @@ class TestTheEarlyStepsAreOnTheDriverInTheirOwnPlaces:
     the direction words."""
     STEPS = ("gather_barline_claim",) + EARLY_DRIVEN
 
-    def _gather_early(self):
-        return [n for n, _ln in CO.gather_call_sequence(set(self.STEPS))]
+    def _gather_early(self, monkeypatch):
+        return [c[0] for c in _recorded_gather(monkeypatch, ledger=False) if c[0] in self.STEPS]
 
-    def test_the_list_names_the_four_and_puts_them_in_the_call_lines_order(self):
+    def test_the_list_names_the_four_and_puts_them_in_the_call_lines_order(self, monkeypatch):
         assert set(EARLY_DRIVEN) <= set(PP.EARLY) <= set(PP.CALLS)
         got = [s for s in PP.plan() if s in self.STEPS]
-        assert got == self._gather_early() == ["gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim"]
+        assert got == self._gather_early(monkeypatch) == ["gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim"]
 
-    def test_the_comparison_fails_on_a_planted_swap(self):
+    def test_the_comparison_fails_on_a_planted_swap(self, monkeypatch):
         got = [s for s in PP.plan() if s in self.STEPS]
         i, j = got.index("gather_wedge_boxes"), got.index("gather_hairpin_claim")
         got[i], got[j] = got[j], got[i]                                            # the hairpin claim before the wedge read
-        assert got != self._gather_early()
+        assert got != self._gather_early(monkeypatch)
 
-    def test_the_wedge_read_stands_between_the_dynamic_letters_and_the_direction_words(self):
+    def test_the_wedge_read_stands_between_the_dynamic_letters_and_the_direction_words(self, monkeypatch):
         seq = PP.plan()
         assert seq.index("gather_wedge_boxes") < seq.index("gather_direction_words")
-        from tools.omr.staged import gather as G
-        names = [n for n, _ln in CO.gather_call_sequence({"gather_dynamic_letters", "gather_wedge_boxes", "gather_direction_words"})]
-        assert names == ["gather_dynamic_letters", "gather_wedge_boxes", "gather_direction_words"]
-        assert G.gather_wedge_boxes                                                # the reader is still the one in gather.py
+        for early in (False, True):                                                # a real run of `gather()`, the early steps on their own lines and through the driver
+            names = [c[0] for c in _recorded_gather(monkeypatch, ledger=True, early=early)]
+            assert names.index("gather_dynamic_letters") < names.index("gather_wedge_boxes") < names.index("gather_direction_words")
 
     def test_the_hairpin_claim_before_the_wedge_read_is_refused_naming_both(self):
         with pytest.raises(PP.OrderRefused) as e:
@@ -276,32 +308,23 @@ class TestTheEarlyStepsAreOnTheDriverInTheirOwnPlaces:
     def test_the_written_order_is_accepted(self):
         assert PP.plan(PP.written_names())
 
-    def test_each_early_step_passes_what_its_call_line_passes_and_gather_keeps_its_off_line(self):
-        import ast
-        d, g = TestTheDriversCallsAreTheCallLines._driver_calls(), TestTheDriversCallsAreTheCallLines._gather_calls()
-        norm = TestTheDriversCallsAreTheCallLines()._norm
+    def test_each_early_step_passes_what_its_call_line_passes_and_gather_keeps_its_off_line(self, monkeypatch):
+        off = _recorded_gather(monkeypatch, ledger=True, early=False)
+        on = _recorded_gather(monkeypatch, ledger=True, early=True)
         for step in EARLY_DRIVEN:
-            direct = [c for c in g.get(step, []) if isinstance(c, ast.Call)]
-            assert direct, "the OFF call line of %s is gone from gather.gather()" % step
-            assert any(norm(w) == norm(d[step]) for w in direct), (step, norm(d[step]), [norm(w) for w in direct])
-        runs = [c for c in g.get("run_early", []) if c.args and isinstance(c.args[1], ast.Constant)]
-        assert sorted(c.args[1].value for c in runs) == sorted(EARLY_DRIVEN)         # each is also called through the driver, once, on its own line
+            assert [c for c in off if c[0] == step], "the OFF call line of %s is gone from gather.gather()" % step
+            assert [c for c in on if c[0] == step] == [c for c in off if c[0] == step], step      # called once through the driver, with what the call line passes
+        assert on == off
 
-    def test_the_driver_call_stands_on_the_same_line_as_the_off_call(self):
-        """Each `run_early(ctx, step)` sits in the `if` whose `else` holds the old call line: same place in `gather()`, so no reader is moved across the arc erase or the direction words."""
-        import ast
-        from tools.omr.staged import gather as G
-        tree = ast.parse(pathlib.Path(G.__file__).read_text())
-        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "gather")
-        found = {}
-        for n in ast.walk(fn):
-            if isinstance(n, ast.If) and ast.unparse(n.test).endswith("early_enabled()"):
-                on = [c for b in n.body for c in ast.walk(b) if isinstance(c, ast.Call) and getattr(c.func, "attr", "") == "run_early"]
-                off = [c for b in n.orelse for c in ast.walk(b) if isinstance(c, ast.Call)]
-                for c in on:
-                    step = c.args[1].value
-                    found[step] = {getattr(o.func, "attr", getattr(o.func, "id", "")) for o in off}
-        assert set(found) == set(EARLY_DRIVEN) and all(step in off for step, off in found.items())
+    def test_the_driver_call_stands_where_the_off_call_does(self, monkeypatch):
+        """Through the driver or on its own line, every reader is called in the same place of the whole run: no reader is moved across the arc erase or the direction words (each early
+        step has the same neighbours before and after it)."""
+        off = [c[0] for c in _recorded_gather(monkeypatch, ledger=True, early=False)]
+        on = [c[0] for c in _recorded_gather(monkeypatch, ledger=True, early=True)]
+        assert on == off
+        for step in EARLY_DRIVEN:
+            i = on.index(step)
+            assert on[i - 1:i + 2] == off[i - 1:i + 2]
 
     def test_the_flag_defaults_on(self, monkeypatch):
         monkeypatch.delenv(PP.ENV_EARLY, raising=False)

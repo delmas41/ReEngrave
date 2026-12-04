@@ -140,6 +140,23 @@ def test_the_default_order_reproduces_origin_main_on_the_real_rows(fx, inputs, g
     assert got == golden
 
 
+def test_the_settle_does_not_read_the_marks_or_which_claimant_is_of_record(fx, inputs, golden):
+    """ROADMAP 2.378 stage 6b, 'no settle change', by behaviour: with every claimant's mark scrambled, every `of_record` flipped and the two mark functions made to raise, the settle
+    of the real rows is still the golden. CONTROL: the patch is in force (the functions raise inside it, and a claimant's mark is the scrambled one)."""
+    import dataclasses
+
+    def boom(*a, **k):
+        raise AssertionError("the settle read the mark table")
+    scrambled = tuple(dataclasses.replace(c, mark="m%d" % i, of_record=not c.of_record) for i, c in enumerate(CO.CLAIM_ORDER))
+    with mock.patch.object(CO, "CLAIM_ORDER", scrambled), mock.patch.object(CO, "mark_of", boom), mock.patch.object(CO, "same_mark", boom), \
+            mock.patch.dict(CO._RANKINGS, clear=True):
+        with pytest.raises(AssertionError):
+            CO.mark_of("barline")
+        assert CO.CLAIM_ORDER[0].mark == "m0"
+        got = _norm(fx.settle(inputs))
+    assert got == golden
+
+
 def test_a_planted_swap_of_two_first_tier_claimants_changes_the_verdicts(fx, inputs, golden):
     swapped = tuple(CO.order_from_names(_names_with(("meter_box", "barline"))))
     with mock.patch.object(CO, "CLAIM_ORDER", swapped), mock.patch.dict(CO._RANKINGS, clear=True):

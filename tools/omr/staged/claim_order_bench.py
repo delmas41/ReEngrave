@@ -46,6 +46,10 @@ import sys
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+#: ROADMAP 2.378 stage 6j: an instrument (test tooling, `reach.NOT_A_STAGE`) names detail keys to count them and reads none for a decision; `wiring`'s DETAIL question must not read a mention
+#: here as a consumer (its output file name `<stem>.gate.json` closed `Q.DIRECTION_WORD.gate` by a substring, and the check read STALE instead of OPEN).
+DERIVED_CHECK = True
+
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT_ROOT = ROOT / "out" / "claim-order-bench"
 SLICES = pathlib.Path(os.environ.get("BENCH_SLICES") or "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.369-r3-slices")   # 6h: the replay names its own root

@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 6a -- ONE DRIVER FOR THE PAGE-WIDE CLAIMS, AND THE LEDGER IT FILLS (STAGED GATHER; flag `OMR_GATHER_LEDGER`, default OFF).
+"""ROADMAP 2.378 stage 6a -- ONE DRIVER FOR THE PAGE-WIDE CLAIMS, AND THE LEDGER IT FILLS (STAGED GATHER; flag `OMR_GATHER_LEDGER`, default ON since 2026-12-02; OFF = the call lines in `gather()`).
 
     benchmarks/claim-order-2026-12/FINDINGS.md "Stage 6 design" lane 6a, and "Stage 6a".
 
