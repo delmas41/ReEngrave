@@ -32,6 +32,11 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.386 r8: the `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` reasons that say the box's ink is NOT a head's (the end of a beam, a fragment cut by the crop). A refusal that says
+#: the ink IS a head's but another box already carries it (`stacked_head_duplicate`, `same_side_second`, `head_cut_piece`) is not in the list.
+NOT_HEAD_INK_REASONS = frozenset({"is_a_beam_piece", "clipped_fragment"})
+
+
 def _stems_of(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> Tuple[Set[int], str]:
     """(ordinals of the strokes `stems_by_ink` finds for this head with no direction given, why-none). `why` is "" where one was found."""
     got = BS.stems_by_ink(strokes, head_box, None)

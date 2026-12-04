@@ -8649,7 +8649,9 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
 def _without_refused_heads(ev, heads, head_box):
     """ROADMAP 2.386 r7 (`OMR_STEM_GROUP_BY_INK`): of `heads` (the bar's notehead boxes), those the page has NOT refused as a head. A box that
     `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` positively refused (a beam's end, a letter, a slash) is no head on any stem: it never joins a stem's group and never
-    tells which way the stem runs. Only a DECIDED refusal removes a box; a box nobody has refused, or whose refusal is only narrowed, stays. The
+    tells which way the stem runs. ONLY A REFUSAL THAT SAYS THE INK IS NOT A HEAD'S (`_SGI.NOT_HEAD_INK_REASONS`: a beam piece, a clipped fragment): a box refused as
+    a DUPLICATE of another head's (`stacked_head_duplicate`) still marks head ink on the stem, and the stem's extent still includes it (2.386 r8, Litolff
+    12/0/3/2: the E4 half note refused as a duplicate stands at the top of the chord's stem; dropping it read the stem "up" and split the chord into two voices). Only a DECIDED refusal removes a box; a box nobody has refused, or whose refusal is only narrowed, stays. The
     asking head itself is never removed (its own refusal is another decision's, and this one must still answer for it)."""
     out = []
     for r in heads:
@@ -8658,7 +8660,7 @@ def _without_refused_heads(ev, heads, head_box):
             out.append(r)
             continue
         nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
-        if nv is not None and nv.outcome is Outcome.DECIDED and nv.value is True:
+        if nv is not None and nv.outcome is Outcome.DECIDED and nv.value is True and nv.reason in _SGI.NOT_HEAD_INK_REASONS:
             continue
         out.append(r)
     return out

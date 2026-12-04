@@ -148,9 +148,10 @@ def _direction(monkeypatch, on, key=CASE, cellid=(6, 0, 7, 0), glyph=2, env=G.EN
             log.observe(R.glyph(page, a, b, c, n), R.Q.STROKE, r["value"], reader=R.READERS.CV_LINES, frame="cell:0", **r["detail"])
     log.freeze()
     adjudicate._ensure_decisions()
-    for n in refused:       # a box the page already refused as a head (the real verdict rows: `is_a_beam_piece`)
+    for n in refused:       # a box the page already refused as a head (the real verdict rows: `is_a_beam_piece`, or (glyph, reason))
+        n, why = n if isinstance(n, tuple) else (n, "is_a_beam_piece")
         log.record(R.Verdict(id="vrd:t%d" % n, subject=R.glyph(page, a, b, c, n), quantity=R.Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, outcome=R.Outcome.DECIDED,
-                             value=True, decider="adjudicate_notehead_is_not_a_notehead", reason="is_a_beam_piece"))
+                             value=True, decider="adjudicate_notehead_is_not_a_notehead", reason=why))
     return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[R.Q.STEM_DIRECTION], R.glyph(page, a, b, c, glyph))
 
 
@@ -248,6 +249,26 @@ def test_r7_brahms_p5_the_beam_piece_made_two_down_stems_read_up(monkeypatch):
     monkeypatch.undo()
     for g in (1, 4):
         assert _direction(monkeypatch, on=True, glyph=g, **B5).value == "down"                     # the print: the stems hang down to the beam
+
+
+# -- r8: a box refused as a DUPLICATE of another head's is still head ink on the stem ---------------------------------------------------------------
+# CAUSE (Litolff p12 12/0/3/2, the r7 read: a slur D3 -> D3 over a barline written by OFF, none by ON): two hollow half notes stacked on ONE down stem. The upper (glyph 3,
+# E4) was refused `stacked_head_duplicate`; r7 took every refused box out of the group, so the stem (7 sp, 3.3 sp above the lower head, 2.3 below) read "up" for glyph 10, the
+# chord split into two voices (down / up) and the export dropped the slur whose ends fell in two streams. By the print both are real heads on one down stem.
+# THE RULE, as a musician says it: a box refused because another box already holds the same head is still a head on the stem; only a box whose ink is not a head's (a beam's end) is left out.
+# NEVER: a box refused as a duplicate leaves no group.
+D12 = dict(key="litolff:12/0/3/2", cellid=(12, 0, 3, 2), glyph=10)
+
+
+def test_r8_a_duplicate_refusal_taken_out_of_the_group_reads_the_stem_up_the_cause(monkeypatch):
+    from tools.omr.staged.adjudicators import rhythm
+    monkeypatch.setattr(G, "NOT_HEAD_INK_REASONS", frozenset({"is_a_beam_piece", "clipped_fragment", "stacked_head_duplicate"}))    # r7 as it ran: any refusal
+    assert _direction(monkeypatch, on=True, refused=((3, "stacked_head_duplicate"),), **D12).value == "up"
+
+
+def test_r8_a_duplicate_head_stays_on_its_stem_and_the_stem_hangs_down(monkeypatch):
+    for g in (3, 10):
+        assert _direction(monkeypatch, on=True, refused=((3, "stacked_head_duplicate"),), **dict(D12, glyph=g)).value == "down"
 
 
 # -- r7: one stem is told from another by the ink pieces it holds, never by the ordinal its chain happens to end on --------------------------------
