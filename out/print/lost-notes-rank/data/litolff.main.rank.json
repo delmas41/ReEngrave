@@ -1,0 +1,289 @@
+{
+ "record": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/beethoven5-litolff-mvt1-whole-20261130-night.record.json",
+ "census_old": {
+  "written": 8438,
+  "candidate_lost": 345,
+  "printed": 8783,
+  "fraction_written": 0.9607195719002619,
+  "candidate_lost_by_cause": {
+   "value_undecided": 166,
+   "no_pitch": 8,
+   "dropped_at_render": 1,
+   "owned_no_twin": 12,
+   "clipped": 29,
+   "too_narrow": 75,
+   "other": 54
+  }
+ },
+ "reasons": {
+  "owned_no_twin": {
+   "candidates": 12,
+   "evidence": {
+    "unknown": 12
+   },
+   "sources": {},
+   "by_fate": {
+    "not_a_notehead:clipped_fragment": 1,
+    "owned_by_another_staff": 11
+   },
+   "judged": {
+    "n": 0,
+    "note": 0,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 12
+  },
+  "value_undecided": {
+   "candidates": 166,
+   "evidence": {
+    "unknown": 144,
+    "note": 17,
+    "not_note": 5
+   },
+   "sources": {
+    "judged": 22
+   },
+   "by_fate": {
+    "duration_narrowed": 102,
+    "chord_value_undecided": 39,
+    "duration_abstained": 2,
+    "not_a_notehead:clipped_fragment": 4,
+    "owned_by_another_staff": 18,
+    "not_a_notehead:taller_than_a_head": 1
+   },
+   "judged": {
+    "n": 22,
+    "note": 17,
+    "not_note": 5,
+    "rate": 0.7727272727272727
+   },
+   "rate": 0.7727272727272727,
+   "estimated_real": 128,
+   "evidenced_notes": 17,
+   "kind_unknown": 144
+  },
+  "clipped": {
+   "candidates": 29,
+   "evidence": {
+    "unknown": 29
+   },
+   "sources": {},
+   "by_fate": {
+    "not_a_notehead:clipped_fragment": 28,
+    "not_a_notehead:too_narrow": 1
+   },
+   "judged": {
+    "n": 0,
+    "note": 0,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 29
+  },
+  "other": {
+   "candidates": 54,
+   "evidence": {
+    "unknown": 54
+   },
+   "sources": {},
+   "by_fate": {
+    "unread:wide_box_unread": 10,
+    "relocation_not_a_head_by_ink": 9,
+    "not_a_notehead:stem_end_ink_disagrees": 16,
+    "relocation_inside_owner_view": 7,
+    "relocation_on_another_mark": 5,
+    "not_a_notehead:wider_than_a_head": 1,
+    "not_a_notehead:stem_end_ink_claimed": 3,
+    "not_a_notehead:stem_end_ink_unladdered": 3
+   },
+   "judged": {
+    "n": 0,
+    "note": 0,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 54
+  },
+  "too_narrow": {
+   "candidates": 75,
+   "evidence": {
+    "unknown": 60,
+    "not_note": 13,
+    "note": 2
+   },
+   "sources": {
+    "judged": 15
+   },
+   "by_fate": {
+    "not_a_notehead:too_narrow": 75
+   },
+   "judged": {
+    "n": 15,
+    "note": 2,
+    "not_note": 13,
+    "rate": 0.13333333333333333
+   },
+   "rate": 0.13333333333333333,
+   "estimated_real": 10,
+   "evidenced_notes": 2,
+   "kind_unknown": 60
+  },
+  "no_pitch": {
+   "candidates": 8,
+   "evidence": {
+    "unknown": 8
+   },
+   "sources": {},
+   "by_fate": {
+    "owned_by_another_staff": 4,
+    "no_pitch": 4
+   },
+   "judged": {
+    "n": 0,
+    "note": 0,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 0,
+   "kind_unknown": 8
+  },
+  "dropped_at_render": {
+   "candidates": 1,
+   "evidence": {
+    "note": 1
+   },
+   "sources": {
+    "judged": 1
+   },
+   "by_fate": {
+    "owned_by_another_staff": 1
+   },
+   "judged": {
+    "n": 1,
+    "note": 1,
+    "not_note": 0,
+    "rate": null
+   },
+   "rate": null,
+   "estimated_real": null,
+   "evidenced_notes": 1,
+   "kind_unknown": 0
+  }
+ },
+ "refused": {
+  "ink_gate_claimed_by": {
+   "boxes": 475,
+   "judged": {
+    "n": 10,
+    "note": 0,
+    "not_note": 10,
+    "rate": 0.0
+   }
+  },
+  "named_non_note": {
+   "boxes": 215,
+   "judged": {
+    "n": 18,
+    "note": 0,
+    "not_note": 18,
+    "rate": 0.0
+   }
+  },
+  "duplicate": {
+   "boxes": 803,
+   "judged": {
+    "n": 15,
+    "note": 14,
+    "not_note": 1,
+    "rate": 0.9333333333333333
+   }
+  }
+ },
+ "control": {
+  "written": {
+   "boxes": 8494,
+   "judged": {
+    "n": 144,
+    "note": 125,
+    "not_note": 19,
+    "rate": 0.8680555555555556
+   }
+  }
+ },
+ "judged_by_fate": {
+  "too_narrow:not_a_notehead:too_narrow": {
+   "not_note": 16,
+   "note": 2
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:beam": {
+   "not_note": 3
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:dynamic": {
+   "not_note": 3
+  },
+  "value_undecided:chord_value_undecided": {
+   "note": 13,
+   "not_note": 4
+  },
+  "written:written": {
+   "note": 125,
+   "not_note": 19
+  },
+  "dropped_at_render:written": {
+   "note": 1
+  },
+  "owned_no_twin:owned_by_another_staff": {
+   "not_note": 1,
+   "note": 1
+  },
+  "named_non_note:not_a_notehead:is_a_rest_shape": {
+   "not_note": 7
+  },
+  "duplicate:mark_group_duplicate": {
+   "not_note": 1,
+   "note": 10
+  },
+  "named_non_note:not_a_notehead:is_an_arc_tail": {
+   "not_note": 5
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:clef": {
+   "not_note": 3
+  },
+  "ink_gate_claimed_by:not_a_notehead:claimed_by:page_claim": {
+   "not_note": 1
+  },
+  "named_non_note:not_a_notehead:on_a_dynamic_letter": {
+   "not_note": 6
+  },
+  "value_undecided:duration_narrowed": {
+   "note": 4,
+   "not_note": 1
+  },
+  "duplicate:not_a_notehead:notehead_is_a_duplicate_box": {
+   "note": 1
+  },
+  "duplicate:not_a_notehead:stacked_head_duplicate": {
+   "note": 3
+  }
+ },
+ "judged_marks_placed": {
+  "sheet_box": 106,
+  "unplaced": 26,
+  "key_in_window": 52,
+  "tile_box": 92
+ },
+ "judged_marks_used": 250,
+ "hand_truth_heads_used": 0
+}
