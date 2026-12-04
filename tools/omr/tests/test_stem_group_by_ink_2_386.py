@@ -131,7 +131,7 @@ def test_the_flag_is_off_by_default(monkeypatch):
 
 
 # -- the wiring: the real `Q.STEM_DIRECTION` decision on the real rows of a control cell, flags OFF then ON ------------------------------------------
-def _direction(monkeypatch, on, key=CASE, cellid=(6, 0, 7, 0), glyph=2, env=G.ENV):
+def _direction(monkeypatch, on, key=CASE, cellid=(6, 0, 7, 0), glyph=2, env=G.ENV, refused=()):
     from tools.omr.staged import adjudicate, adjudicators, record as R  # noqa: F401
     monkeypatch.setenv(env, "1" if on else "0")
     log = R.Log()
@@ -148,6 +148,9 @@ def _direction(monkeypatch, on, key=CASE, cellid=(6, 0, 7, 0), glyph=2, env=G.EN
             log.observe(R.glyph(page, a, b, c, n), R.Q.STROKE, r["value"], reader=R.READERS.CV_LINES, frame="cell:0", **r["detail"])
     log.freeze()
     adjudicate._ensure_decisions()
+    for n in refused:       # a box the page already refused as a head (the real verdict rows: `is_a_beam_piece`)
+        log.record(R.Verdict(id="vrd:t%d" % n, subject=R.glyph(page, a, b, c, n), quantity=R.Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, outcome=R.Outcome.DECIDED,
+                             value=True, decider="adjudicate_notehead_is_not_a_notehead", reason="is_a_beam_piece"))
     return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[R.Q.STEM_DIRECTION], R.glyph(page, a, b, c, glyph))
 
 
@@ -199,8 +202,83 @@ def test_r6_wired_a_stem_with_no_head_on_it_abstains(monkeypatch):
     def only_the_stray_box(ev, cell):
         rows = [r for r in real(ev, cell) if str(r.subject.glyph) != str(T_HEAD_GLYPH)] if False else real(ev, cell)
         wide = next(r for r in rows if r.subject.glyph == 18)
-        return [wide, types.SimpleNamespace(value=wide.value, subject=types.SimpleNamespace(glyph=19))]
+        return [wide, types.SimpleNamespace(value=wide.value, subject=__import__('tools.omr.staged.record', fromlist=['x']).glyph(6, 0, 7, 0, 19))]
     T_HEAD_GLYPH = 2
     monkeypatch.setattr(rhythm, "_heads_in", only_the_stray_box)
     on = _direction(monkeypatch, on=True)
     assert on.outcome.name == "ABSTAINED" and on.reason == "stem_has_no_head"
+
+
+# -- r7: a box the page REFUSED as a head (a beam's end) joins no stem's group ---------------------------------------------------------------------
+# CAUSE (round 6's first real page read, Litolff p12 12/1/8/7, Sean-unjudged: a real E4 lost, three beams traded for flags): the chord's stem [705,414,44,438]
+# is overlapped by glyph 10, a 259-px box on the BEAM's right end that `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` had already decided is a beam piece (`is_a_beam_piece`,
+# its head ink "too_small"). The group (3, 10) was read as heads; its ink "stem" (the beam's blob touches the stem) is the same stroke as glyph 3's, so
+# the ink rule KEPT it, and the stem read "down" -- a beam at the tip looked for at the foot: `beams_ambiguous`, the real note unwritten.
+# THE RULE, as a musician says it: a mark already read as the end of a beam is not a head, so it never says which way a stem runs.
+# NEVER: a box nobody has refused (or whose refusal is only narrowed) stays in the group; the head asking is never removed.
+R7 = dict(key="litolff:12/1/8/7", cellid=(12, 1, 8, 7), glyph=3)
+
+
+def test_r7_with_the_refused_beam_end_in_the_group_the_stem_reads_down(monkeypatch):
+    from tools.omr.staged.adjudicators import rhythm
+    monkeypatch.setattr(rhythm, "_without_refused_heads", lambda ev, heads, head_box: heads)       # round 6 as it ran: the refused box is a head
+    assert _direction(monkeypatch, on=True, refused=(10,), **R7).value == "down"                   # the cause: fails (wrong) before r7
+
+
+def test_r7_a_refused_beam_end_tells_no_direction(monkeypatch):
+    on = _direction(monkeypatch, on=True, refused=(10,), **R7)
+    assert on.value == "up"                                                                         # the stem runs UP to its beam: glyph 3 stands at its foot
+
+
+def test_r7_a_box_nobody_refused_stays_in_the_group(monkeypatch):
+    on = _direction(monkeypatch, on=True, refused=(), **R7)
+    assert on.value == "down"                                                                       # no refusal on the record: today's answer, unchanged
+
+
+# Second real mark (OURS, no judged answer; by the print): Brahms p5 5/0/2/7, two heads on stems that hang DOWN to a double beam under the staff. The 391-px box
+# (glyph 15, `is_a_beam_piece`) on that beam overlaps both stems: with it in the group the stems read "up" and the heads were written quarters (a quarter from the
+# refused box's own value, `reconciled_by_chord_mate`); without it they read "down", to the beam.
+B5 = dict(key="brahms:5/0/2/7", cellid=(5, 0, 2, 7), refused=(15,))
+
+
+def test_r7_brahms_p5_the_beam_piece_made_two_down_stems_read_up(monkeypatch):
+    from tools.omr.staged.adjudicators import rhythm
+    monkeypatch.setattr(rhythm, "_without_refused_heads", lambda ev, heads, head_box: heads)
+    assert _direction(monkeypatch, on=True, glyph=4, **B5).value == "up"                           # the cause
+    monkeypatch.undo()
+    for g in (1, 4):
+        assert _direction(monkeypatch, on=True, glyph=g, **B5).value == "down"                     # the print: the stems hang down to the beam
+
+
+# -- r7: one stem is told from another by the ink pieces it holds, never by the ordinal its chain happens to end on --------------------------------
+# CAUSE (Litolff p6 6/1/7/6, Sean-unjudged: a real C6 eighth lost, beams traded for flags): glyph 15 is a box on the BEAM's left end (detector score 0.25, head ink
+# "no_head_ink"), standing where the real head's stem (stroke 9) meets the beam. `stems_by_ink` follows a stem across a crossing to its far end and hands back ONE
+# view whose ordinal is the far piece's: glyph 15's stem is stroke 9 followed up through glyph 1's head to stroke 12, glyph 1's is stroke 9. {12} and {9} do not
+# intersect, so the rule called them two stems, dropped glyph 1 from glyph 15's group, and read glyph 15 "up" (a quarter) against glyph 1's "down" (an eighth):
+# one stem, two values, and the one-stem chord vote held BOTH, the real note with the false one.
+# THE RULE, as a musician says it: heads on one stem are on it by the stem's ink -- a stem followed across a crossing is still that stem.
+# NEVER: this only ever keeps a head in a group; it moves no value and drops none.
+P6 = "litolff:6/1/7/6"
+HEAD1, HEAD15 = "glyph/6/1/7/6/1", "glyph/6/1/7/6/15"
+
+
+def test_r7_by_ordinal_the_chained_stem_looks_like_another_stem_the_cause(monkeypatch):
+    h = _heads(P6)
+    stem = next(s for s in _stems(P6) if _overlaps(s, h[HEAD1]) and _overlaps(s, h[HEAD15]))
+    group = [(HEAD1, h[HEAD1]), (HEAD15, h[HEAD15])]
+    monkeypatch.setattr(G, "_stems_of", lambda strokes, box: ({st.ordinal for st, _sd in BS.stems_by_ink(strokes, box, None)["stems"]}, ""))
+    assert G.heads_on_this_stem(_views(P6), h[HEAD15], group) == [HEAD15]       # round 6 as it ran: glyph 1 dropped, glyph 15 reads "up" below
+    assert G.direction_by_ink(stem, [h[HEAD15]]) == "up"
+
+
+def test_r7_by_ink_pieces_both_heads_are_on_the_one_stem():
+    h = _heads(P6)
+    group = [(HEAD1, h[HEAD1]), (HEAD15, h[HEAD15])]
+    for this in (HEAD1, HEAD15):
+        assert G.heads_on_this_stem(_views(P6), h[this], group) is None          # nobody dropped: the stem keeps both
+
+
+def test_r7_wired_glyph_15_reads_down_with_its_stem_mate(monkeypatch):
+    kw = dict(key=P6, cellid=(6, 1, 7, 6))
+    assert _direction(monkeypatch, on=True, glyph=15, **kw).value == "down"
+    assert _direction(monkeypatch, on=True, glyph=1, **kw).value == "down"

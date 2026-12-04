@@ -35,7 +35,24 @@ def enabled() -> bool:
 def _stems_of(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> Tuple[Set[int], str]:
     """(ordinals of the strokes `stems_by_ink` finds for this head with no direction given, why-none). `why` is "" where one was found."""
     got = BS.stems_by_ink(strokes, head_box, None)
-    return {st.ordinal for st, _sd in got["stems"]}, str(got.get("why") or "")
+    return {o for st, _sd in got["stems"] for o in _pieces_of(strokes, st)}, str(got.get("why") or "")
+
+
+def _pieces_of(strokes: Sequence[BS.StrokeView], stem: BS.StrokeView) -> Set[int]:
+    """The ordinals of every stroke that is part of this stem's ink. `stems_by_ink` follows a stem across a crossing to its far end and hands back ONE
+    view (the union box, the far piece's ordinal), so two heads on one stem can be given two different ordinals (2.386 r7, Litolff p6 6/1/7/6: the
+    stem of glyph 1 is stroke 9; glyph 15 finds the same stem followed up through glyph 1's head to stroke 12). A stem is told apart from another by
+    the ink pieces it holds, never by the one ordinal its chain happens to end on. A vertical piece inside the union box is part of it; the test errs
+    toward 'the same stem', which keeps a head -- never drops one."""
+    x, y, w, h = stem.box
+    sp = stem.space_px if stem.space_px > 0 else 1.0
+    out = {stem.ordinal}
+    for s in strokes:
+        if s.kind != "vertical" or s.length > BS.STEM_MAX_SPACES:
+            continue
+        if s.box[0] >= x - 0.1 * sp and s.box[0] + s.box[2] <= x + w + 0.1 * sp and s.box[1] >= y - 0.1 * sp and s.box[1] + s.box[3] <= y + h + 0.1 * sp:
+            out.add(s.ordinal)
+    return out
 
 
 def _claimed_upright_touches(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> bool:

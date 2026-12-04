@@ -8646,6 +8646,24 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
     return answer
 
 
+def _without_refused_heads(ev, heads, head_box):
+    """ROADMAP 2.386 r7 (`OMR_STEM_GROUP_BY_INK`): of `heads` (the bar's notehead boxes), those the page has NOT refused as a head. A box that
+    `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` positively refused (a beam's end, a letter, a slash) is no head on any stem: it never joins a stem's group and never
+    tells which way the stem runs. Only a DECIDED refusal removes a box; a box nobody has refused, or whose refusal is only narrowed, stays. The
+    asking head itself is never removed (its own refusal is another decision's, and this one must still answer for it)."""
+    out = []
+    for r in heads:
+        hb = _xywh_head(r.value)
+        if hb is not None and head_box is not None and tuple(hb) == tuple(head_box):
+            out.append(r)
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        if nv is not None and nv.outcome is Outcome.DECIDED and nv.value is True:
+            continue
+        out.append(r)
+    return out
+
+
 def _on_beam(head_box, beam) -> bool:
     """Does this head's x-CENTRE stand inside the beam's span?
 
@@ -8816,7 +8834,8 @@ def _stems_on(head_box, stems):
     # body never reads records nothing -- `Evidence` fills `missing`/`declined`
     # only for quantities actually queried -- so it cannot be told from one
     # that is read and always present. `inventory --check` fails on it.
-    wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM),
+    wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),            # 2.386 r7 (`OMR_STEM_GROUP_BY_INK` on only): a box already refused as a head joins no stem's group
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
              "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head"),
@@ -8900,6 +8919,8 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
 
     # Every notehead in this bar, so a stem's whole group can be found.
     heads = _heads_in(ev, cell)
+    if _SGI.enabled():
+        heads = _without_refused_heads(ev, heads, head_box)
 
     answers, used = set(), [box[-1].id]
     ink_group: Dict[str, Any] = {}
