@@ -16528,7 +16528,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # stage 5g: ... left of where MOST of the system's staves start, not of the one that starts leftmost (Brahms p5 `Fag.`: one staff starts 100 px left of the other thirteen)
             clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
-        got = (_WI5H.name_dynamic_letters if dynamic else _WI.name_letters)(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)      # 5h: a dynamic = the same rule + a join by ink
+        got = (_WI5H.name_dynamic_letters if dynamic else _WI.name_letters)(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip,
+                                                                            **({"marks": _page_boxes(sys_idx, _WI5H.is_mark_class)} if dynamic else {}))      # 5h: a dynamic = the same rule + a join by ink + never a dot's or slur's ink
         got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
         for i in got["named"]:
             word_held.setdefault(i, source)

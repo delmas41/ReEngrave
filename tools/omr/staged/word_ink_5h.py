@@ -13,7 +13,8 @@ files, as its claim, the tight bounds of the page strokes that are its letters, 
 word rule that is already ON for words -- `word_ink.name_letters`, and the paper they stand on by `word_ink_5c.filed_area`, with every one of their refusals: a stemmed
 head, a stem, a beam, a slur, a staff-line remnant is never a letter. Nothing here is a second letter rule. One thing a dynamic adds, a join and not a letter:
 
-  JOINING BY INK (CLAUDE section 4: a stem joins the head whose ink it touches). `name_letters` refuses a piece whose ink touches a stem ("a head, a flag or a beam end
+  JOINING BY INK, never by box (Manager 2026-12-03: the rule's own "never a letter's ink given away"; CLAUDE section 4: joining goes by ink). Counted per page in the
+  readout (`own_ink.taken_back`, census `word:dynamic_letters:own_ink_letters:taken_back`).`name_letters` refuses a piece whose ink touches a stem ("a head, a flag or a beam end
   stands on a stem: that ink joins the stem's mark"). For a WORD that is right; a dynamic's own crossbar touching a note's stem or beam is the letter's own join, and the
   shelved rule gave exactly those pieces away. A piece refused ONLY for touching a stem, with at least half its own ink inside the dynamic's rectangle, that touches a
   stroke the dynamic itself names, stays the dynamic's (`taken_back`). NEVER a piece that touches only the stem (a flag, a beam end, a head part), never a piece the
@@ -45,12 +46,35 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: the detector classes whose box holds ink that is never a letter of p / f / s / m / r / z: a dot after a note, a slur or tie (`word_ink.name_letters` refuses a slur's own stroke by
+#: size only, so a small piece of a slur's tail, or a note's dot, passes for a letter: Brahms p5 `ff`, which then claimed paper reaching over its note's head)
+MARK_CLASSES = ("augmentationDot", "slur", "tie")
+
+
+def is_mark_class(cls: str) -> bool:
+    return str(cls).startswith(MARK_CLASSES)
+
+
 def name_dynamic_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[Tuple[str, Sequence[float]]] = (), held_rects: Sequence[Sequence[float]] = (),
-                         held_strokes: Optional[Mapping[int, Any]] = None, clip_right: Optional[float] = None) -> Dict[str, Any]:
+                         held_strokes: Optional[Mapping[int, Any]] = None, clip_right: Optional[float] = None,
+                         marks: Sequence[Tuple[Sequence[float], str]] = ()) -> Dict[str, Any]:
     """The page strokes that are a dynamic's letters: `word_ink.name_letters` (every refusal kept), then the pieces it refused ONLY for touching a stem that the dynamic's own
     letters touch (module doc, JOINING BY INK). PURE. Returns `name_letters`'s dict with `taken_back` (ids, sorted) and the taken-back ids removed from `refused`."""
     got = WI.name_letters(pm, rect, sp, notes=notes, held_rects=held_rects, held_strokes=held_strokes, clip_right=clip_right)
     got["taken_back"] = []
+    if marks and got["named"]:
+        # a dot's or a slur's ink is never a letter: a named stroke with at least half its own ink inside such a detector box goes back to that mark
+        ref = {k: list(v) for k, v in got["refused"].items()}
+        keep = []
+        for i in got["named"]:
+            why = next(("inside_a_dot_box" if str(c).startswith("augmentationDot") else "inside_a_slur_box" for b, c in marks if WI.share_in(pm, int(i), b) >= WI.INSIDE_SHARE_MIN), None)
+            if why:
+                ref.setdefault(why, []).append(int(i))
+            else:
+                keep.append(i)
+        got["named"] = keep
+        got["grown"] = [i for i in got["grown"] if i in set(keep)]
+        got["refused"] = {k: sorted(set(v)) for k, v in ref.items()}
     if not got["named"]:
         return got
     named = set(got["named"])

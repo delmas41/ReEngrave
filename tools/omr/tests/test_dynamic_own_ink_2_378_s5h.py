@@ -73,7 +73,7 @@ def _run(name):
     c = _case(name)
     pm = _pm(c)
     sp = float(c["sp"])
-    got = W5.name_dynamic_letters(pm, c["rect"], sp, notes=_notes(c))
+    got = W5.name_dynamic_letters(pm, c["rect"], sp, notes=_notes(c), marks=[(b, cl) for cl, b in c["boxes"] if W5.is_mark_class(cl)])
     area, row = WI5.filed_area(c["rect"], dict(how="letters_by_ink", page_strokes=got["named"]), pm)
     return c, pm, sp, got, area
 
@@ -97,8 +97,20 @@ class Brahms_p5_ff(unittest.TestCase):
         held = _old_rule(pm, c["rect"])
         heads = [b for cl, b in _notes(c) if _inside([b[0], b[1], b[2] - b[0], b[3] - b[1]], c["rect"], 2.0)]
         self.assertTrue(heads, "the notehead's box lies inside the old rectangle")
-        stems = [i for i in held if pm.strokes[i].kind == "vertical" and (pm.strokes[i].length_sp or 0) >= WI.STEM_MIN_SPACES]
-        self.assertTrue(stems, "the old rectangle holds a stem")
+        on_head = [i for i in held if any(WI.share_in(pm, i, hb) >= WI.INSIDE_SHARE_MIN for hb in heads)]
+        self.assertGreaterEqual(len(on_head), 2, "the old rectangle holds the pieces of the head (and the stem stub on it)")
+
+    def test_without_the_dot_and_slur_refusal_the_paper_reaches_over_the_head(self):
+        """SEEN FAILING: the word rule alone names a dot and a small piece of a slur's tail as letters, and the paper then covers the head's centre."""
+        c = _case("ff_p5")
+        pm = _pm(c)
+        sp = float(c["sp"])
+        alone = WI.name_letters(pm, c["rect"], sp, notes=_notes(c))
+        area, _ = WI5.filed_area(c["rect"], dict(how="letters_by_ink", page_strokes=alone["named"]), pm)
+        head = [b for cl, b in _notes(c) if c["rect"][0] <= (b[0] + b[2]) / 2 <= c["rect"][2] and c["rect"][1] <= (b[1] + b[3]) / 2 <= c["rect"][3]]
+        self.assertTrue(head)
+        hx, hy = (head[0][0] + head[0][2]) / 2, (head[0][1] + head[0][3]) / 2
+        self.assertTrue(area[0] <= hx <= area[2] and area[1] <= hy <= area[3], "the word rule alone leaves the head under the paper")
 
     def test_the_letters_paper_holds_neither_and_both_f_stay(self):
         c, pm, sp, got, area = _run("ff_p5")
