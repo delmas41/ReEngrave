@@ -252,5 +252,69 @@ class TestTheClefTipTheFirstReplayTook(unittest.TestCase):
         self.assertIn(tip, got["named"], "without the cut the tip was not named: the control above could not fail")
 
 
+P22 = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/lane-2.369-r3-slices/brahms/p22")
+TILE12 = [662.413, 4925.563, 680.566, 4939.334]          # `glyph/22/1/3/0/18`, page px: Sean 2026-11-29 "part of a staff bracket" (out/print/ledger-sheets/answers_too_narrow_brahms.json, tile 12)
+
+
+@pytest.mark.slow
+class TestSeansTile12TheLongLeftLine(unittest.TestCase):
+    """Brahms p22, Sean's too-narrow tile 12: a box on the thin line at the left of the system, one page stroke 3,032 px tall. A half-share rule cannot name it (every group's bracket
+    rectangle holds less than half of it): nobody did, and the header column held it. The line is the bracket's own."""
+    @classmethod
+    def setUpClass(cls):
+        if not P22.is_dir():
+            raise unittest.SkipTest("the Brahms p22 slice (cut from the 20261202-night record) is not on this machine")
+        from tools.omr.staged import barline_columns as BCOL
+        from tools.omr.staged import cell_map as CM
+        from tools.omr.staged import claim_order_replay as CR
+        from tools.omr.staged import gather as G
+        from tools.omr.staged import lane_report as LR
+        from tools.omr.staged import page_strokes as PST
+        pdf = LR.LIB / LR.PLATES["brahms"]["pdf"]
+        [(cls.pws, cells)] = CM.load_prepared(pdf, [22])
+        cls.local = G._system_local(cls.pws.staves)
+        rec = LR.load_slices(P22)
+        dets = CR.detections_from_rows(rec, cells, cls.local)
+        cls.pm = PST.map_page(cls.pws, cells, cls.local, dets, BCOL.fit_columns(cls.pws) or None)
+
+    def _marks(self):
+        from tools.omr.staged import bracket_ink as BI
+        from tools.omr.staged import claims as CL
+        from tools.omr.staged import gather as G
+        return [a for s in sorted({v[0] for v in self.local.values()}) for a in CL.left_edge_claims(G._left_edge_marks(self.pws, s), ())
+                if a["standing"] == "READ" and a["kind"] in BI.NAMED_KINDS]
+
+    def test_the_box_stands_on_a_stroke_the_bracket_names(self):
+        from tools.omr.staged import bracket_ink as BI
+        from tools.omr.staged import header_ink as HI
+        under = HI.ink_shares(self.pm, TILE12)
+        self.assertTrue(under, "no page stroke under tile 12's box")
+        held, named = {}, set()
+        for a in self._marks():
+            got = BI.name_ink(self.pm, a["area"], held)
+            for i in got["named"]:
+                held[i] = "bracket"
+            named |= set(got["named"])
+        self.assertTrue(set(under) <= named, "tile 12's box stands on page strokes %s no bracket names (named: %d strokes)" % (sorted(set(under) - named), len(named)))
+
+    def test_the_check_can_fail_the_half_share_rule_alone_names_nothing_under_the_box(self):
+        from tools.omr.staged import bracket_ink as BI
+        from tools.omr.staged import header_ink as HI
+        under = HI.ink_shares(self.pm, TILE12)
+        real = BI.through_lines
+        BI.through_lines = lambda *a, **k: []                         # PLANTED: the long-line rule taken away
+        try:
+            named = set()
+            held = {}
+            for a in self._marks():
+                got = BI.name_ink(self.pm, a["area"], held)
+                for i in got["named"]:
+                    held[i] = "bracket"
+                named |= set(got["named"])
+        finally:
+            BI.through_lines = real
+        self.assertFalse(set(under) <= named, "without the long-line rule the box was still on named ink: the control above could not fail")
+
+
 if __name__ == "__main__":
     unittest.main()

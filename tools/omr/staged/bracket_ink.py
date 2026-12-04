@@ -98,6 +98,25 @@ def line_right_edge(page_map: Any, rect: Sequence[float]) -> Optional[float]:
     return best
 
 
+def through_lines(page_map: Any, rect: Sequence[float], held: Optional[Dict[int, str]], named: Sequence[int], held_by: Sequence[Any]) -> List[int]:
+    """The long vertical strokes that run along the whole of the mark inside its rectangle: the line that joins the staves at the left edge. THE RULE, as a musician says it: the line a
+    bracket stands beside is the bracket's own, however much longer than the bracket it runs -- on a system of several groups one stroke is the left line of every group's bracket (Brahms
+    p22, Sean's too-narrow tile 12, "part of a staff bracket": a box on the thin left line of a 3,032 px stroke, which a half-share rule cannot name because each group's rectangle holds
+    less than half of it). A stroke counts where it lies inside the rectangle's width and covers at least `LINE_MIN_SHARE_OF_HEIGHT` of the rectangle's height. NEVER a stroke an earlier bracket
+    named or an earlier claim holds (`held`, `held_by`), never one already named. Measured on the stroke's own box edges. PURE."""
+    x0, y0, x1, y1 = (float(v) for v in rect)
+    h = max(1.0, y1 - y0)
+    skip = set(int(i) for i in named) | set(int(i) for i, _o in held_by) | set(int(i) for i in (held or {}))
+    out: List[int] = []
+    for i, st in enumerate(page_map.strokes):
+        if i in skip or getattr(st, "kind", "") != "vertical":
+            continue
+        bx, by, bw, bh = (float(v) for v in st.box)
+        if bx >= x0 - 1.0 and bx + bw <= x1 + 1.0 and min(by + bh, y1) - max(by, y0) >= LINE_MIN_SHARE_OF_HEIGHT * h:
+            out.append(i)
+    return out
+
+
 def name_ink(page_map: Any, rect: Sequence[float], held: Optional[Dict[int, str]] = None) -> Dict[str, Any]:
     """The page strokes that are a bracket's or brace's own ink: `header_ink.own_strokes` (half of the stroke's own ink inside the rectangle, measured on its mask; never a
     staff line's remnant, never a carved barline rule; a stroke an earlier claim named is `held_by`), and never a stroke that stands wholly RIGHT of the long line that joins the
@@ -105,6 +124,7 @@ def name_ink(page_map: Any, rect: Sequence[float], held: Optional[Dict[int, str]
     that the first replay named as bracket ink). Strokes so left out are `right_of_line`; `line_right` says where the line ends (None: no line found, nothing cut). PURE."""
     from . import header_ink as HI
     got = HI.own_strokes(page_map, rect, OWNER, held)
+    got = dict(got, named=sorted(set(got["named"]) | set(through_lines(page_map, rect, held, got["named"], got["held_by"]))))
     line = line_right_edge(page_map, rect)
     beyond: List[int] = []
     if line is not None:
