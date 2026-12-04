@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-04 -- ROADMAP 2.378 stage 6c (branch `lane-2.378-s6c`, NOT landed): `OMR_BRACKET_OWN_INK` default OFF, a bracket or brace holds its own ink, read right after the barlines
+STAGED GATHER + the ADJUDICATE settle. New `bracket_ink.py` (`gather_bracket_claim`: the bracket branch of `gather_page_claims` lifted out, called from `gather.gather()` right after the barline claim and the page map; a companion row naming the mark's own page strokes; the header column's own-ink step finds them held), one guard in `gather_page_claims`, one condition in `stroke_owner._header_ink_claims`, `claim_order.BRACKET_ORDER_WITH` / `ranking()`, `page_pass.step_reader` / `written_names`, the replay learns the step, registries in `reach` / `wiring` / `flow_map`, `data-flow.md` regenerated. OFF = the old branch byte for byte. One-page replays on Brahms p8, p5 and Litolff p2, p4, p8: the switch changes no byte of the written file, judged right->wrong 0, claim tiles right->wrong 0, 14 page strokes column -> bracket. Sean's Brahms tile 12 is refused by shape and claimed by nobody today. FINDINGS "Stage 6c".
+
 ## 2026-12-02 -- ROADMAP 2.385 landing: `lost_notes_rank.py`, the lost-notes count rated only on Sean's judged marks
 Measuring tool only (STAGED EXPORT over a saved record through `counted_marks.tapped_export`, then a table; registered in `reach.NOT_A_STAGE`): files no row, decides nothing, changes no byte of the exported file. Landed from `lane-2.385` (29cd1ddff). Its ranking (`out/print/lost-notes-rank/`) is what opened 2.386 (a printed stem found from the page's ink) and 2.387 (a note that was read is written). No reader changed, no default flipped.
 
