@@ -50,7 +50,7 @@ import sys
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-DERIVED_CHECK = False
+DERIVED_CHECK = True            # ROADMAP 2.378 stage 6j: test tooling (`reach.NOT_A_STAGE`) -- it names `<stem>.gate.json` and detail keys to count them, and consumes none: `wiring`'s DETAIL question must not read it as a reader
 #: the ONE named place the replay's slices come from (stage 6h): the set re-saved from today's tree, then the late-November set. A page is read from the first that holds it.
 LIB = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records")
 NEW_SLICES = LIB / "lane-2.378-slices-20261203"

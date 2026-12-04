@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 4c -- A CLEF, A KEY SIGNATURE AND A TIME SIGNATURE HOLD THEIR OWN INK, READ ONCE ON THE PAGE (STAGED GATHER; flag `OMR_HEADER_OWN_INK`, default OFF).
+"""ROADMAP 2.378 stage 4c -- A CLEF, A KEY SIGNATURE AND A TIME SIGNATURE HOLD THEIR OWN INK, READ ONCE ON THE PAGE (STAGED GATHER; flag `OMR_HEADER_OWN_INK`, default ON since 2026-12-02; OFF = the ink rectangles as before).
 
     benchmarks/claim-order-2026-12/FINDINGS.md "Stage 4 design" lane 4c and "Stage 4c".
 
