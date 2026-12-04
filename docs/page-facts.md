@@ -77,7 +77,24 @@ machine-readable form.
   ink between stem and beam is broken (2026-10-28: *"the beam covers the
   width of where those notes with stems occur. that is how I would determine
   that they were all 8th notes that belong to that beam even though the ink
-  is broken"*; ROADMAP 2.202f).
+  is broken"*; ROADMAP 2.202f) -- qualified 2026-12-03, asked again on a
+  stem standing short of its beam: *"sort of but that is a rare thing and it
+  could make things worse once you add multiple beams or dotted notes which
+  are regular occurrences"*: the beam's cover says the note belongs to the
+  group, it does not by itself say WHICH value where the group carries more
+  than one beam or a dot; nothing new is built on it. **A second beam may be
+  shorter than the first, by the rhythm** (Sean, 2026-12-03, scope: general:
+  *"if one beam is connecting 4 notes and another beam is connecting 3 of
+  those 4 notes, then you obviously have a dotted 1/8 and 3/16 or an 1/8 and
+  3/16"*), so a beam count is read at each note's own stem and never carried
+  along the group. **Two beams of the same length can run together** where
+  the second is at an angle (same date, on Brahms tiles
+  `out/print/beam-2393-tiles/`: *"one runs into the other and starts to look
+  like a beam that is twice the width of a normal beam"*; *"clearly 2 at one
+  end, but then they join and become one very large"*): a block twice a
+  beam's width on Brahms was two beams on all eight tiles he judged; on
+  Litolff the three thick blocks he judged were one beam -- thickness alone
+  never decides (ROADMAP 2.393, 2.397).
 - **Heads sharing one stem** (Sean, 2026-10-17: two heads that disagree "can't
   be decided"; scope: woodwinds and brass since 2026-11-21 -- on strings different lengths together are real print, see the stem line below; ROADMAP 2.165): two that disagree leave the
   value UNDECIDED; with three or more, one dissenter makes the value GUESSED
@@ -316,7 +333,10 @@ machine-readable form.
   notehead always has ledgers), so "no rungs found either way" is always OUR
   failure -- a missed rung, a misread head, or a note that is not far:
   abstain and count it, and a clean empty reading at a step the owner would
-  need refutes that owner.
+  need refutes that owner. **The head is still written, blue** (Sean,
+  2026-12-03: *"Stay blue"*, asked blue or red; scope general): the ledger
+  COUNT abstains and is counted; the note is written GUESSED with its
+  candidates (landed 2026-11-02, 2.248 r4), never plain and never red.
 - **Measure against the staff LOCALLY** (Sean, 2026-09-30: *"scans will shift
   the geometry, and therefore anything that uses geometry compared to the
   staff needs to be measuring locally instead of globally"*): a scanned staff

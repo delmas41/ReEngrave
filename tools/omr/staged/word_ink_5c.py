@@ -130,6 +130,27 @@ def filed_rect(area: Sequence[float], own_ink: Optional[Mapping[str, Any]]) -> T
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# STAGE 5g -- AN INSTRUMENT NAME STANDS LEFT OF WHERE THE SYSTEM'S STAVES START, AS MOST OF THEM DO
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+#: the cut is a third of a space left of the staves' start, as it always was
+LABEL_CUT_SPACES = 0.3
+
+
+def label_clip(starts: Sequence[float], sp: float) -> Optional[float]:
+    """STAGE 5g -- THE RULE, as a musician says it: an instrument name stands left of the staves; its letters run up to where the system's staves start -- where MOST of them start,
+    so one staff whose lines were found a little early or late decides nothing. NEVER a bar's music. `starts` = the x each staff of the system starts at, `sp` = the system's staff
+    space. Returns the x an instrument name's rectangle is cut at: the MEDIAN start less `LABEL_CUT_SPACES` (the leftmost start where the system holds fewer than three staves; None
+    where it holds none). Before this the cut was always the leftmost start: one staff of Brahms p5 system 1 starts at 537, 100 px left of the other thirteen (619-643), so the
+    cut fell through the `g` and the full stop of `Fag.` (which ends at 588). A staff that starts LATE (Litolff p4: two of eleven staves start at 1103 and 1133, the rest at 341-351)
+    decides nothing either way: the median keeps the cut where the page's staves are, the cut that stops `Fag.`'s 456 px rectangle at bar 1 (stage 5c)."""
+    xs = sorted(float(x) for x in starts)
+    if not xs:
+        return None
+    start = xs[0] if len(xs) < 3 else (xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2.0)
+    return start - LABEL_CUT_SPACES * float(sp)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # STAGE 5d -- A WORD CLAIMS THE PAPER ITS LETTERS STAND ON (every word row: direction word, dynamic word, instrument name)
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #: a word that names no letter claims a box this wide (page px), centred where the OCR looked: a claim row needs a rectangle, and this one holds no stroke

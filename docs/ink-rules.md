@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **598 rule exits** are sorted (628 declared reasons on 64 decisions, less 69 positive exits and 64 stubs, plus 29 EVALUATE/INFER/post-pass rules and 74 guard modules): **186 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **177 OTHER** (D), **113 UNSURE** (U).
+1. **599 rule exits** are sorted (628 declared reasons on 64 decisions, less 69 positive exits and 64 stubs, plus 29 EVALUATE/INFER/post-pass rules and 75 guard modules): **186 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **177 OTHER** (D), **114 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **113 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **114 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -372,6 +372,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `key_kind_slots.py` | U | NOT YET CLASSIFIED | - | open |
 | `key_object.py` | C | the printed key signature measured as ONE system object | ROADMAP 2.187 | retires with 2.205 |
 | `letter_look.py` | D:gather | reads dynamic letters the detector never boxed (second look at head/rest ink) | Sean 2026-10-13 ("sf ... it is letters") | kept |
+| `lost_notes_rank.py` | U | NOT YET CLASSIFIED | - | open |
 | `margins.py` | D:honesty | every threshold refusal records how close it came | Sean 2026-10-12 (inference principles) | kept |
 | `meter_object.py` | C | the printed meter measured as ONE object (two digits blocked out together) | Sean 2026-10-20 (2.177) | retires with 2.205 |
 | `movements.py` | A | a meter or key carry never crosses a movement boundary | ROADMAP 4.2 | kept |
@@ -462,6 +463,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`ink_owner.py`**: not classified.
 - **`key_header_ink.py`**: not classified.
 - **`key_kind_slots.py`**: not classified.
+- **`lost_notes_rank.py`**: not classified.
 - **`one_chord.py`**: not classified.
 - **`page_accidental_ink.py`**: not classified.
 - **`page_arc_bind.py`**: not classified.
