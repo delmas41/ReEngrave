@@ -15414,6 +15414,31 @@ def _arc_line_box_keys(detections: Optional[Dict[str, List[Any]]]) -> set:
     return out
 
 
+HAIRPIN_PAGE_INK_ENV = "OMR_HAIRPIN_PAGE_INK"
+
+
+def hairpin_page_ink_enabled() -> bool:
+    """`OMR_HAIRPIN_PAGE_INK` (ROADMAP 2.378 stage 6k), default OFF (an explicit 1/true/yes/on enables): the hairpin claim row also names the PAGE strokes its arm strokes are."""
+    return os.environ.get(HAIRPIN_PAGE_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def hairpin_page_strokes(log: Log, home: Tuple[int, int, int], strokes: Sequence[Sequence[int]]) -> Tuple[List[int], List[List[int]]]:
+    """ROADMAP 2.378 stage 6k: `(page stroke ordinals, unlinked [cell, ordinal] pairs)` for the claimed arm strokes `[[cell, ordinal], ...]` of the staff `home` (page, system,
+    staff). A page stroke is the one `gather_stroke_map` filed as `page_stroke` on the cell stroke's own `Q.STROKE` row (ROADMAP 2.284, `page_ledger.link_cell_strokes`): READ
+    from that row, never re-measured; each page stroke once, in the order the arm strokes come. A cell stroke whose row carries no link (no page map, or no page stroke under
+    its ink) is returned in the second list, never guessed."""
+    ids: List[int] = []
+    unlinked: List[List[int]] = []
+    for cell, ordinal in strokes:
+        rows = log.rows(Q.STROKE, R.glyph(home[0], home[1], home[2], int(cell), _STROKE_GLYPH_BASE + int(ordinal)))
+        ln = (rows[-1].detail or {}).get("page_stroke") if rows else None
+        if not (isinstance(ln, (list, tuple)) and ln):
+            unlinked.append([int(cell), int(ordinal)])
+        elif int(ln[0]) not in ids:
+            ids.append(int(ln[0]))
+    return ids, unlinked
+
+
 def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
                          stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]],
                          detections: Optional[Dict[str, List[Any]]] = None) -> Dict[str, int]:
@@ -15425,11 +15450,19 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
     (the hairpin sits between two staves, and both staves' padded cells cut its arms into strokes) -- one `Q.CLAIMED_AREA` row, owner
     `hairpin`, unit `ink`, filed on that STAFF, value `[[cell, stroke ordinal], ...]` for each stroke at least `ON_ARMS_SHARE_MIN` along the
     arms (`hairpin_reach.claim_strokes`). A stem or barline crossing an arm keeps its ink. A read whose arms run along no filed stroke is an
-    abstention, counted. Files rows only; `adjudicators/stroke_owner._hairpin_claims` is the one consumer."""
+    abstention, counted. Files rows only; `adjudicators/stroke_owner._hairpin_claims` is the one consumer of `[[cell, ordinal]]`.
+
+    ROADMAP 2.378 stage 6k (flag `OMR_HAIRPIN_PAGE_INK`, default OFF): the row ALSO carries `page_strokes`, the page stroke each claimed arm stroke lies on (the link
+    `gather_stroke_map` filed, read from the stroke's row), in the arc claim's field, so the running ledger holds the hairpin's ink under `hairpin`. Which cell strokes are
+    claimed does not change. An arm stroke with no link is named in `page_strokes_unlinked` and counted (`no_page_link`), never guessed; a row with no linked stroke
+    carries `page_strokes: []` (the ledger counts it among its unplaced rows). The two rows of a hairpin between two staves name the page strokes both see."""
     from . import hairpin_reach as HR
     counts = {"hairpins": 0, "rows": 0, "strokes": 0, "no_stroke": 0, "no_map_cells": 0}
     if not HR.enabled() or not stroke_cells:
         return counts
+    page_ink_on = hairpin_page_ink_enabled()                  # ROADMAP 2.378 stage 6k
+    if page_ink_on:
+        counts.update(page_strokes=0, no_page_link=0, rows_no_page_stroke=0)
     by_cell: Dict[Tuple[int, int, int, int], Any] = {}
     pages = set()
     for c in cells:
@@ -15492,11 +15525,21 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
             for home, got in sorted(per_staff.items()):
                 counts["rows"] += 1
                 counts["strokes"] += len(got)
+                page_extra: Dict[str, Any] = {}
+                if page_ink_on:             # ROADMAP 2.378 stage 6k: the page strokes the arm strokes are; an arm stroke with no link is said, never guessed
+                    ids, unl = hairpin_page_strokes(log, home, got)
+                    page_extra["page_strokes"] = ids
+                    if unl:
+                        page_extra["page_strokes_unlinked"] = unl
+                    counts["page_strokes"] += len(ids)
+                    counts["no_page_link"] += len(unl)
+                    counts["rows_no_page_stroke"] += 0 if page_extra["page_strokes"] else 1
                 log.observe(R.staff(*home), Q.CLAIMED_AREA, got, reader=READERS.CV_CLAIMED_REGISTER, frame="page", owner=HR.OWNER,
                             owner_row=r.id, owner_glyph=r.subject.to_key(), unit="ink", scope="page_hairpin", standing="READ",
                             source="wedge_box", kind=r.value, bbox_page_px=[float(v) for v in bb], shares=shares[home],
                             cover_min=HR.ON_ARMS_SHARE_MIN,
-                            **({"pixels": dict(sorted(px_tot[home].items())), "crossings": crossings.get(home, [])} if home in px_tot else {}))
+                            **({"pixels": dict(sorted(px_tot[home].items())), "crossings": crossings.get(home, [])} if home in px_tot else {}),
+                            **page_extra)
     return counts
 
 
