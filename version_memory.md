@@ -9,6 +9,22 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-03 -- manager session: ten lanes built OFF, three rulings, page reads (no landing)
+
+Nothing turned ON. Sean lifted the build-lane cap through Sunday 2026-12-06 (machine rules unchanged) and the four October
+whole-movement records were deleted at his word -- which broke `lane_report`'s default `--tag 20261029-night`; every read now
+passes `--tag 20261202-night` (the default is still stale). Rulings recorded in DECISIONS and page-facts: a note inside a beamed
+group gets no general rule; a second beam may be shorter by the rhythm; two equal beams can run together into one double-width
+block (beam sheet, 12 tiles: eight Brahms blocks are two beams, three Litolff are one). Built OFF, each on its own pushed branch
+(ROADMAP 2.386 r5, 2.388 r2, 2.390 r2, 2.391, 2.392, 2.396-2.400); 2.393, 2.394, 2.369 r7 and the 2.395 traces changed no code.
+Page reads done: 2.383 r4 (8 non-notes removed, judged right->wrong 0, sheet with Sean), 2.390 (rest gone, sharp still not in the
+file -> r2), 2.386 r4 arm A (judged right->wrong 0, changes not yet looked at by id). Two reads CRASHED on the real page and are
+recorded on their rows (2.386 `OMR_STEM_GROUP_BY_INK`, 2.389). pytest-xdist 3.8.0 installed for `/usr/bin/python3`; the fast
+tier's memory under it is not measured, so landings stay serial. State for the next session: memory note START HERE 2026-12-04.
+
+## 2026-12-02 -- ROADMAP 2.385 landing: `lost_notes_rank.py`, the lost-notes count rated only on Sean's judged marks
+Measuring tool only (STAGED EXPORT over a saved record through `counted_marks.tapped_export`, then a table; registered in `reach.NOT_A_STAGE`): files no row, decides nothing, changes no byte of the exported file. Landed from `lane-2.385` (29cd1ddff). Its ranking (`out/print/lost-notes-rank/`) is what opened 2.386 (a printed stem found from the page's ink) and 2.387 (a note that was read is written). No reader changed, no default flipped.
+
 ## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
 STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
 
