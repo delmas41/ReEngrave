@@ -184,6 +184,10 @@ def head_end_verdict(ink: Any, stem: Tuple[float, float, float, float], slash_y:
 #: paper (not the staff's, not the page's) within `PAPER_PAD_SP` of its box is refused. The cut `PAPER_MIN_SP2` is measured on Sean's real slashes (hole
 #: 0.00-0.03 sp2: a pinhole between a slash and a ledger line) against the p4 head (0.15-0.29 sp2); NOT CONFIRMED on a Brahms slash close under a
 #: hollow head (the stem-end test refuses those first).
+#: ROUND 3 CAUSE (the page read of round 2 changed nothing on Litolff p4): the finder reads the page canvas with the STAFF LINES ERASED
+#: (`staff_line_removal`: a vertical run no taller than twice a line, through a line's row, is erased). Sean's half note sits ON two staff lines, so
+#: its rim's top and bottom are exactly such runs and are erased: the hole is open to the page and encloses nothing (0.0 sp2 on the erased page, 0.29
+#: on the page as printed, the round-2 control's ink). So the paper is measured on the page AS PRINTED (`printed`), never on the erased canvas.
 NO_PAPER_ENV = "OMR_SLASH_NO_PAPER"
 PAPER_PAD_SP = 0.5
 PAPER_MIN_SP2 = 0.1
@@ -228,12 +232,13 @@ def held_share(box: Sequence[float], held: Sequence[Tuple[float, float, float, f
 
 
 def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, float]]], heads: Sequence[Tuple[float, float, float, float]], sp: float, line_px: float,
-              held: Sequence[Tuple[float, float, float, float]] = ()) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+              held: Sequence[Tuple[float, float, float, float]] = (), printed: Any = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The finder over every stem of the page. `ink` is the page raster as a bool array (True = ink); `heads` are `(x, y, w, h)` page px boxes of the detector's noteheads
-    (empty = order A: the finder knows no head). Returns the passing slashes (each with its stem's ordinal) and the refusal-reason counts. Pure."""
+    (empty = order A: the finder knows no head). `printed` (ROADMAP 2.389 r3, `OMR_SLASH_NO_PAPER` only): the page as printed, staff lines still on it, same shape as `ink`; None = `ink`. Returns the passing slashes (each with its stem's ordinal) and the refusal-reason counts. Pure."""
     from .gather import stem_slashes
     own_rows = stem_core_enabled()
     read_ink = lines_aside(ink, line_px, sp) if own_rows and getattr(ink, "ndim", 0) == 2 else ink
+    paper_ink = printed if (printed is not None and getattr(printed, "shape", None) == getattr(ink, "shape", 0)) else read_ink
     slashes: List[Dict[str, Any]] = []
     reasons: Dict[str, int] = {}
     reach = NEIGHBOUR_SPACES * sp
@@ -253,7 +258,7 @@ def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, fl
                 if verdict == "refuse":
                     reasons["at_head_end"] = reasons.get("at_head_end", 0) + 1
                     continue
-                if no_paper_enabled() and encloses_paper(read_ink, s["box"], sp) >= PAPER_MIN_SP2:
+                if no_paper_enabled() and encloses_paper(paper_ink, s["box"], sp) >= PAPER_MIN_SP2:
                     reasons["encloses_paper"] = reasons.get("encloses_paper", 0) + 1            # ROADMAP 2.389 (b): a head's own rim, never a slash
                     continue
                 d = {kk: v for kk, v in s.items() if not kk.startswith("_")}
@@ -393,7 +398,8 @@ def gather_page_tremolo(log: Any, pws: Any, cells: Sequence[Any], local: Dict[in
     stems = stems_of(pm.strokes)
     heads = head_boxes(pws, cells, local, detections)
     held = held_boxes(pws, cells, local, detections)
-    res = read_page(ink, stems, heads, sp, line_px, held)
+    printed = (pws.page.binary == 0) if no_paper_enabled() else None          # ROADMAP 2.389 r3: the page with its staff lines, for the paper test only
+    res = read_page(ink, stems, heads, sp, line_px, held, printed)
     boxes = [(float(s.box[0]), float(s.box[1]), float(s.box[0] + s.box[2]), float(s.box[1] + s.box[3])) for s in pm.strokes]
     kinds = [s.kind for s in pm.strokes]
     seconds = round(time.time() - t0, 2)
