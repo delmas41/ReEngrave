@@ -1,0 +1,72 @@
+places = sets of competing boxes; OPEN = at least one page stroke contested or refused; all rows: 895 open: 194
+
+notehead x rest: 95 places (124 strokes); open 53 (61 strokes); red bar known 53, in a red bar 3; judged claim tile 0, judged note tile 4
+   ->  50  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 1)
+   ->   2  TWO marks stand on the one ink   (of them in a red bar 2)
+   ->   1  no mark stands (all refused / no verdict / arpeggiato)   (of them in a red bar 0)
+    17  notehead:NO VERDICT | notehead:WRITTEN as rest ? | rest:NO VERDICT
+    13  notehead:REFUSED | rest:WRITTEN as rest eighth
+     9  notehead:REFUSED | rest:WRITTEN as rest ?
+     4  notehead:REFUSED | rest:REFUSED | rest:WRITTEN as rest eighth
+     2  notehead:NO VERDICT | notehead:REFUSED | rest:WRITTEN as rest eighth
+     1  notehead:REFUSED | notehead:REFUSED | notehead:REFUSED | rest:WRITTEN as rest quarter
+     1  notehead:READ as a notehead | notehead:WRITTEN as note half | rest:WRITTEN as rest eighth
+
+notehead x slur/tie or hairpin: 229 places (254 strokes); open 29 (36 strokes); red bar known 29, in a red bar 7; judged claim tile 1, judged note tile 2
+   ->  16  TWO marks stand on the one ink   (of them in a red bar 5)
+   ->  12  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 2)
+   ->   1  no mark stands (all refused / no verdict / arpeggiato)   (of them in a red bar 0)
+     4  notehead:WRITTEN as note half | slur/tie or hairpin:READ as a arc
+     3  notehead:REFUSED | slur/tie or hairpin:READ as a arc
+     3  notehead:READ as a ledger | slur/tie or hairpin:REFUSED
+     2  notehead:WRITTEN as note half | slur/tie or hairpin:REFUSED
+     2  notehead:WRITTEN as note eighth | slur/tie or hairpin:READ as a arc
+     2  notehead:READ as a ledger | slur/tie or hairpin:READ as a arc
+     2  notehead:WRITTEN as note quarter | slur/tie or hairpin:READ as a arc
+
+articulation/dot x notehead: 38 places (39 strokes); open 18 (19 strokes); red bar known 17, in a red bar 6; judged claim tile 1, judged note tile 2
+   ->  13  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 5)
+   ->   5  no mark stands (all refused / no verdict / arpeggiato)   (of them in a red bar 1)
+     3  articulation/dot:DOT ROLE decided: augmentation | notehead:REFUSED
+     3  articulation/dot:DOT ROLE decided: augmentation | notehead:NO VERDICT | notehead:REFUSED
+     1  articulation/dot:NO VERDICT | notehead:READ as a notehead
+     1  articulation/dot:READ arpeggiato | notehead:REFUSED | notehead:REFUSED
+     1  articulation/dot:REFUSED | notehead:READ as a notehead
+     1  articulation/dot:READ arpeggiato | notehead:REFUSED
+     1  articulation/dot:READ arpeggiato | notehead:READ as a notehead | notehead:WRITTEN as note quarter
+
+articulation/dot x rest: 16 places (59 strokes); open 15 (58 strokes); red bar known 15, in a red bar 1; judged claim tile 0, judged note tile 0
+   ->  13  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 1)
+   ->   2  no mark stands (all refused / no verdict / arpeggiato)   (of them in a red bar 0)
+    10  articulation/dot:REFUSED | rest:WRITTEN as rest quarter
+     3  articulation/dot:READ arpeggiato | rest:WRITTEN as rest quarter
+     2  articulation/dot:READ arpeggiato | rest:REFUSED
+
+accidental x rest: 26 places (43 strokes); open 13 (26 strokes); red bar known 13, in a red bar 3; judged claim tile 0, judged note tile 0
+   ->  12  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 2)
+   ->   1  TWO marks stand on the one ink   (of them in a red bar 1)
+    11  accidental:REFUSED | rest:WRITTEN as rest eighth
+     1  accidental:REFUSED | rest:REFUSED | rest:WRITTEN as rest eighth
+     1  accidental:READ as a accidental | rest:READ as a rest
+
+letters x notehead: 52 places (73 strokes); open 10 (11 strokes); red bar known 8, in a red bar 2; judged claim tile 0, judged note tile 2
+   ->   9  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 2)
+   ->   1  TWO marks stand on the one ink   (of them in a red bar 0)
+     5  letters:READ as a dynamic | letters:READ as a dynamic | notehead:NO VERDICT | notehead:REFUSED
+     3  letters:READ as a dynamic | letters:READ as a dynamic | letters:READ as a dynamic | notehead:NO VERDICT | notehead:REFUSED
+     1  letters:READ as a dynamic | notehead:WRITTEN as note eighth
+     1  letters:READ as a dynamic | letters:READ as a dynamic | letters:READ as a dynamic | letters:READ as a dynamic | notehead:NO VERDICT | notehead:REFUSED
+
+articulation/dot x notehead x slur/tie or hairpin: 9 places (9 strokes); open 7 (7 strokes); red bar known 7, in a red bar 1; judged claim tile 0, judged note tile 0
+   ->   7  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 1)
+     2  articulation/dot:DOT ROLE decided: augmentation | notehead:NO VERDICT | notehead:REFUSED | slur/tie or hairpin:REFUSED
+     2  articulation/dot:DOT ROLE decided: augmentation | notehead:REFUSED | slur/tie or hairpin:REFUSED
+     1  articulation/dot:NO VERDICT | notehead:REFUSED | slur/tie or hairpin:READ as a arc
+     1  articulation/dot:DOT ROLE decided: augmentation | notehead:REFUSED | notehead:REFUSED | slur/tie or hairpin:REFUSED
+     1  articulation/dot:DOT ROLE decided: augmentation | articulation/dot:DOT ROLE decided: augmentation | notehead:NO VERDICT | notehead:REFUSED | slur/tie or hairpin:REFUSED
+
+beam x slur/tie or hairpin: 7 places (7 strokes); open 7 (7 strokes); red bar known 7, in a red bar 3; judged claim tile 0, judged note tile 0
+   ->   4  no mark stands (all refused / no verdict / arpeggiato)   (of them in a red bar 2)
+   ->   3  ONE mark stands, the other box(es) refused or empty   (of them in a red bar 1)
+     4  beam:NO VERDICT | slur/tie or hairpin:REFUSED
+     3  beam:NO VERDICT | slur/tie or hairpin:READ as a arc

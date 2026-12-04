@@ -1,0 +1,27 @@
+bench /private/tmp/claude-501/-Users-seanjohnson-Desktop-ReEngrave--claude-worktrees-loving-hellman-5d6a6a/88cf547d-a392-490e-b30c-c87a16a6c909/scratchpad/bench
+brahms pages [5, 8]: 8141 page strokes; meeting 2630 (one mark read twice 2040; TWO DIFFERENT MARKS 590, of them contested 84, refused 18)
+    notehead x rest                                45 strokes: one owner 23 (decided 23, merged 0), contested 20, refused 2, unclaimed 0
+    accidental x rest                              27 strokes: one owner 8 (decided 8, merged 0), contested 18, refused 1, unclaimed 0
+    notehead x slur/tie or hairpin                168 strokes: one owner 153 (decided 151, merged 2), contested 11, refused 4, unclaimed 0
+    articulation/dot x notehead                    16 strokes: one owner 7 (decided 6, merged 1), contested 9, refused 0, unclaimed 0
+    articulation/dot x rest                        11 strokes: one owner 3 (decided 3, merged 0), contested 6, refused 2, unclaimed 0
+    articulation/dot x notehead x slur/tie or hairpin    8 strokes: one owner 2 (decided 1, merged 1), contested 6, refused 0, unclaimed 0
+    accidental x letters                            8 strokes: one owner 3 (decided 3, merged 0), contested 4, refused 1, unclaimed 0
+    articulation/dot x slur/tie or hairpin         89 strokes: one owner 85 (decided 66, merged 19), contested 2, refused 2, unclaimed 0
+    accidental x slur/tie or hairpin               19 strokes: one owner 16 (decided 12, merged 4), contested 2, refused 1, unclaimed 0
+    beam x slur/tie or hairpin                      3 strokes: one owner 0 (decided 0, merged 0), contested 0, refused 3, unclaimed 0
+    articulation/dot x letters                     25 strokes: one owner 23 (decided 23, merged 0), contested 2, refused 0, unclaimed 0
+    rest x slur/tie or hairpin                     58 strokes: one owner 57 (decided 52, merged 5), contested 0, refused 1, unclaimed 0
+litolff pages [2, 4, 8]: 10120 page strokes; meeting 3450 (one mark read twice 2870; TWO DIFFERENT MARKS 580, of them contested 122, refused 31)
+    articulation/dot x rest                        48 strokes: one owner 8 (decided 8, merged 0), contested 40, refused 0, unclaimed 0
+    notehead x rest                                79 strokes: one owner 44 (decided 38, merged 6), contested 33, refused 2, unclaimed 0
+    notehead x slur/tie or hairpin                 86 strokes: one owner 71 (decided 56, merged 15), contested 7, refused 8, unclaimed 0
+    letters x notehead                             70 strokes: one owner 60 (decided 35, merged 25), contested 9, refused 1, unclaimed 0
+    articulation/dot x notehead                    23 strokes: one owner 13 (decided 13, merged 0), contested 6, refused 4, unclaimed 0
+    key x time signature                            6 strokes: one owner 0 (decided 0, merged 0), contested 6, refused 0, unclaimed 0
+    beam x notehead                                 6 strokes: one owner 0 (decided 0, merged 0), contested 0, refused 6, unclaimed 0
+    articulation/dot x letters                     16 strokes: one owner 11 (decided 10, merged 1), contested 5, refused 0, unclaimed 0
+    accidental x rest                              16 strokes: one owner 12 (decided 10, merged 2), contested 4, refused 0, unclaimed 0
+    beam x slur/tie or hairpin                      4 strokes: one owner 0 (decided 0, merged 0), contested 0, refused 4, unclaimed 0
+    accidental x articulation/dot                  16 strokes: one owner 13 (decided 13, merged 0), contested 3, refused 0, unclaimed 0
+    letters x rest                                 12 strokes: one owner 9 (decided 3, merged 6), contested 3, refused 0, unclaimed 0

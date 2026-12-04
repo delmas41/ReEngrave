@@ -1,0 +1,10 @@
+litolff places 404 strokes by state {'decided': 360, 'contested': 122, 'refused_claims': 31, 'merged': 67} | open places 110 strokes in open places 173
+   all-places: bar known 376, red 57 (15%); open: bar known 108, red 14 (13%)
+   open places by class: Counter({'ONE mark stands, the other box(es) refused or empty': 79, 'no mark stands (all refused / no verdict / arpeggiato)': 18, 'TWO marks stand on the one ink': 13})
+   open places by class, in a red bar: Counter({'ONE mark stands, the other box(es) refused or empty': 8, 'no mark stands (all refused / no verdict / arpeggiato)': 4, 'TWO marks stand on the one ink': 2})
+   judged cover (any place): 52 open: 12
+brahms places 491 strokes by state {'decided': 455, 'refused_claims': 18, 'contested': 84, 'merged': 33} | open places 84 strokes in open places 112
+   all-places: bar known 478, red 132 (28%); open: bar known 83, red 21 (25%)
+   open places by class: Counter({'ONE mark stands, the other box(es) refused or empty': 60, 'TWO marks stand on the one ink': 18, 'no mark stands (all refused / no verdict / arpeggiato)': 6})
+   open places by class, in a red bar: Counter({'ONE mark stands, the other box(es) refused or empty': 12, 'TWO marks stand on the one ink': 8, 'no mark stands (all refused / no verdict / arpeggiato)': 1})
+   judged cover (any place): 10 open: 5

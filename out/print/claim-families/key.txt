@@ -1,0 +1,90 @@
+TILE 1  brahms p5  strokes 1 {'contested': 1}  bars [['P14', '17']]
+    green    head_ledger  noteheadBlackOnLine    decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: REFUSED (not a rest) ['rest_is_a_duplicate_box']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P14', 'measure': '17', 'onset': '2', 'blue': False}
+TILE 2  litolff p2  strokes 1 {'contested': 1}  bars [['P1', '33']]
+    green    head_ledger  noteheadWholeOnLine    decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '33', 'onset': '0', 'blue': True}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 3  litolff p2  strokes 1 {'contested': 1}  bars [['P9', '19']]
+    green    head_ledger  ledgerLine             decider: REFUSED (not a ledger) ['inside_the_staff']; file: None
+    green    head_ledger  ledgerLine             decider: REFUSED (not a ledger) ['inside_the_staff']; file: None
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     restQuarter            decider: WRITTEN as rest quarter ['rest']; file: {'kind': 'rest', 'type': 'quarter', 'pitch': None, 'part': 'P9', 'measure': '19', 'onset': '1', 'blue': False}
+TILE 4  brahms p5  strokes 1 {'contested': 1}  bars [['P13', '20']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P13', 'measure': '20', 'onset': '1', 'blue': False}
+TILE 5  litolff p4  strokes 1 {'contested': 1}  bars [['P1', '55']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '55', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 6  litolff p8  strokes 1 {'contested': 1}  bars [['P2', '107']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:whole_rest']; file: None
+    orange   whole_rest   restWhole              decider: WRITTEN as rest ? ['rest']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P2', 'measure': '107', 'onset': '0', 'blue': False}
+TILE 7  brahms p5  strokes 1 {'contested': 1}  bars [['P9', '20']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P9', 'measure': '20', 'onset': '1/2', 'blue': False}
+TILE 8  litolff p4  strokes 1 {'contested': 1}  bars [['P12', '50']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['is_a_rest_shape']; file: None
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   rest         rest_shape:eighth      decider: WRITTEN as rest eighth []; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P12', 'measure': '50', 'onset': '0', 'blue': False}
+    JUDGED: ['2.145-review#13 8 rest'] []
+TILE 9  litolff p4  strokes 1 {'contested': 1}  bars [['P1', '53']]
+    green    head_ledger  noteheadBlackOnLine    decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '53', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 10  litolff p4  strokes 1 {'contested': 1}  bars [['P6', '67']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P6', 'measure': '67', 'onset': '0', 'blue': True}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 11  litolff p4  strokes 1 {'contested': 1}  bars [['P1', '56']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '56', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 12  brahms p5  strokes 1 {'contested': 1}  bars [['P9', '18']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: REFUSED (not a rest) ['rest_is_a_duplicate_box']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P9', 'measure': '18', 'onset': '1/2', 'blue': False}
+TILE 13  litolff p4  strokes 1 {'contested': 1}  bars [['P6', '55']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P6', 'measure': '55', 'onset': '0', 'blue': True}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 14  litolff p2  strokes 1 {'contested': 1}  bars [['P1', '28']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:whole_rest']; file: None
+    orange   whole_rest   restWhole              decider: WRITTEN as rest ? ['rest']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '28', 'onset': '0', 'blue': False}
+TILE 15  litolff p8  strokes 1 {'contested': 1}  bars [['P11', '86']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P11', 'measure': '86', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 16  litolff p4  strokes 1 {'contested': 1}  bars [['P1', '52']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '52', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 17  litolff p8  strokes 1 {'contested': 1}  bars [['P1', '110']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:whole_rest']; file: None
+    orange   whole_rest   restWhole              decider: WRITTEN as rest ? ['rest']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P1', 'measure': '110', 'onset': '0', 'blue': False}
+TILE 18  brahms p5  strokes 1 {'contested': 1}  bars [['P8', '19']]
+    green    head_ledger  noteheadBlackOnLine    decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P8', 'measure': '19', 'onset': '5/2', 'blue': False}
+TILE 19  brahms p8  strokes 1 {'contested': 1}  bars [['P10', '44']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P10', 'measure': '44', 'onset': '1', 'blue': False}
+    orange   rest_box     rest8th                decider: REFUSED (not a rest) ['rest_is_a_duplicate_box']; file: None
+TILE 20  brahms p8  strokes 2 {'contested': 1, 'decided': 1}  bars [['P13', '50']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:rest']; file: None
+    orange   rest_box     rest8th                decider: WRITTEN as rest eighth ['rest']; file: {'kind': 'rest', 'type': 'eighth', 'pitch': None, 'part': 'P13', 'measure': '50', 'onset': '3/2', 'blue': False}
+TILE 21  litolff p8  strokes 1 {'contested': 1}  bars [['P4', '107']]
+    green    head_ledger  noteheadBlackInSpace   decider: REFUSED (not a notehead) ['claimed_by:whole_rest']; file: None
+    orange   whole_rest   restWhole              decider: WRITTEN as rest ? ['rest']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P4', 'measure': '107', 'onset': '0', 'blue': False}
+TILE 22  litolff p4  strokes 1 {'contested': 1}  bars [['P6', '66']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P6', 'measure': '66', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 23  litolff p2  strokes 1 {'contested': 1}  bars [['P3', '29']]
+    green    head_ledger  noteheadBlackInSpace   decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P3', 'measure': '29', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None
+TILE 24  litolff p2  strokes 1 {'contested': 1}  bars [['P4', '28']]
+    green    head_ledger  noteheadBlackOnLine    decider: WRITTEN as rest ? ['notehead']; file: {'kind': 'rest', 'type': '?', 'pitch': None, 'part': 'P4', 'measure': '28', 'onset': '0', 'blue': False}
+    not dr   page_heads   page_head              decider: NO VERDICT []; file: None
+    orange   whole_rest   restWhole              decider: NO VERDICT []; file: None

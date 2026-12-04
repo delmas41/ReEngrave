@@ -1,0 +1,1625 @@
+{
+ "pair": "notehead x rest",
+ "seed": 2378,
+ "n": 24,
+ "colours": "GREEN = detector notehead box (head_ledger); ORANGE = rest box (rest_box / whole_rest / the rest reader's own ink box)",
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "brahms",
+   "page": 5,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P14",
+     "17"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackOnLine",
+     "key": "glyph/5/1/13/1/15",
+     "box": [
+      1674.85,
+      7075.0,
+      1697.675,
+      7095.625
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/13/1/13",
+     "box": [
+      1682.275,
+      7071.7,
+      1718.575,
+      7129.725
+     ],
+     "decider_said": "REFUSED (not a rest)",
+     "reasons": [
+      "rest_is_a_duplicate_box"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/13/1/8",
+     "box": [
+      1679.25,
+      7074.175,
+      1710.325,
+      7129.45
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P14",
+      "measure": "17",
+      "onset": "2",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 2,
+   "plate": "litolff",
+   "page": 2,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "33"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadWholeOnLine",
+     "key": "glyph/2/0/0/16/3",
+     "box": [
+      2513.64,
+      423.2,
+      2538.6,
+      435.04
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "33",
+      "onset": "0",
+      "blue": true
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:057677",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:021359",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 3,
+   "plate": "litolff",
+   "page": 2,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P9",
+     "19"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "ledgerLine",
+     "key": "glyph/2/0/8/2/10",
+     "box": [
+      775.92,
+      1634.28,
+      848.24,
+      1637.8
+     ],
+     "decider_said": "REFUSED (not a ledger)",
+     "reasons": [
+      "inside_the_staff"
+     ],
+     "written": null
+    },
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "ledgerLine",
+     "key": "glyph/2/0/8/2/12",
+     "box": [
+      801.2,
+      1634.6,
+      870.8,
+      1638.6
+     ],
+     "decider_said": "REFUSED (not a ledger)",
+     "reasons": [
+      "inside_the_staff"
+     ],
+     "written": null
+    },
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/2/0/8/2/16",
+     "box": [
+      833.68,
+      1589.64,
+      853.6800000000001,
+      1638.6
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "restQuarter",
+     "key": "glyph/2/0/8/2/4",
+     "box": [
+      833.68,
+      1589.48,
+      853.84,
+      1639.08
+     ],
+     "decider_said": "WRITTEN as rest quarter",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "quarter",
+      "pitch": null,
+      "part": "P9",
+      "measure": "19",
+      "onset": "1",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 4,
+   "plate": "brahms",
+   "page": 5,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P13",
+     "20"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/5/1/12/4/9",
+     "box": [
+      2932.625,
+      6839.525,
+      2952.7,
+      6864.825
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/12/4/1",
+     "box": [
+      2932.075,
+      6841.725,
+      2966.725,
+      6894.8
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P13",
+      "measure": "20",
+      "onset": "1",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 5,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "55"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/0/0/6/2",
+     "box": [
+      1367.19,
+      431.67,
+      1390.285,
+      442.985
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "55",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108417",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066052",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 6,
+   "plate": "litolff",
+   "page": 8,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P2",
+     "107"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/8/1/1/6/1",
+     "box": [
+      1071.1375,
+      2097.285,
+      1093.66,
+      2109.255
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:whole_rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "glyph/8/1/1/6/0",
+     "box": [
+      1070.8225,
+      2097.915,
+      1093.5025,
+      2109.4125
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P2",
+      "measure": "107",
+      "onset": "0",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 7,
+   "plate": "brahms",
+   "page": 5,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P9",
+     "20"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/5/1/8/4/8",
+     "box": [
+      2868.3625,
+      5833.7925,
+      2889.6175,
+      5854.5025
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/8/4/7",
+     "box": [
+      2869.725,
+      5832.43,
+      2906.24,
+      5886.6575
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P9",
+      "measure": "20",
+      "onset": "1/2",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 8,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P12",
+     "50"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/0/10/1/5",
+     "box": [
+      619.72,
+      1917.7825,
+      643.345,
+      1933.2175
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "is_a_rest_shape"
+     ],
+     "written": null
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108246",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest",
+     "cls": "rest_shape:eighth",
+     "key": "glyph/4/0/10/1/350000",
+     "box": [
+      621.1,
+      1914.0,
+      644.1,
+      1951.0
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P12",
+      "measure": "50",
+      "onset": "0",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": [
+    "2.145-review#13 8 rest"
+   ]
+  },
+  {
+   "tile": 9,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "53"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackOnLine",
+     "key": "glyph/4/0/0/4/3",
+     "box": [
+      1080.385,
+      434.46000000000004,
+      1103.17,
+      446.70500000000004
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "53",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108355",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066050",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 10,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P6",
+     "67"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/1/5/3/3",
+     "box": [
+      939.84,
+      2862.16,
+      963.52,
+      2874.16
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P6",
+      "measure": "67",
+      "onset": "0",
+      "blue": true
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108315",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066289",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 11,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "56"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/0/0/7/4",
+     "box": [
+      1505.85,
+      429.81,
+      1530.03,
+      441.59000000000003
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "56",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108450",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066053",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 12,
+   "plate": "brahms",
+   "page": 5,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P9",
+     "18"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/5/1/8/2/6",
+     "box": [
+      1921.72,
+      5833.7925,
+      1945.9725,
+      5857.7725
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/8/2/10",
+     "box": [
+      1921.175,
+      5834.3375,
+      1947.0625,
+      5882.025
+     ],
+     "decider_said": "REFUSED (not a rest)",
+     "reasons": [
+      "rest_is_a_duplicate_box"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/8/2/5",
+     "box": [
+      1923.0825,
+      5834.8825,
+      1955.2375,
+      5884.75
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P9",
+      "measure": "18",
+      "onset": "1/2",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 13,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P6",
+     "55"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/0/5/6/10",
+     "box": [
+      1362.7375,
+      1170.475,
+      1385.7325,
+      1181.6575
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P6",
+      "measure": "55",
+      "onset": "0",
+      "blue": true
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108416",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066127",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 14,
+   "plate": "litolff",
+   "page": 2,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "28"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/2/0/0/11/2",
+     "box": [
+      1845.16,
+      425.44,
+      1865.48,
+      435.68
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:whole_rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "glyph/2/0/0/11/3",
+     "box": [
+      1842.6,
+      425.6,
+      1864.04,
+      435.68
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "28",
+      "onset": "0",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 15,
+   "plate": "litolff",
+   "page": 8,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P11",
+     "86"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/8/0/8/7/0",
+     "box": [
+      1123.1925,
+      1627.915,
+      1146.5025,
+      1641.9325
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P11",
+      "measure": "86",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:149185",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:115971",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 16,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "52"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/0/0/3/1",
+     "box": [
+      943.365,
+      437.25,
+      970.955,
+      449.495
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "52",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108318",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066049",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 17,
+   "plate": "litolff",
+   "page": 8,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P1",
+     "110"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/8/1/0/9/3",
+     "box": [
+      1310.8925,
+      1979.285,
+      1333.8875,
+      1990.625
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:whole_rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "glyph/8/1/0/9/9",
+     "box": [
+      1310.735,
+      1979.4425,
+      1333.8875,
+      1990.7825
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P1",
+      "measure": "110",
+      "onset": "0",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 18,
+   "plate": "brahms",
+   "page": 5,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P8",
+     "19"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackOnLine",
+     "key": "glyph/5/1/7/3/9",
+     "box": [
+      2680.75,
+      5612.8,
+      2701.375,
+      5631.775
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/5/1/7/3/10",
+     "box": [
+      2680.75,
+      5611.975,
+      2715.4,
+      5666.425
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P8",
+      "measure": "19",
+      "onset": "5/2",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 19,
+   "plate": "brahms",
+   "page": 8,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P10",
+     "44"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/8/1/6/5/7",
+     "box": [
+      2861.125,
+      5771.975,
+      2891.375,
+      5809.65
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/8/1/6/5/1",
+     "box": [
+      2864.15,
+      5772.25,
+      2895.5,
+      5827.25
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P10",
+      "measure": "44",
+      "onset": "1",
+      "blue": false
+     }
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/8/1/6/5/6",
+     "box": [
+      2861.125,
+      5771.975,
+      2887.25,
+      5820.925
+     ],
+     "decider_said": "REFUSED (not a rest)",
+     "reasons": [
+      "rest_is_a_duplicate_box"
+     ],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 20,
+   "plate": "brahms",
+   "page": 8,
+   "strokes": 2,
+   "settle_states": {
+    "contested": 1,
+    "decided": 1
+   },
+   "bars": [
+    [
+     "P13",
+     "50"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/8/1/9/11/14",
+     "box": [
+      5222.475,
+      6658.6,
+      5252.725,
+      6690.5
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "rest_box",
+     "cls": "rest8th",
+     "key": "glyph/8/1/9/11/7",
+     "box": [
+      5222.75,
+      6659.7,
+      5254.925,
+      6720.475
+     ],
+     "decider_said": "WRITTEN as rest eighth",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "eighth",
+      "pitch": null,
+      "part": "P13",
+      "measure": "50",
+      "onset": "3/2",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 21,
+   "plate": "litolff",
+   "page": 8,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P4",
+     "107"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/8/1/3/6/1",
+     "box": [
+      1070.32,
+      2400.76,
+      1092.72,
+      2412.6
+     ],
+     "decider_said": "REFUSED (not a notehead)",
+     "reasons": [
+      "claimed_by:whole_rest"
+     ],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "glyph/8/1/3/6/0",
+     "box": [
+      1070.32,
+      2400.76,
+      1092.88,
+      2412.44
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "rest"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P4",
+      "measure": "107",
+      "onset": "0",
+      "blue": false
+     }
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 22,
+   "plate": "litolff",
+   "page": 4,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P6",
+     "66"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/4/1/5/2/1",
+     "box": [
+      798.64,
+      2863.12,
+      823.28,
+      2874.64
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P6",
+      "measure": "66",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:108293",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:066288",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 23,
+   "plate": "litolff",
+   "page": 2,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P3",
+     "29"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackInSpace",
+     "key": "glyph/2/0/2/12/3",
+     "box": [
+      1985.6125,
+      679.8125,
+      2011.4425,
+      691.31
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P3",
+      "measure": "29",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:057577",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:021389",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  },
+  {
+   "tile": 24,
+   "plate": "litolff",
+   "page": 2,
+   "strokes": 1,
+   "settle_states": {
+    "contested": 1
+   },
+   "bars": [
+    [
+     "P4",
+     "28"
+    ]
+   ],
+   "bar_red": false,
+   "boxes": [
+    {
+     "colour": "green",
+     "claimant": "head_ledger",
+     "cls": "noteheadBlackOnLine",
+     "key": "glyph/2/0/3/11/1",
+     "box": [
+      1850.7075,
+      849.2575,
+      1874.0175,
+      861.7
+     ],
+     "decider_said": "WRITTEN as rest ?",
+     "reasons": [
+      "notehead"
+     ],
+     "written": {
+      "kind": "rest",
+      "type": "?",
+      "pitch": null,
+      "part": "P4",
+      "measure": "28",
+      "onset": "0",
+      "blue": false
+     }
+    },
+    {
+     "colour": "not drawn (no box of its own)",
+     "claimant": "page_heads",
+     "cls": "page_head",
+     "key": "page_head/obs:057554",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    },
+    {
+     "colour": "orange",
+     "claimant": "whole_rest",
+     "cls": "restWhole",
+     "key": "found_whole_rest/obs:021405",
+     "box": null,
+     "decider_said": "NO VERDICT",
+     "reasons": [],
+     "written": null
+    }
+   ],
+   "judged_claim_tiles": [],
+   "judged_note_tiles": []
+  }
+ ]
+}
