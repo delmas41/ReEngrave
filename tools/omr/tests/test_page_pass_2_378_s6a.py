@@ -28,6 +28,12 @@ from tools.omr.staged import header_ink as HI
 from tools.omr.staged import page_ledger as PL
 from tools.omr.staged import page_pass as PP
 
+
+@pytest.fixture(autouse=True)
+def _bracket_own_ink_off(monkeypatch):
+    """ROADMAP 2.378 stage 6c went default ON 2026-12-06; this file pins the written-list (OFF) world its saved baseline was made under."""
+    monkeypatch.setenv("OMR_BRACKET_OWN_INK", "0")
+
 DATA = pathlib.Path(__file__).with_name("data_structure_layer_2_378_s4b.npz")
 
 

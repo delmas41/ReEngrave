@@ -7143,3 +7143,6 @@ STAGED ADJUDICATE (`symbol_size.py`; a rest's value from how tall its ink stands
 
 ## 2026-12-02 -- ROADMAP 2.381 landing: note length from its own ink, two flags ON (`OMR_CHORD_STEM_COUNT`, `OMR_UNSEEN_STEM_IS_A_GUESS`)
 STAGED ADJUDICATE (`beam_strokes.chord_stem_with_tip`, `rhythm._with_unseen_stem_guess`; a chord's one long stem is every head's stem for its length; a filled-head quarter read with no stem seen is written blue with the eighth beside it, value unchanged). Lane measure on 23 pages: Brahms notes +4, 4 quarters -> blue eighths, Litolff 23 plain -> blue; judged right->wrong 0. No new gather at landing. Owed: stems cut by the bar crop, stems claimed as accidentals, "thick at the stem", ~15 newly blue marks that are not notes. Tests pinned: the 2.381 file's off-path tests set the flags to 0.
+
+## 2026-12-06 -- ROADMAP 2.378 stage 6c: `OMR_BRACKET_OWN_INK` default ON
+STAGED GATHER (`bracket_ink.enabled`; a bracket or brace holds its own ink, read right after the barlines, the header column takes what is left). Sean said Yes 2026-12-04. Whole frozen sample (Litolff 8 pages, Brahms 8 pages) gather OFF vs ON: exported file unchanged on both plates, judged right->wrong 0 of 311 and 263, red bars 125->125 and 92->92. Unset now means ON; 0/false/no/off/empty restores the old behaviour. Landing measured nothing new.

@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 6c -- a bracket or brace holds its own ink, read right after the barlines and before the clefs (flag `OMR_BRACKET_OWN_INK`, default OFF).
+"""ROADMAP 2.378 stage 6c -- a bracket or brace holds its own ink, read right after the barlines and before the clefs (flag `OMR_BRACKET_OWN_INK`, default ON since 2026-12-06).
 
 THE ORDER (fast, source only):
   * OFF is the default: no flag, no takeover, the settle's rank is the written list;
@@ -42,16 +42,18 @@ class _Env:
                 os.environ[k] = v
 
 
-class TestOffIsTheDefault(unittest.TestCase):
-    def test_flag_default_off_and_nothing_takes_over(self):
+class TestOnIsTheDefault(unittest.TestCase):
+    def test_flag_default_on_and_off_takes_nothing_over(self):
         from tools.omr.staged import bracket_ink as BI
         with _Env(OMR_BRACKET_OWN_INK=None):
+            self.assertTrue(BI.enabled())
+        with _Env(OMR_BRACKET_OWN_INK="0"):
             self.assertFalse(BI.enabled())
             self.assertFalse(BI.takes_over(object()))
 
     def test_the_settle_rank_is_the_written_list_off(self):
         from tools.omr.staged import claim_order as CO
-        with _Env(OMR_BRACKET_OWN_INK=None, OMR_CLAIM_ORDER_FILE=None):
+        with _Env(OMR_BRACKET_OWN_INK="0", OMR_CLAIM_ORDER_FILE=None):
             r = CO.ranking()
             self.assertEqual(list(r.names), list(CO.NAMES))
             self.assertFalse(r.flagged)
@@ -88,7 +90,7 @@ class TestTheOrderOn(unittest.TestCase):
             self.assertLess(plan.index("gather_bracket_claim"), plan.index("gather_clef_pagewide"))
             self.assertIn("gather_page_claims", plan)                        # the words still stand where they did
             self.assertEqual(plan.count("gather_page_claims"), 1)
-        with _Env(OMR_BRACKET_OWN_INK=None, OMR_CLAIM_ORDER_FILE=None):
+        with _Env(OMR_BRACKET_OWN_INK="0", OMR_CLAIM_ORDER_FILE=None):
             self.assertNotIn("gather_bracket_claim", PP.plan())
 
     def test_the_written_list_is_untouched(self):

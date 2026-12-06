@@ -103,7 +103,7 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_wedge_boxes": lambda c: _g("gather_wedge_boxes")(c.log, c.pws, c.cells, c.local, c.detections),
     "gather_hairpin_claim": lambda c: _g("gather_hairpin_claim")(c.log, c.cells, c.local, c.stroke_cells, detections=c.detections),
     "gather_barline_claim": lambda c: _g("gather_barline_claim")(c.log, c.pws, c.cells, c.local),
-    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default OFF): the bracket, read right after the barline claim; `gather()` calls it on its own line (an `EARLY` step), the replay in its place
+    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): the bracket, read right after the barline claim; `gather()` calls it on its own line (an `EARLY` step), the replay in its place
     "gather_bracket_claim": lambda c: _m("bracket_ink", "gather_bracket_claim")(c.log, c.pws, c.cells, c.local, c.detections, progress=c.progress, page_map=c.page_map),
     "gather_clef_seed": lambda c: _g("gather_clef_seed")(c.log, c.cells, c.local, dossier=c.dossier, sources=c.sources or {}),
     "gather_key_signature": lambda c: _g("gather_key_signature")(c.log, c.pws, c.cells, c.local, c.detections),

@@ -24,6 +24,12 @@ import types
 
 import pytest
 
+
+@pytest.fixture(autouse=True)
+def _bracket_own_ink_off(monkeypatch):
+    """ROADMAP 2.378 stage 6c went default ON 2026-12-06; this file pins the written-list (OFF) world its saved baseline was made under."""
+    monkeypatch.setenv("OMR_BRACKET_OWN_INK", "0")
+
 DATA = pathlib.Path(__file__).parent / "data" / "small_marks_2_371.json.gz"
 F1, F3 = "OMR_HEAD_ON_ANOTHER_MARKS_INK", "OMR_PAGE_CLAIM_TAKES_ITS_STROKES"
 
