@@ -143,7 +143,7 @@ class TheRestIsStillWritten(unittest.TestCase):
         head_v = NS(outcome=Outcome.DECIDED, value=bool(got and got.get("refuse")), detail={"ink_owner": {"owner": (got or {}).get("owner")}})
         sharp_v = NS(outcome=Outcome.DECIDED, value=True, reason="eighth_rest_shaped_ink", detail={})
         ev.subject = cluster.subject
-        ev.verdict = lambda q, subject=None: head_v if q == Q.NOTEHEAD_IS_NOT_A_NOTEHEAD else sharp_v
+        ev.verdict = lambda q, subject=None: head_v if q == Q.NOTEHEAD_IS_NOT_A_NOTEHEAD else sharp_v if q == Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL else None      # r6: no other verdict is filed on this cell (the notehead box is not read as an eighth rest)
         with mock.patch.dict(os.environ, {IO.ENV_ASKED: "1", IO.ENV_MORE: "1" if more else ""}):
             return UR._cover_left(ev, cluster.detail)
 
