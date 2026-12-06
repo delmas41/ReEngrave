@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 150 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 255 flag predicates; 29 record calls this map cannot resolve.
+Today: 150 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 257 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -794,7 +794,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `cell_staff_space` filed by: GATHER `gather.py:gather_notehead_positions`
 - `cell_staff_space` abstained by (not a producer): `gather.py:gather_notehead_positions`
-- `cell_staff_space` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arc_kind`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_owner`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_flag_is_not_a_flag`, `adjudicate_head_stem`, `adjudicate_key_signature`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_meter`, `adjudicate_movement_start`, `adjudicate_narrow_box_is_an_eighth_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_unison_voices`
+- `cell_staff_space` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arc_kind`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_owner`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_flag_is_not_a_flag`, `adjudicate_head_stem`, `adjudicate_key_signature`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_meter`, `adjudicate_movement_start`, `adjudicate_narrow_box_is_an_eighth_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_unison_voices`
 - `cell_staff_space` read by GATHER: `gather.py:_gather_keysig_markers`
 - `cell_staff_space` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/header.py:_cell0_space`, `adjudicators/key_slots.py:cell_space`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`, `adjudicators/notehead_precision.py:_cell_staff_space`, `adjudicators/notehead_precision.py:_cell_staff_space_at`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_long_chord_stem_tip`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/rhythm.py:_join_tolerance`, `adjudicators/rhythm.py:_meter_digit_witness_cells`, `adjudicators/rhythm.py:_rest_ruling`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/stem_value.py:adjudicate_head_stem`, `adjudicators/stem_value.py:adjudicate_stem_value`
 - `cell_staff_space` read by EXPORT: `export.py:_plan_relocation`
