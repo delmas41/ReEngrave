@@ -8653,16 +8653,24 @@ def _without_refused_heads(ev, heads, head_box):
     a DUPLICATE of another head's (`stacked_head_duplicate`) still marks head ink on the stem, and the stem's extent still includes it (2.386 r8, Litolff
     12/0/3/2: the E4 half note refused as a duplicate stands at the top of the chord's stem; dropping it read the stem "up" and split the chord into two voices). Only a DECIDED refusal removes a box; a box nobody has refused, or whose refusal is only narrowed, stays. The
     asking head itself is never removed (its own refusal is another decision's, and this one must still answer for it)."""
-    out = []
+    out, dup = [], []
     for r in heads:
         hb = _xywh_head(r.value)
         if hb is not None and head_box is not None and tuple(hb) == tuple(head_box):
             out.append(r)
             continue
         nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
-        if nv is not None and nv.outcome is Outcome.DECIDED and nv.value is True and nv.reason in _SGI.NOT_HEAD_INK_REASONS:
-            continue
+        if nv is not None and nv.outcome is Outcome.DECIDED and nv.value is True:
+            if nv.reason in _SGI.NOT_HEAD_INK_REASONS:
+                continue
+            if nv.reason in _SGI.DUPLICATE_REASONS and hb is not None:
+                dup.append((r, hb))          # 2.386 r9: left out only where the head it doubles stands in the group (below)
+                continue
         out.append(r)
+    kept = [b for b in (_xywh_head(r.value) for r in out) if b is not None]
+    for r, hb in dup:
+        if not _SGI.holds_a_head_of_its_own(hb, kept):
+            out.append(r)
     return out
 
 

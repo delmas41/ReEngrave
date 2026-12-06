@@ -271,6 +271,32 @@ def test_r8_a_duplicate_head_stays_on_its_stem_and_the_stem_hangs_down(monkeypat
         assert _direction(monkeypatch, on=True, refused=((3, "stacked_head_duplicate"),), **dict(D12, glyph=g)).value == "down"
 
 
+# -- r9: ...but a duplicate box that TAKES IN the head it doubles is that head, counted once ---------------------------------------------------------
+# CAUSE (Litolff p12 12/1/7/12, r7 gained a real flagged eighth, r8 lost it): glyph 3 is a black head with a down stem and a flag (tied from the bar before); glyph 12 is
+# a second, taller box (329 px against the head's 126: head, stem and flag in one) refused `stacked_head_duplicate`. Its box takes in glyph 3's box. Left in the group
+# (r8) its extent runs to the flag, the group's two readings disagree, the stem reads nothing (`stems_disagree`) and glyph 3 stays `flags_disagree`, unwritten. r7 took it
+# out (by accident of removing every refusal) and the stem read "down". By the print glyph 12 is no second head.
+# THE RULE, as a musician says it: a box that is only the same head drawn twice is counted once; the head it doubles stands in the group already.
+# NEVER: a duplicate with no head of its own beside it (12/0/3/2: the E4 half note) is not left out.
+D712 = dict(key="litolff:12/1/7/12", cellid=(12, 1, 7, 12), glyph=3)
+
+
+def test_r9_a_duplicate_taking_in_its_head_stretches_the_group_the_cause(monkeypatch):
+    monkeypatch.setattr(G, "DUPLICATE_REASONS", frozenset())                                       # r8 as it ran: a duplicate stays in the group
+    v = _direction(monkeypatch, on=True, refused=((12, "stacked_head_duplicate"),), **D712)
+    assert v.outcome.name == "ABSTAINED"                                                            # stems_disagree: glyph 3 unwritten
+
+
+def test_r9_the_duplicate_is_counted_once_and_the_stem_hangs_down(monkeypatch):
+    v = _direction(monkeypatch, on=True, refused=((12, "stacked_head_duplicate"),), **D712)
+    assert v.value == "down"
+
+
+def test_r9_a_duplicate_holding_no_head_of_its_own_stays():
+    assert G.holds_a_head_of_its_own([217, 506, 164, 329], [[219, 511, 159, 126]])               # the real rows: glyph 12 over glyph 3
+    assert not G.holds_a_head_of_its_own([129, 186, 155, 137], [[121, 533, 159, 171]])           # 12/0/3/2: glyph 3 beside glyph 10, apart
+
+
 # -- r7: one stem is told from another by the ink pieces it holds, never by the ordinal its chain happens to end on --------------------------------
 # CAUSE (Litolff p6 6/1/7/6, Sean-unjudged: a real C6 eighth lost, beams traded for flags): glyph 15 is a box on the BEAM's left end (detector score 0.25, head ink
 # "no_head_ink"), standing where the real head's stem (stroke 9) meets the beam. `stems_by_ink` follows a stem across a crossing to its far end and hands back ONE

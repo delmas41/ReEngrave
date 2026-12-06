@@ -37,6 +37,22 @@ def enabled() -> bool:
 NOT_HEAD_INK_REASONS = frozenset({"is_a_beam_piece", "clipped_fragment"})
 
 
+#: ROADMAP 2.386 r9: the refusals that say "another box already holds this same head". Such a box is left out of a stem's group only where the head it duplicates stands in the
+#: group itself (`holds_a_head_of_its_own`): the head is then counted once, and the duplicate's taller box (a head box that also took the stem and the flag) no longer
+#: stretches the group. A duplicate with no head of its own beside it IS the head (Litolff 12/0/3/2) and stays.
+DUPLICATE_REASONS = frozenset({"stacked_head_duplicate"})
+
+
+def holds_a_head_of_its_own(box: Sequence[float], others: Sequence[Sequence[float]]) -> bool:
+    """Does the (x, y, w, h) `box` hold, wholly, the box of one of `others`? (A duplicate's box takes in the head it doubles.)"""
+    x, y, w, h = (float(v) for v in box[:4])
+    for o in others:
+        ox, oy, ow, oh = (float(v) for v in o[:4])
+        if ox >= x - 0.1 * ow and oy >= y - 0.1 * oh and ox + ow <= x + w + 0.1 * ow and oy + oh <= y + h + 0.1 * oh:
+            return True
+    return False
+
+
 def _stems_of(strokes: Sequence[BS.StrokeView], head_box: Sequence[float]) -> Tuple[Set[int], str]:
     """(ordinals of the strokes `stems_by_ink` finds for this head with no direction given, why-none). `why` is "" where one was found."""
     got = BS.stems_by_ink(strokes, head_box, None)
