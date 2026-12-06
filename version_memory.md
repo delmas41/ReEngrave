@@ -9,6 +9,16 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-06 -- ROADMAP 2.389 round 3 LANDED ON (Sean: "Land with both on"): `OMR_SLASH_NO_PAPER`, `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`
+STAGED GATHER (`page_tremolo.read_page`: a slash is never a hollow head's rim or a tie arriving at one -- paper enclosed beside it,
+measured on the page as printed, not the staff-erased canvas) and STAGED ADJUDICATE (`family_precision`, `unboxed_rest`: a double
+sharp with no head beside it is not an accidental); STAGED EXPORT counts a refused slur as not written. Merge of `lane-2.389-r3`
+(d7bacfda0). Read on Litolff p4, Brahms p21 p23: slash claims on Litolff p4 2 -> 0 (Sean's half note and one inside a bass clef),
+one Brahms bar gains a real eighth rest, judged right->wrong 0. At the gate: flag rows ON, data-flow and ink-rules pages rebuilt,
+the tremolo gather skips the paper test on a page with no printed raster (test stubs), and the Litolff p7 tie test split in two --
+with the rule ON the s of an sf is no accidental and the two arcs beside it are ties. Fast tier on the merged tree: 12,145 passed.
+Not measured on a whole movement. Open: Sean's tile 2 (a notehead box on the top blob of an eighth rest).
+
 ## 2026-12-04 -- ROADMAP 2.378 stage 6j landing: the check's open items worked down (261 -> 242), no flag
 STAGED derived checks only (`flow_map.py` follows the page-pass driver's late-bound call table; `claim_order_bench`/`claim_order_replay` marked `DERIVED_CHECK`; source-text tests made behavioural). Sean: "Land them". Merge conflict only in `docs/data-flow.md` (regenerated); the git merge silently dropped the branch's restored `KNOWN_GAPS` entry `DETAIL Q.DIRECTION_WORD.gate` (main had removed it, branch unchanged), re-added by hand. Fast tier 12128 passed 0 failed; `check` TOTAL 242. No gather.
 
