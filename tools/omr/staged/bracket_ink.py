@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 6c -- A BRACKET OR BRACE HOLDS ITS OWN INK, READ RIGHT AFTER THE BARLINES AND BEFORE THE CLEFS (STAGED GATHER; flag `OMR_BRACKET_OWN_INK`, default OFF).
+"""ROADMAP 2.378 stage 6c -- A BRACKET OR BRACE HOLDS ITS OWN INK, READ RIGHT AFTER THE BARLINES AND BEFORE THE CLEFS (STAGED GATHER; flag `OMR_BRACKET_OWN_INK`, default ON since 2026-12-06).
 
     benchmarks/claim-order-2026-12/FINDINGS.md "Stage 6 design" lane 6c, and "Stage 6c".
 
@@ -46,8 +46,8 @@ NAMED_KINDS = ("bracket", "brace")
 
 
 def enabled() -> bool:
-    """`OMR_BRACKET_OWN_INK` (ROADMAP 2.378 stage 6c), default OFF: only an explicit 1/true/yes/on enables."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_BRACKET_OWN_INK` (ROADMAP 2.378 stage 6c), default ON since 2026-12-06 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def takes_over(page_map: Any) -> bool:

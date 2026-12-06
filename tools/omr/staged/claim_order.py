@@ -634,7 +634,7 @@ def ranking(order: Optional[Sequence[Claimant]] = None) -> Ranking:
         return Ranking(order)
     path = os.environ.get(ENV_ORDER, "").strip()
     if not path:
-        if bracket_first_on():                     # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default OFF): the bracket stands right after the barline
+        if bracket_first_on():                     # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): the bracket stands right after the barline
             if BRACKET_ORDER_WITH[0] not in _RANKINGS:
                 _RANKINGS[BRACKET_ORDER_WITH[0]] = Ranking(bracket_first_order(), flagged=True)
             return _RANKINGS[BRACKET_ORDER_WITH[0]]

@@ -28,6 +28,12 @@ import pytest
 from tools.omr.staged import claim_order as CO
 from tools.omr.staged import stroke_owner as SO
 
+
+@pytest.fixture(autouse=True)
+def _bracket_own_ink_off(monkeypatch):
+    """ROADMAP 2.378 stage 6c went default ON 2026-12-06; this file pins the written-list (OFF) world its saved baseline was made under."""
+    monkeypatch.setenv("OMR_BRACKET_OWN_INK", "0")
+
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE / "data"
 INPUTS = DATA / "claim_order_settle_2378_inputs.json.gz"
