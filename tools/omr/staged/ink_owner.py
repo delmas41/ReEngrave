@@ -531,7 +531,7 @@ def stroke_share_in_box(e: Sequence[Any], bb: Sequence[float], slack: float = LE
     return min(1.0, (min(ow, w) * min(oh, h)) / (w * h))
 
 
-def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner: str, prefix: str, skip: Sequence[str] = (), whole_only: bool = False, marks_of: Any = None, inside_box: bool = False, mostly: bool = False) -> List[Any]:
+def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner: str, prefix: str, skip: Sequence[str] = (), whole_only: bool = False, marks_of: Any = None, inside_box: bool = False, mostly: bool = False, min_share: float = LETTER_MOSTLY) -> List[Any]:
     """Pseudo claim rows (owner `owner`, `page_strokes` = the ink of each READ box of the head's own cell whose class starts with `prefix`, the page-wide pass's family `owner`),
     or [] where the head has a stem of its own (a page stroke flagged a line that no such box holds), no such box was read, or (`whole_only`) the head's own ink is not wholly
     inside one such box's ink. Reads declared rows only; the caller asks the flag.
@@ -558,9 +558,9 @@ def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner
         mi = next((((g.detail or {}).get("page_ink")) for g in ev.rows(Q.GLYPH_STROKES, subject=r.subject) if (g.detail or {}).get("page_ink") is not None), None)
         if inside_box:
             bb = (r.detail or {}).get("bbox_page_px")
-            held_in.update(int(e[0]) for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= LETTER_MOSTLY)
+            held_in.update(int(e[0]) for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= min_share)
             if mostly:
-                mi = [e for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= LETTER_MOSTLY]      # r4: a stroke most of which stands outside the letter's box is not the letter's
+                mi = [e for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= min_share]      # r4: a stroke most of which stands outside the letter's box is not the letter's
         strokes = sorted({int(e[0]) for e in mi or () if int(e[0]) >= 0})
         if whole_only and not (mine and mine <= set(strokes)):
             continue
@@ -597,6 +597,15 @@ def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]],
 REST_BLOCKS = ("restWhole", "restHalf", "restDoubleWhole", "restLonga", "restMaxima", "restHBar")      # r4: a multi-bar rest's bar is a block too (Brahms p5, a real eighth note in a "restHBar" box)
 
 
+# ROADMAP 2.383 r5 -- A HEAD A REST'S BOX ONLY CLIPS IS STILL A NOTE (Sean 2026-12-04, ink-gate sheet tile 6, Litolff p4 glyph/4/1/1/8/1: "Is a quarter note"). CAUSE (STAGED ADJUDICATE, `_mark_claims` on a rest
+# box): a detector `restQuarter` box (score 0.37, 12 px wide, 74 px tall) was laid over the chord's STEM and half of its heads; the page-wide pass read it as a rest, and the head's one page stroke (a
+# blob of two touching heads, 23 px wide) had 0.503 of its extent inside the box -- a coin flip at the 0.5 bar -- so the rest "held" the whole head and the quarter note was "a piece of the rest".
+# THE RULE, as a musician says it: a piece of a rest's stroke is the rest's only where the stroke stands wholly inside the rest's box; a head the box only clips (half in, half out) is a note.
+# NEVER a stroke that runs well past the box. CONVENTION ASSUMED: a printed rest's ink lies inside its box (Sean's 2026-11-30 rest tiles; the detector's rest boxes hug the glyph); WHAT WOULD FALSIFY
+# IT: a real rest whose ink the detector box covers only by 0.5-0.8 and that a head box is also drawn on. NOT CONFIRMED beyond the Litolff and Brahms rows tested.
+REST_WHOLLY = 0.8
+
+
 #: the cluster's box is cut in the cell's reduced frame, a stroke's extent in the page's: a pixel or two apart (tile 2: 1.3 px). OURS, measured on this one case; NOT CONFIRMED beyond it.
 CLUSTER_SLACK_PX = 2.0
 
@@ -628,7 +637,7 @@ def rest_cluster_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[Any]]
 def rest_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], marks_of: Any = None) -> List[Any]:
     """The READ rest boxes' ink (never a whole / half block) of the head's cell as claims of owner `rest`, only where the head's own ink lies wholly inside one of them, and the
     rest-shaped ink clusters no rest box covers (`rest_cluster_claims`) (module section above)."""
-    return _mark_claims(ev, box_row, page_ink, "rest", "rest", skip=REST_BLOCKS, whole_only=True, marks_of=marks_of, inside_box=True, mostly=True) + rest_cluster_claims(ev, box_row, page_ink)
+    return _mark_claims(ev, box_row, page_ink, "rest", "rest", skip=REST_BLOCKS, whole_only=True, marks_of=marks_of, inside_box=True, mostly=True, min_share=REST_WHOLLY) + rest_cluster_claims(ev, box_row, page_ink)
 
 
 def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[Any]] = None, *,
