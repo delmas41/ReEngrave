@@ -32,6 +32,7 @@ from tools.omr.staged.adjudicators import ink_consult as IC
 def _bracket_own_ink_off(monkeypatch):
     """ROADMAP 2.378 stage 6c went default ON 2026-12-06; this file pins the written-list (OFF) world its saved baseline was made under."""
     monkeypatch.setenv("OMR_BRACKET_OWN_INK", "0")
+    monkeypatch.setenv("OMR_BARLINE_CLAIM_FIRST", "0")      # stage 6l went default ON 2026-12-06; the old order is pinned explicitly
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -143,6 +144,7 @@ def test_stage_2s_swap_changes_exactly_one_written_mark_the_quarter_rest(default
 @pytest.fixture(scope="module")
 def settles():
     os.environ["OMR_BRACKET_OWN_INK"] = "0"          # the written-list (OFF) world the saved inputs were made under; restored below
+    os.environ["OMR_BARLINE_CLAIM_FIRST"] = "0"
     spec = importlib.util.spec_from_file_location("stage2_make_fixture", BENCH / "stage2_make_fixture.py")
     fx = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fx)
@@ -151,6 +153,7 @@ def settles():
     default = json.loads(json.dumps(fx.settle(inputs)))
     swapped = json.loads(json.dumps(fx.settle(inputs, order=B.move(CO.NAMES, "barline", before="meter_box"))))
     os.environ.pop("OMR_BRACKET_OWN_INK", None)
+    os.environ.pop("OMR_BARLINE_CLAIM_FIRST", None)
     return default, swapped
 
 

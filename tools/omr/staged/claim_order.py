@@ -377,13 +377,47 @@ def bracket_first_on() -> bool:
     return bool(getattr(importlib.import_module(mod), fn)())
 
 
+#: ROADMAP 2.378 stage 6l (flag `OMR_BARLINE_CLAIM_FIRST`, default ON since 2026-12-06): the barline claim stands FIRST, before the time-signature box the detector drew: `(the flag predicate, the
+#: claimant that moves, the claimant it stands before)`. The cause: a reader that claims late leaves its ink "contested" for whoever asks earlier -- on Brahms p8 the detector's
+#: `timeSig4` box on a barline's stroke stood above the barline's own claim, the stroke stayed contested, and a quarter rest was written from barline ink (Sean: "Part of a barline - not a
+#: rest"). The written list above still describes today; `ranking()` and `page_pass.written_names()` take this order under the flag (the order DATA, no second call path: `gather()`
+#: already calls the barline claim first, ahead of the detector). The bench's move 1 (`order_barline_above_meter_box.json`) is this same order.
+BARLINE_ORDER_WITH: Tuple[str, str, str] = ("tools.omr.staged.claim_order:barline_first_on", "barline", "meter_box")
+ENV_BARLINE_FIRST = "OMR_BARLINE_CLAIM_FIRST"
+
+
+def barline_first_on() -> bool:
+    """`OMR_BARLINE_CLAIM_FIRST` (ROADMAP 2.378 stage 6l), default ON since 2026-12-06 (an explicit 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV_BARLINE_FIRST, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def _move_before(order: Sequence[Claimant], moved: str, before: str) -> Tuple[Claimant, ...]:
+    ent = {c.name: c for c in order}
+    rest = [c for c in order if c.name != moved]
+    at = next(i for i, c in enumerate(rest) if c.name == before)
+    return tuple(rest[:at] + [ent[moved]] + rest[at:])
+
+
+def barline_first_order() -> Tuple[Claimant, ...]:
+    """`CLAIM_ORDER` with the barline claimant moved to stand before the time-signature box (`BARLINE_ORDER_WITH`)."""
+    return _move_before(CLAIM_ORDER, BARLINE_ORDER_WITH[1], BARLINE_ORDER_WITH[2])
+
+
 def bracket_first_order() -> Tuple[Claimant, ...]:
-    """`CLAIM_ORDER` with the bracket claimant moved to stand right after the barline (`BRACKET_ORDER_WITH`)."""
+    """`CLAIM_ORDER` with the bracket claimant moved to stand right after the barline (`BRACKET_ORDER_WITH`), on top of the barline-first order where that flag is ON."""
     _flag, moved, after = BRACKET_ORDER_WITH
-    ent = {c.name: c for c in CLAIM_ORDER}
-    rest = [c for c in CLAIM_ORDER if c.name != moved]
+    base = barline_first_order() if barline_first_on() else CLAIM_ORDER
+    ent = {c.name: c for c in base}
+    rest = [c for c in base if c.name != moved]
     at = next(i for i, c in enumerate(rest) if c.name == after)
     return tuple(rest[:at + 1] + [ent[moved]] + rest[at + 1:])
+
+
+def flagged_order() -> Tuple[Claimant, ...]:
+    """The order the settle reads with the lane flags ON: `CLAIM_ORDER`, the barline first (`OMR_BARLINE_CLAIM_FIRST`), the bracket right after the barline (`OMR_BRACKET_OWN_INK`)."""
+    if bracket_first_on():
+        return bracket_first_order()
+    return barline_first_order() if barline_first_on() else CLAIM_ORDER
 
 
 def mark_of(name: str, marks: Optional[Dict[str, str]] = None) -> str:
@@ -634,10 +668,12 @@ def ranking(order: Optional[Sequence[Claimant]] = None) -> Ranking:
         return Ranking(order)
     path = os.environ.get(ENV_ORDER, "").strip()
     if not path:
-        if bracket_first_on():                     # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): the bracket stands right after the barline
-            if BRACKET_ORDER_WITH[0] not in _RANKINGS:
-                _RANKINGS[BRACKET_ORDER_WITH[0]] = Ranking(bracket_first_order(), flagged=True)
-            return _RANKINGS[BRACKET_ORDER_WITH[0]]
+        if bracket_first_on() or barline_first_on():   # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): the bracket stands right after the barline; stage 6l (OMR_BARLINE_CLAIM_FIRST): the barline stands first
+            fk = ("flagged", barline_first_on(), bracket_first_on())
+            if fk not in _RANKINGS:
+                # the bracket alone is "the production order" for the ink consult (`flagged`); a barline moved ahead of the time-signature box is read by the consult too, as the bench's move 1 was
+                _RANKINGS[fk] = Ranking(flagged_order(), flagged=not barline_first_on())
+            return _RANKINGS[fk]
         if None not in _RANKINGS:
             _RANKINGS[None] = Ranking(CLAIM_ORDER)
         return _RANKINGS[None]

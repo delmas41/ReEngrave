@@ -148,6 +148,13 @@ class TestConsumer(unittest.TestCase):
         _stem(log, 1, x=250.0, y=190.0, w=5.0, h=100.0)
         return log, g
 
+    def setUp(self):
+        # These tests set `OMR_STEM_FINDER` and used to leave it "" for every later test file (found 2026-12-06: two 2.386 stem
+        # controls failed only in the full run). Whatever was there before is put back.
+        import os
+        old = os.environ.get(STEM_FINDER_ENV)
+        self.addCleanup(lambda: os.environ.pop(STEM_FINDER_ENV, None) if old is None else os.environ.__setitem__(STEM_FINDER_ENV, old))
+
     def _reason(self, with_head):
         log, g = self._world(with_head)
         _run(log, Q.STEM_HEAD_CONTACT, Q.REST_IS_NOT_A_REST)
