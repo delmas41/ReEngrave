@@ -1,4 +1,4 @@
-"""ROADMAP 2.386 (flag `OMR_STEM_GROUP_BY_INK`, default OFF): THE HEADS A STEM CARRIES ARE THE HEADS ITS INK TOUCHES, NOT THE HEADS ITS BOX OVERLAPS.
+"""ROADMAP 2.386 (flag `OMR_STEM_GROUP_BY_INK`, default ON since 2026-12-06): THE HEADS A STEM CARRIES ARE THE HEADS ITS INK TOUCHES, NOT THE HEADS ITS BOX OVERLAPS.
 STAGED ADJUDICATE (`Q.STEM_DIRECTION`, `rhythm.adjudicate_stem_direction`). LEGACY is untouched.
 
 THE CAUSE (step 0 of 2.386, 22 heads of the 142 that got no stem): the direction verdict says one way and the head's only stem by ink runs the other,
@@ -28,8 +28,8 @@ ENV = "OMR_STEM_GROUP_BY_INK"
 
 
 def enabled() -> bool:
-    """`OMR_STEM_GROUP_BY_INK` (ROADMAP 2.386), default OFF (1/true/yes/on switches it on). ADJUDICATE (`Q.STEM_DIRECTION`)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_STEM_GROUP_BY_INK` (ROADMAP 2.386), default ON since 2026-12-06 (Sean: "Land stems now."); 0/false/no/off disables. ADJUDICATE (`Q.STEM_DIRECTION`)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 #: ROADMAP 2.386 r8: the `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` reasons that say the box's ink is NOT a head's (the end of a beam, a fragment cut by the crop). A refusal that says

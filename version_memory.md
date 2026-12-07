@@ -9,6 +9,19 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-06 -- ROADMAP 2.386 round 9 LANDED ON (Sean: "Land stems now."): `OMR_STEM_GROUP_BY_INK`
+STAGED ADJUDICATE (`rhythm._project`, `stem_group_ink.py`, `Q.STEM_DIRECTION`): the heads a stem carries are the heads its ink
+touches, never the heads its box overlaps; a box the page refused as a beam piece or a cut fragment joins no stem; a duplicate box
+counts once where it wholly holds a kept head's box; a stem with no head on it abstains. Merge of `land-2.386-r9` (53855b3b5 =
+`lane-2.386-r9` 7bc12d4a4 + main). Read on Litolff p6 p12, Brahms p5: eight Litolff quarters -> eighths, one eighth back with its
+tie, red bars 53 -> 48 and 21 -> 19, judged right->wrong 0. Landed on that read at Sean's word while the full 16-page read was
+still running (`agent-aedcecfe56df7234d/out/lane-report/2386-r9-frozen/`): it is the check after the landing. At the gate: flag
+rows ON, OFF rows written for `OMR_STEM_FROM_PAGE_INK` and `OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL` (they had none), data-flow
+and ink-rules pages rebuilt, and the overhang controls (`test_stem_tip_by_beam_2_386.py`) pinned to the box-grouped state they
+were judged in -- `OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG` stays OFF and is NOT re-measured beside this switch (three of its
+controls read differently with both on). Known and outside the lane: Brahms `5/0/2/7` glyph 1 (A5) no longer written (beam
+counter); Litolff `6/1/7/6` glyph 15 invented on a beam end; `12/0/3/2` glyph 3 refused as a duplicate.
+
 ## 2026-12-06 -- ROADMAP 2.389 round 3 LANDED ON (Sean: "Land with both on"): `OMR_SLASH_NO_PAPER`, `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`
 STAGED GATHER (`page_tremolo.read_page`: a slash is never a hollow head's rim or a tie arriving at one -- paper enclosed beside it,
 measured on the page as printed, not the staff-erased canvas) and STAGED ADJUDICATE (`family_precision`, `unboxed_rest`: a double

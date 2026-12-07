@@ -1,5 +1,5 @@
 """ROADMAP 2.386 -- THE HEADS A STEM CARRIES ARE THE HEADS ITS INK TOUCHES, NOT THE HEADS ITS BOX OVERLAPS. STAGED ADJUDICATE
-`stem_group_ink` (wired in `rhythm._project`, `Q.STEM_DIRECTION`), flag `OMR_STEM_GROUP_BY_INK` (default OFF).
+`stem_group_ink` (wired in `rhythm._project`, `Q.STEM_DIRECTION`), flag `OMR_STEM_GROUP_BY_INK` (default ON since 2026-12-06).
 
 Controls are REAL rows of the 20261127-night gather, nothing drawn (cut by the lane: stroke / glyph_box / stem rows of whole cells):
   * Litolff p6 cell 0/7/0, head glyph/6/0/7/0/2 -- OURS, not Sean's: a down stem hanging from the head's left edge; the finder's stem box also overlaps
@@ -123,11 +123,12 @@ def test_where_this_heads_ink_holds_no_stem_nothing_is_decided():
     assert G.heads_on_this_stem(v, h[this], [(this, h[this]), ("glyph/15/1/2/1/2", h["glyph/15/1/2/1/2"])]) is None
 
 
-def test_the_flag_is_off_by_default(monkeypatch):
+def test_the_flag_is_on_by_default_and_zero_switches_it_off(monkeypatch):
+    """Landed ON 2026-12-06 (Sean: "Land stems now.")."""
     monkeypatch.delenv(G.ENV, raising=False)
-    assert not G.enabled()
-    monkeypatch.setenv(G.ENV, "1")
     assert G.enabled()
+    monkeypatch.setenv(G.ENV, "0")
+    assert not G.enabled()
 
 
 # -- the wiring: the real `Q.STEM_DIRECTION` decision on the real rows of a control cell, flags OFF then ON ------------------------------------------

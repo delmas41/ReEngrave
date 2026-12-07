@@ -20,6 +20,10 @@ FIX = json.loads((pathlib.Path(__file__).parent / "fixtures" / "stem_tip_by_beam
 def _direction(key, glyph, on, beam=True):
     from tools.omr.staged import adjudicate, adjudicators, record as R  # noqa: F401
     old_env = os.environ.get(G.ENV_OVERHANG)
+    # These controls were judged with the stem group read by BOX (`OMR_STEM_GROUP_BY_INK` off). That switch landed ON 2026-12-06; the overhang
+    # switch is still OFF and has not been re-measured beside it, so its controls are pinned to the state they were judged in.
+    old_group = os.environ.get(G.ENV)
+    os.environ[G.ENV] = "0"
     old_fn = G.tip_by_beam
     try:
         os.environ[G.ENV_OVERHANG] = "1" if on else "0"
@@ -42,6 +46,10 @@ def _direction(key, glyph, on, beam=True):
         return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[R.Q.STEM_DIRECTION], R.glyph(p, a, b, c, glyph))
     finally:
         G.tip_by_beam = old_fn
+        if old_group is None:
+            os.environ.pop(G.ENV, None)
+        else:
+            os.environ[G.ENV] = old_group
         if old_env is None:
             os.environ.pop(G.ENV_OVERHANG, None)
         else:

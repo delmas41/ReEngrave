@@ -8608,7 +8608,7 @@ def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
     used_boxes = [_xywh_head(h.value) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))] or [tuple(head_box)]
     views = None
     if ev is not None and len(group) > 1 and _SGI.enabled():
-        # ROADMAP 2.386 (`OMR_STEM_GROUP_BY_INK`, default OFF): the heads on a stem are the heads its INK touches, never the heads its box overlaps.
+        # ROADMAP 2.386 (`OMR_STEM_GROUP_BY_INK`, default ON since 2026-12-06): the heads on a stem are the heads its INK touches, never the heads its box overlaps.
         views = _stroke_views(ev, cell)
         pairs = [(h.subject.glyph, _xywh_head(h.value)) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))]
         keep = _SGI.heads_on_this_stem(views, head_box, pairs) if views else None
