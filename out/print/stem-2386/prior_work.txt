@@ -1,0 +1,14 @@
+PRIOR WORK ON FINDING A STEM (read before building; 2.386)
+  LEGACY: `transcribe.py` stems from the CV rung (`line_detection` Q.STEM, a vertical run beside the head box) and `head_stem_reach` (a ruler
+    scan from the head's side on the raster); joins by box overlap (`geometry.stem_touches_head`). Frozen.
+  STAGED, earlier rounds: 2.161 bridge (a stem a hair of paper from the head, 0.13-0.27 sp, one plate: `BRIDGE_MAX_GAP_SPACES` 0.35, narrows only);
+    2.167 (33 of 40 "no stem" real notes had a stem the finder refused: a false rest/flag box ate it, a stem cut at a staff line by the eraser);
+    2.204 stems from the cell stroke map (`stem_strokes.py`, `OMR_STEMS_FROM_STROKES`) PARKED 10-28; 2.306 page stem reader (`page_stems.py`,
+    `OMR_PAGE_STEMS`, GATHER, 19 rounds) built OFF, never landed -- flags split out and landed (r14), r19 unlanded; 2.260c M4a page beam reader
+    (`page_beams.py`, `OMR_PAGE_BEAMS`) merged OFF, read by nothing -- dropped because only arc claims named page strokes then; 2.318 one beam
+    count (`beam_strokes.stems_by_ink`: ink touch, chain across crossings, 9 sp ceiling, free end is the tip, end-on bridge, stem in a barline
+    with a beam) ON; its r4 `CUT_TIP` (a cut stem's tip as cannot-tell) and `INK_SIDE` were measured and REFUSED; 2.375 tall chord stems join
+    for the chord (ON); 2.381 a chord's long stem counts for every head + an unseen stem's quarter is blue (ON); 2.382 a flat-shaped box joined
+    to a head lets go of the stem and flag (ON; naturals/sharps excluded by the bar test, "not asked"); 2.242 an accidental yields a head's body
+    and a flag on a long stem (ON); 2.202f an accidental's bar that runs into a note is the note's (2.202 path).
+  page-facts section 5 rejected: 2.50 hole-centre; 2.114 second hollow detector parked. Nothing below rebuilds a rejected rule.
