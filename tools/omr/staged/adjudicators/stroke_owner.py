@@ -337,6 +337,35 @@ def _hairpin_claims(ev: Evidence, cell) -> List[SO.Claim]:
         mine = tuple(int(q[1]) for q in r.value if isinstance(q, (list, tuple)) and len(q) == 2 and q[0] == idx)
         if mine:
             out.append(SO.Claim(r.id, _HR.FAMILY, _HR.OWNER, mine, (), r.id, area=True))
+    if _HR.staff_above_enabled():
+        out += _hairpin_claims_folded(ev, cell, idx)
+    return out
+
+
+def _hairpin_claims_folded(ev: Evidence, cell, idx) -> List[SO.Claim]:
+    """ROADMAP 2.378 stage 6n (`OMR_HAIRPIN_STAFF_ABOVE`, default OFF): a hairpin met by two staves' crops is ONE row, filed on the staff above it; the strokes the crop of THIS
+    staff (below it) cut from the wedge ride on that row's `also` under this staff's `page/system/staff`. They are claimed here exactly as the staff-below's own row claimed them
+    (tier 0, the hairpin's): the staff below must never read a wedge's arm as a beam, stem or rest. The row is found by its `also`, never by distance; a row of a cell not in
+    its `also` is no claim of this one."""
+    out: List[SO.Claim] = []
+    log = getattr(ev, "log", None)
+    if log is None:
+        return out
+    me = "%s/%s/%s" % (getattr(cell, "page", None), getattr(cell, "system", None), getattr(cell, "staff", None))
+    from .. import hairpin_reach as _HR
+    from .. import record as _R
+    seen_staves = set()
+    for r0 in log.rows(Q.CLAIMED_AREA, _R.page(cell.page), scope=Scope.SELF_AND_DESCENDANTS):
+        d0 = r0.detail or {}
+        if d0.get("owner") != _HR.OWNER or d0.get("unit") != "ink" or me not in (d0.get("also") or {}):
+            continue
+        if r0.subject.to_key() not in seen_staves:
+            seen_staves.add(r0.subject.to_key())
+            ev.rows(Q.CLAIMED_AREA, subject=r0.subject)               # the row's own staff is read through the Evidence, so it is on record as seen
+        v = (d0["also"][me] or {}).get("strokes") or ()
+        mine = tuple(int(q[1]) for q in v if isinstance(q, (list, tuple)) and len(q) == 2 and q[0] == idx)
+        if mine:
+            out.append(SO.Claim(r0.id + "/" + me, _HR.FAMILY, _HR.OWNER, mine, (), r0.id, area=True))
     return out
 
 
