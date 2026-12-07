@@ -9,6 +9,15 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-07 -- ROADMAP 2.386 round 10 LANDED ON (Sean: "Land it"): `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM`
+STAGED ADJUDICATE (`stem_group_ink.stands_a_hair_from_the_stem`, in `heads_on_this_stem`, `Q.STEM_DIRECTION`): a head whose own ink
+stands a hair from its stem's ink, level with it, stays on that stem; never over blank paper, never adds a head, writes no value.
+Merge of `lane-2.386-r10` (40d5961ba). Cause it answers: the stroke map cuts a merged Litolff head from a stem over 8 sp long by a
+sliver the finder will not bridge, so round 9 dropped a real chord-bottom head (found by the 16-page read after the r9 landing).
+Read on Litolff p6 p12 p16, Brahms p5 by glyph id: the only change is `glyph/16/1/8/8/0` written again (quarter G3); judged
+right->wrong 0; Litolff red bars 59 -> 58. Four pages, not the 16-page sample. Still open: Litolff `glyph/4/1/7/7/8`, a box with
+no ink of its own written as a note (its own lane, not built).
+
 ## 2026-12-06 -- ROADMAP 2.386 round 9 LANDED ON (Sean: "Land stems now."): `OMR_STEM_GROUP_BY_INK`
 STAGED ADJUDICATE (`rhythm._project`, `stem_group_ink.py`, `Q.STEM_DIRECTION`): the heads a stem carries are the heads its ink
 touches, never the heads its box overlaps; a box the page refused as a beam piece or a cut fragment joins no stem; a duplicate box
@@ -7172,3 +7181,6 @@ STAGED GATHER (`bracket_ink.enabled`; a bracket or brace holds its own ink, read
 
 ## 2026-12-06 -- ROADMAP 2.378 stage 6l: `OMR_BARLINE_CLAIM_FIRST` default ON
 STAGED GATHER order data + ADJUDICATE settle (`claim_order.barline_first_on`; the barline claim stands before the detector's time-signature box). Sean said Yes 2026-12-06. Bench five pages: one change (Brahms p8 false quarter rest gone), judged right->wrong 0; real gathers OFF vs ON: Brahms p8 loses exactly that one rest, Litolff p2 byte-identical. Not verified: whole frozen sample (his overnight run). Unset now means ON; 0/false/no/off/empty restores the old order. Older order tests set the switch to 0 explicitly. Landing measured nothing new.
+
+## 2026-12-06 -- ROADMAP 2.386 r10: `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM` built OFF
+STAGED ADJUDICATE (`stem_group_ink.stands_a_hair_from_the_stem`, in `heads_on_this_stem`). Cause of the lost bottom head of a chord (Litolff p16 16/1/8/8 glyph 0): the stroke map cuts a merged head from its stem by a sliver and `stems_by_ink` does not bridge a stem over 8 sp, so the r9 drop test read no contact as not on the stem. A head whose own ink stands within the 0.35 sp hair of the stem, level with it, now stays. Controls from the real rows and page pixels (test_stem_group_hair_2_386_r10.py); not read on pages. Fault (2), `glyph/4/1/7/7/8`, is a phantom box with no ink of its own, left (cure upstream).
