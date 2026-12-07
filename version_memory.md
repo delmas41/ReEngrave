@@ -7169,3 +7169,6 @@ STAGED ADJUDICATE (`beam_strokes.chord_stem_with_tip`, `rhythm._with_unseen_stem
 
 ## 2026-12-06 -- ROADMAP 2.378 stage 6c: `OMR_BRACKET_OWN_INK` default ON
 STAGED GATHER (`bracket_ink.enabled`; a bracket or brace holds its own ink, read right after the barlines, the header column takes what is left). Sean said Yes 2026-12-04. Whole frozen sample (Litolff 8 pages, Brahms 8 pages) gather OFF vs ON: exported file unchanged on both plates, judged right->wrong 0 of 311 and 263, red bars 125->125 and 92->92. Unset now means ON; 0/false/no/off/empty restores the old behaviour. Landing measured nothing new.
+
+## 2026-12-06 -- ROADMAP 2.378 stage 6l: `OMR_BARLINE_CLAIM_FIRST` default ON
+STAGED GATHER order data + ADJUDICATE settle (`claim_order.barline_first_on`; the barline claim stands before the detector's time-signature box). Sean said Yes 2026-12-06. Bench five pages: one change (Brahms p8 false quarter rest gone), judged right->wrong 0; real gathers OFF vs ON: Brahms p8 loses exactly that one rest, Litolff p2 byte-identical. Not verified: whole frozen sample (his overnight run). Unset now means ON; 0/false/no/off/empty restores the old order. Older order tests set the switch to 0 explicitly. Landing measured nothing new.
