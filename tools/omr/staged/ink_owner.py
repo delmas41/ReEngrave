@@ -580,6 +580,43 @@ def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner
             held_in.difference_update(int(e[0]) for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= LETTER_MOSTLY)
     if any(len(e) > 2 and bool(e[2]) and int(e[0]) not in (held_in if inside_box else held) for e in page_ink or ()):
         return []                                      # a stem the mark does not hold (inside_box: most of it): a note the mark touches
+    if inside_box and any(s not in held_in for s in stems_standing_on_the_head(ev, cell, page_ink)):
+        return []                                      # r7: a stem stands on the head's own ink and the mark does not hold it: a note the mark touches
+    return out
+
+
+# ROADMAP 2.383 r7 -- A STEM STANDING ON THE HEAD IS THE NOTE'S, WHERE THE BOX ENDS (flag `OMR_INK_GATE_MORE_DECIDERS`). Litolff p6 glyph/6/1/9/10/4 (2.154-review tile 8, Sean: "an eighth"), a real black head
+# right of a printed f, was refused `claimed_by:page_claim`. CAUSE (STAGED ADJUDICATE, `_mark_claims`): the detector drew a second, wide dynamicF box (/11: score 0.36, 4.25 spaces wide, the f AND the head)
+# and the page-wide pass read it as the dynamic; the head's one page stroke lies wholly inside it, so the dynamic "held" the head's whole ink. The guard "the head has a stem of its own" asked only the line
+# strokes inside the HEAD'S box -- and this head's stem (page stroke 3337, 57 px up from the head's top) begins where the box ends, so it is in no row of the head's own ink and the guard never fired.
+# THE RULE, as a musician says it: a stem standing on a head's ink is the note's, whether or not the head's box reaches it; a letter's own stem is the letter's. NEVER a head asked of a letter that a stem
+# stands on and the letter does not hold (most of it inside the letter's box). Joined by ink (the strokes' own extents), never by box. CONVENTION ASSUMED: a vertical stroke that stands end-on against a
+# head's blob and runs on beyond it is that head's stem; WHAT WOULD FALSIFY IT: a letter's own tall stroke ending on a head that Sean calls part of the letter (the 24-tile pieces have none).
+STEM_ON_HEAD_SLACK_PX = 2.0     # OURS: how near a stem's end stands to the head's blob to be ON it (the strokes are cut in one frame; NOT CONFIRMED beyond Litolff p6 and the r3 / r4 rows tested)
+
+
+def stems_standing_on_the_head(ev: Any, cell: Any, page_ink: Sequence[Sequence[Any]]) -> Set[int]:
+    """r7. The page strokes (any vertical stroke of the head's cell, read from every box's own ink there) that stand end-on against one of the head's own non-line strokes and run on past it, by the
+    strokes' extents (`[id, px, line, x0, y0, x1, y1]`, `STEM_ON_HEAD_SLACK_PX`). The head's own line strokes are not asked here (the caller's guard has them). Empty where the head's strokes carry no extent."""
+    from .record import Q, Scope
+    own = [e for e in page_ink or () if len(e) >= 7 and not e[2] and int(e[0]) >= 0]
+    if not own:
+        return set()
+    mine = {int(e[0]) for e in page_ink or ()}
+    sl = STEM_ON_HEAD_SLACK_PX
+    out: Set[int] = set()
+    for r in ev.rows(Q.GLYPH_STROKES, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        for s in (r.detail or {}).get("page_ink") or ():
+            if len(s) < 7 or not s[2] or int(s[0]) < 0 or int(s[0]) in mine or int(s[0]) in out:
+                continue
+            sx0, sy0, sx1, sy1 = float(s[3]), float(s[4]), float(s[5]), float(s[6])
+            for h in own:
+                hx0, hy0, hx1, hy1 = float(h[3]), float(h[4]), float(h[5]), float(h[6])
+                beside = sx0 <= hx1 + sl and sx1 >= hx0 - sl
+                end_on = (sy1 >= hy0 - sl and sy1 <= hy0 + sl + 1.0) or (sy0 <= hy1 + sl and sy0 >= hy1 - sl - 1.0)
+                if beside and end_on and (sy1 - sy0) > (hy1 - hy0):
+                    out.add(int(s[0]))
+                    break
     return out
 
 
