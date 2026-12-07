@@ -1,0 +1,151 @@
+{
+ "source": "library/_shared-records/lane-2.378-slices-20261203/brahms/p8 (saved 2026-12-03, commit 9aa15d8d1)",
+ "hairpin_bbox_page_px": [
+  4582.0,
+  4716.0,
+  5043.0,
+  4743.0
+ ],
+ "claim_rows": [
+  {
+   "id": "obs:136972",
+   "subject": "staff/8/1/2",
+   "value": [
+    [
+     10,
+     24
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     2
+    ]
+   ],
+   "owner_row": "obs:136879"
+  }
+ ],
+ "strokes": [
+  {
+   "subject": "glyph/8/1/2/10/375024",
+   "value": "horizontal",
+   "angle_deg": 0.8,
+   "bbox_page_px": [
+    4583.3,
+    4716.7,
+    4945.6,
+    4741.3
+   ],
+   "page_stroke": [
+    3546,
+    0.979,
+    1.0
+   ],
+   "named_by_hairpin": true
+  },
+  {
+   "subject": "glyph/8/1/2/10/375038",
+   "value": "blob",
+   "angle_deg": 30.8,
+   "bbox_page_px": [
+    4830.0,
+    4739.4,
+    4887.7,
+    4790.0
+   ],
+   "page_stroke": [
+    3720,
+    1.0,
+    1.0
+   ],
+   "named_by_hairpin": false
+  },
+  {
+   "subject": "glyph/8/1/2/10/375039",
+   "value": "curve",
+   "angle_deg": 73.3,
+   "bbox_page_px": [
+    4886.0,
+    4743.0,
+    4912.3,
+    4790.3
+   ],
+   "page_stroke": [
+    3758,
+    0.619,
+    1.0
+   ],
+   "named_by_hairpin": false
+  },
+  {
+   "subject": "glyph/8/1/2/10/375044",
+   "value": "vertical",
+   "angle_deg": 89.9,
+   "bbox_page_px": [
+    4940.3,
+    4484.0,
+    4945.6,
+    4820.0
+   ],
+   "page_stroke": [
+    4152,
+    0.981,
+    0.017
+   ],
+   "named_by_hairpin": false
+  },
+  {
+   "subject": "glyph/8/1/2/11/375000",
+   "value": "vertical",
+   "angle_deg": 89.9,
+   "bbox_page_px": [
+    4945.0,
+    4484.0,
+    4953.7,
+    4820.0
+   ],
+   "page_stroke": [
+    4152,
+    1.0,
+    0.033
+   ],
+   "named_by_hairpin": false
+  },
+  {
+   "subject": "glyph/8/1/2/11/375001",
+   "value": "horizontal",
+   "angle_deg": 2.4,
+   "bbox_page_px": [
+    4945.0,
+    4713.3,
+    5044.7,
+    4725.6
+   ],
+   "page_stroke": [
+    3783,
+    0.885,
+    0.976
+   ],
+   "named_by_hairpin": true
+  },
+  {
+   "subject": "glyph/8/1/2/11/375002",
+   "value": "horizontal",
+   "angle_deg": -1.4,
+   "bbox_page_px": [
+    4945.0,
+    4732.6,
+    5043.0,
+    4743.3
+   ],
+   "page_stroke": [
+    3784,
+    0.879,
+    1.0
+   ],
+   "named_by_hairpin": true
+  }
+ ]
+}
