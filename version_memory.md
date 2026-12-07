@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-07 -- ROADMAP 2.378 stages 6k + 6m LANDED OFF (Sean: "Fix the doubling then land"): `OMR_HAIRPIN_PAGE_INK`
+STAGED GATHER (hairpins read from page ink, 6k; one hairpin's ink filed once so no two rows name one page stroke, 6m). Merge of `lane-2.378-s6m` (16e36229d). Default OFF, not flipped; unset or 0 = old behaviour, explicit on enables (`test_default_off_and_only_an_explicit_on_enables`). 6k whole sample OFF vs ON: file unchanged, judged right->wrong 0 (311 + 263), red bars 125->125 / 92->92. 6m real gathers: Brahms p8 and Litolff p2 MusicXML byte-identical, 65 distinct page strokes each named by one row. Not verified: 6m on the whole sample; any Litolff page with hairpins; the owner staff of a between-staves hairpin is not decided. Landing measured nothing new.
+
 ## 2026-12-07 -- ROADMAP 2.386 round 10 LANDED ON (Sean: "Land it"): `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM`
 STAGED ADJUDICATE (`stem_group_ink.stands_a_hair_from_the_stem`, in `heads_on_this_stem`, `Q.STEM_DIRECTION`): a head whose own ink
 stands a hair from its stem's ink, level with it, stays on that stem; never over blank paper, never adds a head, writes no value.
