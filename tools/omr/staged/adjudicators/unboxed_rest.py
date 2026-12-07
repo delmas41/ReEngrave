@@ -246,6 +246,42 @@ def header_not_from_this_ink(ev: Evidence, d: Dict[str, Any]) -> Dict[str, Any]:
     return {**d, "left_of_header": bool(right and bb[0] < right), "header_known": bool(right) or not d.get("first_cell")}
 
 
+# ── ROADMAP 2.389 (c): a double sharp with no head beside it ─────────────────
+#
+# Flag `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`, default ON since 2026-12-06 (Sean: "Land with both on"); 0/false/no/off disables. RULE (as a musician says it): a double sharp is a small x standing just left of a notehead, at that
+# head's height. NEVER a mark alone in its bar with no head to its right, and never part of a rest's stroke. CAUSE (Brahms p23 glyph/23/1/2/4/19, Sean's
+# 24-tile sheet tile 2 "part of an eighth note rest"): the detector's `accidentalDoubleSharp` box (score 0.30) and a `noteheadBlackInSpace` box (0.38)
+# both stand on one eighth rest's ink; the unboxed-rest reader then abstains `claimed_by_another_class`. Nobody asked the double sharp's one
+# question -- is there a head for it? -- its nearest head (a flat between) lies 2.0 spaces to its right. The cut `DOUBLE_SHARP_HEAD_GAP_SP` is ours,
+# NOT CONFIRMED on a real double sharp page; a printed one stands well inside it (a flat's gap to its head on the same page: 0.25 spaces).
+DOUBLE_SHARP_ENV = "OMR_DOUBLE_SHARP_NEEDS_A_HEAD"
+DOUBLE_SHARP_HEAD_GAP_SP = 1.2
+DOUBLE_SHARP_HEAD_DY_SP = 1.0
+DOUBLE_SHARP_REASON = "double_sharp_has_no_head_beside"
+
+
+def double_sharp_needs_a_head_enabled() -> bool:
+    import os
+    return os.environ.get(DOUBLE_SHARP_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def accidental_has_no_head_beside(box, head_boxes, sp: float) -> bool:
+    """True where no box of `head_boxes` (`(x0, y0, x1, y1)`, page px) has its left edge between the accidental `box`'s right edge (less 0.3 sp) and
+    `DOUBLE_SHARP_HEAD_GAP_SP` spaces beyond it, with its vertical centre within `DOUBLE_SHARP_HEAD_DY_SP` of the box's. A head box lying mostly
+    inside the accidental's own box is the same ink, not a head beside it. Pure."""
+    x0, y0, x1, y1 = (float(v) for v in box)
+    cy = (y0 + y1) / 2.0
+    area = max(1e-9, (x1 - x0) * (y1 - y0))
+    for h in head_boxes:
+        hx0, hy0, hx1, hy1 = (float(v) for v in h)
+        ix, iy = min(x1, hx1) - max(x0, hx0), min(y1, hy1) - max(y0, hy0)
+        if ix > 0 and iy > 0 and ix * iy / area >= 0.3:
+            continue
+        if x1 - 0.3 * sp <= hx0 <= x1 + DOUBLE_SHARP_HEAD_GAP_SP * sp and abs((hy0 + hy1) / 2.0 - cy) <= DOUBLE_SHARP_HEAD_DY_SP * sp:
+            return False
+    return True
+
+
 def eighth_rest_under_box(ev: Evidence, box_bb, shaped=eighth_rest_shaped) -> Any:
     """The rest-shaped `Q.UNBOXED_REST_SHAPE` row in this glyph's own cell
     that this box stands on (covers by `WRONG_KIND_BOX_SHARE`), or None.
@@ -306,7 +342,7 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
         if q is not None:
             v = ev.verdict(q, subject=r.subject)
             if (v is not None and v.outcome is Outcome.DECIDED and v.value is True
-                    and (q != Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL or v.reason == "eighth_rest_shaped_ink")):
+                    and (q != Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL or v.reason in ("eighth_rest_shaped_ink", DOUBLE_SHARP_REASON))):
                 gave.append(r.subject.to_key())
                 continue
         stand.append(b)

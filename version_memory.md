@@ -9,6 +9,22 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-06 -- ROADMAP 2.389 round 3 LANDED ON (Sean: "Land with both on"): `OMR_SLASH_NO_PAPER`, `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`
+STAGED GATHER (`page_tremolo.read_page`: a slash is never a hollow head's rim or a tie arriving at one -- paper enclosed beside it,
+measured on the page as printed, not the staff-erased canvas) and STAGED ADJUDICATE (`family_precision`, `unboxed_rest`: a double
+sharp with no head beside it is not an accidental); STAGED EXPORT counts a refused slur as not written. Merge of `lane-2.389-r3`
+(d7bacfda0). Read on Litolff p4, Brahms p21 p23: slash claims on Litolff p4 2 -> 0 (Sean's half note and one inside a bass clef),
+one Brahms bar gains a real eighth rest, judged right->wrong 0. At the gate: flag rows ON, data-flow and ink-rules pages rebuilt,
+the tremolo gather skips the paper test on a page with no printed raster (test stubs), and the Litolff p7 tie test split in two --
+with the rule ON the s of an sf is no accidental and the two arcs beside it are ties. Fast tier on the merged tree: 12,145 passed.
+Not measured on a whole movement. Open: Sean's tile 2 (a notehead box on the top blob of an eighth rest).
+
+## 2026-12-04 -- ROADMAP 2.378 stage 6j landing: the check's open items worked down (261 -> 242), no flag
+STAGED derived checks only (`flow_map.py` follows the page-pass driver's late-bound call table; `claim_order_bench`/`claim_order_replay` marked `DERIVED_CHECK`; source-text tests made behavioural). Sean: "Land them". Merge conflict only in `docs/data-flow.md` (regenerated); the git merge silently dropped the branch's restored `KNOWN_GAPS` entry `DETAIL Q.DIRECTION_WORD.gate` (main had removed it, branch unchanged), re-added by hand. Fast tier 12128 passed 0 failed; `check` TOTAL 242. No gather.
+
+## 2026-12-04 -- ROADMAP 2.378 stage 6c (LANDED OFF, Sean: "Land them"): `OMR_BRACKET_OWN_INK` default OFF, a bracket or brace holds its own ink, read right after the barlines
+STAGED GATHER + the ADJUDICATE settle. New `bracket_ink.py` (`gather_bracket_claim`: the bracket branch of `gather_page_claims` lifted out, called from `gather.gather()` right after the barline claim and the page map; a companion row naming the mark's own page strokes; the header column's own-ink step finds them held), one guard in `gather_page_claims`, one condition in `stroke_owner._header_ink_claims`, `claim_order.BRACKET_ORDER_WITH` / `ranking()`, `page_pass.step_reader` / `written_names`, the replay learns the step, registries in `reach` / `wiring` / `flow_map`, `data-flow.md` regenerated. OFF = the old branch byte for byte. One-page replays on Brahms p8, p5 and Litolff p2, p4, p8: the switch changes no byte of the written file, judged right->wrong 0, claim tiles right->wrong 0, 14 page strokes column -> bracket. Sean's Brahms tile 12 is refused by shape and claimed by nobody today. FINDINGS "Stage 6c".
+
 ## 2026-12-03 -- manager session: ten lanes built OFF, three rulings, page reads (no landing)
 
 Nothing turned ON. Sean lifted the build-lane cap through Sunday 2026-12-06 (machine rules unchanged) and the four October
@@ -27,6 +43,16 @@ Measuring tool only (STAGED EXPORT over a saved record through `counted_marks.ta
 
 ## 2026-12-02 -- ROADMAP 2.384 landing: `OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE` default ON
 STAGED ADJUDICATE (`rhythm._hangs_from_local_line` in `adjudicate_notehead_is_a_whole_rest`; needs `OMR_WHOLE_REST_FROM_INK`, ON): a flat block standing alone by ink whose top edge is on one of the bar's own five lines and whose bottom is in the space below is a whole rest wherever it hangs. Sample (16 pages): Litolff rests +3 / quarters -3 (Sean's tiles 1, 3, 19; the contrabass copy of tile 1 is the fourth changed note), Brahms unchanged, red bars 131 -> 128, judged right->wrong 0. Owed: tile 2 (double-sharp box over an eighth rest, claim order), f-pieces to 2.383.
+
+## 2026-12-04 -- ROADMAP 2.378 stages 6g and 6h landing: `OMR_GATHER_LEDGER_EARLY` default ON
+
+Sean: *"Land both on"*. 6g (STAGED GATHER, `page_pass.py`, `gather.py`): the slur trace, the arc claim, the wedge read and the hairpin claim are now called through the
+one page-wide driver on their own lines (`run_early`), and the arc and hairpin claims go on the running ledger as they are filed; no reader function changed, nothing reads the
+ledger yet. `OMR_GATHER_LEDGER_EARLY` reads its default like `OMR_GATHER_LEDGER` (an explicit 0/false/no/off/empty disables). Proof from the lane (not re-measured at landing): OFF
+against ON on Brahms p8 and Litolff p2, record row for row identical and MusicXML byte-identical (one timing field differs on Litolff). 6h (replay): the bench pages were re-saved
+(`library/_shared-records/lane-2.378-slices-20261203/`); the replay names its slice set and says CANNOT TELL. Landing: both lane branches merged clean; flag row, docstrings, the
+default test and `docs/data-flow.md` updated; one stale `wiring.KNOWN_GAPS` entry (`DETAIL Q.DIRECTION_WORD.gate`) removed, the check no longer reports it as a gap. OPEN: the re-read
+is not row-equal on the new Litolff p4 slice for `cv_claimed_register:claimed_area:clef` and `cv_page_arcs:page_arc` (not traced); the hairpin claim rows name no page strokes.
 
 ## 2026-12-03 -- ROADMAP 2.378 stage 5 landing: `OMR_WORD_OWN_INK` default ON
 
@@ -7127,3 +7153,6 @@ STAGED ADJUDICATE (`symbol_size.py`; a rest's value from how tall its ink stands
 
 ## 2026-12-02 -- ROADMAP 2.381 landing: note length from its own ink, two flags ON (`OMR_CHORD_STEM_COUNT`, `OMR_UNSEEN_STEM_IS_A_GUESS`)
 STAGED ADJUDICATE (`beam_strokes.chord_stem_with_tip`, `rhythm._with_unseen_stem_guess`; a chord's one long stem is every head's stem for its length; a filled-head quarter read with no stem seen is written blue with the eighth beside it, value unchanged). Lane measure on 23 pages: Brahms notes +4, 4 quarters -> blue eighths, Litolff 23 plain -> blue; judged right->wrong 0. No new gather at landing. Owed: stems cut by the bar crop, stems claimed as accidentals, "thick at the stem", ~15 newly blue marks that are not notes. Tests pinned: the 2.381 file's off-path tests set the flags to 0.
+
+## 2026-12-06 -- ROADMAP 2.378 stage 6c: `OMR_BRACKET_OWN_INK` default ON
+STAGED GATHER (`bracket_ink.enabled`; a bracket or brace holds its own ink, read right after the barlines, the header column takes what is left). Sean said Yes 2026-12-04. Whole frozen sample (Litolff 8 pages, Brahms 8 pages) gather OFF vs ON: exported file unchanged on both plates, judged right->wrong 0 of 311 and 263, red bars 125->125 and 92->92. Unset now means ON; 0/false/no/off/empty restores the old behaviour. Landing measured nothing new.

@@ -1,0 +1,55 @@
+THE REPLAY (stage 4b): header pass re-read on brahms p8; control and arms
+arm reread: header rows 1097 saved / 1176 re-read; NOT equal: cv_claimed_register:claimed_area:clef, cv_claimed_register:claimed_area:leading_column, cv_key_object:claimed_area:key_signature, cv_key_signature_claim:claimed_area:key_signature, cv_page_arcs:page_arc:, cv_page_claims:claimed_area:page_claims, cv_page_claims:claimed_area:word; exported file DIFFERS from the saved one; re-read 79 s
+arm env: header rows 1097 saved / 1181 re-read; NOT equal: cv_claimed_register:claimed_area:clef, cv_claimed_register:claimed_area:leading_column, cv_key_object:claimed_area:key_signature, cv_key_signature_claim:claimed_area:key_signature, cv_page_arcs:page_arc:, cv_page_claims:claimed_area:bracket, cv_page_claims:claimed_area:page_claims, cv_page_claims:claimed_area:word; exported file DIFFERS from the saved one; re-read 78 s
+(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; only a line whose two sides name different claimants is a change of owner)
+
+claim-order bench: brahms page 8 (ownership order only; not the reading order)
+  order saved                              the default   [39 s]
+  order reread                             the default   [122 s]
+  order env                                the default   [120 s]
+
+reread  against  saved
+  WRITTEN FILE: words +1
+    words        gained   unread note   page 8, system 1, staff 10, bar 4   glyph/8/1/10/4/3
+  INK THAT CHANGED OWNER: 876 of 3009 page strokes  (accidental_ink (1 owners) -> accidental_ink (1 owners): 8; column (1 owners) -> column (1 owners): 4; column -> unclaimed: 2; dynamic_text_box -> word: 11; head_ledger (2 owners) -> head_ledger (2 owners): 328; head_ledger (3 owners) -> head_ledger (3 owners): 18; key_claim (1 owners) -> key_claim (1 owners): 98; key_object (1 owners) -> key_object (1 owners): 2; mark_dot_box -> word: 3; page_heads (1 owners) -> page_heads (1 owners): 14; tremolo (1 owners) -> tremolo (1 owners): 4; unclaimed -> word: 18; word (1 owners) -> word (1 owners): 361; word -> mark_dot_box: 1; word -> refused_claims: 1; word -> unclaimed: 3)
+    of them: between two readings of ONE mark 848, between two DIFFERENT marks 4, to or from a state (contested, unclaimed) 24
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 852 page strokes (contested 0, refused 0); witnesses settled to one owner 852, left open or refused 0
+    two different marks: 166 page strokes (contested 19, refused 6)
+  PAGE STROKES WHERE CLAIMANTS MEET, under reread:
+    one mark read twice: 862 page strokes (contested 0, refused 0); witnesses settled to one owner 862, left open or refused 0
+    two different marks: 168 page strokes (contested 19, refused 6)
+    page stroke 354    column -> unclaimed
+    page stroke 359    column (1 owners) -> column (1 owners)
+    page stroke 371    column -> unclaimed
+    page stroke 378    column (1 owners) -> column (1 owners)
+    page stroke 396    word (1 owners) -> word (1 owners)
+    page stroke 403    word (1 owners) -> word (1 owners)
+    page stroke 408    word (1 owners) -> word (1 owners)
+    page stroke 412    word (1 owners) -> word (1 owners)
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+env  against  saved
+  WRITTEN FILE: words +1
+    words        gained   unread note   page 8, system 1, staff 10, bar 4   glyph/8/1/10/4/3
+  INK THAT CHANGED OWNER: 880 of 3009 page strokes  (accidental_ink (1 owners) -> accidental_ink (1 owners): 8; column (1 owners) -> column (1 owners): 2; column -> bracket: 6; column -> unclaimed: 2; dynamic_text_box -> word: 11; head_ledger (2 owners) -> head_ledger (2 owners): 328; head_ledger (3 owners) -> head_ledger (3 owners): 18; key_claim (1 owners) -> key_claim (1 owners): 98; key_object (1 owners) -> key_object (1 owners): 2; mark_dot_box -> word: 3; page_heads (1 owners) -> page_heads (1 owners): 14; tremolo (1 owners) -> tremolo (1 owners): 4; unclaimed -> word: 18; word (1 owners) -> word (1 owners): 361; word -> mark_dot_box: 1; word -> refused_claims: 1; word -> unclaimed: 3)
+    of them: between two readings of ONE mark 846, between two DIFFERENT marks 10, to or from a state (contested, unclaimed) 24
+  PAGE STROKES WHERE CLAIMANTS MEET, under saved:
+    one mark read twice: 852 page strokes (contested 0, refused 0); witnesses settled to one owner 852, left open or refused 0
+    two different marks: 166 page strokes (contested 19, refused 6)
+  PAGE STROKES WHERE CLAIMANTS MEET, under env:
+    one mark read twice: 862 page strokes (contested 0, refused 0); witnesses settled to one owner 862, left open or refused 0
+    two different marks: 163 page strokes (contested 19, refused 6)
+    page stroke 329    column -> bracket
+    page stroke 335    column -> bracket
+    page stroke 354    column -> unclaimed
+    page stroke 358    column -> bracket
+    page stroke 359    column -> bracket
+    page stroke 369    column -> bracket
+    page stroke 371    column -> unclaimed
+    page stroke 378    column -> bracket
+  SEAN'S JUDGED MARKS: 4 of his answered marks are on this page: right->wrong 0, right->lost 0, wrong->right 0, unwritten->wrong 0, unwritten->right 0
+  SEAN'S CLAIM TILES: none of Sean's answered claim tiles are on this page (nothing is agreed or disagreed)
+
+outputs: out/lane-report/s6c/replay/brahms8
