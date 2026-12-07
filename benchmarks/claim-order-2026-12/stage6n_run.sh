@@ -23,6 +23,7 @@ for page in b8; do
         --cell-map "$LIB/cell-maps" --out "$OUT/$page.$arm.record.json" --musicxml "$OUT/$page.$arm.musicxml" > "$OUT/gather.$page.$arm.log" 2>&1
     rc=$?
     rmdir "$LOCK"                                            # released the moment this gather ends (our own mkdir made it)
+    [ "$arm" = off ] && sleep 180
     echo "rc=$rc released $(date +%T) ($page $arm)" | tee -a "$OUT/status.txt"
   done
 done

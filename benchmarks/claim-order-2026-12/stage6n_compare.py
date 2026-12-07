@@ -60,6 +60,7 @@ def main() -> None:
             xml[a] = (D / ("%s.%s.musicxml" % (tag, a))).read_text()
             rec = json.loads((D / ("%s.%s.record.json" % (tag, a))).read_text())["record"]
             boxes[a] = {k: v for k, v in LR.glyph_boxes(rec["observations"]).items() if v["page"] == page}
+        print("  <wedge> elements in the file: OFF %d | ON %d" % (xml["off"].count("<wedge "), xml["on"].count("<wedge ")))
         same = xml["off"] == xml["on"]
         print("  musicxml: OFF %d bytes sha %s | ON %d bytes sha %s | %s" % (len(xml["off"]), hashlib.sha256(xml["off"].encode()).hexdigest()[:12],
                                                                          len(xml["on"]), hashlib.sha256(xml["on"].encode()).hexdigest()[:12], "BYTE-IDENTICAL" if same else "DIFFERENT"))
