@@ -556,7 +556,7 @@ Every stroke on the page, before it is any mark; who owns each stroke.
 - **hands on** (facts): `cell_ink_pieces`, `glyph_strokes`, `ink`, `page_stroke`, `stroke`, `stroke_owner`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_stroke_owner` -> `stroke_owner`
-- **read by GATHER** (1): `gather.py:gather_clef_pagewide`
+- **read by GATHER** (2): `gather.py:gather_clef_pagewide`, `gather.py:hairpin_page_strokes`
 - **read by ADJUDICATE** (30): `adjudicators/claim_final.py:entry`, `adjudicators/family_precision.py:_cell_owner_verdict`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_whole_rest_ink_not_a_block_refusal`, `adjudicators/ink_consult.py:owner_verdict`, `adjudicators/notehead_precision.py:_claimed_by_a_whole_rest`, `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed` +22 more
 - **read by EVALUATE** (1): `consequences.py:_missed_rest_witness`
 - **read by EXPORT** (1): `export.py:_stroke_owner_census`
@@ -1878,9 +1878,10 @@ Which edition and movement this is; scanned or engraved.
 - `stroke` filed by: GATHER `gather.py:gather_stroke_map`
 - `stroke` abstained by (not a producer): `gather.py:gather_stroke_map`
 - `stroke` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stem_direction`, `adjudicate_stem_value`, `adjudicate_stroke_owner`
+- `stroke` read by GATHER: `gather.py:hairpin_page_strokes`
 - `stroke` read by ADJUDICATE: `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/stem_value.py:_ink_join_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
 - `stroke` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/rhythm.py:_with_page_stem`, `gather.py:hairpin_page_strokes`
+- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/rhythm.py:_with_page_stem`
 - `stroke` belongs to: `--mark ink`
 
 ### `stroke_owner` (Q.STROKE_OWNER) -- LIVE

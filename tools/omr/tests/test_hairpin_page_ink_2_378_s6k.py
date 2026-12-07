@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 6k -- A HAIRPIN SAYS WHICH INK ON THE PAGE IS ITS OWN (STAGED GATHER; flag `OMR_HAIRPIN_PAGE_INK`, default OFF).
+"""ROADMAP 2.378 stage 6k -- A HAIRPIN SAYS WHICH INK ON THE PAGE IS ITS OWN (STAGED GATHER; flag `OMR_HAIRPIN_PAGE_INK`, default ON since 2026-12-07).
 
 The rule, as a musician says it: a hairpin is two thin straight lines that meet at a point; the ink along those two lines is the hairpin's, and the claim names that ink on the
 page. NEVER the ink of a stem, barline or slur that crosses an arm.
@@ -107,9 +107,10 @@ class TestTheLedgerHoldsThem:
 
 
 class TestTheFlag:
-    def test_default_off_and_only_an_explicit_on_enables(self, monkeypatch):
+    def test_default_on_and_an_explicit_off_disables(self, monkeypatch):
+        """ROADMAP 2.378 stage 6k+6m went default ON 2026-12-07 (Sean: "Yes, turn on")."""
         monkeypatch.delenv(G.HAIRPIN_PAGE_INK_ENV, raising=False)
-        assert G.hairpin_page_ink_enabled() is False
-        for v, want in (("1", True), ("true", True), ("0", False), ("", False), ("off", False)):
+        assert G.hairpin_page_ink_enabled() is True
+        for v, want in (("1", True), ("true", True), ("0", False), ("", False), ("off", False), ("no", False), ("false", False)):
             monkeypatch.setenv(G.HAIRPIN_PAGE_INK_ENV, v)
             assert G.hairpin_page_ink_enabled() is want

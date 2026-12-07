@@ -15418,8 +15418,8 @@ HAIRPIN_PAGE_INK_ENV = "OMR_HAIRPIN_PAGE_INK"
 
 
 def hairpin_page_ink_enabled() -> bool:
-    """`OMR_HAIRPIN_PAGE_INK` (ROADMAP 2.378 stage 6k), default OFF (an explicit 1/true/yes/on enables): the hairpin claim row also names the PAGE strokes its arm strokes are."""
-    return os.environ.get(HAIRPIN_PAGE_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HAIRPIN_PAGE_INK` (ROADMAP 2.378 stage 6k), default ON since 2026-12-07 (an explicit 0/false/no/off/empty disables): the hairpin claim row also names the PAGE strokes its arm strokes are."""
+    return os.environ.get(HAIRPIN_PAGE_INK_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def hairpin_page_strokes(log: Log, home: Tuple[int, int, int], strokes: Sequence[Sequence[int]]) -> Tuple[List[int], List[List[int]]]:
@@ -15482,7 +15482,7 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
     arms (`hairpin_reach.claim_strokes`). A stem or barline crossing an arm keeps its ink. A read whose arms run along no filed stroke is an
     abstention, counted. Files rows only; `adjudicators/stroke_owner._hairpin_claims` is the one consumer of `[[cell, ordinal]]`.
 
-    ROADMAP 2.378 stage 6k (flag `OMR_HAIRPIN_PAGE_INK`, default OFF): the row ALSO carries `page_strokes`, the page stroke each claimed arm stroke lies on (the link
+    ROADMAP 2.378 stage 6k (flag `OMR_HAIRPIN_PAGE_INK`, default ON since 2026-12-07): the row ALSO carries `page_strokes`, the page stroke each claimed arm stroke lies on (the link
     `gather_stroke_map` filed, read from the stroke's row), in the arc claim's field, so the running ledger holds the hairpin's ink under `hairpin`. Which cell strokes are
     claimed does not change. An arm stroke with no link is named in `page_strokes_unlinked` and counted (`no_page_link`), never guessed; a row with no linked stroke
     carries `page_strokes: []` (the ledger counts it among its unplaced rows).

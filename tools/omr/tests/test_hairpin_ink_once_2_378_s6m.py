@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 6m -- A HAIRPIN'S INK IS FILED ONCE (STAGED GATHER; flag `OMR_HAIRPIN_PAGE_INK`, default OFF).
+"""ROADMAP 2.378 stage 6m -- A HAIRPIN'S INK IS FILED ONCE (STAGED GATHER; flag `OMR_HAIRPIN_PAGE_INK`, default ON since 2026-12-07).
 
 The rule, as a musician says it: a hairpin is one mark, so its ink is named once, however many staves' crops cut it; never the same ink under two claims. A wedge between two
 staves is NOT given to either staff here (its owner is ADJUDICATE's, its notes ROADMAP 2.223's): both staves stay on the row as candidates.
