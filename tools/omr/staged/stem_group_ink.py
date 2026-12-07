@@ -83,6 +83,54 @@ def _claimed_upright_touches(strokes: Sequence[BS.StrokeView], head_box: Sequenc
     return any(v.kind in ("owned", "contested") and v.length >= BS.SHORT_STEM_SPACES and any(j in reach for j, _c in v.touches) for v in strokes)
 
 
+# ── ROADMAP 2.386 r10 (flag `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM`, default OFF): A HEAD A HAIR FROM THE STEM IS NOT SHOWN TO BE OFF IT ───────────
+#
+# CAUSE (Litolff p16 16/1/8/8, glyph 0, the bottom head of a three-note chord on ledger lines, a real G3 by the crop; found by the frozen read after r9's
+# landing): the printed head and the printed stem are ONE piece of ink on the page (checked on the page's binary: one connected component). The stroke map
+# cuts a merged Litolff head from its stem and leaves a 1-2 px sliver between the head's body (stroke 6, 0.12 sp from the stem) and the stem's own stroke
+# (stroke 7), so the two do not "touch" in the map. `beam_strokes.stems_by_ink` bridges a hair of paper like that (0.35 sp) -- but not for a stroke longer
+# than a stem's usual 8 sp ("only the ink's own contact with the head makes it one, never a bridge"), and this chord's stem is 8.125 sp (G3 to C5 on one
+# stem). So the head's ink finds no stem, `heads_on_this_stem` read "no upright touches its ink" as "not on this stem" and dropped it; the group (the chord's
+# two other heads) then ran past its foot the other way ("down" for a stem that rises), the chord split in two voices, and the bottom head took no stem value.
+# Process lesson: `heads_on_this_stem` took the stroke map's "no contact" for a measurement of the ink, and a map that cuts a head from its stem by a sliver
+# cannot say that; the drop test needs the same hair `stems_by_ink` allows, with the length guard (which is about FINDING a stem, not about whether a head
+# stands on one) left out.
+#
+# THE RULE, as a musician says it: a head that stands against the stem, a hair from its ink, is on that stem. It is not shown to be off it because the
+# scan left a thread of paper between them.
+# NEVER: not over blank paper (a head whose ink stands further than a hair from the stem, or not level with it, is dropped as before); nothing is added to
+# any group a head's own ink or the stem's has not already put there (it only keeps a head the r9 rule would drop); it writes no value and moves no direction
+# by itself -- it only leaves the box group as the boxes made it, where the ink search could not tell. The 0.35 sp is `beam_strokes.ONE_STEM_BRIDGE_MAX_GAP_SPACES`
+# (two plates: it NARROWS ONLY, i.e. here keeps a head, never drops one).
+ENV_HAIR = "OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM"
+
+
+def hair_enabled() -> bool:
+    """`OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM` (ROADMAP 2.386 r10), default OFF (1/true/yes/on). ADJUDICATE (`Q.STEM_DIRECTION`)."""
+    return os.environ.get(ENV_HAIR, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def stands_a_hair_from_the_stem(strokes: Sequence[BS.StrokeView], head_box: Sequence[float], stem_pieces: Set[int]) -> bool:
+    """Does the ink of the head at `head_box` (its own strokes, `beam_strokes._head_ink_ordinals`) stand within a hair of one of the stem's pieces, level
+    with it? The same hair and the same 'level' `beam_strokes._bridged` uses to find a stem; no stroke length guard."""
+    own = BS._head_ink_ordinals(strokes, head_box)
+    ink = [s.box for s in strokes if s.ordinal in own]
+    if not ink:
+        return False
+    hh = float(head_box[3])
+    for s in strokes:
+        if s.ordinal not in stem_pieces or s.kind != "vertical":
+            continue
+        sp = s.space_px if s.space_px > 0 else 1.0
+        for b in ink:
+            if min(s.box[1] + s.box[3], b[1] + b[3]) - max(s.box[1], b[1]) < 0.4 * min(hh, b[3]):
+                continue                                    # not level with the head's ink
+            gap = max(0.0, max(s.box[0], b[0]) - min(s.box[0] + s.box[2], b[0] + b[2]))
+            if gap <= BS.ONE_STEM_BRIDGE_MAX_GAP_SPACES * sp:
+                return True
+    return False
+
+
 def heads_on_this_stem(strokes: Sequence[BS.StrokeView], head_box: Sequence[float],
                        group: Sequence[Tuple[object, Sequence[float]]]) -> Optional[List[object]]:
     """Of `group` ([(key, head box)], the heads the finder's stem box overlaps, this head among them), the keys of those whose ink holds THIS head's
@@ -100,7 +148,8 @@ def heads_on_this_stem(strokes: Sequence[BS.StrokeView], head_box: Sequence[floa
             keep.append(key)
             continue
         theirs, why_g = _stems_of(strokes, box)
-        if theirs & mine or (not theirs and why_g == "several_stems") or (not theirs and _claimed_upright_touches(strokes, box)):
+        if theirs & mine or (not theirs and why_g == "several_stems") or (not theirs and _claimed_upright_touches(strokes, box)) \
+                or (not theirs and hair_enabled() and stands_a_hair_from_the_stem(strokes, box, mine)):
             keep.append(key)
         else:
             dropped = True
