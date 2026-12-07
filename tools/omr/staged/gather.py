@@ -15469,6 +15469,51 @@ def hairpin_page_ink_fields(log: Log, per_staff: Dict[Tuple[int, int, int], List
     return out
 
 
+def hairpin_claim_rows(wedge_subject: Any, per_staff: Dict[Tuple[int, int, int], List[List[int]]], extras: Dict[Tuple[int, int, int], Dict[str, Any]],
+                       shares: Dict[Tuple[int, int, int], List[float]], px_tot: Dict[Tuple[int, int, int], Dict[str, int]],
+                       crossings: Dict[Tuple[int, int, int], List[List[Any]]], *, staff_above_on: bool, page_ink_on: bool
+                       ) -> Tuple[List[Tuple[Tuple[int, int, int], List[List[int]], Dict[str, Any]]], int, bool]:
+    """ROADMAP 2.378 stage 6n: the claim rows ONE hairpin is filed as, `([(staff, value, fields), ...], rows folded away, filed-for-no-staff-above)`.
+
+    CAUSE (stage 6m named it, stage 6n measures it): the claim is filed per staff because the arm strokes are CELL strokes, `[cell, ordinal]` of each staff's own padded crop, and the
+    staff below's crop cuts the wedge's arms into strokes its own readers would otherwise take for beams and stems (`stroke_owner._hairpin_claims` reads them per cell). The second row
+    was never a second hairpin: it is the staff below's list of ITS strokes. Flag OFF the rows are exactly today's, one per staff. ON (`OMR_HAIRPIN_STAFF_ABOVE`, a wedge met by two
+    staves' crops) there is ONE row, on the staff above (`hairpin_row_staff_above`), whose `also` carries the strokes (and shares, pixels, crossings) of each other staff's crop under
+    that staff's `page/system/staff`; `stroke_owner._hairpin_claims_folded` gives them to the staff below's cells exactly as its own row did. A wedge the staff above's crop cut
+    no stroke of keeps today's rows and is returned as not filed for a staff above (counted by the caller): never given to the staff below, never dropped."""
+    def own(h: Tuple[int, int, int]) -> Dict[str, Any]:
+        return {"pixels": dict(sorted(px_tot[h].items())), "crossings": crossings.get(h, [])} if h in px_tot else {}
+    fold = hairpin_row_staff_above(wedge_subject, per_staff) if staff_above_on else None
+    homes = sorted(per_staff)
+    if fold is None or len(homes) < 2:
+        rows = [(h, per_staff[h], {"own": own(h), "page_extra": extras.get(h, {}), "n_strokes": len(per_staff[h])}) for h in homes]
+        return rows, 0, bool(staff_above_on and fold is None)
+    page_extra = hairpin_folded_page_fields(extras, homes, fold) if page_ink_on else {"staves": [list(x) for x in homes]}
+    also = {"%d/%d/%d" % h: dict(strokes=per_staff[h], shares=shares[h], **own(h)) for h in homes if h != fold}
+    return [(fold, per_staff[fold], {"own": dict(own(fold), also=also), "page_extra": page_extra, "n_strokes": sum(len(g) for g in per_staff.values())})], len(homes) - 1, False
+
+
+def hairpin_row_staff_above(wedge_subject: Any, per_staff: Dict[Tuple[int, int, int], Any]) -> Optional[Tuple[int, int, int]]:
+    """ROADMAP 2.378 stage 6n (flag `OMR_HAIRPIN_STAFF_ABOVE`): the staff a hairpin is filed FOR -- the staff above it, `(page, system, staff)`, or None.
+
+    A hairpin sits under its staff and is owned by the staff above it (page-facts; Sean 2026-10-31, 2026-11-02, 2026-12-07). `cv_hairpins` reads a wedge in the band UNDER one staff's
+    bottom line, measured on the page's own ink (`staff_bottom_line_page`, `band_offset_spaces`), and files the `Q.WEDGE_BOX` row on that staff: the wedge row's own subject IS the
+    staff above. It is the answer only where that staff's crop cut arm strokes of the wedge (it is in `per_staff`); where only the staff BELOW's crop did, None is returned and
+    today's rows stand -- a wedge is never given to the staff below, and never dropped."""
+    home = (int(wedge_subject.page), int(wedge_subject.system), int(wedge_subject.staff))
+    return home if home in per_staff else None
+
+
+def hairpin_folded_page_fields(extras: Dict[Tuple[int, int, int], Dict[str, Any]], homes: Sequence[Tuple[int, int, int]], fold: Tuple[int, int, int]) -> Dict[str, Any]:
+    """ROADMAP 2.378 stage 6n: the page-ink fields of the ONE row of a folded hairpin -- `page_strokes` (the union `hairpin_page_ink_fields` named on its first row), every staff's
+    unlinked arm strokes, and the `staves` the wedge's crops met."""
+    out: Dict[str, Any] = {"page_strokes": list(extras[homes[0]].get("page_strokes") or ()), "staves": [list(x) for x in homes]}
+    unlinked = [u for h in homes for u in (extras.get(h, {}).get("page_strokes_unlinked") or ())]
+    if unlinked:
+        out["page_strokes_unlinked"] = unlinked
+    return out
+
+
 def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
                          stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]],
                          detections: Optional[Dict[str, List[Any]]] = None) -> Dict[str, int]:
@@ -15493,6 +15538,9 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
     if not HR.enabled() or not stroke_cells:
         return counts
     page_ink_on = hairpin_page_ink_enabled()                  # ROADMAP 2.378 stage 6k
+    staff_above_on = HR.staff_above_enabled()                 # ROADMAP 2.378 stage 6n
+    if staff_above_on:
+        counts.update(folded_rows=0, staff_above_not_filed=0)
     if page_ink_on:
         counts.update(page_strokes=0, no_page_link=0, rows_no_page_stroke=0)
     by_cell: Dict[Tuple[int, int, int, int], Any] = {}
@@ -15555,10 +15603,14 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                             owner_row=r.id, owner_glyph=ws.to_key())
                 continue
             extras = hairpin_page_ink_fields(log, per_staff) if page_ink_on else {}       # ROADMAP 2.378 stage 6m: one wedge, its page ink named on ONE row
-            for home, got in sorted(per_staff.items()):
+            filed, folded, not_filed = hairpin_claim_rows(r.subject, per_staff, extras, shares, px_tot, crossings, staff_above_on=staff_above_on, page_ink_on=page_ink_on)
+            if staff_above_on:
+                counts["folded_rows"] += folded
+                counts["staff_above_not_filed"] += 1 if not_filed else 0
+            for home, got, fields in filed:
                 counts["rows"] += 1
-                counts["strokes"] += len(got)
-                page_extra: Dict[str, Any] = extras.get(home, {})
+                counts["strokes"] += fields["n_strokes"]
+                page_extra: Dict[str, Any] = fields["page_extra"]
                 if page_ink_on:
                     counts["page_strokes"] += len(page_extra.get("page_strokes") or ())
                     counts["no_page_link"] += len(page_extra.get("page_strokes_unlinked") or ())
@@ -15567,7 +15619,7 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                             owner_row=r.id, owner_glyph=r.subject.to_key(), unit="ink", scope="page_hairpin", standing="READ",
                             source="wedge_box", kind=r.value, bbox_page_px=[float(v) for v in bb], shares=shares[home],
                             cover_min=HR.ON_ARMS_SHARE_MIN,
-                            **({"pixels": dict(sorted(px_tot[home].items())), "crossings": crossings.get(home, [])} if home in px_tot else {}),
+                            **fields["own"],
                             **page_extra)
     return counts
 
