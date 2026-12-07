@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-07 -- ROADMAP 2.383 round 7 LANDED ON (Sean: "Land with both on"): `OMR_INK_GATE_NAMED_INK`, `OMR_INK_GATE_MORE_DECIDERS`
+STAGED ADJUDICATE (`ink_owner.ask`, `family_precision`, `notehead_precision`, `unboxed_rest`): the dynamic, articulation, ledger,
+tuplet-marker and arpeggiato deciders ask the one ink gate; the gate reads a word by the letters it names, never its rectangle; a
+head asks a read dynamic letter's ink; a stem standing on a head's ink is the note's whether or not the head's box reaches it
+(round 7, convention assumed). Merge of `lane-2.383-r7` (1eacfcb01). 16-page read: judged right->wrong 0 on both plates; Litolff
+three false notes become rests, red bars 121 -> 121; Brahms two false notes removed, +4 notes, +3 accidentals, red bars 89 -> 87.
+Not looked at on the print: the four gained Brahms notes, the Litolff plain/blue switches.
+
 ## 2026-12-07 -- ROADMAP 2.386 round 10 LANDED ON (Sean: "Land it"): `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM`
 STAGED ADJUDICATE (`stem_group_ink.stands_a_hair_from_the_stem`, in `heads_on_this_stem`, `Q.STEM_DIRECTION`): a head whose own ink
 stands a hair from its stem's ink, level with it, stays on that stem; never over blank paper, never adds a head, writes no value.

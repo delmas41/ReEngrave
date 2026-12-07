@@ -1730,10 +1730,10 @@ def _refused_by_a_human(ev: Evidence, detail: Dict[str, Any]
     quantity=Q.LEDGER_IS_NOT_A_LEDGER,
     composed_from=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING,
                    Q.CELL_STAFF_SPACE, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER),
+                   Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.CELL_STAFF_SPACE,
-           Q.HUMAN_BOX_VERDICT, Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER),
+           Q.HUMAN_BOX_VERDICT, Q.GLYPH_BAND_DISTANCE, Q.LEDGER_INK_UNDER, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.CLAIMED_AREA),
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("ledgerLine",),
     reasons=HUMAN_REFUSAL_REASONS + ("inside_the_staff", "on_a_staff_line",
@@ -1786,6 +1786,9 @@ def adjudicate_ledger_is_not_a_ledger(ev: Evidence) -> Ruling:
     cf_row = _ledger_finding(ev, "ledger", box_row)       # ROADMAP 2.277 / 2.284 r5 (the ONE consult under OMR_PAGE_LEDGER_OWNS): claimed ink is final
     if cf_row is not None:
         return _rest_claim_final_refusal(cf_row, box_row, detail)
+    gate = _ink_owner_gate_more(ev, "ledger", detail)           # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
+    if gate is not None:
+        return gate
 
     # ⚠️⚠️ THE ORDER, 3.4g-2, AND WHY. Human (above) -> POSITION (inside the
     # band, then on an outer line: need nothing but the staff) -> SHAPE (tall,
@@ -2049,7 +2052,8 @@ def _ink_owner_gate(ev: Evidence, family: str, box_row: Any, detail: Dict[str, A
         return None
     claims = ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=box_row.subject)   # every page claim filed on its page, staff or cell
     got = _IO.ask(ev, box_row, family, claims, strokes_of=lambda s: ev.rows(Q.GLYPH_STROKES, subject=s),
-                  refused_as_head=lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s))
+                  refused_as_head=((lambda s: None) if family == "ledger" else      # the ledger decider runs BEFORE the head decider (adjudicate.ORDER): no head verdict yet; a head claim is its own kind there
+                                   (lambda s: ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=s))))
     if not got:
         return None
     if got.get("set_aside"):
@@ -2061,6 +2065,16 @@ def _ink_owner_gate(ev: Evidence, family: str, box_row: Any, detail: Dict[str, A
     r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=d)
     return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
                            band=None, would_choose=(True,))
+
+
+def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.383 (flag `OMR_INK_GATE_MORE_DECIDERS`, default OFF: None, nothing read): the dynamic, articulation, ledger, tuplet-marker and arpeggiato
+    deciders ask THE ONE GATE exactly as the head, rest and accidental deciders do (`_ink_owner_gate`: same call, same refusal wording, the owner named in
+    the detail). Asked AFTER the register's own consult, so a claim the register already ruled on is its answer and is never asked twice."""
+    from .. import ink_owner as _IO
+    if not _IO.more_asked():
+        return None
+    return _ink_owner_gate(ev, family, _glyph_box_row(ev), detail)
 
 
 @decision(
@@ -2331,10 +2345,10 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
 @decision(
     quantity=Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO,
     composed_from=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE, Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA, Q.STROKE_OWNER),
+                   Q.GLYPH_BAND_DISTANCE, Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
-           Q.GLYPH_BAND_DISTANCE, Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA, Q.STROKE_OWNER, Q.UNBOXED_REST_SHAPE),
+           Q.GLYPH_BAND_DISTANCE, Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA, Q.STROKE_OWNER, Q.UNBOXED_REST_SHAPE, Q.GLYPH_STROKES, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("arpeggiato",),
     reasons=_human_only_reasons(Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO)
@@ -2359,6 +2373,9 @@ def adjudicate_arpeggiato_is_not_an_arpeggiato(ev: Evidence) -> Ruling:
     cf_row = _ledger_finding(ev, "arpeggiato")          # ROADMAP 2.277 / 2.284 r5 (the ONE consult under OMR_PAGE_LEDGER_OWNS): claimed ink is final
     if cf_row is not None:
         return _rest_claim_final_refusal(cf_row, None, detail)
+    gate = _ink_owner_gate_more(ev, "arpeggiato", detail)       # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
+    if gate is not None:
+        return gate
     # ROADMAP 2.339 (OMR_QUARTER_REST_BOXED_AS_OTHER, default ON): an arpeggiato box standing on ink with a quarter rest's shape, alone in
     # the staff, is not an arpeggio. NEVER a real arpeggio: a wavy line standing immediately left of a chord (`quarter_rest_shaped` keeps
     # the 2.99 head-beside guard). The 2.99 ink reader then reads the rest.
@@ -2505,10 +2522,10 @@ def adjudicate_arc_is_not_an_arc(ev: Evidence) -> Ruling:
 @decision(
     quantity=Q.DYNAMIC_IS_NOT_A_DYNAMIC,
     composed_from=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.DYNAMIC_LETTER, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE),
+                   Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     scope=Kind.GLYPH,
     wants=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.DYNAMIC_LETTER, Q.HUMAN_BOX_VERDICT,
-           Q.GLYPH_BAND_DISTANCE),
+           Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     subjects_from=Q.DYNAMIC_LETTER,
     reasons=_human_only_reasons(Q.DYNAMIC_IS_NOT_A_DYNAMIC)
     + INK_CONSULT_REASONS,
@@ -2529,6 +2546,9 @@ def adjudicate_dynamic_is_not_a_dynamic(ev: Evidence) -> Ruling:
     ink = _ink_consult_refusal(ev, "dynamic", detail)          # ROADMAP 2.284 r5 (OMR_PAGE_LEDGER_OWNS): the ONE consult
     if ink is not None:
         return ink
+    gate = _ink_owner_gate_more(ev, "dynamic", detail)         # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
+    if gate is not None:
+        return gate
     return Ruling(value=False, reason="dynamic", used=used, detail=detail)
 
 
@@ -2729,11 +2749,11 @@ def _ledger_reading(ev: Evidence, mark_box: List[float]
     quantity=Q.ARTICULATION_IS_NOT_AN_ARTICULATION,
     composed_from=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.ARTICULATION_MARK, Q.HUMAN_BOX_VERDICT,
                    Q.GLYPH_BAND_DISTANCE, Q.STAFF_LINES, Q.STAFF_SPACING,
-                   Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+                   Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.GLYPH_STROKES, Q.CLAIMED_AREA),
     scope=Kind.GLYPH,
     wants=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.ARTICULATION_MARK, Q.HUMAN_BOX_VERDICT,
            Q.GLYPH_BAND_DISTANCE, Q.STAFF_LINES, Q.STAFF_SPACING,
-           Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+           Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.GLYPH_STROKES, Q.CLAIMED_AREA),
     subjects_from=Q.ARTICULATION_MARK,
     reasons=_human_only_reasons(Q.ARTICULATION_IS_NOT_AN_ARTICULATION) + (
         "ledger_between_staff_and_note", "head_owner_unread",
@@ -2763,6 +2783,9 @@ def adjudicate_articulation_is_not_an_articulation(ev: Evidence) -> Ruling:
     ink = _ink_consult_refusal(ev, "articulation", detail)          # ROADMAP 2.284 r5 (OMR_PAGE_LEDGER_OWNS): the ONE consult
     if ink is not None:
         return ink
+    gate = _ink_owner_gate_more(ev, "articulation", detail)         # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
+    if gate is not None:
+        return gate
     cls = str(marks[-1].value) if marks else str(detail.get("class") or "")
     if not cls.startswith(TENUTO_CLASS_PREFIX):
         return Ruling(value=False, reason="articulation", used=used,
@@ -2933,10 +2956,10 @@ def adjudicate_keysig_marker_is_not_a_marker(ev: Evidence) -> Ruling:
 @decision(
     quantity=Q.TUPLET_MARKER_IS_NOT_A_MARKER,
     composed_from=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.TUPLET_MARKER, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE),
+                   Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     scope=Kind.GLYPH,
     wants=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.TUPLET_MARKER, Q.HUMAN_BOX_VERDICT,
-           Q.GLYPH_BAND_DISTANCE),
+           Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     subjects_from=Q.TUPLET_MARKER,
     reasons=_human_only_reasons(Q.TUPLET_MARKER_IS_NOT_A_MARKER)
     + INK_CONSULT_REASONS,
@@ -2962,6 +2985,9 @@ def adjudicate_tuplet_marker_is_not_a_marker(ev: Evidence) -> Ruling:
     ink = _ink_consult_refusal(ev, "tuplet", detail)          # ROADMAP 2.284 r5 (OMR_PAGE_LEDGER_OWNS): the ONE consult
     if ink is not None:
         return ink
+    gate = _ink_owner_gate_more(ev, "tuplet", detail)         # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
+    if gate is not None:
+        return gate
     return Ruling(value=False, reason="tuplet_marker", used=used,
                   detail=detail)
 
