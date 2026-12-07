@@ -33,6 +33,7 @@ from tools.omr.staged import stroke_owner as SO
 def _bracket_own_ink_off(monkeypatch):
     """ROADMAP 2.378 stage 6c went default ON 2026-12-06; this file pins the written-list (OFF) world its saved baseline was made under."""
     monkeypatch.setenv("OMR_BRACKET_OWN_INK", "0")
+    monkeypatch.setenv("OMR_BARLINE_CLAIM_FIRST", "0")      # stage 6l went default ON 2026-12-06; the old order is pinned explicitly
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE / "data"
