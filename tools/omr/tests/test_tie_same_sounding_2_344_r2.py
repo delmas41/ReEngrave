@@ -175,6 +175,10 @@ def test_the_real_carried_accidental_was_a_slur_and_is_a_tie(monkeypatch):
 # ── (c) an accidental nobody read: the class is not the answer ─────────────────────────────────────────────────────────────────────────────────────
 
 def test_an_unread_accidental_glyph_abstains_where_the_class_used_to_write_a_tie(monkeypatch):
+    # The "accidental nobody read" on this page is glyph/7/0/9/11/6, an `accidentalDoubleSharp` box on the s of a printed "sf"
+    # (manager's crop, 2026-12-06). Since ROADMAP 2.389 (c) landed ON it is refused as not an accidental, so this case is pinned
+    # with that rule off; the next test says what the page reads with it on.
+    monkeypatch.setenv("OMR_DOUBLE_SHARP_NEEDS_A_HEAD", "0")
     off = _run(monkeypatch, P7, on=False)
     assert [off[("arc_kind", p)]["value"] for p in P7_UNREAD] == ["tie", "tie"]
     on = _run(monkeypatch, P7, on=True)
@@ -183,6 +187,15 @@ def test_an_unread_accidental_glyph_abstains_where_the_class_used_to_write_a_tie
         assert v["outcome"] == "abstained" and v["reason"] == "same_pitch_accidental_unread"
     # the same printed arc's other pieces, bound by the page pass, are untouched: it is still written once
     assert on[("arc_kind", "glyph/7/0/9/11/3")]["value"] == "tie" and on[("tie_pair", "glyph/7/0/9/11/3")]["outcome"] == "decided"
+
+
+def test_with_the_double_sharp_rule_on_the_s_of_sf_is_no_accidental_and_the_arcs_are_ties(monkeypatch):
+    monkeypatch.setenv("OMR_DOUBLE_SHARP_NEEDS_A_HEAD", "1")
+    on = _run(monkeypatch, P7, on=True)
+    v = on[("accidental_is_not_an_accidental", "glyph/7/0/9/11/6")]
+    assert v["outcome"] == "decided" and v["value"] is True and v["reason"] == "double_sharp_has_no_head_beside"
+    for p in P7_UNREAD:
+        assert on[("arc_kind", p)]["outcome"] == "decided" and on[("arc_kind", p)]["value"] == "tie"
 
 
 # ── the rule's own wiring ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────

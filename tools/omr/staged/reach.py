@@ -378,6 +378,8 @@ STAGE_OF_FILE = {
     "page_claim_names.py": "GATHER",
     # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
     "header_ink.py": "GATHER",
+    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): files the bracket's `Q.CLAIMED_AREA` rows (the branch lifted out of `gather_page_claims`) and a `unit: page_ink` companion naming the mark's own page strokes, from its one call line in `gather.gather()`.
+    "bracket_ink.py": "GATHER",
     # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
     "page_pass.py": "GATHER",
     # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.

@@ -1,0 +1,6 @@
+  gather litolff resave pages [1, 2, 4, 8] ...
+gathered litolff pages [1, 2, 4, 8] in 722 s (181 s per page)
+saved litolff p1: page_ink on 785 of 785 glyph_strokes rows
+saved litolff p2: page_ink on 2774 of 2774 glyph_strokes rows
+saved litolff p4: page_ink on 3180 of 3180 glyph_strokes rows
+saved litolff p8: page_ink on 2502 of 2502 glyph_strokes rows

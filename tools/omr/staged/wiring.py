@@ -241,16 +241,13 @@ KNOWN_GAPS: Dict[str, str] = {
     # ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, default OFF): the companion rows `header_ink.after` files say, beside the strokes they name, what the mark also holds
     # (`overlap`), the strokes it stood against by half or more that an earlier mark held (`twins`) and the near misses (`refused_near`: a refusal says how close it came).
     "DETAIL Q.CLAIMED_AREA.overlap": (
-        "WRITTEN FOR THE ONE-INK READOUT, NOT READ YET: the labelled ink (a staff line, a barline's rule) a header mark's own page strokes stand across or against "
+        "STATED GAP (ROADMAP 2.378 stage 4c, filed 2026-12-01; the reader is stage 4b's one-ink readout, not scheduled -- no production stage is meant to read it). WRITTEN FOR THE ONE-INK READOUT, NOT READ YET: the labelled ink (a staff line, a barline's rule) a header mark's own page strokes stand across or against "
         "(`page_ledger.piece_ink`); `claim_readout ink` (2.293) is to count it for the later mark and subtract it from the rule (stage 4b's design, not built); a tile is the other reader."),
     "DETAIL Q.CLAIMED_AREA.refused_near": (
-        "a refusal says how close it came (CLAUDE §4): the page strokes with a fifth to a half of their ink inside a header mark's rectangle, which `header_ink` did NOT name. "
+        "STATED GAP (ROADMAP 2.378 stage 4c, filed 2026-12-01; its reader is a blind tile to Sean when a header mark is in question, no production stage). a refusal says how close it came (CLAUDE §4): the page strokes with a fifth to a half of their ink inside a header mark's rectangle, which `header_ink` did NOT name. "
         "For a tile to Sean, read by nothing in the pipeline."),
     "DETAIL Q.CLAIMED_AREA.twins": (
-        "how many strokes the same owner had already named (one mark claimed by two readers: the key claim and the key object); counted, never a contest. Read by nothing."),
-    "DETAIL Q.CLAIMED_AREA.key_stem": (
-        "READ INSIDE GATHER, WHICH THIS QUESTION CANNOT SEE (ROADMAP 2.378 stage 4f, `OMR_HEADER_OWN_INK`, ON by default since 2026-12-02): `header_ink.stem_from_by` reads it to set the first key accidental's "
-        "stem aside from the clef's ink (called from `gather.gather_key_signature_claim` / `gather_key_object`). A GATHER file's mention is the write site, never a read, so a GATHER-to-GATHER read shows as unread."),
+        "STATED GAP (ROADMAP 2.378 stage 4c, filed 2026-12-01; a count for the lane report, no production stage is meant to read it). how many strokes the same owner had already named (one mark claimed by two readers: the key claim and the key object); counted, never a contest. Read by nothing."),
     "DETAIL Q.PAGE_BEAM_TIP.tip_clean": (
         "same as `Q.PAGE_BEAM.views_filed` above: the page beam reader's tip reading (M4a, `OMR_PAGE_BEAMS` OFF), read by nothing since 2.319."),
     "DETAIL Q.EMPTY_BAR_REST_SEARCH.bar_width_px": (
@@ -1193,6 +1190,40 @@ def _row_writer_files() -> Set[str]:
     return {name for name, stage in STAGE_OF_FILE.items() if stage == "GATHER"}
 
 
+def _gather_detail_reads(tree: ast.AST, written: Dict[str, List[str]]) -> Set[str]:
+    """The written keys (`Q.X.leaf`) that a function of this GATHER file READS off a row's detail: `r.detail.get("leaf")`, `r.detail["leaf"]`, or the same through a name bound
+    from `<row>.detail` (`d = r.detail or {}`) in that function. Only where (1) the file names the quantity `Q.X` (it files or reads rows of it), (2) the reading function
+    is not one of the functions that WRITE that key (a writer does not consume what it files), and (3) the key is not a plain `Q` name's own detail dict.
+    A read of a key by a function that writes it, a `.get("leaf")` on some other dict, and a leaf no row of this file's quantity carries are all NOT reads (the controls)."""
+    quantities = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "Q"}
+
+    def is_detail(e: ast.AST) -> bool:
+        if isinstance(e, ast.Attribute):
+            return e.attr == "detail"
+        if isinstance(e, ast.BoolOp):
+            return any(is_detail(v) for v in e.values)
+        return False
+
+    out: Set[str] = set()
+    for fn in [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]:
+        bound = {t.id for n in ast.walk(fn) if isinstance(n, ast.Assign) and is_detail(n.value) for t in n.targets if isinstance(t, ast.Name)}
+        leaves: Set[str] = set()
+        for n in ast.walk(fn):
+            recv = key = None
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "get" and n.args \
+                    and isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
+                recv, key = n.func.value, n.args[0].value
+            elif isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str) and isinstance(n.ctx, ast.Load):
+                recv, key = n.value, n.slice.value
+            if key is not None and (is_detail(recv) or (isinstance(recv, ast.Name) and recv.id in bound)):
+                leaves.add(key)
+        for k, sites in written.items():
+            q, _, leaf = k[2:].rpartition(".")
+            if leaf in leaves and q in quantities and not any(s.rsplit(":", 1)[0] == fn.name for s in sites):
+                out.add(k)
+    return out
+
+
 def details() -> Dict[str, Any]:
     """Detail keys written on rows, and whether anything mentions them."""
     structural = _row_kwargs()
@@ -1328,6 +1359,12 @@ def details() -> Dict[str, Any]:
                 if f'"{leaf}"' in text or f"'{leaf}'" in text \
                         or f".{leaf}" in text:
                     mentioned.add(key)
+
+    # ROADMAP 2.378 stage 6j: a GATHER file's mention is the write site, which is right for the line `observe(..., key=...)` and wrong for a READ of the row's own detail by a
+    # LATER function of that file (`header_ink.stem_from_by` reads `Q.CLAIMED_AREA.key_stem` that `header_ink.after` wrote; the question could not see it and listed it unread).
+    for tree in trees:
+        for key in _gather_detail_reads(tree, written):
+            mentioned.add(key)
 
     unread = sorted(k for k in written if k not in mentioned)
     return {"written": len(written), "read": len(mentioned),

@@ -172,6 +172,93 @@ class TestTheCheckCatchesAPlantedGap(unittest.TestCase):
         self.assertEqual(preds, {"extra_enabled": False, "on_enabled": True})
 
 
+_TABLE_TREE = {
+    "gather.py": '''
+        import os
+        from . import driver
+
+        def table_enabled():
+            return os.environ.get("OMR_TEST_TABLE", "1") != "0"
+
+        def gather_e(log, s):
+            log.observe(s, Q.A, 1, reader="r", frame="f")
+
+        def gather_f(log, s):
+            log.observe(s, Q.B, 1, reader="r", frame="f")
+
+        def gather_g(log, s):
+            log.observe(s, Q.C, 1, reader="r", frame="f")
+
+        def gather(log, s):
+            if table_enabled():
+                driver.run(log, s)
+            else:
+                gather_e(log, s)
+                gather_f(log, s)
+                gather_g(log, s)
+    ''',
+    "driver.py": '''
+        def _g(name):
+            from . import gather as G
+            return getattr(G, name)
+
+        def _m(mod, fn):
+            import importlib
+            return getattr(importlib.import_module("%s.%s" % (__package__, mod)), fn)
+
+        CALLS = {
+            "gather_e": lambda c: _g("gather_e")(c[0], c[1]),
+            "gather_f": lambda c: _g("gather_f")(c[0], c[1]),
+        }
+
+        def run(log, s):
+            for name in ("gather_e", "gather_f"):
+                CALLS[name]((log, s))
+    ''',
+    "adjudicators/x.py": '''
+        from ..record import Q
+
+        def decide(ev, s):
+            return [ev.rows(Q.A, s), ev.rows(Q.B, s), ev.rows(Q.C, s)]
+    ''',
+    "record.py": "class Q:\n    A = 'a'\n    B = 'b'\n    C = 'c'\n",
+}
+
+
+class TestACallTableIsACallByWhoeverIndexesIt(unittest.TestCase):
+    """ROADMAP 2.378 stage 6j. `page_pass.CALLS` holds `lambda c: _g("gather_meter")(...)`: the driver calls the reader by a name the map could not follow, so with the
+    driver ON by default every reader it drives read as filed only behind the OFF branch. CONTROL: a reader named in a table the driver indexes is filed by default
+    (`a`, `b`); one the table does not name, called only in the OFF branch, is behind the off flag (`c`); and with the driver itself behind a default-off flag the
+    table's readers are behind it too."""
+
+    def _an(self, tree):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name) / "staged"
+        for rel, body in tree.items():
+            p = root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(textwrap.dedent(body))
+        (root / "adjudicators" / "__init__.py").write_text("")
+        return FM.Analysis(root=root, q_values={"A": "a", "B": "b", "C": "c"}, registry=False,
+                           stage_of_file={"gather.py": "GATHER", "driver.py": "GATHER"}, not_a_stage={"record.py"})
+
+    def test_CONTROL_the_driven_readers_are_filed_and_the_undriven_one_is_off(self):
+        got = {r["quantity"]: r["status"] for r in R.live_producers(self._an(_TABLE_TREE))}
+        self.assertEqual(got, {"c": FM.OFF_FLAG})
+
+    def test_CONTROL_with_the_driver_off_by_default_its_readers_are_off_too(self):
+        tree = dict(_TABLE_TREE)
+        tree["gather.py"] = (_TABLE_TREE["gather.py"].replace('"OMR_TEST_TABLE", "1") != "0"', '"OMR_TEST_TABLE", "") == "1"')
+                             .replace("                gather_e(log, s)\n                gather_f(log, s)\n", ""))
+        got = {r["quantity"]: r["status"] for r in R.live_producers(self._an(tree))}
+        self.assertEqual(got, {"a": FM.OFF_FLAG, "b": FM.OFF_FLAG})          # the driver is behind the off flag, and so is what only it calls
+
+    def test_this_trees_driver_table_reaches_the_readers(self):
+        got = {r["quantity"] for r in R.live_producers()}
+        self.assertFalse(got & {"meter_template", "page_arc", "keysig_marker", "key_change_group", "clef_seed"}, got)
+
+
 class TestThisTreesCheck(unittest.TestCase):
     def test_the_check_names_each_finding_with_its_consumer(self):
         for r in R.live_producers():

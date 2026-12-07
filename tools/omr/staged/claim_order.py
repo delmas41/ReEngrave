@@ -365,6 +365,27 @@ HEADER_ORDER_WITH: Tuple[str, Tuple[str, ...], Dict[str, Tuple[str, ...]]] = (
 )
 
 
+#: ROADMAP 2.378 stage 6c: with `OMR_BRACKET_OWN_INK` ON the bracket claimant stands RIGHT AFTER the barline (before the slur trace, the hairpin, the clef, the header column, the key, the
+#: time signature, the words): `(the flag predicate, the claimant that moves, the claimant it follows)`. The written list above still describes today (the bracket filed with the words, last
+#: of the header and the words); `ranking()` takes this order under the flag, and `gather.gather()` calls `gather_bracket_claim` on its own line after the barline claim and the page map
+#: (`test_bracket_ink_2_378_s6c` pins both). The driver (`page_pass`) is untouched: the bracket is not a step of it.
+BRACKET_ORDER_WITH: Tuple[str, str, str] = ("tools.omr.staged.bracket_ink:enabled", "bracket", "barline")
+
+
+def bracket_first_on() -> bool:
+    mod, _, fn = BRACKET_ORDER_WITH[0].partition(":")
+    return bool(getattr(importlib.import_module(mod), fn)())
+
+
+def bracket_first_order() -> Tuple[Claimant, ...]:
+    """`CLAIM_ORDER` with the bracket claimant moved to stand right after the barline (`BRACKET_ORDER_WITH`)."""
+    _flag, moved, after = BRACKET_ORDER_WITH
+    ent = {c.name: c for c in CLAIM_ORDER}
+    rest = [c for c in CLAIM_ORDER if c.name != moved]
+    at = next(i for i, c in enumerate(rest) if c.name == after)
+    return tuple(rest[:at + 1] + [ent[moved]] + rest[at + 1:])
+
+
 def mark_of(name: str, marks: Optional[Dict[str, str]] = None) -> str:
     """The mark a claimant (or a family name the settle files a candidate under) reads; a name the table does not know is its own mark. `marks` = a control's override
     `{name: mark}` (the planted control groups `rest_box` with `mark_dot_box`)."""
@@ -558,7 +579,8 @@ class Ranking:
     place among the others by filing time is not expressible -- not met on any default path); anything else stands LAST (the consumers' and unknown marks'
     place before: tier 99)."""
 
-    def __init__(self, order: Sequence[Claimant]) -> None:
+    def __init__(self, order: Sequence[Claimant], *, flagged: bool = False) -> None:
+        self.flagged = bool(flagged)         # ROADMAP 2.378 stage 6c: the order a switched-ON lane reads (`bracket_first_order`): a listed order that is still "the production order" for the settle's other readers
         self._claimants: Tuple[Claimant, ...] = tuple(order)
         self.names: Tuple[str, ...] = tuple(c.name for c in order)
         self.rank: Dict[str, int] = {}
@@ -576,7 +598,7 @@ class Ranking:
     @property
     def is_default(self) -> bool:
         """True when this is `CLAIM_ORDER` as written (the production order)."""
-        return self.names == NAMES
+        return self.names == NAMES or self.flagged
 
     def family_rank(self) -> Tuple[Dict[str, int], int]:
         """ROADMAP 2.378 stage 3. `({family: rank}, last)`: where this order puts each FAMILY the settle sees, for the one reader that asks "is this claim EARLIER than
@@ -612,6 +634,10 @@ def ranking(order: Optional[Sequence[Claimant]] = None) -> Ranking:
         return Ranking(order)
     path = os.environ.get(ENV_ORDER, "").strip()
     if not path:
+        if bracket_first_on():                     # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): the bracket stands right after the barline
+            if BRACKET_ORDER_WITH[0] not in _RANKINGS:
+                _RANKINGS[BRACKET_ORDER_WITH[0]] = Ranking(bracket_first_order(), flagged=True)
+            return _RANKINGS[BRACKET_ORDER_WITH[0]]
         if None not in _RANKINGS:
             _RANKINGS[None] = Ranking(CLAIM_ORDER)
         return _RANKINGS[None]

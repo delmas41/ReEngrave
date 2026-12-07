@@ -96,8 +96,10 @@ def _header_ink_claims(ev: Evidence, cell, rows: Any) -> Tuple[set, List[SO.Clai
     names no stroke the rectangle stands (`replaces` is None). With the flag OFF no companion row exists: `(set(), [])`, nothing changes. The claim keeps the RECTANGLE row's id as its
     key and its reader, so it stands exactly where the rectangle's claim stood among the tier-0 claimants."""
     idx = getattr(cell, "cell", None)
+    # 2.378 stage 6c (flag OMR_BRACKET_OWN_INK): a bracket's companion is filed ONCE on its system (`scope` "system", `cell` None, like the rectangle it replaces) and holds in every cell its ink meets
     comp = [r for r in rows if (r.detail or {}).get("source") == "header_ink" and (r.detail or {}).get("unit") == "page_ink"
-            and (r.detail or {}).get("cell") == idx and (r.detail or {}).get("replaces")]
+            and ((r.detail or {}).get("cell") == idx or ((r.detail or {}).get("cell") is None and (r.detail or {}).get("scope") == "system"))
+            and (r.detail or {}).get("replaces")]
     if not comp:
         return set(), []
     from .. import page_ledger as _PL
