@@ -3060,6 +3060,9 @@ class READERS(_Vocab):
     CV_PAGE_TREMOLO = "cv_page_tremolo"
     #: `page_accidental_ink.gather_page_accidental_ink` -- ROADMAP 2.285. The page map's strokes and the detector's boxes: unboxed accidental ink read once by the family reader.
     CV_PAGE_ACCIDENTAL_INK = "cv_page_accidental_ink"
+    #: `not_a_note_first.gather_not_a_note_first` -- ROADMAP 2.404 r2. The page map's strokes, the detector's accidental and notehead boxes and the page head read:
+    #: a BOXED accidental's own ink read once by the family reader and claimed before the heads.
+    CV_NOT_A_NOTE_FIRST = "cv_not_a_note_first"
     #: `page_owner.gather_page_owners` -- ROADMAP 2.240 step 2. No raster: the page marks, the staves' own lines, the ledger / stem rows.
     CV_PAGE_OWNER = "cv_page_owner"
     #: `page_owner.gather_page_owners` -- ROADMAP 2.240 step 2. No raster: the `Q.SYSTEM_ARC` traces and `Q.WEDGE_BOX` reads, joined page-wide.
