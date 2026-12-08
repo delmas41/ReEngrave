@@ -23,6 +23,19 @@ Checked against the tree 2026-12-07 night: every lane Sean said to land is an an
 (`loving-hellman-5d6a6a`, `session-manager-onboarding-c53b7e`, `reengrave-manager-20261124-12f953`) are clean with nothing
 off main. `python3 -m tools.omr.staged.check` TOTAL open = 244 (242 after 6j on 12-04).
 
+**Update 2026-12-08 (same manager; main 1784571d3).** Landed ON (Sean "Land both on", "On"): 2.391, 2.390 r1+r2
+(523246eba), 2.399 `OMR_NO_STEM_SEEN_IS_NOT_READ` + 2.400 r2 `OMR_WHITE_INSIDE_THE_HEAD` (ca492e769); open findings 244 -> 246
+(one is the new source-text test; the other not traced). Stay OFF, not landed: 2.396 and 2.398 (cause already gone on main),
+2.392 (Brahms p2 false note on an ff hook; Litolff 13/1/8/8/2, Sean's judged eighth, written a quarter: needs r2), 2.397
+(`lane-2.397` e4922f8ff: the 6 named Brahms notes stay narrowed because their tip ink is a `blob` stroke the beam walk skips,
+and ON a hairpin piece under a beam was counted as a second beam, 2 eighths -> sixteenths on Brahms p18: rework beam ownership
+from the ink claim, refuse hairpin ink). The old queues (pids 95289, 75345) were stopped (Sean "You can stop them") before
+running a read: 2.369 r7 and 2.388 r2 still owe a first page read. Side finding, no lane yet: a note carries ONE guess label
+(STAGED EXPORT `export.py` ~667), so a new label can hide another uncertainty. Overnight `20261208-night` (Sean: "run the full
+regather when these are all done") started 09:17Z on 1784571d3 in worktree `overnight-20261208-night`, raw in
+`~/Desktop/ReEngrave-measure-raw-1208/night`; compare against `20261202-night` with `compare_20261009.sh` when it ends.
+Worktrees cut to 47, ~180 GB free; the Surya server is stopped.
+
 - **ON since the last whole-movement run (`20261202-night`), none yet read on a whole movement:** 2.378 6g+6h
   `OMR_GATHER_LEDGER_EARLY` (12-04); 2.389 r3 `OMR_SLASH_NO_PAPER` + `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`, 2.378 6c
   `OMR_BRACKET_OWN_INK`, 6l `OMR_BARLINE_CLAIM_FIRST`, 2.386 r9 `OMR_STEM_GROUP_BY_INK` (12-06); 2.386 r10
