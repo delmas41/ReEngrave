@@ -160,5 +160,46 @@ class TheWhiteInsideTheOval(unittest.TestCase):
             self.assertFalse(rhythm.white_inside_the_head_enabled())
 
 
+class TheHalfIsKeptInBothVoicesOfAUnison(unittest.TestCase):
+    """2.400 r2: tile 22 is a head with a stem each way. The duration verdict held it a half; `unison_two` built each voice's value from the
+    head class (black -> quarter) and `export_unison.split` wrote two quarters under a blue label naming the half."""
+
+    def _run(self, on, share=None):
+        from tools.omr.staged import export_unison
+        from tools.omr.tests.test_staged_unison_both_stems_2_141h import _unison
+        c = FIX["lit:5/0/3/15/5"]
+        oi = c["own_ink"]
+        log = Log()
+        g = _unison(log, down_beams=0, up_beams=0)
+        log.observe(g, Q.NOTEHEAD_INK, 1.0, reader=READERS.CV_NOTEHEAD_INK, frame="cell:0",
+                    ink_raw={"best": 1.0, "best_window": "center", "windows": {"center": 1.0, "ring": 0.8}},
+                    interior_white={"rows_share": c["box_read"]["rows_share"] if share is None else share, "hole_share": 0.0,
+                                    "rows_read": 20, "box": [143, 523, 139, 124]})
+        log.observe(g, Q.HEAD_INK, oi["value"], reader=READERS.CV_HEAD_INK, frame="cell:0", margin=oi["margin"], slit=oi["slit"],
+                    extent_sp=oi["extent_sp"], foreign_share=0.0)
+        with mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_TWO_STEMS_ONE_VALUE": "0"}):
+            os.environ.pop("OMR_STEM_FINDER", None)
+            adjudicate.run(log)
+        det = {"duration_beats": 1.0, "duration_type": "quarter", "dots": 0, "beam_levels": 0}
+        from tools.omr.staged.export import Record
+        export_unison.split(Record({"record": log.to_json()}), g.to_key(), det)
+        return log, g, det
+
+    def test_RED_flag_off_both_voices_are_quarters(self):
+        _log, _g, det = self._run(False)
+        self.assertEqual((det["duration_type"], det["_unison_twin"]["duration_type"]), ("quarter", "quarter"))
+
+    def test_GREEN_on_the_held_half_is_a_half_in_both_voices_and_the_label_is_the_half(self):
+        log, g, det = self._run(True)
+        d = log.verdict(Q.DURATION, g)
+        self.assertEqual(d.value["written"], 2.0)
+        self.assertEqual((det["duration_type"], det["_unison_twin"]["duration_type"]), ("half", "half"))
+        self.assertEqual(_guess(d)["chosen"]["written"], 2.0)
+
+    def test_NEVER_a_unison_the_box_read_black_becomes_a_half(self):
+        _log, _g, det = self._run(True, share=0.0)
+        self.assertEqual((det["duration_type"], det["_unison_twin"]["duration_type"]), ("quarter", "quarter"))
+
+
 if __name__ == "__main__":
     unittest.main()
