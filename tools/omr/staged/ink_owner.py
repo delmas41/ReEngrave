@@ -620,7 +620,7 @@ def stems_standing_on_the_head(ev: Any, cell: Any, page_ink: Sequence[Sequence[A
     return out
 
 
-# ROADMAP 2.401 -- A STEM THAT RUNS PAST THE LETTER'S BOX IS THE NOTE'S (flag `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, default OFF; STAGED ADJUDICATE). Litolff p5 `glyph/5/0/8/13/7` (a real black head,
+# ROADMAP 2.401 -- A STEM THAT RUNS PAST THE LETTER'S BOX IS THE NOTE'S (flag `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, default ON; STAGED ADJUDICATE). Litolff p5 `glyph/5/0/8/13/7` (a real black head,
 # page head reader's oval `clear`, its own stem up the right side), p7 and Brahms p1 were written in 20261202-night and are refused `claimed_by:page_claim` (owner `dynamic`, share 1.0) since the ink gate
 # asked the dynamic's ink (2.383 r2, ON 2026-12-07). CAUSE (`_mark_claims`, r4's "a line stroke is the letter's where MOST of it stands inside the letter's box", 0.5): the detector drew a wide, low-score
 # dynamicF box (/15, 0.28) over the big f of the staff above AND the head's stem; 0.75 of the stem's own extent lies inside it, so the stem counts as "the letter's", the guard "the head has a stem the
@@ -633,9 +633,9 @@ LETTER_STEM_WHOLLY = 0.8
 
 
 def stem_past_the_letter_enabled() -> bool:
-    """`OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES` (ROADMAP 2.401), default OFF (only an explicit 1/true/yes/on enables; landing flips it to a deny-list). Needs `OMR_INK_GATE_MORE_DECIDERS`."""
+    """`OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES` (ROADMAP 2.401), default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables). Needs `OMR_INK_GATE_MORE_DECIDERS`."""
     import os
-    return os.environ.get(ENV_STEM_PAST, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_STEM_PAST, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], marks_of: Any = None) -> List[Any]:

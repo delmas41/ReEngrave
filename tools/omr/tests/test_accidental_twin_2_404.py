@@ -1,4 +1,4 @@
-"""ROADMAP 2.404 -- A HEAD BOX ON AN ACCIDENTAL'S OWN INK IS THE ACCIDENTAL (STAGED ADJUDICATE, flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, built OFF).
+"""ROADMAP 2.404 -- A HEAD BOX ON AN ACCIDENTAL'S OWN INK IS THE ACCIDENTAL (STAGED ADJUDICATE, flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, default ON).
 
 Rule, as a musician says it: a sharp, flat or natural is not also a note. NEVER a real head (its own ink reads as one head, or no note stands beside the accidental
 in its bar). Every control is REAL: the rows of the 20261208-night Brahms and Litolff records, by glyph id (`tests/data/accidental_twin_2_404.json`, the cells

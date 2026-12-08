@@ -36,8 +36,8 @@ HEAD_DY_MAX_SP = 3.1
 
 
 def enabled() -> bool:
-    """`OMR_HEAD_TWIN_OF_AN_ACCIDENTAL` (ROADMAP 2.404), default OFF (`1`/true/yes/on switches it on)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HEAD_TWIN_OF_AN_ACCIDENTAL` (ROADMAP 2.404), default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _page_ink(ev: Evidence, subject) -> Any:

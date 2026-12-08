@@ -1,4 +1,4 @@
-"""ROADMAP 2.401 -- a dynamic never takes a notehead it touches (flag `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, default OFF), on the REAL rows of the 20261208-night records
+"""ROADMAP 2.401 -- a dynamic never takes a notehead it touches (flag `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, default ON), on the REAL rows of the 20261208-night records
 (`data_dynamic_head_2_401.json.gz`, cut by `benchmarks/dynamic-notehead-2026-12/fixture_2401.py`).
 
 CAUSE (STAGED ADJUDICATE, `ink_owner._mark_claims`, 2.383 r4's "a line stroke is the letter's where MOST (0.5) of it stands inside the letter's box"): Litolff p5 `glyph/5/0/8/13/7`, a real black head
@@ -92,11 +92,14 @@ class TheHookOfAnFStaysRefused(unittest.TestCase):
                 self.assertEqual(got["owner"], "dynamic", (g, on))
 
 
-class FlagDefaultsOff(unittest.TestCase):
+class FlagDefaultsOn(unittest.TestCase):
     def test_default(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(IO.ENV_STEM_PAST, None)
-            self.assertFalse(IO.stem_past_the_letter_enabled())
+            self.assertTrue(IO.stem_past_the_letter_enabled())
+        for off in ("0", "", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {IO.ENV_STEM_PAST: off}):
+                self.assertFalse(IO.stem_past_the_letter_enabled(), off)
         with mock.patch.dict(os.environ, {IO.ENV_STEM_PAST: "1"}):
             self.assertTrue(IO.stem_past_the_letter_enabled())
 

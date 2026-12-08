@@ -4224,7 +4224,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     beam_ink = _bpi.refusal(ev, box_row, spacing, detail)
     if beam_ink is not None:
         return beam_ink
-    # ROADMAP 2.404 (flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, built OFF; flag off: None): a head box on the very ink of a detector accidental box, whose own ink is not one head
+    # ROADMAP 2.404 (flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, default ON; flag off: None): a head box on the very ink of a detector accidental box, whose own ink is not one head
     from . import accidental_twin_ink as _ati
     acc_twin = _ati.refusal(ev, box_row, spacing, detail)
     if acc_twin is not None:
