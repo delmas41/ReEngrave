@@ -1,0 +1,20 @@
+Fri Dec  4 01:17:56 MST 2026 started
+Fri Dec  4 02:56:27 MST 2026 started
+Fri Dec  4 03:22:00 MST 2026 started
+Fri Dec  4 07:55:36 MST 2026 lock taken for litolff off
+  gather litolff off pages [1, 2] ...
+litolff off out/lane-report/s6c/work/litolff.off.gathered.record.json
+Fri Dec  4 08:00:11 MST 2026 lock released after litolff off
+Fri Dec  4 08:00:11 MST 2026 lock taken for litolff on
+  gather litolff on pages [1, 2] ...
+litolff on out/lane-report/s6c/work/litolff.on.gathered.record.json
+Fri Dec  4 08:04:34 MST 2026 lock released after litolff on
+Fri Dec  4 08:04:34 MST 2026 lock taken for brahms off
+  gather brahms off pages [0, 8] ...
+brahms off out/lane-report/s6c/work/brahms.off.gathered.record.json
+Fri Dec  4 08:22:14 MST 2026 lock released after brahms off
+Fri Dec  4 08:22:14 MST 2026 lock taken for brahms on
+  gather brahms on pages [0, 8] ...
+brahms on out/lane-report/s6c/work/brahms.on.gathered.record.json
+Fri Dec  4 08:39:35 MST 2026 lock released after brahms on
+FINISHED

@@ -28,6 +28,13 @@ import pytest
 from tools.omr.staged import claim_order as CO
 from tools.omr.staged import stroke_owner as SO
 
+
+@pytest.fixture(autouse=True)
+def _bracket_own_ink_off(monkeypatch):
+    """ROADMAP 2.378 stage 6c went default ON 2026-12-06; this file pins the written-list (OFF) world its saved baseline was made under."""
+    monkeypatch.setenv("OMR_BRACKET_OWN_INK", "0")
+    monkeypatch.setenv("OMR_BARLINE_CLAIM_FIRST", "0")      # stage 6l went default ON 2026-12-06; the old order is pinned explicitly
+
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = HERE / "data"
 INPUTS = DATA / "claim_order_settle_2378_inputs.json.gz"
@@ -137,6 +144,23 @@ def test_the_default_rank_sorts_every_real_stroke_s_claims_as_tier_then_key_did(
 def test_the_default_order_reproduces_origin_main_on_the_real_rows(fx, inputs, golden):
     got = _norm(fx.settle(inputs))
     assert _first_diff(got, golden) is None, _first_diff(got, golden)
+    assert got == golden
+
+
+def test_the_settle_does_not_read_the_marks_or_which_claimant_is_of_record(fx, inputs, golden):
+    """ROADMAP 2.378 stage 6b, 'no settle change', by behaviour: with every claimant's mark scrambled, every `of_record` flipped and the two mark functions made to raise, the settle
+    of the real rows is still the golden. CONTROL: the patch is in force (the functions raise inside it, and a claimant's mark is the scrambled one)."""
+    import dataclasses
+
+    def boom(*a, **k):
+        raise AssertionError("the settle read the mark table")
+    scrambled = tuple(dataclasses.replace(c, mark="m%d" % i, of_record=not c.of_record) for i, c in enumerate(CO.CLAIM_ORDER))
+    with mock.patch.object(CO, "CLAIM_ORDER", scrambled), mock.patch.object(CO, "mark_of", boom), mock.patch.object(CO, "same_mark", boom), \
+            mock.patch.dict(CO._RANKINGS, clear=True):
+        with pytest.raises(AssertionError):
+            CO.mark_of("barline")
+        assert CO.CLAIM_ORDER[0].mark == "m0"
+        got = _norm(fx.settle(inputs))
     assert got == golden
 
 

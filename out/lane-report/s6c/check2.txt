@@ -1,0 +1,22 @@
+staged.inventory         open=9     status=ok
+staged.health            open=1     status=ok
+staged.wiring            open=91    status=ok
+staged.gather_coverage   open=15    status=ok
+staged.capture           open=18    status=ok
+staged.reach             open=27    status=ok
+staged.reach_live        open=16    status=ok  (clef_seed (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/clef.py:_carry_terms; direction_word (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/movement.py:adjudicate_movement_start, adjudicators/ownership.py:_closest_sides, adjudicators/ownership.py:_wedge_page_binding; dynamic_band_position (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/text.py:adjudicate_dynamic; key_change_group (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/key_change.py:adjudicate_key_change; keysig_clef_fit (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/clef.py:_unknown_fit_candidates, adjudicators/clef.py:adjudicate_clef, adjudicators/header.py:_staff_reading; keysig_marker (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/header.py:_marker_ink, adjudicators/header.py:_staff_reading, adjudicators/ownership.py:_keysig_marker_row; keysig_run_position (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/header.py:_staff_reading; keysig_template_fit (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/header.py:_staff_reading; margin_label (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/family_precision.py:_key_tail_reads, adjudicators/header.py:_transposition, adjudicators/header.py:key_tail_reads; meter_glyph (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/movement.py:adjudicate_movement_start, adjudicators/rhythm.py:_meter_changes; meter_ocr (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/notehead_precision.py:_meter_read_at_this_cell, adjudicators/rhythm.py:_ocr_opening_reading; meter_ocr_at_bar (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/notehead_precision.py:_meter_read_at_this_cell, adjudicators/rhythm.py:_ocr_at_bar_candidates; meter_template (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/notehead_precision.py:_meter_read_at_this_cell, adjudicators/rhythm.py:adjudicate_meter; meter_template_at_bar (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/notehead_precision.py:_meter_read_at_this_cell, adjudicators/rhythm.py:_template_readings_at_bars; page_arc (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/ownership.py:adjudicate_page_arc_binding, page_arcs.py:rows_of; second_hollow (ONLY-BEHIND-AN-OFF-FLAG) read at adjudicators/rhythm.py:_second_hollow_row, gather.py:_is_second_only_head)
+staged.reason_words      open=0     status=ok
+staged.flow_map          open=19    status=ok  (dead_detail 1, double_fed 4, off_flag 5, old_feeds 7, stale_doc 2)
+staged.brakes            open=11    status=ok
+staged.trace             open=3     status=ok
+conventions              open=0     status=ok
+no_producer              open=0     status=ok
+export_coverage          open=0     status=ok  (no fixtures on disk -- run `orchestral_eval` first; this check has nothing to compare and reports a clean 0, not a broken run)
+accuracy_record          open=0     status=ok
+staged.claim_final       open=0     status=ok
+staged.producers         open=0     status=ok
+staged.margins           open=0     status=ok  (49 threshold reasons over 6 deciders carry a margin; 5 families deliberately not covered (margins.NOT_COVERED))
+source_text_tests        open=54    status=ok  (54 of 706 test files under tools/omr/tests/ (allowlist: ['test_flag_default_direction.py', 'test_flag_docs_match_predicates.py', 'test_flag_triage.py']))
+mutation_batteries_live  open=0     status=ok
+TOTAL                    open=264   status=ok
+DONE

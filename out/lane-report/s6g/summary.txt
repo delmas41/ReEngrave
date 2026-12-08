@@ -1,0 +1,20 @@
+records: top-level keys OFF 9 ON 9
+  observations  OFF 37283 ON 37283
+  abstentions   OFF 3970 ON 3970
+  verdicts      OFF 11203 ON 11203
+record differences (time stamps set aside): NONE -- identical row for row
+musicxml: OFF 174895 bytes sha 1fefec5aedfc | ON 174895 bytes sha 1fefec5aedfc | BYTE-IDENTICAL
+ledger probe, OFF arm (OMR_GATHER_LEDGER_EARLY=''):
+   before gather_clef_pagewide     steps filed: ['before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars']
+                                   first-holder strokes {'arc': 358, 'barline': 25}; rows {'arc': 143, 'barline': 528, 'hairpin': 79}
+   before gather_direction_words   steps filed: ['before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'key_claim': 125, 'key_object': 9}; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}
+   before gather_page_claims       steps filed: ['before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels', 'gather_direction_words']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'key_claim': 125, 'key_object': 9}; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}
+ledger probe, ON arm (OMR_GATHER_LEDGER_EARLY='1'):
+   before gather_clef_pagewide     steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars']
+                                   first-holder strokes {'arc': 358, 'barline': 25}; rows {'arc': 143, 'barline': 528, 'hairpin': 79}
+   before gather_direction_words   steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'key_claim': 125, 'key_object': 9}; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}
+   before gather_page_claims       steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels', 'gather_direction_words']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'key_claim': 125, 'key_object': 9}; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}
