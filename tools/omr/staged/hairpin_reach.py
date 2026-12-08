@@ -40,9 +40,9 @@ STAFF_ABOVE_ENV = "OMR_HAIRPIN_STAFF_ABOVE"
 
 
 def staff_above_enabled() -> bool:
-    """`OMR_HAIRPIN_STAFF_ABOVE` (ROADMAP 2.378 stage 6n), default OFF (only 1/true/yes/on enable): a hairpin met by two staves' cell crops is filed ONCE, on the staff above it
+    """`OMR_HAIRPIN_STAFF_ABOVE` (ROADMAP 2.378 stage 6n), default ON since 2026-12-07 (Sean: "On"; 0/false/no/off/empty disables): a hairpin met by two staves' cell crops is filed ONCE, on the staff above it
     (page-facts: a hairpin sits under its staff and is owned by the staff above); the strokes the staff BELOW's crop cut from it ride on that one row (`also`)."""
-    return enabled() and os.environ.get(STAFF_ABOVE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return enabled() and os.environ.get(STAFF_ABOVE_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 NOT_A_BEAM_ENV = "OMR_HAIRPIN_NOT_A_BEAM"

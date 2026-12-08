@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 6n -- A HAIRPIN IS FILED ONCE, FOR THE STAFF ABOVE IT (STAGED GATHER; flag `OMR_HAIRPIN_STAFF_ABOVE`, default OFF).
+"""ROADMAP 2.378 stage 6n -- A HAIRPIN IS FILED ONCE, FOR THE STAFF ABOVE IT (STAGED GATHER; flag `OMR_HAIRPIN_STAFF_ABOVE`, default ON since 2026-12-07).
 
 The rule, as a musician says it (page-facts; Sean 2026-10-31, 2026-11-02, 2026-12-07: *"hairpins are always on the bottom of a staff, always under a staff"*): a hairpin sits UNDER its
 staff and is owned by the staff ABOVE it; never by the staff below, never by the notes nearest. The staff below's crop still cuts the wedge's arms into strokes, and those strokes stay
@@ -146,9 +146,12 @@ class TestOffIsToday:
             assert [(h, g) for h, g, _f in rows] == sorted(per_staff.items()) and folded == 0 and not_filed is False
             assert all("also" not in f["own"] for _h, _g, f in rows)
 
-    def test_off_is_the_default(self, monkeypatch):
+    def test_on_is_the_default_and_the_deny_list_disables(self, monkeypatch):
         monkeypatch.delenv(HR.STAFF_ABOVE_ENV, raising=False)
-        assert HR.staff_above_enabled() is False
+        assert HR.staff_above_enabled() is True
+        for off in ("0", "", "off", "no", "false"):
+            monkeypatch.setenv(HR.STAFF_ABOVE_ENV, off)
+            assert HR.staff_above_enabled() is False, off
         monkeypatch.setenv(HR.STAFF_ABOVE_ENV, "1")
         assert HR.staff_above_enabled() is True
         monkeypatch.setenv(HR.ENV, "0")
@@ -213,6 +216,6 @@ class TestTheStaffBelowStillOwnsItsStrokesOfTheWedge:
         on = Log()
         monkeypatch.setenv(HR.STAFF_ABOVE_ENV, "1")
         _file(on, wid, True)
-        monkeypatch.delenv(HR.STAFF_ABOVE_ENV)
+        monkeypatch.setenv(HR.STAFF_ABOVE_ENV, "0")
         below = next(h for h in per_staff if h != _above(w))
         assert _covers(on, below, per_staff[below][0][0]) == []     # the OFF reader ignores `also`: the flag is one switch for the filing AND its reader
