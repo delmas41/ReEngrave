@@ -1,4 +1,4 @@
-"""ROADMAP 2.400 -- a head with white inside its oval and a stem is a half note (STAGED ADJUDICATE, `rhythm`, `OMR_WHITE_INSIDE_THE_HEAD`, default OFF).
+"""ROADMAP 2.400 -- a head with white inside its oval and a stem is a half note (STAGED ADJUDICATE, `rhythm`, `OMR_WHITE_INSIDE_THE_HEAD`, default ON).
 
 THE RULE, as a musician says it: a head with white paper inside the oval, standing on a stem, is a half note -- held, written blue with
 the quarter beside it, never plain. NEVER a head the box read BLACK (a READ black is never overturned, Sean 2026-10-28); never a head
@@ -154,10 +154,14 @@ class TheWhiteInsideTheOval(unittest.TestCase):
         self.assertIsNone(f(hi=dict(hi, extent_sp=[1.3, 1.4])))                           # narrower than a half's oval
         self.assertIsNone(f(ev=_Ev(foreign=0.3)))                                         # ink of another mark touches the head
 
-    def test_the_flag_is_off_by_default(self):
+    def test_the_flag_is_on_by_default(self):
+        """Landed ON 2026-12-08 (Sean: "On"): unset = ON; 0/false/no/off/empty disables."""
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(FLAG, None)
-            self.assertFalse(rhythm.white_inside_the_head_enabled())
+            self.assertTrue(rhythm.white_inside_the_head_enabled())
+        for v in ("0", "", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {FLAG: v}):
+                self.assertFalse(rhythm.white_inside_the_head_enabled())
 
 
 class TheHalfIsKeptInBothVoicesOfAUnison(unittest.TestCase):

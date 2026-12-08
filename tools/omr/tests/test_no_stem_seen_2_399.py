@@ -1,4 +1,4 @@
-"""ROADMAP 2.399 -- a black head whose stem the stem reader could not find is not written a plain quarter (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF).
+"""ROADMAP 2.399 -- a black head whose stem the stem reader could not find is not written a plain quarter (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default ON).
 STAGED: the pure rule is `rhythm.no_stem_found_guess`; EXPORT draws it (`export.no_stem_guess_of`, last of `_guess_fields`' readers).
 
 Controls from REAL rows (CLAUDE rule 7): `fixtures/no_stem_seen_2_399.json.gz`, the standing duration and head_stem verdicts (read from the Litolff
@@ -60,12 +60,16 @@ def _rec(g):
     return _Rec(_dur(g), _hs(g))
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
+    """Landed ON 2026-12-08 (Sean: "On"): unset = ON; 0/false/no/off/empty disables."""
     monkeypatch.delenv(FLAG, raising=False)
-    assert not R.no_stem_seen_enabled()
+    assert R.no_stem_seen_enabled()
     for on in ("1", "true", "yes", "on"):
         monkeypatch.setenv(FLAG, on)
         assert R.no_stem_seen_enabled()
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(FLAG, off)
+        assert not R.no_stem_seen_enabled()
 
 
 def test_off_sean_s_tile_is_a_plain_quarter(monkeypatch):

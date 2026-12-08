@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- ROADMAP 2.399 and 2.400 round 2 LANDED ON (Sean: "On"): `OMR_NO_STEM_SEEN_IS_NOT_READ`, `OMR_WHITE_INSIDE_THE_HEAD`
+STAGED ADJUDICATE (`rhythm.no_stem_found_guess`, drawn by `export.no_stem_guess_of`): a decided quarter of a black head whose stem reader found no stem is
+written blue (GUESSED) with the eighth beside it. STAGED ADJUDICATE (`rhythm._white_inside_the_head`, `_head_reads_disagree`; round 2 in
+`unison_two.adjudicate_unison_voices`): a head with white inside it on a stem is a blue half, in both voices of a unison. Merge of `lane-2.399` and
+`lane-2.400`; both flags deny-list (unset = ON). Litolff p8/12/15/16: 24 quarters blue, red bars 59 -> 59; Litolff p5/6/10/11: 3 quarters become halves,
+p5 red bars 30 -> 27; judged right->wrong 0. Two default-state tests rewritten to the ON state. Open: one guess label per note hides a pitch label;
+Brahms not read for 2.399 or 2.400 round 2; neither read on a whole movement.
+
 ## 2026-12-08 -- ROADMAP 2.391 and 2.390 round 2 LANDED ON (Sean: "Land both on"): `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, `OMR_ACCIDENTAL_LETTER_SHARP`, `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`
 STAGED ADJUDICATE (`adjudicators/beam_piece_ink`, via `notehead_precision`): a head-sized box that is one long bar of a read beam's own ink is
 refused as a note (reason `is_a_beam_piece`). STAGED GATHER (`page_accidental_ink.letter_sharps`): a sharp fused with the letters of a word is read

@@ -2594,7 +2594,7 @@ def _head_reads_disagree(ev: Evidence, hi: Optional[Dict[str, Any]], head_first:
             "own_ink": "hollow", "own_slit": hi.get("slit"), "own_extent_sp": hi.get("extent_sp"), "head_ink_row": hi.get("row")}
 
 
-#: ROADMAP 2.400 (`OMR_WHITE_INSIDE_THE_HEAD`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a head with white paper
+#: ROADMAP 2.400 (`OMR_WHITE_INSIDE_THE_HEAD`, default ON). STAGED ADJUDICATE. THE RULE, as a musician says it: a head with white paper
 #: inside its oval, standing on a stem, is a half note -- held, written blue with the quarter beside it, never plain. NEVER a head the box
 #: read BLACK (a READ black is never overturned, Sean 2026-10-28), never a head fused to a beam, a ledger line or a neighbouring head (the
 #: paper between two fused heads is not the inside of an oval), never a head with no stem (that is a whole note's question), never white
@@ -2613,8 +2613,8 @@ WHITE_INSIDE_WIDTH_MIN_SPACES = 1.4
 
 
 def white_inside_the_head_enabled() -> bool:
-    """ROADMAP 2.400, `OMR_WHITE_INSIDE_THE_HEAD`, default OFF (allow-list 1/true/yes/on)."""
-    return os.environ.get(WHITE_INSIDE_THE_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.400, `OMR_WHITE_INSIDE_THE_HEAD`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(WHITE_INSIDE_THE_HEAD_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _white_inside_the_head(ev: Evidence, hi: Optional[Dict[str, Any]], head_first: Optional[Dict[str, Any]],
@@ -2991,7 +2991,7 @@ def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
     return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g, **({"head_ink_guess_unmarked": prior} if prior else {})})
 
 
-#: ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF). STAGED, written by EXPORT (`export.no_stem_guess_of`); the pure rule lives here. THE RULE, as a
+#: ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default ON). STAGED, written by EXPORT (`export.no_stem_guess_of`); the pure rule lives here. THE RULE, as a
 #: musician says it: a black head whose stem could not be found has no length read off a stem, so a quarter written for it is a guess (blue, the eighth
 #: beside it), never plain. CAUSE (lane 2.399, Litolff 20261202-night record, Sean's tile glyph/8/1/1/0/5, "an eighth note from a lower staff", written a
 #: plain READ quarter): 2.381's `_with_unseen_stem_guess` asks the ONE BEAM COUNT whether it saw no stem (`stemless`); the count had seen a stroke beside
@@ -3009,8 +3009,8 @@ _NO_STEM_FOUND_REASONS = ("no_stem", "page_no_stem", "page_stem_ambiguous", "ste
 
 
 def no_stem_seen_enabled() -> bool:
-    """ROADMAP 2.399, `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF (`1`/true/yes/on switches it on)."""
-    return os.environ.get(NO_STEM_SEEN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.399, `OMR_NO_STEM_SEEN_IS_NOT_READ`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(NO_STEM_SEEN_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def no_stem_found_guess(duration: Optional[Dict[str, Any]], head_stem: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:

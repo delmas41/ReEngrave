@@ -49,7 +49,8 @@ def _replay(name: str, on: bool):
             None if r is None else [[events.index(e) for e in s] for s in r])
         return r
 
-    env = {FLAG: "1"} if on else {FLAG: "0"}
+    # 2.399 and 2.400 (landed ON 2026-12-08) add blue length labels of their own; these controls count 2.300's blue head alone, so they are pinned OFF.
+    env = {FLAG: "1" if on else "0", "OMR_NO_STEM_SEEN_IS_NOT_READ": "0", "OMR_WHITE_INSIDE_THE_HEAD": "0"}
     rows = json.load(open(FX / name))
     with mock.patch.dict(os.environ, {**env, "OMR_SURYA_KEEP_ALIVE": "0"}), mock.patch.object(E, "_voice_split", spy):
         log, _ = RR.rebuild_gather(rows)
