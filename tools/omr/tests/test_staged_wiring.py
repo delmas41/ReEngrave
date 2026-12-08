@@ -160,6 +160,54 @@ class TestTheDetailQuestion(unittest.TestCase):
                                            "named somewhere")
 
 
+class TestAGatherFunctionReadingARowsDetailIsAReader(unittest.TestCase):
+    """ROADMAP 2.378 stage 6j. `header_ink.stem_from_by` reads `Q.CLAIMED_AREA.key_stem` that `header_ink.after` files, both in a GATHER file, and the DETAIL question read the
+    GATHER file's mention as the write site and listed the key unread. CONTROLS (CLAUDE rule 7): the key read through the row's detail by ANOTHER function IS read; the key
+    its own writer reads back, a `.get` on a plain dict and a key of a quantity the file does not name are NOT."""
+
+    SRC = '''
+def after(log):
+    log.observe(s, Q.AREA, [1], reader="r", frame="f", key_stem=[[1, 2.0]], never_read=1, own_only=2, plain=3)
+    d = prior.detail or {}
+    own = d.get("own_only")
+
+def later(log):
+    for r in log.rows(Q.AREA):
+        d = r.detail or {}
+        for i, x in d.get("key_stem") or ():
+            pass
+    other = {"plain": 1}
+    other.get("plain")
+
+def elsewhere(r):
+    return r.detail["missing_quantity_key"]
+'''
+
+    def _keys(self, src=None):
+        import ast
+        tree = ast.parse(src or self.SRC)
+        written = {"Q.AREA.key_stem": ["after:3"], "Q.AREA.never_read": ["after:3"], "Q.AREA.own_only": ["after:3"], "Q.AREA.plain": ["after:3"],
+                   "Q.OTHER.missing_quantity_key": ["after:9"]}
+        return wiring._gather_detail_reads(tree, written)
+
+    def test_CONTROL_a_later_function_reading_the_detail_is_a_reader(self):
+        self.assertEqual(self._keys(), {"Q.AREA.key_stem"})
+
+    def test_CONTROL_without_that_read_the_key_is_unread(self):
+        self.assertEqual(self._keys(self.SRC.replace('d.get("key_stem")', 'd.get("something_else")')), set())
+
+    def test_this_trees_key_stem_is_read_and_a_never_read_key_still_is_not(self):
+        keys = {d["key"] for d in wiring.details()["unread"]}
+        self.assertNotIn("Q.CLAIMED_AREA.key_stem", keys)
+        for k in ("Q.CLAIMED_AREA.twins", "Q.CLAIMED_AREA.refused_near", "Q.CLAIMED_AREA.overlap"):
+            self.assertIn(k, keys)
+
+    def test_the_replay_and_the_bench_are_instruments_not_readers(self):
+        from tools.omr.staged import claim_order_bench, claim_order_replay
+        self.assertTrue(claim_order_bench.DERIVED_CHECK and claim_order_replay.DERIVED_CHECK)
+        self.assertIn("Q.DIRECTION_WORD.gate", {d["key"] for d in wiring.details()["unread"]})
+
+
 class TestTheRunCorroboration(unittest.TestCase):
     """`--run` resolves the 11 sites the static walk cannot.
 

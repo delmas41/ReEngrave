@@ -1,0 +1,5 @@
+  gather brahms resave pages [0, 5, 8] ...
+gathered brahms pages [0, 5, 8] in 1691 s (564 s per page)
+saved brahms p0: page_ink on 1801 of 1801 glyph_strokes rows
+saved brahms p5: page_ink on 4795 of 4795 glyph_strokes rows
+saved brahms p8: page_ink on 2771 of 2771 glyph_strokes rows
