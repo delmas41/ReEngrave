@@ -587,6 +587,67 @@ def flat_on_a_head(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dict[Tupl
     return out
 
 
+# ── ROADMAP 2.386 (flag `OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL`, default OFF): an accidental's box does not take a note's stem ─────────────────────
+#: CAUSE (lane 2.386 step 0, out/print/stem-2386/notes.txt): the largest reason a printed stem is "not found" on the probe pages is that the stem's ink
+#: is OWNED by an accidental claim, so the one beam count (which reads only free verticals) never sees it -- Sean's judged quarter Litolff p15
+#: 1/2/1/5 (2.384 tile 21): a natural set tight against a chord, its detector box 3.5 sp wide over the next head's down stem. The accidental's shape
+#: test takes ANY vertical up to 3.7 sp (`ACC_STEM_MAX_SP`); it never asks whether that upright is a note's stem. 2.382 answered it for a flat
+#: ("A flat never carries a notehead"); the general case is the stem itself.
+#: THE RULE, as a musician says it: a stem stands ON its notehead's edge -- rising from the head's right side or hanging from its left -- and runs on
+#: away from it. An upright whose ink touches a notehead's body and that stands within the head's own width, running on past the head, is that note's
+#: stem; an accidental's box over it does not take it. NEVER: an accidental's own upright standing to the LEFT of the head (beside it, not on it:
+#: its centre lies outside the head body's ink), an upright that stops at the head (no free end past it: a natural's or a sharp's stroke that only
+#: meets the head), a stroke not touching a head's body itself (the reach of 2.382 through the accidental's own ink is not taken here), or any other
+#: family's claim. "A head's body" is 2.382's: a blob a head box holds with a head's thickness (`HEAD_BODY_THICK_SP`). Joining is by `Ink.touches`.
+#: "Runs on past the head": the stem's far end at least `STEM_PAST_BODY_SP` beyond the body's own edge -- one staff space, the shortest stub the
+#: count reads (a note's stem is about 3.5); a where-to-look number, never a value.
+ENV_STEM_ON_HEAD = "OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL"
+STEM_ON_HEAD_WHY = "stem_on_its_head"
+STEM_PAST_BODY_SP = 1.0
+#: the detector's accidental BOXES only: the page accidental-ink reader's area claim (2.285, `accidental_ink`) stands at tier 0 before the heads and
+#: is settled by the claim order, not by a box's shape test -- not this rule's (owed).
+STEM_ON_HEAD_FAMILIES = ("accidental",)
+
+
+def stem_on_its_head_enabled() -> bool:
+    """`OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL` (ROADMAP 2.386), default OFF (1/true/yes/on switches it on). ADJUDICATE (the stroke owner)."""
+    import os
+    return os.environ.get(ENV_STEM_ON_HEAD, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def stem_on_its_head(strokes: Sequence[Ink], claims: Sequence[Claim]) -> Dict[Tuple[str, int], str]:
+    """`{(accidental claim key, stroke ordinal): why}`: the uprights an accidental claim covers that stand on a head's body as its stem (module note
+    above). Pure; flag-gated by the caller."""
+    by_ord = {s.ordinal: s for s in strokes}
+    body = {o for c in claims if c.family == "head" and not c.area for o in c.covers
+            if o in by_ord and by_ord[o].kind == "blob" and by_ord[o].thickness >= HEAD_BODY_THICK_SP and shape_fit("head", by_ord[o])[0] != "no"}
+    out: Dict[Tuple[str, int], str] = {}
+    if not body:
+        return out
+    for c in claims:
+        if c.family not in STEM_ON_HEAD_FAMILIES or c.area:
+            continue
+        for o in dict.fromkeys(c.covers):
+            v = by_ord.get(o)
+            if v is None or v.kind != "vertical":
+                continue
+            sp = v.space_px if v.space_px > 0 else 1.0
+            vx = v.box[0] + v.box[2] / 2.0
+            vt, vb = v.box[1], v.box[1] + v.box[3]
+            for j, _ct in v.touches:
+                if j not in body:
+                    continue
+                bx, by_, bw, bh = by_ord[j].box
+                if not (bx <= vx <= bx + bw):
+                    continue                    # beside the head, not on it: an accidental's own upright
+                up = vt <= by_ - STEM_PAST_BODY_SP * sp and vx >= bx + bw / 2.0          # rises from the head's right half
+                down = vb >= by_ + bh + STEM_PAST_BODY_SP * sp and vx <= bx + bw / 2.0   # hangs from its left half
+                if up or down:
+                    out[(c.key, o)] = STEM_ON_HEAD_WHY
+                    break
+    return out
+
+
 # ── ROADMAP 2.365 (flag `OMR_BEAM_INK_NOT_HELD`, default ON since 2026-11-28): a beam's ink is not held by another mark's claim ──────────────────────────────
 #: CAUSE (lane 2.365 step 0, the 20261127-night records): 30 real notes (Sean's tiles 3-8, 11, 14, 17, 19-22, 24 and 9 judged eighths) went unwritten
 #: because the beam over their stems was held by a claim that never asked what a beam is -- an accidental box's ATTACHED stroke (the attached pass
@@ -792,6 +853,7 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
     acc_yield = accidental_yields(strokes, claims) if accidental_whole_enabled() else {}
     acc_small = accidental_not_whole(strokes, claims) if accidental_whole_enabled() else {}
     acc_flat = flat_on_a_head(strokes, claims) if flat_on_a_head_enabled() else {}        # 2.382 (ON by default since 2026-12-02)
+    acc_stem = stem_on_its_head(strokes, claims) if stem_on_its_head_enabled() else {}     # 2.386 (OFF by default)
     if vetoes:
         clear = clear_keys(strokes, claims)
         vetoes = {k: v for k, v in vetoes.items() if not v.rival_must_be_clear or v.rival_key in clear}
@@ -824,6 +886,8 @@ def own_strokes(strokes: Sequence[Ink], claims: Sequence[Claim], tiers: Sequence
                     fit, why = "no", "not_glyph_sized:%s:%s" % (acc_small[(c.key, o)], why)
                 if acc_flat and c.family == "accidental" and (c.key, o) in acc_flat:
                     fit, why = "no", "%s:%s" % (acc_flat[(c.key, o)], why)
+                if acc_stem and (c.key, o) in acc_stem:
+                    fit, why = "no", "%s:%s" % (acc_stem[(c.key, o)], why)
                 if veto is not None:
                     fit, why = "no", "veto:%s:%s" % (veto.rule, why)
                 if o in beams and (c.family in BEAM_RELEASED_FROM or c.key in false_heads):

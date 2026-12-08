@@ -57,6 +57,7 @@ from . import ownership as _own
 from . import aug_dot_join as _aug_join
 from .. import bar_length as _BL
 from .. import beam_strokes as _BS
+from .. import stem_group_ink as _SGI
 
 
 #: Notehead class -> written value in beats, before dots and beams.
@@ -3312,7 +3313,151 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     # 2.319: how many strokes of the cell's map are beams (join two stems, thick as a beam): "beam ink seen in the cell" for the bar's one-note
     # correction (2.165), which read the bar-crop reader's stroke counts before
     got["cell_beams"] = sum(1 for r in role.values() if r.get("role") == "beam")
+    if stem_from_page_ink_enabled():
+        got = _with_page_stem(ev, cell, views, head_box, side, finder_stem, got)
     return got
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.386 (flag `OMR_STEM_FROM_PAGE_INK`, default OFF): A PRINTED STEM IS FOUND FROM THE PAGE'S INK, NOT THE BAR'S CROP.
+#
+# THE RULE, as a musician says it: a note's stem is the upright stroke whose ink touches the head's ink -- rising from its right side or hanging
+# from its left -- and runs on, whole, to its tip, where the beam or flag hangs. NEVER a barline, never a letter's or an accidental's stroke (ink an
+# earlier page-wide claim holds stays that mark's), never across blank paper (a hair of paper only, the 2.161 bridge), and a stroke that stops at
+# the head is no stem; a whole note has none.
+#
+# WHY (step 0, out/print/stem-2386/notes.txt): the one beam count looks for the stem among the strokes of the BAR's crop (`_stroke_views`). Where
+# the crop's edge cuts the stem, or the stem's ink lies in the neighbour's crop, the count finds "no stem" (and reads a stemless head, a quarter
+# decided on nothing) or a stub whose tip it cannot see. The PAGE stroke map (`Q.PAGE_STROKE`, 2.260a, filed at GATHER before any cell view) holds
+# the same ink once, whole. Where the cell finds no stem, the SAME search (`beam_strokes.stems_by_ink`, the same count `beam_count`) is run once
+# more on the page strokes around the head; nothing is re-tuned. Ownership is the page ledger's (2.284): a page stroke carries the owner its cell
+# views were settled to (`Q.STROKE_OWNER`, through each view's `page_stroke` link) and the page claims that name it (`Q.CLAIMED_AREA`
+# `page_strokes`), so a stroke an earlier claim holds is never a stem here either.
+#
+# A value still comes only from a flag or beam SEEN on that stem (CLAUDE section 4): the page count is the same count; "no stem on the page
+# either" changes nothing (the cell's own reading stands, rule 8). Applied at ADJUDICATE, where the page map and the settled owners both exist.
+STEM_FROM_PAGE_INK_ENV = "OMR_STEM_FROM_PAGE_INK"
+#: Where to look on the page: strokes within this many staff spaces of the head's box (a stem with its beam is at most ~9 sp, `ONE_STEM_MAX_SPACES`).
+PAGE_STEM_LOOK_SPACES = 12.0
+_PAGE_INK_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+
+
+def stem_from_page_ink_enabled() -> bool:
+    """`OMR_STEM_FROM_PAGE_INK` (ROADMAP 2.386), default OFF (1/true/yes/on switches it on). ADJUDICATE only."""
+    return os.environ.get(STEM_FROM_PAGE_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
+    """The page's strokes as `StrokeView`s in page px, with the owner each one was settled to, once per log and page. Read through an `Evidence`
+    of this decision's own spec on the page's subject (the 2.363 pattern, `_missed_dot_page`)."""
+    from ..adjudicate import Evidence as _Ev, REGISTRY
+    if _PAGE_INK_MEMO["log"] is not ev.log:
+        _PAGE_INK_MEMO["log"], _PAGE_INK_MEMO["pages"] = ev.log, {}
+    memo = _PAGE_INK_MEMO["pages"]
+    if page in memo:
+        return memo[page]
+    psub = Subject(Kind.PAGE, page=page)
+    pev = _Ev(ev.log, psub, REGISTRY[Q.DURATION])
+    # the owner of each page stroke: its cell views' settled owner (2.284: one owner per page stroke), and the page claims that name it
+    owner: Dict[int, Tuple[str, str]] = {}
+    by_cell: Dict[Any, List[Any]] = {}
+    for r in pev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
+        ln = (r.detail or {}).get("page_stroke")
+        c = r.subject.at(Kind.CELL) if r.subject.kind is Kind.GLYPH else None
+        if ln and c is not None:
+            by_cell.setdefault(c, []).append(r)
+    from ..record import STROKE_GLYPH_BASE
+    for c, rows in by_cell.items():
+        v = pev.verdict(Q.STROKE_OWNER, subject=c) if _owner_on() else None
+        mask = _owner_mask(v) if v is not None else {}
+        if not mask:
+            continue
+        det = (getattr(v, "detail", None) or {}).get("strokes") or {}
+        for r in rows:
+            o = r.subject.glyph - STROKE_GLYPH_BASE
+            if o in mask:
+                fam = det.get(o) or det.get(str(o)) or ()
+                owner.setdefault(int(r.detail["page_stroke"][0]),
+                                 (mask[o], fam[1] if isinstance(fam, (list, tuple)) and len(fam) > 1 and isinstance(fam[1], str) else ""))
+    for r in pev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
+        fam = str((r.detail or {}).get("family") or r.value or "claim")
+        for o in (r.detail or {}).get("page_strokes") or ():
+            owner.setdefault(int(o[0] if isinstance(o, (list, tuple)) else o), ("owned", fam))
+    views = []
+    for r in pev.rows(Q.PAGE_STROKE, subject=psub):
+        d = r.detail or {}
+        box = d.get("stroke_box")
+        if not box or len(box) < 4 or d.get("ordinal") is None:
+            continue
+        o = int(d["ordinal"])
+        st, fam = owner.get(o, ("", ""))
+        views.append(_BS.StrokeView(
+            ordinal=o, kind=(st or str(r.value)), box=tuple(float(v) for v in box[:4]), length=float(d.get("length_spaces") or 0.0),
+            thickness=float(d.get("thickness_spaces") or 0.0), sagitta=d.get("sagitta_spaces"), angle=float(d.get("angle_deg") or 0.0),
+            touches=tuple((int(a), float(b)) for a, b in (d.get("touches") or ())), space_px=float(d.get("staff_space_local_px") or 0.0),
+            row_id=r.id, profile=tuple(int(v) for v in (d.get("profile_sixteenths") or ())),
+            ends=tuple(float(v) for v in (d.get("ends") or ())[:4]), end_steps=tuple(float(v) for v in (d.get("end_steps_from_top") or ())[:2]),
+            family=(fam if st else "")))
+    memo[page] = {"views": views}
+    return memo[page]
+
+
+def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, finder_stem: bool, got: Dict[str, Any]) -> Dict[str, Any]:
+    """2.386: where the cell's strokes hold no stem for the head (silent `no_vertical_touches_the_head`, or read stemless), the one beam count on the
+    PAGE's strokes. Returns `got` unchanged where the page finds no stem either."""
+    if not (got.get("stemless") or (got.get("state") == "silent" and got.get("why") == "no_vertical_touches_the_head")):
+        return got
+    page = getattr(ev.subject, "page", None)
+    gb = ev.rows(Q.GLYPH_BOX, subject=ev.subject)
+    pb = (gb[-1].detail or {}).get("bbox_page_px") if gb else None
+    if page is None or not pb or len(pb) != 4:
+        return got
+    frame = _cell_frame(ev, cell)          # page = origin + canonical / up (the cell's own dual-frame glyph box)
+    if frame is None:
+        return got
+    pink = _page_ink(ev, int(page))
+    x0, y0, x1, y1 = (float(v) for v in pb)
+    sp_page = (y1 - y0) or 1.0
+    near_sp = [v.space_px for v in pink["views"] if v.space_px > 0 and v.box[0] <= x1 and v.box[0] + v.box[2] >= x0][:1]
+    sp_page = near_sp[0] if near_sp else sp_page
+    pad = PAGE_STEM_LOOK_SPACES * sp_page
+    near = [v for v in pink["views"] if v.box[0] < x1 + pad and v.box[0] + v.box[2] > x0 - pad and v.box[1] < y1 + pad and v.box[1] + v.box[3] > y0 - pad]
+    if not near:
+        return got
+    hb = (x0, y0, x1 - x0, y1 - y0)
+    role = _BS.roles(near, face_join=True, trough=True, one_count=True)
+    sd = side if side in ("up", "down") else None
+    pg = _BS.beam_count(near, role, hb, sd, finder_stem=True)
+    if not pg["stems"]:
+        return {**got, "page_ink": {"why": pg.get("why") or "no_stem_on_the_page"}}
+    ox, oy, up = frame
+    # the page strokes in THIS cell's frame: the cell strokes that are views of them (2.284 link), for the flag join and the beam rows
+    link: Dict[int, List[int]] = {}
+    row_of: Dict[int, str] = {}
+    from ..record import STROKE_GLYPH_BASE
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        ln = (r.detail or {}).get("page_stroke")
+        if ln:
+            link.setdefault(int(ln[0]), []).append(r.subject.glyph - STROKE_GLYPH_BASE)
+            row_of[r.subject.glyph - STROKE_GLYPH_BASE] = r.id
+    by_p = {v.ordinal: v for v in near}
+    stems = []
+    rows: List[str] = []
+    for st in pg["stems"]:
+        bx, by_, bw, bh = st["stem_box"]
+        cell_box = [round((bx - ox) * up, 1), round((by_ - oy) * up, 1), round(bw * up, 1), round(bh * up, 1)]
+        touches = sorted({c for p in st["stem_touches"] for c in link.get(int(p), ())})
+        beam_ink = sorted({c for p in st.get("beam_ink") or () for c in link.get(int(p), ())})
+        stems.append({**st, "stem_box": cell_box, "stem_touches": touches, "beam_ink": beam_ink, "stem_row": "",
+                      "page": {"stem": st["stem"], "stem_box": st["stem_box"], "stem_touches": st["stem_touches"], "beam_ink": st.get("beam_ink") or []}})
+        for o in [st["stem"]] + list(st["beams"]) + list(st["stubs"]) + list(st["doubt"]) + list(st["hooks"]):
+            if o in by_p and by_p[o].row_id:
+                rows.append(by_p[o].row_id)
+        rows.extend(row_of[c] for c in touches + beam_ink if c in row_of)
+    beam_rows = sorted({row_of[c] for st in stems for c in st["beam_ink"] if c in row_of}
+                       | {by_p[p].row_id for st in pg["stems"] for p in st.get("beam_ink") or () if p in by_p and not link.get(int(p))})
+    return {**pg, "stems": stems, "rows": [r for r in dict.fromkeys(rows) if r], "beam_rows": beam_rows, "cell_beams": got.get("cell_beams", 0),
+            "page_ink": {"cell_why": got.get("why") or ("stemless" if got.get("stemless") else ""), "stems": [st["page"] for st in stems]}}
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -8496,7 +8641,7 @@ class _Shim:
         self.width_canonical, self.height_canonical = w, h
 
 
-def _project(stem_row, heads, head_box) -> str:
+def _project(stem_row, heads, head_box, ev=None, cell=None, note=None) -> str:
     """The direction of ONE stem, from the whole group of heads it carries.
 
     ⚠️ FACTORED OUT RATHER THAN DUPLICATED. The beam-mate tier below needs the
@@ -8510,7 +8655,75 @@ def _project(stem_row, heads, head_box) -> str:
              if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))]
     if not group:
         group = [_Shim(*head_box)]
-    return _legacy_stems._stem_direction(_Shim(sx, sy, sw, sh), group)
+    boxed = _legacy_stems._stem_direction(_Shim(sx, sy, sw, sh), group)
+    answer = boxed
+    used_boxes = [_xywh_head(h.value) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))] or [tuple(head_box)]
+    views = None
+    if ev is not None and len(group) > 1 and _SGI.enabled():
+        # ROADMAP 2.386 (`OMR_STEM_GROUP_BY_INK`, default ON since 2026-12-06): the heads on a stem are the heads its INK touches, never the heads its box overlaps.
+        views = _stroke_views(ev, cell)
+        pairs = [(h.subject.glyph, _xywh_head(h.value)) for h in heads if _boxes_overlap(_xywh_head(h.value), (sx, sy, sw, sh))]
+        keep = _SGI.heads_on_this_stem(views, head_box, pairs) if views else None
+        if keep is not None and not keep:
+            # 2.386 r6: this head's own ink holds a stem, but no head the finder's box overlaps stands on it (the stem came from the ink, the box
+            # belongs to a neighbour): a stem with no head on it tells no direction -- abstain, never up or down (rule 8)
+            if note is not None:
+                note["no_head_on_stem"] = True
+            return ""
+        if keep is not None:
+            by_key = dict(pairs)
+            used_boxes = [by_key[k] for k in keep]
+            answer = _SGI.direction_by_ink((sx, sy, sw, sh), used_boxes)
+            if note is not None:
+                note.update({"boxes": boxed, "ink": answer, "dropped": sorted(str(k) for k in by_key if k not in keep)})
+    if ev is not None and _SGI.overhang_enabled():
+        # ROADMAP 2.386 (`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`, default OFF): a stem tells its direction only where it runs past the heads on it.
+        views = _stroke_views(ev, cell) if views is None else views
+        sp = _SGI.space_of(views)
+        if sp and not _SGI.runs_past((sx, sy, sw, sh), used_boxes, sp):
+            if note is not None:
+                note["ends_in_its_heads"] = True
+            # 2.386 r4: a stem that ends at a beam has its tip there (the ink's own witness); the old answer stands only where they agree
+            beam_side = _SGI.tip_by_beam(views, head_box) if views else None
+            if beam_side is not None and beam_side == answer:
+                if note is not None:
+                    note["tip_by_beam"] = beam_side
+                return answer
+            # 2.386 r5: flat ink that spans two stems closer than a head is wide is a head's, not a beam: there is no beam tip, so nothing withdraws
+            if views and _SGI.tip_ink_is_a_head(views, head_box):
+                if note is not None:
+                    note["tip_ink_is_a_head"] = True
+                return answer
+            return ""
+    return answer
+
+
+def _without_refused_heads(ev, heads, head_box):
+    """ROADMAP 2.386 r7 (`OMR_STEM_GROUP_BY_INK`): of `heads` (the bar's notehead boxes), those the page has NOT refused as a head. A box that
+    `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` positively refused (a beam's end, a letter, a slash) is no head on any stem: it never joins a stem's group and never
+    tells which way the stem runs. ONLY A REFUSAL THAT SAYS THE INK IS NOT A HEAD'S (`_SGI.NOT_HEAD_INK_REASONS`: a beam piece, a clipped fragment): a box refused as
+    a DUPLICATE of another head's (`stacked_head_duplicate`) still marks head ink on the stem, and the stem's extent still includes it (2.386 r8, Litolff
+    12/0/3/2: the E4 half note refused as a duplicate stands at the top of the chord's stem; dropping it read the stem "up" and split the chord into two voices). Only a DECIDED refusal removes a box; a box nobody has refused, or whose refusal is only narrowed, stays. The
+    asking head itself is never removed (its own refusal is another decision's, and this one must still answer for it)."""
+    out, dup = [], []
+    for r in heads:
+        hb = _xywh_head(r.value)
+        if hb is not None and head_box is not None and tuple(hb) == tuple(head_box):
+            out.append(r)
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        if nv is not None and nv.outcome is Outcome.DECIDED and nv.value is True:
+            if nv.reason in _SGI.NOT_HEAD_INK_REASONS:
+                continue
+            if nv.reason in _SGI.DUPLICATE_REASONS and hb is not None:
+                dup.append((r, hb))          # 2.386 r9: left out only where the head it doubles stands in the group (below)
+                continue
+        out.append(r)
+    kept = [b for b in (_xywh_head(r.value) for r in out) if b is not None]
+    for r, hb in dup:
+        if not _SGI.holds_a_head_of_its_own(hb, kept):
+            out.append(r)
+    return out
 
 
 def _on_beam(head_box, beam) -> bool:
@@ -8683,10 +8896,11 @@ def _stems_on(head_box, stems):
     # body never reads records nothing -- `Evidence` fills `missing`/`declined`
     # only for quantities actually queried -- so it cannot be told from one
     # that is read and always present. `inventory --check` fails on it.
-    wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM),
+    wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),            # 2.386 r7 (`OMR_STEM_GROUP_BY_INK` on only): a box already refused as a head joins no stem's group
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
-             "no_evidence", "stem_readers_disagree", "page_stem"),
+             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -8767,16 +8981,22 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
 
     # Every notehead in this bar, so a stem's whole group can be found.
     heads = _heads_in(ev, cell)
+    if _SGI.enabled():
+        heads = _without_refused_heads(ev, heads, head_box)
 
     answers, used = set(), [box[-1].id]
+    ink_group: Dict[str, Any] = {}
     for s in mine:
-        answers.add(_project(s, heads, head_box))
+        answers.add(_project(s, heads, head_box, ev=ev, cell=cell, note=ink_group))
         used.append(s.id)
 
     if stem_info is not None and len(answers) == 1 and stem_info.get("directions") and set(stem_info["directions"]) != answers:
         # the stroke reading (engraving side + which end stands in the head) and the stem's projection onto the heads it carries disagree
         return Ruling.abstain("stem_readers_disagree", used=tuple(used), n_stems=len(mine), answers=sorted(answers | set(stem_info["directions"])),
                               stems_from_strokes=stem_info)
+    if "" in answers:
+        # 2.386 (`OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG`): the stem ends within its heads, so the boxes cannot say which way it runs (rule 8)
+        return Ruling.abstain("stem_has_no_head" if ink_group.get("no_head_on_stem") else "stem_ends_in_its_heads", used=tuple(used), n_stems=len(mine), group_by_ink=ink_group)
     if len(answers) != 1:
         # ⚠️ ABSTAIN RATHER THAN VOTE. A head met by two stems pointing
         # opposite ways is exactly the divisi/double-stop ambiguity this
@@ -8789,7 +9009,8 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
 
     return Ruling(value=answers.pop(), reason="stem_projection",
                   used=tuple(used),
-                  detail={"n_stems": len(mine), "heads_on_stem": len(heads), **({"stems_from_strokes": stem_info} if stem_info else {})})
+                  detail={"n_stems": len(mine), "heads_on_stem": len(heads), **({"stems_from_strokes": stem_info} if stem_info else {}),
+                          **({"group_by_ink": ink_group} if ink_group else {})})
 
 
 # ─────────────────────────────────────────────────────────────────────────────
