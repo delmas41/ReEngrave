@@ -64,26 +64,38 @@ def test_claim_order_list_prints_the_marks():
     assert txt.count("reads the mark") == len(CO.CLAIM_ORDER)
 
 
-def test_the_stage6_count_derives_its_grouping_from_the_one_table():
+def _load_stage6_count():
     import importlib.util
     spec = importlib.util.spec_from_file_location("stage6_count", ROOT / "benchmarks" / "claim-order-2026-12" / "stage6_count.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
+    return m
+
+
+def test_the_stage6_count_derives_its_grouping_from_the_one_table():
+    from unittest import mock
+    m = _load_stage6_count()
     assert all(m.MARK[n] == CO.mark_of(n) for n in CO.MARKS)
     assert m.MARK["head"] == "notehead" and m.MARK["dynamic"] == "letters" and m.MARK["rest"] == "rest"
-    assert "head_ledger" in m.MARK and not (ROOT / "benchmarks" / "claim-order-2026-12" / "stage6_count.py").read_text().count('"head_ledger": "notehead"')
+    assert "head_ledger" in m.MARK
+    # derived, not typed (the control that can fail): with the one table's answer changed, the counting module's grouping follows it
+    with mock.patch.object(CO, "mark_of", lambda name, marks=None: "planted"):
+        assert set(_load_stage6_count().MARK.values()) == {"planted"}
 
 
-def test_nothing_in_the_pipeline_reads_the_new_data():
-    """No settle change (the lane's rule): the files that decide read neither `of_record`, `mark_of`, `same_mark` nor the counting module."""
-    for rel in ("tools/omr/staged/adjudicators/stroke_owner.py", "tools/omr/staged/stroke_owner.py", "tools/omr/staged/page_ledger.py",
-                "tools/omr/staged/gather.py", "tools/omr/staged/export.py"):
-        p = ROOT / rel
-        if not p.exists():
-            continue
-        src = p.read_text()
-        for word in (".of_record", "claim_order_marks", "CO.same_mark", "CO.mark_of", "claim_order.same_mark", "claim_order.mark_of", "CO.MARKS", "claim_order.MARKS"):
-            assert word not in src, "%s reads %s" % (rel, word)
+def test_nothing_in_the_pipeline_imports_the_counting_module():
+    """No settle change (the lane's rule), half one: a fresh process that imports the files that decide and export has not loaded the counting module. (Half two, that the settle
+    does not read the mark table or which claimant is of record, runs the real rows: `test_claim_order_settle_2_378`.)"""
+    import subprocess
+    import sys
+    code = ("import sys; import tools.omr.staged.gather, tools.omr.staged.export, tools.omr.staged.stroke_owner, tools.omr.staged.page_ledger; "
+            "print('tools.omr.staged.claim_order_marks' in sys.modules)")
+    out = subprocess.run([sys.executable, "-c", code], cwd=str(ROOT), capture_output=True, text=True, timeout=300)
+    assert out.returncode == 0, out.stderr[-500:]
+    assert out.stdout.strip().splitlines()[-1] == "False"
+    ctl = subprocess.run([sys.executable, "-c", "import sys; import tools.omr.staged.claim_order_marks; print('tools.omr.staged.claim_order_marks' in sys.modules)"],
+                         cwd=str(ROOT), capture_output=True, text=True, timeout=300)
+    assert ctl.stdout.strip().splitlines()[-1] == "True"                      # the control: the same question answers True where the module is imported
 
 
 # ── the counting, on small dumps ──────────────────────────────────────────────────────────────────────────────────────────────────────────

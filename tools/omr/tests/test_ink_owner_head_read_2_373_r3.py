@@ -33,7 +33,10 @@ def _ask(key, register_ruled=()):
     claims = [SimpleNamespace(id=c["id"], detail=c["detail"], value=c["value"]) for c in m["claims"]]
     ink = {key: m["page_ink"]}
     box = SimpleNamespace(subject=Subject.from_key(key))
-    with mock.patch.dict(os.environ, {IO.ENV_ASKED: "1"}):
+    # ROADMAP 2.383 landed ON 2026-12-07: with its switches the gate also reads the evidence (`dynamic_ink_claims`), which this stand-in (ev=None) has not got.
+    # These rows are pinned to the 2.373 r3 gate they were judged under; the six half notes under the 2.383 gate are held by the judged score on
+    # Litolff p4 and p8 in the round 7 read (right->wrong 0).
+    with mock.patch.dict(os.environ, {IO.ENV_ASKED: "1", IO.ENV_MORE: "0", IO.ENV_NAMED: "0"}):
         return IO.ask(None, box, "head", claims,
                       strokes_of=lambda s: [SimpleNamespace(id="gs:" + s.to_key(), detail={"page_ink": ink[s.to_key()]})] if s.to_key() in ink else [],
                       refused_as_head=lambda s: None, register_ruled=register_ruled)
