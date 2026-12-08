@@ -1,0 +1,885 @@
+[
+ {
+  "n": 0,
+  "file": "bra_00_p22_m412.png",
+  "page": 22,
+  "system": 0,
+  "staff": 0,
+  "measure": 412,
+  "part": "P1",
+  "want": 3.0,
+  "counted": [
+   4.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter D5",
+   "2:?(rest)",
+   "3:?(rest)",
+   "4:?(rest)*",
+   "5:quarter. Ab5",
+   "6:quarter. D6"
+  ]
+ },
+ {
+  "n": 1,
+  "file": "bra_01_p22_m415.png",
+  "page": 22,
+  "system": 0,
+  "staff": 0,
+  "measure": 415,
+  "part": "P1",
+  "want": 3.0,
+  "counted": [
+   1.5,
+   2.5
+  ],
+  "two_voice": true,
+  "doubled": false,
+  "seq": [
+   "1:quarter. D6",
+   "2:quarter. Ab5",
+   "3:quarter G5",
+   "4:quarter G5",
+   "5:?(rest)"
+  ]
+ },
+ {
+  "n": 2,
+  "file": "bra_02_p08_m138.png",
+  "page": 8,
+  "system": 0,
+  "staff": 1,
+  "measure": 138,
+  "part": "P2",
+  "want": 3.0,
+  "counted": [
+   1.5,
+   1.5
+  ],
+  "two_voice": true,
+  "doubled": false,
+  "seq": [
+   "1:quarter. Cb6",
+   "2:quarter F5",
+   "3:eighth Cb6"
+  ]
+ },
+ {
+  "n": 3,
+  "file": "bra_03_p08_m146.png",
+  "page": 8,
+  "system": 0,
+  "staff": 1,
+  "measure": 146,
+  "part": "P2",
+  "want": 3.0,
+  "counted": [
+   5.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. Eb5",
+   "2:quarter. Cb5",
+   "3:?(rest)",
+   "4:?(rest)",
+   "5:quarter A4",
+   "6:?(rest)",
+   "7:?(rest)"
+  ]
+ },
+ {
+  "n": 4,
+  "file": "bra_04_p14_m283.png",
+  "page": 14,
+  "system": 1,
+  "staff": 1,
+  "measure": 283,
+  "part": "P2",
+  "want": 3.0,
+  "counted": [
+   3.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)",
+   "2:?(rest)",
+   "3:quarter.. B4",
+   "4:quarter.. D5"
+  ]
+ },
+ {
+  "n": 5,
+  "file": "bra_05_p16_m321.png",
+  "page": 16,
+  "system": 1,
+  "staff": 1,
+  "measure": 321,
+  "part": "P2",
+  "want": 3.0,
+  "counted": [
+   2.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter F#5*",
+   "2:?(rest)*",
+   "3:eighth F#5*",
+   "4:eighth D5*"
+  ]
+ },
+ {
+  "n": 6,
+  "file": "bra_06_p03_m49.png",
+  "page": 3,
+  "system": 1,
+  "staff": 2,
+  "measure": 49,
+  "part": "P3",
+  "want": 3.0,
+  "counted": [
+   2.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)",
+   "2:quarter. B4",
+   "3:quarter. G4"
+  ]
+ },
+ {
+  "n": 7,
+  "file": "bra_07_p12_m226.png",
+  "page": 12,
+  "system": 0,
+  "staff": 2,
+  "measure": 226,
+  "part": "P3",
+  "want": 3.0,
+  "counted": [
+   4.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter A4",
+   "2:quarter F#4",
+   "3:?(rest)",
+   "4:?(rest)",
+   "5:quarter. A4",
+   "6:?(rest)"
+  ]
+ },
+ {
+  "n": 8,
+  "file": "bra_08_p19_m372.png",
+  "page": 19,
+  "system": 1,
+  "staff": 2,
+  "measure": 372,
+  "part": "P3",
+  "want": 3.0,
+  "counted": [
+   3.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:eighth Bb5",
+   "2:eighth C#5",
+   "3:?(rest)",
+   "4:?(rest)",
+   "5:eighth. Bb4",
+   "6:?(rest)",
+   "7:?(rest)"
+  ]
+ },
+ {
+  "n": 9,
+  "file": "bra_09_p03_m51.png",
+  "page": 3,
+  "system": 1,
+  "staff": 3,
+  "measure": 51,
+  "part": "P4",
+  "want": 3.0,
+  "counted": [
+   3.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. D4",
+   "2:quarter. D3",
+   "3:eighth. D4",
+   "4:eighth. D3",
+   "5:sixteenth C4",
+   "6:sixteenth C3",
+   "7:eighth B3",
+   "8:eighth B2",
+   "9:sixteenth A3",
+   "10:sixteenth Ab2"
+  ]
+ },
+ {
+  "n": 10,
+  "file": "bra_10_p06_m110.png",
+  "page": 6,
+  "system": 1,
+  "staff": 3,
+  "measure": 110,
+  "part": "P4",
+  "want": 3.0,
+  "counted": [
+   3.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter Bb3",
+   "2:quarter Eb4",
+   "3:?(rest)",
+   "4:quarter Gb3",
+   "5:quarter Bb3*",
+   "6:?(rest)",
+   "7:?(rest)"
+  ]
+ },
+ {
+  "n": 11,
+  "file": "bra_11_p09_m164.png",
+  "page": 9,
+  "system": 0,
+  "staff": 3,
+  "measure": 164,
+  "part": "P4",
+  "want": 3.0,
+  "counted": [
+   4.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:half Eb3*",
+   "2:half Eb2",
+   "3:?(rest)",
+   "4:quarter. D3",
+   "5:quarter. D2"
+  ]
+ },
+ {
+  "n": 12,
+  "file": "bra_12_p09_m172.png",
+  "page": 9,
+  "system": 1,
+  "staff": 3,
+  "measure": 172,
+  "part": "P4",
+  "want": 3.0,
+  "counted": [
+   2.5,
+   2.5
+  ],
+  "two_voice": true,
+  "doubled": false,
+  "seq": [
+   "1:eighth Gb3",
+   "2:eighth Gb2",
+   "3:eighth F2",
+   "4:eighth F3",
+   "5:quarter Eb2",
+   "6:quarter Eb3",
+   "7:quarter. Cb4",
+   "8:quarter. Cb3"
+  ]
+ },
+ {
+  "n": 13,
+  "file": "bra_13_p23_m450.png",
+  "page": 23,
+  "system": 1,
+  "staff": 3,
+  "measure": 450,
+  "part": "P4",
+  "want": 3.0,
+  "counted": [
+   3.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter D2",
+   "2:quarter F3",
+   "3:?(rest)",
+   "4:?(rest)",
+   "5:quarter. F2",
+   "6:quarter. B3"
+  ]
+ },
+ {
+  "n": 14,
+  "file": "bra_14_p16_m313.png",
+  "page": 16,
+  "system": 0,
+  "staff": 4,
+  "measure": 313,
+  "part": "P5",
+  "want": 3.0,
+  "counted": [
+   2.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter C#4",
+   "2:?(rest)",
+   "3:eighth. C#3*"
+  ]
+ },
+ {
+  "n": 15,
+  "file": "bra_15_p13_m254.png",
+  "page": 13,
+  "system": 1,
+  "staff": 5,
+  "measure": 254,
+  "part": "P6",
+  "want": 3.0,
+  "counted": [
+   2.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. G5*",
+   "2:quarter. G4*",
+   "3:eighth. C4*",
+   "4:eighth. C5*"
+  ]
+ },
+ {
+  "n": 16,
+  "file": "bra_16_p03_m42.png",
+  "page": 3,
+  "system": 0,
+  "staff": 7,
+  "measure": 42,
+  "part": "P8",
+  "want": 3.0,
+  "counted": [
+   3.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)",
+   "2:?(rest)",
+   "3:eighth G4",
+   "4:eighth G3",
+   "5:?(rest)*",
+   "6:?(rest)",
+   "7:?(rest)"
+  ]
+ },
+ {
+  "n": 17,
+  "file": "bra_17_p03_m38.png",
+  "page": 3,
+  "system": 0,
+  "staff": 8,
+  "measure": 38,
+  "part": "P9",
+  "want": 3.0,
+  "counted": [
+   3.0,
+   2.5
+  ],
+  "two_voice": true,
+  "doubled": false,
+  "seq": [
+   "1:eighth C3",
+   "2:?(rest)",
+   "3:?(rest)",
+   "4:?(rest)",
+   "5:?(rest)"
+  ]
+ },
+ {
+  "n": 18,
+  "file": "bra_18_p16_m323.png",
+  "page": 16,
+  "system": 1,
+  "staff": 8,
+  "measure": 323,
+  "part": "P9",
+  "want": 3.0,
+  "counted": [
+   3.0,
+   0.5
+  ],
+  "two_voice": true,
+  "doubled": false,
+  "seq": [
+   "1:quarter G2*",
+   "2:?(rest)*",
+   "3:eighth G2*",
+   "4:eighth G2*",
+   "5:eighth G2*"
+  ]
+ },
+ {
+  "n": 19,
+  "file": "bra_19_p06_m103.png",
+  "page": 6,
+  "system": 0,
+  "staff": 7,
+  "measure": 103,
+  "part": "P10",
+  "want": 3.0,
+  "counted": [
+   2.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:eighth Cb4*",
+   "2:?(rest)*",
+   "3:eighth F5*",
+   "4:eighth Gb5*",
+   "5:?(rest)*"
+  ]
+ },
+ {
+  "n": 20,
+  "file": "bra_20_p09_m178.png",
+  "page": 9,
+  "system": 1,
+  "staff": 8,
+  "measure": 178,
+  "part": "P10",
+  "want": 3.0,
+  "counted": [
+   3.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter Eb6",
+   "2:quarter Eb6",
+   "3:quarter Eb5",
+   "4:quarter Eb6",
+   "5:quarter Eb5",
+   "6:eighth Eb6",
+   "7:eighth Eb5"
+  ]
+ },
+ {
+  "n": 21,
+  "file": "bra_21_p22_m428.png",
+  "page": 22,
+  "system": 1,
+  "staff": 6,
+  "measure": 428,
+  "part": "P10",
+  "want": 3.0,
+  "counted": [
+   2.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:half G4"
+  ]
+ },
+ {
+  "n": 22,
+  "file": "bra_22_p12_m221.png",
+  "page": 12,
+  "system": 0,
+  "staff": 10,
+  "measure": 221,
+  "part": "P11",
+  "want": 3.0,
+  "counted": [
+   4.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:half C4",
+   "2:half Ab4"
+  ]
+ },
+ {
+  "n": 23,
+  "file": "bra_23_p16_m310.png",
+  "page": 16,
+  "system": 0,
+  "staff": 10,
+  "measure": 310,
+  "part": "P11",
+  "want": 3.0,
+  "counted": [
+   4.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. Ab4",
+   "2:quarter. Eb5",
+   "3:quarter. G4"
+  ]
+ },
+ {
+  "n": 24,
+  "file": "bra_24_p16_m311.png",
+  "page": 16,
+  "system": 0,
+  "staff": 10,
+  "measure": 311,
+  "part": "P11",
+  "want": 3.0,
+  "counted": [
+   4.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. G4",
+   "2:quarter. Ab4",
+   "3:quarter. G5"
+  ]
+ },
+ {
+  "n": 25,
+  "file": "bra_25_p06_m98.png",
+  "page": 6,
+  "system": 0,
+  "staff": 9,
+  "measure": 98,
+  "part": "P12",
+  "want": 3.0,
+  "counted": [
+   3.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:eighth D4",
+   "2:eighth D5",
+   "3:?(rest)",
+   "4:eighth Cb5",
+   "5:quarter Ab4*",
+   "6:?(rest)",
+   "7:eighth F4"
+  ]
+ },
+ {
+  "n": 26,
+  "file": "bra_26_p24_m473.png",
+  "page": 24,
+  "system": 1,
+  "staff": 11,
+  "measure": 473,
+  "part": "P12",
+  "want": 3.0,
+  "counted": [
+   4.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)",
+   "2:quarter Ab4",
+   "3:quarter C4",
+   "4:?(rest)",
+   "5:eighth G4",
+   "6:eighth C4"
+  ]
+ },
+ {
+  "n": 27,
+  "file": "bra_27_p01_m8.png",
+  "page": 1,
+  "system": 0,
+  "staff": 12,
+  "measure": 8,
+  "part": "P13",
+  "want": 4.5,
+  "counted": [
+   5.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:sixteenth Bb3*",
+   "2:sixteenth Ab3*",
+   "3:sixteenth E3",
+   "4:sixteenth F3",
+   "5:sixteenth Ab3*",
+   "6:sixteenth C4",
+   "7:quarter. F3",
+   "8:quarter. F#3",
+   "9:eighth F3*"
+  ]
+ },
+ {
+  "n": 28,
+  "file": "bra_28_p03_m51.png",
+  "page": 3,
+  "system": 1,
+  "staff": 12,
+  "measure": 51,
+  "part": "P13",
+  "want": 3.0,
+  "counted": [
+   3.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. D4",
+   "2:eighth. D4",
+   "3:eighth C4*",
+   "4:sixteenth B3*",
+   "5:sixteenth A3"
+  ]
+ },
+ {
+  "n": 29,
+  "file": "bra_29_p06_m99.png",
+  "page": 6,
+  "system": 0,
+  "staff": 10,
+  "measure": 99,
+  "part": "P13",
+  "want": 3.0,
+  "counted": [
+   3.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:eighth D4",
+   "2:?(rest)",
+   "3:eighth Cb4",
+   "4:eighth Ab3",
+   "5:?(rest)",
+   "6:eighth. Gb3*"
+  ]
+ },
+ {
+  "n": 30,
+  "file": "bra_30_p16_m323.png",
+  "page": 16,
+  "system": 1,
+  "staff": 12,
+  "measure": 323,
+  "part": "P13",
+  "want": 3.0,
+  "counted": [
+   2.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)",
+   "2:?(rest)",
+   "3:eighth Ab3",
+   "4:?(rest)",
+   "5:?(rest)"
+  ]
+ },
+ {
+  "n": 31,
+  "file": "bra_31_p25_m493.png",
+  "page": 25,
+  "system": 1,
+  "staff": 10,
+  "measure": 493,
+  "part": "P13",
+  "want": 3.0,
+  "counted": [
+   3.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:eighth G2",
+   "2:?(rest)",
+   "3:eighth C4",
+   "4:quarter G3*",
+   "5:?(rest)",
+   "6:eighth C3"
+  ]
+ },
+ {
+  "n": 32,
+  "file": "bra_32_p02_m26.png",
+  "page": 2,
+  "system": 0,
+  "staff": 13,
+  "measure": 26,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   2.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:half G2"
+  ]
+ },
+ {
+  "n": 33,
+  "file": "bra_33_p03_m50.png",
+  "page": 3,
+  "system": 1,
+  "staff": 13,
+  "measure": 50,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   2.75
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter. F3",
+   "2:eighth F3",
+   "3:sixteenth Eb3",
+   "4:sixteenth D3",
+   "5:sixteenth C3"
+  ]
+ },
+ {
+  "n": 34,
+  "file": "bra_34_p06_m101.png",
+  "page": 6,
+  "system": 0,
+  "staff": 11,
+  "measure": 101,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   2.5
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)*",
+   "2:?(rest)*",
+   "3:?(rest)*"
+  ]
+ },
+ {
+  "n": 35,
+  "file": "bra_35_p06_m108.png",
+  "page": 6,
+  "system": 1,
+  "staff": 10,
+  "measure": 108,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   4.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter G2*",
+   "2:eighth G2",
+   "3:?(rest)",
+   "4:?(rest)",
+   "5:eighth G2",
+   "6:?(rest)",
+   "7:?(rest)"
+  ]
+ },
+ {
+  "n": 36,
+  "file": "bra_36_p15_m301.png",
+  "page": 15,
+  "system": 1,
+  "staff": 12,
+  "measure": 301,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   2.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter A#2*",
+   "2:?(rest)",
+   "3:eighth. G2"
+  ]
+ },
+ {
+  "n": 37,
+  "file": "bra_37_p16_m319.png",
+  "page": 16,
+  "system": 1,
+  "staff": 13,
+  "measure": 319,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   2.25
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter D4",
+   "2:?(rest)",
+   "3:eighth. C#3*"
+  ]
+ },
+ {
+  "n": 38,
+  "file": "bra_38_p21_m391.png",
+  "page": 21,
+  "system": 0,
+  "staff": 10,
+  "measure": 391,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   4.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:quarter C3",
+   "2:?(rest)*",
+   "3:?(rest)",
+   "4:quarter C3",
+   "5:?(rest)"
+  ]
+ },
+ {
+  "n": 39,
+  "file": "bra_39_p21_m409.png",
+  "page": 21,
+  "system": 1,
+  "staff": 10,
+  "measure": 409,
+  "part": "P14",
+  "want": 3.0,
+  "counted": [
+   1.0
+  ],
+  "two_voice": false,
+  "doubled": false,
+  "seq": [
+   "1:?(rest)"
+  ]
+ }
+]

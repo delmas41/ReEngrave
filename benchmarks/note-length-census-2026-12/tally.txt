@@ -1,0 +1,50 @@
+== litolff: 40 bars, 118 written events (33 blue); bars with no link named (cannot tell): 7 [6, 8, 14, 17, 26, 27, 37]
+link         bars  items   written-wrong events blue/plain   confidence
+FAKE            8      8   4/4                          {'likely': 8}
+MISSING         8      8   0/0                          {'likely': 7, 'sure': 1}
+REST_MISS       7      7   0/0                          {'likely': 7}
+HF              6      6   3/3                          {'likely': 6}
+BEAM            3      7   4/3                          {'likely': 2, 'sure': 1}
+FLAG            2      2   2/0                          {'sure': 1, 'unsure': 1}
+VOICE           2      3   2/1                          {'likely': 1, 'sure': 1}
+DOT_EXTRA       1      1   0/1                          {'unsure': 1}
+DUP             1      3   0/3                          {'likely': 1}
+REST_VAL        1      1   0/1                          {'sure': 1}
+bars with exactly one link: 28 of 33
+-- by family (bars):
+  beams+flags            5
+  dots                   1
+  rests (missed/value)   8
+  fake/dup               9
+  missing note           8
+  voices                 2
+  head fill              6
+bars where BEAM is the only named link (a beam fix alone could clear): 3 [0, 1, 39]
+bars where BEAM+FLAG are the only links: 5
+
+== brahms: 40 bars, 198 written events (39 blue); bars with no link named (cannot tell): 3 [17, 20, 33]
+link         bars  items   written-wrong events blue/plain   confidence
+FAKE            7      7   3/4                          {'likely': 6, 'sure': 1}
+DOT_EXTRA       5      6   1/5                          {'likely': 5}
+DOT_MISS        5      5   0/5                          {'likely': 3, 'sure': 2}
+VOICE           5     10   2/8                          {'likely': 5}
+BEAM            4      7   1/6                          {'likely': 4}
+FLAG_EXTRA      4      5   4/1                          {'likely': 4}
+FLAG            3      4   3/1                          {'sure': 2, 'likely': 1}
+MISSING         3      3   0/0                          {'likely': 1, 'sure': 2}
+REST_MISS       2      2   0/0                          {'sure': 1, 'likely': 1}
+DUP             1      1   0/1                          {'likely': 1}
+HF              1      2   1/1                          {'likely': 1}
+REST_VAL        1      1   0/1                          {'sure': 1}
+bars with exactly one link: 33 of 37
+-- by family (bars):
+  beams+flags            11
+  dots                   10
+  rests (missed/value)   3
+  fake/dup               8
+  missing note           3
+  voices                 5
+  head fill              1
+bars where BEAM is the only named link (a beam fix alone could clear): 4 [9, 12, 26, 28]
+bars where BEAM+FLAG are the only links: 11
+
