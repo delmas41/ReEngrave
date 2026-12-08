@@ -1,0 +1,1183 @@
+{
+ "what": "ROADMAP 2.402: real page-canvas crops (master cell map, staff-erased bands, barline columns carved) around each control stem; page_measure = the page's own beam thickness / pitch measured on the whole page",
+ "controls": [
+  {
+   "key": "glyph/13/0/0/8/12",
+   "plate": "litolff",
+   "cell_x": [
+    143.8,
+    181.2
+   ],
+   "cell_y": 1093.8,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (2.317/2.318 judged)",
+   "src": "shared/other",
+   "crop": "glyph_13_0_0_8_12",
+   "shape": [
+    189,
+    290
+   ],
+   "origin": [
+    1523,
+    395
+   ],
+   "stem_x": [
+    142.65,
+    148.54
+   ],
+   "end_y": 95.27,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7437,
+    "pitch_columns": 1593,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/2/1/7/13/1",
+   "plate": "litolff",
+   "cell_x": [
+    506.2,
+    537.5
+   ],
+   "cell_y": 687.5,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (2.317/2.318 judged)",
+   "src": "beam",
+   "crop": "glyph_2_1_7_13_1",
+   "shape": [
+    189,
+    289
+   ],
+   "origin": [
+    2263,
+    3035
+   ],
+   "stem_x": [
+    142.73,
+    147.66
+   ],
+   "end_y": 95.28,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7223,
+    "pitch_columns": 1227,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/6/0/2/10/0",
+   "plate": "litolff",
+   "cell_x": [
+    875.0,
+    900.0
+   ],
+   "cell_y": 1000.0,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (L01)",
+   "src": "beam",
+   "crop": "glyph_6_0_2_10_0",
+   "shape": [
+    189,
+    287
+   ],
+   "origin": [
+    2097,
+    678
+   ],
+   "stem_x": [
+    141.81,
+    145.75
+   ],
+   "end_y": 94.5,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7613,
+    "pitch_columns": 1231,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/2/0/8/16/0",
+   "plate": "litolff",
+   "cell_x": [
+    612.5,
+    643.8
+   ],
+   "cell_y": 362.5,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (L03)",
+   "src": "beam",
+   "crop": "glyph_2_0_8_16_0",
+   "shape": [
+    189,
+    288
+   ],
+   "origin": [
+    2433,
+    1484
+   ],
+   "stem_x": [
+    142.0,
+    147.01
+   ],
+   "end_y": 95.0,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7223,
+    "pitch_columns": 1227,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/3/0/5/2/2",
+   "plate": "litolff",
+   "cell_x": [
+    831.2,
+    850.0
+   ],
+   "cell_y": 231.2,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (L04)",
+   "src": "beam",
+   "crop": "glyph_3_0_5_2_2",
+   "shape": [
+    189,
+    286
+   ],
+   "origin": [
+    797,
+    1032
+   ],
+   "stem_x": [
+    141.91,
+    144.88
+   ],
+   "end_y": 95.41,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 4380,
+    "pitch_columns": 877,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/6/0/6/9/6",
+   "plate": "litolff",
+   "cell_x": [
+    787.5,
+    812.5
+   ],
+   "cell_y": 981.2,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (L06)",
+   "src": "beam",
+   "crop": "glyph_6_0_6_9_6",
+   "shape": [
+    189,
+    287
+   ],
+   "origin": [
+    1922,
+    1310
+   ],
+   "stem_x": [
+    142.03,
+    145.97
+   ],
+   "end_y": 94.54,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7613,
+    "pitch_columns": 1231,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/6/0/2/8/0",
+   "plate": "litolff",
+   "cell_x": [
+    1012.5,
+    1050.0
+   ],
+   "cell_y": 1012.5,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (L08)",
+   "src": "beam",
+   "crop": "glyph_6_0_2_8_0",
+   "shape": [
+    189,
+    290
+   ],
+   "origin": [
+    1759,
+    679
+   ],
+   "stem_x": [
+    142.47,
+    148.38
+   ],
+   "end_y": 95.47,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7613,
+    "pitch_columns": 1231,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/2/0/10/1/5",
+   "plate": "litolff",
+   "cell_x": [
+    362.5,
+    387.5
+   ],
+   "cell_y": 987.5,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (L10)",
+   "src": "beam",
+   "crop": "glyph_2_0_10_1_5",
+   "shape": [
+    189,
+    287
+   ],
+   "origin": [
+    532,
+    1878
+   ],
+   "stem_x": [
+    142.09,
+    146.03
+   ],
+   "end_y": 94.53,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7223,
+    "pitch_columns": 1227,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/13/1/8/8/2",
+   "plate": "litolff",
+   "cell_x": [
+    843.8,
+    868.8
+   ],
+   "cell_y": 831.2,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (L11)",
+   "src": "shared/other",
+   "crop": "glyph_13_1_8_8_2",
+   "shape": [
+    189,
+    287
+   ],
+   "origin": [
+    1432,
+    3255
+   ],
+   "stem_x": [
+    141.9,
+    145.84
+   ],
+   "end_y": 94.91,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7437,
+    "pitch_columns": 1593,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/6/0/8/0/3",
+   "plate": "litolff",
+   "cell_x": [
+    1769.6,
+    1800.6
+   ],
+   "cell_y": 736.3,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (L12)",
+   "src": "beam",
+   "crop": "glyph_6_0_8_0_3",
+   "shape": [
+    189,
+    289
+   ],
+   "origin": [
+    473,
+    1552
+   ],
+   "stem_x": [
+    142.68,
+    147.62
+   ],
+   "end_y": 95.2,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7613,
+    "pitch_columns": 1231,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/5/0/1/5/12",
+   "plate": "brahms",
+   "cell_x": [
+    1456.9,
+    1485.8
+   ],
+   "cell_y": 873.0,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (2.317/2.318 judged)",
+   "src": "beam",
+   "crop": "glyph_5_0_1_5_12",
+   "shape": [
+    327,
+    500
+   ],
+   "origin": [
+    3920,
+    736
+   ],
+   "stem_x": [
+    246.23,
+    254.82
+   ],
+   "end_y": 163.6,
+   "sp": 27.25,
+   "page_measure": {
+    "single_columns": 6392,
+    "pitch_columns": 525,
+    "t": 0.587,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.844
+   }
+  },
+  {
+   "key": "glyph/17/0/11/4/3",
+   "plate": "brahms",
+   "cell_x": [
+    453.1,
+    471.2
+   ],
+   "cell_y": 666.1,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (B01)",
+   "src": "beam",
+   "crop": "glyph_17_0_11_4_3",
+   "shape": [
+    330,
+    502
+   ],
+   "origin": [
+    3671,
+    2963
+   ],
+   "stem_x": [
+    248.45,
+    255.38
+   ],
+   "end_y": 165.99,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 21628,
+    "pitch_columns": 8005,
+    "t": 0.582,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/15/0/10/6/6",
+   "plate": "brahms",
+   "cell_x": [
+    831.2,
+    856.2
+   ],
+   "cell_y": 487.5,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (B02)",
+   "src": "beam",
+   "crop": "glyph_15_0_10_6_6",
+   "shape": [
+    330,
+    501
+   ],
+   "origin": [
+    4071,
+    2878
+   ],
+   "stem_x": [
+    247.58,
+    254.45
+   ],
+   "end_y": 165.06,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 6379,
+    "pitch_columns": 1065,
+    "t": 0.618,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.982
+   }
+  },
+  {
+   "key": "glyph/7/0/8/8/1",
+   "plate": "brahms",
+   "cell_x": [
+    1568.8,
+    1587.5
+   ],
+   "cell_y": 925.0,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (B03)",
+   "src": "beam",
+   "crop": "glyph_7_0_8_8_1",
+   "shape": [
+    332,
+    503
+   ],
+   "origin": [
+    5138,
+    2767
+   ],
+   "stem_x": [
+    249.42,
+    254.56
+   ],
+   "end_y": 166.38,
+   "sp": 27.625,
+   "page_measure": {
+    "single_columns": 4616,
+    "pitch_columns": 127,
+    "t": 0.615,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.615
+   }
+  },
+  {
+   "key": "glyph/17/0/12/0/6",
+   "plate": "brahms",
+   "cell_x": [
+    1707.4,
+    1725.8
+   ],
+   "cell_y": 455.3,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (B04)",
+   "src": "beam",
+   "crop": "glyph_17_0_12_0_6",
+   "shape": [
+    330,
+    503
+   ],
+   "origin": [
+    1190,
+    3174
+   ],
+   "stem_x": [
+    247.84,
+    256.44
+   ],
+   "end_y": 165.75,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 21628,
+    "pitch_columns": 8005,
+    "t": 0.582,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/20/1/9/4/11",
+   "plate": "brahms",
+   "cell_x": [
+    928.9,
+    949.8
+   ],
+   "cell_y": 381.0,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (B05)",
+   "src": "beam",
+   "crop": "glyph_20_1_9_4_11",
+   "shape": [
+    330,
+    502
+   ],
+   "origin": [
+    2945,
+    6628
+   ],
+   "stem_x": [
+    248.16,
+    255.04
+   ],
+   "end_y": 165.57,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 3159,
+    "pitch_columns": 65,
+    "t": 0.473,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.8
+   }
+  },
+  {
+   "key": "glyph/4/1/13/5/6",
+   "plate": "brahms",
+   "cell_x": [
+    1712.5,
+    1737.5
+   ],
+   "cell_y": 862.5,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (B06)",
+   "src": "beam",
+   "crop": "glyph_4_1_13_5_6",
+   "shape": [
+    330,
+    502
+   ],
+   "origin": [
+    3585,
+    6978
+   ],
+   "stem_x": [
+    248.22,
+    255.16
+   ],
+   "end_y": 165.34,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 5017,
+    "pitch_columns": 213,
+    "t": 0.582,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.8
+   }
+  },
+  {
+   "key": "glyph/1/0/12/4/6",
+   "plate": "brahms",
+   "cell_x": [
+    790.0,
+    809.9
+   ],
+   "cell_y": 745.3,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (B07)",
+   "src": "beam",
+   "crop": "glyph_1_0_12_4_6",
+   "shape": [
+    330,
+    502
+   ],
+   "origin": [
+    3605,
+    3525
+   ],
+   "stem_x": [
+    247.79,
+    254.61
+   ],
+   "end_y": 165.47,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 9755,
+    "pitch_columns": 546,
+    "t": 0.582,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/19/1/9/6/8",
+   "plate": "brahms",
+   "cell_x": [
+    1343.8,
+    1362.5
+   ],
+   "cell_y": 481.2,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (B08)",
+   "src": "beam",
+   "crop": "glyph_19_1_9_6_8",
+   "shape": [
+    330,
+    500
+   ],
+   "origin": [
+    3945,
+    6044
+   ],
+   "stem_x": [
+    248.19,
+    253.28
+   ],
+   "end_y": 165.13,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 6323,
+    "pitch_columns": 493,
+    "t": 0.545,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/18/0/12/2/1",
+   "plate": "brahms",
+   "cell_x": [
+    726.6,
+    765.5
+   ],
+   "cell_y": 854.2,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (B09)",
+   "src": "beam",
+   "crop": "glyph_18_0_12_2_1",
+   "shape": [
+    330,
+    507
+   ],
+   "origin": [
+    2288,
+    3284
+   ],
+   "stem_x": [
+    248.29,
+    260.35
+   ],
+   "end_y": 165.85,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 14013,
+    "pitch_columns": 1850,
+    "t": 0.618,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/4/1/12/5/4",
+   "plate": "brahms",
+   "cell_x": [
+    1743.8,
+    1775.0
+   ],
+   "cell_y": 868.8,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (B10)",
+   "src": "beam",
+   "crop": "glyph_4_1_12_5_4",
+   "shape": [
+    330,
+    504
+   ],
+   "origin": [
+    3585,
+    6751
+   ],
+   "stem_x": [
+    248.19,
+    256.69
+   ],
+   "end_y": 165.75,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 5017,
+    "pitch_columns": 213,
+    "t": 0.582,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.8
+   }
+  },
+  {
+   "key": "glyph/16/1/5/7/3",
+   "plate": "brahms",
+   "cell_x": [
+    1606.2,
+    1631.2
+   ],
+   "cell_y": 375.0,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (B11)",
+   "src": "beam",
+   "crop": "glyph_16_1_5_7_3",
+   "shape": [
+    330,
+    502
+   ],
+   "origin": [
+    4602,
+    4928
+   ],
+   "stem_x": [
+    247.72,
+    254.66
+   ],
+   "end_y": 165.06,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 11494,
+    "pitch_columns": 1724,
+    "t": 0.582,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.909
+   }
+  },
+  {
+   "key": "glyph/25/0/11/0/1",
+   "plate": "brahms",
+   "cell_x": [
+    1738.5,
+    1752.1
+   ],
+   "cell_y": 672.8,
+   "end": "bottom",
+   "truth": 1,
+   "who": "Sean (B12)",
+   "src": "beam",
+   "crop": "glyph_25_0_11_0_1",
+   "shape": [
+    333,
+    504
+   ],
+   "origin": [
+    1059,
+    3355
+   ],
+   "stem_x": [
+    249.97,
+    255.16
+   ],
+   "end_y": 166.57,
+   "sp": 27.75,
+   "page_measure": {
+    "single_columns": 2959,
+    "pitch_columns": 77,
+    "t": 0.468,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.937
+   }
+  },
+  {
+   "key": "glyph/2/1/5/13/1",
+   "plate": "litolff",
+   "cell_x": [
+    700.0,
+    731.2
+   ],
+   "cell_y": 300.0,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (2.317/2.318 judged)",
+   "src": "shared/other",
+   "crop": "glyph_2_1_5_13_1",
+   "shape": [
+    189,
+    288
+   ],
+   "origin": [
+    2294,
+    2715
+   ],
+   "stem_x": [
+    142.25,
+    147.16
+   ],
+   "end_y": 95.25,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7223,
+    "pitch_columns": 1227,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/2/0/3/1/2",
+   "plate": "litolff",
+   "cell_x": [
+    400.0,
+    425.0
+   ],
+   "cell_y": 356.2,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (2.317/2.318 judged)",
+   "src": "beam",
+   "crop": "glyph_2_0_3_1_2",
+   "shape": [
+    189,
+    287
+   ],
+   "origin": [
+    538,
+    703
+   ],
+   "stem_x": [
+    142.0,
+    145.94
+   ],
+   "end_y": 95.1,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7223,
+    "pitch_columns": 1227,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/0/0/12/1/1",
+   "plate": "brahms",
+   "cell_x": [
+    1537.5,
+    1556.2
+   ],
+   "cell_y": 875.0,
+   "end": "bottom",
+   "truth": 2,
+   "who": "Sean (2.78 tile 5)",
+   "src": "beam",
+   "crop": "glyph_0_0_12_1_1",
+   "shape": [
+    384,
+    581
+   ],
+   "origin": [
+    2316,
+    6288
+   ],
+   "stem_x": [
+    288.0,
+    293.98
+   ],
+   "end_y": 192.0,
+   "sp": 32.0,
+   "page_measure": {
+    "single_columns": 6413,
+    "pitch_columns": 1221,
+    "t": 0.562,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.781
+   }
+  },
+  {
+   "key": "glyph/5/0/1/6/6",
+   "plate": "brahms",
+   "cell_x": [
+    1810,
+    1853
+   ],
+   "cell_y": 615,
+   "end": "bottom",
+   "truth": null,
+   "who": "2.397 (record; print crop by the lane, not judged)",
+   "src": "beams_ambiguous",
+   "crop": "glyph_5_0_1_6_6",
+   "shape": [
+    327,
+    502
+   ],
+   "origin": [
+    4602,
+    648
+   ],
+   "stem_x": [
+    245.53,
+    257.54
+   ],
+   "end_y": 163.77,
+   "sp": 27.25,
+   "page_measure": {
+    "single_columns": 6392,
+    "pitch_columns": 525,
+    "t": 0.587,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.844
+   }
+  },
+  {
+   "key": "glyph/5/0/1/6/13",
+   "plate": "brahms",
+   "cell_x": [
+    1619,
+    1656
+   ],
+   "cell_y": 628,
+   "end": "bottom",
+   "truth": null,
+   "who": "2.397 (record; print crop by the lane, not judged)",
+   "src": "beams_ambiguous",
+   "crop": "glyph_5_0_1_6_13",
+   "shape": [
+    327,
+    501
+   ],
+   "origin": [
+    4548,
+    651
+   ],
+   "stem_x": [
+    246.18,
+    256.52
+   ],
+   "end_y": 164.4,
+   "sp": 27.25,
+   "page_measure": {
+    "single_columns": 6392,
+    "pitch_columns": 525,
+    "t": 0.587,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.844
+   }
+  },
+  {
+   "key": "glyph/5/0/1/7/6",
+   "plate": "brahms",
+   "cell_x": [
+    1727,
+    1774
+   ],
+   "cell_y": 505,
+   "end": "bottom",
+   "truth": null,
+   "who": "2.397 (record; print crop by the lane, not judged)",
+   "src": "beams_ambiguous",
+   "crop": "glyph_5_0_1_7_6",
+   "shape": [
+    327,
+    505
+   ],
+   "origin": [
+    5173,
+    624
+   ],
+   "stem_x": [
+    246.11,
+    259.86
+   ],
+   "end_y": 163.7,
+   "sp": 27.25,
+   "page_measure": {
+    "single_columns": 6392,
+    "pitch_columns": 525,
+    "t": 0.587,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.844
+   }
+  },
+  {
+   "key": "glyph/18/0/3/6/7",
+   "plate": "brahms",
+   "cell_x": [
+    1532,
+    1564
+   ],
+   "cell_y": 629,
+   "end": "bottom",
+   "truth": null,
+   "who": "2.397 (record; print crop by the lane, not judged)",
+   "src": "beams_ambiguous",
+   "crop": "glyph_18_0_3_6_7",
+   "shape": [
+    330,
+    505
+   ],
+   "origin": [
+    5100,
+    1129
+   ],
+   "stem_x": [
+    247.95,
+    258.37
+   ],
+   "end_y": 165.85,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 14013,
+    "pitch_columns": 1850,
+    "t": 0.618,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/18/0/11/1/10",
+   "plate": "brahms",
+   "cell_x": [
+    1390,
+    1419
+   ],
+   "cell_y": 494,
+   "end": "bottom",
+   "truth": null,
+   "who": "2.397 (record; print crop by the lane, not judged)",
+   "src": "beams_ambiguous",
+   "crop": "glyph_18_0_11_1_10",
+   "shape": [
+    330,
+    506
+   ],
+   "origin": [
+    1829,
+    2933
+   ],
+   "stem_x": [
+    248.42,
+    258.72
+   ],
+   "end_y": 165.36,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 14013,
+    "pitch_columns": 1850,
+    "t": 0.618,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/18/1/11/5/1",
+   "plate": "brahms",
+   "truth": 1,
+   "who": "the print (one beam over three eighths, a hairpin under it); 2.397 page read wrote them sixteenths",
+   "src": "hairpin_under_beam",
+   "end": "bottom",
+   "crop": "glyph_18_1_11_5_1",
+   "shape": [
+    330,
+    501
+   ],
+   "origin": [
+    3493,
+    6472
+   ],
+   "stem_x": [
+    248,
+    254
+   ],
+   "end_y": 165,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 14013,
+    "pitch_columns": 1850,
+    "t": 0.618,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/18/1/11/5/13",
+   "plate": "brahms",
+   "truth": 1,
+   "who": "the print (one beam over three eighths, a hairpin under it); 2.397 page read wrote them sixteenths",
+   "src": "hairpin_under_beam",
+   "end": "bottom",
+   "crop": "glyph_18_1_11_5_13",
+   "shape": [
+    330,
+    501
+   ],
+   "origin": [
+    3568,
+    6473
+   ],
+   "stem_x": [
+    248,
+    254
+   ],
+   "end_y": 165,
+   "sp": 27.5,
+   "page_measure": {
+    "single_columns": 14013,
+    "pitch_columns": 1850,
+    "t": 0.618,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.836
+   }
+  }
+ ]
+}

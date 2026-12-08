@@ -1,0 +1,543 @@
+"""ROADMAP 2.402 -- BEAMS ARE READ ONCE ON THE PAGE, FROM THEIR INK (STAGED GATHER reader + the ADJUDICATE join; flag `OMR_BEAMS_READ_ON_THE_PAGE`,
+built OFF, deny-list form: unset = OFF until landed).
+
+THE RULE, as a musician reads it: a beam is a thick straight band of ink that runs between stems; a beamed note carries as many beams as there are
+bands stacked at its stem's end, counted from the tip inward (the stem runs on through the inner beams to the outer one). Where two beams are printed
+so close that the paper between them is lost (a staff line in the gap, Breitkopf), the band is as thick as two beams and a beam's pitch apart, edge to
+edge parallel; it is two beams. A band is read by what it is (thick, straight, of even thickness) whatever stroke kinds the stroke map filed it as.
+NEVER: a hairpin, a slur or tie, a dynamic's or a word's stroke (ink an earlier page-wide claim holds stays that mark's and is never read here), a
+staff or ledger line (thin), ink across paper from the tip (the stem does not reach it), a wedge (edges that are not parallel are not stacked beams:
+the count is left open, never made two).
+
+WHY (cause, 2.402 step 1; 2.397's page read): the one beam count (`beam_strokes.beam_count`, ADJUDICATE) counts beams among the cell's STROKES at the
+stem's tip, and a stroke is a beam only when the stroke map typed it `horizontal`: beam ink the map stored as a `blob` (two beams fused by the scan,
+Brahms 5/0/1/6 stroke 78, 18/0/11/1 strokes 48/49) is not a beam at all; the bar crop cuts a beam at the cell edge; and a horizontal-typed piece of a
+hairpin under a stem tip is one. The mark (the band) was never read; only its pieces were typed.
+
+WHAT THIS DOES.
+  GATHER (`gather_beam_ink`, once per page, on the page-wide pass after every page-wide claim): the page canvas the page stroke map is built on
+  (`page_strokes.Assembly.canvas`: staff-erased bands, barline columns carved), less the ink an earlier page-wide claim names (its page strokes), less
+  every pixel not in a horizontal run of at least `ROW_RUN_MIN_SPACES` (a stem, a flag's thin tail, a letter's upright is not band ink) = the BAND INK.
+  Each connected piece of band ink is a band (`Q.PAGE_BEAM_INK`, the beams read). The page's own single-beam thickness and level pitch are MEASURED on
+  its bands (`measure_page`), the engraving convention (0.5 / 0.75 sp) standing only where the page shows no clean measure. Then, for every vertical
+  stroke of every cell long enough to be a stem, both its ends are read against the band ink (`read_end`) and filed on that stroke's own glyph
+  subject (`Q.BEAM_INK_AT_STEM`, value {"top": reading, "bottom": reading}).
+  ADJUDICATE (`rhythm._one_beam_count`, flag ON): the count of each stem the one beam count found is the page reading at its tip end in place of the
+  tip window's stroke walk; a reading that cannot tell narrows, never answers; no reading row (a record gathered without the flag) leaves the count
+  as it was.
+
+CONVENTION ASSUMED: beams of one plate share one thickness and one level pitch (Gould: 0.5 sp thick, 0.25 sp apart); a beam is straight. WHAT WOULD
+FALSIFY IT: a plate whose beams thin toward their ends, or levels at uneven pitch. NOT CONFIRMED beyond Litolff and Breitkopf.
+"""
+from __future__ import annotations
+
+import os
+import time
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+DERIVED_CHECK = False
+ENV = "OMR_BEAMS_READ_ON_THE_PAGE"
+
+#: a pixel is band ink only inside a horizontal run of ink at least this long (a stem is ~0.15 sp wide, a beam runs from stem to stem)
+ROW_RUN_MIN_SPACES = 0.6
+#: the convention (Gould): a beam 0.5 sp thick, levels 0.75 sp apart edge to edge; used where the page shows no clean measure
+CONVENTION_THICKNESS_SPACES = 0.5
+CONVENTION_PITCH_SPACES = 0.75
+#: the side windows: columns this far from the stem's ink edge (a head or a stem's foot never stands at a beamed tip; a neighbour stem is >= 1 sp away)
+WINDOW_NEAR_SPACES = 0.15
+WINDOW_FAR_SPACES = 0.7
+#: the tip: the stem's own ink is followed outward from the stroke's end, across at most this much paper per step, at most this far
+TIP_GAP_SPACES = 0.1
+TIP_WALK_MAX_SPACES = 2.6
+#: the stack: the first level's outer edge stands within these of the tip (outward slack / inward slack), the next level begins within
+#: `STACK_GAP_SPACES` of the previous one's inner edge (pitch - thickness = 0.25 sp; a hair more for a scan), the stack never deeper than this
+FIRST_OUTER_SPACES = 0.35
+FIRST_INNER_SPACES = 0.6
+STACK_GAP_SPACES = 0.45
+STACK_DEPTH_SPACES = 3.2
+#: a run thinner than this share of the page's beam thickness is a line (slur, hairpin arm, ledger, staff remnant), not a level
+LEVEL_MIN_SHARE = 0.6
+#: a run's thickness is n levels when it lies within this of n * pitch - (pitch - thickness); otherwise it is open between the two n it lies between
+LEVEL_TOL_SPACES = 0.2
+#: a fused band's levels count only where it shows them apart over at least this stretch
+APART_MIN_SPACES = 0.25
+#: a side holds a beam where at least this share of its window's columns hold a stack; it holds none below `SIDE_NONE_SHARE`
+SIDE_FULL_SHARE = 0.6
+SIDE_NONE_SHARE = 0.3
+#: a stack read as two or more levels must have parallel edges across its window (a wedge -- a beam with a line fused under it -- is not two beams)
+PARALLEL_MAX_DRIFT_SPACES = 0.15
+#: the strokes read as possible stems: verticals at least this long (a stem broken by a crossing is pieces; each piece's ends are read)
+STEM_MIN_SPACES = 0.6
+#: the page measure needs at least this many clean columns, else the convention stands
+MEASURE_MIN_COLUMNS = 40
+
+
+def enabled() -> bool:
+    """`OMR_BEAMS_READ_ON_THE_PAGE` (ROADMAP 2.402), default OFF (`1`/true/yes/on switches it on; the landing re-spells it as a deny-list, default ON)."""
+    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+# ───────────────────────────── the page's band ink ─────────────────────────────
+
+def _row_runs_at_least(a: np.ndarray, n: int) -> np.ndarray:
+    """Pixels of `a` (bool 2-D) that lie in a horizontal run of True of length >= n."""
+    if n <= 1:
+        return a.copy()
+    from scipy import ndimage
+    return ndimage.binary_opening(a, structure=np.ones((1, int(n)), dtype=bool))
+
+
+@dataclass
+class Page:
+    ink: np.ndarray                    # bool, page px: the canvas's ink (claimed ink included)
+    band: np.ndarray                   # bool: band ink (unclaimed, in long horizontal runs)
+    claimed: np.ndarray                # bool: ink an earlier page-wide claim names
+    sp: float
+    labels: np.ndarray                 # int32 band pieces (0 = none)
+    n_bands: int
+    t: float = CONVENTION_THICKNESS_SPACES        # single-beam thickness, spaces
+    p: float = CONVENTION_PITCH_SPACES            # level pitch, spaces
+    measured: Dict[str, Any] = field(default_factory=dict)
+    apart: Dict[int, int] = field(default_factory=dict, repr=False)      # band label -> levels seen apart (cache)
+    slices: Optional[List[Any]] = field(default=None, repr=False)       # the bands' bounding slices (cache)
+
+
+def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None) -> Page:
+    """The page's band ink. Pure. `ink` bool page px (True = ink); `claimed` bool, same shape, or None."""
+    from scipy import ndimage
+    ink = np.asarray(ink, dtype=bool)
+    cl = np.zeros_like(ink) if claimed is None else (np.asarray(claimed, dtype=bool) & ink)
+    band = _row_runs_at_least(ink & ~cl, max(2, int(round(ROW_RUN_MIN_SPACES * sp))))
+    labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
+    return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n))
+
+
+def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
+    """[(start, stop)) of True in a 1-D bool array."""
+    if col.size == 0:
+        return []
+    d = np.diff(np.concatenate(([0], col.astype(np.int8), [0])))
+    s = np.flatnonzero(d == 1)
+    e = np.flatnonzero(d == -1)
+    return list(zip(s.tolist(), e.tolist()))
+
+
+# ───────────────────────────── one stem end ─────────────────────────────
+
+def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
+    """The row of the stem's last ink outward of the stroke's end: the stem's own columns followed across ink (paper of at most `TIP_GAP_SPACES`)."""
+    h = page.ink.shape[0]
+    y = int(round(end_y))
+    y = min(max(y, 0), h - 1)
+    cols = page.ink[:, max(0, x0):min(page.ink.shape[1], x1 + 1)]
+    if cols.shape[1] == 0:
+        return y
+    gap_max = max(1, int(round(TIP_GAP_SPACES * page.sp)))
+    cap = int(round(TIP_WALK_MAX_SPACES * page.sp))
+    last, gap = y, 0
+    for k in range(1, cap + 1):
+        yy = y + outward * k
+        if not (0 <= yy < h):
+            break
+        if cols[yy].any():
+            last, gap = yy, 0
+        else:
+            gap += 1
+            if gap > gap_max:
+                break
+    return last
+
+
+def _column_stack(page: Page, x: int, tip: int, inward: int) -> List[Tuple[float, float, int]]:
+    """The band runs of column `x` stacked from the tip inward: [(outer, inner, label)] in spaces from the tip (inward positive). Thin runs are skipped,
+    never counted; the stack ends at paper wider than `STACK_GAP_SPACES`."""
+    sp = page.sp
+    h = page.band.shape[0]
+    lo_d, hi_d = -FIRST_OUTER_SPACES, STACK_DEPTH_SPACES
+    if inward > 0:
+        y0, y1 = int(tip + lo_d * sp), int(tip + hi_d * sp) + 1
+    else:
+        y0, y1 = int(tip - hi_d * sp), int(tip - lo_d * sp) + 1
+    y0, y1 = max(0, y0), min(h, y1)
+    if y1 <= y0 or not (0 <= x < page.band.shape[1]):
+        return []
+    col = page.band[y0:y1, x]
+    runs = []
+    for a, b in _runs(col):
+        ya, yb = y0 + a, y0 + b - 1            # inclusive rows
+        if inward > 0:
+            outer, inner = (ya - tip) / sp, (yb + 1 - tip) / sp
+            lab = int(page.labels[ya, x])
+        else:
+            outer, inner = (tip - yb) / sp, (tip + 1 - ya) / sp
+            lab = int(page.labels[yb, x])
+        runs.append((outer, inner, lab))
+    runs.sort()
+    stack: List[Tuple[float, float, int]] = []
+    min_level = LEVEL_MIN_SHARE * page.t
+    prev_inner = None
+    for outer, inner, lab in runs:
+        if inner - outer < min_level:
+            continue
+        if prev_inner is None:
+            if outer > FIRST_INNER_SPACES or outer < -FIRST_OUTER_SPACES or inner <= 0:
+                continue
+            stack.append((outer, inner, lab))
+            prev_inner = inner
+        else:
+            if outer - prev_inner > STACK_GAP_SPACES:
+                break
+            stack.append((outer, inner, lab))
+            prev_inner = inner
+    return stack
+
+
+def levels_of(thickness: float, t: float, p: float, apart: int = 0) -> Tuple[int, int, float]:
+    """(fewest, most, margin) beams a run `thickness` spaces thick holds. A run thinner than two beams is ONE beam (a lump on it is not a second
+    beam: two beams cannot be thinner than twice one). A run as thick as n >= 2 beams -- n * p - (p - t), the paper between them lost -- is n beams
+    only where its band shows those levels APART somewhere along its run (`apart`, the most levels seen with paper between them in one column of
+    the band, `band_levels_apart`): a slab never seen apart is open between one beam and n (2.393: never a count from thickness alone). `margin`
+    = tolerance - distance to the nearest n (signed)."""
+    if thickness < 2 * t - LEVEL_TOL_SPACES:
+        return 1, 1, round(2 * t - LEVEL_TOL_SPACES - thickness, 3)
+    most = 1
+    while (most + 1) * t - LEVEL_TOL_SPACES <= thickness and most < 4:
+        most += 1
+    best, dist = 1, None
+    for n in range(1, 5):
+        d = abs(thickness - (n * p - (p - t)))
+        if dist is None or d < dist:
+            best, dist = n, d
+    margin = round(LEVEL_TOL_SPACES - float(dist), 3)
+    if dist <= LEVEL_TOL_SPACES and best >= 2 and apart >= best:
+        return best, best, margin
+    return 1, max(most, best if dist <= LEVEL_TOL_SPACES else most), margin
+
+
+def band_levels_apart(page: Page, label: int) -> int:
+    """The most beam levels band `label` shows with paper between them in one column, over a stretch of at least `APART_MIN_SPACES`: each a beam's
+    thickness (`LEVEL_MIN_SHARE` .. 1.5 of the page's beam), stacked a pitch apart (+-0.25 sp). 1 when it never splits. Cached on the page."""
+    cache = page.apart
+    if label in cache:
+        return cache[label]
+    from scipy import ndimage
+    if page.slices is None:
+        page.slices = ndimage.find_objects(page.labels)
+    sl = page.slices[label - 1] if 0 < label <= len(page.slices) else None
+    best = 1
+    if sl is not None:
+        sub = page.labels[sl] == label
+        sp, t, p = page.sp, page.t, page.p
+        counts: Dict[int, int] = {}
+        for x in range(sub.shape[1]):
+            rr = [(a / sp, b / sp) for a, b in _runs(sub[:, x]) if LEVEL_MIN_SHARE * t <= (b - a) / sp <= 1.5 * t]
+            k = 1
+            for (a0, _b0), (a1, _b1) in zip(rr, rr[1:]):
+                if abs((a1 - a0) - p) <= 0.25:
+                    k += 1
+                else:
+                    k = 1
+                if k >= 2:
+                    counts[k] = counts.get(k, 0) + 1
+        need = max(3, int(round(APART_MIN_SPACES * sp)))
+        for k in sorted(counts, reverse=True):
+            if sum(v for kk, v in counts.items() if kk >= k) >= need:
+                best = k
+                break
+    cache[label] = best
+    return best
+
+
+def _side(page: Page, xs: Sequence[int], tip: int, inward: int) -> Dict[str, Any]:
+    """One side of the stem: the stacks of its window's columns, the levels they hold, and whether the stack's edges stay parallel."""
+    cols = []
+    for x in xs:
+        st = _column_stack(page, x, tip, inward)
+        cols.append(st)
+    full = [c for c in cols if c]
+    share = len(full) / float(len(cols)) if cols else 0.0
+    out: Dict[str, Any] = {"columns": len(cols), "share": round(share, 2)}
+    if not full or share < SIDE_NONE_SHARE:
+        out.update(state="none", certain=0, possible=0)
+        return out
+    counts = []
+    for st in full:
+        lo = hi = 0
+        for outer, inner, lab in st:
+            th = inner - outer
+            a, b, _m = levels_of(th, page.t, page.p, band_levels_apart(page, lab) if th >= 2 * page.t - LEVEL_TOL_SPACES else 1)
+            lo += a
+            hi += b
+        counts.append((lo, hi))
+    from collections import Counter
+    (lo, hi), k = Counter(counts).most_common(1)[0]
+    out.update(certain=lo, possible=hi, agree=round(k / float(len(full)), 2),
+               outer=round(float(np.median([st[0][0] for st in full])), 3), inner=round(float(np.median([st[-1][1] for st in full])), 3),
+               runs=[[round(o, 3), round(i, 3)] for o, i, _l in max(full, key=len)], bands=sorted({l for st in full for _o, _i, l in st}))
+    fused = [(i, c) for i, c in enumerate(cols) if c and any(inn - out >= 2 * page.t - LEVEL_TOL_SPACES for out, inn, _l in c)]
+    if hi >= 2 and len(fused) >= 3:
+        # a run read as two or more levels with no paper between them: its two edges must run parallel across the window (a wedge -- a beam with a
+        # line fused under it -- is one beam and a line). Two runs with paper between them need no such test: the paper shows them apart.
+        xo = np.array([i for i, _c in fused], dtype=float)
+        span = np.array([max(inn - out for out, inn, _l in c) for _i, c in fused])
+        drift = float(np.polyfit(xo, span, 1)[0] * max(1, len(cols) - 1))
+        out["drift"] = round(drift, 3)
+        if abs(drift) > PARALLEL_MAX_DRIFT_SPACES:
+            out.update(certain=min(lo, 1), why="edges_not_parallel")
+    if share < SIDE_FULL_SHARE:
+        out.update(state="doubt", certain=0)
+    else:
+        out["state"] = "read" if out["certain"] == out["possible"] else "open"
+    return out
+
+
+def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[str, Any]:
+    """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
+    `end`: "top" (the tip is the top end: stem up) or "bottom". Returns {"state": read | narrowed, "certain", "possible", "why", "tip_y", "L", "R"}."""
+    sp = page.sp
+    outward = -1 if end == "top" else 1
+    inward = -outward
+    xa, xb = int(np.floor(x0)), int(np.ceil(x1))
+    tip = _tip(page, xa, xb, end_y, outward)
+    n0, n1 = WINDOW_NEAR_SPACES * sp, WINDOW_FAR_SPACES * sp
+    left = list(range(int(round(x0 - n1)), int(round(x0 - n0)) + 1))
+    right = list(range(int(round(x1 + n0)), int(round(x1 + n1)) + 1))
+    L = _side(page, left, tip, inward)
+    R = _side(page, right, tip, inward)
+    sides = [s for s in (L, R) if s["state"] != "none"]
+    res: Dict[str, Any] = {"tip_y": tip, "tip_walk_sp": round(abs(tip - end_y) / sp, 3), "L": L, "R": R}
+    if not sides:
+        # no band at the tip on either side: a clean tip carries no beam; claimed ink at the tip may hide one (rule 8: never "none" from what we cannot see)
+        y0, y1 = (tip - int(0.3 * sp), tip + int(1.0 * sp)) if inward > 0 else (tip - int(1.0 * sp), tip + int(0.3 * sp))
+        y0, y1 = max(0, y0), min(page.ink.shape[0], y1 + 1)
+        xs0, xs1 = max(0, int(round(x0 - n1))), min(page.ink.shape[1], int(round(x1 + n1)) + 1)
+        held = bool(page.claimed[y0:y1, xs0:xs1].any())
+        if held:
+            res.update(state="narrowed", certain=0, possible=1, why="claimed_ink_at_tip")
+        else:
+            res.update(state="read", certain=0, possible=0, why="no_band_at_tip")
+        return res
+    certain = max(int(s["certain"]) for s in sides)
+    possible = max(int(s["possible"]) for s in sides)
+    whys = sorted({str(s.get("why") or s["state"]) for s in sides if s["state"] != "read" or s.get("why")})
+    res.update(state="read" if certain == possible else "narrowed", certain=certain, possible=possible, why=",".join(whys))
+    return res
+
+
+# ───────────────────────────── the page measure ─────────────────────────────
+
+def measure_page(page: Page, ends: Sequence[Tuple[float, float, float, str]]) -> Dict[str, Any]:
+    """The page's own beam thickness and level pitch, read off the stacks at the stem ends given: the thickness from runs that stand alone (paper on both
+    sides) and are thinner than a double, the pitch from two runs stacked with paper between (outer edge to outer edge). Sets `page.t` / `page.p` where
+    there are enough columns; the convention stands otherwise (and says so)."""
+    sp = page.sp
+    singles: List[float] = []
+    pitches: List[float] = []
+    n0, n1 = WINDOW_NEAR_SPACES * sp, WINDOW_FAR_SPACES * sp
+    for x0, x1, end_y, end in ends:
+        outward = -1 if end == "top" else 1
+        tip = _tip(page, int(np.floor(x0)), int(np.ceil(x1)), end_y, outward)
+        for x in list(range(int(round(x0 - n1)), int(round(x0 - n0)) + 1)) + list(range(int(round(x1 + n0)), int(round(x1 + n1)) + 1)):
+            st = _column_stack(page, x, tip, -outward)
+            for k, (o, i, _l) in enumerate(st):
+                th = i - o
+                if th < 0.85:
+                    singles.append(th)
+                if k + 1 < len(st):
+                    o2, i2, _l2 = st[k + 1]
+                    if th < 0.8 and (i2 - o2) < 0.8:
+                        pitches.append(o2 - o)
+    out: Dict[str, Any] = {"single_columns": len(singles), "pitch_columns": len(pitches)}
+    if len(singles) >= MEASURE_MIN_COLUMNS:
+        page.t = round(float(np.median(singles)), 3)
+        out["t"] = page.t
+        out["t_how"] = "measured"
+    else:
+        out["t_how"] = "convention"
+    if len(pitches) >= MEASURE_MIN_COLUMNS // 2:
+        page.p = round(float(np.median(pitches)), 3)
+        out["p_how"] = "measured"
+    else:
+        page.p = round(page.t + (CONVENTION_PITCH_SPACES - CONVENTION_THICKNESS_SPACES), 3)
+        out["p_how"] = "convention_gap"
+    out["p"] = page.p
+    out["t"] = page.t
+    page.measured = out
+    page.apart.clear()                 # the bands' levels-apart are measured against t and p
+    return out
+
+
+# ───────────────────────────── GATHER: the page, as rows ─────────────────────────────
+
+#: owners whose claimed ink this reader does NOT set aside: the head / stem / beam / flag claims stand after the beams in the claim order (a beam is
+#: a page-wide mark read before the heads; CLAUDE §3), so their ink is still the beam's to read here
+NOT_BEFORE_THE_BEAM = ("head", "stem", "beam", "flag")
+
+
+def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int]]:
+    """Every page stroke an earlier page-wide claim names (`Q.CLAIMED_AREA` detail `page_strokes`), as page pixels: the stroke's own mask (the page map's
+    reduced frame) brought back to page px. Owners in `NOT_BEFORE_THE_BEAM` are left out. Returns (mask, {owner: strokes})."""
+    from .record import Q, Scope
+    out = np.zeros(shape, dtype=bool)
+    by_owner: Dict[str, int] = {}
+    seen = set()
+    scale = float(getattr(page_map, "scale", 1.0) or 1.0)
+    masks = getattr(page_map, "masks", None) or []
+    for r in log.rows(Q.CLAIMED_AREA, sub, scope=Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        owner = str(d.get("owner") or "?")
+        if owner in NOT_BEFORE_THE_BEAM or not d.get("page_strokes"):
+            continue
+        for o in d.get("page_strokes") or ():
+            try:
+                o = int(o[0]) if isinstance(o, (list, tuple)) else int(o)
+            except (TypeError, ValueError, IndexError):
+                continue
+            if o in seen or not (0 <= o < len(masks)):
+                continue
+            seen.add(o)
+            by_owner[owner] = by_owner.get(owner, 0) + 1
+            m, x0, y0 = masks[o]
+            h, w = m.shape
+            py0, py1 = max(0, int(np.floor(y0 / scale))), min(shape[0], int(np.ceil((y0 + h) / scale)))
+            px0, px1 = max(0, int(np.floor(x0 / scale))), min(shape[1], int(np.ceil((x0 + w) / scale)))
+            if py1 <= py0 or px1 <= px0:
+                continue
+            yy = np.clip(((np.arange(py0, py1) + 0.5) * scale - y0).astype(int), 0, h - 1)
+            xx = np.clip(((np.arange(px0, px1) + 0.5) * scale - x0).astype(int), 0, w - 1)
+            out[py0:py1, px0:px1] |= m[np.ix_(yy, xx)].astype(bool)
+    return out, by_owner
+
+
+def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
+    def side(s: Dict[str, Any]) -> Dict[str, Any]:
+        return {k: s[k] for k in ("state", "certain", "possible", "share", "runs", "bands", "why", "drift") if k in s}
+    return {"state": r["state"], "certain": r["certain"], "possible": r["possible"], "why": r.get("why") or "", "tip_y": int(r["tip_y"]),
+            "tip_walk_sp": r["tip_walk_sp"], "L": side(r["L"]), "R": side(r["R"])}
+
+
+def stem_ends(log: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]]) -> List[Tuple[Any, Tuple[float, float, float, float]]]:
+    """Every vertical `Q.STROKE` row of every cell long enough to be a stem, with its ink edges and its two end rows in PAGE px
+    ((x0, x1, top_y, bottom_y): the cell's canonical px brought back by the cell's page rectangle and upscale)."""
+    from . import record as R
+    from .record import Q, Scope
+    out: List[Tuple[Any, Tuple[float, float, float, float]]] = []
+    for c in cells:
+        key = local.get(c.staff_index)
+        rect, up = getattr(c, "bbox_page_px", None), getattr(c, "upscale_factor", None)
+        if key is None or not rect or not up:
+            continue
+        csub = R.cell(c.page_index, key[0], key[1], c.measure_index)
+        for r in log.rows(Q.STROKE, csub, scope=Scope.SELF_AND_DESCENDANTS):
+            d = r.detail or {}
+            if str(r.value) != "vertical" or float(d.get("length_spaces") or 0.0) < STEM_MIN_SPACES:
+                continue
+            b = d.get("stroke_box")
+            if not b or len(b) < 4:
+                continue
+            e = d.get("ends") or ()
+            ytop, ybot = (min(e[1], e[3]), max(e[1], e[3])) if len(e) >= 4 else (b[1], b[1] + b[3])
+            out.append((r, (rect[0] + float(b[0]) / up, rect[0] + (float(b[0]) + float(b[2])) / up,
+                            rect[1] + float(ytop) / up, rect[1] + float(ybot) / up)))
+    return out
+
+
+def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], page_map: Any, *,
+                    progress: bool = False) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF), STAGED GATHER, once per page on the page-wide pass AFTER every page-wide claim it sets
+    aside and after the cell stroke maps (it reads their `Q.STROKE` rows for the stems' ends). Files `Q.PAGE_BEAM_INK` (each band a stem end counts, and
+    a `census`) and `Q.BEAM_INK_AT_STEM` (per vertical `Q.STROKE` row long enough to be a stem, on its own glyph subject: {"top": reading, "bottom":
+    reading}). Decides nothing. Returns the census."""
+    if not enabled():
+        return None
+    from . import record as R
+    from .record import Q, READERS, ABSTAIN
+    from .gather import FRAME_PAGE
+    t0 = time.time()
+    p = int(getattr(pws.page, "page_index", 0))
+    sub = R.page(p)
+    asm = getattr(page_map, "assembly", None) if page_map is not None else None
+    canvas = getattr(asm, "canvas", None)
+    if canvas is None:
+        log.abstain(sub, Q.PAGE_BEAM_INK, reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_MASK, note="no page canvas (page map off)")
+        return None
+    ink = canvas == 0
+    claimed, by_owner = _claimed_mask(log, sub, page_map, ink.shape)
+    page = prepare(ink, float(page_map.sp), claimed)
+    ends = stem_ends(log, cells, local)
+    meas = measure_page(page, [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends])
+    cache: Dict[Tuple[int, int, int, str], Dict[str, Any]] = {}
+    bands: Dict[int, List[List[str]]] = {}
+    states: Dict[str, int] = {}
+    for r, (x0, x1, yt, yb) in ends:
+        val = {}
+        for end, y in (("top", yt), ("bottom", yb)):
+            k = (int(round(x0)), int(round(x1)), int(round(y)), end)
+            got = cache.get(k)
+            if got is None:
+                got = _compact(read_end(page, x0, x1, y, end))
+                cache[k] = got
+            val[end] = got
+            tag = "%s:%s:%s-%s" % (end, got["state"], got["certain"], got["possible"])
+            states[tag] = states.get(tag, 0) + 1
+            if got["possible"]:
+                for sd in ("L", "R"):
+                    for lab in got[sd].get("bands") or ():
+                        bands.setdefault(int(lab), []).append([r.id, end])
+        log.observe(r.subject, Q.BEAM_INK_AT_STEM, val, reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, stroke_row=r.id,
+                    stem_page_px=[round(x0, 1), round(yt, 1), round(x1, 1), round(yb, 1)], thickness_sp=page.t, pitch_sp=page.p)
+    from scipy import ndimage
+    slices = ndimage.find_objects(page.labels)
+    for lab, b in sorted(bands.items()):
+        sl = slices[lab - 1] if 0 < lab <= len(slices) else None
+        if sl is None:
+            continue
+        log.observe(sub, Q.PAGE_BEAM_INK, "band", reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, label=lab,
+                    bbox_page_px=[sl[1].start, sl[0].start, sl[1].stop, sl[0].stop], ink_px=int((page.labels[sl] == lab).sum()),
+                    levels_apart=band_levels_apart(page, lab), stem_ends=b[:64], n_stem_ends=len(b))
+    census = {k: v for k, v in meas.items() if not k.startswith("_")}
+    census.update(bands_read=len(bands), band_pieces=page.n_bands, stroke_rows=len(ends), claimed_strokes=by_owner,
+                  claimed_px=int(page.claimed.sum()), ends=dict(sorted(states.items())), seconds=round(time.time() - t0, 2))
+    log.observe(sub, Q.PAGE_BEAM_INK, "census", reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, **census)
+    if progress:
+        print("  beam ink p%s: %d stem strokes, %d bands read, t %.3f p %.3f (%s/%s), %.1fs" % (p, len(ends), len(bands), page.t, page.p,
+              meas.get("t_how"), meas.get("p_how"), time.time() - t0))
+    return census
+
+
+# ───────────────────────────── ADJUDICATE: the join ─────────────────────────────
+
+def reading_for(view: Any, side: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The page reading at the TIP end of a stem view (`StrokeView.page_beam`, filled by `rhythm._stroke_views` with the flag on): the top end for a stem
+    going up, the bottom end for one going down. None when the view carries no reading (a record gathered without the flag) or has no side."""
+    pb = getattr(view, "page_beam", None)
+    if not pb or side not in ("up", "down"):
+        return None
+    return pb.get("top" if side == "up" else "bottom")
+
+
+def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
+    """The one beam count (`beam_strokes.beam_count`'s dict) with each stem's count taken from the page reading at its tip, in place of the tip window's
+    stroke walk. A stem whose view carries no reading keeps its count (`page_beam` None); a reading that cannot tell narrows, never answers. Pure."""
+    if got.get("state") == "silent" or not got.get("stems"):
+        return got
+    per = []
+    for st in got["stems"]:
+        st = dict(st)
+        rd = reading_for(by_o.get(st.get("stem")), st.get("side"))
+        if rd is None:
+            st["page_beam"] = None
+        else:
+            st["page_beam"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}
+            st["was"] = [st.get("certain"), st.get("possible"), list(st.get("causes") or ())]
+            st["certain"], st["possible"] = int(rd["certain"]), int(rd["possible"])
+            st["causes"] = [] if rd["state"] == "read" else ["page_beam:" + str(rd.get("why") or "open")]
+        per.append(st)
+    out = dict(got)
+    certain = min(int(s["certain"]) for s in per)
+    possible = max(int(s["possible"]) for s in per)
+    out.update(stems=per, certain=certain, possible=possible, state="read" if certain == possible else "narrowed", beams_from="page_ink")
+    return out

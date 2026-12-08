@@ -18443,7 +18443,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             from . import page_claim_names as _pcn_keep
             from . import page_arcs as _pa_keep
             from . import header_ink as _hi_keep
-            if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled() or _hi_keep.enabled():   # ROADMAP 2.260c M4a / 2.269 / 2.378 stage 4c: the map is kept for the page beam reader, the claim names and the header's own ink; otherwise it is dropped as before
+            from . import beam_ink as _bi_keep
+            if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled() or _hi_keep.enabled() or _bi_keep.enabled():   # 2.402: the beam ink reader reads the map's canvas   # ROADMAP 2.260c M4a / 2.269 / 2.378 stage 4c: the map is kept for the page beam reader, the claim names and the header's own ink; otherwise it is dropped as before
                 page_map_pre = _pm_late
         from . import header_ink as _header_ink
         if _header_ink.enabled():                                # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): the header readers below name their own page strokes and read what is left
@@ -18689,6 +18690,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # owns is no beam); reads no raster; NOTHING READS THE ROWS.
             from . import page_beams as _page_beams
             _page_beams.gather_page_beams(log, pws, cells, local, page_map_pre, detections, progress=progress)
+            # ROADMAP 2.402 (flag OMR_BEAMS_READ_ON_THE_PAGE, built OFF): the beams read ONCE on the page from their INK -- the page canvas less every earlier
+            # page-wide claim's ink (head / stem claims are not set aside: a beam stands before the heads in the claim order), bands of thick straight ink, and
+            # the beams each stem-length vertical stroke's END carries, filed on that stroke (`Q.BEAM_INK_AT_STEM`). AFTER the page-wide claims and the cell
+            # stroke maps; reads the in-memory canvas; ADJUDICATE's one beam count reads the rows with the flag on.
+            from . import beam_ink as _beam_ink
+            _beam_ink.gather_beam_ink(log, pws, cells, local, page_map_pre, progress=progress)
             # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
             # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).

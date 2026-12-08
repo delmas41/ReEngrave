@@ -108,6 +108,9 @@ class StrokeView:
     settled: str = ""
     #: 2.349: the ink beside each beamed end of a vertical, full resolution (`Q.STROKE` detail `tip_columns`, GATHER `OMR_STEM_TIP_COLUMNS`; () = not filed)
     tip_columns: Tuple[Dict[str, object], ...] = field(default=(), compare=False, hash=False)
+    #: ROADMAP 2.402: the beams each END of this stroke carries, read once on the page from the band ink (`Q.BEAM_INK_AT_STEM`, {"top": .., "bottom": ..};
+    #: None = not filed / flag off). Only `rhythm._stroke_views` fills it, with `OMR_BEAMS_READ_ON_THE_PAGE` on.
+    page_beam: Optional[Dict[str, object]] = field(default=None, compare=False, hash=False)
 
 
 def local_thickness(s: StrokeView, x: float) -> float:
