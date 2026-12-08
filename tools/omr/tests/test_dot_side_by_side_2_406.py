@@ -1,4 +1,4 @@
-"""ROADMAP 2.406 -- a double dot is two dots side by side; dots one above the other are two notes' dots (flag `OMR_DOT_SIDE_BY_SIDE`, default OFF).
+"""ROADMAP 2.406 -- a double dot is two dots side by side; dots one above the other are two notes' dots (flag `OMR_DOT_SIDE_BY_SIDE`, default ON).
 
 The real case (rule 7): Brahms 317803 p14 m283 (`glyph/14/1/1/8/*`, 20261208-night): a chord of two heads with ONE dot printed beside each,
 the two dots stacked. Both dots named the upper head, which went out double-dotted (1.75) and shared that to the lower head. The numbers are
@@ -17,12 +17,13 @@ DOT_7 = (1217, 497, 51, 53)         # the lower one
 
 
 class SideBySide(unittest.TestCase):
-    def test_flag_default_off_and_on(self):
+    def test_flag_default_on_and_off(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(rhythm.DOT_SIDE_BY_SIDE_ENV, None)
-            self.assertFalse(rhythm.dot_side_by_side_enabled())
-        with mock.patch.dict(os.environ, {rhythm.DOT_SIDE_BY_SIDE_ENV: "1"}):
             self.assertTrue(rhythm.dot_side_by_side_enabled())
+        for off in ("0", "false", "no", "off", ""):
+            with mock.patch.dict(os.environ, {rhythm.DOT_SIDE_BY_SIDE_ENV: off}):
+                self.assertFalse(rhythm.dot_side_by_side_enabled())
 
     def test_stacked_dots_of_a_chord_are_not_a_double_dot(self):
         """The real pair fails the OFF reading (both kept = double dot) and passes ON (one dot: the one at the head's own place)."""

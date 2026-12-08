@@ -1768,7 +1768,7 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
     return out
 
 
-#: ROADMAP 2.406 (`OMR_DOT_SIDE_BY_SIDE`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a double dot is two dots side by side on one
+#: ROADMAP 2.406 (`OMR_DOT_SIDE_BY_SIDE`, default ON, Sean 2026-12-08). STAGED ADJUDICATE. THE RULE, as a musician says it: a double dot is two dots side by side on one
 #: line, the second just after the first; dots one above the other are two notes' dots (a chord's), and a note takes the one at its own place.
 #: NEVER: a second dot that stands above or below the first, or far to its right, lengthens the same note; a lone dot is never dropped. CAUSE (lane
 #: 2.406, Brahms 20261208-night, crop of every double-dotted note: 17 in the movement, 14 or more with ONE dot printed or two stacked on a chord):
@@ -1780,8 +1780,8 @@ DOT_SAME_LINE_MAX_SPACES = 0.35     # and level with it: centres within this ver
 
 
 def dot_side_by_side_enabled() -> bool:
-    """ROADMAP 2.406, `OMR_DOT_SIDE_BY_SIDE`, default OFF (only `1/true/yes/on` enables)."""
-    return os.environ.get(DOT_SIDE_BY_SIDE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.406, `OMR_DOT_SIDE_BY_SIDE`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(DOT_SIDE_BY_SIDE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def dots_side_by_side(boxes, head_box, space) -> list:
