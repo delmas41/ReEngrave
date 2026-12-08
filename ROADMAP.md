@@ -17,6 +17,39 @@ re-enter.
 
 ---
 
+## START HERE — after 2026-12-07 (catch-up after the 12-03..12-07 managers; main ≥ 163a3354d)
+
+Checked against the tree 2026-12-07 night: every lane Sean said to land is an ancestor of main; the manager worktrees
+(`loving-hellman-5d6a6a`, `session-manager-onboarding-c53b7e`, `reengrave-manager-20261124-12f953`) are clean with nothing
+off main. `python3 -m tools.omr.staged.check` TOTAL open = 244 (242 after 6j on 12-04).
+
+- **ON since the last whole-movement run (`20261202-night`), none yet read on a whole movement:** 2.378 6g+6h
+  `OMR_GATHER_LEDGER_EARLY` (12-04); 2.389 r3 `OMR_SLASH_NO_PAPER` + `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`, 2.378 6c
+  `OMR_BRACKET_OWN_INK`, 6l `OMR_BARLINE_CLAIM_FIRST`, 2.386 r9 `OMR_STEM_GROUP_BY_INK` (12-06); 2.386 r10
+  `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM`, 2.383 r7 `OMR_INK_GATE_NAMED_INK` + `OMR_INK_GATE_MORE_DECIDERS`, 2.378
+  6k+6m `OMR_HAIRPIN_PAGE_INK`, 6n `OMR_HAIRPIN_STAFF_ABOVE` (12-07). Each landed on page reads with judged right->wrong 0.
+  The next overnight is the first to see them together.
+- **Built OFF, first page read never run (10):** 2.369 r7, 2.388 r2, 2.390 r2, 2.391, 2.392, 2.396, 2.397, 2.398, 2.399,
+  2.400 (rows below). Their reads sit in two queues that lost every lock race to faster scripts: `measure-all/run.sh`
+  (pid 95289, worktree `agent-a05647ae2c1e2285f`: 2.397, 2.391, 2.392) and `night-1204/run.sh` (pid 75345,
+  `agent-aecc55b72e2f468af`: the other seven). The lock was free at 23:30, so they start on their own. They read the lane
+  branches as built on 12-03/04 (`mr-*`), before the stems and ink-gate landings: 2.391, 2.396, 2.398, 2.399, 2.400 change
+  the same stem/value functions, so a landing read for those is on main merged in, never these.
+- **Also OFF:** 2.370 r2 `OMR_DECIDED_VOICES_STAND`; 2.386 `OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG` (owes a re-measure beside
+  r9), `OMR_STEM_FROM_PAGE_INK`, `OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL`; 2.378 6i order sweep (`lane-2.378-s6i`, not merged).
+- **Our assumptions standing in the file, not page facts:** 2.383 r7 "a stem standing on a head's ink is the note's whether
+  or not the head's box reaches it"; 2.383 r6 "a rest holds nearly all the head's ink" (0.8, our number).
+- **Owed to Sean, not yet asked:** 2.392 can a real whole note touch the hook of an f; 2.399 a black head with ink beside it
+  and no stem joined: quarter or eighth (crops `out/print/no-stem-2399/` on `lane-2.399`); the 182-note stem lead (offered, no
+  reply); the Litolff p7 sf/tie change from 2.389.
+- **Open, no lane:** Litolff `glyph/4/1/7/7/8`, a box with no ink of its own written as a note (found by 2.386 r10; not proposed);
+  2.389 tile 2 `glyph/23/1/2/4/16` still a quarter; Litolff p8 sharp fused with *più* (2.390 r2 is the build); 2.378 NEXT is
+  scoping the detector-box families (dot against rest, slur box over heads); Litolff p4 re-read differs on 3 clef rows (cause
+  not found).
+- **Machine:** data volume 97% full (63 GB free), 80 worktrees under `.claude/worktrees`; a Surya `llama-server` (pid 25859)
+  has been up since 12-02 with keep-alive meant to be off; `version_memory.md` has entries at both ends (newest-first at the top,
+  a run of 12-06/07 entries appended at the bottom).
+
 ## START HERE — after 2026-11-24 (new manager session; main ≥ the commit naming this block)
 
 - Overnight `20261123-night` (commit 3881969e9) is read; compare vs `20261122-night` in `benchmarks/acceptance/overnight/20261123-night/README.txt`. Red bars Litolff 340 -> 277, Brahms 492 -> 429; Sean's judged marks right->wrong 0; two unwritten -> wrong being traced (Litolff 2.164-review tile 10, Brahms 2.78-phase2-review tile 5).
