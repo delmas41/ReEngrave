@@ -18,7 +18,8 @@ as another kind than the box's class, or as no kind (rule 8: counted, never clai
 WHAT IT FILES. One `Q.CLAIMED_AREA` row per claimed accidental on the page subject: value = the accidental box's glyph key; `owner` "accidental_ink" (the
 accidental's own page ink, `page_accidental_ink.OWNER`: the head decider's one gate names it `claimed_by:accidental`, an accidental box never yields to it,
 `ink_owner.OWN_KINDS`), `unit` "page_ink", `standing` "READ", `source` "not_a_note_first", `page_strokes` (the members), `owner_glyph` (the box it was read from),
-`kind`, `extent` (the ink's page box). It carries no `area` rectangle: the cell settle has the accidental BOX itself (tier "accidental"), and a rectangle there
+`kind`, `extent` (the ink's page box). Which reader read it, the twin heads and the strokes a touching note kept are returned (and printed), not filed: no
+consumer reads them. It carries no `area` rectangle: the cell settle has the accidental BOX itself (tier "accidental"), and a rectangle there
 would hold the box against its own claim; the claim is obeyed BY INK at GATHER (the page head claim marks, never takes, `page_heads.file_one_claims`) and at
 ADJUDICATE (the one gate, `ink_owner.ask`). It decides no meaning: the accidental's kind, owner and position stay the boxed accidental's own rows.
 
@@ -261,8 +262,8 @@ def gather_not_a_note_first(log: Any, pws: Any, cells: Sequence[Any], local: Dic
     if file:
         for c in found:
             log.observe(sub, Q.CLAIMED_AREA, c["key"], reader=READERS.CV_NOT_A_NOTE_FIRST, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ",
-                        source=SOURCE, how="boxed_accidental_own_ink", kind=c["type"], cls=c["cls"], ink_reads=c["ink_reads"], page_strokes=list(c["members"]), owner_glyph=c["key"],
-                        extent=list(c["box"]), kept_by_note=list(c["kept_by_note"]), twin_heads=list(c["twin_heads"]), w_sp=c["w_sp"], h_sp=c["h_sp"])
+                        source=SOURCE, how="boxed_accidental_own_ink", kind=c["type"], cls=c["cls"], page_strokes=list(c["members"]), owner_glyph=c["key"],
+                        extent=list(c["box"]), w_sp=c["w_sp"], h_sp=c["h_sp"])
     if progress:
         print("  gather not-a-note-first p%s: %d boxed accidentals, %d claimed (%d over a head read twice), refusals %s, %s s"
               % (p, len(accs), len(found), sum(1 for c in found if c["twin_heads"]), {k: v for k, v in reasons.items() if k != "claimed"},
