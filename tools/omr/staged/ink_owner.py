@@ -531,7 +531,7 @@ def stroke_share_in_box(e: Sequence[Any], bb: Sequence[float], slack: float = LE
     return min(1.0, (min(ow, w) * min(oh, h)) / (w * h))
 
 
-def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner: str, prefix: str, skip: Sequence[str] = (), whole_only: bool = False, marks_of: Any = None, inside_box: bool = False, mostly: bool = False, min_share: float = LETTER_MOSTLY) -> List[Any]:
+def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner: str, prefix: str, skip: Sequence[str] = (), whole_only: bool = False, marks_of: Any = None, inside_box: bool = False, mostly: bool = False, min_share: float = LETTER_MOSTLY, line_min: Optional[float] = None) -> List[Any]:
     """Pseudo claim rows (owner `owner`, `page_strokes` = the ink of each READ box of the head's own cell whose class starts with `prefix`, the page-wide pass's family `owner`),
     or [] where the head has a stem of its own (a page stroke flagged a line that no such box holds), no such box was read, or (`whole_only`) the head's own ink is not wholly
     inside one such box's ink. Reads declared rows only; the caller asks the flag.
@@ -558,7 +558,7 @@ def _mark_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], owner
         mi = next((((g.detail or {}).get("page_ink")) for g in ev.rows(Q.GLYPH_STROKES, subject=r.subject) if (g.detail or {}).get("page_ink") is not None), None)
         if inside_box:
             bb = (r.detail or {}).get("bbox_page_px")
-            held_in.update(int(e[0]) for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= min_share)
+            held_in.update(int(e[0]) for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= (line_min if (line_min is not None and len(e) > 2 and bool(e[2])) else min_share))
             if mostly:
                 mi = [e for e in mi or () if bb and len(e) >= 7 and stroke_share_in_box(e, bb) >= min_share]      # r4: a stroke most of which stands outside the letter's box is not the letter's
         strokes = sorted({int(e[0]) for e in mi or () if int(e[0]) >= 0})
@@ -620,9 +620,28 @@ def stems_standing_on_the_head(ev: Any, cell: Any, page_ink: Sequence[Sequence[A
     return out
 
 
+# ROADMAP 2.401 -- A STEM THAT RUNS PAST THE LETTER'S BOX IS THE NOTE'S (flag `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, default OFF; STAGED ADJUDICATE). Litolff p5 `glyph/5/0/8/13/7` (a real black head,
+# page head reader's oval `clear`, its own stem up the right side), p7 and Brahms p1 were written in 20261202-night and are refused `claimed_by:page_claim` (owner `dynamic`, share 1.0) since the ink gate
+# asked the dynamic's ink (2.383 r2, ON 2026-12-07). CAUSE (`_mark_claims`, r4's "a line stroke is the letter's where MOST of it stands inside the letter's box", 0.5): the detector drew a wide, low-score
+# dynamicF box (/15, 0.28) over the big f of the staff above AND the head's stem; 0.75 of the stem's own extent lies inside it, so the stem counts as "the letter's", the guard "the head has a stem the
+# letter does not hold" never fires, and the f's box takes the head's ink. The f and the head are separate strokes 24 px apart: the box, not the ink, joined them.
+# THE RULE, as a musician says it: a letter's own stem is wholly inside the letter's box; a stem that runs out of the box (a quarter of it, here) is the NOTE's, and a letter does not hold a head whose stem
+# it does not hold. NEVER the hook of an f with no head in it: the f's own stem stands wholly inside the f's box (Litolff p7 `glyph/7/0/7/9/2`, p13 `13/0/7/10/7`, Brahms p2 `glyph/2/0/0/2/20`), so those are still
+# its ink. The number beside it (`LETTER_STEM_WHOLLY`, OURS, the same 0.8 as `REST_WHOLLY`): NOT CONFIRMED beyond the rows tested; both sides measured on `test_dynamic_never_takes_a_head_2_401`.
+ENV_STEM_PAST = "OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES"
+LETTER_STEM_WHOLLY = 0.8
+
+
+def stem_past_the_letter_enabled() -> bool:
+    """`OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES` (ROADMAP 2.401), default OFF (only an explicit 1/true/yes/on enables; landing flips it to a deny-list). Needs `OMR_INK_GATE_MORE_DECIDERS`."""
+    import os
+    return os.environ.get(ENV_STEM_PAST, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def dynamic_ink_claims(ev: Any, box_row: Any, page_ink: Sequence[Sequence[int]], marks_of: Any = None) -> List[Any]:
     """The READ dynamic boxes' ink of the head's cell as claims of owner `dynamic` (module section above)."""
-    return _mark_claims(ev, box_row, page_ink, "dynamic", "dynamic", marks_of=marks_of, inside_box=True, mostly=True)
+    return _mark_claims(ev, box_row, page_ink, "dynamic", "dynamic", marks_of=marks_of, inside_box=True, mostly=True,
+                        line_min=LETTER_STEM_WHOLLY if stem_past_the_letter_enabled() else None)
 
 
 # ROADMAP 2.383 r3 -- A PIECE OF A REST'S STROKE IS NEVER A NOTEHEAD (flag `OMR_INK_GATE_MORE_DECIDERS`). Sean's tile 2 (24-tile sheet 2026-12-02, Brahms p23 glyph/23/1/2/4/16): "part of an eighth note rest",
