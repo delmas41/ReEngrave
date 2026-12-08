@@ -57,6 +57,18 @@ class TheWordGivesUpTheHead(unittest.TestCase):
         self.assertEqual(sorted(set(off["named"]) - set(on["named"])), [HEAD_BODY, HEAD_SLIVER])      # NEVER a letter: nothing else changes
         self.assertTrue(set(on["named"]) < set(off["named"]) and len(on["named"]) >= 15)
 
+    def test_the_real_cut_leaves_two_empty_columns_so_one_is_not_enough(self):
+        """SEEN FAILING (the first build asked one pixel and read nothing on the page): the real page map's masks of the stem (1546) and the head's body (1564) have two empty columns
+        between them (x 1163-1164), so a contact of one pixel does not join them and two does."""
+        old = WI.HEAD_STEM_CONTACT_PX
+        try:
+            WI.HEAD_STEM_CONTACT_PX = 1
+            self.assertIn(HEAD_BODY, self._named(True)["named"])
+            WI.HEAD_STEM_CONTACT_PX = 2
+            self.assertNotIn(HEAD_BODY, self._named(True)["named"])
+        finally:
+            WI.HEAD_STEM_CONTACT_PX = old
+
     def test_other_words_are_unchanged(self):
         """Every other real word the stage-5 tests hold (`legato`, `Fag.`, `sempre A`, `arco`) names the same strokes with the flag on."""
         for name in ("legato", "fag_p4", "sempre_p8", "arco"):

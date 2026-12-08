@@ -75,9 +75,10 @@ CLEF_OF_PLAIN_HEAD = "notehead"
 SOURCES = ("direction_word", "margin_label")
 
 
-#: ROADMAP 2.401 r2 (flag `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`, default OFF): a stem touches a head's ink where a pixel of the stem lies within this many pixels of the head's (the page-stroke
-#: splitter cuts a head from its own stem and writes no `touches` row between them). OURS: one pixel (the cut is one pixel wide); NOT CONFIRMED beyond Litolff p7 `7/0/3/5/0`.
-HEAD_STEM_CONTACT_PX = 1
+#: ROADMAP 2.401 r2 (flag `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`, default OFF): a stem touches a head's ink where at most this many empty pixel columns lie between the stem's mask and the head's (the
+#: page-stroke splitter cuts a head from its own stem and writes no `touches` row; on Litolff p7 `7/0/3/5/0` the cut leaves TWO empty columns, x 1163-1164, measured on the real page map).
+#: OURS; NOT CONFIRMED beyond that one head.
+HEAD_STEM_CONTACT_PX = 2
 ENV_HEAD_BY_INK = "OMR_WORD_GIVES_UP_A_HEAD_BY_INK"
 
 
@@ -223,15 +224,24 @@ def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[T
             continue
         letters.append(i)
     # a notehead a stem touches is a note, whatever the rectangle holds (register rule 2.221); a head no stem touches is as it was: the word takes it
+    after: List[int] = []                           # r2: the head strokes the ink join gave to the note
     for hb, members in head_of.items():
         stemmed = any(_is_head_stem(pm.strokes[j], sp) for i in members for j in _touching(pm, i) if j < len(pm.strokes))
         if not stemmed and head_by_ink:
             stemmed = any(_stem_meets_head_ink(pm, b, sp, i) for i in members)
+            if stemmed:
+                after.extend(members)
         for i in members:
             if stemmed:
                 _no(i, "notehead_with_a_stem", share_in(pm, i, inside))
             else:
                 letters.append(i)
+    if after:
+        # r2: a sliver of a head's edge that touches the head's body is the head's too (one note, cut by the splitter into pieces)
+        for i in list(letters):
+            if any(j in after for j in _touching(pm, i)):
+                letters.remove(i)
+                _no(i, "touches_a_notehead_with_a_stem", share_in(pm, i, inside))
     if letters and (y1 - y0) > LINE_RECT_MAX_SPACES * sp:
         # a rectangle taller than a text line holds one or more LINES of text (an instrument name over two staves: `Klar.` / `(B)`) and may hold stray ink: the letters are
         # chained by the gaps between their boxes (at most `GAP_SPACES`), and a chain is the word's where it holds at least two strokes or a third of the densest chain's ink
@@ -299,15 +309,16 @@ def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[T
 
 def _stem_meets_head_ink(pm: Any, b: np.ndarray, sp: float, i: int) -> bool:
     """ROADMAP 2.401 r2. Stroke `i` (the ink of a detector head box) is joined by INK to a stem: some stroke that can be a head's stem (`_is_head_stem`) has a pixel within
-    `HEAD_STEM_CONTACT_PX` of one of `i`'s (the masks, never the boxes: the boxes only say where to look). Litolff p7 `piu`: the head's body (1564) and its stem (1546, 7 sp long)
+    `HEAD_STEM_CONTACT_PX` empty columns from one of `i`'s (the masks, never the boxes: the boxes only say where to look). Litolff p7 `piu`: the head's body (1564) and its stem (1546, 7 sp long)
     are two page strokes with no `touches` row between them, one pixel apart."""
     g = HEAD_STEM_CONTACT_PX
-    for j in np.nonzero((b[:, 2] >= b[i, 0] - g - 1) & (b[:, 0] <= b[i, 2] + g + 1) & (b[:, 3] >= b[i, 1] - g - 1) & (b[:, 1] <= b[i, 3] + g + 1))[0]:
+    pad = g + 3
+    for j in np.nonzero((b[:, 2] >= b[i, 0] - pad) & (b[:, 0] <= b[i, 2] + pad) & (b[:, 3] >= b[i, 1] - pad) & (b[:, 1] <= b[i, 3] + pad))[0]:
         j = int(j)
         if j == i or not _is_head_stem(pm.strokes[j], sp):
             continue
-        win = (int(np.floor(min(b[i, 0], b[j, 0]))) - 2, int(np.floor(min(b[i, 1], b[j, 1]))) - 2, int(np.ceil(max(b[i, 2], b[j, 2]))) + 3, int(np.ceil(max(b[i, 3], b[j, 3]))) + 3)
-        if (window_mask(pm, [i], win, g) & window_mask(pm, [j], win, 0)).any():
+        win = (int(np.floor(min(b[i, 0], b[j, 0]))) - pad, int(np.floor(min(b[i, 1], b[j, 1]))) - pad, int(np.ceil(max(b[i, 2], b[j, 2]))) + pad + 1, int(np.ceil(max(b[i, 3], b[j, 3]))) + pad + 1)
+        if (window_mask(pm, [i], win, g) & window_mask(pm, [j], win, 1)).any():
             return True
     return False
 

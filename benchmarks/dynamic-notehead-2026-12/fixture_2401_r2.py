@@ -29,6 +29,11 @@ PAGE, SYSTEM = 7, 0
 WIN = (1030, 750, 1200, 960)
 
 
+#: The real page map's masks, measured on a 20261208-night-tag re-gather of Litolff p7 (a debug print of `window_mask`): stroke 1546 (the stem) stands at x 1158-1162 down the head's left
+#: edge, stroke 1564 (the head's body) starts at x 1165, and TWO columns (x 1163-1164) belong to neither. The paper inside a stroke's saved box would make them touch; the map's masks do not.
+REAL_CUT = {1546: ("xmax", 1162, 840), 1564: ("xmin", 1165, 0)}
+
+
 def _pdf() -> pathlib.Path:
     import sys
     sys.path.insert(0, str(ROOT))
@@ -58,6 +63,11 @@ def main() -> None:
             if bx1 >= x0 and bx0 <= x1 and by1 >= y0 and by0 <= y1 and o["value"] != "barline":
                 lx0, ly0, lx1, ly1 = max(int(bx0), x0) - x0, max(int(by0), y0) - y0, min(int(bx1), x1) - x0, min(int(by1), y1) - y0
                 m = dark[ly0:ly1 + 1, lx0:lx1 + 1].copy()
+                cut = REAL_CUT.get(int(dd["ordinal"]))
+                if cut:                                          # the real page map's own mask, not the paper inside the box (see REAL_CUT)
+                    cols = x0 + lx0 + np.arange(m.shape[1])[None, :]
+                    rws = y0 + ly0 + np.arange(m.shape[0])[:, None]
+                    m &= ~(((cols > cut[1]) & (rws <= cut[2])) if cut[0] == "xmax" else (cols < cut[1]))
                 strokes.append(dict(i=int(dd["ordinal"]), kind=o["value"], box=[bx0, by0, bx1 - bx0, by1 - by0], length_sp=dd.get("length_spaces"),
                                     thickness_sp=dd.get("thickness_spaces"), end_steps=list(dd.get("end_steps_from_top") or (0.0, 0.0)), touches=[list(t) for t in dd.get("touches") or ()],
                                     mx=int(lx0 + x0), my=int(ly0 + y0), shape=list(m.shape), mask=_pack(m)))
