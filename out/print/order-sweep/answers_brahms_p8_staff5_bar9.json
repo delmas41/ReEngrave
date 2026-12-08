@@ -1,0 +1,22 @@
+{
+ "sheet": "out/print/order-sweep/brahms_p8_staff5_bar9_quarter_rest_lost_when_barline_claims_first.png (crop lives on branch origin/lane-2.378-s6i)",
+ "asked": "Is the ink in the orange box on Brahms page 8 (staff 5, bar 9) a quarter rest?",
+ "date": "2026-12-04",
+ "sean_verbatim": "Part of a barline - not a rest",
+ "our_reading": "STAGED's present claim order writes a false quarter rest there; barline-first removes it (ours, not Sean's words)",
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "brahms",
+   "glyph": "glyph/8/1/5/9/3",
+   "page": 8,
+   "system": 1,
+   "staff": 5,
+   "bar": 9,
+   "box": [4429.2, 5464.9, 4437.8, 5504.8],
+   "page_stroke": 4151,
+   "off_wrote": "quarter rest",
+   "sean": "part of a barline, not a rest"
+  }
+ ]
+}

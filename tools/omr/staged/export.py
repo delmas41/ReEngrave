@@ -3911,10 +3911,12 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
         (sm, first), (tm, last) = index[start], index[stop]
         if voice_of.get(id(first), 0) != voice_of.get(id(last), 0):
             counters["slur_bound_ends_in_two_voices"] += 1
+            written.discard(curve)                      # ROADMAP 2.389 (a): refused is NOT written -- counted not-in-file, with this reason beside it
             continue
         xa, xz = _head_x_centre(first), _head_x_centre(last)
         if xa is None or xz is None:
             counters["slur_bound_head_x_unknown"] += 1
+            written.discard(curve)                      # ROADMAP 2.389 (a)
             continue
         if (id(first), id(last)) in have:
             counters["slur_bound_same_as_box_span"] += 1

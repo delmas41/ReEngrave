@@ -1,6 +1,6 @@
 """ROADMAP 2.378 stage 4b -- THE ONE-MINUTE PAGE REPLAY: re-read ONLY the page-wide header pass of ONE saved page, then hand the result to the bench.
 
-    python3 -m tools.omr.staged.claim_order replay PLATE PAGE [--env NAME=VALUE ...] [--out DIR] [--cap N]
+    python3 -m tools.omr.staged.claim_order replay PLATE PAGE [--env NAME=VALUE ...] [--slices DIR] [--out DIR] [--cap N]
 
     python3 -m tools.omr.staged.claim_order replay brahms 8                              # the control: nothing changed, the re-read must equal the slice
     python3 -m tools.omr.staged.claim_order replay brahms 3 --env OMR_BARLINE_INK_FIRST=1  # a lane's OFF flag, read again under it
@@ -27,6 +27,13 @@ ARMS. `saved` = the plain bench replay (the slice as saved); `reread` = the head
 slice's for those readers, and its exported file must equal the `saved` file byte for byte; `env` (only with `--env`) = the same re-read under the flags
 given, set for that arm's process (the whole child: GATHER re-read and ADJUDICATE), compared with `saved`.
 
+WHICH SLICES, AND WHEN IT CANNOT TELL (2.378 stage 6h). The slice directory comes from ONE named place (`pick_slices`): `--slices DIR` (a root holding `<plate>/p<N>`), else
+`NEW_SLICES` (`lane-2.378-slices-20261203`, saved from the tree of that day) where it holds the page, else `OLD_SLICES` (`lane-2.369-r3-slices`, saved in late November, before
+`page_ink`). The printed header says which set, its date and its commit. A slice saved before a rule's fact existed cannot answer for that rule: the child counts every answer of
+the ink-owner gate (`ink_owner.ask`) and a box with no `page_ink` is answered "missing". Any such answer in any arm, or a count that was not written, makes the verdict
+"CANNOT TELL" (printed first and last, in the summary files, exit code 3), and a "nothing lost" line below it is NOT an answer (CLAUDE.md rule 8). On Litolff p4 the old slice holds
+`page_ink` on 0 of 3,180 boxes, so the 2026-12-02 replay of the word switch said "nothing lost" while a real page read lost a chord head.
+
 WHAT IT CANNOT TEST: anything the detector never boxed; a reader that reads a row the pass does not re-run (the per-cell header readers
 `gather_key_signature`, `gather_meter`, `gather_meter_at_bars`, `gather_meter_ocr_at_bars` keep their saved rows); the arc trace's erase (the cell stroke
 maps are built from the cells as the master holds them, before the arc erase, the order `gather()` itself does not keep); the clef SEED needs the dossier's
@@ -43,7 +50,15 @@ import sys
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-DERIVED_CHECK = False
+DERIVED_CHECK = True            # ROADMAP 2.378 stage 6j: test tooling (`reach.NOT_A_STAGE`) -- it names `<stem>.gate.json` and detail keys to count them, and consumes none: `wiring`'s DETAIL question must not read it as a reader
+#: the ONE named place the replay's slices come from (stage 6h): the set re-saved from today's tree, then the late-November set. A page is read from the first that holds it.
+LIB = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records")
+NEW_SLICES = LIB / "lane-2.378-slices-20261203"
+OLD_SLICES = LIB / "lane-2.369-r3-slices"
+#: the env var that tells the bench's child which slice root to read, and the one that asks it to count the ink-owner gate's answers
+ENV_SLICES = "BENCH_SLICES"
+ENV_GATE_COUNT = "BENCH_GATE_COUNT"
+EXIT_CANNOT_TELL = 3
 #: the env var that tells the bench's child to re-read the header pass before it adjudicates
 ENV_REREAD = "BENCH_REREAD"
 #: the names of the flags this arm changed (JSON list): the pass that learns WHICH rows the header pass files runs WITHOUT them, so a flag that turns a reader off
@@ -147,7 +162,9 @@ def run_pass(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[in
     from . import page_pass as PP
     ctx = PP.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources or {},
                  page_map=page_map if page_map is not None else getattr(pws, HI.ATTR, None))
-    res = PP.run_page_pass(ctx, only=set(REREAD) | ({"gather_clef_seed"} if with_seed else set()), early=True)
+    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): the bracket step stands right after the barline in the plan under the flag (`page_pass.step_reader`) and is not in the plan
+    # without it, so naming it here costs nothing OFF
+    res = PP.run_page_pass(ctx, only=set(REREAD) | {"gather_bracket_claim"} | ({"gather_clef_seed"} if with_seed else set()), early=True)
     LAST.clear()
     LAST.update(ledger=res.ledger, seconds=res.seconds, note=res.note)
     return res.called
@@ -303,10 +320,115 @@ def _compare(pairs: Sequence[Tuple[str, str, str]], old: Dict[str, List[dict]], 
     return {"pairs": per, "all_equal": all_equal, "rows_old": len(old_rows), "rows_new": len(new)}
 
 
+# ── stage 6h: which slices, what they carry, and when the replay cannot tell ───────────────────────────────────────────────────────────
+
+def pick_slices(plate: str, page: int, explicit: Optional[str] = None, new: pathlib.Path = NEW_SLICES, old: pathlib.Path = OLD_SLICES) -> pathlib.Path:
+    """The slice ROOT the replay reads `plate` page `page` from: `explicit` (`--slices`), which must hold the page, else `new` where it holds the page, else `old`.
+    Raises SystemExit naming every place it looked."""
+    looked = [pathlib.Path(explicit)] if explicit else [new, old]
+    for root in looked:
+        if (root / plate / ("p%d" % page) / "stamp.json").exists():
+            return root
+    raise SystemExit("no saved slice for %s page %d; looked in: %s" % (plate, page, ", ".join(str(r) for r in looked)))
+
+
+def slice_facts(root: pathlib.Path, plate: str, page: int) -> Dict[str, Any]:
+    """What a slice says about itself and what it carries: its stamp (date, commit, source), and how many `glyph_strokes` rows (one per box) hold `page_ink`
+    (the fact the ink-owner gate, 2.373, reads). Reads the stamp and one jsonl, never the library's records whole."""
+    d = root / plate / ("p%d" % page)
+    st = json.loads((d / "stamp.json").read_text())
+    n = k = 0
+    with open(d / "observations.jsonl") as fh:
+        for line in fh:
+            if '"glyph_strokes"' not in line:
+                continue
+            o = json.loads(line)
+            if o.get("quantity") != "glyph_strokes":
+                continue
+            n += 1
+            k += (o.get("detail") or {}).get("page_ink") is not None
+    saved = st.get("saved") or time.strftime("%Y%m%d", time.localtime((d / "stamp.json").stat().st_mtime))
+    which = "NEW" if root.resolve() == NEW_SLICES.resolve() else ("OLD" if root.resolve() == OLD_SLICES.resolve() else "NAMED")
+    return dict(dir=str(d), root=str(root), set=which, saved=saved, saved_from_stamp="saved" in st, commit=st.get("commit"), source=st.get("source"),
+                glyph_strokes=n, with_page_ink=k)
+
+
+def header_line(f: Dict[str, Any]) -> str:
+    """The one line the replay prints first: which slice set, its date, its commit, and what it carries."""
+    return ("SLICES: %s set %s -- saved %s%s, commit %s; page_ink on %d of %d boxes%s"
+            % (f["set"], f["root"], f["saved"], "" if f["saved_from_stamp"] else " (the stamp file's date: this set records none)", f.get("commit") or "not recorded",
+               f["with_page_ink"], f["glyph_strokes"], "" if f["with_page_ink"] else "  <-- NONE: the ink-owner gate cannot see this page"))
+
+
+class GateCount:
+    """The ink-owner gate's answers in one process (`install_gate_counter`)."""
+
+    def __init__(self) -> None:
+        self.asks = 0
+        self.missing = 0
+        self.not_asked = 0                  # `ask` returned None: the gate's switch is off, or no box
+        self.by_family: Dict[str, int] = {}
+
+    def counts(self) -> Dict[str, Any]:
+        return dict(asks=self.asks, missing=self.missing, answered=self.asks - self.missing - self.not_asked, not_asked=self.not_asked, missing_by_family=dict(self.by_family))
+
+
+def install_gate_counter() -> GateCount:
+    """Wrap `ink_owner.ask` (every caller reaches it as `ink_owner.ask`, by module) so the child can count its answers; the answer itself passes through untouched.
+    Test tooling: it decides nothing and changes no row."""
+    from . import ink_owner as IO
+    c = GateCount()
+    orig = IO.ask
+
+    def counted(*a: Any, **k: Any) -> Any:
+        got = orig(*a, **k)
+        c.asks += 1
+        if got is None:
+            c.not_asked += 1
+        elif got.get("missing"):
+            c.missing += 1
+            fam = str(a[2] if len(a) > 2 else k.get("family", "head"))
+            c.by_family[fam] = c.by_family.get(fam, 0) + 1
+        return got
+
+    IO.ask = counted
+    return c
+
+
+def verdict(facts: Dict[str, Any], gates: Dict[str, Optional[Dict[str, Any]]]) -> Dict[str, Any]:
+    """CAN THE REPLAY TELL? `gates`: per arm, the child's gate count (None where the child wrote none). It cannot tell where any arm's gate answered "missing" for a box
+    (no `page_ink`), or where an arm wrote no count (rule 8: a count that is not there is not "none missing"). Pure."""
+    why: List[str] = []
+    for arm, g in sorted(gates.items()):
+        if g is None:
+            why.append("arm %s: no gate count was written, so what the ink-owner gate could not see is unknown" % arm)
+        elif g.get("missing"):
+            fam = ", ".join("%s %d" % kv for kv in sorted((g.get("missing_by_family") or {}).items()))
+            why.append("arm %s: the ink-owner gate answered \"missing\" (no page_ink) on %d of %d asks (%s)" % (arm, g["missing"], g["asks"], fam or "family not named"))
+    if facts["glyph_strokes"] and not facts["with_page_ink"]:
+        why.append("the slice holds page_ink on 0 of %d boxes: it was saved before the ink checks" % facts["glyph_strokes"])
+    return dict(cannot_tell=bool(why), why=why, gates=gates)
+
+
+def verdict_lines(v: Dict[str, Any]) -> List[str]:
+    if not v["cannot_tell"]:
+        asks = [g["asks"] for g in v["gates"].values() if g]
+        return ["VERDICT: the ink-owner gate could see every box it was asked about (asks per arm: %s); the comparison below can tell." % ", ".join(str(a) for a in asks)]
+    return ["VERDICT: CANNOT TELL -- this slice does not carry a fact a rule under test needs. Any 'nothing changed' / 'nothing lost' below is NOT an answer; re-save the page "
+            "(benchmarks/claim-order-2026-12/stage6h_resave.py) or name a newer set with --slices."] + ["  " + w for w in v["why"]]
+
+
 # ── the command ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, cap: int, moves: Sequence[Tuple[str, str, str]] = ()) -> int:
+def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, cap: int, moves: Sequence[Tuple[str, str, str]] = (),
+               slices: Optional[str] = None) -> int:
     from . import claim_order_bench as B
+    root = pick_slices(plate, page, slices)
+    facts = slice_facts(root, plate, page)
+    head = header_line(facts)
+    print(head, flush=True)
+    os.environ[ENV_SLICES] = str(root)               # the bench's child reads its slice from here (`claim_order_bench.SLICES`), the arms inherit it
+    os.environ[ENV_GATE_COUNT] = "1"                 # and counts the ink-owner gate's answers
     arms: List[Tuple[str, Dict[str, str], List[str]]] = [("saved", {}, B.default_names()), ("reread", {ENV_REREAD: "1"}, B.default_names())]
     if env:
         arms.append(("env", dict(env, **{ENV_REREAD: "1", ENV_FLAGS: json.dumps(sorted(env))}), B.default_names()))
@@ -335,6 +457,11 @@ def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, ca
     for label, extra, names in arms:                # ONE process at a time, never in parallel
         runs.append(B.run_order(plate, page, label, names, out, extra_env=extra))
     cmps = [B.compare(plate, page, runs[0], r) for r in runs[1:]]
+    gates: Dict[str, Optional[Dict[str, Any]]] = {}
+    for r in runs:
+        gj = pathlib.Path(r["stem"] + ".gate.json")
+        gates[r["label"]] = json.loads(gj.read_text()) if gj.exists() else None
+    ver = verdict(facts, gates)
     for r in runs:
         pathlib.Path(r["stem"] + ".record.json").unlink(missing_ok=True)
     lines = B.render(plate, page, runs, cmps, cap)
@@ -352,12 +479,16 @@ def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, ca
                       (rep.get("seconds") or {}).get("total", -1), ""))
     note = ["(in the INK THAT CHANGED OWNER lines, 'X (n owners) -> X (n owners)' is the same claimant with its settle keys renumbered because rows were removed or added upstream; "
             "only a line whose two sides name different claimants is a change of owner)"] if env else []
-    lines = ["THE REPLAY (stage 4b): header pass re-read on %s p%d; control and arms" % (plate, page)] + ctl + note + [""] + lines
+    gate_lines = ["ink-owner gate, per arm: " + "; ".join("%s %s" % (a, ("%d asks, %d answered, %d missing, %d not asked" % (g["asks"], g["answered"], g["missing"], g["not_asked"])) if g else "NO COUNT")
+                                                       for a, g in gates.items())]
+    vl = verdict_lines(ver)
+    lines = (["THE REPLAY (stage 4b): header pass re-read on %s p%d; control and arms" % (plate, page), head] + vl + gate_lines + ctl + note + [""] + lines
+             + ([""] + vl if ver["cannot_tell"] else []))
     (out / "summary.txt").write_text("\n".join(lines) + "\n")
-    (out / "summary.json").write_text(json.dumps(dict(plate=plate, page=page, runs=runs, comparisons=cmps), indent=1, default=str))
+    (out / "summary.json").write_text(json.dumps(dict(plate=plate, page=page, slices=facts, verdict=ver, runs=runs, comparisons=cmps), indent=1, default=str))
     print("\n".join(lines))
     print("\noutputs: %s" % out)
-    return 0
+    return EXIT_CANNOT_TELL if ver["cannot_tell"] else 0
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -366,6 +497,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("page", type=int)
     ap.add_argument("--env", action="append", default=[], metavar="NAME=VALUE", help="set for the changed arm's process (repeat)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--slices", default=None, metavar="DIR", help="the slice ROOT (holds <plate>/p<N>); default: the 2026-12-03 set where it holds the page, else the late-November set")
     ap.add_argument("--cap", type=int, default=8)
     ap.add_argument("--move", action="append", default=[], metavar="NAME", help="ROADMAP 2.378 stage 6a: re-read the page-wide pass with this claimant moved (with --before / --after OTHER)")
     ap.add_argument("--before", action="append", default=[], metavar="OTHER")
@@ -388,7 +520,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     from . import claim_order_bench as B
     out = pathlib.Path(a.out) if a.out else B.OUT_ROOT / ("%s.p%d.replay" % (a.plate, a.page)) / time.strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    return run_replay(a.plate, a.page, env, out, a.cap, moves)
+    return run_replay(a.plate, a.page, env, out, a.cap, moves, a.slices)
 
 
 if __name__ == "__main__":
