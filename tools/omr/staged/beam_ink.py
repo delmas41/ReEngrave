@@ -2,12 +2,13 @@
 built OFF, deny-list form: unset = OFF until landed).
 
 THE RULE, as a musician reads it: a beam is a thick straight band of ink that runs between stems; a beamed note carries as many beams as there are
-bands stacked at its stem's end, counted from the tip inward (the stem runs on through the inner beams to the outer one). Where two beams are printed
-so close that the paper between them is lost (a staff line in the gap, Breitkopf), the band is as thick as two beams and a beam's pitch apart, edge to
-edge parallel; it is two beams. A band is read by what it is (thick, straight, of even thickness) whatever stroke kinds the stroke map filed it as.
+bands stacked at its stem's end, counted from the tip inward (the stem runs on through the inner beams to the outer one). The outer beam runs on to
+another stem (a band that touches only this stem and reaches no farther than a flag is the flag). Where two beams are printed so close that the paper
+between them is lost (a staff line in the gap, Breitkopf), the band is as thick as two beams; it is two beams only where the same band shows the two
+apart somewhere along its run. A band is read by what it is (thick ink in long runs) whatever stroke kinds the stroke map filed it as.
 NEVER: a hairpin, a slur or tie, a dynamic's or a word's stroke (ink an earlier page-wide claim holds stays that mark's and is never read here), a
-staff or ledger line (thin), ink across paper from the tip (the stem does not reach it), a wedge (edges that are not parallel are not stacked beams:
-the count is left open, never made two).
+staff or ledger line (thin), ink across paper from the tip (the stem does not reach it; a bare tip a hair of paper short of a beam does), a slab
+never seen apart (open between one beam and two, never made two: 2.393).
 
 WHY (cause, 2.402 step 1; 2.397's page read): the one beam count (`beam_strokes.beam_count`, ADJUDICATE) counts beams among the cell's STROKES at the
 stem's tip, and a stroke is a beam only when the stroke map typed it `horizontal`: beam ink the map stored as a `blob` (two beams fused by the scan,
@@ -51,24 +52,30 @@ WINDOW_NEAR_SPACES = 0.15
 WINDOW_FAR_SPACES = 0.7
 #: the tip: the stem's own ink is followed outward from the stroke's end, across at most this much paper per step, at most this far
 TIP_GAP_SPACES = 0.1
-TIP_WALK_MAX_SPACES = 2.6
+TIP_WALK_MAX_SPACES = 6.0
 #: the stack: the first level's outer edge stands within these of the tip (outward slack / inward slack), the next level begins within
 #: `STACK_GAP_SPACES` of the previous one's inner edge (pitch - thickness = 0.25 sp; a hair more for a scan), the stack never deeper than this
 FIRST_OUTER_SPACES = 0.35
 FIRST_INNER_SPACES = 0.6
 STACK_GAP_SPACES = 0.45
 STACK_DEPTH_SPACES = 3.2
-#: a run thinner than this share of the page's beam thickness is a line (slur, hairpin arm, ledger, staff remnant), not a level
-LEVEL_MIN_SHARE = 0.6
+#: a run thinner than this share of the page's beam thickness is a line (slur, hairpin arm, ledger, staff remnant), not a level. Measured both sides:
+#: the thinnest run of a beam Sean judged is 0.90 of its page's beam (fixtures/beam_ink_2_402); the lines crossing a stem tip that read as beams on
+#: Brahms p5 at 0.6 (cells 0/2/0, 0/2/2, 0/10/5: slur and line ink, the lane's crops, not judged) are 0.67
+LEVEL_MIN_SHARE = 0.8
 #: a run's thickness is n levels when it lies within this of n * pitch - (pitch - thickness); otherwise it is open between the two n it lies between
 LEVEL_TOL_SPACES = 0.2
+#: a bare stem tip reaches a band across at most this much paper (a hair: Litolff's stems stop ~0.3 sp short of the beam)
+HAIR_GAP_SPACES = 0.45
+#: a band joins a stem where ink runs on from the band's inner edge toward the heads at least this far
+STEM_FROM_BAND_SPACES = 1.0
+#: a band that joins ONE stem and reaches no farther from it than this is a flag (a fractional beam is never the outer level: the outer beam spans the group)
+FLAG_MAX_REACH_SPACES = 1.6
 #: a fused band's levels count only where it shows them apart over at least this stretch
 APART_MIN_SPACES = 0.25
 #: a side holds a beam where at least this share of its window's columns hold a stack; it holds none below `SIDE_NONE_SHARE`
 SIDE_FULL_SHARE = 0.6
 SIDE_NONE_SHARE = 0.3
-#: a stack read as two or more levels must have parallel edges across its window (a wedge -- a beam with a line fused under it -- is not two beams)
-PARALLEL_MAX_DRIFT_SPACES = 0.15
 #: the strokes read as possible stems: verticals at least this long (a stem broken by a crossing is pieces; each piece's ends are read)
 STEM_MIN_SPACES = 0.6
 #: the page measure needs at least this many clean columns, else the convention stands
@@ -102,6 +109,7 @@ class Page:
     p: float = CONVENTION_PITCH_SPACES            # level pitch, spaces
     measured: Dict[str, Any] = field(default_factory=dict)
     apart: Dict[int, int] = field(default_factory=dict, repr=False)      # band label -> levels seen apart (cache)
+    stems_of: Dict[Tuple[int, int], List[float]] = field(default_factory=dict, repr=False)   # (band label, inward) -> the stems it joins (cache)
     slices: Optional[List[Any]] = field(default=None, repr=False)       # the bands' bounding slices (cache)
 
 
@@ -127,19 +135,12 @@ def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
 
 # ───────────────────────────── one stem end ─────────────────────────────
 
-def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
-    """The row of the stem's last ink outward of the stroke's end: the stem's own columns followed across ink (paper of at most `TIP_GAP_SPACES`)."""
-    h = page.ink.shape[0]
-    y = int(round(end_y))
-    y = min(max(y, 0), h - 1)
-    cols = page.ink[:, max(0, x0):min(page.ink.shape[1], x1 + 1)]
-    if cols.shape[1] == 0:
-        return y
-    gap_max = max(1, int(round(TIP_GAP_SPACES * page.sp)))
-    cap = int(round(TIP_WALK_MAX_SPACES * page.sp))
+def _walk(page: Page, cols: np.ndarray, y: int, step: int, cap: int, gap_max: int) -> int:
+    """The last row with ink in `cols` (a column slice of the canvas) walking from `y` by `step`, across paper of at most `gap_max` rows."""
+    h = cols.shape[0]
     last, gap = y, 0
     for k in range(1, cap + 1):
-        yy = y + outward * k
+        yy = y + step * k
         if not (0 <= yy < h):
             break
         if cols[yy].any():
@@ -149,6 +150,97 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
             if gap > gap_max:
                 break
     return last
+
+
+def _band_beside(page: Page, x0: int, x1: int, y: int) -> bool:
+    """Band ink stands beside the stem at row `y` (a beam the stem's end already meets)."""
+    sp = page.sp
+    a, b = max(0, int(round(x0 - WINDOW_FAR_SPACES * sp))), min(page.band.shape[1], int(round(x1 + WINDOW_FAR_SPACES * sp)) + 1)
+    r0, r1 = max(0, y - 2), min(page.band.shape[0], y + 3)
+    return bool(page.band[r0:r1, a:b].any())
+
+
+def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
+    """The row of the stem's last ink outward of the stroke's end: the stem's own columns (a pixel of slack each side: the cell's frame and the page's
+    differ by about one) followed across ink (paper of at most `TIP_GAP_SPACES`). A BARE tip -- no band beside it -- that stops a hair of paper short of
+    a band standing right over it (Litolff prints stems so, 2.386) reaches that band: at most `HAIR_GAP_SPACES` of paper, and the band thick as a beam."""
+    h, w = page.ink.shape
+    y = min(max(int(round(end_y)), 0), h - 1)
+    cols = page.ink[:, max(0, x0 - 1):min(w, x1 + 2)]
+    if cols.shape[1] == 0:
+        return y
+    gap_max = max(1, int(round(TIP_GAP_SPACES * page.sp)))
+    cap = int(round(TIP_WALK_MAX_SPACES * page.sp))
+    last = _walk(page, cols, y, outward, cap, gap_max)
+    # the tip is the outer edge of the beams the stem meets: once the walk has met band ink, it ends where the band ends and no further band follows
+    # within a level's gap -- ink beyond the outer beam (a letter, a hairpin touching it) is another mark's, not the stem's
+    seen, stack_gap = None, int(round(STACK_GAP_SPACES * page.sp))
+    for k in range(0, abs(last - y) + 1):
+        yy = y + outward * k
+        if _band_beside(page, x0, x1, yy):
+            if seen is not None and abs(yy - seen) > stack_gap + 1:
+                break
+            seen = yy
+    if seen is not None:
+        return seen
+    band_cols = page.band[:, max(0, x0 - 1):min(w, x1 + 2)]
+    hair = int(round(HAIR_GAP_SPACES * page.sp))
+    for k in range(1, hair + 1):
+        yy = last + outward * k
+        if not (0 <= yy < h):
+            break
+        if band_cols[yy].any():
+            run = _walk(page, band_cols, yy, outward, cap, 0)
+            if (abs(run - yy) + 1) / page.sp >= LEVEL_MIN_SHARE * page.t:
+                return _walk(page, cols, run, outward, cap, gap_max)
+            break
+    return last
+
+
+def band_stems(page: Page, label: int, inward: int) -> List[float]:
+    """The stems band `label` joins: columns where ink runs on inward from the band's inner edge (across at most a hair of paper, `HAIR_GAP_SPACES`) for
+    at least `STEM_FROM_BAND_SPACES`, grouped into stems (their x, page px). Joined by ink, never by box (Sean 2026-11-18). Cached on the page."""
+    key = (label, inward)
+    if key in page.stems_of:
+        return page.stems_of[key]
+    from scipy import ndimage
+    if page.slices is None:
+        page.slices = ndimage.find_objects(page.labels)
+    sl = page.slices[label - 1] if 0 < label <= len(page.slices) else None
+    xs: List[int] = []
+    if sl is not None:
+        sub = page.labels[sl] == label
+        sp = page.sp
+        hair, need = int(round(HAIR_GAP_SPACES * sp)), int(round(STEM_FROM_BAND_SPACES * sp))
+        h, w = page.ink.shape
+        for j in range(sub.shape[1]):
+            rows = np.flatnonzero(sub[:, j])
+            if rows.size == 0:
+                continue
+            x = sl[1].start + j
+            y_in = sl[0].start + (int(rows.max()) if inward > 0 else int(rows.min()))
+            if inward > 0:
+                seg = page.ink[y_in + 1:min(h, y_in + 1 + hair + need + 2), max(0, x - 1):min(w, x + 2)].any(axis=1)
+            else:
+                seg = page.ink[max(0, y_in - hair - need - 2):y_in, max(0, x - 1):min(w, x + 2)].any(axis=1)[::-1]
+            if seg.size == 0:
+                continue
+            first = np.flatnonzero(seg)
+            if first.size == 0 or first[0] > hair:
+                continue
+            body = seg[first[0]:]
+            ends = np.flatnonzero(~body)
+            if (ends[0] if ends.size else body.size) >= need:
+                xs.append(x)
+    groups: List[List[int]] = []
+    for x in xs:
+        if groups and x - groups[-1][-1] <= 2:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    out = [float(np.mean(g)) for g in groups]
+    page.stems_of[key] = out
+    return out
 
 
 def _column_stack(page: Page, x: int, tip: int, inward: int) -> List[Tuple[float, float, int]]:
@@ -251,8 +343,10 @@ def band_levels_apart(page: Page, label: int) -> int:
     return best
 
 
-def _side(page: Page, xs: Sequence[int], tip: int, inward: int) -> Dict[str, Any]:
-    """One side of the stem: the stacks of its window's columns, the levels they hold, and whether the stack's edges stay parallel."""
+def _side(page: Page, xs: Sequence[int], tip: int, inward: int, stem_x: float = 0.0) -> Dict[str, Any]:
+    """One side of the stem: the stacks of its window's columns, the levels they hold, and whether the stack's edges stay parallel. The OUTER level
+    must be a beam that joins this stem to another (a beam runs between stems; a fractional beam is never the outer level): a band that joins only
+    this stem and reaches no farther than a flag does is a flag, not a beam; a longer one-stem band leaves the side open."""
     cols = []
     for x in xs:
         st = _column_stack(page, x, tip, inward)
@@ -263,6 +357,18 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int) -> Dict[str, Any
     if not full or share < SIDE_NONE_SHARE:
         out.update(state="none", certain=0, possible=0)
         return out
+    from collections import Counter as _C
+    outer_label = _C(c[0][2] for c in full).most_common(1)[0][0]
+    others = [x for x in band_stems(page, outer_label, inward) if abs(x - stem_x) > 0.5 * page.sp]
+    out["outer_joins"] = len(others) + 1
+    if not others:
+        sl = page.slices[outer_label - 1] if page.slices is not None and 0 < outer_label <= len(page.slices) else None
+        reach = (max(abs(sl[1].start - stem_x), abs(sl[1].stop - stem_x)) / page.sp) if sl is not None else 0.0
+        out["reach"] = round(reach, 2)
+        if reach <= FLAG_MAX_REACH_SPACES:
+            out.update(state="none", certain=0, possible=0, why="one_stem_band")
+            return out
+        out["one_stem"] = True
     counts = []
     for st in full:
         lo = hi = 0
@@ -279,16 +385,14 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int) -> Dict[str, Any
                runs=[[round(o, 3), round(i, 3)] for o, i, _l in max(full, key=len)], bands=sorted({l for st in full for _o, _i, l in st}))
     fused = [(i, c) for i, c in enumerate(cols) if c and any(inn - out >= 2 * page.t - LEVEL_TOL_SPACES for out, inn, _l in c)]
     if hi >= 2 and len(fused) >= 3:
-        # a run read as two or more levels with no paper between them: its two edges must run parallel across the window (a wedge -- a beam with a
-        # line fused under it -- is one beam and a line). Two runs with paper between them need no such test: the paper shows them apart.
+        # how much a fused run's thickness changes across the window (recorded, decides nothing: tried as a wedge refusal and dropped -- on the controls
+        # Sean's slab L12 drifts 0.03 sp, his fused sixteenths 0.07-0.08, so the cut had no judged mark on its refusing side; the slab is held open by
+        # `band_levels_apart` instead)
         xo = np.array([i for i, _c in fused], dtype=float)
         span = np.array([max(inn - out for out, inn, _l in c) for _i, c in fused])
-        drift = float(np.polyfit(xo, span, 1)[0] * max(1, len(cols) - 1))
-        out["drift"] = round(drift, 3)
-        if abs(drift) > PARALLEL_MAX_DRIFT_SPACES:
-            out.update(certain=min(lo, 1), why="edges_not_parallel")
-    if share < SIDE_FULL_SHARE:
-        out.update(state="doubt", certain=0)
+        out["drift"] = round(float(np.polyfit(xo, span, 1)[0] * max(1, len(cols) - 1)), 3)
+    if share < SIDE_FULL_SHARE or out.get("one_stem"):
+        out.update(state="doubt", certain=0, why=out.get("why") or ("band_joins_one_stem" if out.get("one_stem") else "doubt"))
     else:
         out["state"] = "read" if out["certain"] == out["possible"] else "open"
     return out
@@ -305,8 +409,8 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[s
     n0, n1 = WINDOW_NEAR_SPACES * sp, WINDOW_FAR_SPACES * sp
     left = list(range(int(round(x0 - n1)), int(round(x0 - n0)) + 1))
     right = list(range(int(round(x1 + n0)), int(round(x1 + n1)) + 1))
-    L = _side(page, left, tip, inward)
-    R = _side(page, right, tip, inward)
+    L = _side(page, left, tip, inward, (x0 + x1) / 2.0)
+    R = _side(page, right, tip, inward, (x0 + x1) / 2.0)
     sides = [s for s in (L, R) if s["state"] != "none"]
     res: Dict[str, Any] = {"tip_y": tip, "tip_walk_sp": round(abs(tip - end_y) / sp, 3), "L": L, "R": R}
     if not sides:
@@ -375,20 +479,29 @@ def measure_page(page: Page, ends: Sequence[Tuple[float, float, float, str]]) ->
 #: owners whose claimed ink this reader does NOT set aside: the head / stem / beam / flag claims stand after the beams in the claim order (a beam is
 #: a page-wide mark read before the heads; CLAUDE §3), so their ink is still the beam's to read here
 NOT_BEFORE_THE_BEAM = ("head", "stem", "beam", "flag")
+#: owners whose page-wide claim may hold its ink by AREA only (no page strokes named): their letters' ink is read off the area (`letters_in_areas`)
+WORD_OWNERS = ("word",)
 
 
-def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int]]:
+def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int], List[Sequence[float]]]:
     """Every page stroke an earlier page-wide claim names (`Q.CLAIMED_AREA` detail `page_strokes`), as page pixels: the stroke's own mask (the page map's
-    reduced frame) brought back to page px. Owners in `NOT_BEFORE_THE_BEAM` are left out. Returns (mask, {owner: strokes})."""
+    reduced frame) brought back to page px. Owners in `NOT_BEFORE_THE_BEAM` are left out. A word claim that names no strokes gives its AREA (page px),
+    read by `letters_in_areas`. Returns (mask, {owner: strokes}, word areas)."""
     from .record import Q, Scope
     out = np.zeros(shape, dtype=bool)
     by_owner: Dict[str, int] = {}
     seen = set()
     scale = float(getattr(page_map, "scale", 1.0) or 1.0)
     masks = getattr(page_map, "masks", None) or []
+    words: List[Sequence[float]] = []
     for r in log.rows(Q.CLAIMED_AREA, sub, scope=Scope.SELF_AND_DESCENDANTS):
         d = r.detail or {}
         owner = str(d.get("owner") or "?")
+        if owner in WORD_OWNERS and d.get("unit") == "area" and getattr(r, "frame", "") == "page" \
+                and isinstance(r.value, (list, tuple)) and len(r.value) == 4 and not d.get("page_strokes"):
+            words.append([float(v) for v in r.value])
+            by_owner[owner + ":area"] = by_owner.get(owner + ":area", 0) + 1
+            continue
         if owner in NOT_BEFORE_THE_BEAM or not d.get("page_strokes"):
             continue
         for o in d.get("page_strokes") or ():
@@ -409,7 +522,28 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
             yy = np.clip(((np.arange(py0, py1) + 0.5) * scale - y0).astype(int), 0, h - 1)
             xx = np.clip(((np.arange(px0, px1) + 0.5) * scale - x0).astype(int), 0, w - 1)
             out[py0:py1, px0:px1] |= m[np.ix_(yy, xx)].astype(bool)
-    return out, by_owner
+    return out, by_owner, words
+
+
+def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.ndarray:
+    """The ink of the words and dynamic letters a page-wide word claim holds by its AREA (no page strokes named): inside the area, the ink of every row
+    run that lies wholly inside it. A box is where to look; a beam or a slur running through the area runs on past its edge, so its rows are not the
+    letters' (Sean 2026-11-18: claim only the ink). Pure."""
+    out = np.zeros(ink.shape, dtype=bool)
+    h, w = ink.shape
+    for a in areas:
+        x0, y0, x1, y1 = (int(round(v)) for v in a)
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
+        if x1 - x0 < 2 or y1 - y0 < 1:
+            continue
+        for y in range(y0, y1):
+            row = ink[y, x0 - 1 if x0 > 0 else 0:x1 + 1 if x1 < w else w]
+            off = 1 if x0 > 0 else 0
+            for a_, b_ in _runs(row):
+                if a_ == 0 and off == 1 or (b_ == row.size and x1 < w):
+                    continue                     # the run runs on past the area's edge: not a letter's
+                out[y, x0 - off + a_:x0 - off + b_] = True
+    return out & ink
 
 
 def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
@@ -465,7 +599,9 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         log.abstain(sub, Q.PAGE_BEAM_INK, reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_MASK, note="no page canvas (page map off)")
         return None
     ink = canvas == 0
-    claimed, by_owner = _claimed_mask(log, sub, page_map, ink.shape)
+    claimed, by_owner, word_areas = _claimed_mask(log, sub, page_map, ink.shape)
+    if word_areas:
+        claimed |= letters_in_areas(ink, word_areas)
     page = prepare(ink, float(page_map.sp), claimed)
     ends = stem_ends(log, cells, local)
     meas = measure_page(page, [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends])
