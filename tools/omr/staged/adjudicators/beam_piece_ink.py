@@ -1,4 +1,4 @@
-"""ROADMAP 2.391 -- A PIECE OF A BEAM IS NEVER WRITTEN AS A NOTE (STAGED ADJUDICATE; flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default OFF).
+"""ROADMAP 2.391 -- A PIECE OF A BEAM IS NEVER WRITTEN AS A NOTE (STAGED ADJUDICATE; flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default ON).
 
 THE RULE, as a musician says it (Sean 2026-12-03, ovh_changes_24 tiles 6, 11, 16, 19, 21: "a part of a beam"): a notehead hangs from its
 stem and stands apart from the beam; ink that is the beam's own thickness and runs along the beam is the beam. NEVER: a real head that touches
@@ -42,8 +42,8 @@ BAR_SHARE_MIN = 0.5
 
 
 def enabled() -> bool:
-    """`OMR_BEAM_PIECE_IS_NOT_A_HEAD` (ROADMAP 2.391), default OFF."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_BEAM_PIECE_IS_NOT_A_HEAD` (ROADMAP 2.391), default ON (Sean 2026-12-08)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def own_bar(page_ink, page_space: float) -> Optional[Dict[str, float]]:

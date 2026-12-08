@@ -104,10 +104,14 @@ class TestABeamPieceIsNotANote(unittest.TestCase):
         self.assertGreater(bar["share"], 0.99)
         self.assertIsNone(BPI.own_bar([[2, 80, 1, 0.0, 0.0, 4.0, 78.0]], 16.0))
 
-    def test_flag_default_is_off(self):
+    def test_flag_default_is_on(self):
+        """Landed ON 2026-12-08 (Sean: "Land both on"): unset = ON; 0/false/no/off/empty disables."""
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(BPI.ENV, None)
-            self.assertFalse(BPI.enabled())
+            self.assertTrue(BPI.enabled())
+        for v in ("0", "", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {BPI.ENV: v}):
+                self.assertFalse(BPI.enabled())
 
 
 if __name__ == "__main__":

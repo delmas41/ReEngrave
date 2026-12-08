@@ -3359,7 +3359,7 @@ def _take_pitch(det: Dict[str, Any], src: Dict[str, Any], src_sub: str) -> None:
         d["pitch_from_fold_member"] = src_sub
 
 
-#: ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`, default OFF; "1"/"true"/"yes"/"on" turns it on): the sharp, flat or natural
+#: ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`, default ON, Sean 2026-12-08; "0"/"false"/"no"/"off" turns it off): the sharp, flat or natural
 #: printed before a notehead belongs to the notehead we WRITE. THE CAUSE: `adjudicate_accidental_owner` names one of the head's boxes (the nearer in height; two
 #: boxes of one head tie, and it takes either), and the one-mark-one-note write keeps the more confident box -- two choices made by two stages on two different
 #: tie-breaks, so the accidental sometimes stands on the box the file never writes (Litolff p8 bar 31: the page-read sharp owned by the half-head box, the file
@@ -3368,7 +3368,7 @@ ACCIDENTAL_TWIN_ENV = "OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN"
 
 
 def accidental_follows_written_twin_enabled() -> bool:
-    return os.environ.get(ACCIDENTAL_TWIN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ACCIDENTAL_TWIN_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _step_of(rec: "Record", sub: str) -> Optional[int]:

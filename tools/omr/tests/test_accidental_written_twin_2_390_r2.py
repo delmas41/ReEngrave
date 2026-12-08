@@ -80,11 +80,13 @@ def _det(queued, sub):
     return next(q[5] for q in queued if q[2] == sub)
 
 
-def test_the_flag_is_off_unless_asked(monkeypatch):
+def test_the_flag_is_on_unless_turned_off(monkeypatch):
+    """Landed ON 2026-12-08 (Sean: "Land both on"): unset = ON; 0/false/no/off/empty disables."""
     monkeypatch.delenv(E.ACCIDENTAL_TWIN_ENV, raising=False)
-    assert E.accidental_follows_written_twin_enabled() is False
-    monkeypatch.setenv(E.ACCIDENTAL_TWIN_ENV, "1")
     assert E.accidental_follows_written_twin_enabled() is True
+    for v in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(E.ACCIDENTAL_TWIN_ENV, v)
+        assert E.accidental_follows_written_twin_enabled() is False
 
 
 def test_p8_bar31_the_written_c_carries_the_page_read_sharp():

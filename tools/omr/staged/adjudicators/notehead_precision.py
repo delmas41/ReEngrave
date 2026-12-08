@@ -4219,7 +4219,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     beam_piece = _beam_piece_refusal(ev, box_row, spacing, detail)
     if beam_piece is not None:
         return beam_piece
-    # ROADMAP 2.391 (flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default OFF: None): a head-sized box that is ONE long bar of the beam's own ink, by the ink
+    # ROADMAP 2.391 (flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default ON; flag off: None): a head-sized box that is ONE long bar of the beam's own ink, by the ink
     from . import beam_piece_ink as _bpi
     beam_ink = _bpi.refusal(ev, box_row, spacing, detail)
     if beam_ink is not None:

@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- ROADMAP 2.391 and 2.390 round 2 LANDED ON (Sean: "Land both on"): `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, `OMR_ACCIDENTAL_LETTER_SHARP`, `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`
+STAGED ADJUDICATE (`adjudicators/beam_piece_ink`, via `notehead_precision`): a head-sized box that is one long bar of a read beam's own ink is
+refused as a note (reason `is_a_beam_piece`). STAGED GATHER (`page_accidental_ink.letter_sharps`): a sharp fused with the letters of a word is read
+from its own ink. STAGED EXPORT (`export._written_twin_takes_accidental`): an accidental stands on the box of its head that the file writes.
+Merge of `lane-2.391` and `lane-2.390-r2`; all three flags deny-list (unset = ON). Litolff p6/12/15: only Sean's five beam marks leave, Brahms
+p5/16 unchanged; Litolff p8: false rest gone, bar 31 C sharp, 13 more accidentals; judged right->wrong 0 on both. The three default-state tests were
+rewritten to the ON state (unset on, 0/empty off). Not read: Brahms for 2.390, P12 bars 231-232 on the print, either lane on a whole movement.
+
 ## 2026-12-07 -- ROADMAP 2.383 round 7 LANDED ON (Sean: "Land with both on"): `OMR_INK_GATE_NAMED_INK`, `OMR_INK_GATE_MORE_DECIDERS`
 STAGED ADJUDICATE (`ink_owner.ask`, `family_precision`, `notehead_precision`, `unboxed_rest`): the dynamic, articulation, ledger,
 tuplet-marker and arpeggiato deciders ask the one ink gate; the gate reads a word by the letters it names, never its rectangle; a

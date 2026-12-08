@@ -152,7 +152,7 @@ def fused_enabled() -> bool:
     return os.environ.get(FUSED_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
-#: ROADMAP 2.390 (flag `OMR_ACCIDENTAL_LETTER_SHARP`, default OFF) -- THE RULE, as a musician says it: a sharp is two upright strokes crossed by two bars, standing just left of a
+#: ROADMAP 2.390 (flag `OMR_ACCIDENTAL_LETTER_SHARP`, default ON) -- THE RULE, as a musician says it: a sharp is two upright strokes crossed by two bars, standing just left of a
 #: notehead at that head's height; it stays a sharp where a letter's ink runs into it, and the letter keeps only the ink that is not the sharp's. NEVER a sharp where no notehead
 #: stands to its right at its height; never a letter's own strokes (the stems of i, u, l, t, ff -- one crossbar, or none) made a sharp; never a rest, a clef or a dynamic written
 #: from ink that is a sharp's. Cause (Litolff p8, `benchmarks/claim-order-2026-12/FINDINGS.md` 5e/5f): the stroke map keeps a sharp fused to the letters beneath it as ONE uncut
@@ -174,8 +174,8 @@ LETTER_SLIT_MAX_SP = 0.1
 
 
 def letter_sharp_enabled() -> bool:
-    """`OMR_ACCIDENTAL_LETTER_SHARP` (ROADMAP 2.390), default OFF: "1"/"true"/"yes"/"on" turns it on. Needs the 2.285 reader and `OMR_ACCIDENTAL_FUSED_INK` on."""
-    return os.environ.get(LETTER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ACCIDENTAL_LETTER_SHARP` (ROADMAP 2.390), default ON (Sean 2026-12-08, "Land both on"; "0"/"false"/"no"/"off" turns it off). Needs the 2.285 reader and `OMR_ACCIDENTAL_FUSED_INK` on."""
+    return os.environ.get(LETTER_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def enabled() -> bool:

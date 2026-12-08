@@ -44,10 +44,11 @@ def _letter(found):
     return [c for c in found if c.get("how") == "letter_sharp"]
 
 
-def test_the_flag_is_off_unless_asked(monkeypatch):
+def test_the_flag_is_on_unless_turned_off(monkeypatch):
+    """Landed ON 2026-12-08 (Sean: "Land both on"): unset = ON; 0/false/no/off/empty disables."""
     monkeypatch.delenv(PAI.LETTER_ENV, raising=False)
-    assert not PAI.letter_sharp_enabled()
-    for v in ("", "0", "off", "typo"):
+    assert PAI.letter_sharp_enabled()
+    for v in ("", "0", "off", "false", "no"):
         monkeypatch.setenv(PAI.LETTER_ENV, v)
         assert not PAI.letter_sharp_enabled()
     monkeypatch.setenv(PAI.LETTER_ENV, "1")
