@@ -2944,6 +2944,58 @@ def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
     return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g, **({"head_ink_guess_unmarked": prior} if prior else {})})
 
 
+#: ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF). STAGED, written by EXPORT (`export.no_stem_guess_of`); the pure rule lives here. THE RULE, as a
+#: musician says it: a black head whose stem could not be found has no length read off a stem, so a quarter written for it is a guess (blue, the eighth
+#: beside it), never plain. CAUSE (lane 2.399, Litolff 20261202-night record, Sean's tile glyph/8/1/1/0/5, "an eighth note from a lower staff", written a
+#: plain READ quarter): 2.381's `_with_unseen_stem_guess` asks the ONE BEAM COUNT whether it saw no stem (`stemless`); the count had seen a stroke beside
+#: this head (a stem standing near it, a stub, another note's), so it was not stemless, while the stem reader (`head_stem`) abstained
+#: (`stem_ink_only_near_the_head`, `stem_ink_two_stems`) and no stem was attached. Two readers of one question (is there a stem on this head?) and the
+#: guess listened to the one that did not abstain. It is applied at EXPORT because the stem reader's verdict is filed AFTER the duration (`adjudicate.ORDER`;
+#: asking it from inside `adjudicate_duration` reads the duration's own verdict, an undeclared read): the stage where both facts exist (CLAUDE section 6).
+#: NEVER: a value changed (only its colour; the quarter stays the chosen candidate); a whole note, a hollow head or a head whose own ink reads hollow
+#: touched (a whole note has no stem); a head the stem reader DID find a stem for, a flag or a beam read, an eighth read off its flag, a rest, a note
+#: that is another staff's (ownership is `glyph_owner` / `far_head_owner_ledger`, not this rule) touched; the note never deleted and never made red.
+NO_STEM_SEEN_ENV = "OMR_NO_STEM_SEEN_IS_NOT_READ"
+NO_STEM_SEEN_RULE = "length_of_a_black_head_with_no_stem_found"
+#: the stem reader's abstentions that mean "no stem was found for this head" (not "no head": `no_evidence`)
+_NO_STEM_FOUND_REASONS = ("no_stem", "page_no_stem", "page_stem_ambiguous", "stem_ink_only_near_the_head", "stem_ink_two_stems")
+
+
+def no_stem_seen_enabled() -> bool:
+    """ROADMAP 2.399, `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF (`1`/true/yes/on switches it on)."""
+    return os.environ.get(NO_STEM_SEEN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def no_stem_found_guess(duration: Optional[Dict[str, Any]], head_stem: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """2.399: the guess a STANDING duration verdict carries when it is a DECIDED quarter (with its dots) of a BLACK head, with no flag, no beam and no stem
+    attached by the duration's own join, AND the stem reader's verdict is an abstention that says no stem was found (`_NO_STEM_FOUND_REASONS`). The value
+    is unchanged, an eighth beside it. None otherwise (and with the flag OFF). `duration` / `head_stem` are verdicts as mappings (`outcome`, `value`,
+    `reason`, `decider`, `detail`)."""
+    if not no_stem_seen_enabled() or not duration or not head_stem:
+        return None
+    v = duration.get("value")
+    if duration.get("outcome") != "decided" or not isinstance(v, dict) or v.get("is_rest") or duration.get("supersedes"):
+        return None
+    if head_stem.get("outcome") != "abstained" or head_stem.get("reason") not in _NO_STEM_FOUND_REASONS:
+        return None                                     # a stem was found (or the reader was silent): not this rule's
+    d = duration.get("detail") or {}
+    prior = d.get(HEAD_INK_GUESS_KEY)
+    cls = str(d.get("head") or "")
+    fill = (d.get("head_fill_first") or {}).get("fill")
+    ink = (d.get("head_ink") or {}).get("value")
+    if (d.get("stems_attached") or d.get("flags_attached") or d.get("flag_levels") or int(v.get("beam_levels") or 0)
+            or (prior and prior.get("marks_blue", prior.get("rule") != HEAD_INK_RULE_NOT_ONE_HEAD))     # as EXPORT reads it
+            or "Black" not in cls or d.get("head_is_open") or fill == "hollow" or ink == "hollow"):
+        return None
+    written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
+    if not written or abs(written / (2.0 - 0.5 ** dots) - 1.0) > 1e-9:
+        return None                                     # a filled head read a quarter (with its dots) only
+    plain = {k: v[k] for k in ("beats", "written", "dots", "beam_levels") if k in v}
+    eighth = _value_at(v, 0.5, 1.0)
+    eighth["beam_levels"] = 1
+    return {"rule": NO_STEM_SEEN_RULE, "candidates": [dict(plain, support=1.0), eighth], "chosen": plain}
+
+
 def _head_ink_marks(fn):
     """2.220 m2: `adjudicate_duration`'s ruling, then `_with_head_ink_guess` (flag OFF: the ruling unchanged); 2.381 `_with_unseen_stem_guess`
     (flag OFF: unchanged). `functools.wraps`, so the wiring / inventory checks read the decision's own source."""
