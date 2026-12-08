@@ -2279,6 +2279,8 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 cur = best.get(gid)
                 if cur is None or (-conf, sub) < (-cur[0], cur[1]):
                     best[gid] = (conf, sub)
+        if accidental_follows_written_twin_enabled():
+            _written_twin_takes_accidental(rec, queued, best)   # ROADMAP 2.390 r2: the accidental of a fold stands on the box that is written
         _settle_folded_pitches(rec, queued, best)           # ROADMAP 2.290 r4: ONE position per folded head, never the more confident box's
         for gid, conf, sub, run, ci, det, s in queued:
             if gid is not None and best[gid][1] != sub:
@@ -3357,6 +3359,85 @@ def _take_pitch(det: Dict[str, Any], src: Dict[str, Any], src_sub: str) -> None:
         d["pitch_from_fold_member"] = src_sub
 
 
+#: ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`, default ON, Sean 2026-12-08; "0"/"false"/"no"/"off" turns it off): the sharp, flat or natural
+#: printed before a notehead belongs to the notehead we WRITE. THE CAUSE: `adjudicate_accidental_owner` names one of the head's boxes (the nearer in height; two
+#: boxes of one head tie, and it takes either), and the one-mark-one-note write keeps the more confident box -- two choices made by two stages on two different
+#: tie-breaks, so the accidental sometimes stands on the box the file never writes (Litolff p8 bar 31: the page-read sharp owned by the half-head box, the file
+#: writes the black-head box, C natural). It is general to every accidental whose note has a twin box, detector-boxed or page-read alike.
+ACCIDENTAL_TWIN_ENV = "OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN"
+
+
+def accidental_follows_written_twin_enabled() -> bool:
+    return os.environ.get(ACCIDENTAL_TWIN_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _step_of(rec: "Record", sub: str) -> Optional[int]:
+    """The staff step a head stands on: its DECIDED ledger count where it has one (a far head, page-facts), else its own rounded position. None where neither is filed."""
+    v = rec.verdict(Q.NOTEHEAD_POSITION, sub)
+    if v is not None and v.get("outcome") == "decided" and isinstance(v.get("value"), (int, float)):
+        return int(v["value"])
+    rows = rec.obs(Q.NOTEHEAD_STAFF_POSITION, sub)
+    r = (rows[-1].get("detail") or {}).get("rounded") if rows else None
+    return int(r) if isinstance(r, (int, float)) else None
+
+
+def _letter_octave_of(pitch: Any) -> Optional[Tuple[str, int]]:
+    parsed = _legacy._parse_pitch(pitch) if isinstance(pitch, str) else None
+    return (parsed[0], parsed[2]) if parsed else None
+
+
+def _retag_guess_pitch(guess: Dict[str, Any], old: str, new: str) -> None:
+    """The written head's own pitch guess names `old`; once the page's printed accidental is on it the same candidate reads `new` (the alteration is the page's, the step stays as unsure as it was)."""
+    for c in guess.get("candidates") or ():
+        if isinstance(c, dict) and c.get("value") == old:
+            c["value"] = new
+    ch = guess.get("chosen")
+    if isinstance(ch, dict) and ch.get("value") == old:
+        ch["value"] = new
+
+
+def _written_twin_takes_accidental(rec: "Record", queued: List[Any], best: Dict[str, Tuple[float, str]]) -> int:
+    """ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`). THE RULE, as a musician says it: an accidental belongs to the notehead it stands in
+    front of, on that notehead's own line or space; where we hold two boxes for one notehead, it belongs to the one we write. NEVER an accidental moved to another
+    notehead (another step, another staff, another bar), never written twice, never plain where it was a guess.
+
+    Of a fold (`Q.MARK_GROUP`: the boxes of one head) the box the file writes is `best[gid]`. Where it carries no printed accidental of its own and exactly one other
+    box of the fold, on the SAME staff and bar and standing on the SAME step with the SAME letter and octave, is the owner of one printed accidental, the written
+    box takes that box's pitch (the alteration) and printed glyph, and its guess where the accidental was one (`_take_pitch`). The box that owns the glyph is dropped
+    by the one-mark-one-note rule as before. Returns the number of written heads changed. Reads the record and the queue; the queue's written dets are the only
+    thing it touches."""
+    by_gid: Dict[str, List[Any]] = {}
+    for q in queued:
+        gid, conf, sub, run, ci, det, s = q
+        if gid is None or det.get("category") != "notehead" or not det.get("pitch"):
+            continue
+        by_gid.setdefault(gid, []).append(q)
+    changed = 0
+    for gid, members in by_gid.items():
+        if len(members) < 2 or gid not in best:
+            continue
+        held = next((q for q in members if q[2] == best[gid][1]), None)
+        if held is None or held[5].get("printed_accidental") or _has_printed_accidental(rec, held[2]):
+            continue
+        mine = _letter_octave_of(held[5]["pitch"])
+        step = _step_of(rec, held[2])
+        if mine is None or step is None:
+            continue
+        srcs = [q for q in members if q is not held and q[3] is held[3] and q[4] == held[4] and q[5].get("printed_accidental")
+                and _has_printed_accidental(rec, q[2]) and _letter_octave_of(q[5]["pitch"]) == mine and _step_of(rec, q[2]) == step]
+        if not srcs or len({q[5]["printed_accidental"] for q in srcs}) != 1:
+            continue                                            # none, or two boxes of the fold printing different accidentals: nothing follows
+        src = max(srcs, key=lambda q: (q[1], q[2]))
+        old = held[5]["pitch"]
+        _take_pitch(held[5], src[5], src[2])
+        if isinstance(held[5].get("guess"), dict):
+            _retag_guess_pitch(held[5]["guess"], old, src[5]["pitch"])
+        elif src[5].get("guess"):
+            held[5]["guess"] = src[5]["guess"]                  # a guessed accidental stays blue on the head that carries it
+        changed += 1
+    return changed
+
+
 def _settle_folded_pitches(rec: "Record", queued: List[Any], best: Dict[str, Tuple[float, str]]) -> None:
     """ROADMAP 2.290 round 4 (the one head identity, `OMR_PAGE_HEAD_ONE`): a head the identity folds from boxes that WRITE DIFFERENT PITCHES is one head with ONE
     position -- measured from the head's own ink, never inherited from whichever box scored higher (Litolff p2 m7: boxes at 7.04 and 8.28 steps, the hole of the
@@ -3911,10 +3992,12 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
         (sm, first), (tm, last) = index[start], index[stop]
         if voice_of.get(id(first), 0) != voice_of.get(id(last), 0):
             counters["slur_bound_ends_in_two_voices"] += 1
+            written.discard(curve)                      # ROADMAP 2.389 (a): refused is NOT written -- counted not-in-file, with this reason beside it
             continue
         xa, xz = _head_x_centre(first), _head_x_centre(last)
         if xa is None or xz is None:
             counters["slur_bound_head_x_unknown"] += 1
+            written.discard(curve)                      # ROADMAP 2.389 (a)
             continue
         if (id(first), id(last)) in have:
             counters["slur_bound_same_as_box_span"] += 1

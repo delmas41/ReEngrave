@@ -1,0 +1,36 @@
+records: observations OFF 37283 ON 37283 | abstentions OFF 3970 ON 3970 | verdicts OFF 11203 ON 11203
+record differences, as filed (time stamps set aside): 
+    /record/observations[28079]/detail/page_strokes only in ON
+    /record/observations[28080]/detail/page_strokes only in ON
+    /record/observations[28081]/detail/page_strokes only in ON
+    /record/observations[28082]/detail/page_strokes only in ON
+    /record/observations[28083]/detail/page_strokes only in ON
+    /record/observations[28084]/detail/page_strokes only in ON
+    /record/observations[28085]/detail/page_strokes only in ON
+    /record/observations[28086]/detail/page_strokes only in ON
+    /record/observations[28087]/detail/page_strokes only in ON
+    /record/observations[28088]/detail/page_strokes only in ON
+    /record/observations[28089]/detail/page_strokes only in ON
+    /record/observations[28090]/detail/page_strokes only in ON
+record differences, with the two new keys of the hairpin claim rows set aside: 
+    /record/observations[36605]/detail/existing_claims: '898' vs '977'
+    /record/observations[37282]/detail/seconds_runs: '11.13' vs '11.05'
+musicxml: OFF 174895 bytes sha 1fefec5aedfc | ON 174895 bytes sha 1fefec5aedfc | BYTE-IDENTICAL
+OFF arm hairpin claim rows 79 (hairpins 42): with page strokes 0 | field present but empty 0 | arm strokes with no link 0 (in 0 rows) | page strokes named 0
+ON arm hairpin claim rows 79 (hairpins 42): with page strokes 79 | field present but empty 0 | arm strokes with no link 1 (in 1 rows) | page strokes named 107
+   (hairpin, page stroke) pairs 65; named by both rows of the one hairpin: 42; distinct page strokes 65
+   row obs:029716 staff/8/0/10 page_strokes [2278] unlinked [[6, 4]]
+ledger probe, OFF arm (OMR_HAIRPIN_PAGE_INK='', OMR_GATHER_LEDGER_EARLY='(default)'):
+   before gather_clef_pagewide     steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars']
+                                   first-holder strokes {'arc': 358, 'barline': 25}; held by two or more 0; rows {'arc': 143, 'barline': 528, 'hairpin': 79}; unplaced rows {'hairpin': 79}
+   before gather_direction_words   steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'key_claim': 125, 'key_object': 9}; held by two or more 123; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}; unplaced rows {'clef': 23, 'column': 8, 'hairpin': 79, 'key_claim': 1, 'key_object': 5}
+   before gather_page_claims       steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels', 'gather_direction_words']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'key_claim': 125, 'key_object': 9}; held by two or more 123; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}; unplaced rows {'clef': 23, 'column': 8, 'hairpin': 79, 'key_claim': 1, 'key_object': 5}
+ledger probe, ON arm (OMR_HAIRPIN_PAGE_INK='1', OMR_GATHER_LEDGER_EARLY='(default)'):
+   before gather_clef_pagewide     steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'hairpin': 65}; held by two or more 0; rows {'arc': 143, 'barline': 528, 'hairpin': 79}; unplaced rows {}
+   before gather_direction_words   steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'hairpin': 65, 'key_claim': 125, 'key_object': 9}; held by two or more 123; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}; unplaced rows {'clef': 23, 'column': 8, 'key_claim': 1, 'key_object': 5}
+   before gather_page_claims       steps filed: ['before the pass', 'gather_system_arcs', 'gather_arc_claim', 'gather_wedge_boxes', 'gather_hairpin_claim', 'before the pass', 'gather_clef_seed', 'gather_key_signature', 'gather_meter', 'gather_meter_at_bars', 'gather_meter_ocr_at_bars', 'gather_clef_pagewide', 'gather_claimed_register', 'gather_key_signature_claim', 'gather_key_object', 'gather_key_change', 'gather_clef_slot_claim', 'gather_meter_object', 'gather_margin_labels', 'gather_direction_words']
+                                   first-holder strokes {'arc': 358, 'barline': 25, 'clef': 32, 'column': 91, 'hairpin': 65, 'key_claim': 125, 'key_object': 9}; held by two or more 123; rows {'arc': 143, 'barline': 528, 'clef': 46, 'column': 26, 'hairpin': 79, 'key_claim': 20, 'key_object': 25}; unplaced rows {'clef': 23, 'column': 8, 'key_claim': 1, 'key_object': 5}

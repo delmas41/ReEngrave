@@ -152,6 +152,32 @@ def fused_enabled() -> bool:
     return os.environ.get(FUSED_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+#: ROADMAP 2.390 (flag `OMR_ACCIDENTAL_LETTER_SHARP`, default ON) -- THE RULE, as a musician says it: a sharp is two upright strokes crossed by two bars, standing just left of a
+#: notehead at that head's height; it stays a sharp where a letter's ink runs into it, and the letter keeps only the ink that is not the sharp's. NEVER a sharp where no notehead
+#: stands to its right at its height; never a letter's own strokes (the stems of i, u, l, t, ff -- one crossbar, or none) made a sharp; never a rest, a clef or a dynamic written
+#: from ink that is a sharp's. Cause (Litolff p8, `benchmarks/claim-order-2026-12/FINDINGS.md` 5e/5f): the stroke map keeps a sharp fused to the letters beneath it as ONE uncut
+#: `blob`; the seed above takes only `vertical` strokes and the stack finder only strokes the map CUT (`joined_to`), so no reader looked at it. This finder looks at an uncut
+#: blob taller than a sharp that a note stands just right of, cuts the sharp's own ink out of it by the sharp's size at the note's height, and asks the same shape question.
+LETTER_ENV = "OMR_ACCIDENTAL_LETTER_SHARP"
+#: a blob taller than this many sharp glyphs is more than a sharp and its letters (a stem-and-beam group, a brace): not this finder's
+LETTER_H_MAX_FRAC = 2.0
+#: the sharp's window: the glyph's height centred on the note's height, plus this much each side (spaces) for a sharp set a little off its head and for scan tilt. Measured on the one
+#: real mark (the sharp's centre stood 0.45 sp below its head's); it only widens where the bars test below still has to find two bars.
+LETTER_WINDOW_SLACK_SP = 0.25
+#: a bar row: one run of ink at least this share of the sharp's ink width (a sharp's bars cross both uprights); a two-upright row: exactly two runs, each at most this share
+LETTER_BAR_ROW_MIN = 0.6
+LETTER_UPRIGHT_MAX = 0.4
+#: paper between the bars (spaces): the rows of "exactly two uprights" between the two bars at least this tall
+LETTER_BETWEEN_MIN_SP = 0.25
+#: a gap in a row of ink up to this wide (spaces) is a slit in one stroke, not paper between two (Litolff p8: the sharp's right upright shows a 1 px slit over 9 rows)
+LETTER_SLIT_MAX_SP = 0.1
+
+
+def letter_sharp_enabled() -> bool:
+    """`OMR_ACCIDENTAL_LETTER_SHARP` (ROADMAP 2.390), default ON (Sean 2026-12-08, "Land both on"; "0"/"false"/"no"/"off" turns it off). Needs the 2.285 reader and `OMR_ACCIDENTAL_FUSED_INK` on."""
+    return os.environ.get(LETTER_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
 def enabled() -> bool:
     """`OMR_ACCIDENTAL_OWN_INK` (ROADMAP 2.285), default ON (Sean 2026-11-10; "0"/"false"/"no"/"off" turns it off): the same opt-out as `OMR_PAGE_TREMOLO`.
     It ALSO needs `OMR_PAGE_CLAIM_RESTS` on (ROADMAP 2.288 landing): this reader learns of a rest ONLY through the rest's claim on the ledger (`held_by`, `claimed_by:rest`); with no rest
@@ -646,11 +672,136 @@ def sharp_stacks(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed
     return out
 
 
+def two_bars_across_two_uprights(ink: Any, sp_px: float) -> Optional[str]:
+    """None where `ink` (a boolean array, the candidate sharp's own ink) shows a sharp's skeleton -- two bars, each crossing both uprights, with exactly two thin uprights and
+    paper between them and the uprights standing out past the bars at both ends -- else why not (`one_bar`, `no_bar`, `no_paper_between`, `uprights_do_not_stick_out`). The structure is the convention (a sharp has two bars); the three shares above only narrow.
+    A letter's strokes never show it: the stems of i, u, l, t carry no bar, and an f's one crossbar is one bar. Pure."""
+    import numpy as np
+    u = np.asarray(ink).astype(bool)
+    cols = np.nonzero(u.any(axis=0))[0]
+    if cols.size == 0:
+        return "no_bar"
+    width = float(cols.max() - cols.min() + 1)
+    label = []
+    tol = max(1, int(round(LETTER_SLIT_MAX_SP * sp_px)))        # a hairline slit inside one upright (a scan's thinned bit) is not paper between two uprights
+    for row in u:
+        spans, start = [], None
+        for x, v in enumerate(list(row) + [False]):
+            if v and start is None:
+                start = x
+            elif not v and start is not None:
+                if spans and start - spans[-1][1] <= tol:
+                    spans[-1][1] = x
+                else:
+                    spans.append([start, x])
+                start = None
+        runs = [b - a for a, b in spans]
+        if runs and max(runs) >= LETTER_BAR_ROW_MIN * width:
+            label.append("bar")
+        elif len(runs) == 2 and max(runs) <= LETTER_UPRIGHT_MAX * width:
+            label.append("two")
+        else:
+            label.append("other")
+    bands, cur = [], []
+    for y, lab in enumerate(label):
+        if lab == "bar":
+            if cur and y - cur[-1] > 2:
+                bands.append(cur)
+                cur = []
+            cur.append(y)
+    if cur:
+        bands.append(cur)
+    bands = [b for b in bands if len(b) >= 2]
+    if not bands:
+        return "no_bar"
+    if len(bands) < 2:
+        return "one_bar"
+    need = max(2.0, LETTER_BETWEEN_MIN_SP * sp_px)
+    between = False
+    for a, b in zip(bands, bands[1:]):
+        if sum(1 for y in range(a[-1] + 1, b[0]) if label[y] == "two") >= need:
+            between = True
+            # a sharp's uprights stick out past its bars at BOTH ends; a letter's bowl (a, d, o, g) is bars and sides with nothing beyond them (Litolff p4 `Fag.` 'a')
+            if (sum(1 for y in range(0, a[0]) if label[y] == "two") >= need and sum(1 for y in range(b[-1] + 1, len(label)) if label[y] == "two") >= need):
+                return None
+    return "uprights_do_not_stick_out" if between else "no_paper_between"
+
+
+def letter_sharps(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: Sequence[Sequence[float]], taken: set, header: Sequence[Sequence[float]],
+                  masks: Sequence[Any], scale: float, count: Any, barlines: Sequence[Dict[str, Any]] = ()) -> List[Dict[str, Any]]:
+    """A SHARP FUSED WITH A LETTER (module rule `LETTER_ENV`): an uncut `blob` taller than one sharp (up to `LETTER_H_MAX_FRAC` glyphs), none of it held (`taken`), with a notehead just
+    right of it (`STACK_HEAD_GAP_MAX_SP`) whose height stands within the blob's. The sharp's own ink is the blob's ink inside a sharp-sized window centred on that note's height; it is a
+    sharp only if that ink has a sharp's size, reads `sharp` by its corners (`accidental_shape`) and shows two bars across two uprights (`two_bars_across_two_uprights`), and a note
+    stands just right of THAT ink in its own bar. The claim names the whole stroke: the letters' ink inside it was named by no word (a stroke bigger than a letter is refused by the
+    word reader) and goes with the sharp; the word is still read from the letters that stand clear. A refusal is counted (`letter_sharp:<why>`), the ink left unclaimed. Pure."""
+    import numpy as np
+    from . import accidental_family as AF
+    from . import accidental_shape as AS
+    from . import stroke_map as SM
+    size = SM.accidental_size("accidentalSharp") or (0.996, 2.792)
+    sc = float(scale or 1.0)
+    out: List[Dict[str, Any]] = []
+    for i, s in enumerate(strokes):
+        if i in taken or getattr(s, "kind", None) != "blob" or i >= len(masks):
+            continue
+        spl = float(getattr(s, "staff_space_local", None) or sp)
+        sb = _box(s)
+        hsp = (sb[3] - sb[1]) / spl
+        if not (STACK_H_MAX_FRAC * size[1] < hsp <= LETTER_H_MAX_FRAC * size[1]):
+            continue
+        near = [h for h in heads if sb[1] <= (h.box[1] + h.box[3]) / 2.0 <= sb[3] and (h.box[0] - sb[0]) / spl > 0.0
+                and (h.box[0] - sb[2]) / spl <= STACK_HEAD_GAP_MAX_SP]
+        if not near:
+            count("letter_sharp:no_note_beside")
+            continue
+        h0 = min(near, key=lambda h: h.box[0])
+        hc = (h0.box[1] + h0.box[3]) / 2.0
+        half = (size[1] / 2.0 + LETTER_WINDOW_SLACK_SP) * spl
+        m, mx, my = masks[i]
+        m = np.asarray(m).astype(bool)
+        lo, hi = max(0, int(round((hc - half) * sc - my))), min(m.shape[0], int(round((hc + half) * sc - my)))
+        if hi - lo < 4:
+            continue
+        w = np.zeros_like(m)
+        w[lo:hi] = m[lo:hi]
+        ys, xs = np.nonzero(w)
+        if ys.size == 0:
+            continue
+        sub = w[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        ink_box = [(mx + xs.min()) / sc, (my + ys.min()) / sc, (mx + xs.max() + 1) / sc, (my + ys.max() + 1) / sc]
+        wsp, hh = (ink_box[2] - ink_box[0]) / spl, (ink_box[3] - ink_box[1]) / spl
+        if not (STACK_H_MIN_FRAC * size[1] <= hh <= STACK_H_MAX_FRAC * size[1]) or wsp > STACK_W_MAX_SP or wsp < STACK_W_MIN_FRAC * size[0]:
+            count("letter_sharp:size")
+            continue
+        why = _free_of(ink_box, boxed, header)
+        if why:
+            count("letter_sharp:" + why)
+            continue
+        meas = AS.measure(np.where(sub, 0, 255).astype(np.uint8), (0, 0, sub.shape[1], sub.shape[0]))
+        c = AS.classify(meas)
+        if c.get("shape") != "sharp":
+            count("letter_sharp:" + str(c.get("shape") or "unread"))
+            continue
+        bars = two_bars_across_two_uprights(sub, spl * sc)
+        if bars:
+            count("letter_sharp:" + bars)
+            continue
+        h = note_of(ink_box, ink_box[1] + (ink_box[3] - ink_box[1]) * (AF.anchor_fraction("sharp") or 0.5), heads, spl, barlines, count, "letter_sharp:", STACK_HEAD_GAP_MAX_SP)
+        if h is None:
+            continue
+        t = {"why": "sharp_in_a_blob_with_letters", "margin": c.get("margin"), "bl": (meas or {}).get("bl"), "tr": (meas or {}).get("tr")}
+        cl = _cluster([i], ink_box, "sharp", t, h, spl, "letter_sharp")
+        cl["shared_with_letters"] = True
+        out.append(cl)
+    return out
+
+
 def read_page(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: Sequence[Sequence[float]], held: Sequence[Sequence[float]],
               reads: Sequence[Sequence[float]] = (), held_ids: Sequence[int] = (),
               header: Sequence[Sequence[float]] = (), held_by: Optional[Dict[int, str]] = None, *, fused: bool = False,
               masks: Sequence[Any] = (), scale: float = 1.0, barlines: Sequence[Dict[str, Any]] = (),
-              stroke_staff: Sequence[Optional[Tuple[int, int]]] = ()) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+              stroke_staff: Sequence[Optional[Tuple[int, int]]] = (), letter: bool = False,
+              word_rects: Sequence[Sequence[float]] = ()) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The finder over every vertical stroke of the page (module doc). Returns the clusters that pass (each `{members, box, type, why, margin, standing, head,
     candidates, fam}`) and the refusal-reason counts. Pure: strokes in, dicts out. `header`: the system-start header claims' rectangles (`left_of_the_clef`).
     `held_by` (ROADMAP 2.288): `{stroke ordinal: owner}` of the ledger's page-stroke claims; where given, a seed stroke the LEDGER holds is counted `claimed_by:<owner>` (the one consult's
@@ -717,6 +868,16 @@ def read_page(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: S
         reasons["fused_natural_pair"] = sum(1 for c in pairs if c["how"] == "natural_pair")
         reasons["fused_sharp_pair"] = sum(1 for c in pairs if c["how"] == "sharp_pair")
         reasons["fused_sharp_stack"] = sum(1 for c in out if c.get("how") == "sharp_stack")
+    if letter and masks:
+        # ROADMAP 2.390: a sharp fused with the letters of a word under it. A word's rectangle and a detector's dynamic / clef box over the ink are where to look, never who owns it
+        # (Sean 2026-12-02: a word gives touching ink to the other mark; join and separate by ink): only ledger claims that NAME strokes, a real head's ink and a detector accidental
+        # box hold it.
+        wr = {tuple(round(float(v), 1) for v in r) for r in word_rects}
+        free_held = held_strokes(strokes, [r for r in held if tuple(round(float(v), 1) for v in r) not in wr], boxed, ()) | {int(i) for i in held_ids}
+        taken_l = free_held | set(blocked) | {m for c in out for m in c["members"]}
+        found_l = letter_sharps(strokes, sp, heads, boxed, taken_l, header, masks, scale, count, barlines)
+        out.extend(found_l)
+        reasons["letter_sharp"] = len(found_l)
     out = fold_twins(out, merge=fused)
     if masks:
         kept = []
@@ -839,6 +1000,19 @@ def header_claims(log: Any, page_sub: Any) -> List[Tuple[float, float, float, fl
     return out
 
 
+def word_rects(log: Any, page_sub: Any) -> List[Tuple[float, float, float, float]]:
+    """The rectangles of the page's word claims (`owner: word`, `unit: area`, READ): where a word's letters were looked for -- the OCR rectangle with `OMR_WORD_OWN_INK` off, the letters'
+    tight bounds with it on. ROADMAP 2.390 reads them only to NOT take ink from a sharp fused with the letters (`letter_sharps`)."""
+    from .record import Q, Scope
+    out: List[Tuple[float, float, float, float]] = []
+    for r in log.rows(Q.CLAIMED_AREA, page_sub, scope=Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        v = r.value
+        if str(d.get("owner") or "") == "word" and d.get("unit") == "area" and isinstance(v, (list, tuple)) and len(v) == 4 and all(isinstance(t, (int, float)) for t in v):
+            out.append(tuple(float(t) for t in v))
+    return out
+
+
 def cell_of_head(cells: Sequence[Any], local: Dict[int, Tuple[int, int]]) -> Dict[str, Any]:
     """`{cell subject key: cell}` for every cell the page holds (the key a `Head` carries is its detection list's, a cell subject key)."""
     from .record import Subject
@@ -919,14 +1093,15 @@ def gather_page_accidental_ink(log: Any, pws: Any, cells: Sequence[Any], local: 
     # (`claimed_by:rest`); a weak rest box blocks nobody, by rule: only a READ rest claims. `enabled()` already required the rest claims to be on.
     found, reasons = read_page(pm.strokes, float(pm.sp), heads, boxed, rects, reads, ids, header_claims(log, sub), earlier_owners(log, sub),
                                fused=fused_enabled(), masks=getattr(pm, "masks", None) or (), scale=float(getattr(pm, "scale", 1.0) or 1.0),
-                               barlines=getattr(pm, "barlines", None) or (), stroke_staff=stroke_staves(pm, local))
+                               barlines=getattr(pm, "barlines", None) or (), stroke_staff=stroke_staves(pm, local),
+                               letter=letter_sharp_enabled() and fused_enabled(), word_rects=word_rects(log, sub))
     if not file:
         return found, reasons
     glyphs = file_own_accidentals(log, found, cells, local)
     reasons["row_filed"] = sum(1 for g in glyphs if g)
     for c, g in zip(found, glyphs):
         x0, y0, x1, y1 = c["box"]
-        extra = {"fused": c["how"]} if c.get("how") in ("natural_pair", "sharp_pair", "sharp_stack") else {}      # accidental-not-head lane: which thick-ink shape
+        extra = {"fused": c["how"]} if c.get("how") in ("natural_pair", "sharp_pair", "sharp_stack", "letter_sharp") else {}      # accidental-not-head lane: which thick-ink shape
         log.observe(sub, Q.CLAIMED_AREA, [x0, y0, x1, y1], reader=READERS.CV_PAGE_ACCIDENTAL_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
                     how="family_reader_on_unboxed_ink", kind=c["type"], candidates=c["candidates"], page_strokes=list(c["members"]), contested=[], area=[x0, y0, x1, y1],
                     owner_row=None, owner_glyph=g, w_sp=c["w_sp"], h_sp=c["h_sp"], **extra)

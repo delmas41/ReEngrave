@@ -1,0 +1,2097 @@
+{
+ "letter_sharp_p8_bar31": {
+  "members": {
+   "glyph/8/0/5/14/1": {
+    "glyph_box": {
+     "id": "obs:016498",
+     "subject": "glyph/8/0/5/14/1",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadBlackOnLine",
+      182,
+      852,
+      161,
+      109
+     ],
+     "reader": "detector",
+     "frame": "cell:14",
+     "score": 0.5109685063362122,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1816.665,
+       1254.19,
+       1842.0225,
+       1271.3575
+      ],
+      "x_center_page": 1829.34375,
+      "y_center_page": 1262.77375
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039256",
+     "subject": "glyph/8/0/5/14/1",
+     "quantity": "notehead_staff_position",
+     "value": 10.12,
+     "reader": "geometry",
+     "frame": "cell:14",
+     "score": null,
+     "detail": {
+      "residual": 0.11999999999999922,
+      "rounded": 10,
+      "ink_centre_why": "runs_into_another_head"
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037978",
+     "subject": "glyph/8/0/5/14/1",
+     "quantity": "mark_group",
+     "value": "mg/8/0/203",
+     "reader": "geometry",
+     "frame": "cell:14",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/0/5/14/1",
+      "members": [
+       "glyph/8/0/5/14/1",
+       "glyph/8/0/5/14/4"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 55,
+      "ink_centre": [
+       1832.2,
+       1261.3
+      ],
+      "apart": [
+       [
+        "glyph/8/0/6/14/8",
+        "share_below",
+        0.327
+       ]
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073949",
+     "subject": "glyph/8/0/5/14/1",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "C4",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "C4",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "obs:039256",
+      "vrd:058597"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "no_page_shape",
+      "candidate_sources": [
+       "box_centre"
+      ],
+      "box_position": 10,
+      "ink_position": null,
+      "ink_centre_why": "runs_into_another_head"
+     }
+    },
+    "accidental": null,
+    "notehead_position": {
+     "id": "vrd:063953",
+     "subject": "glyph/8/0/5/14/1",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   },
+   "glyph/8/0/5/14/4": {
+    "glyph_box": {
+     "id": "obs:016505",
+     "subject": "glyph/8/0/5/14/4",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfOnLine",
+      185,
+      852,
+      155,
+      127
+     ],
+     "reader": "detector",
+     "frame": "cell:14",
+     "score": 0.4002411961555481,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1817.1375,
+       1254.19,
+       1841.55,
+       1274.1925
+      ],
+      "x_center_page": 1829.34375,
+      "y_center_page": 1264.19125
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039257",
+     "subject": "glyph/8/0/5/14/4",
+     "quantity": "notehead_staff_position",
+     "value": 10.3,
+     "reader": "geometry",
+     "frame": "cell:14",
+     "score": null,
+     "detail": {
+      "residual": 0.3000000000000007,
+      "rounded": 10,
+      "ink_centre_position_float": 10.085,
+      "ink_centre_extent": [
+       1819.0,
+       1254.0,
+       1843.0,
+       1271.0
+      ]
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037979",
+     "subject": "glyph/8/0/5/14/4",
+     "quantity": "mark_group",
+     "value": "mg/8/0/203",
+     "reader": "geometry",
+     "frame": "cell:14",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/0/5/14/1",
+      "members": [
+       "glyph/8/0/5/14/1",
+       "glyph/8/0/5/14/4"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 91,
+      "ink_centre": [
+       1832.1,
+       1266.3
+      ],
+      "apart": [
+       [
+        "glyph/8/0/6/14/8",
+        "chain_across_two_ovals",
+        0.671
+       ]
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073950",
+     "subject": "glyph/8/0/5/14/4",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "C4",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "C4",
+       "support": 1.0
+      },
+      {
+       "value": "C4",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "obs:039257",
+      "vrd:058597"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "no_page_shape",
+      "candidate_sources": [
+       "box_centre",
+       "ink_centre"
+      ],
+      "box_position": 10,
+      "ink_position": 10,
+      "ink_centre_why": null
+     }
+    },
+    "accidental": {
+     "id": "vrd:075081",
+     "subject": "glyph/8/0/5/14/4",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "#",
+     "decider": "apply_printed_accidental",
+     "reason": "printed_glyph",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:063751",
+      "vrd:073950"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "printed": true,
+      "accidental_glyph": "glyph/8/0/5/14/360000",
+      "from": null,
+      "from_decider": null
+     }
+    },
+    "notehead_position": {
+     "id": "vrd:063954",
+     "subject": "glyph/8/0/5/14/4",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   }
+  },
+  "accidentals": {
+   "glyph/8/0/5/14/360000": {
+    "owner": {
+     "id": "vrd:063751",
+     "subject": "glyph/8/0/5/14/360000",
+     "quantity": "accidental_owner",
+     "outcome": "decided",
+     "value": "glyph/8/0/5/14/4",
+     "decider": "adjudicate_accidental_owner",
+     "reason": "immediately_right_same_position",
+     "used": [
+      "obs:054204",
+      "obs:039257"
+     ],
+     "missing": [
+      "accidental_is_not_an_accidental",
+      "glyph_box",
+      "glyph_owner"
+     ],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "alteration": "#",
+      "detector_class": "accidentalSharp",
+      "dx_spaces": 0.01,
+      "dy_positions": 0.186,
+      "accidental_position": 10.486,
+      "anchor_fraction": 0.501,
+      "confidence": 0.0,
+      "heads_excluded": null,
+      "family": {
+       "type": "sharp",
+       "why": "sharp_in_a_blob_with_letters",
+       "margin": null,
+       "features": {
+        "bl": 0.926,
+        "tr": 0.963,
+        "read_margin": 0.326
+       },
+       "grown": [],
+       "grown_sp": 0.0,
+       "detector_class": "page_ink",
+       "detector_type": null,
+       "candidates": [],
+       "agrees_with_detector": null
+      }
+     },
+     "basis_from": "considered"
+    }
+   }
+  }
+ },
+ "detector_natural_same_step": {
+  "members": {
+   "glyph/8/1/10/3/1": {
+    "glyph_box": {
+     "id": "obs:020719",
+     "subject": "glyph/8/1/10/3/1",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfInSpace",
+      235,
+      667,
+      157,
+      141
+     ],
+     "reader": "detector",
+     "frame": "cell:3",
+     "score": 0.41747426986694336,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       853.6,
+       3562.72,
+       878.72,
+       3585.28
+      ],
+      "x_center_page": 866.1600000000001,
+      "y_center_page": 3574.0
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:040037",
+     "subject": "glyph/8/1/10/3/1",
+     "quantity": "notehead_staff_position",
+     "value": 6.86,
+     "reader": "geometry",
+     "frame": "cell:3",
+     "score": null,
+     "detail": {
+      "residual": 0.13999999999999968,
+      "rounded": 7
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037562",
+     "subject": "glyph/8/1/10/3/1",
+     "quantity": "mark_group",
+     "value": "mg/8/1/124",
+     "reader": "geometry",
+     "frame": "cell:3",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/1/10/3/1",
+      "members": [
+       "glyph/8/1/10/3/1",
+       "glyph/8/1/10/3/2"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 404,
+      "ink_centre": [
+       866.6,
+       3573.8
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:074469",
+     "subject": "glyph/8/1/10/3/1",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "A2",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "obs:040037",
+      "vrd:058611"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {}
+    },
+    "accidental": {
+     "id": "vrd:074762",
+     "subject": "glyph/8/1/10/3/1",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "b",
+     "decider": "respell_accidental",
+     "reason": "from_key_signature",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:074469",
+      "vrd:058698"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {}
+    },
+    "notehead_position": null
+   },
+   "glyph/8/1/10/3/2": {
+    "glyph_box": {
+     "id": "obs:020722",
+     "subject": "glyph/8/1/10/3/2",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadBlackInSpace",
+      240,
+      674,
+      155,
+      134
+     ],
+     "reader": "detector",
+     "frame": "cell:3",
+     "score": 0.3578729033470154,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       854.4,
+       3563.84,
+       879.2,
+       3585.28
+      ],
+      "x_center_page": 866.8,
+      "y_center_page": 3574.5600000000004
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:040038",
+     "subject": "glyph/8/1/10/3/2",
+     "quantity": "notehead_staff_position",
+     "value": 6.94,
+     "reader": "geometry",
+     "frame": "cell:3",
+     "score": null,
+     "detail": {
+      "residual": 0.05999999999999961,
+      "rounded": 7
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037563",
+     "subject": "glyph/8/1/10/3/2",
+     "quantity": "mark_group",
+     "value": "mg/8/1/124",
+     "reader": "geometry",
+     "frame": "cell:3",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/1/10/3/1",
+      "members": [
+       "glyph/8/1/10/3/1",
+       "glyph/8/1/10/3/2"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 396,
+      "ink_centre": [
+       867.3,
+       3573.5
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:074470",
+     "subject": "glyph/8/1/10/3/2",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "A2",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "obs:040038",
+      "vrd:058611"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {}
+    },
+    "accidental": {
+     "id": "vrd:075128",
+     "subject": "glyph/8/1/10/3/2",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "natural",
+     "decider": "apply_printed_accidental",
+     "reason": "printed_glyph",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:063854",
+      "vrd:074470"
+     ],
+     "margin": null,
+     "supersedes": "vrd:074763",
+     "detail": {
+      "printed": true,
+      "accidental_glyph": "glyph/8/1/10/3/0",
+      "from": "b",
+      "from_decider": "respell_accidental"
+     }
+    },
+    "notehead_position": null
+   }
+  },
+  "accidentals": {
+   "glyph/8/1/10/3/0": {
+    "owner": {
+     "id": "vrd:063854",
+     "subject": "glyph/8/1/10/3/0",
+     "quantity": "accidental_owner",
+     "outcome": "decided",
+     "value": "glyph/8/1/10/3/2",
+     "decider": "adjudicate_accidental_owner",
+     "reason": "immediately_right_same_position",
+     "used": [
+      "obs:040258",
+      "obs:040038"
+     ],
+     "missing": [
+      "glyph_owner"
+     ],
+     "declined": [
+      "keysig_marker"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "alteration": "natural",
+      "detector_class": "accidentalFlat",
+      "dx_spaces": 0.71,
+      "dy_positions": 0.209,
+      "accidental_position": 7.149,
+      "anchor_fraction": 0.504,
+      "confidence": 0.44280996918678284,
+      "heads_excluded": null,
+      "family": {
+       "type": "natural",
+       "why": "right_stem_lower",
+       "margin": 0.48,
+       "features": {
+        "n_stems": 2,
+        "n_members": 2,
+        "stagger_top_sp": 0.87,
+        "stagger_bottom_sp": 0.93,
+        "stem_gap_sp": 0.44,
+        "stem_len_sp": [
+         2.69,
+         2.75
+        ],
+        "n_bars": 0,
+        "box_offset_sp": {
+         "top": 0.16,
+         "bottom": 0.07,
+         "left": 0.04,
+         "right": -0.37
+        },
+        "class_sign_stands": true
+       },
+       "grown": false,
+       "grown_sp": {
+        "up": 0.0,
+        "down": 0.07
+       },
+       "detector_class": "accidentalFlat",
+       "detector_type": "flat",
+       "candidates": [
+        "flat"
+       ],
+       "agrees_with_detector": false,
+       "head_right": {
+        "gap_spaces": 0.66,
+        "dy_steps": 0.28
+       }
+      }
+     },
+     "basis_from": "considered"
+    }
+   }
+  }
+ },
+ "other_step": {
+  "members": {
+   "glyph/8/0/6/18/2": {
+    "glyph_box": {
+     "id": "obs:016859",
+     "subject": "glyph/8/0/6/18/2",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfInSpace",
+      185,
+      957,
+      155,
+      132
+     ],
+     "reader": "detector",
+     "frame": "cell:18",
+     "score": 0.47756192088127136,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       2205.1375,
+       1419.7275,
+       2229.55,
+       1440.5175
+      ],
+      "x_center_page": 2217.34375,
+      "y_center_page": 1430.1225
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039302",
+     "subject": "glyph/8/0/6/18/2",
+     "quantity": "notehead_staff_position",
+     "value": 12.58,
+     "reader": "geometry",
+     "frame": "cell:18",
+     "score": null,
+     "detail": {
+      "residual": 0.41999999999999993,
+      "rounded": 13,
+      "ink_centre_why": "too_tall"
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:038162",
+     "subject": "glyph/8/0/6/18/2",
+     "quantity": "mark_group",
+     "value": "mg/8/0/262",
+     "reader": "geometry",
+     "frame": "cell:18",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 3,
+      "rep": "glyph/8/0/6/18/2",
+      "members": [
+       "glyph/8/0/6/18/2",
+       "glyph/8/0/6/18/4",
+       "glyph/8/0/7/18/6"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 91,
+      "ink_centre": [
+       2215.0,
+       1431.6
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073969",
+     "subject": "glyph/8/0/6/18/2",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "G3",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "obs:039302",
+      "vrd:058598"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {}
+    },
+    "accidental": null,
+    "notehead_position": {
+     "id": "vrd:063968",
+     "subject": "glyph/8/0/6/18/2",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   },
+   "glyph/8/0/6/18/4": {
+    "glyph_box": {
+     "id": "obs:016864",
+     "subject": "glyph/8/0/6/18/4",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadBlackInSpace",
+      178,
+      940,
+      163,
+      139
+     ],
+     "reader": "detector",
+     "frame": "cell:18",
+     "score": 0.3724417984485626,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       2204.035,
+       1417.05,
+       2229.7075,
+       1438.9425
+      ],
+      "x_center_page": 2216.87125,
+      "y_center_page": 1427.9962500000001
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039303",
+     "subject": "glyph/8/0/6/18/4",
+     "quantity": "notehead_staff_position",
+     "value": 12.3,
+     "reader": "geometry",
+     "frame": "cell:18",
+     "score": null,
+     "detail": {
+      "residual": 0.3000000000000007,
+      "rounded": 12,
+      "ink_centre_why": "too_tall"
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:038163",
+     "subject": "glyph/8/0/6/18/4",
+     "quantity": "mark_group",
+     "value": "mg/8/0/262",
+     "reader": "geometry",
+     "frame": "cell:18",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 3,
+      "rep": "glyph/8/0/6/18/2",
+      "members": [
+       "glyph/8/0/6/18/2",
+       "glyph/8/0/6/18/4",
+       "glyph/8/0/7/18/6"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 102,
+      "ink_centre": [
+       2215.5,
+       1430.3
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073970",
+     "subject": "glyph/8/0/6/18/4",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "A3",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "A3",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "obs:039303",
+      "vrd:058598"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "no_page_shape",
+      "candidate_sources": [
+       "box_centre"
+      ],
+      "box_position": 12,
+      "ink_position": null,
+      "ink_centre_why": "too_tall"
+     }
+    },
+    "accidental": {
+     "id": "vrd:075091",
+     "subject": "glyph/8/0/6/18/4",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "natural",
+     "decider": "apply_printed_accidental",
+     "reason": "printed_glyph",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:063770",
+      "vrd:073970"
+     ],
+     "margin": null,
+     "supersedes": "vrd:074602",
+     "detail": {
+      "printed": true,
+      "accidental_glyph": "glyph/8/0/6/18/0",
+      "from": "b",
+      "from_decider": "respell_accidental"
+     }
+    },
+    "notehead_position": {
+     "id": "vrd:063969",
+     "subject": "glyph/8/0/6/18/4",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   },
+   "glyph/8/0/7/18/6": {
+    "glyph_box": {
+     "id": "obs:017203",
+     "subject": "glyph/8/0/7/18/6",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfInSpace",
+      183,
+      1,
+      168,
+      133
+     ],
+     "reader": "detector",
+     "frame": "cell:18",
+     "score": 0.2642584443092346,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       2204.8225,
+       1419.1575,
+       2231.2825,
+       1440.105
+      ],
+      "x_center_page": 2218.0525,
+      "y_center_page": 1429.63125
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039350",
+     "subject": "glyph/8/0/7/18/6",
+     "quantity": "notehead_staff_position",
+     "value": -6.54,
+     "reader": "geometry",
+     "frame": "cell:18",
+     "score": null,
+     "detail": {
+      "residual": 0.45999999999999996,
+      "rounded": -7,
+      "ink_centre_why": "too_tall"
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:038164",
+     "subject": "glyph/8/0/7/18/6",
+     "quantity": "mark_group",
+     "value": "mg/8/0/262",
+     "reader": "geometry",
+     "frame": "cell:18",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 3,
+      "rep": "glyph/8/0/6/18/2",
+      "members": [
+       "glyph/8/0/6/18/2",
+       "glyph/8/0/6/18/4",
+       "glyph/8/0/7/18/6"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 94,
+      "ink_centre": [
+       2215.2,
+       1431.4
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:074917",
+     "subject": "glyph/8/0/7/18/6",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "A3",
+     "decider": "move_glyph",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "A3",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "vrd:063064",
+      "vrd:058598",
+      "obs:041072"
+     ],
+     "margin": null,
+     "supersedes": "vrd:073995",
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "reowned_geometry_on_new_staff",
+      "candidate_sources": [
+       "box_centre"
+      ],
+      "box_position": 12,
+      "ink_position": null
+     }
+    },
+    "accidental": null,
+    "notehead_position": {
+     "id": "vrd:063984",
+     "subject": "glyph/8/0/7/18/6",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   }
+  },
+  "accidentals": {
+   "glyph/8/0/6/18/0": {
+    "owner": {
+     "id": "vrd:063770",
+     "subject": "glyph/8/0/6/18/0",
+     "quantity": "accidental_owner",
+     "outcome": "decided",
+     "value": "glyph/8/0/6/18/4",
+     "decider": "adjudicate_accidental_owner",
+     "reason": "immediately_right_same_position",
+     "used": [
+      "obs:040187",
+      "obs:039303"
+     ],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "alteration": "natural",
+      "detector_class": "accidentalNatural",
+      "dx_spaces": 0.34,
+      "dy_positions": 0.288,
+      "accidental_position": 12.588,
+      "anchor_fraction": 0.504,
+      "confidence": 0.8865346312522888,
+      "heads_excluded": {
+       "glyph/8/0/6/18/2": "not_a_notehead"
+      },
+      "one_ink": {
+       "rivals": [
+        {
+         "class": "accidentalFlat",
+         "conf": 0.6802
+        }
+       ],
+       "margin": 0.2064,
+       "winner": {
+        "class": "accidentalNatural",
+        "conf": 0.8865
+       },
+       "iou_min": 0.5
+      },
+      "family": {
+       "type": "natural",
+       "why": "right_stem_lower",
+       "margin": 0.42,
+       "features": {
+        "n_stems": 2,
+        "n_members": 2,
+        "stagger_top_sp": 0.81,
+        "stagger_bottom_sp": 0.87,
+        "stem_gap_sp": 0.44,
+        "stem_len_sp": [
+         2.69,
+         2.75
+        ],
+        "n_bars": 0,
+        "box_offset_sp": {
+         "top": 0.13,
+         "bottom": 0.0,
+         "left": 0.09,
+         "right": 0.0
+        },
+        "class_sign_stands": true
+       },
+       "grown": false,
+       "grown_sp": {
+        "up": 0.0,
+        "down": 0.0
+       },
+       "detector_class": "accidentalNatural",
+       "detector_type": "natural",
+       "candidates": [
+        "natural",
+        "flat"
+       ],
+       "agrees_with_detector": true,
+       "head_right": {
+        "gap_spaces": 0.34,
+        "dy_steps": 0.28
+       }
+      }
+     },
+     "basis_from": "considered"
+    }
+   }
+  }
+ },
+ "other_staff": {
+  "members": {
+   "glyph/8/0/2/11/3": {
+    "glyph_box": {
+     "id": "obs:015776",
+     "subject": "glyph/8/0/2/11/3",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfInSpace",
+      320,
+      1109,
+      158,
+      91
+     ],
+     "reader": "detector",
+     "frame": "cell:11",
+     "score": 0.6049532890319824,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1528.4,
+       826.6675,
+       1553.285,
+       841.0
+      ],
+      "x_center_page": 1540.8425000000002,
+      "y_center_page": 833.83375
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039134",
+     "subject": "glyph/8/0/2/11/3",
+     "quantity": "notehead_staff_position",
+     "value": 14.7,
+     "reader": "geometry",
+     "frame": "cell:11",
+     "score": null,
+     "detail": {
+      "residual": 0.3000000000000007,
+      "rounded": 15,
+      "ink_centre_position_float": 14.912,
+      "ink_centre_extent": [
+       1535.0,
+       827.0,
+       1552.0,
+       844.0
+      ]
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037846",
+     "subject": "glyph/8/0/2/11/3",
+     "quantity": "mark_group",
+     "value": "mg/8/0/161",
+     "reader": "geometry",
+     "frame": "cell:11",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/0/2/11/3",
+      "members": [
+       "glyph/8/0/2/11/3",
+       "glyph/8/0/3/11/2"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 170,
+      "ink_centre": [
+       1543.2,
+       833.8
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:074856",
+     "subject": "glyph/8/0/2/11/3",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "B4",
+     "decider": "move_glyph",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "B4",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "vrd:062904",
+      "vrd:058595",
+      "obs:040386"
+     ],
+     "margin": null,
+     "supersedes": "vrd:073896",
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "reowned_geometry_on_new_staff",
+      "candidate_sources": [
+       "box_centre"
+      ],
+      "box_position": -4,
+      "ink_position": null
+     }
+    },
+    "accidental": null,
+    "notehead_position": {
+     "id": "vrd:063931",
+     "subject": "glyph/8/0/2/11/3",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   },
+   "glyph/8/0/3/11/2": {
+    "glyph_box": {
+     "id": "obs:016055",
+     "subject": "glyph/8/0/3/11/2",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfInSpace",
+      310,
+      159,
+      169,
+      143
+     ],
+     "reader": "detector",
+     "frame": "cell:11",
+     "score": 0.5556737780570984,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1526.825,
+       826.0425,
+       1553.4425,
+       848.565
+      ],
+      "x_center_page": 1540.13375,
+      "y_center_page": 837.30375
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039185",
+     "subject": "glyph/8/0/3/11/2",
+     "quantity": "notehead_staff_position",
+     "value": -3.66,
+     "reader": "geometry",
+     "frame": "cell:11",
+     "score": null,
+     "detail": {
+      "residual": 0.33999999999999986,
+      "rounded": -4,
+      "hole_refused": "off_grid",
+      "hole_steps": [
+       -3.58
+      ],
+      "hole_ink_position": null,
+      "ink_centre_position_float": -3.826,
+      "ink_centre_extent": [
+       1535.0,
+       828.0,
+       1553.0,
+       844.0
+      ]
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037847",
+     "subject": "glyph/8/0/3/11/2",
+     "quantity": "mark_group",
+     "value": "mg/8/0/161",
+     "reader": "geometry",
+     "frame": "cell:11",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/0/2/11/3",
+      "members": [
+       "glyph/8/0/2/11/3",
+       "glyph/8/0/3/11/2"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 193,
+      "ink_centre": [
+       1543.4,
+       834.8
+      ],
+      "apart": [
+       [
+        "glyph/8/0/3/11/6",
+        "no_shared_ink",
+        0.0
+       ]
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073925",
+     "subject": "glyph/8/0/3/11/2",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "B4",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef_change",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "obs:039185",
+      "obs:053288"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {}
+    },
+    "accidental": {
+     "id": "vrd:075068",
+     "subject": "glyph/8/0/3/11/2",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "natural",
+     "decider": "apply_printed_accidental",
+     "reason": "printed_glyph",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:063730",
+      "vrd:073925"
+     ],
+     "margin": null,
+     "supersedes": "vrd:074584",
+     "detail": {
+      "printed": true,
+      "accidental_glyph": "glyph/8/0/3/11/0",
+      "from": "b",
+      "from_decider": "respell_accidental"
+     }
+    },
+    "notehead_position": {
+     "id": "vrd:063944",
+     "subject": "glyph/8/0/3/11/2",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   }
+  },
+  "accidentals": {
+   "glyph/8/0/3/11/0": {
+    "owner": {
+     "id": "vrd:063730",
+     "subject": "glyph/8/0/3/11/0",
+     "quantity": "accidental_owner",
+     "outcome": "decided",
+     "value": "glyph/8/0/3/11/2",
+     "decider": "adjudicate_accidental_owner",
+     "reason": "immediately_right_same_position",
+     "used": [
+      "obs:040149",
+      "obs:039185"
+     ],
+     "missing": [
+      "glyph_owner"
+     ],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "alteration": "natural",
+      "detector_class": "accidentalNatural",
+      "dx_spaces": 0.28,
+      "dy_positions": 0.628,
+      "accidental_position": -4.288,
+      "anchor_fraction": 0.504,
+      "confidence": 0.8669978976249695,
+      "heads_excluded": null,
+      "family": {
+       "type": "natural",
+       "why": "right_stem_lower",
+       "margin": 1.93,
+       "features": {
+        "n_stems": 2,
+        "n_members": 5,
+        "stagger_top_sp": 2.38,
+        "stagger_bottom_sp": 0.69,
+        "stem_gap_sp": 0.43,
+        "stem_len_sp": [
+         3.25,
+         1.56
+        ],
+        "n_bars": 0,
+        "box_offset_sp": {
+         "top": -0.22,
+         "bottom": 0.0,
+         "left": 0.02,
+         "right": 0.01
+        },
+        "class_sign_stands": true
+       },
+       "grown": false,
+       "grown_sp": {
+        "up": 0.22,
+        "down": 0.0
+       },
+       "detector_class": "accidentalNatural",
+       "detector_type": "natural",
+       "candidates": [
+        "natural"
+       ],
+       "agrees_with_detector": true,
+       "head_right": {
+        "gap_spaces": 0.28,
+        "dy_steps": 0.64
+       }
+      }
+     },
+     "basis_from": "considered"
+    }
+   }
+  }
+ },
+ "owner_is_written": {
+  "members": {
+   "glyph/8/0/5/12/1": {
+    "glyph_box": {
+     "id": "obs:016467",
+     "subject": "glyph/8/0/5/12/1",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfInSpace",
+      201,
+      864,
+      146,
+      129
+     ],
+     "reader": "detector",
+     "frame": "cell:12",
+     "score": 0.5386785268783569,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1619.6575,
+       1256.08,
+       1642.6525,
+       1276.3975
+      ],
+      "x_center_page": 1631.155,
+      "y_center_page": 1266.23875
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039253",
+     "subject": "glyph/8/0/5/12/1",
+     "quantity": "notehead_staff_position",
+     "value": 10.44,
+     "reader": "geometry",
+     "frame": "cell:12",
+     "score": null,
+     "detail": {
+      "residual": 0.4399999999999995,
+      "rounded": 10,
+      "ink_centre_why": "too_tall"
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037880",
+     "subject": "glyph/8/0/5/12/1",
+     "quantity": "mark_group",
+     "value": "mg/8/0/173",
+     "reader": "geometry",
+     "frame": "cell:12",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/0/5/12/1",
+      "members": [
+       "glyph/8/0/5/12/1",
+       "glyph/8/0/6/12/4"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 93,
+      "ink_centre": [
+       1629.1,
+       1263.7
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073948",
+     "subject": "glyph/8/0/5/12/1",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "C4",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "C4",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "obs:039253",
+      "vrd:058597"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "no_page_shape",
+      "candidate_sources": [
+       "box_centre"
+      ],
+      "box_position": 10,
+      "ink_position": null,
+      "ink_centre_why": "too_tall"
+     }
+    },
+    "accidental": {
+     "id": "vrd:075080",
+     "subject": "glyph/8/0/5/12/1",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "#",
+     "decider": "apply_printed_accidental",
+     "reason": "printed_glyph",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:063750",
+      "vrd:073948"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "printed": true,
+      "accidental_glyph": "glyph/8/0/5/12/0",
+      "from": null,
+      "from_decider": null
+     }
+    },
+    "notehead_position": {
+     "id": "vrd:063952",
+     "subject": "glyph/8/0/5/12/1",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "no_page_shape",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "no_page_shape"
+     },
+     "basis_from": "considered"
+    }
+   },
+   "glyph/8/0/6/12/4": {
+    "glyph_box": {
+     "id": "obs:016768",
+     "subject": "glyph/8/0/6/12/4",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadHalfOnLine",
+      204,
+      0,
+      149,
+      49
+     ],
+     "reader": "detector",
+     "frame": "cell:12",
+     "score": 0.31155723333358765,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1620.13,
+       1269.0,
+       1643.5975,
+       1276.7175
+      ],
+      "x_center_page": 1631.86375,
+      "y_center_page": 1272.8587499999999
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039291",
+     "subject": "glyph/8/0/6/12/4",
+     "quantity": "notehead_staff_position",
+     "value": -7.64,
+     "reader": "geometry",
+     "frame": "cell:12",
+     "score": null,
+     "detail": {
+      "residual": 0.3600000000000003,
+      "rounded": -8,
+      "ink_centre_why": "too_tall"
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:037881",
+     "subject": "glyph/8/0/6/12/4",
+     "quantity": "mark_group",
+     "value": "mg/8/0/173",
+     "reader": "geometry",
+     "frame": "cell:12",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 2,
+      "rep": "glyph/8/0/5/12/1",
+      "members": [
+       "glyph/8/0/5/12/1",
+       "glyph/8/0/6/12/4"
+      ],
+      "identity": "page_head",
+      "head_how": "ink",
+      "head_ink_px": 31,
+      "ink_centre": [
+       1627.2,
+       1272.3
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:074895",
+     "subject": "glyph/8/0/6/12/4",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "B3",
+     "decider": "move_glyph",
+     "reason": "position_and_clef_ledger_unread",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [
+      {
+       "value": "B3",
+       "support": 1.0
+      }
+     ],
+     "basis": [
+      "vrd:063002",
+      "vrd:058597",
+      "obs:040791"
+     ],
+     "margin": null,
+     "supersedes": "vrd:073964",
+     "detail": {
+      "far_unread": true,
+      "ledger_abstention": "reowned_geometry_on_new_staff",
+      "candidate_sources": [
+       "box_centre"
+      ],
+      "box_position": 11,
+      "ink_position": null
+     }
+    },
+    "accidental": null,
+    "notehead_position": {
+     "id": "vrd:063963",
+     "subject": "glyph/8/0/6/12/4",
+     "quantity": "notehead_position",
+     "outcome": "abstained",
+     "value": null,
+     "decider": "adjudicate_notehead_position",
+     "reason": "ledger_not_read",
+     "used": [],
+     "missing": [],
+     "declined": [
+      "far_head_ledger_position"
+     ],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "ledger_reason": "not_a_note:clipped_fragment"
+     },
+     "basis_from": "considered"
+    }
+   }
+  },
+  "accidentals": {
+   "glyph/8/0/5/12/0": {
+    "owner": {
+     "id": "vrd:063750",
+     "subject": "glyph/8/0/5/12/0",
+     "quantity": "accidental_owner",
+     "outcome": "decided",
+     "value": "glyph/8/0/5/12/1",
+     "decider": "adjudicate_accidental_owner",
+     "reason": "immediately_right_same_position",
+     "used": [
+      "obs:040168",
+      "obs:039253"
+     ],
+     "missing": [
+      "glyph_owner"
+     ],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "alteration": "#",
+      "detector_class": "accidentalSharp",
+      "dx_spaces": 0.26,
+      "dy_positions": 0.055,
+      "accidental_position": 10.385,
+      "anchor_fraction": 0.501,
+      "confidence": 0.682925283908844,
+      "heads_excluded": null,
+      "family": {
+       "type": "sharp",
+       "why": "stems_level",
+       "margin": 0.38,
+       "features": {
+        "n_stems": 2,
+        "n_members": 5,
+        "stagger_top_sp": -0.18,
+        "stagger_bottom_sp": -0.3,
+        "stem_gap_sp": 0.53,
+        "stem_len_sp": [
+         2.57,
+         2.44
+        ],
+        "n_bars": 2,
+        "box_offset_sp": {
+         "top": 0.12,
+         "bottom": -0.01,
+         "left": -0.22,
+         "right": 0.16
+        },
+        "class_sign_stands": true
+       },
+       "grown": false,
+       "grown_sp": {
+        "up": 0.0,
+        "down": 0.0
+       },
+       "detector_class": "accidentalSharp",
+       "detector_type": "sharp",
+       "candidates": [
+        "sharp"
+       ],
+       "agrees_with_detector": true,
+       "head_right": {
+        "gap_spaces": 0.26,
+        "dy_steps": 0.06
+       }
+      }
+     },
+     "basis_from": "considered"
+    }
+   }
+  }
+ },
+ "judged_flat_p8": {
+  "members": {
+   "glyph/8/0/2/15/7": {
+    "glyph_box": {
+     "id": "obs:015873",
+     "subject": "glyph/8/0/2/15/7",
+     "quantity": "glyph_box",
+     "value": [
+      "noteheadBlackOnLine",
+      268,
+      372,
+      144,
+      100
+     ],
+     "reader": "detector",
+     "frame": "cell:15",
+     "score": 0.36705848574638367,
+     "detail": {
+      "category": "notehead",
+      "bbox_page_px": [
+       1916.21,
+       710.59,
+       1938.89,
+       726.34
+      ],
+      "x_center_page": 1927.5500000000002,
+      "y_center_page": 718.465
+     },
+     "basis": []
+    },
+    "notehead_staff_position": {
+     "id": "obs:039145",
+     "subject": "glyph/8/0/2/15/7",
+     "quantity": "notehead_staff_position",
+     "value": 1.1,
+     "reader": "geometry",
+     "frame": "cell:15",
+     "score": null,
+     "detail": {
+      "residual": 0.10000000000000009,
+      "rounded": 1,
+      "from_head_hole": [
+       1.1
+      ],
+      "detector_position_float": 0.44,
+      "hole_ink_position": 0.698
+     },
+     "basis": []
+    },
+    "mark_group": {
+     "id": "obs:038026",
+     "subject": "glyph/8/0/2/15/7",
+     "quantity": "mark_group",
+     "value": "mg/8/0/221",
+     "reader": "geometry",
+     "frame": "cell:15",
+     "score": null,
+     "detail": {
+      "family": "notehead",
+      "size": 1,
+      "rep": "glyph/8/0/2/15/7",
+      "identity": "page_head",
+      "head_how": "alone",
+      "head_ink_px": 198,
+      "ink_centre": [
+       1930.1,
+       718.9
+      ]
+     },
+     "basis": []
+    },
+    "pitch": {
+     "id": "vrd:073903",
+     "subject": "glyph/8/0/2/15/7",
+     "quantity": "pitch",
+     "outcome": "decided",
+     "value": "E5",
+     "decider": "restate_pitch",
+     "reason": "position_and_clef",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "obs:039145",
+      "vrd:058594"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {}
+    },
+    "accidental": {
+     "id": "vrd:075061",
+     "subject": "glyph/8/0/2/15/7",
+     "quantity": "accidental",
+     "outcome": "decided",
+     "value": "natural",
+     "decider": "apply_printed_accidental",
+     "reason": "printed_glyph",
+     "used": [],
+     "missing": [],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "basis": [
+      "vrd:063713",
+      "vrd:073903"
+     ],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "printed": true,
+      "accidental_glyph": "glyph/8/0/2/15/0",
+      "from": null,
+      "from_decider": null
+     }
+    },
+    "notehead_position": null
+   }
+  },
+  "accidentals": {
+   "glyph/8/0/2/15/0": {
+    "owner": {
+     "id": "vrd:063713",
+     "subject": "glyph/8/0/2/15/0",
+     "quantity": "accidental_owner",
+     "outcome": "decided",
+     "value": "glyph/8/0/2/15/7",
+     "decider": "adjudicate_accidental_owner",
+     "reason": "immediately_right_same_position",
+     "used": [
+      "obs:040133",
+      "obs:039145"
+     ],
+     "missing": [
+      "glyph_owner"
+     ],
+     "declined": [],
+     "excluded": [],
+     "candidates": [],
+     "margin": null,
+     "supersedes": null,
+     "detail": {
+      "alteration": "natural",
+      "detector_class": "accidentalFlat",
+      "dx_spaces": 0.18,
+      "dy_positions": 0.817,
+      "accidental_position": 0.283,
+      "anchor_fraction": 0.504,
+      "confidence": 0.8487585186958313,
+      "heads_excluded": {
+       "glyph/8/0/2/15/8": "owned_by_another_staff"
+      },
+      "family": {
+       "type": "natural",
+       "why": "right_stem_lower",
+       "margin": 0.55,
+       "features": {
+        "n_stems": 2,
+        "n_members": 2,
+        "stagger_top_sp": 1.0,
+        "stagger_bottom_sp": 0.0,
+        "stem_gap_sp": 0.49,
+        "stem_len_sp": [
+         2.88,
+         1.88
+        ],
+        "n_bars": 0,
+        "box_offset_sp": {
+         "top": 0.11,
+         "bottom": 0.11,
+         "left": 0.08,
+         "right": 0.03
+        },
+        "class_sign_stands": true
+       },
+       "grown": false,
+       "grown_sp": {
+        "up": 0.0,
+        "down": 0.11
+       },
+       "detector_class": "accidentalFlat",
+       "detector_type": "flat",
+       "candidates": [
+        "flat"
+       ],
+       "agrees_with_detector": false,
+       "head_right": {
+        "gap_spaces": 0.18,
+        "dy_steps": 0.16
+       }
+      }
+     },
+     "basis_from": "considered"
+    }
+   }
+  }
+ }
+}
