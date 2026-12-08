@@ -202,7 +202,7 @@ class TestTheDriversCallsAreTheCallLines:
         from tools.omr.staged import gather as G
         import importlib
         mods = {"gather_page_claim_names": "page_claim_names", "gather_page_claim_boxes": "page_claim_names", "gather_page_tremolo": "page_tremolo",
-                "gather_page_accidental_ink": "page_accidental_ink", "file_one_claims": "page_heads", "gather_page_stems": "page_stems", "gather_page_beams": "page_beams",
+                "gather_page_accidental_ink": "page_accidental_ink", "file_one_claims": "page_heads", "gather_page_stems": "page_stems", "gather_page_beams": "page_beams", "gather_beam_ink": "beam_ink",
                 "gather_page_arcs": "page_arcs", "gather_system_arcs": "arcs_system", "gather_bracket_claim": "bracket_ink"}
         for step, call in PP.CALLS.items():
             call(ctx)
