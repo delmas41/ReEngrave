@@ -488,7 +488,7 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
                     for lab in got[sd].get("bands") or ():
                         bands.setdefault(int(lab), []).append([r.id, end])
         log.observe(r.subject, Q.BEAM_INK_AT_STEM, val, reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, stroke_row=r.id,
-                    stem_page_px=[round(x0, 1), round(yt, 1), round(x1, 1), round(yb, 1)], thickness_sp=page.t, pitch_sp=page.p)
+                    thickness_sp=page.t)     # the page's beam thickness and pitch are on the census row
     from scipy import ndimage
     slices = ndimage.find_objects(page.labels)
     for lab, b in sorted(bands.items()):
@@ -497,7 +497,7 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
             continue
         log.observe(sub, Q.PAGE_BEAM_INK, "band", reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, label=lab,
                     bbox_page_px=[sl[1].start, sl[0].start, sl[1].stop, sl[0].stop], ink_px=int((page.labels[sl] == lab).sum()),
-                    levels_apart=band_levels_apart(page, lab), stem_ends=b[:64], n_stem_ends=len(b))
+                    levels_apart=band_levels_apart(page, lab), stem_ends=b[:64])
     census = {k: v for k, v in meas.items() if not k.startswith("_")}
     census.update(bands_read=len(bands), band_pieces=page.n_bands, stroke_rows=len(ends), claimed_strokes=by_owner,
                   claimed_px=int(page.claimed.sum()), ends=dict(sorted(states.items())), seconds=round(time.time() - t0, 2))
