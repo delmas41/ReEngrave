@@ -1,0 +1,18 @@
+LANE REPORT  OMR_OTHER_STEM_IS_ANOTHER_EVENT (OFF=0 ON=1)  --from adjudicate
+  OMR_OTHER_STEM_IS_ANOTHER_EVENT: read in staged/export.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-adab97cc315f50845/out/lane-report/n398/sample.json (a development control)
+  --cell-map applies to a re-gather only: --from adjudicate replays the saved record's own cells
+
+brahms  pages [12]  (822 notes+rests OFF, 822 ON, 822 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 7 -> 7 | notes not written 460 -> 460
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 2 / ON 2 of 1497 (e.g. glyph/12/0/1/6/4, glyph/12/1/0/0/14)
+  Sean's judged answers (207 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 3 (at another id than asked 2) | by id key, no position 373 | position but no mark here 31
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 1 (0 from the changes, 1 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 135 s

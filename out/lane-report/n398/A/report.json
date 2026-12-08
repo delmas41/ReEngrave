@@ -1,0 +1,101 @@
+{
+ "flags": [
+  [
+   "OMR_OTHER_STEM_IS_ANOTHER_EVENT",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "brahms": {
+   "pages": [
+    12
+   ],
+   "counts": {},
+   "hosts": [
+    822,
+    822
+   ],
+   "paired": 822,
+   "red_bars": [
+    7,
+    7
+   ],
+   "notes_not_written": [
+    460,
+    460
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 1497,
+     "same": 1495,
+     "differ": 2,
+     "first_differ": [
+      "glyph/12/0/1/6/4",
+      "glyph/12/1/0/0/14"
+     ]
+    },
+    "on": {
+     "stored": 1497,
+     "same": 1495,
+     "differ": 2,
+     "first_differ": [
+      "glyph/12/0/1/6/4",
+      "glyph/12/1/0/0/14"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 207,
+    "matched": {
+     "off": {
+      "key": 373,
+      "place_no_mark": 31,
+      "place": 3,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 373,
+      "place_no_mark": 31,
+      "place": 3,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    102.2,
+    102.2
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_OTHER_STEM_IS_ANOTHER_EVENT: read in staged/export.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-adab97cc315f50845/out/lane-report/n398/sample.json (a development control)",
+  "--cell-map applies to a re-gather only: --from adjudicate replays the saved record's own cells"
+ ],
+ "tiles": {
+  "n": 1,
+  "cases": 0,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 134.7
+}

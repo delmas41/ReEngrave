@@ -1,0 +1,35 @@
+[
+ {
+  "kind": "note",
+  "page": 12,
+  "box": [
+   1095.623046875,
+   2598.404296875,
+   1134.669921875,
+   2631.99609375
+  ],
+  "rg": "glyph/12/0/9/0/6",
+  "value": "quarter",
+  "plate": "brahms",
+  "role": "control",
+  "side": "unchanged",
+  "tile": 1,
+  "crop_origin": [
+   923,
+   2455
+  ],
+  "position": {
+   "page": 12,
+   "system": 0,
+   "staff": 9,
+   "cell": 0,
+   "page_box": [
+    1095.623046875,
+    2598.404296875,
+    1134.669921875,
+    2631.99609375
+   ]
+  },
+  "cell_map": null
+ }
+]
