@@ -143,5 +143,50 @@ class TestTheBoxedAccidentalClaimsItsInk(unittest.TestCase):
         self.assertEqual(NN.note_keeps([1, 2], [{"strokes": [7], "members": ["g/c"]}]), ([], []))
 
 
+#: KIND C, REAL rows (Brahms 20261202-night, master cells, the page slash finder's own output): the stem, the short upright the stroke map cut from the filled-in
+#: paper between two slashes beside it (the "wedge"), and the finder's candidate refused `one_sided` because its track stopped at the wedge. Census 2.403 bar 311
+#: (p16 stem 1751) and bar 221 (p12 stem 1450); the print shows two slashes on each (the agent's look).
+SP_BRAHMS = 27.5
+WEDGE_CASES = [
+    ((1751, (1934.0, 2719.0, 5.0, 125.0)), (1726, (1920.0, 2728.0, 7.0, 62.0)),
+     {"reason": "one_sided", "left_reach": 0.14, "right_reach": 0.44, "angle_deg": 29.3, "thickness_ratio": 2.24, "residual_spaces": 0.06, "y": 2733.2,
+      "box": [1924.0, 2719.0, 1956.0, 2769.0]}),
+    ((1450, (1319.0, 2773.0, 9.0, 117.0)), (1434, (1304.0, 2780.0, 9.0, 54.0)),
+     {"reason": "one_sided", "left_reach": 0.25, "right_reach": 0.58, "angle_deg": 24.3, "thickness_ratio": 2.47, "residual_spaces": 0.03, "y": 2784.3,
+      "box": [1310.0, 2770.0, 1345.0, 2813.0]}),
+]
+
+
+class TestTheSlashesPastAWedge(unittest.TestCase):
+    def setUp(self):
+        from tools.omr.staged import page_tremolo as PT
+        self.PT = PT
+
+    def test_built_off_the_finder_is_unchanged(self):
+        with mock.patch.dict(os.environ, {NN.ENV: ""}):
+            self.assertFalse(self.PT.wedge_enabled())
+
+    def test_the_wedge_is_found_and_the_slash_read_past_it(self):
+        for stem, wedge, cand in WEDGE_CASES:
+            w = self.PT.wedges_of([stem, wedge], SP_BRAHMS)
+            self.assertEqual([x[0] for x in w.get(stem[0], ())], [wedge[0]], stem)
+            got = self.PT.slash_past_wedge(cand, stem[1], w[stem[0]], SP_BRAHMS)
+            self.assertIsNotNone(got, stem)
+            self.assertIsNone(got["reason"])
+            self.assertEqual(got["wedge"], wedge[0])
+
+    def test_never_an_upright_as_long_as_the_stem_or_a_slash_another_test_refuses(self):
+        stem, wedge, cand = WEDGE_CASES[0]
+        tall = (wedge[0], (wedge[1][0], stem[1][1], wedge[1][2], stem[1][3]))           # an upright as long as the stem: a second stem, never a wedge
+        self.assertEqual(self.PT.wedges_of([stem, tall], SP_BRAHMS).get(stem[0], []), [])
+        far = (wedge[0], (stem[1][0] - 1.0 * SP_BRAHMS - 7.0, wedge[1][1], 7.0, wedge[1][3]))   # a space away: not filled-in paper
+        self.assertEqual(self.PT.wedges_of([stem, far], SP_BRAHMS).get(stem[0], []), [])
+        w = self.PT.wedges_of([stem, wedge], SP_BRAHMS)[stem[0]]
+        self.assertIsNone(self.PT.slash_past_wedge(dict(cand, angle_deg=5.0), stem[1], w, SP_BRAHMS))               # level: not a slash
+        self.assertIsNone(self.PT.slash_past_wedge(dict(cand, thickness_ratio=1.0), stem[1], w, SP_BRAHMS))         # thin: a stem's hairline
+        self.assertIsNone(self.PT.slash_past_wedge(dict(cand, left_reach=0.6, right_reach=0.1), stem[1], w, SP_BRAHMS))   # short on the side with no wedge
+        self.assertIsNone(self.PT.slash_past_wedge(dict(cand, reason="not_straight"), stem[1], w, SP_BRAHMS))
+
+
 if __name__ == "__main__":
     unittest.main()
