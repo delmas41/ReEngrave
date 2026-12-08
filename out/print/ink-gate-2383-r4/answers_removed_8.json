@@ -1,0 +1,83 @@
+{
+ "sheet": "out/print/ink-gate-2383-r4/removed_8.png",
+ "asked": "Is any of the eight marks a real note?",
+ "date": "2026-12-04",
+ "sean_verbatim": "6. Is a quarter note and  3. Is a quarter rest everything else is partial boxes",
+ "our_reading": "tiles 1, 2, 4, 5, 7, 8: the box holds part of a mark, not a notehead (ours; Sean's words were 'partial boxes')",
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "litolff",
+   "glyph": "glyph/13/0/0/5/6",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [
+    "eighth rest"
+   ],
+   "sean": "partial box"
+  },
+  {
+   "tile": 2,
+   "plate": "litolff",
+   "glyph": "glyph/13/0/7/10/7",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [],
+   "sean": "partial box"
+  },
+  {
+   "tile": 3,
+   "plate": "litolff",
+   "glyph": "glyph/13/0/8/6/4",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [
+    "quarter rest"
+   ],
+   "sean": "quarter rest"
+  },
+  {
+   "tile": 4,
+   "plate": "litolff",
+   "glyph": "glyph/13/1/4/8/12",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [
+    "quarter rest",
+    "quarter rest"
+   ],
+   "sean": "partial box"
+  },
+  {
+   "tile": 5,
+   "plate": "litolff",
+   "glyph": "glyph/2/0/10/15/6",
+   "off_wrote": "eighth note",
+   "on_writes_at_place": [
+    "eighth rest",
+    "eighth rest"
+   ],
+   "sean": "partial box"
+  },
+  {
+   "tile": 6,
+   "plate": "litolff",
+   "glyph": "glyph/4/1/1/8/1",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [],
+   "sean": "quarter note"
+  },
+  {
+   "tile": 7,
+   "plate": "brahms",
+   "glyph": "glyph/2/0/0/2/20",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [],
+   "sean": "partial box"
+  },
+  {
+   "tile": 8,
+   "plate": "brahms",
+   "glyph": "glyph/5/0/5/0/15",
+   "off_wrote": "quarter note",
+   "on_writes_at_place": [],
+   "sean": "partial box"
+  }
+ ]
+}

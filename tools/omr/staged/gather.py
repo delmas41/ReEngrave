@@ -15414,6 +15414,106 @@ def _arc_line_box_keys(detections: Optional[Dict[str, List[Any]]]) -> set:
     return out
 
 
+HAIRPIN_PAGE_INK_ENV = "OMR_HAIRPIN_PAGE_INK"
+
+
+def hairpin_page_ink_enabled() -> bool:
+    """`OMR_HAIRPIN_PAGE_INK` (ROADMAP 2.378 stage 6k), default ON since 2026-12-07 (an explicit 0/false/no/off/empty disables): the hairpin claim row also names the PAGE strokes its arm strokes are."""
+    return os.environ.get(HAIRPIN_PAGE_INK_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def hairpin_page_strokes(log: Log, home: Tuple[int, int, int], strokes: Sequence[Sequence[int]]) -> Tuple[List[int], List[List[int]]]:
+    """ROADMAP 2.378 stage 6k: `(page stroke ordinals, unlinked [cell, ordinal] pairs)` for the claimed arm strokes `[[cell, ordinal], ...]` of the staff `home` (page, system,
+    staff). A page stroke is the one `gather_stroke_map` filed as `page_stroke` on the cell stroke's own `Q.STROKE` row (ROADMAP 2.284, `page_ledger.link_cell_strokes`): READ
+    from that row, never re-measured; each page stroke once, in the order the arm strokes come. A cell stroke whose row carries no link (no page map, or no page stroke under
+    its ink) is returned in the second list, never guessed."""
+    ids: List[int] = []
+    unlinked: List[List[int]] = []
+    for cell, ordinal in strokes:
+        rows = log.rows(Q.STROKE, R.glyph(home[0], home[1], home[2], int(cell), _STROKE_GLYPH_BASE + int(ordinal)))
+        ln = (rows[-1].detail or {}).get("page_stroke") if rows else None
+        if not (isinstance(ln, (list, tuple)) and ln):
+            unlinked.append([int(cell), int(ordinal)])
+        elif int(ln[0]) not in ids:
+            ids.append(int(ln[0]))
+    return ids, unlinked
+
+
+def hairpin_page_ink_fields(log: Log, per_staff: Dict[Tuple[int, int, int], List[List[int]]]) -> Dict[Tuple[int, int, int], Dict[str, Any]]:
+    """ROADMAP 2.378 stage 6m (flag `OMR_HAIRPIN_PAGE_INK`): the page-ink fields of the claim rows of ONE hairpin, `{staff: {field: value}}`, given the arm strokes `{staff:
+    [[cell, ordinal], ...]}` each staff's padded cells held.
+
+    CAUSE: the wedge is READ once (one `Q.WEDGE_BOX` row) but its arms are cut into strokes by EACH staff's own padded cell crop, so the claim is FILED per staff -- one row per staff
+    whose cells the wedge meets (37 of the 42 hairpins of Brahms p8 have two). The per-staff rows are what `stroke_owner._hairpin_claims` reads (cell strokes are per crop), and
+    stay. The PAGE ink is one thing: it is named on exactly ONE of the rows -- the first in staff order, the staff above; that names no owner (page-facts: a hairpin is owned by the
+    staff above it, decided in ADJUDICATE, bound to its notes by ROADMAP 2.223) -- as the union of the page strokes every staff's arm strokes lie on, each once. The other rows carry
+    no `page_strokes` (so the ledger sees no second claim on the ink) but `page_strokes_named_on`; every row of a wedge met by two staves carries `staves`, the candidates. An arm
+    stroke with no page link is listed in `page_strokes_unlinked` of its own row, never guessed."""
+    homes = sorted(per_staff)
+    linked = {h: hairpin_page_strokes(log, h, per_staff[h]) for h in homes}
+    carried: List[int] = []
+    for h in homes:
+        carried += [i for i in linked[h][0] if i not in carried]
+    out: Dict[Tuple[int, int, int], Dict[str, Any]] = {}
+    for h in homes:
+        f: Dict[str, Any] = {}
+        if h == homes[0]:
+            f["page_strokes"] = carried
+        else:
+            f["page_strokes_named_on"] = list(homes[0])
+        if len(homes) > 1:
+            f["staves"] = [list(x) for x in homes]
+        if linked[h][1]:
+            f["page_strokes_unlinked"] = linked[h][1]
+        out[h] = f
+    return out
+
+
+def hairpin_claim_rows(wedge_subject: Any, per_staff: Dict[Tuple[int, int, int], List[List[int]]], extras: Dict[Tuple[int, int, int], Dict[str, Any]],
+                       shares: Dict[Tuple[int, int, int], List[float]], px_tot: Dict[Tuple[int, int, int], Dict[str, int]],
+                       crossings: Dict[Tuple[int, int, int], List[List[Any]]], *, staff_above_on: bool, page_ink_on: bool
+                       ) -> Tuple[List[Tuple[Tuple[int, int, int], List[List[int]], Dict[str, Any]]], int, bool]:
+    """ROADMAP 2.378 stage 6n: the claim rows ONE hairpin is filed as, `([(staff, value, fields), ...], rows folded away, filed-for-no-staff-above)`.
+
+    CAUSE (stage 6m named it, stage 6n measures it): the claim is filed per staff because the arm strokes are CELL strokes, `[cell, ordinal]` of each staff's own padded crop, and the
+    staff below's crop cuts the wedge's arms into strokes its own readers would otherwise take for beams and stems (`stroke_owner._hairpin_claims` reads them per cell). The second row
+    was never a second hairpin: it is the staff below's list of ITS strokes. Flag OFF the rows are exactly today's, one per staff. ON (`OMR_HAIRPIN_STAFF_ABOVE`, a wedge met by two
+    staves' crops) there is ONE row, on the staff above (`hairpin_row_staff_above`), whose `also` carries the strokes (and shares, pixels, crossings) of each other staff's crop under
+    that staff's `page/system/staff`; `stroke_owner._hairpin_claims_folded` gives them to the staff below's cells exactly as its own row did. A wedge the staff above's crop cut
+    no stroke of keeps today's rows and is returned as not filed for a staff above (counted by the caller): never given to the staff below, never dropped."""
+    def own(h: Tuple[int, int, int]) -> Dict[str, Any]:
+        return {"pixels": dict(sorted(px_tot[h].items())), "crossings": crossings.get(h, [])} if h in px_tot else {}
+    fold = hairpin_row_staff_above(wedge_subject, per_staff) if staff_above_on else None
+    homes = sorted(per_staff)
+    if fold is None or len(homes) < 2:
+        rows = [(h, per_staff[h], {"own": own(h), "page_extra": extras.get(h, {}), "n_strokes": len(per_staff[h])}) for h in homes]
+        return rows, 0, bool(staff_above_on and fold is None)
+    page_extra = hairpin_folded_page_fields(extras, homes, fold) if page_ink_on else {"staves": [list(x) for x in homes]}
+    also = {"%d/%d/%d" % h: dict(strokes=per_staff[h], shares=shares[h], **own(h)) for h in homes if h != fold}
+    return [(fold, per_staff[fold], {"own": dict(own(fold), also=also), "page_extra": page_extra, "n_strokes": sum(len(g) for g in per_staff.values())})], len(homes) - 1, False
+
+
+def hairpin_row_staff_above(wedge_subject: Any, per_staff: Dict[Tuple[int, int, int], Any]) -> Optional[Tuple[int, int, int]]:
+    """ROADMAP 2.378 stage 6n (flag `OMR_HAIRPIN_STAFF_ABOVE`): the staff a hairpin is filed FOR -- the staff above it, `(page, system, staff)`, or None.
+
+    A hairpin sits under its staff and is owned by the staff above it (page-facts; Sean 2026-10-31, 2026-11-02, 2026-12-07). `cv_hairpins` reads a wedge in the band UNDER one staff's
+    bottom line, measured on the page's own ink (`staff_bottom_line_page`, `band_offset_spaces`), and files the `Q.WEDGE_BOX` row on that staff: the wedge row's own subject IS the
+    staff above. It is the answer only where that staff's crop cut arm strokes of the wedge (it is in `per_staff`); where only the staff BELOW's crop did, None is returned and
+    today's rows stand -- a wedge is never given to the staff below, and never dropped."""
+    home = (int(wedge_subject.page), int(wedge_subject.system), int(wedge_subject.staff))
+    return home if home in per_staff else None
+
+
+def hairpin_folded_page_fields(extras: Dict[Tuple[int, int, int], Dict[str, Any]], homes: Sequence[Tuple[int, int, int]], fold: Tuple[int, int, int]) -> Dict[str, Any]:
+    """ROADMAP 2.378 stage 6n: the page-ink fields of the ONE row of a folded hairpin -- `page_strokes` (the union `hairpin_page_ink_fields` named on its first row), every staff's
+    unlinked arm strokes, and the `staves` the wedge's crops met."""
+    out: Dict[str, Any] = {"page_strokes": list(extras[homes[0]].get("page_strokes") or ()), "staves": [list(x) for x in homes]}
+    unlinked = [u for h in homes for u in (extras.get(h, {}).get("page_strokes_unlinked") or ())]
+    if unlinked:
+        out["page_strokes_unlinked"] = unlinked
+    return out
+
+
 def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
                          stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]],
                          detections: Optional[Dict[str, List[Any]]] = None) -> Dict[str, int]:
@@ -15425,11 +15525,24 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
     (the hairpin sits between two staves, and both staves' padded cells cut its arms into strokes) -- one `Q.CLAIMED_AREA` row, owner
     `hairpin`, unit `ink`, filed on that STAFF, value `[[cell, stroke ordinal], ...]` for each stroke at least `ON_ARMS_SHARE_MIN` along the
     arms (`hairpin_reach.claim_strokes`). A stem or barline crossing an arm keeps its ink. A read whose arms run along no filed stroke is an
-    abstention, counted. Files rows only; `adjudicators/stroke_owner._hairpin_claims` is the one consumer."""
+    abstention, counted. Files rows only; `adjudicators/stroke_owner._hairpin_claims` is the one consumer of `[[cell, ordinal]]`.
+
+    ROADMAP 2.378 stage 6k (flag `OMR_HAIRPIN_PAGE_INK`, default ON since 2026-12-07): the row ALSO carries `page_strokes`, the page stroke each claimed arm stroke lies on (the link
+    `gather_stroke_map` filed, read from the stroke's row), in the arc claim's field, so the running ledger holds the hairpin's ink under `hairpin`. Which cell strokes are
+    claimed does not change. An arm stroke with no link is named in `page_strokes_unlinked` and counted (`no_page_link`), never guessed; a row with no linked stroke
+    carries `page_strokes: []` (the ledger counts it among its unplaced rows).
+
+    ROADMAP 2.378 stage 6m: a wedge met by two staves' cells is filed as two rows (one per staff's cell crop); its page strokes are named on ONE of them (`hairpin_page_ink_fields`)."""
     from . import hairpin_reach as HR
     counts = {"hairpins": 0, "rows": 0, "strokes": 0, "no_stroke": 0, "no_map_cells": 0}
     if not HR.enabled() or not stroke_cells:
         return counts
+    page_ink_on = hairpin_page_ink_enabled()                  # ROADMAP 2.378 stage 6k
+    staff_above_on = HR.staff_above_enabled()                 # ROADMAP 2.378 stage 6n
+    if staff_above_on:
+        counts.update(folded_rows=0, staff_above_not_filed=0)
+    if page_ink_on:
+        counts.update(page_strokes=0, no_page_link=0, rows_no_page_stroke=0)
     by_cell: Dict[Tuple[int, int, int, int], Any] = {}
     pages = set()
     for c in cells:
@@ -15489,14 +15602,25 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                             reason=ABSTAIN.NO_INK, owner=HR.OWNER, unit="ink", why="arms_run_along_no_filed_stroke", source="wedge_box",
                             owner_row=r.id, owner_glyph=ws.to_key())
                 continue
-            for home, got in sorted(per_staff.items()):
+            extras = hairpin_page_ink_fields(log, per_staff) if page_ink_on else {}       # ROADMAP 2.378 stage 6m: one wedge, its page ink named on ONE row
+            filed, folded, not_filed = hairpin_claim_rows(r.subject, per_staff, extras, shares, px_tot, crossings, staff_above_on=staff_above_on, page_ink_on=page_ink_on)
+            if staff_above_on:
+                counts["folded_rows"] += folded
+                counts["staff_above_not_filed"] += 1 if not_filed else 0
+            for home, got, fields in filed:
                 counts["rows"] += 1
-                counts["strokes"] += len(got)
+                counts["strokes"] += fields["n_strokes"]
+                page_extra: Dict[str, Any] = fields["page_extra"]
+                if page_ink_on:
+                    counts["page_strokes"] += len(page_extra.get("page_strokes") or ())
+                    counts["no_page_link"] += len(page_extra.get("page_strokes_unlinked") or ())
+                    counts["rows_no_page_stroke"] += 1 if ("page_strokes" in page_extra and not page_extra["page_strokes"]) else 0
                 log.observe(R.staff(*home), Q.CLAIMED_AREA, got, reader=READERS.CV_CLAIMED_REGISTER, frame="page", owner=HR.OWNER,
                             owner_row=r.id, owner_glyph=r.subject.to_key(), unit="ink", scope="page_hairpin", standing="READ",
                             source="wedge_box", kind=r.value, bbox_page_px=[float(v) for v in bb], shares=shares[home],
                             cover_min=HR.ON_ARMS_SHARE_MIN,
-                            **({"pixels": dict(sorted(px_tot[home].items())), "crossings": crossings.get(home, [])} if home in px_tot else {}))
+                            **fields["own"],
+                            **page_extra)
     return counts
 
 
@@ -16959,7 +17083,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                     s = _system_of(blk)
                     if s is not None:
                         _file(s, blk, CL.OWNER_WORD, "page_heading", standing="GUESSED", category="heading")
-    if brackets_on:
+    from . import bracket_ink as _BI      # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): with it ON the bracket was filed already by `gather_bracket_claim`, early, with its ink named
+    if brackets_on and not _BI.filed_early(pws, log):
         det_by_sys: Dict[int, List[Tuple[List[float], str]]] = {}
         start_of: Dict[int, List[float]] = {}
         for st in pws.staves:
@@ -18294,7 +18419,19 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.260b M3 (flag OMR_PAGE_CLAIMS): the PAGE stroke map is built HERE, before the arcs are traced and erased from the cells,
             # so a tie or slur is on the map whole and the arc's claim can name its page strokes
             page_map_pre = _page_strokes.gather_page_strokes(log, pws, cells, local, detections, barline_cols or None, progress=progress)
-        arcs_summary = _arcs_system.gather_system_arcs(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)
+        # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06; a no-op OFF): a bracket or brace holds its own ink, read RIGHT AFTER THE BARLINES (the barline claim above) and BEFORE
+        # the clefs, the key and the header column -- the first moment the page map exists. With the flag OFF the bracket is filed by `gather_page_claims` as before.
+        from . import bracket_ink as _bracket_ink
+        _bracket_ink.gather_bracket_claim(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)
+        # ROADMAP 2.378 stage 6g (flag OMR_GATHER_LEDGER_EARLY, default ON since 2026-12-04): the trace, its claim and the hairpin read and claim are called THROUGH the page-wide driver on their own lines below
+        # (same place, same arguments; the claim rows go on the running ledger as they are filed). OFF = the call lines in the `else`, exactly as before.
+        from . import page_pass as _page_pass_early
+        if _page_pass_early.early_enabled():
+            _early_ctx = _page_pass_early.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, progress=progress, page_map=page_map_pre)
+            _page_pass_early.run_early(_early_ctx, "gather_system_arcs")
+            arcs_summary = _early_ctx.arcs_summary
+        else:
+            arcs_summary = _arcs_system.gather_system_arcs(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)
         # ROADMAP 2.195 (flag OMR_STROKE_MAP, default ON; producer only, nothing reads it): the strokes of each cell, AFTER the arc erase (the
         # raster the CV readers read) and before every ink reader. Reads the raster alone, so its place is fixed by that, not by a row.
         stroke_cells = gather_stroke_map(log, cells, local, progress=progress, detections=detections,
@@ -18328,7 +18465,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _header_ink.attach(pws, page_map_pre)
         # lane-arcs-claim-1029 (flag OMR_ARC_CLAIM, default ON): each traced curve claims the strokes it runs along as ONE owner, `arc` (no kind).
         # AFTER the stroke map and the glyph strokes, reads the curves `gather_system_arcs` traced; files `Q.CLAIMED_AREA` rows only.
-        gather_arc_claim(log, cells, local, stroke_cells, arcs_summary, progress=progress, detections=detections)
+        if _page_pass_early.early_enabled():
+            _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
+            _page_pass_early.run_early(_early_ctx, "gather_arc_claim")
+        else:
+            gather_arc_claim(log, cells, local, stroke_cells, arcs_summary, progress=progress, detections=detections)
         # ROADMAP 2.201 (flag OMR_ACCIDENTAL_FAMILY, default ON; needs OMR_STROKE_MAP): every accidental-family box (accidental* and key*) measured as
         # ONE family -- extent along its own strokes, type from them -- before the two readers of it (`gather_accidental_positions`, the key markers).
         gather_accidental_family(cells, local, detections, stroke_cells)
@@ -18370,10 +18511,18 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # direction text, which subtracts every detection from the page: these
         # two read the SAME band and the ordering between them is real.
         gather_dynamic_letters(log, pws, cells, local, detections)
-        gather_wedge_boxes(log, pws, cells, local, detections)
+        if _page_pass_early.early_enabled():
+            _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
+            _page_pass_early.run_early(_early_ctx, "gather_wedge_boxes")
+        else:
+            gather_wedge_boxes(log, pws, cells, local, detections)
         # ROADMAP 2.254 r2 (flag OMR_HAIRPIN_REACH, default OFF): each CV hairpin read claims the strokes along its two arms (`unit: ink`, owner
         # `hairpin`) in every cell it crosses, so no beam / stem / flag reader takes them. AFTER the wedge read and the stroke map.
-        gather_hairpin_claim(log, cells, local, stroke_cells, detections=detections)     # 2.284b: the page's mark boxes (flag ON only)
+        if _page_pass_early.early_enabled():
+            _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
+            _page_pass_early.run_early(_early_ctx, "gather_hairpin_claim")
+        else:
+            gather_hairpin_claim(log, cells, local, stroke_cells, detections=detections)     # 2.284b: the page's mark boxes (flag ON only)
         # ⚠️ AFTER detection, and now WITH it: the notehead gate on the pair
         # rule needs this cell's heads, and `gather_detections` above already
         # holds them. The order was always right; what was missing is that

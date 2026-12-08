@@ -378,6 +378,8 @@ STAGE_OF_FILE = {
     "page_claim_names.py": "GATHER",
     # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
     "header_ink.py": "GATHER",
+    # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): files the bracket's `Q.CLAIMED_AREA` rows (the branch lifted out of `gather_page_claims`) and a `unit: page_ink` companion naming the mark's own page strokes, from its one call line in `gather.gather()`.
+    "bracket_ink.py": "GATHER",
     # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
     "page_pass.py": "GATHER",
     # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
@@ -728,6 +730,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.256. `key_header_ink.py` is PURE (the staff's `cv_key_object` claim rows and the marker slot count in, a raised slot count out; the
     # flag): it files no row and names no quantity -- `adjudicators/header._staff_reading` calls it.
     "key_header_ink.py",
+    # ROADMAP 2.386. `stem_group_ink.py` is PURE (the cell's stroke views and head boxes in; the heads on a stem, a direction, a tip out; the flags): it
+    # files no row and names no quantity -- `adjudicators/rhythm._project` (`Q.STEM_DIRECTION`) calls it.
+    "stem_group_ink.py",
     # ROADMAP 2.380. `key_change.py` is PURE (measured marks in, a group reading out; a verdict value in, a staff's changes out; the flag): it
     # files no row -- `gather.gather_key_change` is its stage, `consequences.respell_accidental` and `export` read the verdict through it.
     "key_change.py",

@@ -246,6 +246,42 @@ def header_not_from_this_ink(ev: Evidence, d: Dict[str, Any]) -> Dict[str, Any]:
     return {**d, "left_of_header": bool(right and bb[0] < right), "header_known": bool(right) or not d.get("first_cell")}
 
 
+# ── ROADMAP 2.389 (c): a double sharp with no head beside it ─────────────────
+#
+# Flag `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`, default ON since 2026-12-06 (Sean: "Land with both on"); 0/false/no/off disables. RULE (as a musician says it): a double sharp is a small x standing just left of a notehead, at that
+# head's height. NEVER a mark alone in its bar with no head to its right, and never part of a rest's stroke. CAUSE (Brahms p23 glyph/23/1/2/4/19, Sean's
+# 24-tile sheet tile 2 "part of an eighth note rest"): the detector's `accidentalDoubleSharp` box (score 0.30) and a `noteheadBlackInSpace` box (0.38)
+# both stand on one eighth rest's ink; the unboxed-rest reader then abstains `claimed_by_another_class`. Nobody asked the double sharp's one
+# question -- is there a head for it? -- its nearest head (a flat between) lies 2.0 spaces to its right. The cut `DOUBLE_SHARP_HEAD_GAP_SP` is ours,
+# NOT CONFIRMED on a real double sharp page; a printed one stands well inside it (a flat's gap to its head on the same page: 0.25 spaces).
+DOUBLE_SHARP_ENV = "OMR_DOUBLE_SHARP_NEEDS_A_HEAD"
+DOUBLE_SHARP_HEAD_GAP_SP = 1.2
+DOUBLE_SHARP_HEAD_DY_SP = 1.0
+DOUBLE_SHARP_REASON = "double_sharp_has_no_head_beside"
+
+
+def double_sharp_needs_a_head_enabled() -> bool:
+    import os
+    return os.environ.get(DOUBLE_SHARP_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def accidental_has_no_head_beside(box, head_boxes, sp: float) -> bool:
+    """True where no box of `head_boxes` (`(x0, y0, x1, y1)`, page px) has its left edge between the accidental `box`'s right edge (less 0.3 sp) and
+    `DOUBLE_SHARP_HEAD_GAP_SP` spaces beyond it, with its vertical centre within `DOUBLE_SHARP_HEAD_DY_SP` of the box's. A head box lying mostly
+    inside the accidental's own box is the same ink, not a head beside it. Pure."""
+    x0, y0, x1, y1 = (float(v) for v in box)
+    cy = (y0 + y1) / 2.0
+    area = max(1e-9, (x1 - x0) * (y1 - y0))
+    for h in head_boxes:
+        hx0, hy0, hx1, hy1 = (float(v) for v in h)
+        ix, iy = min(x1, hx1) - max(x0, hx0), min(y1, hy1) - max(y0, hy0)
+        if ix > 0 and iy > 0 and ix * iy / area >= 0.3:
+            continue
+        if x1 - 0.3 * sp <= hx0 <= x1 + DOUBLE_SHARP_HEAD_GAP_SP * sp and abs((hy0 + hy1) / 2.0 - cy) <= DOUBLE_SHARP_HEAD_DY_SP * sp:
+            return False
+    return True
+
+
 def eighth_rest_under_box(ev: Evidence, box_bb, shaped=eighth_rest_shaped) -> Any:
     """The rest-shaped `Q.UNBOXED_REST_SHAPE` row in this glyph's own cell
     that this box stands on (covers by `WRONG_KIND_BOX_SHARE`), or None.
@@ -258,6 +294,32 @@ def eighth_rest_under_box(ev: Evidence, box_bb, shaped=eighth_rest_shaped) -> An
         if bb and _box_share(bb, box_bb) >= WRONG_KIND_BOX_SHARE and shaped(header_not_from_this_ink(ev, d)):
             return r
     return None
+
+
+def refused_as_a_rest_piece(v: Any) -> bool:
+    """ROADMAP 2.383 r3: a `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` verdict that is DECIDED True by the ink gate with the owner `rest` (`ink_owner.rest_ink_claims`): the box was a piece of a rest's
+    stroke. Pure."""
+    from ..record import Outcome
+    return bool(v is not None and v.outcome is Outcome.DECIDED and v.value is True and ((v.detail or {}).get("ink_owner") or {}).get("owner") == "rest")
+
+
+def _head_is_a_rest_piece(ev: Evidence, subject) -> bool:
+    """Flag `OMR_INK_GATE_MORE_DECIDERS` (OFF: False, nothing read): is this notehead box refused as a piece of a rest's stroke?"""
+    from .. import ink_owner as _IO
+    return _IO.more_asked() and refused_as_a_rest_piece(ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=subject))
+
+
+def _gate_refused(v: Any) -> bool:
+    """ROADMAP 2.383 r6 (flag `OMR_INK_GATE_MORE_DECIDERS`; OFF: False): a refusal the ink gate made because another mark's ink holds the box (`claimed_by:*`). Pure."""
+    from .. import ink_owner as _IO
+    return _IO.more_asked() and str(getattr(v, "reason", "") or "").startswith("claimed_by:")
+
+
+def _head_box_is_the_rest(ev: Evidence, subject) -> bool:
+    """ROADMAP 2.383 r6: this refused notehead box is itself read as an eighth rest (`Q.NOTEHEAD_IS_AN_EIGHTH_REST` decided True): the ink has its rest, boxed."""
+    from ..record import Outcome
+    v = ev.verdict(Q.NOTEHEAD_IS_AN_EIGHTH_REST, subject=subject)
+    return bool(v is not None and v.outcome is Outcome.DECIDED and v.value is True)
 
 
 def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
@@ -295,7 +357,8 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
             return None
         if quarter and low.startswith("arpeggi"):
             v = ev.verdict(Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO, subject=r.subject)
-            if v is not None and v.outcome is Outcome.DECIDED and v.value is True and v.reason == "quarter_rest_shaped_ink":
+            if (v is not None and v.outcome is Outcome.DECIDED and v.value is True
+                    and (v.reason == "quarter_rest_shaped_ink" or _gate_refused(v))):          # ROADMAP 2.383 r6: an arpeggiato box the ink gate refused as another mark's ink has given way too
                 gave.append(r.subject.to_key())
                 continue
         if low.startswith("clef"):
@@ -306,9 +369,14 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
         if q is not None:
             v = ev.verdict(q, subject=r.subject)
             if (v is not None and v.outcome is Outcome.DECIDED and v.value is True
-                    and (q != Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL or v.reason == "eighth_rest_shaped_ink")):
+                    and (q != Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL or v.reason in ("eighth_rest_shaped_ink", DOUBLE_SHARP_REASON))):
                 gave.append(r.subject.to_key())
                 continue
+        if low.startswith("notehead") and _head_is_a_rest_piece(ev, r.subject):
+            if _head_box_is_the_rest(ev, r.subject):
+                return None                       # ROADMAP 2.383 r6: a box of this ink is itself read as the eighth rest -- one mark, one rest: the unboxed cluster writes no second
+            gave.append(r.subject.to_key())          # ROADMAP 2.383 r3: a notehead box the ink gate refused as a piece of this very rest
+            continue
         stand.append(b)
     if not gave:
         return None
@@ -371,7 +439,8 @@ def _shape_refusal(ruling: Ruling, w, h, step, mass_y, col, prof,
     # ROADMAP 2.334 (OMR_REST_BOXED_AS_OTHER, read only while it is ON): the
     # boxes on the ink and the refusals that say a box was the wrong kind.
     wants=(Q.UNBOXED_REST_SHAPE, Q.GLYPH_BOX, Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
-           Q.LEDGER_IS_NOT_A_LEDGER, Q.REST_IS_NOT_A_REST, Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO),
+           Q.LEDGER_IS_NOT_A_LEDGER, Q.REST_IS_NOT_A_REST, Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.NOTEHEAD_IS_AN_EIGHTH_REST),     # ROADMAP 2.383 r3 / r6 (OMR_INK_GATE_MORE_DECIDERS): a notehead box refused as a piece of this rest gives way
     subjects_from=Q.UNBOXED_REST_SHAPE,
     reasons=("rest8th_shape", "restQuarter_shape", "already_read_as_a_glyph",
              "stem_stroke_not_a_rest", "thin_stroke_not_a_rest",

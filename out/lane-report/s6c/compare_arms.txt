@@ -1,0 +1,50 @@
+litolff observations OFF 54349 ON 54350 only in OFF 7 only in ON 8
+   only OFF 2 ('claimed_area', 'cv_claimed_register', 'page_boxes', 'page_ink_census')
+   only OFF 2 ('claimed_area', 'cv_page_heads', 'page_head_one', 'page_ink_census')
+   only OFF 2 ('page_arc', 'cv_page_arcs', None, None)
+   only OFF 1 ('input_domain', 'container', None, None)
+   only ON 2 ('claimed_area', 'cv_claimed_register', 'page_boxes', 'page_ink_census')
+   only ON 2 ('claimed_area', 'cv_page_heads', 'page_head_one', 'page_ink_census')
+   only ON 2 ('page_arc', 'cv_page_arcs', None, None)
+   only ON 1 ('input_domain', 'container', None, None)
+   only ON 1 ('claimed_area', 'cv_page_claims', 'bracket', 'page_ink')
+litolff abstentions OFF 7185 ON 7187 only in OFF 2 only in ON 4
+   only OFF 2 ('claimed_area', 'cv_page_claims', 'page_claims', 'area')
+   only ON 4 ('claimed_area', 'cv_page_claims', 'page_claims', 'area')
+litolff verdicts OFF 17680 ON 17680 only in OFF 23 only in ON 23
+   only OFF 22 ('stroke_owner', None, None, None)
+   only OFF 1 ('dynamic_is_not_a_dynamic', None, None, None)
+   only ON 22 ('stroke_owner', None, None, None)
+   only ON 1 ('dynamic_is_not_a_dynamic', None, None, None)
+litolff off musicxml 400574 d20ce3a72a7e
+litolff on musicxml 400574 d20ce3a72a7e
+   only OFF 3 ('claimed_area', 'cv_key_object', 'key_signature', 'area')
+   only OFF 2 ('claimed_area', 'cv_claimed_register', 'page_boxes', 'page_ink_census')
+   only OFF 2 ('claimed_area', 'cv_page_heads', 'page_head_one', 'page_ink_census')
+   only OFF 2 ('page_arc', 'cv_page_arcs', None, None)
+   only OFF 2 ('claimed_area', 'cv_key_signature_claim', 'key_signature', 'area')
+   only OFF 1 ('input_domain', 'container', None, None)
+   only ON 13 ('claimed_area', 'cv_claimed_register', 'leading_column', 'page_ink')
+   only ON 4 ('claimed_area', 'cv_page_claims', 'bracket', 'page_ink')
+   only ON 3 ('claimed_area', 'cv_key_object', 'key_signature', 'area')
+   only ON 2 ('claimed_area', 'cv_claimed_register', 'page_boxes', 'page_ink_census')
+   only ON 2 ('claimed_area', 'cv_page_heads', 'page_head_one', 'page_ink_census')
+   only ON 2 ('page_arc', 'cv_page_arcs', None, None)
+   only ON 2 ('claimed_area', 'cv_key_signature_claim', 'key_signature', 'area')
+   only ON 1 ('input_domain', 'container', None, None)
+brahms abstentions OFF 7162 ON 7164 only in OFF 2 only in ON 4
+   only OFF 2 ('claimed_area', 'cv_page_claims', 'page_claims', 'area')
+   only ON 4 ('claimed_area', 'cv_page_claims', 'page_claims', 'area')
+brahms verdicts OFF 19383 ON 19383 only in OFF 64 only in ON 64
+   only OFF 36 ('stroke_owner', None, None, None)
+   only OFF 8 ('duration', None, None, None)
+   only OFF 8 ('head_stem', None, None, None)
+   only OFF 8 ('unison_voices', None, None, None)
+   only OFF 4 ('stem_value', None, None, None)
+   only ON 36 ('stroke_owner', None, None, None)
+   only ON 8 ('duration', None, None, None)
+   only ON 8 ('head_stem', None, None, None)
+   only ON 8 ('unison_voices', None, None, None)
+   only ON 4 ('stem_value', None, None, None)
+brahms off musicxml 353296 75a7f3c0e1c8
+brahms on musicxml 353296 75a7f3c0e1c8
