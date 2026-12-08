@@ -141,6 +141,14 @@ def adjudicate_unison_voices(ev: Evidence) -> Ruling:
         return Ruling.abstain("duration_missing")
     dd = dur.detail or {}
     open_head = bool(dd.get("head_is_open"))
+    # ROADMAP 2.400 r2 (rides `OMR_WHITE_INSIDE_THE_HEAD`: the guess below exists only with that flag ON). CAUSE: the duration verdict held this
+    # head a half (white inside the oval, written blue with the quarter beside it) but each voice's value is built from the head CLASS here
+    # (black -> a quarter), so the file wrote two quarters under a blue label that named the half (Litolff p5 `glyph/5/0/3/15/5`, Sean: "a half
+    # note"). A head the duration verdict holds a half by the white inside its oval is a half in both voices; the label stays on both.
+    held = dd.get(R.HEAD_INK_GUESS_KEY) or {}
+    if (held.get("rule") == R.WHITE_INSIDE_THE_HEAD_RULE and dur.outcome is Outcome.DECIDED and isinstance(dur.value, dict)
+            and dur.value.get("written") == R._HEAD_BEATS["noteheadHalf"] and base == R._HEAD_BEATS["noteheadBlack"]):
+        base, open_head = R._HEAD_BEATS["noteheadHalf"], True
     if open_head != (base != R._HEAD_BEATS["noteheadBlack"]):
         return Ruling.abstain("head_fill_disagrees", head=str(head), head_is_open=open_head)
     dots = int(dd.get("dots_attached") or 0)
