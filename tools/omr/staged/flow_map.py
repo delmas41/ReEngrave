@@ -898,10 +898,69 @@ class Analysis:
                         self._consumed_lits.update(id(x) for x in ast.walk(a))
             self._detail_read(mod, n, fkey)
 
+    def _late_bound(self, f: ast.Call, mod: Module) -> Optional[Tuple[str, str]]:
+        """`(dotted module, function name)` of `lookup("name")(...)` / `lookup("module", "name")(...)`, where `lookup` is a module-level function of this module
+        whose body is `return getattr(<module>, <its last parameter>)`: the one-parameter form takes the module from the `from . import X as G` inside it, the two-parameter
+        form from its first argument. None for anything else (a string that is not a literal, a lookup that does something more)."""
+        if not isinstance(f.func, ast.Name) or f.func.id not in mod.top_funcs:
+            return None
+        lk = mod.top_funcs[f.func.id]
+        lits = [a.value for a in f.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+        params = [a.arg for a in lk.args.args]
+        if not lits or len(lits) != len(f.args) or len(lits) != len(params) or len(params) not in (1, 2):
+            return None
+        rets = [s for s in ast.walk(lk) if isinstance(s, ast.Return) and isinstance(s.value, ast.Call)
+                and isinstance(s.value.func, ast.Name) and s.value.func.id == "getattr" and len(s.value.args) == 2]
+        if len(rets) != 1 or not (isinstance(rets[0].value.args[1], ast.Name) and rets[0].value.args[1].id == params[-1]):
+            return None
+        pkg = mod.name.rsplit(".", 1)[0]
+        if len(params) == 2:
+            return (f"{pkg}.{lits[0]}", lits[1])
+        base = rets[0].value.args[0]
+        for s in ast.walk(lk):
+            if isinstance(s, ast.ImportFrom) and s.level == 1 and not s.module and isinstance(base, ast.Name):
+                for a in s.names:
+                    if (a.asname or a.name) == base.id:
+                        return (f"{pkg}.{a.name}", lits[0])
+        return None
+
+    def _table_users(self, mod: Module, call: ast.Call) -> List[str]:
+        """The functions of `mod` that index the module-level dict (of lambdas) holding `call`: `TABLE[x]`, `TABLE.get(x)`, `TABLE.items()` / `.values()`."""
+        cache = self.__dict__.setdefault("_tables", {})
+        if mod.rel not in cache:
+            tabs: Dict[int, str] = {}
+            for st in mod.tree.body:
+                tgt = st.targets[0] if isinstance(st, ast.Assign) and len(st.targets) == 1 else getattr(st, "target", None)
+                if isinstance(tgt, ast.Name) and isinstance(getattr(st, "value", None), ast.Dict):
+                    for v in st.value.values:
+                        if isinstance(v, ast.Lambda):
+                            for c in ast.walk(v.body):
+                                tabs[id(c)] = tgt.id
+            cache[mod.rel] = tabs
+        name = cache[mod.rel].get(id(call))
+        if name is None:
+            return []
+        def indexes(fn: ast.AST) -> bool:
+            for x in ast.walk(fn):
+                if isinstance(x, ast.Subscript) and isinstance(x.value, ast.Name) and x.value.id == name:
+                    return True
+                if isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in ("get", "items", "values") \
+                        and isinstance(x.func.value, ast.Name) and x.func.value.id == name:
+                    return True
+            return False
+        return sorted(fi.key for fi in self.funcs.values() if fi.rel == mod.rel and indexes(fi.node))
+
     def _call(self, mod, n, fqual, fkey, local, live, why, flags, loops):
         f = n.func
         # a call to a function in the tree: a call site (for function liveness)
         tgt = resolve_callable(f, mod, self)
+        callers = [fkey]
+        if tgt is None and isinstance(f, ast.Call):
+            # ROADMAP 2.378 stage 6j: a call table of late-bound lookups (`page_pass.CALLS`: `lambda c: _g("gather_meter")(...)`) is a call of the named function by whoever
+            # indexes the table, not by the module that holds it
+            tgt = self._late_bound(f, mod)
+            if tgt is not None and fqual == "<module>":
+                callers = self._table_users(mod, n) or [fkey]
         names = []
         if tgt is not None:
             m2 = self.module(tgt[0])
@@ -913,7 +972,8 @@ class Analysis:
         for k in names:
             fi = self.funcs.get(k)
             if fi is not None:
-                fi.call_sites.append((fkey, live, why))
+                for ck in callers:
+                    fi.call_sites.append((ck, live, why))
                 self._call_flags[k] |= {x for x in flags}
                 if live:
                     got: Dict[Any, Tuple[str, ...]] = {}
@@ -1564,7 +1624,7 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_measures": "ink", G + "gather_barline_claim": "ink", "barline_columns.py:gather_barline_columns": "ink"},
          ("adjudicate_measure_partition",), ("barline",), (), "the `<measure>` boundaries."),
     Mark("bracket", "Bracket and brace", "The bracket or brace that groups staves at the left.",
-         {G + "_gather_bracket_blocks": "ink", G + "gather_page_claims": "record"}, ("adjudicate_staff_group", "adjudicate_group_symbol"),
+         {G + "_gather_bracket_blocks": "ink", G + "gather_page_claims": "record", "bracket_ink.py:gather_bracket_claim": "ink"}, ("adjudicate_staff_group", "adjudicate_group_symbol"),
          ("bracket",), (), ""),
     Mark("repeat", "Repeat and ending", "Repeat dots at a barline; the 1st / 2nd ending brackets.",
          {G + "gather_repeat_dots": "ink", G + "gather_volta_brackets": "ink", G + "gather_volta_numerals": "text"},
