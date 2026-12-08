@@ -1,0 +1,24 @@
+litolff ranking, fix-actions per page over 8 loaded pages, biggest first by TAG (BASE=base TAG=tag)
+kind                                             BASE/pg    TAG/pg    delta   10-29 rank   (totals BASE -> TAG)
+ties and slurs not written (arcs)                   45.5      45.1     -0.4            -   364 -> 361
+printed notes not written (candidate lost)          21.0      19.0     -2.0            -   168 -> 152
+red bars                                            15.4      13.5     -1.9         27.3   123 -> 108
+unread empty bars                                    7.6       7.6     +0.0         31.0   61 -> 61
+dots abstained (dot_role_ambiguous, specks out; mostly non-dot ink, 2.234)       5.2       5.1     -0.1            -   42 -> 41
+blue notes (check load)                             91.0      90.9     -0.1        138.4   728 -> 727
+blue rests (check load)                              5.8       7.0     +1.2          3.8   46 -> 56
+-- named apart, not ranked (counted once elsewhere, or not a loss; nothing dropped) --
+old tie-pairing refusals no page run witnesses (not lost ties: that path writes nothing since 2.305; ~9 real arcs of 96 sampled)      10.2      10.2     +0.0            -   82 -> 82
+second halves of arcs across a system break (one arc, counted once above)       0.6       0.6     +0.0            -   5 -> 5
+boxes refused as too narrow (mostly not notes: 0 real of 24 sampled; STILL inside the notes row)       4.9       3.8     -1.1            -   39 -> 30
+-- old figures, kept for comparison with earlier nights (boxes; not fix-actions, not additive) --
+ties and slurs not written (boxes, old figure)     205.5     205.2     -0.2         83.0   1644 -> 1642
+pitched heads not written (boxes, old figure)       14.6      13.8     -0.9         34.3   117 -> 110
+BASE old figure 'pitched heads not written (boxes)' 117; the same heads inside the notes row above: value_undecided 86 + no_pitch 0 lost notes (clusters of boxes)
+BASE notes: written 4195 of 4363 printed; named apart (never lost notes): duplicates of a written note 1171 boxes, non-note ink 332 boxes, duplicate with no written twin 15 boxes; candidate lost by fate {'value_undecided': 86, 'owned_no_twin': 3, 'clipped': 12, 'too_narrow': 39, 'other': 28}
+BASE arcs: old-box refusals 45 + page runs read and not written 319; named apart: old tie-pairing refusals 82, system-break second halves 5, boxes replaced by a written page arc 829, old box path retired 549 (bookkeeping boxes), boxes that are no arc 311, unwitnessed page runs 0 (mostly fakes; counting them: 364)
+TAG old figure 'pitched heads not written (boxes)' 110; the same heads inside the notes row above: value_undecided 79 + no_pitch 0 lost notes (clusters of boxes)
+TAG notes: written 4183 of 4335 printed; named apart (never lost notes): duplicates of a written note 1169 boxes, non-note ink 360 boxes, duplicate with no written twin 14 boxes; candidate lost by fate {'value_undecided': 79, 'owned_no_twin': 3, 'clipped': 12, 'too_narrow': 30, 'other': 28}
+TAG arcs: old-box refusals 44 + page runs read and not written 317; named apart: old tie-pairing refusals 82, system-break second halves 5, boxes replaced by a written page arc 830, old box path retired 549 (bookkeeping boxes), boxes that are no arc 311, unwitnessed page runs 0 (mostly fakes; counting them: 361)
+BASE dots row: 59 abstained dot_role_ambiguous, 17 of them dot-class boxes under the stroke floor (specks) -> 42 counted
+TAG dots row: 58 abstained dot_role_ambiguous, 17 of them dot-class boxes under the stroke floor (specks) -> 41 counted

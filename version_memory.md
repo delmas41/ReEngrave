@@ -9,6 +9,13 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- Overnight 20261208-night read-out filed (compare vs 20261202-night)
+Re-gather through INFER on main 1784571d3 (pinned worktree `overnight-20261208-night`; Litolff 85 min, Brahms 297 min; both exit 0); first
+whole-movement run of the 12-04..12-08 switches. Compare (`compare_20261029.sh`, both records exported by 5e8022109) in
+`benchmarks/acceptance/overnight/20261208-night/README.txt`: judged right->wrong 0 on both plates (Litolff 218/12/7 -> 221/10/6, Brahms unchanged);
+red bars Litolff 276 -> 248, Brahms 363 -> 339; exported notes Litolff +25 -65, Brahms +12 -16; exported words Litolff -61, Brahms -36 with words
+read unchanged at GATHER. These are changes, not verdicts: the lost notes and words are not covered by judged marks (crop look owed).
+
 ## 2026-12-08 -- ROADMAP 2.399 and 2.400 round 2 LANDED ON (Sean: "On"): `OMR_NO_STEM_SEEN_IS_NOT_READ`, `OMR_WHITE_INSIDE_THE_HEAD`
 STAGED ADJUDICATE (`rhythm.no_stem_found_guess`, drawn by `export.no_stem_guess_of`): a decided quarter of a black head whose stem reader found no stem is
 written blue (GUESSED) with the eighth beside it. STAGED ADJUDICATE (`rhythm._white_inside_the_head`, `_head_reads_disagree`; round 2 in

@@ -1,0 +1,20 @@
+== beethoven5-litolff
+beethoven5-litolff-mvt1-whole-20261202-night.record.json
+  722 MB  commit 9d71ce4907e7c2c214f3b739ded0b805af8b1c71 dirty=False  weight routing routed/scanned
+  rows {'observations': 597576, 'abstentions': 77978, 'verdicts': 207350}
+  settings {"args": {"against": null, "cell_map": null, "conf": 0.25, "dpi": 600, "imgsz": null, "ink_rows": false, "movements": null, "no_roster": false, "no_weight_routing": false, "ocr": true, "pages": "1-16", "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp984073.pdf", "route_weights": false, "sheet": null, "surya": true, "through": "infer", "weights": "auto", "work_id": null}, "env_overrides": {"OMR_SURYA_KEEP_ALIVE": "0"}}
+beethoven5-litolff-mvt1-whole-20261208-night.record.json
+  748 MB  commit 1784571d3d30ee2638649414d088eaa95b492330 dirty=False  weight routing routed/scanned
+  rows {'observations': 597589, 'abstentions': 77994, 'verdicts': 207344}
+  settings {"args": {"against": null, "cell_map": null, "conf": 0.25, "dpi": 600, "imgsz": null, "ink_rows": false, "movements": null, "no_roster": false, "no_weight_routing": false, "ocr": true, "pages": "1-16", "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp984073.pdf", "route_weights": false, "sheet": null, "surya": true, "through": "infer", "weights": "auto", "work_id": null}, "env_overrides": {"OMR_SURYA_KEEP_ALIVE": "0"}}
+SETTINGS/ENV difference first -> last record (IDENTICAL): 
+== brahms1-breitkopf
+brahms1-breitkopf-mvt1-whole-20261202-night.record.json
+  2318 MB  commit 9d71ce4907e7c2c214f3b739ded0b805af8b1c71 dirty=False  weight routing routed/scanned
+  rows {'observations': 1461012, 'abstentions': 165701, 'verdicts': 480343}
+  settings {"args": {"against": null, "cell_map": null, "conf": 0.25, "dpi": 600, "imgsz": null, "ink_rows": false, "movements": null, "no_roster": false, "no_weight_routing": false, "ocr": true, "pages": "0-26", "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf", "route_weights": false, "sheet": null, "surya": true, "through": "infer", "weights": "auto", "work_id": null}, "env_overrides": {"OMR_SURYA_KEEP_ALIVE": "0"}}
+brahms1-breitkopf-mvt1-whole-20261208-night.record.json
+  2368 MB  commit 1784571d3d30ee2638649414d088eaa95b492330 dirty=False  weight routing routed/scanned
+  rows {'observations': 1460627, 'abstentions': 165729, 'verdicts': 480345}
+  settings {"args": {"against": null, "cell_map": null, "conf": 0.25, "dpi": 600, "imgsz": null, "ink_rows": false, "movements": null, "no_roster": false, "no_weight_routing": false, "ocr": true, "pages": "0-26", "pdf": "/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf", "route_weights": false, "sheet": null, "surya": true, "through": "infer", "weights": "auto", "work_id": null}, "env_overrides": {"OMR_SURYA_KEEP_ALIVE": "0"}}
+SETTINGS/ENV difference first -> last record (IDENTICAL): 
