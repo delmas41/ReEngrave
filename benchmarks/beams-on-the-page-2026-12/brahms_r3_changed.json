@@ -1,0 +1,2378 @@
+[
+{
+"glyph": "glyph/0/0/10/1/20",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.0,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+},
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "doubt",
+"tip_y": 5539
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/1/6/0",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+},
+{
+"beats": 0.375,
+"written": 0.375,
+"dots": 1,
+"beam_levels": 2
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 2,
+"why": "band_joins_one_stem",
+"tip_y": 873
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/11/0/6",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 3019
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/11/1/10",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 3136
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/11/2/0",
+"off": {
+"outcome": "decided",
+"reason": "bar_disagrees_with_decided",
+"written": 0.5,
+"beams": [
+null,
+null,
+null
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [],
+"was": []
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 3165
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/13/1/3",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 3659
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/13/2/4",
+"off": {
+"outcome": "decided",
+"reason": "bar_disagrees_with_decided",
+"written": 0.5,
+"beams": [
+null,
+null,
+null
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [],
+"was": []
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 3680
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/2/6/6",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 1099
+}
+],
+"was": [
+[
+0,
+1,
+[
+"doubt"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/3/6/17",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 1335
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/3/6/7",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 1335
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/0/4/0/6",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+2,
+3,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+},
+{
+"beats": 0.125,
+"written": 0.125,
+"dots": 0,
+"beam_levels": 3
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 1554
+}
+],
+"was": [
+[
+2,
+3,
+[
+"stub"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/10/3/11",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 1,
+"possible": 2,
+"why": "open",
+"tip_y": 6211
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/12/4/2",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 6821
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/12/6/2",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "band_joins_one_stem",
+"tip_y": 6818
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/3/5/15",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.75,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 4830
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/3/5/4",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.75,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 4830
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/3/5/6",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.75,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 4830
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/3/5/7",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.75,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 4830
+}
+],
+"was": [
+[
+1,
+1,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/3/7/20",
+"off": {
+"outcome": "decided",
+"reason": "stem_value_follows",
+"written": 1.0,
+"beams": [
+null,
+null,
+null
+],
+"cands": [],
+"page": [],
+"was": []
+},
+"on": {
+"outcome": "decided",
+"reason": "whole_class_on_a_stem",
+"written": 2.0,
+"beams": [
+null,
+null,
+"silent"
+],
+"cands": [],
+"page": [],
+"was": []
+}
+},
+{
+"glyph": "glyph/18/1/3/7/28",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.0,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "chord_mate_shares_the_stem",
+"written": 1.0,
+"beams": [
+null,
+null,
+null
+],
+"cands": [],
+"page": [],
+"was": []
+}
+},
+{
+"glyph": "glyph/18/1/4/6/5",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+},
+{
+"beats": 0.375,
+"written": 0.375,
+"dots": 1,
+"beam_levels": 2
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 2,
+"why": "band_joins_one_stem",
+"tip_y": 5032
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/5/0/14",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+},
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 1,
+"possible": 1,
+"why": "",
+"tip_y": 5220
+}
+],
+"was": [
+[
+0,
+1,
+[
+"mark_at_bare_tip"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/5/0/3",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+},
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 1,
+"possible": 1,
+"why": "",
+"tip_y": 5220
+}
+],
+"was": [
+[
+0,
+1,
+[
+"mark_at_bare_tip"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/5/6/2",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 5244
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/5/6/5",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 5244
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/7/0/11",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 1,
+"possible": 2,
+"why": "open",
+"tip_y": 5353
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/18/1/7/0/2",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 1,
+"possible": 2,
+"why": "open",
+"tip_y": 5353
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/0/5/6",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+},
+{
+"beats": 0.375,
+"written": 0.375,
+"dots": 1,
+"beam_levels": 2
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 2,
+"why": "band_joins_one_stem",
+"tip_y": 658
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/1/6/6",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 850
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/1/7/20",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+null,
+null,
+"silent"
+],
+"cands": [
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+},
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+}
+],
+"page": [],
+"was": []
+},
+"on": {
+"outcome": "decided",
+"reason": "stem_value_follows",
+"written": 0.25,
+"beams": [
+null,
+null,
+null
+],
+"cands": [],
+"page": [],
+"was": []
+}
+},
+{
+"glyph": "glyph/5/0/1/7/6",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 826
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/11/0/25",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.0,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+},
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 3076
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/12/7/22",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.0,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.5,
+"beams": [
+1,
+1,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 1,
+"possible": 1,
+"why": "",
+"tip_y": 3511
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/13/5/8",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 3732
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/2/7/1",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+2,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 1087
+}
+],
+"was": [
+[
+1,
+2,
+[
+"thick_at_stem"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/2/7/6",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.25,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+1,
+3,
+"narrowed"
+],
+"cands": [
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+},
+{
+"beats": 0.25,
+"written": 0.25,
+"dots": 0,
+"beam_levels": 2
+},
+{
+"beats": 0.125,
+"written": 0.125,
+"dots": 0,
+"beam_levels": 3
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 1,
+"possible": 3,
+"why": "open",
+"tip_y": 1100
+}
+],
+"was": [
+[
+2,
+2,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/3/5/1",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.375,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 1483
+}
+],
+"was": [
+[
+0,
+1,
+[
+"claimed_ink_at_tip"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/0/3/5/2",
+"off": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 0.375,
+"beams": [
+2,
+2,
+"read"
+],
+"cands": [],
+"page": [
+{
+"state": "read",
+"certain": 2,
+"possible": 2,
+"why": "",
+"tip_y": 1483
+}
+],
+"was": [
+[
+0,
+1,
+[
+"claimed_ink_at_tip"
+]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/1/0/2/10",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.0,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null
+],
+"was": [
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.0,
+"written": 1.0,
+"dots": 0,
+"beam_levels": 0
+},
+{
+"beats": 0.5,
+"written": 0.5,
+"dots": 0,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 4151
+}
+],
+"was": [
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/1/10/7/10",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null,
+null
+],
+"was": [
+null,
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 6256
+},
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 6506
+}
+],
+"was": [
+[
+0,
+0,
+[]
+],
+[
+0,
+0,
+[]
+]
+]
+}
+},
+{
+"glyph": "glyph/5/1/10/7/8",
+"off": {
+"outcome": "decided",
+"reason": "head_and_marks",
+"written": 1.5,
+"beams": [
+0,
+0,
+"read"
+],
+"cands": [],
+"page": [
+null,
+null
+],
+"was": [
+null,
+null
+]
+},
+"on": {
+"outcome": "narrowed",
+"reason": "beams_ambiguous",
+"written": null,
+"beams": [
+0,
+1,
+"narrowed"
+],
+"cands": [
+{
+"beats": 1.5,
+"written": 1.5,
+"dots": 1,
+"beam_levels": 0
+},
+{
+"beats": 0.75,
+"written": 0.75,
+"dots": 1,
+"beam_levels": 1
+}
+],
+"page": [
+{
+"state": "read",
+"certain": 0,
+"possible": 0,
+"why": "no_band_at_tip",
+"tip_y": 6256
+},
+{
+"state": "narrowed",
+"certain": 0,
+"possible": 1,
+"why": "claimed_ink_at_tip",
+"tip_y": 6506
+}
+],
+"was": [
+[
+0,
+0,
+[]
+],
+[
+0,
+0,
+[]
+]
+]
+}
+}
+]
