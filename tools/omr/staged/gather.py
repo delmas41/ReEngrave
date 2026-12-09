@@ -18683,6 +18683,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # (owner `accidental_ink`, layer before the heads), AFTER every earlier page-wide claim it must not take and BEFORE the page heads claim.
             from . import page_accidental_ink as _page_accidental_ink
             _page_accidental_ink.gather_page_accidental_ink(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.404 r2 (flag OMR_NOT_A_NOTE_CLAIMS_FIRST, default ON): an accidental the detector DID box claims its own ink (owner `accidental_ink`, by page stroke, no
+            # rectangle), AFTER the unboxed accidentals and BEFORE the page heads claim: the head reader may then mark that ink, never take it.
+            from . import not_a_note_first as _not_a_note_first
+            _not_a_note_first.gather_not_a_note_first(log, pws, cells, local, detections, page_map_pre, _one_heads, progress=progress)
             # ROADMAP 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER, needs OMR_PAGE_HEAD_ONE; default ON since the landing flip): one claim per head on the page strokes of its oval, layer `head` of
             # `claim_order.LAYERS` -- AFTER every earlier page-wide claim (accidental ink last), BEFORE the page beams; ADJUDICATE's ledger settles it at the head tier.
             _page_heads.file_one_claims(log, pws, _one_heads, progress=progress)

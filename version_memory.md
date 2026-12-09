@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- ROADMAP 2.404 r2: `OMR_NOT_A_NOTE_CLAIMS_FIRST` landed ON
+STAGED GATHER (`not_a_note_first.enabled`, `page_tremolo.wedge_enabled`). Sean said "On" 2026-12-08. Unset now means ON; 0/false/no/off/empty disables. A boxed accidental claims its own ink before the page heads (`boxed_accidental_ink` claimant); a slash is read past the short upright beside a stem. Frozen sample: judged right->wrong 0, red bars Litolff 113->111, Brahms 87->85. Landing branch `landing-2404r2`; no new measurement at the landing.
+
 ## 2026-12-08 -- ROADMAP 2.405 and 2.401 round 2 LANDED ON (Sean: "land on"): `OMR_EIGHTH_REST_TALL_TAIL`, `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`
 STAGED. 2.405 (ADJUDICATE `unboxed_rest.py` + export guess): an eighth rest with one tall tail stroke is decided eighth, written blue; Litolff rests +6, red bars 113 -> 107, Brahms unchanged. 2.401 r2 (GATHER `word_ink.name_letters`): a word gives up a head whose stem touches it by ink; Litolff p7 one quarter note restored, written blue. Both deny-lists (unset = ON); judged right->wrong 0. Tests changed: the default pins now read ON; the 2.405 OFF control sets the flag to 0.
 
