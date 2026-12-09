@@ -41,6 +41,13 @@ import numpy as np
 
 DERIVED_CHECK = False
 ENV = "OMR_BEAMS_READ_ON_THE_PAGE"
+#: ROADMAP 2.408 (STAGED GATHER, default OFF): a stem's tip is the outer edge of the beam it meets, never ink run on past that beam into another mark
+ENV_TIP_AT_BEAM = "OMR_STEM_TIP_ENDS_AT_ITS_BEAM"
+#: the stroke map's end is the far pixel of the fused vertical piece, so a stem that runs down into a letter's upright below its beam (Litolff's "ff"
+#: hung under the beam) ends 1-1.6 sp out in that letter; a beam meeting the stem's own ink this near the end (and no farther than half the stroke) is the tip
+TIP_PAST_BEAM_MAX_SPACES = 2.0
+#: the stem the beam joins stands within this of the stroke's own column (a pixel or two; the stroke's centre and the band's stem columns differ by the stem's width)
+JOIN_STEM_X_SPACES = 0.35
 
 #: a pixel is band ink only inside a horizontal run of ink at least this long (a stem is ~0.15 sp wide, a beam runs from stem to stem)
 ROW_RUN_MIN_SPACES = 0.6
@@ -84,6 +91,11 @@ SIDE_NONE_SHARE = 0.3
 STEM_MIN_SPACES = 0.6
 #: the page measure needs at least this many clean columns, else the convention stands
 MEASURE_MIN_COLUMNS = 40
+
+
+def tip_at_beam_enabled() -> bool:
+    """`OMR_STEM_TIP_ENDS_AT_ITS_BEAM` (ROADMAP 2.408), default OFF (1/true/yes/on switches it on)."""
+    return os.environ.get(ENV_TIP_AT_BEAM, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def enabled() -> bool:
@@ -183,7 +195,49 @@ def _band_beside(page: Page, x0: int, x1: int, y: int) -> bool:
     return bool(page.band[r0:r1, a:b].any())
 
 
-def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
+def _beam_edge_before_the_end(page: Page, cols_x: Tuple[int, int], y: int, outward: int, reach: int) -> Optional[int]:
+    """ROADMAP 2.408 (`OMR_STEM_TIP_ENDS_AT_ITS_BEAM`): the outer edge of the beam the stem's own ink meets within `reach` rows inward of the stroke's end `y`, or None.
+    A stem ends where its ink ends: at the beam's outer edge. A stroke end that stands past that edge is ink run on into another mark (the stroke map fuses
+    a stem with the letter hung under it), and the beam it passed through is the tip. The beam must cover the stem's own columns (band ink there: the stem
+    and the beam are one piece of ink); a band merely beside the stem, or none inside `reach`, leaves the end as it is (never a stem cut short of its head)."""
+    h, w = page.band.shape
+    a, b = max(0, cols_x[0] - 1), min(w, cols_x[1] + 2)
+    if b <= a:
+        return None
+    inward = -outward
+    hit = None
+    for k in range(0, reach + 1):
+        yy = y + inward * k
+        if not (0 <= yy < h):
+            break
+        if page.band[yy, a:b].any():
+            hit = yy
+            break
+    if hit is None:
+        return None
+    labs = [int(v) for v in np.unique(page.labels[hit, a:b]) if v]
+    xc = (cols_x[0] + cols_x[1]) / 2.0
+    # a beam is a band that joins this stem to another (a notehead at the stem's far end is a band of one stem: never the tip)
+    if not any(len(st) >= 2 and min(abs(s - xc) for s in st) <= JOIN_STEM_X_SPACES * page.sp
+               for st in (band_stems(page, lab, outward * -1) for lab in labs)):
+        return None
+    # the end ran on into another mark: ink an earlier page-wide claim holds (a letter, a slur) stands against the stem between the beam and the stroke's
+    # end. A free end with nothing claimed against it is the stem's own and stays where the stroke map put it.
+    lo, hi = (y, hit) if hit >= y else (hit, y)
+    ca, cb = max(0, a - 2), min(w, b + 2)
+    if not page.claimed[max(0, min(lo, hi)):max(lo, hi) + 1, ca:cb].any():
+        return None
+    edge = hit
+    while True:                                     # the beam's own rows, outward, in the stem's columns
+        nxt = edge + outward
+        if 0 <= nxt < h and page.band[nxt, a:b].any():
+            edge = nxt
+        else:
+            break
+    return edge
+
+
+def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int, stem_len: float = 0.0) -> int:
     """The row of the stem's last ink outward of the stroke's end: the stem's own columns (a pixel of slack each side: the cell's frame and the page's
     differ by about one) followed across ink (paper of at most `TIP_GAP_SPACES`). A BARE tip -- no band beside it -- that stops a hair of paper short of
     a band standing right over it (Litolff prints stems so, 2.386) reaches that band: at most `HAIR_GAP_SPACES` of paper, and the band thick as a beam."""
@@ -214,6 +268,15 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
             seen = yy
     if seen is not None:
         return seen
+    if tip_at_beam_enabled():
+        # 2.408: the walk met no beam outward of the stem's ink; a beam the stem's ink meets just inward of the stroke's end is the tip (ink past its
+        # outer edge is another mark's: the stroke end is the far pixel of stem + letter fused)
+        reach = int(round(TIP_PAST_BEAM_MAX_SPACES * page.sp))
+        if stem_len > 0:
+            reach = min(reach, int(stem_len / 2.0))
+        edge = _beam_edge_before_the_end(page, (x0, x1), y, outward, reach)
+        if edge is not None:
+            return edge
     band_cols = page.band[:, max(0, x0 - 1):min(w, x1 + 2)]
     hair = int(round(HAIR_GAP_SPACES * page.sp))
     for k in range(1, hair + 1):
@@ -429,14 +492,14 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int, stem_x: float = 
     return out
 
 
-def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[str, Any]:
+def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, stem_len: float = 0.0) -> Dict[str, Any]:
     """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
     `end`: "top" (the tip is the top end: stem up) or "bottom". Returns {"state": read | narrowed, "certain", "possible", "why", "tip_y", "L", "R"}."""
     sp = page.sp
     outward = -1 if end == "top" else 1
     inward = -outward
     xa, xb = int(np.floor(x0)), int(np.ceil(x1))
-    tip = _tip(page, xa, xb, end_y, outward)
+    tip = _tip(page, xa, xb, end_y, outward, stem_len)
     n0, n1 = WINDOW_NEAR_SPACES * sp, WINDOW_FAR_SPACES * sp
     left = list(range(int(round(x0 - n1)), int(round(x0 - n0)) + 1))
     right = list(range(int(round(x1 + n0)), int(round(x1 + n1)) + 1))
@@ -661,7 +724,7 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
             k = (int(round(x0)), int(round(x1)), int(round(y)), end)
             got = cache.get(k)
             if got is None:
-                got = _compact(read_end(page, x0, x1, y, end))
+                got = _compact(read_end(page, x0, x1, y, end, stem_len=abs(yb - yt)))
                 cache[k] = got
             val[end] = got
             tag = "%s:%s:%s-%s" % (end, got["state"], got["certain"], got["possible"])
