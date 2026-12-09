@@ -569,6 +569,40 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int, stem_x: float = 
     return out
 
 
+#: the end that holds the stem's own head: a solid blob of ink beside the stem about the end, at least this share of a side window ~1.2 sp tall (a beam thinned
+#: on a line is a few rows of ink, never this much)
+HEAD_FILL_SHARE = 0.45
+HEAD_WINDOW_SPACES = 0.6
+#: ... and the blob stops: this far out from the stem (spaces) the same rows hold less than this share of ink
+HEAD_ENDS_SPACES = 1.5
+HEAD_STOPS_SHARE = 0.15
+#: a beam's outer edge stands at the tip, so ink on a line counts only where its run reaches to within this of the tip (inward, spaces)
+ON_LINE_REACH_SPACES = 1.0
+
+
+def _head_at_end(page: Page, left: Sequence[int], right: Sequence[int], tip: int) -> bool:
+    """The tip away from the head: this end holds the stem's own head where ink fills a side window about the end (about a space tall, both ways from the
+    tip) and stops a head's width further out (a head is a blob; a beam runs on from stem to stem). Measured on the canvas ink, never a box. Ink on a
+    staff line there is the head itself, and a head is not a beam."""
+    h, w = page.ink.shape
+    r0, r1 = max(0, tip - int(HEAD_WINDOW_SPACES * page.sp)), min(h, tip + int(HEAD_WINDOW_SPACES * page.sp) + 1)
+    reach = int(round(HEAD_ENDS_SPACES * page.sp))
+    for xs, step in ((left, -1), (right, 1)):
+        xs = [x for x in xs if 0 <= x < w]
+        if not xs or r1 <= r0 or page.ink[r0:r1, xs[0]:xs[-1] + 1].mean() < HEAD_FILL_SHARE:
+            continue
+        far0 = (xs[-1] if step > 0 else xs[0]) + step * reach
+        a, b = sorted((far0, far0 + step * max(2, int(round(0.5 * page.sp)))))
+        a, b = max(0, a), min(w, b)
+        if not (b > a and page.ink[r0:r1, a:b].mean() < HEAD_STOPS_SHARE):
+            continue
+        v = int(round(HEAD_ENDS_SPACES * page.sp * 0.6))
+        above, below = page.ink[max(0, r0 - v):r0, xs[0]:xs[-1] + 1], page.ink[r1:min(h, r1 + v), xs[0]:xs[-1] + 1]
+        if max(above.mean() if above.size else 0.0, below.mean() if below.size else 0.0) < HEAD_STOPS_SHARE * 2:
+            return True                                    # ... and it stops up and down too: a head, not a beam passing
+    return False
+
+
 def _ink_on_line_at_tip(page: Page, left: Sequence[int], right: Sequence[int], tip: int, inward: int) -> bool:
     """Beside the stem's tip, in the rows a beam there would fill, the page render holds a vertical run through staff-line rows that stands out beyond
     the line's own rows by `ON_LINE_EXTRA_SPACES`, in at least `ON_LINE_MIN_COLUMNS` columns: ink lying on a line that is more than the line. Measured off
@@ -577,7 +611,7 @@ def _ink_on_line_at_tip(page: Page, left: Sequence[int], right: Sequence[int], t
         return False
     sp = page.sp
     h, w = page.raw.shape
-    r0, r1 = (tip - int(FIRST_OUTER_SPACES * sp), tip + int(STACK_DEPTH_SPACES * sp)) if inward > 0 else (tip - int(STACK_DEPTH_SPACES * sp), tip + int(FIRST_OUTER_SPACES * sp))
+    r0, r1 = (tip - int(FIRST_OUTER_SPACES * sp), tip + int(ON_LINE_REACH_SPACES * sp)) if inward > 0 else (tip - int(ON_LINE_REACH_SPACES * sp), tip + int(FIRST_OUTER_SPACES * sp))
     r0, r1 = max(0, r0), min(h, r1 + 1)
     extra = max(1, int(round(ON_LINE_EXTRA_SPACES * sp)))
     lo, hi = max(2, int(round(RESTORE_MIN_SPACES * sp))), int(round(RESTORE_MAX_SPACES * sp))
@@ -625,7 +659,7 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[s
             held = max(_share(left), _share(right)) >= SIDE_FULL_SHARE
         if held:
             res.update(state="narrowed", certain=0, possible=1, why="claimed_ink_at_tip")
-        elif _ink_on_line_at_tip(page, left, right, tip, inward):
+        elif not _head_at_end(page, left, right, tip) and _ink_on_line_at_tip(page, left, right, tip, inward):
             # the page render holds, beside the stem's tip, ink on a staff line that is more than the line (a beam lying on the line, thinned by the
             # eraser) and no band stands: that is "cannot tell", never "no beam" (rule 8)
             res.update(state="narrowed", certain=0, possible=1, why="ink_on_staff_line_at_tip")

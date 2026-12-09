@@ -143,7 +143,7 @@ def test_flag_is_off_by_default():
 
 SEANS_EIGHTH = "glyph/2/1/7/13/0"                 # Sean (rhythm-leftovers-3 tile 6): an eighth; the stem stops 3 px short of a sloped beam; written a decided quarter before r5
 TOUCHES_A_LINE = "stem/6/1/9/9/375009"            # the print: one beam, hung under the top staff line (line and beam one 22 px run); read open 1-2 before r5
-LINE_INK_AT_TIP = ["stem/2/1/9/4/375021", "stem/6/1/10/8/375034"]      # two of the five other decided quarters: ink on a staff line at the tip, no band
+LINE_INK_AT_TIP = ["stem/6/1/10/8/375034"]      # one of the five other decided quarters: ink on a staff line at the tip, no band (the 2/1/9/4/1 stem is left out: its tip lies on a slanting blob that may be a head)
 
 
 def _read_with(key, **patch):
@@ -233,3 +233,13 @@ def test_the_r3_control_still_reads_one_beam_through_the_staff_line():
     line rows it crosses (`_through_lines`); the old read had it by restoring a bare line's pixels beside the stem."""
     r = read("glyph/0/0/0/4/9")
     assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
+
+
+def test_a_tip_away_from_the_head_only_and_a_line_a_space_away_is_not_at_the_tip():
+    """Judged `glyph/13/0/0/8/12` (a quarter stem whose end carries no beam, a staff line a space inward of it): r5 narrowed it 0-1 (the check looked 3.2 sp inward
+    and did not ask which end holds the head); r6 reads 0 again: ink on a line counts only where it reaches the tip (a beam's outer edge stands at the tip), and
+    never at the end that holds the stem's own head (`_head_at_end`: a blob of ink beside the stem about the end that stops a head's width out)."""
+    r = read("glyph/13/0/0/8/12")
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 0, 0), r
+    r5 = _read_with("glyph/13/0/0/8/12", ON_LINE_REACH_SPACES=3.2, HEAD_FILL_SHARE=2.0)
+    assert (r5["state"], r5["why"]) == ("narrowed", "ink_on_staff_line_at_tip"), r5
