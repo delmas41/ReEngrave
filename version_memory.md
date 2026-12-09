@@ -9,6 +9,15 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- ROADMAP 2.405 and 2.401 round 2 LANDED ON (Sean: "land on"): `OMR_EIGHTH_REST_TALL_TAIL`, `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`
+STAGED. 2.405 (ADJUDICATE `unboxed_rest.py` + export guess): an eighth rest with one tall tail stroke is decided eighth, written blue; Litolff rests +6, red bars 113 -> 107, Brahms unchanged. 2.401 r2 (GATHER `word_ink.name_letters`): a word gives up a head whose stem touches it by ink; Litolff p7 one quarter note restored, written blue. Both deny-lists (unset = ON); judged right->wrong 0. Tests changed: the default pins now read ON; the 2.405 OFF control sets the flag to 0.
+
+## 2026-12-08 -- ROADMAP 2.406 round 1 LANDED ON (Sean: "Yes that is the convention and land"): `OMR_DOT_SIDE_BY_SIDE`
+STAGED ADJUDICATE (`rhythm._attached_dots`): a double dot is two dots side by side on one line; stacked dots are two chord notes' dots; the note keeps the dot nearest its own place, the rest are counted `dots_not_side_by_side`. Deny-list (unset = ON). Brahms 9/11/14/21: 11 dots removed, red bars 46 -> 40, judged right->wrong 0. Page fact added. Open: kept dot written plain, not blue; five one-bar dot causes unbuilt.
+
+## 2026-12-08 -- ROADMAP 2.401 round 1 and 2.404 round 1 LANDED ON (Sean: "Land both on"): `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`
+STAGED ADJUDICATE. 2.401 (`ink_owner._mark_claims`): a dynamic letter holds a head's stem only where the stem lies wholly inside its box; restores the Litolff p5 Basso bar, nothing else changes on Litolff 5/7/13 + Brahms 1/2, f/ff hooks stay removed. 2.404 (`adjudicators/accidental_twin_ink.py`, hooked in `notehead_precision.adjudicate_notehead_is_not_a_notehead`): a head box on an accidental's own ink is the accidental; red bars Litolff 58 -> 57, Brahms 38 -> 37 on four pages. Judged right->wrong 0 for both. Both predicates flipped to deny-lists (unset = ON); default pins re-pinned in the 2.401 test. docs/flags-2026-09.md rows and data-flow.md updated. Lane r2s (`lane-2.401-r2`, `lane-2.404-r2`) not merged. Gate: fast tier on the merged tree only, no gather.
+
 ## 2026-12-08 -- Overnight 20261208-night read-out filed (compare vs 20261202-night)
 Re-gather through INFER on main 1784571d3 (pinned worktree `overnight-20261208-night`; Litolff 85 min, Brahms 297 min; both exit 0); first
 whole-movement run of the 12-04..12-08 switches. Compare (`compare_20261029.sh`, both records exported by 5e8022109) in

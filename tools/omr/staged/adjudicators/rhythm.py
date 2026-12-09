@@ -1569,7 +1569,7 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
-def _attached_dots(ev: Evidence, cell, head_box, space):
+def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
     """The augmentation dots belonging to THIS notehead.
 
     ⚠️ `Q.AUG_DOT` had the same fault as `Q.FLAG` -- 157 rows on a three-page
@@ -1764,7 +1764,69 @@ def _attached_dots(ev: Evidence, cell, head_box, space):
             out = others
         else:
             out = out[:1]
+    if len(out) > 1 and dot_side_by_side_enabled() and not raw:
+        out = _dots_side_by_side(ev, boxes, out, head_box, space)
     return out
+
+
+#: ROADMAP 2.406 (`OMR_DOT_SIDE_BY_SIDE`, default ON, Sean 2026-12-08). STAGED ADJUDICATE. THE RULE, as a musician says it: a double dot is two dots side by side on one
+#: line, the second just after the first; dots one above the other are two notes' dots (a chord's), and a note takes the one at its own place.
+#: NEVER: a second dot that stands above or below the first, or far to its right, lengthens the same note; a lone dot is never dropped. CAUSE (lane
+#: 2.406, Brahms 20261208-night, crop of every double-dotted note: 17 in the movement, 14 or more with ONE dot printed or two stacked on a chord):
+#: `_attached_dots` joins every dot that names this head as its best head and counts them; each stacked dot of a chord of seconds names the same
+#: head (the score is nearer-in-x first), so the chord went out double-dotted, and the stem shared the double dot to its other members.
+DOT_SIDE_BY_SIDE_ENV = "OMR_DOT_SIDE_BY_SIDE"
+DOT_NEXT_MAX_GAP_SPACES = 1.5       # the second dot's left edge is within this of the first dot's right edge
+DOT_SAME_LINE_MAX_SPACES = 0.35     # and level with it: centres within this vertically
+
+
+def dot_side_by_side_enabled() -> bool:
+    """ROADMAP 2.406, `OMR_DOT_SIDE_BY_SIDE`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(DOT_SIDE_BY_SIDE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def dots_side_by_side(boxes, head_box, space) -> list:
+    """Pure rule. `boxes` = [(key, (x, y, w, h))] dots that named one head. The dots that make up THIS head's run: the one nearest its place, then
+    each next dot level with the last and just after it. Returns the kept keys, in order."""
+    if len(boxes) < 2:
+        return [k for k, _b in boxes]
+    hx = (head_box[0] + head_box[2]) if head_box is not None else min(b[0] for _k, b in boxes)
+    hy = (head_box[1] + head_box[3] / 2.0) if head_box is not None else None
+
+    def score(item):
+        b = item[1]
+        dy = abs((b[1] + b[3] / 2.0) - hy) if hy is not None else 0.0
+        return (b[0] - hx) + dy * 2
+    first = min(boxes, key=score)
+    kept = [first]
+    rest = [i for i in boxes if i is not first]
+    while rest:
+        last = kept[-1][1]
+        lcy = last[1] + last[3] / 2.0
+        nxt = [i for i in rest
+               if 0 <= i[1][0] - (last[0] + last[2]) <= DOT_NEXT_MAX_GAP_SPACES * space
+               and abs((i[1][1] + i[1][3] / 2.0) - lcy) <= DOT_SAME_LINE_MAX_SPACES * space]
+        if not nxt:
+            break
+        step = min(nxt, key=lambda i: i[1][0])
+        kept.append(step)
+        rest.remove(step)
+    return [k for k, _b in kept]
+
+
+def _dots_side_by_side(ev: Evidence, boxes, out, head_box, space):
+    """The attached dots `out` (rows) cut to the run `dots_side_by_side` keeps; a dot with no box of its own is never dropped."""
+    items, boxed = [], set()
+    for d in out:
+        br = boxes.get(d.subject.to_key())
+        b = _xywh_head(br.value) if br else None
+        if b is not None:
+            items.append((d.id, b))
+            boxed.add(d.id)
+    if len(items) < 2 or not space:
+        return out
+    keep = set(dots_side_by_side(items, head_box, space))
+    return [d for d in out if d.id in keep or d.id not in boxed]
 
 
 #: Two dot boxes this close (cell frame, in staff spaces) are one dot.
@@ -4497,6 +4559,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     dots = _attached_dots(ev, cell, head_box, space)
     n_dots = len(dots)
     used.extend(r.id for r in dots)
+    # ROADMAP 2.406: dots that named this head and were set aside because they do not stand side by side (a chord's stacked dots)
+    dots_not_side_by_side = (len(_attached_dots(ev, cell, head_box, space, raw=True)) - n_dots) if dot_side_by_side_enabled() else 0
     total, add = beats, beats
     for _ in range(n_dots):
         add /= 2.0
@@ -4530,6 +4594,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               "flags_attached": len(flags), "flag_levels": flag_levels,
               **({"flag_on_ink_stem": True} if flag_on_ink_stem else {}),
               "dots_attached": n_dots,
+              **({"dots_not_side_by_side": dots_not_side_by_side} if dots_not_side_by_side > 0 else {}),
               "staff_space": space,
               "levels_certain": certain, "levels_possible": possible,
               # ⚠️ ROADMAP 2.12e. Read AFTER `flag_levels` is fixed, so the
