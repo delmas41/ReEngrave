@@ -2285,12 +2285,9 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 _det["guess"] = {"stage": "ADJUDICATE", "rule": WHOLE_REST_FROM_INK_RULE, "quantity": Q.NOTEHEAD_IS_A_WHOLE_REST,
                                  "candidates": [{"value": "whole_rest", "support": 1.0}, {"value": "unread", "support": 0.0}],
                                  "chosen": {"value": "whole_rest"}}
-            if _prior_guess and guesses_kept_at_every_write_enabled():
-                # the rest stays as blue as it was; the whole-rest doubt (if any) rides beside the guess it replaced
-                _new_guess = _det.pop("guess", None)
-                _det["guess"] = _prior_guess
-                if _new_guess:
-                    _add_guess(_det, _new_guess, "whole_rest_from_ink")
+            # ROADMAP 2.412 r1: counted only, NOT kept with the flag on. The page read (Litolff 13) showed the guess replaced is `length_read_without_a_stem`
+            # on a whole rest; a whole rest means the bar whatever its length (page-facts, Sean 2026-09), so that doubt is moot and keeping it made 4 plain
+            # rests blue that were rightly READ.
             _det["whole_rest_from_ink"] = True
             if relocated is not None:
                 relocated["whole_rests_from_ink"] = relocated.get("whole_rests_from_ink", 0) + 1
