@@ -16682,13 +16682,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # ROADMAP 2.407 r2 (flag OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK, built OFF): a spelled dynamic holds its letters' INK -- the edge pixels of a letter past its OCR box, never a beam or a
             # stem that crosses the box (`word_ink.letter_ink`) -- and the claim saves that ink (page px row runs) so a later page-wide reader takes it from the claim, not from the box
             m = _WI.letter_ink(binary == 0, area, _sp(sys_idx))
-            ys, xs = np.nonzero(m)
-            runs: List[List[int]] = []
-            for y in np.unique(ys).tolist():
-                row = np.flatnonzero(m[y])
-                cut = np.flatnonzero(np.diff(row) > 1)
-                for a_, b_ in zip(np.concatenate(([0], cut + 1)).tolist(), np.concatenate((cut + 1, [row.size])).tolist()):
-                    runs.append([int(y), int(row[a_]), int(row[b_ - 1]) + 1])
+            runs = _WI.ink_runs(m)
             extra["letter_ink_runs"] = runs
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,

@@ -89,3 +89,17 @@ def test_second_ff_the_beam_and_the_letters():
     assert INK2[beam].mean() > 0.9 and not cl[beam].any()
     f = (slice(3352 - OY2, 3392 - OY2), slice(1558 - OX2, 1604 - OX2))
     assert cl[f].sum() >= 0.9 * INK2[f].sum()
+
+
+def test_the_claim_saves_its_ink_and_the_beam_reader_takes_it_from_the_claim():
+    from types import SimpleNamespace
+    m = claim(True)
+    runs = WI.ink_runs(m)
+    back = np.zeros_like(m)
+    for y, a, b in runs:
+        back[y, a:b] = True
+    assert (back == m).all()
+    row = SimpleNamespace(detail=dict(owner="word", unit="area", letter_ink_runs=runs), frame="page", value=AREA)
+    log = SimpleNamespace(rows=lambda *a, **k: [row])
+    got, by_owner, words = BI._claimed_mask(log, "page/13", SimpleNamespace(scale=1.0, masks=[]), m.shape)
+    assert (got == m).all() and not words and by_owner == {"word:ink": 1}

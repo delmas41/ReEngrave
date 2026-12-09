@@ -460,3 +460,12 @@ def letter_ink(ink: np.ndarray, area: Sequence[float], sp: float) -> np.ndarray:
             if ya <= y0 - on or yb >= y1 + on:
                 out[max(ya, y0):min(yb, y1), x] = False
     return out & ink
+
+
+def ink_runs(mask: np.ndarray) -> List[List[int]]:
+    """A bool mask as `[y, x_start, x_stop)` row runs (page px), the form a claim saves its ink in (`letter_ink_runs`). PURE."""
+    out: List[List[int]] = []
+    for y in np.flatnonzero(mask.any(axis=1)).tolist():
+        for a, b in _runs(mask[y]):
+            out.append([int(y), int(a), int(b)])
+    return out
