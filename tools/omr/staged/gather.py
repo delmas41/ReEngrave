@@ -16650,7 +16650,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # stage 5g: ... left of where MOST of the system's staves start, not of the one that starts leftmost (Brahms p5 `Fag.`: one staff starts 100 px left of the other thirteen)
             clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
-        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip)
+        got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip, head_by_ink=_WI.head_by_ink_enabled())
         got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
         for i in got["named"]:
             word_held.setdefault(i, source)
@@ -18677,6 +18677,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # (owner `accidental_ink`, layer before the heads), AFTER every earlier page-wide claim it must not take and BEFORE the page heads claim.
             from . import page_accidental_ink as _page_accidental_ink
             _page_accidental_ink.gather_page_accidental_ink(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.404 r2 (flag OMR_NOT_A_NOTE_CLAIMS_FIRST, default ON): an accidental the detector DID box claims its own ink (owner `accidental_ink`, by page stroke, no
+            # rectangle), AFTER the unboxed accidentals and BEFORE the page heads claim: the head reader may then mark that ink, never take it.
+            from . import not_a_note_first as _not_a_note_first
+            _not_a_note_first.gather_not_a_note_first(log, pws, cells, local, detections, page_map_pre, _one_heads, progress=progress)
             # ROADMAP 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER, needs OMR_PAGE_HEAD_ONE; default ON since the landing flip): one claim per head on the page strokes of its oval, layer `head` of
             # `claim_order.LAYERS` -- AFTER every earlier page-wide claim (accidental ink last), BEFORE the page beams; ADJUDICATE's ledger settles it at the head tier.
             _page_heads.file_one_claims(log, pws, _one_heads, progress=progress)

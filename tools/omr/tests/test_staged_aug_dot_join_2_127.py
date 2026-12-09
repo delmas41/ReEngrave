@@ -310,7 +310,8 @@ class TestOneDotBoxedTwiceIsOneDot(unittest.TestCase):
             log.observe(d, Q.AUG_DOT, (1615.0, 345.0 + dy),
                         reader=READERS.DETECTOR, frame="cell:0", score=sc,
                         detector_role="dot", detector_class="augmentationDot")
-        env = {"OMR_AUG_DOT_JOIN": "1" if flag else "0"}
+        env = {"OMR_AUG_DOT_JOIN": "1" if flag else "0",
+               "OMR_DOT_SIDE_BY_SIDE": "0"}   # 2.406 (ON since 2026-12-08) would also drop the stacked twin; this class isolates 2.127
         with mock.patch.dict(os.environ, env, clear=False):
             adjudicate.run(log)
         v = log.verdict(Q.DURATION, h)

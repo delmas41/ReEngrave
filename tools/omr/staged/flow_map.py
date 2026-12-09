@@ -1587,7 +1587,7 @@ MARKS: Tuple[Mark, ...] = (
          ("adjudicate_dot_role",), ("dot",), (), "`<dot>` on the note it lengthens."),
     Mark("accidental", "Accidental", "A sharp, flat or natural in front of a head.",
          {G + "gather_accidental_positions": "box", G + "file_accidental_position": "box+ink",
-          "page_accidental_ink.py:gather_page_accidental_ink": "ink"},
+          "page_accidental_ink.py:gather_page_accidental_ink": "ink", "not_a_note_first.py:gather_not_a_note_first": "box+ink"},
          ("adjudicate_accidental_owner", "adjudicate_accidental_is_not_an_accidental"), ("accidental", "accidental_ink"), (),
          "`<accidental>` and the sounding `<alter>`, READ or GUESSED."),
     Mark("arc", "Tie and slur", "A curve over notes: the nearer of stacked arcs is the tie.",
