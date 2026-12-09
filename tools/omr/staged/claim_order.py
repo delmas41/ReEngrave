@@ -277,7 +277,7 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              asks=("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "whole_rest", "rest", "tremolo"),
              note="a layer claim at tier 0, filed as a rectangle plus page ink, settled as a rectangle (as the tremolo)"),
     Claimant("boxed_accidental_ink", "accidentals the detector boxed: their own ink, before the heads", ("accidental_ink",), "gather_not_a_note_first", "not_a_note_first",
-             "ink", ("accidental_ink",), None, False, flag="tools.omr.staged.not_a_note_first:enabled", filed_as="page_ink", key_kind="obs", row_reader="cv_not_a_note_first",
+             "ink", ("accidental_ink",), None, True, flag="tools.omr.staged.not_a_note_first:enabled", filed_as="page_ink", key_kind="obs", row_reader="cv_not_a_note_first",
              needs=("accidental_ink", "the detector's accidental boxes", "the accidental position rows", "the page-head read", "the page strokes"),
              asks=("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "whole_rest", "rest", "tremolo", "accidental_ink"),
              note="ROADMAP 2.404 r2 (OFF): NO TIER -- no rectangle; obeyed BY INK by the page head claim (`page_heads.file_one_claims` marks, never takes) and by the "
