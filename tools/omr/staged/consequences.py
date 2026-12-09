@@ -736,6 +736,35 @@ def _stem_value_also_reads(log: Log, subject: Subject,
     return [own.id] if own is not None else []
 
 
+def _white_guess_settled_by_the_stem(log: Log, subject: Subject, own: Verdict, stem_value: Verdict) -> bool:
+    """ROADMAP 2.409 (flag `OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES`, default ON). A head's half held only by the white inside its own oval
+    (`OMR_WHITE_INSIDE_THE_HEAD`: written blue, the quarter beside it) that stands on a stem whose DECIDED value is that same half, from
+    other heads on the stem read hollow plain, takes the stem's value as every head on a stem does: the guess is withdrawn, the value
+    unchanged. CAUSE: the bar's two voices cannot be placed in time while one value is guessed, so the whole bar (Litolff 13/1/0/0, four
+    real notes) went unread, where flag OFF wrote the head as a plain half by this very rule. NEVER a head whose other stem-mates are
+    not read hollow without a guess of their own: it then keeps its guess."""
+    from . import stem_group_ink as _SGI
+    if not _SGI.keep_real_notes_enabled():
+        return False
+    g = (own.detail or {}).get("head_ink_guess") or {}
+    if g.get("rule") != "white_inside_the_head":
+        return False
+    hollow = ((stem_value.detail or {}).get("evidence") or {}).get("hollow") or []
+    for key in hollow:
+        if key == str(subject.glyph if hasattr(subject, "glyph") else subject):
+            continue
+        try:
+            other = log.verdict(Q.DURATION, Subject.from_key(key))
+        except Exception:
+            continue
+        if other is None or other.outcome is not Outcome.DECIDED:
+            continue
+        if ((other.detail or {}).get("head_ink_guess") or {}).get("rule"):
+            continue
+        return True
+    return False
+
+
 @rule(consequence=Consequence.SHARE_STEM_VALUE,
       cause=Q.STEM_VALUE, effect=Q.DURATION, scope=Kind.GLYPH,
       single_pass=True,
@@ -788,7 +817,8 @@ def share_stem_value(log: Log, subject: Subject,
     if own is None or own.outcome is Outcome.ABSTAINED or _is_rest(own):
         return []
     if own.outcome is Outcome.DECIDED and _same_value(own.value, value):
-        return []
+        if not _white_guess_settled_by_the_stem(log, subject, own, stem_value):
+            return []
     base = dict(own.value) if (own.outcome is Outcome.DECIDED
                                and isinstance(own.value, dict)) else {}
     new_value = {**base,
@@ -809,7 +839,8 @@ def share_stem_value(log: Log, subject: Subject,
         considered=(own.id, stem_value.id), used=(own.id, stem_value.id),
         basis=(own.id, stem_value.id),
         detail={"was": was, "stem": value.get("stem"),
-                "stem_value_reason": stem_value.reason},
+                "stem_value_reason": stem_value.reason,
+                **({"head_ink_guess_withdrawn": True} if own.outcome is Outcome.DECIDED and _same_value(own.value, value) else {})},
         supersedes=own.id, single_pass_revision=True)
     return [log.record(out)]
 

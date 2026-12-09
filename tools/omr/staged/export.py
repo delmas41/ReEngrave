@@ -614,6 +614,8 @@ def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     v, seen = dur, set()
     while v is not None and v["id"] not in seen:
         seen.add(v["id"])
+        if (v.get("detail") or {}).get("head_ink_guess_withdrawn"):
+            return None            # ROADMAP 2.409 (`OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES`): the stem's decided value settled this head's white-inside guess
         g = (v.get("detail") or {}).get("head_ink_guess")
         if g:
             # Sean 2026-10-28 (m2 tiles): `not_one_head` stays on the record (filed under the head's identity, never duration: a
@@ -676,7 +678,37 @@ def unread_carry_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             "chosen": {"value": v.get("value"), "clef": clef_chosen, "pick": det.get("pick")}}
 
 
+#: ROADMAP 2.410 (flag `OMR_EVERY_GUESS_SHOWN`, default ON since 2026-12-08, Sean "Now"): a written note shows EVERY guess on it, not only the first. As a musician says it: a
+#: blue note lists everything we are unsure of on it -- its length AND its pitch, whatever label came first -- so fixing one doubt never hides
+#: another. The first guess stays `guess` (its rule is the blue's rule, counted as before); the others ride on it as `guess["also"]`, each a whole
+#: guess (stage, rule, quantity, candidates, chosen). Never a guess dropped, never a READ note turned blue (a note with no guess gets no field).
+EVERY_GUESS_ENV = "OMR_EVERY_GUESS_SHOWN"
+
+
+def every_guess_shown_enabled() -> bool:
+    """ROADMAP 2.410, default ON (Sean 2026-12-08 "Now"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(EVERY_GUESS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
+    """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
+    out: List[Dict[str, Any]] = []
+    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, unread_carry_guess_of, no_stem_guess_of):
+        g = reader(rec, sub)
+        if g:
+            out.append(g)
+    return out
+
+
 def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
+    if every_guess_shown_enabled():
+        gs = _all_guesses_of(rec, sub)
+        if not gs:
+            return {}
+        first = dict(gs[0])
+        if len(gs) > 1:
+            first["also"] = [dict(x) for x in gs[1:]]
+        return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
     return {"guess": g} if g else {}
@@ -690,6 +722,8 @@ def _count_guess(counters: Dict[str, int], guess: Optional[Dict[str, Any]],
         return
     counters["guessed_rests" if is_rest else "guessed_notes"] += 1
     counters["guessed_by_rule:" + guess["rule"]] += 1
+    for extra in guess.get("also") or ():       # ROADMAP 2.410: the note is counted once, each rule that guessed on it is counted
+        counters["guessed_by_rule:" + extra["rule"]] += 1
 
 
 def guessed_report(counters: Dict[str, int]) -> Dict[str, Any]:
@@ -3414,6 +3448,9 @@ def _retag_guess_pitch(guess: Dict[str, Any], old: str, new: str) -> None:
     ch = guess.get("chosen")
     if isinstance(ch, dict) and ch.get("value") == old:
         ch["value"] = new
+    for extra in guess.get("also") or ():       # ROADMAP 2.410: a second guess on the head names the same step
+        if isinstance(extra, dict):
+            _retag_guess_pitch(extra, old, new)
 
 
 def _written_twin_takes_accidental(rec: "Record", queued: List[Any], best: Dict[str, Tuple[float, str]]) -> int:

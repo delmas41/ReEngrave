@@ -9,6 +9,13 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- ROADMAP 2.409 `OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES` landed ON
+STAGED ADJUDICATE + EVALUATE + EXPORT (`stem_group_ink.keep_real_notes_enabled`, `rhythm.adjudicate_stem_direction`, `consequences._white_guess_settled_by_the_stem`, `export.head_ink_guess_of`). Sean "Land on" 2026-12-08. Unset now means ON; 0/false/no/off/empty disables. A neighbour's stem is ignored for a head's direction where the head has a stem of its own; a white-inside guess is withdrawn where another hollow head on the stem is read plain. Page read: Litolff notes +5, red bars 79 -> 79, judged right->wrong 0. Landing measured nothing new.
+
+## 2026-12-08 -- ROADMAP 2.410 `OMR_EVERY_GUESS_SHOWN` landed ON; 2.411 bycause tool landed
+
+Sean "Now". Merged `lane-2.410` and `lane-2.411` on branch `landing-2410-2411`. STAGED EXPORT: `export.every_guess_shown_enabled` now deny-list ON (unset = ON; 0/false/no/off/empty disables); a blue note keeps its first guess and carries the others as `guess["also"]` (MusicXML annotation only). 2.411 adds `benchmarks/acceptance/overnight/bycause.py` and opt-in `BYCAUSE=1` in `compare_20261029.sh` (no flag). Test file updated to set OFF explicitly where it needs OFF. Flags doc, ROADMAP, DECISIONS, data-flow regenerated.
+
 ## 2026-12-08 -- ROADMAP 2.404 r2: `OMR_NOT_A_NOTE_CLAIMS_FIRST` landed ON
 STAGED GATHER (`not_a_note_first.enabled`, `page_tremolo.wedge_enabled`). Sean said "On" 2026-12-08. Unset now means ON; 0/false/no/off/empty disables. A boxed accidental claims its own ink before the page heads (`boxed_accidental_ink` claimant); a slash is read past the short upright beside a stem. Frozen sample: judged right->wrong 0, red bars Litolff 113->111, Brahms 87->85. Landing branch `landing-2404r2`; no new measurement at the landing.
 

@@ -9116,9 +9116,22 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
 
     answers, used = set(), [box[-1].id]
     ink_group: Dict[str, Any] = {}
+    _no_head_stems = 0
     for s in mine:
-        answers.add(_project(s, heads, head_box, ev=ev, cell=cell, note=ink_group))
+        _one: Dict[str, Any] = {}
+        _a = _project(s, heads, head_box, ev=ev, cell=cell, note=_one)
+        if _a == "" and _one.get("no_head_on_stem") and len(mine) > 1 and _SGI.keep_real_notes_enabled():
+            # ROADMAP 2.409 (`OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES`): a neighbour's stem that no head of THIS head's ink stands on tells this head
+            # nothing; it neither answers nor cancels the answer of the head's own stem (never the head's only stem: see below)
+            _no_head_stems += 1
+            ink_group.setdefault("neighbour_stems_ignored", []).append(s.id)
+            continue
+        ink_group.update(_one)
+        answers.add(_a)
         used.append(s.id)
+    if _no_head_stems and not answers:
+        answers.add("")
+        ink_group["no_head_on_stem"] = True
 
     if stem_info is not None and len(answers) == 1 and stem_info.get("directions") and set(stem_info["directions"]) != answers:
         # the stroke reading (engraving side + which end stands in the head) and the stem's projection onto the heads it carries disagree
