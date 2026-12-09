@@ -290,3 +290,23 @@ def tip_ink_is_a_head(strokes: Sequence[BS.StrokeView], head_box: Sequence[float
         if flat_ink_spans_close_stems(strokes, far, BS._far_end(far, sd)[1]):
             return True
     return False
+
+
+# ── ROADMAP 2.409 (flag `OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES`, default OFF): A NEIGHBOUR'S STEM BESIDE A HEAD TELLS THIS HEAD NO DIRECTION, AND TAKES NONE AWAY ─────────────────
+#
+# CAUSE (Litolff p7 `glyph/7/0/7/4/4`, a real eighth D5 in an octave group, lost since `OMR_STEM_GROUP_BY_INK` went ON; STAGED ADJUDICATE `Q.STEM_DIRECTION`; read on the
+# 20261208-night slices): the head stands between two stems -- its own, flush at its left edge (045839), and the stem of the head to its right (045838), which lies wholly past this
+# head's box. The finder's box-stems list BOTH for the head. 2.386 r6 asks of each: does a head whose ink holds THIS head's stem stand on it? For the neighbour's stem the answer is no,
+# correctly ("a stem with no head on it tells no direction"), but the caller took that "" as the head's OWN answer, so `Q.STEM_DIRECTION` abstained `stem_has_no_head`,
+# `stem_by_side` could not use a direction and narrowed `two_stems`, the beam count looked at both ends of the long stem (the octave chord's ledger rungs read as beam stubs) and
+# the note was not written (duration `beams_ambiguous`).
+# THE RULE, as a musician says it: a stem stands on the head whose ink it touches; a neighbour's stem beside a head is the neighbour's, and it neither gives this head a direction nor
+# takes away the one its own stem gives it. NEVER the head's only stem: where every stem of the head is one that no head on it holds, the head still tells no direction.
+# CONVENTION ASSUMED (Sean 2026-11-18: stems join the head whose ink they touch): the stem past a head whose own stem stands at its edge belongs to the next head;
+# WHAT WOULD FALSIFY IT: a head with two real stems (a divisi unison) where one of them has no other head on it. NOT CONFIRMED beyond Litolff p7.
+ENV_KEEP_REAL = "OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES"
+
+
+def keep_real_notes_enabled() -> bool:
+    """`OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES` (ROADMAP 2.409), default OFF (1/true/yes/on). ADJUDICATE (`Q.STEM_DIRECTION`)."""
+    return os.environ.get(ENV_KEEP_REAL, "").strip().lower() in ("1", "true", "yes", "on")
