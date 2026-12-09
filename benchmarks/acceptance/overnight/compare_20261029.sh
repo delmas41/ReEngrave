@@ -3,6 +3,8 @@
 # Sean 2026-10-29: "I want comparison of output as well as test process. What we get and how we get it."
 #
 #   TAG=20261029-night BASE=20261022-night bash benchmarks/acceptance/overnight/compare_20261029.sh
+#   BYCAUSE=1 ...                 ROADMAP 2.411, opt-in (~25 min per arm, 2 at once): re-adjudicates TAG's saved gather with each switch
+#                                 landed ON between BASE and TAG alone OFF and writes $SUM/bycause.txt: switch -> the real notes it lost
 #   DOCS=beethoven5-litolff ...   one plate while the other is still gathering (NEVER load the 8.8 GB Brahms
 #                                 record while its gather runs: the box crashed twice that way). Small CPU: one
 #                                 process at a time. OMR_SURYA_KEEP_ALIVE=0.
@@ -133,5 +135,11 @@ python3 "$HERE/apples.py" "$TAG" "$BASE" "$R" "$SUM" "$READY" > "$SUM/apples.txt
 
 # 6. the README
 python3 "$HERE/readme_20261029.py" "$TAG" "$BASE" "$R" "$SUM" "$READY" >> "$LOGF" 2>&1 || echo "readme exit $?" >> "$LOGF"
+# 7. ROADMAP 2.411 (opt-in): which switch lost each note. Needs the TAG night's compare/rank (step 4 above).
+if [ "${BYCAUSE:-0}" = 1 ]; then
+  python3 "$HERE/bycause.py" run --tag "$TAG" --base "$BASE" --plates "$(for d in $READY; do short $d; done | paste -sd, -)" \
+      --rank-dir "$OUT/rank" --out "$OUT/bycause" > "$SUM/bycause-run.log" 2>&1 || echo "bycause exit $?" >> "$LOGF"
+  cp "$OUT/bycause/bycause.txt" "$SUM/bycause.txt" 2>/dev/null
+fi
 echo "done $(date -u +%FT%TZ)" >> "$LOGF"
 cat "$LOGF" | tail -8
