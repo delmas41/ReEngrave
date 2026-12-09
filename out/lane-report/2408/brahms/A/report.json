@@ -1,0 +1,81 @@
+{
+ "flags": [
+  [
+   "OMR_STEM_TIP_ENDS_AT_ITS_BEAM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "brahms": {
+   "pages": [
+    18
+   ],
+   "counts": {},
+   "hosts": [
+    1015,
+    1015
+   ],
+   "paired": 1015,
+   "red_bars": [
+    11,
+    11
+   ],
+   "notes_not_written": [
+    530,
+    530
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 216,
+    "matched": {
+     "off": {
+      "key": 375,
+      "place_no_mark": 30,
+      "place": 4,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 375,
+      "place_no_mark": 30,
+      "place": 4,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    8.3,
+    8.2
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_STEM_TIP_ENDS_AT_ITS_BEAM: read in staged/beam_ink.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a46bd3da956054e3c/out/lane-report/2408/brahms/sample.json (a development control)",
+  "cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms"
+ ],
+ "tiles": {
+  "n": 1,
+  "cases": 0,
+  "controls": 1
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 3033.4
+}

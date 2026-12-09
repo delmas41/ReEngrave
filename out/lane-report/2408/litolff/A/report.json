@@ -1,0 +1,134 @@
+{
+ "flags": [
+  [
+   "OMR_STEM_TIP_ENDS_AT_ITS_BEAM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "gather",
+ "plates": {
+  "litolff": {
+   "pages": [
+    4,
+    13
+   ],
+   "counts": {
+    "note": {
+     "gained": 2,
+     "lost": 0,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 5,
+     "lost": 0,
+     "changed": 0
+    },
+    "blue": {
+     "gained": 2,
+     "lost": 0,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 2,
+     "lost": 3,
+     "changed": 0
+    },
+    "value": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 2
+    },
+    "words": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    1704,
+    1706
+   ],
+   "paired": 1704,
+   "red_bars": [
+    56,
+    55
+   ],
+   "notes_not_written": [
+    858,
+    856
+   ],
+   "control": null,
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 193,
+    "matched": {
+     "off": {
+      "key": 378,
+      "place_no_mark": 23,
+      "place": 4
+     },
+     "on": {
+      "key": 378,
+      "place_no_mark": 23,
+      "place": 4
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    9.9,
+    9.9
+   ],
+   "unjudged": {
+    "n": 16,
+    "judged": 0,
+    "no_place": 1,
+    "by_kind": {
+     "note": 2,
+     "beam": 5,
+     "blue": 2,
+     "flag": 5,
+     "value": 2
+    },
+    "places": [
+     "litolff p13 13/1/1/8  beam gained begin",
+     "litolff p13 13/1/1/8  beam gained continue",
+     "litolff p13 13/1/1/8  beam gained end",
+     "litolff p13 13/1/1/8  flag lost eighth",
+     "litolff p13 13/1/1/8  flag gained eighth",
+     "litolff p13 13/1/1/8  flag lost eighth",
+     "litolff p13 13/1/1/8  value changed eighth (was quarter)",
+     "litolff p13 13/1/1/8  value changed eighth (was quarter)",
+     "litolff p13 13/1/8/8  beam gained begin",
+     "litolff p13 13/1/8/8  beam gained end",
+     "litolff p13 13/1/8/8  blue gained guessed",
+     "litolff p13 13/1/8/8  blue gained guessed",
+     "litolff p13 13/1/8/8  flag gained eighth",
+     "litolff p13 13/1/8/8  flag lost eighth",
+     "litolff p13 13/1/8/8  note gained eighth",
+     "litolff p13 13/1/8/8  note gained eighth"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_STEM_TIP_ENDS_AT_ITS_BEAM: read in staged/beam_ink.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a46bd3da956054e3c/out/lane-report/2408/litolff/sample.json (a development control)",
+  "cells LOADED from master cm-54ccb4729528 (litolff) for both arms"
+ ],
+ "tiles": {
+  "n": 10,
+  "cases": 7,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 1201.7
+}

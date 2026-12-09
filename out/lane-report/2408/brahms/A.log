@@ -1,0 +1,20 @@
+  gather brahms off pages [0, 18] ...
+  gather brahms on pages [0, 18] ...
+LANE REPORT  OMR_STEM_TIP_ENDS_AT_ITS_BEAM (OFF=0 ON=1)  --from gather
+  OMR_STEM_TIP_ENDS_AT_ITS_BEAM: read in staged/beam_ink.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a46bd3da956054e3c/out/lane-report/2408/brahms/sample.json (a development control)
+  cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms
+
+brahms  pages [18]  (1015 notes+rests OFF, 1015 ON, 1015 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 11 -> 11 | notes not written 530 -> 530
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (216 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 4 (at another id than asked 2) | by id key, no position 375 | position but no mark here 30
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 1 (0 from the changes, 1 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 3033 s
