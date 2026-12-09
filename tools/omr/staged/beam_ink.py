@@ -65,6 +65,10 @@ STACK_DEPTH_SPACES = 3.2
 LEVEL_MIN_SHARE = 0.8
 #: a run's thickness is n levels when it lies within this of n * pitch - (pitch - thickness); otherwise it is open between the two n it lies between
 LEVEL_TOL_SPACES = 0.2
+#: the ink the staff eraser took from a beam lying on a line is given back where the page render's vertical run is this tall (a bare line is ~0.15 sp,
+#: a beam >= 0.5 sp) and no taller than a fused triple beam with its line (a barline or a stem is taller)
+RESTORE_MIN_SPACES = 0.35
+RESTORE_MAX_SPACES = 2.6
 #: a bare stem tip reaches a band across at most this much paper (a hair: Litolff's stems stop ~0.3 sp short of the beam)
 HAIR_GAP_SPACES = 0.45
 #: a band joins a stem where ink runs on from the band's inner edge toward the heads at least this far
@@ -111,16 +115,35 @@ class Page:
     apart: Dict[int, int] = field(default_factory=dict, repr=False)      # band label -> levels seen apart (cache)
     stems_of: Dict[Tuple[int, int], List[float]] = field(default_factory=dict, repr=False)   # (band label, inward) -> the stems it joins (cache)
     slices: Optional[List[Any]] = field(default=None, repr=False)       # the bands' bounding slices (cache)
+    band_all: Optional[np.ndarray] = field(default=None, repr=False)    # band ink with the claimed ink left in (only to ask whether claimed ink could hide a beam)
 
 
-def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None) -> Page:
-    """The page's band ink. Pure. `ink` bool page px (True = ink); `claimed` bool, same shape, or None."""
+def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float) -> np.ndarray:
+    """The staff-erased canvas with the ink the eraser took from a beam lying ON a staff line given back: a pixel of the page render that stands in a
+    vertical run of ink at least `RESTORE_MIN_SPACES` and at most `RESTORE_MAX_SPACES` tall (a beam with the line it lies on; never a bare line, which
+    is thinner, nor a barline or a stem, which are taller). Pure."""
+    from scipy import ndimage
+    raw = np.asarray(raw, dtype=bool)
+    lo = max(2, int(round(RESTORE_MIN_SPACES * sp)))
+    hi = max(lo + 1, int(round(RESTORE_MAX_SPACES * sp)))
+    thick = ndimage.binary_opening(raw, structure=np.ones((lo, 1), dtype=bool))
+    tall = ndimage.binary_opening(raw, structure=np.ones((hi, 1), dtype=bool))
+    return np.asarray(ink, dtype=bool) | (thick & ~tall)
+
+
+def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None) -> Page:
+    """The page's band ink. Pure. `ink` bool page px (True = ink, the staff-erased canvas); `claimed` bool, same shape, or None; `raw` the page render
+    (bool), when given the beams the eraser thinned on staff lines are given back (`restore_on_lines`)."""
     from scipy import ndimage
     ink = np.asarray(ink, dtype=bool)
+    if raw is not None:
+        ink = restore_on_lines(ink, raw, sp)
     cl = np.zeros_like(ink) if claimed is None else (np.asarray(claimed, dtype=bool) & ink)
-    band = _row_runs_at_least(ink & ~cl, max(2, int(round(ROW_RUN_MIN_SPACES * sp))))
+    run = max(2, int(round(ROW_RUN_MIN_SPACES * sp)))
+    band = _row_runs_at_least(ink & ~cl, run)
     labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
-    return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n))
+    band_all = _row_runs_at_least(ink, run) if cl.any() else None
+    return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n), band_all=band_all)
 
 
 def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
@@ -243,7 +266,7 @@ def band_stems(page: Page, label: int, inward: int) -> List[float]:
     return out
 
 
-def _column_stack(page: Page, x: int, tip: int, inward: int) -> List[Tuple[float, float, int]]:
+def _column_stack(page: Page, x: int, tip: int, inward: int, band: Optional[np.ndarray] = None) -> List[Tuple[float, float, int]]:
     """The band runs of column `x` stacked from the tip inward: [(outer, inner, label)] in spaces from the tip (inward positive). Thin runs are skipped,
     never counted; the stack ends at paper wider than `STACK_GAP_SPACES`."""
     sp = page.sp
@@ -256,7 +279,7 @@ def _column_stack(page: Page, x: int, tip: int, inward: int) -> List[Tuple[float
     y0, y1 = max(0, y0), min(h, y1)
     if y1 <= y0 or not (0 <= x < page.band.shape[1]):
         return []
-    col = page.band[y0:y1, x]
+    col = (page.band if band is None else band)[y0:y1, x]
     runs = []
     for a, b in _runs(col):
         ya, yb = y0 + a, y0 + b - 1            # inclusive rows
@@ -419,6 +442,12 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[s
         y0, y1 = max(0, y0), min(page.ink.shape[0], y1 + 1)
         xs0, xs1 = max(0, int(round(x0 - n1))), min(page.ink.shape[1], int(round(x1 + n1)) + 1)
         held = bool(page.claimed[y0:y1, xs0:xs1].any())
+        if held and page.band_all is not None:
+            # the claimed ink stands where a beam would: only if, read as band ink, it stacks at the tip as a beam does (a slur or a letter that
+            # merely touches the stem is that mark's, and the tip is clean: 2.367's rule, here on the ink)
+            def _share(xs: Sequence[int]) -> float:
+                return (sum(1 for x in xs if _column_stack(page, x, tip, inward, band=page.band_all)) / float(len(xs))) if xs else 0.0
+            held = max(_share(left), _share(right)) >= SIDE_FULL_SHARE
         if held:
             res.update(state="narrowed", certain=0, possible=1, why="claimed_ink_at_tip")
         else:
@@ -602,7 +631,9 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
     claimed, by_owner, word_areas = _claimed_mask(log, sub, page_map, ink.shape)
     if word_areas:
         claimed |= letters_in_areas(ink, word_areas)
-    page = prepare(ink, float(page_map.sp), claimed)
+    binary = getattr(getattr(pws, "page", None), "binary", None)
+    raw = (binary == 0) if binary is not None and getattr(binary, "shape", None) == ink.shape else None
+    page = prepare(ink, float(page_map.sp), claimed, raw=raw)
     ends = stem_ends(log, cells, local)
     meas = measure_page(page, [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends])
     cache: Dict[Tuple[int, int, int, str], Dict[str, Any]] = {}

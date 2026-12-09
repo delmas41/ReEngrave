@@ -39,13 +39,14 @@ def read(key: str):
     c = CONTROLS[key]
     h, w = c["shape"]
     ink = np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool)
-    page = BI.prepare(ink, c["sp"])
+    raw = np.unpackbits(CROPS[c["crop"] + "_raw"], axis=1)[:, :w].astype(bool)
+    page = BI.prepare(ink, c["sp"], raw=raw)
     page.t, page.p = c["page_measure"]["t"], c["page_measure"]["p"]
     return BI.read_end(page, c["stem_x"][0], c["stem_x"][1], c["end_y"], c["end"])
 
 
 def test_the_fixture_is_whole():
-    assert len(CONTROLS) == 33
+    assert len(CONTROLS) == 34
     assert all(CONTROLS[k]["truth"] == 2 for k in SIXTEENTHS)
     assert all(CONTROLS[k]["page_measure"]["t_how"] == "measured" for k in CONTROLS)
 
@@ -90,6 +91,18 @@ def test_blob_typed_beams_are_read(key):
     """2.397: beam ink the stroke map typed `blob` is a beam on the page: two beams, read (the lane's crop of the print)."""
     r = read(key)
     assert (r["state"], r["certain"], r["possible"]) == ("read", 2, 2), (key, r["L"], r["R"])
+
+
+def test_a_beam_on_a_staff_line_is_read():
+    """Brahms p0 0/0/4: one beam lying on a staff line, which the staff eraser thins below a beam's thickness; the page render gives it back (r2 ON,
+    before `restore_on_lines`, wrote these eighths as quarters)."""
+    r = read("glyph/0/0/0/4/9")
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
+    c = CONTROLS["glyph/0/0/0/4/9"]
+    h, w = c["shape"]
+    page = BI.prepare(np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool), c["sp"])         # no render: the control fails
+    page.t, page.p = c["page_measure"]["t"], c["page_measure"]["p"]
+    assert BI.read_end(page, c["stem_x"][0], c["stem_x"][1], c["end_y"], c["end"])["certain"] == 0
 
 
 def test_a_lump_is_one_beam_not_two():

@@ -29,8 +29,8 @@
    "end_y": 95.27,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7437,
-    "pitch_columns": 1593,
+    "single_columns": 7112,
+    "pitch_columns": 1451,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -65,8 +65,8 @@
    "end_y": 95.28,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7223,
-    "pitch_columns": 1227,
+    "single_columns": 6869,
+    "pitch_columns": 1109,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -101,8 +101,8 @@
    "end_y": 94.5,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7613,
-    "pitch_columns": 1231,
+    "single_columns": 7364,
+    "pitch_columns": 1236,
     "t": 0.698,
     "t_how": "measured",
     "p_how": "measured",
@@ -137,8 +137,8 @@
    "end_y": 95.0,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7223,
-    "pitch_columns": 1227,
+    "single_columns": 6869,
+    "pitch_columns": 1109,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -173,8 +173,8 @@
    "end_y": 95.41,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 4380,
-    "pitch_columns": 877,
+    "single_columns": 3834,
+    "pitch_columns": 779,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -209,8 +209,8 @@
    "end_y": 94.54,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7613,
-    "pitch_columns": 1231,
+    "single_columns": 7364,
+    "pitch_columns": 1236,
     "t": 0.698,
     "t_how": "measured",
     "p_how": "measured",
@@ -245,8 +245,8 @@
    "end_y": 95.47,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7613,
-    "pitch_columns": 1231,
+    "single_columns": 7364,
+    "pitch_columns": 1236,
     "t": 0.698,
     "t_how": "measured",
     "p_how": "measured",
@@ -281,8 +281,8 @@
    "end_y": 94.53,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7223,
-    "pitch_columns": 1227,
+    "single_columns": 6869,
+    "pitch_columns": 1109,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -317,8 +317,8 @@
    "end_y": 94.91,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7437,
-    "pitch_columns": 1593,
+    "single_columns": 7112,
+    "pitch_columns": 1451,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -353,8 +353,8 @@
    "end_y": 95.2,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7613,
-    "pitch_columns": 1231,
+    "single_columns": 7364,
+    "pitch_columns": 1236,
     "t": 0.698,
     "t_how": "measured",
     "p_how": "measured",
@@ -389,9 +389,9 @@
    "end_y": 163.6,
    "sp": 27.25,
    "page_measure": {
-    "single_columns": 6392,
-    "pitch_columns": 525,
-    "t": 0.587,
+    "single_columns": 5279,
+    "pitch_columns": 536,
+    "t": 0.661,
     "t_how": "measured",
     "p_how": "measured",
     "p": 0.844
@@ -425,8 +425,8 @@
    "end_y": 165.99,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 21628,
-    "pitch_columns": 8005,
+    "single_columns": 21264,
+    "pitch_columns": 7994,
     "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
@@ -461,8 +461,8 @@
    "end_y": 165.06,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 6379,
-    "pitch_columns": 1065,
+    "single_columns": 6378,
+    "pitch_columns": 1064,
     "t": 0.618,
     "t_how": "measured",
     "p_how": "measured",
@@ -497,12 +497,12 @@
    "end_y": 166.38,
    "sp": 27.625,
    "page_measure": {
-    "single_columns": 4616,
-    "pitch_columns": 127,
+    "single_columns": 3872,
+    "pitch_columns": 46,
     "t": 0.615,
     "t_how": "measured",
     "p_how": "measured",
-    "p": 0.615
+    "p": 0.977
    }
   },
   {
@@ -533,8 +533,8 @@
    "end_y": 165.75,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 21628,
-    "pitch_columns": 8005,
+    "single_columns": 21264,
+    "pitch_columns": 7994,
     "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
@@ -569,12 +569,12 @@
    "end_y": 165.57,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 3159,
-    "pitch_columns": 65,
-    "t": 0.473,
+    "single_columns": 2644,
+    "pitch_columns": 30,
+    "t": 0.509,
     "t_how": "measured",
     "p_how": "measured",
-    "p": 0.8
+    "p": 0.836
    }
   },
   {
@@ -605,8 +605,8 @@
    "end_y": 165.34,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 5017,
-    "pitch_columns": 213,
+    "single_columns": 4406,
+    "pitch_columns": 207,
     "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
@@ -641,8 +641,8 @@
    "end_y": 165.47,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 9755,
-    "pitch_columns": 546,
+    "single_columns": 9574,
+    "pitch_columns": 524,
     "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
@@ -677,9 +677,9 @@
    "end_y": 165.13,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 6323,
-    "pitch_columns": 493,
-    "t": 0.545,
+    "single_columns": 6038,
+    "pitch_columns": 546,
+    "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
     "p": 0.836
@@ -713,8 +713,8 @@
    "end_y": 165.85,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 14013,
-    "pitch_columns": 1850,
+    "single_columns": 13805,
+    "pitch_columns": 1877,
     "t": 0.618,
     "t_how": "measured",
     "p_how": "measured",
@@ -749,8 +749,8 @@
    "end_y": 165.75,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 5017,
-    "pitch_columns": 213,
+    "single_columns": 4406,
+    "pitch_columns": 207,
     "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
@@ -785,8 +785,8 @@
    "end_y": 165.06,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 11494,
-    "pitch_columns": 1724,
+    "single_columns": 11340,
+    "pitch_columns": 1624,
     "t": 0.582,
     "t_how": "measured",
     "p_how": "measured",
@@ -821,12 +821,12 @@
    "end_y": 166.57,
    "sp": 27.75,
    "page_measure": {
-    "single_columns": 2959,
-    "pitch_columns": 77,
-    "t": 0.468,
+    "single_columns": 2153,
+    "pitch_columns": 58,
+    "t": 0.541,
     "t_how": "measured",
     "p_how": "measured",
-    "p": 0.937
+    "p": 0.973
    }
   },
   {
@@ -857,8 +857,8 @@
    "end_y": 95.25,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7223,
-    "pitch_columns": 1227,
+    "single_columns": 6869,
+    "pitch_columns": 1109,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -893,8 +893,8 @@
    "end_y": 95.1,
    "sp": 15.75,
    "page_measure": {
-    "single_columns": 7223,
-    "pitch_columns": 1227,
+    "single_columns": 6869,
+    "pitch_columns": 1109,
     "t": 0.635,
     "t_how": "measured",
     "p_how": "measured",
@@ -929,8 +929,8 @@
    "end_y": 192.0,
    "sp": 32.0,
    "page_measure": {
-    "single_columns": 6413,
-    "pitch_columns": 1221,
+    "single_columns": 6235,
+    "pitch_columns": 1214,
     "t": 0.562,
     "t_how": "measured",
     "p_how": "measured",
@@ -965,9 +965,9 @@
    "end_y": 163.77,
    "sp": 27.25,
    "page_measure": {
-    "single_columns": 6392,
-    "pitch_columns": 525,
-    "t": 0.587,
+    "single_columns": 5279,
+    "pitch_columns": 536,
+    "t": 0.661,
     "t_how": "measured",
     "p_how": "measured",
     "p": 0.844
@@ -1001,9 +1001,9 @@
    "end_y": 164.4,
    "sp": 27.25,
    "page_measure": {
-    "single_columns": 6392,
-    "pitch_columns": 525,
-    "t": 0.587,
+    "single_columns": 5279,
+    "pitch_columns": 536,
+    "t": 0.661,
     "t_how": "measured",
     "p_how": "measured",
     "p": 0.844
@@ -1037,9 +1037,9 @@
    "end_y": 163.7,
    "sp": 27.25,
    "page_measure": {
-    "single_columns": 6392,
-    "pitch_columns": 525,
-    "t": 0.587,
+    "single_columns": 5279,
+    "pitch_columns": 536,
+    "t": 0.661,
     "t_how": "measured",
     "p_how": "measured",
     "p": 0.844
@@ -1073,8 +1073,8 @@
    "end_y": 165.85,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 14013,
-    "pitch_columns": 1850,
+    "single_columns": 13805,
+    "pitch_columns": 1877,
     "t": 0.618,
     "t_how": "measured",
     "p_how": "measured",
@@ -1109,12 +1109,48 @@
    "end_y": 165.36,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 14013,
-    "pitch_columns": 1850,
+    "single_columns": 13805,
+    "pitch_columns": 1877,
     "t": 0.618,
     "t_how": "measured",
     "p_how": "measured",
     "p": 0.836
+   }
+  },
+  {
+   "key": "glyph/0/0/0/4/9",
+   "plate": "brahms",
+   "cell_x": [
+    988.0,
+    1013.0
+   ],
+   "cell_y": 681.0,
+   "end": "bottom",
+   "truth": 1,
+   "who": "the print (one beam on the staff line; the lane's crop)",
+   "src": "beam_on_a_staff_line",
+   "crop": "glyph_0_0_0_4_9",
+   "shape": [
+    384,
+    584
+   ],
+   "origin": [
+    3584,
+    1418
+   ],
+   "stem_x": [
+    288.63,
+    296.69
+   ],
+   "end_y": 192.62,
+   "sp": 32.0,
+   "page_measure": {
+    "single_columns": 6235,
+    "pitch_columns": 1214,
+    "t": 0.562,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 0.781
    }
   },
   {
@@ -1140,8 +1176,8 @@
    "end_y": 165,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 14013,
-    "pitch_columns": 1850,
+    "single_columns": 13805,
+    "pitch_columns": 1877,
     "t": 0.618,
     "t_how": "measured",
     "p_how": "measured",
@@ -1171,8 +1207,8 @@
    "end_y": 165,
    "sp": 27.5,
    "page_measure": {
-    "single_columns": 14013,
-    "pitch_columns": 1850,
+    "single_columns": 13805,
+    "pitch_columns": 1877,
     "t": 0.618,
     "t_how": "measured",
     "p_how": "measured",
