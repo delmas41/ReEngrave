@@ -89,6 +89,10 @@ BEAM_STANDS_SHARE = 0.85
 BEAM_ONE_MAX_BEAMS = 1.35
 #: ... and at least this share of it (a line is taken out of a beam only where the beam is left whole)
 LINE_OUT_SHARE = 0.85
+#: a piece of ink this tall (px) beside a line counts as ink standing there
+LINE_SIDE_MIN_PX = 3
+#: ... and a line is taken out only where no more than this many such pieces are left (one: ink on both sides of a line holds the line inside it)
+LINE_SIDE_MAX_PIECES = 1
 #: the page's own beam thickness is read from band runs between these (spaces), at least `FLOOR_MIN_COLUMNS` of them
 FLOOR_RUN_SPACES = (0.4, 1.0)
 FLOOR_MIN_COLUMNS = 40
@@ -151,6 +155,7 @@ class Page:
     band_all: Optional[np.ndarray] = field(default=None, repr=False)    # band ink with the claimed ink left in (only to ask whether claimed ink could hide a beam)
     raw: Optional[np.ndarray] = field(default=None, repr=False)         # the page render (round 5; None: no render, no line to tell from a beam)
     lines: Optional[np.ndarray] = field(default=None, repr=False)       # the staff line rows, locally (`staff_line_rows`)
+    letters: Optional[np.ndarray] = field(default=None, repr=False)     # the claimed ink whose kind is letters (a letter is not a beam)
     floor_px: Optional[float] = None                                    # the thinnest ink that stands as a beam on this page
 
 
@@ -235,12 +240,16 @@ def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float, lines: Optiona
             seg = cl[a:b]
             if not seg.any():
                 continue
-            if any(floor_out <= e - s_ <= ceil for s_, e in _runs(~seg)):
+            rest = [e - s_ for s_, e in _runs(~seg)]
+            # the line is out only where ONE piece is left and it is one beam (a beam that hangs from the line, or is hung under it); a line with ink
+            # standing on both sides of it (a beam over a line over a head) lies inside the ink, and the run stays whole
+            if 0 < sum(1 for r_ in rest if r_ >= LINE_SIDE_MIN_PX) <= LINE_SIDE_MAX_PIECES and any(floor_out <= r_ <= ceil for r_ in rest):
                 band[a:b, x] &= ~seg
     return out, band
 
 
-def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None, t: Optional[float] = None) -> Page:
+def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None, t: Optional[float] = None,
+            letters: Optional[np.ndarray] = None) -> Page:
     """The page's band ink. Pure. `ink` bool page px (True = ink, the staff-erased canvas); `claimed` bool, same shape, or None; `raw` the page render
     (bool), when given the beams the eraser thinned on staff lines are given back and the line a beam only touches is kept out (`restore_on_lines`);
     `t` the page's single-beam thickness (spaces), when known (`measure_page`): what stands as a beam is read against it."""
@@ -260,7 +269,7 @@ def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, ra
     labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
     band_all = _row_runs_at_least(src, run) if cl.any() else None
     return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n), band_all=band_all,
-                raw=raw, lines=lines, floor_px=floor)
+                raw=raw, lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink))
 
 
 def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
@@ -650,7 +659,10 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[s
         y0, y1 = (tip - int(0.3 * sp), tip + int(1.0 * sp)) if inward > 0 else (tip - int(1.0 * sp), tip + int(0.3 * sp))
         y0, y1 = max(0, y0), min(page.ink.shape[0], y1 + 1)
         xs0, xs1 = max(0, int(round(x0 - n1))), min(page.ink.shape[1], int(round(x1 + n1)) + 1)
-        held = bool(page.claimed[y0:y1, xs0:xs1].any())
+        # a letter is not a beam: ink held by a dynamic's or word's letters never counts as possible beam ink; ink held by a claim of unknown or beam-like
+        # kind still does (rule 8)
+        other = page.claimed if page.letters is None else (page.claimed & ~page.letters)
+        held = bool(other[y0:y1, xs0:xs1].any())
         if held and page.band_all is not None:
             # the claimed ink stands where a beam would: only if, read as band ink, it stacks at the tip as a beam does (a slur or a letter that
             # merely touches the stem is that mark's, and the tip is clean: 2.367's rule, here on the ink)
@@ -725,12 +737,13 @@ NOT_BEFORE_THE_BEAM = ("head", "stem", "beam", "flag")
 WORD_OWNERS = ("word",)
 
 
-def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int], List[Sequence[float]]]:
+def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int], List[Sequence[float]], np.ndarray]:
     """Every page stroke an earlier page-wide claim names (`Q.CLAIMED_AREA` detail `page_strokes`), as page pixels: the stroke's own mask (the page map's
     reduced frame) brought back to page px. Owners in `NOT_BEFORE_THE_BEAM` are left out. A word claim that names no strokes gives its AREA (page px),
     read by `letters_in_areas`. Returns (mask, {owner: strokes}, word areas)."""
     from .record import Q, Scope
     out = np.zeros(shape, dtype=bool)
+    letters = np.zeros(shape, dtype=bool)          # the ink of claims whose kind is known to be letters (`WORD_OWNERS`): a letter is not a beam
     by_owner: Dict[str, int] = {}
     seen = set()
     scale = float(getattr(page_map, "scale", 1.0) or 1.0)
@@ -763,8 +776,11 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
                 continue
             yy = np.clip(((np.arange(py0, py1) + 0.5) * scale - y0).astype(int), 0, h - 1)
             xx = np.clip(((np.arange(px0, px1) + 0.5) * scale - x0).astype(int), 0, w - 1)
-            out[py0:py1, px0:px1] |= m[np.ix_(yy, xx)].astype(bool)
-    return out, by_owner, words
+            got = m[np.ix_(yy, xx)].astype(bool)
+            out[py0:py1, px0:px1] |= got
+            if owner in WORD_OWNERS:
+                letters[py0:py1, px0:px1] |= got
+    return out, by_owner, words, letters
 
 
 def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.ndarray:
@@ -841,19 +857,21 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         log.abstain(sub, Q.PAGE_BEAM_INK, reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_MASK, note="no page canvas (page map off)")
         return None
     ink = canvas == 0
-    claimed, by_owner, word_areas = _claimed_mask(log, sub, page_map, ink.shape)
+    claimed, by_owner, word_areas, letters = _claimed_mask(log, sub, page_map, ink.shape)
     if word_areas:
-        claimed |= letters_in_areas(ink, word_areas)
+        la = letters_in_areas(ink, word_areas)
+        claimed |= la
+        letters |= la
     binary = getattr(getattr(pws, "page", None), "binary", None)
     raw = (binary == 0) if binary is not None and getattr(binary, "shape", None) == ink.shape else None
     ends = stem_ends(log, cells, local)
     both = [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends]
-    page = prepare(ink, float(page_map.sp), claimed)
+    page = prepare(ink, float(page_map.sp), claimed, letters=letters)
     if raw is not None:
         # round 5: what stands as a beam on this page is read against the page's own beam thickness, measured first on the canvas as it stands; the render
         # then gives back the beams the eraser thinned on a line and keeps a line a beam only touches out of the band (`restore_on_lines`)
         t0 = measure_page(page, both).get("t") if both else None
-        page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0)
+        page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0, letters=letters)
     meas = measure_page(page, both)
     cache: Dict[Tuple[int, int, int, str], Dict[str, Any]] = {}
     bands: Dict[int, List[List[str]]] = {}

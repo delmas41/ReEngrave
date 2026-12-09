@@ -46,7 +46,7 @@ def read(key: str):
 
 
 def test_the_fixture_is_whole():
-    assert len(CONTROLS) == 40
+    assert len(CONTROLS) == 43
     assert all(CONTROLS[k]["truth"] == 2 for k in SIXTEENTHS)
     assert all(CONTROLS[k]["page_measure"]["t_how"] == "measured" for k in CONTROLS)
 
@@ -243,3 +243,39 @@ def test_a_tip_away_from_the_head_only_and_a_line_a_space_away_is_not_at_the_tip
     assert (r["state"], r["certain"], r["possible"]) == ("read", 0, 0), r
     r5 = _read_with("glyph/13/0/0/8/12", ON_LINE_REACH_SPACES=3.2, HEAD_FILL_SHARE=2.0)
     assert (r5["state"], r5["why"]) == ("narrowed", "ink_on_staff_line_at_tip"), r5
+
+
+# ───────────────────────────── round 7: a letter is not a beam; a line inside ink is not taken out ─────────────────────────────
+
+STEM_INTO_LETTERS = ["stem/2/1/3/8/375011", "stem/2/1/5/9/375026"]      # Litolff p2 plain quarters whose down-stem runs into an "sf" (r6 lost 21 of these right quarters)
+BEAM_OVER_LINE_AND_HEAD = "stem/16/1/1/2/stem1"                          # Litolff p16: a beam over a staff line over a head (r6 lost 9 inner eighths of beamed groups)
+
+
+def _read_claimed(key, letters_known):
+    c = CONTROLS[key]
+    h, w = c["shape"]
+    ink = np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool)
+    raw = np.unpackbits(CROPS[c["crop"] + "_raw"], axis=1)[:, :w].astype(bool)
+    let = np.unpackbits(CROPS[c["crop"] + "_letters"], axis=1)[:, :w].astype(bool)
+    page = BI.prepare(ink, c["sp"], claimed=let, raw=raw, t=c["page_measure"]["t"], letters=let if letters_known else None)
+    page.t, page.p = c["page_measure"]["t"], c["page_measure"]["p"]
+    return BI.read_end(page, c["stem_x"][0], c["stem_x"][1], c["end_y"], c["end"])
+
+
+@pytest.mark.parametrize("key", STEM_INTO_LETTERS)
+def test_a_letter_is_not_a_beam(key):
+    """The ink of a dynamic's or word's letters (a claim of kind letters) is never possible beam ink: the quarter whose stem ends in an "sf" reads no beam.
+    The same ink held by a claim of UNKNOWN kind (r6: any claim) still narrows (rule 8)."""
+    r = _read_claimed(key, True)
+    assert (r["state"], r["certain"], r["possible"], r["why"]) == ("read", 0, 0, "no_band_at_tip"), r
+    r6 = _read_claimed(key, False)
+    assert (r6["state"], r6["certain"], r6["possible"], r6["why"]) == ("narrowed", 0, 1, "claimed_ink_at_tip"), r6
+
+
+def test_a_beam_over_a_line_over_a_head_keeps_its_line():
+    """Litolff 16/1/1/2: the beam hangs over a staff line and the line over a head. Taking the line out left 4 px of beam above it and the head's ink below
+    standing as 'one beam', so the beam was cut: no band, a lost chord. Ink standing on both sides of a line holds the line inside it: r7 reads one beam."""
+    r = read(BEAM_OVER_LINE_AND_HEAD)
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
+    r6 = _read_with(BEAM_OVER_LINE_AND_HEAD, LINE_SIDE_MAX_PIECES=99)
+    assert (r6["state"], r6["certain"]) != ("read", 1), r6
