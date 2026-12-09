@@ -409,3 +409,54 @@ def cell_pieces_of_letters(links: Mapping[int, Sequence[float]], named: Sequence
     word's own cut is the register's (`INSIDE_SHARE_MIN`, half of the piece's own ink). Flag OFF: never called."""
     want = {int(i) for i in named}
     return sorted(int(o) for o, ln in links.items() if int(ln[0]) in want and float(ln[1]) >= INSIDE_SHARE_MIN)
+
+
+# ───────────────────────────── ROADMAP 2.407 r2: a spelled dynamic holds its letters by ink ─────────────────────────────
+
+ENV_LETTER_INK = "OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK"
+#: THE RULE, as a musician says it: the letters of a printed dynamic ("ff") are the ink that stands inside the word's box and runs no farther than the letters do. A letter's last pixels may
+#: stand a little past the OCR box (a quarter space); a beam or a stem that crosses the box runs on beyond it -- a beam far to the side, a stem for spaces above or below -- and is the
+#: note's, never the word's (Sean 2026-11-18: claim the ink, not the box). A beam is thick, so it is judged to the side only; a stem is judged by how far it runs on above or below
+#: (a full space: a beam's thickness lying over a letter does not count). OURS; Litolff p13 two "ff" (letter pixels 1-2 px past the box, a beam 14 px, a stem 3+ sp); NOT CONFIRMED on a second plate.
+LETTER_PAST_BOX_SPACES = 0.25
+STEM_RUNS_ON_SPACES = 1.0
+
+
+def letter_ink_enabled() -> bool:
+    """`OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK` (ROADMAP 2.407 r2), default OFF (1/true/yes/on switches it on)."""
+    return os.environ.get(ENV_LETTER_INK, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _runs(line: np.ndarray) -> List[Tuple[int, int]]:
+    if line.size == 0:
+        return []
+    d = np.diff(np.concatenate(([0], line.astype(np.int8), [0])))
+    return list(zip(np.flatnonzero(d == 1).tolist(), np.flatnonzero(d == -1).tolist()))
+
+
+def letter_ink(ink: np.ndarray, area: Sequence[float], sp: float) -> np.ndarray:
+    """The ink of a printed dynamic's letters inside its OCR rectangle `area` (page px; `ink` bool, True = ink): a bool mask the shape of `ink`. A pixel is a letter's where its row run stays inside the box
+    (to `LETTER_PAST_BOX_SPACES` past a side) and its column run does not run on `STEM_RUNS_ON_SPACES` past the top or the bottom. PURE."""
+    h, w = ink.shape
+    x0, y0, x1, y1 = (int(round(float(v))) for v in area)
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
+    out = np.zeros(ink.shape, dtype=bool)
+    if x1 - x0 < 2 or y1 - y0 < 1:
+        return out
+    pad = int(round(LETTER_PAST_BOX_SPACES * sp))
+    on = int(round(STEM_RUNS_ON_SPACES * sp))
+    lo, hi = max(0, x0 - 1 - pad), min(w, x1 + 1 + pad)
+    for y in range(y0, y1):
+        row = ink[y, lo:hi]
+        for a, b in _runs(row):
+            if (a == 0 and x0 > 0) or (b == row.size and x1 < w):
+                continue                                  # runs on past the box and past the letter's allowance: a beam's or a stroke's, not a letter's
+            out[y, lo + a:lo + b] = True
+    # a stem crossing the box: a column run that runs on a full space past the top or the bottom of the box is the note's
+    for x in range(lo, hi):
+        for ya, yb in _runs(ink[:, x]):
+            if yb <= y0 or ya >= y1:
+                continue
+            if ya <= y0 - on or yb >= y1 + on:
+                out[max(ya, y0):min(yb, y1), x] = False
+    return out & ink

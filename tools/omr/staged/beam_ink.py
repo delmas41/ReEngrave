@@ -536,6 +536,13 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
         owner = str(d.get("owner") or "?")
         if owner in WORD_OWNERS and d.get("unit") == "area" and getattr(r, "frame", "") == "page" \
                 and isinstance(r.value, (list, tuple)) and len(r.value) == 4 and not d.get("page_strokes"):
+            runs = d.get("letter_ink_runs")
+            if runs is not None:               # ROADMAP 2.407 r2: the word claim holds its letters by ink and saved them: read the claim's own ink
+                for y, xa, xb in runs:
+                    if 0 <= y < shape[0]:
+                        out[y, max(0, xa):min(shape[1], xb)] = True
+                by_owner[owner + ":ink"] = by_owner.get(owner + ":ink", 0) + 1
+                continue
             words.append([float(v) for v in r.value])
             by_owner[owner + ":area"] = by_owner.get(owner + ":area", 0) + 1
             continue
@@ -562,23 +569,11 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
     return out, by_owner, words
 
 
-#: ROADMAP 2.407 (flag `OMR_WORD_LETTER_MAY_PASS_ITS_BOX`, built OFF): a printed letter's last pixels may stand a little past the OCR rectangle; a beam or stem
-#: runs on far past it. The word's own ink is taken to this far (spaces) past each edge -- measured on Litolff p13 "ff" (letter pixels 1-2 px past the box,
-#: the beam 14 px; 2..8 px all read the same), NOT on a second plate: CONVENTION ASSUMED, falsified by a beam that ends within this of a word's box
-WORD_LETTER_PASS_SPACES = 0.25
-ENV_PASS = "OMR_WORD_LETTER_MAY_PASS_ITS_BOX"
-
-
-def word_letter_pass_enabled() -> bool:
-    """`OMR_WORD_LETTER_MAY_PASS_ITS_BOX` (ROADMAP 2.407), default OFF."""
-    return os.environ.get(ENV_PASS, "").strip().lower() in ("1", "true", "yes", "on")
-
-
-def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]], pass_px: int = 0) -> np.ndarray:
+def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.ndarray:
     """The ink of the words and dynamic letters a page-wide word claim holds by its AREA (no page strokes named): inside the area, the ink of every row
     run that lies wholly inside it. A box is where to look; a beam or a slur running through the area runs on past its edge, so its rows are not the
-    letters' (Sean 2026-11-18: claim only the ink). `pass_px` (2.407): a run that runs on past an edge by no more than this is the word's own (a letter's
-    last pixels stand a little past the OCR box; a beam runs on far past it), so a letter is held whole and never left behind as band ink. Pure."""
+    letters' (Sean 2026-11-18: claim only the ink). A dynamic's claim that saved its own letter ink (`letter_ink_runs`, ROADMAP 2.407 r2) is read from
+    those runs instead (`_claimed_mask`). Pure."""
     out = np.zeros(ink.shape, dtype=bool)
     h, w = ink.shape
     for a in areas:
@@ -586,12 +581,12 @@ def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]], pass_px:
         x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
         if x1 - x0 < 2 or y1 - y0 < 1:
             continue
-        lo, hi = max(0, x0 - 1 - pass_px), min(w, x1 + 1 + pass_px)
+        lo, hi = max(0, x0 - 1), min(w, x1 + 1)
         for y in range(y0, y1):
             row = ink[y, lo:hi]
             for a_, b_ in _runs(row):
                 if (a_ == 0 and x0 > 0) or (b_ == row.size and x1 < w):
-                    continue                     # the run runs on past the area's edge (and past the letter's allowance): not a letter's
+                    continue                     # the run runs on past the area's edge: not a letter's
                 out[y, lo + a_:lo + b_] = True
     return out & ink
 
@@ -651,7 +646,7 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
     ink = canvas == 0
     claimed, by_owner, word_areas = _claimed_mask(log, sub, page_map, ink.shape)
     if word_areas:
-        claimed |= letters_in_areas(ink, word_areas, int(round(WORD_LETTER_PASS_SPACES * float(page_map.sp))) if word_letter_pass_enabled() else 0)
+        claimed |= letters_in_areas(ink, word_areas)
     binary = getattr(getattr(pws, "page", None), "binary", None)
     raw = (binary == 0) if binary is not None and getattr(binary, "shape", None) == ink.shape else None
     page = prepare(ink, float(page_map.sp), claimed, raw=raw)

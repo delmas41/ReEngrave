@@ -31,5 +31,31 @@
   ]
  },
  "end_y": 2506,
- "judged": "none: the print (one beam over the three stems; the f touches it)"
+ "judged": "none: the print (one beam over the three stems; the f touches it)",
+ "second": {
+  "what": "Litolff p13, the 'ff' of cell 1/8 (glyph/13/1/8/8/*): a note stem runs down through the box into the f",
+  "origin": [
+   1500,
+   3300
+  ],
+  "shape": [
+   130,
+   200
+  ],
+  "word_area_page_px": [
+   1558,
+   3327,
+   1623,
+   3393
+  ],
+  "word_area_from": "the saved 'word' claim obs:120586 of the 2.407 r1 ON gather (page px)",
+  "stem_core_page_px": [
+   1607,
+   1610
+  ],
+  "stem_rows": [
+   3328,
+   3337
+  ]
+ }
 }
