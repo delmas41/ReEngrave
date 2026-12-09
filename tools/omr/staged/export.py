@@ -2268,6 +2268,13 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 "stage": "ADJUDICATE", "rule": "quarter_rest_boxed_as_other", "quantity": Q.UNBOXED_INK_IS_A_REST,
                 "candidates": [{"value": v["value"], "support": 1.0}, {"value": "not_a_rest", "support": 0.0}],
                 "chosen": {"value": v["value"]}}
+        # ROADMAP 2.405 (OMR_EIGHTH_REST_TALL_TAIL): an eighth rest whose tail stands above the 0.92 column cap is written GUESSED
+        # (blue) -- the cap was fitted on our two plates, so lifting it may only narrow.
+        if ((v.get("detail") or {}).get("tall_tail") or {}).get("guessed"):
+            cell.detections[-1]["guess"] = {
+                "stage": "ADJUDICATE", "rule": "eighth_rest_tall_tail", "quantity": Q.UNBOXED_INK_IS_A_REST,
+                "candidates": [{"value": v["value"], "support": 1.0}, {"value": "not_a_rest", "support": 0.0}],
+                "chosen": {"value": v["value"]}}
         if relocated is not None:
             relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
         if fates is not None:

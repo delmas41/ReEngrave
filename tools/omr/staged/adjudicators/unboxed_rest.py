@@ -140,6 +140,20 @@ def rest_boxed_as_other_enabled() -> bool:
     return os.environ.get(REST_BOXED_AS_OTHER_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+EIGHTH_REST_TALL_TAIL_ENV = "OMR_EIGHTH_REST_TALL_TAIL"
+
+
+def eighth_rest_tall_tail_enabled() -> bool:
+    """`OMR_EIGHTH_REST_TALL_TAIL` (ROADMAP 2.405), default OFF; "1"/"true"/"yes"/"on" turns it on.
+
+    An eighth rest whose ONE tail stroke stands nearly the mark's whole height (a thick scan: a bulb at the top left, a stroke
+    down to the right) is still an eighth rest -- every other window holds, no vertical stroke stands on its left. With this
+    on, the 0.92 cap on the tallest column no longer refuses it; it is decided `eighth` and written GUESSED (blue), because
+    the cap was fitted on our two plates and so may only narrow (CLAUDE.md §4)."""
+    import os
+    return os.environ.get(EIGHTH_REST_TALL_TAIL_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 def eighth_rest_shaped(d: Dict[str, Any]) -> bool:
     """Does this `Q.UNBOXED_REST_SHAPE` row (coverage aside) read as an eighth
     rest on its own shape and place? The same windows and refusals the 2.99
@@ -556,6 +570,20 @@ def adjudicate_unboxed_ink_is_a_rest(ev: Evidence) -> Ruling:
                    detail=detail),
             *M.tightest(_eighth_slacks(w, h, step, mass_y, col, prof)),
             _MIXED, _SHAPE_BAND, ("eighth",))
+    # ROADMAP 2.405: the tall tail. Every other eighth window holds; only the cap on the tallest column (0.92) refuses. The cap
+    # is no boundary of the mark: 6.6% of the detector's own standing rest8th boxes in these windows stand above it.
+    if (eighth_rest_tall_tail_enabled() and col > EIGHTH_MAX_COLUMN_SHARE
+            and EIGHTH_WIDTH_SPACES[0] <= w <= EIGHTH_WIDTH_SPACES[1]
+            and EIGHTH_HEIGHT_SPACES[0] <= h <= EIGHTH_HEIGHT_SPACES[1]
+            and EIGHTH_STEP[0] <= step <= EIGHTH_STEP[1]
+            and mass_y <= EIGHTH_MAX_MASS_Y
+            and max(prof[:2]) <= EIGHTH_LEFT_BINS_MAX):
+        rest = [s for s in _eighth_slacks(w, h, step, mass_y, col, prof) if s[0] != "max_column_share"]
+        return _margin(
+            Ruling(value="eighth", reason="rest8th_shape", used=used,
+                   detail={**detail, "tall_tail": {"guessed": True, "max_column_share": col,
+                                                   "cap": EIGHTH_MAX_COLUMN_SHARE}}),
+            *M.tightest(rest), _MIXED, _SHAPE_BAND, ("eighth",))
     head = d.get("right_head")
     if quarter and head and head.get("dx_spaces") is not None \
             and head["dx_spaces"] <= QUARTER_HEAD_BESIDE_SPACES \
