@@ -614,6 +614,8 @@ def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     v, seen = dur, set()
     while v is not None and v["id"] not in seen:
         seen.add(v["id"])
+        if (v.get("detail") or {}).get("head_ink_guess_withdrawn"):
+            return None            # ROADMAP 2.409 (`OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES`): the stem's decided value settled this head's white-inside guess
         g = (v.get("detail") or {}).get("head_ink_guess")
         if g:
             # Sean 2026-10-28 (m2 tiles): `not_one_head` stays on the record (filed under the head's identity, never duration: a

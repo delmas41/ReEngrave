@@ -839,7 +839,8 @@ def share_stem_value(log: Log, subject: Subject,
         considered=(own.id, stem_value.id), used=(own.id, stem_value.id),
         basis=(own.id, stem_value.id),
         detail={"was": was, "stem": value.get("stem"),
-                "stem_value_reason": stem_value.reason},
+                "stem_value_reason": stem_value.reason,
+                **({"head_ink_guess_withdrawn": True} if own.outcome is Outcome.DECIDED and _same_value(own.value, value) else {})},
         supersedes=own.id, single_pass_revision=True)
     return [log.record(out)]
 
