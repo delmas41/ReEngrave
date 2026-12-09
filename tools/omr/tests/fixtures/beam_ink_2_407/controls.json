@@ -1,0 +1,35 @@
+{
+ "what": "Litolff p13 (master cell map page canvas), the 'ff' under the beamed chord at cell 1/2; crop origin (x,y) page px",
+ "origin": [
+  1500,
+  2440
+ ],
+ "shape": [
+  160,
+  200
+ ],
+ "sp": 15.75,
+ "word_area_page_px": [
+  1558,
+  2501,
+  1622,
+  2554
+ ],
+ "word_area_from": "union of the two dynamicF detector boxes 13/1/2/8/0 and /7 (the word claim's own area is not saved with the 2.402 r4 record)",
+ "stems_page_px": {
+  "left": [
+   1572,
+   1576
+  ],
+  "middle": [
+   1603,
+   1608
+  ],
+  "right": [
+   1634,
+   1639
+  ]
+ },
+ "end_y": 2506,
+ "judged": "none: the print (one beam over the three stems; the f touches it)"
+}
