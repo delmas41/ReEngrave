@@ -194,6 +194,14 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
         return y
     gap_max = max(1, int(round(TIP_GAP_SPACES * page.sp)))
     cap = int(round(TIP_WALK_MAX_SPACES * page.sp))
+    # the stroke's end, brought back from the cell's frame, can stand a pixel or two out in the paper past the stem's last ink: start on the stem's own
+    # ink (the nearest inked row inward, within a tip gap), so the walk never begins by crossing paper toward a mark beyond the tip
+    if not cols[y].any():
+        for k in range(1, gap_max + 2):
+            yy = y - outward * k
+            if 0 <= yy < h and cols[yy].any():
+                y = yy
+                break
     last = _walk(page, cols, y, outward, cap, gap_max)
     # the tip is the outer edge of the beams the stem meets: once the walk has met band ink, it ends where the band ends and no further band follows
     # within a level's gap -- ink beyond the outer beam (a letter, a hairpin touching it) is another mark's, not the stem's

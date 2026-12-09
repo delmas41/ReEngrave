@@ -1118,6 +1118,78 @@
    }
   },
   {
+   "key": "glyph/4/1/2/13/7",
+   "plate": "litolff",
+   "cell_x": [
+    825.0,
+    863.0
+   ],
+   "cell_y": 925.0,
+   "end": "bottom",
+   "truth": 1,
+   "who": "the print (one beam under three chords, the bar's sum; the lane's crop)",
+   "src": "tip_past_the_stem",
+   "crop": "glyph_4_1_2_13_7",
+   "shape": [
+    189,
+    289
+   ],
+   "origin": [
+    2287,
+    2439
+   ],
+   "stem_x": [
+    141.94,
+    147.92
+   ],
+   "end_y": 94.69,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 5370,
+    "pitch_columns": 723,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "glyph/4/1/2/13/9",
+   "plate": "litolff",
+   "cell_x": [
+    675.0,
+    725.0
+   ],
+   "cell_y": 912.0,
+   "end": "bottom",
+   "truth": 1,
+   "who": "the print (one beam under three chords, the bar's sum; the lane's crop)",
+   "src": "tip_past_the_stem",
+   "crop": "glyph_4_1_2_13_9",
+   "shape": [
+    189,
+    291
+   ],
+   "origin": [
+    2263,
+    2437
+   ],
+   "stem_x": [
+    142.31,
+    150.19
+   ],
+   "end_y": 94.64,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 5370,
+    "pitch_columns": 723,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
    "key": "glyph/0/0/0/4/9",
    "plate": "brahms",
    "cell_x": [

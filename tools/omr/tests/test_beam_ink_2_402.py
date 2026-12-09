@@ -46,7 +46,7 @@ def read(key: str):
 
 
 def test_the_fixture_is_whole():
-    assert len(CONTROLS) == 34
+    assert len(CONTROLS) == 36
     assert all(CONTROLS[k]["truth"] == 2 for k in SIXTEENTHS)
     assert all(CONTROLS[k]["page_measure"]["t_how"] == "measured" for k in CONTROLS)
 
