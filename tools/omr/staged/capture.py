@@ -989,6 +989,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_PAGE_TREMOLO": ("staged/page_tremolo.py", "gather_page_tremolo"),
     # ROADMAP 2.285: the page map's strokes and the detector's boxes (no raster of its own).
     "CV_PAGE_ACCIDENTAL_INK": None,
+    # ROADMAP 2.404 r2: the page map's strokes, the detector's accidental / notehead boxes, the page head read and the position rows' shape (no raster of its own).
+    "CV_NOT_A_NOTE_FIRST": None,
     # ROADMAP 2.240 step 2: no raster of its own (the page marks, staff lines, ledger / stem rows, traces and wedges).
     "CV_PAGE_OWNER": None,
     "CV_PAGE_SPANS": None,

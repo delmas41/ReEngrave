@@ -124,6 +124,9 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_page_claim_boxes": lambda c: _m("page_claim_names", "gather_page_claim_boxes")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
     "gather_page_tremolo": lambda c: _m("page_tremolo", "gather_page_tremolo")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
     "gather_page_accidental_ink": lambda c: _m("page_accidental_ink", "gather_page_accidental_ink")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, progress=c.progress),
+    # ROADMAP 2.404 r2 (flag OMR_NOT_A_NOTE_CLAIMS_FIRST, default ON): a BOXED accidental's own ink, claimed after the unboxed ones and before the page head claim
+    "gather_not_a_note_first": lambda c: _m("not_a_note_first", "gather_not_a_note_first")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, c.one_heads,
+                                                                                          progress=c.progress),
     "file_one_claims": lambda c: _m("page_heads", "file_one_claims")(c.log, c.pws, c.one_heads, progress=c.progress),
     "gather_page_stems": lambda c: _m("page_stems", "gather_page_stems")(c.log, c.pws, c.cells, c.local, c.page_map, c.one_heads, c.detections, progress=c.progress),
     "gather_page_beams": lambda c: _m("page_beams", "gather_page_beams")(c.log, c.pws, c.cells, c.local, c.page_map, c.detections, progress=c.progress),
