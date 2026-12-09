@@ -27,6 +27,14 @@ WHAT THIS DOES.
   tip window's stroke walk; a reading that cannot tell narrows, never answers; no reading row (a record gathered without the flag) leaves the count
   as it was.
 
+ROUND 5 (the staff line is never the beam; a stem a hair short still reaches its beam; a tip beside ink on a line cannot tell): the beam's own ink is read
+against the staff lines LOCALLY (`staff_line_rows`: the rows the eraser took, bridged across a beam or head, at each x). A beam lying ON a line gets back
+the ink the eraser took from it, never the line itself (a bare line stays out) and never where a beam already stands beside the line; a line a beam only
+touches is taken out of the band ink where one beam is left (Litolff 6/1/9/9: line and beam one 22 px run). A stem cut by the line the eraser took is read
+through the line rows it crosses. A stem that stops a hair of paper short of a beam that also runs on beside its tip reaches it (Sean's eighth, Litolff
+2/1/7/13: was a decided quarter). Where no band is found beside a stem's tip but the render holds, beside it, ink on a staff line that is more than the line,
+the tip says "cannot tell" (narrowed 0-1), never "no beam" (rule 8). Code + real-crop controls only; no page read.
+
 CONVENTION ASSUMED: beams of one plate share one thickness and one level pitch (Gould: 0.5 sp thick, 0.25 sp apart); a beam is straight. WHAT WOULD
 FALSIFY IT: a plate whose beams thin toward their ends, or levels at uneven pitch. NOT CONFIRMED beyond Litolff and Breitkopf.
 """
@@ -65,12 +73,37 @@ STACK_DEPTH_SPACES = 3.2
 LEVEL_MIN_SHARE = 0.8
 #: a run's thickness is n levels when it lies within this of n * pitch - (pitch - thickness); otherwise it is open between the two n it lies between
 LEVEL_TOL_SPACES = 0.2
-#: the ink the staff eraser took from a beam lying on a line is given back where the page render's vertical run is this tall (a bare line is ~0.15 sp,
-#: a beam >= 0.5 sp) and no taller than a fused triple beam with its line (a barline or a stem is taller)
+#: the ink the staff eraser took from a beam lying ON a staff line is given back (round 5): the line rows are the eraser's own -- a level run of at least
+#: `LINE_RUN_SPACES` the page render has and the page canvas lacks, bridged across the gaps (a beam, a head) up to `LINE_BRIDGE_SPACES`, a row either side --
+#: and only where the canvas holds beam ink touching the line and NO such ink already stands as a beam beside it (a beam that stands by itself beside a
+#: line keeps the line out); the whole stood no taller than a fused triple beam with its line (a barline or a stem is taller)
+LINE_RUN_SPACES = 0.8
+LINE_BRIDGE_SPACES = 10.0
+LINE_PAD_ROWS = 0
 RESTORE_MIN_SPACES = 0.35
 RESTORE_MAX_SPACES = 2.6
+#: a beam stands as a beam where its ink is at least this share of the page's own single-beam thickness (measured on the page's beams clear of any line;
+#: the convention stands where it shows none); Litolff's beams 0.64-0.70 sp, Brahms 0.51-0.66
+BEAM_STANDS_SHARE = 0.85
+#: ... and a line is taken out of a run only where what is left is one beam's thickness: no more than this many single beams (a head's ink beside the line is not)
+BEAM_ONE_MAX_BEAMS = 1.35
+#: ... and at least this share of it (a line is taken out of a beam only where the beam is left whole)
+LINE_OUT_SHARE = 0.85
+#: the page's own beam thickness is read from band runs between these (spaces), at least `FLOOR_MIN_COLUMNS` of them
+FLOOR_RUN_SPACES = (0.4, 1.0)
+FLOOR_MIN_COLUMNS = 40
+#: a stem tip with no band beside it says "cannot tell" where the page render holds ink in the beam's rows beside the stem that the canvas lacks and
+#: that is taller than the bare staff line (a beam lying on a line, thinned by the eraser): this much taller than the line's own thickness (spaces)
+ON_LINE_EXTRA_SPACES = 0.2
+#: ... in at least this many of the side columns
+ON_LINE_MIN_COLUMNS = 3
 #: a bare stem tip reaches a band across at most this much paper (a hair: Litolff's stems stop ~0.3 sp short of the beam)
 HAIR_GAP_SPACES = 0.45
+#: the band over a stem that stops short of it is looked for this far either side of the stem's ink (the stem's box and the page's differ by a few px, and
+#: a beam's end is ragged)
+HAIR_SIDE_SPACES = 0.25
+#: ... and it is a band there only if it stands this share of the page's beam thick (a beam's end is cut slantwise; a slur or hairpin arm is thinner)
+HAIR_BAND_SHARE = 0.6
 #: a band joins a stem where ink runs on from the band's inner edge toward the heads at least this far
 STEM_FROM_BAND_SPACES = 1.0
 #: a band that joins ONE stem and reaches no farther from it than this is a flag (a fractional beam is never the outer level: the outer beam spans the group)
@@ -116,34 +149,118 @@ class Page:
     stems_of: Dict[Tuple[int, int], List[float]] = field(default_factory=dict, repr=False)   # (band label, inward) -> the stems it joins (cache)
     slices: Optional[List[Any]] = field(default=None, repr=False)       # the bands' bounding slices (cache)
     band_all: Optional[np.ndarray] = field(default=None, repr=False)    # band ink with the claimed ink left in (only to ask whether claimed ink could hide a beam)
+    raw: Optional[np.ndarray] = field(default=None, repr=False)         # the page render (round 5; None: no render, no line to tell from a beam)
+    lines: Optional[np.ndarray] = field(default=None, repr=False)       # the staff line rows, locally (`staff_line_rows`)
+    floor_px: Optional[float] = None                                    # the thinnest ink that stands as a beam on this page
 
 
-def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float) -> np.ndarray:
-    """The staff-erased canvas with the ink the eraser took from a beam lying ON a staff line given back: a pixel of the page render that stands in a
-    vertical run of ink at least `RESTORE_MIN_SPACES` and at most `RESTORE_MAX_SPACES` tall (a beam with the line it lies on; never a bare line, which
-    is thinner, nor a barline or a stem, which are taller). Pure."""
-    from scipy import ndimage
+def staff_line_rows(ink: np.ndarray, raw: np.ndarray, sp: float) -> np.ndarray:
+    """The rows the staff lines occupy, LOCALLY (each at its own x): what the eraser took out -- ink the page render has that the page canvas lacks,
+    in level runs of at least `LINE_RUN_SPACES` -- bridged across the gaps a beam or a head leaves in it (at most `LINE_BRIDGE_SPACES`), a row either
+    side. Measured off the ink, never a staff-wide value (a scanned staff tilts and ~1 px decides). Pure."""
+    import cv2
+    gone = (np.asarray(raw, dtype=bool) & ~np.asarray(ink, dtype=bool)).astype(np.uint8)
+    k = max(3, int(round(LINE_RUN_SPACES * sp)))
+    lines = cv2.morphologyEx(gone, cv2.MORPH_OPEN, np.ones((1, k), np.uint8))
+    if not lines.any():
+        return np.zeros(gone.shape, dtype=bool)
+    lines = cv2.dilate(lines, np.ones((2 * LINE_PAD_ROWS + 1, 1), np.uint8))
+    lines = cv2.morphologyEx(lines, cv2.MORPH_CLOSE, np.ones((1, max(3, int(round(LINE_BRIDGE_SPACES * sp)))), np.uint8))
+    return lines.astype(bool)
+
+
+def _page_beam_floor(ink: np.ndarray, lines: np.ndarray, sp: float, t: Optional[float] = None) -> float:
+    """The thinnest ink (px) that stands as a beam on this page: `BEAM_STANDS_SHARE` of the page's single-beam thickness `t` (spaces; the page's own
+    measure, `measure_page`, when the caller has it), else read here from the vertical runs of long horizontal ink clear of every staff line (their
+    upper quartile: a slur or a hairpin arm is thinner than a beam, a fused double thicker); the convention stands where there are too few."""
+    if t is None:
+        run = max(2, int(round(ROW_RUN_MIN_SPACES * sp)))
+        band = _row_runs_at_least(ink, run)
+        clear = band & ~_grow_rows(lines, int(round(0.3 * sp)))
+        tt = np.ascontiguousarray(clear.T)
+        pad = np.zeros((tt.shape[0], 1), np.int8)
+        d = np.diff(np.concatenate([pad, tt.astype(np.int8), pad], axis=1), axis=1)
+        st, en = np.argwhere(d == 1), np.argwhere(d == -1)
+        heights = (en[:, 1] - st[:, 1]) / float(sp) if len(st) == len(en) else np.array([])
+        lo, hi = FLOOR_RUN_SPACES
+        heights = heights[(heights >= lo) & (heights <= hi)]
+        t = float(np.percentile(heights, 75)) if heights.size >= FLOOR_MIN_COLUMNS else CONVENTION_THICKNESS_SPACES
+    return BEAM_STANDS_SHARE * float(t) * sp
+
+
+def _grow_rows(a: np.ndarray, n: int) -> np.ndarray:
+    import cv2
+    return cv2.dilate(a.astype(np.uint8), np.ones((2 * max(1, n) + 1, 1), np.uint8)).astype(bool)
+
+
+def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float, lines: Optional[np.ndarray] = None, floor: Optional[float] = None
+                     ) -> Tuple[np.ndarray, np.ndarray]:
+    """(ink, band_ink): the staff-erased canvas with the ink the eraser took from a beam lying ON a staff line given back, and the same canvas with the
+    staff line taken out of any beam it only TOUCHES. Pure; the render `raw`, the rows of the staff lines `lines` (`staff_line_rows`) and the thinnest
+    ink that stands as a beam `floor` (px) are measured on the page when not given.
+
+    A beam that lies ON a line gets back the ink the eraser took from it -- never the line itself, and never a line a beam only touches.
+      * GIVEN BACK: a vertical run of the page render, `RESTORE_MIN_SPACES` .. `RESTORE_MAX_SPACES` tall, that holds line rows and ALSO ink beyond them
+        (a bare line is no taller than its own rows: never given back), unless the canvas already holds ink beyond the line rows that stands as a beam by
+        itself (a beam standing beside the line keeps the line out).
+      * TAKEN OUT of the band ink: where the canvas run holds line rows the eraser left (a beam hung from a line, line and beam one run), those rows when
+        what is left still stands as a beam; where it does not, the beam lies on the line and the run stays whole. The returned `ink` keeps those rows
+        (a stem is read through them); only `band_ink` loses them."""
+    ink = np.asarray(ink, dtype=bool)
     raw = np.asarray(raw, dtype=bool)
+    if lines is None:
+        lines = staff_line_rows(ink, raw, sp)
+    if floor is None:
+        floor = _page_beam_floor(ink, lines, sp)
     lo = max(2, int(round(RESTORE_MIN_SPACES * sp)))
     hi = max(lo + 1, int(round(RESTORE_MAX_SPACES * sp)))
-    thick = ndimage.binary_opening(raw, structure=np.ones((lo, 1), dtype=bool))
-    tall = ndimage.binary_opening(raw, structure=np.ones((hi, 1), dtype=bool))
-    return np.asarray(ink, dtype=bool) | (thick & ~tall)
+    out = ink.copy()
+    for x in np.flatnonzero((lines & raw & ~ink).any(axis=0)).tolist():
+        cr, ci, cl = raw[:, x], ink[:, x], lines[:, x]
+        for a, b in _runs(cr):
+            if not (lo <= b - a <= hi):
+                continue
+            on_line = cl[a:b]
+            if not on_line.any() or on_line.all():
+                continue                                       # no line in it, or a bare line (nothing beyond its own rows)
+            if any(e - s_ >= floor for s_, e in _runs(ci[a:b] & ~on_line)):
+                continue                                       # a beam already stands beside the line: the line stays out
+            out[a:b, x] |= cr[a:b]
+    band = out.copy()
+    t_px = floor / BEAM_STANDS_SHARE
+    ceil, floor_out = t_px * BEAM_ONE_MAX_BEAMS, t_px * LINE_OUT_SHARE
+    for x in np.flatnonzero((lines & out).any(axis=0)).tolist():
+        co, cl = out[:, x], lines[:, x]
+        for a, b in _runs(co):
+            seg = cl[a:b]
+            if not seg.any():
+                continue
+            if any(floor_out <= e - s_ <= ceil for s_, e in _runs(~seg)):
+                band[a:b, x] &= ~seg
+    return out, band
 
 
-def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None) -> Page:
+def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None, t: Optional[float] = None) -> Page:
     """The page's band ink. Pure. `ink` bool page px (True = ink, the staff-erased canvas); `claimed` bool, same shape, or None; `raw` the page render
-    (bool), when given the beams the eraser thinned on staff lines are given back (`restore_on_lines`)."""
+    (bool), when given the beams the eraser thinned on staff lines are given back and the line a beam only touches is kept out (`restore_on_lines`);
+    `t` the page's single-beam thickness (spaces), when known (`measure_page`): what stands as a beam is read against it."""
     from scipy import ndimage
     ink = np.asarray(ink, dtype=bool)
+    src = ink
+    lines = None
+    floor = None
     if raw is not None:
-        ink = restore_on_lines(ink, raw, sp)
+        raw = np.asarray(raw, dtype=bool)
+        lines = staff_line_rows(ink, raw, sp)
+        floor = _page_beam_floor(ink, lines, sp, t)
+        ink, src = restore_on_lines(ink, raw, sp, lines, floor)
     cl = np.zeros_like(ink) if claimed is None else (np.asarray(claimed, dtype=bool) & ink)
     run = max(2, int(round(ROW_RUN_MIN_SPACES * sp)))
-    band = _row_runs_at_least(ink & ~cl, run)
+    band = _row_runs_at_least(src & ~cl, run)
     labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
-    band_all = _row_runs_at_least(ink, run) if cl.any() else None
-    return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n), band_all=band_all)
+    band_all = _row_runs_at_least(src, run) if cl.any() else None
+    return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n), band_all=band_all,
+                raw=raw, lines=lines, floor_px=floor)
 
 
 def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
@@ -183,6 +300,22 @@ def _band_beside(page: Page, x0: int, x1: int, y: int) -> bool:
     return bool(page.band[r0:r1, a:b].any())
 
 
+def _through_lines(cols: np.ndarray, lines: np.ndarray, gap_max: int) -> np.ndarray:
+    """The stem's columns with the staff-line rows it crosses read as stem: the eraser takes the line and a hair either side (a stem is cut there), so
+    where ink runs on across a stretch of line rows (within a tip gap before it and after it) the stretch is the stem's own. A stem that ENDS at a line
+    is not carried across it: nothing is read past the last ink."""
+    here = lines.any(axis=1)
+    if not here.any():
+        return cols
+    out = cols.copy()
+    stem = cols.any(axis=1)
+    n = stem.shape[0]
+    for a, b in _runs(here):
+        if stem[max(0, a - gap_max - 1):a].any() and stem[b:min(n, b + gap_max + 1)].any():
+            out[a:b] = True
+    return out
+
+
 def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
     """The row of the stem's last ink outward of the stroke's end: the stem's own columns (a pixel of slack each side: the cell's frame and the page's
     differ by about one) followed across ink (paper of at most `TIP_GAP_SPACES`). A BARE tip -- no band beside it -- that stops a hair of paper short of
@@ -193,6 +326,8 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
     if cols.shape[1] == 0:
         return y
     gap_max = max(1, int(round(TIP_GAP_SPACES * page.sp)))
+    if page.lines is not None:
+        cols = _through_lines(cols, page.lines[:, max(0, x0 - 1):min(w, x1 + 2)], gap_max)
     cap = int(round(TIP_WALK_MAX_SPACES * page.sp))
     # the stroke's end, brought back from the cell's frame, can stand a pixel or two out in the paper past the stem's last ink: start on the stem's own
     # ink (the nearest inked row inward, within a tip gap), so the walk never begins by crossing paper toward a mark beyond the tip
@@ -203,6 +338,22 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
                 y = yy
                 break
     last = _walk(page, cols, y, outward, cap, gap_max)
+    pad = max(1, int(round(HAIR_SIDE_SPACES * page.sp)))
+    band_cols = page.band[:, max(0, x0 - pad):min(w, x1 + pad + 1)]
+    hair = int(round(HAIR_GAP_SPACES * page.sp))
+    # a stem that stops a hair of paper short of a band standing right over its own columns reaches that band, whether or not the band also runs on beside
+    # the tip (a sloped beam passes beside a stem that stops short of it: Litolff 2/1/7/13, 3 px of paper): the tip is that band's outer edge
+    lo_r, hi_r = max(0, last - 2), min(h, last + 3)
+    if not band_cols[lo_r:hi_r].any():
+        for k in range(1, hair + 1):
+            yy = last + outward * k
+            if not (0 <= yy < h):
+                break
+            if band_cols[yy].any():
+                run = _walk(page, band_cols, yy, outward, cap, 0)
+                if (abs(run - yy) + 1) / page.sp >= HAIR_BAND_SHARE * page.t:
+                    return _walk(page, cols, run, outward, cap, gap_max)
+                break
     # the tip is the outer edge of the beams the stem meets: once the walk has met band ink, it ends where the band ends and no further band follows
     # within a level's gap -- ink beyond the outer beam (a letter, a hairpin touching it) is another mark's, not the stem's
     seen, stack_gap = None, int(round(STACK_GAP_SPACES * page.sp))
@@ -214,17 +365,6 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
             seen = yy
     if seen is not None:
         return seen
-    band_cols = page.band[:, max(0, x0 - 1):min(w, x1 + 2)]
-    hair = int(round(HAIR_GAP_SPACES * page.sp))
-    for k in range(1, hair + 1):
-        yy = last + outward * k
-        if not (0 <= yy < h):
-            break
-        if band_cols[yy].any():
-            run = _walk(page, band_cols, yy, outward, cap, 0)
-            if (abs(run - yy) + 1) / page.sp >= LEVEL_MIN_SHARE * page.t:
-                return _walk(page, cols, run, outward, cap, gap_max)
-            break
     return last
 
 
@@ -429,6 +569,33 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int, stem_x: float = 
     return out
 
 
+def _ink_on_line_at_tip(page: Page, left: Sequence[int], right: Sequence[int], tip: int, inward: int) -> bool:
+    """Beside the stem's tip, in the rows a beam there would fill, the page render holds a vertical run through staff-line rows that stands out beyond
+    the line's own rows by `ON_LINE_EXTRA_SPACES`, in at least `ON_LINE_MIN_COLUMNS` columns: ink lying on a line that is more than the line. Measured off
+    the render against the line rows at those columns. False when the page has no render."""
+    if page.raw is None or page.lines is None:
+        return False
+    sp = page.sp
+    h, w = page.raw.shape
+    r0, r1 = (tip - int(FIRST_OUTER_SPACES * sp), tip + int(STACK_DEPTH_SPACES * sp)) if inward > 0 else (tip - int(STACK_DEPTH_SPACES * sp), tip + int(FIRST_OUTER_SPACES * sp))
+    r0, r1 = max(0, r0), min(h, r1 + 1)
+    extra = max(1, int(round(ON_LINE_EXTRA_SPACES * sp)))
+    lo, hi = max(2, int(round(RESTORE_MIN_SPACES * sp))), int(round(RESTORE_MAX_SPACES * sp))
+    n = 0
+    for x in list(left) + list(right):
+        if not (0 <= x < w):
+            continue
+        cr, cl = page.raw[:, x], page.lines[:, x]
+        for a, b in _runs(cr):
+            if b <= r0 or a >= r1 or not (lo <= b - a <= hi):
+                continue
+            on = cl[a:b]
+            if on.any() and int((~on).sum()) >= extra:
+                n += 1
+                break
+    return n >= ON_LINE_MIN_COLUMNS
+
+
 def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[str, Any]:
     """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
     `end`: "top" (the tip is the top end: stem up) or "bottom". Returns {"state": read | narrowed, "certain", "possible", "why", "tip_y", "L", "R"}."""
@@ -458,6 +625,10 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[s
             held = max(_share(left), _share(right)) >= SIDE_FULL_SHARE
         if held:
             res.update(state="narrowed", certain=0, possible=1, why="claimed_ink_at_tip")
+        elif _ink_on_line_at_tip(page, left, right, tip, inward):
+            # the page render holds, beside the stem's tip, ink on a staff line that is more than the line (a beam lying on the line, thinned by the
+            # eraser) and no band stands: that is "cannot tell", never "no beam" (rule 8)
+            res.update(state="narrowed", certain=0, possible=1, why="ink_on_staff_line_at_tip")
         else:
             res.update(state="read", certain=0, possible=0, why="no_band_at_tip")
         return res
@@ -641,9 +812,15 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         claimed |= letters_in_areas(ink, word_areas)
     binary = getattr(getattr(pws, "page", None), "binary", None)
     raw = (binary == 0) if binary is not None and getattr(binary, "shape", None) == ink.shape else None
-    page = prepare(ink, float(page_map.sp), claimed, raw=raw)
     ends = stem_ends(log, cells, local)
-    meas = measure_page(page, [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends])
+    both = [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends]
+    page = prepare(ink, float(page_map.sp), claimed)
+    if raw is not None:
+        # round 5: what stands as a beam on this page is read against the page's own beam thickness, measured first on the canvas as it stands; the render
+        # then gives back the beams the eraser thinned on a line and keeps a line a beam only touches out of the band (`restore_on_lines`)
+        t0 = measure_page(page, both).get("t") if both else None
+        page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0)
+    meas = measure_page(page, both)
     cache: Dict[Tuple[int, int, int, str], Dict[str, Any]] = {}
     bands: Dict[int, List[List[str]]] = {}
     states: Dict[str, int] = {}

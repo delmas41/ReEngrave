@@ -40,13 +40,13 @@ def read(key: str):
     h, w = c["shape"]
     ink = np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool)
     raw = np.unpackbits(CROPS[c["crop"] + "_raw"], axis=1)[:, :w].astype(bool)
-    page = BI.prepare(ink, c["sp"], raw=raw)
+    page = BI.prepare(ink, c["sp"], raw=raw, t=c["page_measure"]["t"])         # what stands as a beam is read against the page's measured beam
     page.t, page.p = c["page_measure"]["t"], c["page_measure"]["p"]
     return BI.read_end(page, c["stem_x"][0], c["stem_x"][1], c["end_y"], c["end"])
 
 
 def test_the_fixture_is_whole():
-    assert len(CONTROLS) == 36
+    assert len(CONTROLS) == 40
     assert all(CONTROLS[k]["truth"] == 2 for k in SIXTEENTHS)
     assert all(CONTROLS[k]["page_measure"]["t_how"] == "measured" for k in CONTROLS)
 
@@ -70,9 +70,10 @@ def test_no_judged_count_is_read_wrong(key):
 
 
 def test_l12_slab_never_reads_two():
-    """2.393: a slab as thick as two beams that its band never shows apart stays open -- one or two, never decided two."""
+    """2.393: a slab as thick as two beams that its band never shows apart is never decided two. Round 5 reads it for what it is: ONE beam hung between two
+    staff lines that it touches both (Sean: an eighth), the lines taken out of it (was: open, one or two)."""
     r = read(L12)
-    assert r["state"] == "narrowed" and r["certain"] == 1 and r["possible"] == 2, r
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
 
 
 def test_l11_eighth_is_read_one():
@@ -136,3 +137,99 @@ def test_flag_is_off_by_default():
         assert BI.enabled() is False
     with mock.patch.dict(os.environ, {BI.ENV: "1"}):
         assert BI.enabled() is True
+
+
+# ───────────────────────────── round 5: the line is never the beam, a tip near a line never says "no beam" ─────────────────────────────
+
+SEANS_EIGHTH = "glyph/2/1/7/13/0"                 # Sean (rhythm-leftovers-3 tile 6): an eighth; the stem stops 3 px short of a sloped beam; written a decided quarter before r5
+TOUCHES_A_LINE = "stem/6/1/9/9/375009"            # the print: one beam, hung under the top staff line (line and beam one 22 px run); read open 1-2 before r5
+LINE_INK_AT_TIP = ["stem/2/1/9/4/375021", "stem/6/1/10/8/375034"]      # two of the five other decided quarters: ink on a staff line at the tip, no band
+
+
+def _read_with(key, **patch):
+    """`read`, with module constants set (to put an r5 mechanism back to what the old code did)."""
+    with mock.patch.multiple(BI, **patch):
+        return read(key)
+
+
+def test_seans_eighth_is_read_one_beam_not_a_decided_quarter():
+    """The stem stops a hair (3 px of paper) short of a beam that slopes on beside its tip: the tip is that beam's outer edge. With the hair rule held off
+    (the old code applied it only where no band stood beside the tip; and the cannot-tell rule off) the same pixels read `no_band_at_tip`, certain 0: a decided quarter."""
+    r = read(SEANS_EIGHTH)
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
+    old = _read_with(SEANS_EIGHTH, HAIR_GAP_SPACES=0.0, ON_LINE_MIN_COLUMNS=10 ** 6)
+    assert (old["state"], old["certain"], old.get("why")) == ("read", 0, "no_band_at_tip"), old
+
+
+def test_a_beam_that_only_touches_a_staff_line_reads_one_beam():
+    """Litolff 6/1/9/9: a sloped beam hangs under the top staff line, line and beam one 22 px run (1.4 sp: open 1-2 on the old reading). The line is taken
+    out of the band where what is left stands as one beam. Without the line knowledge (no render) the same canvas reads open."""
+    r = read(TOUCHES_A_LINE)
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
+    c = CONTROLS[TOUCHES_A_LINE]
+    h, w = c["shape"]
+    page = BI.prepare(np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool), c["sp"])         # no render: the control fails
+    page.t, page.p = c["page_measure"]["t"], c["page_measure"]["p"]
+    old = BI.read_end(page, c["stem_x"][0], c["stem_x"][1], c["end_y"], c["end"])
+    assert (old["state"], old["certain"], old["possible"]) == ("narrowed", 1, 2), old
+
+
+@pytest.mark.parametrize("key", [TOUCHES_A_LINE, L12])
+def test_the_line_is_taken_out_of_the_band_only_where_a_beam_is_left(key):
+    """A line a beam only touches (p6 6/1/9/9, L12 between two lines) comes out of the band ink; never a column left without a
+    beam-thick run where the line was taken out of it."""
+    c = CONTROLS[key]
+    h, w = c["shape"]
+    ink = np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool)
+    raw = np.unpackbits(CROPS[c["crop"] + "_raw"], axis=1)[:, :w].astype(bool)
+    lines = BI.staff_line_rows(ink, raw, c["sp"])
+    floor = BI._page_beam_floor(ink, lines, c["sp"], c["page_measure"]["t"])
+    out, band = BI.restore_on_lines(ink, raw, c["sp"], lines, floor)
+    cut = out & ~band
+    assert cut.sum() > 0
+    for x in np.flatnonzero(cut.any(axis=0)).tolist():
+        assert any(e - s >= floor for s, e in BI._runs(band[:, x])), (key, x)
+
+
+def test_a_bare_staff_line_is_never_given_back():
+    """The old restore gave back any render run 0.35 sp tall or more: Litolff's staff lines are 5-6 px (0.35 sp = 6 px), so bare line columns came back and
+    a beam read 1.4 sp thick beside them. On the real crop of the p6 beam the old rule restores line pixels where the render holds the line and nothing
+    more; r5 restores none of them (a render run that stays inside the line's own rows is a line)."""
+    from scipy import ndimage
+    c = CONTROLS[TOUCHES_A_LINE]
+    h, w = c["shape"]
+    ink = np.unpackbits(CROPS[c["crop"]], axis=1)[:, :w].astype(bool)
+    raw = np.unpackbits(CROPS[c["crop"] + "_raw"], axis=1)[:, :w].astype(bool)
+    sp = c["sp"]
+    lo, hi = max(2, int(round(0.35 * sp))), int(round(2.6 * sp))
+    thick = ndimage.binary_opening(raw, structure=np.ones((lo, 1), dtype=bool))
+    tall = ndimage.binary_opening(raw, structure=np.ones((hi, 1), dtype=bool))
+    old_added = (thick & ~tall) & ~ink                                  # the old rule (RESTORE_MIN_SPACES .. RESTORE_MAX_SPACES)
+    lines = BI.staff_line_rows(ink, raw, sp)
+    floor = BI._page_beam_floor(ink, lines, sp, c["page_measure"]["t"])
+    new, _band = BI.restore_on_lines(ink, raw, sp, lines, floor)
+    new_added = new & ~ink
+    bare = np.zeros_like(raw)
+    for x in range(w):
+        for a, b in BI._runs(raw[:, x]):
+            if lines[a:b, x].all():
+                bare[a:b, x] = True
+    assert (old_added & bare).sum() > 0, "the control must be able to fail: the old rule gives bare line back here"
+    assert (new_added & bare).sum() == 0
+
+
+@pytest.mark.parametrize("key", LINE_INK_AT_TIP)
+def test_a_tip_with_ink_on_a_staff_line_and_no_band_cannot_tell(key):
+    """A stem tip where no beam is found but the render holds, beside the stem, ink on a staff line that is more than the line, is `cannot tell`
+    (narrowed 0-1), never `no beam` (a decided quarter): rule 8. Both stems are decided quarters on the old code (`no_band_at_tip`, certain 0)."""
+    r = read(key)
+    assert (r["state"], r["certain"], r["possible"], r["why"]) == ("narrowed", 0, 1, "ink_on_staff_line_at_tip"), r
+    old = _read_with(key, ON_LINE_MIN_COLUMNS=10 ** 6)
+    assert (old["state"], old["certain"], old["why"]) == ("read", 0, "no_band_at_tip"), old
+
+
+def test_the_r3_control_still_reads_one_beam_through_the_staff_line():
+    """The r3 control (Brahms p0 0/0/4: a stem cut by a staff line the eraser took, the beam below) still reads one beam: the stem is read through the
+    line rows it crosses (`_through_lines`); the old read had it by restoring a bare line's pixels beside the stem."""
+    r = read("glyph/0/0/0/4/9")
+    assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])

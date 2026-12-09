@@ -1286,6 +1286,150 @@
     "p_how": "measured",
     "p": 0.836
    }
+  },
+  {
+   "key": "glyph/2/1/7/13/0",
+   "plate": "litolff",
+   "cell_x": [
+    206,
+    256
+   ],
+   "cell_y": 712,
+   "end": "top",
+   "truth": 1,
+   "who": "Sean (2.317 rhythm-leftovers-3 tile 6: an eighth)",
+   "src": "stem_stops_a_hair_short_of_a_sloped_beam",
+   "crop": "glyph_2_1_7_13_0",
+   "shape": [
+    189,
+    292
+   ],
+   "origin": [
+    2216,
+    3039
+   ],
+   "stem_x": [
+    142.45,
+    150.32
+   ],
+   "end_y": 95.14,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 6869,
+    "pitch_columns": 1109,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "stem/6/1/9/9/375009",
+   "plate": "litolff",
+   "cell_x": [
+    475,
+    531
+   ],
+   "cell_y": 450,
+   "end": "top",
+   "truth": 1,
+   "who": "the print (one beam under the top staff line; out/print/trio-split/p6_1_9_9.png), not judged by Sean",
+   "src": "beam_touches_a_staff_line",
+   "crop": "stem_6_1_9_9_375009",
+   "shape": [
+    189,
+    292
+   ],
+   "origin": [
+    2001,
+    3212
+   ],
+   "stem_x": [
+    141.81,
+    150.63
+   ],
+   "end_y": 94.88,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7364,
+    "pitch_columns": 1236,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "stem/2/1/9/4/375021",
+   "plate": "litolff",
+   "cell_x": [
+    325,
+    369
+   ],
+   "cell_y": 412,
+   "end": "bottom",
+   "truth": null,
+   "who": "none (glyph/2/1/9/4/1's stem; the lane's no-band tip, not judged): the page read wrote a decided quarter",
+   "src": "ink_on_a_staff_line_at_the_tip",
+   "crop": "stem_2_1_9_4_375021",
+   "shape": [
+    189,
+    290
+   ],
+   "origin": [
+    930,
+    3398
+   ],
+   "stem_x": [
+    142.0,
+    149.04
+   ],
+   "end_y": 95.0,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 6869,
+    "pitch_columns": 1109,
+    "t": 0.635,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
+  },
+  {
+   "key": "stem/6/1/10/8/375034",
+   "plate": "litolff",
+   "cell_x": [
+    894,
+    944
+   ],
+   "cell_y": 344,
+   "end": "bottom",
+   "truth": null,
+   "who": "none (glyph/6/1/10/8/4's stem; the lane's no-band tip, not judged): the page read wrote a decided quarter",
+   "src": "ink_on_a_staff_line_at_the_tip",
+   "crop": "stem_6_1_10_8_375034",
+   "shape": [
+    189,
+    291
+   ],
+   "origin": [
+    1906,
+    3406
+   ],
+   "stem_x": [
+    141.81,
+    149.68
+   ],
+   "end_y": 94.89,
+   "sp": 15.75,
+   "page_measure": {
+    "single_columns": 7364,
+    "pitch_columns": 1236,
+    "t": 0.698,
+    "t_how": "measured",
+    "p_how": "measured",
+    "p": 1.016
+   }
   }
  ]
 }
