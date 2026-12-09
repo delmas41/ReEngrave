@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-08 -- ROADMAP 2.405 and 2.401 round 2 LANDED ON (Sean: "land on"): `OMR_EIGHTH_REST_TALL_TAIL`, `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`
+STAGED. 2.405 (ADJUDICATE `unboxed_rest.py` + export guess): an eighth rest with one tall tail stroke is decided eighth, written blue; Litolff rests +6, red bars 113 -> 107, Brahms unchanged. 2.401 r2 (GATHER `word_ink.name_letters`): a word gives up a head whose stem touches it by ink; Litolff p7 one quarter note restored, written blue. Both deny-lists (unset = ON); judged right->wrong 0. Tests changed: the default pins now read ON; the 2.405 OFF control sets the flag to 0.
+
 ## 2026-12-08 -- ROADMAP 2.406 round 1 LANDED ON (Sean: "Yes that is the convention and land"): `OMR_DOT_SIDE_BY_SIDE`
 STAGED ADJUDICATE (`rhythm._attached_dots`): a double dot is two dots side by side on one line; stacked dots are two chord notes' dots; the note keeps the dot nearest its own place, the rest are counted `dots_not_side_by_side`. Deny-list (unset = ON). Brahms 9/11/14/21: 11 dots removed, red bars 46 -> 40, judged right->wrong 0. Page fact added. Open: kept dot written plain, not blue; five one-bar dot causes unbuilt.
 

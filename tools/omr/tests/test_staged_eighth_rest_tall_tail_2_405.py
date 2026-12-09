@@ -3,7 +3,7 @@
 The cases are the MEASURED rows of two printed eighth rests (Litolff p5 s0 staff 7 bar 119 and p11 s0 staff 8 bar 317, the
 20261208-night GATHER rows replayed; both crops are a bulb at the top left and a stroke down to the right before a beamed
 group): every eighth window holds and only the 0.92 cap on the tallest column refused them (margins -0.012 and -0.022).
-`OMR_EIGHTH_REST_TALL_TAIL` OFF is the refusal as it stands; ON decides `eighth` and the verdict says it is a guess (written
+`OMR_EIGHTH_REST_TALL_TAIL` OFF (set to 0; default ON since 2026-12-08) is the refusal as it stood; ON decides `eighth` and the verdict says it is a guess (written
 blue). The controls run where they fail: OFF refuses the real rows; a flat, a sharp, a quarter rest and a cluster whose
 profile has a stem on its left stay refused with the flag ON.
 """
@@ -48,14 +48,17 @@ def _case(row, **env):
 
 class TestTallTail(unittest.TestCase):
 
-    def test_default_is_off(self):
+    def test_default_is_on_and_disabled_by_the_deny_list(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("OMR_EIGHTH_REST_TALL_TAIL", None)
-            self.assertFalse(UR.eighth_rest_tall_tail_enabled())
+            self.assertTrue(UR.eighth_rest_tall_tail_enabled())
+        for off in ("0", "false", "no", "off", ""):
+            with mock.patch.dict(os.environ, {"OMR_EIGHTH_REST_TALL_TAIL": off}):
+                self.assertFalse(UR.eighth_rest_tall_tail_enabled())
 
     def test_control_the_real_rows_are_refused_with_the_flag_off(self):
         for row in (LIT_P5_BAR119, LIT_P11_BAR317):
-            v = _case(row)
+            v = _case(row, OMR_EIGHTH_REST_TALL_TAIL="0")
             self.assertIs(v.outcome, Outcome.ABSTAINED)
             self.assertEqual(v.reason, "shape_cannot_tell")
 

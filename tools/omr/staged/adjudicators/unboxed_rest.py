@@ -144,14 +144,14 @@ EIGHTH_REST_TALL_TAIL_ENV = "OMR_EIGHTH_REST_TALL_TAIL"
 
 
 def eighth_rest_tall_tail_enabled() -> bool:
-    """`OMR_EIGHTH_REST_TALL_TAIL` (ROADMAP 2.405), default OFF; "1"/"true"/"yes"/"on" turns it on.
+    """`OMR_EIGHTH_REST_TALL_TAIL` (ROADMAP 2.405), default ON (Sean 2026-12-08 "land on"; unset = ON, 0/false/no/off/empty disables).
 
     An eighth rest whose ONE tail stroke stands nearly the mark's whole height (a thick scan: a bulb at the top left, a stroke
     down to the right) is still an eighth rest -- every other window holds, no vertical stroke stands on its left. With this
     on, the 0.92 cap on the tallest column no longer refuses it; it is decided `eighth` and written GUESSED (blue), because
     the cap was fitted on our two plates and so may only narrow (CLAUDE.md §4)."""
     import os
-    return os.environ.get(EIGHTH_REST_TALL_TAIL_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(EIGHTH_REST_TALL_TAIL_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def eighth_rest_shaped(d: Dict[str, Any]) -> bool:

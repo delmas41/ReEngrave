@@ -75,7 +75,7 @@ CLEF_OF_PLAIN_HEAD = "notehead"
 SOURCES = ("direction_word", "margin_label")
 
 
-#: ROADMAP 2.401 r2 (flag `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`, default OFF): a stem touches a head's ink where at most this many empty pixel columns lie between the stem's mask and the head's (the
+#: ROADMAP 2.401 r2 (flag `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`, default ON, Sean 2026-12-08): a stem touches a head's ink where at most this many empty pixel columns lie between the stem's mask and the head's (the
 #: page-stroke splitter cuts a head from its own stem and writes no `touches` row; on Litolff p7 `7/0/3/5/0` the cut leaves TWO empty columns, x 1163-1164, measured on the real page map).
 #: OURS; NOT CONFIRMED beyond that one head.
 HEAD_STEM_CONTACT_PX = 2
@@ -83,8 +83,8 @@ ENV_HEAD_BY_INK = "OMR_WORD_GIVES_UP_A_HEAD_BY_INK"
 
 
 def head_by_ink_enabled() -> bool:
-    """`OMR_WORD_GIVES_UP_A_HEAD_BY_INK` (ROADMAP 2.401 r2), default OFF (only an explicit 1/true/yes/on enables; landing flips it to a deny-list). Asked by `gather` and handed to `name_letters`."""
-    return os.environ.get(ENV_HEAD_BY_INK, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_WORD_GIVES_UP_A_HEAD_BY_INK` (ROADMAP 2.401 r2), default ON (Sean 2026-12-08 "land on"; unset = ON, 0/false/no/off/empty disables). Asked by `gather` and handed to `name_letters`."""
+    return os.environ.get(ENV_HEAD_BY_INK, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def enabled() -> bool:

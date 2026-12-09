@@ -1,4 +1,4 @@
-"""ROADMAP 2.401 round 2 -- a printed word never takes a notehead whose stem touches it, by INK (flag `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`, default OFF).
+"""ROADMAP 2.401 round 2 -- a printed word never takes a notehead whose stem touches it, by INK (flag `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`, default ON since 2026-12-08).
 
 THE RULE, as a musician says it (page-facts, Sean 2026-12-02: where a word's ink runs into a notehead, stem, beam or flag, the touching ink is the NOTE's; the word gives it up):
 a head with its stem is a note, whether or not the page-stroke splitter wrote a contact between the two. NEVER a letter: a stroke that is no head's (a letter's own stroke, with no
@@ -80,10 +80,10 @@ class TheWordGivesUpTheHead(unittest.TestCase):
 
 
 class TheSwitch(unittest.TestCase):
-    def test_off_unless_asked(self):
+    def test_on_unless_denied(self):
         old = os.environ.pop(WI.ENV_HEAD_BY_INK, None)
         try:
-            self.assertFalse(WI.head_by_ink_enabled())
+            self.assertTrue(WI.head_by_ink_enabled())
             for v in ("", "0", "off", "false", "no"):
                 os.environ[WI.ENV_HEAD_BY_INK] = v
                 self.assertFalse(WI.head_by_ink_enabled(), v)
