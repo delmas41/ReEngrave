@@ -676,7 +676,7 @@ def unread_carry_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             "chosen": {"value": v.get("value"), "clef": clef_chosen, "pick": det.get("pick")}}
 
 
-#: ROADMAP 2.410 (flag `OMR_EVERY_GUESS_SHOWN`, default OFF): a written note shows EVERY guess on it, not only the first. As a musician says it: a
+#: ROADMAP 2.410 (flag `OMR_EVERY_GUESS_SHOWN`, default ON since 2026-12-08, Sean "Now"): a written note shows EVERY guess on it, not only the first. As a musician says it: a
 #: blue note lists everything we are unsure of on it -- its length AND its pitch, whatever label came first -- so fixing one doubt never hides
 #: another. The first guess stays `guess` (its rule is the blue's rule, counted as before); the others ride on it as `guess["also"]`, each a whole
 #: guess (stage, rule, quantity, candidates, chosen). Never a guess dropped, never a READ note turned blue (a note with no guess gets no field).
@@ -684,8 +684,8 @@ EVERY_GUESS_ENV = "OMR_EVERY_GUESS_SHOWN"
 
 
 def every_guess_shown_enabled() -> bool:
-    """ROADMAP 2.410. Default OFF; 1/true/yes/on enables."""
-    return os.environ.get(EVERY_GUESS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.410, default ON (Sean 2026-12-08 "Now"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(EVERY_GUESS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:

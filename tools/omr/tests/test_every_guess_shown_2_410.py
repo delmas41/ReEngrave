@@ -1,4 +1,4 @@
-"""ROADMAP 2.410 -- a written note shows EVERY guess on it, not only the first (flag `OMR_EVERY_GUESS_SHOWN`, default OFF). STAGED EXPORT.
+"""ROADMAP 2.410 -- a written note shows EVERY guess on it, not only the first (flag `OMR_EVERY_GUESS_SHOWN`, default ON). STAGED EXPORT.
 
 The readers are pure functions of the record; this file tests the WIRING of `export._guess_fields` (first guess keeps winning, the rest ride
 on `guess["also"]`, a note with no guess gets no field, a READ note is never blue). The control on real marks is the page read (Litolff 13,
@@ -23,8 +23,17 @@ def _patch(monkeypatch, answers):
         monkeypatch.setattr(export, n, lambda rec, sub, _n=n: answers.get(_n))
 
 
-def test_off_first_guess_wins_and_nothing_else(monkeypatch):
+def test_unset_is_on_and_zero_is_off(monkeypatch):
+    _patch(monkeypatch, {"head_ink_guess_of": _g("h"), "no_stem_guess_of": _g("n")})
     monkeypatch.delenv(FLAG, raising=False)
+    assert export.every_guess_shown_enabled()
+    for v in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(FLAG, v)
+        assert not export.every_guess_shown_enabled()
+
+
+def test_off_first_guess_wins_and_nothing_else(monkeypatch):
+    monkeypatch.setenv(FLAG, "0")
     _patch(monkeypatch, {"head_ink_guess_of": _g("h"), "no_stem_guess_of": _g("n")})
     f = export._guess_fields(None, "x")
     assert f["guess"]["rule"] == "h" and "also" not in f["guess"]
@@ -53,7 +62,7 @@ def test_on_off_same_first_guess_for_every_combination(monkeypatch):
         for combo in itertools.combinations(_NAMES, k):
             ans = {n: _g(n) for n in combo}
             _patch(monkeypatch, ans)
-            monkeypatch.delenv(FLAG, raising=False)
+            monkeypatch.setenv(FLAG, "0")
             off = export._guess_fields(None, "x")["guess"]
             monkeypatch.setenv(FLAG, "1")
             on = export._guess_fields(None, "x")["guess"]
