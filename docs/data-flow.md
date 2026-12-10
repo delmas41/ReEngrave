@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 150 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 29 gaps; 283 flag predicates; 29 record calls this map cannot resolve.
+Today: 150 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 29 gaps; 284 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -141,7 +141,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`, `glyph_box`, `glyph_conf`
 - **decided by** (ADJUDICATE): `adjudicate_event` -> `event`; `adjudicate_glyph_owner` -> `glyph_owner`; `adjudicate_notehead_is_not_a_notehead` -> `notehead_is_not_a_notehead`; `adjudicate_notehead_position` -> `notehead_position`; `adjudicate_onset_column` -> `onset_column`
 - **read by GATHER** (8): `gather.py:_far_head_not_a_note_evidence`, `gather.py:_gather_keysig_markers`, `gather.py:_is_second_only_head`, `gather.py:_notehead_boxes_for_cell`, `gather.py:_observe_ledger_owner_density`, `gather.py:_observe_ledger_rung_ink`, `gather.py:gather_far_head_ledger_positions`, `page_owner.py:stem_reading`
-- **read by ADJUDICATE** (112): `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_human_refusal`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_ledger_reading` +104 more
+- **read by ADJUDICATE** (113): `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_human_refusal`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_ledger_reading` +105 more
 - **read by EVALUATE** (10): `consequences.py:_bar_heads_are_clean`, `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_narrowed_chords`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:apply_printed_accidental`, `consequences.py:move_glyph`, `consequences.py:reinstate_rest_between_staves` +2 more
 - **read by INFER** (10): `infer rule carry_clef_past_unread_mark`, `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`, `inferences.py:_missed_dot_basis`, `inferences.py:_walk`, `inferences.py:lone_event_decline` +2 more
 - **read by EXPORT** (16): `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_not_a_head_owned_elsewhere`, `export.py:_notehead_page_boxes`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_plan_relocation` +8 more
@@ -1146,7 +1146,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_ink` filed by: GATHER `gather.py:gather_head_ink`
 - `head_ink` abstained by (not a producer): `gather.py:gather_head_ink`
 - `head_ink` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
-- `head_ink` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/notehead_precision.py:_stem_end_box_ink_disagrees`, `adjudicators/rhythm.py:_head_ink`, `adjudicators/rhythm.py:_head_oval`, `adjudicators/rhythm.py:_white_inside_the_head`, `adjudicators/stroke_owner.py:_false_heads`
+- `head_ink` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/notehead_precision.py:_stem_end_box_ink_disagrees`, `adjudicators/rhythm.py:_head_ink`, `adjudicators/rhythm.py:_head_oval`, `adjudicators/rhythm.py:_slit_in_a_head_wide_oval`, `adjudicators/rhythm.py:_white_inside_the_head`, `adjudicators/stroke_owner.py:_false_heads`
 - `head_ink` read by EXPORT: `export.py:_not_a_head_owned_elsewhere`
 - `head_ink` belongs to: `--mark notehead`
 
