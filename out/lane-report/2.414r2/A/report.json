@@ -1,0 +1,146 @@
+{
+ "flags": [
+  [
+   "OMR_FILLED_HEAD_NEVER_A_HALF",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    1,
+    2
+   ],
+   "counts": {
+    "value": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 3
+    },
+    "blue": {
+     "gained": 0,
+     "lost": 1,
+     "changed": 0
+    },
+    "flag": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 1,
+     "lost": 0,
+     "changed": 1
+    },
+    "note": {
+     "gained": 1,
+     "lost": 1,
+     "changed": 0
+    },
+    "words": {
+     "gained": 1,
+     "lost": 3,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    1034,
+    1034
+   ],
+   "paired": 1034,
+   "red_bars": [
+    18,
+    15
+   ],
+   "notes_not_written": [
+    294,
+    294
+   ],
+   "control": {
+    "reproduces": "off",
+    "off": {
+     "stored": 1649,
+     "same": 1649,
+     "differ": 0,
+     "first_differ": []
+    },
+    "on": {
+     "stored": 1649,
+     "same": 1646,
+     "differ": 3,
+     "first_differ": [
+      "glyph/1/0/9/6/0",
+      "glyph/1/0/9/6/6",
+      "glyph/2/0/10/2/13"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 210,
+    "matched": {
+     "off": {
+      "key": 394,
+      "place": 7,
+      "place_moved_id": 2,
+      "place_no_mark": 20
+     },
+     "on": {
+      "key": 394,
+      "place": 7,
+      "place_moved_id": 2,
+      "place_no_mark": 20
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    61.2,
+    61.4
+   ],
+   "unjudged": {
+    "n": 8,
+    "judged": 0,
+    "no_place": 5,
+    "by_kind": {
+     "value": 3,
+     "blue": 1,
+     "flag": 1,
+     "beam": 2,
+     "words": 1
+    },
+    "places": [
+     "litolff p1 1/0/9/6  beam gained begin",
+     "litolff p1 1/0/9/6  beam changed continue (was begin)",
+     "litolff p1 1/0/9/6  blue lost guessed",
+     "litolff p1 1/0/9/6  flag gained eighth",
+     "litolff p1 1/0/9/6  value changed eighth (was half)",
+     "litolff p1 1/0/9/6  value changed eighth (was half)",
+     "litolff p2 2/0/10/2  value changed quarter (was half)",
+     "litolff p2 2/0/10/2  words gained unread note"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "OMR_FILLED_HEAD_NEVER_A_HALF: read in staged/adjudicators/rhythm.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: out/lane-report/2.414r2/sample.json (a development control)",
+  "--cell-map applies to a re-gather only: --from adjudicate replays the saved record's own cells"
+ ],
+ "tiles": {
+  "n": 6,
+  "cases": 4,
+  "controls": 2
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 84.1
+}
