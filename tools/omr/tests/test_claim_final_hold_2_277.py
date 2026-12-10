@@ -2,8 +2,10 @@
 change what the readers of the SHAPE reason see, promote a neighbour from GUESSED to READ, or cost a read note. Every control can fail."""
 from __future__ import annotations
 
+import os
 import types
 import unittest
+from unittest import mock
 
 from tools.omr.staged import claim_final as CF
 from tools.omr.staged import export as E
@@ -43,9 +45,19 @@ class TestNoPromotion(unittest.TestCase):
         return [{"kind": "note", "noteheads": [{"pitch": "D4"}]}, {"kind": "rest", "rest": {"beats": 1}},
                 {"kind": "note", "noteheads": [{"pitch": "E4", "guess": {"rule": "own"}}]}]
 
+    def test_with_2_412_ON_a_note_with_a_guess_of_its_own_keeps_it_and_gains_this_one_beside_it(self):
+        evs = self._bar()
+        with mock.patch.dict(os.environ, {"OMR_GUESSES_KEPT_AT_EVERY_WRITE": "1"}):
+            n = E._mark_claimed_gap_events(evs)
+        self.assertEqual(n, 3)
+        g = evs[2]["noteheads"][0]["guess"]
+        self.assertEqual(g["rule"], "own")
+        self.assertEqual([x["rule"] for x in g["also"]], ["bar_sum_wrong_after_claimed_gap"])
+
     def test_a_bar_that_lost_a_false_gap_keeps_its_notes_guessed(self):
         evs = self._bar()
-        n = E._mark_claimed_gap_events(evs)
+        with mock.patch.dict(os.environ, {"OMR_GUESSES_KEPT_AT_EVERY_WRITE": "0"}):   # the pre-2.412 arm
+            n = E._mark_claimed_gap_events(evs)
         self.assertEqual(n, 2)
         self.assertEqual(evs[0]["noteheads"][0]["guess"]["rule"], "bar_sum_wrong_after_claimed_gap")
         self.assertEqual(evs[1]["rest"]["guess"]["rule"], "bar_sum_wrong_after_claimed_gap")

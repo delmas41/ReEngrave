@@ -1,0 +1,7 @@
+{
+ "date": "2026-12-10",
+ "by": "Sean",
+ "source": "ROADMAP 2.414 question",
+ "answers": {"1": "Half notes"},
+ "note": "Two-note chord at Litolff p2 bar 46 top staff is two half notes; 2.414 (OMR_FILLED_HEAD_NEVER_A_HALF, built OFF) writes them as quarters."
+}

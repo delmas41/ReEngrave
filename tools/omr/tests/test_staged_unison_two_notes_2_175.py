@@ -309,7 +309,7 @@ class TestARedUnisonBarKeepsBothVoices(unittest.TestCase):
         runs = self._runs(None)
         runs["k"].cells[0].detections[2]["guess"] = {"rule": "other_rule"}
         stats = {}
-        with mock.patch.dict(os.environ, {"OMR_RED_BARS": "1", FLAG: "1"}):
+        with mock.patch.dict(os.environ, {"OMR_RED_BARS": "1", FLAG: "1", "OMR_GUESSES_KEPT_AT_EVERY_WRITE": "0"}):   # the pre-2.412 arm
             E._settle_divisi_pairs(runs, stats)
             export_unison.settle(runs, stats)
         self.assertEqual(runs["k"].cells[0].detections[2]["guess"], {"rule": "other_rule"})

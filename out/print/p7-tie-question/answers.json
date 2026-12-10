@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-10",
+ "by": "Sean",
+ "question": "Are the two blue notes tied?",
+ "answers": {
+  "1": {
+   "sean": "Yes",
+   "scored_as": {"answer_kind": "arc", "value": "tie"}
+  }
+ }
+}

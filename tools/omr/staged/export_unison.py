@@ -85,12 +85,15 @@ def _guess_voices(cell, stats: Dict[str, int]) -> None:
     for d in cell.detections:
         if d.get("category") != "notehead" or d.get("unison_twin") or d.get("unison_head") or d.get("stem_direction"):
             continue
+        vg = {"rule": VOICE_GUESSED, "stage": "EXPORT", "quantity": "voice",
+              "candidates": [{"value": {"voice": 1}, "support": 1.0}, {"value": {"voice": 2}, "support": 1.0}],
+              "chosen": {"voice": 1}}
         if d.get("guess"):
             stats["unison_voice_guess_in_a_coloured_note"] = stats.get("unison_voice_guess_in_a_coloured_note", 0) + 1
+            from . import export as _E      # ROADMAP 2.412: with `OMR_GUESSES_KEPT_AT_EVERY_WRITE` the voice doubt rides beside the colour it keeps
+            _E._add_guess(d, vg, "unison_voice")
             continue
-        d["guess"] = {"rule": VOICE_GUESSED, "stage": "EXPORT", "quantity": "voice",
-                      "candidates": [{"value": {"voice": 1}, "support": 1.0}, {"value": {"voice": 2}, "support": 1.0}],
-                      "chosen": {"voice": 1}}
+        d["guess"] = vg
         stats["unison_voice_guessed_notes"] = stats.get("unison_voice_guessed_notes", 0) + 1
 
 
@@ -140,6 +143,11 @@ def unfuse(cell, counters: Dict[str, int] = None) -> bool:
             d["stem_direction"] = None
         if (d.get("guess") or {}).get("rule") == VOICE_GUESSED:
             d.pop("guess")                  # the bar is fused again: no voice was guessed
+        elif any(x.get("rule") == VOICE_GUESSED for x in (d.get("guess") or {}).get("also") or ()):
+            rest = [x for x in d["guess"]["also"] if x.get("rule") != VOICE_GUESSED]      # ROADMAP 2.412: the kept guess stays, only the voice doubt goes
+            d["guess"] = {k: v for k, v in d["guess"].items() if k != "also"}
+            if rest:
+                d["guess"]["also"] = rest
         keep.append(d)
     cell.detections[:] = keep
     return True
