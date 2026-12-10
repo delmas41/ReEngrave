@@ -110,11 +110,17 @@ class AGuessNeverOutvotesAFilledHead(unittest.TestCase):
     def test_the_filled_head_keeps_its_own_value_on(self):
         self.assertEqual(_stem(F414, self.KEY, True), 0.5)
 
-    def test_other_stems_where_a_guess_outvotes_a_filled_head_are_only_those_with_a_filled_head(self):
-        # the two other stems of the night record (2/1/0/12/8, 14/1/0/8/6): each has a filled head on it, so each answers by it ON
-        for k in ("litolff|glyph/2/1/0/12/8", "litolff|glyph/14/1/0/8/6"):
-            with self.subTest(k):
-                self.assertIsNotNone(_verdict(F414, k, True))
+    def test_a_filled_class_with_no_ink_of_its_own_is_no_witness(self):
+        # Litolff p2 bar 46, top staff (REAL pixels; Sean 2026-12-10 "Half notes"): a second of two black-class heads on one stem. 12/8's own ink
+        # reads hollow (a blue guess over the class); 12/10's own ink could not tell (`not_one_head`, the two heads touch) and no flag or beam
+        # is read, so 12/10 is only a detector class. Round 1 let that class outvote the hollow reading: two quarters. Fails OFF/round 1 (the
+        # flag-ON arm wrote 1.0), passes now: the stem stays a half, ON as OFF.
+        k = "litolff|glyph/2/1/0/12/8"
+        self.assertEqual(_stem(F414, k, False), 2.0)
+        self.assertEqual(_stem(F414, k, True), 2.0)
+
+    def test_the_other_stem_of_the_night_record_answers_by_a_filled_head(self):
+        self.assertIsNotNone(_verdict(F414, "litolff|glyph/14/1/0/8/6", True))
 
 
 if __name__ == "__main__":
