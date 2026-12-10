@@ -157,7 +157,7 @@ def test_seans_eighth_is_read_one_beam_not_a_decided_quarter():
     (the old code applied it only where no band stood beside the tip; and the cannot-tell rule off) the same pixels read `no_band_at_tip`, certain 0: a decided quarter."""
     r = read(SEANS_EIGHTH)
     assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
-    old = _read_with(SEANS_EIGHTH, HAIR_GAP_SPACES=0.0, ON_LINE_MIN_COLUMNS=10 ** 6)
+    old = _read_with(SEANS_EIGHTH, HAIR_GAP_SPACES=0.0)
     assert (old["state"], old["certain"], old.get("why")) == ("read", 0, "no_band_at_tip"), old
 
 
@@ -219,13 +219,11 @@ def test_a_bare_staff_line_is_never_given_back():
 
 
 @pytest.mark.parametrize("key", LINE_INK_AT_TIP)
-def test_a_tip_with_ink_on_a_staff_line_and_no_band_cannot_tell(key):
-    """A stem tip where no beam is found but the render holds, beside the stem, ink on a staff line that is more than the line, is `cannot tell`
-    (narrowed 0-1), never `no beam` (a decided quarter): rule 8. Both stems are decided quarters on the old code (`no_band_at_tip`, certain 0)."""
+def test_a_tip_with_ink_on_a_staff_line_and_no_band_reads_no_beam(key):
+    """r8 (was r5's `ink_on_staff_line_at_tip`, which narrowed these 0-1): a tip where no beam band is found reads no beam. The rule came from our own guess about six
+    notes written as quarters, never from Sean; it narrowed every note with a chord head, slur or hairpin beside its tip (18 of the 28 notes the r7 read lost)."""
     r = read(key)
-    assert (r["state"], r["certain"], r["possible"], r["why"]) == ("narrowed", 0, 1, "ink_on_staff_line_at_tip"), r
-    old = _read_with(key, ON_LINE_MIN_COLUMNS=10 ** 6)
-    assert (old["state"], old["certain"], old["why"]) == ("read", 0, "no_band_at_tip"), old
+    assert (r["state"], r["certain"], r["possible"], r["why"]) == ("read", 0, 0, "no_band_at_tip"), r
 
 
 def test_the_r3_control_still_reads_one_beam_through_the_staff_line():
@@ -235,14 +233,10 @@ def test_the_r3_control_still_reads_one_beam_through_the_staff_line():
     assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
 
 
-def test_a_tip_away_from_the_head_only_and_a_line_a_space_away_is_not_at_the_tip():
-    """Judged `glyph/13/0/0/8/12` (a quarter stem whose end carries no beam, a staff line a space inward of it): r5 narrowed it 0-1 (the check looked 3.2 sp inward
-    and did not ask which end holds the head); r6 reads 0 again: ink on a line counts only where it reaches the tip (a beam's outer edge stands at the tip), and
-    never at the end that holds the stem's own head (`_head_at_end`: a blob of ink beside the stem about the end that stops a head's width out)."""
+def test_judged_quarter_stem_tip_with_a_line_a_space_inward_reads_no_beam():
+    """Judged `glyph/13/0/0/8/12` (a quarter stem whose end carries no beam, a staff line a space inward of it) reads 0 beams."""
     r = read("glyph/13/0/0/8/12")
     assert (r["state"], r["certain"], r["possible"]) == ("read", 0, 0), r
-    r5 = _read_with("glyph/13/0/0/8/12", ON_LINE_REACH_SPACES=3.2, HEAD_FILL_SHARE=2.0)
-    assert (r5["state"], r5["why"]) == ("narrowed", "ink_on_staff_line_at_tip"), r5
 
 
 # ───────────────────────────── round 7: a letter is not a beam; a line inside ink is not taken out ─────────────────────────────
@@ -279,3 +273,53 @@ def test_a_beam_over_a_line_over_a_head_keeps_its_line():
     assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (r["L"], r["R"])
     r6 = _read_with(BEAM_OVER_LINE_AND_HEAD, LINE_SIDE_MAX_PIECES=99)
     assert (r6["state"], r6["certain"]) != ("read", 1), r6
+
+
+# ───────────────────────────── round 8: controls from the KEPT r7 record (the notes the r7 read lost) ─────────────────────────────
+
+R8 = json.loads((HERE / "controls.json").read_text())["r8"]["notes"]
+
+
+def _read_tip(t, letters_known=True):
+    h, w = t["shape"]
+    ink = np.unpackbits(CROPS[t["crop"]], axis=1)[:, :w].astype(bool)
+    raw = np.unpackbits(CROPS[t["crop"] + "_raw"], axis=1)[:, :w].astype(bool)
+    let = np.unpackbits(CROPS[t["crop"] + "_letters"], axis=1)[:, :w].astype(bool)
+    pm = CONTROLS[SEANS_EIGHTH]["page_measure"]
+    page = BI.prepare(ink, t["sp"], claimed=let, raw=raw, t=pm["t"], letters=let if letters_known else None)
+    page.t, page.p = pm["t"], pm["p"]
+    return BI.read_end(page, t["stem_x"][0], t["stem_x"][1], t["end_y"], t["end"])
+
+
+def _note_written_by_the_page(nt, **kw):
+    """The note is lost if ANY of its stems narrows (`join_count`): every tip the ADJUDICATE verdict joined it with must read."""
+    return all(_read_tip(t, **kw)["state"] == "read" for t in nt["tips"])
+
+
+QUARTERS_BY_LINE_RULE = [n for n in R8 if n["type"] in ("quarter", "half") and any(t["r7"]["why"] == "ink_on_staff_line_at_tip" for t in n["tips"])
+                         and n["rg"] != "glyph/16/0/2/2/5"]          # (16/0/2/2/5 also reads `doubt`: an honest doubt, left alone)
+SF_QUARTERS = [n for n in R8 if n["rg"] in ("glyph/2/1/5/9/2", "glyph/2/1/5/9/7")]
+
+
+def test_r8_controls_are_whole():
+    assert len(R8) == 28 and len(QUARTERS_BY_LINE_RULE) >= 6 and len(SF_QUARTERS) == 2
+    assert all(t["r7"]["state"] == "narrowed" for n in SF_QUARTERS for t in n["tips"])        # the kept record: r7 narrowed them
+
+
+@pytest.mark.parametrize("nt", QUARTERS_BY_LINE_RULE, ids=lambda n: n["rg"])
+def test_r8_a_quarter_the_r7_read_lost_to_the_line_rule_is_read_with_no_beam(nt):
+    assert any(t["r7"]["why"] == "ink_on_staff_line_at_tip" for t in nt["tips"])           # the kept record: r7 narrowed it for this cause
+    for t in nt["tips"]:
+        r = _read_tip(t)
+        assert (r["state"], r["certain"], r["possible"]) == ("read", 0, 0), (nt["rg"], t["stem"], r)
+    assert _note_written_by_the_page(nt)
+
+
+@pytest.mark.parametrize("nt", SF_QUARTERS, ids=lambda n: n["rg"])
+def test_r8_the_sf_quarter_is_read_with_no_beam_where_the_stem_runs_into_its_f(nt):
+    """Litolff 2/1/5/9 (stem obs:032468): the claim area of the "sf" is cut under a line printed above it, so the top of the "f" stood outside it and read as a band
+    joining one stem. A letter is not a beam, even where the stem runs into it: the word box's own ink is held as letters. The same ink with only the cut area
+    held (r7) still narrows."""
+    for t in nt["tips"]:
+        assert _read_tip(t)["state"] == "read" and _read_tip(t)["possible"] == 0
+        assert _read_tip(t, letters_known=False)["state"] == "narrowed"
