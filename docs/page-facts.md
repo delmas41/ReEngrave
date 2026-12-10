@@ -409,6 +409,9 @@ machine-readable form.
   patch to the other, and a check must not call it claimed twice; NEVER more than the crossing
   itself. Nothing is built on this yet (ROADMAP 2.378 stage 4/5).
 
+- **A real whole note can touch the hook of an f** (Sean, 2026-12-09, asked "can a real whole note touch the hook of an f?": *"I guess it is possible"*; SCOPE: general, a printed dynamic's letter f and a whole-note head). A dynamic's letter claim never refuses a head as a whole note only because it touches an f's hook. ROADMAP 2.392; no code change yet.
+- **A black head with ink beside it and no stem joined is a quarter or an eighth, either** (Sean, 2026-12-09, asked "quarter or eighth?": *"with no stem it could be either. Probably best to determine with measure math if everything else is sure."*; SCOPE: general). Ours, labelled ours, not yet put back to him: the note stays narrowed quarter|eighth from its ink; where every other event in the bar is DECIDED, the bar sum may choose between the two and the note is written GUESSED (blue). Widens CLAUDE.md s4's second exception (the bar chooses only the LONGER) for this case. ROADMAP 2.399; nothing built yet.
+
 - **Where a word's or dynamic's ink runs into a notehead, stem, beam or flag, the touching ink is the NOTE's; the word gives it up** (Sean,
   2026-12-02: *"My gut is that it should go to whichever symbol would be harder to read without the ink. Since words are pretty
   easy to read, I think they should give up the ink?"*; asked, on the sheets `out/print/word-touches-note/touching-1.png` and

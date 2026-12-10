@@ -714,15 +714,15 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
     return {"guess": g} if g else {}
 
 
-#: ROADMAP 2.412 (flag `OMR_GUESSES_KEPT_AT_EVERY_WRITE`, default OFF, opt-in): every later step that writes a guess onto a note keeps the guesses already on it.
+#: ROADMAP 2.412 (flag `OMR_GUESSES_KEPT_AT_EVERY_WRITE`, default ON, Sean 2026-12-09 "On for 2.412"; deny-list: unset = ON, 0/false/no/off/empty disables): every later step that writes a guess onto a note keeps the guesses already on it.
 #: As a musician says it: a blue note lists everything we are unsure of on it, whichever step found the doubt -- a doubt found later is listed beside the first,
 #: never hidden because the note was already blue. Never a guess dropped, never a READ note turned blue (a note with no guess still gets only its own).
 KEEP_GUESSES_ENV = "OMR_GUESSES_KEPT_AT_EVERY_WRITE"
 
 
 def guesses_kept_at_every_write_enabled() -> bool:
-    """ROADMAP 2.412, default OFF (opt-in: 1/true/yes/on)."""
-    return os.environ.get(KEEP_GUESSES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.412, default ON (Sean 2026-12-09 "On for 2.412"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(KEEP_GUESSES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 #: every place a later step met a note that already carried a guess and had one of its own to add (counted whether or not the flag is on, so the OFF arm

@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-09 -- ROADMAP 2.412 `OMR_GUESSES_KEPT_AT_EVERY_WRITE` landed ON; Sean's 2.392 / 2.399 answers recorded
+
+STAGED EXPORT (`export.guesses_kept_at_every_write_enabled`, `export._add_guess`). Sean "On for 2.412" 2026-12-09. Unset now means ON; 0/false/no/off/empty disables. A note already blue keeps every later guess beside the first (`also`); never a guess dropped, never a READ note made blue. Also recorded (DECISIONS, page-facts s1, CLAUDE.md s4, ROADMAP): 2.392 "I guess it is possible" (a real whole note can touch an f's hook); 2.399 "could be either ... measure math" (ours, not built). Branch `landing-2412`.
+
 ## 2026-12-08 -- ROADMAP 2.409 `OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES` landed ON
 STAGED ADJUDICATE + EVALUATE + EXPORT (`stem_group_ink.keep_real_notes_enabled`, `rhythm.adjudicate_stem_direction`, `consequences._white_guess_settled_by_the_stem`, `export.head_ink_guess_of`). Sean "Land on" 2026-12-08. Unset now means ON; 0/false/no/off/empty disables. A neighbour's stem is ignored for a head's direction where the head has a stem of its own; a white-inside guess is withdrawn where another hollow head on the stem is read plain. Page read: Litolff notes +5, red bars 79 -> 79, judged right->wrong 0. Landing measured nothing new.
 

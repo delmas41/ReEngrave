@@ -1,4 +1,4 @@
-"""ROADMAP 2.412 -- every step that writes a note keeps every guess on it (flag `OMR_GUESSES_KEPT_AT_EVERY_WRITE`, default OFF). STAGED EXPORT.
+"""ROADMAP 2.412 -- every step that writes a note keeps every guess on it (flag `OMR_GUESSES_KEPT_AT_EVERY_WRITE`, default ON). STAGED EXPORT.
 
 Wiring tests of `export._add_guess` and of the guards that call it. The control on real marks is the page read (Litolff 13, Brahms 18,
 flag off vs on), not a drawing: see the ROADMAP 2.412 row.
@@ -14,10 +14,10 @@ def _g(rule, quantity="duration"):
     return {"stage": "EXPORT", "rule": rule, "quantity": quantity, "candidates": [{"value": "a"}, {"value": "b"}], "chosen": {"value": "a"}}
 
 
-def test_default_off_and_opt_in(monkeypatch):
+def test_default_on_and_deny_list(monkeypatch):
     monkeypatch.delenv(FLAG, raising=False)
-    assert not export.guesses_kept_at_every_write_enabled()
-    for v in ("0", "", "false", "typo"):
+    assert export.guesses_kept_at_every_write_enabled()
+    for v in ("0", "", "false", "no", "off"):
         monkeypatch.setenv(FLAG, v)
         assert not export.guesses_kept_at_every_write_enabled()
     monkeypatch.setenv(FLAG, "1")
