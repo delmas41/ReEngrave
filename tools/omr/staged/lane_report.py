@@ -702,6 +702,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
                unprinted=sym["unprinted"], part_names=sym.get("part_names"),
                unprinted_copies=sum(1 for u in sym["unprinted"] if u["page"] is None or u["page"] in cp), forwards=sym["forwards"],
                unison_counters={k: v for k, v in (report.get("written") or {}).items() if "unison" in k},   # ROADMAP 2.323 r2: whole file, by instrument group
+               guess_guard_hits=report.get("guess_guard_hits"),      # ROADMAP 2.412: where a later step met a note already carrying a guess
                blue_marks=xml.count('color="%s"' % E.GUESS_COLOR), seconds=round(time.time() - t0, 1),
                seconds_export=round(time.time() - t1, 1))
     from .one_test import arm_fingerprint     # ROADMAP 2.244: what this arm was built from (a combined run refuses a mix)
