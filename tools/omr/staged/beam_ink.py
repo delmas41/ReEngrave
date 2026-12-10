@@ -806,6 +806,13 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
             d = dict(d, page_strokes=named)
         elif owner in WORD_OWNERS and d.get("unit") == "area" and getattr(r, "frame", "") == "page" \
                 and isinstance(r.value, (list, tuple)) and len(r.value) == 4 and not d.get("page_strokes"):
+            runs = d.get("letter_ink_runs")
+            if runs is not None:               # ROADMAP 2.407 r2: the word claim holds its letters by ink and saved them: read the claim's own ink
+                for y, xa, xb in runs:
+                    if 0 <= y < shape[0]:
+                        out[y, max(0, xa):min(shape[1], xb)] = True
+                by_owner[owner + ":ink"] = by_owner.get(owner + ":ink", 0) + 1
+                continue
             words.append([float(v) for v in r.value])
             wb = d.get("word_box")
             if isinstance(wb, (list, tuple)) and len(wb) == 4:
@@ -844,7 +851,8 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
 def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.ndarray:
     """The ink of the words and dynamic letters a page-wide word claim holds by its AREA (no page strokes named): inside the area, the ink of every row
     run that lies wholly inside it. A box is where to look; a beam or a slur running through the area runs on past its edge, so its rows are not the
-    letters' (Sean 2026-11-18: claim only the ink). Pure.
+    letters' (Sean 2026-11-18: claim only the ink). A dynamic's claim that saved its own letter ink (`letter_ink_runs`, ROADMAP 2.407 r2) is read from
+    those runs instead (`_claimed_mask`). Pure.
     (2.419 tried and dropped: giving a sloped beam's edge rows back from the area -- Litolff 2/1/9/5 -- by the band piece that runs on past the edge; the
     "ff" touching a beam is the same piece, so its letter ink came back as beam ink and a stem ending inside the "f" read the letter as the beam.)"""
     out = np.zeros(ink.shape, dtype=bool)
@@ -854,13 +862,13 @@ def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.nd
         x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
         if x1 - x0 < 2 or y1 - y0 < 1:
             continue
+        lo, hi = max(0, x0 - 1), min(w, x1 + 1)
         for y in range(y0, y1):
-            row = ink[y, x0 - 1 if x0 > 0 else 0:x1 + 1 if x1 < w else w]
-            off = 1 if x0 > 0 else 0
+            row = ink[y, lo:hi]
             for a_, b_ in _runs(row):
-                if a_ == 0 and off == 1 or (b_ == row.size and x1 < w):
+                if (a_ == 0 and x0 > 0) or (b_ == row.size and x1 < w):
                     continue                     # the run runs on past the area's edge: not a letter's
-                out[y, x0 - off + a_:x0 - off + b_] = True
+                out[y, lo + a_:lo + b_] = True
     return out & ink
 
 

@@ -16678,6 +16678,12 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
             area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
+        if owner == CL.OWNER_WORD and standing == "READ" and source == "dynamic_letters" and _WI.letter_ink_enabled():
+            # ROADMAP 2.407 r2 (flag OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK, built OFF): a spelled dynamic holds its letters' INK -- the edge pixels of a letter past its OCR box, never a beam or a
+            # stem that crosses the box (`word_ink.letter_ink`) -- and the claim saves that ink (page px row runs) so a later page-wide reader takes it from the claim, not from the box
+            m = _WI.letter_ink(binary == 0, area, _sp(sys_idx))
+            runs = _WI.ink_runs(m)
+            extra["letter_ink_runs"] = runs
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
