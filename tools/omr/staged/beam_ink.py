@@ -35,6 +35,19 @@ through the line rows it crosses. A stem that stops a hair of paper short of a b
 2/1/7/13: was a decided quarter). Where no band is found beside a stem's tip but the render holds, beside it, ink on a staff line that is more than the line,
 the tip says "cannot tell" (narrowed 0-1), never "no beam" (rule 8). Code + real-crop controls only; no page read.
 
+ROADMAP 2.419 (Sean 2026-12-10, same flag: *"A beam will always have a unique thickness from a staff line ... staff lines are the length of the whole
+page ... beams are unique because they have stems attached to them at the edge of its unique thickness, both in the front and behind."*). CAUSE of the r8
+losses (8 beamed eighths written quarters, Litolff pp2+16): not the line rule r8 dropped -- that rule had caught them for the wrong reason. 5 of the 8 (4
+stems) are a dynamic or word printed right under a beam, touching it: the stem's stroke runs on through the beam into the letter, so its end -- the tip
+the reader starts from -- lies in the letter, past the beam, and no beam stands there; 1 is a beam lying on a line, 8-9 px with the line inside it, under
+the 0.8-of-the-page's-beam cut (10 px). Built, three witnesses:
+  THICKNESS: a level thinner than the page's beam still stands where it is plainly thicker than the staff line beside it (halfway from the line's
+  measured thickness to the beam's) and its band has stems front and back (`_thicker_than_line`, `stems_front_and_back`); a staff line -- even one
+  the eraser left whole, stems hanging from it -- never is.
+  LENGTH: the line is taken out of the band at its own thickness only (round 5, `restore_on_lines`, unchanged).
+  STEMS: a stem ends at its beam's outer edge: where no beam stands at the stroke's end, the first band inward (within `INTO_A_MARK_SPACES`, never
+  past the stroke's middle) that is a beam with stems front and back, read with at least one beam on it, is the tip (`_beam_short_of_end`).
+
 CONVENTION ASSUMED: beams of one plate share one thickness and one level pitch (Gould: 0.5 sp thick, 0.25 sp apart); a beam is straight. WHAT WOULD
 FALSIFY IT: a plate whose beams thin toward their ends, or levels at uneven pitch. NOT CONFIRMED beyond Litolff and Breitkopf.
 """
@@ -117,6 +130,21 @@ STEM_MIN_SPACES = 0.6
 #: the page measure needs at least this many clean columns, else the convention stands
 MEASURE_MIN_COLUMNS = 40
 
+# ROADMAP 2.419 (Sean 2026-12-10): a beam is told from a staff line by its THICKNESS, its LENGTH and its STEMS.
+#: THICKNESS: a level thinner than `LEVEL_MIN_SHARE` of the page's beam still stands as a beam where it is thicker than the staff line beside it by
+#: at least this share of the way from the line's thickness to the page's beam (halfway) AND its band has stems joined front and back. Measured on
+#: Litolff pp2/4/16 (render, bare line runs vs bands with stems front and back, median between their stems): staff line 4 px (p99 5-6), beams clear
+#: of a line 9-11 px, beams lying on a line p1 6-8 px (one on p16 8 px); halfway is 7 px.
+LINE_TO_BEAM_SHARE = 0.5
+#: ... the band's stems: at least two, this far apart (spaces): a stem at the beam's front and one at its back
+STEMS_APART_SPACES = 1.0
+#: STEMS: a stem ends at its beam's outer edge. Where the stroke runs on past a beam into another mark touching it (a dynamic or word printed under the
+#: beam: Litolff 2/0/1/1 "cresc.", 2/1/9/4 "sf", 16/1/1/2 and 16/1/2/2 "ff", 0.8-1.15 sp past the beam), the tip is that beam's outer edge: looked for
+#: inward from the stroke's end at most this far (spaces) and never past the middle of the stroke. Measured both sides on pp2+16: the stems that run
+#: into a letter stop 0.4-1.15 sp past their beam; at 1.45-2.0 sp the band met is a two-note tremolo's bars across half-note stems or another
+#: group's beam (2/0/8/4 quarters, 2/1/2/10 and 2/1/3/10 halves, 16/0/10/14 halves), never the note's own beam
+INTO_A_MARK_SPACES = 1.25
+
 
 def enabled() -> bool:
     """`OMR_BEAMS_READ_ON_THE_PAGE` (ROADMAP 2.402), default OFF (`1`/true/yes/on switches it on; the landing re-spells it as a deny-list, default ON)."""
@@ -152,6 +180,20 @@ class Page:
     lines: Optional[np.ndarray] = field(default=None, repr=False)       # the staff line rows, locally (`staff_line_rows`)
     letters: Optional[np.ndarray] = field(default=None, repr=False)     # the claimed ink whose kind is letters (a letter is not a beam)
     floor_px: Optional[float] = None                                    # the thinnest ink that stands as a beam on this page
+    line_px: Optional[float] = None                                     # 2.419: the page's staff-line thickness (bare line runs of the render)
+
+
+def staff_line_thickness(raw: np.ndarray, lines: np.ndarray) -> Optional[float]:
+    """ROADMAP 2.419: the page's staff-line thickness (px): the median height of the render's column runs that lie wholly inside the eraser's line rows
+    (a bare line: nothing on it). None where the page shows no bare line. Pure."""
+    raw = np.asarray(raw, dtype=bool)
+    cols = np.flatnonzero(lines.any(axis=0))
+    hs: List[int] = []
+    for x in cols[::3].tolist():
+        for a, b in _runs(raw[:, x]):
+            if lines[a:b, x].all():
+                hs.append(b - a)
+    return float(np.median(hs)) if len(hs) >= MEASURE_MIN_COLUMNS else None
 
 
 def staff_line_rows(ink: np.ndarray, raw: np.ndarray, sp: float) -> np.ndarray:
@@ -264,7 +306,8 @@ def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, ra
     labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
     band_all = _row_runs_at_least(src, run) if cl.any() else None
     return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n), band_all=band_all,
-                raw=raw, lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink))
+                raw=raw, lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink),
+                line_px=staff_line_thickness(raw, lines) if raw is not None and lines is not None else None)
 
 
 def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
@@ -418,6 +461,32 @@ def band_stems(page: Page, label: int, inward: int) -> List[float]:
     return out
 
 
+def stems_front_and_back(page: Page, label: int, inward: int) -> bool:
+    """ROADMAP 2.419 (Sean 2026-12-10: *"beams are unique because they have stems attached to them at the edge of its unique thickness, both in the front
+    and behind"*): band `label` has a stem joined by ink at its inner edge in at least two places `STEMS_APART_SPACES` apart. A flag or a head joins one."""
+    if label <= 0:
+        return False
+    xs = band_stems(page, label, inward)
+    return len(xs) >= 2 and (max(xs) - min(xs)) >= STEMS_APART_SPACES * page.sp
+
+
+def _thicker_than_line(page: Page, x: int, y0: int, y1: int) -> Optional[float]:
+    """ROADMAP 2.419: the thickness (spaces) a level must reach at column `x` to stand as a beam by being thicker than the staff line: halfway
+    (`LINE_TO_BEAM_SHARE`) from the staff line's thickness -- measured LOCALLY, the eraser's line rows in this column near the stack (rows `y0`..`y1`,
+    a space either side), else the page's bare-line thickness -- to the page's beam. None where the page has no line measure (no render)."""
+    if page.lines is None or page.line_px is None or not (0 <= x < page.lines.shape[1]):
+        return None
+    sp = page.sp
+    h = page.lines.shape[0]
+    a, b = max(0, int(y0 - sp)), min(h, int(y1 + sp))
+    near = [e - s for s, e in _runs(page.lines[a:b, x])]
+    line = float(max(near)) if near else float(page.line_px)
+    t_px = page.t * sp
+    if t_px <= line:
+        return None
+    return (line + LINE_TO_BEAM_SHARE * (t_px - line)) / sp
+
+
 def _column_stack(page: Page, x: int, tip: int, inward: int, band: Optional[np.ndarray] = None) -> List[Tuple[float, float, int]]:
     """The band runs of column `x` stacked from the tip inward: [(outer, inner, label)] in spaces from the tip (inward positive). Thin runs are skipped,
     never counted; the stack ends at paper wider than `STACK_GAP_SPACES`."""
@@ -445,10 +514,15 @@ def _column_stack(page: Page, x: int, tip: int, inward: int, band: Optional[np.n
     runs.sort()
     stack: List[Tuple[float, float, int]] = []
     min_level = LEVEL_MIN_SHARE * page.t
+    beam_cut = _thicker_than_line(page, x, y0, y1)
     prev_inner = None
     for outer, inner, lab in runs:
         if inner - outer < min_level:
-            continue
+            # 2.419: thinner than the page's beam, but a beam all the same where it is plainly thicker than the staff line beside it and has stems
+            # joined front and back (a beam lying on a line prints thinner: Litolff 16/0/6/2, 8 px with the line inside it); a staff line -- one the
+            # eraser left whole, stems crossing it -- is never thicker than itself (Litolff p4 top line, 4 px)
+            if beam_cut is None or inner - outer < beam_cut or not stems_front_and_back(page, lab, inward):
+                continue
         if prev_inner is None:
             if outer > FIRST_INNER_SPACES or outer < -FIRST_OUTER_SPACES or inner <= 0:
                 continue
@@ -573,9 +647,40 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int, stem_x: float = 
     return out
 
 
-def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[str, Any]:
+def _beam_short_of_end(page: Page, x0: float, x1: float, tip: int, inward: int, length_px: float, left: Sequence[int], right: Sequence[int]
+                       ) -> Optional[Tuple[int, Dict[str, Any], Dict[str, Any]]]:
+    """ROADMAP 2.419: walking inward from `tip` along the stem (at most `INTO_A_MARK_SPACES`, never past the stroke's middle), the first band beside the
+    stem that is a BEAM by Sean's witnesses -- beam-thick (`_column_stack`) and joining this stem and another (stems front and back: the side's outer
+    band joins two stems) -- gives the tip: its outer edge. (tip, L, R) or None. A band that joins only this stem (a head, a flag, a letter's stroke)
+    is passed by."""
+    sp = page.sp
+    reach = int(min(INTO_A_MARK_SPACES * sp, 0.5 * length_px))
+    a, b = max(0, int(round(x0 - WINDOW_FAR_SPACES * sp))), min(page.band.shape[1], int(round(x1 + WINDOW_FAR_SPACES * sp)) + 1)
+    for k in range(1, reach + 1):
+        yy = tip + inward * k
+        if not (0 <= yy < page.band.shape[0]):
+            return None
+        # the first row, inward, where a band piece WITH STEMS FRONT AND BACK stands beside the stem is that beam's outer edge (a scrap of a letter
+        # or a head beside the stem is passed by: it joins no stem or one)
+        labs = {int(v) for v in np.unique(page.labels[yy, a:b]) if v > 0}
+        if not any(stems_front_and_back(page, lab, inward) for lab in labs):
+            continue
+        L = _side(page, left, yy, inward, (x0 + x1) / 2.0)
+        R = _side(page, right, yy, inward, (x0 + x1) / 2.0)
+        # ... and only a beam plainly there: a side that reads at least one beam on it (a doubtful scrap 1-2 sp inward is no tip)
+        if any(s["state"] in ("read", "open") and int(s.get("certain") or 0) >= 1 and int(s.get("outer_joins") or 0) >= 2 and not s.get("one_stem")
+               for s in (L, R)):
+            for s in (L, R):
+                s["short_of_end"] = round(k / sp, 3)
+            return yy, L, R
+        return None
+    return None
+
+
+def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px: Optional[float] = None) -> Dict[str, Any]:
     """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
-    `end`: "top" (the tip is the top end: stem up) or "bottom". Returns {"state": read | narrowed, "certain", "possible", "why", "tip_y", "L", "R"}."""
+    `end`: "top" (the tip is the top end: stem up) or "bottom"; `length_px`: the stroke's length (2.419: how far inward its beam may stand short of its
+    end; None: not looked for). Returns {"state": read | narrowed, "certain", "possible", "why", "tip_y", "L", "R"}."""
     sp = page.sp
     outward = -1 if end == "top" else 1
     inward = -outward
@@ -587,7 +692,16 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str) -> Dict[s
     L = _side(page, left, tip, inward, (x0 + x1) / 2.0)
     R = _side(page, right, tip, inward, (x0 + x1) / 2.0)
     sides = [s for s in (L, R) if s["state"] != "none"]
+    if not sides and length_px:
+        # 2.419: no beam at the stroke's end; a stem ends at its beam's outer edge, so where the stroke ran on past a beam into a mark touching it
+        # (a dynamic printed under the beam), that beam's edge is the tip
+        got = _beam_short_of_end(page, x0, x1, tip, inward, length_px, left, right)
+        if got is not None:
+            tip, L, R = got
+            sides = [s for s in (L, R) if s["state"] != "none"]
     res: Dict[str, Any] = {"tip_y": tip, "tip_walk_sp": round(abs(tip - end_y) / sp, 3), "L": L, "R": R}
+    if L.get("short_of_end") or R.get("short_of_end"):
+        res["short_of_end_sp"] = (L.get("short_of_end") or R.get("short_of_end"))
     if not sides:
         # no band at the tip on either side: a clean tip carries no beam; claimed ink at the tip may hide one (rule 8: never "none" from what we cannot see)
         y0, y1 = (tip - int(0.3 * sp), tip + int(1.0 * sp)) if inward > 0 else (tip - int(1.0 * sp), tip + int(0.3 * sp))
@@ -730,7 +844,9 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
 def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.ndarray:
     """The ink of the words and dynamic letters a page-wide word claim holds by its AREA (no page strokes named): inside the area, the ink of every row
     run that lies wholly inside it. A box is where to look; a beam or a slur running through the area runs on past its edge, so its rows are not the
-    letters' (Sean 2026-11-18: claim only the ink). Pure."""
+    letters' (Sean 2026-11-18: claim only the ink). Pure.
+    (2.419 tried and dropped: giving a sloped beam's edge rows back from the area -- Litolff 2/1/9/5 -- by the band piece that runs on past the edge; the
+    "ff" touching a beam is the same piece, so its letter ink came back as beam ink and a stem ending inside the "f" read the letter as the beam.)"""
     out = np.zeros(ink.shape, dtype=bool)
     h, w = ink.shape
     for a in areas:
@@ -751,8 +867,11 @@ def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.nd
 def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
     def side(s: Dict[str, Any]) -> Dict[str, Any]:
         return {k: s[k] for k in ("state", "certain", "possible", "share", "runs", "bands", "why", "drift") if k in s}
-    return {"state": r["state"], "certain": r["certain"], "possible": r["possible"], "why": r.get("why") or "", "tip_y": int(r["tip_y"]),
-            "tip_walk_sp": r["tip_walk_sp"], "L": side(r["L"]), "R": side(r["R"])}
+    out = {"state": r["state"], "certain": r["certain"], "possible": r["possible"], "why": r.get("why") or "", "tip_y": int(r["tip_y"]),
+           "tip_walk_sp": r["tip_walk_sp"], "L": side(r["L"]), "R": side(r["R"])}
+    if r.get("short_of_end_sp"):
+        out["short_of_end_sp"] = r["short_of_end_sp"]          # 2.419: the stroke ran this far past its beam (into a mark touching it)
+    return out
 
 
 def stem_ends(log: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]]) -> List[Tuple[Any, Tuple[float, float, float, float]]]:
@@ -826,7 +945,7 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
             k = (int(round(x0)), int(round(x1)), int(round(y)), end)
             got = cache.get(k)
             if got is None:
-                got = _compact(read_end(page, x0, x1, y, end))
+                got = _compact(read_end(page, x0, x1, y, end, length_px=yb - yt))
                 cache[k] = got
             val[end] = got
             tag = "%s:%s:%s-%s" % (end, got["state"], got["certain"], got["possible"])
