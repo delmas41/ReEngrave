@@ -1,6 +1,6 @@
 {
- "n_items": 198,
- "n_tiles": 2314,
+ "n_items": 199,
+ "n_tiles": 2315,
  "tiles": [
   {
    "answer": "right",
@@ -39225,6 +39225,40 @@
    "subjects": null,
    "tile": "9",
    "value": 0.5
+  },
+  {
+   "answer": "Yes",
+   "answer_kind": "arc",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "p7-tie-question",
+   "mark_kind": "tie",
+   "page_box": [
+    1834.9425,
+    1640.19,
+    1902.825,
+    1657.0425
+   ],
+   "position": {
+    "cell": 11,
+    "page": 7,
+    "page_box": [
+     1834.9425,
+     1640.19,
+     1902.825,
+     1657.0425
+    ],
+    "staff": 9,
+    "system": 0
+   },
+   "question_kind": "arc",
+   "subject": "glyph/7/0/9/11/3",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "1",
+   "value": "tie"
   },
   {
    "answer": "8 rest then 3 unison eighths (2 voices), stems both directions",
