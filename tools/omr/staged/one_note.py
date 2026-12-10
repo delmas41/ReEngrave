@@ -121,6 +121,49 @@ def one_voice(log, subject: Subject) -> bool:
     return isinstance(v.value, dict) and v.value.get("n_voices") == 1
 
 
+#: ROADMAP 2.417 (flag `OMR_NO_STEM_BAR_CHOOSES`, default OFF). STAGED EVALUATE. Sean 2026-12-09, asked "a black head with ink beside it and no
+#: stem joined: quarter or eighth?": *"with no stem it could be either. Probably best to determine with measure math if everything else is
+#: sure."* As a musician says it: a black head whose stem could not be found is a quarter or an eighth, and the bar may say which when every
+#: other note in it is sure and exactly one of the two fills it -- written blue with the other beside it. It widens the one place gate 5 says
+#: "an eighth needs a flag or a beam seen" and nothing else: the note's own shortening to an eighth, only for the 2.399 note
+#: (`rhythm.no_stem_found_guess`: a DECIDED black quarter, no flag, no beam, no stem joined, the stem reader abstained "no stem found").
+#: NEVER: another note of the bar open (a second no-stem note, or any blue head-ink guess) resolved beside it; a value other than the
+#: note's own eighth; a flag or beam read cleanly undone; the bar sum written plain (the verdict is the 2.165 one, written blue).
+NO_STEM_BAR_ENV = "OMR_NO_STEM_BAR_CHOOSES"
+
+
+def no_stem_bar_enabled() -> bool:
+    """ROADMAP 2.417, default OFF (only 1/true/yes/on enables)."""
+    return os.environ.get(NO_STEM_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def no_stem_found_note(log, note: Verdict) -> bool:
+    """True where `note` (a standing duration verdict) is the 2.399 note: the rule itself is `rhythm.no_stem_found_guess`, asked of the
+    origin duration verdict and the stem reader's verdict on the same head (both filed by ADJUDICATE before EVALUATE runs)."""
+    from .adjudicators import rhythm as _R
+    origin = _origin(log, note)
+    stem = log.verdict(Q.HEAD_STEM, origin.subject)
+    if stem is None:
+        return False
+
+    def as_map(v: Verdict) -> dict:
+        return {"outcome": getattr(v.outcome, "value", v.outcome), "value": v.value, "reason": v.reason,
+                "decider": v.decider, "detail": v.detail, "supersedes": v.supersedes}
+    return _R.no_stem_found_guess(as_map(origin), as_map(stem)) is not None
+
+
+def _another_open_note(log, notes: Sequence[Verdict], note: Verdict) -> bool:
+    """2.417: another note of the bar is itself open -- one more no-stem note, or a head whose value carries a blue head-ink guess."""
+    from .adjudicators.rhythm import HEAD_INK_GUESS_KEY
+    for other in notes:
+        if other.id == note.id:
+            continue
+        g = (_origin(log, other).detail or {}).get(HEAD_INK_GUESS_KEY)
+        if (g and g.get("marks_blue", True)) or no_stem_found_note(log, other):
+            return True
+    return False
+
+
 def alternative_refusal(log, note: Verdict, option: dict, subject: Subject) -> Optional[str]:
     """Gate 5 on the note itself."""
     origin = _origin(log, note)
@@ -129,7 +172,8 @@ def alternative_refusal(log, note: Verdict, option: dict, subject: Subject) -> O
     new_levels = int(option.get("beam_levels") or 0)
     if new_levels > now_levels:                 # a SHORTENING needs beam ink in the cell
         # 2.319: beam ink in the cell = a beam in the cell's stroke map (the one beam count's roles; was the bar-crop reader's stroke counts)
-        if not int(((d.get("one_beam_count") or {}).get("cell_beams")) or 0) > 0:
+        if not int(((d.get("one_beam_count") or {}).get("cell_beams")) or 0) > 0 and not (
+                no_stem_bar_enabled() and now_levels == 0 and new_levels == 1 and no_stem_found_note(log, note)):
             return "shortening_without_a_beam_seen_in_the_cell"
         if (d.get("flag_levels") or 0) > 0 or d.get("beam_evidence") == "flag":
             return "flag_read_cleanly"
@@ -166,4 +210,6 @@ def refusal(log, subject: Subject, meter: Verdict, notes: Sequence[Verdict], not
         return "not_one_voice"
     if solid_refusal(log, note, "strict" if mode() == "strict" else "relaxed") is None:
         return "disputed_note_is_itself_solid"
+    if no_stem_bar_enabled() and no_stem_found_note(log, note) and _another_open_note(log, notes, note):
+        return "another_open_note_in_the_bar"
     return alternative_refusal(log, note, option, subject)
