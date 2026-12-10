@@ -57,7 +57,8 @@ def _replay(c, on, beam=False):
     else:
         log.abstain(g, Q.HEAD_INK, reader=READERS.CV_HEAD_INK, frame="cell:0", reason=oi["why"], not_one_head=oi["not_one_head"],
                     slit=oi["slit"], extent_sp=oi["extent_sp"])
-    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
+    # 2.400 (landed ON 2026-12-08) also holds a white-inside head blue; this control is about 2.341 alone, so that flag is pinned OFF here.
+    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_WHITE_INSIDE_THE_HEAD": "0"}):
         adjudicate.run(log)
     return log.verdict(Q.DURATION, g)
 

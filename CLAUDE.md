@@ -146,7 +146,8 @@ step, after the heads are read (ROADMAP 2.223).
   written GUESSED (blue): a bar holding ONE event (one head, or one chord
   on one stem) under a known meter may take the value that fills it; and
   where every other note in the bar is DECIDED and one note is narrowed to
-  exactly two values, the bar may choose the LONGER when it fills the bar.
+  exactly two values, the bar may choose the LONGER when it fills the bar
+  (a black head with no stem joined, quarter or eighth: either, Sean 2026-12-09; ours, not built).
   A DECIDED note is never moved by the bar.
 - **The written value comes from the shape; a tuplet exists only where its
   marking is seen.** A bar that adds up only under an unmarked tuplet

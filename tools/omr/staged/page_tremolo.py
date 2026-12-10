@@ -231,6 +231,70 @@ def held_share(box: Sequence[float], held: Sequence[Tuple[float, float, float, f
     return best
 
 
+# ROADMAP 2.404 r2 kind C (flag `OMR_NOT_A_NOTE_CLAIMS_FIRST`, default ON; `not_a_note_first.enabled`). CAUSE (Brahms census bars 221, 310, 311; the slash finder's own
+# refusals on p12 / p16): Breitkopf's ink fills the paper between two slashes on one side of the stem, and the page stroke map cuts that filled side as a SHORT
+# UPRIGHT standing just beside the stem (a "wedge"). The finder then calls it another stem (`joins_another_stem`) or stops its track at it (`one_sided`), no slash
+# is claimed, and the detector's head boxes on the slashes are written as notes. THE RULE, as a musician says it: where two slashes run into each other on one
+# side of the stem, the filled-in ink there is the slashes', never a second stem; each slash still shows itself plainly across the stem. NEVER: an upright as long
+# as the stem or longer, one standing outside the stem's own rows, or farther from it than `WEDGE_GAP_MAX_SP`; a slash the other tests refuse (angle, thickness,
+# straightness, runs on, the stem's head end, enclosed paper, an earlier read). The numbers are OURS (the p12 / p16 wedges stand 0.07-0.47 sp from their stem and
+# are 0.5-0.7 of its length); NOT CONFIRMED beyond Brahms; they only widen what the finder already reads as a slash.
+WEDGE_GAP_MAX_SP = 0.5
+WEDGE_LEN_MAX_FRAC = 0.8
+WEDGE_SPAN_SLACK_SP = 0.3
+
+
+def wedge_enabled() -> bool:
+    """ROADMAP 2.404 r2 kind C: read under the lane's one flag, `OMR_NOT_A_NOTE_CLAIMS_FIRST` (default ON)."""
+    from . import not_a_note_first as _NN
+    return _NN.enabled()
+
+
+def wedges_of(stems: Sequence[Tuple[int, Tuple[float, float, float, float]]], sp: float) -> Dict[int, List[Tuple[int, Tuple[float, float, float, float], str]]]:
+    """`{stem ordinal: [(wedge ordinal, wedge box, "left"|"right"), ...]}`: the short uprights standing just beside a stem, inside its rows (rule above). Pure."""
+    out: Dict[int, List[Tuple[int, Tuple[float, float, float, float], str]]] = {}
+    for o, b in stems:
+        for o2, w in stems:
+            if o2 == o or w[3] > WEDGE_LEN_MAX_FRAC * b[3]:
+                continue
+            if w[1] < b[1] - WEDGE_SPAN_SLACK_SP * sp or w[1] + w[3] > b[1] + b[3] + WEDGE_SPAN_SLACK_SP * sp:
+                continue
+            if w[0] + w[2] <= b[0]:
+                side, gap = "left", b[0] - (w[0] + w[2])
+            elif w[0] >= b[0] + b[2]:
+                side, gap = "right", w[0] - (b[0] + b[2])
+            else:
+                continue
+            if gap <= WEDGE_GAP_MAX_SP * sp:
+                out.setdefault(o, []).append((o2, w, side))
+    return out
+
+
+def slash_past_wedge(s: Dict[str, Any], stem: Tuple[float, float, float, float], wedges: Sequence[Tuple[int, Tuple[float, float, float, float], str]],
+                     sp: float) -> Optional[Dict[str, Any]]:
+    """A candidate the finder refused `one_sided` only because its short side's track stopped at a wedge (rule above): the reach on that side is measured to the
+    wedge's far edge, and every other test the finder made must pass. Returns the candidate with `reason` None and the wedge named, else None. Pure."""
+    from . import gather as G
+    if s.get("reason") != "one_sided" or s.get("angle_deg") is None:
+        return None
+    lr, rr = float(s.get("left_reach") or 0.0), float(s.get("right_reach") or 0.0)
+    side = "left" if lr < rr else "right"
+    cy = float(s.get("y", 0.0))
+    for o2, w, wside in wedges:
+        if wside != side or not (w[1] - 0.2 * sp <= cy <= w[1] + w[3] + 0.2 * sp):
+            continue
+        far = (stem[0] - w[0]) if side == "left" else (w[0] + w[2] - (stem[0] + stem[2]))
+        short = max(lr if side == "left" else rr, far / sp)
+        other = rr if side == "left" else lr
+        ratio = s.get("thickness_ratio")
+        if min(short, other) < G.STEM_SLASH_MIN_REACH_SPACES or float(s["angle_deg"]) < G.STEM_SLASH_MIN_ANGLE_DEG \
+                or float(s.get("residual_spaces") or 0.0) > G.STEM_SLASH_MAX_RESIDUAL_SPACES or (ratio is not None and float(ratio) < G.STEM_SLASH_MIN_THICKNESS_RATIO) \
+                or max(lr, rr) >= G.STEM_SLASH_MAX_REACH_SPACES - 2.0 / sp:
+            return None
+        return dict(s, reason=None, wedge=o2, wedge_side=side, wedge_reach=round(short, 3))
+    return None
+
+
 def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, float]]], heads: Sequence[Tuple[float, float, float, float]], sp: float, line_px: float,
               held: Sequence[Tuple[float, float, float, float]] = (), printed: Any = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """The finder over every stem of the page. `ink` is the page raster as a bool array (True = ink); `heads` are `(x, y, w, h)` page px boxes of the detector's noteheads
@@ -242,10 +306,15 @@ def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, fl
     slashes: List[Dict[str, Any]] = []
     reasons: Dict[str, int] = {}
     reach = NEIGHBOUR_SPACES * sp
+    wedged = wedges_of(stems, sp) if wedge_enabled() else {}           # ROADMAP 2.404 r2 kind C (flag OFF: empty, the finder exactly as before)
     for k, (ordn, box) in enumerate(stems):
+        mine = {o2 for o2, _w, _s in wedged.get(ordn, ())}
         near = [b for j, (_o, b) in enumerate(stems)
-                if j != k and abs((b[0] + b[2] / 2.0) - (box[0] + box[2] / 2.0)) <= reach and b[1] <= box[1] + box[3] + sp and b[1] + b[3] >= box[1] - sp]
+                if j != k and _o not in mine and abs((b[0] + b[2] / 2.0) - (box[0] + box[2] / 2.0)) <= reach and b[1] <= box[1] + box[3] + sp and b[1] + b[3] >= box[1] - sp]
         got = stem_slashes(read_ink, box, sp, line_px, near, heads, own_rows=own_rows)
+        if mine:
+            got = [slash_past_wedge(s, box, wedged[ordn], sp) or s for s in got]
+            reasons["wedge_read"] = reasons.get("wedge_read", 0) + sum(1 for s in got if s.get("wedge") is not None)
         for s in got:
             r = s.get("reason")
             reasons[str(r)] = reasons.get(str(r), 0) + 1

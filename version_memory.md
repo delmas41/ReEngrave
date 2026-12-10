@@ -9,6 +9,52 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-09 -- ROADMAP 2.412 `OMR_GUESSES_KEPT_AT_EVERY_WRITE` landed ON; Sean's 2.392 / 2.399 answers recorded
+
+STAGED EXPORT (`export.guesses_kept_at_every_write_enabled`, `export._add_guess`). Sean "On for 2.412" 2026-12-09. Unset now means ON; 0/false/no/off/empty disables. A note already blue keeps every later guess beside the first (`also`); never a guess dropped, never a READ note made blue. Also recorded (DECISIONS, page-facts s1, CLAUDE.md s4, ROADMAP): 2.392 "I guess it is possible" (a real whole note can touch an f's hook); 2.399 "could be either ... measure math" (ours, not built). Branch `landing-2412`.
+
+## 2026-12-08 -- ROADMAP 2.409 `OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES` landed ON
+STAGED ADJUDICATE + EVALUATE + EXPORT (`stem_group_ink.keep_real_notes_enabled`, `rhythm.adjudicate_stem_direction`, `consequences._white_guess_settled_by_the_stem`, `export.head_ink_guess_of`). Sean "Land on" 2026-12-08. Unset now means ON; 0/false/no/off/empty disables. A neighbour's stem is ignored for a head's direction where the head has a stem of its own; a white-inside guess is withdrawn where another hollow head on the stem is read plain. Page read: Litolff notes +5, red bars 79 -> 79, judged right->wrong 0. Landing measured nothing new.
+
+## 2026-12-08 -- ROADMAP 2.410 `OMR_EVERY_GUESS_SHOWN` landed ON; 2.411 bycause tool landed
+
+Sean "Now". Merged `lane-2.410` and `lane-2.411` on branch `landing-2410-2411`. STAGED EXPORT: `export.every_guess_shown_enabled` now deny-list ON (unset = ON; 0/false/no/off/empty disables); a blue note keeps its first guess and carries the others as `guess["also"]` (MusicXML annotation only). 2.411 adds `benchmarks/acceptance/overnight/bycause.py` and opt-in `BYCAUSE=1` in `compare_20261029.sh` (no flag). Test file updated to set OFF explicitly where it needs OFF. Flags doc, ROADMAP, DECISIONS, data-flow regenerated.
+
+## 2026-12-08 -- ROADMAP 2.404 r2: `OMR_NOT_A_NOTE_CLAIMS_FIRST` landed ON
+STAGED GATHER (`not_a_note_first.enabled`, `page_tremolo.wedge_enabled`). Sean said "On" 2026-12-08. Unset now means ON; 0/false/no/off/empty disables. A boxed accidental claims its own ink before the page heads (`boxed_accidental_ink` claimant); a slash is read past the short upright beside a stem. Frozen sample: judged right->wrong 0, red bars Litolff 113->111, Brahms 87->85. Landing branch `landing-2404r2`; no new measurement at the landing.
+
+## 2026-12-08 -- ROADMAP 2.405 and 2.401 round 2 LANDED ON (Sean: "land on"): `OMR_EIGHTH_REST_TALL_TAIL`, `OMR_WORD_GIVES_UP_A_HEAD_BY_INK`
+STAGED. 2.405 (ADJUDICATE `unboxed_rest.py` + export guess): an eighth rest with one tall tail stroke is decided eighth, written blue; Litolff rests +6, red bars 113 -> 107, Brahms unchanged. 2.401 r2 (GATHER `word_ink.name_letters`): a word gives up a head whose stem touches it by ink; Litolff p7 one quarter note restored, written blue. Both deny-lists (unset = ON); judged right->wrong 0. Tests changed: the default pins now read ON; the 2.405 OFF control sets the flag to 0.
+
+## 2026-12-08 -- ROADMAP 2.406 round 1 LANDED ON (Sean: "Yes that is the convention and land"): `OMR_DOT_SIDE_BY_SIDE`
+STAGED ADJUDICATE (`rhythm._attached_dots`): a double dot is two dots side by side on one line; stacked dots are two chord notes' dots; the note keeps the dot nearest its own place, the rest are counted `dots_not_side_by_side`. Deny-list (unset = ON). Brahms 9/11/14/21: 11 dots removed, red bars 46 -> 40, judged right->wrong 0. Page fact added. Open: kept dot written plain, not blue; five one-bar dot causes unbuilt.
+
+## 2026-12-08 -- ROADMAP 2.401 round 1 and 2.404 round 1 LANDED ON (Sean: "Land both on"): `OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES`, `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`
+STAGED ADJUDICATE. 2.401 (`ink_owner._mark_claims`): a dynamic letter holds a head's stem only where the stem lies wholly inside its box; restores the Litolff p5 Basso bar, nothing else changes on Litolff 5/7/13 + Brahms 1/2, f/ff hooks stay removed. 2.404 (`adjudicators/accidental_twin_ink.py`, hooked in `notehead_precision.adjudicate_notehead_is_not_a_notehead`): a head box on an accidental's own ink is the accidental; red bars Litolff 58 -> 57, Brahms 38 -> 37 on four pages. Judged right->wrong 0 for both. Both predicates flipped to deny-lists (unset = ON); default pins re-pinned in the 2.401 test. docs/flags-2026-09.md rows and data-flow.md updated. Lane r2s (`lane-2.401-r2`, `lane-2.404-r2`) not merged. Gate: fast tier on the merged tree only, no gather.
+
+## 2026-12-08 -- Overnight 20261208-night read-out filed (compare vs 20261202-night)
+Re-gather through INFER on main 1784571d3 (pinned worktree `overnight-20261208-night`; Litolff 85 min, Brahms 297 min; both exit 0); first
+whole-movement run of the 12-04..12-08 switches. Compare (`compare_20261029.sh`, both records exported by 5e8022109) in
+`benchmarks/acceptance/overnight/20261208-night/README.txt`: judged right->wrong 0 on both plates (Litolff 218/12/7 -> 221/10/6, Brahms unchanged);
+red bars Litolff 276 -> 248, Brahms 363 -> 339; exported notes Litolff +25 -65, Brahms +12 -16; exported words Litolff -61, Brahms -36 with words
+read unchanged at GATHER. These are changes, not verdicts: the lost notes and words are not covered by judged marks (crop look owed).
+
+## 2026-12-08 -- ROADMAP 2.399 and 2.400 round 2 LANDED ON (Sean: "On"): `OMR_NO_STEM_SEEN_IS_NOT_READ`, `OMR_WHITE_INSIDE_THE_HEAD`
+STAGED ADJUDICATE (`rhythm.no_stem_found_guess`, drawn by `export.no_stem_guess_of`): a decided quarter of a black head whose stem reader found no stem is
+written blue (GUESSED) with the eighth beside it. STAGED ADJUDICATE (`rhythm._white_inside_the_head`, `_head_reads_disagree`; round 2 in
+`unison_two.adjudicate_unison_voices`): a head with white inside it on a stem is a blue half, in both voices of a unison. Merge of `lane-2.399` and
+`lane-2.400`; both flags deny-list (unset = ON). Litolff p8/12/15/16: 24 quarters blue, red bars 59 -> 59; Litolff p5/6/10/11: 3 quarters become halves,
+p5 red bars 30 -> 27; judged right->wrong 0. Two default-state tests rewritten to the ON state. Open: one guess label per note hides a pitch label;
+Brahms not read for 2.399 or 2.400 round 2; neither read on a whole movement.
+
+## 2026-12-08 -- ROADMAP 2.391 and 2.390 round 2 LANDED ON (Sean: "Land both on"): `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, `OMR_ACCIDENTAL_LETTER_SHARP`, `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`
+STAGED ADJUDICATE (`adjudicators/beam_piece_ink`, via `notehead_precision`): a head-sized box that is one long bar of a read beam's own ink is
+refused as a note (reason `is_a_beam_piece`). STAGED GATHER (`page_accidental_ink.letter_sharps`): a sharp fused with the letters of a word is read
+from its own ink. STAGED EXPORT (`export._written_twin_takes_accidental`): an accidental stands on the box of its head that the file writes.
+Merge of `lane-2.391` and `lane-2.390-r2`; all three flags deny-list (unset = ON). Litolff p6/12/15: only Sean's five beam marks leave, Brahms
+p5/16 unchanged; Litolff p8: false rest gone, bar 31 C sharp, 13 more accidentals; judged right->wrong 0 on both. The three default-state tests were
+rewritten to the ON state (unset on, 0/empty off). Not read: Brahms for 2.390, P12 bars 231-232 on the print, either lane on a whole movement.
+
 ## 2026-12-07 -- ROADMAP 2.383 round 7 LANDED ON (Sean: "Land with both on"): `OMR_INK_GATE_NAMED_INK`, `OMR_INK_GATE_MORE_DECIDERS`
 STAGED ADJUDICATE (`ink_owner.ask`, `family_precision`, `notehead_precision`, `unboxed_rest`): the dynamic, articulation, ledger,
 tuplet-marker and arpeggiato deciders ask the one ink gate; the gate reads a word by the letters it names, never its rectangle; a

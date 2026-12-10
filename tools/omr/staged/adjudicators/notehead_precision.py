@@ -4219,6 +4219,16 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     beam_piece = _beam_piece_refusal(ev, box_row, spacing, detail)
     if beam_piece is not None:
         return beam_piece
+    # ROADMAP 2.391 (flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default ON; flag off: None): a head-sized box that is ONE long bar of the beam's own ink, by the ink
+    from . import beam_piece_ink as _bpi
+    beam_ink = _bpi.refusal(ev, box_row, spacing, detail)
+    if beam_ink is not None:
+        return beam_ink
+    # ROADMAP 2.404 (flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, default ON; flag off: None): a head box on the very ink of a detector accidental box, whose own ink is not one head
+    from . import accidental_twin_ink as _ati
+    acc_twin = _ati.refusal(ev, box_row, spacing, detail)
+    if acc_twin is not None:
+        return acc_twin
     # ROADMAP 2.142 (default OFF): a stemless head box on a non-whole rest box's ink is the rest.
     rest_twin = _rest_twin_refusal(ev, box_row, detail, spacing)
     if rest_twin is not None:

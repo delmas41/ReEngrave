@@ -1568,7 +1568,7 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
-def _attached_dots(ev: Evidence, cell, head_box, space):
+def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
     """The augmentation dots belonging to THIS notehead.
 
     ⚠️ `Q.AUG_DOT` had the same fault as `Q.FLAG` -- 157 rows on a three-page
@@ -1763,7 +1763,69 @@ def _attached_dots(ev: Evidence, cell, head_box, space):
             out = others
         else:
             out = out[:1]
+    if len(out) > 1 and dot_side_by_side_enabled() and not raw:
+        out = _dots_side_by_side(ev, boxes, out, head_box, space)
     return out
+
+
+#: ROADMAP 2.406 (`OMR_DOT_SIDE_BY_SIDE`, default ON, Sean 2026-12-08). STAGED ADJUDICATE. THE RULE, as a musician says it: a double dot is two dots side by side on one
+#: line, the second just after the first; dots one above the other are two notes' dots (a chord's), and a note takes the one at its own place.
+#: NEVER: a second dot that stands above or below the first, or far to its right, lengthens the same note; a lone dot is never dropped. CAUSE (lane
+#: 2.406, Brahms 20261208-night, crop of every double-dotted note: 17 in the movement, 14 or more with ONE dot printed or two stacked on a chord):
+#: `_attached_dots` joins every dot that names this head as its best head and counts them; each stacked dot of a chord of seconds names the same
+#: head (the score is nearer-in-x first), so the chord went out double-dotted, and the stem shared the double dot to its other members.
+DOT_SIDE_BY_SIDE_ENV = "OMR_DOT_SIDE_BY_SIDE"
+DOT_NEXT_MAX_GAP_SPACES = 1.5       # the second dot's left edge is within this of the first dot's right edge
+DOT_SAME_LINE_MAX_SPACES = 0.35     # and level with it: centres within this vertically
+
+
+def dot_side_by_side_enabled() -> bool:
+    """ROADMAP 2.406, `OMR_DOT_SIDE_BY_SIDE`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(DOT_SIDE_BY_SIDE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def dots_side_by_side(boxes, head_box, space) -> list:
+    """Pure rule. `boxes` = [(key, (x, y, w, h))] dots that named one head. The dots that make up THIS head's run: the one nearest its place, then
+    each next dot level with the last and just after it. Returns the kept keys, in order."""
+    if len(boxes) < 2:
+        return [k for k, _b in boxes]
+    hx = (head_box[0] + head_box[2]) if head_box is not None else min(b[0] for _k, b in boxes)
+    hy = (head_box[1] + head_box[3] / 2.0) if head_box is not None else None
+
+    def score(item):
+        b = item[1]
+        dy = abs((b[1] + b[3] / 2.0) - hy) if hy is not None else 0.0
+        return (b[0] - hx) + dy * 2
+    first = min(boxes, key=score)
+    kept = [first]
+    rest = [i for i in boxes if i is not first]
+    while rest:
+        last = kept[-1][1]
+        lcy = last[1] + last[3] / 2.0
+        nxt = [i for i in rest
+               if 0 <= i[1][0] - (last[0] + last[2]) <= DOT_NEXT_MAX_GAP_SPACES * space
+               and abs((i[1][1] + i[1][3] / 2.0) - lcy) <= DOT_SAME_LINE_MAX_SPACES * space]
+        if not nxt:
+            break
+        step = min(nxt, key=lambda i: i[1][0])
+        kept.append(step)
+        rest.remove(step)
+    return [k for k, _b in kept]
+
+
+def _dots_side_by_side(ev: Evidence, boxes, out, head_box, space):
+    """The attached dots `out` (rows) cut to the run `dots_side_by_side` keeps; a dot with no box of its own is never dropped."""
+    items, boxed = [], set()
+    for d in out:
+        br = boxes.get(d.subject.to_key())
+        b = _xywh_head(br.value) if br else None
+        if b is not None:
+            items.append((d.id, b))
+            boxed.add(d.id)
+    if len(items) < 2 or not space:
+        return out
+    keep = set(dots_side_by_side(items, head_box, space))
+    return [d for d in out if d.id in keep or d.id not in boxed]
 
 
 #: Two dot boxes this close (cell frame, in staff spaces) are one dot.
@@ -2594,6 +2656,53 @@ def _head_reads_disagree(ev: Evidence, hi: Optional[Dict[str, Any]], head_first:
             "own_ink": "hollow", "own_slit": hi.get("slit"), "own_extent_sp": hi.get("extent_sp"), "head_ink_row": hi.get("row")}
 
 
+#: ROADMAP 2.400 (`OMR_WHITE_INSIDE_THE_HEAD`, default ON). STAGED ADJUDICATE. THE RULE, as a musician says it: a head with white paper
+#: inside its oval, standing on a stem, is a half note -- held, written blue with the quarter beside it, never plain. NEVER a head the box
+#: read BLACK (a READ black is never overturned, Sean 2026-10-28), never a head fused to a beam, a ledger line or a neighbouring head (the
+#: paper between two fused heads is not the inside of an oval), never a head with no stem (that is a whole note's question), never white
+#: that a staff line alone makes. CAUSE (lane report 2.400; the readings are the fixture `fixtures/white_inside_head_2_400.json`): the box fill's 0.18 cut is
+#: the hollow population's own minimum on ONE plate (Brahms: filled <= 0.06, hollow >= 0.18, nothing between); on Litolff the detector box
+#: sits on the head's upper rim, so a half's diagonal slit lands between the cuts (Litolff p5 `glyph/5/0/3/15/5`, Sean "a half note": box
+#: 0.1733). The box fill, the head's own ink and the class are three readings of ONE raster, not three witnesses. WHAT SEPARATES (both
+#: sides, Sean's judged marks on the 20261202 records: 58 halves read hollow by their own ink, 3 black heads, all on Brahms, all fused
+#: pairs or a dot's neighbour): the slit the head's OWN ink holds -- halves 0.36 and up, those 3 black heads 0.19-0.26 -- and the oval's
+#: width -- halves 1.46 sp and up, the 3 black heads 1.28-1.32. A CUT-OFF MEASURED ON TWO PLATES with 3 black counter-examples: it may
+#: only NARROW (GUESSED, blue), never decide.
+WHITE_INSIDE_THE_HEAD_ENV = "OMR_WHITE_INSIDE_THE_HEAD"
+WHITE_INSIDE_THE_HEAD_RULE = "white_inside_the_head"
+WHITE_INSIDE_SLIT_MIN = 0.30
+WHITE_INSIDE_WIDTH_MIN_SPACES = 1.4
+
+
+def white_inside_the_head_enabled() -> bool:
+    """ROADMAP 2.400, `OMR_WHITE_INSIDE_THE_HEAD`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(WHITE_INSIDE_THE_HEAD_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _white_inside_the_head(ev: Evidence, hi: Optional[Dict[str, Any]], head_first: Optional[Dict[str, Any]],
+                           refused: bool, refusal=None, has_stem: bool = False) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.400: the box read of a head-sized box said NOTHING (between its two populations: neither hollow nor black) while the
+    head's OWN trimmed ink (`Q.HEAD_INK`: one head, no foreign ink touching it, the 2.159 / 2.327 guards holding) holds white inside a
+    head-wide oval. Returns the same record `_head_reads_disagree` does (the caller holds the note, half chosen, blue), with `rule`.
+    None where the box read a black or a hollow (a READ black is never overturned), the box is not head-sized, the head has no stem of
+    its own, or the white is a sliver (a staff line's gap, the paper between fused heads: a narrow or faint opening)."""
+    if not has_stem or hi is None or hi.get("value") != "hollow" or refused or head_first is None:
+        return None
+    if head_first.get("fill") is not None or head_first.get("not_head_sized"):
+        return None
+    if not _own_ink_hollow_guards_hold(ev, refusal):
+        return None
+    rows = ev.rows(Q.HEAD_INK)
+    detail = (rows[-1].detail or {}) if rows else {}
+    ext = hi.get("extent_sp")
+    if hi.get("slit") is None or float(hi["slit"]) < WHITE_INSIDE_SLIT_MIN or detail.get("foreign_share"):
+        return None
+    if not ext or float(ext[0]) < WHITE_INSIDE_WIDTH_MIN_SPACES:
+        return None
+    return {"box_fill": None, "box_rows_share": head_first.get("rows_share"), "own_ink": "hollow", "own_slit": hi.get("slit"),
+            "own_extent_sp": ext, "head_ink_row": hi.get("row"), "has_stem": True, "rule": WHITE_INSIDE_THE_HEAD_RULE}
+
+
 #: ROADMAP 2.351 (`OMR_HEAD_FILL_OWN_INK`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: the box says where to
 #: look; the head's own ink says filled or hollow. 2.23's centre window is a fraction of the DETECTOR BOX, and 2.83 sized that box by
 #: its HEIGHT only, so a box wider than one head (a stem-end rescue box from a barline's ink to the head, a box over a head and its
@@ -2942,6 +3051,58 @@ def _with_unseen_stem_guess(ruling: Ruling) -> Ruling:
          "files_under": str(Q.DURATION), "marks_blue": True}
     # a guess that marks nothing (2.220 m2 `head_ink_not_one_head`, Sean 2026-10-28) stays on the record beside this one, under its own key
     return dataclasses.replace(ruling, detail={**d, HEAD_INK_GUESS_KEY: g, **({"head_ink_guess_unmarked": prior} if prior else {})})
+
+
+#: ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default ON). STAGED, written by EXPORT (`export.no_stem_guess_of`); the pure rule lives here. THE RULE, as a
+#: musician says it: a black head whose stem could not be found has no length read off a stem, so a quarter written for it is a guess (blue, the eighth
+#: beside it), never plain. CAUSE (lane 2.399, Litolff 20261202-night record, Sean's tile glyph/8/1/1/0/5, "an eighth note from a lower staff", written a
+#: plain READ quarter): 2.381's `_with_unseen_stem_guess` asks the ONE BEAM COUNT whether it saw no stem (`stemless`); the count had seen a stroke beside
+#: this head (a stem standing near it, a stub, another note's), so it was not stemless, while the stem reader (`head_stem`) abstained
+#: (`stem_ink_only_near_the_head`, `stem_ink_two_stems`) and no stem was attached. Two readers of one question (is there a stem on this head?) and the
+#: guess listened to the one that did not abstain. It is applied at EXPORT because the stem reader's verdict is filed AFTER the duration (`adjudicate.ORDER`;
+#: asking it from inside `adjudicate_duration` reads the duration's own verdict, an undeclared read): the stage where both facts exist (CLAUDE section 6).
+#: NEVER: a value changed (only its colour; the quarter stays the chosen candidate); a whole note, a hollow head or a head whose own ink reads hollow
+#: touched (a whole note has no stem); a head the stem reader DID find a stem for, a flag or a beam read, an eighth read off its flag, a rest, a note
+#: that is another staff's (ownership is `glyph_owner` / `far_head_owner_ledger`, not this rule) touched; the note never deleted and never made red.
+NO_STEM_SEEN_ENV = "OMR_NO_STEM_SEEN_IS_NOT_READ"
+NO_STEM_SEEN_RULE = "length_of_a_black_head_with_no_stem_found"
+#: the stem reader's abstentions that mean "no stem was found for this head" (not "no head": `no_evidence`)
+_NO_STEM_FOUND_REASONS = ("no_stem", "page_no_stem", "page_stem_ambiguous", "stem_ink_only_near_the_head", "stem_ink_two_stems")
+
+
+def no_stem_seen_enabled() -> bool:
+    """ROADMAP 2.399, `OMR_NO_STEM_SEEN_IS_NOT_READ`, default ON (Sean 2026-12-08; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(NO_STEM_SEEN_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def no_stem_found_guess(duration: Optional[Dict[str, Any]], head_stem: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """2.399: the guess a STANDING duration verdict carries when it is a DECIDED quarter (with its dots) of a BLACK head, with no flag, no beam and no stem
+    attached by the duration's own join, AND the stem reader's verdict is an abstention that says no stem was found (`_NO_STEM_FOUND_REASONS`). The value
+    is unchanged, an eighth beside it. None otherwise (and with the flag OFF). `duration` / `head_stem` are verdicts as mappings (`outcome`, `value`,
+    `reason`, `decider`, `detail`)."""
+    if not no_stem_seen_enabled() or not duration or not head_stem:
+        return None
+    v = duration.get("value")
+    if duration.get("outcome") != "decided" or not isinstance(v, dict) or v.get("is_rest") or duration.get("supersedes"):
+        return None
+    if head_stem.get("outcome") != "abstained" or head_stem.get("reason") not in _NO_STEM_FOUND_REASONS:
+        return None                                     # a stem was found (or the reader was silent): not this rule's
+    d = duration.get("detail") or {}
+    prior = d.get(HEAD_INK_GUESS_KEY)
+    cls = str(d.get("head") or "")
+    fill = (d.get("head_fill_first") or {}).get("fill")
+    ink = (d.get("head_ink") or {}).get("value")
+    if (d.get("stems_attached") or d.get("flags_attached") or d.get("flag_levels") or int(v.get("beam_levels") or 0)
+            or (prior and prior.get("marks_blue", prior.get("rule") != HEAD_INK_RULE_NOT_ONE_HEAD))     # as EXPORT reads it
+            or "Black" not in cls or d.get("head_is_open") or fill == "hollow" or ink == "hollow"):
+        return None
+    written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
+    if not written or abs(written / (2.0 - 0.5 ** dots) - 1.0) > 1e-9:
+        return None                                     # a filled head read a quarter (with its dots) only
+    plain = {k: v[k] for k in ("beats", "written", "dots", "beam_levels") if k in v}
+    eighth = _value_at(v, 0.5, 1.0)
+    eighth["beam_levels"] = 1
+    return {"rule": NO_STEM_SEEN_RULE, "candidates": [dict(plain, support=1.0), eighth], "chosen": plain}
 
 
 def _head_ink_marks(fn):
@@ -4232,6 +4393,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             head_reads_disagree = _head_reads_disagree(ev, head_ink_read, head_first, refused, refusal)
             if head_reads_disagree is not None:
                 head_reads_disagree["has_stem"] = bool(first_stems)
+        head_reads_disagree = (_white_inside_the_head(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))   # ROADMAP 2.400
+                               if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
         if head_first is not None and head_first["fill"] == "hollow" and first_stems:
             base = _HEAD_BEATS["noteheadHalf"]
             hollow = True
@@ -4380,6 +4543,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     dots = _attached_dots(ev, cell, head_box, space)
     n_dots = len(dots)
     used.extend(r.id for r in dots)
+    # ROADMAP 2.406: dots that named this head and were set aside because they do not stand side by side (a chord's stacked dots)
+    dots_not_side_by_side = (len(_attached_dots(ev, cell, head_box, space, raw=True)) - n_dots) if dot_side_by_side_enabled() else 0
     total, add = beats, beats
     for _ in range(n_dots):
         add /= 2.0
@@ -4413,6 +4578,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               "flags_attached": len(flags), "flag_levels": flag_levels,
               **({"flag_on_ink_stem": True} if flag_on_ink_stem else {}),
               "dots_attached": n_dots,
+              **({"dots_not_side_by_side": dots_not_side_by_side} if dots_not_side_by_side > 0 else {}),
               "staff_space": space,
               "levels_certain": certain, "levels_possible": possible,
               # ⚠️ ROADMAP 2.12e. Read AFTER `flag_levels` is fixed, so the
@@ -4849,7 +5015,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         half, black = (_fill_candidates(("half", "black"), n_dots, ratio, ev, {"half": 1.0, "black": 1.0}))
         chosen, other = (half, black) if head_reads_disagree.get("box_fill") is None else (black, half)
         plain = {k: chosen.value[k] for k in ("beats", "written", "dots", "beam_levels")}
-        guess = {"rule": HEAD_READS_DISAGREE_RULE, "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
+        guess = {"rule": head_reads_disagree.get("rule", HEAD_READS_DISAGREE_RULE), "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
                  "candidates": [dict(plain, support=1.0), dict({k: other.value[k] for k in plain}, support=1.0)],
                  "head_ink": head_ink_read}
         return Ruling(value=plain, reason="head_reads_disagree", used=tuple(used),
@@ -8934,9 +9100,22 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
 
     answers, used = set(), [box[-1].id]
     ink_group: Dict[str, Any] = {}
+    _no_head_stems = 0
     for s in mine:
-        answers.add(_project(s, heads, head_box, ev=ev, cell=cell, note=ink_group))
+        _one: Dict[str, Any] = {}
+        _a = _project(s, heads, head_box, ev=ev, cell=cell, note=_one)
+        if _a == "" and _one.get("no_head_on_stem") and len(mine) > 1 and _SGI.keep_real_notes_enabled():
+            # ROADMAP 2.409 (`OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES`): a neighbour's stem that no head of THIS head's ink stands on tells this head
+            # nothing; it neither answers nor cancels the answer of the head's own stem (never the head's only stem: see below)
+            _no_head_stems += 1
+            ink_group.setdefault("neighbour_stems_ignored", []).append(s.id)
+            continue
+        ink_group.update(_one)
+        answers.add(_a)
         used.append(s.id)
+    if _no_head_stems and not answers:
+        answers.add("")
+        ink_group["no_head_on_stem"] = True
 
     if stem_info is not None and len(answers) == 1 and stem_info.get("directions") and set(stem_info["directions"]) != answers:
         # the stroke reading (engraving side + which end stands in the head) and the stem's projection onto the heads it carries disagree

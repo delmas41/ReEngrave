@@ -1,0 +1,23 @@
+[
+ {
+  "tile": 1,
+  "kind": "tie",
+  "plate": "litolff",
+  "doc": "litolff",
+  "page": 7,
+  "question": "Litolff p7, bars 182-183. Blue boxes: the two notes we now write as tied. Orange box: the 's' of the sf. Are the two blue notes tied? (the arc across the barline: a tie or a slur)",
+  "rg": "glyph/7/0/9/11/3",
+  "also_pieces": ["glyph/7/0/9/12/13"],
+  "notes": ["glyph/7/0/9/11/0", "glyph/7/0/9/12/1"],
+  "page_box": [1834.9425, 1640.19, 1902.825, 1657.0425],
+  "position": {
+   "page": 7,
+   "system": 0,
+   "staff": 9,
+   "cell": 11,
+   "page_box": [1834.9425, 1640.19, 1902.825, 1657.0425]
+  },
+  "files": ["p7_bars182-183_marked.png", "p7_bars182-183_staff10_plain.png", "p7_context.png"],
+  "roadmap": "2.389"
+ }
+]

@@ -1,0 +1,66 @@
+== commits
+BASE 9d71ce4907e7c2c214f3b739ded0b805af8b1c71  TAG 1784571d3d30ee2638649414d088eaa95b492330
+git log --oneline 9d71ce490..1784571d3: 196 commits (49 merges, 147 non-merge)
+changed under tools/omr: 89 files changed, 10016 insertions(+), 190 deletions(-)
+files changed by area: tests 62, staged 27
+
+== ROADMAP items named in commit subjects (oldest first; a subject names it, the tree decides whether it is ON)
+  2.288   b936b217d 2.384: bottom edge off ledger positions too; controls from 2.288 r3 tile 4 and a head under the staff
+  2.369   7f6ec41fb ROADMAP: traces 2.395 b,c,d done; 2.388 r2, 2.369 r7, 2.386 r5 results; claim 2.399, 2.400
+  2.373   1cd813154 2.383 landing gate: pin the 2.373 r3 gate rows to the gate state they were judged under (stand-in has no evidence for the 2.383 switches)
+  2.378   8cc43b93a 2.378 stage 5e: cause trace of the quarter rest on 'iu' (Litolff p8): a sharp fused to letters is named by no word row; findings only
+  2.383   cd43d4423 2.383 (OFF): dynamic, articulation, ledger, tuplet marker and arpeggiato deciders ask the one ink gate (OMR_INK_GATE_MORE_DECIDERS); wiring CLAIM gap 
+  2.384   09861b8b2 ROADMAP 2.384 step 0: sort of 40, traces, 24-tile sheet for Sean (look only)
+  2.385   4c00b92b4 ROADMAP 2.385: lost-notes counter counts a note only on evidence (judged marks, hand-labelled page); measuring tool, no reader changed
+  2.386   bc699bca7 2.386 step 0: a no-stem note's stem is held by an accidental's claim, not cut by the bar crop; two rules built OFF
+  2.388   94fbb91fa ROADMAP 2.388, 2.389: claim rows for the overnight build lanes (far head with no ledger lines; three small verified faults)
+  2.389   94fbb91fa ROADMAP 2.388, 2.389: claim rows for the overnight build lanes (far head with no ledger lines; three small verified faults)
+  2.390   a14ae86c4 ROADMAP 2.390: claim row (a sharp fused with a letter is still a sharp; Litolff p8)
+  2.391   121280960 ROADMAP: claim 2.391-2.395 (beam piece is not a note; every letter of a dynamic; thick beam at the stem; bar numbered once; night traces)
+  2.393   08bc3305f Tile sheet for Sean: 12 thick beam blocks at the stem (2.393/2.397), question in README
+  2.395   121280960 ROADMAP: claim 2.391-2.395 (beam piece is not a note; every letter of a dynamic; thick beam at the stem; bar numbered once; night traces)
+  2.396   b9475fa35 ROADMAP: results of 2.391-2.395(a) (two built OFF, two closed, one trace); claim 2.396-2.398
+  2.397   08bc3305f Tile sheet for Sean: 12 thick beam blocks at the stem (2.393/2.397), question in README
+  2.398   b9475fa35 ROADMAP: results of 2.391-2.395(a) (two built OFF, two closed, one trace); claim 2.396-2.398
+  2.399   7f6ec41fb ROADMAP: traces 2.395 b,c,d done; 2.388 r2, 2.369 r7, 2.386 r5 results; claim 2.399, 2.400
+  2.400   7f6ec41fb ROADMAP: traces 2.395 b,c,d done; 2.388 r2, 2.369 r7, 2.386 r5 results; claim 2.399, 2.400
+  (19 items)
+
+== 'Land' commits (the ones that flip a default)
+  ff2a1fd2e Land 2.389 r3 ON: OMR_SLASH_NO_PAPER and OMR_DOUBLE_SHARP_NEEDS_A_HEAD default ON (Sean 2026-12-06: "Land with both on")
+  0b3511a7e Land ROADMAP 2.378 stage 6l ON: OMR_BARLINE_CLAIM_FIRST default ON (Sean 2026-12-06: Yes)
+  aeec5bf61 Land 2.386 r9 ON: OMR_STEM_GROUP_BY_INK default ON (Sean 2026-12-06: "Land stems now.")
+  49ee9c5f4 Land 2.386 r10 ON: OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM default ON (Sean 2026-12-07: "Land it")
+  a4267a408 Land 2.383 r7 ON: OMR_INK_GATE_NAMED_INK + OMR_INK_GATE_MORE_DECIDERS default ON (Sean 2026-12-07: "Land with both on")
+  9d7bae5ef Land 2.378 stages 6k+6m OFF: OMR_HAIRPIN_PAGE_INK default OFF (Sean 2026-12-07: Fix the doubling then land)
+  0c5ec00bd Land ROADMAP 2.391 + 2.390 r2 ON: OMR_BEAM_PIECE_IS_NOT_A_HEAD, OMR_ACCIDENTAL_LETTER_SHARP, OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN default ON (Sean 2026-12-08: Land bot
+  ca492e769 Land ROADMAP 2.399 + 2.400 r2 ON: OMR_NO_STEM_SEEN_IS_NOT_READ, OMR_WHITE_INSIDE_THE_HEAD default ON (Sean 2026-12-08: On)
+
+== flag DEFAULTS that differ (same AST scanner on both trees; ON = the default state)
+flag                               BASE     TAG      GATHER? read in (TAG tree)
+OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN absent   ON       no      export.py
+OMR_ACCIDENTAL_LETTER_SHARP        absent   ON       YES     page_accidental_ink.py
+OMR_BARLINE_CLAIM_FIRST            absent   ON       no      claim_order.py, page_pass.py
+OMR_BEAM_PIECE_IS_NOT_A_HEAD       absent   ON       no      adjudicators/beam_piece_ink.py, adjudicators/notehead_precision.py
+OMR_BRACKET_OWN_INK                absent   ON       YES     adjudicators/stroke_owner.py, bracket_ink.py, claim_order.py
+OMR_DOUBLE_SHARP_NEEDS_A_HEAD      absent   ON       no      adjudicators/family_precision.py, adjudicators/unboxed_rest.py
+OMR_GATHER_LEDGER_EARLY            absent   ON       YES     gather.py, page_pass.py
+OMR_HAIRPIN_PAGE_INK               absent   ON       YES     gather.py
+OMR_HAIRPIN_STAFF_ABOVE            absent   ON       YES     adjudicators/stroke_owner.py, gather.py, hairpin_reach.py
+OMR_INK_GATE_MORE_DECIDERS         absent   ON       no      adjudicators/family_precision.py, adjudicators/notehead_precision.py, adjudicators/unboxed_rest.py
+OMR_INK_GATE_NAMED_INK             absent   ON       no      ink_owner.py
+OMR_NO_STEM_SEEN_IS_NOT_READ       absent   ON       no      adjudicators/rhythm.py, export.py
+OMR_SLASH_NO_PAPER                 absent   ON       no      page_tremolo.py
+OMR_STEM_DIRECTION_NEEDS_AN_OVERHANG absent   OFF      no      adjudicators/rhythm.py, stem_group_ink.py
+OMR_STEM_FROM_PAGE_INK             absent   OFF      no      adjudicators/rhythm.py
+OMR_STEM_GROUP_BY_INK              absent   ON       no      adjudicators/rhythm.py, stem_group_ink.py
+OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM absent   ON       no      stem_group_ink.py
+OMR_STEM_ON_ITS_HEAD_IS_NOT_AN_ACCIDENTAL absent   OFF      no      stroke_owner.py
+OMR_WHITE_INSIDE_THE_HEAD          absent   ON       no      adjudicators/rhythm.py, adjudicators/unison_two.py
+OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE absent   ON       no      adjudicators/rhythm.py
+OMR_WORD_OWN_INK                   OFF      ON       YES     adjudicators/stroke_owner.py, claim_order.py, gather.py
+(21 flags changed default; 226 flags seen by the scan at BASE, 246 at TAG)
+
+== every OMR_* NAME in non-test source: added since BASE (20) / gone (0)  [catches value flags the scan misses]
+
+blind spot: a flag read through a path the scan cannot parse and already present at BASE is NOT listed even if its default moved.
