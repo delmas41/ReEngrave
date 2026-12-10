@@ -1,0 +1,23 @@
+-- judged off
+2.98-review                                0         0         0         0         0         4
+2.99-review                                3         2         0         0         1         2
+2414-question                              1         0         0         0         0         0
+dynamic-not-a-head-review                  0         0         0         0         0         8
+rhythm-leftovers-2                         3         0         0         1         0         1
+rhythm-leftovers-3                         4         0         0         0         0         0
+rhythm-leftovers-review                    4         0         0         0         1         0
+stem-finder/round2                         0         0         0         0         0         6
+TOTAL                                     47         3         1         1       211       158
+matched: by place 7 (2 at another id than the one asked) | by id key, no position 394 | position but no mark here 20 | arc answers scored on the page arc the file writes at their place 0
+-- judged on
+2.98-review                                0         0         0         0         0         4
+2.99-review                                3         2         0         0         1         2
+2414-question                              1         0         0         0         0         0
+dynamic-not-a-head-review                  0         0         0         0         0         8
+rhythm-leftovers-2                         3         0         0         1         0         1
+rhythm-leftovers-3                         4         0         0         0         0         0
+rhythm-leftovers-review                    4         0         0         0         1         0
+stem-finder/round2                         0         0         0         0         0         6
+TOTAL                                     47         3         1         1       211       158
+matched: by place 7 (2 at another id than the one asked) | by id key, no position 394 | position but no mark here 20 | arc answers scored on the page arc the file writes at their place 0
+DONE
