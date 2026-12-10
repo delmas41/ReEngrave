@@ -1,0 +1,133 @@
+{
+ "date": "2026-12-10",
+ "by": "Sean",
+ "source": "ROADMAP 2.418 question",
+ "verbatim": "Sheet 1 are all half notes except for the 4th, which is basically around part of a flag, a stem, and the staff lines. If it's seeing that as a half note, then it's not erasing the staff lines. Sheet 2 tile 9, 10, and 11 are half notes. 13 is a part of a sharp. 14 is a small square around a ledger line, but that has a half note on it. 14, the square is bad, but that is a half note. 15 is part of an F. 16 is an 8th note rest. 17 is a half note. 18 is a half note. 19 is a half note. 20 is part of a tenor clef. 21 is a half note. 22 is a half note. 23 is part of a 8th note rest. 24 is a half note. 25 is a half note. 26 is a half note. All of sheet 4 are half notes through 35. 36 is an 8th note. 37 is a half note. 38 is a little bit weird. The box is kind of in between two half notes on some ink bleed. (39) and 40 are half notes. 41 is an 8th note. 42, 43 are half notes. 44 is part of a sharp. || Yes, tile 3. 12 was a part of a sharp. Everything on sheet 6 is a half note.",
+ "answers": {
+  "0": "half note",
+  "1": "half note",
+  "2": "half note",
+  "3": {
+   "sean": "part of a flag, a stem and the staff lines",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "other_ink"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "4": "half note",
+  "5": "half note",
+  "6": "half note",
+  "7": "half note",
+  "8": "half note",
+  "9": "half note",
+  "10": "half note",
+  "11": "half note",
+  "12": {
+   "sean": "part of a sharp",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "accidental"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "13": {
+   "sean": "part of a sharp",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "accidental"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "14": {
+   "sean": "half note (the box is bad: a small square around a ledger line, but that has a half note on it)",
+   "scored_as": {
+    "answer_kind": "duration",
+    "value": 2.0
+   },
+   "note": "Sean: 'the square is bad, but that is a half note'. Scored as a half; the box is bad."
+  },
+  "15": {
+   "sean": "part of an F",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "other_ink"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "16": {
+   "sean": "an 8th note rest",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "rest"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "17": "half note",
+  "18": "half note",
+  "19": "half note",
+  "20": {
+   "sean": "part of a tenor clef",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "clef"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "21": "half note",
+  "22": "half note",
+  "23": {
+   "sean": "part of an 8th note rest",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "rest"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "24": "half note",
+  "25": "half note",
+  "26": "half note",
+  "27": "half note",
+  "28": "half note",
+  "29": "half note",
+  "30": "half note",
+  "31": "half note",
+  "32": "half note",
+  "33": "half note",
+  "34": "half note",
+  "35": "half note",
+  "36": "8th note",
+  "37": "half note",
+  "38": {
+   "sean": "a little bit weird: the box is between two half notes, on ink bleed",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "other_ink"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "39": "half note",
+  "40": "half note",
+  "41": "8th note",
+  "42": "half note",
+  "43": "half note",
+  "44": {
+   "sean": "part of a sharp",
+   "scored_as": {
+    "answer_kind": "not_a_note",
+    "value": "accidental"
+   },
+   "note": "ours: Sean's words say what the mark is part of; recorded as not a note"
+  },
+  "45": "half note",
+  "46": "half note",
+  "47": "half note",
+  "48": "half note",
+  "49": "half note",
+  "50": "half note",
+  "51": "half note",
+  "52": "half note",
+  "53": "half note"
+ },
+ "note": "43 halves, 2 eighths (36, 41), 9 not a note (3, 12, 13, 15, 16, 20, 23, 38, 44); tile 14 a half on a bad box. Tile 3 remark: if the detector sees that as a half note, it is not erasing the staff lines."
+}
