@@ -4479,11 +4479,13 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             from . import stem_value as _SV
             _pairs = [(r_, _SV._xywh(r_.value)) for r_ in stems if _SV._xywh(r_.value) is not None]
             _by_ink = _SV._head_stem_by_ink(ev, cell, head_box, _pairs, box[-1].id)
-            if _by_ink is not None and getattr(_by_ink, "reason", None) == "stem_by_head_ink":
-                first_stems = [r_ for r_, _b in _pairs if r_.id in (_by_ink.detail or {}).get("stem_rows", ())] or [_by_ink]
-                head_first = {**head_first, "stem_by_ink": {"stem": _by_ink.value, "how": (_by_ink.detail or {}).get("how"),
-                                                           "rule": HOLLOW_HEAD_NEVER_A_QUARTER_RULE}}
-                used.extend(x_ for x_ in (_by_ink.used or ()) if x_ not in used)
+            if _by_ink is not None and getattr(_by_ink, "reason", None) == "stem_by_head_ink" and head_reads_disagree is None:
+                # HELD, never decided here: the stem is the ink's join, and a flag or a beam read on it (the consumer below asks) says black.
+                head_reads_disagree = {"box_fill": "hollow", "box_rows_share": head_first.get("rows_share"), "own_ink": "hollow",
+                                       "own_slit": head_ink_read.get("slit"), "own_extent_sp": head_ink_read.get("extent_sp"),
+                                       "head_ink_row": head_ink_read["row"], "has_stem": True, "rule": HOLLOW_HEAD_NEVER_A_QUARTER_RULE,
+                                       "half_chosen": True, "stem_by_ink": {"stem": _by_ink.value, "how": (_by_ink.detail or {}).get("how")},
+                                       "stem_used": list(_by_ink.used or ())}
         head_reads_disagree = (_white_inside_the_head(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))   # ROADMAP 2.400
                                if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
         if hollow_head_never_a_quarter_enabled() and head_reads_disagree is None:       # ROADMAP 2.418 (a): the box read black on the rim
@@ -5107,6 +5109,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             and not flags and not flag_levels and not tip_ink and not levels and not one_beam_pending \
             and strokes_before_hollow == (0, 0, 0) and not _stem_tip_disputed(ev, cell, own_stems, side):
         used.append(head_reads_disagree["head_ink_row"])
+        used.extend(x_ for x_ in head_reads_disagree.get("stem_used", ()) if x_ not in used)
         half, black = (_fill_candidates(("half", "black"), n_dots, ratio, ev, {"half": 1.0, "black": 1.0}))
         chosen, other = ((half, black) if head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")
                          else (black, half))

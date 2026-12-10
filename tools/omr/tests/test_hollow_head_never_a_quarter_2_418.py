@@ -124,11 +124,13 @@ class TheBoxOnTheRimReadBlack(unittest.TestCase):
 class TheStemJoinedByInk(unittest.TestCase):
     """(b)"""
 
-    def _run(self, on, stem_ink=True):
+    def _run(self, on, stem_ink=True, beam=False):
         c = CENSUS["lit:8/1/7/2/0"]
         log = Log()
         g = _head(log, share=c["box_read"]["rows_share"], stem=False)          # no stem BOX meets the head
-        if stem_ink:                                                          # but the stem's ink runs into the head's ink
+        if stem_ink and beam:                                                 # the stem's ink carries a beam: black (2.43)
+            file_note_ink(log, (100, 90, 20, 16), sp=16, side="up", beams=1)
+        elif stem_ink:                                                        # the stem's ink runs into the head's ink
             file_strokes(log, strokes_from_boxes(heads=[(100, 90, 20, 16)], stems=[(116, 40, 4, 58)], sp=16), sp=16)
         _own_ink(log, g, c["own_ink"])
         with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
@@ -144,13 +146,22 @@ class TheStemJoinedByInk(unittest.TestCase):
         v = self._run(on=False)
         self.assertNotEqual((v.outcome, _written(v)), (Outcome.DECIDED, 2.0))
 
-    def test_GREEN_on_the_hollow_head_on_the_stem_its_ink_joins_is_a_half(self):
+    def test_GREEN_on_the_hollow_head_on_the_stem_its_ink_joins_is_a_half_held_blue(self):
         v = self._run(on=True)
-        self.assertEqual((v.outcome, _written(v)), (Outcome.DECIDED, 2.0))
-        self.assertEqual(v.detail["head_fill_first"]["stem_by_ink"]["rule"], rhythm.HOLLOW_HEAD_NEVER_A_QUARTER_RULE)
+        self.assertEqual((v.outcome, v.value["written"]), (Outcome.DECIDED, 2.0))
+        g = _guess(v)
+        self.assertTrue(g["marks_blue"])
+        self.assertEqual(g["rule"], rhythm.HOLLOW_HEAD_NEVER_A_QUARTER_RULE)
+        self.assertEqual(sorted(x["written"] for x in g["candidates"]), [1.0, 2.0])
+        self.assertIn("stem_by_ink", v.detail["head_reads_disagree"])
 
     def test_NEVER_a_head_no_stem_ink_touches(self):
         off, on = self._run(on=False, stem_ink=False), self._run(on=True, stem_ink=False)
+        self.assertEqual((on.outcome, on.reason, on.value), (off.outcome, off.reason, off.value))
+
+    def test_NEVER_a_head_whose_stem_carries_a_beam(self):
+        """Census 2.418 page read: Litolff p6 `glyph/6/0/7/9/3`, a flagged eighth in a crowded bar, was made a half by a first version that decided it."""
+        off, on = self._run(on=False, beam=True), self._run(on=True, beam=True)
         self.assertEqual((on.outcome, on.reason, on.value), (off.outcome, off.reason, off.value))
 
 
