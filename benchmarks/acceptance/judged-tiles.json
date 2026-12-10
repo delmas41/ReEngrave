@@ -1,6 +1,6 @@
 {
- "n_items": 197,
- "n_tiles": 2313,
+ "n_items": 198,
+ "n_tiles": 2314,
  "tiles": [
   {
    "answer": "right",
@@ -37815,6 +37815,43 @@
    "subjects": null,
    "tile": "9",
    "value": 0.5
+  },
+  {
+   "answer": "Half notes",
+   "answer_kind": "duration",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2414-question",
+   "mark_kind": "note",
+   "page_box": [
+    2220.53,
+    2074.885,
+    2253.605,
+    2110.6375
+   ],
+   "position": {
+    "cell": 12,
+    "page": 2,
+    "page_box": [
+     2220.53,
+     2074.885,
+     2253.605,
+     2110.6375
+    ],
+    "staff": 0,
+    "system": 1
+   },
+   "question_kind": "duration",
+   "subject": null,
+   "subject_kind": "glyph",
+   "subjects": [
+    "glyph/2/1/0/12/8",
+    "glyph/2/1/0/12/10"
+   ],
+   "tile": "1",
+   "value": 2.0
   },
   {
    "answer": "arc",

@@ -1,0 +1,21 @@
+{
+ "set": "2414-question",
+ "date": "2026-12-10",
+ "plate": "litolff",
+ "question": "Litolff p2, top staff, bar 46. The orange box is the size of the two-note chord in question. Half notes or quarters? (what is the printed note value of the chord)",
+ "tiles": [
+  {
+   "n": 1,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 2,
+   "subject": ["glyph/2/1/0/12/8", "glyph/2/1/0/12/10"],
+   "question": "Litolff p2, top staff, bar 46. The orange box is the size of the two-note chord in question. Half notes or quarters? (what is the printed note value of the chord)",
+   "file": "litolff_p2_bar46_top_staff_boxed.png",
+   "plain_file": "litolff_p2_bar46_top_staff_plain.png",
+   "page_box": [2220.53, 2074.885, 2253.605, 2110.6375],
+   "position": {"page": 2, "system": 1, "staff": 0, "cell": 12, "page_box": [2220.53, 2074.885, 2253.605, 2110.6375]},
+   "cell_map": null
+  }
+ ]
+}
