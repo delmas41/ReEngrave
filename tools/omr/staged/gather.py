@@ -16653,7 +16653,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             clip = _WI5.label_clip([float(st.x_start) for st in pws.staves if local.get(st.staff_index, (None,))[0] == sys_idx and hasattr(st, "x_start")], float(_sp(sys_idx)))
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
         if dyn_every and source == _DI.SOURCE:
-            got = _DI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held)      # ROADMAP 2.392: the dynamic's letters, and the ink joined to them
+            got = _DI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, head_by_ink=_WI.head_by_ink_enabled(),
+                                   keep_boxes=[(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_DI.KEEP_SPARES))])      # ROADMAP 2.392: the dynamic's letters, and the ink joined to them
         else:
             got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip, head_by_ink=_WI.head_by_ink_enabled())
             got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink

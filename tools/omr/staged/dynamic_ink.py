@@ -32,6 +32,9 @@ SOURCE = "dynamic_letters"
 #: how far past the letter's rectangle (staff spaces) a connected stroke may reach (the hook of an f stands a third of a space beyond the detector's box)
 CONNECT_REACH_SPACES = 0.7
 #: refusals that are never overturned by touching a letter: the stroke is another mark's, or not a letter at all
+#: round 2: the detector classes whose box keeps its ink from the dynamic (what `gather._file_sparing` spared: DYNAMIC_SPARES, less the notehead, whose false boxes on an f's hook were the
+#: round-1 cause). Only the accidental has a real mark behind it (Litolff p13, a natural); a stem, flag, beam, rest, dot or ledger box over a letter is untested either way.
+KEEP_SPARES = ("accidental",)
 HARD = ("staff_line", "stem", "bigger_than_a_letter", "notehead_with_a_stem", "touches_a_stem", "held_by_word", "held_by_header")
 
 
@@ -41,21 +44,35 @@ def enabled() -> bool:
 
 
 def name_letters(pm: Any, rect: Sequence[float], sp: float, *, notes: Sequence[Tuple[str, Sequence[float]]] = (), held_rects: Sequence[Sequence[float]] = (),
-                 held_strokes: Optional[Mapping[int, Any]] = None) -> Dict[str, Any]:
-    """The page strokes that are a dynamic's own letters (module doc), in `word_ink.name_letters`' shape; `connected` lists the ones added by touching a named letter. PURE."""
+                 held_strokes: Optional[Mapping[int, Any]] = None, head_by_ink: bool = False, keep_boxes: Sequence[Tuple[str, Sequence[float]]] = ()) -> Dict[str, Any]:
+    """The page strokes that are a dynamic's own letters (module doc), in `word_ink.name_letters`' shape; `connected` lists the ones added by touching a named letter. PURE.
+    `head_by_ink` = 2.401 r2 (the word rule's stem-meets-head-ink test, passed through: round 1 left it out, so the dynamic's path was the pre-2.401 rule). `keep_boxes` = the
+    `(class, page box)` of the marks the dynamic never takes ink from (`KEEP_SPARES`; round 2): a stroke whose ink lies mostly in one is that mark's, named or connected."""
     from . import word_ink as WI
-    got = WI.name_letters(pm, rect, sp, notes=notes, held_rects=held_rects, held_strokes=held_strokes)
+    got = WI.name_letters(pm, rect, sp, notes=notes, held_rects=held_rects, held_strokes=held_strokes, head_by_ink=head_by_ink)
     got["connected"] = []
     if not got["named"] or not getattr(pm, "strokes", None) or not sp:
         return got
     b = WI._boxes(pm)
+    kept_mark: List[int] = []                        # round 2: ink that lies in an accidental's box is the accidental's (the natural the round-1 claim took, Litolff p13)
+    for cls, bx in keep_boxes:
+        for i in list(got["named"]):
+            if i not in kept_mark and WI._meets(b[i], bx) and WI.share_in(pm, i, bx) >= WI.INSIDE_SHARE_MIN:
+                kept_mark.append(int(i))
+                got["refused"].setdefault("inside_a_%s_box" % WI._family(cls), []).append(int(i))
+    if kept_mark:
+        got["named"] = [i for i in got["named"] if i not in kept_mark]
+        got["grown"] = [i for i in got.get("grown", []) if i not in kept_mark]
+        if not got["named"]:
+            return got
     x0, y0, x1, y1 = (float(v) for v in got["rect"])
     reach, pad = CONNECT_REACH_SPACES * sp, WI.LINE_PAD_SPACES * sp
     window = np.nonzero((b[:, 2] >= x0 - reach) & (b[:, 0] <= x1 + reach) & (b[:, 3] >= y0 - reach) & (b[:, 1] <= y1 + reach))[0]
-    hard = {int(i) for why in HARD for i in got["refused"].get(why, ())}
+    hard = {int(i) for why in HARD for i in got["refused"].get(why, ())} | set(kept_mark)
     named = set(int(i) for i in got["named"])
     held = held_strokes or {}
-    cands = [int(i) for i in window if int(i) not in named and int(i) not in hard and int(i) not in held and getattr(pm.strokes[int(i)], "kind", "") != "barline"
+    in_kept = {int(i) for i in window for cls, bx in keep_boxes if WI._meets(b[int(i)], bx) and WI.share_in(pm, int(i), bx) >= WI.INSIDE_SHARE_MIN}     # round 2: ink an accidental's box holds
+    cands = [int(i) for i in window if int(i) not in named and int(i) not in hard and int(i) not in held and int(i) not in in_kept and getattr(pm.strokes[int(i)], "kind", "") != "barline"
              and not any(c[0] <= (b[int(i), 0] + b[int(i), 2]) / 2.0 <= c[2] and c[1] <= (b[int(i), 1] + b[int(i), 3]) / 2.0 <= c[3] for c in held_rects)]
     changed = True
     while changed and cands:
