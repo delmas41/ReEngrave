@@ -808,9 +808,11 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
                 and isinstance(r.value, (list, tuple)) and len(r.value) == 4 and not d.get("page_strokes"):
             runs = d.get("letter_ink_runs")
             if runs is not None:               # ROADMAP 2.407 r2: the word claim holds its letters by ink and saved them: read the claim's own ink
+                # r3: that ink is LETTERS (a letter is not a beam: never "claimed ink at the tip"); r2 read the runs as ink of no known kind
                 for y, xa, xb in runs:
                     if 0 <= y < shape[0]:
                         out[y, max(0, xa):min(shape[1], xb)] = True
+                        letters[y, max(0, xa):min(shape[1], xb)] = True
                 by_owner[owner + ":ink"] = by_owner.get(owner + ":ink", 0) + 1
                 continue
             words.append([float(v) for v in r.value])

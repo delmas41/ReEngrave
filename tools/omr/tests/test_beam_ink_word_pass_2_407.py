@@ -101,5 +101,6 @@ def test_the_claim_saves_its_ink_and_the_beam_reader_takes_it_from_the_claim():
     assert (back == m).all()
     row = SimpleNamespace(detail=dict(owner="word", unit="area", letter_ink_runs=runs), frame="page", value=AREA)
     log = SimpleNamespace(rows=lambda *a, **k: [row])
-    got, by_owner, words = BI._claimed_mask(log, "page/13", SimpleNamespace(scale=1.0, masks=[]), m.shape)
+    got, by_owner, words, letters = BI._claimed_mask(log, "page/13", SimpleNamespace(scale=1.0, masks=[]), m.shape)
     assert (got == m).all() and not words and by_owner == {"word:ink": 1}
+    assert (letters == m).all()             # r3: the claim's own ink is LETTERS (a letter is not a beam: never "claimed ink at the tip")
