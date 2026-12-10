@@ -146,7 +146,8 @@ def adjudicate_unison_voices(ev: Evidence) -> Ruling:
     # (black -> a quarter), so the file wrote two quarters under a blue label that named the half (Litolff p5 `glyph/5/0/3/15/5`, Sean: "a half
     # note"). A head the duration verdict holds a half by the white inside its oval is a half in both voices; the label stays on both.
     held = dd.get(R.HEAD_INK_GUESS_KEY) or {}
-    if (held.get("rule") == R.WHITE_INSIDE_THE_HEAD_RULE and dur.outcome is Outcome.DECIDED and isinstance(dur.value, dict)
+    if (held.get("rule") in (R.WHITE_INSIDE_THE_HEAD_RULE, R.HOLLOW_HEAD_NEVER_A_QUARTER_RULE)     # 2.418 rides the same guess
+            and dur.outcome is Outcome.DECIDED and isinstance(dur.value, dict)
             and dur.value.get("written") == R._HEAD_BEATS["noteheadHalf"] and base == R._HEAD_BEATS["noteheadBlack"]):
         base, open_head = R._HEAD_BEATS["noteheadHalf"], True
     if open_head != (base != R._HEAD_BEATS["noteheadBlack"]):

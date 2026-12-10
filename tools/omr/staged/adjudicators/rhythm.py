@@ -2703,6 +2703,54 @@ def _white_inside_the_head(ev: Evidence, hi: Optional[Dict[str, Any]], head_firs
             "own_extent_sp": ext, "head_ink_row": hi.get("row"), "has_stem": True, "rule": WHITE_INSIDE_THE_HEAD_RULE}
 
 
+#: ROADMAP 2.418 (`OMR_HOLLOW_HEAD_NEVER_A_QUARTER`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a head with white
+#: paper inside its oval, standing on a stem, is a half note -- never a plain quarter. NEVER a head with a beam or a flag read on its stem
+#: (that says black, 2.43), never a head with no stem, never a slit as thin as the paper between two fused heads, never a head whose box
+#: and own ink both say hollow but whose stem is joined only later (see below: that is joined here by ink, as 2.375 does, never by box).
+#: CAUSE (census 2.403 bars 11/20/21/28 on the 20261208-night record; the readings are `fixtures/hollow_head_never_a_quarter_2_418.json`):
+#: (a) the box read BLACK on a head whose own ink holds a slit -- on Litolff the detector box stands on the head's upper rim (it covers
+#: 0.6-0.9 of the head's own ink height) and a half's slit runs through the lower half; 2.400 left a READ black alone (Sean 2026-10-28), but
+#: Sean judged two halves the box read black (Litolff 4/0/1/5/5, 8/0/1/2/1: own-ink slit 0.50 and 0.60) and four blacks whose own ink
+#: reads hollow have slit 0.21-0.33 (the fourth, 2/1/10/0/14, slit 0.62, carries a beam: the rule never reaches it) -- so a slit of
+#: 0.45 and up on a head-wide oval narrows, written GUESSED (blue, half chosen, the quarter beside it), never decides. A CUT-OFF MEASURED
+#: ON ONE PLATE, two halves against four blacks: it may only narrow. (b) the box and the own ink BOTH read hollow, the head's stem is
+#: joined by ink (`stem_by_head_ink`, 2.375) AFTER the duration is decided, so the duration saw no stem and wrote the class's quarter
+#: (Litolff p8 `glyph/8/1/7/2/0`): the stem the ink joins is the head's stem here too.
+HOLLOW_HEAD_NEVER_A_QUARTER_ENV = "OMR_HOLLOW_HEAD_NEVER_A_QUARTER"
+HOLLOW_HEAD_NEVER_A_QUARTER_RULE = "hollow_head_never_a_quarter"
+HOLLOW_NEVER_QUARTER_SLIT_MIN = 0.45
+HOLLOW_NEVER_QUARTER_WIDTH_MIN_SPACES = 1.5
+
+
+def hollow_head_never_a_quarter_enabled() -> bool:
+    """ROADMAP 2.418, `OMR_HOLLOW_HEAD_NEVER_A_QUARTER`, default OFF (allow-list 1/true/yes/on)."""
+    return os.environ.get(HOLLOW_HEAD_NEVER_A_QUARTER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _hollow_head_never_a_quarter(ev: Evidence, hi: Optional[Dict[str, Any]], head_first: Optional[Dict[str, Any]],
+                                 refused: bool, refusal=None, has_stem: bool = False) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.418 (a): the box read this head BLACK (a head-sized box on the head's upper rim) while the head's OWN trimmed ink -- one
+    head, no foreign ink, the 2.159 / 2.327 guards holding -- holds a slit of 0.45 and up in a head-wide oval, on a stem of its own.
+    Returns `_white_inside_the_head`'s record with `half_chosen` (the caller holds the note, half chosen, blue, the quarter beside it).
+    None where the box read hollow or nothing, the box is not head-sized, there is no stem, or the white is a thin slit or a narrow oval."""
+    if not has_stem or hi is None or hi.get("value") != "hollow" or refused or head_first is None:
+        return None
+    if head_first.get("fill") != "black" or head_first.get("not_head_sized"):
+        return None
+    if not _own_ink_hollow_guards_hold(ev, refusal):
+        return None
+    rows = ev.rows(Q.HEAD_INK)
+    detail = (rows[-1].detail or {}) if rows else {}
+    ext = hi.get("extent_sp")
+    if hi.get("slit") is None or float(hi["slit"]) < HOLLOW_NEVER_QUARTER_SLIT_MIN or detail.get("foreign_share"):
+        return None
+    if not ext or float(ext[0]) < HOLLOW_NEVER_QUARTER_WIDTH_MIN_SPACES:
+        return None
+    return {"box_fill": "black", "box_rows_share": head_first.get("rows_share"), "own_ink": "hollow", "own_slit": hi.get("slit"),
+            "own_extent_sp": ext, "head_ink_row": hi.get("row"), "has_stem": True, "rule": HOLLOW_HEAD_NEVER_A_QUARTER_RULE,
+            "half_chosen": True}
+
+
 #: ROADMAP 2.351 (`OMR_HEAD_FILL_OWN_INK`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: the box says where to
 #: look; the head's own ink says filled or hollow. 2.23's centre window is a fraction of the DETECTOR BOX, and 2.83 sized that box by
 #: its HEIGHT only, so a box wider than one head (a stem-end rescue box from a barline's ink to the head, a box over a head and its
@@ -4423,8 +4471,23 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             head_reads_disagree = _head_reads_disagree(ev, head_ink_read, head_first, refused, refusal)
             if head_reads_disagree is not None:
                 head_reads_disagree["has_stem"] = bool(first_stems)
+        # ROADMAP 2.418 (b) (`OMR_HOLLOW_HEAD_NEVER_A_QUARTER`): the box AND the head's own ink read hollow, no stem box meets the head, but the stem
+        # whose INK touches the head's ink (2.375's join, which `Q.HEAD_STEM` makes AFTER this decision) is its stem: a hollow head on a stem.
+        if (hollow_head_never_a_quarter_enabled() and head_first is not None and head_first.get("fill") == "hollow" and not first_stems
+                and not refused and head_box is not None and head_ink_read is not None and head_ink_read.get("value") == "hollow"
+                and _own_ink_hollow_guards_hold(ev, refusal)):
+            from . import stem_value as _SV
+            _pairs = [(r_, _SV._xywh(r_.value)) for r_ in stems if _SV._xywh(r_.value) is not None]
+            _by_ink = _SV._head_stem_by_ink(ev, cell, head_box, _pairs, box[-1].id)
+            if _by_ink is not None and getattr(_by_ink, "reason", None) == "stem_by_head_ink":
+                first_stems = [r_ for r_, _b in _pairs if r_.id in (_by_ink.detail or {}).get("stem_rows", ())] or [_by_ink]
+                head_first = {**head_first, "stem_by_ink": {"stem": _by_ink.value, "how": (_by_ink.detail or {}).get("how"),
+                                                           "rule": HOLLOW_HEAD_NEVER_A_QUARTER_RULE}}
+                used.extend(x_ for x_ in (_by_ink.used or ()) if x_ not in used)
         head_reads_disagree = (_white_inside_the_head(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))   # ROADMAP 2.400
                                if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
+        if hollow_head_never_a_quarter_enabled() and head_reads_disagree is None:       # ROADMAP 2.418 (a): the box read black on the rim
+            head_reads_disagree = _hollow_head_never_a_quarter(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))
         if head_first is not None and head_first["fill"] == "hollow" and first_stems:
             base = _HEAD_BEATS["noteheadHalf"]
             hollow = True
@@ -5045,7 +5108,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             and strokes_before_hollow == (0, 0, 0) and not _stem_tip_disputed(ev, cell, own_stems, side):
         used.append(head_reads_disagree["head_ink_row"])
         half, black = (_fill_candidates(("half", "black"), n_dots, ratio, ev, {"half": 1.0, "black": 1.0}))
-        chosen, other = (half, black) if head_reads_disagree.get("box_fill") is None else (black, half)
+        chosen, other = ((half, black) if head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")
+                         else (black, half))
         plain = {k: chosen.value[k] for k in ("beats", "written", "dots", "beam_levels")}
         guess = {"rule": head_reads_disagree.get("rule", HEAD_READS_DISAGREE_RULE), "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
                  "candidates": [dict(plain, support=1.0), dict({k: other.value[k] for k in plain}, support=1.0)],
