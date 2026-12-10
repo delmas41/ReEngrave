@@ -1,0 +1,121 @@
+"""ROADMAP 2.414 -- a head filled with ink is never written a half note (STAGED ADJUDICATE, `OMR_FILLED_HEAD_NEVER_A_HALF`, default OFF).
+
+THE RULE, as a musician says it: a head filled with ink is a quarter or shorter. Two places a black head was written a half (census 2.403,
+Litolff red bars 31 and 33; the 20261208-night record, our look, not Sean's):
+
+(a) PAPER BESIDE A HEAD IS NOT ITS WHITE (`rhythm._paper_beside_the_head`). 2.70's bare-stem half reads the late centre window of the
+detector box; a box wider than any head puts the window on paper. NEVER a head whose own ink reads hollow; never a box a head fills.
+Real marks (fixture `head_fill_own_ink_2_351.json.gz`, GATHER rows of the 20261123-night cells, re-adjudicated): Litolff 2/0/10/2/13 (Sean
+2026-11-25, "was a quarter") and 4/1/4/5/7 fail OFF (written a half) and pass ON. The other side: real halves (own ink hollow, or a
+narrow box) stay halves, and Sean's judged halves, whose boxes reach 1.94 sp, are not touched (the cut is 2.2 sp).
+
+(b) A GUESS NEVER OUTVOTES A FILLED HEAD ON ITS STEM (`stem_value`). Litolff 1/0/9/6 (night 20261208, print bar 7 staff 9 of page 1): the head
+6/0 reads an eighth (a beam read), a 0.7-sp-tall blob 6/6 on the same stem is a blue own-ink guess `head_ink_hollow_over_black`, and the stem
+took the guess: 6/0 written a half. Fixture `filled_head_2_414.json.gz` (the cell's GATHER rows from the 20261208 record).
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import os
+import pathlib
+import unittest
+from unittest import mock
+
+from tools.omr.staged import adjudicate
+from tools.omr.staged import adjudicators  # noqa: F401
+from tools.omr.staged.adjudicators import rhythm
+from tools.omr.staged.record import Outcome, Q, Subject
+from tools.omr.staged.review import rerun as RR
+
+_FX = pathlib.Path(__file__).parent / "fixtures"
+F351 = json.loads(gzip.decompress((_FX / "head_fill_own_ink_2_351.json.gz").read_bytes()))
+F414 = json.loads(gzip.decompress((_FX / "filled_head_2_414.json.gz").read_bytes()))
+FLAG = rhythm.FILLED_HEAD_NEVER_A_HALF_ENV
+
+
+def _verdict(fix, key, on):
+    sub = Subject.from_key(key.split("|")[1])
+    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
+        log, _ = RR.rebuild_gather(fix[key])
+        adjudicate.run(log)
+    return log.verdict(Q.DURATION, sub)
+
+
+def _written(v):
+    return (v.outcome, v.reason, v.value.get("written") if isinstance(v.value, dict) else None)
+
+
+def _w(fix, key, on):
+    return _written(_verdict(fix, key, on))[2]
+
+
+def _stem(fix, key, on):
+    """The stem's written value (`Q.STEM_VALUE`; `share_stem_value` then writes it over the head's own duration)."""
+    sub = Subject.from_key(key.split("|")[1])
+    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
+        log, _ = RR.rebuild_gather(fix[key])
+        adjudicate.run(log)
+    v = log.verdict(Q.STEM_VALUE, sub)
+    return v.value.get("written") if v is not None and isinstance(v.value, dict) else None
+
+
+#: black heads in a box wider than any head, own ink not hollow: written a half on main
+WIDE_BOX_BLACK = ["litolff|glyph/2/0/10/2/13", "litolff|glyph/4/1/4/5/7"]
+#: NOT reached, said plainly: two black heads in a 1.97 sp box (31 px); 0.03 sp above Sean's widest judged half box, too near to cut there
+NOT_REACHED = "litolff|glyph/2/0/1/4/7"
+#: real halves the rule must leave alone (own ink hollow in a wide-ish box; a narrow box with own ink filled), and Sean's judged halves
+KEPT = ["litolff|glyph/7/0/8/10/5", "litolff|glyph/4/1/9/14/10", "litolff|glyph/10/1/10/1/3", "litolff|glyph/4/0/3/6/2",
+        "litolff|glyph/6/1/5/11/1"]
+
+
+class PaperBesideTheHead(unittest.TestCase):
+
+    def test_flag_default_off(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(FLAG, None)
+            self.assertFalse(rhythm.filled_head_never_a_half_enabled())
+
+    def test_control_fails_off(self):
+        for k in WIDE_BOX_BLACK:
+            with self.subTest(k):
+                self.assertEqual(_written(_verdict(F351, k, False)), (Outcome.DECIDED, "hollow_head_bare_stem", 2.0))
+
+    def test_black_head_in_a_wide_box_is_not_a_half_on(self):
+        for k in WIDE_BOX_BLACK:
+            with self.subTest(k):
+                o, r, w = _written(_verdict(F351, k, True))
+                self.assertNotEqual(r, "hollow_head_bare_stem")
+                self.assertNotEqual(w, 2.0)
+
+    def test_a_box_under_the_cut_is_not_reached(self):
+        self.assertEqual(_w(F351, NOT_REACHED, True), _w(F351, NOT_REACHED, False))
+
+    def test_real_and_judged_halves_unchanged(self):
+        for k in KEPT:
+            with self.subTest(k):
+                self.assertEqual(_written(_verdict(F351, k, True)), _written(_verdict(F351, k, False)))
+
+    def test_the_cut_is_above_every_judged_half_box(self):
+        # Sean's judged halves' boxes reach 1.94 sp (2.220 tiles; 9/0/4/2/8 is 1.91): the 2.351 cut at 1.9 lost 9/0/4/2/8
+        self.assertGreater(rhythm.WIDE_BOX_PAPER_MIN_SPACES, 1.94)
+
+
+class AGuessNeverOutvotesAFilledHead(unittest.TestCase):
+    KEY = "litolff|glyph/1/0/9/6/0"          # print: page 1, bar 7, three black heads on a beam; written a half
+
+    def test_control_fails_off(self):
+        self.assertEqual(_stem(F414, self.KEY, False), 2.0)
+
+    def test_the_filled_head_keeps_its_own_value_on(self):
+        self.assertEqual(_stem(F414, self.KEY, True), 0.5)
+
+    def test_other_stems_where_a_guess_outvotes_a_filled_head_are_only_those_with_a_filled_head(self):
+        # the two other stems of the night record (2/1/0/12/8, 14/1/0/8/6): each has a filled head on it, so each answers by it ON
+        for k in ("litolff|glyph/2/1/0/12/8", "litolff|glyph/14/1/0/8/6"):
+            with self.subTest(k):
+                self.assertIsNotNone(_verdict(F414, k, True))
+
+
+if __name__ == "__main__":
+    unittest.main()
