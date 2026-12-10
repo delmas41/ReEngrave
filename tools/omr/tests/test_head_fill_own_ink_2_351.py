@@ -51,7 +51,8 @@ JUDGED_UNCHANGED = {
 
 def _verdict(key, on):
     sub = Subject.from_key(key.split("|")[1])
-    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
+    # 2.414 (default ON since 2026-12-10) is pinned OFF: this file measures 2.351 alone
+    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_FILLED_HEAD_NEVER_A_HALF": "0"}):
         log, _ = RR.rebuild_gather(FIX[key])
         adjudicate.run(log)
     return log.verdict(Q.DURATION, sub)

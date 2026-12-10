@@ -2725,7 +2725,7 @@ def head_fill_own_ink_enabled() -> bool:
     return os.environ.get(HEAD_FILL_OWN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
-#: ROADMAP 2.414 (`OMR_FILLED_HEAD_NEVER_A_HALF`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a head filled with ink is
+#: ROADMAP 2.414 (`OMR_FILLED_HEAD_NEVER_A_HALF`, default ON, Sean 2026-12-10 "Land on"; deny-list). STAGED ADJUDICATE. THE RULE, as a musician says it: a head filled with ink is
 #: a quarter or shorter, never a half. Two places a black head was written a half (census 2.403, Litolff red bars 31 and 33; the night
 #: record 20261208, our look, not Sean's):
 #: (a) PAPER BESIDE A HEAD IS NOT ITS WHITE -- 2.70's bare-stem half reads the late centre window of the detector box; a box wider than
@@ -2742,8 +2742,8 @@ WIDE_BOX_PAPER_MIN_SPACES = 2.2
 
 
 def filled_head_never_a_half_enabled() -> bool:
-    """ROADMAP 2.414, `OMR_FILLED_HEAD_NEVER_A_HALF`, default OFF (allow-list 1/true/yes/on)."""
-    return os.environ.get(FILLED_HEAD_NEVER_A_HALF_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.414, `OMR_FILLED_HEAD_NEVER_A_HALF`, default ON (Sean 2026-12-10 "Land on"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(FILLED_HEAD_NEVER_A_HALF_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _paper_beside_the_head(ev: Evidence, head_box, space) -> bool:

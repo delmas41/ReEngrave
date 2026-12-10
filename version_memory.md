@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-10 -- ROADMAP 2.414 `OMR_FILLED_HEAD_NEVER_A_HALF` landed ON
+
+STAGED ADJUDICATE (`rhythm.filled_head_never_a_half_enabled`, `rhythm._paper_beside_the_head`, `stem_value`). Sean "Land on" 2026-12-10. Unset now means ON; 0/false/no/off/empty disables. A head filled with ink is never written a half: a box much wider than a head with non-hollow own ink is paper, not white; a blue hollow guess never outvotes a filled head on its stem. Litolff p1+p2 red bars 18 -> 15, judged right->wrong 0 of 210. Lane report `out/lane-report/2.414r2/` (work/ bulk left out).
+
 ## 2026-12-09 -- ROADMAP 2.412 `OMR_GUESSES_KEPT_AT_EVERY_WRITE` landed ON; Sean's 2.392 / 2.399 answers recorded
 
 STAGED EXPORT (`export.guesses_kept_at_every_write_enabled`, `export._add_guess`). Sean "On for 2.412" 2026-12-09. Unset now means ON; 0/false/no/off/empty disables. A note already blue keeps every later guess beside the first (`also`); never a guess dropped, never a READ note made blue. Also recorded (DECISIONS, page-facts s1, CLAUDE.md s4, ROADMAP): 2.392 "I guess it is possible" (a real whole note can touch an f's hook); 2.399 "could be either ... measure math" (ours, not built). Branch `landing-2412`.

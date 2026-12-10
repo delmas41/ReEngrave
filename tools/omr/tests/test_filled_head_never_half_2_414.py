@@ -1,4 +1,4 @@
-"""ROADMAP 2.414 -- a head filled with ink is never written a half note (STAGED ADJUDICATE, `OMR_FILLED_HEAD_NEVER_A_HALF`, default OFF).
+"""ROADMAP 2.414 -- a head filled with ink is never written a half note (STAGED ADJUDICATE, `OMR_FILLED_HEAD_NEVER_A_HALF`, default ON since 2026-12-10).
 
 THE RULE, as a musician says it: a head filled with ink is a quarter or shorter. Two places a black head was written a half (census 2.403,
 Litolff red bars 31 and 33; the 20261208-night record, our look, not Sean's):
@@ -71,10 +71,13 @@ KEPT = ["litolff|glyph/7/0/8/10/5", "litolff|glyph/4/1/9/14/10", "litolff|glyph/
 
 class PaperBesideTheHead(unittest.TestCase):
 
-    def test_flag_default_off(self):
+    def test_flag_default_on_deny_list(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(FLAG, None)
-            self.assertFalse(rhythm.filled_head_never_a_half_enabled())
+            self.assertTrue(rhythm.filled_head_never_a_half_enabled())
+        for w in ("0", "false", "no", "off", ""):
+            with mock.patch.dict(os.environ, {FLAG: w}):
+                self.assertFalse(rhythm.filled_head_never_a_half_enabled())
 
     def test_control_fails_off(self):
         for k in WIDE_BOX_BLACK:
