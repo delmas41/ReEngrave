@@ -7,6 +7,9 @@
   "lit:8/1/7/2/0": {"plate": "litolff", "glyph": "glyph/8/1/7/2/0", "group": "census_28", "source": "census 2.403 bar 28 (agent's look: a half with a stem the duration never saw)",
    "written_in_20261208": 1.0, "box_read": {"rows_share": 0.4194, "class": "BlackInSpace"},
    "own_ink": {"value": "hollow", "slit": 0.4615, "extent_sp": [1.562, 1.375], "foreign_share": 0.0, "margin": 0.2815, "n_runs": 1}},
+  "lit:6/0/7/9/3": {"plate": "litolff", "glyph": "glyph/6/0/7/9/3", "group": "round1_false_half", "source": "2.418 round 1 page read: a crowded bar's black mass (our look); the bar made it an eighth; a first version made it a half",
+   "written_in_20261208": 1.0, "box_read": {"rows_share": 0.1974, "class": "BlackInSpace"},
+   "own_ink": {"value": "hollow", "slit": 0.3333, "extent_sp": [1.46, 0.635], "foreign_share": 0.0, "margin": 0.0, "n_runs": 1}},
   "lit:11/1/3/8/3": {"plate": "litolff", "glyph": "glyph/11/1/3/8/3", "group": "census_11", "source": "census 2.403 bar 11 (a head with a stem each way)",
    "written_in_20261208": 1.0, "box_read": {"rows_share": 0.0946, "class": "BlackInSpace"},
    "own_ink": {"value": "hollow", "slit": 0.5714, "extent_sp": [1.714, 1.46], "foreign_share": 0.0, "margin": 0.3914, "n_runs": 2}}

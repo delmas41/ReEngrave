@@ -2727,6 +2727,17 @@ def hollow_head_never_a_quarter_enabled() -> bool:
     return os.environ.get(HOLLOW_HEAD_NEVER_A_QUARTER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+def _slit_in_a_head_wide_oval(ev: Evidence, hi: Dict[str, Any]) -> bool:
+    """2.418: the head's own trimmed ink holds a slit of `HOLLOW_NEVER_QUARTER_SLIT_MIN` and up in an oval `HOLLOW_NEVER_QUARTER_WIDTH_MIN_SPACES`
+    wide, with no foreign ink touching it (a thin slit is the paper between fused heads; an oval narrower than a head is no head's)."""
+    rows = ev.rows(Q.HEAD_INK)
+    detail = (rows[-1].detail or {}) if rows else {}
+    ext = hi.get("extent_sp")
+    if hi.get("slit") is None or float(hi["slit"]) < HOLLOW_NEVER_QUARTER_SLIT_MIN or detail.get("foreign_share"):
+        return False
+    return bool(ext) and float(ext[0]) >= HOLLOW_NEVER_QUARTER_WIDTH_MIN_SPACES
+
+
 def _hollow_head_never_a_quarter(ev: Evidence, hi: Optional[Dict[str, Any]], head_first: Optional[Dict[str, Any]],
                                  refused: bool, refusal=None, has_stem: bool = False) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.418 (a): the box read this head BLACK (a head-sized box on the head's upper rim) while the head's OWN trimmed ink -- one
@@ -2739,13 +2750,9 @@ def _hollow_head_never_a_quarter(ev: Evidence, hi: Optional[Dict[str, Any]], hea
         return None
     if not _own_ink_hollow_guards_hold(ev, refusal):
         return None
-    rows = ev.rows(Q.HEAD_INK)
-    detail = (rows[-1].detail or {}) if rows else {}
+    if not _slit_in_a_head_wide_oval(ev, hi):
+        return None
     ext = hi.get("extent_sp")
-    if hi.get("slit") is None or float(hi["slit"]) < HOLLOW_NEVER_QUARTER_SLIT_MIN or detail.get("foreign_share"):
-        return None
-    if not ext or float(ext[0]) < HOLLOW_NEVER_QUARTER_WIDTH_MIN_SPACES:
-        return None
     return {"box_fill": "black", "box_rows_share": head_first.get("rows_share"), "own_ink": "hollow", "own_slit": hi.get("slit"),
             "own_extent_sp": ext, "head_ink_row": hi.get("row"), "has_stem": True, "rule": HOLLOW_HEAD_NEVER_A_QUARTER_RULE,
             "half_chosen": True}
@@ -4475,7 +4482,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         # whose INK touches the head's ink (2.375's join, which `Q.HEAD_STEM` makes AFTER this decision) is its stem: a hollow head on a stem.
         if (hollow_head_never_a_quarter_enabled() and head_first is not None and head_first.get("fill") == "hollow" and not first_stems
                 and not refused and head_box is not None and head_ink_read is not None and head_ink_read.get("value") == "hollow"
-                and _own_ink_hollow_guards_hold(ev, refusal)):
+                and _slit_in_a_head_wide_oval(ev, head_ink_read) and _own_ink_hollow_guards_hold(ev, refusal)):
             from . import stem_value as _SV
             _pairs = [(r_, _SV._xywh(r_.value)) for r_ in stems if _SV._xywh(r_.value) is not None]
             _by_ink = _SV._head_stem_by_ink(ev, cell, head_box, _pairs, box[-1].id)

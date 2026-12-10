@@ -124,8 +124,8 @@ class TheBoxOnTheRimReadBlack(unittest.TestCase):
 class TheStemJoinedByInk(unittest.TestCase):
     """(b)"""
 
-    def _run(self, on, stem_ink=True, beam=False):
-        c = CENSUS["lit:8/1/7/2/0"]
+    def _run(self, on, stem_ink=True, beam=False, case="lit:8/1/7/2/0"):
+        c = CENSUS[case]
         log = Log()
         g = _head(log, share=c["box_read"]["rows_share"], stem=False)          # no stem BOX meets the head
         if stem_ink and beam:                                                 # the stem's ink carries a beam: black (2.43)
@@ -157,6 +157,11 @@ class TheStemJoinedByInk(unittest.TestCase):
 
     def test_NEVER_a_head_no_stem_ink_touches(self):
         off, on = self._run(on=False, stem_ink=False), self._run(on=True, stem_ink=False)
+        self.assertEqual((on.outcome, on.reason, on.value), (off.outcome, off.reason, off.value))
+
+    def test_NEVER_a_thin_slit_in_a_flat_oval_round_1s_false_half(self):
+        """Litolff p6 `glyph/6/0/7/9/3`: slit 0.33 in an oval 0.64 sp tall (not a head): round 1 made it a half, the bar's eighth was right."""
+        off, on = self._run(on=False, case="lit:6/0/7/9/3"), self._run(on=True, case="lit:6/0/7/9/3")
         self.assertEqual((on.outcome, on.reason, on.value), (off.outcome, off.reason, off.value))
 
     def test_NEVER_a_head_whose_stem_carries_a_beam(self):
