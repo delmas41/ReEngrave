@@ -95,6 +95,11 @@ machine-readable form.
   beam's width on Brahms was two beams on all eight tiles he judged; on
   Litolff the three thick blocks he judged were one beam -- thickness alone
   never decides (ROADMAP 2.393, 2.397).
+- **A beam is told from a staff line by its thickness, its length and its stems** (Sean, 2026-12-10: *A beam will always have a unique thickness from a staff line. And we should be able to erase staff lines when we're looking at beams, because staff lines are the length of the whole page. But also beams are unique because they have stems attached to them at the edge of its unique thickness, both in the front and behind.*;
+  scope: general; ROADMAP 2.419): a beam's thickness differs from a staff line's; a staff line runs the whole width
+  of the staff, so when reading beams the line may be taken out (its own thickness only) and what is left is beam ink;
+  a beam has stems joined to it at its ends, front and back, at the edge of its thickness. Where a beam lies ON a staff
+  line, the ink thicker than the line is the beam's. (Thickness separating one beam from two is the entry above.)
 - **Heads sharing one stem** (Sean, 2026-10-17: two heads that disagree "can't
   be decided"; scope: woodwinds and brass since 2026-11-21 -- on strings different lengths together are real print, see the stem line below; ROADMAP 2.165): two that disagree leave the
   value UNDECIDED; with three or more, one dissenter makes the value GUESSED
