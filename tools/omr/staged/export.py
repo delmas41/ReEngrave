@@ -714,6 +714,57 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
     return {"guess": g} if g else {}
 
 
+#: ROADMAP 2.412 (flag `OMR_GUESSES_KEPT_AT_EVERY_WRITE`, default OFF, opt-in): every later step that writes a guess onto a note keeps the guesses already on it.
+#: As a musician says it: a blue note lists everything we are unsure of on it, whichever step found the doubt -- a doubt found later is listed beside the first,
+#: never hidden because the note was already blue. Never a guess dropped, never a READ note turned blue (a note with no guess still gets only its own).
+KEEP_GUESSES_ENV = "OMR_GUESSES_KEPT_AT_EVERY_WRITE"
+
+
+def guesses_kept_at_every_write_enabled() -> bool:
+    """ROADMAP 2.412, default OFF (opt-in: 1/true/yes/on)."""
+    return os.environ.get(KEEP_GUESSES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: every place a later step met a note that already carried a guess and had one of its own to add (counted whether or not the flag is on, so the OFF arm
+#: says how many written notes each guard touches); reset at each `to_musicxml`.
+GUARD_HITS: Dict[str, int] = collections.Counter()
+GUARD_LOG: List[Dict[str, Any]] = []
+
+
+def _rules_on(guess: Optional[Dict[str, Any]]) -> List[str]:
+    if not guess:
+        return []
+    return [guess.get("rule")] + [x.get("rule") for x in (guess.get("also") or ()) if isinstance(x, dict)]
+
+
+def _add_guess(det: Dict[str, Any], g: Dict[str, Any], guard: str, *, replace: bool = False) -> bool:
+    """Put guess `g` on `det` (a head or a rest detection) for a step called `guard`. No guess on it: it becomes the guess, as every guard has always done.
+    One already on it: the old guards left `det` as it was (the new doubt hidden; `replace=True` guards overwrote the old one); with the flag on the new guess
+    rides as `also` (never twice for one rule, never changing the first guess, which stays the blue's rule). Returns True when `g` is now on `det`."""
+    have = det.get("guess")
+    if not have:
+        det["guess"] = g
+        return True
+    if g.get("rule") in _rules_on(have):
+        return False
+    GUARD_HITS[guard] += 1
+    GUARD_LOG.append({"guard": guard, "glyph": det.get("glyph"), "kept": have.get("rule"), "added": g.get("rule"),
+                      "replace": bool(replace)})
+    if not guesses_kept_at_every_write_enabled():
+        if replace:
+            det["guess"] = g
+        return replace
+    det["guess"] = dict(have, also=[dict(x) for x in (have.get("also") or ())] + [dict(g)])    # a copy: the old guess dict may be shared with another note
+    return True
+
+
+def _guess_quantities(guess: Optional[Dict[str, Any]]) -> List[Any]:
+    """The quantity of the first guess and of each `also`: with the flag on a guess found later may be a duration beside a first guess that is a pitch."""
+    if not guess:
+        return []
+    return [guess.get("quantity")] + [x.get("quantity") for x in (guess.get("also") or ()) if isinstance(x, dict)]
+
+
 def _count_guess(counters: Dict[str, int], guess: Optional[Dict[str, Any]],
                  is_rest: bool) -> None:
     """The ONE place a written symbol's flag is counted (MusicXML and LilyPond
@@ -2226,11 +2277,17 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         if whole_rest_conv:
             # CLAUDE §4: READ (plain) only when the rest stands alone in its bar's boxes; a bar that also holds a head or rest box is the
             # confusion case (or a second voice) and is written GUESSED (blue), as 2.230 m2's found whole rest.
-            _det.pop("guess", None)
+            _prior_guess = _det.pop("guess", None)
+            if _prior_guess:
+                GUARD_HITS["whole_rest_from_ink_replaces"] += 1       # ROADMAP 2.412: the step has always replaced a guess already on this rest
+                GUARD_LOG.append({"guard": "whole_rest_from_ink_replaces", "glyph": sub, "kept": None, "added": _prior_guess.get("rule"), "replace": True})
             if not (whole_rest_plain_enabled() and not _bar_has_other_head_or_rest_box(rec, sub)):
                 _det["guess"] = {"stage": "ADJUDICATE", "rule": WHOLE_REST_FROM_INK_RULE, "quantity": Q.NOTEHEAD_IS_A_WHOLE_REST,
                                  "candidates": [{"value": "whole_rest", "support": 1.0}, {"value": "unread", "support": 0.0}],
                                  "chosen": {"value": "whole_rest"}}
+            # ROADMAP 2.412 r1: counted only, NOT kept with the flag on. The page read (Litolff 13) showed the guess replaced is `length_read_without_a_stem`
+            # on a whole rest; a whole rest means the bar whatever its length (page-facts, Sean 2026-09), so that doubt is moot and keeping it made 4 plain
+            # rests blue that were rightly READ.
             _det["whole_rest_from_ink"] = True
             if relocated is not None:
                 relocated["whole_rests_from_ink"] = relocated.get("whole_rests_from_ink", 0) + 1
@@ -2298,17 +2355,17 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         # the quarter windows on our plates, so the shape alone does not settle it (CLAUDE §4).
         bao = (v.get("detail") or {}).get("boxed_as_other") or {}
         if bao.get("guessed"):
-            cell.detections[-1]["guess"] = {
+            _add_guess(cell.detections[-1], {
                 "stage": "ADJUDICATE", "rule": "quarter_rest_boxed_as_other", "quantity": Q.UNBOXED_INK_IS_A_REST,
                 "candidates": [{"value": v["value"], "support": 1.0}, {"value": "not_a_rest", "support": 0.0}],
-                "chosen": {"value": v["value"]}}
+                "chosen": {"value": v["value"]}}, "unboxed_rest_boxed_as_other", replace=True)
         # ROADMAP 2.405 (OMR_EIGHTH_REST_TALL_TAIL): an eighth rest whose tail stands above the 0.92 column cap is written GUESSED
         # (blue) -- the cap was fitted on our two plates, so lifting it may only narrow.
         if ((v.get("detail") or {}).get("tall_tail") or {}).get("guessed"):
-            cell.detections[-1]["guess"] = {
+            _add_guess(cell.detections[-1], {
                 "stage": "ADJUDICATE", "rule": "eighth_rest_tall_tail", "quantity": Q.UNBOXED_INK_IS_A_REST,
                 "candidates": [{"value": v["value"], "support": 1.0}, {"value": "not_a_rest", "support": 0.0}],
-                "chosen": {"value": v["value"]}}
+                "chosen": {"value": v["value"]}}, "unboxed_rest_tall_tail", replace=True)
         if relocated is not None:
             relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
         if fates is not None:
@@ -2673,16 +2730,16 @@ def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stat
         return hold + [id(h) for h in known]
     for h in known:
         h["stem_chord_own_value"] = True
-        if h.get("guess") or int(h.get("dots") or 0):
+        if int(h.get("dots") or 0):
             continue
         dotted = [m for m in known if m is not h and int(m.get("dots") or 0) > 0 and m.get("duration_type") == h.get("duration_type")]
         if dotted:
             m = dotted[0]
-            h["guess"] = {"stage": "EXPORT", "rule": STEM_CHORD_DOT_RULE, "quantity": Q.DURATION,
-                          "candidates": [{"beats": h.get("duration_beats"), "dots": 0, "support": 2.0},
-                                         {"beats": m.get("duration_beats"), "dots": m.get("dots"), "support": 1.0}],
-                          "chosen": {"beats": h.get("duration_beats"), "dots": 0}}
-            count("written_dot_not_shared_guessed")
+            if _add_guess(h, {"stage": "EXPORT", "rule": STEM_CHORD_DOT_RULE, "quantity": Q.DURATION,
+                              "candidates": [{"beats": h.get("duration_beats"), "dots": 0, "support": 2.0},
+                                             {"beats": m.get("duration_beats"), "dots": m.get("dots"), "support": 1.0}],
+                              "chosen": {"beats": h.get("duration_beats"), "dots": 0}}, "stem_chord_dot"):
+                count("written_dot_not_shared_guessed")
     count("written_string_own_values", len(known))
     return hold
 
@@ -3489,6 +3546,9 @@ def _written_twin_takes_accidental(rec: "Record", queued: List[Any], best: Dict[
         _take_pitch(held[5], src[5], src[2])
         if isinstance(held[5].get("guess"), dict):
             _retag_guess_pitch(held[5]["guess"], old, src[5]["pitch"])
+            sg = src[5].get("guess")
+            if sg and sg.get("quantity") not in _guess_quantities(held[5]["guess"]):
+                _add_guess(held[5], dict(sg), "fold_accidental")     # ROADMAP 2.412: the carried accidental's doubt is not the doubt the head already carried
         elif src[5].get("guess"):
             held[5]["guess"] = src[5]["guess"]                  # a guessed accidental stays blue on the head that carries it
         changed += 1
@@ -3570,9 +3630,9 @@ def _settle_folded_pitches(rec: "Record", queued: List[Any], best: Dict[str, Tup
             # the written box was no head-sized witness (a tall box): it still stands for a far fold whose pitches disagree, so it is the one marked
             win = next((q for q in members if q[2] == best[gid][1]), None)
             heads = heads + ([win] if win is not None else [])
-        if win is not None and not win[5].get("guess"):
+        if win is not None:
             cands = [{"value": q[5]["pitch"], "support": q[1], "source": q[2]} for q in heads]
-            win[5]["guess"] = {"stage": "EXPORT", "rule": FOLD_PITCH_RULE, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": win[5]["pitch"]}}
+            _add_guess(win[5], {"stage": "EXPORT", "rule": FOLD_PITCH_RULE, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": win[5]["pitch"]}}, "fold_pitch")
 
 
 def _record_tie_pairs(rec: Record) -> Optional[Dict[str, Any]]:
@@ -5536,11 +5596,11 @@ def _mark_string_stop_guesses(heads: Sequence[Dict[str, Any]]) -> None:
     dotted one as candidates (CLAUDE.md section 4; 2.78 tile 13: the dot reader can miss one of a stem's dots). Every other head is READ."""
     for h in heads:
         ss = h.get("string_stop") or {}
-        if ss.get("status") != "dot_not_seen" or h.get("guess"):
+        if ss.get("status") != "dot_not_seen":
             continue
         cands = [dict(c, support=2.0 if i == 0 else 1.0) for i, c in enumerate(ss.get("candidates") or ()) if isinstance(c, dict)]
-        h["guess"] = {"stage": "ADJUDICATE", "rule": STRING_STOP_DOT_RULE, "quantity": Q.DURATION, "candidates": cands,
-                      "chosen": {"beats": h.get("duration_beats"), "dots": h.get("dots")}}
+        _add_guess(h, {"stage": "ADJUDICATE", "rule": STRING_STOP_DOT_RULE, "quantity": Q.DURATION, "candidates": cands,
+                       "chosen": {"beats": h.get("duration_beats"), "dots": h.get("dots")}}, "string_stop_dot")
 
 
 def _order_string_stops(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -8431,13 +8491,11 @@ def _mark_claimed_gap_events(events: List[Dict[str, Any]]) -> int:
     for ev in events:
         if ev.get("kind") == "rest":
             det = ev.get("rest")
-            if isinstance(det, dict) and not det.get("guess"):
-                det["guess"] = dict(g)
+            if isinstance(det, dict) and _add_guess(det, dict(g), "claimed_gap_bar"):
                 n += 1
             continue
         for h in ev.get("noteheads") or ():
-            if not h.get("guess"):
-                h["guess"] = dict(g)
+            if _add_guess(h, dict(g), "claimed_gap_bar"):
                 n += 1
     return n
 
@@ -8669,9 +8727,14 @@ def _event_duration_certain(ev: Dict[str, Any]) -> bool:
     guessed duration leaves its own end -- and so every later onset -- unsure."""
     if ev.get("kind") == "rest":
         g = (ev.get("rest") or {}).get("guess")
+        if g and guesses_kept_at_every_write_enabled() and Q.DURATION in _guess_quantities(g):
+            return False
         return not (g and g.get("quantity") == Q.DURATION)
     for h in ev.get("noteheads") or ():
         g = h.get("guess")
+        if g and guesses_kept_at_every_write_enabled() and g.get("quantity") != Q.DURATION:
+            # ROADMAP 2.412: the first guess is a pitch (or anything else) and a later one on the same note is its length: the length is still a guess
+            g = next((x for x in (g.get("also") or ()) if isinstance(x, dict) and x.get("quantity") == Q.DURATION), g)
         if g and g.get("quantity") == Q.DURATION:
             # ROADMAP 2.306 / 2.78: a string stop ends when its LONGEST note ends; a shorter note's unseen dot leaves that end read
             if (ev.get("string_stop_mixed") and g.get("rule") == STRING_STOP_DOT_RULE
@@ -8929,12 +8992,11 @@ def _mark_kept_onsets(plan: Dict[str, Any]) -> None:
                      "candidates": [], "chosen": {}}
                 if ev.get("kind") == "rest":
                     det = ev.get("rest")
-                    if isinstance(det, dict) and not det.get("guess"):
-                        det["guess"] = dict(g)
+                    if isinstance(det, dict):
+                        _add_guess(det, dict(g), "kept_onset")
                     continue
                 for h in ev.get("noteheads") or ():
-                    if not h.get("guess"):
-                        h["guess"] = dict(g)
+                    _add_guess(h, dict(g), "kept_onset")
 
 
 def _unread_bracket_xml(kind: str, number: int, indent: str = "      "
@@ -9453,6 +9515,8 @@ def _rest_xml(ev: Dict[str, Any], divisions: int,
 def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     """The file, and the record of what did not reach it."""
     rec = Record(result)
+    GUARD_HITS.clear()
+    GUARD_LOG.clear()
     (parts, provenance, dropped, arcs_dropped, artics_dropped,
      fermatas_dropped, ornaments_dropped,
      notes_dropped_by_system, dot_role_report) = build(rec)
@@ -9622,6 +9686,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # ⚠️ ROADMAP 2.103: GUESSED symbols WRITTEN, counted where the element is
     # written (the equality above is untouched -- a guess is still a note).
     report["guessed"] = guessed_report(counters)
+    report["guess_guard_hits"] = {"hits": dict(GUARD_HITS), "log": list(GUARD_LOG)}      # ROADMAP 2.412
     report["part_join"] = provenance
     report["marks_census"] = provenance.get("marks_census", {})
     # ⚠️ REPORTED WHETHER OR NOT IT FIRED, and the `refused` key is the whole
