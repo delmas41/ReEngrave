@@ -2725,6 +2725,36 @@ def head_fill_own_ink_enabled() -> bool:
     return os.environ.get(HEAD_FILL_OWN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.414 (`OMR_FILLED_HEAD_NEVER_A_HALF`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: a head filled with ink is
+#: a quarter or shorter, never a half. Two places a black head was written a half (census 2.403, Litolff red bars 31 and 33; the night
+#: record 20261208, our look, not Sean's):
+#: (a) PAPER BESIDE A HEAD IS NOT ITS WHITE -- 2.70's bare-stem half reads the late centre window of the detector box; a box wider than
+#: any head (a stem-end rescue box from a barline to the head, a box across two heads and the staff lines between them) puts that window on
+#: paper and a black head is written a half. NEVER a head whose OWN ink reads hollow (a half in a wide box stays a half); never a box a
+#: head fills. BOTH SIDES, the 20261208 Litolff record: black-class heads written a half by that window with own ink not hollow sit in
+#: boxes 2.0-3.0 sp wide (31-47 px at 15.75 px/sp: 2/0/10/2/13 -- Sean 2026-11-25 "was a quarter" --, 2/0/1/4/7, 4/1/4/5/7, 5/0/2/5/5,
+#: 7/0/3/7/12, 13/0/8/4/4, 15/1/2/6/3, 15/1/3/6/5, 15/1/9/6/5); Sean's judged halves' boxes reach 1.94 sp (2.220 tiles), so the cut sits
+#: above them (2.351 cut at 1.9 and lost his judged 9/0/4/2/8, 1.91 sp).
+#: (b) A GUESS NEVER OUTVOTES A FILLED HEAD ON ITS STEM -- a stem shared by a DECIDED filled head and a head whose hollow is only a blue
+#: own-ink guess (`head_ink_hollow_over_black`): the stem's value is the filled head's. NEVER a hollow head that is DECIDED.
+FILLED_HEAD_NEVER_A_HALF_ENV = "OMR_FILLED_HEAD_NEVER_A_HALF"
+WIDE_BOX_PAPER_MIN_SPACES = 2.2
+
+
+def filled_head_never_a_half_enabled() -> bool:
+    """ROADMAP 2.414, `OMR_FILLED_HEAD_NEVER_A_HALF`, default OFF (allow-list 1/true/yes/on)."""
+    return os.environ.get(FILLED_HEAD_NEVER_A_HALF_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _paper_beside_the_head(ev: Evidence, head_box, space) -> bool:
+    """2.414 (a): True where the detector box is wider than any head (`WIDE_BOX_PAPER_MIN_SPACES`) and the head's own ink does not read
+    hollow -- the late centre window then reads paper, not this head. False on an unknown box or space, a box no wider, or own ink hollow."""
+    if head_box is None or not space or space <= 0 or head_box[2] / space < WIDE_BOX_PAPER_MIN_SPACES:
+        return False
+    hi = _head_ink(ev)
+    return not (hi is not None and hi.get("value") == "hollow")
+
+
 def _window_off_the_head(ev: Evidence, head_box, space) -> bool:
     """2.351: True where the box is wider than one head and the head's own ink (`Q.HEAD_INK`) does not read hollow -- the 2.23 window
     then says nothing about this head. False on a box one head wide, an unknown box or space (unchanged), or own ink hollow."""
@@ -4882,6 +4912,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         ink_hollow = False   # 2.148: the first step read the head solid; the late window does not overrule it
     if ink_hollow and head_fill_own_ink_enabled() and _window_off_the_head(ev, head_box, space):
         ink_hollow = False   # ROADMAP 2.351: the box is wider than one head; the head's own ink does not read hollow
+    if ink_hollow and filled_head_never_a_half_enabled() and _paper_beside_the_head(ev, head_box, space):
+        ink_hollow = False   # ROADMAP 2.414 (a): the box is wider than any head and the head's own ink is not hollow: paper beside the head
 
     # ⚠️⚠️ ROADMAP 2.70 (Sean, DECISIONS 2026-10-09): *"A hollow note with
     # nothing on the stem is always a half note."* CONVENTION CONFIRMED. The

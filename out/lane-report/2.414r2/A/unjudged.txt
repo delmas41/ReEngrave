@@ -1,0 +1,8 @@
+litolff p1 1/0/9/6  beam gained begin
+litolff p1 1/0/9/6  beam changed continue (was begin)
+litolff p1 1/0/9/6  blue lost guessed
+litolff p1 1/0/9/6  flag gained eighth
+litolff p1 1/0/9/6  value changed eighth (was half)
+litolff p1 1/0/9/6  value changed eighth (was half)
+litolff p2 2/0/10/2  value changed quarter (was half)
+litolff p2 2/0/10/2  words gained unread note

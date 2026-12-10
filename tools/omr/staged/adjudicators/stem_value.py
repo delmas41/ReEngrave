@@ -1243,6 +1243,22 @@ def _fill_seen_on_its_own_ink(m: "_Member") -> bool:
     return (next(iter(bases)) >= HOLLOW_BASE_MIN) == (hi["value"] == "hollow")
 
 
+def _hollow_only_by_a_blue_guess(m: "_Member") -> bool:
+    """ROADMAP 2.414 (b): this head's hollow value is the blue own-ink guess `head_ink_hollow_over_black` (its duration verdict says DECIDED
+    half, but the half is a guess the head's own trimmed ink made over a black class), not a read."""
+    d = getattr(m.verdict, "detail", None) or {}
+    g = d.get("head_ink_guess") if isinstance(d, dict) else None
+    return isinstance(g, dict) and bool(g.get("marks_blue")) and g.get("rule") == "head_ink_hollow_over_black"
+
+
+def _filled_beyond_its_class(m: "_Member") -> bool:
+    """ROADMAP 2.414 round 2 (b): this DECIDED filled head is filled on evidence of its own, not on the detector's black class alone: its own
+    ink reads filled (`_fill_seen_on_its_own_ink`), or a flag or beam is read on its stem (a beamed head is never hollow). A head whose own
+    ink could not tell (`not_one_head`: Litolff p2 bar 46, a second's two heads touching) and that shows no flag or beam is a class, not a
+    witness: it never outvotes a hollow reading of the head beside it on the same stem."""
+    return _fill_seen_on_its_own_ink(m) or any(o[1] > 0 for o in m.options)
+
+
 def _string_stop_ruling(ev: Evidence, members: Sequence["_Member"], flush: Dict[str, str], me: "_Member", stem_id: str,
                         scale: float, used: Tuple[str, ...]) -> Optional[Ruling]:
     """ROADMAP 2.306 / 2.78 (flag `OMR_STRING_STOPS_OWN_VALUE`). On a STRING staff notes printed together on one stem may have different
@@ -1406,6 +1422,11 @@ def adjudicate_stem_value(ev: Evidence) -> Ruling:
     hollow = [m for m in strong if m.decided and m.options[0][0] >= HOLLOW_BASE_MIN]
     filled = [m for m in strong if m.decided and m.options[0][0] < HOLLOW_BASE_MIN]
     narrowed = [m for m in strong if m.narrowed]
+    from . import rhythm as _R
+    guess_hollow: List["_Member"] = []
+    if _R.filled_head_never_a_half_enabled() and hollow and filled and all(_hollow_only_by_a_blue_guess(m) for m in hollow) \
+            and any(_filled_beyond_its_class(m) for m in filled):
+        guess_hollow, hollow = hollow, []     # ROADMAP 2.414 (b): a blue guess never outvotes a DECIDED filled head on its stem
     why: Dict[str, Any] = {"hollow": [m.key for m in hollow],
                            "filled": [m.key for m in filled],
                            "narrowed": [m.key for m in narrowed],
@@ -1456,7 +1477,7 @@ def adjudicate_stem_value(ev: Evidence) -> Ruling:
             conflict = True
             why["beam_at_tip"] = [m.key for m in beamed]
     else:
-        readers = [m for m in tipwards if m.read and m not in hollow]
+        readers = [m for m in tipwards if m.read and m not in hollow and m not in guess_hollow]
         # ROADMAP 2.318 r6 (only with `OMR_ONE_BEAM_COUNT`: the detail exists only then). A head the stroke map found NO stem for said nothing
         # about beams (its range is "cannot tell", rule 8); where another head of the SAME stem did read the stem's tip, that reading is the
         # stem's (page fact: every note on one stem shares one written value). Round 5 let the silent head speak first, so one head of a chord
@@ -1470,7 +1491,7 @@ def adjudicate_stem_value(ev: Evidence) -> Ruling:
             levels_opts = {o[1] for o in first.options}
             why["levels_from"] = first.key
         elif not tipwards:
-            pool = [m for m in strong if m.read and m not in hollow]
+            pool = [m for m in strong if m.read and m not in hollow and m not in guess_hollow]
             levels_opts = {o[1] for m in pool for o in m.options} or {0}
             why["levels_from"] = "all_members_direction_unread"
         else:
