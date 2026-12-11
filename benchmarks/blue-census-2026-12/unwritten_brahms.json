@@ -1,0 +1,3277 @@
+[
+ {
+  "cause": "too_narrow",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 102,
+  "examples": [
+   [
+    "glyph/15/1/10/5/6",
+    15,
+    [
+     2853,
+     6425,
+     2876,
+     6446
+    ]
+   ],
+   [
+    "glyph/16/0/11/2/18",
+    16,
+    [
+     1720,
+     3086,
+     1747,
+     3114
+    ]
+   ],
+   [
+    "glyph/14/1/8/7/10",
+    14,
+    [
+     4540,
+     6335,
+     4562,
+     6357
+    ]
+   ],
+   [
+    "glyph/1/0/9/0/14",
+    1,
+    [
+     1751,
+     2741,
+     1775,
+     2762
+    ]
+   ],
+   [
+    "glyph/22/0/2/2/20",
+    22,
+    [
+     2079,
+     1189,
+     2100,
+     1216
+    ]
+   ],
+   [
+    "glyph/5/1/8/6/7",
+    5,
+    [
+     3946,
+     5695,
+     3954,
+     5703
+    ]
+   ],
+   [
+    "glyph/23/1/4/0/4",
+    23,
+    [
+     732,
+     5195,
+     760,
+     5219
+    ]
+   ],
+   [
+    "glyph/11/1/10/7/3",
+    11,
+    [
+     3979,
+     6371,
+     4006,
+     6396
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.75, 'written': 0.75, 'dots': 1, 'beam_levels': 1}/{'beats': 1.5, 'written': 1.5, 'dots': 1, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 55,
+  "examples": [
+   [
+    "glyph/11/0/9/6/8",
+    11,
+    [
+     3582,
+     2680,
+     3618,
+     2704
+    ]
+   ],
+   [
+    "glyph/15/1/10/3/1",
+    15,
+    [
+     2157,
+     6494,
+     2198,
+     6529
+    ]
+   ],
+   [
+    "glyph/15/1/10/4/3",
+    15,
+    [
+     2331,
+     6495,
+     2369,
+     6528
+    ]
+   ],
+   [
+    "glyph/2/0/3/2/1",
+    2,
+    [
+     2729,
+     1140,
+     2769,
+     1174
+    ]
+   ],
+   [
+    "glyph/15/1/9/6/3",
+    15,
+    [
+     3277,
+     6220,
+     3315,
+     6252
+    ]
+   ],
+   [
+    "glyph/15/1/9/10/2",
+    15,
+    [
+     4706,
+     6222,
+     4746,
+     6255
+    ]
+   ],
+   [
+    "glyph/16/1/11/2/1",
+    16,
+    [
+     1914,
+     6539,
+     1953,
+     6573
+    ]
+   ],
+   [
+    "glyph/5/1/10/7/8",
+    5,
+    [
+     4371,
+     6354,
+     4411,
+     6386
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "owned_by_another_staff",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 28,
+  "examples": [
+   [
+    "glyph/24/1/9/8/5",
+    24,
+    [
+     5107,
+     6422,
+     5147,
+     6456
+    ]
+   ],
+   [
+    "glyph/19/0/5/0/5",
+    19,
+    [
+     1469,
+     1620,
+     1503,
+     1645
+    ]
+   ],
+   [
+    "glyph/16/0/9/8/3",
+    16,
+    [
+     4087,
+     2706,
+     4126,
+     2730
+    ]
+   ],
+   [
+    "glyph/18/1/0/6/22",
+    18,
+    [
+     4534,
+     4202,
+     4571,
+     4222
+    ]
+   ],
+   [
+    "glyph/9/0/7/0/12",
+    9,
+    [
+     967,
+     2188,
+     1005,
+     2221
+    ]
+   ],
+   [
+    "glyph/20/1/5/2/1",
+    20,
+    [
+     2220,
+     5932,
+     2255,
+     5963
+    ]
+   ],
+   [
+    "glyph/11/0/11/7/1",
+    11,
+    [
+     4231,
+     3013,
+     4269,
+     3036
+    ]
+   ],
+   [
+    "glyph/3/0/0/3/4",
+    3,
+    [
+     1758,
+     701,
+     1797,
+     732
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 27,
+  "examples": [
+   [
+    "glyph/16/0/10/4/6",
+    16,
+    [
+     2526,
+     2734,
+     2554,
+     2785
+    ]
+   ],
+   [
+    "glyph/1/0/0/4/11",
+    1,
+    [
+     4176,
+     561,
+     4216,
+     591
+    ]
+   ],
+   [
+    "glyph/7/0/9/8/2",
+    7,
+    [
+     5248,
+     3099,
+     5289,
+     3133
+    ]
+   ],
+   [
+    "glyph/25/0/10/1/19",
+    25,
+    [
+     1599,
+     3111,
+     1640,
+     3142
+    ]
+   ],
+   [
+    "glyph/0/0/12/1/15",
+    0,
+    [
+     2571,
+     6443,
+     2612,
+     6481
+    ]
+   ],
+   [
+    "glyph/3/0/1/3/7",
+    3,
+    [
+     2004,
+     718,
+     2040,
+     752
+    ]
+   ],
+   [
+    "glyph/15/1/9/4/21",
+    15,
+    [
+     2329,
+     6243,
+     2373,
+     6264
+    ]
+   ],
+   [
+    "glyph/25/0/9/1/6",
+    25,
+    [
+     1601,
+     2847,
+     1638,
+     2875
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "clipped",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 26,
+  "examples": [
+   [
+    "glyph/22/0/10/0/3",
+    22,
+    [
+     715,
+     3746,
+     742,
+     3756
+    ]
+   ],
+   [
+    "glyph/10/1/7/3/5",
+    10,
+    [
+     2593,
+     5752,
+     2610,
+     5763
+    ]
+   ],
+   [
+    "glyph/18/1/6/6/7",
+    18,
+    [
+     4281,
+     5193,
+     4306,
+     5209
+    ]
+   ],
+   [
+    "glyph/1/1/1/0/19",
+    1,
+    [
+     847,
+     4314,
+     859,
+     4327
+    ]
+   ],
+   [
+    "glyph/2/1/0/2/9",
+    2,
+    [
+     2032,
+     4331,
+     2079,
+     4346
+    ]
+   ],
+   [
+    "glyph/18/1/13/3/0",
+    18,
+    [
+     3044,
+     7266,
+     3061,
+     7280
+    ]
+   ],
+   [
+    "glyph/15/1/12/3/10",
+    15,
+    [
+     1941,
+     7162,
+     1963,
+     7176
+    ]
+   ],
+   [
+    "glyph/2/0/7/4/2",
+    2,
+    [
+     4530,
+     2265,
+     4552,
+     2273
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "chord_value_undecided",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 21,
+  "examples": [
+   [
+    "glyph/8/0/1/5/3",
+    8,
+    [
+     2978,
+     929,
+     3016,
+     964
+    ]
+   ],
+   [
+    "glyph/21/1/6/0/2",
+    21,
+    [
+     1012,
+     5917,
+     1051,
+     5954
+    ]
+   ],
+   [
+    "glyph/16/0/11/3/10",
+    16,
+    [
+     2155,
+     2995,
+     2194,
+     3023
+    ]
+   ],
+   [
+    "glyph/18/1/9/6/15",
+    18,
+    [
+     4538,
+     6096,
+     4571,
+     6117
+    ]
+   ],
+   [
+    "glyph/8/0/1/3/3",
+    8,
+    [
+     2178,
+     903,
+     2218,
+     937
+    ]
+   ],
+   [
+    "glyph/16/0/11/3/7",
+    16,
+    [
+     2138,
+     3047,
+     2174,
+     3077
+    ]
+   ],
+   [
+    "glyph/21/0/4/3/24",
+    21,
+    [
+     2666,
+     1551,
+     2722,
+     1583
+    ]
+   ],
+   [
+    "glyph/15/1/10/7/0",
+    15,
+    [
+     3717,
+     6485,
+     3754,
+     6516
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "owned_no_twin",
+  "fate": "owned_by_another_staff",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 15,
+  "examples": [
+   [
+    "glyph/1/0/5/1/23",
+    1,
+    [
+     1874,
+     1648,
+     1914,
+     1672
+    ]
+   ],
+   [
+    "glyph/10/0/1/6/2",
+    10,
+    [
+     3868,
+     931,
+     3905,
+     959
+    ]
+   ],
+   [
+    "glyph/10/1/1/6/8",
+    10,
+    [
+     4525,
+     4272,
+     4564,
+     4304
+    ]
+   ],
+   [
+    "glyph/16/0/9/5/7",
+    16,
+    [
+     2829,
+     2697,
+     2870,
+     2726
+    ]
+   ],
+   [
+    "glyph/0/0/0/6/20",
+    0,
+    [
+     4708,
+     1884,
+     4757,
+     1904
+    ]
+   ],
+   [
+    "glyph/11/1/10/0/13",
+    11,
+    [
+     1268,
+     6214,
+     1298,
+     6236
+    ]
+   ],
+   [
+    "glyph/5/1/8/9/4",
+    5,
+    [
+     5252,
+     5942,
+     5293,
+     5977
+    ]
+   ],
+   [
+    "glyph/10/1/1/5/10",
+    10,
+    [
+     4255,
+     4273,
+     4295,
+     4305
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "too_narrow",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 15,
+  "examples": [
+   [
+    "glyph/10/1/4/2/3",
+    10,
+    [
+     2560,
+     4870,
+     2575,
+     4884
+    ]
+   ],
+   [
+    "glyph/3/0/3/3/16",
+    3,
+    [
+     1698,
+     1299,
+     1714,
+     1313
+    ]
+   ],
+   [
+    "glyph/11/1/9/5/0",
+    11,
+    [
+     3146,
+     6210,
+     3170,
+     6231
+    ]
+   ],
+   [
+    "glyph/14/1/1/8/6",
+    14,
+    [
+     5327,
+     4460,
+     5342,
+     4474
+    ]
+   ],
+   [
+    "glyph/16/0/10/1/8",
+    16,
+    [
+     1352,
+     2722,
+     1372,
+     2749
+    ]
+   ],
+   [
+    "glyph/11/1/9/6/5",
+    11,
+    [
+     3773,
+     6088,
+     3792,
+     6109
+    ]
+   ],
+   [
+    "glyph/12/0/2/2/4",
+    12,
+    [
+     1612,
+     989,
+     1628,
+     1006
+    ]
+   ],
+   [
+    "glyph/15/1/10/11/6",
+    15,
+    [
+     5140,
+     6467,
+     5162,
+     6487
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:flags_disagree {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 12,
+  "examples": [
+   [
+    "glyph/26/1/1/3/9",
+    26,
+    [
+     2765,
+     4148,
+     2803,
+     4184
+    ]
+   ],
+   [
+    "glyph/1/0/10/4/11",
+    1,
+    [
+     3846,
+     3044,
+     3884,
+     3074
+    ]
+   ],
+   [
+    "glyph/6/0/5/1/8",
+    6,
+    [
+     1813,
+     1872,
+     1842,
+     1894
+    ]
+   ],
+   [
+    "glyph/7/1/3/3/1",
+    7,
+    [
+     2295,
+     4840,
+     2331,
+     4873
+    ]
+   ],
+   [
+    "glyph/24/1/1/8/1",
+    24,
+    [
+     5252,
+     4316,
+     5291,
+     4350
+    ]
+   ],
+   [
+    "glyph/26/1/0/3/4",
+    26,
+    [
+     2554,
+     3924,
+     2594,
+     3959
+    ]
+   ],
+   [
+    "glyph/18/0/7/1/1",
+    18,
+    [
+     1669,
+     2112,
+     1708,
+     2148
+    ]
+   ],
+   [
+    "glyph/1/0/1/1/6",
+    1,
+    [
+     1980,
+     789,
+     2021,
+     822
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_not_a_head_by_ink",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 10,
+  "examples": [
+   [
+    "glyph/18/1/6/3/1",
+    18,
+    [
+     3017,
+     5192,
+     3045,
+     5215
+    ]
+   ],
+   [
+    "glyph/19/0/11/5/8",
+    19,
+    [
+     3099,
+     2971,
+     3159,
+     3000
+    ]
+   ],
+   [
+    "glyph/1/0/7/1/15",
+    1,
+    [
+     1888,
+     2495,
+     1917,
+     2516
+    ]
+   ],
+   [
+    "glyph/12/0/4/0/12",
+    12,
+    [
+     798,
+     1298,
+     829,
+     1337
+    ]
+   ],
+   [
+    "glyph/2/1/13/4/7",
+    2,
+    [
+     3242,
+     6905,
+     3273,
+     6923
+    ]
+   ],
+   [
+    "glyph/11/0/7/2/6",
+    11,
+    [
+     2134,
+     2073,
+     2167,
+     2118
+    ]
+   ],
+   [
+    "glyph/4/1/4/3/7",
+    4,
+    [
+     2741,
+     4924,
+     2773,
+     4962
+    ]
+   ],
+   [
+    "glyph/24/0/13/6/2",
+    24,
+    [
+     4095,
+     3521,
+     4123,
+     3547
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_on_another_mark",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 9,
+  "examples": [
+   [
+    "glyph/12/1/5/0/1",
+    12,
+    [
+     702,
+     4993,
+     753,
+     5021
+    ]
+   ],
+   [
+    "glyph/12/0/5/0/5",
+    12,
+    [
+     693,
+     1476,
+     752,
+     1507
+    ]
+   ],
+   [
+    "glyph/12/0/4/0/15",
+    12,
+    [
+     694,
+     1296,
+     751,
+     1329
+    ]
+   ],
+   [
+    "glyph/3/0/6/0/3",
+    3,
+    [
+     957,
+     1898,
+     997,
+     1933
+    ]
+   ],
+   [
+    "glyph/2/1/4/0/19",
+    2,
+    [
+     797,
+     4894,
+     829,
+     4926
+    ]
+   ],
+   [
+    "glyph/1/1/5/0/3",
+    1,
+    [
+     796,
+     5215,
+     825,
+     5242
+    ]
+   ],
+   [
+    "glyph/5/1/3/0/28",
+    5,
+    [
+     688,
+     4925,
+     722,
+     4946
+    ]
+   ],
+   [
+    "glyph/19/0/5/0/18",
+    19,
+    [
+     788,
+     1620,
+     815,
+     1638
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:stem_end_ink_unladdered",
+  "n": 9,
+  "examples": [
+   [
+    "glyph/18/0/0/0/29",
+    18,
+    [
+     805,
+     390,
+     837,
+     409
+    ]
+   ],
+   [
+    "glyph/5/0/0/0/36",
+    5,
+    [
+     745,
+     432,
+     775,
+     451
+    ]
+   ],
+   [
+    "glyph/18/0/10/0/24",
+    18,
+    [
+     994,
+     2987,
+     1027,
+     3005
+    ]
+   ],
+   [
+    "glyph/18/0/2/1/27",
+    18,
+    [
+     1979,
+     1118,
+     2011,
+     1140
+    ]
+   ],
+   [
+    "glyph/23/1/4/1/24",
+    23,
+    [
+     1675,
+     4863,
+     1718,
+     4883
+    ]
+   ],
+   [
+    "glyph/18/1/5/7/17",
+    18,
+    [
+     5336,
+     5025,
+     5375,
+     5048
+    ]
+   ],
+   [
+    "glyph/8/0/2/0/16",
+    8,
+    [
+     967,
+     1479,
+     1012,
+     1509
+    ]
+   ],
+   [
+    "glyph/6/0/0/0/31",
+    6,
+    [
+     704,
+     516,
+     738,
+     537
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "too_narrow",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 7,
+  "examples": [
+   [
+    "glyph/11/1/9/1/7",
+    11,
+    [
+     1475,
+     6196,
+     1494,
+     6220
+    ]
+   ],
+   [
+    "glyph/24/1/6/8/13",
+    24,
+    [
+     5178,
+     5627,
+     5193,
+     5645
+    ]
+   ],
+   [
+    "glyph/11/1/9/1/1",
+    11,
+    [
+     1476,
+     6226,
+     1497,
+     6246
+    ]
+   ],
+   [
+    "glyph/14/1/11/0/11",
+    14,
+    [
+     877,
+     7215,
+     900,
+     7243
+    ]
+   ],
+   [
+    "glyph/14/1/11/0/14",
+    14,
+    [
+     894,
+     7160,
+     911,
+     7175
+    ]
+   ],
+   [
+    "glyph/11/1/9/1/6",
+    11,
+    [
+     1492,
+     6182,
+     1516,
+     6207
+    ]
+   ],
+   [
+    "glyph/11/1/10/4/11",
+    11,
+    [
+     2874,
+     6362,
+     2901,
+     6391
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:flag_ink_unread {'beats': 0.375, 'written': 0.375, 'dots': 1, 'beam_levels': 2}/{'beats': 0.75, 'written': 0.75, 'dots': 1, 'beam_levels': 1}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 7,
+  "examples": [
+   [
+    "glyph/8/0/1/1/7",
+    8,
+    [
+     1399,
+     937,
+     1437,
+     969
+    ]
+   ],
+   [
+    "glyph/5/0/2/1/5",
+    5,
+    [
+     1793,
+     965,
+     1835,
+     998
+    ]
+   ],
+   [
+    "glyph/14/0/3/0/8",
+    14,
+    [
+     1240,
+     1367,
+     1276,
+     1400
+    ]
+   ],
+   [
+    "glyph/15/1/12/10/6",
+    15,
+    [
+     4861,
+     6972,
+     4900,
+     7004
+    ]
+   ],
+   [
+    "glyph/8/0/2/2/8",
+    8,
+    [
+     1640,
+     1251,
+     1680,
+     1287
+    ]
+   ],
+   [
+    "glyph/5/0/2/1/12",
+    5,
+    [
+     1793,
+     1064,
+     1833,
+     1093
+    ]
+   ],
+   [
+    "glyph/16/1/12/4/1",
+    16,
+    [
+     3121,
+     6803,
+     3161,
+     6838
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 7,
+  "examples": [
+   [
+    "glyph/23/0/6/0/2",
+    23,
+    [
+     1003,
+     2015,
+     1040,
+     2045
+    ]
+   ],
+   [
+    "glyph/21/0/0/5/7",
+    21,
+    [
+     3372,
+     397,
+     3416,
+     411
+    ]
+   ],
+   [
+    "glyph/26/1/9/6/7",
+    26,
+    [
+     3873,
+     6247,
+     3909,
+     6278
+    ]
+   ],
+   [
+    "glyph/9/1/3/1/9",
+    9,
+    [
+     1600,
+     4655,
+     1635,
+     4688
+    ]
+   ],
+   [
+    "glyph/26/1/9/6/6",
+    26,
+    [
+     3873,
+     6287,
+     3909,
+     6320
+    ]
+   ],
+   [
+    "glyph/14/0/6/8/1",
+    14,
+    [
+     4880,
+     1914,
+     4918,
+     1945
+    ]
+   ],
+   [
+    "glyph/26/1/9/6/10",
+    26,
+    [
+     3874,
+     6216,
+     3909,
+     6247
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "clipped",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/11/1/1/5/2",
+    11,
+    [
+     3420,
+     4598,
+     3435,
+     4612
+    ]
+   ],
+   [
+    "glyph/12/0/10/4/0",
+    12,
+    [
+     2136,
+     2637,
+     2178,
+     2653
+    ]
+   ],
+   [
+    "glyph/13/1/11/11/13",
+    13,
+    [
+     5321,
+     6774,
+     5335,
+     6788
+    ]
+   ],
+   [
+    "glyph/20/1/2/6/20",
+    20,
+    [
+     4192,
+     5162,
+     4229,
+     5175
+    ]
+   ],
+   [
+    "glyph/20/1/2/6/14",
+    20,
+    [
+     4194,
+     5161,
+     4229,
+     5175
+    ]
+   ],
+   [
+    "glyph/0/0/2/6/14",
+    0,
+    [
+     5059,
+     2658,
+     5101,
+     2675
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:on_a_read_meter",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:on_a_read_meter",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/12/0/11/0/10",
+    12,
+    [
+     709,
+     2883,
+     753,
+     2909
+    ]
+   ],
+   [
+    "glyph/1/0/6/0/23",
+    1,
+    [
+     879,
+     2135,
+     918,
+     2176
+    ]
+   ],
+   [
+    "glyph/1/0/7/0/18",
+    1,
+    [
+     881,
+     2380,
+     919,
+     2408
+    ]
+   ],
+   [
+    "glyph/0/0/3/7/3",
+    0,
+    [
+     5425,
+     2837,
+     5472,
+     2868
+    ]
+   ],
+   [
+    "glyph/1/0/5/0/10",
+    1,
+    [
+     878,
+     1841,
+     917,
+     1868
+    ]
+   ],
+   [
+    "glyph/1/0/7/0/9",
+    1,
+    [
+     880,
+     2403,
+     919,
+     2431
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_inside_owner_view",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/5/0/8/3/16",
+    5,
+    [
+     2846,
+     2228,
+     2906,
+     2266
+    ]
+   ],
+   [
+    "glyph/13/1/1/7/12",
+    13,
+    [
+     3657,
+     4419,
+     3691,
+     4457
+    ]
+   ],
+   [
+    "glyph/13/0/5/4/11",
+    13,
+    [
+     2669,
+     1858,
+     2710,
+     1881
+    ]
+   ],
+   [
+    "glyph/3/1/7/8/23",
+    3,
+    [
+     4413,
+     5476,
+     4448,
+     5494
+    ]
+   ],
+   [
+    "glyph/16/1/11/0/7",
+    16,
+    [
+     950,
+     6676,
+     990,
+     6709
+    ]
+   ],
+   [
+    "glyph/13/0/8/6/18",
+    13,
+    [
+     3172,
+     2158,
+     3209,
+     2179
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:taller_than_a_filled_head",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:taller_than_a_filled_head",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/24/1/2/7/22",
+    24,
+    [
+     4727,
+     4460,
+     4764,
+     4523
+    ]
+   ],
+   [
+    "glyph/5/1/12/1/7",
+    5,
+    [
+     1600,
+     6699,
+     1642,
+     6760
+    ]
+   ],
+   [
+    "glyph/5/1/12/3/3",
+    5,
+    [
+     2544,
+     6699,
+     2587,
+     6771
+    ]
+   ],
+   [
+    "glyph/5/0/4/4/15",
+    5,
+    [
+     3512,
+     1419,
+     3655,
+     1461
+    ]
+   ],
+   [
+    "glyph/26/1/4/3/8",
+    26,
+    [
+     2762,
+     4827,
+     2813,
+     4884
+    ]
+   ],
+   [
+    "glyph/5/1/10/6/12",
+    5,
+    [
+     3699,
+     6205,
+     3737,
+     6270
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:stem_end_ink_claimed",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:stem_end_ink_claimed",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/14/0/0/0/55",
+    14,
+    [
+     751,
+     403,
+     786,
+     421
+    ]
+   ],
+   [
+    "glyph/15/1/0/0/6",
+    15,
+    [
+     748,
+     3798,
+     780,
+     3815
+    ]
+   ],
+   [
+    "glyph/6/1/0/0/34",
+    6,
+    [
+     762,
+     3965,
+     795,
+     3983
+    ]
+   ],
+   [
+    "glyph/21/1/0/0/11",
+    21,
+    [
+     733,
+     3940,
+     764,
+     3957
+    ]
+   ],
+   [
+    "glyph/22/0/0/0/17",
+    22,
+    [
+     789,
+     432,
+     822,
+     450
+    ]
+   ],
+   [
+    "glyph/21/0/0/0/12",
+    21,
+    [
+     722,
+     445,
+     758,
+     473
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "too_narrow",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=decided:chord_mate_shares_the_stem",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/16/0/11/0/21",
+    16,
+    [
+     1022,
+     3017,
+     1043,
+     3040
+    ]
+   ],
+   [
+    "glyph/11/1/9/5/7",
+    11,
+    [
+     3129,
+     6220,
+     3151,
+     6241
+    ]
+   ],
+   [
+    "glyph/11/0/9/5/5",
+    11,
+    [
+     3287,
+     2736,
+     3310,
+     2762
+    ]
+   ],
+   [
+    "glyph/16/0/11/0/15",
+    16,
+    [
+     1000,
+     3022,
+     1026,
+     3047
+    ]
+   ],
+   [
+    "glyph/1/0/10/0/17",
+    1,
+    [
+     1752,
+     3062,
+     1778,
+     3083
+    ]
+   ],
+   [
+    "glyph/11/0/9/5/4",
+    11,
+    [
+     3267,
+     2745,
+     3290,
+     2768
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}/{'beats': 1.5, 'written': 1.5, 'dots': 1, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 6,
+  "examples": [
+   [
+    "glyph/13/0/6/2/2",
+    13,
+    [
+     1790,
+     1887,
+     1826,
+     1913
+    ]
+   ],
+   [
+    "glyph/14/1/8/1/1",
+    14,
+    [
+     1535,
+     6233,
+     1575,
+     6267
+    ]
+   ],
+   [
+    "glyph/22/0/1/2/3",
+    22,
+    [
+     1799,
+     792,
+     1841,
+     828
+    ]
+   ],
+   [
+    "glyph/11/0/13/8/1",
+    11,
+    [
+     4393,
+     3660,
+     4430,
+     3692
+    ]
+   ],
+   [
+    "glyph/25/1/7/7/1",
+    25,
+    [
+     4177,
+     6078,
+     4213,
+     6110
+    ]
+   ],
+   [
+    "glyph/26/1/12/2/1",
+    26,
+    [
+     1938,
+     7144,
+     1976,
+     7178
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:flag_ink_unread {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 5,
+  "examples": [
+   [
+    "glyph/6/1/5/0/7",
+    6,
+    [
+     908,
+     5541,
+     938,
+     5581
+    ]
+   ],
+   [
+    "glyph/14/0/3/0/18",
+    14,
+    [
+     1240,
+     1269,
+     1276,
+     1304
+    ]
+   ],
+   [
+    "glyph/14/0/13/0/6",
+    14,
+    [
+     975,
+     3656,
+     1014,
+     3687
+    ]
+   ],
+   [
+    "glyph/7/0/3/7/1",
+    7,
+    [
+     4710,
+     1403,
+     4747,
+     1437
+    ]
+   ],
+   [
+    "glyph/4/1/12/8/1",
+    4,
+    [
+     5148,
+     6896,
+     5186,
+     6927
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 5,
+  "examples": [
+   [
+    "glyph/26/1/0/3/22",
+    26,
+    [
+     2770,
+     4146,
+     2802,
+     4156
+    ]
+   ],
+   [
+    "glyph/25/0/11/2/14",
+    25,
+    [
+     2142,
+     3584,
+     2177,
+     3595
+    ]
+   ],
+   [
+    "glyph/16/0/10/8/8",
+    16,
+    [
+     4087,
+     2932,
+     4123,
+     2948
+    ]
+   ],
+   [
+    "glyph/18/0/6/1/18",
+    18,
+    [
+     1672,
+     2112,
+     1706,
+     2125
+    ]
+   ],
+   [
+    "glyph/22/0/0/2/12",
+    22,
+    [
+     1796,
+     792,
+     1840,
+     805
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:stem_end_ink_unladdered",
+  "n": 4,
+  "examples": [
+   [
+    "glyph/5/0/4/7/15",
+    5,
+    [
+     5392,
+     1420,
+     5430,
+     1439
+    ]
+   ],
+   [
+    "glyph/18/0/5/2/17",
+    18,
+    [
+     2596,
+     1605,
+     2631,
+     1624
+    ]
+   ],
+   [
+    "glyph/18/1/4/6/30",
+    18,
+    [
+     4745,
+     4826,
+     4777,
+     4847
+    ]
+   ],
+   [
+    "glyph/17/0/4/3/11",
+    17,
+    [
+     3234,
+     1284,
+     3264,
+     1304
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "clipped",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/5/0/4/7/12",
+    5,
+    [
+     5421,
+     1377,
+     5431,
+     1390
+    ]
+   ],
+   [
+    "glyph/3/0/4/3/6",
+    3,
+    [
+     2196,
+     1367,
+     2204,
+     1380
+    ]
+   ],
+   [
+    "glyph/24/0/8/0/14",
+    24,
+    [
+     730,
+     2332,
+     772,
+     2345
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "unread:wide_box_unread",
+  "duration": "dur=abstained:wide_box_unread",
+  "not_a_notehead": "nn=abstained:wide_box_unread",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/5/0/4/0/16",
+    5,
+    [
+     1222,
+     1636,
+     1383,
+     1651
+    ]
+   ],
+   [
+    "glyph/18/1/6/5/14",
+    18,
+    [
+     3739,
+     5241,
+     3890,
+     5256
+    ]
+   ],
+   [
+    "glyph/3/0/3/8/19",
+    3,
+    [
+     4339,
+     1263,
+     4422,
+     1349
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:is_a_dot",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:is_a_dot",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/25/1/2/3/8",
+    25,
+    [
+     2340,
+     4983,
+     2356,
+     5004
+    ]
+   ],
+   [
+    "glyph/10/1/6/3/19",
+    10,
+    [
+     2941,
+     5342,
+     2956,
+     5356
+    ]
+   ],
+   [
+    "glyph/4/0/4/8/11",
+    4,
+    [
+     4468,
+     1692,
+     4480,
+     1706
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_on_another_mark",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:belongs_to_a_nearer_staff",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/14/1/8/1/18",
+    14,
+    [
+     1510,
+     6139,
+     1541,
+     6175
+    ]
+   ],
+   [
+    "glyph/10/0/4/0/16",
+    10,
+    [
+     718,
+     1637,
+     746,
+     1663
+    ]
+   ],
+   [
+    "glyph/5/0/7/6/8",
+    5,
+    [
+     4606,
+     2261,
+     4644,
+     2282
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "unread:taller_than_one_head",
+  "duration": "dur=abstained:taller_than_one_head",
+  "not_a_notehead": "nn=abstained:taller_than_one_head",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/11/1/3/5/14",
+    11,
+    [
+     3301,
+     4848,
+     3347,
+     4927
+    ]
+   ],
+   [
+    "glyph/6/1/3/3/18",
+    6,
+    [
+     2731,
+     4957,
+     2759,
+     5027
+    ]
+   ],
+   [
+    "glyph/25/0/0/3/2",
+    25,
+    [
+     2374,
+     344,
+     2421,
+     401
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "too_narrow",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/16/0/12/3/8",
+    16,
+    [
+     2138,
+     3076,
+     2160,
+     3100
+    ]
+   ],
+   [
+    "glyph/11/1/10/1/2",
+    11,
+    [
+     1493,
+     6214,
+     1515,
+     6234
+    ]
+   ],
+   [
+    "glyph/11/1/10/1/7",
+    11,
+    [
+     1476,
+     6225,
+     1496,
+     6247
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.375, 'written': 0.375, 'dots': 1, 'beam_levels': 2}/{'beats': 0.75, 'written': 0.75, 'dots': 1, 'beam_levels': 1}/{'beats': 1.5, 'written': 1.5, 'dots': 1, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/16/0/10/4/1",
+    16,
+    [
+     2497,
+     2822,
+     2536,
+     2856
+    ]
+   ],
+   [
+    "glyph/2/0/3/2/8",
+    2,
+    [
+     2729,
+     1237,
+     2768,
+     1269
+    ]
+   ],
+   [
+    "glyph/12/0/6/6/1",
+    12,
+    [
+     2904,
+     1807,
+     2942,
+     1840
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "chord_value_undecided",
+  "duration": "dur=decided:bar_disagrees_with_decided {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/8/0/1/5/4",
+    8,
+    [
+     2978,
+     901,
+     3017,
+     934
+    ]
+   ],
+   [
+    "glyph/8/0/2/4/11",
+    8,
+    [
+     2594,
+     1236,
+     2634,
+     1267
+    ]
+   ],
+   [
+    "glyph/24/1/0/8/1",
+    24,
+    [
+     5046,
+     3989,
+     5084,
+     4023
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_ink_no_box {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}/{'beats': 1.5, 'written': 1.5, 'dots': 1, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/19/0/11/4/6",
+    19,
+    [
+     2982,
+     3105,
+     3020,
+     3135
+    ]
+   ],
+   [
+    "glyph/13/0/12/11/4",
+    13,
+    [
+     5296,
+     3342,
+     5333,
+     3376
+    ]
+   ],
+   [
+    "glyph/23/0/11/4/4",
+    23,
+    [
+     3005,
+     3409,
+     3041,
+     3439
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 0.75, 'written': 0.75, 'dots': 1, 'beam_levels': 1}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/15/1/12/4/2",
+    15,
+    [
+     2514,
+     7010,
+     2554,
+     7041
+    ]
+   ],
+   [
+    "glyph/20/1/6/2/4",
+    20,
+    [
+     2220,
+     5933,
+     2255,
+     5964
+    ]
+   ],
+   [
+    "glyph/24/1/6/7/4",
+    24,
+    [
+     4920,
+     5575,
+     4958,
+     5607
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 3,
+  "examples": [
+   [
+    "glyph/26/1/3/2/6",
+    26,
+    [
+     2074,
+     4727,
+     2113,
+     4761
+    ]
+   ],
+   [
+    "glyph/26/1/3/2/4",
+    26,
+    [
+     2074,
+     4828,
+     2113,
+     4858
+    ]
+   ],
+   [
+    "glyph/26/0/2/3/0",
+    26,
+    [
+     2514,
+     956,
+     2551,
+     990
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "owned_no_twin",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/16/0/10/5/4",
+    16,
+    [
+     2848,
+     2696,
+     2870,
+     2719
+    ]
+   ],
+   [
+    "glyph/16/0/10/5/12",
+    16,
+    [
+     2829,
+     2703,
+     2853,
+     2730
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "clipped",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/10/1/7/3/4",
+    10,
+    [
+     2592,
+     5727,
+     2608,
+     5743
+    ]
+   ],
+   [
+    "glyph/10/1/7/3/12",
+    10,
+    [
+     2592,
+     5738,
+     2609,
+     5760
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:on_a_read_meter",
+  "duration": "dur=decided:whole_class_on_a_stem",
+  "not_a_notehead": "nn=decided:on_a_read_meter",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/0/0/11/7/1",
+    0,
+    [
+     5426,
+     6058,
+     5471,
+     6085
+    ]
+   ],
+   [
+    "glyph/0/0/11/7/0",
+    0,
+    [
+     5425,
+     6088,
+     5476,
+     6119
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:on_a_read_meter",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:on_a_read_meter",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/1/0/8/1/14",
+    1,
+    [
+     1877,
+     2404,
+     1917,
+     2432
+    ]
+   ],
+   [
+    "glyph/1/0/8/1/11",
+    1,
+    [
+     1877,
+     2383,
+     1915,
+     2414
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_not_a_head_by_ink",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:belongs_to_a_nearer_staff",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/1/1/3/0/32",
+    1,
+    [
+     943,
+     4769,
+     980,
+     4831
+    ]
+   ],
+   [
+    "glyph/13/0/8/0/15",
+    13,
+    [
+     1214,
+     2521,
+     1260,
+     2530
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:stem_end_ink_unladdered",
+  "duration": "dur=decided:hollow_head_bare_stem",
+  "not_a_notehead": "nn=decided:stem_end_ink_unladdered",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/24/0/13/1/17",
+    24,
+    [
+     1856,
+     3558,
+     1889,
+     3577
+    ]
+   ],
+   [
+    "glyph/1/0/4/0/28",
+    1,
+    [
+     1696,
+     1489,
+     1735,
+     1507
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_value_disagrees_with_its_chord",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/4/1/6/8/1",
+    4,
+    [
+     5004,
+     5430,
+     5039,
+     5464
+    ]
+   ],
+   [
+    "glyph/10/1/6/1/2",
+    10,
+    [
+     1615,
+     5292,
+     1651,
+     5324
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:stem_end_ink_disagrees",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/16/0/4/8/15",
+    16,
+    [
+     3867,
+     1402,
+     3905,
+     1438
+    ]
+   ],
+   [
+    "glyph/5/1/3/2/20",
+    5,
+    [
+     2094,
+     4787,
+     2136,
+     4823
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_inside_owner_view",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:belongs_to_a_nearer_staff",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/22/1/2/12/6",
+    22,
+    [
+     5124,
+     4882,
+     5170,
+     4912
+    ]
+   ],
+   [
+    "glyph/8/1/1/11/5",
+    8,
+    [
+     4995,
+     4547,
+     5042,
+     4566
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_not_a_head_by_ink",
+  "duration": "dur=narrowed:open_head_flag_contradiction {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 1}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/24/0/13/6/9",
+    24,
+    [
+     4315,
+     3520,
+     4350,
+     3560
+    ]
+   ],
+   [
+    "glyph/24/0/13/7/8",
+    24,
+    [
+     4593,
+     3521,
+     4625,
+     3555
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "too_narrow",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/1/0/10/0/26",
+    1,
+    [
+     1789,
+     3045,
+     1815,
+     3068
+    ]
+   ],
+   [
+    "glyph/6/1/0/4/18",
+    6,
+    [
+     3648,
+     3932,
+     3661,
+     3945
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:whole_class_filled_on_a_stem {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/25/0/9/0/17",
+    25,
+    [
+     1054,
+     2898,
+     1114,
+     2938
+    ]
+   ],
+   [
+    "glyph/1/0/0/4/35",
+    1,
+    [
+     3631,
+     618,
+     3704,
+     650
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/15/1/10/7/13",
+    15,
+    [
+     3731,
+     6438,
+     3758,
+     6461
+    ]
+   ],
+   [
+    "glyph/16/0/11/3/9",
+    16,
+    [
+     2161,
+     3068,
+     2179,
+     3093
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.375, 'written': 0.375, 'dots': 1, 'beam_levels': 2}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/19/0/4/0/10",
+    19,
+    [
+     1469,
+     1616,
+     1503,
+     1648
+    ]
+   ],
+   [
+    "glyph/16/1/10/6/13",
+    16,
+    [
+     4333,
+     6241,
+     4371,
+     6272
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:open_head_flag_contradiction {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 1}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 2,
+  "examples": [
+   [
+    "glyph/19/0/9/1/7",
+    19,
+    [
+     1594,
+     2520,
+     1636,
+     2537
+    ]
+   ],
+   [
+    "glyph/25/0/12/2/9",
+    25,
+    [
+     2140,
+     3583,
+     2178,
+     3619
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "owned_no_twin",
+  "fate": "owned_by_another_staff",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:belongs_to_a_nearer_staff",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/1/0/7/0/12",
+    1,
+    [
+     1559,
+     2208,
+     1606,
+     2242
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "owned_no_twin",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/5/1/9/9/11",
+    5,
+    [
+     5258,
+     5964,
+     5291,
+     5978
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "owned_no_twin",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/11/0/9/6/15",
+    11,
+    [
+     3561,
+     2769,
+     3582,
+     2793
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "clipped",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.25, 'written': 0.25, 'dots': 0, 'beam_levels': 2}/{'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/6/0/7/0/41",
+    6,
+    [
+     1110,
+     2699,
+     1161,
+     2707
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "clipped",
+  "fate": "not_a_notehead:clipped_fragment",
+  "duration": "dur=abstained:whole_class_filled_or_stemmed",
+  "not_a_notehead": "nn=decided:clipped_fragment",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/24/0/6/4/8",
+    24,
+    [
+     2997,
+     2147,
+     3030,
+     2157
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:taller_than_a_filled_head",
+  "duration": "dur=narrowed:beams_ambiguous {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:taller_than_a_filled_head",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/1/0/7/0/13",
+    1,
+    [
+     1474,
+     2208,
+     1516,
+     2284
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:on_a_barline",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:on_a_barline",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/5/1/0/2/6",
+    5,
+    [
+     1804,
+     4162,
+     1816,
+     4182
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:on_a_barline",
+  "duration": "dur=abstained:owned_by_another_staff",
+  "not_a_notehead": "nn=decided:on_a_barline",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/5/1/1/2/17",
+    5,
+    [
+     1804,
+     4164,
+     1816,
+     4184
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "relocation_on_another_mark",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:belongs_to_a_nearer_staff",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/5/1/3/0/26",
+    5,
+    [
+     691,
+     4619,
+     737,
+     4646
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "ink_not_head_shaped",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/12/0/4/0/17",
+    12,
+    [
+     693,
+     1311,
+     729,
+     1329
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:is_a_dot",
+  "duration": "dur=narrowed:whole_class_filled_on_a_stem {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}",
+  "not_a_notehead": "nn=decided:is_a_dot",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/14/0/6/2/6",
+    14,
+    [
+     2165,
+     1992,
+     2185,
+     2007
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "owner_not_read",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/14/1/3/0/7",
+    14,
+    [
+     725,
+     5137,
+     753,
+     5161
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "other",
+  "fate": "not_a_notehead:stem_end_ink_disagrees",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:stem_end_ink_disagrees",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/17/0/1/3/28",
+    17,
+    [
+     3098,
+     912,
+     3134,
+     931
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_abstained",
+  "duration": "dur=abstained:whole_class_filled_or_stemmed",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/2/1/12/0/12",
+    2,
+    [
+     967,
+     6932,
+     996,
+     6950
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "chord_value_undecided",
+  "duration": "dur=decided:stem_value_follows",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/3/0/12/9/17",
+    3,
+    [
+     4785,
+     3412,
+     4833,
+     3440
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "chord_value_undecided",
+  "duration": "dur=decided:head_and_marks",
+  "not_a_notehead": "nn=narrowed:stem_end_ink_only False/True",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/3/0/12/9/21",
+    3,
+    [
+     4798,
+     3438,
+     4842,
+     3484
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "chord_value_undecided",
+  "duration": "dur=decided:whole_class_on_a_stem",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/7/1/3/5/8",
+    7,
+    [
+     3034,
+     4934,
+     3078,
+     4966
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 3.0, 'written': 3.0, 'dots': 1, 'beam_levels': 0, 'head_fill': 'half'}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/8/0/3/5/19",
+    8,
+    [
+     2822,
+     1553,
+     2866,
+     1573
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "chord_value_undecided",
+  "duration": "dur=decided:chord_mate_shares_the_stem",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/9/0/6/0/18",
+    9,
+    [
+     965,
+     2105,
+     999,
+     2129
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 1}/{'beats': 1.5, 'written': 1.5, 'dots': 1, 'beam_levels': 1}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0}/{'beats': 3.0, 'written': 3.0, 'dots': 1, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/10/1/3/3/22",
+    10,
+    [
+     2929,
+     4669,
+     2972,
+     4704
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "not_a_notehead:too_narrow",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:too_narrow",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/11/0/9/6/12",
+    11,
+    [
+     3578,
+     2735,
+     3604,
+     2766
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0}/{'beats': 3.0, 'written': 3.0, 'dots': 1, 'beam_levels': 0}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/12/0/1/4/8",
+    12,
+    [
+     2148,
+     742,
+     2193,
+     773
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:dot_seen_beside_a_plain_note {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}/{'beats': 0.75, 'written': 0.75, 'dots': 1, 'beam_levels': 1}",
+  "not_a_notehead": "nn=narrowed:claim_narrowed:word False/True",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/14/0/3/0/2",
+    14,
+    [
+     967,
+     1200,
+     1008,
+     1236
+    ]
+   ]
+  ]
+ },
+ {
+  "cause": "value_undecided",
+  "fate": "duration_narrowed",
+  "duration": "dur=narrowed:head_fill_from_ink {'beats': 1.0, 'written': 1.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'black'}/{'beats': 2.0, 'written': 2.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'half'}/{'beats': 4.0, 'written': 4.0, 'dots': 0, 'beam_levels': 0, 'head_fill': 'whole'}",
+  "not_a_notehead": "nn=decided:notehead",
+  "n": 1,
+  "examples": [
+   [
+    "glyph/18/1/0/4/10",
+    18,
+    [
+     3559,
+     4106,
+     3587,
+     4128
+    ]
+   ]
+  ]
+ }
+]

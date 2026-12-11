@@ -1,0 +1,14 @@
+litolff note blue by partial-bar rules: 240 | in a bar with a refused head box that may be a note: 156 | no refused head in the bar: 84
+    fate duration_narrowed 107
+    fate not_a_notehead:clipped_fragment 23
+    fate chord_value_undecided 19
+    fate not_a_notehead:too_narrow 16
+    fate not_a_notehead:wider_than_a_head 3
+    fate unread:wide_box_unread 2
+    fate not_a_notehead:stem_end_ink_disagrees 2
+    fate not_a_notehead:is_an_arc_tail 1
+litolff rest blue by partial-bar rules: 21 | in a bar with a refused head box that may be a note: 17 | no refused head in the bar: 4
+    fate duration_narrowed 12
+    fate not_a_notehead:clipped_fragment 5
+    fate chord_value_undecided 2
+    fate not_a_notehead:stem_end_ink_disagrees 1

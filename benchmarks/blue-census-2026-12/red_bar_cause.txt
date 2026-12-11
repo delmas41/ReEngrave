@@ -1,0 +1,4 @@
+litolff red 'does not add up' bars 237 (no host row: 18) {'bar holds a refused head box that may be a note': 38, 'no such refused head in the bar': 181}
+   fates in those bars: [('not_a_notehead:clipped_fragment', 21), ('not_a_notehead:too_narrow', 9), ('duration_narrowed', 7), ('not_a_notehead:stem_end_ink_disagrees', 3), ('not_a_notehead:head_cut_piece', 2), ('not_a_notehead:stem_end_ink_unladdered', 1), ('unread:wide_box_unread', 1)]
+brahms red 'does not add up' bars 305 (no host row: 0) {'bar holds a refused head box that may be a note': 55, 'no such refused head in the bar': 250}
+   fates in those bars: [('not_a_notehead:clipped_fragment', 21), ('not_a_notehead:too_narrow', 19), ('duration_narrowed', 10), ('chord_value_undecided', 4), ('not_a_notehead:taller_than_a_filled_head', 2), ('not_a_notehead:stem_end_ink_claimed', 1), ('not_a_notehead:is_an_arc_tail', 1), ('not_a_notehead:stem_end_ink_unladdered', 1)]

@@ -1,0 +1,19 @@
+brahms note blue by partial-bar rules: 353 | in a bar with a refused head box that may be a note: 248 | no refused head in the bar: 105
+    fate duration_narrowed 186
+    fate not_a_notehead:too_narrow 47
+    fate not_a_notehead:clipped_fragment 29
+    fate chord_value_undecided 8
+    fate not_a_notehead:stem_end_ink_claimed 6
+    fate not_a_notehead:on_a_read_meter 6
+    fate not_a_notehead:taller_than_a_filled_head 4
+    fate not_a_notehead:stem_end_ink_unladdered 3
+    fate not_a_notehead:is_an_arc_tail 2
+    fate written_relocated 1
+brahms rest blue by partial-bar rules: 167 | in a bar with a refused head box that may be a note: 114 | no refused head in the bar: 53
+    fate duration_narrowed 49
+    fate not_a_notehead:clipped_fragment 49
+    fate chord_value_undecided 12
+    fate not_a_notehead:too_narrow 9
+    fate not_a_notehead:on_a_read_meter 3
+    fate not_a_notehead:taller_than_a_filled_head 2
+    fate not_a_notehead:is_an_arc_tail 2
