@@ -6722,6 +6722,22 @@ def _witness_by_ink(ev: Evidence, page: Any, items: Sequence[Tuple[Any, Dict[str
     return out
 
 
+def _old_box_arc_written(ev: Evidence, w: str) -> bool:
+    """ROADMAP 2.424: the detector arc box `w` is one the old path writes when no page run replaces it -- a DECIDED slur whose curve was bound at both ends
+    (`export._page_bound_slur`) or a tie paired by the page binding (`export._retire_old_tie_pairs` keeps only those). Read only with the 2.424 flag ON."""
+    try:
+        sub = R.Subject.from_key(str(w))
+    except Exception:
+        return False
+    kv = ev.verdict(Q.ARC_KIND, subject=sub)
+    if kv is not None and kv.outcome is Outcome.DECIDED and kv.value == "slur":
+        pb = (kv.detail or {}).get("page_binding")
+        if isinstance(pb, dict) and pb.get("kind") == "slur" and pb.get("start") and pb.get("stop"):
+            return True
+    tv = ev.verdict(Q.TIE_PAIR, subject=sub)
+    return tv is not None and tv.outcome is Outcome.DECIDED and tv.reason == "paired_by_page_binding"
+
+
 @decision(
     quantity=Q.PAGE_ARC_BINDING,
     checkable=Checkable.MIXED,
@@ -6734,7 +6750,8 @@ def _witness_by_ink(ev: Evidence, page: Any, items: Sequence[Tuple[Any, Dict[str
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER, Q.CELL_STAFF_SPACE,
-           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
+           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES,
+           Q.ARC_KIND, Q.TIE_PAIR),          # ROADMAP 2.424: which witnessing boxes the old detector-box path writes (read only with its flag ON)
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
@@ -6829,7 +6846,9 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         for crow in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=R.Subject.from_key(home)):
             if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
                 cells_[crow.subject.cell or 0] = (float(crow.value[0]), float(crow.value[2]))
-        binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_, ink_ends=not ws)
+        # ROADMAP 2.424 (`OMR_ARC_END_TOUCHES_ITS_NOTE`): whether a witnessing box is one the old path writes; passed only with the flag ON (OFF: the call is unchanged)
+        tw = {"old_arc_written": bool(ws) and any(_old_box_arc_written(ev, w) for w in ws)} if PB.end_touches_its_note_enabled() else {}
+        binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_, ink_ends=not ws, **tw)
         b = _page_binding(ev, None, page_run=(d, home, "page_arc/%s" % r.id, r.id,
                                               lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
         # ROADMAP 2.305 r9 (page-facts: an arc is OVER its notes): which ends name no note of this staff because this staff's notes stand on the arc's far side
@@ -6853,7 +6872,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             # box's owner (or the run's own nearest-staff row) stand on the arc's FAR side -- that staff's notes are not this ink's (Litolff p13 run 31: the cup under
             # the upper staff's tie bound to the lower staff's twin-tie heads, 3.4 sp below its ends). The arc's own side names the other staff: bind there, ONCE; the
             # same binder decides or abstains. Only detector boxes owned by that staff are this run's witnesses (a box of the first staff keeps its own arc).
-            binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2, ink_ends=not ws)
+            binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2, ink_ends=not ws, **tw)
             b2 = _page_binding(ev, None, page_run=(d, near, "page_arc/%s" % r.id, r.id,
                                                    lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder2, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
             entry["owner_far_side"] = {"home": home, "ends": far}
