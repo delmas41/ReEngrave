@@ -103,6 +103,9 @@ KNOWN_GAPS: Dict[str, str] = {
         "ORPHANED BY ROADMAP 2.319: the page beam reader's rows (M4a, `OMR_PAGE_BEAMS` default OFF) were read by EXPORT's retired `_beam_boxes_by_cell` "
         "(the `views_filed` marker, `OMR_PAGE_BEAMS_RETIRE_A`) and the cell-reader retirement switch; the one beam count reads neither. Leaves this list "
         "with the page beam reader's own row (M4b-e) or when its producer is removed."),
+    Q.PAGE_BEAM_INK: (
+        "PRODUCER ONLY BY DESIGN -- ROADMAP 2.402: the bands of beam ink the page read (and its census); the readings per stem end (`Q.BEAM_INK_AT_STEM`) "
+        "are what the count reads. A reader that appears removes this entry."),
     Q.PAGE_BEAM_TIP: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260c M4a: the beam levels at each stem tip on the page map; read by NOTHING until M4c (levels and join retire the "
         "cell reads). Byte-identical export with `OMR_PAGE_BEAMS` on is the proof. A reader that appears removes this entry."),
@@ -364,6 +367,9 @@ STAGE_OF_FILE = {
     "page_strokes.py": "GATHER",
     # ROADMAP 2.260c M4a: files `Q.PAGE_BEAM` / `Q.PAGE_BEAM_TIP` from its hook line in `gather.gather()`.
     "page_beams.py": "GATHER",
+    # ROADMAP 2.402: files `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM` from its hook line in `gather.gather()`; its `join_count` / `reading_for` are pure
+    # functions ADJUDICATE's `rhythm._one_beam_count` calls.
+    "beam_ink.py": "GATHER",
     # ROADMAP 2.274 step 1: files `Q.PAGE_ARC` from its hook line in `gather.gather()`.
     "page_arcs.py": "GATHER",
     # ROADMAP 2.306: files `Q.PAGE_STEM`, the `owner: stem` `Q.CLAIMED_AREA` rows and the stem views from its hook line in `gather.gather()`; `Q.PAGE_STEM` is read by `adjudicate_head_stem` (ADJUDICATE).

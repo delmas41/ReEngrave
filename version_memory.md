@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-10 -- ROADMAP 2.419 + 2.407 (`OMR_BEAMS_READ_ON_THE_PAGE`, `OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK`) landed ON
+
+STAGED GATHER (`beam_ink.enabled`, `word_ink.letter_ink_enabled`; `beam_ink.py`, `page_beams.py`, `beam_strokes.py`, `word_ink.py`, `gather.py`, `adjudicators/beam_piece_ink.py`). Sean "Read one Brahms page then land the run full regather" 2026-12-10. Unset now means ON; 0/false/no/off/empty disables. Beams are read once on the page from their ink: a beam is told from a staff line by its thickness, its length and its stems; a dynamic holds its letters by ink; a stem's end is found on its own ink and past a beam crosses no paper (`OWN_NO_PAPER_PAST_THE_BEAM` is a module test switch, not a flag). Reads: Litolff p2+13+16 red bars 49 -> 48, notes not written 1008 -> 1003, beams +5 -4 ~3; Brahms p2 red bars 23 -> 22, notes not written 933 -> 930. Judged right->wrong 0, unwritten->wrong 0 (replayed on the saved mini-records). Landing measured nothing new; the full regather is the overnight's.
+
 ## 2026-12-10 -- ROADMAP 2.418 `OMR_HOLLOW_HEAD_NEVER_A_QUARTER` landed ON
 
 STAGED ADJUDICATE (`rhythm.hollow_head_never_a_quarter_enabled`, `rhythm._hollow_head_never_a_quarter`, one-line rider in `unison_two`). Sean "Land both on" 2026-12-10. Unset now means ON; 0/false/no/off/empty disables. A head with white inside it is not written as a quarter on that alone: (a) a black-read box over own ink holding a slit, on a stem of its own with nothing read on it, is a blue half; (b) a hollow head whose stem is joined by ink is held a blue half. Litolff p5/6/8/11: 5 notes quarter -> blue half, red bars 63 -> 60, judged right->wrong 0, unwritten->wrong 0 (replay on the new index: right 65 -> 68, wrong 9 -> 6). Lane report `out/lane-report/2.418-r2/` (work/ bulk left out).

@@ -981,6 +981,14 @@ class Q(_Vocab):
     #: (`beam_strokes.tip_reading`); `detail`: `stem` (page stroke ordinal), `stem_rows`, `end` ("top" / "bottom"), `beams`, `fused`, `joined`, `joined_gap`,
     #: `hooks`, `stubs`, `doubt`, `stem_beamed`, `tip_clean`. Decides nothing and NOTHING READS IT.
     PAGE_BEAM_TIP = "page_beam_tip"
+    #: ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF; `beam_ink.gather_beam_ink`): the BEAMS READ ONCE ON THE PAGE FROM THEIR INK. `value`
+    #: "band": one row per band of beam ink a stem end counts (detail `label`, `bbox_page_px`, `ink_px`, `levels_apart`, `stem_ends`); "census": one per page
+    #: (the page's measured beam thickness `t` and pitch `p`, counts by reading state, the claimed strokes set aside). Read by nothing (the per-stem readings are).
+    PAGE_BEAM_INK = "page_beam_ink"
+    #: ROADMAP 2.402: ONE ROW PER vertical `Q.STROKE` row long enough to be a stem, on that stroke's own glyph subject: `value` = {"top": reading,
+    #: "bottom": reading}, a reading = the beams that END carries read off the page's band ink (`beam_ink.read_end`: `state` read | narrowed, `certain`,
+    #: `possible`, `why`, `tip_y`, the two sides' stacks `L` / `R`). Read by `adjudicate_duration` (`rhythm._one_beam_count`) with the flag on.
+    BEAM_INK_AT_STEM = "beam_ink_at_stem"
     #: ROADMAP 2.306 (flag `OMR_PAGE_STEMS`, default OFF; `page_stems.gather_page_stems`): ONE ROW PER GLYPH KEY of a page head -- the stem the head hangs on,
     #: read ONCE on the page (the page map's vertical stroke at the head's engraving side): `value` = the `Q.STEM` row id of the key's own cell that IS that
     #: stroke (the cell reader's row on it, else a view filed by the page reader); `detail`: `page_stroke`, `direction`, `side`, `tip_y`, `stem_box`, `how`,
@@ -2421,6 +2429,9 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.260c M4a: a stroke's beam role / a stem tip's beam levels read off the page map -- measurements of ink, naming no note.
     "PAGE_BEAM": CLAIM.MEASUREMENT,
     "PAGE_BEAM_TIP": CLAIM.MEASUREMENT,
+    #: ROADMAP 2.402: bands of beam ink and the beams each stem end carries, read off the page's ink -- measurements, naming no note.
+    "PAGE_BEAM_INK": CLAIM.MEASUREMENT,
+    "BEAM_INK_AT_STEM": CLAIM.MEASUREMENT,
     "PAGE_ARC": CLAIM.MEASUREMENT,
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
@@ -3049,6 +3060,9 @@ class READERS(_Vocab):
     CV_PAGE_STROKES = "cv_page_strokes"
     #: `page_beams.gather_page_beams` -- ROADMAP 2.260c M4a. No raster: the page map's strokes and the cell `Q.STEM` rows.
     CV_PAGE_BEAMS = "cv_page_beams"
+    #: `beam_ink.gather_beam_ink` -- ROADMAP 2.402. The page canvas the page stroke map is built on (staff-erased bands, barline columns carved), less the
+    #: ink earlier page-wide claims name, and the cells' vertical `Q.STROKE` rows (the stems' ends).
+    PAGE_BEAM_INK = "page_beam_ink"
     CV_PAGE_ARCS = "cv_page_arcs"
     #: `page_stems.gather_page_stems` -- ROADMAP 2.306. The page map's vertical strokes and the 2.290 page heads (no raster; a view's tip ink is read
     #: off the cell raster by `_observe_stem_tip_ink`, as the cell reader's stems are).

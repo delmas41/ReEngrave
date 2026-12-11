@@ -16628,6 +16628,10 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     own_ink_on =bool(words_on and _WI.enabled() and page_map is not None and getattr(page_map, "strokes", None))      # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03)
     word_held: Dict[int, str] = {}                        # page strokes an earlier word of this pass named: never named twice
     _box_by_key: Dict[str, Any] = {}
+    _letters_on = _WI.letter_ink_enabled()
+    _canv = getattr(getattr(page_map, "assembly", None), "canvas", None) if (_letters_on and page_map is not None) else None
+    # ROADMAP 2.407 r3: a dynamic's letters are read on the page canvas (staff lines erased: a letter crossing a line is not one run with it), the beam and stems on the render
+    letter_canvas = (_canv == 0) if (_canv is not None and getattr(_canv, "shape", None) == getattr(binary, "shape", None)) else None
 
     def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
@@ -16678,6 +16682,15 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         if own_ink_on and owner == CL.OWNER_WORD and standing == "READ" and source in _WI.SOURCES:
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
             area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
+        if owner == CL.OWNER_WORD and standing == "READ" and source == "dynamic_letters" and _WI.letter_ink_enabled():
+            # ROADMAP 2.407 r2 (flag OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK, built OFF): a spelled dynamic holds its letters' INK -- the edge pixels of a letter past its OCR box, never a beam or a
+            # stem that crosses the box (`word_ink.letter_ink`) -- and the claim saves that ink (page px row runs) so a later page-wide reader takes it from the claim, not from the box
+            # r3: the letter ink split from the beams by ink, already measured by `_file_sparing` (`letter_mask`), is saved as it is
+            m = extra.pop("letter_mask", None)
+            if m is None:
+                m = _WI.letter_ink(binary == 0, area, _sp(sys_idx), canvas=letter_canvas)
+            extra["letter_ink_runs"] = _WI.ink_runs(m)
+        extra.pop("letter_mask", None)
         log.observe(R.system(p, sys_idx), Q.CLAIMED_AREA, [round(float(v), 1) for v in area], reader=READERS.CV_PAGE_CLAIMS,
                     frame=FRAME_PAGE, cell=None, scope="system", owner=owner, owner_row=extra.pop("owner_row", None), owner_glyph=None,
                     unit="area", standing=standing, source=source, boxes_inside=bi,
@@ -16714,6 +16727,27 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         accidental, dot, ledger): a letter's claim MARKS a notehead or stem it overlaps and never TAKES it (plan 2026-10-28 §9-10; 2.221 census:
         a head on a dynamic letter was a real note 1 in 5). Nothing left = counted, not claimed."""
         from . import hairpin_reach as _hr
+        if source == "dynamic_letters" and _WI.letter_ink_enabled():
+            # ROADMAP 2.407 r3 (flag OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK): the letters are split from the beams and stems they touch BY INK first (`word_ink.letter_parts`: the beam's band carried
+            # through at its own thickness and slope is the beam's, a stem runs to the beam's edge), and only then is a piece of the letters' OWN ink left to a note mark -- where the piece lies in
+            # the mark's box (a mark of its own) or is a head a stem joins (`word_ink.spare_marks`); a box that only sits on a letter's stroke takes nothing, and the stem's or beam's box never
+            # does (the split gave their ink back). The old cut asked this of the raw ink by box, where a letter touching a beam is one piece with the beam, its stems and their heads, so the
+            # whole dynamic was spared and nobody claimed it (Litolff 16/1/7/2: the "ff" read as a second beam)
+            sp_ = _sp(sys_idx)
+            marks = _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES) and not n.startswith(("stem", "beam")))
+            m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas)
+            kept, spared = _WI.spare_marks(m, marks, sp_, stems=stems)
+            if spared:
+                extra["marks_left_out"] = spared
+                extra.setdefault("word_box", [float(v) for v in area])
+            got = _WI.pieces(kept, sp_, spared)
+            if not got:
+                _count(f"word:{source}:{why}:all_ink_on_a_mark")
+                return
+            _count(f"word:{source}:{why}:claimed_by_ink_sparing" if spared else f"word:{source}:{why}:claimed_by_ink")
+            for a, pm in got:
+                _file(sys_idx, a, CL.OWNER_WORD, source, inside_staff=(why != "outside_staff"), letter_mask=pm, **extra)
+            return
         boxes = [b for b, _n in _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES))]
         areas, spared = _hr.word_area_sparing_heads(binary, area, boxes, _sp(sys_idx))
         if spared:
@@ -18443,7 +18477,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             from . import page_claim_names as _pcn_keep
             from . import page_arcs as _pa_keep
             from . import header_ink as _hi_keep
-            if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled() or _hi_keep.enabled():   # ROADMAP 2.260c M4a / 2.269 / 2.378 stage 4c: the map is kept for the page beam reader, the claim names and the header's own ink; otherwise it is dropped as before
+            from . import beam_ink as _bi_keep
+            if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled() or _hi_keep.enabled() or _bi_keep.enabled():   # 2.402: the beam ink reader reads the map's canvas   # ROADMAP 2.260c M4a / 2.269 / 2.378 stage 4c: the map is kept for the page beam reader, the claim names and the header's own ink; otherwise it is dropped as before
                 page_map_pre = _pm_late
         from . import header_ink as _header_ink
         if _header_ink.enabled():                                # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): the header readers below name their own page strokes and read what is left
@@ -18693,6 +18728,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # owns is no beam); reads no raster; NOTHING READS THE ROWS.
             from . import page_beams as _page_beams
             _page_beams.gather_page_beams(log, pws, cells, local, page_map_pre, detections, progress=progress)
+            # ROADMAP 2.402 (flag OMR_BEAMS_READ_ON_THE_PAGE, built OFF): the beams read ONCE on the page from their INK -- the page canvas less every earlier
+            # page-wide claim's ink (head / stem claims are not set aside: a beam stands before the heads in the claim order), bands of thick straight ink, and
+            # the beams each stem-length vertical stroke's END carries, filed on that stroke (`Q.BEAM_INK_AT_STEM`). AFTER the page-wide claims and the cell
+            # stroke maps; reads the in-memory canvas; ADJUDICATE's one beam count reads the rows with the flag on.
+            from . import beam_ink as _beam_ink
+            _beam_ink.gather_beam_ink(log, pws, cells, local, page_map_pre, progress=progress)
             # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
             # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).

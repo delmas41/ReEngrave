@@ -1,0 +1,239 @@
+{
+ "what": "ROADMAP 2.419 controls (real marks): the tips of the beamed eighths the 2.402 r8 read wrote quarters, and a staff line the eraser left whole",
+ "r8_quarters": [
+  {
+   "notes": [
+    "glyph/2/0/1/1/4",
+    "glyph/2/0/1/1/7"
+   ],
+   "stem_row": "obs:028036",
+   "cell": "2/0/1/1",
+   "where": "a 'cresc.' printed under the beam, its 'e' touching the stem: the stroke runs on 1.1 sp past the beam",
+   "crop": "r8q_glyph_2_0_1_1_4_obs_028036",
+   "shape": [
+    189,
+    290
+   ],
+   "origin": [
+    589,
+    541
+   ],
+   "sp": 15.75,
+   "end": "bottom",
+   "stem_x": [
+    142.19,
+    149.12
+   ],
+   "end_y": 94.62,
+   "length_px": 51.19,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "r8": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip"
+   }
+  },
+  {
+   "notes": [
+    "glyph/2/1/9/4/1"
+   ],
+   "stem_row": "obs:033727",
+   "cell": "2/1/9/4",
+   "where": "an 'sf' touching the beam under the bottom line: the stroke runs on 1.1 sp past the beam into the 'f'",
+   "crop": "r8q_glyph_2_1_9_4_1_obs_033727",
+   "shape": [
+    189,
+    290
+   ],
+   "origin": [
+    930,
+    3398
+   ],
+   "sp": 15.75,
+   "end": "bottom",
+   "stem_x": [
+    142.0,
+    149.04
+   ],
+   "end_y": 95.0,
+   "length_px": 90.08,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "r8": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip"
+   }
+  },
+  {
+   "notes": [
+    "glyph/2/1/9/5/2"
+   ],
+   "stem_row": "obs:033742",
+   "cell": "2/1/9/5",
+   "where": "an 'sf' whose word area holds the sloped beam's two top rows as letters: the beam is cut in two thin halves",
+   "crop": "r8q_glyph_2_1_9_5_2_obs_033742",
+   "shape": [
+    189,
+    288
+   ],
+   "origin": [
+    1074,
+    3376
+   ],
+   "sp": 15.75,
+   "end": "bottom",
+   "stem_x": [
+    141.96,
+    146.92
+   ],
+   "end_y": 95.08,
+   "length_px": 72.0,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "r8": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip"
+   }
+  },
+  {
+   "notes": [
+    "glyph/16/0/6/2/3"
+   ],
+   "stem_row": "obs:075048",
+   "cell": "16/0/6/2",
+   "where": "a beam lying on the second line, 8-9 px with the line inside it (the page's beam is 10 px)",
+   "crop": "r8q_glyph_16_0_6_2_3_obs_075048",
+   "shape": [
+    189,
+    287
+   ],
+   "origin": [
+    635,
+    1154
+   ],
+   "sp": 15.75,
+   "end": "top",
+   "stem_x": [
+    142.0,
+    145.94
+   ],
+   "end_y": 94.87,
+   "length_px": 59.06,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "r8": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip"
+   }
+  },
+  {
+   "notes": [
+    "glyph/16/1/1/2/2",
+    "glyph/16/1/1/2/8"
+   ],
+   "stem_row": "obs:076844",
+   "cell": "16/1/1/2",
+   "where": "an 'ff' touching a beam on the bottom line, its top merging with the beam right of the stem",
+   "crop": "r8q_glyph_16_1_1_2_2_obs_076844",
+   "shape": [
+    189,
+    291
+   ],
+   "origin": [
+    787,
+    2210
+   ],
+   "sp": 15.75,
+   "end": "bottom",
+   "stem_x": [
+    142.07,
+    149.95
+   ],
+   "end_y": 94.74,
+   "length_px": 98.6,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "r8": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip"
+   }
+  },
+  {
+   "notes": [
+    "glyph/16/1/2/2/8"
+   ],
+   "stem_row": "obs:077164",
+   "cell": "16/1/2/2",
+   "where": "an 'ff' touching the beam: the stroke runs on 1.1 sp past the beam into the 'f'",
+   "crop": "r8q_glyph_16_1_2_2_8_obs_077164",
+   "shape": [
+    189,
+    289
+   ],
+   "origin": [
+    792,
+    2342
+   ],
+   "sp": 15.75,
+   "end": "bottom",
+   "stem_x": [
+    142.11,
+    148.1
+   ],
+   "end_y": 94.69,
+   "length_px": 47.25,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "r8": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip"
+   }
+  }
+ ],
+ "line": {
+  "what": "Litolff p4: a staff's top line the eraser left whole on the canvas (4 px, the page's line), x 2144-2310 y 1003-1007; two stems hang from it (x 2182, 2245): its band has stems front and back. A stem end standing on it, read as a tip, must carry no beam.",
+  "crop": "p4_line",
+  "shape": [
+   188,
+   210
+  ],
+  "origin": [
+   2120,
+   909
+  ],
+  "sp": 15.75,
+  "page_measure": {
+   "t": 0.698,
+   "p": 0.948
+  },
+  "stems_x": [
+   62.0,
+   125.5
+  ],
+  "line_top": 94
+ }
+}

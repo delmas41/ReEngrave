@@ -130,6 +130,7 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "file_one_claims": lambda c: _m("page_heads", "file_one_claims")(c.log, c.pws, c.one_heads, progress=c.progress),
     "gather_page_stems": lambda c: _m("page_stems", "gather_page_stems")(c.log, c.pws, c.cells, c.local, c.page_map, c.one_heads, c.detections, progress=c.progress),
     "gather_page_beams": lambda c: _m("page_beams", "gather_page_beams")(c.log, c.pws, c.cells, c.local, c.page_map, c.detections, progress=c.progress),
+    "gather_beam_ink": lambda c: _m("beam_ink", "gather_beam_ink")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),    # ROADMAP 2.402 (OFF)
     "gather_page_arcs": lambda c: _m("page_arcs", "gather_page_arcs")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),
 }
 

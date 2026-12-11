@@ -1568,7 +1568,8 @@ MARKS: Tuple[Mark, ...] = (
     Mark("beam", "Beam", "The thick bar joining stems; each beam halves the value.",
          {G + "gather_cv_lines": "ink:only=beam_stroke", G + "_stub_cv_lines": "record:only=beam_stroke", G + "gather_detector_beams": "box",
           G + "gather_beam_stem_levels": "ink", G + "gather_beam_stroke_ink": "ink", G + "_observe_beam_stem_join": "ink",
-          "page_beams.py:gather_page_beams": "ink", "page_beams.py:gather_page_beam_views": "ink"},
+          "page_beams.py:gather_page_beams": "ink", "page_beams.py:gather_page_beam_views": "ink",
+          "beam_ink.py:gather_beam_ink": "ink"},           # ROADMAP 2.402 (OMR_BEAMS_READ_ON_THE_PAGE, built OFF): beams read once on the page from their ink
          ("adjudicate_duration",), ("beam",), (),
          "`<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count "
          "cannot settle is narrowed and marked."),

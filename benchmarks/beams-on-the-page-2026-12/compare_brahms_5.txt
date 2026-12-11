@@ -1,0 +1,14 @@
+word areas 45 claimed px 137734
+{'single_columns': 4922, 'pitch_columns': 501, 't': 0.661, 't_how': 'measured', 'p_how': 'measured', 'p': 0.844}
+  689  old read 0-0           -> page 0-0
+   53  old read 1-1           -> page 1-1
+   39  old read 2-2           -> page 2-2
+    9  old read 0-0           -> page 0-1
+    3  old narrowed 1-2       -> page 2-2
+    2  old narrowed 0-1       -> page 2-2
+    2  old read 1-1           -> page 0-0
+    1  old read 0-0           -> page 0-2
+    1  old read 2-2           -> page 1-3
+    1  old read 0-0           -> page 1-1
+    1  old narrowed 0-1       -> page 0-0
+disagreements 20

@@ -294,6 +294,13 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              flag="tools.omr.staged.page_stems:enabled", asks=("arc", "tremolo", "accidental_ink", "whole_rest", "rest", "head"), needs=("page_heads",)),
     Claimant("page_beams", "(off) beams read on the page", ("beam",), "gather_page_beams", "page_beams", "ink", (), None, False,
              flag="tools.omr.staged.page_beams:enabled", asks=("arc", "tremolo", "accidental_ink", "whole_rest", "rest", "head", "stem"), needs=("page_stems",)),
+    # ROADMAP 2.402 (OFF): the beams read once on the page from their INK (band ink less every earlier page-wide claim's page strokes and the word letters
+    # held by area); files no claim row yet (its readings, `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM`, are what the one beam count reads). Head / stem
+    # claims are not set aside (a beam is a page-wide mark, before the heads).
+    Claimant("beam_ink", "(on) beams read once on the page from their ink (files no claim)", (), "gather_beam_ink", "beam_ink", "ink", (), None, True,
+             flag="tools.omr.staged.beam_ink:enabled", filed_as="Q.PAGE_BEAM_INK",
+             asks=("arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "word", "clef", "key_signature", "meter", "leading_column"),
+             needs=("the page strokes", "the cell stroke maps")),
     Claimant("page_arcs", "slurs and ties read again on the page (files no claim)", (), "gather_page_arcs", "page_arcs", "rect", (), None, True,
              flag="tools.omr.staged.page_arcs:enabled", filed_as="Q.PAGE_ARC",
              asks=("meter", "clef", "key_signature", "leading_column", "word", "bracket", "hairpin"), needs=("the page strokes",),
@@ -341,6 +348,7 @@ MARKS: Dict[str, Tuple[str, bool, str]] = {
     "page_heads": ("notehead", True, "read once on the page"),
     "page_stems": ("stem", True, "OFF"),
     "page_beams": ("beam", True, "OFF"),
+    "beam_ink": ("beam", False, "ON (2.402, landed 2026-12-10): files no claim today, a second reading of the beam (its count is what the one beam count reads with the flag on)"),
     "page_arcs": ("slur/tie", False, "files no claim today: a second reading until lane 6g"),
     "accidental": ("accidental", True, "the detector's box"),
     "arc_hairpin_box": ("slur/tie or hairpin", False, "the detector's box: a witness of the slur readers, or of the hairpin"),

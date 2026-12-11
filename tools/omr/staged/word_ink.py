@@ -409,3 +409,341 @@ def cell_pieces_of_letters(links: Mapping[int, Sequence[float]], named: Sequence
     word's own cut is the register's (`INSIDE_SHARE_MIN`, half of the piece's own ink). Flag OFF: never called."""
     want = {int(i) for i in named}
     return sorted(int(o) for o, ln in links.items() if int(ln[0]) in want and float(ln[1]) >= INSIDE_SHARE_MIN)
+
+
+# ───────────────────────────── ROADMAP 2.407 r2: a spelled dynamic holds its letters by ink ─────────────────────────────
+
+ENV_LETTER_INK = "OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK"
+#: THE RULE, as a musician says it: the letters of a printed dynamic ("ff") are the ink that stands inside the word's box and runs no farther than the letters do. A letter's last pixels may
+#: stand a little past the OCR box (a quarter space); a beam or a stem that crosses the box runs on beyond it -- a beam far to the side, a stem for spaces above or below -- and is the
+#: note's, never the word's (Sean 2026-11-18: claim the ink, not the box). A beam is thick, so it is judged to the side only; a stem is judged by how far it runs on above or below
+#: (a full space: a beam's thickness lying over a letter does not count). OURS; Litolff p13 two "ff" (letter pixels 1-2 px past the box, a beam 14 px, a stem 3+ sp); NOT CONFIRMED on a second plate.
+LETTER_PAST_BOX_SPACES = 0.25
+STEM_RUNS_ON_SPACES = 1.0
+
+
+def letter_ink_enabled() -> bool:
+    """`OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK` (ROADMAP 2.407 r2), default ON (landed 2026-12-10, Sean "Read one Brahms page then land"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV_LETTER_INK, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _runs(line: np.ndarray) -> List[Tuple[int, int]]:
+    if line.size == 0:
+        return []
+    d = np.diff(np.concatenate(([0], line.astype(np.int8), [0])))
+    return list(zip(np.flatnonzero(d == 1).tolist(), np.flatnonzero(d == -1).tolist()))
+
+
+# ROADMAP 2.407 r3 (same flag): A LETTER IS SPLIT FROM THE BEAM IT TOUCHES, BY INK. Sean 2026-12-10 (2.419): "A beam will always have a unique thickness from a staff line ... beams are unique
+# because they have stems attached to them at the edge of its unique thickness, both in the front and behind"; Sean 2026-11-18: join and separate by ink, never by box. A beam is a straight band of
+# its own thickness that runs on past the letter; a letter is curved strokes of a letter's width. Where they touch, the beam's band -- carried through the letter at the thickness and slope it
+# has where it stands clear -- is the beam's; what stands outside that band is the letter's. NEVER: a beam left unowned because a letter touches it; a letter's hook taken for a beam; a word's
+# box deciding whose the touching pixels are. Measured (Litolff pp2/13/16, page render): a beam stands 9-11 px (0.6-0.7 sp) where it is clear of the letters, the band's edges straight to a
+# pixel; an "f" or "s" stroke is 3-7 px wide and where it touches, its outline leaves the beam's straight edge as a bump of 2-8 px (the f's top hook) -- under the beam, never inside it.
+#: a beam is thicker than a staff line (a line is ~0.25 sp, a beam ~0.5-0.7 sp; two beams fused by the scan at most ~1.4 sp): what a band must measure where it stands clear of the letters
+BEAM_MIN_SPACES = 0.35
+BEAM_MAX_SPACES = 1.4
+#: a beam runs on past the letter's box (to a stem front or back); a row run counts toward a band only where it reaches this far past a side of the box
+BEAM_RUNS_ON_SPACES = 0.5
+#: the beam is looked for this far to each side of the box (it is measured where it stands clear of the letters) and this far above and below it
+BEAM_LOOK_SPACES = 2.0
+BEAM_LOOK_UPDOWN_SPACES = 1.0
+#: a band read where it stands clear on fewer columns than this (spaces) is not measured: nothing is carried through
+BEAM_CLEAR_MIN_SPACES = 0.25
+#: a beam is straight: each of its two edges, where it stands clear, lies on a straight line to this many pixels at at least half its clear columns; a slur or a letter's curve does not
+BEAM_EDGE_TOL_PX = 1.5
+#: the band carried through the letter keeps a pixel of slack each side (the scan's edge noise)
+BEAM_EDGE_PX = 1
+#: where a beam was split off, the letter's own ink joined to it is the letter's this far past the box (the f's hook under a beam stands up to ~0.6 sp past the OCR box: Litolff 16/1/1/2;
+#: 2.392's measured reach for an f's hook, 0.7 sp)
+LETTER_REACH_SPACES = 0.7
+
+
+def _stem_leaves(ink: np.ndarray, x: int, c: float, half: float, sp: float, paper_ink: Optional[np.ndarray] = None) -> bool:
+    """At column `x`, ink runs on at least `STEM_RUNS_ON_SPACES` from one edge of a band centred at row `c` (half-thickness `half`, its slack included) while the other edge is paper
+    (read on `paper_ink`, the canvas, when given: a staff line touching the beam's other edge is not ink there). PURE."""
+    h = ink.shape[0]
+    if not (0 <= x < ink.shape[1]):
+        return False
+    top, bot = int(np.floor(c - half)), int(np.ceil(c + half))
+    need = int(round(STEM_RUNS_ON_SPACES * sp))
+    col = ink[:, x]
+    pcol = col if paper_ink is None else paper_ink[:, x]
+
+    def run_from(y: int, step: int) -> int:
+        n, gap, yy = 0, 0, y
+        while 0 <= yy < h and gap <= 1:
+            if col[yy]:
+                n, gap = abs(yy - y) + 1, 0
+            else:
+                gap += 1
+            yy += step
+        return n
+
+    def paper(y: int, step: int) -> bool:
+        return not any(pcol[yy] for yy in (y + step, y + 2 * step) if 0 <= yy < h)
+    return (run_from(top, -1) >= need and paper(bot, 1)) or (run_from(bot, 1) >= need and paper(top, -1))
+
+
+def beam_bands(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Optional[np.ndarray] = None) -> np.ndarray:
+    """The ink of every beam that crosses or touches the box `area` (page px), each carried through the box at the thickness and slope it has where it stands clear of the letters (module
+    note above, ROADMAP 2.407 r3): a bool mask the shape of `ink`. A band is the long row runs that reach `BEAM_RUNS_ON_SPACES` past a side of the box, connected; it is measured on its CLEAR
+    columns -- one unbroken run of rows, `BEAM_MIN_SPACES`..`BEAM_MAX_SPACES` thick -- outside the box, and inside it where no thicker than that; a band whose clear centre is not straight
+    (a slur), that stands clear on too few columns, or that has no stem joined at its edge out past the box (a staff line with a letter on it) is not carried. Inside the band's reach (where
+    ink stands on its centre line) the rows between its edges are the beam's. The band is read on `canvas` (staff lines erased) when given -- a sloped beam crossing a line is one run with
+    it on the render -- and the beam's ink is taken from the render `ink`. PURE."""
+    from scipy import ndimage
+    h, w = ink.shape
+    out = np.zeros(ink.shape, dtype=bool)
+    if not sp:
+        return out
+    x0, y0, x1, y1 = (int(round(float(v))) for v in area)
+    E, V = int(round(BEAM_LOOK_SPACES * sp)), int(round(BEAM_LOOK_UPDOWN_SPACES * sp))
+    wx0, wx1, wy0, wy1 = max(0, x0 - E), min(w, x1 + E), max(0, y0 - V), min(h, y1 + V)
+    if wx1 - wx0 < 3 or wy1 - wy0 < 3:
+        return out
+    cv = ink if canvas is None or canvas.shape != ink.shape else np.asarray(canvas, dtype=bool)
+    sub = cv[wy0:wy1, wx0:wx1]
+    rsub = ink[wy0:wy1, wx0:wx1]
+    bx0, bx1 = x0 - wx0, x1 - wx0
+    on = int(round(BEAM_RUNS_ON_SPACES * sp))
+    run_min = max(2, int(round(0.6 * sp)))
+    longr = np.zeros(sub.shape, dtype=bool)
+    for yy in range(sub.shape[0]):
+        for a, b in _runs(sub[yy]):
+            if b - a >= run_min:
+                longr[yy, a:b] = True
+    if not longr.any():
+        return out
+    lab, n = ndimage.label(longr, structure=np.ones((3, 3), dtype=bool))
+    tmin, tmax = BEAM_MIN_SPACES * sp, BEAM_MAX_SPACES * sp
+    pad = int(round(LETTER_PAST_BOX_SPACES * sp)) + 1
+    for k, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None or sl[1].stop <= bx0 or sl[1].start >= bx1 or not (sl[1].start <= bx0 - on or sl[1].stop >= bx1 + on):
+            continue                                      # a band meets the box and runs on past a side of it (a sloped beam's rows are short: the band, not a row, runs on)
+        m = lab == k
+        cols = np.flatnonzero(m.any(axis=0))
+        samples: List[Tuple[int, float, float, bool]] = []
+        for xx in cols.tolist():
+            ys = np.flatnonzero(m[:, xx])
+            top, bot = int(ys[0]), int(ys[-1])
+            th = bot - top + 1
+            if th != ys.size or not (tmin <= th <= tmax):
+                continue                                  # broken, or a line's thickness, or a letter's ink fused under it: not clear here
+            outside = xx < bx0 - pad or xx >= bx1 + pad
+            samples.append((xx, float(top), float(bot), outside))
+        clear_out = [s for s in samples if s[3]]
+        if len(clear_out) < max(3, int(round(BEAM_CLEAR_MIN_SPACES * sp))):
+            continue
+        # each straight edge is fitted on its own, the columns where something else stands against it (a letter under it, a staff line the eraser left on it) set aside as
+        # the ones off the line the rest agree on
+        xs = np.array([s[0] for s in samples], dtype=float)
+        tops = np.array([s[1] for s in samples])
+        bots = np.array([s[2] for s in samples])
+        outs = np.array([s[3] for s in samples], dtype=bool)
+        ft, fb, ok_t, ok_b = _band_edges(xs, tops, bots, outs)
+        if ft is None or fb is None:
+            continue                                      # not straight where it stands clear: a slur or a letter's curve, not a beam
+        T = float(np.median((np.polyval(fb, xs) - np.polyval(ft, xs) + 1)[ok_t & ok_b])) if (ok_t & ok_b).any() else 0.0
+        if not (tmin <= T <= tmax):
+            continue
+        half = (T - 1) / 2.0 + BEAM_EDGE_PX
+
+        def centre(xx: int) -> float:
+            return (float(np.polyval(ft, xx)) + float(np.polyval(fb, xx))) / 2.0
+
+        def edges(xx: int) -> Tuple[int, int]:
+            return int(np.floor(float(np.polyval(ft, xx)))) - BEAM_EDGE_PX, int(np.ceil(float(np.polyval(fb, xx)))) + BEAM_EDGE_PX
+
+        def inked(xx: int) -> bool:
+            c = int(round(centre(xx)))
+            return bool(sub[max(0, c - 1):min(sub.shape[0], c + 2), xx].any()) if 0 <= c < sub.shape[0] else False
+        seed = int(clear_out[len(clear_out) // 2][0])
+        lo_x = seed
+        while lo_x - 1 >= 0 and inked(lo_x - 1):
+            lo_x -= 1
+        hi_x = seed
+        while hi_x + 1 < sub.shape[1] and inked(hi_x + 1):
+            hi_x += 1
+        # a beam has a stem joined at the edge of its thickness, out where it stands clear of the letters: ink running on a full space from one edge of the band while
+        # the other edge is paper (a stem crossing a staff line runs on both sides of it; a letter's own stroke stands inside the box)
+        if not any(_stem_leaves(ink, wx0 + xx, wy0 + centre(xx), half, sp, paper_ink=cv) for xx in range(lo_x, hi_x + 1) if xx < bx0 - pad or xx >= bx1 + pad):
+            continue
+        for xx in range(lo_x, hi_x + 1):
+            ea, eb = edges(xx)
+            ra, rb = max(0, ea), min(sub.shape[0], eb + 1)
+            if rb > ra:
+                out[wy0 + ra:wy0 + rb, wx0 + xx] |= rsub[ra:rb, xx]
+    return out
+
+
+def _band_edges(xs: np.ndarray, tops: np.ndarray, bots: np.ndarray, outs: np.ndarray):
+    """The two straight edges of a band -- parallel, a beam being one thickness along its length (Sean 2026-12-10) -- as `(top fit, bottom fit, top inliers, bottom inliers)`, fits as
+    polyfit coefficients or None. Of the pair fitted first where the band stands clear of the box and the pair fitted first on every column, the one more columns agree with: a letter
+    fused under one side of the beam spoils the second, a staff line the eraser left along one edge where the beam stands clear can spoil the first (Litolff 2/1/9/5, a sloped beam whose
+    top runs into a line). Kept only where at least half the clear columns lie on each edge. PURE."""
+    best = (None, None, np.zeros(xs.shape, dtype=bool), np.zeros(xs.shape, dtype=bool))
+    if not outs.any():
+        return best
+    for first in (outs, np.ones(xs.shape, dtype=bool)):
+        got = _parallel_edges(xs, tops, bots, first)
+        if got[0] is None or got[2][outs].mean() < 0.5 or got[3][outs].mean() < 0.5:
+            continue
+        if best[0] is None or got[2].sum() + got[3].sum() > best[2].sum() + best[3].sum():
+            best = got
+    return best
+
+
+def _parallel_edges(xs: np.ndarray, tops: np.ndarray, bots: np.ndarray, first: np.ndarray):
+    """Two parallel straight lines through the top and bottom edge points: fitted first on the columns `first`, then refitted twice on every point within `BEAM_EDGE_TOL_PX` of its own
+    line (one slope for both). `(top fit, bottom fit, top inliers, bottom inliers)`. PURE."""
+    ok_t = np.asarray(first, dtype=bool).copy()
+    ok_b = ok_t.copy()
+    ft = fb = None
+    for _ in range(3):
+        if ok_t.sum() < 2 or ok_b.sum() < 2:
+            return None, None, ok_t, ok_b
+        xt, yt, xb, yb = xs[ok_t], tops[ok_t], xs[ok_b], bots[ok_b]
+        den = float(((xt - xt.mean()) ** 2).sum() + ((xb - xb.mean()) ** 2).sum())
+        slope = float(((xt - xt.mean()) * (yt - yt.mean())).sum() + ((xb - xb.mean()) * (yb - yb.mean())).sum()) / den if den > 0 else 0.0
+        ft = np.array([slope, float(yt.mean() - slope * xt.mean())])
+        fb = np.array([slope, float(yb.mean() - slope * xb.mean())])
+        ok_t = np.abs(tops - np.polyval(ft, xs)) <= BEAM_EDGE_TOL_PX
+        ok_b = np.abs(bots - np.polyval(fb, xs)) <= BEAM_EDGE_TOL_PX
+    return ft, fb, ok_t, ok_b
+
+
+def letter_ink(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Optional[np.ndarray] = None) -> np.ndarray:
+    """The ink of a printed dynamic's letters inside its OCR rectangle `area` (page px; `ink` bool, True = ink): a bool mask the shape of `ink`. A pixel is a letter's where its row run stays inside the box
+    (to `LETTER_PAST_BOX_SPACES` past a side) and its column run does not run on `STEM_RUNS_ON_SPACES` past the top or the bottom. r3: first the band of every beam the box meets, carried through
+    at its own thickness and slope (`beam_bands`), is the beam's and set aside -- the letter's ink touching it then stands as the letter's own, and a stem is read up to the beam's edge. PURE."""
+    return letter_parts(ink, area, sp, canvas=canvas)[0]
+
+
+def letter_parts(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Optional[np.ndarray] = None) -> Tuple[np.ndarray, np.ndarray]:
+    """`letter_ink` and the stem ink it set aside near the box (column runs that run on a full space past the box's top or bottom, read up to a beam's edge): `(letters, stems)`. PURE.
+    r3: `canvas` (bool, the page canvas the page stroke map and the beam reader read: staff lines erased, `page_strokes.Assembly`), when given, is where the letters' rows are read -- a
+    letter's stroke crossing a staff line is one run with the line on the render, run on past the box, and was lost to the letter there (Litolff 2/0/5/5: the tops of an "ff" on a line), and
+    the beam's band is read there (`beam_bands`); the stems are followed on the render `ink` (the eraser cuts a stem at each line)."""
+    h, w = ink.shape
+    x0, y0, x1, y1 = (int(round(float(v))) for v in area)
+    x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
+    out = np.zeros(ink.shape, dtype=bool)
+    if x1 - x0 < 2 or y1 - y0 < 1:
+        return out, np.zeros(ink.shape, dtype=bool)
+    band = beam_bands(ink, area, sp, canvas=canvas)
+    split = bool(band.any())
+    ink = ink & ~band
+    rows_ink = ink if canvas is None or canvas.shape != ink.shape else (np.asarray(canvas, dtype=bool) & ~band)
+    pad = int(round(LETTER_PAST_BOX_SPACES * sp))
+    on = int(round(STEM_RUNS_ON_SPACES * sp))
+    lo, hi = max(0, x0 - 1 - pad), min(w, x1 + 1 + pad)
+    for y in range(y0, y1):
+        row = rows_ink[y, lo:hi]
+        for a, b in _runs(row):
+            if (a == 0 and x0 > 0) or (b == row.size and x1 < w):
+                continue                                  # runs on past the box and past the letter's allowance: a beam's or a stroke's, not a letter's
+            out[y, lo + a:lo + b] = True
+    # a stem crossing the box: a column run that runs on a full space past the top or the bottom of the box is the note's
+    R = int(round(LETTER_REACH_SPACES * sp))
+    gx0, gx1, gy0, gy1 = max(0, x0 - R), min(w, x1 + R), max(0, y0 - R), min(h, y1 + R)
+    stem = np.zeros(ink.shape, dtype=bool)
+    for x in range(min(lo, gx0), max(hi, gx1)):
+        for ya, yb in _runs(ink[:, x]):
+            if yb <= y0 or ya >= y1:
+                continue
+            if ya <= y0 - on or yb >= y1 + on:
+                out[max(ya, y0):min(yb, y1), x] = False
+                stem[max(ya, gy0):min(yb, gy1), x] = True
+    out &= rows_ink
+    if split and out.any():
+        # r3: where a beam was split off, the letter's own strokes that stood against it -- the hook of an f under the beam, past the box's edge -- are the letter's: the ink joined to the
+        # letter within a letter's reach, never a stem, never a piece that runs on out of that reach
+        from scipy import ndimage
+        win = rows_ink[gy0:gy1, gx0:gx1] & ~stem[gy0:gy1, gx0:gx1]
+        lab, n = ndimage.label(win, structure=np.ones((3, 3), dtype=bool))
+        if n:
+            border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])).tolist())
+            touch = set(np.unique(lab[out[gy0:gy1, gx0:gx1]]).tolist())
+            grow = sorted((touch - border) - {0})
+            if grow:
+                out[gy0:gy1, gx0:gx1] |= np.isin(lab, grow)
+    return out, stem
+
+
+def spare_marks(mask: np.ndarray, boxes: Sequence[Tuple[Sequence[float], str]], sp: float, stems: Optional[np.ndarray] = None) -> Tuple[np.ndarray, List[List[float]]]:
+    """ROADMAP 2.407 r3: the letter ink `mask` less the pieces of it (8-connected, on the letters' OWN ink, after the beams and stems were split off by ink) that are a note mark's -- by INK, the
+    box saying only where to look (Sean 2026-11-18): a piece at least half of whose ink lies in a note mark's box (`boxes` = `(page box, detector class)`: a head, flag, rest, accidental, dot or
+    ledger) is that mark, standing apart from the letters; a piece a head's box meets and a stem joins (`stems`, the stem ink `letter_parts` split off) is the note's head. A box that merely sits
+    on a letter's stroke -- a dot or head box on the hook of an f (Litolff 16/1/2/2; 2.392's cause A) -- takes nothing: the letter is one piece of ink and most of it lies outside. `(kept, boxes
+    that took a piece)`. The claim's old cut (`hairpin_reach.word_area_sparing_heads`) spared every RAW ink piece any such box (or a stem's, a beam's) touched; a letter touching a beam is one
+    raw piece with the beam, its stems and their heads, so the whole dynamic was nobody's (Litolff 16/1/7/2). PURE."""
+    from scipy import ndimage
+    from . import hairpin_reach as _hr
+    kept = np.asarray(mask, dtype=bool).copy()
+    if not kept.any() or not boxes:
+        return kept, []
+    ys, xs = np.nonzero(kept)
+    ax0, ay0, ax1, ay1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    hit = [([float(v) for v in b], str(n)) for b, n in boxes if b[0] < ax1 and b[2] > ax0 and b[1] < ay1 and b[3] > ay0]
+    if not hit:
+        return kept, []
+    g = int(round(_hr.HEAD_BOX_GROW_SPACES * float(sp or 0))) + 1
+    H, W = kept.shape
+    lab, n = ndimage.label(kept, structure=np.ones((3, 3), dtype=bool))
+    size = np.bincount(lab.ravel(), minlength=n + 1)
+    stem_near = None
+    if stems is not None and stems.any():
+        stem_near = ndimage.binary_dilation(stems, structure=np.ones((3, 3), dtype=bool))
+    drop: set = set()
+    took: List[List[float]] = []
+    for b, name in hit:
+        y0_, y1_ = max(0, int(b[1]) - g), min(H, int(np.ceil(b[3])) + g)
+        x0_, x1_ = max(0, int(b[0]) - g), min(W, int(np.ceil(b[2])) + g)
+        win = lab[y0_:y1_, x0_:x1_]
+        inside = np.bincount(win[kept[y0_:y1_, x0_:x1_]].ravel(), minlength=n + 1)
+        mine = False
+        for k in np.flatnonzero(inside).tolist():
+            if k == 0:
+                continue
+            if inside[k] >= INSIDE_SHARE_MIN * size[k]:
+                drop.add(k)                               # the piece lies in the mark's box: a mark of its own, not a letter
+                mine = True
+            elif name.startswith("notehead") and stem_near is not None and bool((stem_near[y0_:y1_, x0_:x1_] & (win == k)).any()):
+                drop.add(k)                               # a head a stem joins, there in the head's box: the note's, never the letter's (Sean 2026-12-02)
+                mine = True
+        if mine:
+            took.append(b)
+    if drop:
+        kept &= ~np.isin(lab, sorted(drop))
+    return kept, took
+
+
+def pieces(mask: np.ndarray, sp: float, boxes: Sequence[Sequence[float]] = ()) -> List[Tuple[List[float], np.ndarray]]:
+    """ROADMAP 2.407 r3: the letter ink `mask` as one or more claim areas, each with its own ink: the 8-connected pieces' boxes, chained left to right where the gap is at most 0.6 sp and the
+    chained box meets none of `boxes` (the note marks left out) -- the old cut's own chaining (`hairpin_reach.word_area_sparing_heads`). `[(area page px, mask), ...]`. PURE."""
+    from scipy import ndimage
+    if not mask.any():
+        return []
+    lab, n = ndimage.label(mask, structure=np.ones((3, 3), dtype=bool))
+    sl = ndimage.find_objects(lab)
+    comps = sorted(([s[1].start, s[0].start, s[1].stop, s[0].stop], k + 1) for k, s in enumerate(sl) if s is not None)
+    groups: List[Tuple[List[int], List[int]]] = []
+    for r, k in comps:
+        if groups:
+            g, ks = groups[-1]
+            m = [min(g[0], r[0]), min(g[1], r[1]), max(g[2], r[2]), max(g[3], r[3])]
+            if not any(b[0] < m[2] and b[2] > m[0] and b[1] < m[3] and b[3] > m[1] for b in boxes) and r[0] - g[2] <= 0.6 * float(sp or 0):
+                groups[-1] = (m, ks + [k])
+                continue
+        groups.append((list(r), [k]))
+    return [([float(v) for v in g], np.isin(lab, ks) & mask) for g, ks in groups]
+
+
+def ink_runs(mask: np.ndarray) -> List[List[int]]:
+    """A bool mask as `[y, x_start, x_stop)` row runs (page px), the form a claim saves its ink in (`letter_ink_runs`). PURE."""
+    out: List[List[int]] = []
+    for y in np.flatnonzero(mask.any(axis=1)).tolist():
+        for a, b in _runs(mask[y]):
+            out.append([int(y), int(a), int(b)])
+    return out

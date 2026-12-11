@@ -57,6 +57,7 @@ from . import ownership as _own
 from . import aug_dot_join as _aug_join
 from .. import bar_length as _BL
 from .. import beam_strokes as _BS
+from .. import beam_ink as _BI
 from .. import stem_group_ink as _SGI
 
 
@@ -3414,7 +3415,7 @@ def _owner_mask(verdict) -> Dict[int, str]:
     return _SOA.masked(verdict)
 
 
-def _stroke_views(ev: Evidence, cell) -> list:
+def _stroke_views(ev: Evidence, cell, page_beams: bool = False) -> list:
     """The cell's `Q.STROKE` rows as `beam_strokes.StrokeView`s (ordinal = glyph number - `STROKE_GLYPH_BASE`); `[]` where the cell has none.
     With `OMR_STROKE_OWNER` on, a stroke another mark owns (or two contest) has kind `owned` / `contested` (`_owner_mask`)."""
     from ..record import STROKE_GLYPH_BASE
@@ -3434,6 +3435,12 @@ def _stroke_views(ev: Evidence, cell) -> list:
     # having been asked (its `beam_ink` candidate is how a beam shows), so it acts only with `OMR_BEAM_INK_NOT_HELD` on too.
     from .. import stroke_owner as _SO_
     settle_on = bool(mask) and _BS.tip_ink_is_its_mark_enabled() and _SO_.beam_ink_enabled()
+    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF): the beams each end of a stroke carries, read once on the page from the band ink
+    page_beam: Dict[Any, Any] = {}
+    if page_beams and _BI.enabled():          # only the one beam count asks (it declares `Q.BEAM_INK_AT_STEM`)
+        for r in ev.rows(Q.BEAM_INK_AT_STEM, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            if isinstance(r.value, dict):
+                page_beam[getattr(r.subject, "glyph", None)] = r.value
     for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         g = getattr(r.subject, "glyph", None)
         d = r.detail or {}
@@ -3453,7 +3460,8 @@ def _stroke_views(ev: Evidence, cell) -> list:
             profile=tuple(int(v) for v in (d.get("profile_sixteenths") or ())),
             ends=tuple(float(v) for v in (d.get("ends") or ())[:4]),
             end_steps=tuple(float(v) for v in (d.get("end_steps_from_top") or ())[:2]),
-            tip_columns=tuple(d.get("tip_columns") or ())))       # ROADMAP 2.349: the ink beside each beamed end (GATHER `OMR_STEM_TIP_COLUMNS`)
+            tip_columns=tuple(d.get("tip_columns") or ()),        # ROADMAP 2.349: the ink beside each beamed end (GATHER `OMR_STEM_TIP_COLUMNS`)
+            page_beam=page_beam.get(g)))                          # ROADMAP 2.402: None with the flag off / no row
     return out
 
 
@@ -3484,7 +3492,7 @@ def _kept_other_heads(ev: Evidence, cell, head_box) -> List[Tuple[float, float, 
 def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True) -> Dict[str, Any]:
     """ROADMAP 2.318 r3. The head's beam count from the stroke map alone, as facts for `adjudicate_duration` to act on. Decides nothing.
     `state` is `read` (a count), `narrowed` (a range, `causes` say why) or `silent` (no stem in the map for this head: cannot tell)."""
-    views = _stroke_views(ev, cell)
+    views = _stroke_views(ev, cell, page_beams=True)
     if not views or head_box is None:
         return {"state": "silent", "certain": None, "possible": None, "why": "no_strokes_in_cell", "stems": [], "rows": [], "cell_beams": 0}
     role = _BS.roles(views, face_join=True, trough=True, one_count=True)
@@ -3495,6 +3503,10 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     else:
         got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
     by_o = {v.ordinal: v for v in views}
+    if _BI.enabled():
+        # ROADMAP 2.402: each stem's count is the beams its tip carries on the PAGE (read once from the band ink) in place of the tip window's stroke walk;
+        # a stem whose stroke has no reading row (a record gathered without the flag) keeps its count
+        got = _BI.join_count(got, by_o)
     rows: List[str] = []
     for st in got["stems"]:
         rows.append(st["stem_row"])
@@ -4182,7 +4194,9 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
                    # the value, the OUTCOME and the beam group written depend on it.
                    Q.STROKE, Q.GLYPH_STROKES, Q.STROKE_OWNER,
                    # ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): the trimmed head's own fill turns an unread black hollow.
-                   Q.HEAD_INK),
+                   Q.HEAD_INK,
+                   # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF): the beams the stem's tip carries, read once on the page from the band ink
+                   Q.BEAM_INK_AT_STEM),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
     # tremolo slash's own ink is not counted (`_not_a_slash`), so the level,
@@ -4238,7 +4252,9 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            # ROADMAP 2.359 (flag `OMR_MISSED_DOT_TWO_WITNESSES`, default ON): the unread round mark in the dot place, off the page stroke map.
            Q.PAGE_STROKE, Q.CLAIMED_AREA,
            # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
-           Q.DOCUMENT_IDENTITY),
+           Q.DOCUMENT_IDENTITY,
+           # ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`): the beams each stem end carries, read once on the page from the band ink.
+           Q.BEAM_INK_AT_STEM),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",

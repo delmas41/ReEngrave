@@ -248,6 +248,10 @@ KNOWN_GAPS: Dict[str, str] = {
         "For a tile to Sean, read by nothing in the pipeline."),
     "DETAIL Q.CLAIMED_AREA.twins": (
         "STATED GAP (ROADMAP 2.378 stage 4c, filed 2026-12-01; a count for the lane report, no production stage is meant to read it). how many strokes the same owner had already named (one mark claimed by two readers: the key claim and the key object); counted, never a contest. Read by nothing."),
+    "DETAIL Q.PAGE_BEAM_INK.levels_apart": (
+        "STATED GAP (ROADMAP 2.402, built OFF 2026-12-08): the most beam levels a band of beam ink shows apart (paper between them) in one column -- the "
+        "evidence a slab as thick as two beams is two (`beam_ink.band_levels_apart`); the per-stem readings (`Q.BEAM_INK_AT_STEM`) already used it. Filed for "
+        "the lane's audit of the bands, read by nothing."),
     "DETAIL Q.PAGE_BEAM_TIP.tip_clean": (
         "same as `Q.PAGE_BEAM.views_filed` above: the page beam reader's tip reading (M4a, `OMR_PAGE_BEAMS` OFF), read by nothing since 2.319."),
     "DETAIL Q.EMPTY_BAR_REST_SEARCH.bar_width_px": (

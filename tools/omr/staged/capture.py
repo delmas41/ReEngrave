@@ -525,6 +525,16 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "ROADMAP 2.260c M4a: the beam levels the page map's strokes count at each end of a stem stroke (`beam_strokes.tip_reading`); scoreless, a measurement of ink; nothing reads it yet.",
         None),
 
+    "PAGE_BEAM_INK": (
+        RAW_INK,
+        "ROADMAP 2.402: a band of beam ink read off the page canvas (less earlier page-wide claims' ink), with the stem ends that count it, and the page's census (measured beam thickness and pitch); scoreless, a measurement of ink; nothing reads it.",
+        None),
+
+    "BEAM_INK_AT_STEM": (
+        RAW_INK,
+        "ROADMAP 2.402: the beams each end of a stem-length vertical stroke carries, read off the page's band ink (stacked from the tip inward); scoreless, a measurement of ink; read by the one beam count with OMR_BEAMS_READ_ON_THE_PAGE on.",
+        None),
+
     "PAGE_STEM": (
         RAW_INK,
         "ROADMAP 2.306: the page stroke a head's stem is (the page map's vertical at its engraving side), filed per glyph key with the cell's stem row; scoreless, a measurement of ink.",
@@ -987,6 +997,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_PAGE_HEADS": ("staged/page_heads.py", "gather_one_heads"),
     # ROADMAP 2.276: the page map's vertical strokes and the PAGE canvas (staff-erased) read once for every slash crossing a stem.
     "CV_PAGE_TREMOLO": ("staged/page_tremolo.py", "gather_page_tremolo"),
+    # ROADMAP 2.402: the PAGE canvas (staff-erased bands, barline columns carved) less the page-wide claims' ink, read once for the beams' bands.
+    "PAGE_BEAM_INK": ("staged/beam_ink.py", "gather_beam_ink"),
     # ROADMAP 2.285: the page map's strokes and the detector's boxes (no raster of its own).
     "CV_PAGE_ACCIDENTAL_INK": None,
     # ROADMAP 2.404 r2: the page map's strokes, the detector's accidental / notehead boxes, the page head read and the position rows' shape (no raster of its own).
