@@ -1,0 +1,85 @@
+wall (summary.txt)   BASE ref origin/main commit 1784571d3d30ee2638649414d088eaa95b492330 through infer start 2026-12-08T09:17:12Z  | done 2026-12-08T15:40:12Z total_wall_min 383
+                     TAG  ref origin/main commit 7a8d548451f950189d550a81b1d3ce912b06125b through infer start 2026-12-11T07:44:20Z  | done 2026-12-11T15:12:22Z total_wall_min 448
+
+== beethoven5-litolff
+  wall min  BASE 85  TAG 97   (exit codes 0 / 0)
+  ── EVALUATE: 22224 fired, 267914 skipped
+     -> ── EVALUATE: 22239 fired, 267855 skipped
+  DECIDED verdicts that moved (quantity: base -> tag): accidental_owner 712 -> 715; duration 12538 -> 12555; head_stem 9286 -> 9314; notehead_is_not_a_notehead 11876 -> 11873; stem_direction 9307 -> 9360; stem_value 3835 -> 3883; unboxed_ink_is_a_rest 1445 -> 1453; unison_voices 494 -> 493
+  ABSTENTIONS 47447 -> 47294; 24 reasons moved, 99 unchanged
+    quantity                         reason                                     base      tag    delta
+    stem_direction                   stem_has_no_head                             58        4      -54
+    stem_value                       ambiguous_stem                              766      738      -28
+    head_stem                        two_stems                                   215      187      -28
+    stem_value                       lone_head                                  4140     4122      -18
+    duration                         head_fill_from_ink                           82       64      -18
+    duration                         not_a_note_mark                             300      288      -12
+    duration                         beams_ambiguous                             261      273      +12
+    unboxed_ink_is_a_rest            shape_cannot_tell                           150      142       -8
+    stem_value                       not_a_member                               1260     1265       +5
+    dot_role                         ink_owned_by_another_mark                    20       25       +5
+    dot_role                         dot_role_ambiguous                          102       97       -5
+    stem_value                       ink_stem_member_unread                       10        6       -4
+    notehead_is_not_a_notehead       claim_narrowed:word                           1        5       +4
+    stem_value                       stem_levels_unread                           33       30       -3
+    notehead_is_an_eighth_rest       not_refused_as_too_narrow                   120      122       +2
+    notehead_is_an_eighth_rest       claimed_by_another_class                     13       11       -2
+    accidental_owner                 ambiguous_height                             25       23       -2
+    unison_voices                    voice_beams_range                             1        2       +1
+    tie_pair                         no_start_head                                67       68       +1
+    tie_pair                         no_pair_at_one_position                      50       49       -1
+    stem_direction                   stems_disagree                              863      864       +1
+    notehead_is_not_a_notehead       stem_end_ink_only                           150      149       -1
+    duration                         flag_ink_unread                               9       10       +1
+    accidental_owner                 no_candidate                                440      439       -1
+  LOG warnings/errors (lines matching warn|error|traceback|exception|failed|warning sign): BASE 3, TAG 3
+    TAG: ⚠️ checked_nothing (never two independent signals -- corroborated NOTHING, however busy it looks): ['instrument_across_systems', 'key_signature_across_systems', 'measure_count_across_staves']
+    TAG: ⚠️ DISAGREEMENTS: 4 (each implicates its WHOLE group, not its dissenter)
+    TAG: ── INFER: 102 inferred, 63 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing
+
+== brahms1-breitkopf
+  wall min  BASE 297  TAG 350   (exit codes 0 / 0)
+  ── EVALUATE: 55639 fired, 711533 skipped
+     -> ── EVALUATE: 55627 fired, 711587 skipped
+  ── INFER: 172 inferred, 0 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing
+     -> ── INFER: 173 inferred, 0 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing
+  DECIDED verdicts that moved (quantity: base -> tag): accidental_owner 3710 -> 3711; arc_kind 16623 -> 16622; dot_role 9552 -> 9550; duration 27616 -> 27558; dynamic 6636 -> 6637; head_ink_is_a_rest 0 -> 2; head_stem 17806 -> 17805; notehead_is_an_eighth_rest 309 -> 310; notehead_is_not_a_notehead 24396 -> 24400; stem_direction 18604 -> 18605; stem_value 7546 -> 7529; tie_pair 4509 -> 4516; voices 6231 -> 6242
+  ABSTENTIONS 107322 -> 107372; 33 reasons moved, 83 unchanged
+    quantity                         reason                                     base      tag    delta
+    duration                         beams_ambiguous                             184      234      +50
+    notehead_is_an_eighth_rest       not_refused_as_too_narrow                   492      521      +29
+    notehead_is_an_eighth_rest       no_ink_under_box                           2635     2608      -27
+    dot_role                         ink_owned_by_another_mark                    82      108      +26
+    stem_value                       not_a_member                               1892     1916      +24
+    duration                         not_a_note_mark                            1222     1246      +24
+    dot_role                         dot_role_ambiguous                          406      382      -24
+    voices                           no_voice_convention_fits                    319      308      -11
+    duration                         head_fill_from_ink                          211      200      -11
+    stem_value                       stem_levels_unread                           41       33       -8
+    notehead_is_not_a_notehead       taller_than_one_head                         10        4       -6
+    duration                         taller_than_one_head                         10        4       -6
+    tie_pair                         not_a_tie                                  2986     2981       -5
+    stem_value                       lone_head                                  8296     8301       +5
+    accidental_owner                 ambiguous_height                             23       19       -4
+    stem_value                       ink_stem_member_unread                       11        8       -3
+    notehead_is_an_eighth_rest       claimed_by_another_class                    188      185       -3
+    head_stem                        no_stem                                    6172     6175       +3
+    tie_pair                         not_adjacent                                218      216       -2
+    stem_value                       stem_dots_disagree                            2        0       -2
+    stem_value                       no_stem                                    6354     6356       +2
+    notehead_is_not_a_notehead       claim_narrowed:word                           1        3       +2
+    head_ink_is_a_rest               no_head_refused_on_the_ink                 7170     7168       -2
+    arc_kind                         same_pitch_awaits_sounding                   43       45       +2
+    stem_value                       ambiguous_stem                              294      293       -1
+    stem_direction                   stem_has_no_head                              1        0       -1
+    head_stem                        two_stems                                    61       60       -1
+    head_stem                        stem_ink_two_stems                           58       57       -1
+    dynamic                          unspellable                                  63       62       -1
+    duration                         open_head_flag_contradiction                 13       14       +1
+    arc_kind                         arc_ends_unread                              13       12       -1
+    accidental_owner                 refused_not_an_accidental                   138      139       +1
+    accidental_owner                 no_candidate                                513      514       +1
+  LOG warnings/errors (lines matching warn|error|traceback|exception|failed|warning sign): BASE 3, TAG 3
+    TAG: ⚠️ checked_nothing (never two independent signals -- corroborated NOTHING, however busy it looks): ['clef_across_systems', 'instrument_across_systems', 'key_signature_across_systems', 'measure_count_a
+    TAG: ⚠️ DISAGREEMENTS: 19 (each implicates its WHOLE group, not its dissenter)
+    TAG: ── INFER: 173 inferred, 0 skipped  ⚠️ every one is LABELLED and supersedes a recorded narrowing

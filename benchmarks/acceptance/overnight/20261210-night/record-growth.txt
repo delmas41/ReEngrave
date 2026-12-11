@@ -1,0 +1,40 @@
+== beethoven5-litolff
+file size MB: BASE 748  TAG 782   (x1.05)
+  observations  rows   597589 ->   632390   ~MB    273 ->    298
+  abstentions   rows    77994 ->    77994   ~MB     26 ->     26
+  verdicts      rows   207344 ->   207359   ~MB    472 ->    485
+biggest growth by ~bytes (array / quantity: rows, ~MB):
+  observations  beam_ink_at_stem                   rows        0 ->    28269   ~MB    0.0 ->   22.0
+  verdicts      duration                           rows    16688 ->    16698   ~MB   47.8 ->   51.4
+  verdicts      notehead_is_not_a_notehead         rows    12039 ->    12039   ~MB   55.1 ->   58.2
+  observations  page_beam_ink                      rows        0 ->     6199   ~MB    0.0 ->    2.2
+  verdicts      ledger_is_not_a_ledger             rows     7659 ->     7659   ~MB   24.6 ->   26.3
+  verdicts      stroke_owner                       rows     5343 ->     5343   ~MB   64.6 ->   66.0
+  observations  claimed_area                       rows    25119 ->    25452   ~MB   12.2 ->   13.1
+  verdicts      arc_is_not_an_arc                  rows     3512 ->     3512   ~MB   11.0 ->   11.9
+  verdicts      rest_is_not_a_rest                 rows     2980 ->     2980   ~MB    9.8 ->   10.4
+  verdicts      arpeggiato_is_not_an_arpeggiato    rows     1900 ->     1900   ~MB    5.4 ->    5.9
+  verdicts      accidental_is_not_an_accidental    rows     1511 ->     1511   ~MB    4.3 ->    4.7
+  verdicts      dynamic_is_not_a_dynamic           rows     1602 ->     1602   ~MB    4.8 ->    5.2
+  verdicts      dot_role                           rows      619 ->      619   ~MB    2.1 ->    2.2
+  verdicts      flag_is_not_a_flag                 rows      297 ->      297   ~MB    0.9 ->    0.9
+== brahms1-breitkopf
+file size MB: BASE 2368  TAG 2416   (x1.02)
+  observations  rows  1460627 ->  1518835   ~MB    678 ->    721
+  abstentions   rows   165729 ->   165733   ~MB     57 ->     57
+  verdicts      rows   480345 ->   480330   ~MB   1719 ->   1729
+biggest growth by ~bytes (array / quantity: rows, ~MB):
+  observations  beam_ink_at_stem                   rows        0 ->    48255   ~MB    0.0 ->   36.9
+  verdicts      duration                           rows    35297 ->    35275   ~MB  212.7 ->  220.5
+  observations  claimed_area                       rows    48969 ->    52413   ~MB   26.1 ->   29.8
+  observations  page_beam_ink                      rows        0 ->     6508   ~MB    0.0 ->    2.3
+  verdicts      dot_role                           rows    10115 ->    10115   ~MB   35.2 ->   35.9
+  verdicts      stroke_owner                       rows     6699 ->     6699   ~MB  129.9 ->  130.5
+  verdicts      notehead_is_not_a_notehead         rows    24454 ->    24454   ~MB  124.1 ->  124.6
+  verdicts      arc_is_not_an_arc                  rows    16697 ->    16697   ~MB   49.0 ->   49.2
+  verdicts      dynamic_is_not_a_dynamic           rows     3942 ->     3942   ~MB   11.2 ->   11.3
+  verdicts      glyph_owner                        rows    36316 ->    36316   ~MB  190.3 ->  190.5
+  verdicts      wedge_anchor                       rows      553 ->      553   ~MB    5.3 ->    5.5
+  verdicts      arc_kind                           rows    16739 ->    16741   ~MB  194.7 ->  194.8
+  verdicts      movement_spans                     rows        1 ->        1   ~MB    4.3 ->    4.4
+  verdicts      articulation_is_not_an_articulation rows     1474 ->     1474   ~MB    3.7 ->    3.8

@@ -1,0 +1,71 @@
+== commits
+BASE 1784571d3d30ee2638649414d088eaa95b492330  TAG 7a8d548451f950189d550a81b1d3ce912b06125b
+git log --oneline 1784571d3..7a8d54845: 132 commits (26 merges, 106 non-merge)
+changed under tools/omr: 69 files changed, 10421 insertions(+), 58 deletions(-)
+files changed by area: tests 44, staged 25
+
+== ROADMAP items named in commit subjects (oldest first; a subject names it, the tree decides whether it is ON)
+  0.92    25faab4a8 2.405: OMR_EIGHTH_REST_TALL_TAIL (OFF) -- an eighth rest whose tail stands above the 0.92 column cap is decided eighth, written GUESSED; diagnosis scr
+  2.389   97fd7632d Record Sean's Litolff p7 tie answer (ROADMAP 2.389): bars 182-183 arc is a tie
+  2.392   dfac7aeda Land ROADMAP 2.412 ON (OMR_GUESSES_KEPT_AT_EVERY_WRITE, Sean 2026-12-09: On for 2.412); record Sean's 2.392 and 2.399 answers
+  2.396   a882934c1 ROADMAP 2.414, 2.415, 2.416 claimed (Sean 2026-12-09: Start on all 3 of those tonight); 2.396, 2.397, 2.398 parked
+  2.397   a882934c1 ROADMAP 2.414, 2.415, 2.416 claimed (Sean 2026-12-09: Start on all 3 of those tonight); 2.396, 2.397, 2.398 parked
+  2.398   a882934c1 ROADMAP 2.414, 2.415, 2.416 claimed (Sean 2026-12-09: Start on all 3 of those tonight); 2.396, 2.397, 2.398 parked
+  2.399   dfac7aeda Land ROADMAP 2.412 ON (OMR_GUESSES_KEPT_AT_EVERY_WRITE, Sean 2026-12-09: On for 2.412); record Sean's 2.392 and 2.399 answers
+  2.401   2e2be6278 ROADMAP 2.401 claimed: a dynamic never takes a notehead it touches
+  2.402   bcaa2b5db DECISIONS: Sean 12-08 pace (re-gather every 2nd/3rd night, jobs in parallel); ROADMAP 2.402 beams on the page, 2.403 note-length census claimed
+  2.403   bcaa2b5db DECISIONS: Sean 12-08 pace (re-gather every 2nd/3rd night, jobs in parallel); ROADMAP 2.402 beams on the page, 2.403 note-length census claimed
+  2.404   0df8e4c87 ROADMAP 2.403 census result; 2.404 (ink that is not a note claimed before heads) and 2.405 (printed and not written) claimed
+  2.405   0df8e4c87 ROADMAP 2.403 census result; 2.404 (ink that is not a note claimed before heads) and 2.405 (printed and not written) claimed
+  2.406   481217f0f ROADMAP 2.406 claimed: a dot is read on its note, or not at all
+  2.407   0efcf2320 ROADMAP 2.407: a word's letter is held whole in the beam reader (OMR_WORD_LETTER_MAY_PASS_ITS_BOX, built OFF) + real p13 control
+  2.408   165a7edca ROADMAP: 2.402 parked by its round-8 stop rule (2.407, 2.408 with it); 2.415 closed, no build; 2.416 census done
+  2.409   3f0d9719d 2.409: OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES built OFF (neighbour stem ignored in direction; white guess settled by the stem)
+  2.410   89189e689 2.410: OMR_EVERY_GUESS_SHOWN (default OFF): a written note carries every guess, first one is the blue's rule
+  2.411   7cb40f711 ROADMAP 2.407-2.411: claim rows (Sean 2026-12-08 "All 4")
+  2.412   17ea70922 ROADMAP 2.412, 2.413: claim rows (Sean 2026-12-08 overnight)
+  2.413   17ea70922 ROADMAP 2.412, 2.413: claim rows (Sean 2026-12-08 overnight)
+  2.414   a882934c1 ROADMAP 2.414, 2.415, 2.416 claimed (Sean 2026-12-09: Start on all 3 of those tonight); 2.396, 2.397, 2.398 parked
+  2.415   a882934c1 ROADMAP 2.414, 2.415, 2.416 claimed (Sean 2026-12-09: Start on all 3 of those tonight); 2.396, 2.397, 2.398 parked
+  2.416   a882934c1 ROADMAP 2.414, 2.415, 2.416 claimed (Sean 2026-12-09: Start on all 3 of those tonight); 2.396, 2.397, 2.398 parked
+  2.417   d3a03dd0f ROADMAP 2.417, 2.418: claim rows (Sean 2026-12-10: Start all 3)
+  2.418   d3a03dd0f ROADMAP 2.417, 2.418: claim rows (Sean 2026-12-10: Start all 3)
+  2.419   ac91dfe3c ROADMAP 2.419 claimed; page-facts + DECISIONS: a beam is told from a staff line by thickness, length and stems (Sean 2026-12-10)
+  2.420   0bc051d23 ROADMAP 2.420: claim (a mark that is not a note is never written as one; Sean 2026-12-10)
+  (27 items)
+
+== 'Land' commits (the ones that flip a default)
+  901356aa2 Land ROADMAP 2.401 r1 + 2.404 r1 ON: OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES, OMR_HEAD_TWIN_OF_AN_ACCIDENTAL default ON (Sean 2026-12-08: Land both on)
+  c6db1bb07 Land ROADMAP 2.406 r1 ON: OMR_DOT_SIDE_BY_SIDE default ON, double-dot page fact (Sean 2026-12-08: Yes that is the convention and land)
+  4f546ca1b Land ROADMAP 2.405 and 2.401 r2 ON: OMR_EIGHTH_REST_TALL_TAIL and OMR_WORD_GIVES_UP_A_HEAD_BY_INK default ON (Sean 2026-12-08: land on)
+  e115a674b Land ROADMAP 2.404 r2 ON: OMR_NOT_A_NOTE_CLAIMS_FIRST default ON (Sean 2026-12-08: On)
+  d7cc13ec9 Land ROADMAP 2.410 ON (OMR_EVERY_GUESS_SHOWN) and 2.411 bycause tool (Sean 2026-12-08: Now)
+  31a864306 Land ROADMAP 2.409 ON (OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES, Sean 2026-12-08: Land on)
+  dfac7aeda Land ROADMAP 2.412 ON (OMR_GUESSES_KEPT_AT_EVERY_WRITE, Sean 2026-12-09: On for 2.412); record Sean's 2.392 and 2.399 answers
+  db9f0928b Land ROADMAP 2.414 ON (OMR_FILLED_HEAD_NEVER_A_HALF, Sean 2026-12-10: Land on)
+  259bb8d10 Land ROADMAP 2.418 ON (OMR_HOLLOW_HEAD_NEVER_A_QUARTER, Sean 2026-12-10: Land both on)
+  5d43fbb56 Land ROADMAP 2.419 + 2.407 ON (OMR_BEAMS_READ_ON_THE_PAGE, OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK; Sean: Read one Brahms page then land)
+
+== flag DEFAULTS that differ (same AST scanner on both trees; ON = the default state)
+flag                               BASE     TAG      GATHER? read in (TAG tree)
+OMR_BEAMS_READ_ON_THE_PAGE         absent   ON       YES     adjudicators/rhythm.py, beam_ink.py, beam_strokes.py
+OMR_DOT_SIDE_BY_SIDE               absent   ON       no      adjudicators/rhythm.py
+OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK absent   ON       YES     gather.py, word_ink.py
+OMR_EIGHTH_REST_TALL_TAIL          absent   ON       no      adjudicators/unboxed_rest.py, export.py
+OMR_EVERY_GUESS_SHOWN              absent   ON       no      export.py
+OMR_FILLED_HEAD_NEVER_A_HALF       absent   ON       no      adjudicators/rhythm.py
+OMR_GUESSES_KEPT_AT_EVERY_WRITE    absent   ON       no      export.py, export_unison.py
+OMR_HEAD_TWIN_OF_AN_ACCIDENTAL     absent   ON       no      adjudicators/accidental_twin_ink.py, adjudicators/notehead_precision.py
+OMR_HOLLOW_HEAD_NEVER_A_QUARTER    absent   ON       no      adjudicators/rhythm.py
+OMR_NOT_A_NOTE_CLAIMS_FIRST        absent   ON       YES     gather.py, not_a_note_first.py, page_pass.py
+OMR_STEM_PAST_THE_LETTER_IS_THE_NOTES absent   ON       no      ink_owner.py
+OMR_SWITCH_BOUNDARIES_KEEP_REAL_NOTES absent   ON       no      adjudicators/rhythm.py, consequences.py, export.py
+OMR_WORD_GIVES_UP_A_HEAD_BY_INK    absent   ON       no      word_ink.py
+(13 flags changed default; 246 flags seen by the scan at BASE, 259 at TAG)
+
+== every OMR_* NAME in non-test source: added since BASE (14) / gone (0)  [catches value flags the scan misses]
+  + OMR_STEM_TIP_ENDS_AT_ITS_BEAM      staged/beam_ink.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: no row in docs/flags-2026-09.md
+
+blind spot: a flag read through a path the scan cannot parse and already present at BASE is NOT listed even if its default moved.
