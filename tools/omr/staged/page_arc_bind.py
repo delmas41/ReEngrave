@@ -188,8 +188,8 @@ HEADER_OWNERS = ("leading_column", "clef", "key_signature", "meter")
 
 
 def piece_at_system_edge_enabled() -> bool:
-    """`OMR_ARC_PIECE_AT_SYSTEM_EDGE` (ROADMAP 2.422), default OFF (allow-list; `1/true/yes/on` enables)."""
-    return _on(ENV_PIECE_AT_SYSTEM_EDGE)
+    """`OMR_ARC_PIECE_AT_SYSTEM_EDGE` (ROADMAP 2.422), default ON (landed 2026-12-11, Sean "Yes"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV_PIECE_AT_SYSTEM_EDGE, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _beyond(x0: float, x1: float, ex: float, sgn: int) -> bool:

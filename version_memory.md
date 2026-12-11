@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-11 -- ROADMAP 2.422 (`OMR_ARC_PIECE_AT_SYSTEM_EDGE`) landed ON
+
+STAGED ADJUDICATE (`page_arc_bind.piece_at_system_edge_enabled`, `closest_binder`). Sean "Yes" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. An arc piece at the start of a system that runs out past its staff's first note is the second half of an arc broken by the system break; EXPORT's join across systems can pick it up. Brahms p4/5/8/25: ties +3, slur +1, nothing lost, red bars unchanged, judged right->wrong 0. Landing gate: fast tier on the merged tree only. Detail: ROADMAP 2.422, `benchmarks/arcs-not-written-2026-12/FINDINGS.md`.
+
 ## 2026-12-11 -- ROADMAP 2.407 round 6 (`OMR_TREMOLO_SLASH_IS_NOT_A_BEAM`) landed ON
 
 STAGED GATHER (`beam_ink.slash_rule_enabled`, `beam_ink._slash_joins_nothing`). Sean "Land it and start the arcs build" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A tremolo slash crosses one stem and joins no other, so slash ink at a stem tip with no beam there is no longer read as "cannot tell"; the note's value stays with its head and dots (33 dotted quarters back on Brahms 11/15/16, Litolff unchanged, judged right->wrong 0). `test_tremolo_slash_not_a_beam_2_407r6.py` now pins default ON and sets the flag 0 for its OFF arm; `docs/flags-2026-09.md` rows updated. Gate: fast tier on the merged tree only.

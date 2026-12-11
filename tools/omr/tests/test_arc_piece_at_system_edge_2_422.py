@@ -1,4 +1,4 @@
-"""ROADMAP 2.422 (`OMR_ARC_PIECE_AT_SYSTEM_EDGE`, default OFF; STAGED ADJUDICATE `page_arc_bind.closest_binder`): a piece of arc that runs out past the
+"""ROADMAP 2.422 (`OMR_ARC_PIECE_AT_SYSTEM_EDGE`, default ON since 2026-12-11; STAGED ADJUDICATE `page_arc_bind.closest_binder`): a piece of arc that runs out past the
 first note of its staff on a system -- nothing of the staff before it but the clef and key -- is the second half of an arc from the previous system; its
 outer end is the system's edge (page-facts, Sean 2026-11-05 / 2026-11-13: "An arc across a system break is ONE arc in two pieces").
 
@@ -45,9 +45,12 @@ def _bind(case, on, strip_header=False):
             os.environ[PB.ENV_PIECE_AT_SYSTEM_EDGE] = old
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(PB.ENV_PIECE_AT_SYSTEM_EDGE, raising=False)
-    assert not PB.piece_at_system_edge_enabled()
+    assert PB.piece_at_system_edge_enabled()
+    for v in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(PB.ENV_PIECE_AT_SYSTEM_EDGE, v)
+        assert not PB.piece_at_system_edge_enabled()
 
 
 @pytest.mark.parametrize("name", YES)
