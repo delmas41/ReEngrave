@@ -156,3 +156,42 @@ system's edge; the other end keeps its note. Never moves a bound end. Controls (
   natural, Ob far-side staff, Litolff's 2 `nearer_note_on_another_staff` and the 4-sp window are other causes, untouched.
 - NOT VERIFIED: Litolff (no consecutive real case the rule acts on in the sample; probe of p16 changed nothing); the whole movement; the Clarinet slur's
   START note is the binder's existing binding, checked only by eye on a dense crop.
+
+# ROADMAP 2.424: a tie or slur ends on the note its ink touches, even past the middle of the head (STAGED ADJUDICATE, build 2 of 2.421)
+
+Branch `lane-2.424`, read on main a70db3fa4 (2.422 landed). Flag `OMR_ARC_END_TOUCHES_ITS_NOTE`, default OFF. Scratch probes (not committed): each page of
+the 20261210-night record re-adjudicated alone with `page_arc_bind.closest_binder` wrapped, the binder's own inputs kept at every `end_far_beyond_head` end.
+
+## Cause and process lesson
+- **Most of the bucket is not lost from the file.** Of the 2.421 sample's runs refused `end_far_beyond_head` (Litolff 89, Brahms 41, by the record's
+  own verdicts), a detector box witnesses the run and the OLD box path already writes that arc in 40 / 24, and 35 / 22 of them on the SAME two notes
+  the run would bind (a slur bound at both ends, a tie paired by the page binding). The ranking counts the page run as "read and not written" while
+  its arc is in the file. Unwitnessed: 19 / 12. Witnessed and written by nothing: 30 / 5.
+- **The real refusals are mostly GATHER's.** On Litolff p4/p10/p11/p16 + Brahms p19 (the probe), of the ends refused and written by nothing, the
+  traced ink stops 1-3 sp short of any note's ink in 29 (Litolff) / 6 (Brahms), >3 sp in 5 / 1; on the print (crops, p4, p10, p16) the arc's tip
+  runs ALONG a staff line into the stem, and the page reader (`page_arcs`, which reads on the staff-erased canvas) loses it with the line. From
+  the end the tracker filed, the ink touches no note: by the rule "touches none", nothing to bind at ADJUDICATE.
+- **2.338's two unexplained losses, explained** (Brahms p4 staff 1/3 bar 1; its run 30, run 22 on 20261210-night): ONE traced run carries a slur
+  into note `4/1/3/1/1` and the tie out of it to `4/1/3/1/3`; its four boxes are written by the old path as that slur and that tie. Bound by ink as
+  one arc it became one slur `0/26 -> 1/3` and replaced both ("one mark, one arc"). The same mechanism as 2.369 r2's p5 run 58 / p9 run 8.
+- Lesson: before a lane on "read and not written", ask whether the file already holds the arc by another path -- count by what the file says, not
+  by the reader's own refusal. And a binder can only measure from where GATHER left the ink.
+
+## Build (OFF)
+`page_arc_bind.touches_one_note` / `closest_binder(old_arc_written=)`, `ownership._old_box_arc_written`: an end refused `end_far_beyond_head`
+on a run a box witnesses and whose boxes the old path writes NOTHING for binds the note whose head or stem ink it touches (`INK_REACH_SPACES`,
+2.338's cut), a READ note, no other note within the cut and the binder's 0.5 sp margin, and no unread head-shaped ink on the arc's own side of
+the chord (Litolff p10: a cup at the stem ends of dyads whose lower heads were not read bound the TOP heads -- caught on the crops, guarded).
+Never: an end already bound, a box the old path writes, an end 2.422 makes the system edge. Unwitnessed runs stay 2.369 r2 (b)'s.
+Controls `tools/omr/tests/test_arc_end_touches_its_note_2_424.py` (real binder inputs, `data/arc_end_touches_2_424.json.gz`): 4 gains fail OFF /
+pass ON (Litolff p11 x3, p16); unchanged: unread chord member on the arc's side (p10), unread member reached (p11), ink 2.4 sp short (p10), two
+notes touched (Brahms p19), old path writes the same tie (p10), Brahms p4 run 22 (the 2.338 loss: fails without the guard, kept with it),
+2.369 r2's p5 run 58 / p9 run 8 (unchanged even with the guard off).
+
+## Page read (Litolff p4 p10 p11 p16, `--from adjudicate --tag 20261210-night`, context p1)
+- File: NOTHING CHANGED (musicxml byte-identical OFF/ON); red bars 59 -> 59; notes not written 1082 -> 1082; control: both arms reproduce the record
+  (0 of 4683).
+- Judged: 245 tiles, right->wrong 0, unwritten->wrong 0. No judged mark touched.
+- Why nothing: the rule binds 5 ends on these pages (p11 x3, p16, p4 left), but every such run still abstains on its OTHER end (`continues_in_another_curve`,
+  `two_columns_at_end`, the guard) or on its kind (p16 run 50 `step_conflict`).
+- NOT VERIFIED: Brahms beyond p19 (probe: 0 gains) and p4; the whole movement.
