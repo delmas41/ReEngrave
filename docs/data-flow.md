@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 288 flag predicates; 29 record calls this map cannot resolve.
+Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 289 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -665,11 +665,11 @@ Which edition and movement this is; scanned or engraved.
 
 - `arc_kind` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_arc_kind`
 - `arc_kind` revised by: EVALUATE `settle_page_arc_by_sounding`
-- `arc_kind` declared in `wants` (not a read): `adjudicate_tie_pair`
+- `arc_kind` declared in `wants` (not a read): `adjudicate_page_arc_binding`, `adjudicate_tie_pair`
 - `arc_kind` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_tie_pair`
 - `arc_kind` read by EVALUATE: `rule settle_arc_by_sounding`
 - `arc_kind` read by EXPORT: `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`
-- `arc_kind` read only OFF by default: `export.py:_edge_curves`
+- `arc_kind` read only OFF by default: `adjudicators/ownership.py:_old_box_arc_written`, `export.py:_edge_curves`
 - `arc_kind` belongs to: `--mark arc`
 
 ### `arc_owner` (Q.ARC_OWNER) -- LIVE
@@ -1949,8 +1949,10 @@ Which edition and movement this is; scanned or engraved.
 
 - `tie_pair` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_tie_pair`
 - `tie_pair` revised by: EVALUATE `settle_arc_by_sounding`
+- `tie_pair` declared in `wants` (not a read): `adjudicate_page_arc_binding`
 - `tie_pair` read by EVALUATE: `consequences.py:settle_arc_by_sounding`
 - `tie_pair` read by EXPORT: `export.py:_record_tie_pairs`
+- `tie_pair` read only OFF by default: `adjudicators/ownership.py:_old_box_arc_written`
 - `tie_pair` belongs to: `--mark arc`
 
 ### `tuplet_marker` (Q.TUPLET_MARKER) -- LIVE
