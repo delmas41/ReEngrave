@@ -1,0 +1,332 @@
+{
+ "set": "2420-question",
+ "date": "2026-12-10",
+ "plate": "litolff",
+ "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+ "tiles": [
+  {
+   "n": 0,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 2,
+   "subject": "glyph/2/0/2/15/9",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    2419.985,
+    665.0075,
+    2440.9325,
+    685.955
+   ],
+   "position": {
+    "page": 2,
+    "system": 0,
+    "staff": 2,
+    "cell": 15,
+    "page_box": [
+     2419.985,
+     665.0075,
+     2440.9325,
+     685.955
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 1,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 15,
+   "subject": "glyph/15/1/9/18/4",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    2378.965,
+    3476.975,
+    2395.03,
+    3493.04
+   ],
+   "position": {
+    "page": 15,
+    "system": 1,
+    "staff": 9,
+    "cell": 18,
+    "page_box": [
+     2378.965,
+     3476.975,
+     2395.03,
+     3493.04
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 2,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 14,
+   "subject": "glyph/14/0/10/1/1",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    668.04,
+    1794.92,
+    693.96,
+    1814.92
+   ],
+   "position": {
+    "page": 14,
+    "system": 0,
+    "staff": 10,
+    "cell": 1,
+    "page_box": [
+     668.04,
+     1794.92,
+     693.96,
+     1814.92
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 3,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 10,
+   "subject": "glyph/10/1/6/12/3",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    2386.95,
+    2972.9575,
+    2409.0,
+    2989.0225
+   ],
+   "position": {
+    "page": 10,
+    "system": 1,
+    "staff": 6,
+    "cell": 12,
+    "page_box": [
+     2386.95,
+     2972.9575,
+     2409.0,
+     2989.0225
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 4,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 9,
+   "subject": "glyph/9/0/4/5/4",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    1200.05,
+    1055.0,
+    1226.0,
+    1073.0
+   ],
+   "position": {
+    "page": 9,
+    "system": 0,
+    "staff": 4,
+    "cell": 5,
+    "page_box": [
+     1200.05,
+     1055.0,
+     1226.0,
+     1073.0
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 5,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 10,
+   "subject": "glyph/10/1/0/4/9",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    1056.985,
+    2031.98,
+    1083.025,
+    2051.975
+   ],
+   "position": {
+    "page": 10,
+    "system": 1,
+    "staff": 0,
+    "cell": 4,
+    "page_box": [
+     1056.985,
+     2031.98,
+     1083.025,
+     2051.975
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 6,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 10,
+   "subject": "glyph/10/1/2/2/3",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    784.955,
+    2402.0425,
+    811.8875,
+    2419.9975
+   ],
+   "position": {
+    "page": 10,
+    "system": 1,
+    "staff": 2,
+    "cell": 2,
+    "page_box": [
+     784.955,
+     2402.0425,
+     811.8875,
+     2419.9975
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 7,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 13,
+   "subject": "glyph/13/1/6/11/8",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    1987.015,
+    3011.03,
+    2011.04,
+    3024.98
+   ],
+   "position": {
+    "page": 13,
+    "system": 1,
+    "staff": 6,
+    "cell": 11,
+    "page_box": [
+     1987.015,
+     3011.03,
+     2011.04,
+     3024.98
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 8,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 14,
+   "subject": "glyph/14/1/9/6/1",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    1355.0425,
+    3424.9525,
+    1377.0925,
+    3439.915
+   ],
+   "position": {
+    "page": 14,
+    "system": 1,
+    "staff": 9,
+    "cell": 6,
+    "page_box": [
+     1355.0425,
+     3424.9525,
+     1377.0925,
+     3439.915
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 9,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 10,
+   "subject": "glyph/10/1/10/12/3",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    2386.96,
+    3596.92,
+    2409.04,
+    3612.92
+   ],
+   "position": {
+    "page": 10,
+    "system": 1,
+    "staff": 10,
+    "cell": 12,
+    "page_box": [
+     2386.96,
+     3596.92,
+     2409.04,
+     3612.92
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 10,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 1,
+   "subject": "glyph/1/0/8/2/4",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    1112.9975,
+    2615.9475,
+    1133.945,
+    2632.0125
+   ],
+   "position": {
+    "page": 1,
+    "system": 0,
+    "staff": 8,
+    "cell": 2,
+    "page_box": [
+     1112.9975,
+     2615.9475,
+     1133.945,
+     2632.0125
+    ]
+   },
+   "cell_map": null
+  },
+  {
+   "n": 11,
+   "plate": "litolff",
+   "kind": "note",
+   "page": 2,
+   "subject": "glyph/2/0/2/2/4",
+   "question": "Each orange box is the detector's own box for a head our reader rescued from page ink alone at a stem's end (the 2.179 rescue), written blue. Which of the 12 boxed marks are real notes? ('All real', or the numbers of the ones that aren't.)",
+   "page_box": [
+    788.9625,
+    725.015,
+    809.91,
+    739.9775
+   ],
+   "position": {
+    "page": 2,
+    "system": 0,
+    "staff": 2,
+    "cell": 2,
+    "page_box": [
+     788.9625,
+     725.015,
+     809.91,
+     739.9775
+    ]
+   },
+   "cell_map": null
+  }
+ ]
+}
