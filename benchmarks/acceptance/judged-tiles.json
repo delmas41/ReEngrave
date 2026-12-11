@@ -1,6 +1,6 @@
 {
- "n_items": 200,
- "n_tiles": 2369,
+ "n_items": 201,
+ "n_tiles": 2381,
  "tiles": [
   {
    "answer": "right",
@@ -39688,6 +39688,414 @@
    "subjects": null,
    "tile": "9",
    "value": 2.0
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    2419.985,
+    665.0075,
+    2440.9325,
+    685.955
+   ],
+   "position": {
+    "cell": 15,
+    "page": 2,
+    "page_box": [
+     2419.985,
+     665.0075,
+     2440.9325,
+     685.955
+    ],
+    "staff": 2,
+    "system": 0
+   },
+   "question_kind": "stem",
+   "subject": "glyph/2/0/2/15/9",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "0",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    2378.965,
+    3476.975,
+    2395.03,
+    3493.04
+   ],
+   "position": {
+    "cell": 18,
+    "page": 15,
+    "page_box": [
+     2378.965,
+     3476.975,
+     2395.03,
+     3493.04
+    ],
+    "staff": 9,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/15/1/9/18/4",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "1",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    1112.9975,
+    2615.9475,
+    1133.945,
+    2632.0125
+   ],
+   "position": {
+    "cell": 2,
+    "page": 1,
+    "page_box": [
+     1112.9975,
+     2615.9475,
+     1133.945,
+     2632.0125
+    ],
+    "staff": 8,
+    "system": 0
+   },
+   "question_kind": "stem",
+   "subject": "glyph/1/0/8/2/4",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "10",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    788.9625,
+    725.015,
+    809.91,
+    739.9775
+   ],
+   "position": {
+    "cell": 2,
+    "page": 2,
+    "page_box": [
+     788.9625,
+     725.015,
+     809.91,
+     739.9775
+    ],
+    "staff": 2,
+    "system": 0
+   },
+   "question_kind": "stem",
+   "subject": "glyph/2/0/2/2/4",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "11",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    668.04,
+    1794.92,
+    693.96,
+    1814.92
+   ],
+   "position": {
+    "cell": 1,
+    "page": 14,
+    "page_box": [
+     668.04,
+     1794.92,
+     693.96,
+     1814.92
+    ],
+    "staff": 10,
+    "system": 0
+   },
+   "question_kind": "stem",
+   "subject": "glyph/14/0/10/1/1",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "2",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    2386.95,
+    2972.9575,
+    2409.0,
+    2989.0225
+   ],
+   "position": {
+    "cell": 12,
+    "page": 10,
+    "page_box": [
+     2386.95,
+     2972.9575,
+     2409.0,
+     2989.0225
+    ],
+    "staff": 6,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/10/1/6/12/3",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "3",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    1200.05,
+    1055.0,
+    1226.0,
+    1073.0
+   ],
+   "position": {
+    "cell": 5,
+    "page": 9,
+    "page_box": [
+     1200.05,
+     1055.0,
+     1226.0,
+     1073.0
+    ],
+    "staff": 4,
+    "system": 0
+   },
+   "question_kind": "stem",
+   "subject": "glyph/9/0/4/5/4",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "4",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    1056.985,
+    2031.98,
+    1083.025,
+    2051.975
+   ],
+   "position": {
+    "cell": 4,
+    "page": 10,
+    "page_box": [
+     1056.985,
+     2031.98,
+     1083.025,
+     2051.975
+    ],
+    "staff": 0,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/10/1/0/4/9",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "5",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    784.955,
+    2402.0425,
+    811.8875,
+    2419.9975
+   ],
+   "position": {
+    "cell": 2,
+    "page": 10,
+    "page_box": [
+     784.955,
+     2402.0425,
+     811.8875,
+     2419.9975
+    ],
+    "staff": 2,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/10/1/2/2/3",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "6",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    1987.015,
+    3011.03,
+    2011.04,
+    3024.98
+   ],
+   "position": {
+    "cell": 11,
+    "page": 13,
+    "page_box": [
+     1987.015,
+     3011.03,
+     2011.04,
+     3024.98
+    ],
+    "staff": 6,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/13/1/6/11/8",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "7",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    1355.0425,
+    3424.9525,
+    1377.0925,
+    3439.915
+   ],
+   "position": {
+    "cell": 6,
+    "page": 14,
+    "page_box": [
+     1355.0425,
+     3424.9525,
+     1377.0925,
+     3439.915
+    ],
+    "staff": 9,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/14/1/9/6/1",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "8",
+   "value": true
+  },
+  {
+   "answer": "All real notes",
+   "answer_kind": "is_a_note",
+   "control": false,
+   "date": "2026-12-10",
+   "doc": "litolff",
+   "followup": false,
+   "item": "2420-question",
+   "mark_kind": "note",
+   "page_box": [
+    2386.96,
+    3596.92,
+    2409.04,
+    3612.92
+   ],
+   "position": {
+    "cell": 12,
+    "page": 10,
+    "page_box": [
+     2386.96,
+     3596.92,
+     2409.04,
+     3612.92
+    ],
+    "staff": 10,
+    "system": 1
+   },
+   "question_kind": "stem",
+   "subject": "glyph/10/1/10/12/3",
+   "subject_kind": "glyph",
+   "subjects": null,
+   "tile": "9",
+   "value": true
   },
   {
    "answer": "arc",
