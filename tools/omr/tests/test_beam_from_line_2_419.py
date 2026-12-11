@@ -38,8 +38,9 @@ def read(t, length=True):
 
 
 def r8_reader(t):
-    """The same tip read by the r8 reader: no stem rule, no thickness-beside-a-line rule."""
-    with mock.patch.object(BI, "_beam_short_of_end", lambda *a, **k: None), mock.patch.object(BI, "_thicker_than_line", lambda *a, **k: None):
+    """The same tip read by the r8 reader: no stem rule (2.419's inward reach, 2.407 r4's stem-own-stroke end), no thickness-beside-a-line rule."""
+    with mock.patch.object(BI, "_beam_short_of_end", lambda *a, **k: None), mock.patch.object(BI, "_thicker_than_line", lambda *a, **k: None), \
+            mock.patch.object(BI, "_own_end", lambda *a, **k: None):
         return read(t)
 
 
@@ -65,7 +66,9 @@ def test_a_stem_ends_at_its_beams_edge_not_in_the_letter_under_it(cell):
     t = TIPS[cell]
     r = read(t)
     assert (r["state"], r["certain"], r["possible"]) == ("read", 1, 1), (cell, r["L"], r["R"])
-    assert 0.3 <= r["short_of_end_sp"] <= BI.INTO_A_MARK_SPACES
+    # 2.407 r4: the stem's own stroke finds the same edge where its body can be measured (2/1/9/4); 2.419's inward reach where it cannot
+    past = r.get("short_of_end_sp") or r.get("own_end_sp")
+    assert past is not None and 0.3 <= past <= BI.INTO_A_MARK_SPACES
     assert read(t, length=False)["certain"] == 0
 
 

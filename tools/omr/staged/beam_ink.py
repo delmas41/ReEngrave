@@ -48,6 +48,16 @@ the 0.8-of-the-page's-beam cut (10 px). Built, three witnesses:
   STEMS: a stem ends at its beam's outer edge: where no beam stands at the stroke's end, the first band inward (within `INTO_A_MARK_SPACES`, never
   past the stroke's middle) that is a beam with stems front and back, read with at least one beam on it, is the tip (`_beam_short_of_end`).
 
+ROADMAP 2.407 r4 (same flag; Sean 2026-12-10 "1. Start"): A STEM'S END IS FOUND ON THE STEM'S OWN INK. Cause (Litolff 13/1/1/8, 13/1/8/8, r3's four lost
+eighths): the walk asked "where does ink in the stroke's columns end?", from the stroke's end -- and the stroke map's end is the far pixel of stem + letter fused
+(the "ff" hung under the beam), 1.4-2 sp past the beam, beyond 2.419's inward reach. Measured on the print: the stem is 5-6 px, its edges steady to a pixel over
+3 sp; the beam 12 rows; from the first row past the beam's edge the f's stroke is 9-19 px and leans ~0.4 px a row. The walk never checked a width. Built
+(`_own_end`, asked in `read_end` before 2.419's reach): the stem's own edges measured on its body (`_stem_line`); walking from its middle outward, a beam
+touching its own columns (`_beam_at_stem`, stems front and back) and then, right at the beam's outer edge, ink leaving the stem's edges for half a space is
+another mark's: the end is the beam's edge. Paper, the stem's own stroke, or one row of edge noise past the beam leaves the walk's tip as it was; a stroke
+too short to measure (< 2 sp) leaves it to 2.419's reach. ONE walk: `_tip` -> `_own_end` -> `_beam_short_of_end` in `read_end`; 2.408's separate walk
+(`OMR_STEM_TIP_ENDS_AT_ITS_BEAM`, keyed on claimed ink against the stem) not taken.
+
 CONVENTION ASSUMED: beams of one plate share one thickness and one level pitch (Gould: 0.5 sp thick, 0.25 sp apart); a beam is straight. WHAT WOULD
 FALSIFY IT: a plate whose beams thin toward their ends, or levels at uneven pitch. NOT CONFIRMED beyond Litolff and Breitkopf.
 """
@@ -144,6 +154,25 @@ STEMS_APART_SPACES = 1.0
 #: into a letter stop 0.4-1.15 sp past their beam; at 1.45-2.0 sp the band met is a two-note tremolo's bars across half-note stems or another
 #: group's beam (2/0/8/4 quarters, 2/1/2/10 and 2/1/3/10 halves, 16/0/10/14 halves), never the note's own beam
 INTO_A_MARK_SPACES = 1.25
+
+# ROADMAP 2.407 r4 (Sean 2026-12-10 "1. Start"; Sean 2026-11-18: join and separate by ink, never by box): a stem is a straight vertical stroke of its
+# own width; its end is where that stroke ends, and a beam it meets there, at the beam's edge, is its beam. Ink that runs on past the beam wider than
+# the stem or off its line (a letter's stroke, a hairpin) is another mark's.
+#: the stem's own width and line are measured on its body: the stroke's rows from its middle to this far short of its end (spaces), only where the
+#: stroke is at least `OWN_STROKE_MIN_SPACES` long (a shorter stroke has no body to measure: its end is read as before)
+OWN_BODY_SHORT_OF_END_SPACES = 1.0
+OWN_STROKE_MIN_SPACES = 2.0
+#: a body row counts toward the measure where the ink through the stem's column is no wider than this (spaces: a stem is ~0.3 sp; a head, a beam or
+#: a letter's bowl is wider) ...
+OWN_BODY_MAX_WIDTH_SPACES = 0.5
+#: ... and the measure needs at least this many such rows (spaces)
+OWN_BODY_MIN_SPACES = 0.5
+#: a row is the stem's own where its ink stays within the stem's own edges, a pixel of slack each side (the scan's edge noise; measured: Litolff
+#: p13's stems 5-6 px, edges steady to a pixel over 3 sp; the "ff" under a beam leaves the stem's line 9-19 px wide at the beam's edge)
+OWN_EDGE_SLACK_PX = 1
+#: right at a beam's outer edge, ink that leaves the stem's own edges for at least this far (spaces) is another mark run on from it (the f's upright
+#: under Litolff's beams: 9-19 px against a 5-6 px stem from the first row past the beam); one row (a staff line's remnant, the beam's ragged edge) is not
+OWN_LEAVES_SPACES = 0.5
 
 
 def enabled() -> bool:
@@ -361,6 +390,120 @@ def _through_lines(cols: np.ndarray, lines: np.ndarray, gap_max: int) -> np.ndar
         if stem[max(0, a - gap_max - 1):a].any() and stem[b:min(n, b + gap_max + 1)].any():
             out[a:b] = True
     return out
+
+
+def _ink_run_at(row: np.ndarray, a: int, b: int) -> Optional[Tuple[int, int]]:
+    """The extent [left, right] (inclusive) of the ink runs of `row` that touch columns a..b (inclusive); None where a..b holds no ink."""
+    w = row.size
+    a, b = max(0, a), min(w - 1, b)
+    if b < a or not row[a:b + 1].any():
+        return None
+    xs = np.flatnonzero(row[a:b + 1]) + a
+    lft, rgt = int(xs[0]), int(xs[-1])
+    while lft > 0 and row[lft - 1]:
+        lft -= 1
+    while rgt < w - 1 and row[rgt + 1]:
+        rgt += 1
+    return lft, rgt
+
+
+def _stem_line(page: Page, x0: int, x1: int, ya: int, yb: int) -> Optional[Tuple[int, int]]:
+    """ROADMAP 2.407 r4: the stem's own left and right edges (page columns, inclusive), measured on its body (rows ya..yb, the stroke's columns x0..x1
+    with a pixel of slack): the rows where the ink through the stroke is no wider than a stem (`OWN_BODY_MAX_WIDTH_SPACES`), off the staff lines, at
+    the stem's own width; each edge their median (a stem is vertical: a fitted slope over a short body tilts the line off the stem). None where the
+    body shows too few such rows. Pure."""
+    sp = page.sp
+    lo, hi = min(ya, yb), max(ya, yb)
+    lo, hi = max(0, lo), min(page.ink.shape[0] - 1, hi)
+    maxw = OWN_BODY_MAX_WIDTH_SPACES * sp
+    ys, ls, rs = [], [], []
+    for y in range(lo, hi + 1):
+        if page.lines is not None and page.lines[y, max(0, x0 - 1):x1 + 2].any():
+            continue
+        run = _ink_run_at(page.ink[y], x0 - 1, x1 + 1)
+        if run is None or run[1] - run[0] + 1 > maxw:
+            continue
+        ys.append(y)
+        ls.append(run[0])
+        rs.append(run[1])
+    if len(ys) < max(3, int(round(OWN_BODY_MIN_SPACES * sp))):
+        return None
+    ys_a, ls_a, rs_a = np.array(ys, float), np.array(ls, float), np.array(rs, float)
+    wd = rs_a - ls_a
+    keep = np.abs(wd - np.median(wd)) <= 1.0                   # the stem's own width (a lump of a crossing mark is not)
+    if keep.sum() < 3:
+        return None
+    return int(round(float(np.median(ls_a[keep])))), int(round(float(np.median(rs_a[keep]))))
+
+
+def _band_at_stem(page: Page, a: int, b: int, y: int) -> List[int]:
+    """ROADMAP 2.407 r4: the band pieces whose ink TOUCHES the stem's own columns a..b at row `y` (a pixel of slack each side): a band the stem meets,
+    joined by ink -- never one that only stands near it (Sean 2026-11-18)."""
+    if not (0 <= y < page.labels.shape[0]):
+        return []
+    lo, hi = max(0, a - OWN_EDGE_SLACK_PX - 1), min(page.labels.shape[1], b + OWN_EDGE_SLACK_PX + 2)
+    return [int(v) for v in np.unique(page.labels[y, lo:hi]) if v > 0]
+
+
+def _beam_at_stem(page: Page, a: int, b: int, y: int, inward: int) -> bool:
+    """ROADMAP 2.407 r4: a BEAM meets the stem at row `y`: a band touching its own columns, with stems joined front and back (2.419)."""
+    return any(stems_front_and_back(page, lab, inward) for lab in _band_at_stem(page, a, b, y))
+
+
+def _own_end(page: Page, x0: int, x1: int, end_y: float, outward: int, length_px: float, old_tip: int) -> Optional[int]:
+    """ROADMAP 2.407 r4 -- A STEM'S END IS FOUND ON THE STEM'S OWN INK. Pure. A stem is a straight vertical stroke of its own width; its end is where
+    that stroke ends, and a beam it meets there, at the beam's edge, is its beam. Walking outward along the stem's own line from its body (its width and
+    line measured there, `_stem_line`), the walk crosses a beam (a band with stems front and back beside it); past the beam's outer edge, ink that is
+    wider than the stem or off its line (a letter's stroke run on from it, Litolff 13/1/1/8 and 13/1/8/8: the "ff" hung under the beam) is another
+    mark's: the stem's end is that beam's outer edge. Returns that row, or None where the rule does not decide (no body to measure, no beam crossed,
+    paper or the stem's own stroke past the beam, or the walk's tip `old_tip` already at or inside the beam) -- the walk's own tip then stands.
+    NEVER: a stem's end taken from a letter's, a beam's or a head's ink running on from it; a stem end moved where nothing touches the stem past its
+    beam (there the walk already ends at the beam's edge)."""
+    sp = page.sp
+    h, w = page.ink.shape
+    if length_px is None or length_px < OWN_STROKE_MIN_SPACES * sp:
+        return None
+    inward = -outward
+    y_mid = int(round(end_y + inward * length_px / 2.0))
+    y_body = int(round(end_y + inward * OWN_BODY_SHORT_OF_END_SPACES * sp))
+    line = _stem_line(page, x0, x1, y_mid, y_body)
+    if line is None:
+        return None
+    a, b = line
+    gap_max = max(1, int(round(TIP_GAP_SPACES * sp)))
+    leaves_need = max(2, int(round(OWN_LEAVES_SPACES * sp)))
+    last_beam: Optional[int] = None
+    gap = leaves = 0
+    y = y_mid                         # from the stem's body: the stroke's end may stand out past its beam, in the mark fused to it
+    stop = old_tip + outward          # never past the walk's own tip
+    while 0 <= y < h and y != stop:
+        if _beam_at_stem(page, a, b, y, inward) or (last_beam is not None and leaves == 0 and _band_at_stem(page, a, b, y)):
+            last_beam, gap, leaves = y, 0, 0            # a beam the stem meets, or more band ink of its stack (a level, its ragged edge)
+        elif page.lines is not None and bool(page.lines[y, max(0, a - 1):b + 2].any()):
+            pass                                         # the eraser took the line here (and a hair beside it): read through it
+        else:
+            run = _ink_run_at(page.ink[y], a, b)
+            if run is None:
+                gap += 1
+                leaves = 0
+                if gap > gap_max:
+                    return None                         # paper: the stem (or the ink past its beam) ends here; the walk's tip stands
+            else:
+                gap = 0
+                own = run[0] >= a - OWN_EDGE_SLACK_PX and run[1] <= b + OWN_EDGE_SLACK_PX
+                if last_beam is not None:
+                    if own:
+                        # the stem's own stroke runs on past the band (the gap between two levels of its stack, or a band of another group it
+                        # crosses): only ink leaving the stem AT the beam's edge is run on from it
+                        last_beam, leaves = None, 0
+                    else:
+                        leaves += 1
+                        if leaves >= leaves_need:
+                            # right at the beam's outer edge the ink leaves the stem's own width or line, row after row: another mark's. The end is
+                            # the beam's edge -- only where the walk's tip stood out past it
+                            return last_beam if (old_tip - last_beam) * outward > 0 else None
+        y += outward
+    return None
 
 
 def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
@@ -686,6 +829,9 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px
     inward = -outward
     xa, xb = int(np.floor(x0)), int(np.ceil(x1))
     tip = _tip(page, xa, xb, end_y, outward)
+    own = _own_end(page, xa, xb, end_y, outward, length_px, tip) if length_px else None
+    if own is not None:
+        tip = own                      # 2.407 r4: the stem's own stroke ends at its beam's edge; the ink run on past it is another mark's
     n0, n1 = WINDOW_NEAR_SPACES * sp, WINDOW_FAR_SPACES * sp
     left = list(range(int(round(x0 - n1)), int(round(x0 - n0)) + 1))
     right = list(range(int(round(x1 + n0)), int(round(x1 + n1)) + 1))
@@ -702,6 +848,8 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px
     res: Dict[str, Any] = {"tip_y": tip, "tip_walk_sp": round(abs(tip - end_y) / sp, 3), "L": L, "R": R}
     if L.get("short_of_end") or R.get("short_of_end"):
         res["short_of_end_sp"] = (L.get("short_of_end") or R.get("short_of_end"))
+    if own is not None:
+        res["own_end_sp"] = round(abs(own - end_y) / sp, 3)       # 2.407 r4: the stroke ran this far past the stem's own end (into a mark touching it)
     if not sides:
         # no band at the tip on either side: a clean tip carries no beam; claimed ink at the tip may hide one (rule 8: never "none" from what we cannot see)
         y0, y1 = (tip - int(0.3 * sp), tip + int(1.0 * sp)) if inward > 0 else (tip - int(1.0 * sp), tip + int(0.3 * sp))
@@ -881,6 +1029,8 @@ def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
            "tip_walk_sp": r["tip_walk_sp"], "L": side(r["L"]), "R": side(r["R"])}
     if r.get("short_of_end_sp"):
         out["short_of_end_sp"] = r["short_of_end_sp"]          # 2.419: the stroke ran this far past its beam (into a mark touching it)
+    if r.get("own_end_sp") is not None:
+        out["own_end_sp"] = r["own_end_sp"]                    # 2.407 r4: the stem's own stroke ended this far short of the stroke's end, at its beam
     return out
 
 

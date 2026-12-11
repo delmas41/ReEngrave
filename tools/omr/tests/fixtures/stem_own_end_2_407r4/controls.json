@@ -1,0 +1,311 @@
+{
+ "what": "Dev only (ROADMAP 2.407 r4): real-pixel controls for `tools/omr/tests/test_stem_own_end_2_407r4.py`.",
+ "cases": [
+  {
+   "name": "ff_under_13_1_1_8",
+   "page": 13,
+   "stem": "glyph/13/1/1/8/375026",
+   "end": "bottom",
+   "who": "r3 lost eighth 13/1/1/8/{0,7}: the middle stem of a 3-note group, one beam on the print, an ff hung under it",
+   "truth": 1,
+   "origin": [
+    1473,
+    2213
+   ],
+   "shape": [
+    240,
+    262
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.44499999999994,
+    136.21000000000004
+   ],
+   "end_y": 177.57000000000016,
+   "length_px": 114.1875,
+   "r3_record": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip",
+    "tip_y": 186
+   }
+  },
+  {
+   "name": "ff_under_13_1_8_8",
+   "page": 13,
+   "stem": "glyph/13/1/8/8/375031",
+   "end": "bottom",
+   "who": "r3 lost eighth 13/1/8/8/{1,15}: the middle stem of a 3-note group, one beam on the print, an ff hung under it",
+   "truth": 1,
+   "origin": [
+    1477,
+    3178
+   ],
+   "shape": [
+    249,
+    260
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.38249999999994,
+    134.25749999999994
+   ],
+   "end_y": 186.6875,
+   "length_px": 123.00750000000016,
+   "r3_record": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip",
+    "tip_y": 193
+   }
+  },
+  {
+   "name": "ff_over_13_1_4_8",
+   "page": 13,
+   "stem": "glyph/13/1/4/8/375026",
+   "end": "top",
+   "who": "agent's look at the print: an up stem's one beam with an ff printed on it (not judged)",
+   "truth": 1,
+   "origin": [
+    1462,
+    2620
+   ],
+   "shape": [
+    200,
+    258
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.73500000000013,
+    132.72000000000003
+   ],
+   "end_y": 63.570000000000164,
+   "length_px": 73.86749999999984,
+   "r3_record": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip",
+    "tip_y": 51
+   }
+  },
+  {
+   "name": "L13_13_1_8_8",
+   "page": 13,
+   "stem": "glyph/13/1/8/8/375018",
+   "end": "bottom",
+   "who": "Sean 2.317 tile L11 glyph/13/1/8/8/2: 8th (guard)",
+   "truth": 1,
+   "origin": [
+    1446,
+    3180
+   ],
+   "shape": [
+    231,
+    258
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.98500000000013,
+    132.97000000000003
+   ],
+   "end_y": 168.9375,
+   "length_px": 105.36749999999984,
+   "r3_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 168
+   }
+  },
+  {
+   "name": "r8_ff_under_16_1_1_2",
+   "page": 16,
+   "stem": "glyph/16/1/1/2/375044",
+   "end": "bottom",
+   "who": "r8-lost eighth (2.419: one beam, an ff touching its underside)",
+   "truth": 1,
+   "origin": [
+    803,
+    2143
+   ],
+   "shape": [
+    224,
+    259
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "stem_x": [
+    126.07000000000005,
+    133.94500000000005
+   ],
+   "end_y": 161.73500000000013,
+   "length_px": 98.59500000000025,
+   "r3_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 145
+   }
+  },
+  {
+   "name": "plain_13_1_1_8_left",
+   "page": 13,
+   "stem": "glyph/13/1/1/8/375014",
+   "end": "bottom",
+   "who": "the first stem of the r3 group: its beam, nothing past it",
+   "truth": null,
+   "origin": [
+    1441,
+    2215
+   ],
+   "shape": [
+    215,
+    260
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.94499999999994,
+    134.81999999999994
+   ],
+   "end_y": 152.88999999999987,
+   "length_px": 89.46000000000004,
+   "r3_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 152
+   }
+  },
+  {
+   "name": "plain_13_1_1_8_right",
+   "page": 13,
+   "stem": "glyph/13/1/1/8/375030",
+   "end": "bottom",
+   "who": "the last stem of the r3 group: its beam, nothing past it",
+   "truth": null,
+   "origin": [
+    1501,
+    2214
+   ],
+   "shape": [
+    217,
+    259
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.00749999999994,
+    133.88249999999994
+   ],
+   "end_y": 154.99249999999984,
+   "length_px": 91.50749999999971,
+   "r3_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 154
+   }
+  },
+  {
+   "name": "plain_13_0_8_3",
+   "page": 13,
+   "stem": "glyph/13/0/8/3/375020",
+   "end": "top",
+   "who": "an up stem a staff line's remnant fattens a row past a band (a looser walk moved it 2.6 sp)",
+   "truth": null,
+   "origin": [
+    922,
+    1519
+   ],
+   "shape": [
+    222,
+    258
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.0,
+    132.07999999999993
+   ],
+   "end_y": 63.0,
+   "length_px": 96.0,
+   "r3_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 62
+   }
+  },
+  {
+   "name": "plain_13_0_5_3",
+   "page": 13,
+   "stem": "glyph/13/0/5/3/375011",
+   "end": "top",
+   "who": "an up stem whose middle a band meets with a fillet (a looser walk moved it 2.8 sp)",
+   "truth": null,
+   "origin": [
+    918,
+    1123
+   ],
+   "shape": [
+    244,
+    260
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.5150000000001,
+    134.3900000000001
+   ],
+   "end_y": 63.944999999999936,
+   "length_px": 117.18000000000006,
+   "r3_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 63
+   }
+  }
+ ]
+}
