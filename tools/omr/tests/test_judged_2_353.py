@@ -41,7 +41,9 @@ class TestAnswerIsANotehead(unittest.TestCase):
         self.assertEqual(J.row_box(r), r["page_box"])
 
     def test_only_this_row_was_rekinded(self):
-        rows = [r for r in json.loads(INDEX.read_text())["tiles"] if r["answer_kind"] == "is_a_note"]
+        # galleries recorded later with is_a_note answers in their own answers.json (not re-kinded by 2.353)
+        native = {"2420-question"}
+        rows = [r for r in json.loads(INDEX.read_text())["tiles"] if r["answer_kind"] == "is_a_note" and r["item"] not in native]
         self.assertEqual([(r["item"], r["tile"]) for r in rows], [("2.347-leaves", "1")])
 
     def test_kept_and_written_is_right_refused_is_wrong(self):
