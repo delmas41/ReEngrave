@@ -164,6 +164,83 @@ def join_by_height_enabled() -> bool:
     return _flag_on(ENV_JOIN_BY_HEIGHT)
 
 
+# ── ROADMAP 2.422: A PIECE OF ARC THAT RUNS OUT PAST ITS STAFF'S FIRST (OR LAST) NOTE IS HALF OF AN ARC BROKEN BY THE SYSTEM BREAK ──────────────
+#
+# THE RULE (page-facts, Sean 2026-11-05 "Anything that needs to be done to connect arc separated by systems is fine" and 2026-11-13 "An arc across a
+# system break is ONE arc in two pieces": "an arc that runs off the right end of a system continues as a second piece at the left of the SAME
+# INSTRUMENT's staff on the next system"; in a musician's words, ours): a piece of tie or slur whose ink runs out past the first note of its staff on a
+# system -- no note of that staff stands before it, only the clef and key -- is the second half of an arc from the previous system: that end is the
+# system's edge, and the note its ink reaches is its one note. The same at the system's end, past its staff's last note.
+# NEVER: an end with a note of its staff beyond it (its head or its stem), or with note-like ink nobody read beyond it outside the clef and key, is never
+# the edge; an end the binder already bound to a note is never moved (this reads only ends the binder refused or that named the other end's note).
+# The clef and key at a system's start are no notes (CLAUDE s4: "Only a clef stands before the key accidentals").
+#
+# THE CAUSE (2.422, the 20261210-night sample's no-pickup pieces): the pickup piece at the next system's left IS read, but its left end is not called the
+# edge -- the binder's edge test counts a note up to `HEAD_BEHIND_END_SPACES` (1.6 sp) INSIDE the end as "ahead" of it, and a down stem's tip stands at
+# its head's left side, about 1.5 sp inside a pickup's left end; or the top of a treble clef, above the staff where the clef's own claim does not reach, is
+# read as note-like ink nobody read. The end then binds the first note, which the other end binds too (`one_head_both_ends`) or which stands far below
+# it (`end_far_beyond_head`): abstained, and the join across systems finds no pickup.
+ENV_PIECE_AT_SYSTEM_EDGE = "OMR_ARC_PIECE_AT_SYSTEM_EDGE"
+#: the refusals a piece's outer end is asked again for (each says "this end named no note of its own"): never an end that bound a note
+PIECE_EDGE_REFUSALS = ("one_head_both_ends", "end_far_beyond_head", "unread_ink_at_end")
+#: `Q.CLAIMED_AREA` owners of a staff's first cell that make up the system's header (`ownership._page_binding` marks unread ink inside it `header`)
+HEADER_OWNERS = ("leading_column", "clef", "key_signature", "meter")
+
+
+def piece_at_system_edge_enabled() -> bool:
+    """`OMR_ARC_PIECE_AT_SYSTEM_EDGE` (ROADMAP 2.422), default OFF (allow-list; `1/true/yes/on` enables)."""
+    return _on(ENV_PIECE_AT_SYSTEM_EDGE)
+
+
+def _beyond(x0: float, x1: float, ex: float, sgn: int) -> bool:
+    """Ink spanning page x `x0..x1` stands BEYOND an end at `ex` on its outer side (`sgn` -1 left, +1 right): any of it lies farther out than the end."""
+    return x0 < ex if sgn < 0 else x1 > ex
+
+
+def nothing_beyond(ex: float, sgn: int, heads: Sequence[Dict[str, Any]], usable: Any, unread: Optional[Sequence[Dict[str, Any]]], sp: float) -> bool:
+    """ROADMAP 2.422: no note of the staff stands beyond the end at page x `ex` on its outer side -- no usable head's box and no stem tip lies farther out
+    than the end (no look-behind: a READ note standing inside the end, however near, is the piece's own note, not one beyond it); and no note-like ink
+    nobody read stands at or beyond the end, by the binder's own edge test (`HEAD_BEHIND_END_SPACES`: r8, Sean's r7b tile 4 -- a note held in doubt at the
+    end is a note there, "cannot tell", never the edge). Ink inside the system's header (`header`: the clef and key) is no note; another staff's note
+    (`other_staff`) is the binder's guard only, as in its own edge test."""
+    for h in heads:
+        if usable is not None and not usable(h["key"]):
+            continue
+        cx, w = float(h["cx"]), (0.0 if h.get("tip") else float(h.get("w") or 0.0))
+        if _beyond(cx - w / 2.0, cx + w / 2.0, ex, sgn):
+            return False
+    for u in unread or ():
+        if u.get("other_staff") or u.get("header"):
+            continue
+        if (float(u["cx"]) - ex) * sgn > -HEAD_BEHIND_END_SPACES * sp:
+            return False
+    return True
+
+
+def piece_at_system_edge(b: Dict[str, Any], before: Dict[str, Dict[str, Any]], heads: Sequence[Dict[str, Any]], d: Dict[str, Any], usable: Any,
+                         unread: Optional[Sequence[Dict[str, Any]]], sp: float) -> Dict[str, Any]:
+    """ROADMAP 2.422 (`OMR_ARC_PIECE_AT_SYSTEM_EDGE`; the rule above): `b` with the ONE end that names no note of its own and has nothing of its staff beyond it
+    made the system's edge (`{"edge": True, "piece_at_edge": <the refusal it replaces>}`), the other end bound to its note -- for `one_head_both_ends` the
+    end's binding before the two were collapsed (`before`). Unchanged where neither end, or both, qualify, or the other end names no note."""
+    open_: List[str] = []
+    for s_, sgn, xk in (("left", -1, "x_left_page"), ("right", +1, "x_right_page")):
+        if (b.get(s_) or {}).get("unbound") in PIECE_EDGE_REFUSALS and nothing_beyond(float(d[xk]), sgn, heads, usable, unread, sp):
+            open_.append(s_)
+    if len(open_) != 1:
+        return b
+    s_ = open_[0]
+    o_ = "right" if s_ == "left" else "left"
+    other = b.get(o_) or {}
+    if other.get("unbound") == "one_head_both_ends":
+        other = before.get(o_) or {}
+    if not other.get("head"):
+        return b
+    out = dict(b)
+    out[s_] = {"edge": True, "piece_at_edge": b[s_].get("unbound"), "was_candidates": b[s_].get("candidates")}
+    out[o_] = other
+    return out
+
+
 # ── ROADMAP 2.369 (1): AN ARC TRACED ON THE PAGE NEEDS NO DETECTOR BOX TO BE WRITTEN ─────────────────────────────────────────────────────────
 #
 # THE RULE (Sean 2026-11-29: "I feel like we should get rid of the rule that throws them away and find another way to rule out bad arcs - not put
@@ -705,8 +782,13 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     continue
                 if out_by > ANCHOR_OUT_SPACES * sp or out_by < -ANCHOR_IN_SPACES * sp or abs(hd["cy"] - float(d[yk])) > ANCHOR_DY_SPACES * sp:
                     b[s_]["outside_window"] = True          # the head stands outside 2.166's window: the end "stops short" (or overshoots) and the closest-note rule bound it
+        before = {"left": b["left"], "right": b["right"]}
         if b["left"].get("head") is not None and b["left"].get("head") == b["right"].get("head"):
             b["left"] = b["right"] = {"unbound": "one_head_both_ends", "candidates": [b["left"]["head"]], "margin_spaces": None}
+        if piece_at_system_edge_enabled():
+            # ROADMAP 2.422: a piece whose outer end names no note of its own, with nothing of its staff beyond it, is half of an arc broken by the
+            # system break -- that end is the system's edge (EXPORT's join across systems picks it up); the rule above `piece_at_system_edge`
+            b = piece_at_system_edge(b, before, heads, d, usable, unread, sp)
         if b.get("own_line_ink"):
             # ROADMAP 2.369 r3 (a), its hold: the guard this rule relaxes also kept the run from binding its OTHER end; where an end then binds a note farther from
             # the ink than the ink's reach (`END_REACH_SPACES`, arcs-r2 fix 4's own hold) the note it would end at was not read -- cannot tell, never the far note

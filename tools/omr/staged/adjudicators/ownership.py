@@ -3177,6 +3177,27 @@ def _heads_under_the_arc(keys: Sequence[str], by: Dict[str, Dict[str, Any]], d: 
     return True
 
 
+def _page_arc_bind_mod():
+    from .. import page_arc_bind
+    return page_arc_bind
+
+
+def _header_right(ev: Evidence, staff: Any) -> Optional[float]:
+    """ROADMAP 2.422: the page x where the system's header ends on `staff` -- the right edge of the area its FIRST cell's header claims hold (the leading
+    column, clef, key and meter, `page_arc_bind.HEADER_OWNERS`, each read on the page-wide pass at GATHER), or None where none is filed."""
+    owners = _page_arc_bind_mod().HEADER_OWNERS
+    right = None
+    for r in ev.rows(Q.CLAIMED_AREA, subject=staff):
+        v, dd = r.value, (r.detail or {})
+        if dd.get("owner") in owners and dd.get("unit") == "area" and dd.get("cell") == 0 and isinstance(v, (list, tuple)) and len(v) == 4:
+            try:
+                x1 = float(v[2])
+            except (TypeError, ValueError):
+                continue
+            right = x1 if right is None else max(right, x1)
+    return right
+
+
 def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.223 (`OMR_ARC_BIND_PAGEWIDE`): the CURVE this arc box is a piece of, bound at both ends to notes AFTER the heads are read,
     and the kind Sean's tie rule makes of the two bound heads. None where GATHER traced no curve through this box (the OFF path stands).
@@ -3311,6 +3332,13 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             if md.get("identity") == "page_head" and ic and len(ic) == 2 and float(md.get("head_ink_px") or 0) > 0:
                 h["ink_cx"], h["ink_cy"] = float(ic[0]), float(ic[1])
         unread = list(_unread_head_ink(ev, staff, sp))
+        if page_run is not None and _page_arc_bind_mod().piece_at_system_edge_enabled():
+            # ROADMAP 2.422 (CLAUDE s4, "Only a clef stands before the key accidentals"): note-like ink nobody read inside the system's header -- the
+            # clef, key and meter its first cell claims -- is no note (Brahms p5 Flute: the top of the treble clef above the staff, outside the clef's
+            # own claimed box). Marked, never dropped: only the 2.422 piece-at-the-edge test reads the mark (`page_arc_bind.nothing_beyond`)
+            hdr = _header_right(ev, staff)
+            if hdr is not None:
+                unread = [dict(u, header=True) if float(u["cx"]) <= hdr else u for u in unread]
         # r7: a head ADJUDICATE held in doubt (narrowed) is no candidate, but it is still note-like ink at the end -- "cannot tell" where it stands as near as the
         # closest read note (Sean's r6 tile 2: his stop note `13/0/3/14/7` narrowed `stem_end_ink_only`; tile 5: a box on the key signature narrowed by its claim)
         for h in heads:
