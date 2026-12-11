@@ -187,6 +187,22 @@ OWN_STEM_MIN_WIDTH_SPACES = 0.15
 #: real-pixel controls turn it off to show they can fail)
 OWN_NO_PAPER_PAST_THE_BEAM = True
 
+# ROADMAP 2.407 r6 (Sean 2026-12-11 "Start 1 and 2 now"; page-facts 2.71, Sean 2026-10-09: a tremolo slash is thick, angled, crossing BOTH sides of ONE
+# stem, connected to no other note; a beam joins other notes' stems; a slash never shortens the written value). A TREMOLO SLASH IS NOT A BEAM.
+#: the switch (built OFF: unset = OFF; 1/true/yes/on turns it on)
+SLASH_ENV = "OMR_TREMOLO_SLASH_IS_NOT_A_BEAM"
+#: owners whose page-wide claim holds a tremolo slash (`page_tremolo.OWNER`): the slash finder (2.71 / 2.276) files it only for ink that crosses one stem
+#: on both sides and runs into no other stem's ink
+SLASH_OWNERS = ("tremolo",)
+#: the slash's own edge (2.407 r6): band ink lying wholly within this far of the slash's claimed ink is the slash's own rim, which the claim's stroke mask
+#: (filed in the page map's reduced frame, brought back to page px) missed by a row -- never a beam running on from it. OURS (Brahms p15: 1 px).
+SLASH_RIM_SPACES = 0.1
+
+
+def slash_rule_enabled() -> bool:
+    """`OMR_TREMOLO_SLASH_IS_NOT_A_BEAM` (ROADMAP 2.407 r6), built OFF (unset = OFF)."""
+    return os.environ.get(SLASH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
 
 def enabled() -> bool:
     """`OMR_BEAMS_READ_ON_THE_PAGE` (ROADMAP 2.402), default ON (landed 2026-12-10, Sean "Read one Brahms page then land"; unset = ON, 0/false/no/off/empty disables)."""
@@ -221,8 +237,10 @@ class Page:
     raw: Optional[np.ndarray] = field(default=None, repr=False)         # the page render (round 5; None: no render, no line to tell from a beam)
     lines: Optional[np.ndarray] = field(default=None, repr=False)       # the staff line rows, locally (`staff_line_rows`)
     letters: Optional[np.ndarray] = field(default=None, repr=False)     # the claimed ink whose kind is letters (a letter is not a beam)
+    slashes: Optional[np.ndarray] = field(default=None, repr=False)     # 2.407 r6: the claimed ink a tremolo slash holds (a slash is not a beam)
     floor_px: Optional[float] = None                                    # the thinnest ink that stands as a beam on this page
     line_px: Optional[float] = None                                     # 2.419: the page's staff-line thickness (bare line runs of the render)
+    band_boxes: Optional[list] = field(default=None, repr=False)       # 2.407 r6: each band component's slice (`labels`), filled when first asked
 
 
 def staff_line_thickness(raw: np.ndarray, lines: np.ndarray) -> Optional[float]:
@@ -328,7 +346,7 @@ def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float, lines: Optiona
 
 
 def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None, t: Optional[float] = None,
-            letters: Optional[np.ndarray] = None) -> Page:
+            letters: Optional[np.ndarray] = None, slashes: Optional[np.ndarray] = None) -> Page:
     """The page's band ink. Pure. `ink` bool page px (True = ink, the staff-erased canvas); `claimed` bool, same shape, or None; `raw` the page render
     (bool), when given the beams the eraser thinned on staff lines are given back and the line a beam only touches is kept out (`restore_on_lines`);
     `t` the page's single-beam thickness (spaces), when known (`measure_page`): what stands as a beam is read against it."""
@@ -349,6 +367,7 @@ def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, ra
     band_all = _row_runs_at_least(src, run) if cl.any() else None
     return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n), band_all=band_all,
                 raw=raw, lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink),
+                slashes=None if slashes is None else (np.asarray(slashes, dtype=bool) & cl),
                 line_px=staff_line_thickness(raw, lines) if raw is not None and lines is not None else None)
 
 
@@ -866,6 +885,58 @@ def _beam_short_of_end(page: Page, x0: float, x1: float, tip: int, inward: int, 
     return None
 
 
+def _band_box(page: Page, lab: int):
+    """The page-px slice pair of band component `lab` (`page.labels`), found once per page."""
+    if page.band_boxes is None:
+        from scipy import ndimage
+        page.band_boxes = ndimage.find_objects(page.labels, max_label=page.n_bands)
+    return page.band_boxes[lab - 1]
+
+
+def _slash_joins_nothing(page: Page, y0: int, y1: int, xs0: int, xs1: int) -> Optional[np.ndarray]:
+    """ROADMAP 2.407 r6 (flag `OMR_TREMOLO_SLASH_IS_NOT_A_BEAM`): the tremolo-slash ink in the tip window [y0:y1, xs0:xs1] that is known NOT to be a beam,
+    as a window-local mask; None where the rule is off or no slash ink stands there. A slash crosses one stem and joins no other (2.71): the claim the
+    slash finder filed already says so. On the ink: a slash whose claimed ink touches band ink reaching beyond the slash's own edge (a beam running on
+    from it) is NOT taken out -- a beam with a slash on it keeps its beam, and a beam piece the finder claimed by mistake stays "cannot tell" (rule 8).
+    Band ink lying wholly on the slashes' own rim (`SLASH_RIM_SPACES`: the row the claim's mask missed) is the slash's, and joins nothing. Pure (fills the
+    page's band-box cache)."""
+    if page.slashes is None or not slash_rule_enabled():
+        return None
+    sl = page.slashes[y0:y1, xs0:xs1]
+    if not sl.any():
+        return None
+    from scipy import ndimage
+    rim = max(1, int(round(SLASH_RIM_SPACES * page.sp))) if SLASH_RIM_SPACES > 0 else 0
+    pad = max(2, int(round(0.5 * page.sp)))
+    H, W = page.band.shape
+    ya, yb, xa, xb = max(0, y0 - pad), min(H, y1 + pad), max(0, xs0 - pad), min(W, xs1 + pad)
+    big = page.slashes[ya:yb, xa:xb]
+    lab, n = ndimage.label(big, structure=np.ones((3, 3), dtype=bool))
+    blab = page.labels[ya:yb, xa:xb]
+    free = np.zeros_like(big)
+    # the slashes' own rim: one slash's edge row may touch the next piece of slash ink (two slashes stacked, or one slash cut in two by the stem)
+    reach = ndimage.binary_dilation(big, structure=np.ones((3, 3), dtype=bool), iterations=rim) if rim else big
+    for k in range(1, n + 1):
+        comp = lab == k
+        if not (comp[y0 - ya:y1 - ya, xs0 - xa:xs1 - xa]).any():
+            continue
+        near = ndimage.binary_dilation(comp, structure=np.ones((3, 3), dtype=bool))
+        touching = [int(v) for v in np.unique(blab[near]) if v]
+        joins = False
+        for b in touching:
+            by, bx = _band_box(page, b)
+            # the band component must lie wholly inside this window and on the slash's own rim; else it is band ink of its own (a beam running on)
+            if by.start < ya or by.stop > yb or bx.start < xa or bx.stop > xb:
+                joins = True
+                break
+            if ((blab == b) & ~reach).any():
+                joins = True
+                break
+        if not joins:
+            free |= comp
+    return free[y0 - ya:y1 - ya, xs0 - xa:xs1 - xa]
+
+
 def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px: Optional[float] = None) -> Dict[str, Any]:
     """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
     `end`: "top" (the tip is the top end: stem up) or "bottom"; `length_px`: the stroke's length (2.419: how far inward its beam may stand short of its
@@ -904,7 +975,13 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px
         # a letter is not a beam: ink held by a dynamic's or word's letters never counts as possible beam ink; ink held by a claim of unknown or beam-like
         # kind still does (rule 8)
         other = page.claimed if page.letters is None else (page.claimed & ~page.letters)
-        held = bool(other[y0:y1, xs0:xs1].any())
+        other = other[y0:y1, xs0:xs1]
+        slash_free = _slash_joins_nothing(page, y0, y1, xs0, xs1)
+        if slash_free is not None:
+            # 2.407 r6: a tremolo slash is not a beam (2.71): the slash's ink, crossing this one stem and touching no band, never counts as possible beam ink
+            other = other & ~slash_free
+            res["slash_at_tip"] = "not_a_beam" if slash_free.any() else "touches_a_band"
+        held = bool(other.any())
         if held and page.band_all is not None:
             # the claimed ink stands where a beam would: only if, read as band ink, it stacks at the tip as a beam does (a slur or a letter that
             # merely touches the stem is that mark's, and the tip is clean: 2.367's rule, here on the ink)
@@ -975,13 +1052,14 @@ NOT_BEFORE_THE_BEAM = ("head", "stem", "beam", "flag")
 WORD_OWNERS = ("word",)
 
 
-def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int], List[Sequence[float]], np.ndarray]:
+def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> Tuple[np.ndarray, Dict[str, int], List[Sequence[float]], np.ndarray, np.ndarray]:
     """Every page stroke an earlier page-wide claim names (`Q.CLAIMED_AREA` detail `page_strokes`), as page pixels: the stroke's own mask (the page map's
     reduced frame) brought back to page px. Owners in `NOT_BEFORE_THE_BEAM` are left out. A word claim that names no strokes gives its AREA (page px),
-    read by `letters_in_areas`. Returns (mask, {owner: strokes}, word areas)."""
+    read by `letters_in_areas`. Returns (mask, {owner: strokes}, word areas, letters' ink, tremolo slashes' ink (2.407 r6))."""
     from .record import Q, Scope
     out = np.zeros(shape, dtype=bool)
     letters = np.zeros(shape, dtype=bool)          # the ink of claims whose kind is known to be letters (`WORD_OWNERS`): a letter is not a beam
+    slashes = np.zeros(shape, dtype=bool)          # 2.407 r6: the ink of tremolo-slash claims (`SLASH_OWNERS`): a slash is not a beam
     by_owner: Dict[str, int] = {}
     seen = set()
     scale = float(getattr(page_map, "scale", 1.0) or 1.0)
@@ -1041,7 +1119,9 @@ def _claimed_mask(log: Any, sub: Any, page_map: Any, shape: Tuple[int, int]) -> 
             out[py0:py1, px0:px1] |= got
             if owner in WORD_OWNERS:
                 letters[py0:py1, px0:px1] |= got
-    return out, by_owner, words, letters
+            if owner in SLASH_OWNERS:
+                slashes[py0:py1, px0:px1] |= got
+    return out, by_owner, words, letters, slashes
 
 
 def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.ndarray:
@@ -1077,6 +1157,8 @@ def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
         out["short_of_end_sp"] = r["short_of_end_sp"]          # 2.419: the stroke ran this far past its beam (into a mark touching it)
     if r.get("own_end_sp") is not None:
         out["own_end_sp"] = r["own_end_sp"]                    # 2.407 r4: the stem's own stroke ended this far short of the stroke's end, at its beam
+    if r.get("slash_at_tip"):
+        out["slash_at_tip"] = r["slash_at_tip"]                # 2.407 r6: a tremolo slash's ink stood at the tip (not_a_beam | touches_a_band)
     return out
 
 
@@ -1126,7 +1208,7 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         log.abstain(sub, Q.PAGE_BEAM_INK, reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_MASK, note="no page canvas (page map off)")
         return None
     ink = canvas == 0
-    claimed, by_owner, word_areas, letters = _claimed_mask(log, sub, page_map, ink.shape)
+    claimed, by_owner, word_areas, letters, slashes = _claimed_mask(log, sub, page_map, ink.shape)
     if word_areas:
         la = letters_in_areas(ink, word_areas)
         claimed |= la
@@ -1135,12 +1217,12 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
     raw = (binary == 0) if binary is not None and getattr(binary, "shape", None) == ink.shape else None
     ends = stem_ends(log, cells, local)
     both = [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends]
-    page = prepare(ink, float(page_map.sp), claimed, letters=letters)
+    page = prepare(ink, float(page_map.sp), claimed, letters=letters, slashes=slashes)
     if raw is not None:
         # round 5: what stands as a beam on this page is read against the page's own beam thickness, measured first on the canvas as it stands; the render
         # then gives back the beams the eraser thinned on a line and keeps a line a beam only touches out of the band (`restore_on_lines`)
         t0 = measure_page(page, both).get("t") if both else None
-        page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0, letters=letters)
+        page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0, letters=letters, slashes=slashes)
     meas = measure_page(page, both)
     cache: Dict[Tuple[int, int, int, str], Dict[str, Any]] = {}
     bands: Dict[int, List[List[str]]] = {}
