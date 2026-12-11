@@ -117,10 +117,14 @@ def end_touches_its_note_enabled() -> bool:
 
 
 def touches_one_note(key: str, heads: Sequence[Dict[str, Any]], d: Dict[str, Any], side: str, sp: float,
-                     usable: Any = None) -> Optional[Tuple[float, Optional[str], Optional[str]]]:
+                     usable: Any = None, curve: Optional[str] = None,
+                     unread: Optional[Sequence[Dict[str, Any]]] = None) -> Optional[Tuple[float, Optional[str], Optional[str]]]:
     """ROADMAP 2.424: the end's ink touches the note whose head box is `key` -- the head's or its stem's ink within `INK_REACH_SPACES` (2.338's measured
     cut), a READ note (never `unread_member`) -- and no other note of the staff: every other note's head and stem ink stands beyond the cut AND at least the
-    binder's own `BIND_COLUMN_MARGIN_SPACES` farther. Returns `ink_reach`'s `(gap, how, member)` or None."""
+    binder's own `BIND_COLUMN_MARGIN_SPACES` farther. A chord whose member on the arc's own side (`curve`: a cap's notes are its top members, a cup's its
+    bottom ones -- page-facts, an arc is OVER its notes) is head-shaped ink nobody read (`unread`, the binder's own) touches a note nobody read: None
+    (measured, Litolff p10 staff 1/0: a cup at the stem ends of two-note chords whose lower heads were not read bound the TOP heads). Returns `ink_reach`'s
+    `(gap, how, member)` or None."""
     from . import arc_claim as AC
     pts = _end_points(d, side)
     r = ink_reach(key, heads, pts, sp, usable)
@@ -131,6 +135,11 @@ def touches_one_note(key: str, heads: Sequence[Dict[str, Any]], d: Dict[str, Any
     hd = by.get(key)
     if hd is None:
         return None
+    for u in unread or ():
+        if u.get("other_staff") or u.get("header") or abs(float(u["cx"]) - hd["cx"]) > AC.BIND_COLUMN_DX_WIDTHS * max(float(u.get("w") or 0.0), hd["w"]):
+            continue
+        if curve not in ("above", "below") or (curve == "above" and float(u["cy"]) < hd["cy"]) or (curve == "below" and float(u["cy"]) > hd["cy"]):
+            return None
     for k, h in by.items():
         if abs(h["cx"] - hd["cx"]) <= AC.BIND_COLUMN_DX_WIDTHS * max(h["w"], hd["w"]) or not ok(k):
             continue          # the note's own column (`ink_reach` measured it); a note nobody read is the unread-ink guard's, not this one's
@@ -824,7 +833,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                         touch = None
                         if end_touches_its_note_enabled() and not old_arc_written and not (by_ink or far_ink) \
                                 and not (piece_at_system_edge_enabled() and nothing_beyond(ex, sgn, heads, usable, unread, sp)):
-                            touch = touches_one_note(hd["key"], heads, d, s_, sp, usable)
+                            touch = touches_one_note(hd["key"], heads, d, s_, sp, usable, side, unread)
                         if touch is not None:
                             b[s_] = dict(b[s_], by_ink=True, touches=True, reach_spaces=round(touch[0], 3), reached=touch[1], reached_member=touch[2],
                                          was="end_far_beyond_head", beyond_spaces=round(beyond, 3))

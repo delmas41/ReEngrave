@@ -3,7 +3,8 @@ STAGED ADJUDICATE: `page_arc_bind.closest_binder` / `touches_one_note`, `ownersh
 
 Controls from REAL binder inputs (`data/arc_end_touches_2_424.json.gz`): each page of the 20261210-night record re-adjudicated alone (Litolff p4, p10, p11,
 p16, Brahms p19) and the binder's own arguments captured at the ends it refused `end_far_beyond_head`. Each gain fails OFF and passes ON; each keep is a
-refusal the rule must not touch: an end whose ink touches a chord member nobody read, an end whose traced ink stops 2.4 spaces short of any note, an end whose
+refusal the rule must not touch: a cup at the stem end of a chord whose lower member nobody read (Litolff p10: it bound the TOP head
+before this guard), an end whose ink touches a chord member nobody read, an end whose traced ink stops 2.4 spaces short of any note, an end whose
 ink touches two notes (Brahms p19), and a witnessed run whose box the old path already writes as the same tie (Litolff p10). The two runs 2.369 r2 measured
 being moved or withdrawn on a witnessed run (Litolff p5 run 58, p9 run 8) are replayed too: unchanged even with the old-path guard off.
 """
@@ -60,13 +61,14 @@ def test_an_end_whose_ink_touches_one_note_binds_it_on():
 
 
 def test_a_caller_that_does_not_say_the_old_path_writes_nothing_is_never_acted_on():
-    c = _calls()["gain_l10_end_at_stem"]
+    c = _calls()["gain_l16_tie_end_at_stem"]
     assert _bind(c, ON)[c["side"]].get("unbound") == "end_far_beyond_head"
     assert _bind(c, ON, old_arc_written=True)[c["side"]].get("unbound") == "end_far_beyond_head"
 
 
 def test_refusals_the_rule_must_not_touch():
-    for t in ("keep_l11_unread_member", "keep_l10_ink_stops_short", "keep_b19_touches_two_notes", "keep_l10_old_path_writes_same_tie"):
+    for t in ("keep_l10_unread_chord_member_on_the_arcs_side", "keep_l11_unread_member", "keep_l10_ink_stops_short", "keep_b19_touches_two_notes",
+              "keep_l10_old_path_writes_same_tie"):
         c = _calls()[t]
         s = c["side"]
         # with the old-path guard OFF too: the rule's own test refuses the first three; the fourth is refused by the guard alone
@@ -133,3 +135,12 @@ def test_ownership_tells_the_binder_whether_a_witness_box_is_written_by_the_old_
             seen.clear()
             OW.adjudicate_page_arc_binding(Ev(row, kinds))
         assert seen and all(v == want for v in seen), (env, want, seen)
+
+
+def test_the_unread_member_guard_is_what_refuses_the_p10_chord():
+    c = _calls()["keep_l10_unread_chord_member_on_the_arcs_side"]
+    us = c["usable"]
+    cand = _bind(c, OFF, old_arc_written=False)[c["side"]]["candidates"][0]
+    args = (cand, c["heads"], c["d"], c["side"], c["sp"], lambda k: us.get(k, True))
+    assert PB.touches_one_note(*args) is not None                                  # the ink does touch the read top head's stem ...
+    assert PB.touches_one_note(*args, curve="below", unread=c["unread"]) is None    # ... but the cup's own member, below it, nobody read
