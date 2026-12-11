@@ -173,6 +173,9 @@ OWN_EDGE_SLACK_PX = 1
 #: right at a beam's outer edge, ink that leaves the stem's own edges for at least this far (spaces) is another mark run on from it (the f's upright
 #: under Litolff's beams: 9-19 px against a 5-6 px stem from the first row past the beam); one row (a staff line's remnant, the beam's ragged edge) is not
 OWN_LEAVES_SPACES = 0.5
+#: ROADMAP 2.407 r5: the stem's own line is a stem only where it is at least this wide (spaces; Litolff's stems are 5-6 px = 0.3-0.4 sp; the cell's
+#: left-edge stroke, a barline the canvas carved, measures one pixel)
+OWN_STEM_MIN_WIDTH_SPACES = 0.15
 
 
 def enabled() -> bool:
@@ -474,20 +477,49 @@ def _own_end(page: Page, x0: int, x1: int, end_y: float, outward: int, length_px
     leaves_need = max(2, int(round(OWN_LEAVES_SPACES * sp)))
     last_beam: Optional[int] = None
     gap = leaves = 0
+    # 2.407 r5: `recent` -- the beam whose outer edge the stem's own stroke has run on past by less than half a space (a tip standing a row or two out
+    # past its beam: Litolff 2/0/1/5); `crossed` -- paper seen on the stem's own line since a beam: the stem has ended at that beam's edge
+    recent: Optional[int] = None
+    own_after = 0
+    crossed = False
+    stem_px = max(2, int(round(OWN_STEM_MIN_WIDTH_SPACES * sp)))    # a line narrower than a stem (a barline the canvas carved to a pixel) is not one
     y = y_mid                         # from the stem's body: the stroke's end may stand out past its beam, in the mark fused to it
     stop = old_tip + outward          # never past the walk's own tip
+
+    def _edge() -> Optional[int]:
+        e = last_beam if last_beam is not None else recent
+        return e if e is not None and (old_tip - e) * outward > 0 else None
+
     while 0 <= y < h and y != stop:
-        if _beam_at_stem(page, a, b, y, inward) or (last_beam is not None and leaves == 0 and _band_at_stem(page, a, b, y)):
-            last_beam, gap, leaves = y, 0, 0            # a beam the stem meets, or more band ink of its stack (a level, its ragged edge)
-        elif page.lines is not None and bool(page.lines[y, max(0, a - 1):b + 2].any()):
+        on_line = page.lines is not None and bool(page.lines[y, max(0, a - 1):b + 2].any())
+        if crossed:
+            # r5: PAST A BEAM A STEM CROSSES NO PAPER. Between the levels of its own stack the stem's stroke fills the gap; paper on its own line past a
+            # beam is where it ended. Beyond that paper only the stem's own stroke going on (a break in the scan) is still the stem; any other ink --
+            # a letter printed a hair off the beam (2/0/3/1 the "p", 2/0/1/5 the "ff"), or a letter fused into the beam's own band elsewhere
+            # (13/1/4/5 the "p") -- is another mark's, and the stem's end is the beam's edge
+            if not on_line:
+                run = _ink_run_at(page.ink[y], a - OWN_EDGE_SLACK_PX, b + OWN_EDGE_SLACK_PX)
+                if run is None:
+                    gap += 1
+                    if gap > gap_max:
+                        return _edge()
+                elif run[0] >= a - OWN_EDGE_SLACK_PX and run[1] <= b + OWN_EDGE_SLACK_PX:
+                    last_beam, recent, crossed, gap, leaves = None, None, False, 0, 0      # the stem's own stroke goes on across the break
+                else:
+                    return _edge()
+        elif _beam_at_stem(page, a, b, y, inward) or (last_beam is not None and leaves == 0 and _band_at_stem(page, a, b, y)):
+            last_beam, gap, leaves, recent = y, 0, 0, None   # a beam the stem meets, or more band ink of its stack (a level, its ragged edge)
+        elif on_line:
             pass                                         # the eraser took the line here (and a hair beside it): read through it
         else:
             run = _ink_run_at(page.ink[y], a, b)
             if run is None:
                 gap += 1
                 leaves = 0
-                if gap > gap_max:
-                    return None                         # paper: the stem (or the ink past its beam) ends here; the walk's tip stands
+                if (last_beam is not None or recent is not None) and b - a + 1 >= stem_px:
+                    crossed = True                       # r5: paper on the stem's own line just past its beam
+                elif gap > gap_max:
+                    return None                         # paper: the stem ends here; the walk's tip stands
             else:
                 gap = 0
                 own = run[0] >= a - OWN_EDGE_SLACK_PX and run[1] <= b + OWN_EDGE_SLACK_PX
@@ -495,13 +527,17 @@ def _own_end(page: Page, x0: int, x1: int, end_y: float, outward: int, length_px
                     if own:
                         # the stem's own stroke runs on past the band (the gap between two levels of its stack, or a band of another group it
                         # crosses): only ink leaving the stem AT the beam's edge is run on from it
-                        last_beam, leaves = None, 0
+                        last_beam, leaves, recent, own_after = None, 0, last_beam, 1
                     else:
                         leaves += 1
                         if leaves >= leaves_need:
                             # right at the beam's outer edge the ink leaves the stem's own width or line, row after row: another mark's. The end is
                             # the beam's edge -- only where the walk's tip stood out past it
                             return last_beam if (old_tip - last_beam) * outward > 0 else None
+                elif recent is not None:
+                    own_after += 1
+                    if not own or own_after >= leaves_need:
+                        recent = None                    # the stroke runs on (or something else meets it): no longer a tip just past its beam
         y += outward
     return None
 
