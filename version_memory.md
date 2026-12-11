@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-10 -- ROADMAP 2.418 `OMR_HOLLOW_HEAD_NEVER_A_QUARTER` landed ON
+
+STAGED ADJUDICATE (`rhythm.hollow_head_never_a_quarter_enabled`, `rhythm._hollow_head_never_a_quarter`, one-line rider in `unison_two`). Sean "Land both on" 2026-12-10. Unset now means ON; 0/false/no/off/empty disables. A head with white inside it is not written as a quarter on that alone: (a) a black-read box over own ink holding a slit, on a stem of its own with nothing read on it, is a blue half; (b) a hollow head whose stem is joined by ink is held a blue half. Litolff p5/6/8/11: 5 notes quarter -> blue half, red bars 63 -> 60, judged right->wrong 0, unwritten->wrong 0 (replay on the new index: right 65 -> 68, wrong 9 -> 6). Lane report `out/lane-report/2.418-r2/` (work/ bulk left out).
+
 ## 2026-12-10 -- ROADMAP 2.414 `OMR_FILLED_HEAD_NEVER_A_HALF` landed ON
 
 STAGED ADJUDICATE (`rhythm.filled_head_never_a_half_enabled`, `rhythm._paper_beside_the_head`, `stem_value`). Sean "Land on" 2026-12-10. Unset now means ON; 0/false/no/off/empty disables. A head filled with ink is never written a half: a box much wider than a head with non-hollow own ink is paper, not white; a blue hollow guess never outvotes a filled head on its stem. Litolff p1+p2 red bars 18 -> 15, judged right->wrong 0 of 210. Lane report `out/lane-report/2.414r2/` (work/ bulk left out).
