@@ -144,3 +144,15 @@ def test_the_unread_member_guard_is_what_refuses_the_p10_chord():
     args = (cand, c["heads"], c["d"], c["side"], c["sp"], lambda k: us.get(k, True))
     assert PB.touches_one_note(*args) is not None                                  # the ink does touch the read top head's stem ...
     assert PB.touches_one_note(*args, curve="below", unread=c["unread"]) is None    # ... but the cup's own member, below it, nobody read
+
+
+def test_2_338s_two_lost_arcs_one_run_through_a_slur_and_a_tie_stay_with_the_old_path():
+    """Brahms p4 staff 1/3 bar 1 (2.338's unexplained "tie and slur lost", its run 30; run 22 on 20261210-night): ONE traced run carries a slur into the
+    note `4/1/3/1/1` and the tie out of it to `4/1/3/1/3`; its boxes are written by the old path as that slur and that tie. Bound by ink as one arc
+    (2.338's flag, or this rule without its guard) it becomes one slur `0/26 -> 1/3` and REPLACES both. The guard (a box the old path writes) keeps them."""
+    c = _calls()["keep_b4_two_arcs_in_one_run_old_path_writes_both"]
+    assert c["old_written"] is True
+    unguarded = _bind(c, ON, old_arc_written=False)
+    assert unguarded["left"].get("head") == "glyph/4/1/3/0/26" and unguarded["right"].get("head") == "glyph/4/1/3/1/3"   # the control can fail
+    guarded = _bind(c, ON, old_arc_written=True)
+    assert guarded["left"].get("unbound") == "end_far_beyond_head" and guarded == _bind(c, OFF, old_arc_written=True)
