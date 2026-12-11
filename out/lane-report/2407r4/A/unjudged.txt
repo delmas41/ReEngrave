@@ -1,0 +1,79 @@
+litolff p2 2/0/1/5  beam lost begin
+litolff p2 2/0/1/5  beam lost continue
+litolff p2 2/0/1/5  beam lost end
+litolff p2 2/0/1/5  flag gained eighth
+litolff p2 2/0/1/5  flag gained eighth
+litolff p2 2/0/1/5  flag gained eighth
+litolff p2 2/0/3/1  accidental lost natural
+litolff p2 2/0/3/1  accidental lost natural
+litolff p2 2/0/3/1  blue gained guessed
+litolff p2 2/0/3/1  blue gained guessed
+litolff p2 2/0/3/1  blue gained guessed
+litolff p2 2/0/3/1  blue gained guessed
+litolff p2 2/0/3/1  words gained unread
+litolff p2 2/0/3/1  words gained unread
+litolff p2 2/0/9/1  blue gained guessed
+litolff p2 2/0/9/1  flag lost eighth
+litolff p2 2/0/9/1  note lost eighth
+litolff p2 2/0/10/1  beam lost continue
+litolff p2 2/0/10/1  flag gained eighth
+litolff p2 2/0/10/1  words lost unread note
+litolff p2 2/1/4/14  words gained unread note
+litolff p2 2/1/7/11  blue lost guessed
+litolff p2 2/1/9/4  accidental lost natural
+litolff p2 2/1/9/4  beam lost end
+litolff p2 2/1/9/4  blue gained guessed
+litolff p2 2/1/9/4  blue gained guessed
+litolff p2 2/1/9/4  note lost eighth
+litolff p13 13/0/1/8  accidental gained natural
+litolff p13 13/0/1/8  beam lost continue
+litolff p13 13/0/1/8  beam gained continue
+litolff p13 13/0/1/8  blue lost guessed
+litolff p13 13/0/1/8  blue gained guessed
+litolff p13 13/0/1/8  blue gained guessed
+litolff p13 13/0/1/8  blue lost guessed
+litolff p13 13/0/1/8  blue lost guessed
+litolff p13 13/0/1/8  blue lost guessed
+litolff p13 13/0/1/8  blue lost guessed
+litolff p13 13/0/1/8  flag lost eighth
+litolff p13 13/0/1/8  flag gained eighth
+litolff p13 13/0/1/8  flag gained eighth
+litolff p13 13/0/1/8  flag lost eighth
+litolff p13 13/0/1/8  note lost eighth
+litolff p13 13/0/1/8  note gained eighth
+litolff p13 13/0/1/8  note gained quarter
+litolff p13 13/0/1/8  note gained quarter
+litolff p13 13/0/1/8  words lost unread
+litolff p13 13/0/3/1  blue gained guessed
+litolff p13 13/0/3/1  flag gained eighth
+litolff p13 13/0/3/1  flag changed eighth (was 16th)
+litolff p13 13/0/3/1  note gained eighth
+litolff p13 13/0/3/1  value changed eighth (was 16th)
+litolff p13 13/0/10/5  beam gained begin
+litolff p13 13/0/10/5  beam lost end
+litolff p13 13/0/10/5  beam changed end (was begin)
+litolff p13 13/0/10/5  blue lost guessed
+litolff p13 13/0/10/5  flag gained eighth
+litolff p13 13/0/10/5  note lost eighth
+litolff p13 13/0/10/5  note gained eighth
+litolff p13 13/0/10/5  value changed eighth (was quarter)
+litolff p13 13/1/2/5  beam changed continue (was end)
+litolff p13 13/1/2/5  beam gained end
+litolff p13 13/1/2/5  note gained eighth
+litolff p13 13/1/2/5  tuplet gained 3:2
+litolff p13 13/1/8/8  blue gained guessed
+litolff p13 13/1/8/8  blue lost guessed
+litolff p13 13/1/8/8  blue lost guessed
+litolff p13 13/1/8/8  blue lost guessed
+litolff p13 13/1/8/8  blue lost guessed
+litolff p13 13/1/8/8  flag gained eighth
+litolff p13 13/1/8/8  note gained eighth
+litolff p13 13/1/8/8  words lost unread
+litolff p16 16/1/3/2  beam gained continue
+litolff p16 16/1/3/2  note gained eighth
+litolff p16 16/1/3/2  words lost unread note
+litolff p16 16/1/10/6  blue lost guessed
+litolff p16 16/1/10/6  flag gained eighth
+litolff p16 16/1/10/6  flag changed eighth (was 16th)
+litolff p16 16/1/10/6  value changed eighth (was quarter)
+litolff p16 16/1/10/6  value changed eighth (was 16th)
