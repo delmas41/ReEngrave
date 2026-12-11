@@ -194,6 +194,9 @@ SLASH_ENV = "OMR_TREMOLO_SLASH_IS_NOT_A_BEAM"
 #: owners whose page-wide claim holds a tremolo slash (`page_tremolo.OWNER`): the slash finder (2.71 / 2.276) files it only for ink that crosses one stem
 #: on both sides and runs into no other stem's ink
 SLASH_OWNERS = ("tremolo",)
+#: the slash's own edge (2.407 r6): band ink lying wholly within this far of the slash's claimed ink is the slash's own rim, which the claim's stroke mask
+#: (filed in the page map's reduced frame, brought back to page px) missed by a row -- never a beam running on from it. OURS (Brahms p15: 1 px).
+SLASH_RIM_SPACES = 0.1
 
 
 def slash_rule_enabled() -> bool:
@@ -237,6 +240,7 @@ class Page:
     slashes: Optional[np.ndarray] = field(default=None, repr=False)     # 2.407 r6: the claimed ink a tremolo slash holds (a slash is not a beam)
     floor_px: Optional[float] = None                                    # the thinnest ink that stands as a beam on this page
     line_px: Optional[float] = None                                     # 2.419: the page's staff-line thickness (bare line runs of the render)
+    band_boxes: Optional[list] = field(default=None, repr=False)       # 2.407 r6: each band component's slice (`labels`), filled when first asked
 
 
 def staff_line_thickness(raw: np.ndarray, lines: np.ndarray) -> Optional[float]:
@@ -881,25 +885,55 @@ def _beam_short_of_end(page: Page, x0: float, x1: float, tip: int, inward: int, 
     return None
 
 
+def _band_box(page: Page, lab: int):
+    """The page-px slice pair of band component `lab` (`page.labels`), found once per page."""
+    if page.band_boxes is None:
+        from scipy import ndimage
+        page.band_boxes = ndimage.find_objects(page.labels, max_label=page.n_bands)
+    return page.band_boxes[lab - 1]
+
+
 def _slash_joins_nothing(page: Page, y0: int, y1: int, xs0: int, xs1: int) -> Optional[np.ndarray]:
     """ROADMAP 2.407 r6 (flag `OMR_TREMOLO_SLASH_IS_NOT_A_BEAM`): the tremolo-slash ink in the tip window [y0:y1, xs0:xs1] that is known NOT to be a beam,
     as a window-local mask; None where the rule is off or no slash ink stands there. A slash crosses one stem and joins no other (2.71): the claim the
-    slash finder filed already says so; on the ink, slash ink that touches unclaimed band ink (a beam running on from it) is NOT taken out -- a beam
-    with a slash on it keeps its beam, and a beam piece the finder claimed by mistake stays "cannot tell" (rule 8). Pure."""
+    slash finder filed already says so. On the ink: a slash whose claimed ink touches band ink reaching beyond the slash's own edge (a beam running on
+    from it) is NOT taken out -- a beam with a slash on it keeps its beam, and a beam piece the finder claimed by mistake stays "cannot tell" (rule 8).
+    Band ink lying wholly on the slashes' own rim (`SLASH_RIM_SPACES`: the row the claim's mask missed) is the slash's, and joins nothing. Pure (fills the
+    page's band-box cache)."""
     if page.slashes is None or not slash_rule_enabled():
         return None
     sl = page.slashes[y0:y1, xs0:xs1]
     if not sl.any():
         return None
     from scipy import ndimage
+    rim = max(1, int(round(SLASH_RIM_SPACES * page.sp))) if SLASH_RIM_SPACES > 0 else 0
     pad = max(2, int(round(0.5 * page.sp)))
     H, W = page.band.shape
     ya, yb, xa, xb = max(0, y0 - pad), min(H, y1 + pad), max(0, xs0 - pad), min(W, xs1 + pad)
     big = page.slashes[ya:yb, xa:xb]
     lab, n = ndimage.label(big, structure=np.ones((3, 3), dtype=bool))
-    near = ndimage.binary_dilation(page.band[ya:yb, xa:xb], structure=np.ones((3, 3), dtype=bool))
-    touching = set(int(v) for v in np.unique(lab[near & big]) if v)
-    free = big & ~np.isin(lab, list(touching)) if touching else big
+    blab = page.labels[ya:yb, xa:xb]
+    free = np.zeros_like(big)
+    # the slashes' own rim: one slash's edge row may touch the next piece of slash ink (two slashes stacked, or one slash cut in two by the stem)
+    reach = ndimage.binary_dilation(big, structure=np.ones((3, 3), dtype=bool), iterations=rim) if rim else big
+    for k in range(1, n + 1):
+        comp = lab == k
+        if not (comp[y0 - ya:y1 - ya, xs0 - xa:xs1 - xa]).any():
+            continue
+        near = ndimage.binary_dilation(comp, structure=np.ones((3, 3), dtype=bool))
+        touching = [int(v) for v in np.unique(blab[near]) if v]
+        joins = False
+        for b in touching:
+            by, bx = _band_box(page, b)
+            # the band component must lie wholly inside this window and on the slash's own rim; else it is band ink of its own (a beam running on)
+            if by.start < ya or by.stop > yb or bx.start < xa or bx.stop > xb:
+                joins = True
+                break
+            if ((blab == b) & ~reach).any():
+                joins = True
+                break
+        if not joins:
+            free |= comp
     return free[y0 - ya:y1 - ya, xs0 - xa:xs1 - xa]
 
 

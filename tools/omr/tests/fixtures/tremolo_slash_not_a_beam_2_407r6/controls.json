@@ -1,0 +1,301 @@
+{
+ "what": "Dev only (ROADMAP 2.407 r6): real-pixel controls for `tools/omr/tests/test_tremolo_slash_not_a_beam_2_407r6.py`.",
+ "page_measure": {
+  "t": 0.618,
+  "p": 0.909,
+  "t0": 0.618
+ },
+ "sp": 27.5,
+ "cases": [
+  {
+   "name": "slash_15_1_9_4_8",
+   "page": 15,
+   "stem": "glyph/15/1/9/4/375014",
+   "end": "top",
+   "who": "P11 bar 297 glyph/15/1/9/4/8, lost on 20261210-night: a dotted quarter in the strings, two tremolo slashes across its stem and no beam (agent's look at the render, out/print/2407-tremolo/); render crop out/print/2407-tremolo/r6_render_15_1_9_4.png",
+   "truth": 0,
+   "origin": [
+    2140,
+    6049
+   ],
+   "shape": [
+    337,
+    449
+   ],
+   "stem_x": [
+    220.7249999999999,
+    229.25
+   ],
+   "end_y": 110.47500000000036,
+   "length_px": 116.875,
+   "night_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 1,
+    "why": "claimed_ink_at_tip",
+    "tip_y": 109
+   }
+  },
+  {
+   "name": "slash_15_1_9_5_1",
+   "page": 15,
+   "stem": "glyph/15/1/9/5/375007",
+   "end": "top",
+   "who": "glyph/15/1/9/5/1, lost on 20261210-night: a dotted quarter in the strings, two tremolo slashes across its stem and no beam (agent's look at the render, out/print/2407-tremolo/)",
+   "truth": 0,
+   "origin": [
+    2483,
+    6020
+   ],
+   "shape": [
+    325,
+    451
+   ],
+   "stem_x": [
+    220.625,
+    231.07499999999982
+   ],
+   "end_y": 110.05000000000018,
+   "length_px": 105.05000000000018,
+   "night_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 1,
+    "why": "claimed_ink_at_tip",
+    "tip_y": 109
+   }
+  },
+  {
+   "name": "slash_15_1_10_3_1",
+   "page": 15,
+   "stem": "glyph/15/1/10/3/375053",
+   "end": "top",
+   "who": "glyph/15/1/10/3/1, lost on 20261210-night: a dotted quarter in the strings, two tremolo slashes across its stem and no beam (agent's look at the render, out/print/2407-tremolo/)",
+   "truth": 0,
+   "origin": [
+    1971,
+    6306
+   ],
+   "shape": [
+    327,
+    447
+   ],
+   "stem_x": [
+    220.7249999999999,
+    227.5999999999999
+   ],
+   "end_y": 110.60000000000036,
+   "length_px": 106.42499999999927,
+   "night_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 1,
+    "why": "claimed_ink_at_tip",
+    "tip_y": 108
+   }
+  },
+  {
+   "name": "slash_15_1_10_9_down",
+   "page": 15,
+   "stem": "glyph/15/1/10/9/375010",
+   "end": "bottom",
+   "who": "a stem DOWN on staff 10: a dotted quarter in the strings, two tremolo slashes across its stem and no beam (agent's look at the render, out/print/2407-tremolo/)",
+   "truth": 0,
+   "origin": [
+    4045,
+    6309
+   ],
+   "shape": [
+    327,
+    448
+   ],
+   "stem_x": [
+    220.0,
+    228.52499999999964
+   ],
+   "end_y": 217.60000000000036,
+   "length_px": 106.70000000000073,
+   "night_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 1,
+    "why": "claimed_ink_at_tip",
+    "tip_y": 217
+   }
+  },
+  {
+   "name": "keep_slash_half_unclaimed_15_1_10_11",
+   "page": 15,
+   "stem": "glyph/15/1/10/11/375005",
+   "end": "bottom",
+   "who": "a slashed stem whose upper slash the tremolo claim holds only in part (4 rows of the slash left as band ink): stays 'cannot tell' (rule 8; render crop out/print/2407-tremolo/r6_render_15_1_10_11.png)",
+   "truth": null,
+   "origin": [
+    4941,
+    6285
+   ],
+   "shape": [
+    339,
+    447
+   ],
+   "stem_x": [
+    220.375,
+    227.25
+   ],
+   "end_y": 229.5,
+   "length_px": 118.52499999999964,
+   "night_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 1,
+    "why": "claimed_ink_at_tip",
+    "tip_y": 228
+   }
+  },
+  {
+   "name": "keep_beam_15_0_6_0_a",
+   "page": 15,
+   "stem": "glyph/15/0/6/0/375027",
+   "end": "top",
+   "who": "a three-note beamed group, first stem: one beam (agent's look; no slash)",
+   "truth": 1,
+   "origin": [
+    1015,
+    1906
+   ],
+   "shape": [
+    319,
+    449
+   ],
+   "stem_x": [
+    220.5849609375,
+    229.103515625
+   ],
+   "end_y": 110.1015625,
+   "length_px": 99.125,
+   "night_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 109
+   }
+  },
+  {
+   "name": "keep_beam_15_0_6_0_b",
+   "page": 15,
+   "stem": "glyph/15/0/6/0/375030",
+   "end": "top",
+   "who": "the same group, middle stem: one beam",
+   "truth": 1,
+   "origin": [
+    1092,
+    1904
+   ],
+   "shape": [
+    321,
+    447
+   ],
+   "stem_x": [
+    220.251953125,
+    227.2216796875
+   ],
+   "end_y": 110.552734375,
+   "length_px": 100.673828125,
+   "night_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 109
+   }
+  },
+  {
+   "name": "keep_beam_15_0_6_0_c",
+   "page": 15,
+   "stem": "glyph/15/0/6/0/375032",
+   "end": "top",
+   "who": "the same group, last stem: one beam",
+   "truth": 1,
+   "origin": [
+    1163,
+    1904
+   ],
+   "shape": [
+    324,
+    448
+   ],
+   "stem_x": [
+    220.11083984375,
+    228.62939453125
+   ],
+   "end_y": 110.552734375,
+   "length_px": 104.15869140625,
+   "night_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 109
+   }
+  },
+  {
+   "name": "keep_two_beams_15_0_2_4",
+   "page": 15,
+   "stem": "glyph/15/0/2/4/375007",
+   "end": "bottom",
+   "who": "a stem down with two beams (agent's look; no slash)",
+   "truth": 2,
+   "origin": [
+    2864,
+    937
+   ],
+   "shape": [
+    297,
+    450
+   ],
+   "stem_x": [
+    220.42749999999978,
+    230.7824999999998
+   ],
+   "end_y": 187.4375,
+   "length_px": 76.57249999999999,
+   "night_record": {
+    "state": "read",
+    "certain": 2,
+    "possible": 2,
+    "why": "",
+    "tip_y": 186
+   }
+  },
+  {
+   "name": "keep_other_claim_15_0_3_1",
+   "page": 15,
+   "stem": "glyph/15/0/3/1/375005",
+   "end": "top",
+   "who": "claimed ink of another kind at a tip (no slash): stays as it was",
+   "truth": null,
+   "origin": [
+    1280,
+    1182
+   ],
+   "shape": [
+    302,
+    452
+   ],
+   "stem_x": [
+    220.3499999999999,
+    232.45000000000005
+   ],
+   "end_y": 110.15000000000009,
+   "length_px": 82.5,
+   "night_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 1,
+    "why": "claimed_ink_at_tip",
+    "tip_y": 50
+   }
+  }
+ ]
+}
