@@ -156,3 +156,23 @@ system's edge; the other end keeps its note. Never moves a bound end. Controls (
   natural, Ob far-side staff, Litolff's 2 `nearer_note_on_another_staff` and the 4-sp window are other causes, untouched.
 - NOT VERIFIED: Litolff (no consecutive real case the rule acts on in the sample; probe of p16 changed nothing); the whole movement; the Clarinet slur's
   START note is the binder's existing binding, checked only by eye on a dense crop.
+
+# ROADMAP 2.425: of two stacked arcs at a system break the nearer is the tie (STAGED EXPORT) -- SIZED, NOT BUILT
+Branch `lane-2.425`, read on main a70db3fa4 (2.422 landed ON). Scripts `2425_ambiguous.py` (spies `pair_by_height` under the real export of the
+20261210-night record, pages = sample's counted pages) and `2425_crops.py`; crops `out/print/2425-arcs/` (print only, nothing drawn).
+
+## Count (20261210-night records, record read OFF for 2.422 as the night ran it)
+- Brahms `arc_across_systems_ambiguous` 5 (reproduced), Litolff 1 group that is NOT a stack (two right pieces, one left: the upper has no pickup).
+- The 5 are: p4->p5 staff 3 (one right below, two lefts above: shapes differ, not a stack; 2.422 ON joins the Fagott tie), p4->p5 staff 11 (2+2, all
+  above, within 1.5 sp), p19 staff 5 (3 rights, 2 lefts: counts differ below). 2.422 ON adds Flute p4->p5 (2+2 above, the one 2.422 left).
+- On the print every one is a real stack (tie nested under or over a slur, crops brahms_p4p5_st0/st11, brahms_p19_st5).
+- Buildable by the brief's rule (same count each side, same shape, order clear): Flute p4->p5 and staff 11 p4->p5 = 2 groups, 4 arcs, one plate.
+  p19 staff 5 is excluded by the rule itself (below: 2 pieces leave, 1 picks up -- never pair when counts differ).
+- Litolff: none. Fewer than ~5 real cases in the sample, so the brief says stop: nothing built, no flag, no page read.
+
+## Cause and lesson
+The 2-sp height cut in `pair_by_height` is right for one arc per side but cannot tell a tie from the slur over it when both sit within 2 sp;
+nearer-to-the-notes is a page fact (page-facts) that the join never asked. It is a small, real, one-plate gap (4 arcs of 262 not written on Brahms);
+the cost-benefit is below the bar Sean set for a lane. Lesson: size a leftover from a landed lane on the landed tree before claiming it.
+NOT VERIFIED: ON-tree count of the full sample (the ON mini-record covers p4 p5 p8 p25 only); the whole movement (more such stacks likely on
+unsampled pages); p4 staff 11 instrument name.
