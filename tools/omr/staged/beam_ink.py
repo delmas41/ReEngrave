@@ -189,7 +189,7 @@ OWN_NO_PAPER_PAST_THE_BEAM = True
 
 # ROADMAP 2.407 r6 (Sean 2026-12-11 "Start 1 and 2 now"; page-facts 2.71, Sean 2026-10-09: a tremolo slash is thick, angled, crossing BOTH sides of ONE
 # stem, connected to no other note; a beam joins other notes' stems; a slash never shortens the written value). A TREMOLO SLASH IS NOT A BEAM.
-#: the switch (built OFF: unset = OFF; 1/true/yes/on turns it on)
+#: the switch (landed ON 2026-12-11: unset = ON; 0/false/no/off/empty disables)
 SLASH_ENV = "OMR_TREMOLO_SLASH_IS_NOT_A_BEAM"
 #: owners whose page-wide claim holds a tremolo slash (`page_tremolo.OWNER`): the slash finder (2.71 / 2.276) files it only for ink that crosses one stem
 #: on both sides and runs into no other stem's ink
@@ -200,8 +200,8 @@ SLASH_RIM_SPACES = 0.1
 
 
 def slash_rule_enabled() -> bool:
-    """`OMR_TREMOLO_SLASH_IS_NOT_A_BEAM` (ROADMAP 2.407 r6), built OFF (unset = OFF)."""
-    return os.environ.get(SLASH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TREMOLO_SLASH_IS_NOT_A_BEAM` (ROADMAP 2.407 r6), default ON (landed 2026-12-11, Sean "Land it"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(SLASH_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def enabled() -> bool:

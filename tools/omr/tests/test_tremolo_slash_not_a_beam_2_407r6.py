@@ -39,7 +39,7 @@ def read(c, monkeypatch, rule=True):
     if rule:
         monkeypatch.setenv(BI.SLASH_ENV, "1")
     else:
-        monkeypatch.delenv(BI.SLASH_ENV, raising=False)
+        monkeypatch.setenv(BI.SLASH_ENV, "0")
     pm = DOC["page_measure"]
     page = BI.prepare(_arr(c, "ink"), DOC["sp"], claimed=_arr(c, "claimed"), raw=_arr(c, "raw"), t=pm["t0"], letters=_arr(c, "letters"),
                       slashes=_arr(c, "slashes"))
@@ -55,9 +55,12 @@ def test_the_fixture_holds_both_kinds():
     assert "slash_15_1_9_4_8" in FIXED and len(FIXED) >= 3 and len(KEPT) >= 4
 
 
-def test_the_switch_is_built_off(monkeypatch):
+def test_the_switch_is_default_on(monkeypatch):
     monkeypatch.delenv(BI.SLASH_ENV, raising=False)
-    assert not BI.slash_rule_enabled()
+    assert BI.slash_rule_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(BI.SLASH_ENV, off)
+        assert not BI.slash_rule_enabled()
     monkeypatch.setenv(BI.SLASH_ENV, "1")
     assert BI.slash_rule_enabled()
 

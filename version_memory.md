@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-11 -- ROADMAP 2.407 round 6 (`OMR_TREMOLO_SLASH_IS_NOT_A_BEAM`) landed ON
+
+STAGED GATHER (`beam_ink.slash_rule_enabled`, `beam_ink._slash_joins_nothing`). Sean "Land it and start the arcs build" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A tremolo slash crosses one stem and joins no other, so slash ink at a stem tip with no beam there is no longer read as "cannot tell"; the note's value stays with its head and dots (33 dotted quarters back on Brahms 11/15/16, Litolff unchanged, judged right->wrong 0). `test_tremolo_slash_not_a_beam_2_407r6.py` now pins default ON and sets the flag 0 for its OFF arm; `docs/flags-2026-09.md` rows updated. Gate: fast tier on the merged tree only.
+
 ## 2026-12-10 -- ROADMAP 2.419 + 2.407 (`OMR_BEAMS_READ_ON_THE_PAGE`, `OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK`) landed ON
 
 STAGED GATHER (`beam_ink.enabled`, `word_ink.letter_ink_enabled`; `beam_ink.py`, `page_beams.py`, `beam_strokes.py`, `word_ink.py`, `gather.py`, `adjudicators/beam_piece_ink.py`). Sean "Read one Brahms page then land the run full regather" 2026-12-10. Unset now means ON; 0/false/no/off/empty disables. Beams are read once on the page from their ink: a beam is told from a staff line by its thickness, its length and its stems; a dynamic holds its letters by ink; a stem's end is found on its own ink and past a beam crosses no paper (`OWN_NO_PAPER_PAST_THE_BEAM` is a module test switch, not a flag). Reads: Litolff p2+13+16 red bars 49 -> 48, notes not written 1008 -> 1003, beams +5 -4 ~3; Brahms p2 red bars 23 -> 22, notes not written 933 -> 930. Judged right->wrong 0, unwritten->wrong 0 (replayed on the saved mini-records). Landing measured nothing new; the full regather is the overnight's.
