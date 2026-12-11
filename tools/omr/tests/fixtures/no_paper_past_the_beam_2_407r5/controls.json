@@ -1,0 +1,277 @@
+{
+ "what": "Dev only (ROADMAP 2.407 r5): real-pixel controls for `tools/omr/tests/test_no_paper_past_the_beam_2_407r5.py`.",
+ "cases": [
+  {
+   "name": "group_2_0_1_5_mid",
+   "page": 2,
+   "stem": "glyph/2/0/1/5/375030",
+   "end": "bottom",
+   "who": "r4 lost beamed group 2/0/1/5 (three eighths written flagged): the middle down stem, an ff's hook a hair under the beam's corner; one beam on the print",
+   "truth": 1,
+   "origin": [
+    1020,
+    466
+   ],
+   "shape": [
+    188,
+    257
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "stem_x": [
+    126.99250000000006,
+    131.875
+   ],
+   "end_y": 125.36750000000006,
+   "length_px": 62.055000000000064,
+   "r4_record": {
+    "state": "narrowed",
+    "certain": 0,
+    "possible": 2,
+    "why": "band_joins_one_stem",
+    "tip_y": 168
+   }
+  },
+  {
+   "name": "group_2_0_1_5_left",
+   "page": 2,
+   "stem": "glyph/2/0/1/5/375010",
+   "end": "bottom",
+   "who": "the same group's first down stem: its beam, read either way",
+   "truth": 1,
+   "origin": [
+    996,
+    464
+   ],
+   "shape": [
+    190,
+    259
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "stem_x": [
+    126.2650000000001,
+    133.19499999999994
+   ],
+   "end_y": 127.36750000000006,
+   "length_px": 64.10250000000008,
+   "r4_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 126
+   }
+  },
+  {
+   "name": "group_2_0_1_5_right",
+   "page": 2,
+   "stem": "glyph/2/0/1/5/375036",
+   "end": "bottom",
+   "who": "the same group's last down stem: its beam, read either way",
+   "truth": 1,
+   "origin": [
+    1048,
+    464
+   ],
+   "shape": [
+    188,
+    259
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "stem_x": [
+    126.55500000000006,
+    133.4849999999999
+   ],
+   "end_y": 125.32000000000005,
+   "length_px": 62.055000000000064,
+   "r4_record": {
+    "state": "read",
+    "certain": 1,
+    "possible": 1,
+    "why": "",
+    "tip_y": 125
+   }
+  },
+  {
+   "name": "judged_2_0_3_1_0",
+   "page": 2,
+   "stem": "glyph/2/0/3/1/375024",
+   "end": "top",
+   "who": "Sean rhythm-leftovers-review glyph/2/0/3/1/0: Eighth (r4 judged right->narrowed; a p's bowl two rows over the beam)",
+   "truth": 1,
+   "origin": [
+    531,
+    735
+   ],
+   "shape": [
+    174,
+    256
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "stem_x": [
+    126.32000000000005,
+    130.25750000000005
+   ],
+   "end_y": 63.07000000000005,
+   "length_px": 48.194999999999936,
+   "r4_record": {
+    "state": "read",
+    "certain": 2,
+    "possible": 2,
+    "why": "",
+    "tip_y": 0
+   }
+  },
+  {
+   "name": "p_fused_13_1_4_5",
+   "page": 13,
+   "stem": "glyph/13/1/4/5/375006",
+   "end": "bottom",
+   "who": "agent's look at the print: one beam on a staff line, a p fused into the beam's band past the stem (not judged)",
+   "truth": 1,
+   "origin": [
+    1027,
+    2672
+   ],
+   "shape": [
+    186,
+    258
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.50749999999994,
+    132.49250000000006
+   ],
+   "end_y": 123.86749999999984,
+   "length_px": 60.00749999999971,
+   "r4_record": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip",
+    "tip_y": 157
+   }
+  },
+  {
+   "name": "keep_13_0_1_3",
+   "page": 13,
+   "stem": "glyph/13/0/1/3/375002",
+   "end": "top",
+   "who": "a sloped beam's edge: the tip moves along it, the two beams it reads stay (not judged)",
+   "truth": 2,
+   "origin": [
+    850,
+    544
+   ],
+   "shape": [
+    198,
+    260
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.30499999999995,
+    134.05499999999995
+   ],
+   "end_y": 63.610000000000014,
+   "length_px": 71.76499999999999,
+   "r4_record": {
+    "state": "read",
+    "certain": 2,
+    "possible": 2,
+    "why": "",
+    "tip_y": 57
+   }
+  },
+  {
+   "name": "keep_narrowed_13_0_1_1",
+   "page": 13,
+   "stem": "glyph/13/0/1/1/375011",
+   "end": "top",
+   "who": "a reading open between one and two beams that stays open (not judged)",
+   "truth": null,
+   "origin": [
+    601,
+    497
+   ],
+   "shape": [
+    188,
+    261
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 0.952
+   },
+   "stem_x": [
+    126.36000000000001,
+    135.97000000000003
+   ],
+   "end_y": 63.180000000000064,
+   "length_px": 62.0,
+   "r4_record": {
+    "state": "narrowed",
+    "certain": 1,
+    "possible": 2,
+    "why": "open",
+    "tip_y": 56
+   }
+  },
+  {
+   "name": "barline_2_0_8_4",
+   "page": 2,
+   "stem": "glyph/2/0/8/4/375000",
+   "end": "bottom",
+   "who": "the cell's left-edge stroke, a barline the canvas carved to a pixel: its end never moves",
+   "truth": null,
+   "origin": [
+    853,
+    1458
+   ],
+   "shape": [
+    317,
+    258
+   ],
+   "sp": 15.75,
+   "page_measure": {
+    "t": 0.635,
+    "p": 1.016
+   },
+   "stem_x": [
+    126.0,
+    132.08000000000004
+   ],
+   "end_y": 254.03999999999996,
+   "length_px": 191.03999999999996,
+   "r4_record": {
+    "state": "read",
+    "certain": 0,
+    "possible": 0,
+    "why": "no_band_at_tip",
+    "tip_y": 254
+   }
+  }
+ ]
+}

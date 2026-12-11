@@ -58,6 +58,13 @@ another mark's: the end is the beam's edge. Paper, the stem's own stroke, or one
 too short to measure (< 2 sp) leaves it to 2.419's reach. ONE walk: `_tip` -> `_own_end` -> `_beam_short_of_end` in `read_end`; 2.408's separate walk
 (`OMR_STEM_TIP_ENDS_AT_ITS_BEAM`, keyed on claimed ink against the stem) not taken.
 
+ROADMAP 2.407 r5 (Sean 2026-12-10 "Start round 5") -- PAST A BEAM A STEM CROSSES NO PAPER. Cause (print + r4 ON record): r4's lost beamed group 2/0/1/5 and
+Sean's judged eighth 2/0/3/1/0 are not the export's: the walk crossed one or two rows of paper past the beam into a letter (an ff's hook under the beam's
+corner, reached by a column beside the stem's line; a p's bowl over the beam, taken as the stack's next level), read a one-stem band or two beams there, and
+the head's narrowing then emptied its beam ink so the export broke the group. Between the levels of its own stack the stem's stroke fills the gap, so paper
+on the stem's own line just past a beam is where the stem ended (`_own_end`: `crossed`); only the stem's own stroke going on across a scan break is still
+the stem. Same walk, same flag; `OWN_NO_PAPER_PAST_THE_BEAM` off is r4's walk exactly.
+
 CONVENTION ASSUMED: beams of one plate share one thickness and one level pitch (Gould: 0.5 sp thick, 0.25 sp apart); a beam is straight. WHAT WOULD
 FALSIFY IT: a plate whose beams thin toward their ends, or levels at uneven pitch. NOT CONFIRMED beyond Litolff and Breitkopf.
 """
@@ -176,6 +183,9 @@ OWN_LEAVES_SPACES = 0.5
 #: ROADMAP 2.407 r5: the stem's own line is a stem only where it is at least this wide (spaces; Litolff's stems are 5-6 px = 0.3-0.4 sp; the cell's
 #: left-edge stroke, a barline the canvas carved, measures one pixel)
 OWN_STEM_MIN_WIDTH_SPACES = 0.15
+#: ROADMAP 2.407 r5 -- PAST A BEAM A STEM CROSSES NO PAPER (the walk's rule, not a flag: it lives under `OMR_BEAMS_READ_ON_THE_PAGE` with r4's stem end; the
+#: real-pixel controls turn it off to show they can fail)
+OWN_NO_PAPER_PAST_THE_BEAM = True
 
 
 def enabled() -> bool:
@@ -482,7 +492,7 @@ def _own_end(page: Page, x0: int, x1: int, end_y: float, outward: int, length_px
     recent: Optional[int] = None
     own_after = 0
     crossed = False
-    stem_px = max(2, int(round(OWN_STEM_MIN_WIDTH_SPACES * sp)))    # a line narrower than a stem (a barline the canvas carved to a pixel) is not one
+    stem_px = max(1, int(round(OWN_STEM_MIN_WIDTH_SPACES * sp)))    # a line narrower than a stem (a barline the canvas carved to a pixel) is not one
     y = y_mid                         # from the stem's body: the stroke's end may stand out past its beam, in the mark fused to it
     stop = old_tip + outward          # never past the walk's own tip
 
@@ -516,7 +526,7 @@ def _own_end(page: Page, x0: int, x1: int, end_y: float, outward: int, length_px
             if run is None:
                 gap += 1
                 leaves = 0
-                if (last_beam is not None or recent is not None) and b - a + 1 >= stem_px:
+                if OWN_NO_PAPER_PAST_THE_BEAM and (last_beam is not None or recent is not None) and b - a + 1 >= stem_px:
                     crossed = True                       # r5: paper on the stem's own line just past its beam
                 elif gap > gap_max:
                     return None                         # paper: the stem ends here; the walk's tip stands
