@@ -133,6 +133,19 @@ SPAN_MIN_INK = 0.9
 VOTE_REGULARITY_FRACTION = 0.65
 VOTE_REGULARITY_MIN_SAMPLE = 4
 
+# ROADMAP 2.446 (flag `OMR_ONE_SIGN_ONE_BARLINE`, default OFF; STAGED only). A double barline or a repeat sign is two strokes side by side with no
+# room for a note between them, and it is ONE barline. Measured on both acceptance movements (`benchmarks/a-bar-is-a-printed-bar-2026-12/`):
+# the two strokes of every double barline / repeat sign stand 0.38-0.76 staff spaces apart centre to centre; a barline and the stem of the
+# note right after it 0.95-1.43 sp (Litolff p9 s0, p13 s0; Brahms p5 s1); the narrowest real bar 4.13 sp (Litolff), 6.87 sp (Brahms). The
+# number stands beside the rule: closer together than a barline and the first note after it.
+ONE_SIGN_MAX_SP = 0.85
+# Paper between the strokes: the clearest column between them (staff lines aside) is mostly paper. Every real sign on both plates: at most
+# 0.33 of it ink (scan grain between strokes ~5 px apart). The other side -- a mark printed between two strokes closer than a staff space --
+# occurs on neither plate (ours: the half-way point, NOT CONFIRMED by a judged mark).
+ONE_SIGN_BLANK_INK_SHARE = 0.5
+# Where a staff line meets a barline its ink spreads; the line's rows are widened this far each way (staff spaces).
+ONE_SIGN_LINE_SPREAD_SP = 0.15
+
 
 # ─── Deletion census ─────────────────────────────────────────────────────────
 #
@@ -184,6 +197,7 @@ _DETECT_BARLINES_COUNTER_KEYS = frozenset({
     "n_barline_columns_added_missed",
     "n_barline_columns_rejected_no_through_ink",
     "n_barline_columns_abstained",
+    "n_barline_strokes_joined_one_sign",
 })
 _EXTRACT_MEASURES_COUNTER_KEYS = frozenset({
     "n_one_line_staves_excluded_from_cells",
@@ -1091,6 +1105,9 @@ def detect_barlines(pws: PageWithStaves) -> PageWithStaves:
         # the page records how often it had to.
         _bump(counts, "n_barlines_dropped_close_outlier",
               n_before_outliers - len(accepted))
+        # ROADMAP 2.446: the two strokes of one double barline / repeat sign are one barline (STAGED only, flag default OFF).
+        if _one_sign_enabled(pws):
+            accepted = _join_one_sign(bin_img, staves, accepted, evidence, counts)
         for x_mean in accepted:
             ev = evidence.get(x_mean, {})
             pws.barlines.append(Barline(
@@ -1127,6 +1144,116 @@ def _system_columns_enabled(pws=None) -> bool:
     if raw is None:
         return True            # default ON (Sean 2026-10-29); an explicit 0/false/no/off/empty disables
     return raw.strip().lower() not in ("0", "false", "no", "off", "")
+
+
+ONE_SIGN_ENV = "OMR_ONE_SIGN_ONE_BARLINE"
+
+
+def _one_sign_enabled(pws=None) -> bool:
+    """ROADMAP 2.446: `OMR_ONE_SIGN_ONE_BARLINE`, default OFF (1/true/yes/on enables). STAGED only, like `_system_columns_enabled`: the page
+    must be read by the STAGED page-wide pass (`pws.staged_page_wide`); a LEGACY caller never sees it."""
+    if pws is not None and not getattr(pws, "staged_page_wide", False):
+        return False
+    return os.environ.get(ONE_SIGN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _stroke_runs(share: np.ndarray, floor: float = 0.9) -> list[tuple[int, int]]:
+    out, start = [], None
+    for i, f in enumerate(list(share >= floor) + [False]):
+        if f and start is None:
+            start = i
+        elif not f and start is not None:
+            out.append((start, i - 1))
+            start = None
+    return out
+
+
+def strokes_are_one_sign(bin_img: np.ndarray, staves: list[Staff], xa: float, xb: float) -> bool:
+    """ROADMAP 2.446. Are the barline columns at `xa` < `xb` the two strokes of ONE sign (a double barline, a repeat sign)?
+
+    The rule, as a musician says it: two barline strokes side by side with no room for a note between them -- only paper and the staff
+    lines between -- are one sign, and one barline. Closer together than a barline and the first note after it (`ONE_SIGN_MAX_SP`); each staff's two strokes found by their
+    own ink (two full-height strokes as far apart as the two columns, wherever the staff's lean puts them); and on the staves that show
+    both, a majority show paper between them (the clearest column between, staff lines aside, at most `ONE_SIGN_BLANK_INK_SHARE` ink).
+    The repeat dots stand OUTSIDE the two strokes and are not looked at here. NEVER two barlines with a note, a rest or any other mark
+    between them, however narrow the bar: that ink says two (and no bar of music is narrower than a notehead). NEVER a barline and a stem: only
+    columns the barline pass accepted are joined, and a note's stem after a barline stands farther off (0.95-1.43 sp on both plates). Pure; reads the page raster (ink dark, < 128)."""
+    five = [s for s in staves if len(s.line_ys) >= 5]
+    if not five or xb <= xa:
+        return False
+    sp = float(np.median([s.line_spacing_px for s in five]))
+    if sp <= 0 or xb - xa >= ONE_SIGN_MAX_SP * sp:
+        return False
+    h, w = bin_img.shape[:2]
+    gap, mid = xb - xa, (xa + xb) / 2.0
+    n_seen = n_blank = 0
+    for s in five:
+        y0, y1 = max(0, int(s.line_ys[0])), min(h, int(s.line_ys[-1]) + 1)
+        x0, x1 = max(0, int(round(xa - 1.0 * sp))), min(w, int(round(xb + 1.0 * sp)) + 1)
+        if y1 - y0 < 3 or x1 - x0 < 3:
+            continue
+        ink = bin_img[y0:y1, x0:x1] < 128
+        share = ink.mean(axis=0)
+        runs = []
+        for r0, r1 in _stroke_runs(share):
+            while r0 > 0 and share[r0 - 1] >= 0.5:          # the stroke's own blurred edge
+                r0 -= 1
+            while r1 + 1 < share.size and share[r1 + 1] >= 0.5:
+                r1 += 1
+            runs.append((r0, r1))
+        # THE SCAN TILTS (CLAUDE.md s5, measure locally): a barline leans up to a staff space or more over a system (Litolff p1 s0: 22 px), so
+        # each staff's two strokes are found by their own spacing -- the pair of full-height strokes as far apart as the two columns, nearest
+        # their middle -- never at the columns' system x
+        pairs = [(abs((a[0] + a[1] + b[0] + b[1]) / 4.0 + x0 - mid), a, b) for i, a in enumerate(runs) for b in runs[i + 1:]
+                 if abs((b[0] + b[1]) / 2.0 - (a[0] + a[1]) / 2.0 - gap) <= 0.3 * sp]
+        pairs = [q for q in pairs if q[0] <= 1.0 * sp]
+        if not pairs:
+            continue                    # this staff does not show both strokes: it says nothing either way
+        _d, ra, rb = min(pairs)
+        n_seen += 1
+        lo, hi = ra[1] + 1, rb[0]
+        if hi <= lo:
+            n_blank += 1                # the two strokes touch: one piece of ink
+            continue
+        # a staff line's rows, read locally: the rows the paper beside the sign (left of its first stroke, or right of its last -- a
+        # system's final barline has no staff right of it) crosses wall to wall; where a line meets a barline its ink spreads (Brahms p3:
+        # up to 3 px), so its rows are widened by `ONE_SIGN_LINE_SPREAD_SP` each way
+        first, last = ra[0], rb[1]
+        line_rows = np.zeros(ink.shape[0], dtype=bool)
+        if first > 0:
+            line_rows |= ink[:, :first].mean(axis=1) >= 0.9
+        if last + 1 < ink.shape[1]:
+            line_rows |= ink[:, last + 1:].mean(axis=1) >= 0.9
+        k = max(1, int(round(ONE_SIGN_LINE_SPREAD_SP * sp)))
+        spread = line_rows.copy()
+        for d in range(1, k + 1):
+            spread[d:] |= line_rows[:-d]
+            spread[:-d] |= line_rows[d:]
+        free = ink[~spread, lo:hi]
+        # the space between two strokes is blurred by both; its clearest column (staff lines aside) is the paper between them
+        if free.size == 0 or float(free.mean(axis=0).min()) <= ONE_SIGN_BLANK_INK_SHARE:
+            n_blank += 1
+    return n_seen >= 1 and 2 * n_blank > n_seen
+
+
+def _join_one_sign(bin_img: np.ndarray, staves: list[Staff], accepted: list[int], evidence: dict, counts: dict | None) -> list[int]:
+    """ROADMAP 2.446: neighbouring accepted columns that are the two strokes of one sign (`strokes_are_one_sign`) become ONE barline, at
+    the vote-weighted middle of the two -- where a single cluster of both strokes' votes stands (the Litolff plate, whose strokes stand
+    within the 12 px clustering tolerance, is cut that way today). The joined column keeps the stronger column's evidence."""
+    xs = sorted(accepted)
+    i = 0
+    while i + 1 < len(xs):
+        a, b = xs[i], xs[i + 1]
+        if strokes_are_one_sign(bin_img, staves, float(a), float(b)):
+            ea, eb = evidence.get(a, {}), evidence.get(b, {})
+            va, vb = int(ea.get("n_votes") or 0), int(eb.get("n_votes") or 0)
+            x = int(round((a * va + b * vb) / (va + vb))) if va + vb > 0 else int(round((a + b) / 2.0))
+            evidence[x] = dict(eb if vb > va else ea)
+            xs[i:i + 2] = [x]
+            _bump(counts, "n_barline_strokes_joined_one_sign")
+            continue
+        i += 1
+    return xs
 
 
 def _left_edge_by_left(pws=None) -> bool:
