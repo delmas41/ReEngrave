@@ -154,3 +154,10 @@ sheets now go in batches of four (`tiles.py --batch`, default 4). Before a page 
   (over a rest too), "Basso"/"a2"-type words, slurs and staccato dots, ties into and out of the bar.
 - **Clef changes** at their printed place (Fag tenor clef at the END of bar 35, bass clef again at the end of 37).
 - The program's draft of a page (`tiles.py --draft FILE`) is the starting point; it is never truth.
+
+**Score on all 352 bars, with Sean's string-chord ruling** (2026-12-12, DECISIONS at 427a079cc: a string chord
+with mixed printed lengths is read as printed and written as one chord of its longest note). The scorer now counts
+a shorter note on a string staff right when it is written at the chord's longest printed length (Vl I 21's three
+quarter heads written as halves); on every other staff mixed lengths stay separate voices and are scored as such.
+Program: pitch 458 right / 39 wrong / 34 unread; value 493 / 2 / 34 (was 5 wrong: the three were Vl I 21); rest
+231 / 3 / 5; marks unchanged. My filled reading: pitch 523 / 7 / 1; value 530 / 0 / 1; my additions 56 right, 3 wrong.

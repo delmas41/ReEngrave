@@ -1,7 +1,7 @@
 {
  "program": {
   "rest": {
-   "right": 230,
+   "right": 231,
    "wrong": 3,
    "unread": 5
   },
@@ -28,14 +28,14 @@
    "unread": 10
   },
   "pitch": {
-   "right": 456,
-   "wrong": 38,
-   "unread": 33
+   "right": 458,
+   "wrong": 39,
+   "unread": 34
   },
   "value": {
-   "right": 487,
-   "unread": 33,
-   "wrong": 5
+   "right": 493,
+   "unread": 34,
+   "wrong": 2
   },
   "tie": {
    "right": 45,
@@ -72,19 +72,18 @@
    "unread": 10
   },
   "rest": {
-   "right": 233,
+   "right": 234,
    "unread": 4,
    "wrong": 1
   },
   "pitch": {
-   "right": 519,
+   "right": 523,
    "wrong": 7,
    "unread": 1
   },
   "value": {
-   "right": 523,
-   "unread": 1,
-   "wrong": 3
+   "right": 530,
+   "unread": 1
   },
   "tie": {
    "right": 70,
@@ -96,7 +95,7 @@
   "extra": {}
  },
  "my_additions": {
-  "right": 54,
+  "right": 56,
   "wrong": 3
  }
 }

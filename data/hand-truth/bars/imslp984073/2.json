@@ -4318,7 +4318,7 @@
    },
    "events": "G5/2 || G3+D4+Bn4/4",
    "marks": "fermata@0",
-   "note": "quadruple stop as PRINTED: lower three heads black (quarter), top G hollow (half), one chord; how to encode it is his open question (an agent to look into it)",
+   "note": "quadruple stop as PRINTED: lower three heads black (quarter), top G hollow (half), one chord. Encoding settled by Sean 2026-12-12 (DECISIONS, docs/page-facts.md): read as printed; written as one chord of its longest note",
    "kinds_complete": [
     "notes",
     "rests",

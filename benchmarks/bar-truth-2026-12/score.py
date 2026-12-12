@@ -56,9 +56,19 @@ def items(voices: List[List[dict]]) -> Tuple[list, list]:
     return notes, rests
 
 
+def is_string_staff(name: str) -> bool:
+    import re as _re
+    return bool(_re.match(r"(violin|viola|cello|contrabass(?!oon)|kontrabass(?!fagott)|basso\b)", (name or "").strip(), _re.I))
+
+
 def score_bar(truth: List[List[dict]], got: List[List[dict]], place: str, out: Dict[str, Counter], wrong: list,
-              ev_right: Optional[dict] = None):
+              ev_right: Optional[dict] = None, string_staff: bool = False):
     tn, tr = items(truth)
+    # Sean 2026-12-12 (DECISIONS, page-facts): a string chord with mixed printed lengths is written as ONE chord of
+    # its longest printed note; a shorter note written at that length is right
+    longest = {}
+    for (t, p, q, *_r) in tn:
+        longest[t] = max(longest.get(t, 0), q)
     gn, gr = items(got)
     gn_left = list(gn)
     gr_left = list(gr)
@@ -68,7 +78,8 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], place: str, out: D
         if same:
             g = same[0]
             gn_left.remove(g)
-            if g[2] == q:
+            chord_ok = string_staff and q < g[2] == longest.get(t)
+            if g[2] == q or chord_ok:
                 out["pitch"]["right"] += 1
                 out["value"]["right"] += 1
             else:
@@ -84,7 +95,7 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], place: str, out: D
             if sl:
                 out["slash"]["right" if g[4] else "unread"] += 1
             if ev_right is not None:
-                ev_right[(t, p)] = g[2] == q and tie == g[3] and sl == g[4]
+                ev_right[(t, p)] = (g[2] == q or chord_ok) and tie == g[3] and sl == g[4]
             continue
         other = [g for g in gn_left if g[0] == t]
         if other:
@@ -230,7 +241,7 @@ def main() -> int:
             tmarks = [k for k, _ in F.parse_marks(b.get("marks") or "")]
             marks_judged = "marks" in (b.get("kinds_complete") or [])
             if name == "program":
-                score_bar(tv, prog, place, out, wrong)
+                score_bar(tv, prog, place, out, wrong, string_staff=is_string_staff(t["staff_name"]))
                 pm = program_measure(root, t["part"], xb)
                 if marks_judged:
                     score_marks(tmarks, [k for k, _ in F.program_marks(pm, 1)] if pm is not None else [], place, out, wrong)
@@ -240,7 +251,7 @@ def main() -> int:
                             place, out, wrong)
             mine = F.parse_bar(filled[(pl["staff"], int(t["bar"]))]["events"])
             ev_right: dict = {}
-            score_bar(tv, mine, place, out, wrong, ev_right)
+            score_bar(tv, mine, place, out, wrong, ev_right, string_staff=is_string_staff(t["staff_name"]))
             # my additions: an event I added or changed is right when every one of its notes (or its rest) is right
             prov = F.provenance(mine, prog)
             tn, tr = items(tv)
