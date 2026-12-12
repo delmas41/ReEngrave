@@ -20,6 +20,17 @@ Not verified: Brahms, the frozen sample, 2/1/9/4/8.
 
 ## 2.427 (2026-12-11, sized and stopped; nothing built) -- a stem joins the beam its ink touches (STAGED ADJUDICATE `rhythm._one_beam_count`, the `beams_ambiguous` ruling)
 
+**CORRECTION (2026-12-11, after Sean asked "Why are the previous readers not finding those dynamics? That should have been ink claimed long
+before measure math."; manager-written from the lane's read-only answer).** The "about 90 not notes" below is a counting error. Of the 125,
+69 are ALREADY refused as notes by `notehead_is_not_a_notehead` -- 50 by a claim (clef 20, key 7, bracket 6, beam 5, rest 4, leading_column 3,
+word 3, accidental 2), 19 by shape -- and export never writes them (`not_a_notehead:claimed_by:*`). They carry `beams_ambiguous` only because
+`adjudicate_duration` runs on every head box and its inputs (`adjudicate.py` Q.DURATION: BEAM_STROKE, FLAG, AUG_DOT, NOTEHEAD_CLASS) never
+include the not-a-notehead refusal: a label, not a loss. Of the 56 kept as heads, about 20 are not notes (our eye): 4 dynamics (two never boxed as
+dynamics; two with a `dynamicF` box but no word claim filed, the head claim owning the ink -- 2.423's 4/1/5/4/3 again), 4-5 rests or bar dashes and
+about 4 Brahms p16 tremolo slashes whose ink the HEAD claim owns, and a pencil mark, a hairpin/arc piece, a beam piece. Cause of that residue: the
+page head claim takes ink under a head box where the word, rest or tremolo claim was never filed. Lessons: count a loss by what the file finally does,
+never by the reason a later decider files; and ask WHO claimed the ink first, not only whether it was claimed.
+
 Read on main a30bb2de6 (2.423 landed ON; 2.407 r6 ON). One-page gathers `--through adjudicate` of Litolff 6, 12 and Brahms 16, 6 (pages with the
 most `beams_ambiguous` on the 20261210-night records; Brahms 11 and 15 were 2.423's own read; `dev/dump_2423.py`), sorted by `dev/sort_2427.py` (`data_2427/sorted_*.json`); every remaining
 head cropped on the print (`out/print/2427-stem-joins-beam/after2423_*.png`; the orange box is the detector's, ours, a place to look).
