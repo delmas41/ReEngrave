@@ -1,5 +1,5 @@
 """ROADMAP 2.437 -- a printed dot joins the note it stands beside by ink, whatever boxes the detector drew on that note
-(flag `OMR_DOT_JOINS_BY_INK`, default OFF). STAGED ADJUDICATE (`rhythm._attached_dots`).
+(flag `OMR_DOT_JOINS_BY_INK`, default ON). STAGED ADJUDICATE (`rhythm._attached_dots`).
 
 CAUSE: the dot is read and its role decided, but `_attached_dots` gave each dot to ONE box by a nearest-box contest; where the detector
 drew a second box on the same printed head (a whole-rest box over a filled head, a second head box), the box that won may be the one the
@@ -54,9 +54,13 @@ class TestTheRule(unittest.TestCase):
     def test_NEVER_a_neighbour_a_head_width_aside_is_not_a_twin(self):
         self.assertFalse(J.stands_on_the_head((143, 601, 139, 96), (143 + 130, 601, 139, 96)))
 
-    def test_the_flag_is_off_unless_set(self):
-        with mock.patch.dict(os.environ, {J.DOT_JOINS_BY_INK_ENV: ""}):
-            self.assertFalse(J.dot_joins_by_ink_enabled())
+    def test_the_flag_is_on_unless_disabled(self):
+        env = {k: v for k, v in os.environ.items() if k != J.DOT_JOINS_BY_INK_ENV}
+        with mock.patch.dict(os.environ, env, clear=True):
+            self.assertTrue(J.dot_joins_by_ink_enabled())
+        for v in ("0", "", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {J.DOT_JOINS_BY_INK_ENV: v}):
+                self.assertFalse(J.dot_joins_by_ink_enabled())
 
     def test_a_slur_box_is_an_outline_and_a_head_box_is_not(self):
         self.assertTrue(J.is_spanning_class("slur"))

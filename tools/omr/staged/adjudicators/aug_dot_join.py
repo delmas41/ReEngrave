@@ -353,7 +353,7 @@ def dot_boxed_as_a_head_enabled() -> bool:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.437 (flag `OMR_DOT_JOINS_BY_INK`, default OFF). STAGED ADJUDICATE.
+# ROADMAP 2.437 (flag `OMR_DOT_JOINS_BY_INK`, default ON). STAGED ADJUDICATE.
 # ─────────────────────────────────────────────────────────────────────────────
 #: THE RULE, as a musician says it (ours, from Sean 2026-11-18 *"We use the boxes to identify something, but then claim only the ink.
 #: And when joining things or separating things, we use the ink to distinguish or connect, not the boxes."*): a dot belongs to the
@@ -380,8 +380,8 @@ SPANNING_CLASSES = ("slur", "tie", "beam", "dynamicCrescendo", "dynamicDiminuend
 
 
 def dot_joins_by_ink_enabled() -> bool:
-    """ROADMAP 2.437, `OMR_DOT_JOINS_BY_INK`, default OFF (only 1/true/yes/on enables)."""
-    return os.environ.get(DOT_JOINS_BY_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.437, `OMR_DOT_JOINS_BY_INK`, default ON (landed 2026-12-12; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(DOT_JOINS_BY_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def stands_on_the_head(head_box, other_box, share: float = TWIN_CENTRE_SHARE) -> bool:

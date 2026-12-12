@@ -462,7 +462,7 @@ def stroke_claim(entry: Optional[Sequence[Any]]) -> Optional[str]:
 #       cuts the head's near half off, and the piece left reads FILLED and 0.8 x 0.4 sp. The box built on it is a black head a space
 #       too narrow, refused `too_narrow` at ADJUDICATE while the duration reader already reads it a half (`hollow_head_bare_stem`).
 #
-# THE RULE (flag `OMR_HOLLOW_HEAD_AT_STEM_END`, default OFF): at a stem end a hollow head is its RING OF INK -- one head-sized oval with
+# THE RULE (flag `OMR_HOLLOW_HEAD_AT_STEM_END`, default ON): at a stem end a hollow head is its RING OF INK -- one head-sized oval with
 # white inside, on the side the stem's direction gives (page-facts "Stems") -- wherever along the stem's last space it sits; and a
 # stroke the stem finder refused ONLY for want of a head box (the pair rule, the cell edge) is a stem where such a ring stands at its
 # end. Both take a HOLLOW read only: a filled blob at a refused stroke's end is what the pair rule exists for (a flat's filled bowl),
@@ -483,8 +483,8 @@ RESEED_STEPS_SP = (0.25, 0.5, 0.75)
 
 
 def hollow_enabled() -> bool:
-    """`OMR_HOLLOW_HEAD_AT_STEM_END`, DEFAULT OFF (ROADMAP 2.438); an allow-list: only an explicit on-word turns it on."""
-    return os.environ.get(HOLLOW_AT_STEM_END_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HOLLOW_HEAD_AT_STEM_END`, DEFAULT ON (ROADMAP 2.438, landed 2026-12-12); unset = ON, 0/false/no/off/empty disables."""
+    return os.environ.get(HOLLOW_AT_STEM_END_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 class RefusedStroke:

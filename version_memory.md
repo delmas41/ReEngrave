@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.437, 2.438, 2.440 landed (Sean: "All of it")
+
+- 2.440 (`counter_kinds.py`, registry + report printing only, no flag): every export counter labelled a real LOSS or BOOKKEEPING. 2.437 `OMR_DOT_JOINS_BY_INK` default ON (a dot belongs to the head whose ink it stands beside; `aug_dot_join.py`, `rhythm.py`). 2.438 `OMR_HOLLOW_HEAD_AT_STEM_END` default ON (a half note's head is read back along its stem, not at the tip; `stem_end_heads.py`, `gather.py`). Both deny-list form (0/false/no/off/empty disables). Measures are in each lane's FINDINGS (`benchmarks/counter-kinds-2026-12`, `value-marks-joined-2026-12`, `hollow-head-is-a-head-2026-12`). Second hollow-head cause is 2.441.
+
 ## 2026-12-12 -- ROADMAP 2.439 (`OMR_VOICES_PLACED_BY_X`) landed ON
 
 STAGED ADJUDICATE + EXPORT (`export.voices_placed_by_x_enabled`, `_place_columns`, `_recorded_voice_split`, `_x_placed_streams`). Sean "Yes" 2026-12-12. Unset now means ON; 0/false/no/off/empty disables. Two players on one staff are placed by where their marks stand across the page before the voices are counted (chained eighths, another staff's heads as a voice, a rest over the other player's note). Read Litolff p4 p6 red bars 51->42, Brahms p6 p22 39->36, judged right->wrong 0 (replay OFF = ON); one cost Litolff 6/0/0/8 (head reader's error exposed); whole movement not measured; LilyPond PDF does not get fix C. FINDINGS: benchmarks/two-players-one-staff-2026-12 (2.439).

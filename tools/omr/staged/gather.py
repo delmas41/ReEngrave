@@ -1426,7 +1426,7 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
         cell_key = cell_sub.to_key()
         frame = frame_cell(c.measure_index)
         existing = detections.get(cell_key) or []
-        # ROADMAP 2.438 (`OMR_HOLLOW_HEAD_AT_STEM_END`, default OFF): the stem finder's own record of what it refused (an append-only
+        # ROADMAP 2.438 (`OMR_HOLLOW_HEAD_AT_STEM_END`, default ON): the stem finder's own record of what it refused (an append-only
         # out-parameter: the accepted stems are unchanged), so a stroke refused only for want of a head box is looked at for a RING
         hollow = SEH.ink_enabled() and SEH.hollow_enabled()
         cands: Optional[List[Any]] = [] if hollow else None

@@ -1675,7 +1675,7 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
             mine = key
     if mine is None:
         mine = ev.subject.to_key()
-    # ROADMAP 2.437 (`OMR_DOT_JOINS_BY_INK`, default OFF): the boxes standing on THIS head's own ink (a second head box, a rest box
+    # ROADMAP 2.437 (`OMR_DOT_JOINS_BY_INK`, default ON): the boxes standing on THIS head's own ink (a second head box, a rest box
     # drawn over the head) are this note to a dot -- whichever of them wins the contest below, the dot is this head's too. Never a
     # box of another staff, never when this head is itself refused (it is then not a note to dot).
     twins_of_mine = set()
@@ -3045,7 +3045,7 @@ def missed_dot_mark(log, glyph: Subject) -> Tuple[Optional[str], Optional[Dict[s
             claims.extend(c for c in page["claim_rows"].get(int(d["ordinal"]), ()) if c not in claims)    # the rows that decided it
         else:
             cx, cy = (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0
-            # ROADMAP 2.437 (`OMR_DOT_JOINS_BY_INK`, default OFF): a slur, tie, beam or hairpin box is the outline of its line, not ink it
+            # ROADMAP 2.437 (`OMR_DOT_JOINS_BY_INK`, default ON): a slur, tie, beam or hairpin box is the outline of its line, not ink it
             # reads; the page claim (`claimed`, above) already says which strokes that line owns.
             by_ink = _aug_join.dot_joins_by_ink_enabled()
             if any(bb[0] - 1 <= cx <= bb[2] + 1 and bb[1] - 1 <= cy <= bb[3] + 1
