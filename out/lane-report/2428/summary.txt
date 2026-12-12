@@ -1,0 +1,62 @@
+tree f8f73e20a38a23c0c987855e37fe42bdddfb6490 started Fri Dec 11 18:39:24 MST 2026
+lane_report exit 0
+LANE REPORT  OMR_KEY_READ_BEFORE_FILL (OFF=0 ON=1)  --from adjudicate
+  OMR_KEY_READ_BEFORE_FILL: read in staged/adjudicators/header.py, staged/key_kind_slots.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-af4680eed49ced522/out/lane-report/2428/sample.json (a development control)
+  --cell-map applies to a re-gather only: --from adjudicate replays the saved record's own cells
+litolff  pages [2, 4]  (1588 notes+rests OFF, 1588 ON, 1588 paired)
+  file:   blue marks -43
+  red bars 38 -> 38 | notes not written 652 -> 652
+  control: OFF and ON both reproduce the record: duration/rest verdicts differing from the record OFF 0 / ON 0 of 2474
+  Sean's judged answers (236 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 18 (at another id than asked 2) | by id key, no position 394 | position but no mark here 76
+  NOT JUDGED: 42 changed places no tile of Sean's covers (1 are covered; 0 have no page place): blue 42 -> unjudged.txt
+brahms  pages [0, 1]  (1275 notes+rests OFF, 1275 ON, 1275 paired)
+  file:   blue marks -145
+  red bars 16 -> 16 | notes not written 605 -> 605
+  control: OFF and ON both reproduce the record: duration/rest verdicts differing from the record OFF 0 / ON 0 of 2258
+  Sean's judged answers (249 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 3 (at another id than asked 2) | by id key, no position 380 | position but no mark here 31
+  NOT JUDGED: 114 changed places no tile of Sean's covers (31 are covered; 0 have no page place): blue 114 -> unjudged.txt
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+tiles: 9 (9 from the changes, 0 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 349 s
+-- judged score litolff off
+dynamic-not-a-head-review                  0         0         0         0         0         8
+p7-tie-question                            0         0         0         0         1         0
+rhythm-leftovers-2                         3         0         0         1         0         1
+rhythm-leftovers-3                         4         0         0         0         0         0
+rhythm-leftovers-review                    4         0         0         0         1         0
+stem-finder/round2                         0         0         0         0         0         6
+TOTAL                                     68         6         0         1       252       161
+matched: by place 18 (2 at another id than the one asked) | by id key, no position 394 | position but no mark here 76 | arc answers scored on the page arc the file writes at their place 0
+-- judged score litolff on
+dynamic-not-a-head-review                  0         0         0         0         0         8
+p7-tie-question                            0         0         0         0         1         0
+rhythm-leftovers-2                         3         0         0         1         0         1
+rhythm-leftovers-3                         4         0         0         0         0         0
+rhythm-leftovers-review                    4         0         0         0         1         0
+stem-finder/round2                         0         0         0         0         0         6
+TOTAL                                     68         6         0         1       252       161
+matched: by place 18 (2 at another id than the one asked) | by id key, no position 394 | position but no mark here 76 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms off
+2.99-review                                1         2         0         0         1         0
+dynamic-not-a-head-review                  0         0         0         0         0         1
+rhythm-leftovers-2                         4         1         0         0         0         0
+rhythm-leftovers-3                         3         0         0         0         0         0
+rhythm-leftovers-review                    5         0         0         0         0         0
+stem-finder/round2                         0         0         0         0         0         3
+TOTAL                                     73        10         0         0       165       166
+matched: by place 3 (2 at another id than the one asked) | by id key, no position 380 | position but no mark here 31 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms on
+2.99-review                                1         2         0         0         1         0
+dynamic-not-a-head-review                  0         0         0         0         0         1
+rhythm-leftovers-2                         4         1         0         0         0         0
+rhythm-leftovers-3                         3         0         0         0         0         0
+rhythm-leftovers-review                    5         0         0         0         0         0
+stem-finder/round2                         0         0         0         0         0         3
+TOTAL                                     73        10         0         0       165       166
+matched: by place 3 (2 at another id than the one asked) | by id key, no position 380 | position but no mark here 31 | arc answers scored on the page arc the file writes at their place 0
+finished Fri Dec 11 18:45:22 MST 2026
