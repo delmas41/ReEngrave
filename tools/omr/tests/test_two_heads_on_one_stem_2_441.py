@@ -1,4 +1,4 @@
-"""ROADMAP 2.441 -- two heads on one stem a step apart are two notes (STAGED ADJUDICATE, `OMR_TWO_HEADS_ON_ONE_STEM`, default OFF).
+"""ROADMAP 2.441 -- two heads on one stem a step apart are two notes (STAGED ADJUDICATE, `OMR_TWO_HEADS_ON_ONE_STEM`, default ON).
 
 THE RULE, as a musician says it: two heads on one stem that stand a step or more apart are two notes, whatever the size of the boxes
 drawn on them. Never a box taller than two heads (a box over a head and its stem, or over a stem, kept in the competition); never a sliver narrower than a head.
@@ -54,10 +54,13 @@ def _refused(log, glyph):
 
 class TwoHeadsOnOneStem(unittest.TestCase):
 
-    def test_flag_default_off_allow_list(self):
+    def test_flag_default_on_deny_list(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(FLAG, None)
-            self.assertFalse(NP.two_heads_on_one_stem_enabled())
+            self.assertTrue(NP.two_heads_on_one_stem_enabled())
+        for w in ("0", "", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {FLAG: w}):
+                self.assertFalse(NP.two_heads_on_one_stem_enabled())
         for w in ("1", "true", "yes", "on"):
             with mock.patch.dict(os.environ, {FLAG: w}):
                 self.assertTrue(NP.two_heads_on_one_stem_enabled())

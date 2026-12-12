@@ -601,7 +601,9 @@ class TestNoBoxIsRefusedByOneRuleAfterAnotherKeptIt(_StepApartOff):
                       y_c=145.0, w_c=140.0, h_c=100.0, conf=0.95, pos_float=2.0)
         _fit_row(log, a, k=1, slot=0, pos_float=4.0, ink=0.50)
         _fit_row(log, b, k=1, slot=0, pos_float=4.0, ink=0.92)
-        _run(log)
+        # pins the pre-2.441 behaviour (a step-apart pair was one slot); 2.441 default ON keeps both
+        with mock.patch.dict(os.environ, {"OMR_TWO_HEADS_ON_ONE_STEM": "0"}):
+            _run(log)
         self.assertIs(_verdict(log, c).value, False)
         self.assertEqual(_verdict(log, b).reason, "notehead_is_a_duplicate_box")
         self.assertIs(_verdict(log, a).value, True)

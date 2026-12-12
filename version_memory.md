@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.441 landed ON (Sean: "All of it")
+
+- `OMR_TWO_HEADS_ON_ONE_STEM` default ON, deny-list form (0/false/no/off/empty disables); STAGED ADJUDICATE `notehead_precision._stacked_head_duplicate_refusal`: two heads a step or more apart on one stem are two notes, a box over a head and its stem is not a second head (cut-off 2.2 sp). Also `judged.duplicate_twins` (no flag): a refused twin box is scored on the note written from its same-ink twin. Measures in `benchmarks/hollow-head-boxed-kept-2026-12/FINDINGS.md`.
+
 ## 2026-12-12 -- ROADMAP 2.437, 2.438, 2.440 landed (Sean: "All of it")
 
 - 2.440 (`counter_kinds.py`, registry + report printing only, no flag): every export counter labelled a real LOSS or BOOKKEEPING. 2.437 `OMR_DOT_JOINS_BY_INK` default ON (a dot belongs to the head whose ink it stands beside; `aug_dot_join.py`, `rhythm.py`). 2.438 `OMR_HOLLOW_HEAD_AT_STEM_END` default ON (a half note's head is read back along its stem, not at the tip; `stem_end_heads.py`, `gather.py`). Both deny-list form (0/false/no/off/empty disables). Measures are in each lane's FINDINGS (`benchmarks/counter-kinds-2026-12`, `value-marks-joined-2026-12`, `hollow-head-is-a-head-2026-12`). Second hollow-head cause is 2.441.

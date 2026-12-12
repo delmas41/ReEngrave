@@ -2234,7 +2234,7 @@ def _box_centres_a_step_apart(a, b, spacing: float) -> bool:
     return abs(ca - cb) / spacing >= NOTEHEAD_SAME_SIDE_MAX_DY_STAFF_SPACES
 
 
-#: ROADMAP 2.441 (`OMR_TWO_HEADS_ON_ONE_STEM`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: two heads on one
+#: ROADMAP 2.441 (`OMR_TWO_HEADS_ON_ONE_STEM`, default ON since 2026-12-12). STAGED ADJUDICATE. THE RULE, as a musician says it: two heads on one
 #: stem that stand a step or more apart are two notes, whatever the size of the boxes drawn on them. NEVER a box taller than two
 #: heads (a box drawn over a head and its stem, or over a stem alone, is one mark with the head inside it -- it stays in the
 #: competition as before); NEVER a sliver narrower than a head (`PLAUSIBLE_HEAD_WIDTH_SPACES`' floor stands: only the black-head
@@ -2256,8 +2256,8 @@ TWO_HEADS_BOX_MAX_HEADS_TALL = 2.0
 
 
 def two_heads_on_one_stem_enabled() -> bool:
-    """ROADMAP 2.441, `OMR_TWO_HEADS_ON_ONE_STEM`, default OFF (allow-list 1/true/yes/on)."""
-    return os.environ.get(TWO_HEADS_ON_ONE_STEM_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.441, `OMR_TWO_HEADS_ON_ONE_STEM`, default ON (deny-list: 0/false/no/off/empty disables)."""
+    return os.environ.get(TWO_HEADS_ON_ONE_STEM_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
