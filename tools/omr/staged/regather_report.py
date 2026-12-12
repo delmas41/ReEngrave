@@ -49,6 +49,8 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from tools.omr.staged import counter_kinds as _CK     # ROADMAP 2.440: a counter says what it counts
+
 #: See the module docstring. Must stay a bare module-level literal `True`.
 DERIVED_CHECK = True
 
@@ -804,6 +806,12 @@ def export_side(cov: Dict[str, Any]) -> Dict[str, Any]:
     return {"families": rows, "events": ev, "family_refusals": fr,
             "not_written_reasons": cov.get("notes_not_written") or {},
             "arcs_not_written": cov.get("arcs_not_written") or {},
+            # ROADMAP 2.440: each not-written section split by KIND, so a bookkeeping count is never read as a loss
+            "counter_kinds": {"tally": _CK.tally(cov),
+                              "loss": _CK.labelled_values(cov, _CK.LOSS),
+                              "splits": [_CK.split_line(cov, sec) for sec in ("notes_not_written", "arcs_not_written", "dot_role_not_placed")
+                                         if isinstance(cov.get(sec), dict)],
+                              "unlabelled": _CK.unlabelled(cov)},
             "other_balances": other_balances,
             "status_census_balanced": (cov.get("status_census") or {}).get("balanced")}
 
@@ -1259,10 +1267,22 @@ def render_md(rep: Dict[str, Any], prev: Optional[Dict[str, Any]] = None) -> str
     nwr = ex["not_written_reasons"]
     if nwr:
         pn = P.get("export", {}).get("not_written_reasons", {}) if P else {}
-        a("Notes and rests not written, by reason (top 12):")
+        a("Notes and rests not written, by reason (top 12; the tag is the counter's KIND, tools/omr/staged/counter_kinds.py: "
+          "ROUTE is bookkeeping, UNSORTED is not yet shown a loss or not, never read either as a lost note):")
         a("")
         for k, v in sorted(nwr.items(), key=lambda kv: -kv[1])[:12]:
-            a(f"- {k}: {_d(v, pn.get(k) if P else None)}")
+            a(f"- {k} {_CK.tag('notes_not_written', k)}: {_d(v, pn.get(k) if P else None)}")
+        a("")
+    ck = ex.get("counter_kinds")
+    if ck:
+        a("Counter kinds (ROADMAP 2.440; LOSS = shown on the print or in FINDINGS, ROUTE = bookkeeping, UNSORTED = not yet shown, COUNT = what the file holds):")
+        a("")
+        a("- counters by kind: " + ", ".join(f"{k} {v}" for k, v in ck["tally"].items()))
+        a("- LOSS counters: " + (", ".join(f"{k} {v}" for k, v in ck["loss"].items()) or "none"))
+        for ln in ck["splits"]:
+            a("- " + ln)
+        if ck["unlabelled"]:
+            a("- **UNLABELLED counters (add them to counter_kinds.py): " + ", ".join(ck["unlabelled"]) + "**")
         a("")
     rc_ = [r for r in rep["refusals_vs_export_drops"] if r["record_refused"] or r["export_dropped"] or r.get("export_read_as_rest")]
     bad_r = [r for r in rc_ if not r["agrees"]]

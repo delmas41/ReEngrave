@@ -89,9 +89,9 @@ def test_half_note_inside_leans():
             assert SEH.inside_leans(b, on.get("rim_box") or on["trimmed"], m["space_px"]), m["name"]
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(SEH.HOLLOW_AT_STEM_END_ENV, raising=False)
-    assert not SEH.hollow_enabled()
+    assert SEH.hollow_enabled()
     for v in ("0", "false", "no", "off", ""):
         monkeypatch.setenv(SEH.HOLLOW_AT_STEM_END_ENV, v)
         assert not SEH.hollow_enabled()

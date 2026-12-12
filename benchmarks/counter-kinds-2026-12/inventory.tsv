@@ -1,0 +1,591 @@
+section	counter	kind	evidence	produced_in (export-side literal match: file:function:line, up to 3; best effort, a dynamic name has only its section)
+families	<self>	COUNT		export.py:coverage:11068;export.py:_report:11253;gather_coverage.py:class_space_coverage:724
+accidental_reading	printed_glyphs_detected	COUNT		export.py:_accidental_census:10474
+accidental_reading	key_signature_glyphs_detected_and_owned_elsewhere	COUNT		export.py:_accidental_census:10477
+accidental_reading	gathered	COUNT		export.py:_accidental_census:10479;gather_coverage.py:class_space_coverage:719;gather_coverage.py:class_space_coverage:726
+accidental_reading	owner_decided	COUNT		export.py:_accidental_census:10480;export.py:_accidental_census:10538
+accidental_reading	applied	COUNT		export.py:_accidental_census:10481
+accidental_reading	abstained_ambiguous	UNSORTED		export.py:_default_name:10371;export.py:_accidental_census:10418;export.py:_accidental_census:10482
+accidental_reading	no_candidate	UNSORTED		export.py:_default_name:10372;export.py:_accidental_census:10483
+accidental_reading	no_unit	UNSORTED		export.py:_default_name:10372;export.py:_accidental_census:10484
+accidental_reading	no_evidence	UNSORTED		export.py:_default_name:10372;export.py:_accidental_census:10485
+accidental_reading	refused_not_an_accidental	UNSORTED		export.py:_default_name:10372;export.py:_accidental_census:10489;export.py:_accidental_census:10490
+accidental_reading	is_a_key_signature_marker	ROUTE	code: export.py -- the glyph belongs to the key reader, another staff,	export.py:_default_name:10372;export.py:_accidental_census:10495;export.py:_accidental_census:10496
+accidental_reading	head_belongs_to_a_nearer_staff	UNSORTED		export.py:_default_name:10373;export.py:_accidental_census:10497;export.py:_accidental_census:10498
+accidental_reading	owned_by_another_staff	ROUTE	code: export.py -- the glyph belongs to the key reader, another staff,	export.py:_emit:2068;export.py:_emit:2069;export.py:_emit:2134
+accidental_reading	ownership_undecided	UNSORTED		export.py:_default_name:10373;export.py:_accidental_census:10502
+accidental_reading	one_ink_absorbed	ROUTE	code: export.py -- the glyph belongs to the key reader, another staff,	export.py:_default_name:10374;export.py:_accidental_census:10503
+accidental_reading	on_a_rest	UNSORTED		export.py:_default_name:10374;export.py:_accidental_census:10505
+accidental_reading	owner_refused	UNSORTED		export.py:_default_name:10374;export.py:_accidental_census:10507
+accidental_reading	heads_owned	COUNT		export.py:_accidental_census:10508
+accidental_reading	heads_contradicted	COUNT		export.py:_accidental_census:10509
+accidental_reading	owners_sharing_a_head	COUNT		export.py:_accidental_census:10510
+accidental_reading	applied_on_a_doubled_copy	COUNT		export.py:_accidental_census:10517
+accidental_reading	unowned	COUNT		export.py:_accidental_census:10518;export.py:_accidental_census:10536
+accidental_reading	carried_in_bar	COUNT		export.py:_accidental_census:10520;export.py:_accidental_census:10522
+accidental_reading	pitches_altered_by_the_key	COUNT		export.py:_measure_events_xml:9441;export.py:_accidental_census:10523;export.py:_accidental_census:10524
+accidental_reading	printed_glyphs_read_into_a_verdict	COUNT		export.py:_accidental_census:10528
+accidental_reading	heads_balanced	COUNT		export.py:_accidental_census:10536
+accidental_reading	unaccounted	COUNT		export.py:marks_census:2798;export.py:marks_census:2807;export.py:_stroke_owner_census:10406
+detector_views	kept_by_view_family	COUNT		export.py:_detector_view_census:10881
+detector_views	phases_found_by_view	COUNT		export.py:_detector_view_census:10881
+detector_views	refused_near_miss_by_view_class	UNSORTED		export.py:_detector_view_census:10882
+detector_views	refused_with_canonical_box	UNSORTED		export.py:_detector_view_census:10883
+stroke_ownership	unclaimed	COUNT		
+stroke_ownership	decided	COUNT		export.py:value:365;export.py:guess_of:470;export.py:guess_of:492
+stroke_ownership	merged	COUNT		
+stroke_ownership	refused_claims	COUNT		
+stroke_ownership	contested	COUNT		
+stroke_ownership	strokes	COUNT		export.py:_place_ornaments:5116;export.py:_place_ornaments:5117;export.py:_stroke_owner_census:10405
+stroke_ownership	unaccounted	COUNT		export.py:marks_census:2798;export.py:marks_census:2807;export.py:_stroke_owner_census:10406
+stroke_ownership	owned_by_family	COUNT		export.py:_stroke_owner_census:10407
+stroke_ownership	boxes_owning_none_of_their_ink	COUNT		export.py:_stroke_owner_census:10408
+stroke_ownership	cells	COUNT		export.py:_stroke_owner_census:10409
+unclaimed_classes	arpeggiato	UNSORTED		gather_coverage.py:stub_starvation:601
+unclaimed_classes	stringsDownBow	UNSORTED		export.py:coverage:11097
+unclaimed_classes	caesura	UNSORTED		gather_coverage.py:stub_starvation:624
+unclaimed_classes	segno	UNSORTED		gather_coverage.py:stub_starvation:648
+detected_and_unrepresented	<self>	UNSORTED		export.py:coverage:11099
+detected_and_unrepresented_total	<self>	UNSORTED		export.py:coverage:11100;export.py:_report:11259
+decided_and_unwritten	<self>	UNSORTED		export.py:coverage:11112
+decided_and_unwritten_total	<self>	UNSORTED		export.py:coverage:11113
+decided_uncounted	<self>	UNSORTED		export.py:coverage:11114
+abstained_without_a_family	arc_kind	UNSORTED		export.py:coverage:11119
+status_census	emitted	COUNT		export.py:_accidental_census:10610;export.py:coverage:11005;export.py:coverage:11017
+status_census	decided_but_unwritten	COUNT		export.py:_accidental_census:10610;export.py:coverage:11026;export.py:coverage:11037
+status_census	decided_uncounted	COUNT		export.py:_accidental_census:10610;export.py:coverage:11047;export.py:coverage:11066
+status_census	abstained	COUNT		export.py:_emit:2067;export.py:_emit:2079;export.py:_emit:2137
+status_census	stub	COUNT		export.py:_accidental_census:10611;export.py:coverage:11010;export.py:coverage:11060
+status_census	starved	COUNT		export.py:_accidental_census:10611;export.py:coverage:11010;export.py:coverage:11060
+status_census	NO_QUANTITY	COUNT		export.py:_accidental_census:10611;export.py:coverage:10960;export.py:coverage:11060
+status_census	unaccounted	COUNT		export.py:marks_census:2798;export.py:marks_census:2807;export.py:_stroke_owner_census:10406
+status_census	n_families	COUNT		export.py:_census:10765
+status_census	n_filed	COUNT		export.py:_census:10766;export.py:_census:10767
+status_census	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+family_refusals	ledger_is_not_a_ledger	UNSORTED		export.py:coverage:11139
+family_refusals	accidental_is_not_an_accidental	UNSORTED		export.py:coverage:11139
+family_refusals	rest_is_not_a_rest	UNSORTED		export.py:coverage:11139
+family_refusals	arpeggiato_is_not_an_arpeggiato	UNSORTED		export.py:coverage:11139
+family_refusals	arc_is_not_an_arc	UNSORTED		export.py:coverage:11139
+family_refusals	dynamic_is_not_a_dynamic	UNSORTED		export.py:coverage:11139
+family_refusals	articulation_is_not_an_articulation	UNSORTED		export.py:coverage:11139
+family_refusals	flag_is_not_a_flag	UNSORTED		export.py:coverage:11139
+family_refusals	keysig_marker_is_not_a_marker	UNSORTED		export.py:coverage:11139
+family_refusals	tuplet_marker_is_not_a_marker	UNSORTED		export.py:coverage:11139
+grand_staff_families	pedal_owner	COUNT		export.py:_grand_staff_family_gap:10676
+grand_staff_families	ottava_owner	COUNT		export.py:_grand_staff_family_gap:10679
+inferred_clefs	<self>	COUNT		export.py:coverage:11149
+written	page_arc_runs	COUNT		export.py:_pair_arcs:4390
+written	page_arc_runs_not_witnessed	COUNT		export.py:_pair_arcs:4391
+written	page_arc_runs_abstained	UNSORTED		export.py:_pair_arcs:4392
+written	page_arc_runs_kind_unread_nothing_written	UNSORTED		export.py:_pair_arcs:4393
+written	page_arc_boxes_replaced	ROUTE	code: export.py -- a box a page arc REPLACED, a path RETIRED, or a row	export.py:_pair_arcs:4394
+written	page_arc_boxes_shared_with_an_unwritten_run_kept	ROUTE	code: export.py -- a box a page arc REPLACED, a path RETIRED, or a row	export.py:_pair_arcs:4395
+written	page_arc_tie_pairs_replaced	COUNT		export.py:_pair_arcs:4400
+written	old_tie_pairing_retired	ROUTE	code: export.py -- a box a page arc REPLACED, a path RETIRED, or a row	export.py:_pair_arcs:4401
+written	arc_notes_reachable_at_a_stem	COUNT		export.py:_pair_arcs:4436
+written	arc_across_systems_edge_pieces_in_a_part	COUNT		export.py:_across_system_spans:4202
+written	arc_across_systems_end_inside_its_run	COUNT		export.py:_across_system_spans:4226;export.py:_across_system_spans:4229
+written	arc_across_systems_joined_by_height	COUNT		export.py:_across_system_spans:4246
+written	arc_across_systems_ambiguous	COUNT		export.py:_across_system_spans:4247;export.py:_across_system_spans:4250
+written	slur_spans_across_systems	COUNT		export.py:_join_one_pair:4298
+written	arc_across_systems_two_voices	COUNT		export.py:_join_one_pair:4275
+written	arc_across_systems_no_pickup	COUNT		export.py:_across_system_spans:4237
+written	slur_spans_from_page_binding	COUNT		export.py:_page_bound_slur_spans:4130
+written	slur_bound_same_two_notes_as_another_reading	ROUTE	code: export.py -- a box a page arc REPLACED, a path RETIRED, or a row	export.py:_page_bound_slur_spans:4125
+written	slur_spans_marked	COUNT		export.py:_pair_arcs:4551;export.py:_drop_at_render:9938
+written	tie_pitch_contradiction_one_end_unsure	UNSORTED		export.py:_record_tie_spans:3913
+written	tie_carries_the_accidental	COUNT		export.py:_record_tie_spans:3944
+written	arc_across_systems_other_kind_span_replaced	COUNT		export.py:_with_across_system_joins:4319
+written	tie_links_marked	COUNT		export.py:_pair_arcs:4519
+written	tie_links_crossing_a_barline	COUNT		export.py:_pair_arcs:4521
+written	tie_chains_marked	COUNT		export.py:_pair_arcs:4526
+written	tie_chains_over_two_notes	COUNT		export.py:_pair_arcs:4528
+written	tie_spans_marked	COUNT		export.py:_pair_arcs:4537;export.py:_drop_at_render:9939
+written	slur_bound_ends_in_two_voices	COUNT		export.py:_page_bound_slur_spans:4111
+written	slur_end_moved_to_its_heads_written_box	COUNT		export.py:_page_bound_slur_spans:4100
+written	tie_end_moved_to_its_marks_written_box	COUNT		export.py:_record_tie_spans:3860;export.py:_record_tie_spans:3861
+written	tie_spans_across_systems	COUNT		export.py:_join_one_pair:4296
+written	tie_links_crossing_a_system_break	COUNT		export.py:_pair_arcs:4523
+written	arc_across_systems_edge_pieces	COUNT		export.py:_pair_arcs:4560
+written	page_arc_slurs_in_file	COUNT		export.py:_pair_arcs:4567
+written	page_arc_slurs_not_in_file	UNSORTED		export.py:_pair_arcs:4568
+written	page_arc_ties_in_file	COUNT		export.py:_pair_arcs:4570
+written	page_arc_ties_not_in_file	UNSORTED		export.py:_pair_arcs:4571
+written	tie_arcs_naming_an_already_named_pair	ROUTE	code: export.py -- a box a page arc REPLACED, a path RETIRED, or a row	export.py:_pair_arcs:4584
+written	arc_kind_unread_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	slur_from_unread_note_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	arc_from_unread_note_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	arc_to_unread_note_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	slur_to_unread_note_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	tie_to_unread_note_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	tie_from_unread_note_marked	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	slur_both_ends_unwritten	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	tacet_bars_padded	COUNT		export.py:_tacet_report:6047;export.py:_pad_tacet_span:6149;export.py:_drop_at_render:9620
+written	tacet_bars_not_padded_without_meter	UNSORTED		export.py:_tacet_report:6048;export.py:_pad_tacet_span:6128;export.py:_drop_at_render:9621
+written	tacet_spans_declined_unidentified_part	UNSORTED		export.py:_drop_at_render:9626;export.py:_drop_at_render:9650
+written	bars_with_events	COUNT		export.py:_part_xml:6515;export.py:_drop_at_render:9665;export.py:_drop_at_render:9737
+written	bars_with_events_without_a_meter	UNSORTED		export.py:_part_xml:6516;export.py:_drop_at_render:9665;export.py:_drop_at_render:9738
+written	bars_judged_by_a_carried_meter	UNSORTED		export.py:_part_xml:6518;export.py:_drop_at_render:9667;export.py:_drop_at_render:9740
+written	direction_words	COUNT		export.py:_count_directions:5151;export.py:_count_directions:5158;export.py:_count_directions:5161
+written	measure_rests_read	COUNT		export.py:_bar_event_rows:8336;export.py:_rest_xml:9493;export.py:_drop_at_render:10200
+written	fermatas	COUNT		export.py:_held_bar_marks:8318;export.py:_held_bar_marks:8321;export.py:_measure_events_xml:9382
+written	two_voice_bars_written_as_flag_off	COUNT		export.py:_part_xml:6419
+written	two_stems_bars_declined	UNSORTED		export.py:_part_xml:6420
+written	dynamics	COUNT		export.py:guessed_report:786;export.py:mark_guessed_note_xml:837;export.py:_count_directions:5127
+written	bars_written_red	LOSS	print: same as bars_written_red.bars	export.py:_rows_of:6900;export.py:_drop_at_render:9789;export.py:_drop_at_render:9800
+written	notes_written_in_red_bars	COUNT		export.py:_rows_of:6901;export.py:_drop_at_render:9794;export.py:_ids:10263
+written	beam_groups_from_the_one_count	COUNT		export.py:levels:7223
+written	notes	COUNT		export.py:guessed_report:786;export.py:_bar_event_rows:8335;export.py:_measure_events_xml:9329
+written	articulations	COUNT		export.py:_staff_key:1041;export.py:_merged_articulations:4880;export.py:_merged_articulations:4893
+written	dot_role_articulations	COUNT		export.py:_merged_articulations:4894;export.py:_place_dot_role_marks:4962;export.py:_place_dot_role_marks:5020
+written	ornaments	COUNT		export.py:_staff_key:1041;export.py:_place_ornaments:5118;export.py:_held_bar_marks:8313
+written	beams	COUNT		export.py:_measure_events_xml:9461;gather_coverage.py:gathered:105
+written	beamed_events	COUNT		export.py:_measure_events_xml:9463
+written	guessed_notes	COUNT		export.py:_count_guess:774;export.py:guessed_report:783
+written	guessed_by_rule:far_head_ledger_unread	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	pitches_altered_by_the_key	COUNT		export.py:_measure_events_xml:9441;export.py:_accidental_census:10523;export.py:_accidental_census:10524
+written	rests	COUNT		export.py:guessed_report:786;export.py:_head_touches_a_letter_or_whole_rest:8066;export.py:_head_touches_a_letter_or_whole_rest:8078
+written	two_voice_bars_placed_in_time	COUNT		export.py:_place_voices_in_time:7850
+written	two_voice_forwards_written	COUNT		export.py:_place_voices_in_time:7851
+written	two_voice_unison_copies_kept	COUNT		export.py:_place_voices_in_time:7857
+written	two_voice_unison_copies_kept_rest	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_unison_bars_one_note_at_a_time	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_bars	COUNT		export.py:_measure_xml:7347;export.py:_partial_measure_xml:9067
+written	two_voice_bars_from_exporter_stems	COUNT		export.py:_measure_xml:7349;export.py:_partial_measure_xml:9069
+written	notes_unison_second_voice	COUNT		export.py:_measure_events_xml:9332;export.py:_drop_at_render:10198;export.py:_drop_at_render:10214
+written	unison_copies_written	COUNT		export.py:_measure_events_xml:9203
+written	unison_copy_notes_written	COUNT		export.py:_measure_events_xml:9204
+written	rests_duplicated_across_voices	UNSORTED	findings: lane-2.435 benchmarks/scoreboard-2026-12/FINDINGS.md (theme 	export.py:_measure_xml:7368;export.py:_written:9099;export.py:_drop_at_render:10188
+written	fermatas_duplicated_across_voices	COUNT		export.py:_measure_xml:7375;export.py:_written:9100;export.py:_drop_at_render:10155
+written	accidentals_printed	COUNT		export.py:_measure_events_xml:9449;export.py:_default_name:10346;export.py:_accidental_census:10468
+written	ties	COUNT		export.py:_pair_arcs:4516;export.py:_chain_sizes:4763;export.py:_held_bar_marks:8316
+written	measure_rests_sized_by_the_file_meter	COUNT		export.py:_part_xml:6431;export.py:_drop_at_render:9669
+written	measure_rests_sized_by_a_carried_meter	COUNT		export.py:_part_xml:6432;export.py:_drop_at_render:9670
+written	guessed_rests	COUNT		export.py:_count_guess:774;export.py:guessed_report:784
+written	guessed_by_rule:whole_rest_from_ink	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	measure_rests_sized_alone_in_their_voice	COUNT		export.py:_size_rest_alone_in_its_voice:8130;export.py:_own_voice_from_written_events:8173
+written	own_voice_rest_bars_from_exporter_sum	COUNT		export.py:_own_voice_from_written_events:8174
+written	guessed_dynamics	COUNT		export.py:guessed_report:785;export.py:_count_directions:5146
+written	guessed_by_rule:dynamic_with_an_unread_letter	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	empty_bars_padded	COUNT		export.py:_rows_of:6804;export.py:_drop_at_render:9860;export.py:_drop_at_render:9863
+written	empty_bars_padded_without_meter	UNSORTED		export.py:_rows_of:6841
+written	empty_bars_sized_by_a_carried_meter	COUNT		export.py:_rows_of:6843;export.py:_drop_at_render:9668
+written	unread_bar_marks_written	UNSORTED		export.py:_rows_of:6614;export.py:_marked_empty_measure:7504;export.py:_marked_empty_measure:7519
+written	guessed_by_rule:head_ink_hollow_over_black	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	tie_starts_on_an_upper_chord_note	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	tie_stops_on_an_upper_chord_note	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	slurs	COUNT		export.py:_held_bar_marks:8324;export.py:_measure_events_xml:9397;export.py:_drop_at_render:9938
+written	guessed_by_rule:hollow_head_never_a_quarter	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:accidental_family	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:empty_bar_whole_rest_found	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	dropped_head_spots_marked	UNSORTED		export.py:_rows_of:6956;export.py:_drop_at_render:9782
+written	two_voice_bars_written_red	COUNT		export.py:_rows_of:6904;export.py:_drop_at_render:9797
+written	guessed_by_rule:folded_head_pitch_disagrees	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:length_of_a_black_head_with_no_stem_found	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:voice_guessed	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_bars_not_placed_a_glyph_of_the_bar_was_not_written	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	bars_partial	COUNT		export.py:_rows_of:6608;export.py:_drop_at_render:9676;export.py:_drop_at_render:9760
+written	bars_partial_on_a_carried_meter	COUNT		export.py:_rows_of:6609;export.py:_drop_at_render:9762
+written	notes_in_partial_gaps	COUNT		export.py:_rows_of:6611;export.py:_drop_at_render:9676;export.py:_drop_at_render:9765
+written	notes_written_in_partial_bars	COUNT		export.py:_rows_of:6612;export.py:_drop_at_render:9677;export.py:_drop_at_render:9764
+written	unread_gaps_written	COUNT		export.py:_render:9079;export.py:_drop_at_render:9677;export.py:_drop_at_render:9766
+written	unread_gap_units	COUNT		export.py:_render:9080
+written	guessed_by_rule:onset_from_partial_bar_suffix	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_bars_not_placed_a_value_was_not_read	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:fill_part_key	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_unison_copies_kept_note	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:bar_disagrees_with_decided	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:stem_end_ink_only	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	claimed_gap_events_kept_blue	UNSORTED		export.py:_rows_of:6891
+written	guessed_by_rule:bar_sum_wrong_after_claimed_gap	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:onset_from_partial_bar_prefix	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	arcs_marked_for_an_unread_note	UNSORTED		export.py:_measure_events_xml:9252
+written	guessed_words	COUNT		export.py:_count_directions:5152;export.py:_place_direction_words:5386
+written	guessed_by_rule:unread_word_sibling	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:quarter_rest_boxed_as_other	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	rests_placed_in_the_silent_voice	COUNT		export.py:_rests_to_the_silent_voice:7733
+written	two_voice_bars_refused_a_stream_has_no_written_note	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:length_read_without_a_stem	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_unison_copies_kept_chord_upper	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:claim_narrowed:key_signature	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:stem_of_a_second	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:white_inside_the_head	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_unison_copies_kept_chord_lower	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	unread_mates_marked	UNSORTED		export.py:_measure_events_xml:9221
+written	guessed_by_rule:flag_ink_in_beamless_cell	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:collapse_narrowed_by_bar	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:whole_rest_hangs	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:eighth_rest_tall_tail	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	tuplet_notes	COUNT		export.py:_measure_events_xml:9270
+written	guessed_by_rule:claim_narrowed:clef	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:bar_corrects_one_note	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	bars_marked_clef_unread	UNSORTED		export.py:_part_xml:6397
+written	guessed_by_rule:carry_clef_past_unread_mark	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:claim_narrowed:arc	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:one_ink_merged	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:claim_narrowed:word	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_bars_refused_event_straddles_two_streams	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_unison_bars_string	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:rest_holds_a_stem	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar	UNSORTED		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	two_voice_unison_copies_kept_chord_whole	COUNT		export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	notes_doubled_to_condensed_slot	COUNT		export.py:_measure_events_xml:9341;export.py:_rest_xml:9500;export.py:_drop_at_render:10197
+written	dot_role_articulations_on_a_doubled_copy	COUNT		export.py:_measure_events_xml:9366;export.py:_drop_at_render:10001
+written	accidentals_printed_on_a_doubled_copy	COUNT		export.py:_measure_events_xml:9455;export.py:_accidental_census:10470
+written	bars_held_out_sum	COUNT		export.py:_rows_of:6649;export.py:_drop_at_render:9666;export.py:_drop_at_render:9733
+written	notes_held_out_sum	COUNT		export.py:_rows_of:6660;export.py:_drop_at_render:9666;export.py:_drop_at_render:9745
+written	bars_held_out_sum_on_a_doubled_staff	COUNT		export.py:_rows_of:6696;export.py:_drop_at_render:9671;export.py:_drop_at_render:9736
+written	bars_held_out_unread_mark	COUNT		export.py:_part_xml:6232;export.py:_part_xml:6496;export.py:_rows_of:6736
+written	notes_held_out_unread_mark	COUNT		export.py:_rows_of:6745;export.py:_drop_at_render:9672;export.py:_drop_at_render:9836
+written	bars_held_out_unread_mark_on_a_doubled_staff	COUNT		export.py:_rows_of:6777;export.py:_drop_at_render:9673;export.py:_drop_at_render:9830
+written	two_voice_bars_held_out_by_unread_mark	COUNT		export.py:_rows_of:6742;export.py:_drop_at_render:9674
+written	bars_with_a_possible_unread_mark	COUNT		export.py:_part_xml:6499;export.py:_drop_at_render:9675;export.py:_drop_at_render:9822
+written	parts	COUNT		export.py:build:1412;export.py:_drop_at_render:9684
+written	divisions	COUNT		export.py:_red_bar_quarters:197;export.py:_forward_event:7742;export.py:_unison_copy_event:7767
+guessed	notes	COUNT		export.py:guessed_report:786;export.py:_bar_event_rows:8335;export.py:_measure_events_xml:9329
+guessed	rests	COUNT		export.py:guessed_report:786;export.py:_head_touches_a_letter_or_whole_rest:8066;export.py:_head_touches_a_letter_or_whole_rest:8078
+guessed	dynamics	COUNT		export.py:guessed_report:786;export.py:mark_guessed_note_xml:837;export.py:_count_directions:5127
+guessed	total	COUNT		export.py:guessed_report:787;export.py:_reinstated_ledger:6172;export.py:_drop_at_render:10127
+guessed	by_rule	COUNT		export.py:guessed_report:788
+guess_guard_hits	hits	COUNT		export.py:_drop_at_render:9689
+guess_guard_hits	log	COUNT		export.py:_drop_at_render:9689
+part_join	unidentified_parts	COUNT		export.py:build:1397;export.py:_drop_at_render:9619
+part_join	held_out_staves	COUNT		export.py:build:1398
+part_join	relocated_at_export	COUNT		export.py:build:1399;export.py:_drop_at_render:10219
+part_join	unboxed_rests_placed	COUNT		export.py:build:1403;export.py:_drop_at_render:10182;export.py:_drop_at_render:10208
+part_join	divisi_at_export	COUNT		export.py:build:1404
+part_join	refusals_reinstated	COUNT		export.py:build:1405
+part_join	marks_census	COUNT		export.py:build:1406;export.py:_drop_at_render:9691
+part_join	join_decided	COUNT		export.py:build:1407
+part_join	join_used	COUNT		export.py:build:1408
+part_join	join_reason	COUNT		export.py:build:1409
+part_join	systems	COUNT		export.py:build:1410;export.py:_document_bar_offsets:5755;export.py:_ending_plan:5847
+part_join	staves_per_system	COUNT		export.py:build:1411
+part_join	parts	COUNT		export.py:build:1412;export.py:_drop_at_render:9684
+part_join	fragmented	COUNT		export.py:build:1413
+part_join	slots	COUNT		export.py:build:1376;claims.py:spell_letter_runs:350;claims.py:spell_letter_runs:356
+part_join	stranded	COUNT		export.py:build:1376
+part_join	condensed_doubling	COUNT		export.py:build:1377
+marks_census	notehead	COUNT		export.py:_bar_has_other_head_or_rest_box:1532;export.py:_emit:2212;export.py:marks_census:2799
+marks_census	accidental	COUNT		export.py:_key_alteration_for:2871;export.py:_default_name:10345;export.py:_accidental_census:10476
+marks_census	rest	COUNT		export.py:None:28;export.py:None:29;export.py:_red_bar_rows:225
+measure_numbering	systems	COUNT		export.py:build:1410;export.py:_document_bar_offsets:5755;export.py:_ending_plan:5847
+measure_numbering	document_bars	COUNT		export.py:_document_bar_offsets:5756
+measure_numbering	scheme	COUNT		export.py:_document_bar_offsets:5759;export.py:_document_bar_offsets:5764;export.py:_document_bar_offsets:5768
+measure_numbering	endings	COUNT		export.py:__init__:5806;export.py:_ending_plan:5849;export.py:_ending_plan:5886
+measure_numbering	printed_bar_check	COUNT		export.py:_drop_at_render:9592
+tacet_padding	tacet_bar_total	COUNT		export.py:_tacet_report:6051;export.py:_tacet_report:6063
+tacet_padding	parts_tacet_somewhere	COUNT		export.py:_tacet_report:6052
+tacet_padding	bars_padded	COUNT		export.py:_tacet_report:6053
+tacet_padding	bars_not_padded_without_meter	UNSORTED		export.py:_tacet_report:6054
+tacet_padding	bars_not_padded_without_a_number	UNSORTED		export.py:_tacet_report:6055
+tacet_padding	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+tacet_padding	spans	COUNT		export.py:_tacet_report:6057
+notes_not_written	not_a_rest:claimed_by:page_claim	UNSORTED		export.py:_gap_box_is_scrap:8464;export.py:_gap_box_is_scrap:8477
+notes_not_written	not_a_notehead:claimed_by:word	UNSORTED		export.py:_gap_box_is_scrap:8461
+notes_not_written	not_a_rest:claimed_by:barline	UNSORTED		export.py:_gap_box_is_scrap:8463;export.py:_gap_box_is_scrap:8476
+notes_not_written	not_a_notehead:claimed_by:whole_rest	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:claimed_by:key_signature	UNSORTED		export.py:_gap_box_is_scrap:8459
+notes_not_written	not_a_notehead:claimed_by:leading_column	UNSORTED		export.py:_gap_box_is_scrap:8456
+notes_not_written	not_a_notehead:claimed_by:meter	UNSORTED		export.py:_gap_box_is_scrap:8456
+notes_not_written	not_a_notehead:clipped_fragment	UNSORTED		export.py:_clipped_piece_of_the_next_staff:1614;export.py:_attach_unplaced:8585
+notes_not_written	owned_by_another_staff	UNSORTED	findings: benchmarks/omr-aug-dots-2026-10/FINDINGS.md section 1 (for D	export.py:_emit:2068;export.py:_emit:2069;export.py:_emit:2134
+notes_not_written	not_a_notehead:claimed_by:barline	UNSORTED		export.py:_gap_box_is_scrap:8463;export.py:_gap_box_is_scrap:8476
+notes_not_written	not_a_rest:rest_has_a_stem	UNSORTED		export.py:_gap_box_is_scrap:8452
+notes_not_written	duration_narrowed	UNSORTED	findings: lane-2.427 benchmarks/beams-on-the-page-2026-12/FINDINGS.md	export.py:_attach_unplaced:8578
+notes_not_written	not_a_notehead:notehead_is_a_duplicate_box	ROUTE	code: export.py -- the reason names a duplicate/twin box of a note or 	export.py:_gap_box_is_scrap:8443
+notes_not_written	not_a_notehead:claimed_by:rest	UNSORTED		export.py:_gap_box_is_scrap:8466;export.py:_gap_box_is_scrap:8479
+notes_not_written	not_a_rest:rest_is_a_duplicate_box	ROUTE	code: export.py -- the reason names a duplicate/twin box of a note or 	export.py:_gap_box_is_scrap:8444
+notes_not_written	not_a_rest:rest_is_an_accidentals_ink	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:stacked_head_duplicate	ROUTE	code: export.py -- the reason names a duplicate/twin box of a note or 	export.py:_gap_box_is_scrap:8442
+notes_not_written	not_a_notehead:on_a_dynamic_letter	UNSORTED		export.py:_gap_box_is_scrap:8452
+notes_not_written	not_a_rest:rest_clipped_by_crop	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_rest:rest_outside_its_staff	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:is_a_beam_piece	UNSORTED		export.py:_gap_box_is_scrap:8448
+notes_not_written	not_a_notehead:claimed_by:accidental	UNSORTED		export.py:_gap_box_is_scrap:8467;export.py:_gap_box_is_scrap:8480
+notes_not_written	not_a_notehead:claimed_by:page_claim	UNSORTED		export.py:_gap_box_is_scrap:8464;export.py:_gap_box_is_scrap:8477
+notes_not_written	unread:wide_box_unread	UNSORTED		export.py:_emit:1883;export.py:_attach_unplaced:8580
+notes_not_written	not_a_rest:rest_on_a_dynamic_letter	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:belongs_to_a_nearer_staff	UNSORTED		export.py:_emit:2133;export.py:_gap_box_is_scrap:8435
+notes_not_written	not_a_notehead:claimed_by:clef	UNSORTED		export.py:_gap_box_is_scrap:8456
+notes_not_written	not_a_notehead:taller_than_a_head	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	relocation_not_a_head_by_ink	UNSORTED		export.py:_not_a_head_owned_elsewhere:2929;export.py:_gap_box_is_scrap:8438
+notes_not_written	not_a_notehead:claimed_by:beam	UNSORTED		export.py:_gap_box_is_scrap:8467;export.py:_gap_box_is_scrap:8481
+notes_not_written	not_a_notehead:claimed_by:bracket	UNSORTED		export.py:_gap_box_is_scrap:8461
+notes_not_written	not_a_notehead:too_narrow	ROUTE	print: lane-2.435 benchmarks/scoreboard-2026-12/FINDINGS.md (Brahms 19	export.py:_attach_unplaced:8585
+notes_not_written	not_a_notehead:tremolo_slash_crosses_stem	UNSORTED		export.py:_gap_box_is_scrap:8451
+notes_not_written	not_a_notehead:is_an_arc_tail	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	rest_duration_abstained	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	rest_duration_narrowed	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:claimed_by:dynamic	UNSORTED		export.py:_gap_box_is_scrap:8466;export.py:_gap_box_is_scrap:8479
+notes_not_written	relocation_inside_owner_view	UNSORTED		export.py:_plan_relocation:3050;export.py:_gap_box_is_scrap:8441;export.py:_attach_unplaced:8582
+notes_not_written	not_a_notehead:head_cut_piece	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_rest:rest_stroke_into_a_head	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	relocation_on_another_mark	UNSORTED		export.py:_not_a_head_owned_elsewhere:2931;export.py:_gap_box_is_scrap:8438
+notes_not_written	not_a_notehead:stem_end_ink_disagrees	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:wider_than_a_head	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_rest:rest_overlaps_a_notehead	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:is_a_rest_shape	UNSORTED		export.py:_gap_box_is_scrap:8449
+notes_not_written	not_a_notehead:is_a_rest_twin	ROUTE	code: export.py -- the reason names a duplicate/twin box of a note or 	export.py:_gap_box_is_scrap:8449
+notes_not_written	not_a_notehead:stem_end_ink_claimed	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_rest:rest_touches_two_staff_lines	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:claimed_by:articulation	UNSORTED		export.py:_gap_box_is_scrap:8467;export.py:_gap_box_is_scrap:8480
+notes_not_written	not_a_notehead:stem_end_ink_unladdered	ROUTE	print: lane-2.435 benchmarks/scoreboard-2026-12/FINDINGS.md (Brahms 14	export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_rest:rest_is_a_slashed_stem	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	duration_abstained	UNSORTED		export.py:_attach_unplaced:8578
+notes_not_written	ink_is_a_whole_rest	UNSORTED		export.py:_emit:1962;export.py:_dropped_head_may_be_a_note:8623
+notes_not_written	mark_group_duplicate	ROUTE	code: export.py -- the reason names a duplicate/twin box of a note or 	export.py:_again:2398;export.py:_again:2422;export.py:_gap_box_is_scrap:8434
+notes_not_written	chord_value_undecided	UNSORTED		export.py:_again:2455;export.py:_attach_unplaced:8579
+notes_not_written_total	<self>	UNSORTED	print: lane-2.435 benchmarks/scoreboard-2026-12/FINDINGS.md	export.py:_drop_at_render:9709;export.py:_drop_at_render:10215;export.py:_drop_at_render:10221
+bars_held_out_sum	bars	UNSORTED		export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+bars_held_out_sum	bars_on_a_doubled_staff	UNSORTED		export.py:_drop_at_render:9735;export.py:_drop_at_render:9829
+bars_held_out_sum	of_bars_with_events	UNSORTED		export.py:_drop_at_render:9737;export.py:_drop_at_render:9824;export.py:_drop_at_render:9831
+bars_held_out_sum	bars_with_events_without_a_meter	UNSORTED		export.py:_part_xml:6516;export.py:_drop_at_render:9665;export.py:_drop_at_render:9738
+bars_held_out_sum	bars_judged_by_a_carried_meter	UNSORTED		export.py:_part_xml:6518;export.py:_drop_at_render:9667;export.py:_drop_at_render:9740
+bars_held_out_sum	fraction	UNSORTED		export.py:_drop_at_render:9742;export.py:_drop_at_render:9832
+bars_held_out_sum	noteheads_and_rests	UNSORTED		export.py:_part_xml:6508;export.py:_rows_of:6675;export.py:_rows_of:6914
+bars_held_out_sum	held	UNSORTED		export.py:_part_xml:6214;export.py:_rows_of:6583;export.py:_measure_xml:7435
+bars_held_out_sum	held_doubled_staff_copies	UNSORTED		export.py:_drop_at_render:9749
+partial_bars	mode	COUNT		export.py:_rows_of:6941;export.py:_drop_at_render:9759;export.py:_drop_at_render:9778
+partial_bars	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+partial_bars	written_on_a_carried_meter	COUNT		export.py:_drop_at_render:9761
+partial_bars	rows_written_in_partial_bars	COUNT		export.py:_drop_at_render:9763
+partial_bars	rows_in_gaps	COUNT		export.py:_drop_at_render:9765
+partial_bars	unread_gaps	UNSORTED		export.py:_drop_at_render:9766
+partial_bars	planned_bars	COUNT		export.py:_drop_at_render:9767
+partial_bars	planned_rows_written	COUNT		export.py:_drop_at_render:9768
+partial_bars	planned_rows_in_gap	COUNT		export.py:_drop_at_render:9769
+partial_bars	planned_on_a_carried_meter	COUNT		export.py:_drop_at_render:9770
+partial_bars	stay_held_by_reason	UNSORTED		export.py:_drop_at_render:9772
+partial_bars	bars	COUNT		export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+dropped_head_marks	flag	COUNT		export.py:_key_alteration_for:2871;export.py:_beam_count_silent:7280;export.py:_drop_at_render:9778
+dropped_head_marks	mode	COUNT		export.py:_rows_of:6941;export.py:_drop_at_render:9759;export.py:_drop_at_render:9778
+dropped_head_marks	filed	COUNT		export.py:_file_dropped_heads:8677;export.py:_drop_at_render:9779
+dropped_head_marks	bars	COUNT		export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+dropped_head_marks	bars_marked	COUNT		export.py:_drop_at_render:9781
+dropped_head_marks	spots_marked	COUNT		export.py:_drop_at_render:9782
+dropped_head_marks	list	COUNT		export.py:_drop_at_render:9783;export.py:_drop_at_render:9859
+bars_written_red	flag	COUNT		export.py:_key_alteration_for:2871;export.py:_beam_count_silent:7280;export.py:_drop_at_render:9778
+bars_written_red	bars	LOSS	print: lane-2.435 benchmarks/scoreboard-2026-12/FINDINGS.md 'What make	export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+bars_written_red	color	COUNT		export.py:_drop_at_render:9792;export.py:_drop_at_render:9884
+bars_written_red	noteheads_and_rests	COUNT		export.py:_part_xml:6508;export.py:_rows_of:6675;export.py:_rows_of:6914
+bars_written_red	read	COUNT		export.py:_key_changes_by_bar:941;export.py:_stem_facts_of:1499;export.py:_rows_of:6921
+bars_written_red	guessed	COUNT		export.py:_key_changes_by_bar:941;export.py:_key_changes_by_bar:943;export.py:_key_changes_by_bar:944
+bars_written_red	two_voice	COUNT		export.py:_rows_of:6589;export.py:_rows_of:6919;export.py:_partial_bar_plan:8896
+bars_written_red	bars_list	COUNT		export.py:_drop_at_render:9798
+possibly_unread_mark	bars	UNSORTED		export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+possibly_unread_mark	holds_out	UNSORTED		export.py:_drop_at_render:9823
+possibly_unread_mark	of_bars_with_events	UNSORTED		export.py:_drop_at_render:9737;export.py:_drop_at_render:9824;export.py:_drop_at_render:9831
+possibly_unread_mark	marked	UNSORTED		export.py:_rows_of:6770;export.py:_drop_at_render:9825;export.py:_drop_at_render:9870
+bars_held_out_unread_mark	bars	UNSORTED		export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+bars_held_out_unread_mark	bars_on_a_doubled_staff	UNSORTED		export.py:_drop_at_render:9735;export.py:_drop_at_render:9829
+bars_held_out_unread_mark	of_bars_with_events	UNSORTED		export.py:_drop_at_render:9737;export.py:_drop_at_render:9824;export.py:_drop_at_render:9831
+bars_held_out_unread_mark	fraction	UNSORTED		export.py:_drop_at_render:9742;export.py:_drop_at_render:9832
+bars_held_out_unread_mark	noteheads_and_rests	UNSORTED		export.py:_part_xml:6508;export.py:_rows_of:6675;export.py:_rows_of:6914
+bars_held_out_unread_mark	held	UNSORTED		export.py:_part_xml:6214;export.py:_rows_of:6583;export.py:_measure_xml:7435
+unread_empty_bars	bars	LOSS	print: lane-2.435 benchmarks/scoreboard-2026-12/FINDINGS.md (Litolff 4	export.py:_document_bar_offsets:5738;export.py:_spans_from_numbering:5915;export.py:_spans_from_numbering:5916
+unread_empty_bars	list	COUNT		export.py:_drop_at_render:9783;export.py:_drop_at_render:9859
+unread_bar_marks	words	COUNT		export.py:mark_guessed_note_xml:837;export.py:_place_directions:5232;export.py:_dynamic_guess:5271
+unread_bar_marks	color	COUNT		export.py:_drop_at_render:9792;export.py:_drop_at_render:9884
+unread_bar_marks	unread	COUNT		export.py:_key_changes_by_bar:945;export.py:_key_changes_by_bar:947;export.py:_key_at_bar:952
+unread_bar_marks	held_out_sum	COUNT		export.py:_drop_at_render:9886;export.py:_drop_at_render:9893;export.py:_drop_at_render:9901
+unread_bar_marks	held_out_unread_mark	COUNT		export.py:_drop_at_render:9887;export.py:_drop_at_render:9894;export.py:_drop_at_render:9902
+unread_bar_marks	partial	COUNT		export.py:_part_xml:6214;export.py:_rows_of:6582;export.py:_actual:8814
+unread_bar_marks	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+meter_returns_not_read	<self>	UNSORTED		export.py:_drop_at_render:9908
+meters_not_read	<self>	UNSORTED		export.py:_drop_at_render:9911
+notes_not_written_by_system	1/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	2/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	2/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	3/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	3/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	4/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	4/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	5/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	5/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	6/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	6/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	7/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	7/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	8/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	8/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	9/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	9/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	10/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	10/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	11/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	11/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	12/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	12/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	13/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	13/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	14/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	14/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	15/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	15/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	16/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	16/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+arcs_not_written	not_an_arc:ink_is_a_staff_line	UNSORTED		export.py:_drop_at_render:9946
+arcs_not_written	replaced_by_page_arc	ROUTE	code: export.py `page_arc_boxes_replaced`	export.py:_place_arcs:3186
+arcs_not_written	old_box_path_retired	ROUTE	code: export.py	export.py:_place_arcs:3215
+arcs_not_written	kind_arc_ends_unread	UNSORTED		export.py:_drop_at_render:9946
+arcs_not_written	not_an_arc:claimed_by:key_signature	UNSORTED		export.py:_drop_at_render:9946
+arcs_not_written	kind_same_pitch_accidental_unread	UNSORTED		export.py:_drop_at_render:9946
+arcs_not_written	kind_stack_slur_over_two_same_pitch_notes	UNSORTED		export.py:_drop_at_render:9946
+arcs_not_written	tie_pitch_contradiction	UNSORTED		export.py:_record_tie_spans:3900;export.py:_record_tie_spans:3904
+arcs_not_written	tie_ends_in_two_voices	UNSORTED		export.py:_record_tie_spans:3931
+arcs_not_written	slur_bound_end_not_in_file	UNSORTED		export.py:_pair_arcs:4564
+arcs_not_written	tie_pair_no_start_head	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_no_head_near_the_arc	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_no_stop_head	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_enters_from_previous_system	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_no_pair_at_one_position	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_runs_off_the_system	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_not_adjacent	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_pair_spans_a_whole_bar	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_drop_at_render:9946
+arcs_not_written	tie_end_not_in_file	UNSORTED		export.py:_pair_arcs:4581
+arcs_not_written	arc_ends_in_one_chord	UNSORTED		export.py:_drop_at_render:9945
+tie_pairing	<self>	COUNT		export.py:_pair_arcs:4594;export.py:_drop_at_render:9950
+tie_contradictions	<self>	UNSORTED		export.py:_pair_arcs:4601;export.py:_drop_at_render:9951
+tie_links	<self>	COUNT		export.py:_pair_arcs:4599;export.py:_drop_at_render:9952
+arcs_not_written_total	<self>	UNSORTED	findings: rank_table.py 2.316/2.360	export.py:_drop_at_render:9953
+articulations_not_written	not_an_articulation:ledger_between_staff_and_note	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written	artic_no_notehead	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written	artic_heads_about_equally_near	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written_total	<self>	UNSORTED		export.py:_drop_at_render:9965;export.py:_drop_at_render:9970;export.py:_drop_at_render:9972
+articulation_balance	marks_in_log	COUNT		export.py:_drop_at_render:9968;export.py:_drop_at_render:10034;export.py:_drop_at_render:10158
+articulation_balance	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+articulation_balance	not_written	UNSORTED		export.py:_drop_at_render:9970;export.py:_drop_at_render:10036;export.py:_drop_at_render:10068
+articulation_balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+dot_role_not_placed	abstained_ink_owned_by_another_mark	UNSORTED		export.py:_drop_at_render:9990
+dot_role_not_placed	abstained_dot_role_ambiguous	UNSORTED	findings: benchmarks/omr-aug-dots-2026-10/FINDINGS.md; benchmarks/acce	export.py:_drop_at_render:9990
+dot_role_not_placed	abstained_on_a_barline	UNSORTED		export.py:_drop_at_render:9990
+dot_role_not_placed	abstained_on_a_stroke	UNSORTED		export.py:_drop_at_render:9990
+dot_role_not_placed	staccato_owning_notehead_not_written	UNSORTED		export.py:_place_dot_role_marks:5015
+dot_role_not_placed	abstained_no_notehead_or_rest_in_cell	UNSORTED		export.py:_drop_at_render:9990
+dot_role_not_placed	abstained_wedge_points_away	UNSORTED		export.py:_drop_at_render:9990
+dot_role_not_placed	abstained_wedge_without_a_head	UNSORTED		export.py:_drop_at_render:9990
+dot_role_not_placed	bar_does_not_add_up	UNSORTED		export.py:_measure_xml:7384;conservation.py:check:107
+dot_role_not_placed_total	<self>	UNSORTED	findings: same	export.py:_drop_at_render:9991;export.py:_drop_at_render:10008;export.py:_drop_at_render:10011
+dot_role_balance	population	COUNT		export.py:_drop_at_render:9995
+dot_role_balance	attached_augmentation	COUNT		export.py:_place_dot_role_marks:5024;export.py:_drop_at_render:9996;export.py:_drop_at_render:10010
+dot_role_balance	written_staccato	COUNT		export.py:_place_dot_role_marks:5025;export.py:_drop_at_render:9997;export.py:_drop_at_render:10003
+dot_role_balance	written_staccato_on_a_doubled_copy	COUNT		export.py:_drop_at_render:10000
+dot_role_balance	attached_staccato_before_hold_out	COUNT		export.py:_drop_at_render:10002
+dot_role_balance	attached_staccatissimo_before_hold_out	COUNT		export.py:_drop_at_render:10006
+dot_role_balance	not_placed	UNSORTED		export.py:_drop_at_render:10008
+dot_role_balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+ornaments_not_written	ornament_no_notehead	UNSORTED		export.py:_drop_at_render:10030
+ornaments_not_written	ornament_owning_notehead_not_written	UNSORTED		export.py:_place_ornaments:5105
+ornaments_not_written_total	<self>	UNSORTED		export.py:_drop_at_render:10031;export.py:_drop_at_render:10036;export.py:_drop_at_render:10038
+ornament_balance	marks_in_log	COUNT		export.py:_drop_at_render:9968;export.py:_drop_at_render:10034;export.py:_drop_at_render:10158
+ornament_balance	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+ornament_balance	not_written	UNSORTED		export.py:_drop_at_render:9970;export.py:_drop_at_render:10036;export.py:_drop_at_render:10068
+ornament_balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+wedges_not_written	<self>	COUNT	code: the section's members are labelled	export.py:_drop_at_render:10057
+wedges_not_written_total	<self>	UNSORTED		export.py:_drop_at_render:10058;export.py:_drop_at_render:10068;export.py:_drop_at_render:10083
+wedges_unbound	no_page_frame	UNSORTED		export.py:_stem_probes:3408
+wedges_unbound	tip_unbound	UNSORTED		export.py:_drop_at_render:10061
+wedge_balance	rows_in_log	COUNT		export.py:_drop_at_render:10064
+wedge_balance	decided	COUNT		export.py:value:365;export.py:guess_of:470;export.py:guess_of:492
+wedge_balance	abstained	COUNT		export.py:_emit:2067;export.py:_emit:2079;export.py:_emit:2137
+wedge_balance	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+wedge_balance	not_written	UNSORTED		export.py:_drop_at_render:9970;export.py:_drop_at_render:10036;export.py:_drop_at_render:10068
+wedge_balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+direction_words_not_written	cell_not_in_any_part	UNSORTED		export.py:_drop_at_render:10113
+direction_words_not_written	placed_but_not_rendered	UNSORTED		export.py:_drop_at_render:10114
+direction_words_not_written_total	<self>	UNSORTED		export.py:_drop_at_render:10116;export.py:_drop_at_render:10134;export.py:_drop_at_render:10142
+direction_words_held_back	total	UNSORTED		export.py:guessed_report:787;export.py:_reinstated_ledger:6172;export.py:_drop_at_render:10127
+direction_words_held_back	by_reason	UNSORTED		export.py:_drop_at_render:10128
+direction_balance	words_decided	COUNT		export.py:_drop_at_render:10131
+direction_balance	placed	COUNT		export.py:_drop_at_render:10132
+direction_balance	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+direction_balance	not_written	UNSORTED		export.py:_drop_at_render:9970;export.py:_drop_at_render:10036;export.py:_drop_at_render:10068
+direction_balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+fermatas_not_written	fermata_no_carrier	UNSORTED		export.py:_drop_at_render:10152
+fermatas_not_written	fermata_owning_glyph_not_written	UNSORTED		export.py:_place_fermatas:5070
+fermatas_not_written_total	<self>	UNSORTED		export.py:_drop_at_render:10153;export.py:_drop_at_render:10161;export.py:_drop_at_render:10163
+fermata_balance	marks_in_log	COUNT		export.py:_drop_at_render:9968;export.py:_drop_at_render:10034;export.py:_drop_at_render:10158
+fermata_balance	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+fermata_balance	duplicated_across_voices	ROUTE	code: export.py -- a fermata copied to a voice / absorbed by a shared 	export.py:_drop_at_render:10160
+fermata_balance	not_written	UNSORTED		export.py:_drop_at_render:9970;export.py:_drop_at_render:10036;export.py:_drop_at_render:10068
+fermata_balance	absorbed_by_a_shared_event	ROUTE	code: export.py -- a fermata copied to a voice / absorbed by a shared 	export.py:_drop_at_render:10162
+fermata_balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+balance	events_in_log	COUNT		export.py:_drop_at_render:10207;export.py:_ids:10269
+balance	unboxed_rests_placed	COUNT		export.py:build:1403;export.py:_drop_at_render:10182;export.py:_drop_at_render:10208
+balance	noteheads_in_log	COUNT		export.py:_drop_at_render:10209
+balance	rests_in_log	COUNT		export.py:_drop_at_render:10210
+balance	events_written	COUNT		export.py:_drop_at_render:10211;export.py:_ids:10270
+balance	rests_duplicated_across_voices	ROUTE	code: export.py `_rests_to_the_silent_voice` (netted out of the balanc	export.py:_measure_xml:7368;export.py:_written:9099;export.py:_drop_at_render:10188
+balance	notes_doubled_to_condensed_slot	COUNT		export.py:_measure_events_xml:9341;export.py:_rest_xml:9500;export.py:_drop_at_render:10197
+balance	notes_unison_second_voice	COUNT		export.py:_measure_events_xml:9332;export.py:_drop_at_render:10198;export.py:_drop_at_render:10214
+balance	events_not_written	UNSORTED		export.py:_drop_at_render:10215
+balance	relocated_heads_written	COUNT		export.py:_drop_at_render:10218
+balance	balanced	COUNT		export.py:_tacet_report:6056;export.py:_tacet_report:6064;export.py:_drop_at_render:9971
+conservation	read_by_adjudicate	COUNT		export.py:_ids:10269;conservation.py:check:88;conservation.py:block:129
+conservation	written	COUNT		export.py:verdict_by_id:415;export.py:head_ink_guess_of:625;export.py:_emit:1826
+conservation	written_guessed	COUNT		export.py:_ids:10271;conservation.py:check:113;conservation.py:check:114
+conservation	in_red_bars	COUNT		export.py:_ids:10272;conservation.py:check:98;conservation.py:check:111
+conservation	in_partial_gaps	COUNT		export.py:_ids:10275;conservation.py:check:98;conservation.py:check:107
+conservation	in_held_bars	COUNT		export.py:_ids:10277;conservation.py:check:98;conservation.py:check:107
+conservation	located	COUNT		export.py:_ids:10279;conservation.py:block:146
+conservation	not_written	UNSORTED		export.py:_drop_at_render:9970;export.py:_drop_at_render:10036;export.py:_drop_at_render:10068
+conservation	not_written_total	UNSORTED		export.py:_ids:10283;conservation.py:check:88;conservation.py:check:96
+unclaimed_classes	ottavaBracket	UNSORTED		export.py:coverage:11097
+written	tie_carry_undone_not_written	UNSORTED		export.py:_record_tie_spans:3942
+written	arc_across_systems_end_already_spanned	ROUTE	code: export.py -- a box a page arc REPLACED, a path RETIRED, or a row	export.py:_join_one_pair:4278;export.py:_with_across_system_joins:4331
+written	wedges	COUNT		export.py:_held_bar_marks:8327;export.py:_measure_events_xml:9247;export.py:_drop_at_render:10054
+written	bars_marked_key_unread	UNSORTED		export.py:_part_xml:6408
+written	guessed_by_rule:rest_value_from_ink_height	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+written	guessed_by_rule:string_stem_mate_dotted	COUNT	code: export.py guessed.by_rule	export.py:_partial_bar_plan:8897;export.py:_drop_at_render:9683;export.py:_drop_at_render:9684
+notes_not_written	not_a_notehead:on_a_read_meter	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	not_a_notehead:claimed_by:dot	UNSORTED		export.py:_gap_box_is_scrap:8466;export.py:_gap_box_is_scrap:8479
+notes_not_written	not_a_notehead:taller_than_a_filled_head	UNSORTED		export.py:_drop_at_render:9708;export.py:_ids:10282
+notes_not_written	ink_not_head_shaped	UNSORTED		export.py:_emit:1967;export.py:_emit:1970;export.py:_attach_unplaced:8587
+notes_not_written	unread:taller_than_one_rest	UNSORTED		export.py:_emit:2082;export.py:_attach_unplaced:8581
+notes_not_written	not_a_notehead:is_a_dot	UNSORTED		export.py:_gap_box_is_scrap:8447
+notes_not_written	not_a_rest:claimed_by:key_signature	UNSORTED		export.py:_gap_box_is_scrap:8459
+notes_not_written	not_a_rest:claimed_by:bracket	UNSORTED		export.py:_gap_box_is_scrap:8461
+notes_not_written	not_a_notehead:on_a_barline	UNSORTED		export.py:_gap_box_is_scrap:8448
+notes_not_written	unread:taller_than_one_head	UNSORTED		export.py:_emit:1889;export.py:_attach_unplaced:8581
+notes_not_written	owner_not_read	UNSORTED		export.py:_emit:2145
+notes_not_written	relocation_value_disagrees_with_its_chord	UNSORTED		export.py:_again:2433
+notes_not_written_by_system	0/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	1/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	17/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	17/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	18/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	18/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	19/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	19/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	20/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	20/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	21/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	21/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	22/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	22/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	23/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	23/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	24/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	24/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	25/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	25/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	26/0	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+notes_not_written_by_system	26/1	UNSORTED	code: export.py	export.py:_drop_at_render:9917
+arcs_not_written	kind_same_pitch_awaits_sounding	UNSORTED		export.py:_drop_at_render:9946
+arcs_not_written	tie_spelling_differs	UNSORTED		export.py:_record_tie_spans:3899
+arcs_not_written	tie_pair_narrowed	ROUTE	findings: benchmarks/acceptance/overnight/ranking/rank_table.py APART_	export.py:_record_tie_pairs:3668
+articulations_not_written	not_an_articulation:claimed_by:page_claim	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written	artic_owning_notehead_not_written	UNSORTED		export.py:_place_articulations:4940
+articulations_not_written	artic_owned_by_another_staff	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written	artic_stem_direction_unread	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written	artic_stem_contradicts_class_side	UNSORTED		export.py:_drop_at_render:9964
+articulations_not_written	artic_lost_to_twin	ROUTE	code: export.py -- the mark is a duplicate of / lost to a twin box tha	export.py:_drop_at_render:9964
+articulations_not_written	artic_duplicate_of_twin	ROUTE	code: export.py -- the mark is a duplicate of / lost to a twin box tha	export.py:_drop_at_render:9964
+articulations_not_written	not_an_articulation:claimed_by:earlier_mark	UNSORTED		export.py:_drop_at_render:9964
+dot_role_not_placed	augmentation_decided_but_unattached	ROUTE	findings: benchmarks/omr-aug-dots-2026-10/FINDINGS.md (2.127); lane-2.	export.py:_place_dot_role_marks:5007
+wedges_not_written	wedge_anchor_note_not_written	UNSORTED		export.py:_place_wedges:4706
+wedges_not_written	wedge_neither_anchor_written	UNSORTED		export.py:_place_wedges:4703
+wedges_unbound	inside_a_word	UNSORTED		export.py:_drop_at_render:10061
+wedges_unbound	one_note_wedge	UNSORTED		export.py:_drop_at_render:10061
