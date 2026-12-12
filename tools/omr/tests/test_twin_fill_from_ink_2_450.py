@@ -89,6 +89,14 @@ class TwinFillFromInk(unittest.TestCase):
                     self.assertEqual(tf.get("rule"), RH.TWIN_FILL_RULE)
                     self.assertTrue(set(boxes) <= set(tf.get("twins") or ()))     # 9/0/0/5 has a third box on the head
 
+    def test_hollow_by_ink_alone_is_written_guessed(self):
+        """A black-classed box read hollow only by the head's ink is one witness: GUESSED (blue), never promoted to plain."""
+        log = _run("litolff|cell/9/0/0/5", True)
+        g = (log.verdict(Q.DURATION, Subject.from_key("glyph/9/0/0/5/7")).detail or {}).get("head_ink_guess") or {}
+        if RH.head_ink_consumer_enabled():
+            self.assertEqual(g.get("rule"), RH.TWIN_FILL_RULE)
+            self.assertTrue(g.get("marks_blue"))
+
     def test_never_cases_unchanged(self):
         for key, boxes in NEVER:
             with self.subTest(key):

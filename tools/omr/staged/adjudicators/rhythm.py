@@ -2988,6 +2988,13 @@ def _with_head_ink_guess(ruling: Ruling) -> Ruling:
             cands = [dict(plain, support=2.0), _value_at(v, 1.0, 1.0)]
         else:                                   # no stem of its own: the black value stands, the half beside it (never a whole)
             cands = [dict(plain, support=1.0), _value_at(v, 2.0, 1.0)]
+    elif (d.get("twin_fill_from_ink") or {}).get("fill") == "hollow":
+        # ROADMAP 2.450: a black-classed box read hollow only because the head's trimmed ink reads hollow (its twin's class is no witness):
+        # the same single witness as 2.220's own hollow guess, so written GUESSED the same way -- never promoted to plain by the twin.
+        rule = TWIN_FILL_RULE
+        cands = [dict(plain, support=1.0), _value_at(v, 1.0, 1.0)] if head_w is not None and head_w >= 2.0 else None
+        if cands is None:
+            return ruling
     elif hi is not None and hi.get("why") == ABSTAIN.NOT_ONE_HEAD:
         rule, cands = HEAD_INK_RULE_NOT_ONE_HEAD, [dict(plain, support=1.0), {"value": "not_one_head", "support": 1.0}]
     if rule is None:
