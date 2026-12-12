@@ -352,6 +352,55 @@ def dot_boxed_as_a_head_enabled() -> bool:
         "0", "", "false", "no", "off")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.437 (flag `OMR_DOT_JOINS_BY_INK`, default OFF). STAGED ADJUDICATE.
+# ─────────────────────────────────────────────────────────────────────────────
+#: THE RULE, as a musician says it (ours, from Sean 2026-11-18 *"We use the boxes to identify something, but then claim only the ink.
+#: And when joining things or separating things, we use the ink to distinguish or connect, not the boxes."*): a dot belongs to the
+#: printed head it stands beside, whatever boxes the detector drew on that head. Two boxes standing on one head's ink -- a black and a
+#: half box, a whole rest boxed over a filled head -- are one note to a dot: the box that won the dot's contest and the box the file
+#: writes are the same printed head, so the written one is dotted too. And a dot nobody boxed is not "read" by a slur, tie, beam or
+#: hairpin only because their outline rectangle covers it: those marks read their own line of ink (the page claim says which), never the
+#: paper their box spans.
+#: NEVER: a dot joined to a head whose ink it does not stand beside (a chord's second, a third, a neighbour: their centres stand off this
+#: head's middle); a dot added to a note whose head is refused or another staff's; a dot under a spanning mark's CLAIMED ink taken.
+#: CAUSE (lane 2.437, 20261210-night, both whole movements): the dot is read and its role decided, but `_attached_dots` gives each dot
+#: to ONE box by a nearest-box contest; where the detector drew a second box on the same head, the box that wins may be the one the
+#: file does not write (Brahms 16/1/12/1: a whole-rest box on the C# dotted quarter took its dot; 2/0/13/3: a black twin of the
+#: dotted half). `missed_dot_mark` refuses an unboxed dot whenever ANY box's rectangle holds its centre (Brahms 11/1/12/9: a beam's
+#: outline). Where to look (the middle of the written head's own box): a twin box's centre within `TWIN_CENTRE_SHARE` of its width and
+#: height from the head's centre (a second stands half a space off -- about 0.45 of the height -- and a head width aside; a third a
+#: full space). OURS, measured on the Brahms twins named above (dx <= 0.04, dy <= 0.10 of the head box).
+DOT_JOINS_BY_INK_ENV = "OMR_DOT_JOINS_BY_INK"
+TWIN_CENTRE_SHARE = 0.25
+#: Marks whose box is the outline of a line or curve, not the mark's ink: a dot under their rectangle is not read by them.
+#: (A ledger line is not here: its box is its own thin ink, and a dot touching it is refused by the ink test, `dot_touches_its_note`.)
+SPANNING_CLASSES = ("slur", "tie", "beam", "dynamicCrescendo", "dynamicDiminuendo", "hairpin", "wedge", "tupletBracket", "bracket",
+                    "brace")
+
+
+def dot_joins_by_ink_enabled() -> bool:
+    """ROADMAP 2.437, `OMR_DOT_JOINS_BY_INK`, default OFF (only 1/true/yes/on enables)."""
+    return os.environ.get(DOT_JOINS_BY_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def stands_on_the_head(head_box, other_box, share: float = TWIN_CENTRE_SHARE) -> bool:
+    """Pure rule (boxes x, y, w, h in one frame). Does `other_box` stand on the head `head_box` -- its centre in the middle of the head
+    (within `share` of the head's width and height from the head's centre)? A twin box of the same printed head does; a chord's second,
+    third or a neighbouring note does not."""
+    if head_box is None or other_box is None or head_box[2] <= 0 or head_box[3] <= 0:
+        return False
+    hx, hy = head_box[0] + head_box[2] / 2.0, head_box[1] + head_box[3] / 2.0
+    ox, oy = other_box[0] + other_box[2] / 2.0, other_box[1] + other_box[3] / 2.0
+    return abs(ox - hx) <= share * head_box[2] and abs(oy - hy) <= share * head_box[3]
+
+
+def is_spanning_class(cls: Any) -> bool:
+    """A box that outlines a line or curve (slur, tie, beam, hairpin, ...): its rectangle is where to look, never ink it reads."""
+    c = str(cls or "")
+    return any(c == s or c.startswith(s) for s in SPANNING_CLASSES)
+
+
 def head_box_is_dot_shaped(refusal: Optional[R.Verdict], w: float, h: float,
                            space: Optional[float]) -> bool:
     """A notehead-class box the gate REFUSED as dot-shaped ink, dot-sized on
