@@ -2642,6 +2642,14 @@ def _chords_whose_value_would_be_voted(
                     _mark_string_stop_guesses(heads)
                     continue
                 if len(values) > 1 and by_stem:
+                    if doubt_held_where_it_lies_enabled():       # ROADMAP 2.443
+                        doubtful = _doubtful_heads(rec, heads, stats)
+                        if doubtful:
+                            doomed.extend(id(h) for h in doubtful)
+                            _gone = {id(h) for h in doubtful}
+                            heads = [h for h in heads if id(h) not in _gone]
+                            if len({(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in heads}) < 2:
+                                continue
                     doomed.extend(_settle_by_stem(heads, (families.get(run.key) or {}).get("family"), stats))
                     continue
                 if len(values) > 1:
@@ -2664,6 +2672,48 @@ def _chords_whose_value_would_be_voted(
             cell.detections[:] = kept
     one_chord.bar_declines(False)
     return removed
+
+
+#: ROADMAP 2.443 (`OMR_DOUBT_HELD_WHERE_IT_LIES`, default OFF). STAGED EXPORT, 2.89's hold (`_chords_whose_value_would_be_voted`). THE RULE, as a
+#: musician says it: when the notes printed together disagree on their length, the doubt is held where it lies -- a mark standing on a dynamic
+#: letter or a whole rest, or a length we only guessed, is held alone; a note read plainly beside it is written on its own reading, never lost
+#: for its neighbour's doubt. NEVER: where every head stands on a known stem the group is held as before (one wind stem shares one length,
+#: 2.375; two stems are two voices, 2.314); a group of plain readings that disagree is still held whole; nothing
+#: is written that was not written before except a head whose own reading was decided plain (or a guess left alone once the letter is held).
+#: OURS (CONVENTION ASSUMED / WHAT WOULD FALSIFY IT: a plain reading beside a guessed one that is the wrong one, written plain / NOT CONFIRMED).
+DOUBT_HELD_WHERE_IT_LIES_ENV = "OMR_DOUBT_HELD_WHERE_IT_LIES"
+
+
+def doubt_held_where_it_lies_enabled() -> bool:
+    """ROADMAP 2.443, `OMR_DOUBT_HELD_WHERE_IT_LIES`, default OFF (allow-list 1/true/yes/on)."""
+    return os.environ.get(DOUBT_HELD_WHERE_IT_LIES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _doubtful_heads(rec: Optional[Record], heads: Sequence[Dict[str, Any]], stats: Optional[Dict[str, int]] = None) -> List[Dict[str, Any]]:
+    """ROADMAP 2.443. Of one 2.89 group whose written values differ, the heads whose doubt is their OWN, held alone:
+      1. a head whose box stands on a read dynamic letter or a whole rest (2.314 r5 rule C's own test, `_head_touches_a_letter_or_whole_rest`);
+      2. then, where a head of the group stands on no known stem (so the group is not known to be one chord), a head whose value is a GUESS
+         where a head read PLAIN carries another value. Never where every head stands on a known stem: one stem's one length is the stem's
+         question, two stems are 2.314's two voices (`_settle_by_stem` holds both as before).
+    The rest are judged by `_settle_by_stem` exactly as before. Returns [] where nothing is held alone."""
+    st = stats if stats is not None else {}
+    held: List[Dict[str, Any]] = []
+    if rec is not None:
+        held = [h for h in heads if _head_touches_a_letter_or_whole_rest(rec, h.get("glyph")) is not None]
+        if held:
+            st["doubt_held_on_a_letter_or_rest"] = st.get("doubt_held_on_a_letter_or_rest", 0) + len(held)
+    _held = {id(h) for h in held}
+    rest = [h for h in heads if id(h) not in _held]
+    stems = {h.get("stem_id") for h in rest}
+    plain = [h for h in rest if not h.get("guess")]
+    if plain and None in stems:
+        plain_vals = {(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in plain}
+        guessed = [h for h in rest if h.get("guess")
+                   and (plain_vals - {(h.get("duration_beats"), h.get("duration_type"), h.get("dots"))})]
+        if guessed:
+            st["doubt_held_guess_beside_a_plain_reading"] = st.get("doubt_held_guess_beside_a_plain_reading", 0) + len(guessed)
+            held += guessed
+    return held
 
 
 #: ROADMAP 2.375: the GUESSED rule word of a head on a string staff's stem, written with its own value, that shows no dot while a stem-mate of the
