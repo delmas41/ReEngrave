@@ -124,3 +124,16 @@ def test_the_control_can_fail_the_same_triple_stop_on_a_wind_staff_is_shared(on)
     sub = Subject.from_key(g)
     assert C.share_stem_value(log, sub, log.verdict(Q.STEM_VALUE, sub))
     assert log.verdict(Q.DURATION, sub).value["dots"] == 1
+
+
+def test_NEVER_against_its_own_ink_a_hollow_head_read_as_a_quarter_still_takes_the_half(on):
+    """Litolff viola 5/1/3/8/1: the head's own ink reads hollow but its duration says quarter; the stem says half. Sean (judged tile):
+    "half note". The flag holds only a head whose length agrees with its own ink, so this one still moves, ON as OFF."""
+    out, got, _ = _share("litolff", "glyph/5/1/3/8/1")
+    assert out and got == (2.0, 0, 0)
+
+
+def test_NEVER_where_beams_differ_a_blue_hollow_guess_still_takes_the_stems_eighth(on):
+    """Litolff 1/0/9/6/6 (string staff): a blue 'hollow over black' guess on a beamed stem; beams are the stem's, so it moves, ON as OFF."""
+    out, got, _ = _share("litolff", "glyph/1/0/9/6/6")
+    assert out and got == (0.5, 0, 1)

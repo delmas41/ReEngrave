@@ -740,6 +740,13 @@ def _stem_value_also_reads(log: Log, subject: Subject,
         staff = subject.at(Kind.STAFF)
         if staff is not None:
             out += _SF.family_on_log(log, staff)[1]
+        for key in (stem_value.detail or {}).get("members") or [] if isinstance(stem_value.detail, dict) else []:
+            try:
+                v = _read_duration(log, Subject.from_key(str(key)))
+            except Exception:
+                v = None
+            if v is not None and v.id not in out:
+                out.append(v.id)
     return out
 
 
@@ -794,7 +801,54 @@ def _string_note_keeps_its_length(log: Log, subject: Subject, own: Verdict, valu
     fam, _used = _SF.family_on_log(log, staff)
     if fam.get("family") != _SF.STRINGS:
         return None
+    if mine[2] < stem[2] and _dot_read_by_its_second_box(log, subject, own, stem[2]) is not None:
+        return None
     return {"family": fam, "own": list(mine), "stem": list(stem)}
+
+
+def _read_duration(log: Log, sub: Subject) -> Optional[Verdict]:
+    """The head's duration as ADJUDICATE read it off its own marks (never a value a stem gave it on this pass)."""
+    read = [v for v in log.verdicts(Q.DURATION, sub) if v.decider == "adjudicate_duration"]
+    return read[-1] if read else None
+
+
+def _staff_step(log: Log, sub: Subject) -> Optional[int]:
+    """The line or space a head stands on (its `Q.NOTEHEAD_STAFF_POSITION` row, rounded), or None when it has none or several that differ."""
+    steps = set()
+    for row in log.rows(Q.NOTEHEAD_STAFF_POSITION, sub):
+        try:
+            steps.add(int(round(float(row.value))))
+        except (TypeError, ValueError):
+            continue
+    return steps.pop() if len(steps) == 1 else None
+
+
+def _dot_read_by_its_second_box(log: Log, subject: Subject, own: Verdict, dots: int) -> Optional[str]:
+    """ROADMAP 2.447: a dot printed beside a head is that head's own dot, whichever of its boxes read it. Where the detector boxed ONE head
+    twice, the stem's dot may come from the second box -- a stem-mate standing on the SAME line or space (census 2.447: Brahms 8/1/9/5/9,
+    11/1/11/5/9, 16/1/9/1/14, each a printed dotted note whose first box read no dot). Returns the mate's key, so the head still takes the
+    stem's dot. Matched by the line or space the two stand on, never by their boxes; never a mate at another line or space (that is another
+    note of the chord, whose dot is its own)."""
+    sv = log.verdict(Q.STEM_VALUE, subject)
+    members = list(((sv.detail or {}).get("members") or [])) if sv is not None and isinstance(sv.detail, dict) else []
+    me = _staff_step(log, subject)
+    if me is None:
+        return None
+    for key in members:
+        if key == subject.to_key():
+            continue
+        try:
+            mate = Subject.from_key(str(key))
+        except Exception:
+            continue
+        v = _read_duration(log, mate)
+        if v is None or v.outcome is not Outcome.DECIDED or not isinstance(v.value, dict):
+            continue
+        if int(v.value.get("dots") or 0) < dots:
+            continue
+        if _staff_step(log, mate) == me:
+            return mate.to_key()
+    return None
 
 
 def _white_guess_settled_by_the_stem(log: Log, subject: Subject, own: Verdict, stem_value: Verdict) -> bool:
