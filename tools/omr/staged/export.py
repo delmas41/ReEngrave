@@ -4996,6 +4996,47 @@ def _place_articulations(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, in
     return dict(dropped)
 
 
+#: ROADMAP 2.452 -- what became of an augmentation dot no note's duration took. Names, in the order they are tried:
+DOT_SAME_INK_CARRIED = "augmentation_same_dot_carried_by_its_other_box"
+DOT_HEAD_NOT_WRITTEN = "augmentation_head_not_written"
+DOT_UNATTACHED = "augmentation_unattached"
+
+
+def _unattached_dot_fate(rec: Record, o: Dict[str, Any], v: Dict[str, Any], used_by_duration: set,
+                         carriers: set, dots_by_cell: Dict[str, List[Dict[str, Any]]]) -> str:
+    """Why a DECIDED augmentation dot reached no note's duration -- ROADMAP 2.452 (the old single name,
+    `augmentation_decided_but_unattached`, misled 2.127, 2.234, 2.435 and 2.437: it counted mostly bookkeeping).
+
+    1. `DOT_SAME_INK_CARRIED`: the same printed dot was boxed again -- from the neighbour staff's cell (one `Q.PAGE_MARK`, joined by
+       shared ink, `page_marks.py`) or twice in its own cell (both boxes on the same stroke of the cell's stroke map,
+       `Q.GLYPH_STROKES`; 2.127's Brahms `0/0/11/0/15` + `/24`) -- and THAT box lengthens its note. One dot, counted once in the
+       file: bookkeeping. Joined by the ink both boxes hold, never by box nearness.
+    2. `DOT_HEAD_NOT_WRITTEN`: the note the dot was decided for is not in the file at all (held out, another staff's ghost head,
+       a narrowed value). The loss, if any, is the note's, counted where the note is.
+    3. `DOT_UNATTACHED`: neither -- the dot names a note the file holds, and no copy of the dot lengthens anything. The only
+       one of the three that can be a dotted note written plain.
+    """
+    pm = rec.obs(Q.PAGE_MARK, o["subject"])
+    for member in ((pm[-1].get("detail") or {}).get("members") or ()) if pm else ():
+        if member == o["subject"]:
+            continue
+        if any(x["id"] in used_by_duration for x in rec.obs(Q.AUG_DOT, member)):
+            return DOT_SAME_INK_CARRIED
+    mine = rec.obs(Q.GLYPH_STROKES, o["subject"])
+    strokes = set(mine[-1].get("value") or ()) if mine else set()
+    if strokes:
+        for x in dots_by_cell.get(o["subject"].rsplit("/", 1)[0], ()):
+            if x["subject"] == o["subject"] or x["id"] not in used_by_duration:
+                continue
+            other = rec.obs(Q.GLYPH_STROKES, x["subject"])
+            if other and strokes & set(other[-1].get("value") or ()):
+                return DOT_SAME_INK_CARRIED
+    head = (v.get("detail") or {}).get("head")
+    if head and str(head) not in carriers:
+        return DOT_HEAD_NOT_WRITTEN
+    return DOT_UNATTACHED
+
+
 def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
                           ) -> Dict[str, Any]:
     """Every `Q.AUG_DOT` glyph, partitioned by what its ROLE verdict did with
@@ -5020,9 +5061,12 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
     """
     dropped: Dict[str, int] = collections.Counter()
     heads: Dict[str, Dict[str, Any]] = {}
+    carriers = set()            # ROADMAP 2.452: every written note or rest, by glyph
     for run in runs.values():
         for cell in run.cells.values():
             for det in cell.detections:
+                if det.get("glyph"):
+                    carriers.add(str(det["glyph"]))
                 if det.get("category") == "notehead" and det.get("glyph"):
                     heads[str(det["glyph"])] = det
 
@@ -5038,6 +5082,9 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
     attached_augmentation = 0
     written_staccato = 0
     written_staccatissimo = 0
+    dots_by_cell: Dict[str, List[Dict[str, Any]]] = {}      # ROADMAP 2.452: a cell's dot rows, for the same-ink test
+    for o in rec.obs_of(Q.AUG_DOT):
+        dots_by_cell.setdefault(o["subject"].rsplit("/", 1)[0], []).append(o)
     for o in rec.obs_of(Q.AUG_DOT):
         sub = o["subject"]
         v = rec.verdict(Q.DOT_ROLE, sub)
@@ -5048,12 +5095,8 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
             if o["id"] in used_by_duration:
                 attached_augmentation += 1
             else:
-                # ⚠️ SHOULD BE RARE TO NEVER: `adjudicate_dot_role` and
-                # `_attached_dots` run the identical `_in_augmentation_window`
-                # test, so a row DECIDED augmentation here and not attached
-                # there means the reciprocal note-assignment gave this dot to
-                # NEITHER candidate note -- not a bug, but not silent either.
-                dropped["augmentation_decided_but_unattached"] += 1
+                dropped[_unattached_dot_fate(rec, o, v, used_by_duration,
+                                             carriers, dots_by_cell)] += 1
             continue
         if v["value"] not in ("staccato", "staccatissimo"):
             dropped["dot_role_names_an_unknown_value"] += 1

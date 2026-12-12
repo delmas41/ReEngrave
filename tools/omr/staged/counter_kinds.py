@@ -192,8 +192,8 @@ _s("articulations_not_written_total", "sum of articulations_not_written", UNSORT
 _s("articulation_balance", "articulation marks in the log -> written + not written", COUNT="marks_in_log written balanced",
    UNSORTED="not_written")
 _s("dot_role_not_placed", "dots (augmentation and staccato) the file did not place, by the fate of the dot's ROLE verdict",
-   ROUTE="augmentation_decided_but_unattached",
-   UNSORTED="abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
+   ROUTE="augmentation_decided_but_unattached augmentation_same_dot_carried_by_its_other_box",
+   UNSORTED="augmentation_head_not_written augmentation_unattached abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
             "staccato_owning_notehead_not_written abstained_no_notehead_or_rest_in_cell abstained_wedge_points_away "
             "abstained_wedge_without_a_head bar_does_not_add_up")
 _s("dot_role_not_placed_total", "sum of dot_role_not_placed: includes augmentation_decided_but_unattached, so it is NOT a count of "
@@ -303,6 +303,15 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
                         "notes (a label, not a loss); of the rest ~20 are not notes; over four pages about a quarter are real notes, a third of those unbeamed quarters."),
     "augmentation_decided_but_unattached": ("findings: omr-aug-dots-2026-10 + lane-2.437", "a ledger count; ~30 real of 1,260 (see NOTES)."),
     "too_narrow": ("findings: lane-2.435", "19/20 Brahms sampled are not notes."),
+}
+
+
+# ROADMAP 2.452: counters a lane renamed or split AFTER the last night export, so no night report holds them yet. The registry test
+# accepts these as known until a night export carries them (then the entry is deleted); the old name stays labelled until then.
+AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
+    ("dot_role_not_placed", "augmentation_same_dot_carried_by_its_other_box"): "2.452 split of augmentation_decided_but_unattached",
+    ("dot_role_not_placed", "augmentation_head_not_written"): "2.452 split of augmentation_decided_but_unattached",
+    ("dot_role_not_placed", "augmentation_unattached"): "2.452 split of augmentation_decided_but_unattached",
 }
 
 
