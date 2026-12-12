@@ -379,9 +379,10 @@ CLAIM_SHARE_MIN = 0.5
 
 
 def is_ink_only(detail: Optional[Dict[str, Any]]) -> bool:
-    """A `Q.GLYPH_BOX` detail of a head the page ink alone read at a stem end (`OMR_STEM_END_HEAD_INK`, verdict `ink_only`)."""
+    """A `Q.GLYPH_BOX` detail of a head the page ink alone read: at a stem end (`OMR_STEM_END_HEAD_INK`, verdict `ink_only`), or a
+    chord's other hollow head on a boxed head's stem (ROADMAP 2.444, `CHORD_RING_SOURCE`). ADJUDICATE holds either as GUESSED (blue)."""
     d = detail or {}
-    return d.get("source") == "stem_end_head" and d.get("ink_verdict") == "ink_only"
+    return (d.get("source") == "stem_end_head" and d.get("ink_verdict") == "ink_only") or d.get("source") == CHORD_RING_SOURCE
 
 
 def _share_inside(box: Sequence[float], area: Sequence[float]) -> float:
@@ -627,3 +628,207 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
         return tip
     best.update(tip_why=tip.get("why"), tip_value=tip.get("value"), tip_head=bool(tip.get("head")))
     return best
+
+
+# ───────────────────── ROADMAP 2.444: a chord's other half notes, on the stem a boxed head stands on ─────────────────────
+#
+# CAUSE (Litolff p8/12/13 on main c57f15857, every hollow head on the print against the written file; the counts are in
+# `benchmarks/half-notes-the-rest-2026-12/FINDINGS.md`): the largest share of real half notes not written as halves is a CHORD'S OTHER
+# HEAD the detector never boxed -- a second, third or octave head on the stem of a boxed head (two wind players on one staff). No
+# GATHER reader looked for it: the stem-end reader (2.179/2.438) looks only at a stem that carries NO head, and the dyad rescue (2.268)
+# only at a sub-cut detector candidate, which most of them lack. The record never names them: a box the detector never drew files no
+# row (CLAUDE s7), so a census built from the record's boxes (2.441's split) could not see them.
+#
+# THE RULE, as a musician says it (ours, CONVENTION ASSUMED): the heads of a chord stand on one stem; a half note's head is an oval ring
+# whose white inside leans with the head. So beside a boxed head, along the stem its ink runs on, every further ring whose white leans
+# like a half note's, a staff step or more from the boxed head, on that same stem by ink, is a head. The box only says where to look.
+# NEVER: a natural's or sharp's box (its white stands upright), a letter or a digit (round white, no stem through a boxed head), a clef's
+# inside, a whole rest (no white), a head already boxed (any reader, any staff), the gap a head leaves against a staff line (a white
+# closed on one side by the line alone, open paper beyond it: `closed_by_a_line_alone`). The ink alone read it: ADJUDICATE holds it GUESSED.
+# WHAT WOULD FALSIFY IT: Sean judging the blue heads it adds as not heads (the page read's look found 5 of 40 rings on p8/12/13 to be
+# the white between a stem, a beam or tie and a staff line; those are the cost of the rule as built).
+
+CHORD_RINGS_ENV = "OMR_CHORD_HEAD_RINGS"
+CHORD_RING_SOURCE = "chord_head_ring"
+#: how far along the stem from the boxed head's centre a chord's other head is looked for (staff spaces): an octave and a third
+CHORD_REACH_SP = 4.0
+#: a chord's heads stand in one column: the ring's white centre within this of the boxed head's centre, across (staff spaces)
+CHORD_COLUMN_SP = 0.6
+#: and a staff step or more from it along the stem (a second's displaced head is not this rule's)
+CHORD_STEP_MIN_SP = 0.6
+#: a half note's white inside: at most this wide / tall (staff spaces); a wider white is the paper between marks, not a head's inside
+CHORD_WHITE_MAX_W_SP = 0.9
+CHORD_WHITE_MAX_H_SP = 0.7
+#: the stem by ink: a vertical run at least this long (staff spaces) through the ring's row at its left or right edge, that also
+#: reaches the boxed head's row (a stem is about 3.5 spaces; the shortest chord stem judged on the print here 2.9)
+CHORD_STEM_MIN_SP = 2.5
+#: a ring is a head already boxed when this share of its head-sized box lies inside a seen head's box
+CHORD_SEEN_SHARE = 0.35
+
+
+def chord_rings_enabled() -> bool:
+    """`OMR_CHORD_HEAD_RINGS`, DEFAULT OFF (ROADMAP 2.444); 1/true/yes/on enables."""
+    return os.environ.get(CHORD_RINGS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def leaning_whites(page_binary: Any, box: Sequence[float], space_px: float) -> List[Dict[str, Any]]:
+    """Pure: `enclosed_whites` inside `box` (page px) that lean like a half note's white inside (`HOLE_*`) and are no larger than one
+    (`CHORD_WHITE_MAX_*`), each with its centre and box in page px. Never an upright box (a natural's, a sharp's) or a round hole."""
+    import math
+    import numpy as np
+    from scipy import ndimage
+    x0, y0, x1, y1 = (int(round(float(v))) for v in box)
+    x0, y0, x1, y1 = max(0, x0 - 1), max(0, y0 - 1), x1 + 1, y1 + 1
+    sub = np.asarray(page_binary)[y0:y1, x0:x1] != 0
+    if sub.size == 0:
+        return []
+    lab, _n = ndimage.label(sub)
+    H, W = sub.shape
+    sp = float(space_px)
+    lo, hi = HOLE_LEAN_DEG
+    out: List[Dict[str, Any]] = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None or sl[0].start == 0 or sl[1].start == 0 or sl[0].stop >= H or sl[1].stop >= W:
+            continue
+        ys, xs = np.nonzero(lab[sl] == i)
+        if len(xs) < 4:
+            continue
+        mx, my = xs.mean(), ys.mean()
+        mu20, mu02, mu11 = ((xs - mx) ** 2).mean(), ((ys - my) ** 2).mean(), ((xs - mx) * (ys - my)).mean()
+        ang = -0.5 * math.degrees(math.atan2(2 * mu11, mu20 - mu02))
+        d = math.sqrt(4 * mu11 ** 2 + (mu20 - mu02) ** 2)
+        l1, l2 = (mu20 + mu02) / 2 + d / 2, max((mu20 + mu02) / 2 - d / 2, 1e-6)
+        w_sp, h_sp = (sl[1].stop - sl[1].start) / sp, (sl[0].stop - sl[0].start) / sp
+        if not (lo <= ang <= hi and math.sqrt(l1 / l2) >= HOLE_ELONGATION and HOLE_MIN_WIDTH_SP <= w_sp <= CHORD_WHITE_MAX_W_SP
+                and h_sp <= CHORD_WHITE_MAX_H_SP):
+            continue
+        out.append(dict(cx=x0 + sl[1].start + float(mx), cy=y0 + sl[0].start + float(my), width_sp=w_sp, height_sp=h_sp,
+                        angle_deg=ang, elongation=math.sqrt(l1 / l2),
+                        box=[x0 + sl[1].start, y0 + sl[0].start, x0 + sl[1].stop, y0 + sl[0].stop]))
+    return out
+
+
+def vertical_run(page_binary: Any, x: int, y: int) -> Tuple[int, int, int]:
+    """Pure: `(length, top, bottom)` in px of the vertical ink run through page pixel (x, y); (0, y, y) on paper."""
+    import numpy as np
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    if not (0 <= y < H and 0 <= x < W) or b[y, x] != 0:
+        return 0, y, y
+    col = b[:, x] == 0
+    a = y
+    while a > 0 and col[a - 1]:
+        a -= 1
+    z = y
+    while z < H - 1 and col[z + 1]:
+        z += 1
+    return z - a + 1, a, z
+
+
+def stem_through(page_binary: Any, ring: Sequence[float], ring_y: float, head_y: float, space_px: float) -> Optional[Dict[str, Any]]:
+    """Pure: the stem the ring and the boxed head share BY INK -- a vertical run of `CHORD_STEM_MIN_SP` or more through the ring's row,
+    at its left or right edge, whose span also holds the boxed head's row. None where no one stroke joins them."""
+    sp = float(space_px)
+    for side, xs in (("left", range(int(ring[0] - 0.15 * sp), int(ring[0] + 0.35 * sp) + 1)),
+                     ("right", range(int(ring[2] - 0.35 * sp), int(ring[2] + 0.15 * sp) + 1))):
+        best = (0, 0, 0, None)
+        for x in xs:
+            n, a, z = vertical_run(page_binary, x, int(round(ring_y)))
+            if n > best[0]:
+                best = (n, a, z, x)
+        n, a, z, x = best
+        if (n >= CHORD_STEM_MIN_SP * sp and a - 0.3 * sp <= head_y <= z + 0.3 * sp and a - 0.3 * sp <= ring_y <= z + 0.3 * sp):
+            return {"side": side, "x": x, "top": a, "bottom": z, "length_sp": round(n / sp, 2)}
+    return None
+
+
+#: a staff line between a white and the paper beyond: at most this thick (staff spaces) ...
+CHORD_LINE_ALONE_SP = 0.4
+#: ... and a row of ink at least this long (staff spaces) is a staff or ledger line, never a head's outline
+CHORD_LINE_RUN_SP = 2.0
+
+
+def closed_by_a_line_alone(page_binary: Any, white: Dict[str, Any], space_px: float) -> Optional[str]:
+    """Pure (ROADMAP 2.444): 'up' / 'down' where the white is closed on that side ONLY by a staff (or ledger) line with open paper
+    beyond it -- the gap a head leaves against a line (between the line, the stem and the head's own edge), never a head's inside;
+    None where the white is closed by a head's outline both ways (a ring a line crosses has the ring's other half beyond the line,
+    small and closed, never open paper). Measured at the white's centre column."""
+    import numpy as np
+    from scipy import ndimage
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    sp = float(space_px)
+    x0, y0, x1, y1 = (int(v) for v in white["box"])
+    cx = int(round(float(white["cx"])))
+    if not (0 <= cx < W):
+        return None
+    ys = [y for y in range(max(0, y0), min(H, y1)) if b[y, cx] != 0]
+    if not ys:
+        return None
+    r = int(round(0.8 * sp))
+    for name, d, edge in (("up", -1, min(ys) - 1), ("down", 1, max(ys) + 1)):
+        y, n = edge, 0
+        while 0 <= y < H and b[y, cx] == 0:
+            n += 1
+            y += d
+        if not (0 <= y < H) or n == 0 or n > CHORD_LINE_ALONE_SP * sp:
+            continue
+        row = b[edge] == 0
+        a = z = cx
+        while a > 0 and row[a - 1]:
+            a -= 1
+        while z < W - 1 and row[z + 1]:
+            z += 1
+        if z - a + 1 < CHORD_LINE_RUN_SP * sp:
+            continue
+        wy0, wx0 = max(0, y - r), max(0, cx - r)
+        win = b[wy0:y + r + 1, wx0:cx + r + 1] != 0
+        lab, _n = ndimage.label(win)
+        i = lab[y - wy0, cx - wx0]
+        if i == 0:
+            continue
+        yy, xx = np.nonzero(lab == i)
+        if yy.min() == 0 or xx.min() == 0 or yy.max() == win.shape[0] - 1 or xx.max() == win.shape[1] - 1:
+            return name
+    return None
+
+
+def chord_rings_beside_head(page_binary: Any, head_box: Sequence[float], space_px: float, seen: Sequence[Sequence[float]],
+                            foreign_boxes: Sequence[Sequence[float]], slit_fn: Any, window_fn: Any = None) -> List[Dict[str, Any]]:
+    """Pure (ROADMAP 2.444): the hollow heads of `head_box`'s chord that no box in `seen` (page px, every head already boxed on the
+    page) holds. Each: a leaning white (`leaning_whites`) in the boxed head's column (`CHORD_COLUMN_SP`), a step or more along
+    (`CHORD_STEP_MIN_SP`, within `CHORD_REACH_SP`), on one stem with the boxed head by ink (`stem_through`), whose ink reads as one
+    HOLLOW head of a head's width with its inside leaning (`head_ink.read_head_ink`, 2.438's `new_ring_holds`). Returns the reads,
+    `trimmed` / `rim_box` / `value` / `extent_sp` as `ink_head_at_end` gives them, plus `white` and `stem`."""
+    from . import head_ink
+    sp = float(space_px)
+    hx, hy = _centre(head_box)
+    win = (hx - 1.0 * sp, hy - CHORD_REACH_SP * sp, hx + 1.0 * sp, hy + CHORD_REACH_SP * sp)
+    out: List[Dict[str, Any]] = []
+    for w in leaning_whites(page_binary, win, sp):
+        if abs(w["cx"] - hx) > CHORD_COLUMN_SP * sp or abs(w["cy"] - hy) < CHORD_STEP_MIN_SP * sp:
+            continue
+        ring = (w["cx"] - 0.5 * HEAD_WIDTH_SPACES * sp, w["cy"] - 0.5 * HEAD_HEIGHT_SPACES * sp,
+                w["cx"] + 0.5 * HEAD_WIDTH_SPACES * sp, w["cy"] + 0.5 * HEAD_HEIGHT_SPACES * sp)
+        if any(_share_inside(ring, h) >= CHORD_SEEN_SHARE for h in list(seen) + [r["rim_box"] for r in out]):
+            continue
+        if closed_by_a_line_alone(page_binary, w, sp) is not None:
+            continue
+        stem = stem_through(page_binary, ring, w["cy"], hy, sp)
+        if stem is None:
+            continue
+        got = head_ink.read_head_ink(page_binary, ring, sp, foreign_boxes, slit_fn, window_fn)
+        if got is None or got.get("trimmed") is None:
+            continue
+        if got.get("not_one_head") == "too_small" and _rim_head_sized(got):
+            got = dict(got, not_one_head=None)
+            got["value"], got["margin"], _w = head_ink.fill_from_slit(got.get("slit"))
+        if got.get("not_one_head") or got.get("value") != "hollow":
+            continue
+        read = {"head": True, "why": None, "value": "hollow", "trimmed": got["trimmed"],
+                "rim_box": got.get("rim_trimmed") or got["trimmed"], "extent_sp": got.get("extent_sp"),
+                "oval_width_sp": got.get("oval_width_sp"), "slit": got.get("slit"), "white": w, "stem": stem}
+        if not new_ring_holds(page_binary, read, sp):
+            continue
+        out.append(read)
+    return out
