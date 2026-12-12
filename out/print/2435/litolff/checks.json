@@ -1,0 +1,2848 @@
+{
+ "reader": "lane 2.435 print readers (model agents, blind to our labels; NOT Sean); one JSON answer per sampled item",
+ "seed": "2435",
+ "answers": {
+  "litolff|red_bars|short_nothing_refused|00": {
+   "id": "litolff|red_bars|short_nothing_refused|00",
+   "printed": "4 beamed notes: D3? D3? (below staff, stems up), G3, G3 (bottom space)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "4th head at x~990 in bottom space (stem ~1020 under the beam) not listed; beam may be doubled (16ths) but 4 eighths fill 2/4",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_nothing_refused|01": {
+   "id": "litolff|red_bars|short_nothing_refused|01",
+   "printed": "4 beamed eighths G4 F#4 G4 F#4 (sharp before 2nd)",
+   "fault": "other",
+   "also": [],
+   "detail": "4th eighth (x987) written at onset 1 stacked with x933 instead of onset 3/2; it is a separate stem, not a chord",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|02": {
+   "id": "litolff|red_bars|short_nothing_refused|02",
+   "printed": "4 beamed eighths: two below staff, two in bottom space",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "4th head at x~995 (bottom space, stem under beam) not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|03": {
+   "id": "litolff|red_bars|short_nothing_refused|03",
+   "printed": "4 eighths beamed above (stems up), descending to A-flat4 near bottom line",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "4th stem at x~880 with head x~860 near bottom line not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|04": {
+   "id": "litolff|red_bars|short_nothing_refused|04",
+   "printed": "half-note chord (hollow heads) C5 + C4 below staff, one stem up; tie arriving",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x695: heads are hollow -> half, ours quarter; upper hollow head in staff (x~680, C5 space) also absent",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_nothing_refused|05": {
+   "id": "litolff|red_bars|short_nothing_refused|05",
+   "printed": "octave eighth (stems down, flag) then octave note, slur over; no dot or rest seen",
+   "fault": "print_unclear",
+   "also": [],
+   "detail": "first stem carries a flag; a short stroke crosses second stem (flag?) - cannot see what fills the remaining half quarter",
+   "conf": "low"
+  },
+  "litolff|red_bars|short_nothing_refused|06": {
+   "id": "litolff|red_bars|short_nothing_refused|06",
+   "printed": "eighth rest, then 3 beamed eighth chords (G5/D5, G5/D5, F5/D5); p cresc.",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~600 before the first chord not listed; chords shifted to onset 0",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|07": {
+   "id": "litolff|red_bars|short_nothing_refused|07",
+   "printed": "4 beamed eighths (beam below): B-flat3 below staff (stem up), B-flat4, B-flat5, B-flat5",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "first head below staff at x~640 (ledger, stem up to beam) not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|08": {
+   "id": "litolff|red_bars|short_nothing_refused|08",
+   "printed": "quarter rest, quarter chord E-flat5+F5 (second, stem down)",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "quarter rest at x~590 not listed; chord written at onset 0",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|09": {
+   "id": "litolff|red_bars|short_nothing_refused|09",
+   "printed": "quarter C4 (stem down), quarter rest",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "quarter rest at x~850 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|10": {
+   "id": "litolff|red_bars|short_nothing_refused|10",
+   "printed": "eighth rest, 3 beamed eighths E-flat5; p",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~610 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|11": {
+   "id": "litolff|red_bars|short_nothing_refused|11",
+   "printed": "one half note (hollow head, stem up), possibly with second head (F3 + C3)",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x732: lower head is hollow -> half, ours quarter; single event fills narrow bar; second head near C3/D3 not listed",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_nothing_refused|12": {
+   "id": "litolff|red_bars|short_nothing_refused|12",
+   "printed": "tenor clef: quarter B-flat3, quarter (stem down) at x~800, then bass clef + key at bar end",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "second quarter at x~800 (head touching the new F-clef, stem down) not listed",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_nothing_refused|13": {
+   "id": "litolff|red_bars|short_nothing_refused|13",
+   "printed": "quarter rest, quarter chord G4+G3 (stem up)",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "quarter rest at x~625 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|14": {
+   "id": "litolff|red_bars|short_nothing_refused|14",
+   "printed": "4 eighths beamed above: D5, C5, A-flat4, F4",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "second head at x~680 (stem ~715) not listed",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_nothing_refused|15": {
+   "id": "litolff|red_bars|short_nothing_refused|15",
+   "printed": "half note F4 (hollow head, stem up), tied into next bar",
+   "fault": "extra_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "rest at x692 is a hollow half-note head with stem; no rest printed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|16": {
+   "id": "litolff|red_bars|short_nothing_refused|16",
+   "printed": "4 eighths beamed above: F4 A-flat4 A-flat4 F4",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "4th head F4 at x~870 (stem ~900) not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|17": {
+   "id": "litolff|red_bars|short_nothing_refused|17",
+   "printed": "quarter F3, natural sign, quarter E-natural3",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "second quarter at x~805 (after natural at x~740) not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|18": {
+   "id": "litolff|red_bars|short_nothing_refused|18",
+   "printed": "eighth rest, 3 eighths A-flat5 a2 (stems up and down, two beams); ff",
+   "fault": "missing_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "eighth rest x~600 absent; also voice 2 lacks the middle note x755",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_nothing_refused|19": {
+   "id": "litolff|red_bars|short_nothing_refused|19",
+   "printed": "bass clef: quarter (stem down), quarter rest, then tenor clef at bar end",
+   "fault": "missing_rest",
+   "also": [
+    "other"
+   ],
+   "detail": "quarter rest x~785 absent; clef change sits at bar end, file reads this bar in C4 clef",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|00": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|00",
+   "printed": "natural, half-note chord (hollow heads) B5 above staff + B4 in staff, one stem; slur and tie",
+   "fault": "extra_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "eighth rest at x650 is the lower hollow half-note head of the chord; no rest printed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|01": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|01",
+   "printed": "eighth chord C4 (+ head in top space) with flag, natural, 3 eighth octaves E4/E3 (stems up and down)",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x677 printed eighth: flag at foot of the stem-down stem; ours quarter. Second head in top space not listed",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|02": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|02",
+   "printed": "eighth G3 below staff (stem up, flag), natural, 3 beamed eighths B4",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "x614 printed eighth: flag on the stem-up stem; ours quarter",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|03": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|03",
+   "printed": "system start, key change (natural at x~910); eighth C6 with flag, 3 beamed eighths E-flat6; f",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "eighth rest at x922 is the natural sign of the key change; no rest printed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|04": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|04",
+   "printed": "eighth D5 (flagged), 3 beamed eighths D5; ff",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x735/801/878 are beamed eighths, written as quarters; first flagged eighth at x~660 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|05": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|05",
+   "printed": "accidental, quarter (stem up), quarter (stem up)",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "16th rest at x578 is an accidental (natural/sharp) before the first head",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|06": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|06",
+   "printed": "sharp, half note F#2 (hollow head below staff, stem up)",
+   "fault": "extra_rest",
+   "also": [
+    "other"
+   ],
+   "detail": "16th rest at x604 is the sharp sign; head is F-sharp2, ours F2",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|07": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|07",
+   "printed": "system start with clef and key; half note F6 (ledger lines, stem down); ties arriving",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "quarter B-flat4 at x799 is a key-signature flat at system start",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|08": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|08",
+   "printed": "quarter chord D5+E5 (second, E5 right of stem), same again",
+   "fault": "other",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "E5 at x652 is the right-hand head of the first chord, written as its own beat; E5 of second chord (x~825) absent",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|09": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|09",
+   "printed": "half-note chord E-flat6 (ledger lines) + E-flat5, one stem; ff",
+   "fault": "extra_note",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "quarter A-flat4 at x634 is the f of the ff dynamic; upper hollow head E-flat6 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|10": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|10",
+   "printed": "natural, eighth B-natural2 (stem up, flag), 3 beamed eighths A-flat3; ff",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "x668 printed eighth: flag on the stem-up stem; ours quarter",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|11": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|11",
+   "printed": "system start (clef, 3 flats); slur; eighth E-flat3 stem down, 3 beamed eighths B-flat2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "x1100 printed eighth (flag stroke at stem foot, same motif as bars around); ours quarter",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|12": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|12",
+   "printed": "quarter A-flat3, quarter rest, tenor clef at bar end",
+   "fault": "extra_note",
+   "also": [
+    "missing_rest"
+   ],
+   "detail": "half A-flat3 at x861 is the C clef change; quarter rest at x~730 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|13": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|13",
+   "printed": "eighth rest, 3 beamed eighths C5; ff",
+   "fault": "wrong_rest_value",
+   "also": [],
+   "detail": "rest at x653 is an eighth rest (one hook), written as quarter",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|14": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|14",
+   "printed": "flat, half note A-flat3 (hollow, stem up), tie out; sf",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "half A-flat3 at x558 is the flat accidental before the real head (x637)",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|15": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|15",
+   "printed": "system start; slur; eighth E-flat5 stem down, 3 beamed eighths F5",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "x1098 printed eighth (flag stroke at stem foot); ours quarter",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|16": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|16",
+   "printed": "sharp, eighth chord D5+F#4 (flag), natural, 3 beamed eighth chords F5/F4",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "chord at x824 is beamed (beam below), written quarter",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|17": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|17",
+   "printed": "eighth rest, 3 beamed eighth chords (A4/C5, B4/D5 with natural, D5); cresc.",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "chord at x709 is joined by the beam below, written quarter",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|18": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|18",
+   "printed": "natural, half note F6 (hollow, ledger lines, stem down); ff",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "three half F6 at x681/729/747 for one head: two duplicates",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_nothing_at_one_place|19": {
+   "id": "litolff|red_bars|long_nothing_at_one_place|19",
+   "printed": "system start; quarter A-flat4, quarter G4 (stems up); slur below",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "rows sum to 2 but count is 2.5: a dot was likely taken from a tiny speck at x~1385; no augmentation dot printed",
+   "conf": "low"
+  },
+  "litolff|red_bars|short_a_head_refused|00": {
+   "id": "litolff|red_bars|short_a_head_refused|00",
+   "printed": "eighth rest, 3 beamed eighths C4",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~640 not listed; notes shifted to onset 0",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|01": {
+   "id": "litolff|red_bars|short_a_head_refused|01",
+   "printed": "quarter B-flat2 (stems up and down, a2), quarter rest; ties in",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "quarter rest at x~715 not listed in either voice",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|02": {
+   "id": "litolff|red_bars|short_a_head_refused|02",
+   "printed": "eighth rest, 3 beamed eighth chords G6/D6, G6/D6, F6/D6; p cresc.",
+   "fault": "missing_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "eighth rest x~620 absent; first chord lacks its lower head D6 (x~681)",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|03": {
+   "id": "litolff|red_bars|short_a_head_refused|03",
+   "printed": "half-note chord (B-flat3 + hollow D3?) on one stem; tie in",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x675 printed half (lower head hollow) at onset 0; ours quarter at onset 1; lower hollow head not listed",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|04": {
+   "id": "litolff|red_bars|short_a_head_refused|04",
+   "printed": "accidental, quarter (stem down), sharp, 2 beamed eighths F#3",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "first quarter at x~630 (stem down, accidental x~565) not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|05": {
+   "id": "litolff|red_bars|short_a_head_refused|05",
+   "printed": "quarter rest, natural, 2 beamed eighths E-flat3/E3",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "first eighth of the beamed pair at x~760 (stem ~740) not listed",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|06": {
+   "id": "litolff|red_bars|short_a_head_refused|06",
+   "printed": "half-note octave chord C3+C2 (hollow heads below staff, stem up); ties",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x654 heads are hollow -> half, ours quarter; upper hollow head C3 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|07": {
+   "id": "litolff|red_bars|short_a_head_refused|07",
+   "printed": "eighth chord E-flat6+C6 (flag), 3 eighths G6 a2 (stems up and down)",
+   "fault": "wrong_value",
+   "also": [
+    "other"
+   ],
+   "detail": "x590 chord printed eighth (flag at stem foot), ours quarter; voice 1 holds only one G6, wrongly at onset 0",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|08": {
+   "id": "litolff|red_bars|short_a_head_refused|08",
+   "printed": "quarter chord A-flat6+G6, quarter chord G6+D6 (stems down, no flag/beam); slur",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "x716 chord has no flag or beam -> quarter; ours eighth",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|09": {
+   "id": "litolff|red_bars|short_a_head_refused|09",
+   "printed": "quarter chord D5+G4 (stem down), then quarter chord G4+G3 (stem up)",
+   "fault": "other",
+   "also": [],
+   "detail": "two successive chords (x655, x816) written as two voices both at onset 0; should follow one another",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|10": {
+   "id": "litolff|red_bars|short_a_head_refused|10",
+   "printed": "half-note octave chord C3+C2 (hollow heads below staff, stem up); ties",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x654 heads are hollow -> half, ours quarter; upper hollow head C3 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|11": {
+   "id": "litolff|red_bars|short_a_head_refused|11",
+   "printed": "half-note chord (two hollow heads with ledger lines, stem down)",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x628 heads are hollow -> half, ours quarter; second hollow head below not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|12": {
+   "id": "litolff|red_bars|short_a_head_refused|12",
+   "printed": "flat, quarter chord D5+B-flat4, quarter chord C5+A4 (stems down to a slur, no beam)",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x636 and x724 written eighths; the band under the stems runs across the barlines (slur), no flag -> quarters",
+   "conf": "low"
+  },
+  "litolff|red_bars|short_a_head_refused|13": {
+   "id": "litolff|red_bars|short_a_head_refused|13",
+   "printed": "Basso: eighth rest + 3 eighths D-flat3 (stems up); Vcl.: flat, 3 eighths below staff (stems down)",
+   "fault": "missing_note",
+   "also": [
+    "wrong_value",
+    "missing_rest"
+   ],
+   "detail": "Vcl voice: first eighth x~760 absent; x845 written quarter at onset 0, but it is a beamed eighth",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|14": {
+   "id": "litolff|red_bars|short_a_head_refused|14",
+   "printed": "sharp, flat, quarter chord A-flat5+F#5, quarter rest",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "quarter rest at x~775 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|15": {
+   "id": "litolff|red_bars|short_a_head_refused|15",
+   "printed": "half-note chord D5+F4 (two hollow heads, stem up); ties",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "x622 heads hollow -> half, ours quarter; lower hollow head not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|16": {
+   "id": "litolff|red_bars|short_a_head_refused|16",
+   "printed": "system start; eighth rest, natural, 3 beamed eighths C3 (Bassi)",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~1105 not listed; notes otherwise at correct onsets",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|17": {
+   "id": "litolff|red_bars|short_a_head_refused|17",
+   "printed": "eighth F5 a2 (stems up and down, flags), 3 eighth chords C6/C5 a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 1 lacks chords at x785 and x931; voice 2 lacks x862: heads shared by both stems not given to both voices",
+   "conf": "medium"
+  },
+  "litolff|red_bars|short_a_head_refused|18": {
+   "id": "litolff|red_bars|short_a_head_refused|18",
+   "printed": "accidental, quarter (stem down), sharp, 2 beamed eighths F#3",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "first quarter at x~630 (stem down, accidental x~565) not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|short_a_head_refused|19": {
+   "id": "litolff|red_bars|short_a_head_refused|19",
+   "printed": "quarter G2 (stem up, arco, ff), quarter rest with fermata",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "quarter G2 at x~685 not listed; rest correctly at onset 1",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|00": {
+   "id": "litolff|red_bars|mixed_nothing_refused|00",
+   "printed": "quarter C3 (stem up), quarter rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "voice 2 rest at x950 onset 0 is the same printed rest already in voice 1 at onset 1; one voice only",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|01": {
+   "id": "litolff|red_bars|mixed_nothing_refused|01",
+   "printed": "quarter C3 (stem up), quarter rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "voice 2 rest at x963 onset 0 duplicates voice 1's rest at onset 1; one voice only",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|02": {
+   "id": "litolff|red_bars|mixed_nothing_refused|02",
+   "printed": "eighth G5 a2 (stem up and down, flags), 3 eighths E-flat5 a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks the shared heads at x836 and x902 (stems down, lower beam)",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|03": {
+   "id": "litolff|red_bars|mixed_nothing_refused|03",
+   "printed": "quarter C3 (stem up), quarter rest; sf",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "voice 2 rest at x871 onset 0 duplicates voice 1's rest at onset 1; one voice only",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|04": {
+   "id": "litolff|red_bars|mixed_nothing_refused|04",
+   "printed": "eighth rest, 3 beamed eighths G2; piu f",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "voice 2 holds only a copy of the eighth rest x622; staff has one voice",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|05": {
+   "id": "litolff|red_bars|mixed_nothing_refused|05",
+   "printed": "system start; 4 eighths F5 A-flat5 A-flat5 A-flat5 a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks shared heads at x1326 and x1398",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|06": {
+   "id": "litolff|red_bars|mixed_nothing_refused|06",
+   "printed": "eighth C6 a2 (flags both ways), natural, 3 eighth heads a2 (stems up and down)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks the shared head at x895",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|07": {
+   "id": "litolff|red_bars|mixed_nothing_refused|07",
+   "printed": "eighth rest, 3 eighths G4 a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks the shared head at x765",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|08": {
+   "id": "litolff|red_bars|mixed_nothing_refused|08",
+   "printed": "system start; ties in; eighth G4 a2 (flags both ways), natural, 3 eighths E-natural6 a2",
+   "fault": "extra_note",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "quarter B-flat4 at x1019 is a tie arc, no head; voice 2 lacks G4 eighth x1093",
+   "conf": "medium"
+  },
+  "litolff|red_bars|mixed_nothing_refused|09": {
+   "id": "litolff|red_bars|mixed_nothing_refused|09",
+   "printed": "quarter chord C5+A4 (stem down), quarter rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "voice 1 rest at x761 onset 0 duplicates the rest after the chord; one voice only",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|10": {
+   "id": "litolff|red_bars|mixed_nothing_refused|10",
+   "printed": "eighth a2 (flags), 3 eighths a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks shared heads at x829 and x902",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|11": {
+   "id": "litolff|red_bars|mixed_nothing_refused|11",
+   "printed": "half note a2 (hollow head, stems up and down), two ties out",
+   "fault": "extra_note",
+   "also": [
+    "other"
+   ],
+   "detail": "half D4 at x725 is the tie arcs, no head; print shows bass clef at system start, file reads C4 clef",
+   "conf": "medium"
+  },
+  "litolff|red_bars|mixed_nothing_refused|12": {
+   "id": "litolff|red_bars|mixed_nothing_refused|12",
+   "printed": "eighth G5 a2 (flags), 3 eighths E-flat5 a2 (beams above and below)",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "voice 1 x813 is a beamed eighth, written quarter; voice 2 lacks x721/x813",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|13": {
+   "id": "litolff|red_bars|mixed_nothing_refused|13",
+   "printed": "quarter chord G4+G3 (stem down), quarter rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "voice 1 rest at x718 onset 0 duplicates the rest after the chord; one voice only",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|14": {
+   "id": "litolff|red_bars|mixed_nothing_refused|14",
+   "printed": "eighth chord F4+A-flat4 (stem up with flag, stem down), 3 beamed eighths G5 (upper part)",
+   "fault": "wrong_value",
+   "also": [
+    "extra_note"
+   ],
+   "detail": "x597 chord printed eighth (flag on up-stem), ours quarter; voice 2 G5 at x857 duplicates voice 1's last note",
+   "conf": "medium"
+  },
+  "litolff|red_bars|mixed_nothing_refused|15": {
+   "id": "litolff|red_bars|mixed_nothing_refused|15",
+   "printed": "half note D5 a2 (hollow, stems up and down), ties out",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "voice 2 half C5 at x562 has no head (barline/down-stem ink); pushes D5 to onset 2",
+   "conf": "medium"
+  },
+  "litolff|red_bars|mixed_nothing_refused|16": {
+   "id": "litolff|red_bars|mixed_nothing_refused|16",
+   "printed": "natural, eighth chord E6+C6 (stem down, flag), 3 eighths C6 a2",
+   "fault": "wrong_value",
+   "also": [
+    "other"
+   ],
+   "detail": "x657 chord printed eighth (flag at stem foot), ours quarter; voice 1 begins its C6 at onset 0 instead of 1/2",
+   "conf": "medium"
+  },
+  "litolff|red_bars|mixed_nothing_refused|17": {
+   "id": "litolff|red_bars|mixed_nothing_refused|17",
+   "printed": "system start; eighth rest, 3 beamed eighths G2",
+   "fault": "extra_note",
+   "also": [
+    "extra_rest",
+    "other"
+   ],
+   "detail": "half C3 at x1437 is stem/beam end at barline, no head; third eighth x1397 moved to voice 2 with a copied rest",
+   "conf": "medium"
+  },
+  "litolff|red_bars|mixed_nothing_refused|18": {
+   "id": "litolff|red_bars|mixed_nothing_refused|18",
+   "printed": "eighth E-flat6 a2 (flags), 3 eighths B-flat5 a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks shared heads at x869 and x938",
+   "conf": "high"
+  },
+  "litolff|red_bars|mixed_nothing_refused|19": {
+   "id": "litolff|red_bars|mixed_nothing_refused|19",
+   "printed": "eighth (flagged, bass clef), tenor clef change, 3 eighths a2 (beams above and below)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "voice 2 lacks the first eighth x586 and the shared head x785",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|00": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|00",
+   "printed": "Ob.1: eighth rest, eighths G5, natural A5, B-flat5 (beam above); Ob.2: whole-bar rest low in staff; cresc.",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "whole rest x749 (second part) strung after G5; third eighth at x~925 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|01": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|01",
+   "printed": "tenor clef. Upper: eighth rest + 3 beamed eighths (stems up); lower: half note tied in (stem down)",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "other"
+   ],
+   "detail": "half x625 and eighth rest x627 are simultaneous parts, strung in sequence; file uses F4 clef, print shows tenor clef",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|02": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|02",
+   "printed": "tenor clef. Upper: eighth rest, natural, 3 beamed eighths; lower: natural, half note tied in",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "other"
+   ],
+   "detail": "half x659 and eighth rest x660 are simultaneous parts, strung in sequence; file uses F4 clef, print tenor",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|03": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|03",
+   "printed": "natural, half note D6 (hollow, stem up); second part whole-bar rest; pp",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "extra_note"
+   ],
+   "detail": "whole rest x698 (second part) strung after D6; half D5 at x749 is the pp dynamic",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|04": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|04",
+   "printed": "tenor clef. Upper: eighth rest + 3 beamed eighths; lower: half note (hollow, stem down)",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "other"
+   ],
+   "detail": "half x639 and eighth rest x640 simultaneous, strung in sequence; file uses F4 clef, print tenor",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|05": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|05",
+   "printed": "system start; half-note chord C5+C4 (hollow heads, one stem up), ties in",
+   "fault": "extra_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "eighth rest at x1080 is the upper hollow head C5 of the chord",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|06": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|06",
+   "printed": "upper: 4 beamed eighths (stems up); lower: eighth (stem down), eighth rest, quarter rest",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "lower part's eighth rest x740 and quarter rest x869 strung between upper part's eighths",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|07": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|07",
+   "printed": "upper: A-flat5 (stem up, filled head); lower: whole-bar rest below staff; ff",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "whole rest x620 (second part) put before the note, pushing A-flat5 to onset 4",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|08": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|08",
+   "printed": "eighth rest, 3 beamed eighth chords above staff (stems down); piu f",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "quarter rest at x811 not printed; ink there is stems/accent mark between chords",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|09": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|09",
+   "printed": "tenor clef. Upper: eighth E-flat4 (flag); lower: eighth rest; then natural, 3 beamed eighth chords B3/C4 (stems down)",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "eighth rest x624 sits under the eighth x613 (other part) but is strung after it",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|10": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|10",
+   "printed": "upper: quarter G5, quarter C6 (stems up); lower: whole-bar rest below staff, unclear mark at x~620",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "extra_note"
+   ],
+   "detail": "whole rest x695 strung between G5 and C6 in voice 1; voice 2 half B-flat4 x638 has no clear hollow head",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|11": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|11",
+   "printed": "one whole-bar rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "whole rest x747 is a duplicate of x740; only one rest printed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|12": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|12",
+   "printed": "upper: eighth D5 (flag); lower: eighth rest; sharp, 3 beamed eighth chords E5/C#5 (stems down); ff",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "eighth rest x623 sits under the eighth x609 (other part) but is strung after it",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|13": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|13",
+   "printed": "Ob.1: eighth G5 (flag), eighth rest, quarter rest; Ob.2: whole-bar rest low in staff",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "missing_rest"
+   ],
+   "detail": "whole rest x773 strung after G5; eighth rest at x~740 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|14": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|14",
+   "printed": "part 1: eighth rest, 3 beamed eighths A4 C5 D5; part 2: whole-bar rest below staff",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "missing_rest"
+   ],
+   "detail": "whole rest x762 strung after A4; eighth rest at x~615 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|15": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|15",
+   "printed": "upper: eighth G5 (flag); lower: eighth rest; 3 beamed eighth chords G5/D5 (stems down)",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "eighth rest x612 sits under the eighth x605 (other part) but is strung after it",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|16": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|16",
+   "printed": "half-note chord on one stem up: head in staff (x~640) + two hollow heads below staff",
+   "fault": "extra_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "eighth rest at x617 is the upper head on the chord's stem, not a rest",
+   "conf": "medium"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|17": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|17",
+   "printed": "part 1: eighth rest, 3 beamed eighths E5; part 2: whole-bar rest below staff; p",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "whole rest x699 strung after first E5; third eighth at x~850 not listed",
+   "conf": "high"
+  },
+  "litolff|red_bars|long_same_place_events_in_sequence|18": {
+   "id": "litolff|red_bars|long_same_place_events_in_sequence|18",
+   "printed": "system start; eighth rest, naturals, 3 beamed eighth chords E6/E5 (stems down)",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "quarter rest at x1373 not printed; ink there is the third chord's stem/ledger lines",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|00": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|00",
+   "printed": "notes",
+   "detail": "One half note (hollow head, stem up) filling the bar; tie/slur arcs entering from previous bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|01": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|01",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads stacked on one down-stem, above the top line (dyad, ledger region); merged into one 'B' shape.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|02": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|02",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest hanging from line 2.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|03": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|03",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem down), tied/slurred from previous bar; 'cresc.' above and below.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|04": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|04",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest hanging from line 2.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|05": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|05",
+   "printed": "notes",
+   "detail": "One half note with natural sign, stem down, tie arcs over and under. Printed clef is a C (tenor) clef, file says F4.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|06": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|06",
+   "printed": "notes",
+   "detail": "One half note (hollow head, stem up) in a narrow bar, head near the right barline.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|07": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|07",
+   "printed": "rest_bar",
+   "detail": "Whole rest; bar box also contains the new system's clef and key signature at its start.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|08": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|08",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem down) with tie/slur arcs entering; narrow bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|09": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|09",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) tied from left; a dark blob on the top line at the stem tip may be a second head; dot left of head.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|10": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|10",
+   "printed": "notes",
+   "detail": "One half note with natural sign, stem down, slur/tie from previous bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|11": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|11",
+   "printed": "rest_bar",
+   "detail": "Whole rest under line 2, binarized into two small blobs (centre broken).",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|12": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|12",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest hanging from line 2.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|13": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|13",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem down) on line 2.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|14": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|14",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; an arc from the staff below passes under.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|15": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|15",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) low in the staff, several tie/slur arcs crossing; head shape tall, possibly two heads.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|16": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|16",
+   "printed": "notes",
+   "detail": "Natural sign plus tall hollow shape, likely two half-note heads (dyad) on one stem; ties arc over and under to next bar.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|17": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|17",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem down) on line 2, slur arc above.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|18": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|18",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up), tied from previous bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|no_head_box_in_bar|19": {
+   "id": "litolff|unread_bars|no_head_box_in_bar|19",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads on one stem (above top line and mid staff) with sharp; ff and hairpin; ledger heads below may be next staff's.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|00": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|00",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) on the top line, entered by slur/tie arcs; an arc end touches line 3-4 at right.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|01": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|01",
+   "printed": "notes",
+   "detail": "One hollow half-note head with stems both up and down (two horns in unison), fermata above, ff below.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|02": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|02",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) low in the staff, tie/slur arcs above and below.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|03": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|03",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) on line 3-4, tie arc under to next bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|04": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|04",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up), tie arc under. Same crop as P11 m.290 (shared Vc/Cb staff).",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|05": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|05",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up), tie arc under. Identical crop to P11 m.289 (shared staff).",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|06": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|06",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) in a narrow bar, slur entering from left.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|07": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|07",
+   "printed": "notes",
+   "detail": "One half note with natural sign, stem up, tie arc under to next bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|08": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|08",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem down) on line 2, slur arcs.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|09": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|09",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads on one down-stem (above top line and line 3), each with an accidental (sharps); ties over/under.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|10": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|10",
+   "printed": "notes",
+   "detail": "One half note (hollow) above the top line with ledger stroke, stem down; tie from previous.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|11": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|11",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) in a narrow bar, slur from left.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|12": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|12",
+   "printed": "notes",
+   "detail": "One hollow half-note head with stems up and down (two players unison), ties over/under. Printed clef is F (bass), file says C4.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|13": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|13",
+   "printed": "notes",
+   "detail": "Sharp + half note (hollow, stem up); dark slanted mark across stem near top line, likely tremolo strokes or second head.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|14": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|14",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up), tie arc under. Same crop as P12 m.290 (shared staff).",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|15": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|15",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) on line 4-5, tied from left; dark slanted mark across stem near top, likely tremolo strokes.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|16": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|16",
+   "printed": "notes",
+   "detail": "One half note (hollow) above top line, stem down; tie from previous. Same crop as P12 m.424.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|17": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|17",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) low, tied from left; dark slanted mark across stem near top, likely tremolo strokes. Same crop as P11 m.375.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|18": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|18",
+   "printed": "notes",
+   "detail": "Sharp + half note (hollow, stem up); dark mark across stem near top line (tremolo strokes or second head). Same crop as P12 m.173.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|19": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|19",
+   "printed": "notes",
+   "detail": "Natural + one half note (hollow, stem up), tie arc under to next bar.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|00": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|00",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) on line 3; dark slanted mark across stem at top line, likely tremolo (timpani roll). Heads of staff above close.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|01": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|01",
+   "printed": "notes",
+   "detail": "Hollow head(s) below the staff on ledger line(s), stem up; dark mark at stem near line 2 (tremolo?). Staff above's heads intrude at top.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|02": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|02",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) in the lowest space; staff above's hollow head sits just above.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|03": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|03",
+   "printed": "notes",
+   "detail": "One half note (hollow, stem up) in lowest space; staff above's head just above. Same crop as P12 m.199.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|04": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|04",
+   "printed": "notes",
+   "detail": "Half note high above staff on 2 ledger lines, stem down with dark mark near line 2; the ledger head below belongs to the staff beneath.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|05": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|05",
+   "printed": "notes",
+   "detail": "Accidental + one half note (hollow) on top line, stem down, sf below, slur above; ledger head at bottom is next staff's.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|06": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|06",
+   "printed": "notes",
+   "detail": "Half note (hollow) on line 3, long stem with dark mark near top line; fz below, staff above's notes crowd the top.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|07": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|07",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) with dark mark at stem near top line (tremolo/roll); ff above and below, staff below's heads close.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|08": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|08",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads (top line, line 3-4) on one down-stem, tied from left; ledger head below belongs to the next staff.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|09": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|09",
+   "printed": "notes",
+   "detail": "Accidentals + two adjacent hollow half-note heads near top of staff on one down-stem; ties/slurs.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|10": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|10",
+   "printed": "notes",
+   "detail": "Chord of 2-3 half-note heads with naturals, top head on 3 ledger lines above staff, stem down; heads partly merged.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|11": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|11",
+   "printed": "notes",
+   "detail": "Half note (hollow, stem up) with dark mark across stem at top line (roll/tremolo); staff above's head close.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|12": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|12",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads stacked high on ledger lines above staff, stem down; slur/tie, f below.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|13": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:owned_by_another_staff|13",
+   "printed": "notes",
+   "detail": "Two or three hollow half-note heads (above top line and mid staff) with stems up and down; next staff's head below.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|00": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|00",
+   "printed": "notes",
+   "detail": "One half note (hollow) just above top line, stem down; ff below, hairpin/tie arcs crossing the staff.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|01": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|01",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads (above staff with ledger, and line 2-3), each with a natural, on one down-stem; ties over/under.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|02": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|02",
+   "printed": "notes",
+   "detail": "Accidentals + hollow half-note head(s) mid staff, stem up, merged with a dark blob at left; f below, ties/hairpin.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|03": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|03",
+   "printed": "notes",
+   "detail": "Two hollow half-note heads stacked on ledger lines above staff, stem down; tie/slur arcs.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|04": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|04",
+   "printed": "notes",
+   "detail": "Very cluttered: tenor clef change at bar start, ff marks over the staff, hollow head(s) on a down-stem; tie arc. Hard to read.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|05": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:duration_narrowed|05",
+   "printed": "notes",
+   "detail": "Flat + two hollow half-note heads stacked just above the top line, stem down.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|00": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|00",
+   "printed": "notes",
+   "detail": "Flat + two hollow half-note heads (a second, side by side) near top lines, stem down into ff text; slurs; next staff head below.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|01": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|01",
+   "printed": "notes",
+   "detail": "Natural + two hollow half-note heads stacked above staff, long down-stem running through ff printed inside the staff.",
+   "conf": "medium"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|02": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|02",
+   "printed": "notes",
+   "detail": "One half note (hollow) above the staff, long down-stem passing through ff printed in the staff; tie/slur.",
+   "conf": "high"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|03": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|03",
+   "printed": "notes",
+   "detail": "Sharp + two heads on one stem (upper near line 1-2 hollow, lower near line 4 blackened); heavy smudged ink.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|04": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|04",
+   "printed": "notes",
+   "detail": "Same crop as P11 m.394: sharp + two heads on one stem, upper hollow, lower blackened; smudged.",
+   "conf": "low"
+  },
+  "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|05": {
+   "id": "litolff|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|05",
+   "printed": "notes",
+   "detail": "One half note (hollow) on line 2, long down-stem through ff printed below the staff; tie to next bar.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|00": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|00",
+   "missing": [
+    "quarter chord at x~790 (onset 1): upper head above staff (~A5/B-5), lower head ~A4/B-4"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Bar has two quarter chords (filled heads, plain stems down, no flag or beam). Natural before chord 1 is plainly printed.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|01": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|01",
+   "missing": [
+    "probably an eighth rest at onset 0 (x~560-620), hidden under accidentals and the f dynamic"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Three beamed chords are clear (one beam). Before them, flat/natural signs and f ink crowd x~540-640; no clean rest or head can be seen there.",
+   "conf": "low"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|02": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|02",
+   "missing": [
+    "eighth rest at x~615 (onset 0)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "",
+   "detail": "Clear eighth rest followed by three beamed eighths on the top line.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|03": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|03",
+   "missing": [
+    "eighth B-4 at x~860 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Four eighths share one plainly printed beam below the staff; the third head sits on the middle line. A slur and small staccato marks are close by.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|04": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|04",
+   "missing": [
+    "eighth G4 at x~755 (onset 1/2)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Figure is G3-G4-G5-G5 under one beam. The G4 head touches the G3 stem and has no clear stem of its own; the beam sets its length.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|05": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|05",
+   "missing": [
+    "chord at x~550 (onset 0): two filled heads on ledger lines above staff, staccato",
+    "lower head of the chord at x~680"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Two filled-head chords, each with a staccato dot; the second has a natural. The stems run off the bottom of the crop, so flags or beams cannot be seen.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|06": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|06",
+   "missing": [
+    "eighth chord at x~820 (onset 1/2): natural + upper head on ledger lines (B5 natural?) and lower head (~B4)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Four beamed chord-eighths between barlines at x~605 and ~1060. The beam below is plainly printed but merges with ink underneath.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|07": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|07",
+   "missing": [
+    "quarter rest at x~780 (onset 1)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "",
+   "detail": "Quarter note C3 (filled, stem up, no flag) then a clear quarter rest.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|08": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|08",
+   "missing": [
+    "eighth at x~985 (onset 3/2), head on middle line (~C4) with an accidental before it"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Four eighths under one plainly printed slanted beam; the fourth head is lower, after an accidental. sf above.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|09": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|09",
+   "missing": [
+    "eighth at x~945 (onset 3/2), head on the ledger line (~C4)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Four eighths above the staff under one plainly printed beam; the fourth head is a step lower.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|10": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|10",
+   "missing": [
+    "eighth at x~615 (onset 0), same height as the next two heads (B-4 as written for them)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Four eighths under one plainly printed beam; the first head starts the group.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|11": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|11",
+   "missing": [
+    "probably the quarter at x~880 just right of the box (stem up, dot above)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Only one quarter (E-6, 3 ledger lines) lies inside the box. The next quarter just past the box edge is likely beat 2; the box may be drawn too narrow.",
+   "conf": "low"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|12": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|12",
+   "missing": [
+    "quarter at x~570 (onset 0), head on ledger lines, a step below the next (~F#6), sharp printed at x~500"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Two quarters (filled head, plain stem up, no flag); the sharp sits just left of the box edge.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|13": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|13",
+   "missing": [
+    "eighth G3 at x~845 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Eighth rest then three eighths with stems up; the beam merges into the top staff line and ff overlaps the heads. Beam plainly printed but merged.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|14": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|14",
+   "missing": [
+    "quarter rest at x~810 (onset 1)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "",
+   "detail": "Quarter chord (one head in staff, one below on a ledger line, one stem) then a clear quarter rest. Upper head may sit on A3, not C4.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|15": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|15",
+   "missing": [
+    "quarter chord at x~500 (onset 0): C5 + B-4 (a second, heads both sides of a down-stem)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The chord's stem is at x~517, just left of the box; there is no barline between it and the box. Box looks shifted right. Plain stems, no flags.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|16": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|16",
+   "missing": [
+    "eighth F5 at x~830 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "last note has a natural printed before it (A natural?), written A-5",
+   "detail": "Four eighths under one plainly printed beam. An accidental-like mark (sharp?) also stands before the first head.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|17": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|17",
+   "missing": [
+    "eighth at x~580 (onset 0), low head on ledger lines below staff (~A-3/B-3), stem up"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Four eighths share one plainly printed beam: low note, B-4, B-5, B-5 (octave-leap figure).",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|18": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|18",
+   "missing": [
+    "quarter note at x~485 (onset 0, head above staff, stem up)",
+    "half note (hollow) at x~490 lower in staff (voice 2)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both onset-0 marks sit just left of the box edge. The quarter rest above the staff belongs to voice 1. Printed clef is tenor (C), file says F4.",
+   "conf": "low"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|19": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|19",
+   "missing": [
+    "quarter rest at x~785 (onset 1)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "",
+   "detail": "Quarter chord G4+E-5 (filled heads, plain down-stem) then a clear quarter rest.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|00": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|00",
+   "missing": [
+    "eighth rest at x~610 (onset 0)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "",
+   "detail": "Clear eighth rest, then three beamed chord-eighths (F5+B-4).",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|01": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|01",
+   "missing": [
+    "quarter E5 voice 2 (down-stem) at x~878 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads carry an up-stem and a down-stem (two players). The second head's down-stem is plainly printed. Quarters.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|02": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|02",
+   "missing": [
+    "quarter at x~540 (onset 0), head on 3 ledger lines (~F6/G6), stems up and down"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Filled head (small white speck), no flag. It straddles the box's left edge.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|03": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|03",
+   "missing": [
+    "eighth chord G5+G4 at x~900 (onset 3/2)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Eighth rest then three chord-eighths under one plainly printed beam. 'pi\u00f9 f' overlaps above and below.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|04": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|04",
+   "missing": [
+    "quarter D5 voice 2 (down-stem) at x~845 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (a2). Quarters, no flags.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|05": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|05",
+   "missing": [
+    "probably the quarter at x~890 just right of the box (head ~D4, down-stem)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Only one quarter is inside the box and no barline follows it. The next quarter sits just past the box edge, so the box looks too narrow.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|06": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|06",
+   "missing": [
+    "probably the quarter at x~900 just right of the box (head ~B-3/C4)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "One quarter A-3 is inside the box and no barline follows it. The next quarter lies just past the box edge; the box looks too narrow.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|07": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|07",
+   "missing": [
+    "quarter D5 voice 2 (down-stem) at x~635 (onset 0)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (two horns). The written voice 2 has F5 at beat 2 but lacks D5 at beat 1.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|08": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|08",
+   "missing": [
+    "eighth rest at x~600 (onset 0)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "",
+   "detail": "Clear eighth rest high in the staff, then three beamed eighths D4 below the staff; p below.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|09": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|09",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 eighth F5 at onset 0 (x815) is extra: that head is the voice-1 eighth at onset 1",
+   "detail": "Printed: quarter rest, natural, two beamed eighths F5. The natural looks like a courtesy accidental.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|10": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|10",
+   "missing": [
+    "upper hollow head (~C5) on the same stem at x~695"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "D4 written as quarter; both heads are hollow (half notes)",
+   "detail": "Half-note chord: hollow head in the staff and hollow head below it on one stem, tied onward. The hollow heads are plainly printed.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|11": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|11",
+   "missing": [
+    "quarter F5 voice 2 (down-stem) at x~880 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (a2). Quarters.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|12": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|12",
+   "missing": [
+    "quarter at x~870 (onset 1); its down-stem at x~840 is inside the box, its head just past the edge"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Filled head with a plain stem, no flag. The box cuts this note.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|13": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|13",
+   "missing": [
+    "quarter C6 voice 2 (down-stem) at x~805 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (two flutes). Quarters on a ledger line.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|14": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|14",
+   "missing": [
+    "probably the quarter at x~890 just right of the box (head ~B-3)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "A bass clef change is printed at the bar start. One quarter is inside the box; the next lies just past it with no barline between.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|15": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|15",
+   "missing": [
+    "quarter G5 voice 2 (down-stem) at x~820 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (a2). Quarters.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|16": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|16",
+   "missing": [
+    "quarter G5 voice 2 (down-stem) at x~825 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (a2). Quarters.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|17": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|17",
+   "missing": [
+    "quarter G5 voice 2 (down-stem) at x~880 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Both heads have up- and down-stems (a2). Quarters.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|18": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|18",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 eighth D6 at onset 0 (x882) is extra: that head is the voice-1 eighth at onset 1",
+   "detail": "Printed: quarter rest, then two beamed eighths D6 on ledger lines. Nothing else.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|19": {
+   "id": "litolff|partial_bars|not_a_rest:rest_stroke_into_a_head|19",
+   "missing": [
+    "voice-2 D5 (down-stem) at x~655 (onset 0)",
+    "voice-2 eighth E5 at x~900 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "voice-2 E5 at x849 is written at onset 1 but stands at onset 1/2",
+   "detail": "Two voices, four eighths each: v1 has a flag, then 3 under a top beam; v2 has 3 under a bottom beam merged with the bottom line. An accidental is broken up.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|00": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|00",
+   "missing": [
+    "voice-2 eighths C5 (down-stems, bottom beam) at x~800, ~880, ~960 (onsets 1/2, 1, 3/2)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Two voices in one staff: up-stems under a top beam and down-stems under a bottom beam, both plainly printed; the C5 heads are merged. Natural before E5.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|01": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|01",
+   "missing": [
+    "filled head (~G3) at x~800 (onset 1), slurred from F3; its stem seems merged with the barline"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "A black head sits in the lowest space just before the barline, with no stem of its own visible. Quarter likely (no flag), but its stem is not plainly separate.",
+   "conf": "low"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|02": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|02",
+   "missing": [
+    "voice-2 eighth D5 (down-stem) at x~646 (onset 0)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The first head has an up-stem with a flag (v1) and a down-stem with a small flag stroke merged into the lines (v2). Then both voices have three beamed E5 eighths.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|03": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|03",
+   "missing": [
+    "quarter note at x~460 (onset 0), head on top line, stem up; just left of the box"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Inside the box there is only the quarter rest (beat 2). The beat-1 quarter (filled, no flag) is left of the box edge with no barline between; the box looks shifted.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|04": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|04",
+   "missing": [
+    "voice-2 G5 (down-stem) at x~655 (onset 0)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The first head has an up-stem with a flag plus a down-stem. Then three E-5 eighths on both up- and down-beams.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|05": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|05",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "Quarter G2 (down-stem) then a quarter rest under a fermata. The quarter rest left of the box belongs to the previous bar.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|06": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|06",
+   "missing": [
+    "voice-2 F5 (down-stem) at x~655 (onset 0)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Head on the top line with an up-stem and a short down-stem (two horns), then one quarter rest. Dots above belong to the staff above.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|07": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|07",
+   "missing": [
+    "eighth chord at x~575 (onset 0): upper head above a ledger line (~D4/E-4), lower head in staff; down-stem with flag",
+    "lower head (~C3) of the chord at x~700 (onset 1/2)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The first chord stands alone with a flag; the next three chords share a plainly printed bottom beam. Lower heads are merged black blobs; a natural stands before the bar.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|08": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|08",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "two quarter rests written at onset 1 (v1 and v2); only one is printed. The chord is in v2 while v1 is empty at beat 1.",
+   "detail": "Printed: quarter chord G4+G3 on one down-stem, then one quarter rest. The ledger head above belongs to the staff above.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|09": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|09",
+   "missing": [
+    "eighth E3 at x~740 (onset 1), after a natural sign"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "E-3 at onset 3/2 is likely E natural (the natural printed before beat 2 carries)",
+   "detail": "Quarter rest, then a natural and two eighths in the E3 space joined by a beam below the staff. The heads merge; the beam is thick, possibly double.",
+   "conf": "low"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|10": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|10",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "Eighth rest and three beamed eighths G5, all written correctly.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_notehead:clipped_fragment|11": {
+   "id": "litolff|partial_bars|not_a_notehead:clipped_fragment|11",
+   "missing": [
+    "voice-2 eighth A5 (down-stem) at x~958 (onset 1)",
+    "voice-2 eighth A5 at x~1027 (onset 3/2)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "voice-2 A5 at x906 is written at onset 0 but stands at onset 1/2",
+   "detail": "Eighth chord C5+C4 with a flag, then three A5 heads with up-stems (top beam) and down-stems (a beam inside the staff). Both beams plainly printed.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|00": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|00",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "Quarter chord E5+A4 (one down-stem) then a quarter rest; one voice only. A small dot sits left of the chord.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|01": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|01",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "Head with up- and down-stems (a2), then one quarter rest shared by both voices.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|02": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|02",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 E5 at x893 is written at onset 0; it is the beat-2 head (onset 1)",
+   "detail": "Quarter rest, then E5 with up- and down-stems.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|03": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|03",
+   "missing": [
+    "voice-2 eighth G4 (down-stem with flag) at x~660 (onset 0)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "G4 has an up-stem with a flag and a down-stem with a flag. Then a natural and three E5 eighths on both up- and down-beams. Slurs cross.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|04": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|04",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "second eighth rest (voice 2) at onset 0 is extra; one rest is printed",
+   "detail": "Eighth rest then three beamed eighths C3, all with ff above and below.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|05": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|05",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "Head with up- and down-stems (a2), then one shared quarter rest; ff above.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|06": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|06",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "One shared quarter rest, then D5 with up- and down-stems.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|07": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|07",
+   "missing": [
+    "voice-2 eighth E4 (down-stem) at x~925 (onset 1)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "voice-2 E4 at x865 is written at onset 0 but stands at onset 1/2",
+   "detail": "Eighth chord G3+G2 with a flag, then a natural and three E4 heads above the staff, with up-stems (top beam) and down-stems (bottom beam).",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|08": {
+   "id": "litolff|partial_bars|not_a_rest:rest_clipped_by_crop|08",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "",
+   "detail": "Head with up- and down-stems (a2), then one shared quarter rest.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|00": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|00",
+   "missing": [
+    "dot right of the head at x~775 (dotted quarter?); the bar's last eighth is not visible inside the box"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "G4 may be a dotted quarter, not a quarter",
+   "detail": "Filled head G4 with a plain down-stem; a dot sits in the space above, about one head right. It is an augmentation dot or a stray mark; 'cresc' above.",
+   "conf": "low"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|01": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|01",
+   "missing": [
+    "eighth at x~545 (onset 0): low head below the staff on a ledger line (~B-3), stem up with a flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The flag is printed but merged with a natural sign and the staff lines. The low head straddles the box's left edge. Three beamed A4/B-4/A4 eighths follow.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|02": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|02",
+   "missing": [
+    "eighth E-4 at x~585 (onset 0), on the bottom line, stem up with a flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The flag is plainly printed; then three D4 eighths with the beam merged into the top staff line.",
+   "conf": "high"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|03": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|03",
+   "missing": [
+    "eighth C#3 at x~530 (onset 0): head below the staff on a ledger line, sharp before it, stem up with a flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "The flag is curved but merged with the stem and lines; the sharp sits left of the box. Three beamed C4 eighths follow.",
+   "conf": "medium"
+  },
+  "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|04": {
+   "id": "litolff|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|04",
+   "missing": [
+    "eighth with up-stem and flag at x~575 (onset 0), head high above this staff (~G6?)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "The flag is plainly printed, but the head sits just under the staff above, so it may be that staff's note. ff covers where its ledger lines would be.",
+   "conf": "low"
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|00": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|00",
+   "box_is": "rest",
+   "conf": "medium",
+   "detail": "Diagonal stroke of an eighth rest (hook above it), before the barline."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|01": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|01",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Left half of a hollow head on a ledger line above bass staff, stem down; tied from previous half."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|02": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|02",
+   "box_is": "barline",
+   "conf": "medium",
+   "detail": "Thin sliver at the left edge of the barline near the bottom staff line."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|03": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|03",
+   "box_is": "accidental",
+   "conf": "medium",
+   "detail": "Filled-in natural sign before the last head of the beamed group; strokes extend above and below."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|04": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|04",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head (upper chord head), stem, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Left part of lower chord head (sharp before it) plus stem; chord fills 2/4 bar."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|05": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|05",
+   "box_is": "accidental",
+   "conf": "medium",
+   "detail": "Flat (bowl filled by binarization) before a half note; bar holds only that half note."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|06": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|06",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Left part of upper hollow chord head (sharp before), stem down; same as previous bar."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|07": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|07",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Lower-left of a hollow head, stem up, tied from previous half note."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|08": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|08",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head (chord shares stem with hollow upper head)",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Lower chord head (with sharp) on stem shared with hollow upper head; tie leaves it."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|09": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|09",
+   "box_is": "stem",
+   "conf": "high",
+   "detail": "Upper part of a stem rising through the staff from a chord below."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|10": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|10",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "lower head on same stem is hollow",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Part of a blurred upper chord head beside the stem; lower head on stem is hollow."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|11": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|11",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "Part of the 'pp' dynamic printed inside the staff."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|12": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|12",
+   "box_is": "tie_or_slur",
+   "conf": "low",
+   "detail": "Top staff line with a small bump where a slur end meets it; no head."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|13": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|13",
+   "box_is": "clef",
+   "conf": "medium",
+   "detail": "Top of thick bar of a C clef (cautionary clef change) at end of the staff."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|14": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|14",
+   "box_is": "rest",
+   "conf": "low",
+   "detail": "Blob of an eighth rest (stroke continues down) before sharp and beamed sixteenths."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|15": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|15",
+   "box_is": "accidental",
+   "conf": "low",
+   "detail": "Filled centre of a natural sign (offset upper and lower strokes), too small for a head."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|16": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|16",
+   "box_is": "accidental",
+   "conf": "high",
+   "detail": "Upper part of a natural sign after the eighth rest, before beamed notes."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|17": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|17",
+   "box_is": "notehead",
+   "value": "16th",
+   "value_mark": "beam x2",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "Small cue-size filled head in Adagio cadenza group, two beams on stems."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|18": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|18",
+   "box_is": "clef",
+   "conf": "high",
+   "detail": "Thick bar of a C clef printed at the end of the staff (clef change)."
+  },
+  "litolff|unwritten_notes|not_a_notehead:too_narrow|19": {
+   "id": "litolff|unwritten_notes|not_a_notehead:too_narrow|19",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Right part of hollow lower chord head in bottom space; tie arrives; chord fills bar."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|00": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|00",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem up, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Upper-voice head on ledger above bass staff; lower voice quarter then quarter rest."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|01": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|01",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem up, no flag",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Second of two unbeamed quarters above staff on ledger lines."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|02": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|02",
+   "box_is": "rest",
+   "conf": "medium",
+   "detail": "Middle of a quarter rest zigzag after the quarter-note chord."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|03": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|03",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1 (lying on top staff line)",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "Eighth rest plus three beamed eighths; beam merges with top staff line."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|04": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|04",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem up, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Low head on two ledger lines below bass staff, plain stem up, no flag."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|05": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|05",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem down, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Upper head of two-head chord on one stem, followed by quarter rest."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|06": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|06",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem down, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Lower head of same two-head chord, followed by quarter rest."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|07": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|07",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "First of four beamed notes filling a 2/4 bar; one thick beam below staff."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|08": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|08",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Hollow head(s) displaced left of a down stem in a second-chord filling bar."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|09": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|09",
+   "box_is": "other",
+   "conf": "low",
+   "detail": "V/7-shaped mark inside staff, likely a rest form; not a notehead."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|10": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|10",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1",
+   "beam_plain": "yes",
+   "conf": "high",
+   "detail": "Quarter rest then two beamed eighths, beam plain above staff."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|11": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|11",
+   "box_is": "rest",
+   "conf": "high",
+   "detail": "Eighth rest before three beamed eighths (the motif)."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|12": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|12",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1 lying on bottom staff line",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "Lower chord head after eighth rest; three chords, beam fused with bottom line above ff."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|13": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|13",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem down, no flag or beam",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Lower head of staccato chord above staff; two quarter chords in bar."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|14": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|14",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1 (on second staff line)",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "First of four beamed eighths, stem down to a beam lying along a staff line."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|15": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|15",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "filled head, short stem down, no flag/beam seen",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Lower-voice head under the motif's first eighth; length not decidable from print."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|16": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|16",
+   "box_is": "rest",
+   "conf": "high",
+   "detail": "Eighth rest before three beamed eighths."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|17": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|17",
+   "box_is": "rest",
+   "conf": "medium",
+   "detail": "Lower hook of a quarter rest after the quarter-note chord."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|18": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|18",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "stem up; stem top hidden in 'arco' text",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Head below bass staff; any flag would be hidden by the 'r' of arco."
+  },
+  "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|19": {
+   "id": "litolff|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|19",
+   "box_is": "rest",
+   "conf": "high",
+   "detail": "Quarter rest zigzag after a quarter note."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|00": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|00",
+   "box_is": "ledger_line",
+   "conf": "medium",
+   "detail": "Ledger line between staves just above a head hanging below the upper staff."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|01": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|01",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "Beam lying along the bottom staff line joining two stems-down eighths."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|02": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|02",
+   "box_is": "barline",
+   "conf": "high",
+   "detail": "Barline crossing the bottom staff line; no head."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|03": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|03",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "Half-note symbol of the metronome mark in 'Allegro con brio' tempo text."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|04": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|04",
+   "box_is": "ledger_line",
+   "conf": "high",
+   "detail": "Ledger line under a head printed above the lower staff."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|05": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|05",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "Beam on the bottom staff line joining two eighths."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|06": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|06",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "Top of a fermata arc printed between the staves."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|07": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|07",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "Tail of the letter 'e' in 'sempre piu'."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|08": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|08",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "Top hook of the 'f' in 'piu f'."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|09": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|09",
+   "box_is": "part_of_a_head",
+   "value": "unclear",
+   "value_mark": "filled head, stem end not visible",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Top edge of a filled head above the staff, stem down out of view."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|10": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|10",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "Left end of a beam on the top staff line (three eighths after eighth rest)."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|11": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|11",
+   "box_is": "ledger_line",
+   "conf": "high",
+   "detail": "Ledger line under a head above the lower staff."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|12": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|12",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "Beam lying on the top staff line over three eighths."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|13": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|13",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Top of a hollow head at the top staff line, stem down, chord."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|14": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|14",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "Beam along bottom line of upper staff joining four eighths."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|15": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|15",
+   "box_is": "ledger_line",
+   "conf": "high",
+   "detail": "Ledger line under the third head above the lower staff."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|16": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|16",
+   "box_is": "accidental",
+   "conf": "medium",
+   "detail": "Upper crossbar of a sharp just below the staff, before a head."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|17": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|17",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Top of a hollow head straddling the top staff line, stem down."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|18": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|18",
+   "box_is": "tie_or_slur",
+   "conf": "high",
+   "detail": "Lowest point of a slur touching the bottom staff line."
+  },
+  "litolff|unwritten_notes|not_a_notehead:clipped_fragment|19": {
+   "id": "litolff|unwritten_notes|not_a_notehead:clipped_fragment|19",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Top of a hollow head just above the top line, stem down; ties around."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|00": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|00",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head above staff on a ledger line, stem down, tied; chord."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|01": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|01",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head between staves with ledger, stem down into lower staff."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|02": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|02",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "filled head, stem end not visible",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Filled head on ledger above lower staff, stem down; stem end out of view."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|03": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|03",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "filled head, stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Filled head above lower staff in slurred row; stem ends out of view."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|04": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|04",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Lower part of hollow head at the upper staff's bottom line, stem up."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|05": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|05",
+   "box_is": "clef",
+   "conf": "low",
+   "detail": "Top of what looks like a C-clef shape mid-bar on the bass staff; not a head."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|06": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|06",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "looks filled; shares stem with hollow head",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Filled-looking head on ledger above staff, stem shared with hollow head below."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|07": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|07",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head between staves, stem down into lower staff; slur leaves it."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|08": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|08",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "filled head, stem end unclear",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Filled head with sharp just under upper staff; stem up through staff merges with other marks."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|09": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|09",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Hollow head with natural above bass staff on ledger lines, stem down."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|10": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|10",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Head on top line of lower staff, stem up with a single flag."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|11": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|11",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head below upper staff on ledger lines, stem up to chord above."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|12": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|12",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head on ledger above lower staff, stem down, chord."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|13": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|13",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1",
+   "beam_plain": "yes",
+   "conf": "high",
+   "detail": "Third eighth after eighth rest, beamed group above lower staff."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|14": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|14",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1 (near bottom line)",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "Fourth of four heads above lower staff, stems down to a beam low in the staff."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|15": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|15",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "filled head, stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Filled head with natural on ledger above lower staff; stem end out of view."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|16": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|16",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Lower head of a two-head chord between staves, stem down, no flag."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|17": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|17",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Filled head hanging just below upper staff in a stacked chord; quarter rests nearby."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|18": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|18",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "filled head, stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Filled head with sharp on ledger above lower staff; stem end out of view."
+  },
+  "litolff|unwritten_notes|owned_by_another_staff|19": {
+   "id": "litolff|unwritten_notes|owned_by_another_staff|19",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Filled head on ledger above lower staff, plain stem up, then quarter rest."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|00": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|00",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "Hollow head in bass staff, alone in the bar."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|01": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|01",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "filled head, stem, no flag",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Upper head of a second on the top line, right of the stem; stem down, no flag."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|02": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|02",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Head on top line with stem-up flag; also a stem down with flag (two voices)."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|03": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|03",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head with flat in bass staff, stem down."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|04": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|04",
+   "box_is": "part_of_a_head",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "Right end of a hollow chord head inside the staff, under a slur."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|05": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|05",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head in bass staff, stem up, ties on both sides."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|06": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|06",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head in alto staff, stem up, ties."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|07": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|07",
+   "box_is": "two_heads",
+   "conf": "high",
+   "detail": "Two hollow heads a second apart with natural, stem down."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|08": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|08",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Lower hollow head of a two-voice pair, own stem down; tied."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|09": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|09",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head in alto staff, stem up, slurred."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|10": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|10",
+   "box_is": "two_heads",
+   "conf": "low",
+   "detail": "Two hollow heads in the staff on one stem, under a slur."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|11": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|11",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head above staff on ledger lines, stem up."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|12": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|12",
+   "box_is": "notehead",
+   "value": "half",
+   "value_mark": "hollow head, stem",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "Hollow head above staff, stem down to a second hollow head; chord."
+  },
+  "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|13": {
+   "id": "litolff|unwritten_notes|not_a_notehead:stem_end_ink_disagrees|13",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "Beam above top line joining two eighths after a quarter rest."
+  },
+  "litolff|written_notes|random|00": {
+   "id": "litolff|written_notes|random|00",
+   "is_a_note": "yes",
+   "pitch_ok": "no",
+   "printed_pitch": "A4",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Head fills the space above the 4th line (A), natural before it; quarter then quarter rest."
+  },
+  "litolff|written_notes|random|01": {
+   "id": "litolff|written_notes|random|01",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Hollow head in top space (E5), tied from previous bar, stems both ways."
+  },
+  "litolff|written_notes|random|02": {
+   "id": "litolff|written_notes|random|02",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Filled head on top line (F5), stem down, no flag; two quarters in bar."
+  },
+  "litolff|written_notes|random|03": {
+   "id": "litolff|written_notes|random|03",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Head on first ledger above staff (A-flat5), first of beamed eighths."
+  },
+  "litolff|written_notes|random|04": {
+   "id": "litolff|written_notes|random|04",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Chord head in third space (C5), stem up, no flag; quarter."
+  },
+  "litolff|written_notes|random|05": {
+   "id": "litolff|written_notes|random|05",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on bottom line of bass staff (G2), stem up with one flag."
+  },
+  "litolff|written_notes|random|06": {
+   "id": "litolff|written_notes|random|06",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Lower chord head on second line (D5), beamed eighths below staff."
+  },
+  "litolff|written_notes|random|07": {
+   "id": "litolff|written_notes|random|07",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Hollow head in second space from bottom (A-flat4), stem up, tie starts."
+  },
+  "litolff|written_notes|random|08": {
+   "id": "litolff|written_notes|random|08",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on second line of bass staff (F3), in a beamed group of eighths."
+  },
+  "litolff|written_notes|random|09": {
+   "id": "litolff|written_notes|random|09",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Head just above top line (G5), staccato, beamed eighths."
+  },
+  "litolff|written_notes|random|10": {
+   "id": "litolff|written_notes|random|10",
+   "is_a_note": "yes",
+   "pitch_ok": "no",
+   "printed_pitch": "G4",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Printed clef at line start is tenor C clef; head on first ledger above = G4, not C4."
+  },
+  "litolff|written_notes|random|11": {
+   "id": "litolff|written_notes|random|11",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on middle line of bass staff (D3), eighth rest then three beamed eighths."
+  },
+  "litolff|written_notes|random|12": {
+   "id": "litolff|written_notes|random|12",
+   "is_a_note": "yes",
+   "pitch_ok": "no",
+   "printed_pitch": "E4",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Alto clef; head on second line (E) with a natural just before it."
+  },
+  "litolff|written_notes|random|13": {
+   "id": "litolff|written_notes|random|13",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Hollow head on bottom line (E-flat4), stem up."
+  },
+  "litolff|written_notes|random|14": {
+   "id": "litolff|written_notes|random|14",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on top line of bass staff (A-flat3), first of three beamed eighths."
+  },
+  "litolff|written_notes|random|15": {
+   "id": "litolff|written_notes|random|15",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "low",
+   "detail": "Hollow head on middle line (B-flat4) in a hollow chord; neighbouring head merges into box."
+  },
+  "litolff|written_notes|random|16": {
+   "id": "litolff|written_notes|random|16",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Hollow head on first ledger above staff (C4 if bass clef; clef not in view), tie starts."
+  },
+  "litolff|written_notes|random|17": {
+   "id": "litolff|written_notes|random|17",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Top chord head on fourth ledger (G6); eighth, printed beamed on 4th line, not flagged."
+  },
+  "litolff|written_notes|random|18": {
+   "id": "litolff|written_notes|random|18",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Head in second space from bottom (A4), stem down, then quarter rest."
+  },
+  "litolff|written_notes|random|19": {
+   "id": "litolff|written_notes|random|19",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on bottom line of bass staff (G2), after quarter rest; stem, no flag."
+  },
+  "litolff|written_notes|random|20": {
+   "id": "litolff|written_notes|random|20",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on bottom line (G2), last of three beamed eighths."
+  },
+  "litolff|written_notes|random|21": {
+   "id": "litolff|written_notes|random|21",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Head on top line (F5), stem down, no flag; two quarters in bar."
+  },
+  "litolff|written_notes|random|22": {
+   "id": "litolff|written_notes|random|22",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "Hollow head on second line from bottom (G4), stem up, tie starts."
+  },
+  "litolff|written_notes|random|23": {
+   "id": "litolff|written_notes|random|23",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "low",
+   "detail": "Lower chord head in space above first ledger (B-flat5); ledger spacing irregular, C6 possible."
+  },
+  "litolff|written_notes|random|24": {
+   "id": "litolff|written_notes|random|24",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "Top chord head on fourth ledger (G6); eighth after eighth rest, printed beamed not flagged."
+  }
+ }
+}

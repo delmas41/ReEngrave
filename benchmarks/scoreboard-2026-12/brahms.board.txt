@@ -1,0 +1,168 @@
+SCOREBOARD 2.435 -- brahms -- what the written file gets wrong, by what the file does (STAGED)
+
+headline: red bars (does not add up) 305 | unread empty bars 64 | partial bars 124 | printed notes written 16027 of 16469 (candidate lost clusters 442) | blue notes 1349, blue rests 369 | parts 14
+judged (Sean's answers vs the record): right 196 wrong 15 narrowed None
+
+1. RED BARS -- why each bar does not add up (auto label from the file + record; the print sample is in checks)
+  by label (305)
+      125    41%  long_nothing_at_one_place
+       96    31%  short_nothing_refused
+       48    16%  long_same_place_events_in_sequence
+       20     7%  short_a_head_refused
+       16     5%  mixed_nothing_refused
+  by direction (305)
+      173    57%  long
+      112    37%  short
+       20     7%  mixed
+  refused head fates in short bars (20)
+        8    40%  not_a_notehead:clipped_fragment
+        4    20%  duration_narrowed
+        3    15%  not_a_notehead:too_narrow
+        2    10%  not_a_notehead:taller_than_a_filled_head
+        1     5%  not_a_notehead:stem_end_ink_claimed
+        1     5%  not_a_notehead:head_cut_piece
+        1     5%  not_a_notehead:stem_end_ink_disagrees
+  by mechanism (auto) (305)
+      237    78%  unseen
+       48    16%  M1_two_voices_one_stream
+       14     5%  M3_box_is_not_the_mark
+        6     2%  M2_value_not_joined
+
+2. UNREAD EMPTY BARS
+  by label (64)
+       35    55%  no_head_box_in_bar
+        9    14%  heads_boxed_all_refused:owned_by_another_staff
+        5     8%  heads_boxed_all_refused:not_a_notehead:clipped_fragment
+        4     6%  heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim
+        3     5%  heads_boxed_all_refused:not_a_notehead:too_narrow
+        2     3%  heads_boxed_all_refused:not_a_notehead:claimed_by:barline
+        2     3%  heads_boxed_all_refused:duration_narrowed
+        1     2%  heads_boxed_all_refused:written_relocated
+        1     2%  heads_boxed_all_refused:not_a_notehead:tremolo_slash_crosses_stem
+        1     2%  heads_boxed_all_refused:not_a_notehead:notehead_is_a_duplicate_box
+        1     2%  heads_boxed_all_refused:not_a_notehead:claimed_by:dot
+
+3. PARTIAL BARS (a red gap inside a written bar)
+  by first unread fate | first cause (124)
+       52    42%  duration_narrowed|duration:narrowed:beams_ambiguous
+       11     9%  duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note
+       11     9%  not_a_notehead:too_narrow
+       10     8%  not_a_notehead:clipped_fragment
+        6     5%  duration_narrowed|duration:narrowed:flag_ink_unread
+        5     4%  not_a_rest:rest_clipped_by_crop
+        4     3%  chord_value_undecided|duration:decided:head_and_marks
+        4     3%  duration_narrowed|duration:narrowed:flags_disagree
+        3     2%  duration_narrowed|no_stem_joined:unison_two_voices
+        3     2%  not_a_rest:rest_stroke_into_a_head
+        3     2%  unread:taller_than_one_rest
+        3     2%  duration_narrowed|duration:narrowed:dot_ink_no_box
+        9        (8 more labels)
+
+4. PRINTED NOTES NOT WRITTEN (candidate lost clusters)
+  by census cause (442)
+      170    38%  value_undecided
+      131    30%  too_narrow
+       89    20%  other
+       36     8%  clipped
+       16     4%  owned_no_twin
+  by first cause on the record (442)
+      134    30%  not_a_notehead:too_narrow
+       80    18%  duration_narrowed|duration:narrowed:beams_ambiguous
+       40     9%  not_a_notehead:clipped_fragment
+       27     6%  owned_by_another_staff
+       15     3%  not_a_notehead:stem_end_ink_unladdered
+       14     3%  relocation_not_a_head_by_ink
+       13     3%  relocation_on_another_mark
+       12     3%  duration_narrowed|duration:narrowed:flag_ink_unread
+       12     3%  duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note
+       10     2%  chord_value_undecided|duration:decided:head_and_marks
+        9     2%  not_a_notehead:on_a_read_meter
+        8     2%  relocation_inside_owner_view
+       68        (25 more labels)
+  by mechanism (auto) (442)
+      184    42%  M3_box_is_not_the_mark
+      176    40%  M2_value_not_joined
+       64    14%  M4_owner_staff
+       18     4%  unseen
+
+5. BLUE (GUESSED) marks by the first rule written on them
+  blue (1718)
+      465    27%  note accidental_family
+      238    14%  note fill_part_key
+      130     8%  note onset_from_partial_bar_prefix
+      121     7%  note onset_from_partial_bar_suffix
+      102     6%  note bar_sum_wrong_after_claimed_gap
+       60     3%  rest onset_from_partial_bar_suffix
+       58     3%  rest empty_bar_whole_rest_found
+       56     3%  rest one_ink_merged
+       56     3%  rest onset_from_partial_bar_prefix
+       55     3%  rest rest_value_from_ink_height
+       51     3%  rest bar_sum_wrong_after_claimed_gap
+       42     2%  note stem_end_ink_only
+       42     2%  note carry_clef_past_unread_mark
+       41     2%  note length_of_a_black_head_with_no_stem_found
+      201        (18 more labels)
+
+6. WRONG: Sean's judged marks the record has wrong (hand-picked tiles, not a rate)
+  by our verdict (15)
+        4    27%  kept as a notehead
+        3    20%  narrow box read as not a rest (ink_already_read_as_a_glyph)
+        2    13%  read as not a rest (already_read_as_a_glyph)
+        1     7%  decided N beats (head_and_marks)
+        1     7%  decided N beats (head_and_marks); head matches the UNDOTTED value of S
+        1     7%  refused as not a note (clipped_fragment)
+        1     7%  decided N beats (stem_value_follows); head matches the UNDOTTED value 
+        1     7%  refused as not a note (claimed_by:page_claim)
+        1     7%  refused as not a note (notehead_is_a_duplicate_box)
+    of these, the FILE has a note at the place: 9; nothing written there: 6
+
+7. PRINT SAMPLES (seeded random, >= 20 per top-5 share or all; read blind by model readers, NOT Sean)
+  red_bars
+    long_nothing_at_one_place                                  n= 125 sampled 20 -> M2_value_not_joined 12, M13_other_ink_read_as_note 4, M1_two_voices_one_stream 3, unseen 1
+    short_nothing_refused                                      n=  96 sampled 20 -> M2_value_not_joined 10, M9_rest_unread 4, M8_no_box_drawn 3, M14_tremolo_slash 1, M1_two_voices_one_stream 1, unseen 1
+    long_same_place_events_in_sequence                         n=  48 sampled 20 -> M1_two_voices_one_stream 11, M13_other_ink_read_as_note 5, M3_box_is_not_the_mark 3, unseen 1  auto M1_two_voices_one_stream agrees 11/20
+    short_a_head_refused                                       n=  20 sampled 20 -> M2_value_not_joined 8, M1_two_voices_one_stream 7, M3_box_is_not_the_mark 2, M9_rest_unread 2, M8_no_box_drawn 1  auto M3_box_is_not_the_mark agrees 2/20
+    mixed_nothing_refused                                      n=  16 sampled 16 -> M1_two_voices_one_stream 15, M10_value_misread 1
+    ESTIMATE by mechanism: M2_value_not_joined 131, M1_two_voices_one_stream 72, M13_other_ink_read_as_note 37, M9_rest_unread 21, M8_no_box_drawn 15, unseen 14, M3_box_is_not_the_mark 9, M14_tremolo_slash 5, M10_value_misread 1
+  unread_bars
+    no_head_box_in_bar                                         n=  35 sampled 20 -> M11_meter_or_bar_lines 17, M9_rest_unread 3
+    heads_boxed_all_refused:owned_by_another_staff             n=   9 sampled  9 -> M9_rest_unread 7, M12_hollow_head 2  auto M4_owner_staff agrees 0/9
+    heads_boxed_all_refused:not_a_notehead:clipped_fragment    n=   5 sampled  5 -> M9_rest_unread 5  auto M3_box_is_not_the_mark agrees 0/5
+    heads_boxed_all_refused:not_a_notehead:claimed_by:page_cla n=   4 sampled  4 -> M14_tremolo_slash 4
+    heads_boxed_all_refused:not_a_notehead:too_narrow          n=   3 sampled  3 -> M9_rest_unread 2, M12_hollow_head 1  auto M3_box_is_not_the_mark agrees 0/3
+    ESTIMATE by mechanism: M11_meter_or_bar_lines 30, M9_rest_unread 19, unranked (not sampled) 8, M14_tremolo_slash 4, M12_hollow_head 3
+  partial_bars
+    duration_narrowed|duration:narrowed:beams_ambiguous        n=  52 sampled 20 -> M2_value_not_joined 11, unseen 9  auto M2_value_not_joined agrees 11/20
+    duration_narrowed|duration:narrowed:dot_seen_beside_a_plai n=  11 sampled 11 -> M2_value_not_joined 9, unseen 1, M12_hollow_head 1  auto M2_value_not_joined agrees 9/11
+    not_a_notehead:too_narrow                                  n=  11 sampled 11 -> M2_value_not_joined 7, M1_two_voices_one_stream 2, unseen 1, M9_rest_unread 1  auto M3_box_is_not_the_mark agrees 0/11
+    not_a_notehead:clipped_fragment                            n=  10 sampled 10 -> M1_two_voices_one_stream 7, M3_box_is_not_the_mark 2, M2_value_not_joined 1  auto M3_box_is_not_the_mark agrees 2/10
+    duration_narrowed|duration:narrowed:flag_ink_unread        n=   6 sampled  6 -> unseen 3, M2_value_not_joined 2, M1_two_voices_one_stream 1  auto M2_value_not_joined agrees 2/6
+    ESTIMATE by mechanism: M2_value_not_joined 48, unranked (not sampled) 34, unseen 28, M1_two_voices_one_stream 10, M3_box_is_not_the_mark 2, M12_hollow_head 1, M9_rest_unread 1
+  unwritten_notes
+    not_a_notehead:too_narrow                                  n= 134 sampled 20 -> not_a_loss 19, M3_box_is_not_the_mark 1  auto M3_box_is_not_the_mark agrees 1/20
+    duration_narrowed|duration:narrowed:beams_ambiguous        n=  80 sampled 20 -> M14_tremolo_slash 11, M2_value_not_joined 9  auto M2_value_not_joined agrees 9/20
+    not_a_notehead:clipped_fragment                            n=  40 sampled 20 -> not_a_loss 14, M3_box_is_not_the_mark 5, M14_tremolo_slash 1  auto M3_box_is_not_the_mark agrees 5/20
+    owned_by_another_staff                                     n=  27 sampled 20 -> M4_owner_staff 14, not_a_loss 6  auto M4_owner_staff agrees 14/20
+    not_a_notehead:stem_end_ink_unladdered                     n=  15 sampled 15 -> not_a_loss 14, M3_box_is_not_the_mark 1  auto M2_value_not_joined agrees 0/15
+    ESTIMATE by mechanism: not_a_loss 177, unranked (not sampled) 146, M14_tremolo_slash 46, M2_value_not_joined 36, M4_owner_staff 19, M3_box_is_not_the_mark 18
+  written notes: sampled 25, pitch wrong 2, value wrong 1 -> estimate {'M16_pitch_misread': 641.1, 'M2_value_not_joined': 641.1, 'unseen': 641.1, 'M15_clef_misread': 641.1}
+
+8. RANKING of mechanisms by cost (weights {"red_bars": 1.0, "unread_bars": 1.0, "partial_bars": 1.0, "unwritten_notes": 1.0, "blue": 0.25}; sample-weighted estimates, NOT counts)
+    240.6  M2_value_not_joined            red_bars 131, partial_bars 48, unwritten_notes 36, blue 104
+    130.0  M7_one_gap_blues_the_bar       blue 520
+    123.8  M6_reader_bar_not_set          blue 495
+     85.2  M1_two_voices_one_stream       red_bars 72, partial_bars 10, blue 13
+     75.0  blue_other_rules               blue 300
+     70.0  M5_header_unread               blue 280
+     54.8  M14_tremolo_slash              red_bars 5, unread_bars 4, unwritten_notes 46
+     41.4  M9_rest_unread                 red_bars 21, unread_bars 19, partial_bars 1
+     37.0  M13_other_ink_read_as_note     red_bars 37
+     29.8  M11_meter_or_bar_lines         unread_bars 30
+     28.9  M3_box_is_not_the_mark         red_bars 9, partial_bars 2, unwritten_notes 18
+     18.9  M4_owner_staff                 unwritten_notes 19
+     15.4  M8_no_box_drawn                red_bars 15
+      5.5  M12_hollow_head                unread_bars 3, partial_bars 1, blue 6
+      1.0  M10_value_misread              red_bars 1
+      0.0  unseen                         red_bars 14, partial_bars 28
+      0.0  unranked (not sampled)         unread_bars 8, partial_bars 34, unwritten_notes 146
+      0.0  not_a_loss                     unwritten_notes 177

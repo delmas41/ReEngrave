@@ -1,0 +1,2518 @@
+{
+ "reader": "lane 2.435 print readers (model agents, blind to our labels; NOT Sean); one JSON answer per sampled item",
+ "seed": "2435",
+ "answers": {
+  "brahms|red_bars|long_nothing_at_one_place|00": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|00",
+   "printed": "8th C3, 8th rest, 8th F4, 8th C4, 8th rest, 8th F3 (all flagged, staccato)",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "F4 at x739 written quarter; printed eighth, flag on its down-stem",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|01": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|01",
+   "printed": "quarter C6; eighth C5+C6; quarter C5+C6; eighth C5+C6 (tied over)",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "chord at x741 written quarter; printed eighth, flag on the down-stem",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|02": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|02",
+   "printed": "8th G3, 8th rest, 8th rest, dotted quarter F2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "G3 at x565 written quarter; printed eighth with flag on down-stem",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|03": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|03",
+   "printed": "quarter A5, 8th C5, quarter A4, 8th C5",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "A5 at x586 counted dotted (next onset 3/2); printed plain quarter, ink right of head is slur start",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|04": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|04",
+   "printed": "two voices: lower dotted half F#5 (tremolo-free); upper D6 dotted notes then three beamed 16ths (top cropped)",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "upper D6 line (x600, x789, 16ths) runs beside F#5 dotted half; ours puts D6 after the half; D6 at x600 and 16th at x960 absent",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|05": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|05",
+   "printed": "octaves C4+C5: 8th, 8th rest, 8th, quarter, 8th",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "quarter rest at x1222 is the flag of the last eighth chord at x1162",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|06": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|06",
+   "printed": "8th D6, 8th rest, 8th Cb6, 8th Ab5, 8th rest, 8th Gb5",
+   "fault": "extra_note",
+   "also": [
+    "missing_rest",
+    "wrong_value"
+   ],
+   "detail": "quarter C5 at x621 is the eighth rest; Cb6 at x763 then written 16th though flagged eighth",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|07": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|07",
+   "printed": "quarter E4, 8th D#4, dotted quarter E4",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "E4 at x619 written half; printed filled head, plain quarter",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|08": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|08",
+   "printed": "8th G2, 8th rest, 8th C4, 8th G3, 8th rest, 8th C3",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "G3 at x857 written quarter; printed eighth, flag on down-stem",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|09": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|09",
+   "printed": "dotted quarter chord C3+Ab3; beamed 8ths F#3, G3, A3 (staccato)",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "A3 at x1124 counted dotted eighth (bar ends 3.25); the dot is a staccato below the head",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|10": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|10",
+   "printed": "two parts: upper 8th G3, three 8th rests, quarter E4; lower 8th G2, quarter Db4 tied 8th Db4, quarter E3",
+   "fault": "extra_rest",
+   "also": [
+    "two_voices_one_stream"
+   ],
+   "detail": "quarter rest at x623 is the flag of the G eighth at x570; upper part's 8th rests at x740-960 not kept as own voice",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|11": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|11",
+   "printed": "quarter rest, 8th rest, 8th G3+G4, 8th rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest at x847 is the flag of the G chord at x787",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|12": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|12",
+   "printed": "(clef+key reprinted) dotted 8th D octave, 16ths C#, B, A# octaves, dotted quarter B octave",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "chord at x1404 written eighth; printed 16th, second beam reaches its stem",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|13": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|13",
+   "printed": "quarter B4+D5, 8th rest, dotted quarter B4+D5",
+   "fault": "wrong_rest_value",
+   "also": [],
+   "detail": "8th rest at x982 counted dotted (next onset 7/4); the speck at x1080 is not a rest dot",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|14": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|14",
+   "printed": "dotted quarter F#5+B4; G5 (own down-stem, x831) with dotted quarter C#5+E#4 (x931)",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "G5 at x831 has its own stem and sounds with the x931 chord; ours strings it before the chord",
+   "conf": "low"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|15": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|15",
+   "printed": "8th Bb3 (staccato), 8th rest, 8th rest, quarter rest, 8th rest",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "Bb3 at x530 counted dotted (rest starts 3/4); the dot is a staccato above the head",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|16": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|16",
+   "printed": "8th Gb4, 8th rest, 8th D6, 8th Eb6, 8th rest, 8th E6",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "E6 at x1133 counted dotted (bar 3.25); speck right of head, the real dot is staccato above",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|17": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|17",
+   "printed": "9/8: six 16ths, dotted quarter F3, dotted quarter F#3 trill, two small grace notes (trill ending)",
+   "fault": "other",
+   "also": [
+    "extra_note"
+   ],
+   "detail": "16th F3 at x2226 is a small grace note of the trill ending; ours counts it in time",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|18": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|18",
+   "printed": "8th Bb octave, 8th rest, 8th Cb6, 8th Ab5, 8th rest, 8th F5",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "C6 at x1202 written quarter; printed eighth, flag on down-stem",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_nothing_at_one_place|19": {
+   "id": "brahms|red_bars|long_nothing_at_one_place|19",
+   "printed": "dotted quarter F octave, dotted 8th F octave, 16ths Eb, D, C octaves; bass clef change at bar end",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "half D4 at x1367 is the bass clef (clef change) at the end of the bar",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|00": {
+   "id": "brahms|red_bars|short_nothing_refused|00",
+   "printed": "dotted half C5 (natural) with tremolo slashes",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "C5 at x584 written half; augmentation dot at x648 makes it dotted half",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|01": {
+   "id": "brahms|red_bars|short_nothing_refused|01",
+   "printed": "quarter rest, 8th rest, dotted quarter D5",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~700 between the quarter rest and D5 is absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|02": {
+   "id": "brahms|red_bars|short_nothing_refused|02",
+   "printed": "dotted quarter Db5, dotted quarter F5+Ab4",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "Db5 at x560 written plain quarter; augmentation dot at x625 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|03": {
+   "id": "brahms|red_bars|short_nothing_refused|03",
+   "printed": "a 2: dotted quarter A5, dotted 8th A5, 16ths B5(natural), C6, D6",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "16th B-natural5 at x~1130 (first of the three 16ths) is absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|04": {
+   "id": "brahms|red_bars|short_nothing_refused|04",
+   "printed": "three beamed 8th chords (x540, 680, 825), dotted quarter chord (x1018)",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "first eighth chord at x~540 (two heads, staccato) is absent; ours starts at x673",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|05": {
+   "id": "brahms|red_bars|short_nothing_refused|05",
+   "printed": "8th G2, 8th rest, 8th rest, 8th G2, 8th rest, 8th rest",
+   "fault": "missing_rest",
+   "also": [
+    "extra_rest"
+   ],
+   "detail": "last eighth rest at x~1144 absent; the three other rests are also copied into a phantom voice 2",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|06": {
+   "id": "brahms|red_bars|short_nothing_refused|06",
+   "printed": "quarter A2, 8th rest, dotted quarter F#2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "F#2 at x843 written dotted eighth; printed dotted quarter, stem has no flag (slur crosses stem top)",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|07": {
+   "id": "brahms|red_bars|short_nothing_refused|07",
+   "printed": "dotted quarter C#3, dotted quarter D3",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "C#3 at x547 written plain quarter; augmentation dot at x603 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|08": {
+   "id": "brahms|red_bars|short_nothing_refused|08",
+   "printed": "(alto clef+key) quarter D3, 8th rest, treble clef, div. dotted quarter B4+D5",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~1165 before the treble clef change is absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|09": {
+   "id": "brahms|red_bars|short_nothing_refused|09",
+   "printed": "quarter Bb3, 8th rest, dotted quarter Bb2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "Bb2 at x805 written dotted eighth; printed dotted quarter, no flag; slur leaves stem top",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|10": {
+   "id": "brahms|red_bars|short_nothing_refused|10",
+   "printed": "quarter A2 (natural), 8th rest, dotted quarter G2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "G2 at x819 written (dotted) eighth; printed dotted quarter, no flag; slur leaves stem top",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|11": {
+   "id": "brahms|red_bars|short_nothing_refused|11",
+   "printed": "(alto clef+key) dotted quarter F4, dotted quarter Fb4",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "Fb4 at x1303 written plain quarter; augmentation dot at x1357 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|12": {
+   "id": "brahms|red_bars|short_nothing_refused|12",
+   "printed": "pizz. quarter C4, 8th rest, quarter rest, 8th rest",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "final eighth rest at x~935 absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|13": {
+   "id": "brahms|red_bars|short_nothing_refused|13",
+   "printed": "dotted quarter Cb3, quarter Gb2, 8th rest",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "Cb3 at x564 written plain quarter; augmentation dot at x622 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|14": {
+   "id": "brahms|red_bars|short_nothing_refused|14",
+   "printed": "dotted half G2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "G2 at x596 written half; augmentation dot at x658 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|15": {
+   "id": "brahms|red_bars|short_nothing_refused|15",
+   "printed": "dotted quarter F3, dotted 8th F3, 16ths Eb3, D3, C3",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "F3 at x879 written plain eighth; augmentation dot at x928 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|16": {
+   "id": "brahms|red_bars|short_nothing_refused|16",
+   "printed": "8th Ab5+F5, 8th rest, 8th Ab5, 8th F5, 8th rest, 8th rest",
+   "fault": "missing_rest",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "eighth rest at x~685 absent; also upper Ab5 of the first chord (x576) absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|17": {
+   "id": "brahms|red_bars|short_nothing_refused|17",
+   "printed": "8th A5+C#5, 8th rest, 8th rest, quarter Bb5 (a 2, no dot printed)",
+   "fault": "other",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "print shows no dot on Bb5 at x904 (staff below has one); ours matches print; C#5 of first chord absent",
+   "conf": "medium"
+  },
+  "brahms|red_bars|short_nothing_refused|18": {
+   "id": "brahms|red_bars|short_nothing_refused|18",
+   "printed": "dotted quarter B#2, dotted quarter G#2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "B#2 at x578 written plain quarter; augmentation dot at x632 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_nothing_refused|19": {
+   "id": "brahms|red_bars|short_nothing_refused|19",
+   "printed": "quarter F4, 8th Ab4, dotted quarter Ab4",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "eighth Ab4 at x~740 (flag, staccato) absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|00": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|00",
+   "printed": "(alto clef+key) quarter rest, 8th rest, bass clef change, dotted quarter chord",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "half G3 at x978 is the quarter rest itself (same x); no note printed there",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|01": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|01",
+   "printed": "8th C5+C6, 8th rest, 8th rest, quarter rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "quarter rest at x514 is the chord's own stem at bar start; no rest printed before the chord",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|02": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|02",
+   "printed": "(bass clef+key reprinted) whole-bar rest",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "quarter G1 at x600 is the bass clef at the start of the bar",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|03": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|03",
+   "printed": "upper: quarter G4, 8th rest, dotted quarter G4; lower: quarter rest, 8th rest, dotted quarter G3",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "lower part's quarter rest x576 and 8th rest x780 strung after upper G4 instead of beside it",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|04": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|04",
+   "printed": "upper: dotted quarter D5 tied quarter C#5, 8th rest; lower: quarter rest, 8th rest, dotted quarter Bb4",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "wrong_value"
+   ],
+   "detail": "lower rests x572/x711 and Bb4 x898 strung in sequence with upper notes; Bb4 also written half, printed dotted quarter",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|05": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|05",
+   "printed": "upper: quarter rest, 8th rest, quarter A4, 8th D5; lower: dotted quarter E5, quarter A4, 8th rest",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "upper rests x597/x735 strung after E5 at x596; upper A4 x886 and lower A4 x822 put one after another",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|06": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|06",
+   "printed": "upper: 8th, 8th rest, 8th, 8th, 8th rest, 8th; lower: 8th (shared stem), 8th rest, quarter rest, 8th rest",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "lower part's rests (x782, x896, x1120) interleaved in sequence with upper eighths at the same x",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|07": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|07",
+   "printed": "upper: quarter A4+F#4, 8th rest, dotted quarter A4; lower: quarter rest, 8th rest",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "lower quarter rest x788 strung before upper A4 x795 instead of beside it",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|08": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|08",
+   "printed": "upper: whole-bar rest; lower: quarter rest, 8th rest, dotted quarter C5",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "upper part's whole-bar rest at x742 strung between lower rests and C5",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|09": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|09",
+   "printed": "quarter C3, 8th rest, quarter rest, 8th rest",
+   "fault": "extra_note",
+   "also": [],
+   "detail": "quarter C3 at x1309 is the quarter rest at x1301 read again as a note",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|10": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|10",
+   "printed": "quarter rest, 8th C5+E4, quarter D5+G4, 8th Eb5+C5",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest at x895 sits on the D5+G4 quarter chord; no rest printed there (accent wedge above)",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|11": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|11",
+   "printed": "upper: whole-bar rest; lower (ledger notes below): dotted quarter Bb1, dotted quarter Bb1",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "whole rest x852 (one player) strung between the other player's Bb notes x565 and x923",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|12": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|12",
+   "printed": "two voices, same rhythm: 8th, quarter (tied), 8th, 8th (beamed), 8th",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "quarter rest at x520 is the lower eighth's stem/flag at bar start; shifts every later onset by 1",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|13": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|13",
+   "printed": "upper: 8th D5, 8th rest x2, 8th D4, 8th rest, 8th G#5; lower: quarter rest, 8th rest, quarter rest, 8th G#4",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "lower rests (x565, x763) and upper rests strung one after another instead of side by side",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|14": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|14",
+   "printed": "upper: quarter D3+B2, 8th rest, quarter rest, 8th rest; lower: (shared chord) dotted quarter G2",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "lower G2 dotted quarter x902 strung after upper quarter rest x896",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|15": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|15",
+   "printed": "6/8: lower 8th G5+B4, 8th rest, 8th rest, quarter rest, 8th rest; upper (ledger notes) Ab6 tied Ab6, B5",
+   "fault": "two_voices_one_stream",
+   "also": [],
+   "detail": "upper ledger-line notes x866, x1068, x1216 strung between lower rests at the same x; top cropped",
+   "conf": "medium"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|16": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|16",
+   "printed": "whole-bar rest",
+   "fault": "extra_rest",
+   "also": [
+    "wrong_rest_value"
+   ],
+   "detail": "second whole rest at x879 duplicates the single printed whole rest at ~x868; each counted 4 not the bar",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|17": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|17",
+   "printed": "upper: quarter D5, 8th rest, dotted quarter Bb5 (1.); lower: quarter rest under D5",
+   "fault": "two_voices_one_stream",
+   "also": [
+    "wrong_value"
+   ],
+   "detail": "quarter rest x529 under D5 strung before it; D5 x547 also written half, printed filled quarter",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|18": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|18",
+   "printed": "(treble clef) whole-bar rest",
+   "fault": "extra_rest",
+   "also": [
+    "wrong_rest_value"
+   ],
+   "detail": "second whole rest at x1227 duplicates the single printed whole rest at ~x1212",
+   "conf": "high"
+  },
+  "brahms|red_bars|long_same_place_events_in_sequence|19": {
+   "id": "brahms|red_bars|long_same_place_events_in_sequence|19",
+   "printed": "dotted quarter G3, 8th G3, 8th rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "quarter rest at x1080 is the stem/flag of the G3 eighth at x1101",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|00": {
+   "id": "brahms|red_bars|short_a_head_refused|00",
+   "printed": "dotted half G2",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "G2 at x639 written half; augmentation dot at x708 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|01": {
+   "id": "brahms|red_bars|short_a_head_refused|01",
+   "printed": "one voice: 8th G4+G5, 8th rest, 8th rest, dotted quarter F#5+A4+D4",
+   "fault": "other",
+   "also": [],
+   "detail": "one voice split in two: G octave x533 put in voice 2, so rests x654/x748 restart at 0 in voice 1",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|02": {
+   "id": "brahms|red_bars|short_a_head_refused|02",
+   "printed": "8th rest (both parts), then upper quarter Eb5, dotted quarter Eb5; lower quarter Eb4, dotted quarter Eb4",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "the one 8th rest x575 serves both parts; voice 2 (Eb4 x746) lacks it and starts at 0",
+   "conf": "medium"
+  },
+  "brahms|red_bars|short_a_head_refused|03": {
+   "id": "brahms|red_bars|short_a_head_refused|03",
+   "printed": "8th F#3, 8th rest, 8th rest, dotted 8th F#4, 16ths E4, D4, C#4",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "F#4 at x1028 written plain eighth; augmentation dot at x~1075 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|04": {
+   "id": "brahms|red_bars|short_a_head_refused|04",
+   "printed": "a 2 (stems both ways): three 8ths B5, A5, G5; dotted quarter Db6+Ab5 shared by both",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "dotted quarter chord x1381 serves both parts; voice 1 lacks it and ends at 1.5",
+   "conf": "medium"
+  },
+  "brahms|red_bars|short_a_head_refused|05": {
+   "id": "brahms|red_bars|short_a_head_refused|05",
+   "printed": "quarter G2, 8th rest, 8th G2, 8th rest, 8th rest",
+   "fault": "missing_rest",
+   "also": [
+    "extra_rest"
+   ],
+   "detail": "two printed 8th rests at x~1010 and x~1100 became one row x1045; rests also copied into phantom voice 2",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|06": {
+   "id": "brahms|red_bars|short_a_head_refused|06",
+   "printed": "6/8: 8th A4+C#4 (shared); upper quarter Bb4, dotted quarter Bb4; lower 8th rest, 8th rest, quarter rest, 8th rest",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "eighth chord x719 begins both parts; voice 2 lacks it, its rests start at 0 and end 2.5",
+   "conf": "medium"
+  },
+  "brahms|red_bars|short_a_head_refused|07": {
+   "id": "brahms|red_bars|short_a_head_refused|07",
+   "printed": "dotted quarter Bb2, quarter Bb2, 8th rest",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "Bb2 at x556 written plain quarter; augmentation dot at x625 missed",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|08": {
+   "id": "brahms|red_bars|short_a_head_refused|08",
+   "printed": "quarter F5+A4, 8th rest, dotted quarter chord (upper heads ~D5/E5 plus G3 below)",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "chord at x812-826 written plain quarter; two augmentation dots at x870 missed; upper heads not listed",
+   "conf": "medium"
+  },
+  "brahms|red_bars|short_a_head_refused|09": {
+   "id": "brahms|red_bars|short_a_head_refused|09",
+   "printed": "one voice: 8th Db3, 8th rest, 8th rest, beamed 8ths C3, Bb2, Ab2",
+   "fault": "other",
+   "also": [],
+   "detail": "one voice split in two: Db3 x580 put in voice 2, so rests x713/x836 restart at 0 in voice 1",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|10": {
+   "id": "brahms|red_bars|short_a_head_refused|10",
+   "printed": "Ob 1+2: dotted quarter Cb6 (shared); upper quarter F5, 8th Cb6; lower dotted quarter Eb5",
+   "fault": "wrong_value",
+   "also": [
+    "two_voices_one_stream",
+    "missing_note"
+   ],
+   "detail": "Cb6 at x574 written plain quarter, dot at x~627 missed; F5 x802 put at onset 0; lower Eb5 absent",
+   "conf": "medium"
+  },
+  "brahms|red_bars|short_a_head_refused|11": {
+   "id": "brahms|red_bars|short_a_head_refused|11",
+   "printed": "one voice: dotted quarter D6+Ab5, quarter G5, 8th rest",
+   "fault": "extra_note",
+   "also": [
+    "missing_rest"
+   ],
+   "detail": "G5 x824 written twice: voice 1 at onset 0 (extra) and voice 2 at 3/2; rest x1017 left in voice 1",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|12": {
+   "id": "brahms|red_bars|short_a_head_refused|12",
+   "printed": "(clef+key) three beamed 8th chords x975, x1095, x1215; dotted quarter chord x1385",
+   "fault": "missing_note",
+   "also": [],
+   "detail": "first eighth chord at x~975 absent; the dotted quarter chord at x~1385 also absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|13": {
+   "id": "brahms|red_bars|short_a_head_refused|13",
+   "printed": "quarter C#4, 8th rest, dotted quarter C#3",
+   "fault": "wrong_value",
+   "also": [],
+   "detail": "C#3 at x818 written dotted eighth; printed dotted quarter, stem has no flag (slur leaves stem top)",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|14": {
+   "id": "brahms|red_bars|short_a_head_refused|14",
+   "printed": "one voice: quarter Eb2, 8th rest, dotted quarter Eb4",
+   "fault": "other",
+   "also": [],
+   "detail": "one voice split in two: rest x715 copied into voice 2 and Eb4 x832 put there; voice 1 stops at 1.5",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|15": {
+   "id": "brahms|red_bars|short_a_head_refused|15",
+   "printed": "quarter Gb5+Eb5, 8th rest, dotted quarter D5+F4",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "eighth rest at x~715 between the two chords absent",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|16": {
+   "id": "brahms|red_bars|short_a_head_refused|16",
+   "printed": "8th C6, 8th rest, 8th Db6, 8th Bb5, 8th rest, 8th rest",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "two 8th rests printed at x~995 and x~1065; only one row (x1060)",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|17": {
+   "id": "brahms|red_bars|short_a_head_refused|17",
+   "printed": "upper whole-bar rest; lower dotted half B4 (natural)",
+   "fault": "wrong_value",
+   "also": [
+    "wrong_rest_value"
+   ],
+   "detail": "B4 at x959 written half; augmentation dot at x1010 missed; whole rest counted 4 not the bar",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|18": {
+   "id": "brahms|red_bars|short_a_head_refused|18",
+   "printed": "one voice: dotted quarter D6+Ab5, quarter G5, 8th rest",
+   "fault": "extra_note",
+   "also": [
+    "missing_rest"
+   ],
+   "detail": "G5 x823 written twice: voice 1 at onset 0 (extra) and voice 2 at 3/2; rest x1006 left in voice 1",
+   "conf": "high"
+  },
+  "brahms|red_bars|short_a_head_refused|19": {
+   "id": "brahms|red_bars|short_a_head_refused|19",
+   "printed": "one voice: dotted quarter C#3, dotted quarter D3",
+   "fault": "wrong_value",
+   "also": [
+    "other"
+   ],
+   "detail": "C#3 at x562 written plain quarter, dot at x618 missed; D3 x820 split into voice 2 at onset 0",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|00": {
+   "id": "brahms|red_bars|mixed_nothing_refused|00",
+   "printed": "quarter C3, 8th rest, three beamed 8ths C3",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x770 copied into a phantom voice 2 at onset 0; voice 1 is right (3)",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|01": {
+   "id": "brahms|red_bars|mixed_nothing_refused|01",
+   "printed": "(clef+key) 8th G6, 8th rest, 8th rest, quarter rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "all four rests copied into a phantom voice 1 starting at 0; voice 2 (with G6) is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|02": {
+   "id": "brahms|red_bars|mixed_nothing_refused|02",
+   "printed": "quarter C3, 8th rest, three beamed 8ths C3",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x780 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|03": {
+   "id": "brahms|red_bars|mixed_nothing_refused|03",
+   "printed": "8th E5+G4, 8th rest, 8th rest, dotted quarter F4",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "rests x698/x789 copied into a phantom voice 1 at onset 0; voice 2 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|04": {
+   "id": "brahms|red_bars|mixed_nothing_refused|04",
+   "printed": "quarter C3, 8th rest, three beamed 8ths C3",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x755 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|05": {
+   "id": "brahms|red_bars|mixed_nothing_refused|05",
+   "printed": "dotted quarter D6+Ab5, quarter Eb6+Ab5, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x955 copied into a phantom voice 1 at onset 0; voice 2 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|06": {
+   "id": "brahms|red_bars|mixed_nothing_refused|06",
+   "printed": "quarter Bb4, 8th rest, quarter rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "rests x769/x900/x1108 copied into a phantom voice 1 at onset 0; voice 2 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|07": {
+   "id": "brahms|red_bars|mixed_nothing_refused|07",
+   "printed": "quarter G2, 8th rest, three beamed 8ths G2",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x842 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|08": {
+   "id": "brahms|red_bars|mixed_nothing_refused|08",
+   "printed": "quarter G2, 8th rest, quarter rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "rests x744/x870/x1040 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|09": {
+   "id": "brahms|red_bars|mixed_nothing_refused|09",
+   "printed": "quarter G2, 8th rest, three beamed 8ths G2",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x788 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|10": {
+   "id": "brahms|red_bars|mixed_nothing_refused|10",
+   "printed": "upper dotted quarter Ab5, quarter G5; lower dotted quarter Bb4, quarter C5; shared 8th rest",
+   "fault": "missing_rest",
+   "also": [],
+   "detail": "the one 8th rest x996 ends both parts; voice 2 (Bb4, C5) lacks it and ends at 2.5",
+   "conf": "medium"
+  },
+  "brahms|red_bars|mixed_nothing_refused|11": {
+   "id": "brahms|red_bars|mixed_nothing_refused|11",
+   "printed": "a 2 (stems both ways): quarter D5, 8th rest, three 8ths D5",
+   "fault": "wrong_value",
+   "also": [
+    "missing_note"
+   ],
+   "detail": "D5 at x579 written half; filled head, plain quarter; voice 2 also lacks this shared D5",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|12": {
+   "id": "brahms|red_bars|mixed_nothing_refused|12",
+   "printed": "quarter chord (natural, sf), 8th rest, quarter rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "rests x717/x884/x1026 copied into a phantom voice 1 at onset 0; voice 2 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|13": {
+   "id": "brahms|red_bars|mixed_nothing_refused|13",
+   "printed": "quarter G2, 8th rest, three beamed 8ths G2",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x809 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|14": {
+   "id": "brahms|red_bars|mixed_nothing_refused|14",
+   "printed": "(clef) 8th C3, 8th rest, 8th rest, quarter rest, 8th rest",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "rests copied into a phantom voice 2 starting at 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|red_bars|mixed_nothing_refused|15": {
+   "id": "brahms|red_bars|mixed_nothing_refused|15",
+   "printed": "(clef) quarter G2, 8th rest, three beamed 8ths G2",
+   "fault": "extra_rest",
+   "also": [],
+   "detail": "8th rest x1232 copied into a phantom voice 2 at onset 0; voice 1 is right",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|00": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|00",
+   "printed": "other",
+   "detail": "Not a musical bar: only a key-change signature after the double barline (naturals cancelling sharps, then flats). No notes or rests.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|01": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|01",
+   "printed": "other",
+   "detail": "Not a musical bar: only a key-change signature (naturals then flats) after the double barline. No notes or rests.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|02": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|02",
+   "printed": "other",
+   "detail": "Box covers only the thick/thin repeat barline (repeat dots just right). Zero-width sliver, not a bar; nothing to read.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|03": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|03",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest hanging from the fourth line; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|04": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|04",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline (dots to the right). Not a bar; nothing to read.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|05": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|05",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline; dots/notes outside the box belong to neighbouring bars. Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|06": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|06",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline (repeat dots right). Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|07": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|07",
+   "printed": "other",
+   "detail": "Only a key-change sign (a single flat) after the double barline; no notes or rests. File key 4 sharps disagrees with the printed new key.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|08": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|08",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline. Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|09": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|09",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline (repeat dots right). Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|10": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|10",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest under the fourth line; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|11": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|11",
+   "printed": "other",
+   "detail": "Only a key-change signature (naturals then flats) after the double barline; no notes or rests.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|12": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|12",
+   "printed": "empty",
+   "detail": "Key-change slot after the double barline; this staff (no key) prints nothing there. Not a musical bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|13": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|13",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline. Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|14": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|14",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline. Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|15": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|15",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest under the fourth line; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|16": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|16",
+   "printed": "other",
+   "detail": "Only a key-change signature (naturals then flats) after the double barline; no notes.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|17": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|17",
+   "printed": "empty",
+   "detail": "Key-change slot after the double barline; this staff prints no new key and nothing else. Not a musical bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|18": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|18",
+   "printed": "other",
+   "detail": "Only a key-change signature (naturals then flats) after the double barline; no notes.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|no_head_box_in_bar|19": {
+   "id": "brahms|unread_bars|no_head_box_in_bar|19",
+   "printed": "other",
+   "detail": "Box covers only the repeat barline. Not a bar.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|00": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|00",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; the boxed heads are the staff above's notes reaching into the bar box.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|01": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|01",
+   "printed": "notes",
+   "detail": "One dotted half (hollow head, dot) on first ledger line below staff, stem up; tie arcs in and out. Head sits below staff, near next staff.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|02": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|02",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; neighbouring staves' notes inside box.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|03": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|03",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; heads above/below belong to other staves.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|04": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|04",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; the beamed heads above belong to the staff above.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|05": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|05",
+   "printed": "notes",
+   "detail": "Two voices: dotted half (hollow, dot) in top space, plus a black head on the bottom line joined by one stem line; lower value unclear.",
+   "conf": "medium"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|06": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|06",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; heads in box belong to staves above/below.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|07": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|07",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; the dotted heads below belong to the next staff.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|08": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:owned_by_another_staff|08",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; heads above/below belong to other staves.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|00": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|00",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|01": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|01",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|02": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|02",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|03": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|03",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|04": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:clipped_fragment|04",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; clean.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|00": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|00",
+   "printed": "notes",
+   "detail": "Two dotted quarters (black head, dot) with tremolo slashes on the stems; natural then sharp; second head below staff.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|01": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|01",
+   "printed": "notes",
+   "detail": "Two dotted quarters with tremolo slashes on stems, both heads below the staff (first with natural); hairpins above and below.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|02": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|02",
+   "printed": "notes",
+   "detail": "Two dotted quarters with tremolo slashes, heads below staff (ledger), second with sharp; hairpins nearby.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|03": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:claimed_by:page_claim|03",
+   "printed": "notes",
+   "detail": "Two dotted quarters, stems down with tremolo slashes below staff; second with natural.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|00": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|00",
+   "printed": "rest_bar",
+   "detail": "Plain whole rest; rehearsal box above.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|01": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|01",
+   "printed": "notes",
+   "detail": "One dotted half (hollow head, natural, dot) with tremolo slashes on stem down.",
+   "conf": "high"
+  },
+  "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|02": {
+   "id": "brahms|unread_bars|heads_boxed_all_refused:not_a_notehead:too_narrow|02",
+   "printed": "rest_bar",
+   "detail": "Whole rest, slightly smudged/ragged ink.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|00": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|00",
+   "missing": [
+    "augmentation dot on the sharp note below staff (dotted quarter, x~600)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "A4 half is the tremolo slash on the stem, not a head; the real note is a dotted quarter with tremolo, not a half",
+   "detail": "Box holds one dotted quarter (black head, dot plainly printed, two tremolo slashes). Box ends mid-bar; next note at x~720 lies outside it.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|01": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|01",
+   "missing": [
+    "8th A5 at x~670 (onset 1/2, ledger line above staff, wedge)"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Missing A5 is beamed (one beam) to the following C5; beam and head plainly printed. Rest of bar matches.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|02": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|02",
+   "missing": [
+    "augmentation dot on E3 (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "E-flat4 quarter is the tremolo slash, not a head; E3 (natural) is a dotted quarter, not quarter",
+   "detail": "Box holds one natural E3 dotted quarter (dot plain) with tremolo slashes on stem. Box spans only half a 6/8 bar; remainder outside box.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|03": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|03",
+   "missing": [
+    "augmentation dot (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "Only one head printed (near top line, dot); the second written head (B-flat3) is the tremolo slash on the stem; value is dotted quarter",
+   "detail": "One dotted quarter with tremolo slashes, stem down. Box spans only half the bar; barline at left inside box.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|04": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|04",
+   "missing": [
+    "quarter A-flat2 at x~900 (onset 3/2), black head, stem up, no flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "F2 written as 16th; printed as an eighth (one flag)",
+   "detail": "Pattern: quarter rest, 8th F2 (slurred), quarter, 8th. Missing quarter's plain stem with no flag is clearly printed.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|05": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|05",
+   "missing": [
+    "augmentation dot on G#3 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "G4 quarter is the tremolo slash, not a head; G#3 is a dotted quarter not a quarter",
+   "detail": "No note missing: the gap (last eighth) is the unread dot. Dot plainly printed; tremolo slashes on stem up.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|06": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|06",
+   "missing": [
+    "augmentation dot on A-flat4 (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "A-flat4 is a dotted quarter, not quarter",
+   "detail": "One flat dotted quarter with tremolo slashes, dot plain. Crop shows only part of staff; box spans about half a bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|07": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|07",
+   "missing": [
+    "augmentation dot on E5 (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "E5 is a dotted quarter (natural), not quarter",
+   "detail": "One dotted quarter with tremolo slashes; dot plain. Box spans about half a bar; remainder outside box.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|08": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|08",
+   "missing": [],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Box content (8th chord A5/D5 with flag, two 8th rests) is written right. Box ends mid-bar; a chord at x~920 (just outside) carries the second half.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|09": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|09",
+   "missing": [
+    "augmentation dot on F5 (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "F5 is a dotted quarter, not quarter",
+   "detail": "One dotted quarter with tremolo slashes; dot plain. Box spans about half a bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|10": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|10",
+   "missing": [],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Box holds A#5 quarter (stem, no flag, wedge) and an 8th rest: matches. Box ends mid-bar; second half not visible.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|11": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|11",
+   "missing": [
+    "augmentation dot on A-flat2 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "A-flat2 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plainly printed; tremolo strokes on stem.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|12": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|12",
+   "missing": [
+    "quarter F#4 at x~880 (onset 3/2), black head, stem up, no flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Same motif as P14 m79: quarter rest, 8th (flag, slur), quarter, 8th. Missing quarter is plainly printed under the slur.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|13": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|13",
+   "missing": [
+    "augmentation dots on both heads (dotted quarters)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "D4/F4 are dotted quarters, not quarters",
+   "detail": "Two-head chord on ledger lines above bass staff, each with a dot; gap equals the dot. Crop shows little of the staff.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|14": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|14",
+   "missing": [
+    "augmentation dot on E3 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "E3 is a dotted quarter, not quarter",
+   "detail": "Natural E3 below staff with tremolo slashes; dot plain; gap equals the dot.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|15": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|15",
+   "missing": [
+    "augmentation dot on F2 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "F2 is a dotted quarter, not quarter",
+   "detail": "Head below staff with dot plainly printed; gap equals the dot.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|16": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|16",
+   "missing": [
+    "augmentation dot on E-flat3 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "E-flat3 is a dotted quarter, not quarter",
+   "detail": "Dotted quarter with tremolo slashes; dot plain; gap equals the dot.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|17": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|17",
+   "missing": [
+    "8th octave chord E-flat3/E-flat2 at x~750 (onset 1), third under the beam, staccato dot"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "Last chord C-flat4/C-flat3 is dotted quarter (both dots printed), not quarter",
+   "detail": "Three octave 8ths under one plain beam; the third chord was dropped. Lower head below staff near a ledger line.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|18": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|18",
+   "missing": [
+    "quarter D4 at x~915 (onset 3/2), black head just below staff, stem up, no flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Motif: two beamed 8ths, 8th (flag), quarter under slur, 8th. Missing quarter's plain stem clearly printed.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|19": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:beams_ambiguous|19",
+   "missing": [
+    "augmentation dot on F4 (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "F4 is a dotted quarter, not quarter",
+   "detail": "One dotted quarter with tremolo slashes; dot plain. Box spans about half a bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|00": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|00",
+   "missing": [
+    "augmentation dot on C3 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "C3 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plainly printed right of the head.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|01": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|01",
+   "missing": [
+    "8th A4 at x~1050 (onset 5/2), beamed to the A4 before it"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Second beamed pair's second note, at the box's right edge; one beam plainly printed. Pattern: 8th rest + two beamed 8ths, twice.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|02": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|02",
+   "missing": [
+    "8th D-flat6 at x~905 (onset 3/2), flat, two ledger lines above staff, flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Flag plainly printed; head high on ledger lines just right of the written C6.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|03": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|03",
+   "missing": [
+    "augmentation dot on F5 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "F5 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plain.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|04": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|04",
+   "missing": [
+    "augmentation dot on F#5 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "F#5 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plain.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|05": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|05",
+   "missing": [
+    "dot on first D3 (dotted quarter)",
+    "dot on second D3 (dotted 8th)",
+    "16th A-natural2 at x~1335 (onset 11/4), natural, under the double beam"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "D3 at 0 should be dotted quarter; D3 at 3/2 should be dotted 8th",
+   "detail": "Double beam (16ths) plainly printed; last 16th sits at the box's right edge.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|06": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|06",
+   "missing": [
+    "augmentation dot on B-flat4 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "B-flat4 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plain.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|07": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|07",
+   "missing": [
+    "dots on first chord A-flat5/C5 (dotted quarters)",
+    "dots on second chord (dotted 8ths)",
+    "16th E-flat5 at x~1225 (onset 11/4), under double beam"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "First chord should be dotted quarter, second chord dotted 8th",
+   "detail": "Dots plain; double beam (16ths) plain; last 16th sits at the box's right edge.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|08": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|08",
+   "missing": [],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Box holds quarter A-flat2 + 8th rest (written right). Box ends mid-bar; sharp note at x~830 just outside it carries the rest of the bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|09": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|09",
+   "missing": [
+    "dotted half (hollow head, dot) near top line at x~495, tied from previous bar"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "quarter rest at onset 2: no rest is printed",
+   "detail": "Hollow head partly hidden by the incoming tie arc; dot plain. Speckled scan, narrow bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|10": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:dot_seen_beside_a_plain_note|10",
+   "missing": [
+    "augmentation dot on B2 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "B2 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plain.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|00": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|00",
+   "missing": [
+    "duplet sign '2' over the beamed G2-F2 pair",
+    "dot on E-flat2 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "G2/F2 are a marked duplet filling a dotted quarter (onsets 0, 3/4); E-flat2 starts at 3/2 and is dotted quarter",
+   "detail": "The '2' is plainly printed under the beam; E-flat2 has accent and plain dot.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|01": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|01",
+   "missing": [
+    "dots on A5 and E-flat5 (dotted quarters)",
+    "dot on C5 (dotted half)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "A5 and E-flat5 are dotted quarters; C5 (hollow, voice 2) is a dotted half",
+   "detail": "Two voices; all three dots plainly printed. Gap is only the unread dots.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|02": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|02",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 8th rest at onset 5/2 (x~756) is the same printed rest written a second time; no second voice is printed",
+   "detail": "Printed: quarter C3, 8th rest, three beamed 8ths C3; voice 1 is complete.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|03": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|03",
+   "missing": [
+    "dots on the second chord (dotted quarters)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "second chord (G4 + upper head) is written at onset 1 as quarters; printed after the 8th rest at onset 3/2, dotted",
+   "detail": "Horn a2: first D5 has stems both ways (both voices). Dots plain; tie arcs leave the chord.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|04": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|04",
+   "missing": [
+    "augmentation dot on D-flat4 (dotted quarter)"
+   ],
+   "gap_is": "unclear",
+   "written_wrong": "D-flat4 is a dotted quarter, not quarter",
+   "detail": "One dotted quarter with tremolo slashes; dot plain. Box spans about half a bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|05": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|05",
+   "missing": [
+    "dots on both upper notes (dotted quarters)",
+    "dot on lower hollow C4 (dotted half)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "F4 and E-flat4 are dotted quarters; C4 (voice 2) is a dotted half",
+   "detail": "Two voices; all dots plainly printed. Gap is only the unread dots.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|06": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|06",
+   "missing": [
+    "augmentation dot on E4 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "E4 is a dotted quarter, not quarter",
+   "detail": "Gap equals the unread dot; dot plain; tremolo slashes.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|07": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|07",
+   "missing": [
+    "quarter rest at x~435 (onset 0), on the box's left edge",
+    "mid-bar clef change to bass clef at x~610 ('1.' above)"
+   ],
+   "gap_is": "real_rest",
+   "written_wrong": "8th rest is at onset 1 not 0; after the bass-clef change B-flat3 reads E-flat3 and F4 reads B-flat3",
+   "detail": "Box starts right of the bar's first rest. Clef change plainly printed mid-bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|08": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|08",
+   "missing": [
+    "dots on both notes (dotted quarters)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "D4 and F#4 are tremolo slashes, not heads; C#5 is at onset 3/2 not 2; both notes are dotted quarters",
+   "detail": "Printed: A#4 and C#5 dotted quarters, each with tremolo slashes; dots plain.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|09": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|09",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 C4 quarter at onset 2 is misplaced: the down-stem quarter is at x~860 (onset 3/2), sharing the voice-1 head",
+   "detail": "Horn a2 unison: C4 heads carry stems both ways (8th, quarter, 8th); voice 1 is complete.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:too_narrow|10": {
+   "id": "brahms|partial_bars|not_a_notehead:too_narrow|10",
+   "missing": [
+    "dots on all four heads (dotted quarters)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "second chord is written at onset 1, printed at 3/2; all notes are dotted quarters",
+   "detail": "Two voices (stems up and down) with dots plainly printed on every head.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|00": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|00",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 8th rest (x~740) is the same printed rest written a second time; no second voice printed",
+   "detail": "Printed: quarter C3, 8th rest, three beamed 8ths C3; voice 1 is complete.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|01": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|01",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "rests duplicated into two voices; E5/C5 put only in voice 2 though marked 'a 2' (both players)",
+   "detail": "Printed: quarter rest, 8th E5 (natural), 8th C5, two 8th rests. One voice, a2.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|02": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|02",
+   "missing": [
+    "quarter ~G-flat6 at x~865 (onset 3/2), flat, high on 3-4 ledger lines, accent, stem down, no flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Plain stem, no flag; head high above many ledger lines, so exact pitch is hard.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|03": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|03",
+   "missing": [
+    "8th ~B-flat4 at x~800 (onset 1), flat sign, above staff, flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Flag plain. Hand pencil marks (a circle, scribbles) above the staff near it. Written A-flat4 is the next note (x~885).",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|04": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|04",
+   "missing": [
+    "augmentation dot on A5 (dotted quarter)"
+   ],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-1 8th rests at onsets 2 and 5/2 duplicate the printed rests at x~685/818; A5 is a dotted quarter",
+   "detail": "One voice printed: G#5 8th, two 8th rests, A5 dotted quarter (dot plain).",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|05": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|05",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "rests duplicated into two voices; E5/C5 put only in voice 2 though marked 'a 2'",
+   "detail": "Printed: quarter rest, 8th E5 (natural), 8th C5, two 8th rests. One voice.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|06": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|06",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 rests duplicate the voice-1 rests; no second voice printed",
+   "detail": "Printed: 8th G2 (flag), two 8th rests, three beamed 8ths G2; voice 1 complete.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|07": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|07",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "quarter rest duplicated into voice 1, leaving voice 1 short; only one voice printed",
+   "detail": "Printed: quarter rest, 8th E5, 8th C5, 8th rest, 8th E5; voice 2 complete.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|08": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|08",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "voice-2 E-flat4 duplicates voice 1; file clef is tenor (C4) but this system prints bass clef, so pitches are wrong",
+   "detail": "Printed: quarter, 8th rest, quarter chord (naturals), 8th chord with flag, tie between low heads.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|not_a_notehead:clipped_fragment|09": {
+   "id": "brahms|partial_bars|not_a_notehead:clipped_fragment|09",
+   "missing": [],
+   "gap_is": "nothing_missing",
+   "written_wrong": "rests duplicated into both voices; D#5 put in voice 2 though marked '1.'",
+   "detail": "Printed: D#5 quarter (tied in), 8th rest, quarter rest, 8th rest. One voice.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|00": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|00",
+   "missing": [],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Box holds F5/F4 quarter and 8th rest (written right). Box ends mid-bar; flats at x~940 belong to the bar's second half.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|01": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|01",
+   "missing": [
+    "8th F2 at x~775 (onset 1), below staff, flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Motif: 8th, 8th rest, 8th (flag, slur), quarter, 8th. Missing note's flag is plainly printed.",
+   "conf": "high"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|02": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|02",
+   "missing": [
+    "upper-voice dotted quarter at x~880 (onset 3/2), stem down",
+    "dots on all four heads"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "all are dotted quarters; reference shows a C clef but file clef is F4, so pitches likely wrong",
+   "detail": "Two voices a second apart, stems up and down, at x~550 and x~880; dots plainly printed.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|03": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|03",
+   "missing": [],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Box holds A-flat3 quarter + 8th rest (written right). Box ends mid-bar; a note at x~790 just outside it continues the bar.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|04": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|04",
+   "missing": [
+    "8th note at x~430 (onset 0), head at top line, stem down with flag"
+   ],
+   "gap_is": "real_note",
+   "written_wrong": "",
+   "detail": "Note sits left of the box and touches the barline (stem fused with it); flag visible but merged ink.",
+   "conf": "medium"
+  },
+  "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|05": {
+   "id": "brahms|partial_bars|duration_narrowed|duration:narrowed:flag_ink_unread|05",
+   "missing": [],
+   "gap_is": "unclear",
+   "written_wrong": "",
+   "detail": "Box holds D4 quarter + 8th rest (written right). Box ends mid-bar; natural note at x~840 just outside continues the bar.",
+   "conf": "medium"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|00": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|00",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash on the stem of the lower dotted half (not a head)"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|01": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|01",
+   "box_is": "dot",
+   "conf": "high",
+   "detail": "augmentation dot after the dotted half (lower head)"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|02": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|02",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slashes on the stem of the dotted half above"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|03": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|03",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "lower tremolo slash on stem of dotted quarter above"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|04": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|04",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash on up-stem of dotted quarter below staff"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|05": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|05",
+   "box_is": "dot",
+   "conf": "high",
+   "detail": "staccato dot under an eighth note"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|06": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|06",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash on up-stem of dotted quarter on line 1"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|07": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|07",
+   "box_is": "notehead",
+   "value": "16th",
+   "value_mark": "beam x2 (cue size)",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "small trill-termination grace head after natural, beamed to next small head"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|08": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|08",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "upper tremolo slash on up-stem of dotted quarter"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|09": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|09",
+   "box_is": "dot",
+   "conf": "high",
+   "detail": "repeat-sign dot after double barline"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|10": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|10",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash at end of dotted-half down-stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|11": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|11",
+   "box_is": "dot",
+   "conf": "high",
+   "detail": "upper repeat-sign dot after double barline"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|12": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|12",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "upper of two tremolo slashes on dotted-quarter up-stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|13": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|13",
+   "box_is": "dot",
+   "conf": "high",
+   "detail": "staccato dot above flagged eighth"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|14": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|14",
+   "box_is": "dot",
+   "conf": "high",
+   "detail": "lower repeat-sign dot after double barline"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|15": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|15",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash on up-stem of dotted quarter below"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|16": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|16",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash on up-stem of dotted quarter"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|17": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|17",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "lower tremolo slash on up-stem of dotted quarter below staff"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|18": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|18",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "rehearsal letter I in a box above staff"
+  },
+  "brahms|unwritten_notes|not_a_notehead:too_narrow|19": {
+   "id": "brahms|unwritten_notes|not_a_notehead:too_narrow|19",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash at end of dotted-half down-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|00": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|00",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "black head on bottom line, natural, dot; up-stem carries two tremolo slashes"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|01": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|01",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "black head below bottom line with dot; up-stem with tremolo slashes"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|02": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|02",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "black head with dot; down-stem carries two tremolo slashes, not beams"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|03": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|03",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "black head on bottom line with natural and dot; tremolo slashes on stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|04": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|04",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "black head below staff with dot; tremolo slashes on up-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|05": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|05",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "lower head of octave chord, dot, plain down-stem into ff mark"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|06": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|06",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "lower head of octave chord above staff; stem top out of view"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|07": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|07",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "stem, no flag, no beam",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "head below bottom line, up-stem reaching slur, no flag or beam"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|08": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|08",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "black head with flat and dot; tremolo slashes on up-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|09": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|09",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "black head on middle line with dot, plain up-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|10": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|10",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "stem, no flag, no beam",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "black head, plain down-stem without flag, after a flagged eighth"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|11": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|11",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "head above staff with dot; two tremolo slashes on down-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|12": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|12",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "head below staff with sharp and dot; tremolo slashes on up-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|13": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|13",
+   "box_is": "notehead",
+   "value": "16th",
+   "value_mark": "beam x2",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "head in top space, down-stem to two beams overlapping bottom staff line"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|14": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|14",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "alto-clef head on bottom line with dot; tremolo slashes on up-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|15": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|15",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "head in space with dot; two tremolo slashes on down-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|16": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|16",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "head below staff with dot; tremolo slashes on up-stem"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|17": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|17",
+   "box_is": "notehead",
+   "value": "quarter",
+   "value_mark": "stem, no flag, no beam",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "black head, plain up-stem under slur, no flag"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|18": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|18",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "lower head of octave chord above staff; stem top out of view"
+  },
+  "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|19": {
+   "id": "brahms|unwritten_notes|duration_narrowed|duration:narrowed:beams_ambiguous|19",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "beam x1",
+   "beam_plain": "yes",
+   "conf": "high",
+   "detail": "upper note of chord, stem joined to one plain beam over three chords"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|00": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|00",
+   "box_is": "part_of_a_head",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "top of a black head on ledger lines above next staff; down-stem with flag"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|01": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|01",
+   "box_is": "stem",
+   "conf": "medium",
+   "detail": "top of last stem where it meets the plain beam"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|02": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|02",
+   "box_is": "part_of_a_head",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, no flag (slashes are tremolo)",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "top of dotted head above next staff; down-stem carries tremolo slashes"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|03": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|03",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "trill wavy extension line"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|04": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|04",
+   "box_is": "stem",
+   "conf": "medium",
+   "detail": "stem just above a head where it crosses the top line"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|05": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|05",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "digit 1 of plate mark J.B.1 at page foot"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|06": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|06",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "staccatissimo wedge below a bassoon note"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|07": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|07",
+   "box_is": "part_of_a_head",
+   "value": "unclear",
+   "value_mark": "stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "top of chord head on ledger lines above next staff; stem end out of view"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|08": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|08",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "top of the 2 in a2"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|09": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|09",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "trill wavy extension line"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|10": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|10",
+   "box_is": "part_of_a_head",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "top of black head above next staff, dot after, plain up-stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|11": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|11",
+   "box_is": "stem",
+   "conf": "medium",
+   "detail": "stem between bottom line and the beam below the staff"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|12": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|12",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "tip of a thick double-slash system separator mark"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|13": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|13",
+   "box_is": "clef",
+   "conf": "high",
+   "detail": "bottom curl of a treble clef"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|14": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|14",
+   "box_is": "part_of_a_head",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "top of shared head on top line; up-stem and down-stem both flagged"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|15": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|15",
+   "box_is": "flag",
+   "conf": "medium",
+   "detail": "flag hook at end of down-stem of an eighth chord"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|16": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|16",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "trill wavy extension line"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|17": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|17",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "tremolo slash on the stem of a dotted half"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|18": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|18",
+   "box_is": "part_of_a_head",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "top of dotted chord head on ledger above next staff; stem end hidden"
+  },
+  "brahms|unwritten_notes|not_a_notehead:clipped_fragment|19": {
+   "id": "brahms|unwritten_notes|not_a_notehead:clipped_fragment|19",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "trill wavy extension line"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|00": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|00",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "upper chord head straddling top line, dot after, plain down-stem"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|01": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|01",
+   "box_is": "other",
+   "conf": "medium",
+   "detail": "tremolo slash at top of a dotted-half stem"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|02": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|02",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "letters es of the word espr. below the staff"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|03": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|03",
+   "box_is": "part_of_a_head",
+   "value": "8th",
+   "value_mark": "beam x1",
+   "beam_plain": "yes",
+   "conf": "medium",
+   "detail": "lower half of head on high ledger line and its stem into a plain beam"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|04": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|04",
+   "box_is": "notehead",
+   "value": "unclear",
+   "value_mark": "stem end not visible",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "black head with flat and accent above ledger lines; stem end out of view"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|05": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|05",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "dotted head above ledger lines, octave chord, plain down-stem"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|06": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|06",
+   "box_is": "notehead",
+   "value": "16th",
+   "value_mark": "beam x2",
+   "beam_plain": "yes",
+   "conf": "high",
+   "detail": "head on ledger line, up-stem into two plain beams"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|07": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|07",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "dotted chord head above alto staff, plain down-stem"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|08": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|08",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "tremolo slash on down-stem of a dotted quarter"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|09": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|09",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "upper head of a two-head chord with flat; down-stem with flag"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|10": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|10",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "head above ledger lines with staccato; down-stem appears to end in a flag"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|11": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|11",
+   "box_is": "notehead",
+   "value": "16th",
+   "value_mark": "beam x2",
+   "beam_plain": "yes",
+   "conf": "high",
+   "detail": "head below staff in a run, up-stem joined to two plain beams"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|12": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|12",
+   "box_is": "part_of_a_head",
+   "value": "quarter",
+   "value_mark": "stem, no flag, no dot",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "top of upper chord head on ledger lines; plain down-stem like matching chord above"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|13": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|13",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "head with natural and accent above staff; down-stem with flag"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|14": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|14",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot, plain stem",
+   "beam_plain": "na",
+   "conf": "medium",
+   "detail": "upper head of a second-chord with dots; plain down-stem"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|15": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|15",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "tremolo slash on the stem of a dotted quarter"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|16": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|16",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "tremolo slash on the stem of a dotted quarter"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|17": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|17",
+   "box_is": "notehead",
+   "value": "8th",
+   "value_mark": "flag",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "head with flat above ledger lines; down-stem with flag"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|18": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|18",
+   "box_is": "notehead",
+   "value": "dotted quarter",
+   "value_mark": "black head, dot",
+   "beam_plain": "na",
+   "conf": "low",
+   "detail": "head with natural, accent and dot above ledger lines; stem end out of view"
+  },
+  "brahms|unwritten_notes|owned_by_another_staff|19": {
+   "id": "brahms|unwritten_notes|owned_by_another_staff|19",
+   "box_is": "other",
+   "conf": "high",
+   "detail": "tremolo slash on the stem of a dotted half"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|00": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|00",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "top of the 6 in measure number 336"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|01": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|01",
+   "box_is": "notehead",
+   "value": "dotted half",
+   "value_mark": "hollow head, dot",
+   "beam_plain": "na",
+   "conf": "high",
+   "detail": "hollow head with flat and dot above alto staff, up-stem; real note"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|02": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|02",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "bottom of the 9 in measure number 97"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|03": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|03",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|04": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|04",
+   "box_is": "beam",
+   "conf": "medium",
+   "detail": "left start of a beam at top of a stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|05": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|05",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|06": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|06",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|07": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|07",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a double beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|08": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|08",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|09": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|09",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|10": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|10",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a double beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|11": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|11",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "left start of a beam at top of a stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|12": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|12",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "bottom of the 9 in measure number 29"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|13": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|13",
+   "box_is": "beam",
+   "conf": "high",
+   "detail": "right end of a beam at the last stem"
+  },
+  "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|14": {
+   "id": "brahms|unwritten_notes|not_a_notehead:stem_end_ink_unladdered|14",
+   "box_is": "letter_or_digit",
+   "conf": "high",
+   "detail": "bottom of the 9 in measure number 79"
+  },
+  "brahms|written_notes|random|00": {
+   "id": "brahms|written_notes|random|00",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on third ledger above = E6, flat in key; down-stem with flag, staccato"
+  },
+  "brahms|written_notes|random|01": {
+   "id": "brahms|written_notes|random|01",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on first ledger above bass staff = C4; dot, plain up-stem"
+  },
+  "brahms|written_notes|random|02": {
+   "id": "brahms|written_notes|random|02",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "alto clef, head in space above middle line = D4; chord with plain up-stem"
+  },
+  "brahms|written_notes|random|03": {
+   "id": "brahms|written_notes|random|03",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "space above bottom line = A; natural carried by tie from previous bar; dot, plain stem"
+  },
+  "brahms|written_notes|random|04": {
+   "id": "brahms|written_notes|random|04",
+   "is_a_note": "yes",
+   "pitch_ok": "no",
+   "printed_pitch": "F#6",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "upper chord head sits above third ledger (E6) with sharp: F#6, not E#6"
+  },
+  "brahms|written_notes|random|05": {
+   "id": "brahms|written_notes|random|05",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "lower head of F6/D6 chord, between E6 and C6 ledgers; flag, staccato"
+  },
+  "brahms|written_notes|random|06": {
+   "id": "brahms|written_notes|random|06",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "head in space below middle line = C3; primary beam plus 16th hook after dotted eighth"
+  },
+  "brahms|written_notes|random|07": {
+   "id": "brahms|written_notes|random|07",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "no",
+   "printed_value": "quarter",
+   "conf": "medium",
+   "detail": "A5 on first ledger with natural; no augmentation dot printed, plain down-stem"
+  },
+  "brahms|written_notes|random|08": {
+   "id": "brahms|written_notes|random|08",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head in bottom space = F4; up-stem with flag, staccato"
+  },
+  "brahms|written_notes|random|09": {
+   "id": "brahms|written_notes|random|09",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "alto clef, head on top line = G4 (lower of two); down-stem with flag"
+  },
+  "brahms|written_notes|random|10": {
+   "id": "brahms|written_notes|random|10",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on fourth line = D5, chord with B-flat; plain down-stem, no dot"
+  },
+  "brahms|written_notes|random|11": {
+   "id": "brahms|written_notes|random|11",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on third ledger above = E-flat 6; down-stem with flag, staccato"
+  },
+  "brahms|written_notes|random|12": {
+   "id": "brahms|written_notes|random|12",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head just below bottom line = F2; plain up-stem chord, no flag"
+  },
+  "brahms|written_notes|random|13": {
+   "id": "brahms|written_notes|random|13",
+   "is_a_note": "yes",
+   "pitch_ok": "unclear",
+   "value_ok": "yes",
+   "conf": "low",
+   "detail": "line-start clef is bass (reads G3); D4 only if a tenor clef was printed earlier in the line"
+  },
+  "brahms|written_notes|random|14": {
+   "id": "brahms|written_notes|random|14",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "upper head on bottom line = E, flat by key; beamed eighths (one beam), not a flag"
+  },
+  "brahms|written_notes|random|15": {
+   "id": "brahms|written_notes|random|15",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head hangs below first ledger under bass staff = D2 with flat; up-stem flag"
+  },
+  "brahms|written_notes|random|16": {
+   "id": "brahms|written_notes|random|16",
+   "is_a_note": "yes",
+   "pitch_ok": "no",
+   "printed_pitch": "D4",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "printed clef is tenor (C on line 4); head in top space reads D4, file read bass clef"
+  },
+  "brahms|written_notes|random|17": {
+   "id": "brahms|written_notes|random|17",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "alto clef, head just below bottom line = E, flat by key; dot, plain stem"
+  },
+  "brahms|written_notes|random|18": {
+   "id": "brahms|written_notes|random|18",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "upper head above third ledger = F6 with natural; hollow head, dot"
+  },
+  "brahms|written_notes|random|19": {
+   "id": "brahms|written_notes|random|19",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "lower head on fourth line = D5; one beam overlapping bottom staff line"
+  },
+  "brahms|written_notes|random|20": {
+   "id": "brahms|written_notes|random|20",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "medium",
+   "detail": "head on third ledger = E-flat 6; dot printed, one beam; dotted eighth"
+  },
+  "brahms|written_notes|random|21": {
+   "id": "brahms|written_notes|random|21",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on bottom line = E4; plain up-stem chord, staccato below"
+  },
+  "brahms|written_notes|random|22": {
+   "id": "brahms|written_notes|random|22",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on bottom line = G2; up-stem with flag, staccatissimo"
+  },
+  "brahms|written_notes|random|23": {
+   "id": "brahms|written_notes|random|23",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head on middle line = B with natural; dot, plain up-stem"
+  },
+  "brahms|written_notes|random|24": {
+   "id": "brahms|written_notes|random|24",
+   "is_a_note": "yes",
+   "pitch_ok": "yes",
+   "value_ok": "yes",
+   "conf": "high",
+   "detail": "head hangs below second ledger under staff = G3; dot, plain stem, tie"
+  }
+ }
+}
