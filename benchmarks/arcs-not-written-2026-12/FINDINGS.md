@@ -156,3 +156,43 @@ system's edge; the other end keeps its note. Never moves a bound end. Controls (
   natural, Ob far-side staff, Litolff's 2 `nearer_note_on_another_staff` and the 4-sp window are other causes, untouched.
 - NOT VERIFIED: Litolff (no consecutive real case the rule acts on in the sample; probe of p16 changed nothing); the whole movement; the Clarinet slur's
   START note is the binder's existing binding, checked only by eye on a dense crop.
+
+# ROADMAP 2.429: an arc's tip that runs along a staff line still reaches its note (STAGED GATHER, built OFF)
+
+Lane `lane-2.429`, read on main a30bb2de6 (2.423 landed). Flag `OMR_ARC_TIP_ALONG_LINE` (default OFF), `page_arcs.follow_tip` / `_tip_along_line`.
+
+## Cause and process lesson
+STAGED GATHER `page_arcs` reads arcs on the staff-ERASED canvas. Where a slur's thin tail crosses or lies in a staff line at a shallow angle, the
+eraser takes 0.5-1 sp of it with the line. The tracker's straight bridge and the link fit do not follow the tail's curl into the stem, so the run stops
+at the line, 1-3 sp short of its note, and the binder refuses that end (`end_far_beyond_head`). Litolff pattern: stem-side slurs and ties of the lower
+voice of two parts on one staff, and chords above the staff with stems down. Lesson: 2.424 counted "29 ends 1-3 sp short where the tip runs along a line".
+On the crops (43 refused ends at 1-3 sp, 2.424's binder capture of p4/10/11/16), the true count is much smaller:
+A, 17, the tip runs into or through a line toward its note (5 unwitnessed, 12 witnessed); B, 14, a barline stands between the tip and the
+candidate note (out by the rule); C, 9, the arc stops short over blank paper; D, 3, unclear. Many A tips then lie IN the line for about 1 sp before the stem. There
+they cannot be told from the line (excess ink 0-1 px), so the rule ("never a staff line alone") refuses them. A count from a distance rule is not
+a count of a mechanism: the crop look took the lane's ceiling from 29 to about 5.
+
+## Build (OFF)
+From a run end that sits on a staff line, follow the tip column by column on the UNERASED page. The tip counts as seen only where its ink is
+off the line, or kept by the eraser beside the line, or thicker than the line in two columns running. One-column excess is the line's own ragged edge:
+on bare Litolff lines 0.3% of columns, and 1581 of 1630 such stretches are one column long. The tip's ink must also join its own last ink, column to column.
+At most 1 sp of bare line (OURS) is crossed, and only where the tip's ink comes out again beyond it. The tip is filed up to its last seen column when it
+meets a mark (tall ink the eraser kept: a stem or a head), enters a mark that claims before an arc, or comes out of the line and stops short over paper.
+It is NOT filed over paper, past a barline (tall ink the barline carve took), on a line alone, or from an end already inside a mark. Only `points`
+and `ends` move; `core_ends` stay, so the binder's choice of note stands and only its ink reach sees the tip. An earlier prototype that skipped the
+join test jumped to a staccato dot and to the next line (p10 826,2123 and 552,2108). Both are now refused, and the dot is a control.
+Controls (`test_arc_tip_along_line_2_429.py`) use real Litolff pixels and the binder's real inputs. Three refused ends (2 witnessed, 1 unwitnessed) fail OFF
+(reach > 1 sp) and pass ON. A bare line, a barline, open paper, an end inside a head and the staccato dot are unchanged.
+
+## Page read (Litolff p4 p10 p11 p16, context p1, `--from gather --tag 20261210-night --cell-map master`)
+- Exported file: NOTHING CHANGED. Red bars 60 -> 60; notes not written 1080 -> 1080. Judged (245 tiles): right->wrong 0, unwritten->wrong 0.
+- GATHER: 31 run ends were carried on (p4 12, p10 14, p11 3, p16 2), 0.06-2.54 sp. All 483 runs are kept, and no run's binding changed except one.
+- Binder: 1 end changed. p10 run 6 (unwitnessed, `1780,2123` -> `1753,2109`) now binds `glyph/10/1/0/8/7`. Its other end is still
+  `end_far_beyond_head`, so the run stays abstained.
+- 2.424's rule (`OMR_ARC_END_TOUCHES_ITS_NOTE`, OFF, not changed here) would see three witnessed ends now within 1 sp of their candidate's ink
+  (prototype reach): p4 run 22 (1101,2198: 2.35 -> 0.19), p10 run 122 (2110,2800: 1.43 -> 0.16), and p10 run 44 (2102,2123: 2.37 -> 0.53; its other end
+  is still far). NOT run with that flag.
+
+## Not verified
+Brahms (2.424 counted 6 on p19; not read). The whole movement. 2.424's flag together with this one. The binder's 1.0-sp ink-reach cut: tails that
+vanish into a line about 1 sp before the stem sit right at it, and that cut is a measurement, not a convention (not this lane's to move).
