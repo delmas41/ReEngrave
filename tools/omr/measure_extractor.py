@@ -133,7 +133,7 @@ SPAN_MIN_INK = 0.9
 VOTE_REGULARITY_FRACTION = 0.65
 VOTE_REGULARITY_MIN_SAMPLE = 4
 
-# ROADMAP 2.446 (flag `OMR_ONE_SIGN_ONE_BARLINE`, default OFF; STAGED only). A double barline or a repeat sign is two strokes side by side with no
+# ROADMAP 2.446 (flag `OMR_ONE_SIGN_ONE_BARLINE`, default ON; STAGED only). A double barline or a repeat sign is two strokes side by side with no
 # room for a note between them, and it is ONE barline. Measured on both acceptance movements (`benchmarks/a-bar-is-a-printed-bar-2026-12/`):
 # the two strokes of every double barline / repeat sign stand 0.38-0.76 staff spaces apart centre to centre; a barline and the stem of the
 # note right after it 0.95-1.43 sp (Litolff p9 s0, p13 s0; Brahms p5 s1); the narrowest real bar 4.13 sp (Litolff), 6.87 sp (Brahms). The
@@ -1105,7 +1105,7 @@ def detect_barlines(pws: PageWithStaves) -> PageWithStaves:
         # the page records how often it had to.
         _bump(counts, "n_barlines_dropped_close_outlier",
               n_before_outliers - len(accepted))
-        # ROADMAP 2.446: the two strokes of one double barline / repeat sign are one barline (STAGED only, flag default OFF).
+        # ROADMAP 2.446: the two strokes of one double barline / repeat sign are one barline (STAGED only, flag default ON).
         if _one_sign_enabled(pws):
             accepted = _join_one_sign(bin_img, staves, accepted, evidence, counts)
         for x_mean in accepted:
@@ -1150,11 +1150,11 @@ ONE_SIGN_ENV = "OMR_ONE_SIGN_ONE_BARLINE"
 
 
 def _one_sign_enabled(pws=None) -> bool:
-    """ROADMAP 2.446: `OMR_ONE_SIGN_ONE_BARLINE`, default OFF (1/true/yes/on enables). STAGED only, like `_system_columns_enabled`: the page
+    """ROADMAP 2.446: `OMR_ONE_SIGN_ONE_BARLINE`, default ON (0/false/no/off disables). STAGED only, like `_system_columns_enabled`: the page
     must be read by the STAGED page-wide pass (`pws.staged_page_wide`); a LEGACY caller never sees it."""
     if pws is not None and not getattr(pws, "staged_page_wide", False):
         return False
-    return os.environ.get(ONE_SIGN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ONE_SIGN_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _stroke_runs(share: np.ndarray, floor: float = 0.9) -> list[tuple[int, int]]:

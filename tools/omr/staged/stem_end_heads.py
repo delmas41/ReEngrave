@@ -667,8 +667,8 @@ CHORD_SEEN_SHARE = 0.35
 
 
 def chord_rings_enabled() -> bool:
-    """`OMR_CHORD_HEAD_RINGS`, DEFAULT OFF (ROADMAP 2.444); 1/true/yes/on enables."""
-    return os.environ.get(CHORD_RINGS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_CHORD_HEAD_RINGS`, DEFAULT ON (ROADMAP 2.444); 0/false/no/off disables."""
+    return os.environ.get(CHORD_RINGS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def leaning_whites(page_binary: Any, box: Sequence[float], space_px: float) -> List[Dict[str, Any]]:

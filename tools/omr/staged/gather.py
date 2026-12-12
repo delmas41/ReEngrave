@@ -1676,7 +1676,7 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
 
 def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
                             progress: bool = False, pws: Any = None) -> None:
-    """ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, default OFF; the caller gates). STAGED GATHER; decides nothing.
+    """ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, default ON; the caller gates). STAGED GATHER; decides nothing.
 
     A chord's other half notes: beside every head box of a cell (any reader's, after the stem-end and dyad rescues), the hollow rings
     on the same stem by ink that no head box on the page holds (`stem_end_heads.chord_rings_beside_head`). Each is APPENDED to the
@@ -18547,7 +18547,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         if detector is not None and _DHR.enabled():
             gather_dyad_head_rescue(log, cells, local, detections, detector=detector, imgsz=imgsz, progress=progress, pws=pws)
 
-        # ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, default OFF): a chord's other half notes, by their ring on a boxed head's stem. AFTER
+        # ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, default ON): a chord's other half notes, by their ring on a boxed head's stem. AFTER
         # both rescues (their boxes count as seen), BEFORE every `detections` walker, for the rescue's reason: a kept box is appended in place.
         if _SEH.chord_rings_enabled():
             gather_chord_head_rings(log, cells, local, detections, progress=progress, pws=pws)

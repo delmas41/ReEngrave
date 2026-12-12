@@ -108,8 +108,8 @@ SIGNATURE_SLOT_IS_NO_BAR_ENV = "OMR_SIGNATURE_SLOT_IS_NO_BAR"
 
 
 def signature_slot_is_no_bar_enabled() -> bool:
-    """ROADMAP 2.446: `OMR_SIGNATURE_SLOT_IS_NO_BAR`, default OFF (1/true/yes/on enables). STAGED ADJUDICATE only."""
-    return os.environ.get(SIGNATURE_SLOT_IS_NO_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.446: `OMR_SIGNATURE_SLOT_IS_NO_BAR`, default ON (0/false/no/off disables). STAGED ADJUDICATE only."""
+    return os.environ.get(SIGNATURE_SLOT_IS_NO_BAR_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _is_head_or_rest_class(name: object) -> bool:

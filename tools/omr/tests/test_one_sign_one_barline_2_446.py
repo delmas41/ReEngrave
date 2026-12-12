@@ -1,4 +1,4 @@
-"""ROADMAP 2.446 (flag `OMR_ONE_SIGN_ONE_BARLINE`, default OFF; STAGED GATHER via the shared barline pass).
+"""ROADMAP 2.446 (flag `OMR_ONE_SIGN_ONE_BARLINE`, default ON; STAGED GATHER via the shared barline pass).
 
 A double barline or a repeat sign is two strokes side by side with no room for a note between them, and it is ONE barline. Brahms
 (Breitkopf 317803) p3 system 0, bar 38: the start-repeat sign's thick and thin strokes stand 17 px (0.61 sp) apart; the per-staff pass
@@ -57,7 +57,7 @@ class TestOneSignOneBarline(unittest.TestCase):
         self.assertTrue(c["xa"] <= out[0] <= c["xb"])
 
     def test_without_the_join_the_sign_is_two_barlines(self):
-        """The control fails OFF: the flag unset leaves the two columns (the sliver bar) as they were."""
+        """The control fails OFF: the flag disabled leaves the two columns (the sliver bar) as they were."""
         with mock.patch.dict(os.environ, {M.ONE_SIGN_ENV: ""}):
             pws = mock.Mock(staged_page_wide=True)
             self.assertFalse(M._one_sign_enabled(pws))

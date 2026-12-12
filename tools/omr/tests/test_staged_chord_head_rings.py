@@ -100,11 +100,11 @@ def test_a_head_already_boxed_is_never_read_again():
     assert not _at_target(m, _on(boxed, b))
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(SEH.CHORD_RINGS_ENV, raising=False)
-    assert not SEH.chord_rings_enabled()
-    monkeypatch.setenv(SEH.CHORD_RINGS_ENV, "1")
     assert SEH.chord_rings_enabled()
+    monkeypatch.setenv(SEH.CHORD_RINGS_ENV, "0")
+    assert not SEH.chord_rings_enabled()
 
 
 def test_is_ink_only_names_the_chord_ring():

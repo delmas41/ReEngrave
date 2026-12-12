@@ -1,4 +1,4 @@
-"""ROADMAP 2.446 (flag `OMR_SIGNATURE_SLOT_IS_NO_BAR`, default OFF; STAGED ADJUDICATE `structure.adjudicate_measure_partition`).
+"""ROADMAP 2.446 (flag `OMR_SIGNATURE_SLOT_IS_NO_BAR`, default ON; STAGED ADJUDICATE `structure.adjudicate_measure_partition`).
 
 A key, clef or meter change printed at a barline belongs to the bar after it: a slot after a system's last barline that holds a clef,
 key or meter sign and no note or rest is not a bar. Brahms (Breitkopf 317803) p11 system 1 ends with a double barline and the new key
