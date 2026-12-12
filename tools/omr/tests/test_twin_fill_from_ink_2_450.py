@@ -100,6 +100,17 @@ class TwinFillFromInk(unittest.TestCase):
             self.assertEqual(g.get("rule"), RH.TWIN_FILL_RULE)
             self.assertTrue(g.get("marks_blue"))
 
+    def test_a_blue_half_stays_blue(self):
+        """Litolff 8/1/3/3/5: a black box main writes a blue half (2.148 read nothing on it, the trimmed ink reads hollow); its hollow twin
+        never promotes it to plain (page read r2 did, on a box too tall for 2.148 to read)."""
+        if not RH.head_ink_consumer_enabled():
+            self.skipTest("OMR_FILL_FROM_STROKES off")
+        for on in (False, True):
+            log = _run("litolff|cell/8/1/3/3", on)
+            v = log.verdict(Q.DURATION, Subject.from_key("glyph/8/1/3/3/5"))
+            self.assertEqual(_value(log, "glyph/8/1/3/3/5")[:2], ("DECIDED", 2.0))
+            self.assertTrue(((v.detail or {}).get("head_ink_guess") or {}).get("marks_blue"), on)
+
     def test_never_cases_unchanged(self):
         for key, boxes in NEVER:
             with self.subTest(key):

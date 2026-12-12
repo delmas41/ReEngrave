@@ -4509,9 +4509,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if twin_fill["class"] == str(head):
             twin_fill = None
         else:
-            # the box's own first fill read (2.148), kept so the hollow direction is marked exactly as main marks a black box read
-            # hollow: plain where 2.148 itself read it hollow, GUESSED where only the trimmed ink did (2.220 m2)
-            twin_fill = {**twin_fill, "box_class": str(head), "own_first_read": (_head_reads_hollow_first(ev) or {}).get("fill")}
+            twin_fill = {**twin_fill, "box_class": str(head)}
             head = twin_fill["class"]
     base = None
     for name, beats in _HEAD_BEATS.items():
@@ -4564,6 +4562,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     if box:
         hb = _xywh_head(box[-1].value)
         head_box = hb
+    if twin_fill is not None and twin_fill["fill"] == "hollow":
+        # ROADMAP 2.450: the black box's own first fill read (2.148, in a head-sized box only, as below), kept so the hollow direction
+        # is marked as main marks a black box read hollow: plain where 2.148 itself read it hollow, GUESSED where only the trimmed ink did
+        _own = _head_reads_hollow_first(ev) or {}
+        _sp_rows = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+        _sp = float(_sp_rows[-1].value) if _sp_rows else 0.0
+        _sized = (head_box is not None and _sp > 0 and HEAD_BOX_MIN_SPACES <= head_box[3] / _sp <= HEAD_BOX_MAX_SPACES
+                  and HEAD_FIRST_MIN_WIDTH_SPACES <= head_box[2] / _sp <= HEAD_BOX_MAX_WIDTH_SPACES)
+        twin_fill = {**twin_fill, "own_first_read": _own.get("fill") if _sized else None}
     # ⚠️ MOVED EARLY FOR ROADMAP 2.25b: `_not_the_neighbours_beam`'s own
     # override (a stroke THIS head's own stem reaches stays, whatever else
     # it touches) needs this head's attached stems before any filtering,
