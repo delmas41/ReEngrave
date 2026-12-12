@@ -4,6 +4,45 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 233,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     316.0,
+     617.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 1,
     "said": "Tile 1 is missing an 8th note rest before the 3 other 8th notes because it's a 2/4 bar. And each of the following 3 8th notes has 2 notes per stem. The first one has 1 on the 3rd space and the 4th ledger line above the staff . The second is the same, 3rd space, 4th ledger line. And the third one has notehead on the 3rd and 4th spaces above the staff.",
     "sheets": "465836a6a"
@@ -277,9 +316,321 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "n": 8,
-    "said": "and tile eight is correct.",
-    "sheets": "465836a6a"
+    "n": 234,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     316.0,
+     1509.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 235,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     316.0,
+     1651.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 236,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     316.0,
+     1797.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 237,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     316.0,
+     1936.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 238,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     316.0,
+     2075.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 239,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     316.0,
+     2208.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 240,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     316.0,
+     2351.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 241,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "32",
+    "cell": 15,
+    "cell_box_page_px": [
+     2351.0,
+     316.0,
+     2477.0,
+     548.24
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 242,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
    },
    "edition": "imslp984073",
    "file": "data/hand-truth/bars/imslp984073/2.json",
@@ -308,6 +659,45 @@
     ],
     "staff": 0,
     "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 243,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     480.0,
+     617.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
     "system": 0
    },
    "publisher": "Litolff",
@@ -577,6 +967,279 @@
      1288.0,
      480.0,
      1365.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 244,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     480.0,
+     1509.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 245,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     480.0,
+     1651.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 246,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     480.0,
+     1797.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 247,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     480.0,
+     1936.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 248,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     480.0,
+     2075.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 249,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     480.0,
+     2208.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 250,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     480.0,
+     2351.0,
      681.0
     ],
     "staff": 1,
@@ -929,6 +1592,279 @@
      599.0,
      1365.0,
      830.87
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 252,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     599.0,
+     1509.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 253,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     599.0,
+     1651.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 254,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     599.0,
+     1797.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 255,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     599.0,
+     1936.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 256,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     599.0,
+     2075.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 257,
+    "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     599.0,
+     2208.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 258,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     599.0,
+     2351.0,
+     830.6
     ],
     "staff": 2,
     "staff_name": "Clarinets",
@@ -1330,6 +2266,396 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 259,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     736.0,
+     1509.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 260,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     736.0,
+     1651.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 261,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     736.0,
+     1797.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 262,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     736.0,
+     1936.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 263,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     736.0,
+     2075.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 264,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     736.0,
+     2208.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 265,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     736.0,
+     2351.0,
+     993.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 266,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "32",
+    "cell": 15,
+    "cell_box_page_px": [
+     2351.0,
+     736.0,
+     2477.0,
+     999.1
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 267,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "33",
+    "cell": 16,
+    "cell_box_page_px": [
+     2477.0,
+     736.0,
+     2627.0,
+     999.1
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 268,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     906.0,
+     617.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 34,
     "said": "Tile 34 is good, except for that it should have unison 8th notes there, stems and beams in both directions, a P dynamic and a crash CRESC underneath it.",
     "sheets": "02d79000c"
@@ -1603,6 +2929,279 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 269,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     912.0,
+     1509.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 270,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     912.0,
+     1651.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 271,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     912.0,
+     1797.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 272,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     912.0,
+     1936.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 273,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     912.0,
+     2075.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 274,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     912.0,
+     2208.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 275,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     912.0,
+     2351.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 41,
     "said": "Tile 41 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -1673,6 +3272,45 @@
     ],
     "staff": 4,
     "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 276,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     1056.0,
+     617.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
     "system": 0
    },
    "publisher": "Litolff",
@@ -1837,6 +3475,513 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 277,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "22",
+    "cell": 5,
+    "cell_box_page_px": [
+     1081.0,
+     1056.0,
+     1218.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 278,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "23",
+    "cell": 6,
+    "cell_box_page_px": [
+     1218.0,
+     1056.0,
+     1288.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 279,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "24",
+    "cell": 7,
+    "cell_box_page_px": [
+     1288.0,
+     1056.0,
+     1365.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 280,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     1056.0,
+     1509.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 281,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     1056.0,
+     1651.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 282,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     1056.0,
+     1797.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 283,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     1056.0,
+     1936.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 284,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     1056.0,
+     2075.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 285,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     1056.0,
+     2208.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 286,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     1056.0,
+     2351.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 287,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "32",
+    "cell": 15,
+    "cell_box_page_px": [
+     2351.0,
+     1056.0,
+     2477.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 288,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "33",
+    "cell": 16,
+    "cell_box_page_px": [
+     2477.0,
+     1056.0,
+     2627.0,
+     1257.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 289,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     1204.0,
+     617.0,
+     1408.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 47,
     "said": "Tile 47 is almost right. It hasn't, in the new one, it has an F next to the P. It should just be P and then crescendo.",
     "sheets": "round2 bcbdba8c0"
@@ -1982,6 +4127,474 @@
      1204.0,
      1081.0,
      1403.2
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 290,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "22",
+    "cell": 5,
+    "cell_box_page_px": [
+     1081.0,
+     1204.0,
+     1218.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 291,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "23",
+    "cell": 6,
+    "cell_box_page_px": [
+     1218.0,
+     1204.0,
+     1288.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 292,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "24",
+    "cell": 7,
+    "cell_box_page_px": [
+     1288.0,
+     1204.0,
+     1365.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 293,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     1204.0,
+     1509.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 294,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     1204.0,
+     1651.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 295,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     1204.0,
+     1797.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 296,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "28",
+    "cell": 11,
+    "cell_box_page_px": [
+     1797.0,
+     1204.0,
+     1936.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 297,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "29",
+    "cell": 12,
+    "cell_box_page_px": [
+     1936.0,
+     1204.0,
+     2075.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 298,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     1204.0,
+     2208.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 299,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     1204.0,
+     2351.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 300,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "32",
+    "cell": 15,
+    "cell_box_page_px": [
+     2351.0,
+     1204.0,
+     2477.0,
+     1402.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 301,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "33",
+    "cell": 16,
+    "cell_box_page_px": [
+     2477.0,
+     1204.0,
+     2627.0,
+     1408.0
     ],
     "staff": 6,
     "staff_name": "Timpani",
@@ -2968,6 +5581,45 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 302,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     1515.0,
+     1509.0,
+     1719.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin II",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 76,
     "said": "76 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -3592,6 +6244,84 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 303,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     1664.0,
+     1509.0,
+     1868.0
+    ],
+    "staff": 9,
+    "staff_name": "Viola",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 304,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     1664.0,
+     1651.0,
+     1868.0
+    ],
+    "staff": 9,
+    "staff_name": "Viola",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 92,
     "said": "92 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -3697,6 +6427,45 @@
      1936.0,
      1664.0,
      2075.0,
+     1868.0
+    ],
+    "staff": 9,
+    "staff_name": "Viola",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 305,
+    "said": "Yep, 279 has the formata through 281. Everything I'm skipping over is correct. ... Fermata in 292, yes. Everything through 305 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     1664.0,
+     2208.0,
      1868.0
     ],
     "staff": 9,
@@ -4138,6 +6907,123 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 306,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "25",
+    "cell": 8,
+    "cell_box_page_px": [
+     1365.0,
+     1811.0,
+     1509.0,
+     2037.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 307,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "26",
+    "cell": 9,
+    "cell_box_page_px": [
+     1509.0,
+     1811.0,
+     1651.0,
+     2037.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 308,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "27",
+    "cell": 10,
+    "cell_box_page_px": [
+     1651.0,
+     1811.0,
+     1797.0,
+     2037.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 106,
     "said": "106 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -4204,6 +7090,84 @@
      1936.0,
      1811.0,
      2075.0,
+     2037.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 309,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "30",
+    "cell": 13,
+    "cell_box_page_px": [
+     2075.0,
+     1811.0,
+     2208.0,
+     2037.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 310,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "31",
+    "cell": 14,
+    "cell_box_page_px": [
+     2208.0,
+     1811.0,
+     2351.0,
      2037.0
     ],
     "staff": 10,
@@ -4287,6 +7251,201 @@
     "staff": 10,
     "staff_name": "Cello & Bass",
     "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 311,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "34",
+    "cell": 0,
+    "cell_box_page_px": [
+     335.0,
+     2050.0,
+     628.0,
+     2275.87
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 312,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     2050.0,
+     758.0,
+     2275.6
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 313,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "36",
+    "cell": 2,
+    "cell_box_page_px": [
+     758.0,
+     2050.0,
+     889.0,
+     2275.87
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 314,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "37",
+    "cell": 3,
+    "cell_box_page_px": [
+     889.0,
+     2050.0,
+     1020.0,
+     2275.87
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 315,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "38",
+    "cell": 4,
+    "cell_box_page_px": [
+     1020.0,
+     2050.0,
+     1179.0,
+     2275.6
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 1
    },
    "publisher": "Litolff",
    "source": "bar"
@@ -4676,6 +7835,84 @@
     ],
     "staff": 0,
     "staff_name": "Flutes",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 316,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "34",
+    "cell": 0,
+    "cell_box_page_px": [
+     335.0,
+     2206.0,
+     628.0,
+     2410.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 317,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     2206.0,
+     758.0,
+     2410.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
     "system": 1
    },
    "publisher": "Litolff",
@@ -5191,6 +8428,162 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 318,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "34",
+    "cell": 0,
+    "cell_box_page_px": [
+     335.0,
+     2342.0,
+     628.0,
+     2546.0
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 319,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     2342.0,
+     758.0,
+     2546.0
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 320,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "36",
+    "cell": 2,
+    "cell_box_page_px": [
+     758.0,
+     2342.0,
+     889.0,
+     2546.0
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 321,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "37",
+    "cell": 3,
+    "cell_box_page_px": [
+     889.0,
+     2342.0,
+     1020.0,
+     2546.0
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 133,
     "said": "133 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -5612,6 +9005,84 @@
     ],
     "staff": 2,
     "staff_name": "Clarinets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 322,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "34",
+    "cell": 0,
+    "cell_box_page_px": [
+     335.0,
+     2490.0,
+     628.0,
+     2691.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 323,
+    "said": "Okay, so one thing to take a close look at would be 323. It looks like the bar starts as a bass clef. It has a whole note rest, and at the end of it, before the next bar, is the tenor clef. You have it written in at the beginning of the bar, which I guess would be fine. But more accurate would be to put it right before, at the end of the bar, right before the next one.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     2490.0,
+     758.0,
+     2691.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
     "system": 1
    },
    "publisher": "Litolff",
@@ -6205,6 +9676,279 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 324,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "36",
+    "cell": 2,
+    "cell_box_page_px": [
+     758.0,
+     2637.0,
+     889.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 325,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "37",
+    "cell": 3,
+    "cell_box_page_px": [
+     889.0,
+     2643.0,
+     1020.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 326,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "38",
+    "cell": 4,
+    "cell_box_page_px": [
+     1020.0,
+     2637.0,
+     1179.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 327,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "39",
+    "cell": 5,
+    "cell_box_page_px": [
+     1179.0,
+     2637.0,
+     1362.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 328,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "40",
+    "cell": 6,
+    "cell_box_page_px": [
+     1362.0,
+     2637.0,
+     1493.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 329,
+    "said": "And everything through 329 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "41",
+    "cell": 7,
+    "cell_box_page_px": [
+     1493.0,
+     2637.0,
+     1632.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 330,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "42",
+    "cell": 8,
+    "cell_box_page_px": [
+     1632.0,
+     2637.0,
+     1773.0,
+     2838.0
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 159,
     "said": "159 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -6439,6 +10183,357 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 331,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "34",
+    "cell": 0,
+    "cell_box_page_px": [
+     335.0,
+     2757.0,
+     628.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 332,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     2757.0,
+     758.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 333,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "36",
+    "cell": 2,
+    "cell_box_page_px": [
+     758.0,
+     2757.0,
+     889.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 334,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "37",
+    "cell": 3,
+    "cell_box_page_px": [
+     889.0,
+     2757.0,
+     1020.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 335,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "38",
+    "cell": 4,
+    "cell_box_page_px": [
+     1020.0,
+     2757.0,
+     1179.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 336,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "39",
+    "cell": 5,
+    "cell_box_page_px": [
+     1179.0,
+     2757.0,
+     1362.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 337,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "40",
+    "cell": 6,
+    "cell_box_page_px": [
+     1362.0,
+     2757.0,
+     1493.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 338,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "41",
+    "cell": 7,
+    "cell_box_page_px": [
+     1493.0,
+     2757.0,
+     1632.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 339,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "42",
+    "cell": 8,
+    "cell_box_page_px": [
+     1632.0,
+     2757.0,
+     1773.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 165,
     "said": "165 should be an SF instead of FF.",
     "sheets": "round2 bcbdba8c0"
@@ -6505,6 +10600,84 @@
      1935.0,
      2757.0,
      2086.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 340,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "45",
+    "cell": 11,
+    "cell_box_page_px": [
+     2086.0,
+     2757.0,
+     2201.0,
+     2958.0
+    ],
+    "staff": 5,
+    "staff_name": "Trumpets",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 341,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "46",
+    "cell": 12,
+    "cell_box_page_px": [
+     2201.0,
+     2757.0,
+     2326.0,
      2958.0
     ],
     "staff": 5,
@@ -6595,6 +10768,357 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 342,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "34",
+    "cell": 0,
+    "cell_box_page_px": [
+     335.0,
+     2880.0,
+     628.0,
+     3111.6
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 343,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     2880.0,
+     758.0,
+     3106.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 344,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "36",
+    "cell": 2,
+    "cell_box_page_px": [
+     758.0,
+     2880.0,
+     889.0,
+     3106.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 345,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "37",
+    "cell": 3,
+    "cell_box_page_px": [
+     889.0,
+     2880.0,
+     1020.0,
+     3106.0
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 346,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "38",
+    "cell": 4,
+    "cell_box_page_px": [
+     1020.0,
+     2880.0,
+     1179.0,
+     3111.4
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 347,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "39",
+    "cell": 5,
+    "cell_box_page_px": [
+     1179.0,
+     2880.0,
+     1362.0,
+     3111.87
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 348,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "40",
+    "cell": 6,
+    "cell_box_page_px": [
+     1362.0,
+     2880.0,
+     1493.0,
+     3111.6
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 349,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "41",
+    "cell": 7,
+    "cell_box_page_px": [
+     1493.0,
+     2880.0,
+     1632.0,
+     3111.87
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 350,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "42",
+    "cell": 8,
+    "cell_box_page_px": [
+     1632.0,
+     2880.0,
+     1773.0,
+     3111.87
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 169,
     "said": "169 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -6662,6 +11186,84 @@
      2880.0,
      2086.0,
      3111.6
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 351,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "45",
+    "cell": 11,
+    "cell_box_page_px": [
+     2086.0,
+     2880.0,
+     2201.0,
+     3111.87
+    ],
+    "staff": 6,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 352,
+    "said": "Here's the last page. Yes. Yes, everything now through 352 is correct. All of those last several sheets are whole note rests.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "46",
+    "cell": 12,
+    "cell_box_page_px": [
+     2201.0,
+     2880.0,
+     2326.0,
+     3111.87
     ],
     "staff": 6,
     "staff_name": "Timpani",
@@ -8611,6 +13213,435 @@
      889.0,
      3464.0,
      1020.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 222,
+    "said": "222 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "38",
+    "cell": 4,
+    "cell_box_page_px": [
+     1020.0,
+     3464.0,
+     1179.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 223,
+    "said": "223 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "39",
+    "cell": 5,
+    "cell_box_page_px": [
+     1179.0,
+     3464.0,
+     1362.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 224,
+    "said": "224 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "40",
+    "cell": 6,
+    "cell_box_page_px": [
+     1362.0,
+     3464.0,
+     1493.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 225,
+    "said": "225 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "41",
+    "cell": 7,
+    "cell_box_page_px": [
+     1493.0,
+     3464.0,
+     1632.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 226,
+    "said": "226 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "42",
+    "cell": 8,
+    "cell_box_page_px": [
+     1632.0,
+     3464.0,
+     1773.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 227,
+    "said": "227 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "43",
+    "cell": 9,
+    "cell_box_page_px": [
+     1773.0,
+     3464.0,
+     1935.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 228,
+    "said": "228 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "44",
+    "cell": 10,
+    "cell_box_page_px": [
+     1935.0,
+     3464.0,
+     2086.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 229,
+    "said": "229 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "45",
+    "cell": 11,
+    "cell_box_page_px": [
+     2086.0,
+     3464.0,
+     2201.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 230,
+    "said": "230 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "46",
+    "cell": 12,
+    "cell_box_page_px": [
+     2201.0,
+     3464.0,
+     2326.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 231,
+    "said": "231 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "47",
+    "cell": 13,
+    "cell_box_page_px": [
+     2326.0,
+     3464.0,
+     2453.0,
+     3697.0
+    ],
+    "staff": 10,
+    "staff_name": "Cello & Bass",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 232,
+    "said": "232 is correct.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "48",
+    "cell": 14,
+    "cell_box_page_px": [
+     2453.0,
+     3464.0,
+     2634.0,
      3697.0
     ],
     "staff": 10,
@@ -102981,7 +108012,7 @@
    "pages": 5
   },
   "Litolff": {
-   "bars_content_judged": 221,
+   "bars_content_judged": 350,
    "bars_every_mark": 0,
    "bars_labelled_not_swept": 73,
    "bars_some_kinds": {
