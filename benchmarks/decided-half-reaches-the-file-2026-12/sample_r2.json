@@ -1,0 +1,3 @@
+{"what": "2.443 page read 2, after r2's two nevers (Litolff 4 and 11, where the rule now acts; 12, where read 1 wrote a head filed by nearness; Brahms 3, two halves held)", "seed": 2443, "n_per_plate": 3, "record_tag": "20261210-night",
+ "plates": {"litolff": {"candidates": [4, 11, 12], "pages": [4, 11, 12], "context_pages": [1]},
+            "brahms": {"candidates": [3], "pages": [3], "context_pages": [0]}}}
