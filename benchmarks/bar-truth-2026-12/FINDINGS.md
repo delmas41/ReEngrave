@@ -60,3 +60,13 @@ has no reading for: **half notes with one slash on the stem** (Vl II 45-47, Vla 
 program read the slash as a filled head or a voice.
 
 **My additions' accuracy is measured only after Sean answers** (`score.py`, step 3).
+
+### Recording answers and scoring (built before his answers; no number here is a result)
+
+`answers.py add` records each answer verbatim with the question it answered (`answers/litolff-p2.jsonl`);
+`answers.py build` writes the answered bars, by place, to `data/hand-truth/bars/imslp984073/2.json`, which the
+truth store's `bar` source reads. `score.py` scores the program's export (and my filled reading, and my additions)
+against those bars only, WRONG first. **Control (it can fail):** with a stand-in truth equal to my reading, mine
+scores 0 wrong and the program's export does not; turning one bar of the stand-in into the program's reading (Vl I
+36 E-flat) moves exactly one pitch from my column to its column and one of my 58 additions to wrong. The stand-in
+truth is a control only, kept in scratch, never in `data/`.
