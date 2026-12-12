@@ -110,3 +110,15 @@ def test_flag_default_off(monkeypatch):
 def test_is_ink_only_names_the_chord_ring():
     assert SEH.is_ink_only({"source": SEH.CHORD_RING_SOURCE})
     assert not SEH.is_ink_only({"source": "detector"})
+
+
+GAPS = [c for c in NEVER if c[0]["name"].startswith(("p12_1267_864_gap", "p13_2185_742_gap"))]
+
+
+@pytest.mark.parametrize("m,b", GAPS, ids=[c[0]["name"] for c in GAPS])
+def test_a_gap_against_a_line_fails_without_the_guard(m, b, monkeypatch):
+    """The page read's one wrong pitch (p12: the white between the staff line, the stem and a head ON the line, read as a head in
+    the space above) and a gap under a head: refused by `closed_by_a_line_alone`, taken without it -- the control can fail."""
+    assert not _at_target(m, _on(m, b))
+    monkeypatch.setattr(SEH, "closed_by_a_line_alone", lambda *a, **k: None)
+    assert _at_target(m, _on(m, b))

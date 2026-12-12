@@ -642,7 +642,8 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
 # whose white inside leans with the head. So beside a boxed head, along the stem its ink runs on, every further ring whose white leans
 # like a half note's, a staff step or more from the boxed head, on that same stem by ink, is a head. The box only says where to look.
 # NEVER: a natural's or sharp's box (its white stands upright), a letter or a digit (round white, no stem through a boxed head), a clef's
-# inside, a whole rest (no white), a head already boxed (any reader, any staff). The ink alone read it: ADJUDICATE holds it GUESSED.
+# inside, a whole rest (no white), a head already boxed (any reader, any staff), the gap a head leaves against a staff line (a white
+# closed on one side by the line alone, open paper beyond it: `closed_by_a_line_alone`). The ink alone read it: ADJUDICATE holds it GUESSED.
 # WHAT WOULD FALSIFY IT: Sean judging the blue heads it adds as not heads (the page read's look found 5 of 40 rings on p8/12/13 to be
 # the white between a stem, a beam or tie and a staff line; those are the cost of the rule as built).
 
@@ -740,6 +741,57 @@ def stem_through(page_binary: Any, ring: Sequence[float], ring_y: float, head_y:
     return None
 
 
+#: a staff line between a white and the paper beyond: at most this thick (staff spaces) ...
+CHORD_LINE_ALONE_SP = 0.4
+#: ... and a row of ink at least this long (staff spaces) is a staff or ledger line, never a head's outline
+CHORD_LINE_RUN_SP = 2.0
+
+
+def closed_by_a_line_alone(page_binary: Any, white: Dict[str, Any], space_px: float) -> Optional[str]:
+    """Pure (ROADMAP 2.444): 'up' / 'down' where the white is closed on that side ONLY by a staff (or ledger) line with open paper
+    beyond it -- the gap a head leaves against a line (between the line, the stem and the head's own edge), never a head's inside;
+    None where the white is closed by a head's outline both ways (a ring a line crosses has the ring's other half beyond the line,
+    small and closed, never open paper). Measured at the white's centre column."""
+    import numpy as np
+    from scipy import ndimage
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    sp = float(space_px)
+    x0, y0, x1, y1 = (int(v) for v in white["box"])
+    cx = int(round(float(white["cx"])))
+    if not (0 <= cx < W):
+        return None
+    ys = [y for y in range(max(0, y0), min(H, y1)) if b[y, cx] != 0]
+    if not ys:
+        return None
+    r = int(round(0.8 * sp))
+    for name, d, edge in (("up", -1, min(ys) - 1), ("down", 1, max(ys) + 1)):
+        y, n = edge, 0
+        while 0 <= y < H and b[y, cx] == 0:
+            n += 1
+            y += d
+        if not (0 <= y < H) or n == 0 or n > CHORD_LINE_ALONE_SP * sp:
+            continue
+        row = b[edge] == 0
+        a = z = cx
+        while a > 0 and row[a - 1]:
+            a -= 1
+        while z < W - 1 and row[z + 1]:
+            z += 1
+        if z - a + 1 < CHORD_LINE_RUN_SP * sp:
+            continue
+        wy0, wx0 = max(0, y - r), max(0, cx - r)
+        win = b[wy0:y + r + 1, wx0:cx + r + 1] != 0
+        lab, _n = ndimage.label(win)
+        i = lab[y - wy0, cx - wx0]
+        if i == 0:
+            continue
+        yy, xx = np.nonzero(lab == i)
+        if yy.min() == 0 or xx.min() == 0 or yy.max() == win.shape[0] - 1 or xx.max() == win.shape[1] - 1:
+            return name
+    return None
+
+
 def chord_rings_beside_head(page_binary: Any, head_box: Sequence[float], space_px: float, seen: Sequence[Sequence[float]],
                             foreign_boxes: Sequence[Sequence[float]], slit_fn: Any, window_fn: Any = None) -> List[Dict[str, Any]]:
     """Pure (ROADMAP 2.444): the hollow heads of `head_box`'s chord that no box in `seen` (page px, every head already boxed on the
@@ -758,6 +810,8 @@ def chord_rings_beside_head(page_binary: Any, head_box: Sequence[float], space_p
         ring = (w["cx"] - 0.5 * HEAD_WIDTH_SPACES * sp, w["cy"] - 0.5 * HEAD_HEIGHT_SPACES * sp,
                 w["cx"] + 0.5 * HEAD_WIDTH_SPACES * sp, w["cy"] + 0.5 * HEAD_HEIGHT_SPACES * sp)
         if any(_share_inside(ring, h) >= CHORD_SEEN_SHARE for h in list(seen) + [r["rim_box"] for r in out]):
+            continue
+        if closed_by_a_line_alone(page_binary, w, sp) is not None:
             continue
         stem = stem_through(page_binary, ring, w["cy"], hy, sp)
         if stem is None:
