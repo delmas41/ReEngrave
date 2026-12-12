@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-11 -- ROADMAP 2.428 (`OMR_KEY_READ_BEFORE_FILL`) landed ON
+
+STAGED ADJUDICATE (`key_kind_slots.place_enabled`, `read_by_place`; `header._staff_reading`, `header.adjudicate_key_signature`). Sean "Yes" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A key is read by where its signs stand in the fixed order (the last names the count); a header-ink raise stands only where the page's other printings agree. Litolff p2/p4 42 notes and Brahms p0/p1 145 notes blue to plain, nothing else moved, judged right->wrong 0. Sharp keys not read. FINDINGS: benchmarks/key-read-before-fill-2026-12.
+
 ## 2026-12-11 -- ROADMAP 2.423 (`OMR_BEAM_JOINS_STEMS`) landed ON
 
 STAGED GATHER (`beam_ink.joins_rule_enabled`, `beam_ink._not_a_beam`). Sean "Yes" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A beam joins stems: band ink at a stem's tip that joins no second stem, in front or behind, is not a beam and never sets that note's value. Lane read (Litolff p2/p4, Brahms p11/p15, `benchmarks/beams-on-the-page-2026-12/FINDINGS.md`): 3 notes newly written, 2 slashed dotted quarters on Brahms p11 now dotted quarters not dotted 16ths, 3 notes blue to plain, Brahms red bars 31->30, Litolff 38->38, judged right->wrong 0; not read on other pages. Test now pins default ON.

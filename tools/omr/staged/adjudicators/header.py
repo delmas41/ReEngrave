@@ -439,7 +439,31 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
 
     marks = tuple(m for m in ev.rows(Q.KEYSIG_MARKER, subject=subject)
                  if not _keysig_marker_glyph_refused(ev, subject, m))
-    fifths, reason, detail = _marker_run(marks, _cell0_space(ev, subject), clef.value)
+    space0 = _cell0_space(ev, subject)
+    fifths, reason, detail = _marker_run(marks, space0, clef.value)
+
+    # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default ON): the signs the detector boxed, read by WHERE they stand -- the first is the
+    # key's first sign, a later one is the k-th where it stands k-1 slots right at the k-th sign's step, and the last one names the count
+    # (`key_kind_slots.read_by_place`). It only RAISES a one-kind run's count, or reads the kind of a run the boxes' labels left natural / mixed;
+    # never lowers, never reads a staff with no box. `key_before_raise` keeps the value before the header-ink / slot raises below, so
+    # `adjudicate_key_signature` can check it where a raise disagrees with the page's other printings.
+    place_on = _key_kind_slots.place_enabled()
+    if place_on and marks:
+        ko_row = _key_kind_slots.key_object_row(ev.rows(Q.CLAIMED_AREA, subject=subject)) or {}
+        ko0 = ko_row.get("ko") or {}
+        place = _key_kind_slots.read_by_place(marks, clef.value, space0, ko0.get("pitch_spaces"), ko0.get("system_count"))
+        pf = place.get("fifths")
+        if pf is None:
+            detail = dict(detail, place_why=place["why"])
+        elif fifths is None and reason in ("natural_markers", "mixed_marker_kinds"):
+            detail = dict(detail, place_replaces=reason, place_places=place["places"])
+            fifths, reason = int(pf), "markers"
+        elif fifths is not None and reason == "markers" and (int(fifths) < 0) == (pf < 0) and abs(pf) > abs(int(fifths)):
+            detail = dict(detail, place_raised_from=abs(int(fifths)), place_places=place["places"])
+            fifths = int(pf)
+        else:
+            detail = dict(detail, place_why="agrees_or_not_more")
+    before_raise = fifths
 
     # ⚠️ ROADMAP 2.256 (flag `OMR_KEY_HEADER_INK`, default ON since 2026-11-03): the detector boxed 1-2 of three crushed flats; GATHER's key object had
     # already read the header ink (raster pieces + boxes) and filed its own slot count for this staff. It only RAISES a clean one-kind run
@@ -483,6 +507,9 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
             detail = dict(detail, slots_kind_stands_down=s_fifths)
         else:
             detail = dict(detail, slots_why="agrees_or_not_more")
+
+    if place_on and before_raise is not None and fifths is not None and int(fifths) != int(before_raise):
+        detail = dict(detail, key_before_raise=int(before_raise))
 
     if fifths is not None:
         # ⚠️ THE FITTERS BECOME CORROBORATION, AND A DISAGREEMENT IS RECORDED
@@ -1585,8 +1612,26 @@ def adjudicate_key_signature(ev: Evidence) -> Ruling:
     # exactly the readings this decision keeps — one projection, three callers,
     # and the part majority cannot drift from the staff verdict.
     checked = _system_checked(ev, None, reading)
-    if checked.value is None:
+    if checked.value is not None:
+        # ── the PART check (roadmap 2.9b) ───────────────────────────────────
+        checked = _part_checked(ev, None, checked)
+    if checked.value is not None:
         return checked
 
-    # ── the PART check (roadmap 2.9b) ───────────────────────────────────────
-    return _part_checked(ev, None, checked)
+    # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default ON): A RAISE STANDS ONLY WHERE THE PAGE'S OTHER PRINTINGS CONFIRM IT. The header-ink
+    # / slot raise counts the key object's pieces, and since 2.378 stage 4e (the key read before the time signature) a system that prints its
+    # meter at the start chains the meter's digits as a 4th and 5th "flat" (Brahms p0 6/8, p1 9/8: three flats read 4-5 on every staff, so the
+    # system's own count agrees with them). Where the raised count disagrees with the system or the document, the staff's own boxed signs -- the
+    # reading the raise was applied to -- are checked as read; they stand only if both checks agree with them. A raise that agrees is untouched.
+    before = (reading.detail or {}).get("key_before_raise")
+    if not _key_kind_slots.place_enabled() or before is None or int(before) == int(reading.value) \
+            or checked.reason not in ("disagrees_with_system", "disagrees_with_document", "disagrees_with_part"):
+        return checked
+    unraised = Ruling(value=int(before), reason=reading.reason, used=reading.used,
+                      detail=dict(reading.detail, raise_refused=checked.reason, raised_to=int(reading.value)))
+    again = _system_checked(ev, None, unraised)
+    if again.value is not None:
+        again = _part_checked(ev, None, again)
+    # an inert check (no read transposition, no part) confirms nothing: at least one of the two must have AGREED with the unraised count
+    confirmed = again.value is not None and ("system_peers" in again.detail or "agrees_with" in again.detail)
+    return again if confirmed else checked
