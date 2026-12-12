@@ -444,3 +444,162 @@ def stroke_claim(entry: Optional[Sequence[Any]]) -> Optional[str]:
         if len(x) >= 3 and x[1] == "decided" and x[2] in CLAIM_FAMILIES:
             return str(x[2])
     return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.438 -- A HOLLOW HEAD IS A HEAD: found by its ring of ink at its stem's end; the box (or the stem finder) only says where to look.
+#
+# Sean 2026-12-11 ("Themes 1 and 2", after the 2.435 scoreboard): ~72 of Litolff's 102 unread bars are hollow half notes, filed under
+# three refusal names (too_narrow / owned by another staff / narrowed). Traced from GATHER to the file on the 20261210-night record
+# (benchmarks/hollow-head-is-a-head-2026-12/FINDINGS.md), the detector drew no hollow box for them and the one reader that looks for a
+# head the detector missed -- this module's stem-end ink read -- lost them in two places, both built for a BLACK head:
+#   (1) THE STEM IS NEVER SEEN. A slanted Litolff half has thick walls; on the staff-erased cell its wall is a vertical run ~2 sp tall
+#       standing ~0.8 sp from the real stem, so the stem finder's accidental pair rule (`line_detection._drop_paired_strokes`) drops
+#       BOTH as a sharp's two strokes. 2.169 exempts a stroke that ends in a detected head -- and there is no head box, so nothing
+#       exempts it. The same for 2.155's cell-edge repair (a half against the barline of a narrow bar). No stem -> no orphan -> no look.
+#   (2) THE SEED SITS PAST THE HEAD. The seed is centred on the CV tip, where a black head is read; a hollow head's stem runs through
+#       its thick wall to the far rim (or into the line under it), so the seed lands half a space past the head, the trim's row window
+#       cuts the head's near half off, and the piece left reads FILLED and 0.8 x 0.4 sp. The box built on it is a black head a space
+#       too narrow, refused `too_narrow` at ADJUDICATE while the duration reader already reads it a half (`hollow_head_bare_stem`).
+#
+# THE RULE (flag `OMR_HOLLOW_HEAD_AT_STEM_END`, default OFF): at a stem end a hollow head is its RING OF INK -- one head-sized oval with
+# white inside, on the side the stem's direction gives (page-facts "Stems") -- wherever along the stem's last space it sits; and a
+# stroke the stem finder refused ONLY for want of a head box (the pair rule, the cell edge) is a stem where such a ring stands at its
+# end. Both take a HOLLOW read only: a filled blob at a refused stroke's end is what the pair rule exists for (a flat's filled bowl),
+# and a black head's tip read is left exactly as it was.
+# NEVER: a ring a whole rest, a letter (o, a, d, e), a tie end, a natural's box or the inside of a clef makes -- the read must be ONE
+# head (head_ink's size gates), wider than tall (`not_oval`), its stem-side edge at the stem (`stem_inside_the_ink`), and every
+# later claim (words, dynamics, clef/key, arcs, whole rests) still refuses the box at ADJUDICATE (`stem_end_ink_claimed`).
+# CONVENTION ASSUMED: a half note's head stands at its stem's end and its stem touches it (page-facts "Stems"; Sean 2026-10-09 "a
+# hollow note with nothing on the stem is always a half note"). WHAT WOULD FALSIFY IT: a ring read here that the print shows is a
+# natural's box, a letter or a clef's loop, or a head written a step off its staff step. NOT CONFIRMED beyond Litolff + Brahms.
+
+HOLLOW_AT_STEM_END_ENV = "OMR_HOLLOW_HEAD_AT_STEM_END"
+#: the stem finder's refusals a head box would have lifted (2.169's pair exemption, 2.155's `edge_head`): `line_detection.RUN_*` spellings
+REFUSED_FOR_WANT_OF_A_HEAD = ("PAIRED with a neighbour (the accidental rule)", "at a CELL EDGE (0.8 spaces)")
+#: how far back along the stem from its CV tip the seed is moved (staff spaces): a hollow head's centre is up to ~3/4 space inside the
+#: tip (its stem runs through the wall to the far rim and on into a line); never past one space, where `at_stem_end` stops
+RESEED_STEPS_SP = (0.25, 0.5, 0.75)
+
+
+def hollow_enabled() -> bool:
+    """`OMR_HOLLOW_HEAD_AT_STEM_END`, DEFAULT OFF (ROADMAP 2.438); an allow-list: only an explicit on-word turns it on."""
+    return os.environ.get(HOLLOW_AT_STEM_END_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+class RefusedStroke:
+    """A stroke the stem finder refused for want of a head box, shaped like a stem detection (canonical cell frame, `x/y/w/h`)."""
+    refused_for_want_of_a_head = True
+
+    def __init__(self, x: float, y: float, w: float, h: float, outcome: str):
+        self.x_canonical, self.y_canonical, self.width_canonical, self.height_canonical = float(x), float(y), float(w), float(h)
+        self.outcome = outcome
+
+
+def strokes_refused_for_want_of_a_head(candidates: Sequence[Any]) -> List[RefusedStroke]:
+    """Pure: the stem finder's candidates (`line_detection.VerticalRunCandidate`) refused only by the pair rule or the cell edge."""
+    return [RefusedStroke(c.x, c.y, c.w, c.h, c.outcome) for c in candidates or ()
+            if getattr(c, "outcome", None) in REFUSED_FOR_WANT_OF_A_HEAD]
+
+
+def _is_hollow_head(read: Optional[Dict[str, Any]]) -> bool:
+    return bool(read and read.get("head") and read.get("value") == "hollow")
+
+
+def _area(b: Optional[Sequence[float]]) -> float:
+    return 0.0 if not b else max(0.0, float(b[2]) - float(b[0])) * max(0.0, float(b[3]) - float(b[1]))
+
+
+#: a half note's white inside leans with its head (engraved heads tilt up to the right): an enclosed white whose long axis stands
+#: between these angles above the horizontal and is at least this much longer than wide. A natural's or sharp's enclosed white is an
+#: upright box (~90 or 0 degrees), a digit's or a letter's round (~1:1). Measured on 100 rings read in Litolff pp1-16 and judged on
+#: the print (benchmarks/hollow-head-is-a-head-2026-12): 57/64 real heads lean, 2/36 non-heads do. CONVENTION ASSUMED, NOT CONFIRMED.
+HOLE_LEAN_DEG = (10.0, 60.0)
+HOLE_ELONGATION = 1.6
+HOLE_MIN_WIDTH_SP = 0.25
+
+
+def enclosed_whites(page_binary: Any, box: Sequence[float], space_px: float) -> List[Dict[str, float]]:
+    """Pure: every white region enclosed by ink inside `box` (page px, 1 px margin) on the page raster -- never the line-erased
+    one, where a line through the head opens its inside to the paper. Each: area px, width/height sp, the long axis's angle above
+    the horizontal (degrees) and its elongation (long/short axis, second moments)."""
+    import math
+    import numpy as np
+    from scipy import ndimage
+    x0, y0, x1, y1 = (int(round(float(v))) for v in box)
+    x0, y0, x1, y1 = max(0, x0 - 1), max(0, y0 - 1), x1 + 1, y1 + 1
+    sub = np.asarray(page_binary)[y0:y1, x0:x1] != 0
+    if sub.size == 0:
+        return []
+    lab, n = ndimage.label(sub)                              # 4-connected white
+    H, W = sub.shape
+    sp = float(space_px)
+    out: List[Dict[str, float]] = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None or sl[0].start == 0 or sl[1].start == 0 or sl[0].stop >= H or sl[1].stop >= W:
+            continue                                         # touches the margin: open to the paper
+        ys, xs = np.nonzero(lab[sl] == i)
+        if len(xs) < 4:
+            continue
+        mx, my = xs.mean(), ys.mean()
+        mu20, mu02, mu11 = ((xs - mx) ** 2).mean(), ((ys - my) ** 2).mean(), ((xs - mx) * (ys - my)).mean()
+        ang = -0.5 * math.degrees(math.atan2(2 * mu11, mu20 - mu02))
+        d = math.sqrt(4 * mu11 ** 2 + (mu20 - mu02) ** 2)
+        l1, l2 = (mu20 + mu02) / 2 + d / 2, max((mu20 + mu02) / 2 - d / 2, 1e-6)
+        out.append(dict(area=float(len(xs)), width_sp=(sl[1].stop - sl[1].start) / sp,
+                        height_sp=(sl[0].stop - sl[0].start) / sp, angle_deg=ang, elongation=math.sqrt(l1 / l2)))
+    return sorted(out, key=lambda h: -h["area"])
+
+
+def inside_leans(page_binary: Any, box: Sequence[float], space_px: float) -> bool:
+    """Pure: the ring's white inside leans like a half note's head (`HOLE_*`); never true of an upright box or a round hole."""
+    lo, hi = HOLE_LEAN_DEG
+    return any(lo <= h["angle_deg"] <= hi and h["elongation"] >= HOLE_ELONGATION and h["width_sp"] >= HOLE_MIN_WIDTH_SP
+               for h in enclosed_whites(page_binary, box, space_px))
+
+
+def _ring_box(read: Dict[str, Any]) -> Sequence[float]:
+    return read.get("rim_box") or read["trimmed"]
+
+
+def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], end: str, space_px: float,
+                       foreign_boxes: Sequence[Sequence[float]], slit_fn: Any, window_fn: Any = None,
+                       tip: Optional[Dict[str, Any]] = None, tip_must_lean: bool = False) -> Dict[str, Any]:
+    """Pure: the head at `end` of a stem read for a hollow RING (ROADMAP 2.438). `tip` is `ink_head_at_end`'s read at the CV tip
+    (computed when None). A hollow head read at the tip is returned as it is. Otherwise the seed is moved back along the stem
+    (`RESEED_STEPS_SP`) and the largest HOLLOW one-head read whose centre still stands at this end of the REAL stem is returned, with
+    `reseeded_sp` and `tip_why` / `tip_value` on it -- where the tip read a head, only a ring holding that head's ink (the same head,
+    seen whole). Every re-seeded ring, and the tip's ring when `tip_must_lean` (a stroke the stem finder refused), must show a
+    white inside that LEANS like a half note's head (`inside_leans`). Anything else returns the tip read unchanged: a black head is
+    never re-read here."""
+    if tip is None:
+        tip = ink_head_at_end(page_binary, stem_page, end, space_px, foreign_boxes, slit_fn, window_fn)
+    if _is_hollow_head(tip) and (not tip_must_lean or inside_leans(page_binary, _ring_box(tip), space_px)):
+        return tip
+    x, yt, yb = stem_page
+    sp = float(space_px)
+    real = _PageStem(x, yt, yb)
+    best: Optional[Dict[str, Any]] = None
+    for k in RESEED_STEPS_SP:
+        d = k * sp
+        if yb - yt - d < 1.0 * sp:
+            break                                          # never walk a short stroke's whole length
+        shifted = (x, yt, yb - d) if end == "bottom" else (x, yt + d, yb)
+        r = ink_head_at_end(page_binary, shifted, end, sp, foreign_boxes, slit_fn, window_fn)
+        if not _is_hollow_head(r) or at_stem_end(r["trimmed"], real, sp) != end:
+            continue
+        if not inside_leans(page_binary, _ring_box(r), sp):
+            continue                                       # a natural's box, a digit's round: never a head's leaning inside
+        if tip.get("head") and tip.get("trimmed"):
+            tcx, tcy = _centre(tip["trimmed"])
+            rb = r["trimmed"]
+            if not (rb[0] <= tcx <= rb[2] and rb[1] <= tcy <= rb[3]):
+                continue                                   # another ring than the head the tip read
+        if best is None or _area(r.get("rim_box") or r["trimmed"]) > _area(best.get("rim_box") or best["trimmed"]):
+            best = dict(r, reseeded_sp=k)
+    if best is None:
+        if _is_hollow_head(tip) and tip_must_lean:
+            return dict(tip, head=False, why="inside_does_not_lean")
+        return tip
+    best.update(tip_why=tip.get("why"), tip_value=tip.get("value"), tip_head=bool(tip.get("head")))
+    return best

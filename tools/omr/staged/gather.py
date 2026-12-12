@@ -1255,7 +1255,8 @@ def gather_detector_views(log: Log, cells: Sequence[Any],
 
 def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, stems: Sequence[Any], existing: Sequence[Any],
                        kept: List[Dict[str, Any]], grid: Tuple[float, float],
-                       page_heads: Sequence[Sequence[float]] = (), home_of: Any = None) -> List[Dict[str, Any]]:
+                       page_heads: Sequence[Sequence[float]] = (), home_of: Any = None,
+                       n_finder_stems: Optional[int] = None, hollow: bool = False) -> List[Dict[str, Any]]:
     """lane-stem-end-head (flag `OMR_STEM_END_HEAD_INK`, default ON): every orphan stem end READ on the page raster GATHER holds
     (`pws.page.binary`; no new image pass) with `head_ink.read_head_ink`, and set beside the 0.05 re-run's `kept`, paired BY INK (round
     3): every re-run box is filed (`ink_verdict` agree where an ink head stands on it, else rerun_only); an ink head no re-run box holds
@@ -1291,6 +1292,14 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
         reads = {}
         for end in ("bottom", "top"):
             ink = SEH.ink_head_at_end(page_binary, stem_page, end, sp_page, foreign, head_interior_white, notehead_ink_under)
+            if hollow:
+                # ROADMAP 2.438: a hollow head is its ring wherever along the stem's last space it sits; a stroke the finder refused
+                # for want of a head box (index past the finder's own stems) is a stem only where such a ring stands at its end
+                refused_stroke = n_finder_stems is not None and si >= n_finder_stems
+                ink = SEH.hollow_head_at_end(page_binary, stem_page, end, sp_page, foreign, head_interior_white, notehead_ink_under,
+                                             tip=ink, tip_must_lean=refused_stroke)
+                if refused_stroke and ink["head"] and ink.get("value") != "hollow":
+                    ink = dict(ink, head=False, why="refused_stroke_needs_a_ring")
             if ink["head"]:
                 tb = ink["trimmed"]
                 claim = next((n for ob, n in others if SEH.same_ink(tb, ob)), None)
@@ -1403,19 +1412,29 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
         cell_key = cell_sub.to_key()
         frame = frame_cell(c.measure_index)
         existing = detections.get(cell_key) or []
+        # ROADMAP 2.438 (`OMR_HOLLOW_HEAD_AT_STEM_END`, default OFF): the stem finder's own record of what it refused (an append-only
+        # out-parameter: the accepted stems are unchanged), so a stroke refused only for want of a head box is looked at for a RING
+        hollow = SEH.ink_enabled() and SEH.hollow_enabled()
+        cands: Optional[List[Any]] = [] if hollow else None
         try:
-            stems = (detect_lines(c, candidates_out=None, noteheads=None, stem_finder=staged_stem_finder()) or {}).get("stems") or []
+            stems = (detect_lines(c, candidates_out=cands, noteheads=None, stem_finder=staged_stem_finder()) or {}).get("stems") or []
         except Exception as exc:                                  # noqa: BLE001
             log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame,
                         reason=ABSTAIN.READER_UNAVAILABLE, error=type(exc).__name__)
             continue
-        if not stems:
-            continue
         heads = [SEH._box(d) for d in existing if SEH.is_head(d.smufl_name)]
-        if not any(SEH.is_orphan(s, heads, 2.0 * grid[1]) for s in stems):
+        # the taller stroke first: of a stem and the head's own wall paired with it, the stem reads the ring and the wall is the same ink
+        extra = sorted(SEH.strokes_refused_for_want_of_a_head(cands), key=lambda s: -s.height_canonical) if hollow else []
+        extra = [s for s in extra if SEH.is_orphan(s, heads, 2.0 * grid[1])]
+        stems_orphaned = any(SEH.is_orphan(s, heads, 2.0 * grid[1]) for s in stems)
+        if not stems_orphaned and not extra:
             continue
-        rerun = _rescue_detect(detector, c, SEH.FLOOR, imgsz)
-        kept, refused, n_orph = SEH.candidates_for_cell(stems, existing, rerun, grid)
+        pool = list(stems) + list(extra)                          # the ink read's strokes; the re-run reads `stems` only, as before
+        if stems_orphaned:
+            rerun = _rescue_detect(detector, c, SEH.FLOOR, imgsz)
+            kept, refused, n_orph = SEH.candidates_for_cell(stems, existing, rerun, grid)
+        else:
+            kept, refused, n_orph = [], [], 0
         for rf in refused:
             d = rf["det"]
             log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
@@ -1432,13 +1451,13 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
                         pb = _page_box(c2, d2)
                         if pb is not None:
                             page_heads.append(pb)
-            kept = _stem_end_head_ink(log, pws, c, cell_sub, frame, stems, existing, kept, grid, page_heads,
-                                      home_of=_staff_home_finder(pws, cells, local, p))
+            kept = _stem_end_head_ink(log, pws, c, cell_sub, frame, pool, existing, kept, grid, page_heads,
+                                      home_of=_staff_home_finder(pws, cells, local, p), n_finder_stems=len(stems), hollow=hollow)
         if not kept:
             continue
         for k, kb in enumerate(kept):
             d = kb["det"]
-            s = stems[kb["stem_index"]]
+            s = pool[kb["stem_index"]]
             tc = kb.get("cell") or c                              # round 2: an ink-only head filed on the staff that holds it
             tkey = local.get(tc.staff_index)
             tcell_key = R.cell(p, tkey[0], tkey[1], tc.measure_index).to_key()
@@ -1456,6 +1475,11 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
                                   ink_fill=kb["ink"].get("value"), ink_extent_sp=kb["ink"].get("extent_sp"),
                                   ink_far_side_sp=kb["ink"].get("far_side_sp"), ink_why=kb["ink"].get("why"),
                                   ink_rim_box=kb["ink"].get("rim_box"), ink_rim_rescued=bool(kb["ink"].get("rim_rescued")))
+                if kb["ink"].get("reseeded_sp") is not None:      # ROADMAP 2.438: the ring read with the seed moved back along the stem
+                    box_detail.update(hollow_reseeded_sp=kb["ink"]["reseeded_sp"], hollow_tip_fill=kb["ink"].get("tip_value"),
+                                      hollow_tip_why=kb["ink"].get("tip_why"))
+            if getattr(s, "refused_for_want_of_a_head", False):   # ROADMAP 2.438: a stroke the finder refused, a stem by its ring
+                box_detail.update(stem_refused_by=s.outcome)
             if tc is not c:
                 box_detail.update(read_in_cell=kb.get("read_in_cell"), stem_frame="read_in_cell")
             page_box = _page_box(tc, d)
