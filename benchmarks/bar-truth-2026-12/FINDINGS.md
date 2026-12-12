@@ -130,8 +130,8 @@ and staccato are not written at all (12 and 10 on this page). Where the wrong on
 
 **My filled reading** (the pre-fill on the tiles): pitch 519 / 7 / 1, values 523 / 3 / 1, rests 233 / 1 / 4, ties
 70 / 0 / 1, dynamics 77 / 8 / 9. Of the 57 notes and rests I added or changed, 54 were right and 3 wrong (Cl 18's
-two chords a third high, Vc 18's lower voice). Of 352 bars Sean answered about 300 with "correct", most of the rest
-for marks; reading every bar before sending is what made a 352-bar page answerable in about an hour of his time.
+two chords a third high, Vc 18's lower voice). Of the 342 bars answered on the filled sheets, 290 were exactly as sent (notes and marks) and 315 had
+the notes exactly as sent; most of his corrections were marks.
 **Process lesson:** the program's wrong pitches come in runs from ONE upstream miss (a rest, an accidental in force,
 the edge of the system) -- score by place, and read the first wrong mark in a bar before the rest. **Open:** the
 quadruple stop in Vl I 21 (three black heads under a hollow G on one stem) is scored as written here; how to encode
