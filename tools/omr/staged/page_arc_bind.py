@@ -95,6 +95,60 @@ def end_at_stem_ink_enabled() -> bool:
     return _flag_on(ENV_END_AT_STEM_INK)
 
 
+# ── ROADMAP 2.424: A TIE OR SLUR ENDS ON THE NOTE ITS INK TOUCHES, EVEN PAST THE MIDDLE OF THE HEAD ──────────────────────────────────────────────
+#
+# THE RULE (ours, a musician's words; page-facts "an arc often stops short of its note; it binds to the CLOSEST note", Sean 2026-11-05, and CLAUDE s4
+# "joining and separating go by ink", Sean 2026-11-18): where a tie or slur's ink touches one note -- its head or its stem -- the arc ends on that
+# note, however far the end stands past the middle of the head (a slur drawn on the stem side ends at the stem, three or four spaces from the head).
+# NEVER: an end already bound is moved; an end whose ink touches two notes, or none, or only a chord member nobody read, is bound; an arc the old
+# detector-box path already writes is replaced (a run one of whose witnessing boxes the old path writes is left to it); an end with nothing of its
+# staff beyond it is taken from 2.422's system-edge rule.
+#
+# THE CAUSE (2.424, 20261210-night, Litolff p4/p10/p11/p16 + Brahms p19, the binder's own inputs replayed): `end_far_beyond_head` is decided from
+# the head box's CENTRE (`END_BEYOND_HEAD_SPACES`); 2.369 r2 (b) asks such an end again by the ink it reaches -- but only on a run NO detector box
+# witnesses (`ink_ends`), because on a witnessed run it moved or withdrew the arc the old path wrote (Litolff p9 run 8, p5 run 58). On a witnessed
+# run whose boxes the old path does NOT write, the refusal stands although the end's ink touches the note's stem (0.06-0.9 sp): nothing is written.
+ENV_END_TOUCHES_ITS_NOTE = "OMR_ARC_END_TOUCHES_ITS_NOTE"
+
+
+def end_touches_its_note_enabled() -> bool:
+    """`OMR_ARC_END_TOUCHES_ITS_NOTE` (ROADMAP 2.424), default OFF."""
+    return _on(ENV_END_TOUCHES_ITS_NOTE)
+
+
+def touches_one_note(key: str, heads: Sequence[Dict[str, Any]], d: Dict[str, Any], side: str, sp: float,
+                     usable: Any = None, curve: Optional[str] = None,
+                     unread: Optional[Sequence[Dict[str, Any]]] = None) -> Optional[Tuple[float, Optional[str], Optional[str]]]:
+    """ROADMAP 2.424: the end's ink touches the note whose head box is `key` -- the head's or its stem's ink within `INK_REACH_SPACES` (2.338's measured
+    cut), a READ note (never `unread_member`) -- and no other note of the staff: every other note's head and stem ink stands beyond the cut AND at least the
+    binder's own `BIND_COLUMN_MARGIN_SPACES` farther. A chord whose member on the arc's own side (`curve`: a cap's notes are its top members, a cup's its
+    bottom ones -- page-facts, an arc is OVER its notes) is head-shaped ink nobody read (`unread`, the binder's own) touches a note nobody read: None
+    (measured, Litolff p10 staff 1/0: a cup at the stem ends of two-note chords whose lower heads were not read bound the TOP heads). Returns `ink_reach`'s
+    `(gap, how, member)` or None."""
+    from . import arc_claim as AC
+    pts = _end_points(d, side)
+    r = ink_reach(key, heads, pts, sp, usable)
+    if r[0] > INK_REACH_SPACES or r[1] not in ("head", "stem"):
+        return None
+    ok = usable or (lambda _k: True)
+    by = {h["key"]: h for h in heads if not h.get("tip")}
+    hd = by.get(key)
+    if hd is None:
+        return None
+    for u in unread or ():
+        if u.get("other_staff") or u.get("header") or abs(float(u["cx"]) - hd["cx"]) > AC.BIND_COLUMN_DX_WIDTHS * max(float(u.get("w") or 0.0), hd["w"]):
+            continue
+        if curve not in ("above", "below") or (curve == "above" and float(u["cy"]) < hd["cy"]) or (curve == "below" and float(u["cy"]) > hd["cy"]):
+            return None
+    for k, h in by.items():
+        if abs(h["cx"] - hd["cx"]) <= AC.BIND_COLUMN_DX_WIDTHS * max(h["w"], hd["w"]) or not ok(k):
+            continue          # the note's own column (`ink_reach` measured it); a note nobody read is the unread-ink guard's, not this one's
+        o = ink_reach(k, heads, pts, sp, usable)
+        if o[0] <= INK_REACH_SPACES or o[0] - r[0] < AC.BIND_COLUMN_MARGIN_SPACES:
+            return None
+    return r
+
+
 def far_end_by_ink() -> bool:
     """The `end_far_beyond_head` refusal asked again by the ink the end reaches: 2.338's flag or this one."""
     return end_by_ink_enabled() or end_at_stem_ink_enabled()
@@ -661,12 +715,15 @@ def far_side_ends(b: Dict[str, Any], d: Dict[str, Any], box_of: Any) -> List[str
     return far
 
 
-def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None, ink_ends: bool = True):
+def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Optional[Dict[Any, Tuple[float, float]]] = None, ink_ends: bool = True,
+                   old_arc_written: bool = True):
     """The `binder` `ownership._page_binding(page_run=...)` takes. Each end binds by Sean's rule (2026-11-15; `arc_claim._bind_end_by_rule`, ROADMAP 2.305 r6): the CLOSEST
     usable note of the staff, measured from where the ink ends, in either direction and with no reach number; two columns about equally near abstain; head-shaped ink no
     reader has read standing at the end at least about as near -> `unread_ink_at_end`; the half of an arc (`others`: the facing ends of the staff's other runs) stays
     unbound. An end with NO usable head ahead of it anywhere on the staff is the SYSTEM'S EDGE, whatever stands behind it: the arc may run on to the next system, so it is
-    not ended at the last note (`{"edge": True}`; EXPORT may join it). `cells` is no longer read (r2's own-bar window retired by r6); kept for the caller's signature."""
+    not ended at the last note (`{"edge": True}`; EXPORT may join it). `cells` is no longer read (r2's own-bar window retired by r6); kept for the caller's signature.
+    `old_arc_written` (ROADMAP 2.424, the caller's): a box witnessing this run is one the old detector-box path writes -- `touches_one_note` then never acts
+    (default True: a caller that does not say is never acted on)."""
     from . import arc_claim as AC
     from .arcs_system import ANCHOR_DY_SPACES, ANCHOR_IN_SPACES, ANCHOR_OUT_SPACES
 
@@ -770,10 +827,21 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                         b[s_] = dict(b[s_], by_ink=True, reach_spaces=round(reach[0], 3), reached=reach[1], reached_member=reach[2], was="end_far_beyond_head",
                                      beyond_spaces=round(beyond, 3))
                     else:
-                        b[s_] = {"unbound": "end_far_beyond_head", "candidates": [hd["key"]], "margin_spaces": round(END_BEYOND_HEAD_SPACES - beyond, 3)}
-                        if reach is not None:
-                            b[s_]["reach_spaces"] = round(reach[0], 3) if reach[0] != float("inf") else None
-                        continue
+                        # ROADMAP 2.424 (`OMR_ARC_END_TOUCHES_ITS_NOTE`; the rule above `touches_one_note`): the refusal asked once more by the ink the end
+                        # TOUCHES -- one read note's head or stem and no other -- on the runs 2.369 r2 (b) leaves out: a witnessed run whose boxes the old
+                        # path does not write. Never an end that is the system's edge by 2.422's rule (nothing of its staff beyond it).
+                        touch = None
+                        if end_touches_its_note_enabled() and not old_arc_written and not (by_ink or far_ink) \
+                                and not (piece_at_system_edge_enabled() and nothing_beyond(ex, sgn, heads, usable, unread, sp)):
+                            touch = touches_one_note(hd["key"], heads, d, s_, sp, usable, side, unread)
+                        if touch is not None:
+                            b[s_] = dict(b[s_], by_ink=True, touches=True, reach_spaces=round(touch[0], 3), reached=touch[1], reached_member=touch[2],
+                                         was="end_far_beyond_head", beyond_spaces=round(beyond, 3))
+                        else:
+                            b[s_] = {"unbound": "end_far_beyond_head", "candidates": [hd["key"]], "margin_spaces": round(END_BEYOND_HEAD_SPACES - beyond, 3)}
+                            if reach is not None:
+                                b[s_]["reach_spaces"] = round(reach[0], 3) if reach[0] != float("inf") else None
+                            continue
                 # ROADMAP 2.305 (page-facts: an arc is OVER its notes -- a cap stands above the heads it joins, a cup below): the head stands on the arc's FAR side of
                 # its end, as far as `END_BEYOND_HEAD_SPACES` (r2's own number, only declines): the ink is not this head's arc (Litolff p5 run 99: a cap over the lower
                 # staff bound to the upper staff's heads 5 sp above its ends). A stem tip, which stands on the far side by design, is exempt.
