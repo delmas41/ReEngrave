@@ -155,6 +155,33 @@ HEADER_AREA_OWNERS = ("clef", "key_signature", "meter", "leading_column")
 NOT_ARC_SKIP = ("staff", "slur", "tie", "brace", "bracket", "barline", "arpeggiato", "systemicBarline")
 CLAIM_OWNERS = ("meter", "clef", "key_signature", "leading_column", "word", "bracket")
 
+# ── ROADMAP 2.429: AN ARC'S TIP THAT RUNS ALONG A STAFF LINE STILL REACHES ITS NOTE ──────────────────────────────────────────────────────────────
+#
+# THE RULE (ours, in a musician's words; Sean 2026-12-11 "Yes" to the row): where an arc's tip runs into a staff line, follow it on the printed page --
+# through the line or along it -- to the stem or head it meets. NEVER over blank paper; never past a barline; never on a staff line alone: the tip is
+# followed only where its ink is seen -- off the line, kept by the staff-line eraser beside the line, or thicker than the line in two columns running --
+# and a stretch of bare line is crossed only where the tip's ink comes out again beyond it. Where the tip meets no mark, nothing is filed.
+# THE CAUSE (2.424's probe, Litolff p4/p10/p11/p16): the reader runs on the staff-ERASED page; a slur's thin tail that crosses or lies in a staff line at a
+# shallow angle is erased with the line for up to about one space, the tracker's straight-line bridge does not follow the tail's curl into the stem,
+# and the run stops 1-3 spaces short of its note ("end_far_beyond_head"). The binder measures the ink's reach from where GATHER left it.
+# WHAT IT CHANGES: the run's points and `ends` (where the traced ink stops) only; `core_ends` (where the tracked arc stops) are untouched, so the binder's
+# choice of note is unchanged and only its ink-reach test sees the tip. Prior work: r4's `ERASED_EXT` (a tangent through an erased band, OFF: it ran into
+# the next arc's tail and a clef) -- here a tip is filed only where it MEETS a mark, and a claimed mark's area stops it.
+# CONVENTION ASSUMED / WHAT WOULD FALSIFY / NOT CONFIRMED: page-facts "where a slur crosses a stem, a barline or a letter, the crossing belongs to BOTH"
+# (Sean 2026-12-01) -- the ink in the line is the line's AND the arc's. Falsified by a tip followed into a mark it does not end at (crops,
+# benchmarks/arcs-not-written-2026-12/FINDINGS.md 2.429). The lengths below are measurements on Litolff (cut-offs), not conventions.
+ENV_TIP_ALONG_LINE = "OMR_ARC_TIP_ALONG_LINE"
+TIP_MAX_SP = 4.0          # the farthest a tip is followed
+TIP_TOL_SP = 0.35         # the tip's ink lies this close to its own path (the run's end tangent, then the tip's own points)
+TIP_ALONE_SP = 1.0        # the longest stretch of bare line crossed where the tip's ink comes out again beyond it (measured: a shallow crossing hides 7-16 px, 0.45-1.0 sp)
+TIP_HOLE_PX = 2           # a gap in the unerased ink wider than this is paper
+TIP_SLOPE_SP = 1.0        # the stretch of the tip's own points its path is read from
+
+
+def tip_along_line_enabled() -> bool:
+    """`OMR_ARC_TIP_ALONG_LINE` (ROADMAP 2.429), default OFF (allow-list)."""
+    return os.environ.get(ENV_TIP_ALONG_LINE, "").strip().lower() in ("1", "true", "yes", "on")
+
 
 def enabled() -> bool:
     """`OMR_PAGE_ARCS` (ROADMAP 2.274 step 1), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
@@ -392,6 +419,134 @@ def _extend_through_claims(t: Dict[str, Any], raw_cols: List[List[Tuple[int, int
     if not out["left"] and not out["right"]:
         return t
     return dict(pts=out["left"][::-1] + p + out["right"], gaps=list(t.get("gaps", [])) + egaps)
+
+
+def _ink_runs_of(col: np.ndarray) -> List[Tuple[int, int]]:
+    d = np.diff(np.concatenate([[0], col.astype(np.int8), [0]]))
+    return list(zip(np.flatnonzero(d == 1).tolist(), np.flatnonzero(d == -1).tolist()))
+
+
+def _line_band_at(model: Sequence[Dict[str, Any]], x: int, a: int, b: int) -> Optional[Tuple[float, float]]:
+    """The band (top, bottom) of the staff line the ink run rows [a, b) of column x lies on, by the line's own local centre and thickness (`line_model`)."""
+    for m in model:
+        if not m["have"][x]:
+            continue
+        lo, hi = float(m["c"][x] - m["t"][x] / 2.0), float(m["c"][x] + m["t"][x] / 2.0)
+        if a <= hi + 0.5 and b - 1 >= lo - 0.5:
+            return lo, hi
+    return None
+
+
+def follow_tip(pts: Sequence[Sequence[float]], side: str, raw: np.ndarray, kept: np.ndarray, model: Sequence[Dict[str, Any]], sp: float,
+               blank: Optional[np.ndarray] = None) -> Tuple[List[Tuple[float, float, float]], str]:
+    """ROADMAP 2.429 (rule above `ENV_TIP_ALONG_LINE`): from the run's `side` end, the tip's ink on the UNERASED page, column by column, until it meets a mark.
+    `pts` = the run's (x, y, thickness) left to right; `raw` = the unerased page's ink, `kept` = the ink the staff-line eraser kept (`Assembly.canvas`),
+    `blank` = what claims before an arc (all in one frame); `model` = `line_model`. Returns `(points, why)`: the tip's points outward up to the last
+    column where its ink is seen -- only when `why` is `mark` (the tip met a stem's or a head's ink: tall ink the eraser kept) or `mark_area` (its path
+    enters a mark that claims before an arc); every other `why` (`not_at_line`, `end_in_a_mark`, `paper`, `barline`, `line_alone`, `too_far`) files nothing."""
+    H, W = raw.shape
+    seq = list(pts) if side == "right" else list(pts)[::-1]
+    step = 1 if side == "right" else -1
+    x0, y0 = float(seq[-1][0]), float(seq[-1][1])
+    ex, ey = int(round(x0)), int(round(y0))
+    if not (0 <= ex < W and 0 <= ey < H):
+        return [], "not_at_line"
+    if blank is not None and blank[ey, ex]:
+        return [], "end_in_a_mark"          # the end was already carried into a mark that claims before an arc
+    at = [(a, b) for a, b in _ink_runs_of(raw[:, ex]) if a - 1 <= y0 <= b]
+    if not at or _line_band_at(model, ex, *at[0]) is None:
+        return [], "not_at_line"
+    sel = [(float(q[0]), float(q[1])) for q in seq if abs(float(q[0]) - x0) <= TIP_SLOPE_SP * sp]
+    slope = float(np.polyfit([a for a, _ in sel], [b for _, b in sel], 1)[0]) if len(sel) >= 3 and np.ptp([a for a, _ in sel]) > 1 else 0.0
+    slope = float(np.clip(slope, -1.0, 1.0))
+    th = float(np.median([float(q[2]) for q in pts]))
+    tol = TIP_TOL_SP * sp
+    emin = max(2.0, LINE_EXCESS_SP * sp)
+    seen: List[Tuple[float, float]] = [(x0, y0)]          # the columns where the tip's own ink is seen
+    path: List[Tuple[float, float, str]] = []           # (x, y, kind): `o` off the line, `k` kept by the eraser, `x` thicker than the line, `x?` one column of it, `a` bare line
+
+    def done(why: str) -> Tuple[List[Tuple[float, float, float]], str]:
+        last = max([i for i, p in enumerate(path) if p[2] in ("o", "k", "x")], default=-1)
+        return [(float(p[0]), float(p[1]), th) for p in path[:last + 1]], why
+
+    alone = hole = 0
+    x = ex + step
+    while abs(x - x0) <= TIP_MAX_SP * sp and 0 <= x < W:
+        pred = seen[-1][1] + slope * (x - seen[-1][0])
+        py = int(round(pred))
+        if not (0 <= py < H):
+            return [], "paper"
+        if blank is not None and blank[py, x]:
+            return done("mark_area")
+        lo = max(0, int(pred - 1.5 * sp))
+        near = sorted((max(0.0, a + lo - pred, pred - (b + lo - 1)), a + lo, b + lo) for a, b in _ink_runs_of(raw[lo:min(H, int(pred + 1.5 * sp)), x]))
+        if not near or near[0][0] > tol:
+            hole += 1
+            if hole > TIP_HOLE_PX:
+                return [], "paper"
+            x += step
+            continue
+        hole = 0
+        _, a, b = near[0]
+        bd = _line_band_at(model, x, a, b)
+        own = (b - a) - ((min(b - 1, bd[1]) - max(a, bd[0]) + 1) if bd is not None else 0)          # the run's height, the line's own band taken out
+        if own > RUN_MAX_SP * sp:
+            if kept[a:b, x].sum() >= 0.5 * own:
+                return done("mark")          # a stem or a head: tall ink the eraser kept
+            return [], "barline"          # tall ink the barline carve took: never past a barline
+        kind, yy = "a", pred
+        if bd is None:
+            kind, yy = "o", (a + b - 1) / 2.0
+        else:
+            kp = a + np.flatnonzero(kept[a:b, x])
+            kp = kp[(kp < bd[0] - 0.5) | (kp > bd[1] + 0.5)]          # ink the eraser kept beside the line's own band
+            if len(kp):
+                kind, yy = "k", float(np.mean(kp))
+            else:
+                up, dn = bd[0] - a, (b - 1) - bd[1]
+                if max(up, dn) >= emin:
+                    kind, yy = "x", ((a + bd[0]) / 2.0 if up >= dn else (bd[1] + b - 1) / 2.0)
+                else:
+                    yy = min(max(pred, bd[0]), bd[1])
+        if kind != "a" and abs(yy - pred) > tol:
+            kind, yy = "a", pred
+        if kind == "x":
+            # thicker than the line in ONE column is the line's own ragged edge (measured, bare Litolff lines: 0.3% of columns, 1581 of 1630 such stretches
+            # one column long); two columns running is ink
+            if path and path[-1][2] == "x?":
+                path[-1] = (path[-1][0], path[-1][1], "x")
+                seen.append((path[-1][0], path[-1][1]))
+            elif not (path and path[-1][2] == "x"):
+                kind = "x?"
+        if kind in ("o", "k", "x"):
+            alone = 0
+            seen.append((float(x), float(yy)))
+            s2 = [(p, q) for p, q in seen if abs(p - x) <= TIP_SLOPE_SP * sp]
+            if len(s2) >= 4 and np.ptp([p for p, _ in s2]) > 2:
+                slope = float(np.clip(np.polyfit([p for p, _ in s2], [q for _, q in s2], 1)[0], -1.0, 1.0))
+        else:
+            alone += 1
+            if alone > TIP_ALONE_SP * sp:
+                return [], "line_alone"
+        path.append((float(x), float(yy), kind))
+        x += step
+    return [], "too_far"
+
+
+def _tip_along_line(t: Dict[str, Any], raw: np.ndarray, kept: np.ndarray, model: Sequence[Dict[str, Any]], sp: float, blank: Optional[np.ndarray],
+                    why: Dict[str, int]) -> Dict[str, Any]:
+    """Both ends of one accepted run (`follow_tip`); the run's points carried on where a tip met a mark. `tip` = spaces added (left, right)."""
+    p = list(t["pts"])
+    added = [0.0, 0.0]
+    for i, side in enumerate(("left", "right")):
+        new, w = follow_tip(p, side, raw, kept, model, sp, blank)
+        why["tip_" + w] = why.get("tip_" + w, 0) + 1
+        if new:
+            added[i] = round(abs(new[-1][0] - (p[0][0] if side == "left" else p[-1][0])) / sp, 2)
+            p = new[::-1] + p if side == "left" else p + new
+    if not any(added):
+        return t
+    return dict(t, pts=p, tip=added)
 
 
 def _split_at_cusps(t: Dict[str, Any], sp: float) -> List[Dict[str, Any]]:
@@ -1109,6 +1264,7 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
     cols = _column_runs(small.astype(np.int8), int(round(RUN_MAX_SP * sp)), line_rows, int(np.ceil(LINE_GAP_SP * sp)))
     blank_s = cv2.resize(blank.astype(np.uint8) * 255, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) > 32 if scale < 1 else blank
     band_s = None
+    model = None
     if raw is not None and line_ys:
         raw_f = cv2.resize((raw == 0).astype(np.float32), None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA) if scale < 1 else (raw == 0).astype(np.float32)
         model = line_model(raw_f, line_ys, sp, scale)
@@ -1234,6 +1390,11 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
             # the core was judged on its own ink; only an accepted arc is carried on through the marks that claim before it, so an extension can never
             # make a run fail (a tail into a head used to turn a clean arc "steep")
             t = _extend_through_claims(t, raw_cols, blank_s if EXT_ALL else cross_s, sp, erased_s)
+            if tip_along_line_enabled() and model and raw_b is not None:
+                # ROADMAP 2.429: a tip the eraser took with a staff line is followed on the unerased page to the mark it meets
+                t = _tip_along_line(t, raw_b, small_raw, model, sp, blank_s, why)
+                if t.get("tip"):
+                    info = dict(info, tip_spaces=t["tip"])
             info = dict(info, width_sp=round((t["pts"][-1][0] - t["pts"][0][0] + 1) / sp, 2))
         info = dict(info, src=("thick" if t.get("thick") else "linked" if t.get("linked") else "ragged" if t.get("ragged") else "plain"), core=core)
         out.append(_run_row(t, info, scale, len(out)))
@@ -1404,7 +1565,8 @@ def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, 
         mid_y = float(np.median(pts[:, 1]))
         log.observe(sub, Q.PAGE_ARC, "run", reader=READERS.CV_PAGE_ARCS, frame=FRAME_PAGE, ordinal=n, bbox_page_px=[round(v, 1) for v in r["box"]],
                     points=thin, width_spaces=r["width_sp"], sagitta_spaces=r["sagitta_sp"], thickness_spaces=r["thick_sp"], ends=ends_of(r["pts"], sp_page),
-                    witnesses=by_run[r["id"]], staff=staff_of(mid_y), space_page_px=round(sp_page, 3), core_ends=r.get("core_ends"))
+                    witnesses=by_run[r["id"]], staff=staff_of(mid_y), space_page_px=round(sp_page, 3), core_ends=r.get("core_ends"),
+                    **({"tip_spaces": r["tip_spaces"]} if r.get("tip_spaces") else {}))          # ROADMAP 2.429 (flag ON only): spaces each tip was followed
         n += 1
     blank = None
     n_seeded = 0
