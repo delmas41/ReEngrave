@@ -4905,6 +4905,40 @@
    "place": {
     "system": 1,
     "staff": 3,
+    "cell": 2,
+    "bar": "36",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     758.0,
+     2490.0,
+     889.0,
+     2685.0
+    ]
+   },
+   "events": "Eb4+G4/2~",
+   "marks": "cresc.@0",
+   "note": "tenor clef at the start of bar 36 (cut from the tile); bass clef returns at the end of bar 37",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 144,
+    "said": "144 should be a bass clef, not a tenor clef. ... [shown the page crop] I couldn't see the tenor clef in that one bar. So there is a tenor clef before it. The half notes are E and G with ties over into the next bar. The next bar has quarter note E and G with a quarter note rest and then a bass clef that returns. The half notes have a crescendo CRESC under it."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
     "cell": 3,
     "bar": "37",
     "staff_name": "Bassoons",

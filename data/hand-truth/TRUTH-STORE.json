@@ -5620,6 +5620,45 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 144,
+    "said": "144 should be a bass clef, not a tenor clef. ... [shown the page crop] I couldn't see the tenor clef in that one bar. So there is a tenor clef before it. The half notes are E and G with ties over into the next bar. The next bar has quarter note E and G with a quarter note rest and then a bass clef that returns. The half notes have a crescendo CRESC under it.",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "36",
+    "cell": 2,
+    "cell_box_page_px": [
+     758.0,
+     2490.0,
+     889.0,
+     2685.0
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 145,
     "said": "145 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -100641,7 +100680,7 @@
    "pages": 5
   },
   "Litolff": {
-   "bars_content_judged": 161,
+   "bars_content_judged": 162,
    "bars_every_mark": 0,
    "bars_labelled_not_swept": 73,
    "bars_some_kinds": {
