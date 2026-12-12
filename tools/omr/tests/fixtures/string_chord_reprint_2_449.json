@@ -1,0 +1,874 @@
+{
+"3/0/10/4": {
+"family": "strings",
+"meter": {
+"numerator": 6,
+"denominator": 8,
+"raw": "6/8",
+"from_cell": 0
+},
+"detections": [
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+727,
+289,
+140,
+119
+],
+"pitch": "G5",
+"duration_beats": 0.75,
+"duration_type": "eighth",
+"dots": 1,
+"beam_levels": 1,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/0",
+"stem_direction": "down",
+"stem_id": "obs:080968",
+"stem_direction_read": "down",
+"bbox_page": [
+2402.1075,
+2832.7525,
+38.15000000000009,
+32.42749999999978
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+238,
+288,
+138,
+116
+],
+"pitch": "G5",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/1",
+"stem_direction": "down",
+"stem_id": "obs:080969",
+"stem_direction_read": "down",
+"bbox_page": [
+2268.855,
+2832.48,
+37.60500000000002,
+31.610000000000127
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1155,
+343,
+146,
+125
+],
+"pitch": "F5",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/3",
+"stem_direction": "down",
+"stem_id": "obs:080970",
+"stem_direction_read": "down",
+"bbox_page": [
+2518.7375,
+2847.4675,
+39.784999999999854,
+34.0625
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1467,
+445,
+144,
+122
+],
+"pitch": "D5",
+"duration_beats": 0.25,
+"duration_type": "sixteenth",
+"dots": 0,
+"beam_levels": 2,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/4",
+"stem_direction": "down",
+"stem_id": "obs:080972",
+"stem_direction_read": "down",
+"bbox_page": [
+2603.7575,
+2875.2625,
+39.23999999999978,
+33.245000000000346
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+241,
+539,
+139,
+129
+],
+"pitch": "B4",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": "natural",
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/8",
+"stem_direction": "down",
+"stem_id": "obs:080969",
+"stem_direction_read": "down",
+"bbox_page": [
+2269.6725,
+2900.8775,
+37.877500000000055,
+35.152500000000146
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+730,
+540,
+141,
+126
+],
+"pitch": "B4",
+"duration_beats": 0.75,
+"duration_type": "eighth",
+"dots": 1,
+"beam_levels": 1,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/9",
+"stem_direction": "down",
+"stem_id": "obs:080968",
+"stem_direction_read": "down",
+"bbox_page": [
+2402.925,
+2901.15,
+38.42249999999967,
+34.335000000000036
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+236,
+808,
+141,
+109
+],
+"pitch": "D4",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/10",
+"stem_direction": "down",
+"stem_id": "obs:080969",
+"stem_direction_read": "down",
+"bbox_page": [
+2268.31,
+2974.18,
+38.42250000000013,
+29.702500000000327
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+1312,
+399,
+135,
+110
+],
+"pitch": "Eb5",
+"duration_beats": 0.25,
+"duration_type": "sixteenth",
+"dots": 0,
+"beam_levels": 2,
+"key_alteration": "b",
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/15",
+"stem_direction": "down",
+"stem_id": "obs:080971",
+"stem_direction_read": "down",
+"bbox_page": [
+2561.52,
+2862.7275,
+36.78749999999991,
+29.97499999999991
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+1153,
+718,
+203,
+97
+],
+"pitch": "F4",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/3/0/10/4/23",
+"stem_direction": null,
+"stem_id": "obs:080970",
+"bbox_page": [
+2518.1925,
+2949.655,
+55.31750000000011,
+26.43249999999989
+]
+}
+]
+},
+"5/0/10/5": {
+"family": "strings",
+"meter": {
+"numerator": 6,
+"denominator": 8,
+"raw": "6/8",
+"from_cell": 0
+},
+"detections": [
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1068,
+214,
+141,
+120
+],
+"pitch": "A5",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": "natural",
+"tuplet": null,
+"glyph": "glyph/5/0/10/5/0",
+"stem_direction": "down",
+"stem_id": "obs:160404",
+"stem_direction_read": "down",
+"bbox_page": [
+4050.583984375,
+2787.6357421875,
+41.92822265625,
+35.68359375
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1074,
+669,
+137,
+113
+],
+"pitch": "E4",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": "natural",
+"tuplet": null,
+"glyph": "glyph/5/0/10/5/1",
+"guess": {
+"stage": "ADJUDICATE",
+"rule": "accidental_family",
+"quantity": "accidental",
+"candidates": [
+{
+"value": "natural",
+"support": 0.138
+}
+],
+"chosen": {
+"value": "natural"
+},
+"margin": 0.138
+},
+"stem_direction": "down",
+"stem_id": "obs:160404",
+"stem_direction_read": "down",
+"bbox_page": [
+4052.3681640625,
+2922.93603515625,
+40.73876953125,
+33.60205078125
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+179,
+456,
+133,
+93
+],
+"pitch": "C5",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/0/10/5/3",
+"stem_direction": "down",
+"stem_id": "obs:160405",
+"stem_direction_read": "down",
+"bbox_page": [
+3786.22802734375,
+2859.59765625,
+39.54931640625,
+27.65478515625
+]
+},
+{
+"category": "rest",
+"class": "rest8th",
+"bbox": [
+738,
+458,
+118,
+190
+],
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/0/10/5/6",
+"stem_direction": null,
+"stem_id": null,
+"bbox_page": [
+3952.4541015625,
+2860.1923828125,
+35.0888671875,
+56.4990234375
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+1074,
+448,
+139,
+104
+],
+"pitch": "C5",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/0/10/5/11",
+"stem_direction": "down",
+"stem_id": "obs:160404",
+"stem_direction_read": "down",
+"bbox_page": [
+4052.3681640625,
+2857.21875,
+41.33349609375,
+30.92578125
+]
+}
+]
+},
+"5/1/9/2": {
+"family": "strings",
+"meter": {
+"numerator": 6,
+"denominator": 8,
+"raw": "6/8",
+"from_cell": 0
+},
+"detections": [
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+1057,
+884,
+140,
+126
+],
+"pitch": "B3",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": "natural",
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/0",
+"stem_direction": "up",
+"stem_id": "obs:162236",
+"stem_direction_read": "up",
+"bbox_page": [
+2092.0325,
+6204.89,
+38.15000000000009,
+34.335000000000036
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1056,
+643,
+139,
+122
+],
+"pitch": "G4",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/1",
+"stem_direction": "up",
+"stem_id": "obs:162236",
+"stem_direction_read": "up",
+"bbox_page": [
+2091.76,
+6139.2175,
+37.8774999999996,
+33.24499999999989
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1059,
+438,
+136,
+124
+],
+"pitch": "D5",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/2",
+"stem_direction": "up",
+"stem_id": "obs:162236",
+"stem_direction_read": "up",
+"bbox_page": [
+2092.5775,
+6083.355,
+37.059999999999945,
+33.79000000000087
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+126,
+986,
+151,
+120
+],
+"pitch": "G3",
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 1,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/3",
+"stem_direction": null,
+"stem_id": "obs:131215",
+"bbox_page": [
+1838.335,
+6232.685,
+41.147500000000036,
+32.69999999999982
+]
+},
+{
+"category": "rest",
+"class": "rest8th",
+"bbox": [
+648,
+517,
+120,
+200
+],
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/5",
+"stem_direction": null,
+"stem_id": null,
+"bbox_page": [
+1980.58,
+6104.8825,
+32.700000000000045,
+54.5
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+131,
+745,
+140,
+126
+],
+"pitch": "Eb4",
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 1,
+"key_alteration": "b",
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/6",
+"stem_direction": null,
+"stem_id": "obs:131215",
+"bbox_page": [
+1839.6975,
+6167.0125,
+38.15000000000009,
+34.335000000000036
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+133,
+490,
+142,
+124
+],
+"pitch": "C5",
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 1,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/14",
+"stem_direction": null,
+"stem_id": "obs:131215",
+"bbox_page": [
+1840.2425,
+6097.525,
+38.694999999999936,
+33.789999999999964
+]
+},
+{
+"category": "rest",
+"class": "rest8th",
+"bbox": [
+440,
+520,
+137,
+205
+],
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/9/2/18",
+"stem_direction": null,
+"stem_id": null,
+"bbox_page": [
+1923.9,
+6105.7,
+37.33249999999998,
+55.86250000000018
+]
+}
+]
+},
+"5/1/10/6": {
+"family": "strings",
+"meter": {
+"numerator": 6,
+"denominator": 8,
+"raw": "6/8",
+"from_cell": 0
+},
+"detections": [
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+106,
+296,
+138,
+117
+],
+"pitch": "G5",
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 1,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/0",
+"stem_direction": "down",
+"stem_id": "obs:162407",
+"stem_direction_read": "down",
+"bbox_page": [
+3699.15,
+6286.4,
+37.94999999999982,
+32.17500000000018
+]
+},
+{
+"category": "rest",
+"class": "rest8th",
+"bbox": [
+405,
+520,
+123,
+195
+],
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/1",
+"stem_direction": null,
+"stem_id": null,
+"bbox_page": [
+3781.375,
+6348.0,
+33.82499999999982,
+53.625
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+1008,
+797,
+143,
+120
+],
+"pitch": "D4",
+"duration_beats": 1.0,
+"duration_type": "quarter",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/2",
+"stem_direction": "up",
+"stem_id": "obs:162406",
+"stem_direction_read": "up",
+"bbox_page": [
+3947.2,
+6424.175,
+39.32500000000027,
+33.0
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+1009,
+341,
+143,
+128
+],
+"pitch": "F#5",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": "#",
+"printed_accidental": "#",
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/3",
+"guess": {
+"stage": "ADJUDICATE",
+"rule": "accidental_family",
+"quantity": "accidental",
+"candidates": [
+{
+"value": "sharp",
+"support": 0.309
+}
+],
+"chosen": {
+"value": "sharp"
+},
+"margin": 0.309
+},
+"stem_direction": "up",
+"stem_id": "obs:162406",
+"stem_direction_read": "up",
+"bbox_page": [
+3947.475,
+6298.775,
+39.32500000000027,
+35.20000000000073
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackOnLine",
+"bbox": [
+102,
+645,
+142,
+125
+],
+"pitch": "G4",
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 1,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/8",
+"stem_direction": "down",
+"stem_id": "obs:162407",
+"stem_direction_read": "down",
+"bbox_page": [
+3698.05,
+6382.375,
+39.04999999999973,
+34.375
+]
+},
+{
+"category": "notehead",
+"class": "noteheadBlackInSpace",
+"bbox": [
+1002,
+602,
+143,
+111
+],
+"pitch": "A4",
+"duration_beats": 1.5,
+"duration_type": "quarter",
+"dots": 1,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": "natural",
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/15",
+"stem_direction": "up",
+"stem_id": "obs:162406",
+"stem_direction_read": "up",
+"bbox_page": [
+3945.55,
+6370.55,
+39.32499999999982,
+30.524999999999636
+]
+},
+{
+"category": "rest",
+"class": "rest8th",
+"bbox": [
+635,
+525,
+116,
+179
+],
+"duration_beats": 0.5,
+"duration_type": "eighth",
+"dots": 0,
+"beam_levels": 0,
+"key_alteration": null,
+"printed_accidental": null,
+"tuplet": null,
+"glyph": "glyph/5/1/10/6/25",
+"stem_direction": null,
+"stem_id": null,
+"bbox_page": [
+3844.625,
+6349.375,
+31.90000000000009,
+49.225000000000364
+]
+}
+]
+}
+}
