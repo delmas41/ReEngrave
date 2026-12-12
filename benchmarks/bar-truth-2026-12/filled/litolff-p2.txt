@@ -1,0 +1,385 @@
+# Litolff 984073, pdf page 2 (bars 17-48): MY reading of every bar, made 2026-12-12 (ROADMAP 2.448).
+# A PRE-FILL, never truth: it starts from the program's export and fills every gap by looking at the
+# page (local staff lines at each bar), the key, the meter, the other instruments and the sequences.
+# Only Sean's answer turns a bar into truth (data/hand-truth/bars/imslp984073/2.json).
+#
+# One line per bar:  BAR: EVENTS   ? QUESTION FOR SEAN (only where I truly cannot tell)
+# EVENTS: space-separated; voices split by ' || '.
+#   PITCHES/DUR[.][~][*]   pitches joined by '+'; DUR 1 2 4 8 16; '.' dot; '~' tied to the next note;
+#                          '*' one slash on the stem (repeated eighths); 'n' = natural printed (Bn3)
+#   r/DUR  a rest;   R  a whole-bar rest;   X*3 repeats an event three times
+# Pitches are WRITTEN pitch (clarinets in B-flat and horns in E-flat as printed).
+
+[0 Flutes]
+17: R
+18: r/8 D6+G6/8 D6+G6/8 D6+F6/8
+19: C6+Eb6/4 r/4
+20: C6/4 r/4
+21: Bn5+G6/4 r/4
+22: r/8 Ab5/8*3
+23: F5/2~
+24: F5/2
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: R
+33: R
+34: R
+35: R
+36: R
+37: R
+38: R
+39: C6/4 r/4 || R
+40: C6/4 r/4 || R
+41: C6/4 r/4 || R
+42: C6/4 r/4 || R
+43: Bn5+D6/4 r/4
+44: C6+Eb6/2~
+45: C6+Eb6/2~
+46: C6+Eb6/2~
+47: C6+Eb6/2
+48: D6+F6/2~   ? Is the chord D and F, or F alone?
+
+[1 Oboes]
+17: R
+18: r/8 D5+G5/8 D5+G5/8 D5+F5/8
+19: C5+Eb5/4 r/4
+20: C5+F#5/4 r/4
+21: Bn4+G5/4 r/4
+22: r/8 Ab5/8*3
+23: F5/2~
+24: F5/2
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: r/8 G5/8*3
+33: Eb5/4 r/4
+34: R
+35: R
+36: Eb5+G5/2~
+37: Eb5+G5/4 r/4
+38: F5+Ab5/4 r/4
+39: En5+G5/4 r/4
+40: F5+Ab5/4 r/4
+41: G5+Bb5/4 r/4
+42: F5+Ab5/4 r/4
+43: F5+Ab5/4 r/4
+44: Eb5+G5/2~
+45: Eb5+G5/2~
+46: Eb5+G5/2~
+47: Eb5+G5/2
+48: F5+G5/2~
+
+[2 Clarinets]
+17: R
+18: r/8 C#4+E4/8 C#4+E4/8 E4+A4/8
+19: F4/4 r/4
+20: D4+G#4/4 r/4
+21: C#4+E4/4 r/4
+22: r/8 Bb4/8*3
+23: G4/2~
+24: G4/2
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: r/8 E5/8*3
+33: D5/4 r/4   ? Is the note D or C?
+34: R
+35: R
+36: R
+37: R
+38: G4+Bb4/4 r/4
+39: F#4+A4/4 r/4
+40: G4+Bb4/4 r/4
+41: A4+C5/4 r/4
+42: G4+Bb4/4 r/4
+43: E4+G4/4 r/4
+44: F4+A4/2~
+45: F4+A4/2~
+46: F4+A4/2~
+47: F4+A4/2
+48: E4+A4/2~   ? Is the chord E and A, or D and G?
+
+[3 Bassoons]
+17: C4/2
+18: Bn3/8*4
+19: C4/4 r/4
+20: Ab2/4 r/4
+21: G2/4 r/4
+22: r/8 Ab2/8*3
+23: F2/2~
+24: F2/2
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: R
+33: R
+34: R
+35: R
+36: Eb4+G4/2~
+37: Eb4+G4/4 r/4
+38: Bn3/4 r/4
+39: C3+Bb3/4 r/4
+40: C3+Ab3/4 r/4
+41: C3+En3/4 r/4
+42: C3+F3/4 r/4
+43: C3+C4/4 r/4
+44: C3+Eb3/2~
+45: C3+Eb3/2~
+46: C3+Eb3/2~
+47: C3+Eb3/2
+48: Bn2+D3/2~
+
+[4 Horns]
+17: R
+18: r/8 E5/8*3
+19: E5/4 r/4
+20: C4+C5/4 r/4
+21: E4+E5/4 r/4
+22: r/8 F5/8*3
+23: D5/2~
+24: D5/2
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: r/8 E4+E5/8*3
+33: E4+E5/4 r/4
+34: D5+F5/2~
+35: D5+F5/4 r/4
+36: R
+37: R
+38: R
+39: R
+40: R
+41: R
+42: R
+43: D5+F5/4 r/4
+44: C5+E5/2~
+45: C5+E5/2~
+46: C5+E5/2~
+47: C5+E5/2
+48: D5+E5/2~
+
+[5 Trumpets]
+17: R
+18: r/8 G3+G4/8*3
+19: C4+C5/4 r/4
+20: C4+C5/4 r/4
+21: G3+G4/4 r/4
+22: R
+23: R
+24: R
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: R
+33: R
+34: R
+35: R
+36: R
+37: R
+38: R
+39: R
+40: R
+41: R
+42: R
+43: C4+C5/4 r/4
+44: C4+C5/4 r/4
+45: R
+46: R
+47: r/4 C4+C5/8 C4+C5/8
+48: G3+G4/4 r/4
+
+[6 Timpani]
+17: R
+18: r/8 G2/8*3
+19: C3/4 r/4
+20: C3/4 r/4
+21: G2/4 r/4
+22: R
+23: R
+24: R
+25: R
+26: R
+27: R
+28: R
+29: R
+30: R
+31: R
+32: R
+33: R
+34: R
+35: R
+36: R
+37: R
+38: R
+39: R
+40: R
+41: R
+42: R
+43: C3/4 r/4
+44: C3/4 r/4
+45: R
+46: R
+47: r/4 C3/8 C3/8
+48: G2/4 r/4
+
+[7 Violin I]
+17: Eb5/2
+18: D5/8 G5/8 G5/8 F5/8
+19: Eb5/4 r/4
+20: Ab3+F#4+C5/4 r/4
+21: G3+D4+Bn4+G5/2
+22: r/8 Ab4/8*3
+23: F4/2~
+24: F4/2
+25: r/8 Ab4/8*3
+26: F4/2~
+27: F4/2~
+28: F4/2
+29: Eb4/8 Ab4/8*3
+30: F4/2~
+31: F4/2~
+32: F4/2
+33: Eb4/8 G4/8 C5/8 C5/8
+34: C5/2
+35: Bb4/8*3 D5/8
+36: D5/2
+37: C5/8*3 Eb5/8
+38: Eb5/8 D5/8 D5/8 F5/8
+39: F5/8 Eb5/8 Eb5/8 G5/8
+40: G5/8 F5/8 F5/8 Ab5/8
+41: Ab5/8 G5/8 G5/8 Bb5/8
+42: Bb5/8 Ab5/8 Ab5/8 C6/8
+43: C6/8 Bn5/8 Bn5/8 D6/8
+44: C6/8 Eb6/8*3
+45: C6/8 G5/8*3
+46: Eb5/8 C5/8 G4/8 G4/8
+47: Eb4/8 C4/8*3
+48: Bn3/8 F6/8 D6/8 D6/8
+
+[8 Violin II]
+17: G4/8 Eb4/8 Eb4/8 F4/8
+18: G4/8 D5/8 D5/8 G4/8
+19: C4+G4+Eb5/4 r/4
+20: Ab3+F#4+C5/4 r/4
+21: G3+D4+Bn4/4 r/4
+22: r/8 Ab4/8*3
+23: F4/2~
+24: F4/2
+25: R
+26: r/8 D4/8*3
+27: Bn3/2~
+28: Bn3/2
+29: C4/4 r/4
+30: r/8 D4/8*3
+31: Bn3/2~
+32: Bn3/2
+33: C4/8 G4/8 G4/8 Eb4/8
+34: F4/2~
+35: F4/8 Ab4/8 Ab4/8 F4/8
+36: G4/2~
+37: G4/8*3 Eb4/8
+38: Ab4/8*3 F4/8
+39: Bb4/8*3 G4/8
+40: C5/8 C4/8 C4/8 Ab3/8
+41: En4/8*3 Bb3/8
+42: F4/8*3 C4/8
+43: Ab4/8*3 F4/8
+44: G4/8 Eb4+C5/8*3
+45: Eb4+C5/2*
+46: Eb4+C5/2*
+47: Eb4+C5/2*
+48: D4+Bn4/8 F5/8 D5/8 D5/8
+
+[9 Viola]
+17: G4/8 Eb4/8 Eb4/8 F4/8
+18: G4/4. D4/8
+19: Eb4/4 r/4
+20: Ab3/4 r/4
+21: G3/4 r/4
+22: r/8 Ab3/8*3
+23: F3/2~
+24: F3/2
+25: R
+26: R
+27: r/8 Ab3/8*3
+28: G3/2~
+29: G3/4 r/4
+30: R
+31: r/8 Ab3/8*3
+32: G3/2~
+33: G3/8 Eb4/8 Eb4/8 C4/8   ? Is the last note C or D?
+34: D4/2~
+35: D4/8 F4/8 F4/8 D4/8
+36: Eb4/2~
+37: Eb4/8*3 C4/8
+38: F4/8*3 Bn3/8
+39: G4/8*3 Bb3/8
+40: Ab4/8 Ab3/8 Ab3/8 F3/8
+41: Bb3/8*3 G3/8
+42: C4/8*3 Ab3/8
+43: F4/8*3 D4/8
+44: Eb4/8 C3+Eb3/8*3
+45: C3+Eb3/2*
+46: C3+Eb3/2*
+47: C3+Eb3/2*
+48: D3+F3/2*   ? Is the chord D and F, or E-flat and G?
+
+[10 Cello & Bass]
+17: C4/2 || R
+18: Bn2+Bn3/8*4
+19: C3+C4/4 r/4
+20: Ab2/4 r/4
+21: G2/4 r/4
+22: r/8 Ab2/8*3
+23: F2/2~
+24: F2/2
+25: R
+26: R
+27: R
+28: r/8 G2/8*3
+29: C3/4 r/4
+30: R
+31: R
+32: r/8 G2/8*3
+33: C3/4 r/4
+34: r/8 C3/8*3
+35: C3/4 r/4
+36: r/8 C3/8*3
+37: C3/4 r/4
+38: C3/4 r/4
+39: C3/4 r/4
+40: C3/4 r/4
+41: C3/4 r/4
+42: C3/4 r/4
+43: C3/4 r/4
+44: C3/2~
+45: C3/2~
+46: C3/2~
+47: C3/8*4
+48: G2/2~

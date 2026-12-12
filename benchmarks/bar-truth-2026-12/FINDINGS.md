@@ -33,3 +33,30 @@ rest, 23 red, 57 with a blue mark, 4 nothing written.
 **Tiles:** `tiles.py` -> `out/print/2448-bar-truth/litolff-p2/` (29 sheets; `key.json` maps each number to its
 place). Left: the printed bar with its staff's clef and key from the system start; nothing of ours drawn. Right:
 our written bar engraved by Verovio, blue/red as the product writes them, plus one plain line.
+
+### Filled before sending (Sean 2026-12-12, relayed: *"its function is to try to fill out as much as it can on its own before sending things to me"*)
+
+The sheets first sent (pipeline-only, sheets 1 and 25) are REPLACED: every tile's right side is now MY best complete
+reading (`filled/litolff-p2.txt`, format in its header), drawn by `tiles.py --filled`; black = an event the program
+wrote at that onset, orange = one I added or changed (`fill.py provenance`, matched by onset + pitches + written
+value, never by box). Each bar was read off a crop with tick marks at its OWN local staff lines (scratch
+`zoom2.py`), checked against the key, the 2/4 bar (`bar_sum_problems` refuses a bar that does not add up), the
+harmony of the other staves (transposing B-flat clarinets / E-flat horns) and the sequences (Vl I 34-37 is the same
+two bars a step higher, which is how bar 36 reads D, not the program's E-flat).
+
+| | count |
+|---|---|
+| staff-bars | 352 (232 with music, 120 whole-bar rests in my reading; the program had 113) |
+| events the program wrote that I kept | 594 |
+| events I added or changed | 58, in 42 bars |
+| bars left with a question for Sean | 5 (Cl 33, Vla 33, Fl 48, Cl 48, Vla 48), each with its two choices |
+| red / nothing-written bars left | 0 (the program had 23 red + 4 nothing written) |
+
+What I found the program missing, by kind (my reading; Sean's answers decide): notes dropped at the start of a beamed
+group after an eighth rest (Fl/Ob/Cl 18, 22, 32 -- the rest then counted wrong); the last eighth of a four-eighth
+group (Vl I 35, Vl II 35, Vla 38 with its natural); a half note tied across the bar (Fag 24, Vl I 27, Fl 44); seconds
+(Hn 48 D+E); B-natural vs B-flat under a dominant chord (Fag 48 B+D, not C; Vl II 21); and one notation the program
+has no reading for: **half notes with one slash on the stem** (Vl II 45-47, Vla 45-48; repeated eighths) -- the
+program read the slash as a filled head or a voice.
+
+**My additions' accuracy is measured only after Sean answers** (`score.py`, step 3).

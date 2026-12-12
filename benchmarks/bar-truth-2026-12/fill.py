@@ -1,0 +1,283 @@
+"""ROADMAP 2.448 -- my filled reading of a page, bar by bar, and where each event came from.
+
+The filled reading (filled/<plate>-p<page>.txt, format in its header) is a PRE-FILL: it starts from the
+program's export and fills what the program left out or got wrong. Only Sean's answer makes truth.
+
+    parse_file(path)            -> {(staff, bar): {"events": str, "ask": str|None}}
+    parse_bar(s)                -> [voice: [event]]; event = dict(rest, whole, pitches, dur_q, type, dots, tie, trem)
+    program_events(measure_el)  -> [voice: [event]] read off the program's exported <measure>
+    provenance(mine, prog)      -> per my event: "program" (the program wrote this event at this onset) or "mine"
+    measure_xml(attrs, voices, prov) -> a <measure> for a one-bar score; my events drawn orange
+    words(voices, prov)         -> one plain line, my additions marked
+"""
+from __future__ import annotations
+
+import copy
+import re
+import xml.etree.ElementTree as ET
+from typing import Dict, List, Optional, Tuple
+
+MINE = "#E07000"
+TYPES = {1: "whole", 2: "half", 4: "quarter", 8: "eighth", 16: "16th"}
+DIV = 4                                   # divisions per quarter in the bars we write
+STEP_ALT = {"": None, "#": 1, "b": -1, "n": 0, "x": 2, "bb": -2}
+KEY_ORDER_SHARP = "FCGDAEB"
+KEY_ORDER_FLAT = "BEADGCF"
+
+
+def parse_file(path) -> Dict[Tuple[int, int], dict]:
+    out: Dict[Tuple[int, int], dict] = {}
+    staff = None
+    for raw in open(path, encoding="utf-8"):
+        line = raw.rstrip("\n")
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        m = re.match(r"\[(\d+) (.+)\]", line.strip())
+        if m:
+            staff = int(m.group(1))
+            continue
+        m = re.match(r"\s*(\d+):\s*(.*?)\s*(?:\?\s*(.*))?$", line)
+        if not m or staff is None:
+            raise ValueError("bad line: %r" % line)
+        out[(staff, int(m.group(1)))] = {"events": m.group(2).strip(), "ask": (m.group(3) or "").strip() or None}
+    return out
+
+
+def _pitch(tok: str) -> Tuple[str, int, int, bool]:
+    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)", tok)
+    if not m:
+        raise ValueError("bad pitch %r" % tok)
+    acc = m.group(2) or ""
+    alt = STEP_ALT[acc]
+    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n"
+
+
+def pname(step: str, octave: int, alter: int) -> str:
+    return "%s%s%d" % (step, {-2: "bb", -1: "b", 0: "", 1: "#", 2: "x"}[alter], octave)
+
+
+def parse_bar(s: str) -> List[List[dict]]:
+    """A pitch is spelled in full, whatever the key: Eb5 is E-flat, E5 is E natural; 'n' (Bn3) is a natural the
+    page prints."""
+    voices = []
+    for vs in s.split("||"):
+        evs = []
+        for tok in vs.split():
+            rep = 1
+            m = re.fullmatch(r"(.+?)\*(\d+)", tok)
+            if m:
+                tok, rep = m.group(1), int(m.group(2))
+            if tok == "R":
+                evs.append(dict(rest=True, whole=True, pitches=[], dur_q=None, type="whole", dots=0, tie=False, trem=False))
+                continue
+            m = re.fullmatch(r"(.+)/(\d+)(\.*)(~?)(\*?)", tok)
+            if not m:
+                raise ValueError("bad event %r in %r" % (tok, s))
+            body, d, dots, tie, trem = m.group(1), int(m.group(2)), len(m.group(3)), bool(m.group(4)), bool(m.group(5))
+            q = 4.0 / d * (1.5 if dots == 1 else 1.75 if dots == 2 else 1.0)
+            if body == "r":
+                ev = dict(rest=True, whole=False, pitches=[], dur_q=q, type=TYPES[d], dots=dots, tie=False, trem=False)
+            else:
+                ps = []
+                for p in body.split("+"):
+                    step, octv, alt, nat = _pitch(p)
+                    ps.append(dict(step=step, octave=octv, alter=alt, natural=nat))
+                ev = dict(rest=False, whole=False, pitches=ps, dur_q=q, type=TYPES[d], dots=dots, tie=tie, trem=trem)
+            for _ in range(rep):
+                evs.append(copy.deepcopy(ev))
+        voices.append(evs)
+    return voices
+
+
+def bar_sum_problems(voices: List[List[dict]], bar_q: float) -> List[str]:
+    bad = []
+    for i, v in enumerate(voices):
+        if len(v) == 1 and v[0]["whole"]:
+            continue
+        tot = sum(e["dur_q"] for e in v)
+        if abs(tot - bar_q) > 1e-6:
+            bad.append("voice %d adds to %g quarters, bar holds %g" % (i + 1, tot, bar_q))
+    return bad
+
+
+def _type_q(t: str, dots: int) -> float:
+    base = {"whole": 4.0, "half": 2.0, "quarter": 1.0, "eighth": 0.5, "16th": 0.25, "32nd": 0.125}.get(t, 0.0)
+    return base * (1.5 if dots == 1 else 1.75 if dots == 2 else 1.0)
+
+
+def program_events(m: ET.Element) -> List[List[dict]]:
+    """The program's written bar, as events per voice (written value from the type, as Sean reads the page)."""
+    voices: Dict[str, List[dict]] = {}
+    for el in m:
+        if el.tag != "note" or el.get("print-object") == "no":
+            continue
+        v = el.findtext("voice") or "1"
+        r = el.find("rest")
+        if r is not None:
+            whole = r.get("measure") == "yes"
+            voices.setdefault(v, []).append(dict(rest=True, whole=whole, pitches=[], dur_q=None if whole else
+                                                 _type_q(el.findtext("type") or "", len(el.findall("dot"))),
+                                                 type=el.findtext("type"), dots=len(el.findall("dot")), tie=False, trem=False))
+            continue
+        p = el.find("pitch")
+        if p is None:
+            continue
+        pit = dict(step=p.findtext("step"), octave=int(p.findtext("octave")),
+                   alter=int(float(p.findtext("alter") or 0)), natural=False)
+        tie = any(t.get("type") == "start" for t in el.findall("tie"))
+        if el.find("chord") is not None and voices.get(v):
+            voices[v][-1]["pitches"].append(pit)
+            voices[v][-1]["tie"] = voices[v][-1]["tie"] or tie
+            continue
+        voices.setdefault(v, []).append(dict(rest=False, whole=False, pitches=[pit],
+                                             dur_q=_type_q(el.findtext("type") or "", len(el.findall("dot"))),
+                                             type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie, trem=False))
+    return [voices[k] for k in sorted(voices)]
+
+
+def _sig(e: dict) -> tuple:
+    return (e["rest"], e["whole"], e["dur_q"], tuple(sorted(pname(p["step"], p["octave"], p["alter"]) for p in e["pitches"])))
+
+
+def onsets(v: List[dict]) -> List[float]:
+    t, out = 0.0, []
+    for e in v:
+        out.append(t)
+        t += e["dur_q"] or 0.0
+    return out
+
+
+def provenance(mine: List[List[dict]], prog: List[List[dict]]) -> List[List[str]]:
+    """For each of my events: "program" if the program wrote the same event (rest or the same pitches, same written
+    value) at the same onset in any voice; otherwise "mine" (I added it or changed it)."""
+    have = set()
+    for v in prog:
+        for t, e in zip(onsets(v), v):
+            have.add((round(t, 4),) + _sig(e))
+    out = []
+    for v in mine:
+        out.append(["program" if (round(t, 4),) + _sig(e) in have else "mine" for t, e in zip(onsets(v), v)])
+    return out
+
+
+def key_alters(fifths: int) -> Dict[str, int]:
+    if fifths >= 0:
+        return {s: 1 for s in KEY_ORDER_SHARP[:fifths]}
+    return {s: -1 for s in KEY_ORDER_FLAT[:-fifths]}
+
+
+def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]], bar_q: float) -> ET.Element:
+    """A <measure> of my reading, under the attributes in force (divisions replaced by ours)."""
+    m = ET.Element("measure", number="1")
+    a = copy.deepcopy(attrs)
+    d = a.find("divisions")
+    if d is None:
+        d = ET.Element("divisions")
+        a.insert(0, d)
+    d.text = str(DIV)
+    m.append(a)
+    fifths = int(a.findtext("key/fifths") or 0)
+    ka = key_alters(fifths)
+    bar_div = int(round(bar_q * DIV))
+    for vi, (v, pv) in enumerate(zip(voices, prov)):
+        if vi:
+            b = ET.SubElement(m, "backup")
+            ET.SubElement(b, "duration").text = str(bar_div)
+        local: Dict[str, int] = {}
+        # beam runs of consecutive eighths (notes, not rests) within the voice
+        beams = [None] * len(v)
+        i = 0
+        while i < len(v):
+            if not v[i]["rest"] and v[i]["type"] == "eighth":
+                j = i
+                while j + 1 < len(v) and not v[j + 1]["rest"] and v[j + 1]["type"] == "eighth":
+                    j += 1
+                if j > i:
+                    beams[i] = "begin"
+                    for k in range(i + 1, j):
+                        beams[k] = "continue"
+                    beams[j] = "end"
+                i = j + 1
+            else:
+                i += 1
+        for e, src, bm in zip(v, pv, beams):
+            col = MINE if src == "mine" else None
+            if e["rest"]:
+                n = ET.SubElement(m, "note")
+                if col:
+                    n.set("color", col)
+                r = ET.SubElement(n, "rest")
+                if e["whole"]:
+                    r.set("measure", "yes")
+                    ET.SubElement(n, "duration").text = str(bar_div)
+                else:
+                    ET.SubElement(n, "duration").text = str(int(round(e["dur_q"] * DIV)))
+                ET.SubElement(n, "voice").text = str(vi + 1)
+                if not e["whole"]:
+                    ET.SubElement(n, "type").text = e["type"]
+                    for _ in range(e["dots"]):
+                        ET.SubElement(n, "dot")
+                continue
+            for pi, p in enumerate(sorted(e["pitches"], key=lambda p: (p["octave"], "CDEFGAB".index(p["step"])))):
+                n = ET.SubElement(m, "note")
+                if col:
+                    n.set("color", col)
+                if pi:
+                    ET.SubElement(n, "chord")
+                pe = ET.SubElement(n, "pitch")
+                ET.SubElement(pe, "step").text = p["step"]
+                if p["alter"]:
+                    ET.SubElement(pe, "alter").text = str(p["alter"])
+                ET.SubElement(pe, "octave").text = str(p["octave"])
+                ET.SubElement(n, "duration").text = str(int(round(e["dur_q"] * DIV)))
+                if e["tie"]:
+                    ET.SubElement(n, "tie", type="start")
+                ET.SubElement(n, "voice").text = str(vi + 1)
+                ET.SubElement(n, "type").text = e["type"]
+                for _ in range(e["dots"]):
+                    ET.SubElement(n, "dot")
+                where = "%s%d" % (p["step"], p["octave"])
+                cur = local.get(where, ka.get(p["step"], 0))
+                if p["alter"] != cur or p["natural"] and cur != 0:
+                    ET.SubElement(n, "accidental").text = {-2: "flat-flat", -1: "flat", 0: "natural", 1: "sharp", 2: "double-sharp"}[p["alter"]]
+                local[where] = p["alter"]
+                if len(voices) > 1:
+                    ET.SubElement(n, "stem").text = "up" if vi == 0 else "down"
+                if bm and pi == 0:
+                    ET.SubElement(n, "beam", number="1").text = bm
+                nots = None
+                if e["tie"]:
+                    nots = ET.SubElement(n, "notations")
+                    ET.SubElement(nots, "tied", type="start")
+                if e["trem"] and pi == 0:
+                    nots = nots if nots is not None else ET.SubElement(n, "notations")
+                    orn = ET.SubElement(nots, "ornaments")
+                    ET.SubElement(orn, "tremolo", type="single").text = "1"
+    return m
+
+
+def ev_words(e: dict) -> str:
+    if e["rest"]:
+        return "whole-bar rest" if e["whole"] else "rest " + ("dotted " if e["dots"] else "") + e["type"]
+    ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("(natural)" if p["natural"] else "") for p in e["pitches"])
+    w = "%s %s%s" % (ps, "dotted " if e["dots"] else "", e["type"])
+    if e["trem"]:
+        w += " with a slash on the stem"
+    if e["tie"]:
+        w += " tied over"
+    return w
+
+
+def words(voices: List[List[dict]], prov: List[List[str]]) -> str:
+    parts = []
+    for vi, (v, pv) in enumerate(zip(voices, prov)):
+        ws, k = [], 0
+        while k < len(v):
+            j = k
+            while j + 1 < len(v) and ev_words(v[j + 1]) == ev_words(v[k]) and pv[j + 1] == pv[k]:
+                j += 1
+            w = ev_words(v[k]) + (" x%d" % (j - k + 1) if j > k else "")
+            ws.append(w + (" [added]" if pv[k] == "mine" else ""))
+            k = j + 1
+        parts.append(("voice %d: " % (vi + 1) if len(voices) > 1 else "") + ", ".join(ws))
+    return " | ".join(parts)

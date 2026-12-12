@@ -44,6 +44,13 @@
     ]
    },
    "ours_whole_rest_only": false,
+   "mine_events": "r/8 D6+G6/8 D6+G6/8 D6+F6/8",
+   "mine_ask": null,
+   "mine_text": "rest eighth [added], D6+G6 eighth, D6+G6 eighth [added], D6+F6 eighth [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 3,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
    "n": 1
   },
   {
@@ -70,6 +77,13 @@
     "words": []
    },
    "ours_whole_rest_only": false,
+   "mine_events": "C6+Eb6/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C6+Eb6 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
    "n": 2
   },
   {
@@ -96,6 +110,13 @@
     "words": []
    },
    "ours_whole_rest_only": false,
+   "mine_events": "C6/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C6 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
    "n": 3
   },
   {
@@ -122,6 +143,13 @@
     "words": []
    },
    "ours_whole_rest_only": false,
+   "mine_events": "Bn5+G6/4 r/4",
+   "mine_ask": null,
+   "mine_text": "B5(natural)+G6 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
    "n": 4
   },
   {
@@ -148,6 +176,13 @@
     "words": []
    },
    "ours_whole_rest_only": false,
+   "mine_events": "r/8 Ab5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab5 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 8,
+   "mine_whole_rest_only": false,
    "n": 5
   },
   {
@@ -174,6 +209,13 @@
     "words": []
    },
    "ours_whole_rest_only": false,
+   "mine_events": "F5/2~",
+   "mine_ask": null,
+   "mine_text": "F5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
    "n": 6
   },
   {
@@ -200,33 +242,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
+   "mine_events": "F5/2",
+   "mine_ask": null,
+   "mine_text": "F5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
    "n": 7
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 0,
-   "cell": 16,
-   "cell_box_page_px": [
-    2477.0,
-    316.0,
-    2627.0,
-    547.12
-   ],
-   "part": "P1",
-   "part_name": "Flute",
-   "staff_name": "Flutes",
-   "bar": "33",
-   "ours_text": "whole-bar rest (blue)",
-   "ours_flags": {
-    "blue": 1,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": false,
-   "n": 8
   },
   {
    "edition": "imslp984073",
@@ -255,7 +278,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 9
+   "mine_events": "r/8 D5+G5/8 D5+G5/8 D5+F5/8",
+   "mine_ask": null,
+   "mine_text": "rest eighth [added], D5+G5 eighth, D5+G5 eighth [added], D5+F5 eighth [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 3,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 8
   },
   {
    "edition": "imslp984073",
@@ -281,7 +311,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 10
+   "mine_events": "C5+Eb5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C5+Eb5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 9
   },
   {
    "edition": "imslp984073",
@@ -307,7 +344,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 11
+   "mine_events": "C5+F#5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C5+F#5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 10
   },
   {
    "edition": "imslp984073",
@@ -335,7 +379,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 12
+   "mine_events": "Bn4+G5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "B4(natural)+G5 quarter [added], rest quarter [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 2,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 11
   },
   {
    "edition": "imslp984073",
@@ -363,7 +414,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 13
+   "mine_events": "r/8 Ab5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth [added], Ab5 eighth x2, Ab5 eighth [added]",
+   "mine_events_from_program": 2,
+   "mine_events_added": 2,
+   "program_events": 5,
+   "mine_whole_rest_only": false,
+   "n": 12
   },
   {
    "edition": "imslp984073",
@@ -389,7 +447,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 14
+   "mine_events": "F5/2~",
+   "mine_ask": null,
+   "mine_text": "F5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 13
   },
   {
    "edition": "imslp984073",
@@ -415,7 +480,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 15
+   "mine_events": "F5/2",
+   "mine_ask": null,
+   "mine_text": "F5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 14
   },
   {
    "edition": "imslp984073",
@@ -441,7 +513,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 16
+   "mine_events": "r/8 G5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, G5 eighth x3 [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 3,
+   "program_events": 5,
+   "mine_whole_rest_only": false,
+   "n": 15
   },
   {
    "edition": "imslp984073",
@@ -467,33 +546,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 17
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 2,
-   "cell": 0,
-   "cell_box_page_px": [
-    336.0,
-    599.0,
-    617.0,
-    830.87
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "17",
-   "ours_text": "whole-bar rest (blue)",
-   "ours_flags": {
-    "blue": 1,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": false,
-   "n": 18
+   "mine_events": "Eb5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Eb5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 16
   },
   {
    "edition": "imslp984073",
@@ -521,7 +581,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 19
+   "mine_events": "r/8 C#4+E4/8 C#4+E4/8 E4+A4/8",
+   "mine_ask": null,
+   "mine_text": "rest eighth, C#4+E4 eighth x2 [added], E4+A4 eighth",
+   "mine_events_from_program": 2,
+   "mine_events_added": 2,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 17
   },
   {
    "edition": "imslp984073",
@@ -547,7 +614,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 20
+   "mine_events": "F4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "F4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 18
   },
   {
    "edition": "imslp984073",
@@ -573,7 +647,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 21
+   "mine_events": "D4+G#4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "D4+G#4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 19
   },
   {
    "edition": "imslp984073",
@@ -599,7 +680,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 22
+   "mine_events": "C#4+E4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C#4+E4 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 20
   },
   {
    "edition": "imslp984073",
@@ -625,7 +713,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 23
+   "mine_events": "r/8 Bb4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Bb4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 7,
+   "mine_whole_rest_only": false,
+   "n": 21
   },
   {
    "edition": "imslp984073",
@@ -651,7 +746,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 24
+   "mine_events": "G4/2~",
+   "mine_ask": null,
+   "mine_text": "G4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 22
   },
   {
    "edition": "imslp984073",
@@ -677,7 +779,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 25
+   "mine_events": "G4/2",
+   "mine_ask": null,
+   "mine_text": "G4 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 23
   },
   {
    "edition": "imslp984073",
@@ -705,7 +814,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 26
+   "mine_events": "r/8 E5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, E5 eighth, E5 eighth x2 [added]",
+   "mine_events_from_program": 2,
+   "mine_events_added": 2,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 24
   },
   {
    "edition": "imslp984073",
@@ -731,7 +847,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 27
+   "mine_events": "D5/4 r/4",
+   "mine_ask": "Is the note D or C?",
+   "mine_text": "D5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 25
   },
   {
    "edition": "imslp984073",
@@ -757,7 +880,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 28
+   "mine_events": "C4/2",
+   "mine_ask": null,
+   "mine_text": "C4 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 26
   },
   {
    "edition": "imslp984073",
@@ -785,7 +915,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 29
+   "mine_events": "Bn3/8*4",
+   "mine_ask": null,
+   "mine_text": "B3(natural) eighth x4",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 8,
+   "mine_whole_rest_only": false,
+   "n": 27
   },
   {
    "edition": "imslp984073",
@@ -811,7 +948,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 30
+   "mine_events": "C4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 28
   },
   {
    "edition": "imslp984073",
@@ -837,7 +981,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 31
+   "mine_events": "Ab2/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Ab2 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 29
   },
   {
    "edition": "imslp984073",
@@ -865,7 +1016,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 32
+   "mine_events": "G2/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G2 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 30
   },
   {
    "edition": "imslp984073",
@@ -891,7 +1049,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 33
+   "mine_events": "r/8 Ab2/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab2 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 7,
+   "mine_whole_rest_only": false,
+   "n": 31
   },
   {
    "edition": "imslp984073",
@@ -917,7 +1082,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 34
+   "mine_events": "F2/2~",
+   "mine_ask": null,
+   "mine_text": "F2 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 32
   },
   {
    "edition": "imslp984073",
@@ -945,7 +1117,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 35
+   "mine_events": "F2/2",
+   "mine_ask": null,
+   "mine_text": "F2 half [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 0,
+   "mine_whole_rest_only": false,
+   "n": 33
   },
   {
    "edition": "imslp984073",
@@ -971,7 +1150,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 36
+   "mine_events": "r/8 E5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, E5 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 7,
+   "mine_whole_rest_only": false,
+   "n": 34
   },
   {
    "edition": "imslp984073",
@@ -997,7 +1183,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 37
+   "mine_events": "E5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "E5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 35
   },
   {
    "edition": "imslp984073",
@@ -1023,7 +1216,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 38
+   "mine_events": "C4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4+C5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 36
   },
   {
    "edition": "imslp984073",
@@ -1049,7 +1249,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 39
+   "mine_events": "E4+E5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "E4+E5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 37
   },
   {
    "edition": "imslp984073",
@@ -1075,7 +1282,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 40
+   "mine_events": "r/8 F5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, F5 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 7,
+   "mine_whole_rest_only": false,
+   "n": 38
   },
   {
    "edition": "imslp984073",
@@ -1103,7 +1317,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 41
+   "mine_events": "D5/2~",
+   "mine_ask": null,
+   "mine_text": "D5 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 39
   },
   {
    "edition": "imslp984073",
@@ -1129,7 +1350,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 42
+   "mine_events": "D5/2",
+   "mine_ask": null,
+   "mine_text": "D5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 40
   },
   {
    "edition": "imslp984073",
@@ -1155,7 +1383,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 43
+   "mine_events": "r/8 E4+E5/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, E4+E5 eighth x3 [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 3,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 41
   },
   {
    "edition": "imslp984073",
@@ -1181,7 +1416,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 44
+   "mine_events": "E4+E5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "E4+E5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 42
   },
   {
    "edition": "imslp984073",
@@ -1207,7 +1449,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 45
+   "mine_events": "r/8 G3+G4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, G3+G4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 43
   },
   {
    "edition": "imslp984073",
@@ -1233,7 +1482,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 46
+   "mine_events": "C4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4+C5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 44
   },
   {
    "edition": "imslp984073",
@@ -1259,7 +1515,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 47
+   "mine_events": "C4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4+C5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 45
   },
   {
    "edition": "imslp984073",
@@ -1285,33 +1548,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 48
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 5,
-   "cell": 5,
-   "cell_box_page_px": [
-    1081.0,
-    1056.0,
-    1218.0,
-    1257.0
-   ],
-   "part": "P6",
-   "part_name": "Trumpet",
-   "staff_name": "Trumpets",
-   "bar": "22",
-   "ours_text": "whole-bar rest (blue)",
-   "ours_flags": {
-    "blue": 1,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": false,
-   "n": 49
+   "mine_events": "G3+G4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G3+G4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 46
   },
   {
    "edition": "imslp984073",
@@ -1339,7 +1583,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 50
+   "mine_events": "r/8 G2/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, G2 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 47
   },
   {
    "edition": "imslp984073",
@@ -1365,7 +1616,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 51
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 48
   },
   {
    "edition": "imslp984073",
@@ -1391,7 +1649,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 52
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 49
   },
   {
    "edition": "imslp984073",
@@ -1417,7 +1682,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 53
+   "mine_events": "G2/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G2 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 50
   },
   {
    "edition": "imslp984073",
@@ -1443,7 +1715,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 54
+   "mine_events": "Eb5/2",
+   "mine_ask": null,
+   "mine_text": "Eb5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 51
   },
   {
    "edition": "imslp984073",
@@ -1469,7 +1748,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 55
+   "mine_events": "D5/8 G5/8 G5/8 F5/8",
+   "mine_ask": null,
+   "mine_text": "D5 eighth, G5 eighth x2, F5 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 52
   },
   {
    "edition": "imslp984073",
@@ -1495,7 +1781,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 56
+   "mine_events": "Eb5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Eb5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 53
   },
   {
    "edition": "imslp984073",
@@ -1521,7 +1814,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 57
+   "mine_events": "Ab3+F#4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Ab3+F#4+C5 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 54
   },
   {
    "edition": "imslp984073",
@@ -1547,7 +1847,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 58
+   "mine_events": "G3+D4+Bn4+G5/2",
+   "mine_ask": null,
+   "mine_text": "G3+D4+B4(natural)+G5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 55
   },
   {
    "edition": "imslp984073",
@@ -1573,7 +1880,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 59
+   "mine_events": "r/8 Ab4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 56
   },
   {
    "edition": "imslp984073",
@@ -1599,7 +1913,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 60
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 57
   },
   {
    "edition": "imslp984073",
@@ -1625,7 +1946,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 61
+   "mine_events": "F4/2",
+   "mine_ask": null,
+   "mine_text": "F4 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 58
   },
   {
    "edition": "imslp984073",
@@ -1651,7 +1979,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 62
+   "mine_events": "r/8 Ab4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 59
   },
   {
    "edition": "imslp984073",
@@ -1679,7 +2014,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 63
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 60
   },
   {
    "edition": "imslp984073",
@@ -1707,7 +2049,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 64
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 0,
+   "mine_whole_rest_only": false,
+   "n": 61
   },
   {
    "edition": "imslp984073",
@@ -1735,7 +2084,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 65
+   "mine_events": "F4/2",
+   "mine_ask": null,
+   "mine_text": "F4 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 62
   },
   {
    "edition": "imslp984073",
@@ -1761,7 +2117,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 66
+   "mine_events": "Eb4/8 Ab4/8*3",
+   "mine_ask": null,
+   "mine_text": "Eb4 eighth, Ab4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 63
   },
   {
    "edition": "imslp984073",
@@ -1787,7 +2150,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 67
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 64
   },
   {
    "edition": "imslp984073",
@@ -1813,7 +2183,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 68
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 65
   },
   {
    "edition": "imslp984073",
@@ -1839,7 +2216,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 69
+   "mine_events": "F4/2",
+   "mine_ask": null,
+   "mine_text": "F4 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 66
   },
   {
    "edition": "imslp984073",
@@ -1865,7 +2249,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 70
+   "mine_events": "Eb4/8 G4/8 C5/8 C5/8",
+   "mine_ask": null,
+   "mine_text": "Eb4 eighth, G4 eighth, C5 eighth x2",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 67
   },
   {
    "edition": "imslp984073",
@@ -1891,7 +2282,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 71
+   "mine_events": "G4/8 Eb4/8 Eb4/8 F4/8",
+   "mine_ask": null,
+   "mine_text": "G4 eighth, Eb4 eighth x2, F4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 68
   },
   {
    "edition": "imslp984073",
@@ -1919,7 +2317,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 72
+   "mine_events": "G4/8 D5/8 D5/8 G4/8",
+   "mine_ask": null,
+   "mine_text": "G4 eighth, D5 eighth x2, G4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 69
   },
   {
    "edition": "imslp984073",
@@ -1945,7 +2350,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 73
+   "mine_events": "C4+G4+Eb5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4+G4+Eb5 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 70
   },
   {
    "edition": "imslp984073",
@@ -1971,7 +2383,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 74
+   "mine_events": "Ab3+F#4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Ab3+F#4+C5 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 71
   },
   {
    "edition": "imslp984073",
@@ -1997,7 +2416,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 75
+   "mine_events": "G3+D4+Bn4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G3+D4+B4(natural) quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 72
   },
   {
    "edition": "imslp984073",
@@ -2023,7 +2449,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 76
+   "mine_events": "r/8 Ab4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 73
   },
   {
    "edition": "imslp984073",
@@ -2049,7 +2482,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 77
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 74
   },
   {
    "edition": "imslp984073",
@@ -2075,7 +2515,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 78
+   "mine_events": "F4/2",
+   "mine_ask": null,
+   "mine_text": "F4 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 75
   },
   {
    "edition": "imslp984073",
@@ -2103,7 +2550,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 79
+   "mine_events": "r/8 D4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, D4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 76
   },
   {
    "edition": "imslp984073",
@@ -2129,7 +2583,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 80
+   "mine_events": "Bn3/2~",
+   "mine_ask": null,
+   "mine_text": "B3(natural) half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 77
   },
   {
    "edition": "imslp984073",
@@ -2155,7 +2616,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 81
+   "mine_events": "Bn3/2",
+   "mine_ask": null,
+   "mine_text": "B3(natural) half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 78
   },
   {
    "edition": "imslp984073",
@@ -2181,7 +2649,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 82
+   "mine_events": "C4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 79
   },
   {
    "edition": "imslp984073",
@@ -2207,7 +2682,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 83
+   "mine_events": "r/8 D4/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, D4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 80
   },
   {
    "edition": "imslp984073",
@@ -2233,7 +2715,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 84
+   "mine_events": "Bn3/2~",
+   "mine_ask": null,
+   "mine_text": "B3(natural) half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 81
   },
   {
    "edition": "imslp984073",
@@ -2259,7 +2748,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 85
+   "mine_events": "Bn3/2",
+   "mine_ask": null,
+   "mine_text": "B3(natural) half [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 82
   },
   {
    "edition": "imslp984073",
@@ -2285,7 +2781,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 86
+   "mine_events": "C4/8 G4/8 G4/8 Eb4/8",
+   "mine_ask": null,
+   "mine_text": "C4 eighth, G4 eighth x2, Eb4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 83
   },
   {
    "edition": "imslp984073",
@@ -2311,7 +2814,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 87
+   "mine_events": "G4/8 Eb4/8 Eb4/8 F4/8",
+   "mine_ask": null,
+   "mine_text": "G4 eighth, Eb4 eighth x2, F4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 84
   },
   {
    "edition": "imslp984073",
@@ -2339,7 +2849,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 88
+   "mine_events": "G4/4. D4/8",
+   "mine_ask": null,
+   "mine_text": "G4 dotted quarter, D4 eighth [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 85
   },
   {
    "edition": "imslp984073",
@@ -2365,7 +2882,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 89
+   "mine_events": "Eb4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Eb4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 86
   },
   {
    "edition": "imslp984073",
@@ -2391,7 +2915,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 90
+   "mine_events": "Ab3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Ab3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 87
   },
   {
    "edition": "imslp984073",
@@ -2417,7 +2948,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 91
+   "mine_events": "G3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 88
   },
   {
    "edition": "imslp984073",
@@ -2443,7 +2981,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 92
+   "mine_events": "r/8 Ab3/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab3 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 89
   },
   {
    "edition": "imslp984073",
@@ -2469,7 +3014,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 93
+   "mine_events": "F3/2~",
+   "mine_ask": null,
+   "mine_text": "F3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 90
   },
   {
    "edition": "imslp984073",
@@ -2495,7 +3047,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 94
+   "mine_events": "F3/2",
+   "mine_ask": null,
+   "mine_text": "F3 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 91
   },
   {
    "edition": "imslp984073",
@@ -2521,7 +3080,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 95
+   "mine_events": "r/8 Ab3/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab3 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 92
   },
   {
    "edition": "imslp984073",
@@ -2547,7 +3113,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 96
+   "mine_events": "G3/2~",
+   "mine_ask": null,
+   "mine_text": "G3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 93
   },
   {
    "edition": "imslp984073",
@@ -2573,7 +3146,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 97
+   "mine_events": "G3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 94
   },
   {
    "edition": "imslp984073",
@@ -2599,7 +3179,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 98
+   "mine_events": "r/8 Ab3/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab3 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 95
   },
   {
    "edition": "imslp984073",
@@ -2625,7 +3212,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 99
+   "mine_events": "G3/2~",
+   "mine_ask": null,
+   "mine_text": "G3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 96
   },
   {
    "edition": "imslp984073",
@@ -2651,7 +3245,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 100
+   "mine_events": "G3/8 Eb4/8 Eb4/8 C4/8",
+   "mine_ask": "Is the last note C or D?",
+   "mine_text": "G3 eighth, Eb4 eighth x2, C4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 97
   },
   {
    "edition": "imslp984073",
@@ -2677,7 +3278,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 101
+   "mine_events": "C4/2 || R",
+   "mine_ask": null,
+   "mine_text": "voice 1: C4 half | voice 2: whole-bar rest",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 98
   },
   {
    "edition": "imslp984073",
@@ -2703,7 +3311,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 102
+   "mine_events": "Bn2+Bn3/8*4",
+   "mine_ask": null,
+   "mine_text": "B2(natural)+B3(natural) eighth x4 [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 4,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 99
   },
   {
    "edition": "imslp984073",
@@ -2731,7 +3346,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 103
+   "mine_events": "C3+C4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3+C4 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 100
   },
   {
    "edition": "imslp984073",
@@ -2757,7 +3379,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 104
+   "mine_events": "Ab2/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Ab2 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 101
   },
   {
    "edition": "imslp984073",
@@ -2783,7 +3412,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 105
+   "mine_events": "G2/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G2 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 102
   },
   {
    "edition": "imslp984073",
@@ -2809,7 +3445,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 106
+   "mine_events": "r/8 Ab2/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, Ab2 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 103
   },
   {
    "edition": "imslp984073",
@@ -2835,7 +3478,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 107
+   "mine_events": "F2/2~",
+   "mine_ask": null,
+   "mine_text": "F2 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 104
   },
   {
    "edition": "imslp984073",
@@ -2861,7 +3511,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 108
+   "mine_events": "F2/2",
+   "mine_ask": null,
+   "mine_text": "F2 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 105
   },
   {
    "edition": "imslp984073",
@@ -2887,7 +3544,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 109
+   "mine_events": "r/8 G2/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, G2 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 106
   },
   {
    "edition": "imslp984073",
@@ -2913,7 +3577,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 110
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 107
   },
   {
    "edition": "imslp984073",
@@ -2939,7 +3610,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 111
+   "mine_events": "r/8 G2/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, G2 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 108
   },
   {
    "edition": "imslp984073",
@@ -2965,7 +3643,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 112
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 109
   },
   {
    "edition": "imslp984073",
@@ -2991,7 +3676,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 113
+   "mine_events": "C6/4 r/4 || R",
+   "mine_ask": null,
+   "mine_text": "voice 1: C6 quarter, rest quarter | voice 2: whole-bar rest",
+   "mine_events_from_program": 3,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 110
   },
   {
    "edition": "imslp984073",
@@ -3019,7 +3711,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 114
+   "mine_events": "C6/4 r/4 || R",
+   "mine_ask": null,
+   "mine_text": "voice 1: C6 quarter, rest quarter | voice 2: whole-bar rest",
+   "mine_events_from_program": 3,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 111
   },
   {
    "edition": "imslp984073",
@@ -3045,7 +3744,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 115
+   "mine_events": "C6/4 r/4 || R",
+   "mine_ask": null,
+   "mine_text": "voice 1: C6 quarter, rest quarter | voice 2: whole-bar rest",
+   "mine_events_from_program": 3,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 112
   },
   {
    "edition": "imslp984073",
@@ -3071,7 +3777,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 116
+   "mine_events": "C6/4 r/4 || R",
+   "mine_ask": null,
+   "mine_text": "voice 1: C6 quarter, rest quarter | voice 2: whole-bar rest",
+   "mine_events_from_program": 3,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 113
   },
   {
    "edition": "imslp984073",
@@ -3097,7 +3810,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 117
+   "mine_events": "Bn5+D6/4 r/4",
+   "mine_ask": null,
+   "mine_text": "B5(natural)+D6 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 114
   },
   {
    "edition": "imslp984073",
@@ -3125,7 +3845,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 118
+   "mine_events": "C6+Eb6/2~",
+   "mine_ask": null,
+   "mine_text": "C6+Eb6 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 0,
+   "mine_whole_rest_only": false,
+   "n": 115
   },
   {
    "edition": "imslp984073",
@@ -3151,7 +3878,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 119
+   "mine_events": "C6+Eb6/2~",
+   "mine_ask": null,
+   "mine_text": "C6+Eb6 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 116
   },
   {
    "edition": "imslp984073",
@@ -3177,7 +3911,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 120
+   "mine_events": "C6+Eb6/2~",
+   "mine_ask": null,
+   "mine_text": "C6+Eb6 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 117
   },
   {
    "edition": "imslp984073",
@@ -3203,7 +3944,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 121
+   "mine_events": "C6+Eb6/2",
+   "mine_ask": null,
+   "mine_text": "C6+Eb6 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 118
   },
   {
    "edition": "imslp984073",
@@ -3229,7 +3977,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 122
+   "mine_events": "D6+F6/2~",
+   "mine_ask": "Is the chord D and F, or F alone?",
+   "mine_text": "D6+F6 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 119
   },
   {
    "edition": "imslp984073",
@@ -3257,7 +4012,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 123
+   "mine_events": "Eb5+G5/2~",
+   "mine_ask": null,
+   "mine_text": "Eb5+G5 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 120
   },
   {
    "edition": "imslp984073",
@@ -3283,7 +4045,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 124
+   "mine_events": "Eb5+G5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Eb5+G5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 121
   },
   {
    "edition": "imslp984073",
@@ -3309,7 +4078,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 125
+   "mine_events": "F5+Ab5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "F5+Ab5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 122
   },
   {
    "edition": "imslp984073",
@@ -3335,7 +4111,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 126
+   "mine_events": "En5+G5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "E5(natural)+G5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 123
   },
   {
    "edition": "imslp984073",
@@ -3361,7 +4144,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 127
+   "mine_events": "F5+Ab5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "F5+Ab5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 124
   },
   {
    "edition": "imslp984073",
@@ -3387,7 +4177,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 128
+   "mine_events": "G5+Bb5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G5+Bb5 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 125
   },
   {
    "edition": "imslp984073",
@@ -3413,7 +4210,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 129
+   "mine_events": "F5+Ab5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "F5+Ab5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 126
   },
   {
    "edition": "imslp984073",
@@ -3441,7 +4245,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 130
+   "mine_events": "F5+Ab5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "F5+Ab5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 127
   },
   {
    "edition": "imslp984073",
@@ -3467,7 +4278,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 131
+   "mine_events": "Eb5+G5/2~",
+   "mine_ask": null,
+   "mine_text": "Eb5+G5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 128
   },
   {
    "edition": "imslp984073",
@@ -3493,7 +4311,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 132
+   "mine_events": "Eb5+G5/2~",
+   "mine_ask": null,
+   "mine_text": "Eb5+G5 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 129
   },
   {
    "edition": "imslp984073",
@@ -3519,7 +4344,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 133
+   "mine_events": "Eb5+G5/2~",
+   "mine_ask": null,
+   "mine_text": "Eb5+G5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 130
   },
   {
    "edition": "imslp984073",
@@ -3545,7 +4377,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 134
+   "mine_events": "Eb5+G5/2",
+   "mine_ask": null,
+   "mine_text": "Eb5+G5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 131
   },
   {
    "edition": "imslp984073",
@@ -3573,7 +4412,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 135
+   "mine_events": "F5+G5/2~",
+   "mine_ask": null,
+   "mine_text": "F5+G5 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 132
   },
   {
    "edition": "imslp984073",
@@ -3599,7 +4445,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 136
+   "mine_events": "G4+Bb4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G4+Bb4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 133
   },
   {
    "edition": "imslp984073",
@@ -3625,7 +4478,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 137
+   "mine_events": "F#4+A4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "F#4+A4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 134
   },
   {
    "edition": "imslp984073",
@@ -3653,7 +4513,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 138
+   "mine_events": "G4+Bb4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G4+Bb4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 135
   },
   {
    "edition": "imslp984073",
@@ -3679,7 +4546,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 139
+   "mine_events": "A4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "A4+C5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 136
   },
   {
    "edition": "imslp984073",
@@ -3705,7 +4579,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 140
+   "mine_events": "G4+Bb4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G4+Bb4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 137
   },
   {
    "edition": "imslp984073",
@@ -3731,7 +4612,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 141
+   "mine_events": "E4+G4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "E4+G4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 138
   },
   {
    "edition": "imslp984073",
@@ -3759,7 +4647,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 142
+   "mine_events": "F4+A4/2~",
+   "mine_ask": null,
+   "mine_text": "F4+A4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 139
   },
   {
    "edition": "imslp984073",
@@ -3787,7 +4682,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 143
+   "mine_events": "F4+A4/2~",
+   "mine_ask": null,
+   "mine_text": "F4+A4 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 140
   },
   {
    "edition": "imslp984073",
@@ -3813,7 +4715,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 144
+   "mine_events": "F4+A4/2~",
+   "mine_ask": null,
+   "mine_text": "F4+A4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 141
   },
   {
    "edition": "imslp984073",
@@ -3839,7 +4748,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 145
+   "mine_events": "F4+A4/2",
+   "mine_ask": null,
+   "mine_text": "F4+A4 half [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 142
   },
   {
    "edition": "imslp984073",
@@ -3865,7 +4781,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 146
+   "mine_events": "E4+A4/2~",
+   "mine_ask": "Is the chord E and A, or D and G?",
+   "mine_text": "E4+A4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 143
   },
   {
    "edition": "imslp984073",
@@ -3893,7 +4816,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 147
+   "mine_events": "Eb4+G4/2~",
+   "mine_ask": null,
+   "mine_text": "Eb4+G4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 144
   },
   {
    "edition": "imslp984073",
@@ -3921,7 +4851,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 148
+   "mine_events": "Eb4+G4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "Eb4+G4 quarter, rest quarter [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 145
   },
   {
    "edition": "imslp984073",
@@ -3947,7 +4884,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 149
+   "mine_events": "Bn3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "B3(natural) quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 146
   },
   {
    "edition": "imslp984073",
@@ -3973,7 +4917,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 150
+   "mine_events": "C3+Bb3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3+Bb3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 147
   },
   {
    "edition": "imslp984073",
@@ -3999,7 +4950,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 151
+   "mine_events": "C3+Ab3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3+Ab3 quarter [added], rest quarter",
+   "mine_events_from_program": 1,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 148
   },
   {
    "edition": "imslp984073",
@@ -4025,7 +4983,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 152
+   "mine_events": "C3+En3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3+E3(natural) quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 149
   },
   {
    "edition": "imslp984073",
@@ -4051,7 +5016,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 153
+   "mine_events": "C3+F3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3+F3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 150
   },
   {
    "edition": "imslp984073",
@@ -4077,7 +5049,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 154
+   "mine_events": "C3+C4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3+C4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 151
   },
   {
    "edition": "imslp984073",
@@ -4103,7 +5082,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 155
+   "mine_events": "C3+Eb3/2~",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 152
   },
   {
    "edition": "imslp984073",
@@ -4129,7 +5115,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 156
+   "mine_events": "C3+Eb3/2~",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 153
   },
   {
    "edition": "imslp984073",
@@ -4155,7 +5148,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 157
+   "mine_events": "C3+Eb3/2~",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 154
   },
   {
    "edition": "imslp984073",
@@ -4181,7 +5181,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 158
+   "mine_events": "C3+Eb3/2",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 155
   },
   {
    "edition": "imslp984073",
@@ -4207,7 +5214,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 159
+   "mine_events": "Bn2+D3/2~",
+   "mine_ask": null,
+   "mine_text": "B2(natural)+D3 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 156
   },
   {
    "edition": "imslp984073",
@@ -4233,7 +5247,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 160
+   "mine_events": "D5+F5/2~",
+   "mine_ask": null,
+   "mine_text": "D5+F5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 157
   },
   {
    "edition": "imslp984073",
@@ -4259,7 +5280,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 161
+   "mine_events": "D5+F5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "D5+F5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 158
   },
   {
    "edition": "imslp984073",
@@ -4285,7 +5313,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 162
+   "mine_events": "D5+F5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "D5+F5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 159
   },
   {
    "edition": "imslp984073",
@@ -4311,7 +5346,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 163
+   "mine_events": "C5+E5/2~",
+   "mine_ask": null,
+   "mine_text": "C5+E5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 160
   },
   {
    "edition": "imslp984073",
@@ -4337,7 +5379,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 164
+   "mine_events": "C5+E5/2~",
+   "mine_ask": null,
+   "mine_text": "C5+E5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 161
   },
   {
    "edition": "imslp984073",
@@ -4363,7 +5412,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 165
+   "mine_events": "C5+E5/2~",
+   "mine_ask": null,
+   "mine_text": "C5+E5 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 162
   },
   {
    "edition": "imslp984073",
@@ -4389,7 +5445,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 166
+   "mine_events": "C5+E5/2",
+   "mine_ask": null,
+   "mine_text": "C5+E5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 163
   },
   {
    "edition": "imslp984073",
@@ -4417,7 +5480,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 167
+   "mine_events": "D5+E5/2~",
+   "mine_ask": null,
+   "mine_text": "D5+E5 half tied over [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 164
   },
   {
    "edition": "imslp984073",
@@ -4443,7 +5513,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 168
+   "mine_events": "C4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4+C5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 165
   },
   {
    "edition": "imslp984073",
@@ -4469,35 +5546,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 169
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 5,
-   "cell": 12,
-   "cell_box_page_px": [
-    2201.0,
-    2757.0,
-    2326.0,
-    2958.0
-   ],
-   "part": "P6",
-   "part_name": "Trumpet",
-   "staff_name": "Trumpets",
-   "bar": "46",
-   "ours_text": "nothing written   [unread]",
-   "ours_flags": {
-    "blue": 0,
-    "red": 1,
-    "words": [
-     "unread"
-    ]
-   },
-   "ours_whole_rest_only": false,
-   "n": 170
+   "mine_events": "C4+C5/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C4+C5 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 166
   },
   {
    "edition": "imslp984073",
@@ -4523,7 +5579,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 171
+   "mine_events": "r/4 C4+C5/8 C4+C5/8",
+   "mine_ask": null,
+   "mine_text": "rest quarter, C4+C5 eighth x2",
+   "mine_events_from_program": 3,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 167
   },
   {
    "edition": "imslp984073",
@@ -4549,33 +5612,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 172
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 6,
-   "cell": 7,
-   "cell_box_page_px": [
-    1493.0,
-    2880.0,
-    1632.0,
-    3111.87
-   ],
-   "part": "P7",
-   "part_name": "Timpani",
-   "staff_name": "Timpani",
-   "bar": "41",
-   "ours_text": "whole-bar rest (blue)",
-   "ours_flags": {
-    "blue": 1,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": false,
-   "n": 173
+   "mine_events": "G3+G4/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G3+G4 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 168
   },
   {
    "edition": "imslp984073",
@@ -4601,7 +5645,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 174
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 169
   },
   {
    "edition": "imslp984073",
@@ -4627,59 +5678,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 175
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 6,
-   "cell": 11,
-   "cell_box_page_px": [
-    2086.0,
-    2880.0,
-    2201.0,
-    3111.87
-   ],
-   "part": "P7",
-   "part_name": "Timpani",
-   "staff_name": "Timpani",
-   "bar": "45",
-   "ours_text": "whole-bar rest (blue)",
-   "ours_flags": {
-    "blue": 1,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": false,
-   "n": 176
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 6,
-   "cell": 12,
-   "cell_box_page_px": [
-    2201.0,
-    2880.0,
-    2326.0,
-    3111.87
-   ],
-   "part": "P7",
-   "part_name": "Timpani",
-   "staff_name": "Timpani",
-   "bar": "46",
-   "ours_text": "whole-bar rest (blue)",
-   "ours_flags": {
-    "blue": 1,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": false,
-   "n": 177
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 170
   },
   {
    "edition": "imslp984073",
@@ -4705,7 +5711,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 178
+   "mine_events": "r/4 C3/8 C3/8",
+   "mine_ask": null,
+   "mine_text": "rest quarter, C3 eighth x2",
+   "mine_events_from_program": 3,
+   "mine_events_added": 0,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 171
   },
   {
    "edition": "imslp984073",
@@ -4731,7 +5744,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 179
+   "mine_events": "G2/4 r/4",
+   "mine_ask": null,
+   "mine_text": "G2 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 172
   },
   {
    "edition": "imslp984073",
@@ -4757,7 +5777,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 180
+   "mine_events": "C5/2",
+   "mine_ask": null,
+   "mine_text": "C5 half",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 173
   },
   {
    "edition": "imslp984073",
@@ -4785,7 +5812,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 181
+   "mine_events": "Bb4/8*3 D5/8",
+   "mine_ask": null,
+   "mine_text": "Bb4 eighth x2, Bb4 eighth [added], D5 eighth [added]",
+   "mine_events_from_program": 2,
+   "mine_events_added": 2,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 174
   },
   {
    "edition": "imslp984073",
@@ -4811,7 +5845,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 182
+   "mine_events": "D5/2",
+   "mine_ask": null,
+   "mine_text": "D5 half [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 175
   },
   {
    "edition": "imslp984073",
@@ -4837,7 +5878,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 183
+   "mine_events": "C5/8*3 Eb5/8",
+   "mine_ask": null,
+   "mine_text": "C5 eighth x3, Eb5 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 176
   },
   {
    "edition": "imslp984073",
@@ -4863,7 +5911,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 184
+   "mine_events": "Eb5/8 D5/8 D5/8 F5/8",
+   "mine_ask": null,
+   "mine_text": "Eb5 eighth, D5 eighth x2, F5 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 177
   },
   {
    "edition": "imslp984073",
@@ -4889,7 +5944,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 185
+   "mine_events": "F5/8 Eb5/8 Eb5/8 G5/8",
+   "mine_ask": null,
+   "mine_text": "F5 eighth, Eb5 eighth x2, G5 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 178
   },
   {
    "edition": "imslp984073",
@@ -4915,7 +5977,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 186
+   "mine_events": "G5/8 F5/8 F5/8 Ab5/8",
+   "mine_ask": null,
+   "mine_text": "G5 eighth, F5 eighth x2, Ab5 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 179
   },
   {
    "edition": "imslp984073",
@@ -4941,7 +6010,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 187
+   "mine_events": "Ab5/8 G5/8 G5/8 Bb5/8",
+   "mine_ask": null,
+   "mine_text": "Ab5 eighth, G5 eighth x2, Bb5 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 180
   },
   {
    "edition": "imslp984073",
@@ -4969,7 +6045,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 188
+   "mine_events": "Bb5/8 Ab5/8 Ab5/8 C6/8",
+   "mine_ask": null,
+   "mine_text": "Bb5 eighth, Ab5 eighth x2, C6 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 181
   },
   {
    "edition": "imslp984073",
@@ -4995,7 +6078,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 189
+   "mine_events": "C6/8 Bn5/8 Bn5/8 D6/8",
+   "mine_ask": null,
+   "mine_text": "C6 eighth, B5(natural) eighth x2, D6 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 182
   },
   {
    "edition": "imslp984073",
@@ -5021,7 +6111,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 190
+   "mine_events": "C6/8 Eb6/8*3",
+   "mine_ask": null,
+   "mine_text": "C6 eighth, Eb6 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 183
   },
   {
    "edition": "imslp984073",
@@ -5047,7 +6144,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 191
+   "mine_events": "C6/8 G5/8*3",
+   "mine_ask": null,
+   "mine_text": "C6 eighth, G5 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 184
   },
   {
    "edition": "imslp984073",
@@ -5073,7 +6177,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 192
+   "mine_events": "Eb5/8 C5/8 G4/8 G4/8",
+   "mine_ask": null,
+   "mine_text": "Eb5 eighth, C5 eighth, G4 eighth x2",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 185
   },
   {
    "edition": "imslp984073",
@@ -5099,7 +6210,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 193
+   "mine_events": "Eb4/8 C4/8*3",
+   "mine_ask": null,
+   "mine_text": "Eb4 eighth, C4 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 186
   },
   {
    "edition": "imslp984073",
@@ -5125,7 +6243,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 194
+   "mine_events": "Bn3/8 F6/8 D6/8 D6/8",
+   "mine_ask": null,
+   "mine_text": "B3(natural) eighth, F6 eighth, D6 eighth x2",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 187
   },
   {
    "edition": "imslp984073",
@@ -5151,7 +6276,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 195
+   "mine_events": "F4/2~",
+   "mine_ask": null,
+   "mine_text": "F4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 188
   },
   {
    "edition": "imslp984073",
@@ -5179,7 +6311,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 196
+   "mine_events": "F4/8 Ab4/8 Ab4/8 F4/8",
+   "mine_ask": null,
+   "mine_text": "F4 eighth, Ab4 eighth x2, F4 eighth [added]",
+   "mine_events_from_program": 3,
+   "mine_events_added": 1,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 189
   },
   {
    "edition": "imslp984073",
@@ -5205,7 +6344,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 197
+   "mine_events": "G4/2~",
+   "mine_ask": null,
+   "mine_text": "G4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 190
   },
   {
    "edition": "imslp984073",
@@ -5231,7 +6377,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 198
+   "mine_events": "G4/8*3 Eb4/8",
+   "mine_ask": null,
+   "mine_text": "G4 eighth x3, Eb4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 191
   },
   {
    "edition": "imslp984073",
@@ -5257,7 +6410,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 199
+   "mine_events": "Ab4/8*3 F4/8",
+   "mine_ask": null,
+   "mine_text": "Ab4 eighth x3, F4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 192
   },
   {
    "edition": "imslp984073",
@@ -5283,7 +6443,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 200
+   "mine_events": "Bb4/8*3 G4/8",
+   "mine_ask": null,
+   "mine_text": "Bb4 eighth x3, G4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 193
   },
   {
    "edition": "imslp984073",
@@ -5309,7 +6476,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 201
+   "mine_events": "C5/8 C4/8 C4/8 Ab3/8",
+   "mine_ask": null,
+   "mine_text": "C5 eighth, C4 eighth x2, Ab3 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 194
   },
   {
    "edition": "imslp984073",
@@ -5335,7 +6509,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 202
+   "mine_events": "En4/8*3 Bb3/8",
+   "mine_ask": null,
+   "mine_text": "E4(natural) eighth x3, Bb3 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 195
   },
   {
    "edition": "imslp984073",
@@ -5363,7 +6544,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 203
+   "mine_events": "F4/8*3 C4/8",
+   "mine_ask": null,
+   "mine_text": "F4 eighth x3, C4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 196
   },
   {
    "edition": "imslp984073",
@@ -5389,7 +6577,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 204
+   "mine_events": "Ab4/8*3 F4/8",
+   "mine_ask": null,
+   "mine_text": "Ab4 eighth x3, F4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 197
   },
   {
    "edition": "imslp984073",
@@ -5415,7 +6610,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 205
+   "mine_events": "G4/8 Eb4+C5/8*3",
+   "mine_ask": null,
+   "mine_text": "G4 eighth, Eb4+C5 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 198
   },
   {
    "edition": "imslp984073",
@@ -5441,7 +6643,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 206
+   "mine_events": "Eb4+C5/2*",
+   "mine_ask": null,
+   "mine_text": "Eb4+C5 half with a slash on the stem",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 199
   },
   {
    "edition": "imslp984073",
@@ -5467,7 +6676,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 207
+   "mine_events": "Eb4+C5/2*",
+   "mine_ask": null,
+   "mine_text": "Eb4+C5 half with a slash on the stem",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 200
   },
   {
    "edition": "imslp984073",
@@ -5493,7 +6709,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 208
+   "mine_events": "Eb4+C5/2*",
+   "mine_ask": null,
+   "mine_text": "Eb4+C5 half with a slash on the stem",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 201
   },
   {
    "edition": "imslp984073",
@@ -5519,7 +6742,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 209
+   "mine_events": "D4+Bn4/8 F5/8 D5/8 D5/8",
+   "mine_ask": null,
+   "mine_text": "D4+B4(natural) eighth, F5 eighth, D5 eighth x2",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 202
   },
   {
    "edition": "imslp984073",
@@ -5547,7 +6777,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 210
+   "mine_events": "D4/2~",
+   "mine_ask": null,
+   "mine_text": "D4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 203
   },
   {
    "edition": "imslp984073",
@@ -5573,7 +6810,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 211
+   "mine_events": "D4/8 F4/8 F4/8 D4/8",
+   "mine_ask": null,
+   "mine_text": "D4 eighth, F4 eighth x2, D4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 204
   },
   {
    "edition": "imslp984073",
@@ -5599,7 +6843,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 212
+   "mine_events": "Eb4/2~",
+   "mine_ask": null,
+   "mine_text": "Eb4 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 205
   },
   {
    "edition": "imslp984073",
@@ -5625,7 +6876,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 213
+   "mine_events": "Eb4/8*3 C4/8",
+   "mine_ask": null,
+   "mine_text": "Eb4 eighth x3, C4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 206
   },
   {
    "edition": "imslp984073",
@@ -5653,7 +6911,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 214
+   "mine_events": "F4/8*3 Bn3/8",
+   "mine_ask": null,
+   "mine_text": "F4 eighth x3, B3(natural) eighth [added]",
+   "mine_events_from_program": 3,
+   "mine_events_added": 1,
+   "program_events": 3,
+   "mine_whole_rest_only": false,
+   "n": 207
   },
   {
    "edition": "imslp984073",
@@ -5681,7 +6946,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "n": 215
+   "mine_events": "G4/8*3 Bb3/8",
+   "mine_ask": null,
+   "mine_text": "G4 eighth x3, Bb3 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 208
   },
   {
    "edition": "imslp984073",
@@ -5707,7 +6979,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 216
+   "mine_events": "Ab4/8 Ab3/8 Ab3/8 F3/8",
+   "mine_ask": null,
+   "mine_text": "Ab4 eighth, Ab3 eighth x2, F3 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 209
   },
   {
    "edition": "imslp984073",
@@ -5733,7 +7012,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 217
+   "mine_events": "Bb3/8*3 G3/8",
+   "mine_ask": null,
+   "mine_text": "Bb3 eighth x3, G3 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 210
   },
   {
    "edition": "imslp984073",
@@ -5759,7 +7045,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 218
+   "mine_events": "C4/8*3 Ab3/8",
+   "mine_ask": null,
+   "mine_text": "C4 eighth x3, Ab3 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 211
   },
   {
    "edition": "imslp984073",
@@ -5785,7 +7078,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 219
+   "mine_events": "F4/8*3 D4/8",
+   "mine_ask": null,
+   "mine_text": "F4 eighth x3, D4 eighth",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 212
   },
   {
    "edition": "imslp984073",
@@ -5811,7 +7111,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 220
+   "mine_events": "Eb4/8 C3+Eb3/8*3",
+   "mine_ask": null,
+   "mine_text": "Eb4 eighth, C3+Eb3 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 213
   },
   {
    "edition": "imslp984073",
@@ -5837,7 +7144,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 221
+   "mine_events": "C3+Eb3/2*",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half with a slash on the stem [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 214
   },
   {
    "edition": "imslp984073",
@@ -5863,7 +7177,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 222
+   "mine_events": "C3+Eb3/2*",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half with a slash on the stem [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 215
   },
   {
    "edition": "imslp984073",
@@ -5889,7 +7210,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 223
+   "mine_events": "C3+Eb3/2*",
+   "mine_ask": null,
+   "mine_text": "C3+Eb3 half with a slash on the stem [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 216
   },
   {
    "edition": "imslp984073",
@@ -5915,7 +7243,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 224
+   "mine_events": "D3+F3/2*",
+   "mine_ask": "Is the chord D and F, or E-flat and G?",
+   "mine_text": "D3+F3 half with a slash on the stem [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 217
   },
   {
    "edition": "imslp984073",
@@ -5941,7 +7276,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 225
+   "mine_events": "r/8 C3/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, C3 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 218
   },
   {
    "edition": "imslp984073",
@@ -5967,7 +7309,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 226
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 219
   },
   {
    "edition": "imslp984073",
@@ -5993,7 +7342,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 227
+   "mine_events": "r/8 C3/8*3",
+   "mine_ask": null,
+   "mine_text": "rest eighth, C3 eighth x3",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 220
   },
   {
    "edition": "imslp984073",
@@ -6019,7 +7375,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 228
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 221
   },
   {
    "edition": "imslp984073",
@@ -6045,7 +7408,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 229
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 222
   },
   {
    "edition": "imslp984073",
@@ -6071,7 +7441,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 230
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 223
   },
   {
    "edition": "imslp984073",
@@ -6097,7 +7474,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 231
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 224
   },
   {
    "edition": "imslp984073",
@@ -6123,7 +7507,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 232
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 225
   },
   {
    "edition": "imslp984073",
@@ -6149,7 +7540,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 233
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 226
   },
   {
    "edition": "imslp984073",
@@ -6175,7 +7573,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 234
+   "mine_events": "C3/4 r/4",
+   "mine_ask": null,
+   "mine_text": "C3 quarter, rest quarter",
+   "mine_events_from_program": 2,
+   "mine_events_added": 0,
+   "program_events": 2,
+   "mine_whole_rest_only": false,
+   "n": 227
   },
   {
    "edition": "imslp984073",
@@ -6201,7 +7606,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 235
+   "mine_events": "C3/2~",
+   "mine_ask": null,
+   "mine_text": "C3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 228
   },
   {
    "edition": "imslp984073",
@@ -6227,7 +7639,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 236
+   "mine_events": "C3/2~",
+   "mine_ask": null,
+   "mine_text": "C3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 229
   },
   {
    "edition": "imslp984073",
@@ -6253,7 +7672,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 237
+   "mine_events": "C3/2~",
+   "mine_ask": null,
+   "mine_text": "C3 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 230
   },
   {
    "edition": "imslp984073",
@@ -6279,7 +7705,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 238
+   "mine_events": "C3/8*4",
+   "mine_ask": null,
+   "mine_text": "C3 eighth x4",
+   "mine_events_from_program": 4,
+   "mine_events_added": 0,
+   "program_events": 4,
+   "mine_whole_rest_only": false,
+   "n": 231
   },
   {
    "edition": "imslp984073",
@@ -6305,7 +7738,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "n": 239
+   "mine_events": "G2/2~",
+   "mine_ask": null,
+   "mine_text": "G2 half tied over",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": false,
+   "n": 232
   },
   {
    "edition": "imslp984073",
@@ -6331,7 +7771,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 240
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 233
   },
   {
    "edition": "imslp984073",
@@ -6357,7 +7804,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 241
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 234
   },
   {
    "edition": "imslp984073",
@@ -6383,7 +7837,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 242
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 235
   },
   {
    "edition": "imslp984073",
@@ -6409,7 +7870,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 243
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 236
   },
   {
    "edition": "imslp984073",
@@ -6435,7 +7903,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 244
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 237
   },
   {
    "edition": "imslp984073",
@@ -6461,7 +7936,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 245
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 238
   },
   {
    "edition": "imslp984073",
@@ -6487,7 +7969,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 246
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 239
   },
   {
    "edition": "imslp984073",
@@ -6513,7 +8002,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 247
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 240
   },
   {
    "edition": "imslp984073",
@@ -6539,7 +8035,47 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 248
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 241
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 0,
+   "cell": 16,
+   "cell_box_page_px": [
+    2477.0,
+    316.0,
+    2627.0,
+    547.12
+   ],
+   "part": "P1",
+   "part_name": "Flute",
+   "staff_name": "Flutes",
+   "bar": "33",
+   "ours_text": "whole-bar rest (blue)",
+   "ours_flags": {
+    "blue": 1,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 242
   },
   {
    "edition": "imslp984073",
@@ -6565,6 +8101,211 @@
     "words": []
    },
    "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 243
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 1,
+   "cell": 8,
+   "cell_box_page_px": [
+    1365.0,
+    480.0,
+    1509.0,
+    681.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "25",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 244
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 1,
+   "cell": 9,
+   "cell_box_page_px": [
+    1509.0,
+    480.0,
+    1651.0,
+    681.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "26",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 245
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 1,
+   "cell": 10,
+   "cell_box_page_px": [
+    1651.0,
+    480.0,
+    1797.0,
+    681.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "27",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 246
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 1,
+   "cell": 11,
+   "cell_box_page_px": [
+    1797.0,
+    480.0,
+    1936.0,
+    681.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "28",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 247
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 1,
+   "cell": 12,
+   "cell_box_page_px": [
+    1936.0,
+    480.0,
+    2075.0,
+    681.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "29",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 248
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 1,
+   "cell": 13,
+   "cell_box_page_px": [
+    2075.0,
+    480.0,
+    2208.0,
+    681.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "30",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
    "n": 249
   },
   {
@@ -6573,162 +8314,6 @@
    "pdf_page_index": 2,
    "system": 0,
    "staff": 1,
-   "cell": 8,
-   "cell_box_page_px": [
-    1365.0,
-    480.0,
-    1509.0,
-    681.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "25",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 250
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 1,
-   "cell": 9,
-   "cell_box_page_px": [
-    1509.0,
-    480.0,
-    1651.0,
-    681.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "26",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 251
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 1,
-   "cell": 10,
-   "cell_box_page_px": [
-    1651.0,
-    480.0,
-    1797.0,
-    681.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "27",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 252
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 1,
-   "cell": 11,
-   "cell_box_page_px": [
-    1797.0,
-    480.0,
-    1936.0,
-    681.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "28",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 253
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 1,
-   "cell": 12,
-   "cell_box_page_px": [
-    1936.0,
-    480.0,
-    2075.0,
-    681.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "29",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 254
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 1,
-   "cell": 13,
-   "cell_box_page_px": [
-    2075.0,
-    480.0,
-    2208.0,
-    681.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "30",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 255
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 1,
    "cell": 14,
    "cell_box_page_px": [
     2208.0,
@@ -6747,6 +8332,211 @@
     "words": []
    },
    "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 250
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 2,
+   "cell": 0,
+   "cell_box_page_px": [
+    336.0,
+    599.0,
+    617.0,
+    830.87
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "17",
+   "ours_text": "whole-bar rest (blue)",
+   "ours_flags": {
+    "blue": 1,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 251
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 2,
+   "cell": 8,
+   "cell_box_page_px": [
+    1365.0,
+    599.0,
+    1509.0,
+    830.6
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "25",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 252
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 2,
+   "cell": 9,
+   "cell_box_page_px": [
+    1509.0,
+    599.0,
+    1651.0,
+    830.6
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "26",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 253
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 2,
+   "cell": 10,
+   "cell_box_page_px": [
+    1651.0,
+    599.0,
+    1797.0,
+    830.6
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "27",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 254
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 2,
+   "cell": 11,
+   "cell_box_page_px": [
+    1797.0,
+    599.0,
+    1936.0,
+    830.6
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "28",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 255
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 2,
+   "cell": 12,
+   "cell_box_page_px": [
+    1936.0,
+    599.0,
+    2075.0,
+    830.6
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "29",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
    "n": 256
   },
   {
@@ -6755,17 +8545,17 @@
    "pdf_page_index": 2,
    "system": 0,
    "staff": 2,
-   "cell": 8,
+   "cell": 13,
    "cell_box_page_px": [
-    1365.0,
+    2075.0,
     599.0,
-    1509.0,
+    2208.0,
     830.6
    ],
    "part": "P3",
    "part_name": "Clarinet",
    "staff_name": "Clarinets",
-   "bar": "25",
+   "bar": "30",
    "ours_text": "whole-bar rest",
    "ours_flags": {
     "blue": 0,
@@ -6773,6 +8563,13 @@
     "words": []
    },
    "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
    "n": 257
   },
   {
@@ -6781,136 +8578,6 @@
    "pdf_page_index": 2,
    "system": 0,
    "staff": 2,
-   "cell": 9,
-   "cell_box_page_px": [
-    1509.0,
-    599.0,
-    1651.0,
-    830.6
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "26",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 258
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 2,
-   "cell": 10,
-   "cell_box_page_px": [
-    1651.0,
-    599.0,
-    1797.0,
-    830.6
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "27",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 259
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 2,
-   "cell": 11,
-   "cell_box_page_px": [
-    1797.0,
-    599.0,
-    1936.0,
-    830.6
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "28",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 260
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 2,
-   "cell": 12,
-   "cell_box_page_px": [
-    1936.0,
-    599.0,
-    2075.0,
-    830.6
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "29",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 261
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 2,
-   "cell": 13,
-   "cell_box_page_px": [
-    2075.0,
-    599.0,
-    2208.0,
-    830.6
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "30",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 262
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 0,
-   "staff": 2,
    "cell": 14,
    "cell_box_page_px": [
     2208.0,
@@ -6929,7 +8596,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 263
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 258
   },
   {
    "edition": "imslp984073",
@@ -6955,7 +8629,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 264
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 259
   },
   {
    "edition": "imslp984073",
@@ -6981,7 +8662,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 265
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 260
   },
   {
    "edition": "imslp984073",
@@ -7007,7 +8695,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 266
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 261
   },
   {
    "edition": "imslp984073",
@@ -7033,7 +8728,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 267
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 262
   },
   {
    "edition": "imslp984073",
@@ -7059,7 +8761,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 268
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 263
   },
   {
    "edition": "imslp984073",
@@ -7085,7 +8794,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 269
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 264
   },
   {
    "edition": "imslp984073",
@@ -7111,7 +8827,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 270
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 265
   },
   {
    "edition": "imslp984073",
@@ -7137,7 +8860,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 271
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 266
   },
   {
    "edition": "imslp984073",
@@ -7163,7 +8893,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 272
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 267
   },
   {
    "edition": "imslp984073",
@@ -7189,7 +8926,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 273
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 268
   },
   {
    "edition": "imslp984073",
@@ -7215,7 +8959,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 274
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 269
   },
   {
    "edition": "imslp984073",
@@ -7241,7 +8992,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 275
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 270
   },
   {
    "edition": "imslp984073",
@@ -7267,7 +9025,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 276
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 271
   },
   {
    "edition": "imslp984073",
@@ -7293,7 +9058,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 277
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 272
   },
   {
    "edition": "imslp984073",
@@ -7319,7 +9091,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 278
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 273
   },
   {
    "edition": "imslp984073",
@@ -7345,7 +9124,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 279
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 274
   },
   {
    "edition": "imslp984073",
@@ -7371,7 +9157,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 280
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 275
   },
   {
    "edition": "imslp984073",
@@ -7397,7 +9190,47 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 281
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 276
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 0,
+   "staff": 5,
+   "cell": 5,
+   "cell_box_page_px": [
+    1081.0,
+    1056.0,
+    1218.0,
+    1257.0
+   ],
+   "part": "P6",
+   "part_name": "Trumpet",
+   "staff_name": "Trumpets",
+   "bar": "22",
+   "ours_text": "whole-bar rest (blue)",
+   "ours_flags": {
+    "blue": 1,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 277
   },
   {
    "edition": "imslp984073",
@@ -7423,7 +9256,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 282
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 278
   },
   {
    "edition": "imslp984073",
@@ -7449,7 +9289,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 283
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 279
   },
   {
    "edition": "imslp984073",
@@ -7475,7 +9322,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 284
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 280
   },
   {
    "edition": "imslp984073",
@@ -7501,7 +9355,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 285
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 281
   },
   {
    "edition": "imslp984073",
@@ -7527,7 +9388,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 286
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 282
   },
   {
    "edition": "imslp984073",
@@ -7553,7 +9421,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 287
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 283
   },
   {
    "edition": "imslp984073",
@@ -7579,7 +9454,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 288
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 284
   },
   {
    "edition": "imslp984073",
@@ -7605,7 +9487,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 289
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 285
   },
   {
    "edition": "imslp984073",
@@ -7631,7 +9520,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 290
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 286
   },
   {
    "edition": "imslp984073",
@@ -7657,7 +9553,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 291
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 287
   },
   {
    "edition": "imslp984073",
@@ -7683,7 +9586,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 292
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 288
   },
   {
    "edition": "imslp984073",
@@ -7709,7 +9619,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 293
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 289
   },
   {
    "edition": "imslp984073",
@@ -7735,7 +9652,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 294
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 290
   },
   {
    "edition": "imslp984073",
@@ -7761,7 +9685,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 295
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 291
   },
   {
    "edition": "imslp984073",
@@ -7787,7 +9718,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 296
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 292
   },
   {
    "edition": "imslp984073",
@@ -7813,7 +9751,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 297
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 293
   },
   {
    "edition": "imslp984073",
@@ -7839,7 +9784,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 298
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 294
   },
   {
    "edition": "imslp984073",
@@ -7865,7 +9817,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 299
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 295
   },
   {
    "edition": "imslp984073",
@@ -7891,7 +9850,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 300
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 296
   },
   {
    "edition": "imslp984073",
@@ -7917,7 +9883,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 301
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 297
   },
   {
    "edition": "imslp984073",
@@ -7943,7 +9916,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 302
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 298
   },
   {
    "edition": "imslp984073",
@@ -7969,7 +9949,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 303
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 299
   },
   {
    "edition": "imslp984073",
@@ -7995,7 +9982,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 304
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 300
   },
   {
    "edition": "imslp984073",
@@ -8021,7 +10015,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 305
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 301
   },
   {
    "edition": "imslp984073",
@@ -8047,7 +10048,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 306
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 302
   },
   {
    "edition": "imslp984073",
@@ -8073,7 +10081,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 307
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 303
   },
   {
    "edition": "imslp984073",
@@ -8099,7 +10114,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 308
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 304
   },
   {
    "edition": "imslp984073",
@@ -8125,7 +10147,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 309
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 305
   },
   {
    "edition": "imslp984073",
@@ -8151,7 +10180,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 310
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 306
   },
   {
    "edition": "imslp984073",
@@ -8177,7 +10213,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 311
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 307
   },
   {
    "edition": "imslp984073",
@@ -8203,7 +10246,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 312
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 308
   },
   {
    "edition": "imslp984073",
@@ -8229,7 +10279,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 313
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 309
   },
   {
    "edition": "imslp984073",
@@ -8255,7 +10312,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 314
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 310
   },
   {
    "edition": "imslp984073",
@@ -8281,7 +10345,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 315
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 311
   },
   {
    "edition": "imslp984073",
@@ -8307,7 +10378,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 316
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 312
   },
   {
    "edition": "imslp984073",
@@ -8333,7 +10411,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 317
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 313
   },
   {
    "edition": "imslp984073",
@@ -8359,7 +10444,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 318
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 314
   },
   {
    "edition": "imslp984073",
@@ -8385,111 +10477,146 @@
     "words": []
    },
    "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 315
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 1,
+   "cell": 0,
+   "cell_box_page_px": [
+    335.0,
+    2206.0,
+    628.0,
+    2410.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "34",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 316
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 1,
+   "cell": 1,
+   "cell_box_page_px": [
+    628.0,
+    2206.0,
+    758.0,
+    2410.0
+   ],
+   "part": "P2",
+   "part_name": "Oboe",
+   "staff_name": "Oboes",
+   "bar": "35",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 317
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 2,
+   "cell": 0,
+   "cell_box_page_px": [
+    335.0,
+    2342.0,
+    628.0,
+    2546.0
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "34",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 318
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 2,
+   "cell": 1,
+   "cell_box_page_px": [
+    628.0,
+    2342.0,
+    758.0,
+    2546.0
+   ],
+   "part": "P3",
+   "part_name": "Clarinet",
+   "staff_name": "Clarinets",
+   "bar": "35",
+   "ours_text": "whole-bar rest",
+   "ours_flags": {
+    "blue": 0,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
    "n": 319
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 1,
-   "cell": 0,
-   "cell_box_page_px": [
-    335.0,
-    2206.0,
-    628.0,
-    2410.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "34",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 320
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 1,
-   "cell": 1,
-   "cell_box_page_px": [
-    628.0,
-    2206.0,
-    758.0,
-    2410.0
-   ],
-   "part": "P2",
-   "part_name": "Oboe",
-   "staff_name": "Oboes",
-   "bar": "35",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 321
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 2,
-   "cell": 0,
-   "cell_box_page_px": [
-    335.0,
-    2342.0,
-    628.0,
-    2546.0
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "34",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 322
-  },
-  {
-   "edition": "imslp984073",
-   "plate": "litolff",
-   "pdf_page_index": 2,
-   "system": 1,
-   "staff": 2,
-   "cell": 1,
-   "cell_box_page_px": [
-    628.0,
-    2342.0,
-    758.0,
-    2546.0
-   ],
-   "part": "P3",
-   "part_name": "Clarinet",
-   "staff_name": "Clarinets",
-   "bar": "35",
-   "ours_text": "whole-bar rest",
-   "ours_flags": {
-    "blue": 0,
-    "red": 0,
-    "words": []
-   },
-   "ours_whole_rest_only": true,
-   "n": 323
   },
   {
    "edition": "imslp984073",
@@ -8515,7 +10642,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 324
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 320
   },
   {
    "edition": "imslp984073",
@@ -8541,7 +10675,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 325
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 321
   },
   {
    "edition": "imslp984073",
@@ -8567,7 +10708,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 326
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 322
   },
   {
    "edition": "imslp984073",
@@ -8593,7 +10741,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 327
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 323
   },
   {
    "edition": "imslp984073",
@@ -8619,7 +10774,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 328
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 324
   },
   {
    "edition": "imslp984073",
@@ -8645,7 +10807,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 329
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 325
   },
   {
    "edition": "imslp984073",
@@ -8671,7 +10840,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 330
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 326
   },
   {
    "edition": "imslp984073",
@@ -8697,7 +10873,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 331
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 327
   },
   {
    "edition": "imslp984073",
@@ -8723,7 +10906,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 332
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 328
   },
   {
    "edition": "imslp984073",
@@ -8749,7 +10939,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 333
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 329
   },
   {
    "edition": "imslp984073",
@@ -8775,7 +10972,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 334
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 330
   },
   {
    "edition": "imslp984073",
@@ -8801,7 +11005,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 335
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 331
   },
   {
    "edition": "imslp984073",
@@ -8827,7 +11038,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 336
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 332
   },
   {
    "edition": "imslp984073",
@@ -8853,7 +11071,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 337
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 333
   },
   {
    "edition": "imslp984073",
@@ -8879,7 +11104,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 338
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 334
   },
   {
    "edition": "imslp984073",
@@ -8905,7 +11137,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 339
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 335
   },
   {
    "edition": "imslp984073",
@@ -8931,7 +11170,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 340
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 336
   },
   {
    "edition": "imslp984073",
@@ -8957,7 +11203,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 341
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 337
   },
   {
    "edition": "imslp984073",
@@ -8983,7 +11236,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 342
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 338
   },
   {
    "edition": "imslp984073",
@@ -9009,7 +11269,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 343
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 339
   },
   {
    "edition": "imslp984073",
@@ -9035,7 +11302,49 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 344
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 340
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 5,
+   "cell": 12,
+   "cell_box_page_px": [
+    2201.0,
+    2757.0,
+    2326.0,
+    2958.0
+   ],
+   "part": "P6",
+   "part_name": "Trumpet",
+   "staff_name": "Trumpets",
+   "bar": "46",
+   "ours_text": "nothing written   [unread]",
+   "ours_flags": {
+    "blue": 0,
+    "red": 1,
+    "words": [
+     "unread"
+    ]
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
+   "program_events": 0,
+   "mine_whole_rest_only": true,
+   "n": 341
   },
   {
    "edition": "imslp984073",
@@ -9061,7 +11370,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 345
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 342
   },
   {
    "edition": "imslp984073",
@@ -9087,7 +11403,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 346
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 343
   },
   {
    "edition": "imslp984073",
@@ -9113,7 +11436,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 347
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 344
   },
   {
    "edition": "imslp984073",
@@ -9139,7 +11469,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 348
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 345
   },
   {
    "edition": "imslp984073",
@@ -9165,7 +11502,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 349
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 346
   },
   {
    "edition": "imslp984073",
@@ -9191,7 +11535,14 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 350
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 347
   },
   {
    "edition": "imslp984073",
@@ -9217,7 +11568,47 @@
     "words": []
    },
    "ours_whole_rest_only": true,
-   "n": 351
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 348
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 6,
+   "cell": 7,
+   "cell_box_page_px": [
+    1493.0,
+    2880.0,
+    1632.0,
+    3111.87
+   ],
+   "part": "P7",
+   "part_name": "Timpani",
+   "staff_name": "Timpani",
+   "bar": "41",
+   "ours_text": "whole-bar rest (blue)",
+   "ours_flags": {
+    "blue": 1,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 349
   },
   {
    "edition": "imslp984073",
@@ -9243,6 +11634,79 @@
     "words": []
    },
    "ours_whole_rest_only": true,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 350
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 6,
+   "cell": 11,
+   "cell_box_page_px": [
+    2086.0,
+    2880.0,
+    2201.0,
+    3111.87
+   ],
+   "part": "P7",
+   "part_name": "Timpani",
+   "staff_name": "Timpani",
+   "bar": "45",
+   "ours_text": "whole-bar rest (blue)",
+   "ours_flags": {
+    "blue": 1,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
+   "n": 351
+  },
+  {
+   "edition": "imslp984073",
+   "plate": "litolff",
+   "pdf_page_index": 2,
+   "system": 1,
+   "staff": 6,
+   "cell": 12,
+   "cell_box_page_px": [
+    2201.0,
+    2880.0,
+    2326.0,
+    3111.87
+   ],
+   "part": "P7",
+   "part_name": "Timpani",
+   "staff_name": "Timpani",
+   "bar": "46",
+   "ours_text": "whole-bar rest (blue)",
+   "ours_flags": {
+    "blue": 1,
+    "red": 0,
+    "words": []
+   },
+   "ours_whole_rest_only": false,
+   "mine_events": "R",
+   "mine_ask": null,
+   "mine_text": "whole-bar rest",
+   "mine_events_from_program": 1,
+   "mine_events_added": 0,
+   "program_events": 1,
+   "mine_whole_rest_only": true,
    "n": 352
   }
  ]

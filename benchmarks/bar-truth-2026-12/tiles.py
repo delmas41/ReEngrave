@@ -27,6 +27,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from tools.omr.staged import lane_report as LR
 
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("bt_fill", str(pathlib.Path(__file__).with_name("fill.py")))
+F = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(F)
+
 GUESS = "#1F6FEB"
 RED = "#D00000"
 TYPE_WORD = {"whole": "whole", "half": "half", "quarter": "quarter", "eighth": "eighth", "16th": "16th",
@@ -264,7 +269,8 @@ def render_ours(xml: str, tmp: pathlib.Path, name: str) -> Image.Image:
 
 # ───────────────────────────── a tile and a sheet ─────────────────────────────
 
-def tile(num: int, title: str, left: Image.Image, right: Image.Image, text: str, h: int = 230, width: int = 1150) -> Image.Image:
+def tile(num: int, title: str, left: Image.Image, right: Image.Image, text: str, h: int = 230, width: int = 1150,
+         label: str = "ours", ask: Optional[str] = None) -> Image.Image:
     lf = left.convert("RGB")
     lf = lf.resize((max(1, int(lf.width * h / lf.height)), h), Image.LANCZOS)
     rh = min(h, int(right.height * 1.0)) if right.height < h else h
@@ -280,7 +286,7 @@ def tile(num: int, title: str, left: Image.Image, right: Image.Image, text: str,
     d0 = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     for w in words:
         t = (cur + " " + w).strip()
-        if d0.textlength("ours: " + t, font=f_txt) > width - 40 and cur:
+        if d0.textlength(label + ": " + t, font=f_txt) > width - 40 and cur:
             lines.append(cur)
             cur = w
         else:
@@ -288,18 +294,21 @@ def tile(num: int, title: str, left: Image.Image, right: Image.Image, text: str,
     lines.append(cur)
     top = 56
     body = max(lf.height, rt.height)
-    H = top + 24 + body + 14 + 32 * len(lines) + 16
+    H = top + 24 + body + 14 + 32 * (len(lines) + (1 if ask else 0)) + 16
     out = Image.new("RGB", (width, H), "white")
     d = ImageDraw.Draw(out)
     d.text((16, 8), str(num), fill="black", font=f_num)
     d.text((16 + d.textlength(str(num), font=f_num) + 16, 20), title, fill=(90, 90, 90), font=font(24))
     d.text((20, top), "print", fill=(120, 120, 120), font=f_lab)
-    d.text((40 + half, top), "ours", fill=(120, 120, 120), font=f_lab)
+    d.text((40 + half, top), label, fill=(120, 120, 120), font=f_lab)
     out.paste(lf, (20, top + 24))
     out.paste(rt, (40 + half, top + 24 + (body - rt.height) // 2))
     y = top + 24 + body + 14
     for i, ln in enumerate(lines):
-        d.text((20, y), ("ours: " if i == 0 else "      ") + ln, fill="black", font=f_txt)
+        d.text((20, y), (label + ": " if i == 0 else "      ") + ln, fill="black", font=f_txt)
+        y += 32
+    if ask:
+        d.text((20, y), "QUESTION: " + ask, fill=(0, 0, 0), font=font(24, True))
         y += 32
     d.line((0, H - 2, width, H - 2), fill=(170, 170, 170), width=3)
     return out
@@ -307,14 +316,52 @@ def tile(num: int, title: str, left: Image.Image, right: Image.Image, text: str,
 
 def sheet(tiles: List[Image.Image], header: str, width: int = 1150) -> Image.Image:
     f = font(28, True)
-    H = 60 + sum(t.height for t in tiles)
+    hl = header.split("\n")
+    top = 20 + 40 * len(hl)
+    H = top + sum(t.height for t in tiles)
     out = Image.new("RGB", (width, H), "white")
-    ImageDraw.Draw(out).text((16, 14), header, fill="black", font=f)
-    y = 60
+    for i, ln in enumerate(hl):
+        ImageDraw.Draw(out).text((16, 14 + 40 * i), ln, fill="black" if i == 0 else (150, 70, 0), font=f)
+    y = top
     for t in tiles:
         out.paste(t, (0, y))
         y += t.height
     return out
+
+
+def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: Optional[ET.Element],
+                 reading: Optional[dict]) -> dict:
+    """My filled reading of one bar: its one-bar score (my additions orange), its plain line, and per event
+    whether the program wrote it. A bar with no reading line is an error: every bar of the page is filled."""
+    if reading is None:
+        raise SystemExit("no filled reading for part %s bar %s" % (part, bar))
+    voices = F.parse_bar(reading["events"])
+    prog = F.program_events(m) if m is not None else []
+    prov = F.provenance(voices, prog)
+    attrs = None
+    if part and bar:
+        xml0, _ = mini_score(root, part, bar)
+        if xml0 is not None:
+            attrs = ET.fromstring(xml0).find("part/measure/attributes")
+    if attrs is None:
+        raise SystemExit("no attributes in force for part %s bar %s" % (part, bar))
+    beats, bt = int(attrs.findtext("time/beats") or 2), int(attrs.findtext("time/beat-type") or 4)
+    bar_q = beats * 4.0 / bt
+    bad = F.bar_sum_problems(voices, bar_q)
+    if bad:
+        raise SystemExit("my reading of part %s bar %s does not add up: %s" % (part, bar, "; ".join(bad)))
+    meas = F.measure_xml(attrs, voices, prov, bar_q)
+    score = ET.Element("score-partwise", version="4.0")
+    sp = ET.SubElement(ET.SubElement(score, "part-list"), "score-part", id="P1")
+    ET.SubElement(sp, "part-name").text = ""
+    ET.SubElement(score, "part", id="P1").append(meas)
+    n_prog = sum(1 for v in prov for x in v if x == "program")
+    n_mine = sum(1 for v in prov for x in v if x == "mine")
+    n_prog_events = sum(len(v) for v in prog)
+    return dict(_xml=ET.tostring(score, encoding="unicode"), mine_events=reading["events"], mine_ask=reading["ask"],
+                mine_text=F.words(voices, prov), mine_events_from_program=n_prog, mine_events_added=n_mine,
+                program_events=n_prog_events,
+                mine_whole_rest_only=bool(len(voices) == 1 and len(voices[0]) == 1 and voices[0][0]["whole"]))
 
 
 STAFF_NAMES_LITOLFF_P2 = ["Flutes", "Oboes", "Clarinets", "Bassoons", "Horns", "Trumpets", "Timpani",
@@ -329,7 +376,9 @@ def main() -> int:
     ap.add_argument("--tag", default="20261210-night")
     ap.add_argument("--context", default="1")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--filled", help="my filled reading (filled/<plate>-p<page>.txt): draw it on the right instead")
     a = ap.parse_args()
+    filled = F.parse_file(a.filled) if a.filled else None
     out = pathlib.Path(a.out)
     (out / "tiles").mkdir(parents=True, exist_ok=True)
     read = pathlib.Path(a.read)
@@ -379,13 +428,17 @@ def main() -> int:
                 xml, m = mini_score(root, part, bar) if part and bar else (None, None)
                 text, flags = bar_text(m) if m is not None else ("nothing written for this bar", {"blue": 0, "red": 1, "words": []})
                 sname = STAFF_NAMES_LITOLFF_P2[st] if a.plate == "litolff" and a.page == 2 else names.get(part, "staff %d" % st)
-                entries.append(dict(edition=EDITION.get(a.plate), plate=a.plate, pdf_page_index=a.page, system=s,
-                                    staff=st, cell=c, cell_box_page_px=cells[(s, st, c)], part=part,
-                                    part_name=names.get(part), staff_name=sname, bar=bar, ours_text=text,
-                                    ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml))
+                e_ = dict(edition=EDITION.get(a.plate), plate=a.plate, pdf_page_index=a.page, system=s,
+                          staff=st, cell=c, cell_box_page_px=cells[(s, st, c)], part=part,
+                          part_name=names.get(part), staff_name=sname, bar=bar, ours_text=text,
+                          ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml)
+                if filled is not None:
+                    e_.update(filled_entry(root, part, bar, m, filled.get((st, int(bar)))))
+                entries.append(e_)
     # sending order: every bar with music (system, staff, bar), then the bars we read as one whole rest
-    music = [e for e in entries if not e["ours_whole_rest_only"]]
-    rests = [e for e in entries if e["ours_whole_rest_only"]]
+    wkey = "mine_whole_rest_only" if filled is not None else "ours_whole_rest_only"
+    music = [e for e in entries if not e[wkey]]
+    rests = [e for e in entries if e[wkey]]
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="bt-"))
     key: List[dict] = []
     for num, e in enumerate(music + rests, 1):
@@ -397,8 +450,12 @@ def main() -> int:
             right = Image.new("RGB", (300, 120), "white")
             ImageDraw.Draw(right).text((10, 40), "nothing written", fill=(208, 0, 0), font=font(28))
         compact = e["ours_whole_rest_only"]
-        t = tile(num, "%s · bar %s" % (e["staff_name"], e["bar"]), left, right, e["ours_text"],
-                 h=190 if compact else 300, width=575 if compact else 1200)
+        if filled is not None:
+            t = tile(num, "%s · bar %s" % (e["staff_name"], e["bar"]), left, right, e["mine_text"],
+                     h=190 if compact else 300, width=575 if compact else 1200, label="mine", ask=e.get("mine_ask"))
+        else:
+            t = tile(num, "%s · bar %s" % (e["staff_name"], e["bar"]), left, right, e["ours_text"],
+                     h=190 if compact else 300, width=575 if compact else 1200)
         t.save(out / "tiles" / ("%03d.png" % num))
         e.pop("_xml")
         key.append(e)
@@ -413,6 +470,8 @@ def main() -> int:
         ims = [Image.open(out / "tiles" / ("%03d.png" % n)) for n in nums]
         head = "Sheet %d of %d  ·  Beethoven 5, Litolff, page 2 (bars 17-48)  ·  tiles %d-%d" % (
             si, len(sheets), nums[0], nums[-1]) if a.plate == "litolff" else "Sheet %d" % si
+        if filled is not None:
+            head += "\nRight side: my reading. Black = the program read it; orange = I added or changed it."
         if kind == "rests":
             rows = [ims[i:i + 2] for i in range(0, len(ims), 2)]
             col = [Image.new("RGB", (1200, max(x.height for x in r)), "white") for r in rows]
