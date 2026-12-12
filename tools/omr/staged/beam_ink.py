@@ -220,6 +220,17 @@ def joins_rule_enabled() -> bool:
     return os.environ.get(JOINS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.433 S2 (built OFF; needs S1, `staff_line_claim.enabled`): the band ink is read from the RAW page less the staff line's own claim
+RAW_ENV = "OMR_BEAMS_FROM_THE_RAW_PAGE"
+
+
+def from_raw_enabled() -> bool:
+    """`OMR_BEAMS_FROM_THE_RAW_PAGE` (ROADMAP 2.433 S2), built OFF (unset = OFF; 1/true/yes/on enables), and only with S1 (`OMR_STAFF_LINE_CLAIM`) on:
+    the band ink is read from the raw page less the staff line's claim, never from what the cell eraser left."""
+    from . import staff_line_claim as _SLC
+    return os.environ.get(RAW_ENV, "").strip().lower() in ("1", "true", "yes", "on") and _SLC.enabled()
+
+
 def enabled() -> bool:
     """`OMR_BEAMS_READ_ON_THE_PAGE` (ROADMAP 2.402), default ON (landed 2026-12-10, Sean "Read one Brahms page then land"; unset = ON, 0/false/no/off/empty disables)."""
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
@@ -363,7 +374,8 @@ def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float, lines: Optiona
 
 
 def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None, t: Optional[float] = None,
-            letters: Optional[np.ndarray] = None, slashes: Optional[np.ndarray] = None) -> Page:
+            letters: Optional[np.ndarray] = None, slashes: Optional[np.ndarray] = None, line_rows: Optional[np.ndarray] = None,
+            line_px: Optional[float] = None) -> Page:
     """The page's band ink. Pure. `ink` bool page px (True = ink, the staff-erased canvas); `claimed` bool, same shape, or None; `raw` the page render
     (bool), when given the beams the eraser thinned on staff lines are given back and the line a beam only touches is kept out (`restore_on_lines`);
     `t` the page's single-beam thickness (spaces), when known (`measure_page`): what stands as a beam is read against it."""
@@ -372,6 +384,20 @@ def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, ra
     src = ink
     lines = None
     floor = None
+    if line_rows is not None:
+        # ROADMAP 2.433 S2: `ink` is the raw page less the staff line's own claim (`from_raw`); the line's rows are the claim's (S1), measured at every x.
+        # Nothing is given back and nothing is taken out: a beam lying along a line holds the overlapping rows, and they count in its own thickness
+        # (Sean 2026-12-11: "any ink that overlaps belongs to both but is necesarry for the beam")
+        lines = np.asarray(line_rows, dtype=bool)
+        floor = _page_beam_floor(ink, lines, sp, t)
+        cl = np.zeros_like(ink) if claimed is None else (np.asarray(claimed, dtype=bool) & ink)
+        run = max(2, int(round(ROW_RUN_MIN_SPACES * sp)))
+        band = _row_runs_at_least(ink & ~cl, run)
+        labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
+        return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n),
+                    band_all=_row_runs_at_least(ink, run) if cl.any() else None, raw=None if raw is None else np.asarray(raw, dtype=bool),
+                    lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink),
+                    slashes=None if slashes is None else (np.asarray(slashes, dtype=bool) & cl), line_px=line_px)
     if raw is not None:
         raw = np.asarray(raw, dtype=bool)
         lines = staff_line_rows(ink, raw, sp)
@@ -386,6 +412,61 @@ def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, ra
                 raw=raw, lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink),
                 slashes=None if slashes is None else (np.asarray(slashes, dtype=bool) & cl),
                 line_px=staff_line_thickness(raw, lines) if raw is not None and lines is not None else None)
+
+
+def from_raw(canvas_ink: np.ndarray, raw: np.ndarray, rows: np.ndarray, claim: np.ndarray, line_px: Optional[float],
+             held: Sequence[Optional[np.ndarray]] = ()) -> Tuple[np.ndarray, List[Optional[np.ndarray]]]:
+    """ROADMAP 2.433 S2: the page's ink for the beams, from the RAW page less the staff line's claim (S1). Pure.
+    Inside the lines' own rows (and the claim's slack): the render's ink less the line-only ink the line claims -- a crossing mark's ink and a beam
+    lying along a line stay whole, the overlapping rows with them. Everywhere else: the page canvas as before (a barline column the page map carved
+    stays out). `held` (the earlier page-wide claims' masks: claimed, letters, slashes) take with them the line rows their mark shares in its own
+    columns (the rows a crossing mark shares are that mark's). Returns (ink, held masks widened)."""
+    from . import staff_line_claim as _SLC
+    canvas_ink = np.asarray(canvas_ink, dtype=bool)
+    raw = np.asarray(raw, dtype=bool)
+    zone = _grow_rows(rows, _SLC.SLACK_PX)
+    ink = (canvas_ink & ~zone) | (raw & zone & ~np.asarray(claim, dtype=bool))
+    back = ink & ~canvas_ink                                   # the rows the eraser took that are not the line's alone
+    reach = int(np.ceil(line_px or 0.0)) + _SLC.SLACK_PX + 1
+    out: List[Optional[np.ndarray]] = []
+    for m in held:
+        if m is None:
+            out.append(None)
+            continue
+        m = np.asarray(m, dtype=bool)
+        out.append(m | (back & _grow_rows(m, reach)) if m.any() else m)
+    return ink, out
+
+
+def band_ink_runs(page: Page, label: int) -> List[List[int]]:
+    """ROADMAP 2.433 S2: the ink a band holds, as row runs [[y, x0, x1), ...] (page px) -- the beam's claim."""
+    from scipy import ndimage
+    if page.slices is None:
+        page.slices = ndimage.find_objects(page.labels)
+    sl = page.slices[label - 1] if 0 < label <= len(page.slices) else None
+    if sl is None:
+        return []
+    sub = page.labels[sl] == label
+    out: List[List[int]] = []
+    for i in range(sub.shape[0]):
+        for a, b in _runs(sub[i]):
+            out.append([int(sl[0].start + i), int(sl[1].start + a), int(sl[1].start + b)])
+    return out
+
+
+def beam_claim_mask(log: Any, p: int, shape: Tuple[int, int]) -> np.ndarray:
+    """ROADMAP 2.433 S2: the ink the page's beams hold (the `Q.PAGE_BEAM_INK` band rows that hold their ink), for a later reader to ask. Pure on the rows."""
+    from . import record as R
+    from .record import Q, Scope
+    out = np.zeros(shape, dtype=bool)
+    for r in log.rows(Q.PAGE_BEAM_INK, R.page(p), scope=Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        if r.value != "band" or not d.get("holds"):
+            continue
+        for y, a, b in d.get("ink_runs") or ():
+            if 0 <= y < shape[0]:
+                out[y, max(0, a):min(shape[1], b)] = True
+    return out
 
 
 def _runs(col: np.ndarray) -> List[Tuple[int, int]]:
@@ -1287,8 +1368,23 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
     raw = (binary == 0) if binary is not None and getattr(binary, "shape", None) == ink.shape else None
     ends = stem_ends(log, cells, local)
     both = [(x0, x1, yt, "top") for _r, (x0, x1, yt, _yb) in ends] + [(x0, x1, yb, "bottom") for _r, (x0, x1, _yt, yb) in ends]
-    page = prepare(ink, float(page_map.sp), claimed, letters=letters, slashes=slashes)
-    if raw is not None:
+    s2 = from_raw_enabled() and raw is not None
+    s2_lines = None
+    if s2:
+        # ROADMAP 2.433 S2: the staff line's own claim (S1) is asked; the band ink is the raw page less it (`from_raw`), the line's rows are the claim's
+        from . import staff_line_claim as _SLC
+        s2_lines = _SLC.page_lines(log, p)
+        s2 = bool(s2_lines)
+    if s2:
+        rows_m, claim_m = _SLC.masks(s2_lines, raw)
+        lpx = _SLC.thickness_px(s2_lines)
+        ink, (claimed, letters, slashes) = from_raw(ink, raw, rows_m, claim_m, lpx, (claimed, letters, slashes))
+        page = prepare(ink, float(page_map.sp), claimed, letters=letters, slashes=slashes, line_rows=rows_m, line_px=lpx)
+        t0 = measure_page(page, both).get("t") if both else None
+        page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0, letters=letters, slashes=slashes, line_rows=rows_m, line_px=lpx)
+    else:
+        page = prepare(ink, float(page_map.sp), claimed, letters=letters, slashes=slashes)
+    if raw is not None and not s2:
         # round 5: what stands as a beam on this page is read against the page's own beam thickness, measured first on the canvas as it stands; the render
         # then gives back the beams the eraser thinned on a line and keeps a line a beam only touches out of the band (`restore_on_lines`)
         t0 = measure_page(page, both).get("t") if both else None
@@ -1322,12 +1418,14 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         sl = slices[lab - 1] if 0 < lab <= len(slices) else None
         if sl is None:
             continue
+        held = dict(holds=True, ink_runs=band_ink_runs(page, lab)) if s2 else {}    # 2.433 S2: a band a stem end reads as a beam holds its ink (the beam's claim)
         log.observe(sub, Q.PAGE_BEAM_INK, "band", reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, label=lab,
                     bbox_page_px=[sl[1].start, sl[0].start, sl[1].stop, sl[0].stop], ink_px=int((page.labels[sl] == lab).sum()),
-                    levels_apart=band_levels_apart(page, lab), stem_ends=b[:64])
+                    levels_apart=band_levels_apart(page, lab), stem_ends=b[:64], **held)
     census = {k: v for k, v in meas.items() if not k.startswith("_")}
     census.update(bands_read=len(bands), band_pieces=page.n_bands, stroke_rows=len(ends), claimed_strokes=by_owner,
-                  claimed_px=int(page.claimed.sum()), ends=dict(sorted(states.items())), seconds=round(time.time() - t0, 2))
+                  claimed_px=int(page.claimed.sum()), ends=dict(sorted(states.items())), seconds=round(time.time() - t0, 2),
+                  lines_from="the staff line's claim (2.433 S2)" if s2 else "the eraser")
     log.observe(sub, Q.PAGE_BEAM_INK, "census", reader=READERS.PAGE_BEAM_INK, frame=FRAME_PAGE, **census)
     if progress:
         print("  beam ink p%s: %d stem strokes, %d bands read, t %.3f p %.3f (%s/%s), %.1fs" % (p, len(ends), len(bands), page.t, page.p,

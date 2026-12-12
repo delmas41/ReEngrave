@@ -1,0 +1,110 @@
+{
+ "source": "2.430 key.json, pages read with the cells' own line fits",
+ "crops": {
+  "bc1": {
+   "plate": "litolff",
+   "pdf_page": 4,
+   "crop_page_px": [
+    2079,
+    677,
+    2236,
+    805
+   ],
+   "mark_page_px": [
+    2158,
+    703
+   ],
+   "shape": [
+    128,
+    157
+   ],
+   "sp": 15.75,
+   "line_px": 5.0,
+   "what": "a slur's tail lies IN a staff line for about a space before it reaches the stem: line-thick ink, the line model alone cannot tell tail from line (only the curve's own path can)"
+  },
+  "bc2": {
+   "plate": "litolff",
+   "pdf_page": 4,
+   "crop_page_px": [
+    567,
+    677,
+    724,
+    805
+   ],
+   "mark_page_px": [
+    646,
+    714
+   ],
+   "shape": [
+    128,
+    157
+   ],
+   "sp": 15.75,
+   "line_px": 5.0,
+   "what": "a slur's tail meets the bottom line beside a chord: part of it stands off the line (model keeps it), the end lies in the line (model cannot)"
+  },
+  "bc3": {
+   "plate": "litolff",
+   "pdf_page": 4,
+   "crop_page_px": [
+    2448,
+    1291,
+    2605,
+    1417
+   ],
+   "mark_page_px": [
+    2527,
+    1384
+   ],
+   "shape": [
+    126,
+    157
+   ],
+   "sp": 15.75,
+   "line_px": 5.0,
+   "what": "a beam lies along a staff line for its whole length, the line fused on its top edge: ink beyond the line is 0.73 of the page's beam, so whether the beam overlaps the line or abuts it is read from thickness, not from the line"
+  },
+  "bc4": {
+   "plate": "brahms",
+   "pdf_page": 4,
+   "crop_page_px": [
+    5242,
+    2591,
+    5517,
+    2811
+   ],
+   "mark_page_px": [
+    5380,
+    2759
+   ],
+   "shape": [
+    220,
+    275
+   ],
+   "sp": 27.5,
+   "line_px": 6.0,
+   "what": "two beams with a staff line between them (Breitkopf): the ink beyond the line on each side is 0.65-0.7 of a beam, between one thick beam over a line and two beams with the line in the gap"
+  },
+  "bc5": {
+   "plate": "brahms",
+   "pdf_page": 5,
+   "crop_page_px": [
+    4641,
+    956,
+    4914,
+    1174
+   ],
+   "mark_page_px": [
+    4778,
+    1093
+   ],
+   "shape": [
+    218,
+    273
+   ],
+   "sp": 27.25,
+   "line_px": 7.0,
+   "what": "a sloped double beam crossing two staff lines (Breitkopf): the path of the line under the beam is not seen for more than a space (interpolated from both sides)"
+  }
+ }
+}

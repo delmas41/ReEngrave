@@ -370,6 +370,8 @@ STAGE_OF_FILE = {
     # ROADMAP 2.402: files `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM` from its hook line in `gather.gather()`; its `join_count` / `reading_for` are pure
     # functions ADJUDICATE's `rhythm._one_beam_count` calls.
     "beam_ink.py": "GATHER",
+    # ROADMAP 2.433 S1: files `Q.STAFF_LINE_CLAIM` from its hook line in `gather.gather()`; `masks` / `page_lines` are pure / read by `beam_ink` (S2).
+    "staff_line_claim.py": "GATHER",
     # ROADMAP 2.274 step 1: files `Q.PAGE_ARC` from its hook line in `gather.gather()`.
     "page_arcs.py": "GATHER",
     # ROADMAP 2.306: files `Q.PAGE_STEM`, the `owner: stem` `Q.CLAIMED_AREA` rows and the stem views from its hook line in `gather.gather()`; `Q.PAGE_STEM` is read by `adjudicate_head_stem` (ADJUDICATE).

@@ -219,6 +219,11 @@ class Claimant:
 
 _HDR = ("clef", "leading_column")
 CLAIM_ORDER: Tuple[Claimant, ...] = (
+    # ROADMAP 2.433 S1 (OFF): the staff line is the FIRST mark on the page -- its path and thickness at every x on the raw render, claiming the line-only ink
+    # (the rows a crossing mark shares stay that mark's). Files its own quantity (`Q.STAFF_LINE_CLAIM`), which the settle does not read (the page canvas the
+    # strokes are cut from has no line in it); the beam reader asks it with S2 on.
+    Claimant("staff_line", "(off) the staff line (read once on the page, first)", ("staff_line",), "gather_staff_line_claim", "staff_line_claim", "ink", (), None, False,
+             flag="tools.omr.staged.staff_line_claim:enabled", filed_as="Q.STAFF_LINE_CLAIM", needs=("the page render", "the cells' own line fits")),
     Claimant("meter_box", "the time-signature box the detector drew", ("meter",), SETTLE, SETTLE, "rect", ("meter",), 0, True,
              key_kind="glyph", needs=("the detector",),
              note="a clef box is dropped at the settle (adjudicators/stroke_owner.py `_claims`: the page-wide clef claim is the one owner); this one is not"),
@@ -299,7 +304,8 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
     # claims are not set aside (a beam is a page-wide mark, before the heads).
     Claimant("beam_ink", "(on) beams read once on the page from their ink (files no claim)", (), "gather_beam_ink", "beam_ink", "ink", (), None, True,
              flag="tools.omr.staged.beam_ink:enabled", filed_as="Q.PAGE_BEAM_INK",
-             asks=("arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "word", "clef", "key_signature", "meter", "leading_column"),
+             asks=("arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "word", "clef", "key_signature", "meter", "leading_column", "staff_line"),
+             asks_note="the staff line's claim (`Q.STAFF_LINE_CLAIM`) only with 2.433 S2 on (`OMR_BEAMS_FROM_THE_RAW_PAGE`): the band ink is then the raw page less it",
              needs=("the page strokes", "the cell stroke maps")),
     Claimant("page_arcs", "slurs and ties read again on the page (files no claim)", (), "gather_page_arcs", "page_arcs", "rect", (), None, True,
              flag="tools.omr.staged.page_arcs:enabled", filed_as="Q.PAGE_ARC",
@@ -325,6 +331,7 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
 # one past the other changes nothing); two of different marks are a real contention the order decides. NOTHING in the pipeline reads `of_record`: bench and readout only.
 # The design's witnesses (FINDINGS "Stage 6 design" section 3): the detector's time-signature, notehead, slur, dynamic and rest boxes, the per-staff key claim.
 MARKS: Dict[str, Tuple[str, bool, str]] = {
+    "staff_line": ("staff line", True, "OFF (2.433 S1): the line's own claim, first"),
     "meter_box": ("time signature", False, "the detector's box: where meter_object looks"),
     "meter_object": ("time signature", True, "read once per staff"),
     "barline": ("barline", True, ""),

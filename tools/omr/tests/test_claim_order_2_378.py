@@ -69,7 +69,7 @@ def test_the_plain_words_list_prints_every_claimant_and_every_gap(capsys):
 def test_names_are_unique_and_every_default_matches_its_flag():
     assert len(set(CO.NAMES)) == len(CO.NAMES)
     off = {c.name for c in CO.CLAIM_ORDER if not c.default_on}
-    assert off == {"claim_names", "page_stems", "page_beams"}      # 2.402: beam_ink landed ON 2026-12-10
+    assert off == {"claim_names", "page_stems", "page_beams", "staff_line"}      # 2.402: beam_ink landed ON 2026-12-10; 2.433 S1 built OFF
     for c in CO.CLAIM_ORDER:
         if c.flag:
             assert CO.default_of(c.flag) == c.default_on, c.name
@@ -84,7 +84,7 @@ def test_a_the_derived_sequence_holds_the_readers_at_their_real_relative_positio
     lines = [ln for _, ln in seq]
     assert lines == sorted(lines)
     # the readers' real order in gather.gather(): barline, the arc trace, the arc claim, the hairpin read, the hairpin claim, ... the header, words, the page claims
-    want = ["gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim", "gather_meter_object",
+    want = ["gather_staff_line_claim", "gather_barline_claim", "gather_system_arcs", "gather_arc_claim", "gather_wedge_boxes", "gather_hairpin_claim", "gather_meter_object",
             "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim", "gather_key_object", "gather_key_change", "gather_clef_slot_claim",
             "gather_page_claims", "gather_page_claim_names", "gather_page_claim_boxes", "gather_page_tremolo", "gather_page_accidental_ink",
             "gather_not_a_note_first", "file_one_claims", "gather_page_stems", "gather_page_beams", "gather_beam_ink", "gather_page_arcs"]

@@ -18324,6 +18324,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         local = gather_geometry(log, pws)
         gather_systems(log, pws, getattr(pws, "used_bridging", True))
         gather_measures(log, pws, cells, local)
+        # ROADMAP 2.433 S1 (flag OMR_STAFF_LINE_CLAIM, built OFF; a no-op OFF): the staff line is the FIRST mark on the page -- its path and thickness at every
+        # x, measured on the raw render, and the line-only ink it claims -- before the barline claim and every other reader
+        from . import staff_line_claim as _staff_line_claim
+        _staff_line_claim.gather_staff_line_claim(log, pws, cells, local)
         gather_barline_claim(log, pws, cells, local)       # ROADMAP 2.221 m2 (flag ON; "0" files nothing)
         # ROADMAP 2.376 (flag OMR_BARLINE_INK_FIRST, default ON since 2026-12-02): the barline's own ink -- its rule(s), a double bar's second rule, a repeat
         # sign's dots -- measured ONCE here, at the barline step, before any clef / key / meter reader; the clef reader reads what is left

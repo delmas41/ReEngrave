@@ -985,6 +985,9 @@ class Q(_Vocab):
     #: "band": one row per band of beam ink a stem end counts (detail `label`, `bbox_page_px`, `ink_px`, `levels_apart`, `stem_ends`); "census": one per page
     #: (the page's measured beam thickness `t` and pitch `p`, counts by reading state, the claimed strokes set aside). Read by nothing (the per-stem readings are).
     PAGE_BEAM_INK = "page_beam_ink"
+    #: ROADMAP 2.433 S1 (flag `OMR_STAFF_LINE_CLAIM`, built OFF; `staff_line_claim.gather_staff_line_claim`): THE STAFF LINE'S OWN CLAIM, one row per
+    #: staff, value "staff_line", detail `lines` (per line its path at every x, the line-only columns it claims, its thickness). Read by `beam_ink` with S2 on.
+    STAFF_LINE_CLAIM = "staff_line_claim"
     #: ROADMAP 2.402: ONE ROW PER vertical `Q.STROKE` row long enough to be a stem, on that stroke's own glyph subject: `value` = {"top": reading,
     #: "bottom": reading}, a reading = the beams that END carries read off the page's band ink (`beam_ink.read_end`: `state` read | narrowed, `certain`,
     #: `possible`, `why`, `tip_y`, the two sides' stacks `L` / `R`). Read by `adjudicate_duration` (`rhythm._one_beam_count`) with the flag on.
@@ -2431,6 +2434,8 @@ CLAIMS: "dict[str, str]" = {
     "PAGE_BEAM_TIP": CLAIM.MEASUREMENT,
     #: ROADMAP 2.402: bands of beam ink and the beams each stem end carries, read off the page's ink -- measurements, naming no note.
     "PAGE_BEAM_INK": CLAIM.MEASUREMENT,
+    #: ROADMAP 2.433 S1: the staff line's path, thickness and line-only ink, measured on the raw page -- a measurement, naming no note.
+    "STAFF_LINE_CLAIM": CLAIM.MEASUREMENT,
     "BEAM_INK_AT_STEM": CLAIM.MEASUREMENT,
     "PAGE_ARC": CLAIM.MEASUREMENT,
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
@@ -3063,6 +3068,8 @@ class READERS(_Vocab):
     #: `beam_ink.gather_beam_ink` -- ROADMAP 2.402. The page canvas the page stroke map is built on (staff-erased bands, barline columns carved), less the
     #: ink earlier page-wide claims name, and the cells' vertical `Q.STROKE` rows (the stems' ends).
     PAGE_BEAM_INK = "page_beam_ink"
+    #: `staff_line_claim.gather_staff_line_claim` -- ROADMAP 2.433 S1. The RAW page render, seeded by the cells' own line fits.
+    STAFF_LINE_CLAIM = "staff_line_claim"
     CV_PAGE_ARCS = "cv_page_arcs"
     #: `page_stems.gather_page_stems` -- ROADMAP 2.306. The page map's vertical strokes and the 2.290 page heads (no raster; a view's tip ink is read
     #: off the cell raster by `_observe_stem_tip_ink`, as the cell reader's stems are).

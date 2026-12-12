@@ -51,10 +51,11 @@ def test_on_the_barline_stands_before_the_meter_box_and_nothing_else_moves(monke
     off = PP.written_names()
     off_gaps = PP.violations(PP.plan())
     monkeypatch.setenv(CO.ENV_BARLINE_FIRST, "1")
-    names = PP.written_names()
+    names = [n for n in PP.written_names() if n != "staff_line"]       # 2.433 S1: the staff line's own claim stands first of all (OFF; the settle does not read it)
+    off = [n for n in off if n != "staff_line"]
     assert names[0] == "barline" and names[1] == "meter_box"
     assert [n for n in names if n != "barline"] == [n for n in off if n != "barline"]
-    assert CO.ranking().names[:2] == ("barline", "meter_box") and set(CO.ranking().names) == set(CO.NAMES)
+    assert tuple(n for n in CO.ranking().names if n != "staff_line")[:2] == ("barline", "meter_box") and set(CO.ranking().names) == set(CO.NAMES)
     seq = PP.plan()
     assert PP.violations(seq) == off_gaps and seq == PP.plan(check=False)       # `plan` did not refuse; no gap added, none hard
 
@@ -77,9 +78,9 @@ def test_the_bracket_still_follows_the_barline_with_brackets_on(monkeypatch, bar
 def test_unset_environment_is_both_on_the_bracket_follows_the_barline_and_plan_refuses_nothing():
     """The new default state: neither variable set."""
     assert CO.barline_first_on() and CO.bracket_first_on()
-    names = PP.written_names()
+    names = [n for n in PP.written_names() if n != "staff_line"]       # 2.433 S1: the staff line's own claim stands first of all (OFF)
     assert names[0] == "barline" and names[1] == "bracket" and names.index("barline") < names.index("meter_box")
-    r = CO.ranking().names
+    r = [n for n in CO.ranking().names if n != "staff_line"]
     assert r[0] == "barline" and r[1] == "bracket"
     seq = PP.plan()                                           # raises on a hard gap
     assert seq[seq.index("gather_barline_claim") + 1] == "gather_bracket_claim"
