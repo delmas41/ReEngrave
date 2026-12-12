@@ -753,15 +753,86 @@ def _stem_piece_a_letter_took(strokes: Sequence[StrokeView], w: StrokeView, side
     return _ends_at_a_beam(strokes, w, _far_end(w, side)[1])
 
 
+# ── ROADMAP 2.442 (flag `OMR_STEM_ENDS_AT_ITS_OWN_BEAM`, built OFF): A STEM ENDS AT ITS OWN BEAM ─────────────────────────────────────────────────────
+#: THE RULE, as a musician says it: a stem runs from its head to its beam and stops there; past the beam's outer edge, an upright stroke standing in
+#: line is another mark's -- the next staff's stem, a letter's upright, a slur's end -- never more of this stem, unless the beam itself is what cut the
+#: stem there (the piece beyond meets that same beam's ink: a stem running on through its first beam to its second). Joined by INK (Sean 2026-11-18:
+#: "when joining things or separating things, we use the ink to distinguish or connect, not the boxes"): the beam is a stroke the stem's own ink
+#: touches; its outer edge is read on the beam's own centre line at THIS stem (a sloped beam's box is not where it is); the piece beyond is refused only
+#: where its ink does not meet that beam.
+#: A beam here is a flat stroke one beam thick (`BEAM_MIN_THICKNESS_SP` .. `BEAM_ONE_MAX_THICKNESS_SPACES`, the shape `_ends_at_a_beam` already asks): a
+#: thicker slab is a chord's row of heads run together, which a stem does pass (Litolff p9 0/0/0, p7 0/0/0: chord stems through a row of heads).
+#: CAUSE (2.433 r3, 2.442 FINDINGS): the chain (2.318) followed a stem past its own beam across paper into another mark's stroke, the chained stem took
+#: that far piece's identity, and the page join (2.402) read the beam count at the far piece's end, 2 sp past the stem's real tip (Litolff p4 4/1/3/13:
+#: three eighths read a 16th / unread; p12 2/9: a stem walked on into the next staff's stem).
+#: ...AND THE BEAMS ARE COUNTED WHERE THE STEM ENDS (`beam_ink.join_count`): where the count cut the stem at its own beam because the stroke runs on past
+#: it into a letter (`_stem_cut_at_its_beam`), the page reading at the stroke's far end was read inside the letter, past the stem's tip: it is set
+#: aside and the stem keeps the count read at its beam (Litolff p2 0/2/5, p7 0/10/4, p7 1/1/7: beamed eighths over `ff` / `più f` read "no beam").
+#: NEVER: a step the beam itself cut (the piece beyond touches that beam); a step at a stem whose ink meets no one-beam-thick stroke (nothing changes);
+#: a reading set aside where the stem's tip stands at no one-beam-thick stroke (a cut at a shorter slab -- Litolff p4 0/2/0, 0/4/11, half notes --
+#: keeps the page's reading, as today).
+STEM_ENDS_AT_ITS_OWN_BEAM_ENV = "OMR_STEM_ENDS_AT_ITS_OWN_BEAM"
+
+
+def stem_ends_at_its_own_beam_enabled() -> bool:
+    """`OMR_STEM_ENDS_AT_ITS_OWN_BEAM` (ROADMAP 2.442), default OFF (`1`/true/yes/on switches it on). ADJUDICATE only."""
+    return os.environ.get(STEM_ENDS_AT_ITS_OWN_BEAM_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def one_beam_shaped(b: StrokeView) -> bool:
+    """2.442: a flat stroke one beam thick and long enough to join two stems (`_ends_at_a_beam`'s shape): a stem's own beam. A thicker slab is a row of
+    heads run together; a shorter one joins no second stem (Sean 2026-10-09: a beam connects to another note too)."""
+    return (b.kind == "horizontal" and BEAM_MIN_THICKNESS_SP <= b.thickness <= BEAM_ONE_MAX_THICKNESS_SPACES
+            and b.length >= BEAM_SHAPE_MIN_LENGTH_SPACES and abs(b.angle) <= BEAM_SHAPE_MAX_ANGLE)
+
+
+def _beams_the_piece_meets(by_o: Dict[int, StrokeView], piece: StrokeView, side: str) -> List[Tuple[StrokeView, float]]:
+    """`(beam, outer face y)` for every one-beam-thick flat stroke the piece's ink touches that stands toward the piece's tip end (beyond its middle);
+    the face is read on the beam's centre line at the piece's x (its box where the line is not filed)."""
+    sp = piece.space_px if piece.space_px > 0 else 1.0
+    mid = piece.box[1] + piece.box[3] / 2.0
+    out = []
+    for j, _c in piece.touches:
+        b = by_o.get(j)
+        if b is None or not one_beam_shaped(b):
+            continue
+        yc = _centre_y(b, piece)
+        if yc is None:
+            yc = b.box[1] + b.box[3] / 2.0
+        if not ((yc < mid) if side == "up" else (yc > mid)):
+            continue
+        out.append((b, (yc - b.thickness * sp / 2.0) if side == "up" else (yc + b.thickness * sp / 2.0)))
+    return out
+
+
+def _past_its_beam(walls: Sequence[Tuple[StrokeView, float]], w: StrokeView, side: str) -> bool:
+    """The piece `w` starts beyond the outer face of a beam the stem already meets, and its ink does not meet that beam (2.442)."""
+    near = w.box[1] + w.box[3] if side == "up" else w.box[1]
+    mine = {j for j, _c in w.touches}
+    for b, face in walls:
+        if ((near <= face) if side == "up" else (near >= face)) and b.ordinal not in mine and not any(j == w.ordinal for j, _c in b.touches):
+            return True
+    return False
+
+
 def _chain(strokes: Sequence[StrokeView], first: StrokeView, side: str) -> StrokeView:
     """Follow the stem to its far end across a crossing that cut it: the next vertical piece in the same x-column, starting where this one ends
     or within `ONE_STEM_BREAK_MAX_GAP_SPACES` of it. One piece: the stroke itself. Several: one stem stroke (union box, union of what touches it)."""
-    import dataclasses
+    return _chain_view(strokes, first, side, _chain_members(strokes, first, side))
+
+
+def _chain_members(strokes: Sequence[StrokeView], first: StrokeView, side: str) -> List[StrokeView]:
+    """The pieces `_chain` joins into one stem, head end first (`[first]` alone where nothing is followed)."""
     members = [first]
     sp = first.space_px if first.space_px > 0 else 1.0
+    own_beam = stem_ends_at_its_own_beam_enabled()
+    by_o = {s.ordinal: s for s in strokes} if own_beam else {}
+    walls: List[Tuple[StrokeView, float]] = []
     while True:
         cur_x, cur_y = _far_end(members[-1], side)
         best = None
+        if own_beam:
+            walls += _beams_the_piece_meets(by_o, members[-1], side)     # 2.442: the beams the stem's ink has met so far
         # 2.318 r6: a stem ends at its beam. A hair's cut by the beam itself is still followed (r3); the long step "through a head" (r4) is not taken
         # from a piece that ends in a beam's band: what stands in line beyond is another note's (Litolff p4 1/2/14)
         at_beam = CHAIN_STOPS_AT_A_BEAM and _ends_at_a_beam(strokes, members[-1], cur_y)
@@ -782,14 +853,23 @@ def _chain(strokes: Sequence[StrokeView], first: StrokeView, side: str) -> Strok
             if gap > ONE_STEM_BREAK_MAX_GAP_SPACES * sp and not (CHAIN_THROUGH_HEAD and not at_beam and gap <= CHAIN_THROUGH_HEAD_MAX_GAP_SPACES * sp
                                                                   and _head_ink_between(strokes, cur_x, cur_y, near, sp)):
                 continue
+            if walls and _past_its_beam(walls, w, side):
+                continue                    # 2.442: past the outer face of the stem's own beam, another mark's stroke
             if (wy < cur_y) if side == "up" else (wy > cur_y):                  # it reaches farther than the chain does
                 if best is None or ((wy < best[1]) if side == "up" else (wy > best[1])):
                     best = (w, wy)
         if best is None:
             break
         members.append(best[0])
+    return members
+
+
+def _chain_view(strokes: Sequence[StrokeView], first: StrokeView, side: str, members: Sequence[StrokeView]) -> StrokeView:
+    """The chained pieces as one stem stroke: the union box and the union of what touches them, the FAR piece's ordinal."""
+    import dataclasses
     if len(members) == 1:
         return first
+    sp = first.space_px if first.space_px > 0 else 1.0
     x0 = min(m.box[0] for m in members)
     y0 = min(m.box[1] for m in members)
     x1 = max(m.box[0] + m.box[2] for m in members)
