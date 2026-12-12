@@ -2988,9 +2988,11 @@ def _with_head_ink_guess(ruling: Ruling) -> Ruling:
             cands = [dict(plain, support=2.0), _value_at(v, 1.0, 1.0)]
         else:                                   # no stem of its own: the black value stands, the half beside it (never a whole)
             cands = [dict(plain, support=1.0), _value_at(v, 2.0, 1.0)]
-    elif (d.get("twin_fill_from_ink") or {}).get("fill") == "hollow":
-        # ROADMAP 2.450: a black-classed box read hollow only because the head's trimmed ink reads hollow (its twin's class is no witness):
+    elif ((d.get("twin_fill_from_ink") or {}).get("fill") == "hollow"
+          and (d.get("twin_fill_from_ink") or {}).get("own_first_read") != "hollow"):
+        # ROADMAP 2.450: a black-classed box read hollow only because the head's trimmed ink reads hollow (2.148 read nothing on it):
         # the same single witness as 2.220's own hollow guess, so written GUESSED the same way -- never promoted to plain by the twin.
+        # Where 2.148 itself read the box hollow, main already writes it a plain half; so does this.
         rule = TWIN_FILL_RULE
         cands = [dict(plain, support=1.0), _value_at(v, 1.0, 1.0)] if head_w is not None and head_w >= 2.0 else None
         if cands is None:
@@ -4504,7 +4506,9 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if twin_fill["class"] == str(head):
             twin_fill = None
         else:
-            twin_fill = {**twin_fill, "box_class": str(head)}
+            # the box's own first fill read (2.148), kept so the hollow direction is marked exactly as main marks a black box read
+            # hollow: plain where 2.148 itself read it hollow, GUESSED where only the trimmed ink did (2.220 m2)
+            twin_fill = {**twin_fill, "box_class": str(head), "own_first_read": (_head_reads_hollow_first(ev) or {}).get("fill")}
             head = twin_fill["class"]
     base = None
     for name, beats in _HEAD_BEATS.items():
