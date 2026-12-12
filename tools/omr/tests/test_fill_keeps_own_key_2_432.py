@@ -1,4 +1,4 @@
-"""ROADMAP 2.432 (STAGED INFER, flag OMR_FILL_KEEPS_OWN_KEY, default OFF): a staff that prints no new key keeps its own last
+"""ROADMAP 2.432 (STAGED INFER, flag OMR_FILL_KEEPS_OWN_KEY, default ON since 2026-12-11): a staff that prints no new key keeps its own last
 printed key; the fill never hands it the concert change moved by its crook.
 
 Sean 2026-12-02 (page-facts, *"make it a general rule"*), on the print of Brahms 1 mvt 1 (B&H): at the change to D major the
@@ -86,11 +86,11 @@ class TestAStaffKeepsItsOwnPrintedKey(unittest.TestCase):
             self.assertEqual(p.detail["part_before"], -1)
             self.assertTrue(p.witnesses)   # the part's own decided -1 headers before the change
 
-    def test_unset_is_OFF(self):
+    def test_unset_is_ON(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("OMR_FILL_KEEPS_OWN_KEY", None)
             fills = {_name(p.subject): p for p in inferences.fill_part_key(_log(), DOC)}
-        self.assertEqual(fills["staff/11/0/2"].value, 4)
+        self.assertEqual(fills["staff/11/0/2"].value, -1)
 
     def test_a_misread_is_still_filled_both_arms(self):
         for env in ("0", "1"):

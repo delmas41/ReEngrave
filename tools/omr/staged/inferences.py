@@ -1445,7 +1445,7 @@ FILL_KEEPS_OWN_KEY_ENV = "OMR_FILL_KEEPS_OWN_KEY"
 
 def fill_keeps_own_key_enabled() -> bool:
     import os
-    return os.environ.get(FILL_KEEPS_OWN_KEY_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(FILL_KEEPS_OWN_KEY_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _own_key_kept(log: Log, part_key_value, slot: Optional[int], offset: Optional[int], sys_key, staff_read: int,

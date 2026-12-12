@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-11 -- ROADMAP 2.432 (`OMR_FILL_KEEPS_OWN_KEY`) landed ON
+
+STAGED INFER (`inferences.fill_keeps_own_key_enabled`, `_own_key_kept`, `fill_part_key`). Sean "A" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A staff that prints no new key keeps its own last printed key; the part fill never writes the concert change over it (still written blue). Brahms p11 B-flat clarinet: 19 notes on 11/0/2 and 11/1/2 move to the printed pitch, the wrong four-sharp key at p11 and its return at p12 removed, red bars 26->26, judged right->wrong 0; only Brahms p10-12 read. FINDINGS: benchmarks/key-read-before-fill-2026-12 (2.432).
+
 ## 2026-12-11 -- ROADMAP 2.428 (`OMR_KEY_READ_BEFORE_FILL`) landed ON
 
 STAGED ADJUDICATE (`key_kind_slots.place_enabled`, `read_by_place`; `header._staff_reading`, `header.adjudicate_key_signature`). Sean "Yes" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A key is read by where its signs stand in the fixed order (the last names the count); a header-ink raise stands only where the page's other printings agree. Litolff p2/p4 42 notes and Brahms p0/p1 145 notes blue to plain, nothing else moved, judged right->wrong 0. Sharp keys not read. FINDINGS: benchmarks/key-read-before-fill-2026-12.
