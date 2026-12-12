@@ -48,3 +48,40 @@ against a line (sit / straddle / hang), which decides the overlap and one-vs-two
 ## Not verified
 No pipeline run (costs by verdicts, not counterfactual); kinds are box-overlap guesses (some Brahms sharps filed as flats); the 0.4 sp bare cut and
 3 sp window are ours; 4 pages only.
+
+## ROADMAP 2.433 -- S1 the staff line claims its ink first; S2 beams read from the raw page (STAGED GATHER, both built OFF)
+
+Branch `lane-2.433`, read on main a22bb5562 (2.423, 2.428 ON; Sean's 12-11 beam-on-a-line ruling). Page read `out/lane-report/2433/` (OFF vs S1+S2,
+Litolff 4, 10 + Brahms 4, 5, `--from gather`, 20261210-night, tree 01be57752).
+
+**Built.** S1 `staff_line_claim.py` (`OMR_STAFF_LINE_CLAIM`): first in `CLAIM_ORDER`, called before the barline claim; per line its path at every x on the
+raw render (seeded from the cells' own fits; 2.430's model, vectorised, 0.5 s a page), ONE thickness per line (the bare columns' median; a second pass
+caps "bare" at that thickness +1 px each side -- Brahms 0.4 sp is 11 px, the line 6), the claim = columns whose run lies within the line's rows +-1 px.
+Files `Q.STAFF_LINE_CLAIM` per staff (path RLE + claimed intervals; the pixels re-derive exactly from the row and the render). S2 (`OMR_BEAMS_FROM_THE_RAW_PAGE`,
+needs S1): in the lines' rows the band ink is the render less the line claim (the canvas elsewhere, a carved barline stays out); nothing given back,
+nothing taken out (Sean 12-11: overlap is both marks' and counts in the beam's thickness); `_thicker_than_line` reads the claim's rows; a read band files
+`holds` + `ink_runs` on its `Q.PAGE_BEAM_INK` row (`beam_claim_mask`). Retired under S2: `staff_line_rows`, `restore_on_lines`, `staff_line_thickness`.
+
+**Controls (real pixels, `test_staff_line_claim_2_433.py`, 76 pass).** bc1-5: the claim holds <= 2 px of a crossing mark's runs where the eraser takes
+625-1839; bc3 (the tile Sean answered): S2 holds the line rows inside the beam as one run, today's path splits it. 2.419 (6) and 2.423 (14) controls read
+identically with S2. Sean's 2.402 judged counts: never wrong, but the two beams that only TOUCH a line (L12 6/0/8/0/3 Sean "8th", 6/1/9/9) go read 1 ->
+open 1-2 (line rows now in the thickness; never seen apart, 2.393).
+
+**Page read: the gate FAILS on Litolff.** Litolff: notes -15 (14 beamed eighths -> unread), beams -18 ~7, flags +2 -1, values ~3 (4/1/2/4 two eighths
+written quarters; 4/1/3/13 a 16th written an eighth), blue -9, red bars 0 -> 0, notes not written 618 -> 632. Brahms: notes -1, beams -1 ~1, red 0 -> 0.
+Judged right->wrong 0 both plates (191 + 178 tiles; none of the changed places judged). The print (A/tiles/sheet.png) shows the lost notes are real
+beamed eighths whose beam lies ON or along a staff line (tiles 1, 3, 4, 5, 8, 12).
+Stem-end readings changed: Litolff 507 ends, Brahms 565. Two causes: (1) THE RULING AS WE READ IT -- read 1 -> open 1-2 (L 81, B 199): a beam lying on a
+line, its rows counted, reads thicker than one beam and is never seen apart; (2) NOT DIAGNOSED -- read >= 1 -> read 0 `no_band_at_tip` (L 80: 42 one-beam,
+30 two, 8 three) and band_joins_one_stem shifts (B 144): the band ink in the lines' rows differs from the eraser-plus-restore band (one Litolff p4 case
+reproduced without claims: OFF's restore put line rows into the band beside a 6 px beam; S2's band there is the beam alone, read no beam).
+
+**Cause and lesson.** The eraser was not only a cost: `restore_on_lines` encoded a thickness decision (line out where a whole beam is left) that the
+reader's one-vs-two rule leans on. Counting overlap rows in the beam (Sean's ruling, our reading) moves every beam lying along a line across the
+one-vs-two boundary on Litolff, where beams sit on lines. A control set of 2.402/2.419/2.423 crops (two of which changed) did not predict a page loss of 14.
+
+**Open question (for the manager / Sean, not asked).** Sean: "any ink that overlaps belongs to both but is necesarry for the beam". Does the line's ink
+count in a beam's thickness only where the beam NEEDS it (thinner than a beam without it, 2.419's case), or always? "Always" (built) costs 14 Litolff
+eighths on 2 pages; "where needed" is today's take-out. Tile: `out/lane-report/2433/A/tiles/tile_04.png`.
+
+Not verified: S1 alone (rows only, nothing reads them; obs ids shift uniformly); cause (2) beyond one case; the full frozen sample.
