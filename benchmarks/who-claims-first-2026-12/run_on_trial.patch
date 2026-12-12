@@ -1,0 +1,155 @@
+diff --git a/tools/omr/staged/gather.py b/tools/omr/staged/gather.py
+index 593cd6f2f..416ed7ebf 100644
+--- a/tools/omr/staged/gather.py
++++ b/tools/omr/staged/gather.py
+@@ -6795,7 +6795,8 @@ def stem_slashes(ink: Any, box: Tuple[float, float, float, float],
+                  space: float, line_px: float,
+                  other_stems: Sequence[Tuple[float, float, float, float]] = (),
+                  heads: Sequence[Tuple[float, float, float, float]] = (),
+-                 own_rows: bool = False
++                 own_rows: bool = False,
++                 core: Optional[Tuple[int, int]] = None
+                  ) -> List[Dict[str, Any]]:
+     """Every stroke that crosses ONE stem, each with a `reason` (`None` = a
+     tremolo slash; else one of `SLASH_REASONS`). ROADMAP 2.71. `own_rows`
+@@ -6815,7 +6816,9 @@ def stem_slashes(ink: Any, box: Tuple[float, float, float, float],
+     if ink is None or getattr(ink, "ndim", 0) != 2 or not space or space <= 0:
+         return []
+     H, W = ink.shape
+-    if own_rows:
++    if core is not None:
++        pass        # ROADMAP 2.431 (`page_tremolo.stem_run_on`, flag OMR_SLASH_STEM_RUNS_ON): the stem's own columns, read on its own stroke before it was followed on
++    elif own_rows:
+         from . import stroke_map as _SM
+         core = _stem_core(ink, box, max_w=_SM.STEM_THIN_SPACES * space)
+     else:
+diff --git a/tools/omr/staged/page_tremolo.py b/tools/omr/staged/page_tremolo.py
+index 2578e986f..8a55c3d9f 100644
+--- a/tools/omr/staged/page_tremolo.py
++++ b/tools/omr/staged/page_tremolo.py
+@@ -295,6 +295,85 @@ def slash_past_wedge(s: Dict[str, Any], stem: Tuple[float, float, float, float],
+     return None
+ 
+ 
++#: ROADMAP 2.431 (flag `OMR_SLASH_STEM_RUNS_ON`, built OFF). CAUSE (Brahms p16, the slashes boxed as heads that the page head claim took: `glyph/16/0/11/0/13`,
++#: `16/0/11/4/5`, `16/0/11/5/7`; 2.427's census): on Breitkopf's heavy plate the slashes swallow the stem where they cross it, and the page stroke map gives that
++#: stretch of the stem to the slashes' blobs, so the stem's VERTICAL stroke ends at the first slash. The finder looks for crossings only along the stem stroke's own
++#: rows, so it never meets the slashes; no claim is filed, and the head claim (which runs next) takes the slash ink a detector head box sits on.
++#: RULE (as a musician says it): a stem runs on through its slashes to its own end; the slashes are read where they cross it, even where their ink swallows the stem.
++#: The stem is followed past its stroke's end while its own columns stay ink, row after row, and no farther than `RUN_ON_MAX_SP`. NEVER past the first row of paper
++#: in the stem's own columns (the stem's real end), and nothing else changes: every test the finder makes (both sides, the angle, straightness, thickness, another
++#: stem, the head at the stem's end, enclosed paper, an earlier read) still decides each crossing. `RUN_ON_MAX_SP` and `RUN_ON_CORE_SHARE` are OURS (three slashes
++#: stack in about 2.5 spaces on Brahms p16); they only let the finder look, never decide.
++RUN_ON_ENV = "OMR_SLASH_STEM_RUNS_ON"
++RUN_ON_MAX_SP = 3.0
++RUN_ON_CORE_SHARE = 0.75
++
++
++def run_on_enabled() -> bool:
++    """`OMR_SLASH_STEM_RUNS_ON` (ROADMAP 2.431), built OFF: "1"/true/yes/on enables; unset or anything else = OFF."""
++    return os.environ.get(RUN_ON_ENV, "").strip().lower() in ("1", "true", "yes", "on")
++
++
++def thin_core(ink: Any, box: Tuple[float, float, float, float], sp: float) -> Optional[Tuple[int, int]]:
++    """The stem's own columns `(c0, c1)`, read on the rows of its stroke where the ink run through it is no wider than a stem (`stroke_map.STEM_THIN_SPACES`)
++    and ends inside the window round the stroke: the median width and centre of those runs. None where no row shows the stem plainly. Pure."""
++    import numpy as np
++    from . import stroke_map as _SM
++    from .gather import _col_runs
++    H, W = ink.shape
++    x, y, w, h = [int(round(v)) for v in box]
++    mid = x + w / 2.0
++    lo, hi = max(0, x - 6), min(W, x + w + 6)
++    max_w = _SM.STEM_THIN_SPACES * sp
++    ws, cs = [], []
++    for yy in range(max(0, y), min(H, y + h)):
++        best = None
++        for a, b in _col_runs(ink[yy, lo:hi]):
++            a += lo
++            b += lo
++            if best is None or abs((a + b) / 2.0 - mid) < abs((best[0] + best[1]) / 2.0 - mid):
++                best = (a, b)
++        if best and best[1] - best[0] <= max_w and best[0] > lo and best[1] < hi:      # a run the window cuts is wider ink running past it (a head, a slash), not the stem
++            ws.append(best[1] - best[0])
++            cs.append((best[0] + best[1]) / 2.0)
++    if not ws:
++        return None
++    wc, cc = float(np.median(ws)), float(np.median(cs))
++    return int(round(cc - wc / 2.0)), int(round(cc + wc / 2.0))
++
++
++def stem_run_on(ink: Any, box: Tuple[float, float, float, float], sp: float) -> Tuple[Tuple[float, float, float, float], Optional[Tuple[int, int]]]:
++    """`(look, core)`: the stem box `(x, y, w, h)` followed on past both ends of its stroke while the stem's own columns (`thin_core`, read on the stroke) stay ink
++    in every row (at least `RUN_ON_CORE_SHARE` of them), at most `RUN_ON_MAX_SP` each way (rule above), and those columns. `look` is the box unchanged where nothing
++    runs on (or no row shows the stem plainly: core None). Pure."""
++    if ink is None or getattr(ink, "ndim", 0) != 2 or not sp or sp <= 0:
++        return box, None
++    core = thin_core(ink, box, sp)
++    if core is None:
++        return box, None
++    H, W = ink.shape
++    c0, c1 = max(0, int(core[0])), min(W, int(core[1]))
++    if c1 <= c0:
++        return box, None
++    x, y, w, h = (float(v) for v in box)
++    cap = int(round(RUN_ON_MAX_SP * sp))
++
++    def inked(row: int) -> bool:
++        return 0 <= row < H and float(ink[row, c0:c1].mean()) >= RUN_ON_CORE_SHARE
++
++    top = int(round(y))
++    n = 0
++    while n < cap and inked(top - 1 - n):
++        n += 1
++    bot = int(round(y + h))
++    m = 0
++    while m < cap and inked(bot + m):
++        m += 1
++    if not n and not m:
++        return box, None
++    return (x, y - n, w, h + n + m), core
++
++
+ def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, float]]], heads: Sequence[Tuple[float, float, float, float]], sp: float, line_px: float,
+               held: Sequence[Tuple[float, float, float, float]] = (), printed: Any = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+     """The finder over every stem of the page. `ink` is the page raster as a bool array (True = ink); `heads` are `(x, y, w, h)` page px boxes of the detector's noteheads
+@@ -307,11 +386,14 @@ def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, fl
+     reasons: Dict[str, int] = {}
+     reach = NEIGHBOUR_SPACES * sp
+     wedged = wedges_of(stems, sp) if wedge_enabled() else {}           # ROADMAP 2.404 r2 kind C (flag OFF: empty, the finder exactly as before)
++    run_on = run_on_enabled()
+     for k, (ordn, box) in enumerate(stems):
+         mine = {o2 for o2, _w, _s in wedged.get(ordn, ())}
+         near = [b for j, (_o, b) in enumerate(stems)
+                 if j != k and _o not in mine and abs((b[0] + b[2] / 2.0) - (box[0] + box[2] / 2.0)) <= reach and b[1] <= box[1] + box[3] + sp and b[1] + b[3] >= box[1] - sp]
+-        got = stem_slashes(read_ink, box, sp, line_px, near, heads, own_rows=own_rows)
++        look, core = stem_run_on(read_ink, box, sp) if run_on else (box, None)       # ROADMAP 2.431 (flag OFF: the stroke's own rows, exactly as before)
++        got = stem_slashes(read_ink, look, sp, line_px, near, heads, own_rows=own_rows, core=core) if core is not None \
++            else stem_slashes(read_ink, look, sp, line_px, near, heads, own_rows=own_rows)
+         if mine:
+             got = [slash_past_wedge(s, box, wedged[ordn], sp) or s for s in got]
+             reasons["wedge_read"] = reasons.get("wedge_read", 0) + sum(1 for s in got if s.get("wedge") is not None)
+@@ -330,13 +412,23 @@ def read_page(ink: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, fl
+                 if no_paper_enabled() and encloses_paper(paper_ink, s["box"], sp) >= PAPER_MIN_SP2:
+                     reasons["encloses_paper"] = reasons.get("encloses_paper", 0) + 1            # ROADMAP 2.389 (b): a head's own rim, never a slash
+                     continue
++                if run_on and look != box and any(abs(o["stem_box"][0] - box[0]) <= 0.3 * sp and held_share(s["box"], [_xywh(o["box"])]) >= HELD_SHARE_MIN for o in slashes):
++                    reasons["read_from_the_stems_other_piece"] = reasons.get("read_from_the_stems_other_piece", 0) + 1   # 2.431: one slash, two pieces of one stem
++                    continue
+                 d = {kk: v for kk, v in s.items() if not kk.startswith("_")}
+                 d["stem"] = ordn
++                if look != box:
++                    d["stem_run_on"] = [round(float(v), 1) for v in look]
+                 d["stem_box"] = list(box)
+                 slashes.append(d)
+     return slashes, reasons
+ 
+ 
++def _xywh(b: Sequence[float]) -> Tuple[float, float, float, float]:
++    """`(x0, y0, x1, y1)` -> `(x, y, w, h)`. Pure."""
++    return float(b[0]), float(b[1]), float(b[2]) - float(b[0]), float(b[3]) - float(b[1])
++
++
+ def own_strokes(slash: Dict[str, Any], boxes: Sequence[Sequence[float]], kinds: Sequence[str], stem: int) -> List[int]:
+     """The page strokes the slash's ink owns: a stroke that is not the stem, not a vertical or a rule, and whose own box lies at least `OWN_SHARE_MIN` inside the slash's box."""
+     sx0, sy0, sx1, sy1 = slash["box"]
