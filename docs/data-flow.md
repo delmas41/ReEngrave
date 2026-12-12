@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 291 flag predicates; 29 record calls this map cannot resolve.
+Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 292 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -144,7 +144,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **read by ADJUDICATE** (113): `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_human_refusal`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_ledger_reading` +105 more
 - **read by EVALUATE** (10): `consequences.py:_bar_heads_are_clean`, `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_narrowed_chords`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:apply_printed_accidental`, `consequences.py:move_glyph`, `consequences.py:reinstate_rest_between_staves` +2 more
 - **read by INFER** (10): `infer rule carry_clef_past_unread_mark`, `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`, `inferences.py:_missed_dot_basis`, `inferences.py:_walk`, `inferences.py:lone_event_decline` +2 more
-- **read by EXPORT** (16): `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_not_a_head_owned_elsewhere`, `export.py:_notehead_page_boxes`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_plan_relocation` +8 more
+- **read by EXPORT** (17): `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_not_a_head_owned_elsewhere`, `export.py:_notehead_page_boxes`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_plan_relocation` +9 more
 - **read by tools** (3): `bar_length.py:bar_length`, `head_extent.py:refused_as_head`, `ink_owner.py:ask`
 - **written** (declared): one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented.
 - **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stem_end_heads.ink_enabled()=ON`
@@ -1128,7 +1128,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_owner` read by ADJUDICATE: `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/ownership.py:_flank_search.usable`, `adjudicators/ownership.py:_other_staff_bar`, `adjudicators/ownership.py:_owned_by_a_different_staff`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_page_binding.usable`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/ownership.py:adjudicate_arc_owner`, `adjudicators/ownership.py:reconcile_articulation_twins.own_staffs`, `adjudicators/ownership.py:reconcile_dot_owners`, `adjudicators/ownership.py:reconcile_group_owners`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/stem_value.py:_member_of`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:adjudicate_dynamic_anchor`
 - `glyph_owner` read by EVALUATE: `consequences.py:_bar_heads_are_clean`, `consequences.py:_left_the_bar`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:apply_printed_accidental`, `rule move_glyph`
 - `glyph_owner` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`
-- `glyph_owner` read by EXPORT: `export.py:_place_notes`, `export.py:claim_guess_of`
+- `glyph_owner` read by EXPORT: `export.py:_place_notes`, `export.py:_stream_is_another_staffs`, `export.py:claim_guess_of`
 - `glyph_owner` read only OFF by default: `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:owned_by_another_staff`
 - `glyph_owner` belongs to: `--mark notehead`
 

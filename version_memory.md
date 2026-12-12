@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.439 (`OMR_VOICES_PLACED_BY_X`) landed ON
+
+STAGED ADJUDICATE + EXPORT (`export.voices_placed_by_x_enabled`, `_place_columns`, `_recorded_voice_split`, `_x_placed_streams`). Sean "Yes" 2026-12-12. Unset now means ON; 0/false/no/off/empty disables. Two players on one staff are placed by where their marks stand across the page before the voices are counted (chained eighths, another staff's heads as a voice, a rest over the other player's note). Read Litolff p4 p6 red bars 51->42, Brahms p6 p22 39->36, judged right->wrong 0 (replay OFF = ON); one cost Litolff 6/0/0/8 (head reader's error exposed); whole movement not measured; LilyPond PDF does not get fix C. FINDINGS: benchmarks/two-players-one-staff-2026-12 (2.439).
+
 ## 2026-12-11 -- ROADMAP 2.432 (`OMR_FILL_KEEPS_OWN_KEY`) landed ON
 
 STAGED INFER (`inferences.fill_keeps_own_key_enabled`, `_own_key_kept`, `fill_part_key`). Sean "A" 2026-12-11. Unset now means ON; 0/false/no/off/empty disables. A staff that prints no new key keeps its own last printed key; the part fill never writes the concert change over it (still written blue). Brahms p11 B-flat clarinet: 19 notes on 11/0/2 and 11/1/2 move to the printed pitch, the wrong four-sharp key at p11 and its return at p12 removed, red bars 26->26, judged right->wrong 0; only Brahms p10-12 read. FINDINGS: benchmarks/key-read-before-fill-2026-12 (2.432).
