@@ -768,6 +768,65 @@ def reparse_arm(plate: str, arm: str, tag: str, work: pathlib.Path, count_pages:
     return old
 
 
+#: ROADMAP 2.436 (benchmarks/small-run-fidelity-2026-12/FINDINGS.md): what a slice of a few pages cannot see that the whole movement
+#: sees. Measured on 4 pages per plate against the 20261210-night records: the slice's own ADJUDICATE..INFER reproduced the night
+#: exactly on Litolff, and every difference came from (1) an arc running across a page turn to a page not loaded, (2) a count over
+#: the whole DOCUMENT (the part's key over every system: `Q.PART_KEY` -> `adjudicate_key_signature` 'disagrees_with_part' and
+#: `infer:fill_part_key`, `fill_clef_gap`), (3) the run's far-head SIZE POOL (a page that could not size its own heads borrows the
+#: pool of the pages the run gathered), (4) OCR (`ocr_failures`). The slice cannot be given (2)-(3) without changing the pipeline,
+#: so each page's exposure is PRINTED, never silently left to differ.
+DOCUMENT_COUNT_DECIDERS = ("infer:fill_part_key", "infer:fill_clef_gap")
+DOCUMENT_COUNT_REASONS = ("disagrees_with_part", "disagrees_with_document")
+
+
+def slice_blind_spots(record: Dict[str, Any], count_pages: Sequence[int], candidates: Optional[Sequence[int]],
+                      own_gather: bool) -> Dict[int, Dict[str, Any]]:
+    """Per counted page: `edges` (a neighbouring page of the movement that is not loaded), `document_count` (verdicts on the page
+    that a count over the whole document decides or refuses), `size_pool` (far-head readings sized by the run's pool; only when
+    the arm gathered its own pages -- a replay carries the night's whole-movement pool)."""
+    obs = record.get("observations") or ()
+    loaded = {page_of(o.get("subject")) for o in obs if o.get("quantity") == "staff_lines"} - {None}
+    cands = sorted(candidates) if candidates else sorted(loaded)
+    lo, hi = (cands[0], cands[-1]) if cands else (None, None)
+    out: Dict[int, Dict[str, Any]] = {p: dict(edges=[], document_count=collections.Counter(), size_pool=0) for p in count_pages}
+    for p in count_pages:
+        if lo is not None and p - 1 >= lo and (p - 1) not in loaded:
+            out[p]["edges"].append("from page %d (not loaded): a tie or slur arriving from it is not written" % (p - 1))
+        if hi is not None and p + 1 <= hi and (p + 1) not in loaded:
+            out[p]["edges"].append("to page %d (not loaded): a tie or slur running on to it is not written" % (p + 1))
+    for v in record.get("verdicts") or ():
+        p = page_of(v.get("subject"))
+        if p in out and (v.get("decider") in DOCUMENT_COUNT_DECIDERS
+                         or (v.get("outcome") == "abstained" and v.get("reason") in DOCUMENT_COUNT_REASONS)):
+            out[p]["document_count"]["%s %s" % (v.get("quantity"), v.get("reason"))] += 1
+    if own_gather:
+        for o in obs:
+            p = page_of(o.get("subject"))
+            if p in out and o.get("quantity") == "far_head_ledger_position" and \
+                    str((o.get("detail") or {}).get("shape_source", "")).startswith("document pool"):
+                out[p]["size_pool"] += 1
+    for p in out:
+        out[p]["document_count"] = dict(out[p]["document_count"])
+    return out
+
+
+def blind_lines(p: str, blind: Optional[Dict[Any, Dict[str, Any]]]) -> List[str]:
+    if not blind:
+        return []
+    out = []
+    for pg, b in sorted(blind.items(), key=lambda kv: int(kv[0])):
+        bits = list(b.get("edges") or ())
+        dc = b.get("document_count") or {}
+        if dc:
+            bits.append("%d verdict(s) decided or refused by a count over the WHOLE document, here counted over the loaded pages only (%s)"
+                        % (sum(dc.values()), ", ".join("%s %d" % kv for kv in sorted(dc.items()))))
+        if b.get("size_pool"):
+            bits.append("%d far-head reading(s) sized by this run's head pool (the loaded pages', not the movement's)" % b["size_pool"])
+        if bits:
+            out.append("  SLICE CANNOT SEE, page %s: %s" % (pg, "; ".join(bits)))
+    return out
+
+
 def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: str, tag: str,
             work: pathlib.Path, count_pages: Sequence[int], gather_record: Optional[pathlib.Path] = None) -> Dict[str, Any]:
     """One (plate, arm) in THIS process: set the flags, replay or load, export traced, write the arm's files."""
@@ -799,6 +858,11 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
         boxes = glyph_boxes(obs)
         glyph_obs = [o for o in obs if o.get("quantity") == "glyph_box"]
     vs = result["record"]["verdicts"]
+    try:        # ROADMAP 2.436: what this slice cannot see, per counted page (printed in the report)
+        cands = (load_sample()["plates"].get(plate) or {}).get("candidates")
+    except (OSError, ValueError, KeyError):
+        cands = None
+    blind = slice_blind_spots(result["record"], count_pages, cands, own_gather=(mode == "gather"))
     t1 = time.time()
     with traced_export():
         xml, report = E.to_musicxml(result)
@@ -830,7 +894,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
                unprinted_copies=sum(1 for u in sym["unprinted"] if u["page"] is None or u["page"] in cp), forwards=sym["forwards"],
                unison_counters={k: v for k, v in (report.get("written") or {}).items() if "unison" in k},   # ROADMAP 2.323 r2: whole file, by instrument group
                guess_guard_hits=report.get("guess_guard_hits"),      # ROADMAP 2.412: where a later step met a note already carrying a guess
-               blue_marks=xml.count('color="%s"' % E.GUESS_COLOR), seconds=round(time.time() - t0, 1),
+               blue_marks=xml.count('color="%s"' % E.GUESS_COLOR), slice_blind=blind, seconds=round(time.time() - t0, 1),
                seconds_export=round(time.time() - t1, 1))
     from .one_test import arm_fingerprint     # ROADMAP 2.244: what this arm was built from (a combined run refuses a mix)
     out["fingerprint"] = arm_fingerprint(plate, mode, tag, count_pages, gather_prov, [f[0] for f in flags])
@@ -1993,6 +2057,7 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
                                 unjudged=dict(n=len(un["unjudged"]), judged=un["judged"], no_place=un["no_place"],
                                               by_kind=dict(collections.Counter(c["kind"] for c in un["unjudged"])),
                                               places=unjudged_lines(p, un["unjudged"])))
+        rep["plates"][p]["slice_blind"] = off.get("slice_blind") or on.get("slice_blind")      # ROADMAP 2.436
         if mode == "gather":        # ROADMAP 2.436: a page whose OCR failed in one arm's gather is marked, by page
             rep["plates"][p]["unreliable"] = {a: (None if (p, a) in pre else ocr_failures(work / ("%s.%s.gather.log" % (p, a))))
                                               for a in ("off", "on")}
@@ -2051,6 +2116,7 @@ def render_text(rep: Dict[str, Any]) -> str:
         if p in (rep.get("baseline") or {}):
             L.extend(baseline_lines(p, rep["baseline"][p]))
         L.extend(unreliable_lines(p, r.get("unreliable") or {}))
+        L.extend(blind_lines(p, r.get("slice_blind")))
         j = r["judged"]
         L.append("  Sean's judged answers (%d tiles on these pages): right->wrong %s | right->narrowed/abstained/gone %d | wrong->right %s"
                  % (j["scored"], blue_count(j["worse"]), len(j["lost"]), blue_count(j["better"])))

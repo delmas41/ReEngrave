@@ -119,6 +119,15 @@ class TestOcrUnreliable(unittest.TestCase):
             lines = L.unreliable_lines("brahms", {"off": {}, "on": f})
             self.assertTrue(lines and lines[0].startswith("  UNRELIABLE page 0 (on arm)"))
 
+    def test_the_real_brahms_slice_failure(self):
+        # copied from the lane's own Brahms slice gather (pages 0,4,12,19,25; benchmarks/small-run-fidelity-2026-12/FINDINGS.md)
+        with tempfile.TemporaryDirectory() as d:
+            p = self._log(d, "surya: session job failed (worker silent for 20.0s); falling back to a one-shot spawn and closing the session\n"
+                             "surya: crop abandoned (surya session gave no answer in 20.0s)\n%s\n"
+                             "[run]      856s  page 0 (1/5) prepare 5s gather 849s  rss 8.76 GB  peak 8.77 GB\n"
+                             "[run]     2059s  page 12 (3/5) prepare 11s gather 556s  rss 13.77 GB  peak 14.65 GB\n" % self.FAILED)
+            self.assertEqual({k: len(v) for k, v in L.ocr_failures(p).items()}, {0: 3})
+
     def test_a_clean_log_marks_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             p = self._log(d, "[run]   190s  page 0 (1/1) prepare 0s gather 188s\n  surya rung: on\n")
@@ -135,3 +144,38 @@ class TestOnePlaceForTheNight(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSliceBlindSpots(unittest.TestCase):
+    """What a slice cannot see, printed per page (FINDINGS: page-turn arcs, whole-document counts, the far-head size pool)."""
+
+    def _rec(self):
+        obs = [{"subject": "staff/%d/0/0" % p, "quantity": "staff_lines"} for p in (1, 2, 8, 16)]
+        obs.append({"subject": "glyph/8/0/0/1/2", "quantity": "far_head_ledger_position", "detail": {"shape_source": "document pool n=11"}})
+        obs.append({"subject": "glyph/2/0/0/1/2", "quantity": "far_head_ledger_position", "detail": {"shape_source": "page"}})
+        vs = [{"subject": "staff/8/0/3", "quantity": "key_signature", "decider": "infer:fill_part_key", "reason": "key_from_other_systems",
+               "outcome": "decided"},
+              {"subject": "staff/2/0/3", "quantity": "key_signature", "decider": "adjudicate_key_signature", "reason": "disagrees_with_part",
+               "outcome": "abstained"},
+              {"subject": "staff/2/0/4", "quantity": "key_signature", "decider": "adjudicate_key_signature", "reason": "markers",
+               "outcome": "decided"}]
+        return {"observations": obs, "verdicts": vs}
+
+    def test_each_page_says_what_it_could_not_see(self):
+        b = L.slice_blind_spots(self._rec(), [2, 8, 16], list(range(1, 17)), own_gather=True)
+        self.assertEqual(len(b[2]["edges"]), 1)          # page 1 is loaded; page 3 is not
+        self.assertEqual(len(b[8]["edges"]), 2)
+        self.assertEqual(len(b[16]["edges"]), 1)         # the movement's last page has no page after it
+        self.assertEqual(b[8]["document_count"], {"key_signature key_from_other_systems": 1})
+        self.assertEqual(b[2]["document_count"], {"key_signature disagrees_with_part": 1})
+        self.assertEqual((b[8]["size_pool"], b[2]["size_pool"]), (1, 0))
+        self.assertEqual(L.slice_blind_spots(self._rec(), [8], list(range(1, 17)), own_gather=False)[8]["size_pool"], 0)
+        lines = L.blind_lines("litolff", b)
+        self.assertTrue(all(l.startswith("  SLICE CANNOT SEE, page ") for l in lines) and len(lines) == 3)
+
+    def test_a_whole_movement_sees_everything(self):     # the control: nothing to print when every page is loaded
+        rec = self._rec()
+        rec["observations"] += [{"subject": "staff/%d/0/0" % p, "quantity": "staff_lines"} for p in range(1, 17)]
+        rec["verdicts"] = []
+        rec["observations"] = [o for o in rec["observations"] if o["quantity"] == "staff_lines"]
+        self.assertEqual(L.blind_lines("litolff", L.slice_blind_spots(rec, range(1, 17), list(range(1, 17)), own_gather=True)), [])
