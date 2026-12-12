@@ -41,7 +41,7 @@ def tile(subject="glyph/3/0/1/4/2", box=BOX_A, with_position=True, want=2.0, kin
 
 class TestDefaultTag(unittest.TestCase):
     def test_default_tag_is_the_sample_tag(self):
-        self.assertEqual(L.DEFAULT_TAG, "20261029-night")
+        self.assertEqual(L.DEFAULT_TAG, "20261210-night")      # ROADMAP 2.436: read from sample.json, the one place
         self.assertEqual(L.load_sample()["record_tag"], L.DEFAULT_TAG)
 
     def test_a_stale_tag_raises(self):         # the control that can fail

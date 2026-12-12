@@ -65,9 +65,20 @@ CELL_MAP_ROOT = RECORDS / "cell-maps"
 LOCK = RECORDS / ".record-load.lock"
 ORANGE = (255, 140, 0)
 #: The night record the frozen sample replays by default (ROADMAP 2.244: it was 20261020-night, and every lane had to
-#: remember `--tag 20261029-night`). Move it when Sean's overnight lands a newer one; `benchmarks/lane-report/sample.json`
-#: `record_tag` must say the same (a test holds them together).
-DEFAULT_TAG = "20261029-night"
+#: remember `--tag 20261029-night`). ROADMAP 2.436: ONE place -- `record_tag` in `benchmarks/lane-report/sample.json`; this
+#: constant is read from it (it had stood at 20261029-night for six weeks while the nights moved on). Move the night there.
+def _sample_record_tag() -> str:
+    for p in (SAMPLE_PATH, ROOT / "benchmarks" / "lane-report" / "sample.json"):
+        try:
+            t = json.loads(p.read_text()).get("record_tag")
+        except (OSError, ValueError):
+            continue
+        if t:
+            return t
+    raise SystemExit("no record_tag in %s: the frozen sample names the night it replays (ROADMAP 2.436)" % SAMPLE_PATH)
+
+
+DEFAULT_TAG = _sample_record_tag()
 
 #: The acceptance scan plates (docs/measuring.md §1). `unit` = one staff space in px at 600 dpi (tile window and the
 #: pairing tolerance).
@@ -82,10 +93,16 @@ STORED_QUANTITIES = ("duration", "rest_is_not_a_rest", "notehead_is_not_a_notehe
                      "notehead_is_an_eighth_rest", "arc_kind")
 #: Verdict quantities an arm saves in full next to its MusicXML (`<plate>.<arm>.extra.json`) -- not scored, read by a lane's own per-item readout.
 EXTRA_QUANTITIES = ("page_arc_binding",)
-#: Modules whose code runs in GATHER: a flag named in one of them cannot show in an ADJUDICATE-only replay.
-GATHER_MODULES = ("gather.py", "positions.py", "arcs_system.py", "detector_views.py", "second_hollow.py",
-                  "stem_end_heads.py", "legacy.py", "page_marks.py", "page_owner.py", "barline_columns.py", "page_strokes.py", "page_heads.py",
-                  "page_accidental_ink.py", "head_ink.py")
+#: Where GATHER stops (ROADMAP 2.436). The modules whose code runs in GATHER are DERIVED from the code (`gather_modules`): every
+#: staged module `gather.py` reaches by import, not crossing these homes of the LATER stages (gather.py imports a few of them for a
+#: constant or a type -- a rest's step, the record model -- and a flag named only there is read in ADJUDICATE..EXPORT), and not
+#: walking on past a command-line tool (a reader that is also a CLI is kept; what the CLI imports for itself is not).
+#: The hand list this replaced had gone stale: it missed beam_ink, page_arcs, page_tremolo, stroke_map, key_object, page_pass,
+#: page_claim_names, accidental_family, arc_claim, ... -- 59 flags named there were taken for ADJUDICATE flags and could be
+#: "measured" by an ADJUDICATE replay that cannot see them (a clean zero by construction, CLAUDE rule 7).
+GATHER_STOPS = ("adjudicators/", "review/", "record.py", "adjudicate.py", "evaluate.py", "consequences.py", "infer.py",
+                "inferences.py", "groups.py", "export.py", "export_unison.py", "lilypond.py", "pipeline.py", "__main__.py")
+STAGED = pathlib.Path(__file__).resolve().parent
 SHORT = ("eighth", "16th", "32nd", "64th", "128th")
 #: kinds, in print order. Hosts are the written notes/rests; the rest hang off a note or a bar.
 KIND_ORDER = ("note", "rest", "accidental", "dot", "flag", "beam", "tie", "slur", "articulation", "fermata",
@@ -345,8 +362,118 @@ def flag_homes(flag: str, root: pathlib.Path = ROOT / "tools" / "omr") -> List[s
     return hits
 
 
+def _relative_imports(path: pathlib.Path, staged: pathlib.Path) -> List[pathlib.Path]:
+    """The staged modules `path` imports with a relative import (at any depth in the file: a reader imported inside a function counts)."""
+    import ast
+    out = []
+    for n in ast.walk(ast.parse(path.read_text())):
+        if not (isinstance(n, ast.ImportFrom) and n.level >= 1):
+            continue
+        base = path.parent
+        for _ in range(n.level - 1):
+            base = base.parent
+        q = base.joinpath(*n.module.split(".")) if n.module else base
+        cands = ([q.with_suffix(".py")] if n.module else []) + [q / (a.name + ".py") for a in n.names]
+        out += [c.resolve() for c in cands if c.exists() and staged in c.resolve().parents]
+    return out
+
+
+def _gather_stop(rel: str) -> bool:
+    return any(rel.startswith(s) if s.endswith("/") else rel == s for s in GATHER_STOPS)
+
+
+_GATHER_MODULES: Dict[str, frozenset] = {}
+
+
+def gather_modules(staged: pathlib.Path = STAGED) -> frozenset:
+    """ROADMAP 2.436: the staged modules (paths relative to `staged`) whose code runs in GATHER, DERIVED from what `gather.py`
+    imports (see GATHER_STOPS), so a new GATHER reader is found the day it is wired in and the refusal below cannot go stale."""
+    staged = staged.resolve()
+    key = str(staged)
+    if key not in _GATHER_MODULES:
+        seen: set = set()
+        todo = [(staged / "gather.py").resolve()]
+        while todo:
+            x = todo.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            if x.name != "gather.py" and '__name__ == "__main__"' in x.read_text():
+                continue        # a reader that is also a CLI: kept, but what the CLI imports for itself is not GATHER
+            todo += [y for y in _relative_imports(x, staged) if not _gather_stop(str(y.relative_to(staged)))]
+        _GATHER_MODULES[key] = frozenset(str(x.relative_to(staged)) for x in seen)
+    return _GATHER_MODULES[key]
+
+
 def acts_in_gather(homes: Iterable[str]) -> bool:
-    return any(pathlib.PurePath(h).name in GATHER_MODULES and "staged" in pathlib.PurePath(h).parts for h in homes)
+    """A flag home (relative to tools/omr, e.g. `staged/beam_ink.py`) is GATHER when it is one of `gather_modules()`."""
+    mods = gather_modules()
+    for h in homes:
+        parts = pathlib.PurePath(h).parts
+        if "staged" in parts and "/".join(parts[parts.index("staged") + 1:]) in mods:
+            return True
+    return False
+
+
+# ─────────── ROADMAP 2.436: a replayed gather made on an older GATHER tree ───────────
+
+def record_provenance(path: pathlib.Path, tail_bytes: int = 4 << 20) -> Optional[Dict[str, Any]]:
+    """The `provenance` object of a saved record, read off the file's tail (the CLI writes it last; the record is GBs). None if absent."""
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, 2)
+            n = fh.tell()
+            fh.seek(max(0, n - tail_bytes))
+            t = fh.read().decode("utf-8", "ignore")
+    except OSError:
+        return None
+    i = t.rfind('"provenance":')
+    if i < 0:
+        return None
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(t[i + len('"provenance":'):].lstrip())
+    except ValueError:
+        return None
+    return obj if isinstance(obj, dict) else None
+
+
+def stale_gather_modules(commit: Optional[str], repo: pathlib.Path = ROOT) -> Tuple[Optional[List[str]], str]:
+    """`(modules, why)`: the GATHER modules (`gather_modules`) this tree has CHANGED since `commit` -- committed since, edited now, or
+    new and untracked. `[]` = the replayed gather is this tree's GATHER; None = cannot tell (no commit, not an ancestor, git failed)."""
+    if not commit:
+        return None, "the record names no gather commit"
+    if _git(["merge-base", "--is-ancestor", commit, "HEAD"], repo).returncode != 0:
+        return None, "the gather commit %s is not in this tree's history" % commit[:12]
+    d = _git(["diff", "--name-only", commit, "--", "tools/omr/staged"], repo)
+    u = _git(["ls-files", "--others", "--exclude-standard", "--", "tools/omr/staged"], repo)
+    if d.returncode != 0 or u.returncode != 0:
+        return None, "git diff failed"
+    mods = gather_modules()
+    changed = sorted({p.split("tools/omr/staged/", 1)[1] for p in (d.stdout + u.stdout).split()
+                      if p.startswith("tools/omr/staged/") and p.split("tools/omr/staged/", 1)[1] in mods})
+    return changed, "gathered on %s" % commit[:12]
+
+
+def stale_gather_notes(tag: str, plates: Sequence[str], accept: bool) -> List[str]:
+    """ROADMAP 2.436: `--from adjudicate` replays the night's GATHER rows. If THIS tree has changed a GATHER module since that night,
+    neither arm sees the change: REFUSED (SystemExit), unless `accept`, when it is printed LOUDLY in the report. Notes otherwise."""
+    if os.path.isdir(tag):
+        return ["replayed gather: slices built by hand (%s); its GATHER tree is not checked" % tag]
+    out, stale = [], []
+    for p in plates:
+        prov = record_provenance(record_path(p, tag)) or {}
+        mods, why = stale_gather_modules(prov.get("commit"))
+        if mods is None:
+            stale.append("%s: cannot tell whether the replayed gather is this tree's GATHER (%s)" % (p, why))
+        elif mods:
+            stale.append("%s: %s; this tree has changed GATHER since: %s" % (p, why, ", ".join(mods)))
+        else:
+            out.append("%s: the replayed gather (%s) is this tree's GATHER: no GATHER module changed since" % (p, why))
+    if stale and not accept:
+        raise SystemExit("REFUSED: --from adjudicate replays the %s GATHER rows, and a GATHER change made since cannot show in either arm "
+                         "(CLAUDE.md s6 'a baseline from a comparable process'). Use --from gather, or --accept-stale-gather to replay "
+                         "anyway with this printed in the report.\n  " % tag + "\n  ".join(stale))
+    return out + ["STALE GATHER ACCEPTED (--accept-stale-gather): " + s for s in stale]
 
 
 def decide_from(requested: str, flags: Sequence[Tuple[str, str, str]], allow_unknown: bool,
@@ -1469,6 +1596,49 @@ def gather_one(plate: str, arm: str, flag_env: Dict[str, str], pages: Sequence[i
     return rp
 
 
+#: ROADMAP 2.436: an OCR reader that failed or ran out its time in ONE arm's gather reads that page differently from the other arm
+#: whatever the flag does (lane 2.429: `surya failed on one crop: crop wall-time guard` in one arm only, and Brahms p0 then wrote 104
+#: vs 11 blue key guesses). The messages the OCR readers log when that happens:
+OCR_FAILED = re.compile(r"surya failed|crop wall-time guard|surya: crop abandoned|surya: session job failed|"
+                        r"surya: could not (?:open|re-open)|direction reader \S+ failed", re.I)
+_RUN_PAGE = re.compile(r"^\[run\]\s+\d+s\s+page (-?\d+) \(")
+
+
+def ocr_failures(log_path: pathlib.Path) -> Dict[Any, List[str]]:
+    """`{page: [message, ...]}` for every OCR failure in a gather log. The CLI's run meter prints `[run] ...s page P (k/n) ...` when page
+    P's gather ENDS, so a message belongs to the next page line after it; one after the last page line is keyed "after the pages"."""
+    out: Dict[Any, List[str]] = collections.defaultdict(list)
+    pending: List[str] = []
+    try:
+        lines = log_path.read_text(errors="ignore").splitlines()
+    except OSError:
+        return {}
+    for line in lines:
+        m = _RUN_PAGE.match(line)
+        if m:
+            if pending:
+                out[int(m.group(1))] += pending
+                pending = []
+        elif OCR_FAILED.search(line):
+            pending.append(line.strip()[:160])
+    if pending:
+        out["after the pages"] += pending
+    return dict(out)
+
+
+def unreliable_lines(p: str, unreliable: Dict[str, Any]) -> List[str]:
+    """The report lines: every page an arm's OCR failed on is UNRELIABLE (a difference there may be the OCR, not the change)."""
+    out = []
+    for arm, pages in sorted(unreliable.items()):
+        if pages is None:
+            out.append("  OCR not checked for the %s arm of %s (no gather log: a saved reading)" % (arm, p))
+            continue
+        for pg, msgs in sorted(pages.items(), key=lambda kv: str(kv[0])):
+            out.append("  UNRELIABLE page %s (%s arm): OCR failed %d time(s) in its gather, e.g. %r -- a difference on this page may be "
+                       "the OCR, not the change" % (pg, arm, len(msgs), msgs[0]))
+    return out
+
+
 # ───────────────────── the shared OFF reading (ROADMAP 2.328) ─────────────────────
 #
 # A GATHER lane reads the frozen sample twice (its change off, then on). The OFF reading is the same for every lane whose
@@ -1823,6 +1993,9 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
                                 unjudged=dict(n=len(un["unjudged"]), judged=un["judged"], no_place=un["no_place"],
                                               by_kind=dict(collections.Counter(c["kind"] for c in un["unjudged"])),
                                               places=unjudged_lines(p, un["unjudged"])))
+        if mode == "gather":        # ROADMAP 2.436: a page whose OCR failed in one arm's gather is marked, by page
+            rep["plates"][p]["unreliable"] = {a: (None if (p, a) in pre else ocr_failures(work / ("%s.%s.gather.log" % (p, a))))
+                                              for a in ("off", "on")}
     items = pick_tiles(all_changes, all_same, seed)
     rep["tiles"] = cut_tiles(items, out) if items else dict(n=0, cases=0, controls=0)
     (out / "unjudged.txt").write_text("\n".join(l for p in plates for l in rep["plates"][p]["unjudged"]["places"]) + "\n")
@@ -1877,6 +2050,7 @@ def render_text(rep: Dict[str, Any]) -> str:
                         "" if c["reproduces"] in ("both",) else " (e.g. %s)" % ", ".join((o if o["differ"] else n)["first_differ"][:3])))
         if p in (rep.get("baseline") or {}):
             L.extend(baseline_lines(p, rep["baseline"][p]))
+        L.extend(unreliable_lines(p, r.get("unreliable") or {}))
         j = r["judged"]
         L.append("  Sean's judged answers (%d tiles on these pages): right->wrong %s | right->narrowed/abstained/gone %d | wrong->right %s"
                  % (j["scored"], blue_count(j["worse"]), len(j["lost"]), blue_count(j["better"])))
@@ -1994,6 +2168,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--cell-map", default=None, metavar="DIR|master",
                     help="ROADMAP 2.231: with --from gather, both arms LOAD the pages' cells from the master cell map "
                          "(DIR, or 'master' = library/_shared-records/cell-maps) instead of re-cutting them")
+    ap.add_argument("--accept-stale-gather", action="store_true",
+                    help="ROADMAP 2.436: --from adjudicate is REFUSED when this tree changed a GATHER module since the replayed night was "
+                         "gathered (neither arm can see that change); this replays anyway and prints it LOUDLY in the report")
     ap.add_argument("--replay-gathered", action="store_true",
                     help="--tag names a record GATHERED with the GATHER-side flags on (2.190); replay ADJUDICATE..EXPORT for both arms")
     ap.add_argument("--unjudged-tiles", type=int, default=0, metavar="N",
@@ -2067,6 +2244,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         raise SystemExit("--out DIR is required")
     plates = [p for p in a.plates.split(",") if p]
     mode, notes = decide_from(a.mode, flags, a.allow_unknown_flag, a.replay_gathered)
+    if mode == "adjudicate":        # ROADMAP 2.436: the replayed gather must be this tree's GATHER
+        notes += stale_gather_notes(tag, plates, a.accept_stale_gather)
     if os.environ.get("LANE_REPORT_SAMPLE"):
         notes.append("NOT THE FROZEN SAMPLE: %s (a development control)" % SAMPLE_PATH)
     if not flags:
