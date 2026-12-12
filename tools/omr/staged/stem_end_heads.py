@@ -632,11 +632,12 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
 
 # ───────────────────── ROADMAP 2.444: a chord's other half notes, on the stem a boxed head stands on ─────────────────────
 #
-# CAUSE (Litolff p8/12/13, main c57f15857, every hollow head on the print against the written file): of ~61 real half notes not written
-# as halves, ~42 are a CHORD'S OTHER HEAD the detector never boxed -- a second, third or octave head on the stem of a boxed head (two
-# wind players on one staff). No GATHER reader looks for it: the stem-end reader (2.179/2.438) looks only at a stem that carries NO
-# head, and the dyad rescue (2.268) only at a sub-cut detector candidate -- 33 of the 42 had none. The record never names them: a box
-# the detector never drew files no row (CLAUDE s7), so a census built from the record's boxes (2.441's split) could not see them.
+# CAUSE (Litolff p8/12/13 on main c57f15857, every hollow head on the print against the written file; the counts are in
+# `benchmarks/half-notes-the-rest-2026-12/FINDINGS.md`): the largest share of real half notes not written as halves is a CHORD'S OTHER
+# HEAD the detector never boxed -- a second, third or octave head on the stem of a boxed head (two wind players on one staff). No
+# GATHER reader looked for it: the stem-end reader (2.179/2.438) looks only at a stem that carries NO head, and the dyad rescue (2.268)
+# only at a sub-cut detector candidate, which most of them lack. The record never names them: a box the detector never drew files no
+# row (CLAUDE s7), so a census built from the record's boxes (2.441's split) could not see them.
 #
 # THE RULE, as a musician says it (ours, CONVENTION ASSUMED): the heads of a chord stand on one stem; a half note's head is an oval ring
 # whose white inside leans with the head. So beside a boxed head, along the stem its ink runs on, every further ring whose white leans
