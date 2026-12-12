@@ -82,3 +82,17 @@ the sheet's colour reduction) is printed and belongs. Two process lessons from h
 - **The sheet's colour reduction turned blue into grey** on the first version; the palette now keeps orange and
   blue (`answers`/tiles commit). A colour the question depends on is checked on the reduced file.
 - A unison of two voices on one head is one note (tiles 3, 5 "correct"): the scorer counts it once.
+
+### Second answers (tiles 11-26, 34-40) and round 2
+
+23 more bars are truth (32 in all). His corrections were mostly about what my reading LEFT OUT rather than got
+wrong: the voices (two players in unison drawn with stems both ways; one player resting drawn as a whole rest
+hanging below the staff), dynamics (p, f, ff, cresc.) and fermatas. One pitch fix: Cl 18 is A3+C#4 (I had a third
+higher), and one missing note: Cl 19 is F+A. **Process lesson:** a pre-fill that has only notes and rests still
+makes him dictate everything else; the reading now carries voices, dynamics, words and fermatas
+(`{marks}` in `filled/`, drawn on the tile), started from the program's own marks (fff->ff and unread 'dyn.' filled
+from the same staff's neighbours, labelled mine) and the bar-wide rules his answers showed (bar 21 fermata over the
+rest, bar 24 over the half, ff in bar 22, a dynamic under the first NOTE when the bar opens with a rest).
+Round 2 (`sheets-round2/`) holds only the bars he has not answered; tile numbers are unchanged. The Fag 18-24 crops
+were unreadable (a clef/key claim on that staff ran across the system); the header strip is now capped at 12 staff
+spaces inside the first bar.

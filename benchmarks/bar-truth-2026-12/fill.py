@@ -39,7 +39,11 @@ def parse_file(path) -> Dict[Tuple[int, int], dict]:
         m = re.match(r"\s*(\d+):\s*(.*?)\s*(?:\?\s*(.*))?$", line)
         if not m or staff is None:
             raise ValueError("bad line: %r" % line)
-        out[(staff, int(m.group(1)))] = {"events": m.group(2).strip(), "ask": (m.group(3) or "").strip() or None}
+        ev = m.group(2).strip()
+        mk = re.search(r"\{(.*?)\}", ev)
+        marks = mk.group(1).strip() if mk else ""
+        ev = re.sub(r"\{.*?\}", "", ev).strip()
+        out[(staff, int(m.group(1)))] = {"events": ev, "marks": marks, "ask": (m.group(3) or "").strip() or None}
     return out
 
 
@@ -203,10 +207,22 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 i = j + 1
             else:
                 i += 1
+        v1_rests = set()
+        if vi:
+            tt = 0.0
+            for e0 in voices[0]:
+                if e0["rest"]:
+                    v1_rests.add((round(tt, 4), e0["dur_q"], e0["whole"]))
+                tt += e0["dur_q"] or 0.0
+        t_here = 0.0
         for e, src, bm in zip(v, pv, beams):
             col = MINE if src == "mine" else None
+            on_here = round(t_here, 4)
+            t_here += e["dur_q"] or 0.0
             if e["rest"]:
                 n = ET.SubElement(m, "note")
+                if vi and (on_here, e["dur_q"], e["whole"]) in v1_rests:
+                    n.set("print-object", "no")
                 if col:
                     n.set("color", col)
                 r = ET.SubElement(n, "rest")
@@ -296,10 +312,11 @@ def tied_out(voices: List[List[dict]]) -> List[str]:
 
 
 def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]], bar_q: float,
-              tie_in: Optional[List[str]] = None) -> str:
+              tie_in: Optional[List[str]] = None, marks=None, mprov=None) -> str:
     """A one-part score of the bar. A tie into or out of the bar is drawn the way the page draws it: to a hidden
     note in a short bar before or after (nothing else is drawn there)."""
     m = measure_xml(attrs, voices, prov, bar_q, tie_in)
+    add_marks(m, marks or [], mprov or [])
     ms = [m]
     if tie_in:
         a = m.find("attributes")
@@ -349,3 +366,125 @@ def words(voices: List[List[dict]], prov: List[List[str]]) -> str:
             k = j + 1
         parts.append(("voice %d: " % (vi + 1) if len(voices) > 1 else "") + ", ".join(ws))
     return " | ".join(parts)
+
+
+# ───────────────────────────── marks: dynamics, words, fermatas ─────────────────────────────
+
+DYNAMICS = {"ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "sf", "sfz", "fz", "fp", "sfp", "rf", "rfz"}
+
+
+def parse_marks(s: str) -> List[Tuple[str, Optional[float]]]:
+    """'p@0.5 cresc.@0.5 fermata@1' -> [(mark, onset)]; a mark with no @ has no onset (placed at the bar start)."""
+    out = []
+    for tok in (s or "").split():
+        if "@" in tok:
+            k, t = tok.rsplit("@", 1)
+            out.append((k, float(t)))
+        else:
+            out.append((tok, None))
+    return out
+
+
+def norm_mark(w: str) -> Optional[str]:
+    w = (w or "").strip().lower().replace("é", "e")
+    if w in DYNAMICS:
+        return w
+    if w.startswith("cresc"):
+        return "cresc."
+    if w.startswith("dim"):
+        return "dim."
+    return None
+
+
+def program_marks(m: ET.Element, divisions: int) -> List[Tuple[str, float]]:
+    """Dynamics, cresc./dim. words and fermatas the program wrote in a bar, at their onsets (quarters)."""
+    out = []
+    t = 0
+    last_onset = 0
+    for el in m:
+        if el.tag == "backup":
+            t -= int(el.findtext("duration") or 0)
+        elif el.tag == "forward":
+            t += int(el.findtext("duration") or 0)
+        elif el.tag == "direction":
+            for d in el.findall("direction-type/dynamics/*"):
+                k = norm_mark(d.tag)
+                if k:
+                    out.append((k, round(t / divisions, 4)))
+            w = el.findtext("direction-type/words")
+            k = norm_mark(w or "")
+            if k:
+                out.append((k, round(t / divisions, 4)))
+        elif el.tag == "note":
+            onset = last_onset if el.find("chord") is not None else t
+            if el.find("notations/fermata") is not None and el.find("chord") is None:
+                out.append(("fermata", round(onset / divisions, 4)))
+            if el.find("chord") is None:
+                last_onset = t
+                onset = t
+                t += int(el.findtext("duration") or 0)
+    return sorted(set(out), key=lambda x: (x[1], x[0]))
+
+
+def marks_provenance(mine: List[Tuple[str, Optional[float]]], prog: List[Tuple[str, float]]) -> List[str]:
+    have = set(prog)
+    kinds = {k for k, _ in prog}
+    return ["program" if ((k, t) in have or (t is None and k in kinds)) else "mine" for k, t in mine]
+
+
+def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov: List[str]) -> None:
+    """Put dynamics/words (below the staff) and fermatas (over the voice-1 note or rest) into a measure we built."""
+    if not marks:
+        return
+    notes = [n for n in meas if n.tag in ("note", "backup")]
+    # voice-1 notes with their onsets (in our DIV), first of each chord
+    v1, t = [], 0
+    for el in list(meas):
+        if el.tag == "backup":
+            break
+        if el.tag == "note":
+            if el.find("chord") is None:
+                v1.append((t, el))
+                t += int(el.findtext("duration") or 0)
+    dyn_at = {int(round((on or 0.0) * DIV)) for k, on in marks if k in DYNAMICS}
+    for (k, on), src in zip(marks, mprov):
+        q = int(round((on or 0.0) * DIV))
+        if k not in DYNAMICS and k != "fermata" and q in dyn_at:
+            # a word beside a dynamic at the same note is printed after it: draw it at the next note
+            q = next((tt for tt, _ in v1 if tt > q), q)
+        target = next((el for tt, el in v1 if tt == q), v1[0][1] if v1 else None)
+        if target is None:
+            continue
+        col = MINE if src == "mine" else None
+        if k == "fermata":
+            nots = target.find("notations")
+            if nots is None:
+                nots = ET.SubElement(target, "notations")
+            f = ET.SubElement(nots, "fermata", type="upright")
+            if col:
+                f.set("color", col)
+            continue
+        d = ET.Element("direction", placement="below")
+        dt = ET.SubElement(d, "direction-type")
+        if k in DYNAMICS:
+            dy = ET.SubElement(dt, "dynamics")
+            if col:
+                dy.set("color", col)
+            ET.SubElement(dy, k)
+        else:
+            w = ET.SubElement(dt, "words")
+            w.text = k
+            if col:
+                w.set("color", col)
+        idx = list(meas).index(target)
+        meas.insert(idx, d)
+
+
+def marks_words(marks: List[Tuple[str, Optional[float]]], mprov: List[str]) -> str:
+    if not marks:
+        return ""
+    ws = []
+    for (k, on), src in zip(marks, mprov):
+        w = "fermata" if k == "fermata" else k
+        ws.append(w + (" [added]" if src == "mine" else ""))
+    return "marks: " + ", ".join(ws)

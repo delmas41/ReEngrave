@@ -92,11 +92,13 @@ def left_image(img: Image.Image, cells, staves, key: tuple) -> Image.Image:
     if c == 0:
         return bar
     sv = staves.get((s, st)) or {}
-    hx0 = (sv.get("x0") or cells[(s, st, 0)][0]) - 4
-    hx1 = (sv.get("header_x1") or (hx0 + 90)) + 8
-    # the header never reaches past the system's first bar (Sean 2026-12-12: Fag 18-24 tiles showed the whole system
-    # because a clef/key claim on that staff ran across it)
-    hx1 = min(hx1, cells[(s, st, 0)][0] + 4)
+    c0 = cells[(s, st, 0)]
+    hx0 = max(sv.get("x0") or c0[0], c0[0]) - 4
+    ln = sv.get("lines") or []
+    sp = (ln[-1] - ln[0]) / 4.0 if len(ln) == 5 else 16.0
+    # clef + key + meter: never past 12 staff spaces, never past the first bar (Sean 2026-12-12: the Fag 18-24 tiles
+    # showed the whole system because a clef/key claim on that staff ran across it)
+    hx1 = min((sv.get("header_x1") or (hx0 + 90)) + 8, hx0 + 12 * sp, c0[2])
     head = img.crop((int(hx0), int(y0), int(hx1), int(y1)))
     gap = 14
     out = Image.new("L", (head.width + gap + bar.width, bar.height), 255)
@@ -348,18 +350,25 @@ def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: O
             attrs = ET.fromstring(xml0).find("part/measure/attributes")
     if attrs is None:
         raise SystemExit("no attributes in force for part %s bar %s" % (part, bar))
+    m_div = attrs.findtext("divisions") or "1"
     beats, bt = int(attrs.findtext("time/beats") or 2), int(attrs.findtext("time/beat-type") or 4)
     bar_q = beats * 4.0 / bt
     bad = F.bar_sum_problems(voices, bar_q)
     if bad:
         raise SystemExit("my reading of part %s bar %s does not add up: %s" % (part, bar, "; ".join(bad)))
     tie_in = F.tied_out(F.parse_bar(prev["events"])) if prev else []
-    xml = F.score_xml(attrs, voices, prov, bar_q, tie_in)
+    marks = F.parse_marks(reading.get("marks"))
+    pm = F.program_marks(m, int(m_div)) if m is not None else []
+    mprov = F.marks_provenance(marks, pm)
+    xml = F.score_xml(attrs, voices, prov, bar_q, tie_in, marks, mprov)
     n_prog = sum(1 for v in prov for x in v if x == "program")
     n_mine = sum(1 for v in prov for x in v if x == "mine")
     n_prog_events = sum(len(v) for v in prog)
     return dict(_xml=xml, mine_events=reading["events"], mine_ask=reading["ask"],
-                mine_text=F.words(voices, prov), mine_events_from_program=n_prog, mine_events_added=n_mine,
+                mine_marks=reading.get("marks"), program_marks=" ".join("%s@%g" % x for x in pm),
+                mine_marks_added=sum(1 for x in mprov if x == "mine"),
+                mine_text=F.words(voices, prov) + ("   " + F.marks_words(marks, mprov) if marks else ""),
+                mine_events_from_program=n_prog, mine_events_added=n_mine,
                 program_events=n_prog_events,
                 mine_whole_rest_only=bool(len(voices) == 1 and len(voices[0]) == 1 and voices[0][0]["whole"]))
 
@@ -377,6 +386,9 @@ def main() -> int:
     ap.add_argument("--context", default="1")
     ap.add_argument("--out", required=True)
     ap.add_argument("--filled", help="my filled reading (filled/<plate>-p<page>.txt): draw it on the right instead")
+    ap.add_argument("--skip-answered", help="answers/<plate>-p<page>.jsonl: sheets hold only the bars he has not "
+                                            "answered (tile numbers unchanged)")
+    ap.add_argument("--round", default="", help="a name for this round of sheets, e.g. round2")
     a = ap.parse_args()
     filled = F.parse_file(a.filled) if a.filled else None
     out = pathlib.Path(a.out)
@@ -460,16 +472,26 @@ def main() -> int:
         e.pop("_xml")
         key.append(e)
     # sheets: 10 music bars a sheet; 24 rest bars a sheet, two columns
+    if a.skip_answered:
+        done = set()
+        for l in open(a.skip_answered, encoding="utf-8"):
+            if l.strip():
+                pl = json.loads(l)["place"]
+                done.add((pl["system"], pl["staff"], pl["cell"]))
+        music = [e for e in music if (e["system"], e["staff"], e["cell"]) not in done]
+        rests = [e for e in rests if (e["system"], e["staff"], e["cell"]) not in done]
     sheets = []
     for i in range(0, len(music), 10):
         sheets.append(("music", [e["n"] for e in music[i:i + 10]]))
     for i in range(0, len(rests), 24):
         sheets.append(("rests", [e["n"] for e in rests[i:i + 24]]))
-    (out / "sheets").mkdir(exist_ok=True)
+    sdir = out / ("sheets-" + a.round if a.round else "sheets")
+    sdir.mkdir(exist_ok=True)
     for si, (kind, nums) in enumerate(sheets, 1):
         ims = [Image.open(out / "tiles" / ("%03d.png" % n)) for n in nums]
-        head = "Sheet %d of %d  ·  Beethoven 5, Litolff, page 2 (bars 17-48)  ·  tiles %d-%d" % (
-            si, len(sheets), nums[0], nums[-1]) if a.plate == "litolff" else "Sheet %d" % si
+        head = "%sSheet %d of %d  ·  Beethoven 5, Litolff, page 2 (bars 17-48)  ·  tiles %d-%d" % (
+            (a.round.capitalize() + " · ") if a.round else "", si, len(sheets), nums[0], nums[-1]) \
+            if a.plate == "litolff" else "Sheet %d" % si
         if filled is not None:
             head += "\nRight side: my reading. Black = the program read it; orange = I added or changed it."
         if kind == "rests":
@@ -479,8 +501,8 @@ def main() -> int:
                 for j, x in enumerate(r):
                     c_im.paste(x, (j * 600, 0))
             ims = col
-        sheet(ims, head, width=1200).save(out / "sheets" / ("sheet-%02d.png" % si))
-    (out / "sheets.json").write_text(json.dumps([dict(sheet=i, kind=k, tiles=n) for i, (k, n) in enumerate(sheets, 1)], indent=1))
+        sheet(ims, head, width=1200).save(sdir / ("sheet-%02d.png" % si))
+    (out / ("sheets-%s.json" % a.round if a.round else "sheets.json")).write_text(json.dumps([dict(sheet=i, kind=k, tiles=n) for i, (k, n) in enumerate(sheets, 1)], indent=1))
     num = len(key)
     (out / "key.json").write_text(json.dumps(dict(plate=a.plate, page=a.page, read=str(read),
                                                   provenance=json.loads((read / (stem + ".provenance.json")).read_text()),
