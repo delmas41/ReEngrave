@@ -49,6 +49,10 @@ def _log(plate, glyph):
     for v in fx["identity"]:
         _rec(log, v)
     case = fx["cases"][glyph]
+    for o in case.get("positions") or []:
+        log.observe(Subject.from_key(o["subject"]), o["quantity"], o["value"], reader=o["reader"], frame=o["frame"])
+    for v in case.get("mates") or []:
+        _rec(log, v)
     _rec(log, case["duration"])
     _rec(log, case["stem_value"])
     return log, case
@@ -137,3 +141,29 @@ def test_NEVER_where_beams_differ_a_blue_hollow_guess_still_takes_the_stems_eigh
     """Litolff 1/0/9/6/6 (string staff): a blue 'hollow over black' guess on a beamed stem; beams are the stem's, so it moves, ON as OFF."""
     out, got, _ = _share("litolff", "glyph/1/0/9/6/6")
     assert out and got == (0.5, 0, 1)
+
+
+TWINS = ["glyph/8/1/9/5/9", "glyph/11/1/11/5/9", "glyph/16/1/9/1/14"]
+
+
+@pytest.mark.parametrize("glyph", TWINS)
+def test_NEVER_a_dot_read_by_the_heads_second_box_the_head_still_takes_it(glyph, on):
+    """Brahms 8/1/9/5/9 (cello), 11/1/11/5/9 (viola), 16/1/9/1/14 (violin): one printed dotted note boxed twice; the second box, on the
+    SAME line or space, read the dot, the first did not. Checked on the print: each note is dotted. ON as OFF, the head takes the dot."""
+    out, got, _ = _share("brahms_twins", glyph)
+    assert out and got[1] == 1
+    assert C._dot_read_by_its_second_box(*_twin_args(glyph)) is not None
+
+
+def _twin_args(glyph):
+    log, _ = _log("brahms_twins", glyph)
+    sub = Subject.from_key(glyph)
+    return log, sub, log.verdict(Q.DURATION, sub), 1
+
+
+@pytest.mark.parametrize("glyph", ["glyph/5/1/9/2/0", "glyph/3/0/10/4/10"])
+def test_a_chord_mate_on_another_line_is_another_note_its_dot_is_its_own(glyph, on):
+    """The same triple stops cut with their mates and positions: the dotted mates stand on other lines or spaces, so the plain quarter keeps."""
+    out, got, _ = _share("brahms_twins", glyph)
+    assert out == [] and got == (1.0, 0, 0)
+    assert C._dot_read_by_its_second_box(*_twin_args(glyph)) is None
