@@ -133,6 +133,12 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], place: str, out: D
         wrong.append((place, "extra", "beat %g: rest written, truth has none there" % r[0]))
 
 
+def program_measure(root: ET.Element, part: Optional[str], bar: str) -> Optional[ET.Element]:
+    p = [x for x in root.findall("part") if x.get("id") == part] if part else []
+    m = [x for x in p[0].findall("measure") if x.get("number") == bar] if p else []
+    return m[0] if m else None
+
+
 def program_bar(root: ET.Element, part: Optional[str], bar: str) -> List[List[dict]]:
     if not part:
         return []
@@ -145,12 +151,46 @@ def program_bar(root: ET.Element, part: Optional[str], bar: str) -> List[List[di
     return F.program_events(m[0])
 
 
+MARK_KINDS = ("dynamic", "word", "fermata", "slur", "staccato")
+
+
+def mark_kind(k: str) -> str:
+    if k in F.DYNAMICS:
+        return "dynamic"
+    if k == "fermata":
+        return "fermata"
+    if k.startswith("slur"):
+        return "slur"
+    if k.startswith("stacc"):
+        return "staccato"
+    return "word"
+
+
+def score_marks(truth: List[str], got: List[str], place: str, out: Dict[str, Counter], wrong: list) -> None:
+    """Marks in a bar, matched by what they are (not where): same mark = right; a different mark of the same kind
+    (fff for ff, f for sf) = wrong; a mark the truth has and the reading lacks = unread; one the truth lacks = wrong."""
+    for kind in MARK_KINDS:
+        tc = Counter(k for k in truth if mark_kind(k) == kind)
+        gc = Counter(k for k in got if mark_kind(k) == kind)
+        same = tc & gc
+        out["mark:" + kind]["right"] += sum(same.values())
+        tl, gl = list((tc - same).elements()), list((gc - same).elements())
+        while tl and gl:
+            t_, g_ = tl.pop(0), gl.pop(0)
+            out["mark:" + kind]["wrong"] += 1
+            wrong.append((place, kind, "truth %s, written %s" % (t_, g_)))
+        out["mark:" + kind]["unread"] += len(tl)
+        for g_ in gl:
+            out["mark:" + kind]["wrong"] += 1
+            wrong.append((place, kind, "%s written, truth has none" % g_))
+
+
 def report(name: str, out: Dict[str, Counter], wrong: list, n_bars: int, n_all: int) -> str:
     lines = ["%s -- %d bars judged by Sean (of %d on the page)" % (name, n_bars, n_all)]
     lines.append("WRONG first:")
-    for k in ("pitch", "value", "rest", "extra", "tie", "slash"):
+    for k in ("pitch", "value", "rest", "extra", "tie", "slash") + tuple("mark:" + x for x in MARK_KINDS):
         c = out[k]
-        lines.append("  %-6s wrong %4d   unread %4d   right %4d" % (k, c["wrong"], c["unread"], c["right"]))
+        lines.append("  %-14s wrong %4d   unread %4d   right %4d" % (k, c["wrong"], c["unread"], c["right"]))
     if wrong:
         lines.append("wrong, by place:")
         for place, kind, what in sorted(wrong):
@@ -186,9 +226,17 @@ def main() -> int:
             tv = F.parse_bar(b["events"])
             prog = program_bar(root, t["part"], t["bar"])
             place = "%s bar %s" % (t["staff_name"], t["bar"])
+            tmarks = [k for k, _ in F.parse_marks(b.get("marks") or "")]
+            marks_judged = "marks" in (b.get("kinds_complete") or [])
             if name == "program":
                 score_bar(tv, prog, place, out, wrong)
+                pm = program_measure(root, t["part"], t["bar"])
+                if marks_judged:
+                    score_marks(tmarks, [k for k, _ in F.program_marks(pm, 1)] if pm is not None else [], place, out, wrong)
                 continue
+            if marks_judged:
+                score_marks(tmarks, [k for k, _ in F.parse_marks(filled[(pl["staff"], int(t["bar"]))].get("marks") or "")],
+                            place, out, wrong)
             mine = F.parse_bar(filled[(pl["staff"], int(t["bar"]))]["events"])
             ev_right: dict = {}
             score_bar(tv, mine, place, out, wrong, ev_right)

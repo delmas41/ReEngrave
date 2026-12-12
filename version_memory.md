@@ -9,6 +9,11 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.448 bar truth: Litolff p2 judged by Sean (branch, not landed)
+
+- `tools/omr/hand_truth/truth_store.py`: one truth store of everything Sean has labelled (page, cell, mark, bar) -> `data/hand-truth/TRUTH-STORE.json`.
+- `benchmarks/bar-truth-2026-12/`: `read_page.py` (STAGED ADJUDICATE..EXPORT on a night gather, traced), `filled/litolff-p2.txt` (my pre-fill of all 352 staff-bars, with voices and marks), `fill.py` + `tiles.py` (side-by-side sheets: print crop | my reading engraved, additions orange), `answers.py` (his answers verbatim -> `data/hand-truth/bars/imslp984073/2.json`), `score.py` (right/wrong/unread per kind incl. marks, WRONG first, by place). 350 of 352 bars truth; the first score is in FINDINGS. No pipeline code changed.
+
 ## 2026-12-12 -- ROADMAP 2.445 landed ON (Sean: "Both")
 
 - `OMR_FOUND_REST_PAST_REST_BOXES` default ON, deny-list form (0/false/no/off/empty disables); STAGED EXPORT `_place_found_whole_rests` via `_rest_box_is_the_found_rest_or_the_next_staffs`: a whole rest found and decided in an otherwise empty bar is written (blue) where the bar's only other boxes are rest boxes that cannot hide a note (its own block seen twice, the next staff's rest clipped at the crop edge); a notehead box still keeps the bar unread. Whole movements: Litolff +14, Brahms +13 whole rests, unread bars 102 -> 88 / 64 -> 51, nothing else changed; judged right->wrong 0. Not landed: Brahms false bars m40/m216 (ROADMAP 2.446). `benchmarks/unread-bars-are-music-2026-12/FINDINGS.md`.

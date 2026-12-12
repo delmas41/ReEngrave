@@ -27,6 +27,7 @@ _spec.loader.exec_module(F)
 
 SAME = {"same", "yes", "right", "correct", "ok", "good", "same.", "yes."}
 QUESTION = ("For each number: same, or say what to change -- or just tell me what's in the bar.")
+FIRST_SHEETS = "465836a6a"
 KINDS = ["notes", "rests", "pitch", "written_value", "dots", "ties", "accidentals_in_force", "stem_slash"]
 
 
@@ -75,7 +76,10 @@ def build(a) -> int:
         n = r["n"]
         bars.append(dict(place=dict(system=t["system"], staff=t["staff"], cell=t["cell"], bar=t["bar"],
                                     staff_name=t["staff_name"], cell_box_page_px=t["cell_box_page_px"]),
-                         events=r["events"], marks=r.get("marks"), note=r.get("note"), kinds_complete=KINDS,
+                         events=r["events"], marks=r.get("marks"), note=r.get("note"),
+                         # marks (dynamics, words, fermatas, slurs, staccato) are judged from the second sheets on:
+                         # the first sheets showed none and he was not asked about them
+                         kinds_complete=KINDS + ([] if r.get("sheets") == FIRST_SHEETS else ["marks"]),
                          answer_ref=dict(file=str(af.relative_to(REPO)), sheets=r.get("sheets"), n=n, said=r["said"])))
     ed = tiles[next(iter(tiles))]["edition"]
     out = REPO / "data" / "hand-truth" / "bars" / ed / ("%d.json" % key["page"])

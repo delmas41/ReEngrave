@@ -106,3 +106,33 @@ natural on a note tied over the barline (Vl II 28/32: "it would be carried over 
 draws ties into and out of each voice separately (above for voice 1, below for voice 2) and prints no accidental
 on a tied-in note. **Open (Sean):** Vl I 21 is a quadruple stop printed with three black heads (quarter) under a
 hollow G (half), one chord. It is recorded as printed; how to encode it is his question.
+
+## First score: Litolff p2, 350 of 352 bars judged (2026-12-12)
+
+Sean answered every bar of the page across two rounds of sheets (tiles 174 Vl I 35 and 251 Cl 17 are held: 174 for a
+wider crop he has been sent, 251 because its right side did not draw). Truth: `data/hand-truth/bars/imslp984073/2.json`
+(350 bars; marks judged on every bar except the 9 answered from the first sheets, which showed none).
+
+**The program's reading** is STAGED ADJUDICATE..EXPORT re-run at f3fdac9f0 (main this morning) on the 20261210-night
+GATHER (`read_page.py`; 2.444 and 2.446, landed since, change GATHER and are not in it). Command:
+`PYTHONPATH=. python3 benchmarks/bar-truth-2026-12/score.py --sheet-dir out/print/2448-bar-truth/litolff-p2 --read <read dir> --filled benchmarks/bar-truth-2026-12/filled/litolff-p2.txt`
+(counts in `score-litolff-p2.json`). Of the notes on the page the program wrote 456 pitches right, 38 wrong and left
+33 unread; values 487 right / 5 wrong / 33 unread; rests 230 / 3 / 5; 9 notes or rests the page does not have; ties
+45 / 6 / 20; tremolo slashes 0 / 0 / 14; dynamics 74 / 11 / 9; cresc. words 7 / 0 / 12; fermatas 15 / 1 / 6; slurs
+and staccato are not written at all (12 and 10 on this page). Where the wrong ones are:
+- **The opening rest of a bar read as a note** (bar 18 Fl/Ob/Cl): the eighth rest is missed and every pitch after it
+  slides one place, so one miss costs three or four wrong pitches.
+- **Naturals and sharps not carried** (Vc 18 B natural x3, Vl I 39 E natural x2, Vl II 21 B natural, Cl 21 C#,
+  Vl II 20 F# written E#).
+- **The page's last bar** (bar 48: Fl, Ob, Cl, Hn, Fag, Vla all wrong) and the bars just before it, where the
+  chords are close and at the system's right edge.
+- **A2 unisons written as extra notes** (Fag/Cl/Hn/Ob 21-22) and **dynamics one step off** (fff for ff, f for sf).
+
+**My filled reading** (the pre-fill on the tiles): pitch 519 / 7 / 1, values 523 / 3 / 1, rests 233 / 1 / 4, ties
+70 / 0 / 1, dynamics 77 / 8 / 9. Of the 57 notes and rests I added or changed, 54 were right and 3 wrong (Cl 18's
+two chords a third high, Vc 18's lower voice). Of 352 bars Sean answered about 300 with "correct", most of the rest
+for marks; reading every bar before sending is what made a 352-bar page answerable in about an hour of his time.
+**Process lesson:** the program's wrong pitches come in runs from ONE upstream miss (a rest, an accidental in force,
+the edge of the system) -- score by place, and read the first wrong mark in a bar before the rest. **Open:** the
+quadruple stop in Vl I 21 (three black heads under a hollow G on one stem) is scored as written here; how to encode
+it is Sean's question.
