@@ -1,0 +1,3 @@
+{"what": "2.447 page read 1 (pages with the most string stem-mate length changes the flag holds: Brahms triple stops; Litolff 4 holds Sean's judged 4/0/6/0/1)", "seed": 2447, "n_per_plate": 4, "record_tag": "20261210-night",
+ "plates": {"litolff": {"candidates": [4], "pages": [4], "context_pages": [1]},
+            "brahms": {"candidates": [3, 5, 11, 16], "pages": [3, 5, 11, 16], "context_pages": [0]}}}
