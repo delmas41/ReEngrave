@@ -1,0 +1,963 @@
+[
+ {
+  "subject": "glyph/16/0/3/1/14",
+  "key": "page_beam:claimed_ink_at_tip",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1385.025,
+   1248.125,
+   1414.725,
+   1275.625
+  ],
+  "stems": [
+   {
+    "side": "up",
+    "certain": 0,
+    "possible": 1,
+    "causes": [
+     "page_beam:claimed_ink_at_tip"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip",
+     "tip_y": 1177
+    },
+    "full": {
+     "tip_y": 1177,
+     "tip_walk_sp": 0.086,
+     "L": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "R": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip"
+    },
+    "stem": [
+     1386.125,
+     1422.15,
+     1179.375,
+     1275.625
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/0/3/1/19",
+  "key": "page_beam:claimed_ink_at_tip",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1384.75,
+   1233.825,
+   1412.525,
+   1266.275
+  ],
+  "stems": [
+   {
+    "side": "up",
+    "certain": 0,
+    "possible": 1,
+    "causes": [
+     "page_beam:claimed_ink_at_tip"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip",
+     "tip_y": 1177
+    },
+    "full": {
+     "tip_y": 1177,
+     "tip_walk_sp": 0.086,
+     "L": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "R": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip"
+    },
+    "stem": [
+     1386.125,
+     1422.15,
+     1179.375,
+     1275.625
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/0/3/1/21",
+  "key": "page_beam:claimed_ink_at_tip",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1411.7,
+   1253.625,
+   1434.8,
+   1276.175
+  ],
+  "stems": [
+   {
+    "side": "up",
+    "certain": 0,
+    "possible": 1,
+    "causes": [
+     "page_beam:claimed_ink_at_tip"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip",
+     "tip_y": 1177
+    },
+    "full": {
+     "tip_y": 1177,
+     "tip_walk_sp": 1.896,
+     "L": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "R": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip"
+    },
+    "stem": [
+     1432.6,
+     1443.05,
+     1229.15,
+     1273.975
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/0/10/4/1",
+  "key": "page_beam:doubt",
+  "cands": [
+   {
+    "beats": 1.5,
+    "written": 1.5,
+    "dots": 1,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.75,
+    "written": 0.75,
+    "dots": 1,
+    "beam_levels": 1
+   },
+   {
+    "beats": 0.375,
+    "written": 0.375,
+    "dots": 1,
+    "beam_levels": 2
+   }
+  ],
+  "box": [
+   2496.95,
+   2821.5,
+   2536.275,
+   2855.875
+  ],
+  "stems": [
+   {
+    "side": "up",
+    "certain": 0,
+    "possible": 2,
+    "causes": [
+     "page_beam:doubt"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 2,
+     "why": "doubt",
+     "tip_y": 2738
+    },
+    "full": {
+     "tip_y": 2738,
+     "tip_walk_sp": 0.016,
+     "L": {
+      "columns": 16,
+      "share": 0.44,
+      "outer_band": 553,
+      "outer_joins": 2,
+      "certain": 0,
+      "possible": 2,
+      "agree": 1.0,
+      "outer": 0.4,
+      "inner": 1.891,
+      "runs": [
+       [
+        0.436,
+        0.945
+       ],
+       [
+        1.382,
+        1.891
+       ]
+      ],
+      "bands": [
+       553,
+       572
+      ],
+      "state": "doubt",
+      "why": "doubt"
+     },
+     "R": {
+      "columns": 17,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 2,
+     "why": "doubt"
+    },
+    "stem": [
+     2528.85,
+     2539.3,
+     2738.45,
+     2851.75
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/0/10/4/6",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2525.825,
+   2733.5,
+   2553.6,
+   2784.65
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/10/7/4",
+  "key": "page_beam:claimed_ink_at_tip",
+  "cands": [
+   {
+    "beats": 1.5,
+    "written": 1.5,
+    "dots": 1,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.75,
+    "written": 0.75,
+    "dots": 1,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   3758.725,
+   2728.275,
+   3795.575,
+   2751.375
+  ],
+  "stems": [
+   {
+    "side": "up",
+    "certain": 0,
+    "possible": 1,
+    "causes": [
+     "page_beam:claimed_ink_at_tip"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip",
+     "tip_y": 2720
+    },
+    "full": {
+     "tip_y": 2720,
+     "tip_walk_sp": 0.041,
+     "L": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "R": {
+      "columns": 16,
+      "share": 1.0,
+      "outer_band": 550,
+      "outer_joins": 1,
+      "reach": 1.35,
+      "state": "none",
+      "certain": 0,
+      "possible": 0,
+      "why": "one_stem_band"
+     },
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip"
+    },
+    "stem": [
+     3753.775,
+     3764.225,
+     2721.125,
+     2838.0
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/0/11/0/13",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1006.89111328125,
+   2989.98681640625,
+   1042.2109375,
+   3017.62841796875
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/0/15",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   999.52001953125,
+   3021.62109375,
+   1026.240234375,
+   3047.419921875
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/0/19",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   999.8271484375,
+   2990.2939453125,
+   1033.611328125,
+   3022.849609375
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/0/21",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1021.63330078125,
+   3017.3212890625,
+   1043.13232421875,
+   3039.74169921875
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/2/12",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.5,
+    "written": 1.5,
+    "dots": 1,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.75,
+    "written": 0.75,
+    "dots": 1,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1898.8,
+   2992.575,
+   1935.925,
+   3023.925
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/4/5",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2479.625,
+   3053.075,
+   2520.05,
+   3077.825
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/5/4",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2806.125,
+   3017.875,
+   2836.1,
+   3053.9
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/5/7",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2791.55,
+   3017.05,
+   2835.825,
+   3054.45
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/0/11/8/0",
+  "key": "page_beam:claimed_ink_at_tip",
+  "cands": [
+   {
+    "beats": 1.5,
+    "written": 1.5,
+    "dots": 1,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.75,
+    "written": 0.75,
+    "dots": 1,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   4084.6,
+   2930.975,
+   4123.1,
+   2962.325
+  ],
+  "stems": [
+   {
+    "side": "down",
+    "certain": 0,
+    "possible": 1,
+    "causes": [
+     "page_beam:claimed_ink_at_tip"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip",
+     "tip_y": 3049
+    },
+    "full": {
+     "tip_y": 3049,
+     "tip_walk_sp": 0.018,
+     "L": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "R": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "slash_at_tip": "touches_a_band",
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip"
+    },
+    "stem": [
+     4087.35,
+     4094.225,
+     2944.725,
+     3049.5
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/0/13/4/11",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2698.7,
+   3404.1,
+   2771.73,
+   3439.2525
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/1/0/6/16",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   3932.655,
+   4046.17,
+   3957.18,
+   4063.8825
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/1/0/6/36",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   3919.575,
+   4045.8975,
+   3957.4525,
+   4065.5175
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/1/3/6/24",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   3924.7525,
+   4767.53,
+   3950.095,
+   4784.425
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/1/11/1/0",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.5,
+    "written": 1.5,
+    "dots": 1,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.75,
+    "written": 0.75,
+    "dots": 1,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1462.1475,
+   6483.38,
+   1499.7525,
+   6518.26
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/1/11/1/1",
+  "key": "page_beam:claimed_ink_at_tip",
+  "cands": [
+   {
+    "beats": 1.5,
+    "written": 1.5,
+    "dots": 1,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.75,
+    "written": 0.75,
+    "dots": 1,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   1622.9225,
+   6538.425,
+   1661.8899999999999,
+   6573.305
+  ],
+  "stems": [
+   {
+    "side": "down",
+    "certain": 0,
+    "possible": 1,
+    "causes": [
+     "page_beam:claimed_ink_at_tip"
+    ],
+    "page_beam": {
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip",
+     "tip_y": 6655
+    },
+    "full": {
+     "tip_y": 6655,
+     "tip_walk_sp": 0.042,
+     "L": {
+      "columns": 17,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "R": {
+      "columns": 16,
+      "share": 0.0,
+      "state": "none",
+      "certain": 0,
+      "possible": 0
+     },
+     "slash_at_tip": "not_a_beam",
+     "state": "narrowed",
+     "certain": 0,
+     "possible": 1,
+     "why": "claimed_ink_at_tip"
+    },
+    "stem": [
+     1623.74,
+     1630.5525,
+     6547.145,
+     6656.145
+    ]
+   }
+  ],
+  "state": "narrowed",
+  "why": ""
+ },
+ {
+  "subject": "glyph/16/1/11/3/1",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2819.6275,
+   6506.815,
+   2854.235,
+   6533.2475
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ },
+ {
+  "subject": "glyph/16/1/11/3/8",
+  "key": "silent:no_vertical_touches_the_head",
+  "cands": [
+   {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0
+   },
+   {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   }
+  ],
+  "box": [
+   2791.8325,
+   6584.4775,
+   2850.42,
+   6604.37
+  ],
+  "stems": [],
+  "state": "silent",
+  "why": "no_vertical_touches_the_head"
+ }
+]

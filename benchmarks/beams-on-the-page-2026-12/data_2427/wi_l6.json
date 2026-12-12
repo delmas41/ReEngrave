@@ -1,0 +1,104 @@
+{
+ "glyph/6/0/0/10/4": {
+  "off": {
+   "outcome": "narrowed",
+   "reason": "beams_ambiguous",
+   "value": null,
+   "cands": [
+    1.0,
+    0.5
+   ],
+   "state": "silent",
+   "why": "no_vertical_touches_the_head"
+  },
+  "on": {
+   "outcome": "decided",
+   "reason": "head_and_marks",
+   "value": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   },
+   "cands": [],
+   "state": "read",
+   "why": ""
+  }
+ },
+ "glyph/6/0/0/10/6": {
+  "off": {
+   "outcome": "narrowed",
+   "reason": "beams_ambiguous",
+   "value": null,
+   "cands": [
+    1.0,
+    0.5
+   ],
+   "state": "silent",
+   "why": "no_vertical_touches_the_head"
+  },
+  "on": {
+   "outcome": "decided",
+   "reason": "head_and_marks",
+   "value": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   },
+   "cands": [],
+   "state": "read",
+   "why": ""
+  }
+ },
+ "glyph/6/1/2/10/4": {
+  "off": {
+   "outcome": "narrowed",
+   "reason": "beams_ambiguous",
+   "value": null,
+   "cands": [
+    1.0,
+    0.5
+   ],
+   "state": "silent",
+   "why": "no_vertical_touches_the_head"
+  },
+  "on": {
+   "outcome": "decided",
+   "reason": "head_and_marks",
+   "value": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1
+   },
+   "cands": [],
+   "state": "read",
+   "why": ""
+  }
+ },
+ "glyph/6/1/3/10/9": {
+  "off": {
+   "outcome": "narrowed",
+   "reason": "beams_ambiguous",
+   "value": null,
+   "cands": [
+    1.0,
+    0.5
+   ],
+   "state": "silent",
+   "why": "no_vertical_touches_the_head"
+  },
+  "on": {
+   "outcome": "narrowed",
+   "reason": "beams_ambiguous",
+   "value": null,
+   "cands": [
+    1.0,
+    0.5
+   ],
+   "state": "narrowed",
+   "why": ""
+  }
+ }
+}

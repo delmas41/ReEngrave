@@ -18,6 +18,51 @@ Read (Litolff 2+13+16, --from gather, tag 20261202-night, tree 7eb7d9ce8, `out/l
 1008 -> 1003, beams +5 -4 ~3, values ~4; judged right->wrong 0, right->narrowed 0, unwritten->wrong 0. Stop rule passed.
 Not verified: Brahms, the frozen sample, 2/1/9/4/8.
 
+## 2.427 (2026-12-11, sized and stopped; nothing built) -- a stem joins the beam its ink touches (STAGED ADJUDICATE `rhythm._one_beam_count`, the `beams_ambiguous` ruling)
+
+Read on main a30bb2de6 (2.423 landed ON; 2.407 r6 ON). One-page gathers `--through adjudicate` of Litolff 6, 12 and Brahms 16, 6 (pages with the
+most `beams_ambiguous` on the 20261210-night records; Brahms 11 and 15 were 2.423's own read; `dev/dump_2423.py`), sorted by `dev/sort_2427.py` (`data_2427/sorted_*.json`); every remaining
+head cropped on the print (`out/print/2427-stem-joins-beam/after2423_*.png`; the orange box is the detector's, ours, a place to look).
+
+**Cause (and the process lesson).** The bucket is not a counting fault of `_one_beam_count`: about three quarters of what it holds are not notes, and
+the real notes in it are dropped for causes upstream of the count. The census (2.426) sampled 8 boxes from lost-note clusters, all real heads with a
+beam printed; over every `beams_ambiguous` verdict on four pages it is about a quarter real, and of those a third are unbeamed quarters. Lesson
+(rule 7, "check a count before it opens a lane"): a bucket named by the deciding verdict's REASON is not a population of the thing the reason
+names -- "beam count unknown" is filed for any box that reaches the duration decider, clef, letter and slash boxes included; size a lane on the
+print over the whole bucket of a few pages, not on a sample drawn from another list.
+
+**Size.** Night records (pre-2.423, whole movement): Litolff 273 / Brahms 234 `beams_ambiguous` duration verdicts (the census's 102 / 106 count unwritten-box
+clusters, a subset). Of those, the cell's stroke map finds no stem at the head (`no_vertical_touches_the_head`) for Litolff 170, Brahms 91;
+the rest narrow on a page beam reading (Litolff open 19, band_joins_one_stem 17, doubt 14, claimed ink 7, two stems disagreeing 23; Brahms claimed ink 85,
+band_joins_one_stem 21, two stems 10). On the four pages after 2.423 + 2.407 r6: 141 -> 125 (Litolff 6+12 82 -> 77, Brahms 6+16 59 -> 48; none new).
+The 125, by the print (our look, every crop): about 31-37 real heads, about 90 not notes -- C/F/G clefs and key flats (Brahms p6 is 24 of 25 such:
+clefs, the brace/barline, a pencil mark, a dot, a rest), f/ff letters, eighth rests, beam pieces, tremolo slashes boxed as heads, wide boxes under
+beams. Their drop is right (nothing invented), and their cause is the head box / not-a-notehead decision, not the beam count.
+
+The real heads, by cause:
+- Stem not found in the cell (~12-15): Litolff 6/0/0/10/4 and /6 (beamed eighths), 12/0/0/6/0, 12/0/0/7/3, 12/0/9/13/4 (unbeamed quarters, no beam
+  printed at all). ADJUDICATE, but in the stem search (`beam_strokes.stems_by_ink`), not the count. Tried, read only, the existing switch
+  `OMR_STEM_FROM_PAGE_INK` (2.386, OFF, inside `_one_beam_count`) on the two Litolff one-page records (`dev/whatif_2427.py`, `data_2427/wi_*.json`):
+  p6 + p12 gain 7 values that the print supports (two eighths, five quarters) but it also gives values to an f (6/1/2/10/4) and an ff (12/0/10/8/4)
+  boxed as heads, writes a tied HALF (12/1/5/1/4, hollow on the print) as a quarter, and moves two decided quarters on ledger-line boxes
+  (12/1/10/8/1, /2) to eighths. Not safe to connect until the not-a-head boxes are refused upstream; not built.
+- A slur crossing a chord stem's tip (~5, Litolff p12 Cl. 12/0/2/0/1, /0/4, /4/1, /4/3, 12/0/2/3/2: two-head quarter chords, stem down): read
+  `band_joins_one_stem`; 2.423's rule leaves it because the chord's lower head stands at the tip (its foot guard). GATHER (`beam_ink`).
+- Tremolo slashes still read as possible beam levels (~6, Brahms p16 16/0/10/4/1, 16/0/10/7/1, 16/0/11/8/0, 16/1/11/1/0, /1/1, 16/0/11/2/12:
+  slashed dotted quarters, `claimed_ink_at_tip` / no stem): GATHER, 2.407 r6's residue (slash claim missing or partial).
+- One head on two stems, both voices beamed (~4, e.g. Litolff 6/0/1/8/3, 12/1/3/11/5): page-facts "a note with stems up and down is always 2 voices";
+  each voice's own count is read; writing two notes is EXPORT's, not the count's.
+- A real beamed head read open/doubt at its own tip (~4, Litolff 6/0/0/10/12, 12/1/7/8/1, 12/1/8/8/2, 12/1/8/2/1): GATHER `_side`.
+
+Sean's judged answers on night-bucket heads (17): 8 are not notes or are rests (a key flat, an f, part of an F, a fermata, four rests), 4 are halves
+(2418 sheet) -- writing any of those from a beam count would be wrong; 1 dotted quarter, 2 eighths, 2 other. The narrowing keeps all of them unwritten, never wrong.
+
+Nothing is built: the count itself (`_one_beam_count`'s join of the page readings, the min/max over two stems) is right on every case looked at; each
+fix belongs to another owner. Proposed, by size on these four pages: (1) refuse not-a-head boxes before the duration decider (clefs, key flats, letters,
+slashes, rests boxed as heads -- ~90 of 125); (2) then reconsider `OMR_STEM_FROM_PAGE_INK` with the count from the page band readings at the page stem's
+tip; (3) GATHER `beam_ink`: a slur at a chord stem's tip (the 2.423 foot guard asks a head at the end, a chord's lower head is not the foot), the slash residue.
+Not verified: the other 12 sample pages; the real/non-head split is our eye, not Sean's; the page-stem what-if is two Litolff pages only.
+
 ## 2.423 (2026-12-11, built OFF, page read done) -- a beam joins stems (STAGED GATHER `beam_ink.read_end` -> `_not_a_beam`, flag `OMR_BEAM_JOINS_STEMS`)
 
 Read on main a70db3fa4 (2.422 landed); lane tree 64e097292. One-page gathers `--through adjudicate` of Litolff 2, 4 and Brahms 11, 15 dumped the
