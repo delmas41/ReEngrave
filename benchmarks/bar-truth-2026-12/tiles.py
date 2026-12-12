@@ -94,6 +94,9 @@ def left_image(img: Image.Image, cells, staves, key: tuple) -> Image.Image:
     sv = staves.get((s, st)) or {}
     hx0 = (sv.get("x0") or cells[(s, st, 0)][0]) - 4
     hx1 = (sv.get("header_x1") or (hx0 + 90)) + 8
+    # the header never reaches past the system's first bar (Sean 2026-12-12: Fag 18-24 tiles showed the whole system
+    # because a clef/key claim on that staff ran across it)
+    hx1 = min(hx1, cells[(s, st, 0)][0] + 4)
     head = img.crop((int(hx0), int(y0), int(hx1), int(y1)))
     gap = 14
     out = Image.new("L", (head.width + gap + bar.width, bar.height), 255)

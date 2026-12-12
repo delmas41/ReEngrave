@@ -351,6 +351,903 @@
    },
    "publisher": "Litolff",
    "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 11,
+    "said": "Tile 11, your reading is correct. It's just missing a fermata over the rest.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "21",
+    "cell": 4,
+    "cell_box_page_px": [
+     979.0,
+     480.0,
+     1081.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 12,
+    "said": "Tile 12, those eighth notes are actually unison eighth notes, so it needs stems going the other direction, and underneath the first one of those eighth notes it should have an FF. The notes you filled in orange are correct. The eighth note rest before it and the eighth note on the end of that.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "22",
+    "cell": 5,
+    "cell_box_page_px": [
+     1081.0,
+     480.0,
+     1218.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 13,
+    "said": "Bar 13, the note is correct, but it should be a unison with stems going in both directions and ties going above and below to the following notes.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "23",
+    "cell": 6,
+    "cell_box_page_px": [
+     1218.0,
+     480.0,
+     1288.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 14,
+    "said": "14, again, should be unison, stems going in both directions, a fermata above it, and ties coming from the previous bar to this one, both above and below.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "24",
+    "cell": 7,
+    "cell_box_page_px": [
+     1288.0,
+     480.0,
+     1365.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 15,
+    "said": "Bar 15, has a P for piano, and it should be two voices. There's also a whole note rest, or in this case it's a whole note rest hanging off the bottom of the staff.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "32",
+    "cell": 15,
+    "cell_box_page_px": [
+     2351.0,
+     480.0,
+     2477.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 16,
+    "said": "Tile 16 is only missing the second voice, which again is a full rest hanging off the bottom of the staff, making that two voices.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "33",
+    "cell": 16,
+    "cell_box_page_px": [
+     2477.0,
+     480.0,
+     2627.0,
+     681.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 17,
+    "said": "17 should have a P under the first note and then a CRESC crescendo after that. It looks like the first two notes that you filled in are a third too high. So they should be on the second ledger line below the staff and the first ledger line below the staff. And the sharp should be on the first ledger line note, the C there. And then the following one that looks right, actually.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "18",
+    "cell": 1,
+    "cell_box_page_px": [
+     617.0,
+     599.0,
+     774.0,
+     830.87
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 18,
+    "said": "18 is just missing an A on the same stem above that F. So it's a dyad in thirds, F and A, with a quarter note rest after it, with an F forte underneath it.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "19",
+    "cell": 2,
+    "cell_box_page_px": [
+     774.0,
+     599.0,
+     872.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 19,
+    "said": "19 is correct.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "20",
+    "cell": 3,
+    "cell_box_page_px": [
+     872.0,
+     599.0,
+     979.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 20,
+    "said": "20 is correct, but it needs a fermata over the quarter rest.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "21",
+    "cell": 4,
+    "cell_box_page_px": [
+     979.0,
+     599.0,
+     1081.0,
+     830.87
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 21,
+    "said": "Third sheet, tile 21. Those 3 eighth notes should be unison, so they should have stems and beams in both directions, and it should have a double F underneath the first of those 3 notes.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "22",
+    "cell": 5,
+    "cell_box_page_px": [
+     1081.0,
+     599.0,
+     1218.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 22,
+    "said": "Tile 22 is correct. It's just missing, it also should be a unison with stems going in both directions and ties above and below going to the next measure.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "23",
+    "cell": 6,
+    "cell_box_page_px": [
+     1218.0,
+     599.0,
+     1288.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 23,
+    "said": "23 should have a fermata over the half note and should have ties coming from the previous measure both above and below, and it should also be a unison half note with stems going in both directions.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "24",
+    "cell": 7,
+    "cell_box_page_px": [
+     1288.0,
+     599.0,
+     1365.0,
+     830.87
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 24,
+    "said": "24, the notes you added are correct. It should have a P dynamic underneath it, underneath the first note, and it's 2 voices, so it should, those stems should go up on the 8th notes, and there should be a whole note rest hanging off the bottom of the staff.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "32",
+    "cell": 15,
+    "cell_box_page_px": [
+     2351.0,
+     599.0,
+     2477.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 25,
+    "said": "Tile 25, the note is correct. It's a D, it's a quarter note followed by a quarter note rest. That's correct. This also has 2 voices, and it has a whole note rest hanging off the bottom of the staff.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "33",
+    "cell": 16,
+    "cell_box_page_px": [
+     2477.0,
+     599.0,
+     2627.0,
+     830.6
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 26,
+    "said": "26, that should be a unison C with stems going in both directions.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     736.0,
+     617.0,
+     999.1
+    ],
+    "staff": 3,
+    "staff_name": "Bassoons",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 34,
+    "said": "Tile 34 is good, except for that it should have unison 8th notes there, stems and beams in both directions, a P dynamic and a crash CRESC underneath it.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "18",
+    "cell": 1,
+    "cell_box_page_px": [
+     617.0,
+     910.9,
+     774.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 35,
+    "said": "Number 35 is a quarter note rest unison, stems in both directions, and an F dynamic underneath it.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "19",
+    "cell": 2,
+    "cell_box_page_px": [
+     774.0,
+     906.0,
+     872.0,
+     1137.7125
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 36,
+    "said": "A 36, tile 36 looks correct.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "20",
+    "cell": 3,
+    "cell_box_page_px": [
+     872.0,
+     906.0,
+     979.0,
+     1137.7125
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 37,
+    "said": "Tile 37 should have a fermata over the quarter rest. Aside from that, it looks good.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "21",
+    "cell": 4,
+    "cell_box_page_px": [
+     979.0,
+     906.0,
+     1081.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 38,
+    "said": "Tile 38 should have unison 8th notes, stems and beams in both directions, and a double F dynamic underneath the first of those notes.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "22",
+    "cell": 5,
+    "cell_box_page_px": [
+     1081.0,
+     906.0,
+     1218.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 39,
+    "said": "39 is a half note unison, stems in both directions, and ties above and below going to the next measure.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "23",
+    "cell": 6,
+    "cell_box_page_px": [
+     1218.0,
+     906.0,
+     1288.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 40,
+    "said": "And 40, again, it should be unison, stems in both directions with a fermata above it and ties above and below coming from the previous bar.",
+    "sheets": "02d79000c"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "24",
+    "cell": 7,
+    "cell_box_page_px": [
+     1288.0,
+     906.0,
+     1365.0,
+     1137.6
+    ],
+    "staff": 4,
+    "staff_name": "Horns",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
   }
  ],
  "cell": [
@@ -94713,7 +95610,7 @@
    "pages": 5
   },
   "Litolff": {
-   "bars_content_judged": 9,
+   "bars_content_judged": 32,
    "bars_every_mark": 0,
    "bars_labelled_not_swept": 73,
    "bars_some_kinds": {

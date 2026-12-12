@@ -50,7 +50,7 @@ def add(a) -> int:
         raise SystemExit("tile %d: his answer is not 'same' -- give --events for the bar as he says it is" % a.n)
     F.parse_bar(events)                                       # must parse
     row = dict(n=a.n, sheets=a.sheets, said=said, asked=QUESTION, tile_question=tile.get("mine_ask"),
-               shown=tile.get("mine_events") or tile.get("ours_text"), events=events, note=a.note,
+               shown=tile.get("mine_events") or tile.get("ours_text"), events=events, marks=a.marks, note=a.note,
                interpretation=a.interpretation, recorded=datetime.date.today().isoformat(),
                place=dict(system=tile["system"], staff=tile["staff"], cell=tile["cell"], bar=tile["bar"]))
     af.parent.mkdir(parents=True, exist_ok=True)
@@ -75,7 +75,7 @@ def build(a) -> int:
         n = r["n"]
         bars.append(dict(place=dict(system=t["system"], staff=t["staff"], cell=t["cell"], bar=t["bar"],
                                     staff_name=t["staff_name"], cell_box_page_px=t["cell_box_page_px"]),
-                         events=r["events"], note=r.get("note"), kinds_complete=KINDS,
+                         events=r["events"], marks=r.get("marks"), note=r.get("note"), kinds_complete=KINDS,
                          answer_ref=dict(file=str(af.relative_to(REPO)), sheets=r.get("sheets"), n=n, said=r["said"])))
     ed = tiles[next(iter(tiles))]["edition"]
     out = REPO / "data" / "hand-truth" / "bars" / ed / ("%d.json" % key["page"])
@@ -98,6 +98,7 @@ def main() -> int:
     p.add_argument("--said", required=True)
     p.add_argument("--events")
     p.add_argument("--note", help="what he said about marks between the notes (dynamics, words, ties across bars)")
+    p.add_argument("--marks", help="marks he named, 'p@0.5 cresc.@0.5 fermata@1' (@ = onset in quarters, under/over that event)")
     p.add_argument("--interpretation", help="OUR reading of his words where they could mean two things -- labelled ours")
     p.add_argument("--key", help="key.json of the sheet version he answered, when not the current one")
     p.add_argument("--sheets", default="current", help="which sheet version he answered (a commit)")
