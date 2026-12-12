@@ -2678,7 +2678,8 @@ def _chords_whose_value_would_be_voted(
 #: musician says it: when the notes printed together disagree on their length, the doubt is held where it lies -- a mark standing on a dynamic
 #: letter or a whole rest, or a length we only guessed, is held alone; a note read plainly beside it is written on its own reading, never lost
 #: for its neighbour's doubt. NEVER: where every head stands on a known stem the group is held as before (one wind stem shares one length,
-#: 2.375; two stems are two voices, 2.314); a group of plain readings that disagree is still held whole; nothing
+#: 2.375; two stems are two voices, 2.314); a head whose staff is decided by nearness alone stays held; nothing is parted where a written
+#: head would stand on a held head's box (the held note keeps its mark); a group of plain readings that disagree is still held whole; nothing
 #: is written that was not written before except a head whose own reading was decided plain (or a guess left alone once the letter is held).
 #: OURS (CONVENTION ASSUMED / WHAT WOULD FALSIFY IT: a plain reading beside a guessed one that is the wrong one, written plain / NOT CONFIRMED).
 DOUBT_HELD_WHERE_IT_LIES_ENV = "OMR_DOUBT_HELD_WHERE_IT_LIES"
@@ -2695,7 +2696,9 @@ def _doubtful_heads(rec: Optional[Record], heads: Sequence[Dict[str, Any]], stat
       2. then, where a head of the group stands on no known stem (so the group is not known to be one chord), a head whose value is a GUESS
          where a head read PLAIN carries another value. Never where every head stands on a known stem: one stem's one length is the stem's
          question, two stems are 2.314's two voices (`_settle_by_stem` holds both as before).
-    The rest are judged by `_settle_by_stem` exactly as before. Returns [] where nothing is held alone."""
+    Then two nevers: a head left to be written whose staff is decided by nearness alone is held with them; and where a head left to be
+    written stands on a held head's box, nothing is parted (the held note would lose its 2.333 mark). The rest are judged by
+    `_settle_by_stem` exactly as before. Returns [] where nothing is held alone."""
     st = stats if stats is not None else {}
     held: List[Dict[str, Any]] = []
     if rec is not None:
@@ -2713,7 +2716,50 @@ def _doubtful_heads(rec: Optional[Record], heads: Sequence[Dict[str, Any]], stat
         if guessed:
             st["doubt_held_guess_beside_a_plain_reading"] = st.get("doubt_held_guess_beside_a_plain_reading", 0) + len(guessed)
             held += guessed
+    if held and rec is not None:
+        # a note is written on its own reading only where its staff is not in question: a head between two staves filed by
+        # nearness alone (`glyph_owner` reason `distance`) stays held with the group (Litolff 12/0/2/5/10: the upper head of
+        # the staff below's half-note chord, filed to the staff above by distance)
+        _held = {id(h) for h in held}
+        near = [h for h in heads if id(h) not in _held and _staff_by_nearness_alone(rec, h.get("glyph"))]
+        if near:
+            st["doubt_held_staff_by_nearness_alone"] = st.get("doubt_held_staff_by_nearness_alone", 0) + len(near)
+            held += near
+    if held and rec is not None and _a_written_head_would_hide_a_held_one(rec, heads, held):
+        # the held note keeps its mark: 2.333 marks a held head only where no written head stands on its box
+        # (`_file_dropped_heads`); a plain head freed onto it would leave the held note lost unmarked (Litolff 14/0/4/8)
+        st["doubt_not_parted_held_head_would_lose_its_mark"] = st.get("doubt_not_parted_held_head_would_lose_its_mark", 0) + 1
+        return []
     return held
+
+
+def _staff_by_nearness_alone(rec: Record, sub: Optional[str]) -> bool:
+    """ROADMAP 2.443. Is this head's staff decided by nearness alone (`Q.GLYPH_OWNER` reason `distance`)?"""
+    if not sub or not hasattr(rec, "verdict"):
+        return False
+    v = rec.verdict(Q.GLYPH_OWNER, sub)
+    return v is not None and v.get("reason") == "distance"
+
+
+def _a_written_head_would_hide_a_held_one(rec: Record, heads: Sequence[Dict[str, Any]], held: Sequence[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.443. Would a head left to be written stand on the box of a held one (2.333's same-place test,
+    `judged.boxes_overlap`, on the `Q.GLYPH_BOX` page boxes)? Unknown boxes answer True (never part what we cannot see)."""
+    from .judged import boxes_overlap
+    gone = {id(h) for h in held}
+
+    def box(h):
+        rows = rec.obs(Q.GLYPH_BOX, h.get("glyph")) if h.get("glyph") else []
+        return _page_box_of(rows[-1]) if rows else None
+    hb = [box(h) for h in held]
+    for h in heads:
+        if id(h) in gone:
+            continue
+        b = box(h)
+        if b is None or any(x is None for x in hb):
+            return True
+        if any(boxes_overlap(b, x)[0] for x in hb):
+            return True
+    return False
 
 
 #: ROADMAP 2.375: the GUESSED rule word of a head on a string staff's stem, written with its own value, that shows no dot while a stem-mate of the

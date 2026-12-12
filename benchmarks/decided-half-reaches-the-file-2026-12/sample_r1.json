@@ -1,0 +1,3 @@
+{"what": "2.443 page read 1 (pages where 2.89's hold of a plain reading beside a guessed or letter-borne head acts: Litolff census 4, 12, 14; Brahms the page with the most chord_value_undecided, 8)", "seed": 2443, "n_per_plate": 3, "record_tag": "20261210-night",
+ "plates": {"litolff": {"candidates": [4, 12, 14], "pages": [4, 12, 14], "context_pages": [1]},
+            "brahms": {"candidates": [8], "pages": [8], "context_pages": [0]}}}
