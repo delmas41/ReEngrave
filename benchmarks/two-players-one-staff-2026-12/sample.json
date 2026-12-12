@@ -1,0 +1,76 @@
+{
+ "what": "ROADMAP 2.439 page read: the pages with the MOST of the theme's red bars on each plate (whole-movement census of the 20261210-night written file: Litolff p6 10, p4 8; Brahms p6 10, p22 8) -- NOT the frozen sample",
+ "seed": 2188,
+ "n_per_plate": 2,
+ "record_tag": "20261210-night",
+ "method": "census_ex.json (FINDINGS)",
+ "plates": {
+  "litolff": {
+   "candidates": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "pages": [
+    4,
+    6
+   ],
+   "context_pages": [
+    1
+   ]
+  },
+  "brahms": {
+   "candidates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pages": [
+    6,
+    22
+   ],
+   "context_pages": [
+    0
+   ]
+  }
+ },
+ "retagged": "ROADMAP 2.244: the pages were drawn from 20261020-night (seed and pages unchanged, not re-drawn); record_tag now names the night they replay.",
+ "context": "each plate also loads its OPENING page (the first candidate): the meter / key / clef printed there are inherited by every later bar (a change HOLDS until the printed return), and a slice without it cannot size a whole rest. Context pages are loaded but never counted."
+}
