@@ -2614,6 +2614,111 @@ def _head_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
     return None
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.450 (flag `OMR_TWIN_FILL_FROM_INK`, default OFF). ONE PRINTED HEAD, ONE FILL: two boxes the detector drew on the same printed
+# head (one page head, 2.290's identity read from the ink, in one cell) whose CLASSES disagree -- one black, one hollow -- are one head,
+# and its fill comes from the head's own ink, never from either box's class.
+#
+# THE CAUSE (2.450 census, whole movements, night records re-adjudicated on main 231fb5892): each box of one head was decided on its own.
+# A hollow-classed box is a half from its class alone (its own ink is not asked), a black-classed box goes through the ink readers; so two
+# boxes on one black head decide 1.0 and 2.0. Every later reader then sees two heads on one stem that disagree: the stem's value takes the
+# half from the twin and EVALUATE writes the black head as a half (Brahms 4/0/11/5, 7/1/1/6; Litolff 4/0/6/0), or the chord is held as
+# undecided and two printed halves are written as nothing (Litolff 9/0/0/5), or EXPORT writes the more confident box's value.
+#
+# The rule: every twin of the head reads as the class of the twins whose fill the head's ink (`Q.HEAD_INK`, the trimmed head, 2.220) reads.
+# Never: where the head's ink is unread or its readings disagree; where a black box's own first-step fill read (2.148, `Q.NOTEHEAD_INK`
+# interior white) reads the other way (2.220 fix B: a black head 2.148 read is never overturned -- Brahms 3/0/7/0, a flagged black head whose
+# trimmed ink reads a slit); where the agreeing twins name different lengths (a half and a whole box); and never by box class or confidence.
+# CONVENTION ASSUMED (ours): a head is black or hollow by its ink alone. WHAT WOULD FALSIFY IT: a head this writes with the other fill.
+# ─────────────────────────────────────────────────────────────────────────────
+TWIN_FILL_ENV = "OMR_TWIN_FILL_FROM_INK"
+TWIN_FILL_RULE = "twin_fill_from_ink"
+
+
+def twin_fill_from_ink_enabled() -> bool:
+    """`OMR_TWIN_FILL_FROM_INK` (ROADMAP 2.450), default OFF; only 1/true/yes/on enables."""
+    return os.environ.get(TWIN_FILL_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _fill_of_class(cls: Any) -> Optional[str]:
+    c = str(cls or "")
+    if c.startswith("noteheadBlack"):
+        return "filled"
+    if c.startswith(("noteheadHalf", "noteheadWhole", "noteheadDoubleWhole")):
+        return "hollow"
+    return None
+
+
+def _beats_of_class(cls: Any) -> Optional[float]:
+    for name, beats in _HEAD_BEATS.items():
+        if str(cls or "").startswith(name):
+            return beats
+    return None
+
+
+def _twin_class_from_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.450: `{"class", "fill", "twins", "ink", "used"}` -- the class every box of this head reads as, its twins (same page head,
+    same cell) and the ink readings that settled it -- or None where the rule does not speak (no twin of the other class, the head's ink
+    unread or divided, a 2.148 black read against a hollow ink or a hollow read against a filled one, agreeing twins of two lengths)."""
+    mg = ev.rows(Q.MARK_GROUP)
+    if not mg:
+        return None
+    d = mg[-1].detail or {}
+    if d.get("identity") != "page_head" or d.get("family", "notehead") != "notehead":
+        return None
+    members = d.get("members") or ()
+    if len(members) < 2:
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    twins: List[Tuple[Any, str, float]] = []
+    for m in members:
+        try:
+            s = Subject.from_key(m)
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if s.at(Kind.CELL) != cell:
+            continue
+        rows = ev.rows(Q.NOTEHEAD_CLASS, subject=s)
+        if not rows:
+            continue
+        top = max(rows, key=lambda r: (r.score or 0.0))
+        twins.append((s, str(top.value), float(top.score or 0.0)))
+    if len(twins) < 2 or {_fill_of_class(c) for _s, c, _sc in twins} != {"filled", "hollow"}:
+        return None
+    ink: Dict[str, str] = {}
+    used: List[str] = []
+    against = False
+    for s, c, _sc in twins:
+        hi = ev.rows(Q.HEAD_INK, subject=s)
+        if hi and hi[-1].value in ("filled", "hollow"):
+            ink[s.to_key()] = str(hi[-1].value)
+            used.append(hi[-1].id)
+    fills = set(ink.values())
+    if len(fills) != 1:
+        return None
+    fill = fills.pop()
+    for s, c, _sc in twins:
+        if _fill_of_class(c) != "filled":
+            continue
+        nr = ev.rows(Q.NOTEHEAD_INK, subject=s)
+        iw = ((nr[-1].detail or {}).get("interior_white") if nr else None) or {}
+        if not isinstance(iw, dict) or not iw.get("rows_read"):
+            continue
+        share = float(iw.get("rows_share") or 0.0)
+        first = ("hollow" if share >= HEAD_INTERIOR_WHITE_HOLLOW_MIN
+                 else "filled" if share <= HEAD_INTERIOR_WHITE_FILLED_MAX else None)
+        if first is not None and first != fill:
+            against = True
+    if against:
+        return None
+    agree = [(s, c, sc) for s, c, sc in twins if _fill_of_class(c) == fill]
+    if len({_beats_of_class(c) for _s, c, _sc in agree}) != 1:
+        return None
+    best = max(agree, key=lambda t: (t[2], -(t[0].glyph or 0)))
+    return {"class": best[1], "fill": fill, "twins": sorted(s.to_key() for s, _c, _sc in twins), "ink": ink, "used": used,
+            "rule": TWIN_FILL_RULE}
+
+
 def _head_ink_reads_hollow_unread_black(ev: Evidence, hi: Optional[Dict[str, Any]], head_first: Optional[Dict[str, Any]],
                                         refused: bool, refusal=None) -> bool:
     """2.220 m2: the one case the ink may speak for a BLACK class -- 2.148 read nothing (`not_head_sized`, fill None), the trimmed head
@@ -4385,6 +4490,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if refused_head_no_duration_enabled():
             return Ruling.abstain("refused_as_a_notehead", why=str(refusal.reason), head=str(head))
 
+    # ROADMAP 2.450 (`OMR_TWIN_FILL_FROM_INK`): a box whose twin on the same printed head has the other fill class reads as the class the
+    # head's own ink confirms (`_twin_class_from_ink`), so both boxes of one head carry one value.
+    twin_fill = _twin_class_from_ink(ev) if twin_fill_from_ink_enabled() else None
+    if twin_fill is not None:
+        if twin_fill["class"] == str(head):
+            twin_fill = None
+        else:
+            twin_fill = {**twin_fill, "box_class": str(head)}
+            head = twin_fill["class"]
     base = None
     for name, beats in _HEAD_BEATS.items():
         if str(head).startswith(name):
@@ -4418,6 +4532,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     open_by_class = base is not None and base != _HEAD_BEATS["noteheadBlack"]
 
     used = [r.id for r in ev.rows(Q.NOTEHEAD_CLASS)]
+    if twin_fill is not None:
+        used.extend(twin_fill["used"])
 
     box = ev.rows(Q.GLYPH_BOX)
     if box:
@@ -4699,6 +4815,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             used.append(ratio.id)
 
     shared = {"head": str(head), "head_is_open": hollow, **({"head_fill_first": head_first} if head_first else {}),
+              **({"twin_fill_from_ink": {k: v for k, v in twin_fill.items() if k != "used"}} if twin_fill else {}),
               **({"head_ink": head_ink_read} if head_ink_read else {}),
               "beam_evidence": beam_evidence,
               **({"one_beam_count": {k: v for k, v in one_beam.items() if k != "rows"}} if one_beam is not None else {}),
