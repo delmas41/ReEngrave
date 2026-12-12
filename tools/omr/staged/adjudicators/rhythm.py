@@ -1675,6 +1675,15 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
             mine = key
     if mine is None:
         mine = ev.subject.to_key()
+    # ROADMAP 2.437 (`OMR_DOT_JOINS_BY_INK`, default OFF): the boxes standing on THIS head's own ink (a second head box, a rest box
+    # drawn over the head) are this note to a dot -- whichever of them wins the contest below, the dot is this head's too. Never a
+    # box of another staff, never when this head is itself refused (it is then not a note to dot).
+    twins_of_mine = set()
+    if _aug_join.dot_joins_by_ink_enabled() and mine not in foreign_keys \
+            and not _refused_as_a_notehead(ev, ev.subject):
+        own = next((b for k, b in heads if k == mine), head_box)
+        twins_of_mine = {k for k, b in heads
+                         if k != mine and k not in foreign_keys and _aug_join.stands_on_the_head(own, b)}
 
     max_above = max(1.0, space * DOT_ABOVE_NOTE_MAX_SPACES)
     max_below = max(1.0, space * DOT_BELOW_NOTE_MAX_SPACES)
@@ -1725,7 +1734,7 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
             score = dx + abs(hy - dot_y) * 2
             if score < best_score:
                 best_score, best = score, key
-        if best == mine:
+        if best == mine or (best is not None and best in twins_of_mine):
             out.append(d)
     if marks:
         out.extend(_dots_boxed_as_heads(ev, cell, mine, head_box, heads, space,
@@ -2958,18 +2967,20 @@ def _missed_dot_page(log, page: int) -> Dict[str, Any]:
             n = int(o[0] if isinstance(o, (list, tuple)) else o)
             claimed.add(n)
             claim_rows.setdefault(n, []).append(r.id)
-    boxes, heads = [], []
+    boxes, heads, box_classes = [], [], []
     for r in pev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
         b = (r.detail or {}).get("bbox_page_px")
         cls = r.value[0] if isinstance(r.value, (list, tuple)) and r.value else r.value
         if not b or len(b) != 4 or str(cls) == "staff":
             continue
         boxes.append(tuple(float(v) for v in b))
+        box_classes.append(str(cls))        # ROADMAP 2.437: what each box is (a spanning outline reads no dot under it)
         if (r.detail or {}).get("category") == "notehead":
             pos = pev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=r.subject)
             if pos:
                 heads.append((r.subject.to_key(), tuple(float(v) for v in b), float(pos[-1].value), [r.subject.system, r.subject.staff]))
-    memo[page] = {"strokes": strokes, "comp": comp, "claimed": claimed, "claim_rows": claim_rows, "boxes": boxes, "heads": heads}
+    memo[page] = {"strokes": strokes, "comp": comp, "claimed": claimed, "claim_rows": claim_rows, "boxes": boxes, "heads": heads,
+                  "box_classes": box_classes}
     return memo[page]
 
 
@@ -3034,7 +3045,12 @@ def missed_dot_mark(log, glyph: Subject) -> Tuple[Optional[str], Optional[Dict[s
             claims.extend(c for c in page["claim_rows"].get(int(d["ordinal"]), ()) if c not in claims)    # the rows that decided it
         else:
             cx, cy = (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0
-            if any(bb[0] - 1 <= cx <= bb[2] + 1 and bb[1] - 1 <= cy <= bb[3] + 1 for bb in page["boxes"]):
+            # ROADMAP 2.437 (`OMR_DOT_JOINS_BY_INK`, default OFF): a slur, tie, beam or hairpin box is the outline of its line, not ink it
+            # reads; the page claim (`claimed`, above) already says which strokes that line owns.
+            by_ink = _aug_join.dot_joins_by_ink_enabled()
+            if any(bb[0] - 1 <= cx <= bb[2] + 1 and bb[1] - 1 <= cy <= bb[3] + 1
+                   for bb, bc in zip(page["boxes"], page.get("box_classes") or [""] * len(page["boxes"]))
+                   if not (by_ink and _aug_join.is_spanning_class(bc))):
                 why = "read_by_a_box"
             else:
                 for key, ob, ostep, ostaff in page["heads"]:
