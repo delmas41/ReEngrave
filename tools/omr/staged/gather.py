@@ -1321,11 +1321,46 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
     # dropped here: the ink seed sits on the convention's side of the stem, so the displaced head of a SECOND reads 'too small' there
     # (tile 2, an old-rescue quarter lost). Every re-run box is filed as before the flag; ADJUDICATE weighs it on its own box's
     # `Q.HEAD_INK` (`notehead_precision._stem_end_rerun_disagrees`). GATHER decides nothing.
+    def _ink_box(ink: Dict[str, Any], si: int, end: str) -> Dict[str, Any]:
+        """The ink-only box on the trimmed head with its rim (round 3), filed on the staff whose lines hold it (round 2)."""
+        tx0, ty0, tx1, ty1 = ink.get("rim_box") or ink["trimmed"]
+        # Round 2: the head belongs to the staff whose LINES it stands on (page-facts: the ledger lines name the owner). A cell's
+        # crop reaches into the next staff, so a stem read in staff k's cell can carry staff k+1's head (Brahms p5: Sean's three
+        # ink-only eighths, tiles 3/5/6, all stood inside the next staff and were filed -- and pitched -- on the wrong one). The
+        # box is filed in the cell of the staff that holds it; nowhere inside any staff's lines, it stays (the ledger test judges).
+        hc = home_of((tx0 + tx1) / 2.0, (ty0 + ty1) / 2.0, c) if home_of is not None else None
+        tc = hc if hc is not None else c
+        tg = _cell_grid(tc) if tc is not c else grid
+        if tg is None:
+            tc, tg = c, grid
+        tb, tu = tc.bbox_page_px, float(tc.upscale_factor)
+        cx0, cy0, cx1, cy1 = (tx0 - tb[0]) * tu, (ty0 - tb[1]) * tu, (tx1 - tb[0]) * tu, (ty1 - tb[1]) * tu
+        name = SEH.ink_head_class(ink["value"], (cy0 + cy1) / 2.0, tg[0], tg[1])
+        # no detector score: the ink-only box carries the rescue floor; its row's `ink_verdict` says who read it
+        d = SymbolDetection(cell=tc, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
+                            y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
+                            height_canonical=int(round(cy1 - cy0)), confidence=SEH.FLOOR)
+        kb_new = {"det": d, "stem_index": si, "end": end, "read_from": "page_ink", "score": SEH.FLOOR,
+                  "from_record": False, "ink": ink, "ink_verdict": "ink_only"}
+        if tc is not c:
+            kb_new.update(cell=tc, read_in_cell=cell_sub.to_key())
+        return kb_new
+
     taken: List[Sequence[float]] = []
     for kb in kept:
         det_page = to_page(SEH._box(kb["det"]))
         match = next((ink for _si, _e, ink, _b in ink_reads if ink["head"] and SEH.same_ink(det_page, ink["trimmed"])), None)
         own = next((ink for si_, e_, ink, _b in ink_reads if si_ == kb["stem_index"] and e_ == kb["end"]), None)
+        if match is not None and hollow and SEH._is_hollow_head(match) and not SEH.box_is_one_ring(det_page, match, sp_page):
+            # ROADMAP 2.438: a re-run box more than one head larger than the ring it holds is not that head's box (Litolff 11/1/3/3: a
+            # 2.5 x 4.2 sp box over two heads on one stem, pitched from its centre between them): the head is the ring's ink (Sean
+            # 2026-11-18: "claim only the ink"), boxed as an ink-only head; the re-run box is kept on the trace
+            msi, mend = next((si_, e_) for si_, e_, ink, _b in ink_reads if ink is match)
+            ring = _ink_box(match, msi, mend)
+            ring["rerun_box_not_the_ring"] = [round(v, 1) for v in det_page]
+            taken.append(match["trimmed"])
+            out.append(ring)
+            continue
         if match is not None:
             kb.update(ink=match, ink_verdict="agree")
             taken.append(match["trimmed"])
@@ -1351,28 +1386,7 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
             # box draws, so every per-box reader measures it as it measures one (r2 tile 7: the line-trimmed box was 0.63 sp tall and
             # 2.148's fill read it `not_head_sized`)
             taken.append(ink["trimmed"])
-            tx0, ty0, tx1, ty1 = ink.get("rim_box") or ink["trimmed"]
-            # Round 2: the head belongs to the staff whose LINES it stands on (page-facts: the ledger lines name the owner). A cell's
-            # crop reaches into the next staff, so a stem read in staff k's cell can carry staff k+1's head (Brahms p5: Sean's three
-            # ink-only eighths, tiles 3/5/6, all stood inside the next staff and were filed -- and pitched -- on the wrong one). The
-            # box is filed in the cell of the staff that holds it; nowhere inside any staff's lines, it stays (the ledger test judges).
-            hc = home_of((tx0 + tx1) / 2.0, (ty0 + ty1) / 2.0, c) if home_of is not None else None
-            tc = hc if hc is not None else c
-            tg = _cell_grid(tc) if tc is not c else grid
-            if tg is None:
-                tc, tg = c, grid
-            tb, tu = tc.bbox_page_px, float(tc.upscale_factor)
-            cx0, cy0, cx1, cy1 = (tx0 - tb[0]) * tu, (ty0 - tb[1]) * tu, (tx1 - tb[0]) * tu, (ty1 - tb[1]) * tu
-            name = SEH.ink_head_class(ink["value"], (cy0 + cy1) / 2.0, tg[0], tg[1])
-            # no detector score: the ink-only box carries the rescue floor; its row's `ink_verdict` says who read it
-            d = SymbolDetection(cell=tc, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
-                                y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
-                                height_canonical=int(round(cy1 - cy0)), confidence=SEH.FLOOR)
-            kb_new = {"det": d, "stem_index": si, "end": end, "read_from": "page_ink", "score": SEH.FLOOR,
-                      "from_record": False, "ink": ink, "ink_verdict": "ink_only"}
-            if tc is not c:
-                kb_new.update(cell=tc, read_in_cell=cell_sub.to_key())
-            out.append(kb_new)
+            out.append(_ink_box(ink, si, end))
         elif verdict == "abstain":
             cand = {"why": "ink:" + why, "end": end, "ink_trimmed": ink.get("trimmed"), "ink_why": ink.get("why"),
                     "ink_fill": ink.get("value"), "ink_extent_sp": ink.get("extent_sp"), "seed_page": ink.get("seed"),
@@ -1478,6 +1492,8 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
                 if kb["ink"].get("reseeded_sp") is not None:      # ROADMAP 2.438: the ring read with the seed moved back along the stem
                     box_detail.update(hollow_reseeded_sp=kb["ink"]["reseeded_sp"], hollow_tip_fill=kb["ink"].get("tip_value"),
                                       hollow_tip_why=kb["ink"].get("tip_why"))
+            if kb.get("rerun_box_not_the_ring"):                  # ROADMAP 2.438: the re-run box this ring replaced
+                box_detail.update(rerun_box_not_the_ring=kb["rerun_box_not_the_ring"])
             if getattr(s, "refused_for_want_of_a_head", False):   # ROADMAP 2.438: a stroke the finder refused, a stem by its ring
                 box_detail.update(stem_refused_by=s.outcome)
             if tc is not c:

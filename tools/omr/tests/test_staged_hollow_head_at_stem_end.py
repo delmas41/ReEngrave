@@ -106,3 +106,11 @@ def test_refused_strokes_are_only_the_two_refusals():
     got = SEH.strokes_refused_for_want_of_a_head([C(o) for o in SEH.REFUSED_FOR_WANT_OF_A_HEAD] + [C("accepted"), C("too short")])
     assert [g.outcome for g in got] == list(SEH.REFUSED_FOR_WANT_OF_A_HEAD)
     assert all(g.refused_for_want_of_a_head for g in got)
+
+
+def test_a_box_over_two_heads_is_not_the_rings_box():
+    """Litolff 11/1/3/3 (page 11, the 20261211 page read): the 0.05 re-run box over two hollow heads on one stem (2.5 x 4.2 sp) held
+    the upper ring and was written, pitched from its centre between the heads. The ring's own box is the head; a head-sized box is."""
+    ring = {"head": True, "value": "hollow", "rim_box": [890, 2361, 916, 2378], "trimmed": [890, 2361, 916, 2378]}
+    assert not SEH.box_is_one_ring([877.3, 2359.6, 916.7, 2426.3], ring, 15.75)
+    assert SEH.box_is_one_ring([888.0, 2359.0, 917.0, 2380.0], ring, 15.75)

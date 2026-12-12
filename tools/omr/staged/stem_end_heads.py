@@ -551,11 +551,35 @@ def enclosed_whites(page_binary: Any, box: Sequence[float], space_px: float) -> 
     return sorted(out, key=lambda h: -h["area"])
 
 
+#: a half note's ring is a head's width: the narrowest new ring judged a head on the print was 1.16 sp wide, the widest not-a-head
+#: refused by it 0.95 sp (Litolff census, 92 rings; ours)
+RING_MIN_WIDTH_SP = 1.1
+
+
+def new_ring_holds(page_binary: Any, read: Dict[str, Any], space_px: float) -> bool:
+    """Pure: a ring this reader adds (re-seeded, or at a refused stroke) is a head's width and its inside leans."""
+    w = float((read.get("extent_sp") or (0.0, 0.0))[0])
+    return w >= RING_MIN_WIDTH_SP and inside_leans(page_binary, _ring_box(read), space_px)
+
+
 def inside_leans(page_binary: Any, box: Sequence[float], space_px: float) -> bool:
     """Pure: the ring's white inside leans like a half note's head (`HOLE_*`); never true of an upright box or a round hole."""
     lo, hi = HOLE_LEAN_DEG
     return any(lo <= h["angle_deg"] <= hi and h["elongation"] >= HOLE_ELONGATION and h["width_sp"] >= HOLE_MIN_WIDTH_SP
                for h in enclosed_whites(page_binary, box, space_px))
+
+
+#: a re-run box holds one ring only where it is no more than this much (staff spaces) wider or taller than the ring's own ink (ours)
+ONE_RING_SLACK_SP = 0.75
+
+
+def box_is_one_ring(box: Sequence[float], read: Dict[str, Any], space_px: float) -> bool:
+    """Pure: the box (page px) is the ring's own head box -- not more than `ONE_RING_SLACK_SP` wider or taller than the ring's ink.
+    Never true of a box over two heads on one stem or over a head and its stem."""
+    r = _ring_box(read)
+    slack = ONE_RING_SLACK_SP * float(space_px)
+    return ((float(box[2]) - float(box[0])) <= (float(r[2]) - float(r[0])) + slack
+            and (float(box[3]) - float(box[1])) <= (float(r[3]) - float(r[1])) + slack)
 
 
 def _ring_box(read: Dict[str, Any]) -> Sequence[float]:
@@ -574,7 +598,7 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
     never re-read here."""
     if tip is None:
         tip = ink_head_at_end(page_binary, stem_page, end, space_px, foreign_boxes, slit_fn, window_fn)
-    if _is_hollow_head(tip) and (not tip_must_lean or inside_leans(page_binary, _ring_box(tip), space_px)):
+    if _is_hollow_head(tip) and (not tip_must_lean or new_ring_holds(page_binary, tip, space_px)):
         return tip
     x, yt, yb = stem_page
     sp = float(space_px)
@@ -588,8 +612,8 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
         r = ink_head_at_end(page_binary, shifted, end, sp, foreign_boxes, slit_fn, window_fn)
         if not _is_hollow_head(r) or at_stem_end(r["trimmed"], real, sp) != end:
             continue
-        if not inside_leans(page_binary, _ring_box(r), sp):
-            continue                                       # a natural's box, a digit's round: never a head's leaning inside
+        if not new_ring_holds(page_binary, r, sp):
+            continue                                       # a natural's box, a digit's round, a sliver: never a head's ring
         if tip.get("head") and tip.get("trimmed"):
             tcx, tcy = _centre(tip["trimmed"])
             rb = r["trimmed"]
@@ -599,7 +623,7 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
             best = dict(r, reseeded_sp=k)
     if best is None:
         if _is_hollow_head(tip) and tip_must_lean:
-            return dict(tip, head=False, why="inside_does_not_lean")
+            return dict(tip, head=False, why="not_a_head_ring")
         return tip
     best.update(tip_why=tip.get("why"), tip_value=tip.get("value"), tip_head=bool(tip.get("head")))
     return best
