@@ -7169,6 +7169,17 @@ def _recorded_voice_split(rec: Record, run: StaffRun, cell_index: int,
             out[i].append(ev)
         if not hit:
             out[0].append(ev)
+    if voices_placed_by_x_enabled():
+        # ROADMAP 2.439 (2): a recorded stream that receives nothing of its own -- only the rests every voice shares -- and whose own marks are
+        # all another staff's heads (seen in this bar's crop, `Q.GLYPH_OWNER` decided elsewhere) is no voice of THIS staff: written, it is a
+        # phantom voice holding a copy of the other voice's rest at onset 0. Never where one of its marks was refused for this staff (a real
+        # note we could not write keeps the bar red).
+        for i, s in enumerate(out):
+            own = [e for e in s if not (e.get("kind") == "rest"
+                                        and _glyph_index((e.get("rest") or {}).get("glyph") or "") in in_both)]
+            if not own and _stream_is_another_staffs(rec, run, cell_index, streams[i] - in_both):
+                why.append("a_stream_is_another_staffs_heads")
+                return None
     if any(not s for s in out):
         # ⚠️ A STREAM THE EXPORTER COULD NOT FILL IS NO SPLIT AT ALL. The
         # verdict saw two voices among the notes it READ; if every note of
@@ -7185,6 +7196,20 @@ def _glyph_index(key: str) -> Optional[int]:
         return int(str(key).rsplit("/", 1)[-1])
     except (TypeError, ValueError):
         return None
+
+
+def _stream_is_another_staffs(rec: Record, run: StaffRun, cell_index: int, indices) -> bool:
+    """ROADMAP 2.439: every glyph of this bar named (by index) is owned by ANOTHER staff -- `Q.GLYPH_OWNER` DECIDED to a staff that is not
+    this one. False for an empty set, or where any glyph has no decided owner or is this staff's own."""
+    here = f"staff/{run.page}/{run.system}/{run.staff}"
+    indices = [i for i in indices if i is not None]
+    if not indices:
+        return False
+    for i in indices:
+        v = rec.verdict(Q.GLYPH_OWNER, f"glyph/{run.page}/{run.system}/{run.staff}/{cell_index}/{i}")
+        if not v or v.get("outcome") != "decided" or not v.get("value") or v.get("value") == here:
+            return False
+    return True
 
 
 def R_cell_key(run: StaffRun, cell_index: int) -> str:
@@ -7825,8 +7850,8 @@ def _place_voices_in_time(streams: List[List[Dict[str, Any]]], judged: Optional[
     want_q = _bar_quarters(judged)
     if want_q is None or len(streams) != 2:
         return None
-    why = None
-    want = int(round(want_q * divisions))
+    if voices_placed_by_x_enabled() and _streams_already_placed(streams):
+        return streams          # ROADMAP 2.439: placed once (`_x_placed_streams`), never walked twice
     seen: List[Dict[str, Any]] = []
     items: List[Tuple[Dict[str, Any], Optional[int]]] = []
     for v, st in enumerate(streams):
@@ -7835,6 +7860,22 @@ def _place_voices_in_time(streams: List[List[Dict[str, Any]]], judged: Optional[
                 continue
             seen.append(e)
             items.append((e, None if e.get("kind") == "rest" else v))
+    return _place_items_in_time(items, judged, divisions, unplaced, counters, family=family)
+
+
+def _streams_already_placed(streams: Sequence[Sequence[Dict[str, Any]]]) -> bool:
+    return any(e.get("kind") in _NOT_A_PRINTED_MARK for st in streams for e in st)
+
+
+def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judged: Optional[Dict[str, Any]], divisions: int,
+                         unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
+    """`_place_voices_in_time`'s guards, walk and counters over (event, voice) items (voice None = a rest, or under ROADMAP 2.439 a note
+    whose player the page does not name -- it takes the voice that is free at its place). Same refusals, same counters."""
+    want_q = _bar_quarters(judged)
+    if want_q is None:
+        return None
+    why = None
+    want = int(round(want_q * divisions))
     if unplaced:
         why = "a_glyph_of_the_bar_was_not_written"
     elif not all(_event_duration_certain(e) for e, _v in items):
@@ -7881,7 +7922,15 @@ def _place_columns(items: List[Tuple[Dict[str, Any], Optional[int]]], want: int,
     tol = (sum(h["bbox"][2] for h in heads) / len(heads)) if heads else 30.0
     items = sorted(items, key=lambda it: float(it[0]["x_position"]))
     cols: List[List[Tuple[Dict[str, Any], Optional[int]]]] = []
+    by_x = voices_placed_by_x_enabled()
     for it in items:
+        if by_x:
+            # ROADMAP 2.439: marks stand at one place where they stand over each other on the page -- never two marks of one voice
+            if cols and all(_stand_at_one_place(it, o, tol) for o in cols[-1]):
+                cols[-1].append(it)
+            else:
+                cols.append([it])
+            continue
         if cols and float(it[0]["x_position"]) - float(cols[-1][-1][0]["x_position"]) <= tol:
             cols[-1].append(it)
         else:
@@ -7960,13 +8009,112 @@ def _place_columns(items: List[Tuple[Dict[str, Any], Optional[int]]], want: int,
         if cur[v] < want:
             out[v].append(_forward_event(want - cur[v], (out[v][-1]["x_position"] if out[v] else 0.0), divisions))
             gaps[v].append((cur[v], want))
-    if not all(any(e.get("kind") == "chord" for e in st) for st in out):
+    if by_x:
+        # ROADMAP 2.439: a voice is a player the page prints -- a note, or a rest printed for him over the other's notes; never a voice
+        # holding only what it carries for the other (copies, forwards)
+        if not all(any(e.get("kind") in ("chord", "rest") for e in st) for st in out):
+            return "a_voice_prints_nothing_of_its_own"
+    elif not all(any(e.get("kind") == "chord" for e in st) for st in out):
         return "a_voice_has_no_note"
     for a0, a1 in gaps[0]:
         for b0, b1 in gaps[1]:
             if a0 < b1 and b0 < a1:
                 return "neither_voice_prints_anything_somewhere"
     return out
+
+
+VOICES_PLACED_BY_X_ENV = "OMR_VOICES_PLACED_BY_X"
+
+
+def voices_placed_by_x_enabled() -> bool:
+    """ROADMAP 2.439, `OMR_VOICES_PLACED_BY_X`, default OFF (allow-list: 1/true/yes/on turns it on).
+
+    TWO PLAYERS ON ONE STAFF ARE PLACED BY WHERE THEIR MARKS STAND ACROSS THE PAGE BEFORE THE VOICES ARE COUNTED. Owning rules (page-facts):
+    marks printed at the same place sound together; where two are printed, the upper head is the upper player's; a rest printed over or under
+    the other player's notes is that player's rest at that time; a single mark in a two-voice bar speaks for both (Sean 2026-11-19). Three
+    places, one rule: (1) a column (one moment) holds marks that stand over each other -- never two marks of one voice, never a rest beside a
+    note it does not stand over (`_place_columns`); (2) a recorded voice made only of another staff's heads plus the rests both voices share is
+    no voice of this staff (`_recorded_voice_split`); (3) a bar read as one line that does not add up, where a rest stands over a note, is placed
+    as two players by those columns (`_x_placed_streams`). NEVER invents a voice the page does not print; never copies a rest into a voice that
+    has its own events; a bar the placement cannot bring to the meter is written exactly as before."""
+    return os.environ.get(VOICES_PLACED_BY_X_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _x_span(e: Dict[str, Any], tol: float) -> Tuple[float, float]:
+    """Where a mark stands across the bar (cell frame): a rest's box, a note's heads' boxes; the event's x and half a head either side
+    where no box was kept."""
+    boxes = [((e.get("rest") or {}).get("bbox"))] if e.get("kind") == "rest" else [h.get("bbox") for h in (e.get("noteheads") or ())]
+    boxes = [b for b in boxes if b and len(b) == 4 and b[2] > 0]
+    if not boxes:
+        x = float(e["x_position"])
+        return x - tol / 2.0, x + tol / 2.0
+    return float(min(b[0] for b in boxes)), float(max(b[0] + b[2] for b in boxes))
+
+
+def _mark_y(e: Dict[str, Any]) -> float:
+    """How high a mark stands (cell frame, smaller is higher): a rest's box centre, a note's heads' mean centre."""
+    if e.get("kind") == "rest":
+        return _event_y(e)
+    hs = [h for h in (e.get("noteheads") or ()) if h.get("bbox")]
+    return sum(_head_y(h) for h in hs) / len(hs) if hs else _event_y(e)
+
+
+def _stand_at_one_place(a: Tuple[Dict[str, Any], Optional[int]], b: Tuple[Dict[str, Any], Optional[int]], tol: float) -> bool:
+    """ROADMAP 2.439: do two marks stand at ONE place (one moment)? Two notes of two named voices: their heads stand side by side at most a
+    head apart (a unison, or the two heads of a second split between the voices -- the rule `_place_columns` always had). Two notes of one
+    voice, or a note whose player the page does not name beside any other note: never (one voice sounds one mark at a time). A rest beside
+    anything: only where one stands over the other -- the centre of one lies inside the other's width -- never a rest a head away."""
+    (ea, va), (eb, vb) = a, b
+    ra, rb = ea.get("kind") == "rest", eb.get("kind") == "rest"
+    if not ra and not rb:
+        if va is None or vb is None or va == vb:
+            return False
+        return abs(float(ea["x_position"]) - float(eb["x_position"])) <= tol
+    (a0, a1), (b0, b1) = _x_span(ea, tol), _x_span(eb, tol)
+    ca, cb = (a0 + a1) / 2.0, (b0 + b1) / 2.0
+    return b0 <= ca <= b1 or a0 <= cb <= a1
+
+
+def _x_placed_streams(rec: Record, run: StaffRun, cell_index: int, events: List[Dict[str, Any]],
+                      judged: Optional[Dict[str, Any]], counters, divisions: int) -> Optional[List[List[Dict[str, Any]]]]:
+    """ROADMAP 2.439 (3): a bar read as ONE line that does not add up, where a rest stands over or under a note, is two players: the rest is
+    the silent player's at the time the note sounds (page-facts: a rest printed over the other player's notes is that player's rest). The
+    note under a rest is the lower player's (voice 2), the note over a rest the upper's (voice 1); every other mark takes the voice free at its
+    place, a mark alone at its moment speaking for both (`_place_columns`, Sean 2026-11-19). Placed by `_place_items_in_time`, which refuses
+    -- and the bar is written exactly as before -- unless both voices come to the meter. NEVER: a rest over two notes, two rests over one note,
+    a glyph of the bar not written, a value not read, a whole rest beside notes (2.257's own rule), or a bar whose one line already adds up."""
+    if not voices_placed_by_x_enabled() or _bar_quarters(judged) is None:
+        return None
+    if _bar_holds_out(events, None, divisions, judged) is None:
+        return None
+    chords = [e for e in events if e.get("kind") == "chord" and e.get("noteheads")]
+    rests = [e for e in events if e.get("kind") == "rest"]
+    if not chords or not rests:
+        return None
+    heads = [h for e in chords for h in e["noteheads"] if h.get("bbox")]
+    tol = (sum(h["bbox"][2] for h in heads) / len(heads)) if heads else 30.0
+    paired: Dict[int, Dict[str, Any]] = {}
+    for r in rests:
+        over = [c for c in chords if _stand_at_one_place((r, None), (c, None), tol)]
+        if len(over) > 1 or (over and id(over[0]) in paired):
+            counters["voices_placed_by_x_refused_a_rest_over_two_notes"] += 1
+            return None
+        if over:
+            paired[id(over[0])] = r
+    if not paired:
+        return None
+    items: List[Tuple[Dict[str, Any], Optional[int]]] = []
+    for e in events:
+        r = paired.get(id(e))
+        items.append((e, None if r is None else (0 if _mark_y(e) < _mark_y(r) else 1)))
+    cell = run.cells.get(cell_index) if getattr(run, "cells", None) else None
+    placed = _place_items_in_time(items, judged, divisions, cell.unplaced if cell is not None else (), counters,
+                                  family=staff_unison_family(getattr(run, "name", None)))
+    if placed is None:
+        counters["voices_placed_by_x_refused"] += 1
+        return None
+    counters["voices_placed_by_x_bars"] += 1
+    return placed
 
 
 def _two_stems_bar_adds_up(rec: Record, run: StaffRun, cell_index: int, cell: Optional[Cell],
@@ -8108,7 +8256,18 @@ def _size_rest_alone_in_its_voice(rec: Record, run: StaffRun, cell_index: int,
     the meter) is lone in ITS voice, and a whole rest means the bar -- sized to the meter the file has in force, exactly as
     `_lone_whole_rest_is_the_bar` does for a bar of one event. EXPORT and not EVALUATE because `Q.VOICES` reads `Q.DURATION`:
     a duration sized FROM the voices verdict is an uphill consequence (the record refuses it). Where the verdict does not
-    name the rest, the stream is not one rest, or no meter is in force, nothing changes."""
+    name the rest, the stream is not one rest, or no meter is in force, nothing changes.
+
+    ROADMAP 2.439 (`OMR_VOICES_PLACED_BY_X`): a one-line bar this leaves as one line is offered to `_x_placed_streams` (a rest standing over
+    a note is the other player's), which returns the bar already placed in time or nothing."""
+    if streams is None and voices_placed_by_x_enabled():
+        ev2, st2 = (_own_voice_from_written_events(rec, events, judged, counters, divisions) if _whole_rest_own_staff_on()
+                    else (events, None))
+        if st2 is None:
+            placed = _x_placed_streams(rec, run, cell_index, events, judged, counters, divisions)
+            if placed is not None:
+                return events, placed
+        return ev2, st2
     if not _whole_rest_own_staff_on():
         return events, streams
     if streams is None:
