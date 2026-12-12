@@ -45,20 +45,20 @@ def _reach(c, pts_crop):
     return PAB.ink_reach(b["cand"], b["heads"], [(end[0] + x0, end[1] + y0)], b["sp"], usable)[0]
 
 
-@pytest.mark.parametrize("name", ["crossing_to_stem_witnessed", "crossing_to_head_unwitnessed", "crossing_twice_to_stem"])
+@pytest.mark.parametrize("name", ["crossing_to_stem_witnessed", "crossing_to_stem_unwitnessed", "crossing_twice_to_stem"])
 def test_tip_through_a_line_reaches_its_note(name):
     c = CASES[name]
     off = _reach(c, c["pts"])
     assert off > PAB.INK_REACH_SPACES, (name, off)          # OFF: the binder refuses this end, the ink stops short
     new, why = _follow(c)
-    assert why == "mark" and new, (name, why)
+    assert why in ("mark", "mark_area", "stops_short") and new, (name, why)
     on_pts = new[::-1] + c["pts"] if c["side"] == "left" else c["pts"] + new
     on = _reach(c, on_pts)
     assert on <= PAB.INK_REACH_SPACES, (name, off, on)          # ON: the tip reaches its note's ink
 
 
 @pytest.mark.parametrize("name,why", [("bare_line_to_stem", "line_alone"), ("barline_between", "barline"), ("open_paper", "not_at_line"),
-                                      ("end_already_in_a_head", "end_in_a_mark")])
+                                      ("end_already_in_a_head", "end_in_a_mark"), ("staccato_dot_over_the_line", "line_alone")])
 def test_never_a_line_alone_a_barline_or_blank_paper(name, why):
     new, got = _follow(CASES[name])
     assert (new, got) == ([], why)

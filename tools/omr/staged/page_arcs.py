@@ -160,7 +160,8 @@ CLAIM_OWNERS = ("meter", "clef", "key_signature", "leading_column", "word", "bra
 # THE RULE (ours, in a musician's words; Sean 2026-12-11 "Yes" to the row): where an arc's tip runs into a staff line, follow it on the printed page --
 # through the line or along it -- to the stem or head it meets. NEVER over blank paper; never past a barline; never on a staff line alone: the tip is
 # followed only where its ink is seen -- off the line, kept by the staff-line eraser beside the line, or thicker than the line in two columns running --
-# and a stretch of bare line is crossed only where the tip's ink comes out again beyond it. Where the tip meets no mark, nothing is filed.
+# and a stretch of bare line is crossed only where the tip's ink comes out again beyond it. The tip is filed where it meets a mark, or where it comes out
+# of the line on its own ink and stops short over paper; a tip that never leaves the line, or ends on it, files nothing.
 # THE CAUSE (2.424's probe, Litolff p4/p10/p11/p16): the reader runs on the staff-ERASED page; a slur's thin tail that crosses or lies in a staff line at a
 # shallow angle is erased with the line for up to about one space, the tracker's straight-line bridge does not follow the tail's curl into the stem,
 # and the run stops 1-3 spaces short of its note ("end_far_beyond_head"). The binder measures the ink's reach from where GATHER left it.
@@ -176,6 +177,7 @@ TIP_TOL_SP = 0.35         # the tip's ink lies this close to its own path (the r
 TIP_ALONE_SP = 1.0        # the longest stretch of bare line crossed where the tip's ink comes out again beyond it (measured: a shallow crossing hides 7-16 px, 0.45-1.0 sp)
 TIP_HOLE_PX = 2           # a gap in the unerased ink wider than this is paper
 TIP_SLOPE_SP = 1.0        # the stretch of the tip's own points its path is read from
+TIP_OFF_LINE_PX = 3       # a tip that comes out of the line on its own ink for this many columns and stops over paper is filed as far as its ink goes
 
 
 def tip_along_line_enabled() -> bool:
@@ -442,8 +444,10 @@ def follow_tip(pts: Sequence[Sequence[float]], side: str, raw: np.ndarray, kept:
     """ROADMAP 2.429 (rule above `ENV_TIP_ALONG_LINE`): from the run's `side` end, the tip's ink on the UNERASED page, column by column, until it meets a mark.
     `pts` = the run's (x, y, thickness) left to right; `raw` = the unerased page's ink, `kept` = the ink the staff-line eraser kept (`Assembly.canvas`),
     `blank` = what claims before an arc (all in one frame); `model` = `line_model`. Returns `(points, why)`: the tip's points outward up to the last
-    column where its ink is seen -- only when `why` is `mark` (the tip met a stem's or a head's ink: tall ink the eraser kept) or `mark_area` (its path
-    enters a mark that claims before an arc); every other `why` (`not_at_line`, `end_in_a_mark`, `paper`, `barline`, `line_alone`, `too_far`) files nothing."""
+    column where its ink is seen -- only when `why` is `mark` (the tip met a stem's or a head's ink: tall ink the eraser kept), `mark_area` (its path
+    enters a mark that claims before an arc) or `stops_short` (the tip came out of the line on its own ink and stops over paper: Sean 2026-11-05 "Often arcs
+    stop short. Closest note works"); every other `why` (`not_at_line`, `end_in_a_mark`, `paper`, `barline`, `line_alone`, `too_far`) files nothing. The
+    tip's ink runs on column to column from the run's own end: ink not joined to it (a staccato dot, the next line) is never the tip."""
     H, W = raw.shape
     seq = list(pts) if side == "right" else list(pts)[::-1]
     step = 1 if side == "right" else -1
@@ -470,6 +474,7 @@ def follow_tip(pts: Sequence[Sequence[float]], side: str, raw: np.ndarray, kept:
         return [(float(p[0]), float(p[1]), th) for p in path[:last + 1]], why
 
     alone = hole = 0
+    prev: Tuple[int, int] = at[0]          # the tip's last run: its ink runs on, column to column
     x = ex + step
     while abs(x - x0) <= TIP_MAX_SP * sp and 0 <= x < W:
         pred = seen[-1][1] + slope * (x - seen[-1][0])
@@ -479,15 +484,20 @@ def follow_tip(pts: Sequence[Sequence[float]], side: str, raw: np.ndarray, kept:
         if blank is not None and blank[py, x]:
             return done("mark_area")
         lo = max(0, int(pred - 1.5 * sp))
-        near = sorted((max(0.0, a + lo - pred, pred - (b + lo - 1)), a + lo, b + lo) for a, b in _ink_runs_of(raw[lo:min(H, int(pred + 1.5 * sp)), x]))
+        # the tip's ink runs on from its last ink (across a hole, a pixel a column more): ink not joined to it -- a staccato dot over the line -- is not the tip
+        near = sorted((max(0.0, a + lo - pred, pred - (b + lo - 1)), a + lo, b + lo) for a, b in _ink_runs_of(raw[lo:min(H, int(pred + 1.5 * sp)), x])
+                      if a + lo <= prev[1] + hole and b + lo >= prev[0] - hole)
         if not near or near[0][0] > tol:
             hole += 1
             if hole > TIP_HOLE_PX:
+                if sum(1 for q in path if q[2] in ("o", "k")) >= TIP_OFF_LINE_PX:
+                    return done("stops_short")          # the tip came out of the line and stops short over paper, as arcs do: its own ink, filed as far as it goes
                 return [], "paper"
             x += step
             continue
         hole = 0
         _, a, b = near[0]
+        prev = (a, b)
         bd = _line_band_at(model, x, a, b)
         own = (b - a) - ((min(b - 1, bd[1]) - max(a, bd[0]) + 1) if bd is not None else 0)          # the run's height, the line's own band taken out
         if own > RUN_MAX_SP * sp:
