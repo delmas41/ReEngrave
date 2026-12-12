@@ -1426,6 +1426,67 @@ def _key_witnesses(log: Log, want: int, *, slot: Optional[int],
     return tuple(out)
 
 
+# ROADMAP 2.432 (flag `OMR_FILL_KEEPS_OWN_KEY`, default OFF; only 1/true/yes/on enable). STAGED INFER.
+# THE RULE, as a musician says it (Sean 2026-12-02, page-facts "A staff that prints no new key keeps its own last printed key",
+# *"make it a general rule"*): where the other staves print a key change and this staff goes on printing the key it printed
+# before, it keeps that key; the fill never hands it the concert change moved by its crook. Never over a staff whose own
+# reading differs from what it printed before the change (a misread is still filled).
+# CAUSE (Brahms 1 mvt 1, B&H, p11 sys0/sys1): the strings change to D major; `Klar. (B)` -- the B-flat clarinet, named on the
+# staff itself, 53 of 53 clarinet labels read `B` -- prints one flat as it did before. The staff reads -1; the system check
+# abstains it (the system's concert +2 moved by +2 is +4), and this rule's DOCUMENT tier wrote the concert change moved by the
+# crook, +4: 19 notes written at wrong pitches. The crook was right; the tier assumed every part follows the concert change.
+# WHAT IT READS: only the record's own `Q.PART_KEY` stretches and the staff's own abstained reading (`written_fifths`). Two
+# witnesses, different ink: the concert key of the stretch BEFORE the change moved by this staff's read crook, and this
+# PART's own written key on that stretch (its other systems' headers). Both must equal what the staff reads now.
+# The value it writes is the staff's own reading, still GUESSED (an INFER verdict, blue); writing it plain is ADJUDICATE's
+# (`header._system_checked` / `_part_checked`, not this lane's code).
+FILL_KEEPS_OWN_KEY_ENV = "OMR_FILL_KEEPS_OWN_KEY"
+
+
+def fill_keeps_own_key_enabled() -> bool:
+    import os
+    return os.environ.get(FILL_KEEPS_OWN_KEY_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _own_key_kept(log: Log, part_key_value, slot: Optional[int], offset: Optional[int], sys_key, staff_read: int,
+                  want: int) -> Optional[Dict[str, Any]]:
+    """Does this staff keep the key it printed before the change? `{...}` (what says so) or None.
+
+    Speaks only on a stretch that follows a change the document admitted, only where the fill's value differs from the
+    staff's own reading, and only where BOTH the stretch before (concert key moved by this staff's read crook) and this
+    part's own written key on that stretch equal the staff's reading now."""
+    from .adjudicators.header import _segment_at
+    if offset is None or slot is None or not part_key_value or int(staff_read) == int(want):
+        return None
+    document = list(part_key_value.get("document") or ())
+    i, _seg = _segment_at(document, sys_key)
+    if not i:
+        return None
+    before = document[i - 1].get("fifths")
+    if before is None or int(before) + int(offset) != int(staff_read):
+        return None
+    part = (part_key_value.get("parts") or {}).get(str(slot)) or {}
+    psegs = list(part.get("segments") or ())
+    j, _pseg = _segment_at(psegs, sys_key)
+    if not j or psegs[j - 1].get("fifths") is None or int(psegs[j - 1]["fifths"]) != int(staff_read):
+        return None
+    change_at = tuple(document[i].get("from") or ())
+    witnesses = []
+    for staff in log.subjects(Kind.STAFF):
+        if (staff.page or 0, staff.system or 0) >= change_at:
+            continue
+        key = log.verdict(Q.KEY_SIGNATURE, staff)
+        sv = log.verdict(Q.SLOT_INDEX, staff)
+        if key is None or key.outcome is not Outcome.DECIDED or key.value != int(staff_read) \
+                or sv is None or sv.outcome is not Outcome.DECIDED or sv.value != slot:
+            continue
+        witnesses.append(key.id)
+    if not witnesses:
+        return None
+    return {"change_at": list(change_at), "concert_before": int(before), "part_before": int(psegs[j - 1]["fifths"]),
+            "fill_would_be": int(want), "witnesses": tuple(witnesses)}
+
+
 def part_key_census(log: Log) -> List[_KeyGap]:
     """Every staff whose key ABSTAINED, and what this rule makes of it.
 
@@ -1473,6 +1534,19 @@ def part_key_census(log: Log) -> List[_KeyGap]:
         basis = [part_key.id]
         if slot_v is not None:
             basis.append(slot_v.id)
+        staff_read = (key.detail or {}).get("written_fifths")
+        kept = (_own_key_kept(log, part_key.value, slot, offset, sys_key, int(staff_read), int(want))
+                if (tier == "document_majority" and isinstance(staff_read, int)
+                    and fill_keeps_own_key_enabled()) else None)
+        if kept is not None:
+            # ROADMAP 2.432: the staff keeps the key it printed before the change (see `_own_key_kept`).
+            witnesses = kept.pop("witnesses")
+            out.append(_KeyGap(
+                staff, "key_kept_own_printed", int(staff_read),
+                dict(kept, slot=slot, fifths_offset=offset, tier=tier, abstained_because=key.reason,
+                     staff_read=staff_read, document_segments=(part_key.value or {}).get("document")),
+                basis=tuple(basis) + witnesses, witnesses=witnesses))
+            continue
         if tier == "document_majority":
             witnesses = _key_witnesses(log, want - int(offset), slot=None,
                                        concert=True)
@@ -1573,7 +1647,9 @@ def fill_part_key(log: Log, document: Subject) -> List[Proposal]:
                      detail=dict(g.detail or {}))
             for g in part_key_census(log)
             if g.outcome in ("key_from_document_majority",
-                             "key_from_other_systems")]
+                             "key_from_other_systems",
+                             # ROADMAP 2.432 (OMR_FILL_KEEPS_OWN_KEY, OFF): only filed with the flag on
+                             "key_kept_own_printed")]
 
 
 
