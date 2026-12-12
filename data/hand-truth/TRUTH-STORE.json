@@ -1356,6 +1356,46 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 251,
+    "said": "Yeah, I don't see one for 251 ... [asked: my side did not draw; is it a whole-bar rest?] 251 is a whole rest",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "17",
+    "cell": 0,
+    "cell_box_page_px": [
+     336.0,
+     599.0,
+     617.0,
+     830.87
+    ],
+    "staff": 2,
+    "staff_name": "Clarinets",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 17,
     "said": "17 should have a P under the first note and then a CRESC crescendo after that. It looks like the first two notes that you filled in are a third too high. So they should be on the second ledger line below the staff and the first ledger line below the staff. And the sharp should be on the first ledger line note, the C there. And then the following one that looks right, actually.",
     "sheets": "02d79000c"
@@ -108394,7 +108434,7 @@
    "pages": 5
   },
   "Litolff": {
-   "bars_content_judged": 351,
+   "bars_content_judged": 352,
    "bars_every_mark": 0,
    "bars_labelled_not_swept": 73,
    "bars_some_kinds": {

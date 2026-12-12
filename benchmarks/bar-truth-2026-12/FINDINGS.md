@@ -136,3 +136,6 @@ the notes exactly as sent; most of his corrections were marks.
 the edge of the system) -- score by place, and read the first wrong mark in a bar before the rest. **Open:** the
 quadruple stop in Vl I 21 (three black heads under a hollow G on one stem) is scored as written here; how to encode
 it is Sean's question.
+
+Tiles 174 and 251 answered later the same day (Vl I 35 B-flat x3 D, no sign before the first note; Cl 17 a whole
+rest): all 352 bars of the page are Sean's truth. The score above was run on 350; rerun `score.py` for the 352.
