@@ -23,7 +23,7 @@ CASES = [
      "Brahms p15 dotted quarter: a slur no claim holds crosses the stem's tip, a band joining one stem (2.407 r6 crop r6_notback_15_1_12_9.png)", 0),
     ("fix_slur_15_1_12_11_1", "brahms", 15, "glyph/15/1/12/11/1", "top", "Brahms p15, the same slur at the next dotted quarter", 0),
     ("fix_slash_11_1_9_3_3", "brahms", 11, "glyph/11/1/9/3/3", "bottom",
-     "Brahms p11 (P11 b25, 2.407 r6's new red bar): " + SLASHED + "; written today as a dotted sixteenth (two slashes read as two beams)", 0),
+     "Brahms p11: " + SLASHED + "; written today as a dotted sixteenth (two slashes read as two beams: the kind of 2.407 r6's P11 b25 red bar)", 0),
     ("fix_slash_11_1_10_6_3", "brahms", 11, "glyph/11/1/10/6/3", "top", "Brahms p11: " + SLASHED + "; written today as a dotted sixteenth", 0),
     ("fix_slash_11_1_10_3_1", "brahms", 11, "glyph/11/1/10/3/1", "top", "Brahms p11: " + SLASHED + "; written today as a dotted eighth", 0),
     ("keep_seans_eighth_lit_2_1_7_13_0", "litolff", 2, "glyph/2/1/7/13/0", "top",

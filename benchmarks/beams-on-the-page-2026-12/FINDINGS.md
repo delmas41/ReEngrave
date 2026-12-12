@@ -18,6 +18,42 @@ Read (Litolff 2+13+16, --from gather, tag 20261202-night, tree 7eb7d9ce8, `out/l
 1008 -> 1003, beams +5 -4 ~3, values ~4; judged right->wrong 0, right->narrowed 0, unwritten->wrong 0. Stop rule passed.
 Not verified: Brahms, the frozen sample, 2/1/9/4/8.
 
+## 2.423 (2026-12-11, built OFF, page read done) -- a beam joins stems (STAGED GATHER `beam_ink.read_end` -> `_not_a_beam`, flag `OMR_BEAM_JOINS_STEMS`)
+
+Read on main a70db3fa4 (2.422 landed); lane tree 64e097292. One-page gathers `--through adjudicate` of Litolff 2, 4 and Brahms 11, 15 dumped the
+band-ink inputs at every stem end (`dev/dump_2423.py`; census `dev/census_2423.py`, per-band witness `dev/bands_2423.py`, OFF/ON per end `dev/whatif_2423.py`).
+
+Cause (one cause, several marks). Each false beam is a mark another reader SAW but whose ink no claim held when the beam pass read: the ff on Litolff
+4/1/5/4/3 (detector boxes `dynamicF` 0.67 there; no `word` claim), the slurs at Brahms 15/1/12/9/3 and 15/1/12/11/1 (no `arc` claim on them), the
+slashes on three Brahms p11 dotted quarters (no `tremolo` claim), the natural on Litolff 2/1/9/4/8 (boxed `accidentalNatural` 0.49, no `accidental_ink`
+claim). The beam pass defines band ink as "thick ink nobody claimed", so it inherits every earlier reader's miss; and at a tip it asked of the outer
+band only that it touch some other upright more than half a space away (the f's own stroke 0.7 sp off passed), or, touching none, that it be longer
+than a flag -- then "cannot tell" -- never Sean's 12-10 witness, stems front and back, which 2.419 asked only of a thin level and of a reach past a
+stem's end. Process lesson: a reader defined by what is LEFT inherits every miss upstream; define the mark by what it IS (a beam joins stems), and
+the upstream misses stop costing a value.
+
+Size (sample pages, note tips whose page reading is narrowed or moved by a band the print lacks): Litolff 4 -- 1 (F5; others narrowed there are
+real beams the cell walk missed, a staff-line band beside a head, a C-clef bar read as a stem); Litolff 2 -- 1 natural (not this rule's: its inner
+levels are the natural's bars under a REAL beam, outer level joined front and back) plus 2 readings at the head end (another cause, kept); Brahms 15
+-- 2 slurs (plus 3 claimed-ink tips, kept: another branch); Brahms 11 -- 3 slashed dotted quarters read as 1-2 beams (decided wrong, not undecided)
+plus 9 claimed-ink tips (slashes the claim holds; read at the head end -- another cause). Six notes this rule can reach (natural excluded).
+
+Rule (built OFF): band ink at a stem's tip whose outer band is joined by ink to no second stem front and back is not a beam; that side reads none.
+Never at an end standing at a notehead box (0.25 sp, OURS: it may be the stem's foot, where ADJUDICATE read the count at the heads -- without this guard
+Litolff 2/0/8/13/9's beamed eighth goes to a quarter); never on a stroke under 2 sp (a hollow head's rim taken for a stem, 2/1/4/14/6); a page with no
+head boxes moves nothing. The natural (2/1/9/4/8) is NOT fixed: its cause is the unclaimed boxed accidental, upstream of the beam pass.
+Controls: `tools/omr/tests/test_beam_joins_stems_2_423.py`, real pixels, 15 crops (6 fixed fail OFF / pass ON; 9 kept incl. Sean's judged eighth's
+group, one- and two-beam groups); each guard fails when removed. Existing beam_ink tests pass OFF and ON (207 + 254).
+
+Page read (`lane_report --from gather`, Litolff 2,4 + Brahms 11,15, tag 20261210-night, workers 2; `out/lane-report/2423/`), checked by glyph id:
+- Litolff: notes +2 (4/1/5/4/3 F5 half, written in voices 1 and 2 -- the head carries stems both ways -- blue GUESSED, tie start; the tie into
+  4/1/5/5 gained, its "arc from unread note" word gone); red bars 38 -> 38; notes not written 653 -> 652.
+- Brahms: 11/1/9/3/3 and 11/1/10/6/3 dotted 16th -> dotted quarter (16th flags -2); 11/1/10/3/1 dotted quarter blue -> plain; 15/1/12/9/3 dotted
+  quarter gained with its tie stop and crescendo; 15/1/12/11/1 quarter gained (with its natural; its chord partner 11/3 carries the dot, 11/1 does
+  not -- dot binding not checked); two chord partners blue -> plain; red bars 31 -> 30; notes not written 990 -> 988.
+- Judged (Sean's answers on these pages, 236 Litolff + 214 Brahms): right->wrong 0, unwritten->wrong 0; judged score tables identical OFF and ON.
+No question for Sean arose: every change is settled by his 12-10 beam rule and his 2.407 r6 slash ruling and the print.
+
 ## 2.407 r6 (2026-12-11, built OFF, page read done) -- a tremolo slash is not a beam (STAGED GATHER `beam_ink.read_end`)
 
 Cause (20261210-night record, main 7a8d54845; checked on the record rows, not yet on a read of the merged tree):
