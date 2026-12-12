@@ -98,5 +98,30 @@ class TwoHeadsOnOneStem(unittest.TestCase):
                     self.assertNotEqual(_refused(_run(k, True), k.split("|")[1]), (True, "stacked_head_duplicate"))
 
 
+#: the night verdicts and boxes of three of Sean's 2418-question tiles (fixture `judged_twins_2_441.json`, rows of the 20261210-night record)
+TWINS = pathlib.Path(__file__).parent / "fixtures" / "judged_twins_2_441.json"
+
+
+class JudgedTwinScoredOnItsNote(unittest.TestCase):
+    """The counter fix (DECISIONS 2026-12-12): Sean's answer on a box refused as a second box on a head is scored on the note written
+    from its twin -- the same ink -- never on a keeper a step away."""
+
+    def test_same_ink_twin_maps_to_its_keeper(self):
+        from tools.omr.staged import judged as J
+        subs = {"glyph/9/0/3/2/4", "glyph/10/0/8/4/3", "glyph/9/0/3/5/9"}
+        tw = J.duplicate_twins(TWINS, J.standing_for(TWINS, subs))
+        # tiles 18 and 0, "half note": the head is written a half from the other box on the same ink
+        self.assertEqual(tw.get("glyph/9/0/3/2/4"), "glyph/9/0/3/2/8")
+        self.assertEqual(tw.get("glyph/10/0/8/4/3"), "glyph/10/0/8/4/2")
+        # tile 19, "half note": refused for a head a step away on its stem -- a real loss, never scored on the other head
+        self.assertNotIn("glyph/9/0/3/5/9", tw)
+
+    def test_share_cut_is_what_separates_them(self):
+        from tools.omr.staged import judged as J
+        subs = {"glyph/9/0/3/2/4", "glyph/10/0/8/4/3", "glyph/9/0/3/5/9"}
+        with mock.patch.object(J, "TWIN_SHARE_MIN", 0.0):
+            self.assertIn("glyph/9/0/3/5/9", J.duplicate_twins(TWINS, J.standing_for(TWINS, subs)))
+
+
 if __name__ == "__main__":
     unittest.main()
