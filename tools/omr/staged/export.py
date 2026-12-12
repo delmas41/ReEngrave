@@ -1610,8 +1610,9 @@ def _bar_head_rest_subjects(rec: "Record", sub: str) -> set:
 _CLIPPED_PIECE_OF_NEXT_STAFF_MIN_SP = 3.0
 
 
-def _clipped_piece_of_the_next_staff(rec: "Record", box_sub: str, fate: Optional[str]) -> bool:
-    if fate != "not_a_notehead:clipped_fragment":
+def _clipped_piece_of_the_next_staff(rec: "Record", box_sub: str, fate: Optional[str],
+                                     fates: Tuple[str, ...] = ("not_a_notehead:clipped_fragment",)) -> bool:
+    if fate not in fates:
         return False
     s = _parse_subject(box_sub)
     rows = rec.obs(Q.GLYPH_BOX, box_sub)
@@ -1651,6 +1652,51 @@ def _clipped_piece_of_the_next_staff(rec: "Record", box_sub: str, fate: Optional
     return True
 
 
+#: ROADMAP 2.445 (flag `OMR_FOUND_REST_PAST_REST_BOXES`, default OFF). THE RULE, as a musician says it: a whole rest found in a bar that holds
+#: no note is written even where the detector also boxed a rest there -- that rest box is the same block seen twice (its own length left
+#: whole-or-half by its box), or the next staff's rest seen in the margin of the cut (refused as clipped at the cell's edge, three spaces or
+#: more beyond this staff with no ledger line between, or as standing outside this staff). Sean 2026-11-17 (page-facts §1): two whole-rest
+#: readings in one bar are one printed rest seen twice. NEVER: a head box, a rest box refused as a notehead's ink, a second rest of another
+#: length, or a whole/half block that is not the found ink keeps the bar unread, as before. Cause (20261210-night, both whole movements):
+#: of the whole rests the search found and ADJUDICATE decided that never reached the file (Litolff 15 bars, Brahms 16), every blocker but
+#: two was such a rest box (Litolff 11 the rest's own block narrowed whole|half by its box on the page-wide lines; Brahms 11 clipped by the
+#: crop, 5 outside its staff). ROADMAP 2.445 row.
+FOUND_REST_PAST_REST_BOXES_ENV = "OMR_FOUND_REST_PAST_REST_BOXES"
+
+
+def found_rest_past_rest_boxes_enabled() -> bool:
+    return os.environ.get(FOUND_REST_PAST_REST_BOXES_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: the whole rest's own block, its length left whole-or-half by its box: the two lengths one filled block can be
+_WHOLE_OR_HALF_BLOCK = ("restwhole", "resthalf")
+
+
+def _rest_box_is_the_found_rest_or_the_next_staffs(rec: "Record", box_sub: str, fate: Optional[str],
+                                                   found_page_box: Optional[Sequence[float]]) -> bool:
+    """ROADMAP 2.445: True when a refused REST box in a bar where the search found a whole rest cannot be a mark the rest would hide.
+    Only rest-classed boxes, only three fates: `not_a_rest:rest_outside_its_staff` (beyond the staff band farther than its kind ever goes);
+    `not_a_rest:rest_clipped_by_crop` (cut at the cell's edge; tested as a clipped head piece is, by `_clipped_piece_of_the_next_staff`); and
+    `rest_duration_narrowed` on a whole/half block whose box holds the found rest's ink (the same block, seen twice)."""
+    rows = rec.obs(Q.GLYPH_BOX, box_sub)
+    val = rows[-1].get("value") if rows else None
+    cls = str(val[0] if isinstance(val, (list, tuple)) and val else "").lower()
+    if not cls.startswith("rest"):
+        return False
+    if fate == "not_a_rest:rest_outside_its_staff":
+        return True
+    if fate == "not_a_rest:rest_clipped_by_crop":
+        return _clipped_piece_of_the_next_staff(rec, box_sub, fate, fates=("not_a_rest:rest_clipped_by_crop",))
+    if fate == "rest_duration_narrowed" and cls in _WHOLE_OR_HALF_BLOCK and found_page_box and len(found_page_box) == 4:
+        pb = _page_box_of(rows[-1])
+        if not pb:
+            return False
+        cx = (float(found_page_box[0]) + float(found_page_box[2])) / 2.0
+        cy = (float(found_page_box[1]) + float(found_page_box[3])) / 2.0
+        return pb[0] <= cx <= pb[2] and pb[1] <= cy <= pb[3]
+    return False
+
+
 def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_out: Optional[set],
                              relocated: Optional[Dict[str, int]], fates: Optional[Dict[str, str]] = None) -> None:
     """ROADMAP 2.230 m1 (flag `OMR_FOUND_WHOLE_REST`): a bar the 2.52 search FOUND a whole rest in and ADJUDICATE DECIDED
@@ -1681,7 +1727,10 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
         if whole_rest_search_own_bar_enabled():
             # ROADMAP 2.315: a bar whose cell holds boxes keeps a found rest only when none of them may be this bar's own mark
             # (no fate ledger -> no way to say, so the bar stays unread)
+            past_rests = found_rest_past_rest_boxes_enabled()       # ROADMAP 2.445
+            found_pb = (o.get("detail") or {}).get("bbox_page_px")
             if any((fates or {}).get(b) not in _NOT_A_GAP_REASONS and not _clipped_piece_of_the_next_staff(rec, b, (fates or {}).get(b))
+                   and not (past_rests and _rest_box_is_the_found_rest_or_the_next_staffs(rec, b, (fates or {}).get(b), found_pb))
                    for b in _bar_head_rest_subjects(rec, o["subject"])):
                 continue
         d = o.get("detail") or {}
