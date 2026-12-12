@@ -1,0 +1,2899 @@
+{
+ "recorded_two_voices_own_notes_litolff_p4_s1_st0_c12": {
+  "bar": "4/1/0/12",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 142,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       50,
+       329,
+       195,
+       91
+      ],
+      "pitch": "C6",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/0/12/13",
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "far_head_ledger_unread",
+       "quantity": "pitch",
+       "candidates": [
+        {
+         "value": "C6",
+         "support": 1.0,
+         "source": "box_centre"
+        }
+       ],
+       "chosen": {
+        "value": "C6"
+       },
+       "also": [
+        {
+         "stage": "EXPORT",
+         "rule": "folded_head_pitch_disagrees",
+         "quantity": "pitch",
+         "candidates": [
+          {
+           "value": "C6",
+           "support": 0.36315619945526123,
+           "source": "glyph/4/1/0/12/13"
+          },
+          {
+           "value": "Bb5",
+           "support": 0.3602713942527771,
+           "source": "glyph/4/1/0/12/14"
+          }
+         ],
+         "chosen": {
+          "value": "C6"
+         }
+        }
+       ]
+      },
+      "stem_direction": "down",
+      "stem_id": "obs:100233",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       2138.875,
+       2135.8175,
+       30.71250000000009,
+       14.332499999999982
+      ]
+     },
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       47,
+       182,
+       181,
+       131
+      ],
+      "pitch": "Eb6",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/0/12/0",
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "length_of_a_black_head_with_no_stem_found",
+       "quantity": "duration",
+       "candidates": [
+        {
+         "beats": 1.0,
+         "written": 1.0,
+         "dots": 0,
+         "beam_levels": 0,
+         "support": 1.0
+        },
+        {
+         "beats": 0.5,
+         "written": 0.5,
+         "dots": 0,
+         "beam_levels": 1,
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "beats": 1.0,
+        "written": 1.0,
+        "dots": 0,
+        "beam_levels": 0
+       },
+       "also": [
+        {
+         "rule": "voice_guessed",
+         "stage": "EXPORT",
+         "quantity": "voice",
+         "candidates": [
+          {
+           "value": {
+            "voice": 1
+           },
+           "support": 1.0
+          },
+          {
+           "value": {
+            "voice": 2
+           },
+           "support": 1.0
+          }
+         ],
+         "chosen": {
+          "voice": 1
+         }
+        }
+       ]
+      },
+      "stem_direction": null,
+      "stem_id": null,
+      "bbox_page": [
+       2138.4025,
+       2112.665,
+       28.50749999999971,
+       20.632500000000164
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 512,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       436,
+       86,
+       153,
+       138
+      ],
+      "pitch": "G6",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/0/12/1",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       2199.67,
+       2097.545,
+       24.097499999999854,
+       21.735000000000127
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 512,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       436,
+       86,
+       153,
+       138
+      ],
+      "pitch": "G6",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/0/12/1",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       2199.67,
+       2097.545,
+       24.097499999999854,
+       21.735000000000127
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 690,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       620,
+       74,
+       140,
+       134
+      ],
+      "pitch": "G6",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/0/12/6",
+      "stem_direction": "down",
+      "stem_id": "obs:100230",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       2228.65,
+       2095.655,
+       22.049999999999727,
+       21.105000000000018
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 875,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       790,
+       76,
+       171,
+       140
+      ],
+      "pitch": "G6",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/0/12/2",
+      "stem_direction": "down",
+      "stem_id": "obs:100231",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       2255.425,
+       2095.97,
+       26.93249999999989,
+       22.050000000000182
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 4,
+   "system": 1,
+   "staff": 0,
+   "name": "Flute"
+  },
+  "unplaced": [
+   {
+    "sub": "glyph/4/1/0/12/5",
+    "reason": "not_a_notehead:clipped_fragment",
+    "x": 862.5,
+    "w": 139.0,
+    "y": 1340.0,
+    "h": 56.0
+   },
+   {
+    "sub": "glyph/4/1/0/12/8",
+    "reason": "not_a_notehead:clipped_fragment",
+    "x": 525.0,
+    "w": 146.0,
+    "y": 1337.0,
+    "h": 59.0
+   },
+   {
+    "sub": "glyph/4/1/0/12/17",
+    "reason": "not_a_notehead:too_narrow",
+    "x": 806.0,
+    "w": 76.0,
+    "y": 743.0,
+    "h": 70.0
+   }
+  ],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 2,
+    "voices": [
+     [
+      1,
+      4,
+      5,
+      8,
+      16
+     ],
+     [
+      0,
+      2,
+      6,
+      13,
+      14,
+      17
+     ]
+    ],
+    "rests_in_every_voice": [],
+    "rests_displaced_by_position": {
+     "16": "upper"
+    }
+   },
+   "reason": "two_voices_same_beat"
+  },
+  "owners": {
+   "glyph/4/1/0/12/0": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/1": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/2": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/3": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "distance"
+   },
+   "glyph/4/1/0/12/4": {
+    "outcome": "decided",
+    "value": "staff/4/1/1",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/5": {
+    "outcome": "decided",
+    "value": "staff/4/1/1",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/6": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/8": {
+    "outcome": "decided",
+    "value": "staff/4/1/1",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/0/12/13": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "distance"
+   },
+   "glyph/4/1/0/12/14": {
+    "outcome": "decided",
+    "value": "staff/4/1/0",
+    "reason": "distance"
+   }
+  }
+ },
+ "a2_eighths_down_stems_unjoined_litolff_p4_s1_st1_c14": {
+  "bar": "4/1/1/14",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 209,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       136,
+       285,
+       147,
+       134
+      ],
+      "pitch": "G5",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/1/14/0",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       2491.42,
+       2296.8875,
+       23.152500000000146,
+       21.105000000000018
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 209,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       136,
+       285,
+       147,
+       134
+      ],
+      "pitch": "G5",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/1/14/0",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       2491.42,
+       2296.8875,
+       23.152500000000146,
+       21.105000000000018
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 439,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       374,
+       403,
+       130,
+       123
+      ],
+      "pitch": "Eb5",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/1/14/8",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       2528.905,
+       2315.4725,
+       20.47499999999991,
+       19.372499999999945
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 439,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       374,
+       403,
+       130,
+       123
+      ],
+      "pitch": "Eb5",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/1/14/8",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       2528.905,
+       2315.4725,
+       20.47499999999991,
+       19.372499999999945
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 650,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       563,
+       390,
+       174,
+       130
+      ],
+      "pitch": "Eb5",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/1/14/4",
+      "stem_direction": null,
+      "stem_id": null,
+      "bbox_page": [
+       2558.6725,
+       2313.425,
+       27.404999999999745,
+       20.47499999999991
+      ],
+      "guess": {
+       "rule": "voice_guessed",
+       "stage": "EXPORT",
+       "quantity": "voice",
+       "candidates": [
+        {
+         "value": {
+          "voice": 1
+         },
+         "support": 1.0
+        },
+        {
+         "value": {
+          "voice": 2
+         },
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "voice": 1
+       }
+      }
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 790,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       720,
+       388,
+       141,
+       141
+      ],
+      "pitch": "Eb5",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/1/14/7",
+      "stem_direction": null,
+      "stem_id": null,
+      "bbox_page": [
+       2583.4,
+       2313.11,
+       22.207499999999982,
+       22.207499999999982
+      ],
+      "guess": {
+       "rule": "voice_guessed",
+       "stage": "EXPORT",
+       "quantity": "voice",
+       "candidates": [
+        {
+         "value": {
+          "voice": 1
+         },
+         "support": 1.0
+        },
+        {
+         "value": {
+          "voice": 2
+         },
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "voice": 1
+       }
+      }
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 4,
+   "system": 1,
+   "staff": 1,
+   "name": "Oboe"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 1,
+    "voices": [
+     [
+      0,
+      1,
+      4,
+      5,
+      7,
+      8
+     ]
+    ],
+    "rests_in_every_voice": [],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "one_voice"
+  },
+  "owners": {
+   "glyph/4/1/1/14/0": {
+    "outcome": "decided",
+    "value": "staff/4/1/1",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/1/14/1": {
+    "outcome": "decided",
+    "value": "staff/4/1/2",
+    "reason": "page_owner"
+   },
+   "glyph/4/1/1/14/3": {
+    "outcome": "decided",
+    "value": "staff/4/1/1",
+    "reason": "distance"
+   },
+   "glyph/4/1/1/14/6": {
+    "outcome": "decided",
+    "value": "staff/4/1/1",
+    "reason": "range_veto"
+   }
+  }
+ },
+ "eighth_rest_a_head_before_unison_litolff_p1_s0_st2_c2": {
+  "bar": "1/0/2/2",
+  "events": [
+   {
+    "kind": "rest",
+    "x_position": 199,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "rest8th",
+     "bbox": [
+      116,
+      489,
+      166,
+      217
+     ],
+     "duration_beats": 0.5,
+     "duration_type": "eighth",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/1/0/2/2/3",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      1088.27,
+      1486.0175,
+      26.144999999999982,
+      34.17750000000001
+     ]
+    }
+   },
+   {
+    "kind": "chord",
+    "x_position": 341,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       269,
+       634,
+       144,
+       130
+      ],
+      "pitch": "G4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/1/0/2/2/1",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       1112.3675,
+       1508.855,
+       22.679999999999836,
+       20.47499999999991
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 341,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       269,
+       634,
+       144,
+       130
+      ],
+      "pitch": "G4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/1/0/2/2/1",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       1112.3675,
+       1508.855,
+       22.679999999999836,
+       20.47499999999991
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 500,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       431,
+       632,
+       138,
+       139
+      ],
+      "pitch": "G4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/1/0/2/2/2",
+      "stem_direction": null,
+      "stem_id": null,
+      "bbox_page": [
+       1137.8825,
+       1508.54,
+       21.735000000000127,
+       21.892499999999927
+      ],
+      "guess": {
+       "rule": "voice_guessed",
+       "stage": "EXPORT",
+       "quantity": "voice",
+       "candidates": [
+        {
+         "value": {
+          "voice": 1
+         },
+         "support": 1.0
+        },
+        {
+         "value": {
+          "voice": 2
+         },
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "voice": 1
+       }
+      }
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 672,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       601,
+       632,
+       143,
+       133
+      ],
+      "pitch": "G4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/1/0/2/2/0",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       1164.6575,
+       1508.54,
+       22.522500000000036,
+       20.94749999999999
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 672,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       601,
+       632,
+       143,
+       133
+      ],
+      "pitch": "G4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/1/0/2/2/0",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       1164.6575,
+       1508.54,
+       22.522500000000036,
+       20.94749999999999
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 1,
+   "system": 0,
+   "staff": 2,
+   "name": "Clarinet"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 1,
+    "voices": [
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "rests_in_every_voice": [],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "one_voice"
+  },
+  "owners": {}
+ },
+ "placed_off_with_rest_litolff_p2_s0_st2_c5": {
+  "bar": "2/0/2/5",
+  "events": [
+   {
+    "kind": "rest",
+    "x_position": 172,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "rest8th",
+     "bbox": [
+      102,
+      508,
+      140,
+      229
+     ],
+     "duration_beats": 0.5,
+     "duration_type": "eighth",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/2/0/2/5/350000",
+     "bbox_page": [
+      1097.1,
+      685.0,
+      22.0,
+      36.10000000000002
+     ],
+     "unboxed_rest": true
+    }
+   },
+   {
+    "kind": "chord",
+    "x_position": 326,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       256,
+       560,
+       140,
+       133
+      ],
+      "pitch": "Bb4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/0/2/5/7",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       1121.32,
+       693.2,
+       22.049999999999955,
+       20.94749999999999
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 326,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       256,
+       560,
+       140,
+       133
+      ],
+      "pitch": "Bb4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/0/2/5/7",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       1121.32,
+       693.2,
+       22.049999999999955,
+       20.94749999999999
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 485,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       417,
+       559,
+       137,
+       133
+      ],
+      "pitch": "Bb4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/0/2/5/3",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       1146.6775,
+       693.0425,
+       21.5775000000001,
+       20.94749999999999
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 485,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       417,
+       559,
+       137,
+       133
+      ],
+      "pitch": "Bb4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/0/2/5/3",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       1146.6775,
+       693.0425,
+       21.5775000000001,
+       20.94749999999999
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 658,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       586,
+       552,
+       144,
+       138
+      ],
+      "pitch": "Bb4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/0/2/5/2",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       1173.295,
+       691.94,
+       22.679999999999836,
+       21.7349999999999
+      ],
+      "_unison_off": {
+       "duration_beats": 0.5,
+       "duration_type": "eighth",
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 658,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       586,
+       552,
+       144,
+       138
+      ],
+      "pitch": "Bb4",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/0/2/5/2",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       1173.295,
+       691.94,
+       22.679999999999836,
+       21.7349999999999
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 2,
+   "system": 0,
+   "staff": 2,
+   "name": "Clarinet"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 2,
+    "voices": [
+     [
+      2,
+      3,
+      7
+     ],
+     [
+      2,
+      3,
+      7
+     ]
+    ],
+    "rests_in_every_voice": [],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "two_voices_same_beat"
+  },
+  "owners": {
+   "glyph/2/0/2/5/0": {
+    "outcome": "decided",
+    "value": "staff/2/0/1",
+    "reason": "page_owner"
+   },
+   "glyph/2/0/2/5/1": {
+    "outcome": "decided",
+    "value": "staff/2/0/1",
+    "reason": "page_owner"
+   },
+   "glyph/2/0/2/5/4": {
+    "outcome": "decided",
+    "value": "staff/2/0/1",
+    "reason": "page_owner"
+   },
+   "glyph/2/0/2/5/6": {
+    "outcome": "decided",
+    "value": "staff/2/0/1",
+    "reason": "page_owner"
+   },
+   "glyph/2/0/2/5/8": {
+    "outcome": "decided",
+    "value": "staff/2/0/2",
+    "reason": "distance"
+   },
+   "glyph/2/0/2/5/9": {
+    "outcome": "decided",
+    "value": "staff/2/0/2",
+    "reason": "distance"
+   },
+   "glyph/2/0/2/5/10": {
+    "outcome": "decided",
+    "value": "staff/2/0/2",
+    "reason": "distance"
+   },
+   "glyph/2/0/2/5/12": {
+    "outcome": "decided",
+    "value": "staff/2/0/2",
+    "reason": "distance"
+   }
+  }
+ },
+ "staff_above_head_phantom_litolff_p4_s1_st2_c2": {
+  "bar": "4/1/2/2",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 192,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       109,
+       623,
+       164,
+       116
+      ],
+      "pitch": "A4",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/2/2/2",
+      "stem_direction": "down",
+      "stem_id": "obs:101133",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       763.1675,
+       2486.1225,
+       25.829999999999927,
+       18.269999999999982
+      ]
+     },
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       115,
+       504,
+       158,
+       120
+      ],
+      "pitch": "C5",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/2/2/1",
+      "stem_direction": "down",
+      "stem_id": "obs:101133",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       764.1125,
+       2467.38,
+       24.88499999999999,
+       18.90000000000009
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "rest",
+    "x_position": 491,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "restQuarter",
+     "bbox": [
+      423,
+      408,
+      137,
+      331
+     ],
+     "duration_beats": 1.0,
+     "duration_type": "quarter",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/4/1/2/2/4",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      812.6225,
+      2452.26,
+      21.5775000000001,
+      52.13249999999971
+     ]
+    }
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 4,
+   "system": 1,
+   "staff": 2,
+   "name": "Clarinet"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 2,
+    "voices": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2,
+      4
+     ]
+    ],
+    "rests_in_every_voice": [
+     4
+    ],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "two_voices_same_beat"
+  },
+  "owners": {
+   "glyph/4/1/2/2/0": {
+    "outcome": "decided",
+    "value": "staff/4/1/3",
+    "reason": "page_owner"
+   }
+  }
+ },
+ "placed_off_with_rest_litolff_p4_s1_st3_c2": {
+  "bar": "4/1/3/2",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 184,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       118,
+       285,
+       133,
+       127
+      ],
+      "pitch": "Bb3",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/3/2/0",
+      "stem_direction": "up",
+      "stem_id": null,
+      "bbox_page": [
+       764.585,
+       2563.8875,
+       20.94749999999999,
+       20.002500000000055
+      ],
+      "_unison_off": {
+       "duration_beats": 1.0,
+       "duration_type": "quarter",
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "unison_head": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 184,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       118,
+       285,
+       133,
+       127
+      ],
+      "pitch": "Bb3",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/4/1/3/2/0",
+      "stem_direction": "down",
+      "stem_id": null,
+      "bbox_page": [
+       764.585,
+       2563.8875,
+       20.94749999999999,
+       20.002500000000055
+      ],
+      "unison_twin": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "rest",
+    "x_position": 506,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "restQuarter",
+     "bbox": [
+      444,
+      404,
+      124,
+      307
+     ],
+     "duration_beats": 1.0,
+     "duration_type": "quarter",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/4/1/3/2/1",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      815.9300000000001,
+      2582.63,
+      19.529999999999973,
+      48.352499999999964
+     ]
+    }
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 4,
+   "system": 1,
+   "staff": 3,
+   "name": "Bassoon"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 2,
+    "voices": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "rests_in_every_voice": [
+     1
+    ],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "two_voices_same_beat"
+  },
+  "owners": {
+   "glyph/4/1/3/2/0": {
+    "outcome": "decided",
+    "value": "staff/4/1/3",
+    "reason": "page_owner"
+   }
+  }
+ },
+ "staff_below_heads_phantom_litolff_p2_s1_st6_c9": {
+  "bar": "2/1/6/9",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 254,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       177,
+       578,
+       154,
+       131
+      ],
+      "pitch": "C3",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/2/1/6/9/10",
+      "stem_direction": "up",
+      "stem_id": "obs:050335",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       1800.8775,
+       2977.035,
+       24.25499999999988,
+       20.632500000000164
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "rest",
+    "x_position": 731,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "restQuarter",
+     "bbox": [
+      677,
+      434,
+      109,
+      284
+     ],
+     "duration_beats": 1.0,
+     "duration_type": "quarter",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/2/1/6/9/7",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      1879.6275,
+      2954.355,
+      17.167500000000018,
+      44.73000000000002
+     ]
+    }
+   }
+  ],
+  "judged": {
+   "numerator": 2,
+   "denominator": 4,
+   "raw": "2/4",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 2,
+   "system": 1,
+   "staff": 6,
+   "name": "Timpani"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 2,
+    "voices": [
+     [
+      1,
+      3,
+      7,
+      8,
+      10
+     ],
+     [
+      2,
+      5,
+      7
+     ]
+    ],
+    "rests_in_every_voice": [
+     7
+    ],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "two_voices_same_beat"
+  },
+  "owners": {
+   "glyph/2/1/6/9/1": {
+    "outcome": "decided",
+    "value": "staff/2/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/2/1/6/9/2": {
+    "outcome": "decided",
+    "value": "staff/2/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/2/1/6/9/3": {
+    "outcome": "decided",
+    "value": "staff/2/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/2/1/6/9/4": {
+    "outcome": "decided",
+    "value": "staff/2/1/6",
+    "reason": "distance"
+   },
+   "glyph/2/1/6/9/5": {
+    "outcome": "decided",
+    "value": "staff/2/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/2/1/6/9/6": {
+    "outcome": "decided",
+    "value": "staff/2/1/7",
+    "reason": "distance"
+   },
+   "glyph/2/1/6/9/8": {
+    "outcome": "decided",
+    "value": "staff/2/1/5",
+    "reason": "page_owner"
+   },
+   "glyph/2/1/6/9/14": {
+    "outcome": "decided",
+    "value": "staff/2/1/6",
+    "reason": "page_owner"
+   }
+  }
+ },
+ "rest_over_lower_players_note_brahms_p15_s0_st3_c7": {
+  "bar": "15/0/3/7",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 239,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       171,
+       640,
+       136,
+       124
+      ],
+      "pitch": "B2",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/15/0/3/7/3",
+      "stem_direction": "up",
+      "stem_id": "obs:063806",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       4653.025,
+       1329.0,
+       37.400000000000546,
+       34.09999999999991
+      ],
+      "pitch_before_tie_carry": "Bb2",
+      "tied_from_prev": true,
+      "wedge_states": [
+       [
+        1,
+        "stop"
+       ]
+      ]
+     },
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       166,
+       536,
+       146,
+       119
+      ],
+      "pitch": "D3",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/15/0/3/7/6",
+      "stem_direction": "up",
+      "stem_id": "obs:063806",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       4651.65,
+       1300.4,
+       40.150000000000546,
+       32.72499999999991
+      ],
+      "tied_from_prev": true
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": true,
+    "wedge_states": [
+     [
+      1,
+      "stop"
+     ]
+    ]
+   },
+   {
+    "kind": "rest",
+    "x_position": 725,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "rest8th",
+     "bbox": [
+      665,
+      520,
+      120,
+      196
+     ],
+     "duration_beats": 0.5,
+     "duration_type": "eighth",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/15/0/3/7/4",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      4788.875,
+      1296.0,
+      33.0,
+      53.90000000000009
+     ]
+    }
+   },
+   {
+    "kind": "rest",
+    "x_position": 1051,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "restQuarter",
+     "bbox": [
+      992,
+      318,
+      118,
+      313
+     ],
+     "duration_beats": 1.0,
+     "duration_type": "quarter",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/15/0/3/7/2",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      4878.8,
+      1240.45,
+      32.44999999999982,
+      86.07500000000005
+     ]
+    }
+   },
+   {
+    "kind": "chord",
+    "x_position": 1066,
+    "duration_beats": 1.5,
+    "duration_type": "quarter",
+    "dots": 1,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       995,
+       740,
+       142,
+       122
+      ],
+      "pitch": "G2",
+      "duration_beats": 1.5,
+      "duration_type": "quarter",
+      "dots": 1,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/15/0/3/7/1",
+      "stem_direction": "down",
+      "stem_id": "obs:063807",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       4879.625,
+       1356.5,
+       39.05000000000018,
+       33.549999999999955
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "rest",
+    "x_position": 1495,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "rest8th",
+     "bbox": [
+      1417,
+      414,
+      157,
+      196
+     ],
+     "duration_beats": 0.5,
+     "duration_type": "eighth",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/15/0/3/7/12",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      4995.675,
+      1266.85,
+      43.17500000000018,
+      53.90000000000009
+     ]
+    }
+   }
+  ],
+  "judged": {
+   "numerator": 6,
+   "denominator": 8,
+   "raw": "6/8",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 15,
+   "system": 0,
+   "staff": 3,
+   "name": "Bassoon"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "abstained",
+   "value": null,
+   "reason": "no_voice_convention_fits"
+  },
+  "owners": {
+   "glyph/15/0/3/7/0": {
+    "outcome": "decided",
+    "value": "staff/15/0/3",
+    "reason": "distance"
+   },
+   "glyph/15/0/3/7/7": {
+    "outcome": "decided",
+    "value": "staff/15/0/2",
+    "reason": "page_owner"
+   },
+   "glyph/15/0/3/7/9": {
+    "outcome": "decided",
+    "value": "staff/15/0/3",
+    "reason": "distance"
+   },
+   "glyph/15/0/3/7/11": {
+    "outcome": "decided",
+    "value": "staff/15/0/3",
+    "reason": "hairpin_separates"
+   }
+  }
+ },
+ "staff_below_heads_phantom_brahms_p16_s1_st8_c6": {
+  "bar": "16/1/8/6",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 220,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       150,
+       734,
+       141,
+       127
+      ],
+      "pitch": "G2",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/16/1/8/6/0",
+      "stem_direction": "up",
+      "stem_id": "obs:134802",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       3887.25,
+       5815.85,
+       38.77500000000009,
+       34.92499999999927
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "rest",
+    "x_position": 790,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "rest8th",
+     "bbox": [
+      729,
+      518,
+      122,
+      193
+     ],
+     "duration_beats": 0.5,
+     "duration_type": "eighth",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/16/1/8/6/24",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      4046.475,
+      5756.45,
+      33.55000000000018,
+      53.07499999999982
+     ]
+    }
+   },
+   {
+    "kind": "chord",
+    "x_position": 1040,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       969,
+       735,
+       143,
+       125
+      ],
+      "pitch": "G2",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/16/1/8/6/1",
+      "stem_direction": "up",
+      "stem_id": "obs:134800",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       4112.475,
+       5816.125,
+       39.32499999999982,
+       34.375
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 1314,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       1243,
+       733,
+       142,
+       126
+      ],
+      "pitch": "G2",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/16/1/8/6/5",
+      "stem_direction": "up",
+      "stem_id": "obs:134799",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       4187.825,
+       5815.575,
+       39.05000000000018,
+       34.650000000000546
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   },
+   {
+    "kind": "chord",
+    "x_position": 1631,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       1561,
+       734,
+       140,
+       127
+      ],
+      "pitch": "G2",
+      "duration_beats": 0.5,
+      "duration_type": "eighth",
+      "dots": 0,
+      "beam_levels": 1,
+      "key_alteration": null,
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/16/1/8/6/3",
+      "stem_direction": "up",
+      "stem_id": "obs:134801",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       4275.275,
+       5815.85,
+       38.5,
+       34.92499999999927
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false
+   }
+  ],
+  "judged": {
+   "numerator": 6,
+   "denominator": 8,
+   "raw": "6/8",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 16,
+   "system": 1,
+   "staff": 8,
+   "name": "Timpani"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "decided",
+   "value": {
+    "n_voices": 2,
+    "voices": [
+     [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8,
+      14,
+      16,
+      18,
+      24,
+      33
+     ],
+     [
+      4,
+      6,
+      7,
+      9,
+      24
+     ]
+    ],
+    "rests_in_every_voice": [
+     24
+    ],
+    "rests_displaced_by_position": {}
+   },
+   "reason": "two_voices_same_beat"
+  },
+  "owners": {
+   "glyph/16/1/8/6/2": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/4": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/6": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/7": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/8": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/9": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/10": {
+    "outcome": "decided",
+    "value": "staff/16/1/8",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/11": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "range_veto"
+   },
+   "glyph/16/1/8/6/12": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "range_veto"
+   },
+   "glyph/16/1/8/6/13": {
+    "outcome": "decided",
+    "value": "staff/16/1/8",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/14": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/15": {
+    "outcome": "decided",
+    "value": "staff/16/1/8",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/16": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/17": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "range_veto"
+   },
+   "glyph/16/1/8/6/18": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "page_owner"
+   },
+   "glyph/16/1/8/6/19": {
+    "outcome": "decided",
+    "value": "staff/16/1/8",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/20": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "range_veto"
+   },
+   "glyph/16/1/8/6/21": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "range_veto"
+   },
+   "glyph/16/1/8/6/22": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/26": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/27": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/29": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/30": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/32": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/35": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/37": {
+    "outcome": "decided",
+    "value": "staff/16/1/7",
+    "reason": "distance"
+   },
+   "glyph/16/1/8/6/38": {
+    "outcome": "decided",
+    "value": "staff/16/1/9",
+    "reason": "range_veto"
+   }
+  }
+ },
+ "one_line_overfull_no_rest_over_note_brahms_p16_s0_st13_c4": {
+  "bar": "16/0/13/4",
+  "events": [
+   {
+    "kind": "chord",
+    "x_position": 244,
+    "duration_beats": 1.0,
+    "duration_type": "quarter",
+    "dots": 0,
+    "stem_direction": "down",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackInSpace",
+      "bbox": [
+       174,
+       296,
+       141,
+       116
+      ],
+      "pitch": "B3",
+      "duration_beats": 1.0,
+      "duration_type": "quarter",
+      "dots": 0,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": "natural",
+      "tuplet": null,
+      "glyph": "glyph/16/0/13/4/1",
+      "stem_direction": "down",
+      "stem_id": "obs:132452",
+      "stem_direction_read": "down",
+      "bbox_page": [
+       2495.415,
+       3386.66,
+       38.42250000000013,
+       31.610000000000127
+      ],
+      "slur_states": [
+       [
+        1,
+        "stop"
+       ]
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false,
+    "slur_states": [
+     [
+      1,
+      "stop"
+     ]
+    ]
+   },
+   {
+    "kind": "rest",
+    "x_position": 566,
+    "duration_beats": 0.5,
+    "duration_type": "eighth",
+    "dots": 0,
+    "stem_direction": null,
+    "noteheads": [],
+    "rest": {
+     "category": "rest",
+     "class": "rest8th",
+     "bbox": [
+      504,
+      514,
+      125,
+      206
+     ],
+     "duration_beats": 0.5,
+     "duration_type": "eighth",
+     "dots": 0,
+     "beam_levels": 0,
+     "key_alteration": null,
+     "printed_accidental": null,
+     "tuplet": null,
+     "glyph": "glyph/16/0/13/4/7",
+     "stem_direction": null,
+     "stem_id": null,
+     "bbox_page": [
+      2585.34,
+      3446.065,
+      34.0625,
+      56.13499999999976
+     ]
+    }
+   },
+   {
+    "kind": "chord",
+    "x_position": 859,
+    "duration_beats": 1.5,
+    "duration_type": "quarter",
+    "dots": 1,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       788,
+       646,
+       143,
+       126
+      ],
+      "pitch": "B2",
+      "duration_beats": 1.5,
+      "duration_type": "quarter",
+      "dots": 1,
+      "beam_levels": 0,
+      "key_alteration": null,
+      "printed_accidental": "natural",
+      "tuplet": null,
+      "glyph": "glyph/16/0/13/4/2",
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "accidental_family",
+       "quantity": "accidental",
+       "candidates": [
+        {
+         "value": "natural",
+         "support": 0.24
+        },
+        {
+         "value": "sharp",
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "value": "natural"
+       },
+       "margin": 0.24
+      },
+      "stem_direction": "up",
+      "stem_id": "obs:132453",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       2662.73,
+       3482.035,
+       38.9675000000002,
+       34.335000000000036
+      ],
+      "slur_states": [
+       [
+        1,
+        "start"
+       ]
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false,
+    "slur_states": [
+     [
+      1,
+      "start"
+     ]
+    ]
+   },
+   {
+    "kind": "chord",
+    "x_position": 1054,
+    "duration_beats": 1.5,
+    "duration_type": "quarter",
+    "dots": 1,
+    "stem_direction": "up",
+    "noteheads": [
+     {
+      "category": "notehead",
+      "class": "noteheadBlackOnLine",
+      "bbox": [
+       920,
+       360,
+       268,
+       129
+      ],
+      "pitch": "Ab3",
+      "duration_beats": 1.5,
+      "duration_type": "quarter",
+      "dots": 1,
+      "beam_levels": 0,
+      "key_alteration": "b",
+      "printed_accidental": null,
+      "tuplet": null,
+      "glyph": "glyph/16/0/13/4/11",
+      "stem_direction": "up",
+      "stem_id": "obs:132453",
+      "stem_direction_read": "up",
+      "bbox_page": [
+       2698.7,
+       3404.1,
+       73.0300000000002,
+       35.152500000000146
+      ],
+      "slur_states": [
+       [
+        2,
+        "start"
+       ]
+      ]
+     }
+    ],
+    "rest": null,
+    "tied_to_next": false,
+    "tied_from_prev": false,
+    "slur_states": [
+     [
+      2,
+      "start"
+     ]
+    ]
+   }
+  ],
+  "judged": {
+   "numerator": 6,
+   "denominator": 8,
+   "raw": "6/8",
+   "from_cell": 0
+  },
+  "divisions": 4,
+  "run": {
+   "page": 16,
+   "system": 0,
+   "staff": 13,
+   "name": "Contrabass"
+  },
+  "unplaced": [],
+  "voices": {
+   "outcome": "abstained",
+   "value": null,
+   "reason": "no_voice_convention_fits"
+  },
+  "owners": {
+   "glyph/16/0/13/4/1": {
+    "outcome": "decided",
+    "value": "staff/16/0/13",
+    "reason": "page_owner"
+   },
+   "glyph/16/0/13/4/5": {
+    "outcome": "decided",
+    "value": "staff/16/0/12",
+    "reason": "page_owner"
+   }
+  }
+ }
+}

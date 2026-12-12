@@ -8085,6 +8085,8 @@ def _x_placed_streams(rec: Record, run: StaffRun, cell_index: int, events: List[
     a glyph of the bar not written, a value not read, a whole rest beside notes (2.257's own rule), or a bar whose one line already adds up."""
     if not voices_placed_by_x_enabled() or _bar_quarters(judged) is None:
         return None
+    if any(e.get("x_position") is None for e in events):
+        return None             # a mark with no place across the bar cannot be placed by it
     if _bar_holds_out(events, None, divisions, judged) is None:
         return None
     chords = [e for e in events if e.get("kind") == "chord" and e.get("noteheads")]
