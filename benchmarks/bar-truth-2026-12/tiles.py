@@ -93,7 +93,9 @@ def left_image(img: Image.Image, cells, staves, key: tuple) -> Image.Image:
         return bar
     sv = staves.get((s, st)) or {}
     c0 = cells[(s, st, 0)]
-    hx0 = max(sv.get("x0") or c0[0], c0[0]) - 4
+    x0s = sv.get("x0") or c0[0]
+    # a staff whose recorded start lies past its first bar (Litolff p3 system 1): the first bar's own left edge
+    hx0 = (x0s if c0[0] <= x0s < c0[0] + 0.5 * (c0[2] - c0[0]) else c0[0]) - 4
     ln = sv.get("lines") or []
     sp = (ln[-1] - ln[0]) / 4.0 if len(ln) == 5 else 16.0
     # clef + key + meter: never past 12 staff spaces, never past the first bar (Sean 2026-12-12: the Fag 18-24 tiles

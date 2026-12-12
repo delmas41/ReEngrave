@@ -354,16 +354,54 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
     tie_in = {vi: names for vi, names in (tie_in or {}).items() if vi < len(voices)}
     m = measure_xml(attrs, voices, prov, bar_q, tie_in)
     add_marks(m, marks or [], mprov or [])
+    slur_pre, slur_post = m.attrib.pop("_slur_pre", ""), m.attrib.pop("_slur_post", "")
     ms = [m]
-    if tie_in:
+    v1_notes = [e for e in (voices[0] if voices else []) if not e["rest"]]
+
+    def first_name(e):
+        p = e["pitches"][0]
+        return pname(p["step"], p["octave"], p["alter"])
+
+    def add_slur(bar_el, typ):
+        n = next((x for x in bar_el.findall("note")), None)
+        if n is not None:
+            nots = n.find("notations")
+            if nots is None:
+                nots = ET.SubElement(n, "notations")
+            ET.SubElement(nots, "slur", type=typ, number="1", placement="above")
+
+    if slur_pre and v1_notes and not tie_in:
+        tie_in = {}
+        pre = _hidden_bar("0", {0: [first_name(v1_notes[0])]}, "start")
+        for n in pre.findall("note"):      # an anchor for the slur only: no tie
+            for x in n.findall("tie") + n.findall("notations/tied"):
+                (n if x.tag == "tie" else n.find("notations")).remove(x)
+        a = m.find("attributes")
+        m.remove(a)
+        pre.insert(0, a)
+        add_slur(pre, "start")
+        ms.insert(0, pre)
+    elif tie_in:
         a = m.find("attributes")
         m.remove(a)
         pre = _hidden_bar("0", tie_in, "start")
         pre.insert(0, a)
+        if slur_pre:
+            add_slur(pre, "start")
         ms.insert(0, pre)
     out = tied_out_by_voice(voices)
     if out:
-        ms.append(_hidden_bar("2", out, "stop"))
+        post = _hidden_bar("2", out, "stop")
+        if slur_post:
+            add_slur(post, "stop")
+        ms.append(post)
+    elif slur_post and v1_notes:
+        post = _hidden_bar("2", {0: [first_name(v1_notes[-1])]}, "stop")
+        for n in post.findall("note"):
+            for x in n.findall("tie") + n.findall("notations/tied"):
+                (n if x.tag == "tie" else n.find("notations")).remove(x)
+        add_slur(post, "stop")
+        ms.append(post)
     score = ET.Element("score-partwise", version="4.0")
     sp = ET.SubElement(ET.SubElement(score, "part-list"), "score-part", id="P1")
     ET.SubElement(sp, "part-name").text = ""
@@ -478,6 +516,38 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             if el.find("chord") is None:
                 v1.append((t, el))
                 t += int(el.findtext("duration") or 0)
+    open_slurs, need_pre, need_post = 0, False, False
+    for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, x[0][0] != "slur-stop")):
+        if k not in ("slur-start", "slur-stop", "staccato"):
+            continue
+        q = int(round((on or 0.0) * DIV))
+        target = next((el for tt, el in v1 if tt == q), None)
+        if target is None:
+            continue
+        nots = target.find("notations")
+        if nots is None:
+            nots = ET.SubElement(target, "notations")
+        if k == "staccato":
+            art = nots.find("articulations")
+            if art is None:
+                art = ET.SubElement(nots, "articulations")
+            el = ET.SubElement(art, "staccato")
+        else:
+            if k == "slur-stop" and open_slurs == 0:
+                need_pre = True
+            elif k == "slur-stop":
+                open_slurs -= 1
+            else:
+                open_slurs += 1
+            el = ET.SubElement(nots, "slur", type="start" if k == "slur-start" else "stop", number="1",
+                               placement="above")
+        if src == "mine":
+            el.set("color", MINE)
+    need_post = open_slurs > 0
+    marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov) if m_[0] not in ("slur-start", "slur-stop", "staccato")]
+    marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
+    meas.set("_slur_pre", "1" if need_pre else "")
+    meas.set("_slur_post", "1" if need_post else "")
     dyn_at = {int(round((on or 0.0) * DIV)) for k, on in marks if k in DYNAMICS}
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
