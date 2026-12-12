@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.445 landed ON (Sean: "Both")
+
+- `OMR_FOUND_REST_PAST_REST_BOXES` default ON, deny-list form (0/false/no/off/empty disables); STAGED EXPORT `_place_found_whole_rests` via `_rest_box_is_the_found_rest_or_the_next_staffs`: a whole rest found and decided in an otherwise empty bar is written (blue) where the bar's only other boxes are rest boxes that cannot hide a note (its own block seen twice, the next staff's rest clipped at the crop edge); a notehead box still keeps the bar unread. Whole movements: Litolff +14, Brahms +13 whole rests, unread bars 102 -> 88 / 64 -> 51, nothing else changed; judged right->wrong 0. Not landed: Brahms false bars m40/m216 (ROADMAP 2.446). `benchmarks/unread-bars-are-music-2026-12/FINDINGS.md`.
+
 ## 2026-12-12 -- ROADMAP 2.442 landed ON (Sean: "Land it")
 
 - `OMR_STEM_ENDS_AT_ITS_OWN_BEAM` default ON, deny-list form (0/false/no/off/empty disables); STAGED ADJUDICATE `beam_strokes._chain_members` + `beam_ink.join_count`: a stem ends at the outer edge of its own beam; a stroke beyond is another mark's unless its ink meets that beam, and a page reading taken inside a letter past a stem cut at its beam is set aside. Litolff p4/7/12 12 values quarter -> eighth, red bars 71 -> 66, Brahms p18 unchanged, judged right->wrong 0 (`benchmarks/stem-ends-at-its-beam-2026-12/FINDINGS.md`).
