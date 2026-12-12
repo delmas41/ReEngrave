@@ -731,9 +731,70 @@ def _same_value(own: Any, stem: Any) -> bool:
 def _stem_value_also_reads(log: Log, subject: Subject,
                            stem_value: Verdict) -> List[str]:
     """Declared for `run_over`: this rule's effect is its OWN head's standing
-    duration, which it reads beside its cause."""
+    duration, which it reads beside its cause; with 2.447's flag on, also the
+    staff's identity verdicts that name its family."""
     own = log.verdict(Q.DURATION, subject)
-    return [own.id] if own is not None else []
+    out = [own.id] if own is not None else []
+    if string_note_keeps_its_length_enabled():
+        from . import staff_family as _SF
+        staff = subject.at(Kind.STAFF)
+        if staff is not None:
+            out += _SF.family_on_log(log, staff)[1]
+    return out
+
+
+#: ROADMAP 2.447 (Sean 2026-12-12 "Start it"): the flag of `_string_note_keeps_its_length`. Default OFF; 1/true/yes/on turns it on.
+STRING_NOTE_KEEPS_ITS_LENGTH_ENV = "OMR_STRING_NOTE_KEEPS_ITS_LENGTH"
+
+
+def string_note_keeps_its_length_enabled() -> bool:
+    import os
+    return os.environ.get(STRING_NOTE_KEEPS_ITS_LENGTH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _string_note_keeps_its_length(log: Log, subject: Subject, own: Verdict, value: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.447 (flag `OMR_STRING_NOTE_KEEPS_ITS_LENGTH`, default OFF). THE RULE, as a musician says it: on a string staff, a note
+    printed on one stem with others keeps the length its own head and its own dot show; it is not given a dot it does not have, and it is
+    not made open or black against its own ink. The beams and flags hang at the stem's tip and stay the stem's.
+
+    WHY (cause, 2026-12-12): "one stem, one value" (2.78, Sean 2026-10-09 "no exceptions", on mostly wind tiles) was scoped by Sean on
+    2026-11-21 to woodwinds and brass -- "it doesn't work for strings" -- and that scope reached ADJUDICATE only behind flags that never
+    landed alone (`OMR_STRING_STOPS_OWN_VALUE`, built and measured only with the page stem reader) or only for stems the ink join made (2.375).
+    EXPORT already writes a string stem's heads each with its own length (`export._settle_by_stem`, ON), but this EVALUATE rule moved the
+    DECIDED head first, so EXPORT never saw the disagreement: Brahms violin triple stops, two heads dotted and the lowest printed without a
+    dot, were all written dotted (census 2.447, `benchmarks/decided-value-kept-2026-12/FINDINGS.md`).
+
+    Returns the reason detail when the head keeps its value, else None (the stem's value is shared as before). NEVER on a woodwind, brass,
+    percussion, other or unknown staff (one stem, one value holds there, or the family is not known -- page-facts 2026-11-21); never where the
+    head and the stem differ in beams or flags; never where the head's open/black reading is not what its own ink shows (a black class read
+    hollow by its ink, a blue guess -- those are misreads the stem corrects); never a whole note (no stem carries one)."""
+    if not string_note_keeps_its_length_enabled() or own.outcome is not Outcome.DECIDED or not isinstance(own.value, dict):
+        return None
+    from .adjudicators import stem_value as _SV
+    mine, stem = _SV._parts(own.value), _SV._parts(value)
+    if mine is None or stem is None or mine[1] != stem[1]:
+        return None                     # the beams and flags are the stem's
+    if mine[0] >= _SV.WHOLE_BASE or stem[0] >= _SV.WHOLE_BASE:
+        return None
+    if mine[0] != stem[0]:
+        # the head's own open/black reading, only where its own ink shows that fill and it is not a blue guess
+        d = own.detail or {}
+        hi = d.get("head_ink") if isinstance(d, dict) else None
+        g = d.get("head_ink_guess") if isinstance(d, dict) else None
+        if not isinstance(hi, dict) or hi.get("value") not in ("hollow", "filled"):
+            return None
+        if isinstance(g, dict) and g.get("marks_blue"):
+            return None
+        if (mine[0] >= _SV.HOLLOW_BASE_MIN) != (hi["value"] == "hollow"):
+            return None
+    from . import staff_family as _SF
+    staff = subject.at(Kind.STAFF)
+    if staff is None:
+        return None
+    fam, _used = _SF.family_on_log(log, staff)
+    if fam.get("family") != _SF.STRINGS:
+        return None
+    return {"family": fam, "own": list(mine), "stem": list(stem)}
 
 
 def _white_guess_settled_by_the_stem(log: Log, subject: Subject, own: Verdict, stem_value: Verdict) -> bool:
@@ -819,6 +880,8 @@ def share_stem_value(log: Log, subject: Subject,
     if own.outcome is Outcome.DECIDED and _same_value(own.value, value):
         if not _white_guess_settled_by_the_stem(log, subject, own, stem_value):
             return []
+    if _string_note_keeps_its_length(log, subject, own, value) is not None:
+        return []       # ROADMAP 2.447: on a string staff the head keeps its own length; EXPORT `_settle_by_stem` writes the stop
     base = dict(own.value) if (own.outcome is Outcome.DECIDED
                                and isinstance(own.value, dict)) else {}
     new_value = {**base,
