@@ -106,3 +106,12 @@ thinner than one beam: today's take-out rule (`line_out_where_not_needed`, facto
 Controls: Sean's two judged "8th" beams that touch a line (L12 6/0/8/0/3, 6/1/9/9) read 1 on r2, open 1-2 on r1 (the control fails on r1);
 bc1-5, 2.419, 2.423 and every judged 2.402 count as before. Offline on L p4+p10: ends changed vs OFF r1 507, r2 306; "read 1 -> open 1-2 or more"
 fall from 89 (r1) to 7 (r2).
+
+**Page read r2 (tree b94da20dd, `--from gather`, L4,10 B4,5, S1+S2 with r2 vs OFF; `out/lane-report/2433r2/`).** Litolff: notes -2, beams -5 ~1,
+flags +2 -1, values ~2, blue -2, red bars 0 -> 0, notes not written 618 -> 619. Brahms: notes +1, red 0 -> 0, not written 1014 -> 1013. Judged
+right->wrong 0 both plates (191 + 178 tiles; judged score totals identical OFF/ON). No OCR failure. r1 on the same pages: Litolff notes -15, beams -18 ~7.
+On the print (all 18 changed places, 3 bars -- fewer than 12 exist; `print/`): L4 4/1/2/4 a beamed chord (beam along a staff line) written a quarter
+-- WRONG (r1 also); L4 4/1/3/13 three eighths under one beam, the middle one unread and the last given a flag -- WRONG (r1 also changed this bar);
+B4 4/1/13/8 a stemmed black head with no flag or beam, OFF unread, r2 writes a quarter -- RIGHT. So r2 keeps r1's 14 real eighths and wins over r1;
+against OFF it is 1 right, 2 bars wrong. r1's 80 corrected ends do not reach the file (OFF's false beam at a stem's foot writes nothing).
+Not diagnosed: why the two Litolff bars still move (at 4/1/3/13 r2 reads the head end of two stems `narrowed 0-1 doubt` where OFF read 1).

@@ -1,0 +1,29 @@
+LANE REPORT  OMR_STAFF_LINE_CLAIM (OFF=0 ON=1), OMR_BEAMS_FROM_THE_RAW_PAGE (OFF=0 ON=1)  --from gather
+  OMR_STAFF_LINE_CLAIM: read in staged/beam_ink.py, staged/flow_map.py, staged/gather.py, staged/reach.py ... -> GATHER
+  OMR_BEAMS_FROM_THE_RAW_PAGE: read in staged/beam_ink.py, staged/claim_order.py, staged/reach.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a5a25b4589f4c7f3f/out/lane-report/2433r2/sample.json (a development control)
+  cells LOADED from master cm-54ccb4729528 (litolff) for both arms
+  cells LOADED from master cm-3ccd049d7c3c (brahms) for both arms
+
+litolff  pages [4, 10]  (1554 notes+rests OFF, 1552 ON, 1552 paired)
+  file:   notes -2 | flags +2 -1 | beams -5 ~1 | note values ~2 | blue marks -2 | words +1
+  red bars 0 -> 0 | notes not written 618 -> 619
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (191 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 17 (at another id than asked 0) | by id key, no position 361 | position but no mark here 77
+  NOT JUDGED: 16 changed places no tile of Sean's covers (0 are covered; 0 have no page place): beam 6, blue 2, flag 3, note 2, value 2, words 1 -> unjudged.txt
+
+brahms  pages [4, 5]  (2258 notes+rests OFF, 2259 ON, 2258 paired)
+  file:   notes +1 | words -1
+  red bars 0 -> 0 | notes not written 1014 -> 1013
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (178 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 8 (at another id than asked 2) | by id key, no position 362 | position but no mark here 26
+  NOT JUDGED: 2 changed places no tile of Sean's covers (0 are covered; 0 have no page place): note 1, words 1 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+
+tiles: 9 (6 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 3431 s
