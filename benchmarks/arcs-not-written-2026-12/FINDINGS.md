@@ -234,3 +234,30 @@ notes touched (Brahms p19), old path writes the same tie (p10), Brahms p4 run 22
 - Why nothing: the rule binds 5 ends on these pages (p11 x3, p16, p4 left), but every such run still abstains on its OTHER end (`continues_in_another_curve`,
   `two_columns_at_end`, the guard) or on its kind (p16 run 50 `step_conflict`).
 - NOT VERIFIED: Brahms beyond p19 (probe: 0 gains) and p4; the whole movement.
+
+
+# 2.424 + 2.429 joint read (both flags ON vs both OFF; STAGED GATHER `page_arcs` + ADJUDICATE `page_arc_bind`)
+
+Tree: `lane-2.429` = lane-2.429 + lane-2.424 + main 238dcd6ee (2.423 and 2.428 landed ON). Both lanes' own tests pass on it (18). One page read:
+Litolff p4 p10 (context p1), Brahms p19 (context p0), `--from gather --cell-map master --tag 20261210-night --workers 2`, flags `OMR_ARC_END_TOUCHES_ITS_NOTE` and
+`OMR_ARC_TIP_ALONG_LINE` together; work dir `out/lane-report/joint/A/` (not committed). Not the frozen sample; a development control.
+
+## Result
+- Exported file, the lane_report's own count (notes and rests): NOTHING CHANGED on Litolff p4 p10 and Brahms p19. Red bars 44 -> 44 (Litolff), 12 -> 12 (Brahms); notes not written 671 -> 671, 509 -> 509.
+- MusicXML, whole file: Litolff identical, byte for byte (222 tied, 88 slur both arms). Brahms +1 slur (start and stop, `glyph/0/0/11/2/4` -> `glyph/0/0/11/3/6`) and it is on the CONTEXT page p0, not p19.
+- Judged (Sean's answers on these pages): the score table is identical OFF and ON on both plates; right->wrong 0, unwritten->wrong 0, wrong->right 0.
+- Binder, per run (page_arc_binding detail): GATHER moved 26 ends on Litolff (p4 11, p10 14 with one end each; 2.429's carried tips, 0.1-2.6 sp) and 7 on Brahms p19 (the other end; carried 0.3-3 sp, mostly rightward). Written-run counts: Litolff p4 68 -> 69, p10 unchanged; Brahms p19 unchanged, p0 76 -> 77.
+- NOT caused by the arc flags and left unexplained: Brahms p0 (context) shows 104 `fill_part_key` blue key-signature guesses OFF against 11 ON in the MusicXML; INFER `fill_part_key` reads neither flag. Not chased (not this lane's code); the manager should know it is there.
+
+## The 3 predicted ends
+- p4 run 22 (1101,2198 -> 1061,2181): left end now bound by 2.424 (`by_ink`, touches the stem of `glyph/4/1/0/4/8`, reach 0.19 sp, was `end_far_beyond_head`), run abstained -> written, tie `glyph/4/1/0/4/8` -> `glyph/4/1/0/5/9`. The file does not change because the same tie is already paired OFF by the old per-glyph path (`tie_pair` decided `paired`, witness `glyph/4/1/0/4/11`): the binder's new write DUPLICATES a tie the file already has. (2.424's own note: "the old path already writes the arc in 40/24".)
+- p10 run 44 (2102,2123 -> 2073,2110): left end now bound (touches, reach 0.53 sp); the other end is still `end_far_beyond_head` (margin -2.207, no reach), run stays abstained. No file change, as the 2.429 FINDINGS said.
+- p10 run 122 (2110,2800 -> 2090,2809): the tip was carried (2.429 works) but the left end is still `end_far_beyond_head` (margin -3.188, no reach recorded) in both arms; 2.424's rule (`touches_one_note`) returned nothing for it, so the run stays abstained. The prototype's "0.16 sp" did not reproduce in the binder. Cause not found (read-only lane; the rule needs one read note's head or stem and no other, or an old-path write blocks it).
+- Also bound on one end, still abstained for the other: p4 run 35 (left reach 0.856), p10 run 6 (left reach 0.503; right 1.78 sp, still far).
+- Brahms p0 run 38 (right end `glyph/0/0/11/3/6`, chord outer member): abstained -> written, the +1 slur; a context page nobody has read or judged.
+
+## Reading
+Together the two flags add one real arc to a file in this sample (Brahms p0 context, unjudged) and no arc on the three read plates: the 2.429 tips let 2.424 bind one end of 6 runs, and only run 22 completes, as a duplicate. The "arcs not written" loss (about 360) is not reached by these two.
+
+## Not verified
+Whether the Brahms p0 slur is on the print; the Brahms key-fill OFF/ON difference; why run 122 still refuses; the whole movement; the 3 other pages p11 p16 (2.429's page set).
