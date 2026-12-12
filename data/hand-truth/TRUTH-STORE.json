@@ -11676,6 +11676,46 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 174,
+    "said": "174, I can't read what's before the very first note. It looks like there may be a natural sign or something. It's kind of cut off, so I might need to see more of 174 to give you a good answer. But the notes written in are correct. ... [wider crop sent] For tile 174, it's very hard to see, and there's nothing distinguishable about it, but my brain knows that if there's something there, it has to be a natural sign. Making those 3 notes be naturals. Does that fit into what's happening musically, contextually around it? ... [shown: B-flat makes a B-flat seventh over the C going to E-flat in bar 36; the crop shows clean paper before the first note] Record it that way Bb",
+    "sheets": "round2 bcbdba8c0"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "35",
+    "cell": 1,
+    "cell_box_page_px": [
+     628.0,
+     3022.0,
+     758.0,
+     3247.6
+    ],
+    "staff": 7,
+    "staff_name": "Violin I",
+    "system": 1
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 175,
     "said": "175 is correct.",
     "sheets": "round2 bcbdba8c0"
@@ -108354,7 +108394,7 @@
    "pages": 5
   },
   "Litolff": {
-   "bars_content_judged": 350,
+   "bars_content_judged": 351,
    "bars_every_mark": 0,
    "bars_labelled_not_swept": 73,
    "bars_some_kinds": {

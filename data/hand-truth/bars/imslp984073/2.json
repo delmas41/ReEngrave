@@ -10221,6 +10221,41 @@
    "place": {
     "system": 1,
     "staff": 7,
+    "cell": 1,
+    "bar": "35",
+    "staff_name": "Violin I",
+    "cell_box_page_px": [
+     628.0,
+     3022.0,
+     758.0,
+     3247.6
+    ]
+   },
+   "events": "Bb4/8*3 D5/8",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 174,
+    "said": "174, I can't read what's before the very first note. It looks like there may be a natural sign or something. It's kind of cut off, so I might need to see more of 174 to give you a good answer. But the notes written in are correct. ... [wider crop sent] For tile 174, it's very hard to see, and there's nothing distinguishable about it, but my brain knows that if there's something there, it has to be a natural sign. Making those 3 notes be naturals. Does that fit into what's happening musically, contextually around it? ... [shown: B-flat makes a B-flat seventh over the C going to E-flat in bar 36; the crop shows clean paper before the first note] Record it that way Bb"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
     "cell": 2,
     "bar": "36",
     "staff_name": "Violin I",
