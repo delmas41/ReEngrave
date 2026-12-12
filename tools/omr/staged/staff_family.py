@@ -125,6 +125,36 @@ def families_from_rows(instrument: Dict[str, Any], slot: Dict[str, Any], clef: D
     return out
 
 
+def family_on_log(log: Any, staff: Any) -> Tuple[Dict[str, Any], List[str]]:
+    """EVALUATE's reading (ROADMAP 2.447), from the live `record.Log`: `decide` for ONE staff subject, and the ids of the verdicts it read (a
+    rule declares them for `run_over`). The same inputs ADJUDICATE's `stem_value._staff_family` reads: the staff's own `Q.INSTRUMENT`, else the
+    staves of its decided `Q.SLOT_INDEX` that are named, with their clefs."""
+    from .record import Kind, Q, Scope
+    used: List[str] = []
+
+    def standing(q, sub):
+        v = log.verdict(q, sub)
+        if v is not None:
+            used.append(v.id)
+        return v
+    name = _name_of(standing(Q.INSTRUMENT, staff))
+    if name:
+        return decide(name, None, None, ()), used
+    slot = _int_value(standing(Q.SLOT_INDEX, staff))
+    clef = _str_value(standing(Q.CLEF, staff))
+    if slot is None:
+        return decide(None, clef, None, ()), used
+    mates = []
+    for sv in log.verdicts(Q.SLOT_INDEX, staff.at(Kind.DOCUMENT), scope=Scope.SELF_AND_DESCENDANTS):
+        if sv.subject == staff or _int_value(log.verdict(Q.SLOT_INDEX, sv.subject)) != slot:
+            continue
+        n = _name_of(log.verdict(Q.INSTRUMENT, sv.subject))
+        if n:
+            used.append(sv.id)
+            mates.append((sv.subject.to_key(), n, _str_value(log.verdict(Q.CLEF, sv.subject))))
+    return decide(None, clef, slot, mates), used
+
+
 def families_of_record(rec: Any, staves: Iterable[str]) -> Dict[str, Dict[str, Any]]:
     """EXPORT's reading, from the finished record (`export.Record`)."""
     from .record import Q

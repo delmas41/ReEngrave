@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 296 flag predicates; 29 record calls this map cannot resolve.
+Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 297 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -837,6 +837,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
 - `clef` read by tools: `staff_family.py:families_of_record`
+- `clef` read only OFF by default: `staff_family.py:family_on_log`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -940,7 +941,7 @@ Which edition and movement this is; scanned or engraved.
 - `duration` read by EVALUATE: `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_group_length`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads`, `consequences.py:_white_guess_settled_by_the_stem`, `consequences.py:reconcile_chord_duration`, `consequences.py:reconcile_duration`, `consequences.py:share_stem_value`, `consequences.py:size_head_ink_rest`, `consequences.py:size_measure_rest`, `consequences.py:size_reinstated_rest`, `consequences.py:size_unboxed_rest`
 - `duration` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`
 - `duration` read by EXPORT: `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_from_written_events`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
-- `duration` read only OFF by default: `consequences.py:_left_the_bar`
+- `duration` read only OFF by default: `consequences.py:_left_the_bar`, `consequences.py:_read_duration`
 - `duration` belongs to: `--mark beam`, `--mark flag`
 
 ### `dynamic` (Q.DYNAMIC) -- LIVE
@@ -1234,6 +1235,7 @@ Which edition and movement this is; scanned or engraved.
 - `instrument` read by EVALUATE: `rule name_part`
 - `instrument` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names`
 - `instrument` read by tools: `staff_family.py:families_of_record`
+- `instrument` read only OFF by default: `staff_family.py:family_on_log`
 - `instrument` belongs to: `--mark instrument`
 
 ### `key_change` (Q.KEY_CHANGE) -- LIVE
@@ -1541,7 +1543,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_staff_position` read by EVALUATE: `consequences.py:restate_pitch`
 - `notehead_staff_position` read by INFER: `infer rule carry_clef_past_unread_mark`
 - `notehead_staff_position` read by EXPORT: `export.py:_settle_folded_pitches`, `export.py:_step_of`, `export.py:_tie_end_unsure`
-- `notehead_staff_position` read only OFF by default: `export.py:_pair_arcs`
+- `notehead_staff_position` read only OFF by default: `consequences.py:_staff_step`, `export.py:_pair_arcs`
 - `notehead_staff_position` belongs to: `--mark notehead`
 
 ### `notehead_stem_cross_ink` (Q.NOTEHEAD_STEM_CROSS_INK) -- LIVE
@@ -1777,6 +1779,7 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:build`
 - `slot_index` read by tools: `staff_family.py:families_of_record`
+- `slot_index` read only OFF by default: `staff_family.py:family_on_log`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE
@@ -1885,6 +1888,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem_value` decided by: ADJUDICATE `adjudicators/stem_value.py:adjudicate_stem_value`
 - `stem_value` read by EVALUATE: `consequences.py:share_stem_value`, `rule share_stem_value`
 - `stem_value` read by EXPORT: `export.py:_stem_facts_of`
+- `stem_value` read only OFF by default: `consequences.py:_dot_read_by_its_second_box`
 - `stem_value` belongs to: `--mark stem`
 
 ### `stroke` (Q.STROKE) -- LIVE
