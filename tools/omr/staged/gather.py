@@ -16482,6 +16482,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                     # it takes no ink; `area` is the body, for a tile only
                     near.append({"x0": float(mb[0]), "family": "F", "why": "f_body_no_dots", "box": None, "area": list(mb),
                                  "body_score": bs["match"]["score"]})
+            if CP.from_ink_enabled():
+                _clef_f_from_ink(ink, lines, sp, x_head0, x_hi, templates, found, near, held)
             # (b): a `clef*` box too small to be a clef-sized claim is still ink that may be a clef (Litolff Vc bar 411: a 0.7 sp
             # `clefF` box on a real bass clef)
             for k in order:
@@ -16596,6 +16598,36 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                         shape={k: n.get(k) for k in ("bar_width_spaces", "bar_run_spaces", "bowl_fill_upper", "bowl_fill_lower",
                                                      "bowl_asymmetry", "g_shape") if k in n} or None)
     _gather_clef_header_by_ink(log, pws, cells_of, local, detections, ink, binary, p, stroke_cells)
+
+
+def _clef_f_from_ink(ink: Any, lines: Sequence[float], sp: float, x0: float, x1: float, templates: Sequence[Dict[str, Any]],
+                     found: List[Dict[str, Any]], near: List[Dict[str, Any]], held: Sequence[Sequence[float]] = ()) -> None:
+    """ROADMAP 2.453 (`OMR_CLEF_CHANGE_FROM_INK`, default OFF): an F clef printed inside the line, read from its OWN INK wherever the
+    detector drew no box (Brahms: 5 bass clefs with no box and no candidate) or a box whose dot fill came out near its cut (2): the page's
+    own F body laid along the staff (`clef_pagewide.f_joint_scan`) and, where it fits, its two dots where that body puts them, no stem
+    through it, no G's or C's ink (`f_joint_read`). Read plain -> one READ claim in `found` (the near-misses at the same place then stand
+    on a read clef and stop nothing); passed near its cuts -> a STRONG candidate in `near`; refused -> nothing (the ink is no clef).
+    Never on a clef already found here (a box or the no-box reader read it first). STAGED GATHER; measures and files nothing itself."""
+    from . import claims as CL
+    from . import clef_pagewide as CP
+    if not templates:
+        return
+    prepared = CP.f_joint_prepare(templates, sp)
+    for fit in CP.f_joint_scan(ink, lines, sp, x0, x1, prepared):
+        if any(CL.overlaps(f["area"], fit["box"]) for f in found) or any(_overlap_share(fit["box"], h) >= 0.3 for h in held):
+            continue                                       # a reading of this ink stands, or a key / meter / column owns it
+        got = CP.f_joint_read(ink, lines, sp, fit)
+        if not got["passed"]:
+            continue                                       # a never broken (a stem, a G's or C's ink, no dots): no clef, no candidate
+        if got["plain"]:
+            found.append({"area": CP.f_claim_area(got, fit["box"], sp), "family": "F", "kind": "bass", "line": 4, "residual": None,
+                          "witnesses": ["f_body_template", "f_dot_places"],
+                          "shape": {"body_score": fit["score"], "cover": fit["cover"], "paper_ink": fit["paper_ink"],
+                                    "scale": fit["scale"], "dots": got.get("dots"), "longest_upright": got.get("longest_upright")},
+                          "box": None})
+        else:
+            near.append({"x0": float(fit["box"][0]), "family": "F", "why": "f_body_and_dots_near_cut", "box": None,
+                         "body_score": fit["score"], "strong": True, "area": list(fit["box"])})
 
 
 def _gather_clef_header_by_ink(log: Log, pws: Any, cells_of: Dict[int, Dict[int, Any]], local: Dict[int, Tuple[int, int]],
