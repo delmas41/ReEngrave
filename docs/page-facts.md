@@ -99,7 +99,7 @@ machine-readable form.
   scope: general; ROADMAP 2.419): a beam's thickness differs from a staff line's; a staff line runs the whole width
   of the staff, so when reading beams the line may be taken out (its own thickness only) and what is left is beam ink;
   a beam has stems joined to it at its ends, front and back, at the edge of its thickness. Where a beam lies ON a staff
-  line, the ink thicker than the line is the beam's. (Thickness separating one beam from two is the entry above.)
+  line, the ink thicker than the line is the beam's. Where a beam lies along a staff line, the beam is taken to lie on top of the line; the overlapping ink is the line's AND the beam's, and it counts in the beam's own thickness (Sean, 2026-12-11, *C. Engravers donut either way but it is assumed that the beam is on top of the staff son any ink that overlaps belongs to both but is necesarry for the beam.*; scope: general; ROADMAP 2.430/2.433). (Thickness separating one beam from two is the entry above.)
 - **Heads sharing one stem** (Sean, 2026-10-17: two heads that disagree "can't
   be decided"; scope: woodwinds and brass since 2026-11-21 -- on strings different lengths together are real print, see the stem line below; ROADMAP 2.165): two that disagree leave the
   value UNDECIDED; with three or more, one dissenter makes the value GUESSED
