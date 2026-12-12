@@ -1674,6 +1674,111 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             print(f"  gather dyad heads {cell_key}: {n_filed} box(es) of {len(kept)} candidate(s)")
 
 
+def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
+                            progress: bool = False, pws: Any = None) -> None:
+    """ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, default ON; the caller gates). STAGED GATHER; decides nothing.
+
+    A chord's other half notes: beside every head box of a cell (any reader's, after the stem-end and dyad rescues), the hollow rings
+    on the same stem by ink that no head box on the page holds (`stem_end_heads.chord_rings_beside_head`). Each is APPENDED to the
+    cell's `detections` under `READERS.RESCUE_STEM_HEAD` (`source` `chord_head_ring`), the box the ring's ink with its rim, the class
+    the hollow head of its staff position, the score the rescue floor -- the ink alone read it, so ADJUDICATE holds it GUESSED (blue).
+    A ring on another mark's confident box (an accidental, a dynamic, a clef ...) or standing inside another staff's lines is filed
+    as an abstention with why. Production boxes and every glyph index already filed are unchanged. `stem_end_heads` holds the rule."""
+    from . import head_ink
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None:
+        return
+    pages = sorted({c.page_index for c in cells or ()})
+    for p in pages:
+        seen: List[Sequence[float]] = []
+        for c2 in cells:
+            k2 = local.get(c2.staff_index)
+            if c2.page_index != p or k2 is None:
+                continue
+            for d2 in detections.get(R.cell(p, k2[0], k2[1], c2.measure_index).to_key()) or ():
+                if SEH.is_head(d2.smufl_name):
+                    pb = _page_box(c2, d2)
+                    if pb is not None:
+                        seen.append(pb)
+        home_of = _staff_home_finder(pws, cells, local, p)
+        for c in cells:
+            key = local.get(c.staff_index)
+            bbox = getattr(c, "bbox_page_px", None)
+            up = getattr(c, "upscale_factor", None)
+            grid = _cell_grid(c)
+            if c.page_index != p or key is None or grid is None or not bbox or not up:
+                continue
+            sys_idx, st_idx = key
+            cell_sub = R.cell(p, sys_idx, st_idx, c.measure_index)
+            cell_key = cell_sub.to_key()
+            frame = frame_cell(c.measure_index)
+            existing = list(detections.get(cell_key) or [])
+            anchors = [(j, d) for j, d in enumerate(existing) if SEH.is_head(d.smufl_name)]
+            if not anchors:
+                continue
+            up = float(up)
+            sp_page = 2.0 * grid[1] / up
+            foreign = [pb for pb in (_page_box(c, d) for d in existing if head_ink.is_foreign_class(d.smufl_name)) if pb is not None]
+            others = [(pb, str(d.smufl_name)) for pb, d in ((_page_box(c, d), d) for d in existing)
+                      if pb is not None and str(d.smufl_name).startswith(SEH._OTHER_FAMILY_PREFIXES)
+                      and float(d.confidence) >= SEH.CLAIM_FLOOR]
+            lst = detections.get(cell_key)
+            if lst is None:
+                lst = []
+                detections[cell_key] = lst
+            n_filed = 0
+            for j, a in anchors:
+                ab = _page_box(c, a)
+                if ab is None:
+                    continue
+                for ring in SEH.chord_rings_beside_head(page_binary, ab, sp_page, seen, foreign, head_interior_white, notehead_ink_under):
+                    rx0, ry0, rx1, ry1 = ring["rim_box"]
+                    why = None
+                    claim = next((n for ob, n in others if SEH.same_ink(ring["trimmed"], ob)), None)
+                    if claim is not None:
+                        why = "claimed_by:" + claim
+                    elif home_of((rx0 + rx1) / 2.0, (ry0 + ry1) / 2.0, c) is not None:
+                        why = "on_another_staff"
+                    elif not (bbox[0] <= (rx0 + rx1) / 2.0 <= bbox[2]):
+                        why = "outside_its_cell"
+                    if why is not None:
+                        log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                    why="chord_ring:" + why, ink_trimmed=ring["trimmed"],
+                                    anchor_glyph=R.glyph(p, sys_idx, st_idx, c.measure_index, j).to_key())
+                        continue
+                    cx0, cy0, cx1, cy1 = (rx0 - bbox[0]) * up, (ry0 - bbox[1]) * up, (rx1 - bbox[0]) * up, (ry1 - bbox[1]) * up
+                    name = SEH.ink_head_class("hollow", (cy0 + cy1) / 2.0, grid[0], grid[1])
+                    nd = SymbolDetection(cell=c, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
+                                         y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
+                                         height_canonical=int(round(cy1 - cy0)), confidence=SEH.FLOOR)
+                    g = R.glyph(p, sys_idx, st_idx, c.measure_index, len(lst))
+                    box_detail: Dict[str, Any] = {
+                        "category": "notehead", "source": SEH.CHORD_RING_SOURCE, "read_from": "page_ink",
+                        "anchor_glyph": R.glyph(p, sys_idx, st_idx, c.measure_index, j).to_key(), "anchor_class": str(a.smufl_name),
+                        "ink_trimmed": ring["trimmed"], "ink_rim_box": ring["rim_box"], "ink_fill": ring["value"],
+                        "ink_extent_sp": ring.get("extent_sp"), "ink_slit": ring.get("slit"),
+                        "white": {k: (round(v, 2) if isinstance(v, float) else v) for k, v in ring["white"].items()},
+                        "stem": ring["stem"]}
+                    page_box = _page_box(c, nd)
+                    if page_box is not None:
+                        px0, py0, px1, py1 = page_box
+                        box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0,
+                                          y_center_page=(py0 + py1) / 2.0)
+                    log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                                reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+                    log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                                score=float(nd.confidence))
+                    log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                                score=float(nd.confidence))
+                    lst.append(nd)
+                    seen.append(ring["rim_box"])
+                    n_filed += 1
+            if progress and n_filed:
+                print(f"  gather chord head rings {cell_key}: {n_filed} box(es)")
+
+
 def _staff_home_finder(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], p: int) -> Any:
     """Round 2 (lane-stem-end-head): `home_of(x, y, c)` -> the cell of page `p` whose STAFF LINES stand around the page point (its top
     line to its bottom line, half a space of slack: a head in the top or bottom space) and whose x span holds it, when that is NOT the
@@ -18441,6 +18546,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import dyad_head_rescue as _DHR
         if detector is not None and _DHR.enabled():
             gather_dyad_head_rescue(log, cells, local, detections, detector=detector, imgsz=imgsz, progress=progress, pws=pws)
+
+        # ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, default ON): a chord's other half notes, by their ring on a boxed head's stem. AFTER
+        # both rescues (their boxes count as seen), BEFORE every `detections` walker, for the rescue's reason: a kept box is appended in place.
+        if _SEH.chord_rings_enabled():
+            gather_chord_head_rings(log, cells, local, detections, progress=progress, pws=pws)
 
         # ⚠️ ROADMAP 2.114 (flag `OMR_SECOND_HOLLOW_DETECTOR`, default OFF, allow-list; landed OFF 2026-10-14). After the rescue, BEFORE every reader that walks `detections`.
         # No parameter: the flag alone builds the detector (`second_hollow.default_detector`), so the CLI, the web app and the tests

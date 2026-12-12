@@ -42,12 +42,12 @@
   "file": "data/hand-truth/pages/imslp317803/0.json"
  },
  "master": {
-  "built_commit": "269d5177aae690f4a03cc63f9aea36ac60087404",
+  "built_commit": "b51ac39230dfc3a4105f74f2da6345acdf98c782",
   "dir": "be40c09fbd9f55f0-dpi600",
   "dpi": 600,
   "page_geometry_hash": "74249d00119fd8b532520761cb5c5f7cfe919ed07b31acb201ce253d7224a4bd",
   "pdf_sha256": "be40c09fbd9f55f0d0c923ee34e1583223fba2cd0065370c6bc879c9071f026b",
-  "version": "cm-3ccd049d7c3c"
+  "version": "cm-bad6cea6a06b"
  },
  "pdf_name": "brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
  "pdf_page_index": 0,
