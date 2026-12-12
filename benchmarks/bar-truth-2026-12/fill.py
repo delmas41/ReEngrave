@@ -32,7 +32,7 @@ def parse_file(path) -> Dict[Tuple[int, int], dict]:
         line = raw.rstrip("\n")
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        m = re.match(r"\[(\d+) (.+)\]", line.strip())
+        m = re.match(r"\[(\d+) ([^\]]+)\]", line.strip())
         if m:
             staff = int(m.group(1))
             continue

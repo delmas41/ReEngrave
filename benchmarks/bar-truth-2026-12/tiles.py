@@ -404,9 +404,12 @@ def main() -> int:
                                             "answered (tile numbers unchanged)")
     ap.add_argument("--round", default="", help="a name for this round of sheets, e.g. round2")
     ap.add_argument("--title", help="what the page is, for the sheet header, e.g. 'Beethoven 5, Litolff, page 3 (bars 49-80)'")
-    ap.add_argument("--staff-names", help="comma-separated staff names, top to bottom (default: the export's part names)")
+    ap.add_argument("--staff-names", help="comma-separated staff names, top to bottom; systems separated by ';' when "
+                                          "they differ (default: the export's part names)")
     ap.add_argument("--draft", help="write the program's reading of every staff-bar in the filled grammar to this "
                                     "file (a draft to fill from) and stop")
+    ap.add_argument("--bar-offset", type=int, default=0, help="printed bar = the export's measure number + this "
+                                                                 "(the export numbers from its first context page)")
     ap.add_argument("--batch", type=int, default=4, help="sheets per batch sent to Sean (Sean 2026-12-12: no more than four)")
     a = ap.parse_args()
     filled = F.parse_file(a.filled) if a.filled else None
@@ -455,39 +458,41 @@ def main() -> int:
             if part is None:      # a staff of rests only: the part of the same staff in the other system
                 part = next((parts[(s2, st)] for s2 in systems if (s2, st) in parts), None)
             for c in sorted(k[2] for k in cells if k[0] == s and k[1] == st):
-                bar = meas.get((s, c))
-                xml, m = mini_score(root, part, bar) if part and bar else (None, None)
+                xbar = meas.get((s, c))
+                bar = str(int(xbar) + a.bar_offset) if xbar else None
+                xml, m = mini_score(root, part, xbar) if part and xbar else (None, None)
                 text, flags = bar_text(m) if m is not None else ("nothing written for this bar", {"blue": 0, "red": 1, "words": []})
                 if a.staff_names:
-                    sname = [x.strip() for x in a.staff_names.split(",")][st]
+                    per_sys = a.staff_names.split(";")
+                    sname = [x.strip() for x in per_sys[min(s, len(per_sys) - 1)].split(",")][st]
                 elif a.plate == "litolff" and a.page == 2:
                     sname = STAFF_NAMES_LITOLFF_P2[st]
                 else:
                     sname = names.get(part, "staff %d" % st)
                 e_ = dict(edition=EDITION.get(a.plate), plate=a.plate, pdf_page_index=a.page, system=s,
                           staff=st, cell=c, cell_box_page_px=cells[(s, st, c)], part=part,
-                          part_name=names.get(part), staff_name=sname, bar=bar, ours_text=text,
+                          part_name=names.get(part), staff_name=sname, bar=bar, export_bar=xbar, ours_text=text,
                           ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml)
                 if filled is not None:
-                    e_.update(filled_entry(root, part, bar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1))))
+                    e_.update(filled_entry(root, part, xbar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1))))
                 entries.append(e_)
     if a.draft:
         lines = ["# %s: the PROGRAM's reading of every staff-bar (draft; grammar in filled/litolff-p2.txt header)."
                  % (a.title or stem), "# Provenance: %s" % (read / (stem + ".provenance.json")), ""]
-        by_staff: Dict[int, List[dict]] = {}
+        by_staff: Dict[tuple, List[dict]] = {}
         for e in entries:
-            by_staff.setdefault(e["staff"], []).append(e)
-        for st in sorted(by_staff):
-            lines.append("[%d %s]" % (st, by_staff[st][0]["staff_name"]))
-            for e in sorted(by_staff[st], key=lambda e: int(e["bar"])):
+            by_staff.setdefault((e["system"], e["staff"]), []).append(e)
+        for sst in sorted(by_staff):
+            lines.append("[%d %s]   # system %d, staff %d" % (sst[1], by_staff[sst][0]["staff_name"], sst[0], sst[1]))
+            for e in sorted(by_staff[sst], key=lambda e: int(e["bar"])):
                 pa = e["part"]
                 pm = None
-                if pa and e["bar"]:
+                if pa and e["export_bar"]:
                     p_ = [x for x in root.findall("part") if x.get("id") == pa]
-                    mm = [x for x in p_[0].findall("measure") if x.get("number") == e["bar"]] if p_ else []
+                    mm = [x for x in p_[0].findall("measure") if x.get("number") == e["export_bar"]] if p_ else []
                     pm = mm[0] if mm else None
                 ev = F.voices_text(F.program_events(pm)) if pm is not None else "?"
-                mk = " ".join("%s@%g" % x for x in F.program_marks(pm, _divisions(root, pa, e["bar"]))) if pm is not None else ""
+                mk = " ".join("%s@%g" % x for x in F.program_marks(pm, _divisions(root, pa, e["export_bar"]))) if pm is not None else ""
                 lines.append("%s: %s%s" % (e["bar"], ev, ("  {%s}" % mk) if mk else ""))
             lines.append("")
         pathlib.Path(a.draft).write_text("\n".join(lines))

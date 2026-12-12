@@ -224,13 +224,14 @@ def main() -> int:
             pl = b["place"]
             t = by_place[(pl["system"], pl["staff"], pl["cell"])]
             tv = F.parse_bar(b["events"])
-            prog = program_bar(root, t["part"], t["bar"])
+            xb = t.get("export_bar") or t["bar"]
+            prog = program_bar(root, t["part"], xb)
             place = "%s bar %s" % (t["staff_name"], t["bar"])
             tmarks = [k for k, _ in F.parse_marks(b.get("marks") or "")]
             marks_judged = "marks" in (b.get("kinds_complete") or [])
             if name == "program":
                 score_bar(tv, prog, place, out, wrong)
-                pm = program_measure(root, t["part"], t["bar"])
+                pm = program_measure(root, t["part"], xb)
                 if marks_judged:
                     score_marks(tmarks, [k for k, _ in F.program_marks(pm, 1)] if pm is not None else [], place, out, wrong)
                 continue
