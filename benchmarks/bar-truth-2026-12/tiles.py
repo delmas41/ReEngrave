@@ -351,7 +351,7 @@ def sheet(tiles: List[Image.Image], header: str, width: int = 1150) -> Image.Ima
 
 
 def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: Optional[ET.Element],
-                 reading: Optional[dict], prev: Optional[dict] = None) -> dict:
+                 reading: Optional[dict], prev: Optional[dict] = None, clef_start: Optional[tuple] = None) -> dict:
     """My filled reading of one bar: its one-bar score (my additions orange), its plain line, and per event
     whether the program wrote it. A bar with no reading line is an error: every bar of the page is filled."""
     if reading is None:
@@ -366,6 +366,13 @@ def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: O
             attrs = ET.fromstring(xml0).find("part/measure/attributes")
     if attrs is None:
         raise SystemExit("no attributes in force for part %s bar %s" % (part, bar))
+    if clef_start is not None:     # the clef my reading has in force here (its own clef marks), not the program's
+        attrs = copy.deepcopy(attrs)
+        for c_ in attrs.findall("clef"):
+            attrs.remove(c_)
+        c_ = ET.SubElement(attrs, "clef")
+        ET.SubElement(c_, "sign").text = clef_start[0]
+        ET.SubElement(c_, "line").text = str(clef_start[1])
     m_div = attrs.findtext("divisions") or "1"
     beats, bt = int(attrs.findtext("time/beats") or 2), int(attrs.findtext("time/beat-type") or 4)
     bar_q = beats * 4.0 / bt
@@ -452,6 +459,26 @@ def main() -> int:
             if (s, c) not in meas and known:
                 c0 = min(known, key=lambda k: abs(k - c))
                 meas[(s, c)] = str(known[c0] + (c - c0))
+    # the clef in force at each bar's start, from my reading's own clef marks (a staff with none: the program's)
+    clef_start: Dict[tuple, tuple] = {}
+    if filled is not None:
+        for s in systems:
+            for st in sorted({k[1] for k in cells if k[0] == s}):
+                bars_ = sorted(int(meas[(s, c)]) + a.bar_offset for c in sorted(k[2] for k in cells if k[0] == s and k[1] == st)
+                               if (s, c) in meas)
+                if not any(F.clef_of(k) for b_ in bars_ for k, _ in F.parse_marks((filled.get((st, b_)) or {}).get("marks"))):
+                    continue
+                part0 = parts.get((s, st))
+                x0b = str(bars_[0] - a.bar_offset)
+                xml0, _ = mini_score(root, part0, x0b) if part0 else (None, None)
+                c0e = ET.fromstring(xml0).find("part/measure/attributes/clef") if xml0 else None
+                cur = (c0e.findtext("sign"), int(c0e.findtext("line"))) if c0e is not None else None
+                for b_ in bars_:
+                    if cur:
+                        clef_start[(st, b_)] = cur
+                    for k, _ in sorted(F.parse_marks((filled.get((st, b_)) or {}).get("marks")), key=lambda x: x[1] or 0):
+                        if F.clef_of(k):
+                            cur = F.clef_of(k)
     entries: List[dict] = []
     for s in systems:
         sts = sorted({k[1] for k in cells if k[0] == s})
@@ -476,7 +503,8 @@ def main() -> int:
                           part_name=names.get(part), staff_name=sname, bar=bar, export_bar=xbar, ours_text=text,
                           ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml)
                 if filled is not None:
-                    e_.update(filled_entry(root, part, xbar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1))))
+                    e_.update(filled_entry(root, part, xbar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1)),
+                                                clef_start.get((st, int(bar)))))
                 entries.append(e_)
     if a.draft:
         lines = ["# %s: the PROGRAM's reading of every staff-bar (draft; grammar in filled/litolff-p2.txt header)."

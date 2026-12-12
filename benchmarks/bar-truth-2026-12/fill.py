@@ -544,7 +544,49 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
         if src == "mine":
             el.set("color", MINE)
     need_post = open_slurs > 0
-    marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov) if m_[0] not in ("slur-start", "slur-stop", "staccato")]
+    # hairpins: a wedge from its onset to the next hairpin or dynamic, or the bar's end; clef changes at their place
+    v1_end = max([tt for tt, _ in v1] + [0])
+    starts = sorted({int(round((on or 0.0) * DIV)) for k, on in marks if is_hairpin(k) or k in DYNAMICS})
+    v1_els = [el for el in meas if el.tag in ("note", "backup")]
+    first_backup = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
+    for (k, on), src in zip(marks, mprov):
+        q = int(round((on or 0.0) * DIV))
+        if is_hairpin(k):
+            nxt = next((x for x in starts if x > q), None)
+            start_el = next((el for tt, el in v1 if tt >= q), None)
+            stop_el = next((el for tt, el in v1 if nxt is not None and tt >= nxt), None)
+            if start_el is None:
+                continue
+            d = ET.Element("direction", placement="below")
+            w = ET.SubElement(ET.SubElement(d, "direction-type"), "wedge",
+                              type="crescendo" if "cresc" in k else "diminuendo", number="1")
+            if src == "mine":
+                w.set("color", MINE)
+            meas.insert(list(meas).index(start_el), d)
+            d2 = ET.Element("direction", placement="below")
+            ET.SubElement(ET.SubElement(d2, "direction-type"), "wedge", type="stop", number="1")
+            if stop_el is not None:
+                meas.insert(list(meas).index(stop_el), d2)
+            else:
+                fb = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
+                if fb is None:
+                    meas.append(d2)
+                else:
+                    meas.insert(fb, d2)
+        elif clef_of(k):
+            a_ = ET.Element("attributes")
+            c_ = ET.SubElement(a_, "clef")
+            sign, line = clef_of(k)
+            ET.SubElement(c_, "sign").text = sign
+            ET.SubElement(c_, "line").text = str(line)
+            tgt = next((el for tt, el in v1 if tt >= q), None)
+            if tgt is not None and q > 0:
+                meas.insert(list(meas).index(tgt), a_)
+            elif tgt is None:
+                fb = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
+                meas.append(a_) if fb is None else meas.insert(fb, a_)
+    marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov)
+                  if m_[0] not in ("slur-start", "slur-stop", "staccato") and not is_hairpin(m_[0]) and not clef_of(m_[0])]
     marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
     meas.set("_slur_pre", "1" if need_pre else "")
     meas.set("_slur_post", "1" if need_post else "")
@@ -626,3 +668,21 @@ def voices_text(voices: List[List[dict]]) -> str:
                 run.append([t, 1])
         out.append(" ".join(t if n == 1 else "%s*%d" % (t, n) for t, n in run))
     return " || ".join(out) if out else "?"
+
+
+CLEFS = {"tenor": ("C", 4), "alto": ("C", 3), "bass": ("F", 4), "treble": ("G", 2)}
+
+
+def clef_of(k: str):
+    """'clef-tenor', 'tenor-clef', 'clef-bass' ... -> (sign, line); else None."""
+    k = (k or "").lower()
+    if "clef" not in k:
+        return None
+    for nm, v in CLEFS.items():
+        if nm in k:
+            return v
+    return None
+
+
+def is_hairpin(k: str) -> bool:
+    return "hairpin" in (k or "").lower()
