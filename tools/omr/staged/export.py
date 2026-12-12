@@ -4999,6 +4999,7 @@ def _place_articulations(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, in
 #: ROADMAP 2.452 -- what became of an augmentation dot no note's duration took. Names, in the order they are tried:
 DOT_SAME_INK_CARRIED = "augmentation_same_dot_carried_by_its_other_box"
 DOT_HEAD_NOT_WRITTEN = "augmentation_head_not_written"
+DOT_NOTE_ALREADY_DOTTED = "augmentation_note_already_dotted"
 DOT_UNATTACHED = "augmentation_unattached"
 
 
@@ -5013,8 +5014,11 @@ def _unattached_dot_fate(rec: Record, o: Dict[str, Any], v: Dict[str, Any], used
        file: bookkeeping. Joined by the ink both boxes hold, never by box nearness.
     2. `DOT_HEAD_NOT_WRITTEN`: the note the dot was decided for is not in the file at all (held out, another staff's ghost head,
        a narrowed value). The loss, if any, is the note's, counted where the note is.
-    3. `DOT_UNATTACHED`: neither -- the dot names a note the file holds, and no copy of the dot lengthens anything. The only
-       one of the three that can be a dotted note written plain.
+    3. `DOT_NOTE_ALREADY_DOTTED`: the note it names is written, and its value already carries a dot from another row (a box of
+       the same dot the page-mark step did not join, or a dot shared along its stem).
+    4. `DOT_UNATTACHED`: none of these -- the dot names a note the file holds plain (or names none), and no copy of the dot
+       lengthens anything. The only one that can be a dotted note written plain; 2.452's look found it is also where a flag's
+       curled tip, read as a dot beside an eighth, lands.
     """
     pm = rec.obs(Q.PAGE_MARK, o["subject"])
     for member in ((pm[-1].get("detail") or {}).get("members") or ()) if pm else ():
@@ -5034,6 +5038,9 @@ def _unattached_dot_fate(rec: Record, o: Dict[str, Any], v: Dict[str, Any], used
     head = (v.get("detail") or {}).get("head")
     if head and str(head) not in carriers:
         return DOT_HEAD_NOT_WRITTEN
+    dur = rec.verdict(Q.DURATION, str(head)) if head else None
+    if dur and isinstance(dur.get("value"), dict) and (dur["value"].get("dots") or 0) >= 1:
+        return DOT_NOTE_ALREADY_DOTTED
     return DOT_UNATTACHED
 
 

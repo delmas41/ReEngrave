@@ -34,13 +34,16 @@ HEAD_OF = {"glyph/0/0/0/0/12": "glyph/0/0/1/0/5", "glyph/0/0/1/0/17": "glyph/0/0
            "glyph/0/0/11/0/24": "glyph/0/0/11/0/10", "glyph/0/0/0/0/7": "glyph/0/0/0/0/2", "glyph/0/0/0/0/10": "glyph/0/0/0/0/3"}
 
 
-def _place(attached, written=("glyph/0/0/1/0/5", "glyph/0/0/11/0/10", "glyph/0/0/0/0/2", "glyph/0/0/0/0/3")):
-    """Run the export's dot placement with these dot rows ATTACHED (in some duration's `used`) and these heads written."""
+def _place(attached, written=("glyph/0/0/1/0/5", "glyph/0/0/11/0/10", "glyph/0/0/0/0/2", "glyph/0/0/0/0/3"), dotted=()):
+    """Run the export's dot placement with these dot rows ATTACHED (in some duration's `used`) and these heads written; a head's
+    duration carries a dot where a dot naming it is attached, or where it is listed in `dotted` (dotted by a row not shown here)."""
     ids = {o["subject"]: o["id"] for o in OBS if o["quantity"] == "aug_dot"}
     verdicts = [dict(id="vrd:%d" % n, quantity="dot_role", subject=s, outcome="decided", value="augmentation",
                      reason="right_of_and_level_with_a_head", detail={"head": h}, used=[ids[s]]) for n, (s, h) in enumerate(HEAD_OF.items())]
-    verdicts.append(dict(id="vrd:99", quantity="duration", subject="glyph/0/0/1/0/5", outcome="decided", value={"dots": 1},
-                         used=[ids[s] for s in attached]))
+    for n, h in enumerate(sorted(set(HEAD_OF.values()))):
+        mine = [ids[s] for s in attached if HEAD_OF[s] == h]
+        verdicts.append(dict(id="vrd:9%d" % n, quantity="duration", subject=h, outcome="decided",
+                             value={"dots": 1 if (mine or h in dotted) else 0}, used=mine))
     rec = E.Record({"record": {"observations": OBS, "verdicts": verdicts, "abstentions": []}})
     cell = SimpleNamespace(detections=[dict(category="notehead", glyph=g) for g in written])
     return E._place_dot_role_marks(rec, {"s": SimpleNamespace(cells={"c": cell})})
@@ -69,3 +72,9 @@ def test_no_copy_attached_is_not_carried():
 def test_a_dot_whose_note_is_not_in_the_file():
     r = _place(attached=["glyph/0/0/1/0/17", "glyph/0/0/11/0/15", "glyph/0/0/0/0/7"], written=("glyph/0/0/1/0/5", "glyph/0/0/11/0/10", "glyph/0/0/0/0/2"))
     assert r["dropped"][E.DOT_HEAD_NOT_WRITTEN] == 1          # 0/0/0/0/10 names 0/0/0/0/3, which the file does not hold
+
+
+def test_a_dot_whose_note_is_dotted_by_another_row():
+    """Brahms 5/1/10/7/1 (census): the dot names a note the file writes dotted from another row -- not a plain note."""
+    r = _place(attached=["glyph/0/0/1/0/17", "glyph/0/0/0/0/7", "glyph/0/0/0/0/10"], dotted=("glyph/0/0/11/0/10",))
+    assert r["dropped"] == {E.DOT_SAME_INK_CARRIED: 1, E.DOT_NOTE_ALREADY_DOTTED: 2}

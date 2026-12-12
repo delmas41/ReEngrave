@@ -17,7 +17,8 @@ from tools.omr.preprocessing import render_page
 from tools.omr.staged import lane_report as LR
 
 
-def main(plate, prefixes, out):
+def main(plate, prefixes, out, control=False):
+    """control=True looks at the DOTTED written notes instead: the probe must find their printed dots (rule 7: a control that can fail)."""
     u = LR.PLATES[plate]["unit"]
     pdf = str(LR.LIB / LR.PLATES[plate]["pdf"])
     hosts, dots = [], []
@@ -40,7 +41,7 @@ def main(plate, prefixes, out):
         ink = g < 140
         H, W = ink.shape
         for h in by_page[pg]:
-            if h["dots"]:
+            if bool(h["dots"]) != control:
                 continue
             n_plain += 1
             hb = h["box"]
@@ -95,4 +96,6 @@ def main(plate, prefixes, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:-1], sys.argv[-1])
+    ctl = "--control" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--control"]
+    main(args[0], args[1:-1], args[-1], control=ctl)

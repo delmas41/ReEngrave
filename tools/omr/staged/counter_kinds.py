@@ -193,7 +193,7 @@ _s("articulation_balance", "articulation marks in the log -> written + not writt
    UNSORTED="not_written")
 _s("dot_role_not_placed", "dots (augmentation and staccato) the file did not place, by the fate of the dot's ROLE verdict",
    ROUTE="augmentation_decided_but_unattached augmentation_same_dot_carried_by_its_other_box",
-   UNSORTED="augmentation_head_not_written augmentation_unattached abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
+   UNSORTED="augmentation_head_not_written augmentation_note_already_dotted augmentation_unattached abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
             "staccato_owning_notehead_not_written abstained_no_notehead_or_rest_in_cell abstained_wedge_points_away "
             "abstained_wedge_without_a_head bar_does_not_add_up")
 _s("dot_role_not_placed_total", "sum of dot_role_not_placed: includes augmentation_decided_but_unattached, so it is NOT a count of "
@@ -311,6 +311,7 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
 AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("dot_role_not_placed", "augmentation_same_dot_carried_by_its_other_box"): "2.452 split of augmentation_decided_but_unattached",
     ("dot_role_not_placed", "augmentation_head_not_written"): "2.452 split of augmentation_decided_but_unattached",
+    ("dot_role_not_placed", "augmentation_note_already_dotted"): "2.452 split of augmentation_decided_but_unattached",
     ("dot_role_not_placed", "augmentation_unattached"): "2.452 split of augmentation_decided_but_unattached",
 }
 
