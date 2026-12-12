@@ -29,7 +29,11 @@ from the 10-29 gather, so they differ by what changed between the records, not b
 usage: rank_table.py WORKDIR PLATE BASE_ARM TAG_ARM NPAGES   (reads WORKDIR/PLATE.ARM.rank.json from rank_counts.py; NPAGES = counted pages)
 """
 import json
+import pathlib
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]))
+from tools.omr.staged import counter_kinds as CK      # ROADMAP 2.440: what each export counter counts
 
 # FINDINGS.md "2026-10-29 product ranking" table, quoted (per page, Litolff / Brahms). Not recomputed.
 QUOTED = {
@@ -137,6 +141,15 @@ def main():
     for arm, nm in ((base, "BASE"), (tag, "TAG")):
         sp, raw = specks_of("%s/%s.%s.rank.json" % (work, plate, arm))
         print("%s dots row: %d abstained dot_role_ambiguous, %d of them dot-class boxes under the stroke floor (specks) -> %d counted" % (nm, raw, sp, raw - sp))
+    # ROADMAP 2.440: the export counters this ranking reads, by KIND (counter_kinds.py). ROUTE is bookkeeping and is never a fix-action;
+    # UNSORTED is not yet shown a loss or not -- the dots row above reads one (an abstention, 2.127: ~65 real of 596 Brahms), so it is an UPPER bound.
+    for arm, nm in ((base, "BASE"), (tag, "TAG")):
+        tot = json.load(open("%s/%s.%s.rank.json" % (work, plate, arm)))["totals_over_loaded_pages"]
+        for sec in ("dot_role_not_placed", "arcs_not_written", "notes_not_written"):
+            if isinstance(tot.get(sec), dict):
+                print("%s counter kinds: %s" % (nm, CK.split_line(tot, sec)))
+        print("%s dots row counter %s; red bars %s, unread empty bars %s (print-checked, 2.435)" % (
+            nm, CK.tag("dot_role_not_placed", "abstained_dot_role_ambiguous"), CK.tag("bars_written_red", "bars"), CK.tag("unread_empty_bars", "bars")))
 
 
 if __name__ == "__main__":

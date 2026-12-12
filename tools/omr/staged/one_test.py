@@ -249,7 +249,7 @@ def render(rep: Dict[str, Any]) -> str:
                                                           % (c["differ"], c["stored"])))
                 continue
             L_.append("  arm %s" % lab)
-            L_.append("    file:   " + L.format_counts(m["counts"]) + " | red bars %s -> %s | notes not written %s -> %s"
+            L_.append("    file:   " + L.format_counts(m["counts"]) + " | red bars %s -> %s | notes not written (a sum of reasons, UNSORTED, not lost notes: counter_kinds.py) %s -> %s"
                       % (m["red_bars"][0], m["red_bars"][1], m["notes_not_written"][0], m["notes_not_written"][1]))
             j = m.get("judged")
             if j is not None:

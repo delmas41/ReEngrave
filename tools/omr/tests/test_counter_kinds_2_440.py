@@ -78,3 +78,11 @@ def test_tally_covers_every_counter():
     for r in REPORTS.values():
         t = CK.tally(r)
         assert t["UNLABELLED"] == 0 and sum(t[k] for k in CK.KINDS) == len(CK.report_counters(r))
+
+
+def test_the_readers_print_the_kind_beside_the_number():
+    from tools.omr.staged import regather_report as RR
+    ck = RR.export_side(BRAHMS)["counter_kinds"]
+    assert ck["unlabelled"] == [] and ck["loss"]["unread_empty_bars.bars"] == BRAHMS["unread_empty_bars"]["bars"]
+    assert any(l.startswith("dot_role_not_placed 1945 = ROUTE 1260 + UNSORTED 685") for l in ck["splits"])
+    assert RR.export_side(LITOLFF)["counter_kinds"]["tally"]["UNLABELLED"] == 0

@@ -54,6 +54,8 @@ import xml.etree.ElementTree as ET
 from fractions import Fraction
 from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
+from tools.omr.staged import counter_kinds as _CK     # ROADMAP 2.440
+
 DERIVED_CHECK = False
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SAMPLE_PATH = pathlib.Path(os.environ.get("LANE_REPORT_SAMPLE") or ROOT / "benchmarks" / "lane-report" / "sample.json")  # env: a one-page control (2.189)
@@ -1861,8 +1863,11 @@ def render_text(rep: Dict[str, Any]) -> str:
         L.append("")
         L.append("%s  pages %s  (%d notes+rests OFF, %d ON, %d paired)" % (p, r["pages"], r["hosts"][0], r["hosts"][1], r["paired"]))
         L.append("  file:   " + format_counts(r["counts"]))
-        L.append("  red bars %s -> %s | notes not written %s -> %s"
-                 % (r["red_bars"][0], r["red_bars"][1], r["notes_not_written"][0], r["notes_not_written"][1]))
+        # ROADMAP 2.440: say what each counter counts (counter_kinds.py) -- red bars are a LOSS shown on the print; `notes not written` is a
+        # SUM of reasons (duplicates, another staff's copy, refusals and real misses together), never a count of lost notes
+        L.append("  red bars %s -> %s %s | notes not written (a sum of reasons, %s: NOT lost notes) %s -> %s"
+                 % (r["red_bars"][0], r["red_bars"][1], _CK.tag("bars_written_red", "bars"), _CK.kind_of("notes_not_written_total"),
+                    r["notes_not_written"][0], r["notes_not_written"][1]))
         c = r["control"]
         if c is None:
             L.append("  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED")
