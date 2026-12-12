@@ -7,6 +7,7 @@ do. That is exactly why the design put grouping first.
 
 from __future__ import annotations
 
+import os
 from typing import Dict, List, Optional, Tuple
 
 from ..adjudicate import Checkable, Evidence, Mode, Ruling, decision
@@ -103,6 +104,35 @@ def _is_signature_glyph_class(name: object) -> bool:
     return s.startswith(("clef", "key", "timeSig"))
 
 
+SIGNATURE_SLOT_IS_NO_BAR_ENV = "OMR_SIGNATURE_SLOT_IS_NO_BAR"
+
+
+def signature_slot_is_no_bar_enabled() -> bool:
+    """ROADMAP 2.446: `OMR_SIGNATURE_SLOT_IS_NO_BAR`, default OFF (1/true/yes/on enables). STAGED ADJUDICATE only."""
+    return os.environ.get(SIGNATURE_SLOT_IS_NO_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _is_head_or_rest_class(name: object) -> bool:
+    """A notehead or rest detector class (`notehead*`, `rest*`): the marks a bar of music is made of."""
+    return str(name).startswith(("notehead", "rest"))
+
+
+def _staff_slot_holds_a_sign_and_no_music(staff_rows: List, timesig_values: List) -> bool:
+    """ROADMAP 2.446 (flag `OMR_SIGNATURE_SLOT_IS_NO_BAR`). The rule, as a musician says it: a key, clef or meter change printed at a barline
+    belongs to the bar after it, so a slot after a system's last barline that holds a clef, key or meter sign and no note or rest is not a
+    bar. On one staff: at least one clef/key/meter box, and no notehead or rest box (a notehead box that is a meter digit's own ink, 2.47bc,
+    is the digit). Anything else in the slot -- the end of a tie or slur from the bar before, a beam or the staff's own box clipped at the
+    edge, a cancelling natural boxed as an accidental -- is not music on its own and does not make the slot a bar (2.86: Brahms p11 s1, a
+    double barline then the new key on every staff, voted 1/14 by the old every-box rule). NEVER a slot holding a note or rest box: a short
+    last bar with a courtesy sign after its music stays a bar."""
+    if not any(_is_signature_glyph_class(r.value[0]) for r in staff_rows):
+        return False
+    for r in staff_rows:
+        if _is_head_or_rest_class(r.value[0]) and not _geom.is_timesig_digit_ink(r.value, timesig_values):
+            return False
+    return True
+
+
 def _trailing_cell_signature_vote(
     ev: Evidence, system_sub: Subject, last_cell_index: int,
 ) -> Tuple[int, int]:
@@ -135,14 +165,17 @@ def _trailing_cell_signature_vote(
     for staff_rows in by_staff.values():
         timesig_values = [r.value for r in staff_rows
                            if _is_signature_glyph_class(r.value[0])]
-        staff_is_signature_only = True
-        for r in staff_rows:
-            if _is_signature_glyph_class(r.value[0]):
-                continue
-            if _geom.is_timesig_digit_ink(r.value, timesig_values):
-                continue
-            staff_is_signature_only = False
-            break
+        if signature_slot_is_no_bar_enabled():
+            staff_is_signature_only = _staff_slot_holds_a_sign_and_no_music(staff_rows, timesig_values)
+        else:
+            staff_is_signature_only = True
+            for r in staff_rows:
+                if _is_signature_glyph_class(r.value[0]):
+                    continue
+                if _geom.is_timesig_digit_ink(r.value, timesig_values):
+                    continue
+                staff_is_signature_only = False
+                break
         if staff_is_signature_only:
             n_signature_only += 1
     return n_signature_only, n_total
