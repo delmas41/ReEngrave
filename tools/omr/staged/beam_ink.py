@@ -204,6 +204,22 @@ def slash_rule_enabled() -> bool:
     return os.environ.get(SLASH_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+# ROADMAP 2.423 (Sean 2026-12-10, 2.419: *"beams are unique because they have stems attached to them at the edge of its unique thickness, both in the
+# front and behind"*; page-facts "Beam, flag, slash", Sean 2026-10-09: *"A beam must not only connect to its note but also to another note"*). A BEAM
+# JOINS STEMS: band ink at a stem's tip that is joined by ink to no second stem front and back is not a beam -- a dynamic's letter, a slur crossing the
+# tip, a staff line -- and the tip reads no beam there. Never at a stem's end that stands at a notehead (that end may be the stem's foot: the head's
+# own ink is no reading of the tip, and the reading is left as it was), never on a stroke too short to tell its tip from its foot.
+#: the switch (default ON: unset = ON; 0/false/no/off/empty disables)
+JOINS_ENV = "OMR_BEAM_JOINS_STEMS"
+#: a notehead box (the detector's: where to look) standing within this far of the stem's end marks that end as one that may be the stem's foot. OURS.
+JOINS_HEAD_PAD_SPACES = 0.25
+
+
+def joins_rule_enabled() -> bool:
+    """`OMR_BEAM_JOINS_STEMS` (ROADMAP 2.423), default ON (landed 2026-12-11, Sean "Yes"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(JOINS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
 def enabled() -> bool:
     """`OMR_BEAMS_READ_ON_THE_PAGE` (ROADMAP 2.402), default ON (landed 2026-12-10, Sean "Read one Brahms page then land"; unset = ON, 0/false/no/off/empty disables)."""
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
@@ -241,6 +257,7 @@ class Page:
     floor_px: Optional[float] = None                                    # the thinnest ink that stands as a beam on this page
     line_px: Optional[float] = None                                     # 2.419: the page's staff-line thickness (bare line runs of the render)
     band_boxes: Optional[list] = field(default=None, repr=False)       # 2.407 r6: each band component's slice (`labels`), filled when first asked
+    head_boxes: Optional[List[Sequence[float]]] = field(default=None, repr=False)   # 2.423: the page's notehead boxes (page px x0, y0, x1, y1)
 
 
 def staff_line_thickness(raw: np.ndarray, lines: np.ndarray) -> Optional[float]:
@@ -816,6 +833,7 @@ def _side(page: Page, xs: Sequence[int], tip: int, inward: int, stem_x: float = 
         return out
     from collections import Counter as _C
     outer_label = _C(c[0][2] for c in full).most_common(1)[0][0]
+    out["outer_band"] = int(outer_label)          # 2.423: the band the side's outer level stands on (asked whether it joins stems front and back)
     others = [x for x in band_stems(page, outer_label, inward) if abs(x - stem_x) > 0.5 * page.sp]
     out["outer_joins"] = len(others) + 1
     if not others:
@@ -937,6 +955,38 @@ def _slash_joins_nothing(page: Page, y0: int, y1: int, xs0: int, xs1: int) -> Op
     return free[y0 - ya:y1 - ya, xs0 - xa:xs1 - xa]
 
 
+def _at_a_head(page: Page, x0: float, x1: float, tip: int) -> bool:
+    """ROADMAP 2.423: a notehead box (`page.head_boxes`, the detector's: where to look) stands at this stem end -- within `JOINS_HEAD_PAD_SPACES` of the
+    tip row and of the end's window columns. Such an end may be the stem's FOOT (a chord's heads, a head the side was not read for), so its reading is
+    left as it was. True where the page carries no head boxes (nothing to tell a tip from a foot by: never decide)."""
+    if page.head_boxes is None:
+        return True
+    pad = JOINS_HEAD_PAD_SPACES * page.sp
+    xa, xb = x0 - WINDOW_FAR_SPACES * page.sp, x1 + WINDOW_FAR_SPACES * page.sp
+    return any(b[0] - pad <= xb and b[2] + pad >= xa and b[1] - pad <= tip <= b[3] + pad for b in page.head_boxes)
+
+
+def _not_a_beam(page: Page, x0: float, x1: float, tip: int, inward: int, length_px: Optional[float], sides: Sequence[Dict[str, Any]]
+                ) -> List[Dict[str, Any]]:
+    """ROADMAP 2.423 (flag `OMR_BEAM_JOINS_STEMS`): A BEAM JOINS STEMS. Each side whose outer level stands on a band joined by ink to no second stem
+    front and back (`stems_front_and_back`: 2.419's witness, Sean 2026-12-10) is not a beam -- a dynamic's letter, a slur crossing the tip, a staff
+    line -- and is set to none in place (state "none", why "not_a_beam"). Returns what each such side read before (empty: nothing changed). Never at an
+    end standing at a notehead (`_at_a_head`: it may be the stem's foot), never on a stroke shorter than `OWN_STROKE_MIN_SPACES` (too short to tell its
+    tip from its foot), never where the rule is off."""
+    if not joins_rule_enabled() or not sides or not length_px or length_px < OWN_STROKE_MIN_SPACES * page.sp:
+        return []
+    if _at_a_head(page, x0, x1, tip):
+        return []
+    out = []
+    for s in sides:
+        lab = int(s.get("outer_band") or 0)
+        if lab <= 0 or stems_front_and_back(page, lab, inward):
+            continue
+        out.append({k: s.get(k) for k in ("state", "certain", "possible", "why", "outer_band", "outer_joins", "reach")})
+        s.update(state="none", certain=0, possible=0, why="not_a_beam")
+    return out
+
+
 def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px: Optional[float] = None) -> Dict[str, Any]:
     """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
     `end`: "top" (the tip is the top end: stem up) or "bottom"; `length_px`: the stroke's length (2.419: how far inward its beam may stand short of its
@@ -962,7 +1012,12 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px
         if got is not None:
             tip, L, R = got
             sides = [s for s in (L, R) if s["state"] != "none"]
+    not_beams = _not_a_beam(page, x0, x1, tip, inward, length_px, sides)
+    if not_beams:
+        sides = [s for s in sides if s.get("why") != "not_a_beam"]
     res: Dict[str, Any] = {"tip_y": tip, "tip_walk_sp": round(abs(tip - end_y) / sp, 3), "L": L, "R": R}
+    if not_beams:
+        res["not_a_beam"] = not_beams          # 2.423: what the side(s) read before their band was found to join no stems front and back
     if L.get("short_of_end") or R.get("short_of_end"):
         res["short_of_end_sp"] = (L.get("short_of_end") or R.get("short_of_end"))
     if own is not None:
@@ -1148,6 +1203,19 @@ def letters_in_areas(ink: np.ndarray, areas: Sequence[Sequence[float]]) -> np.nd
     return out & ink
 
 
+def head_boxes(log: Any, sub: Any) -> List[List[float]]:
+    """ROADMAP 2.423: every notehead box the detector drew on the page (`Q.GLYPH_BOX`, category notehead), page px [x0, y0, x1, y1] -- where to look
+    for a stem's foot (`_at_a_head`); a box is never read as ink here."""
+    from .record import Q, Scope
+    out: List[List[float]] = []
+    for r in log.rows(Q.GLYPH_BOX, sub, scope=Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        b = d.get("bbox_page_px")
+        if d.get("category") == "notehead" and isinstance(b, (list, tuple)) and len(b) == 4:
+            out.append([float(v) for v in b])
+    return out
+
+
 def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
     def side(s: Dict[str, Any]) -> Dict[str, Any]:
         return {k: s[k] for k in ("state", "certain", "possible", "share", "runs", "bands", "why", "drift") if k in s}
@@ -1159,6 +1227,8 @@ def _compact(r: Dict[str, Any]) -> Dict[str, Any]:
         out["own_end_sp"] = r["own_end_sp"]                    # 2.407 r4: the stem's own stroke ended this far short of the stroke's end, at its beam
     if r.get("slash_at_tip"):
         out["slash_at_tip"] = r["slash_at_tip"]                # 2.407 r6: a tremolo slash's ink stood at the tip (not_a_beam | touches_a_band)
+    if r.get("not_a_beam"):
+        out["not_a_beam"] = r["not_a_beam"]                    # 2.423: what a side read before its band was found to join no stems front and back
     return out
 
 
@@ -1224,6 +1294,8 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         t0 = measure_page(page, both).get("t") if both else None
         page = prepare(ink, float(page_map.sp), claimed, raw=raw, t=t0, letters=letters, slashes=slashes)
     meas = measure_page(page, both)
+    if joins_rule_enabled():
+        page.head_boxes = head_boxes(log, sub)
     cache: Dict[Tuple[int, int, int, str], Dict[str, Any]] = {}
     bands: Dict[int, List[List[str]]] = {}
     states: Dict[str, int] = {}
