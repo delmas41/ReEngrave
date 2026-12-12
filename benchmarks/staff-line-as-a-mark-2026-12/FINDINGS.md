@@ -85,3 +85,24 @@ count in a beam's thickness only where the beam NEEDS it (thinner than a beam wi
 eighths on 2 pages; "where needed" is today's take-out. Tile: `out/lane-report/2433/A/tiles/tile_04.png`.
 
 Not verified: S1 alone (rows only, nothing reads them; obs ids shift uniformly); cause (2) beyond one case; the full frozen sample.
+
+## ROADMAP 2.433 r2 -- the 80 `no_band_at_tip`, and the line in a beam's thickness only where the beam needs it (STAGED GATHER, built OFF)
+
+Branch `lane-2.433`, merged origin/main 178fa9d51 (Sean's 12-11 beam-thickness ruling: *"Whichever gets us more right answers"*).
+
+**Cause of r1's ~80 (diagnosed off a dump of the beam reader's own inputs, `dev`-style replay, no page read).** A Litolff p4+p10 gather (S1 on) dumped
+every input `gather_beam_ink` takes (canvas, render, earlier claims, S1 lines, stem ends, head boxes); the reader was replayed offline OFF / r1 / r2.
+r1's population reproduces exactly: 80 ends OFF read >= 1 beam that S2 reads `no_band_at_tip`. They are NOT losses: of all 163 ends OFF read a beam
+at (incl. narrowed) that S2 reads clean, OFF's band at the tip lies on the eraser's line rows in 147, and 112 stand at a notehead box (the stem's foot).
+On the print, 12 drawn at random (seed 2433) of the 80: 12/12 show NO beam at that stem end -- OFF read the staff line itself (the row the eraser left,
+or the rows `restore_on_lines` gave back, joined to heads into a long run touching two stems) as a beam; 4 of the 12 are the upright of a treble clef.
+S1 claims the line, so S2 sees paper. Lesson: a reading that changes against OFF is not a loss until the print says so; r1 counted OFF as truth.
+(Tried and dropped: a give-back of the eraser's cut beyond S1's rows and a narrower rule for the earlier claims' share of the line rows -- built on
+one example that the print then showed is a notehead on a line, not a beam.)
+
+**Built (r2).** Sub-switch `OMR_BEAM_LINE_ONLY_WHERE_NEEDED`, read only under S2 (S2 OFF): unset = ON (r2), 0 = r1. The overlapping rows stay both
+marks' -- the beam's claim (`band_ink_runs`, from `Page.band_whole`) holds them -- but count in the beam's THICKNESS only where the beam without them is
+thinner than one beam: today's take-out rule (`line_out_where_not_needed`, factored out of `restore_on_lines`, unchanged OFF) on S1's rows.
+Controls: Sean's two judged "8th" beams that touch a line (L12 6/0/8/0/3, 6/1/9/9) read 1 on r2, open 1-2 on r1 (the control fails on r1);
+bc1-5, 2.419, 2.423 and every judged 2.402 count as before. Offline on L p4+p10: ends changed vs OFF r1 507, r2 306; "read 1 -> open 1-2 or more"
+fall from 89 (r1) to 7 (r2).
