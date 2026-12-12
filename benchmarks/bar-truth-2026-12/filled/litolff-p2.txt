@@ -352,7 +352,7 @@
 
 [10 Cello & Bass]
 17: C4/2 || R
-18: Bn2+Bn3/8*4  {p@0}
+18: Bn2+Bn3/8*4  {p@0 cresc.@0}
 19: C3+C4/4 r/4  {f@0}
 20: Ab2/4 r/4
 21: G2/4 r/4  {fermata@1}

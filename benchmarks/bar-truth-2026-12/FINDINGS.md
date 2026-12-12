@@ -96,3 +96,13 @@ rest, bar 24 over the half, ff in bar 22, a dynamic under the first NOTE when th
 Round 2 (`sheets-round2/`) holds only the bars he has not answered; tile numbers are unchanged. The Fag 18-24 crops
 were unreadable (a clef/key claim on that staff ran across the system); the header strip is now capped at 12 staff
 spaces inside the first bar.
+
+### Round 2, tiles 4-91 (92 bars truth)
+
+59 more bars, 47 of them "correct" as sent. The rest were marks, plus a few ties and slurs: cresc. in bar 18
+on every staff (Tr, Timp, Vl I, Vla were missing it; Timp 18 had a wrong f), the bassoon a2 tie into bar 24 below
+as well as above, arcs between bars in Vl I 17-18 and Vl II 16-17 (my reading draws no slurs yet), and NO
+natural on a note tied over the barline (Vl II 28/32: "it would be carried over from the tie"). Rendering now
+draws ties into and out of each voice separately (above for voice 1, below for voice 2) and prints no accidental
+on a tied-in note. **Open (Sean):** Vl I 21 is a quadruple stop printed with three black heads (quarter) under a
+hollow G (half), one chord. It is recorded as printed; how to encode it is his question.

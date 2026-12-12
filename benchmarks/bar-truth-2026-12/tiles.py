@@ -356,7 +356,7 @@ def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: O
     bad = F.bar_sum_problems(voices, bar_q)
     if bad:
         raise SystemExit("my reading of part %s bar %s does not add up: %s" % (part, bar, "; ".join(bad)))
-    tie_in = F.tied_out(F.parse_bar(prev["events"])) if prev else []
+    tie_in = F.tied_out_by_voice(F.parse_bar(prev["events"])) if prev else {}
     marks = F.parse_marks(reading.get("marks"))
     pm = F.program_marks(m, int(m_div)) if m is not None else []
     mprov = F.marks_provenance(marks, pm)
