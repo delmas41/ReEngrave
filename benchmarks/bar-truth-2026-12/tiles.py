@@ -330,7 +330,7 @@ def sheet(tiles: List[Image.Image], header: str, width: int = 1150) -> Image.Ima
 
 
 def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: Optional[ET.Element],
-                 reading: Optional[dict]) -> dict:
+                 reading: Optional[dict], prev: Optional[dict] = None) -> dict:
     """My filled reading of one bar: its one-bar score (my additions orange), its plain line, and per event
     whether the program wrote it. A bar with no reading line is an error: every bar of the page is filled."""
     if reading is None:
@@ -350,15 +350,12 @@ def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: O
     bad = F.bar_sum_problems(voices, bar_q)
     if bad:
         raise SystemExit("my reading of part %s bar %s does not add up: %s" % (part, bar, "; ".join(bad)))
-    meas = F.measure_xml(attrs, voices, prov, bar_q)
-    score = ET.Element("score-partwise", version="4.0")
-    sp = ET.SubElement(ET.SubElement(score, "part-list"), "score-part", id="P1")
-    ET.SubElement(sp, "part-name").text = ""
-    ET.SubElement(score, "part", id="P1").append(meas)
+    tie_in = F.tied_out(F.parse_bar(prev["events"])) if prev else []
+    xml = F.score_xml(attrs, voices, prov, bar_q, tie_in)
     n_prog = sum(1 for v in prov for x in v if x == "program")
     n_mine = sum(1 for v in prov for x in v if x == "mine")
     n_prog_events = sum(len(v) for v in prog)
-    return dict(_xml=ET.tostring(score, encoding="unicode"), mine_events=reading["events"], mine_ask=reading["ask"],
+    return dict(_xml=xml, mine_events=reading["events"], mine_ask=reading["ask"],
                 mine_text=F.words(voices, prov), mine_events_from_program=n_prog, mine_events_added=n_mine,
                 program_events=n_prog_events,
                 mine_whole_rest_only=bool(len(voices) == 1 and len(voices[0]) == 1 and voices[0][0]["whole"]))
@@ -433,7 +430,7 @@ def main() -> int:
                           part_name=names.get(part), staff_name=sname, bar=bar, ours_text=text,
                           ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml)
                 if filled is not None:
-                    e_.update(filled_entry(root, part, bar, m, filled.get((st, int(bar)))))
+                    e_.update(filled_entry(root, part, bar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1))))
                 entries.append(e_)
     # sending order: every bar with music (system, staff, bar), then the bars we read as one whole rest
     wkey = "mine_whole_rest_only" if filled is not None else "ours_whole_rest_only"

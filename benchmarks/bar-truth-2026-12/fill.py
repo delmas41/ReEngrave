@@ -166,8 +166,11 @@ def key_alters(fifths: int) -> Dict[str, int]:
     return {s: -1 for s in KEY_ORDER_FLAT[:-fifths]}
 
 
-def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]], bar_q: float) -> ET.Element:
-    """A <measure> of my reading, under the attributes in force (divisions replaced by ours)."""
+def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]], bar_q: float,
+                tie_in: Optional[List[str]] = None) -> ET.Element:
+    """A <measure> of my reading, under the attributes in force (divisions replaced by ours). tie_in: pitch names
+    tied INTO this bar from the one before (their first-onset notes get a tie stop)."""
+    tie_in = set(tie_in or [])
     m = ET.Element("measure", number="1")
     a = copy.deepcopy(attrs)
     d = a.find("divisions")
@@ -230,6 +233,9 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                     ET.SubElement(pe, "alter").text = str(p["alter"])
                 ET.SubElement(pe, "octave").text = str(p["octave"])
                 ET.SubElement(n, "duration").text = str(int(round(e["dur_q"] * DIV)))
+                stop = e is v[0] and pname(p["step"], p["octave"], p["alter"]) in tie_in
+                if stop:
+                    ET.SubElement(n, "tie", type="stop")
                 if e["tie"]:
                     ET.SubElement(n, "tie", type="start")
                 ET.SubElement(n, "voice").text = str(vi + 1)
@@ -246,14 +252,76 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 if bm and pi == 0:
                     ET.SubElement(n, "beam", number="1").text = bm
                 nots = None
-                if e["tie"]:
+                if stop or e["tie"]:
                     nots = ET.SubElement(n, "notations")
-                    ET.SubElement(nots, "tied", type="start")
+                    if stop:
+                        ET.SubElement(nots, "tied", type="stop")
+                    if e["tie"]:
+                        ET.SubElement(nots, "tied", type="start")
                 if e["trem"] and pi == 0:
                     nots = nots if nots is not None else ET.SubElement(n, "notations")
                     orn = ET.SubElement(nots, "ornaments")
                     ET.SubElement(orn, "tremolo", type="single").text = "1"
     return m
+
+
+def _hidden(pitches: List[str], tie: str, voice: int = 1) -> List[ET.Element]:
+    out = []
+    for i, nm in enumerate(pitches):
+        step, octv, alt, _ = _pitch(nm)
+        n = ET.Element("note", {"print-object": "no"})
+        if i:
+            ET.SubElement(n, "chord")
+        pe = ET.SubElement(n, "pitch")
+        ET.SubElement(pe, "step").text = step
+        if alt:
+            ET.SubElement(pe, "alter").text = str(alt)
+        ET.SubElement(pe, "octave").text = str(octv)
+        ET.SubElement(n, "duration").text = str(DIV)
+        ET.SubElement(n, "tie", type=tie)
+        ET.SubElement(n, "voice").text = str(voice)
+        ET.SubElement(n, "type").text = "quarter"
+        ET.SubElement(ET.SubElement(n, "notations"), "tied", type=tie)
+        out.append(n)
+    return out
+
+
+def tied_out(voices: List[List[dict]]) -> List[str]:
+    """Pitch names of the bar's last events that are tied over into the next bar."""
+    out = []
+    for v in voices:
+        if v and v[-1]["tie"] and not v[-1]["rest"]:
+            out += [pname(p["step"], p["octave"], p["alter"]) for p in v[-1]["pitches"]]
+    return out
+
+
+def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]], bar_q: float,
+              tie_in: Optional[List[str]] = None) -> str:
+    """A one-part score of the bar. A tie into or out of the bar is drawn the way the page draws it: to a hidden
+    note in a short bar before or after (nothing else is drawn there)."""
+    m = measure_xml(attrs, voices, prov, bar_q, tie_in)
+    ms = [m]
+    if tie_in:
+        a = m.find("attributes")
+        m.remove(a)
+        pre = ET.Element("measure", number="0")
+        pre.append(a)
+        for n in _hidden(sorted(set(tie_in)), "start"):
+            pre.append(n)
+        ms.insert(0, pre)
+    out = tied_out(voices)
+    if out:
+        post = ET.Element("measure", number="2")
+        for n in _hidden(sorted(set(out)), "stop"):
+            post.append(n)
+        ms.append(post)
+    score = ET.Element("score-partwise", version="4.0")
+    sp = ET.SubElement(ET.SubElement(score, "part-list"), "score-part", id="P1")
+    ET.SubElement(sp, "part-name").text = ""
+    part = ET.SubElement(score, "part", id="P1")
+    for x in ms:
+        part.append(x)
+    return ET.tostring(score, encoding="unicode")
 
 
 def ev_words(e: dict) -> str:

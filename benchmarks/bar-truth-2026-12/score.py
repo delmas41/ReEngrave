@@ -32,15 +32,25 @@ _spec.loader.exec_module(F)
 
 
 def items(voices: List[List[dict]]) -> Tuple[list, list]:
-    """(notes, rests) of a bar: notes (onset, pitch, value_q, tie, slash); rests (onset, value_q or 'bar')."""
+    """(notes, rests) of a bar: notes (onset, pitch, value_q, tie, slash); rests (onset, value_q or 'bar').
+    Two voices on ONE head (a2: the same pitch, onset and value) are one note on the page, and two voices' identical
+    rests one rest (Sean 2026-12-12 judged such tiles "correct", sheet 1 tiles 3 and 5)."""
     notes, rests = [], []
+    seen_n, seen_r = set(), set()
     for v in voices:
         for t, e in zip(F.onsets(v), v):
             t = round(t, 4)
             if e["rest"]:
-                rests.append((t, "bar" if e["whole"] else e["dur_q"]))
+                r = (t, "bar" if e["whole"] else e["dur_q"])
+                if r not in seen_r:
+                    seen_r.add(r)
+                    rests.append(r)
                 continue
             for p in e["pitches"]:
+                k = (t, F.pname(p["step"], p["octave"], p["alter"]), e["dur_q"])
+                if k in seen_n:
+                    continue
+                seen_n.add(k)
                 notes.append((t, F.pname(p["step"], p["octave"], p["alter"]), e["dur_q"], e["tie"], e.get("trem", False),
                               e.get("blue", False)))
     return notes, rests

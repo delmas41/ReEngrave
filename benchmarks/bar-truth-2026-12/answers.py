@@ -38,17 +38,20 @@ def _paths(sheet_dir: pathlib.Path):
 
 def add(a) -> int:
     key, af = _paths(pathlib.Path(a.sheet_dir))
+    if a.key:                                 # the answer was given on an EARLIER version of the sheets: its own key
+        key = json.loads(pathlib.Path(a.key).read_text())
     tile = next(t for t in key["tiles"] if t["n"] == a.n)
     said = a.said.strip()
     if a.events:
         events = a.events
-    elif said.lower().strip(" .!") in {s.strip(".") for s in SAME}:
+    elif said.lower().strip(" .!") in {s.strip(".") for s in SAME} and tile.get("mine_events"):
         events = tile["mine_events"]
     else:
         raise SystemExit("tile %d: his answer is not 'same' -- give --events for the bar as he says it is" % a.n)
     F.parse_bar(events)                                       # must parse
-    row = dict(n=a.n, said=said, asked=QUESTION, tile_question=tile.get("mine_ask"), shown=tile.get("mine_events"),
-               events=events, note=a.note, recorded=datetime.date.today().isoformat(),
+    row = dict(n=a.n, sheets=a.sheets, said=said, asked=QUESTION, tile_question=tile.get("mine_ask"),
+               shown=tile.get("mine_events") or tile.get("ours_text"), events=events, note=a.note,
+               interpretation=a.interpretation, recorded=datetime.date.today().isoformat(),
                place=dict(system=tile["system"], staff=tile["staff"], cell=tile["cell"], bar=tile["bar"]))
     af.parent.mkdir(parents=True, exist_ok=True)
     with af.open("a", encoding="utf-8") as f:
@@ -61,16 +64,19 @@ def build(a) -> int:
     key, af = _paths(pathlib.Path(a.sheet_dir))
     rows = [json.loads(l) for l in af.read_text().splitlines() if l.strip()] if af.exists() else []
     last = {}
-    for r in rows:                                            # a later answer on the same tile replaces an earlier one
-        last[r["n"]] = r
+    for r in rows:                                            # a later answer on the same PLACE replaces an earlier one
+        pl = r["place"]
+        last[(pl["system"], pl["staff"], pl["cell"])] = r
     tiles = {t["n"]: t for t in key["tiles"]}
+    by_place = {(t["system"], t["staff"], t["cell"]): t for t in key["tiles"]}
     bars = []
-    for n, r in sorted(last.items()):
-        t = tiles[n]
+    for pk, r in sorted(last.items()):
+        t = by_place[pk]
+        n = r["n"]
         bars.append(dict(place=dict(system=t["system"], staff=t["staff"], cell=t["cell"], bar=t["bar"],
                                     staff_name=t["staff_name"], cell_box_page_px=t["cell_box_page_px"]),
                          events=r["events"], note=r.get("note"), kinds_complete=KINDS,
-                         answer_ref=dict(file=str(af.relative_to(REPO)), n=n, said=r["said"])))
+                         answer_ref=dict(file=str(af.relative_to(REPO)), sheets=r.get("sheets"), n=n, said=r["said"])))
     ed = tiles[next(iter(tiles))]["edition"]
     out = REPO / "data" / "hand-truth" / "bars" / ed / ("%d.json" % key["page"])
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -91,7 +97,10 @@ def main() -> int:
     p.add_argument("--n", type=int, required=True)
     p.add_argument("--said", required=True)
     p.add_argument("--events")
-    p.add_argument("--note")
+    p.add_argument("--note", help="what he said about marks between the notes (dynamics, words, ties across bars)")
+    p.add_argument("--interpretation", help="OUR reading of his words where they could mean two things -- labelled ours")
+    p.add_argument("--key", help="key.json of the sheet version he answered, when not the current one")
+    p.add_argument("--sheets", default="current", help="which sheet version he answered (a commit)")
     p = sub.add_parser("build")
     p.add_argument("--sheet-dir", required=True)
     a = ap.parse_args()

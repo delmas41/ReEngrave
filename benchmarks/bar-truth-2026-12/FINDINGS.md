@@ -70,3 +70,15 @@ against those bars only, WRONG first. **Control (it can fail):** with a stand-in
 scores 0 wrong and the program's export does not; turning one bar of the stand-in into the program's reading (Vl I
 36 E-flat) moves exactly one pitch from my column to its column and one of my 58 additions to wrong. The stand-in
 truth is a control only, kept in scratch, never in `data/`.
+
+### First answers (Sean 2026-12-12, sheet 1 of the FIRST, program-only version, commit 465836a6a)
+
+He answered tiles 1-10 of the first sheet 1 (numbering kept in `key-v1-465836a6a.json`; answers are stored by
+place, so the version does not matter to the truth). 9 bars are truth; tile 4 (Flutes 21, "missing the note you have
+grayed in") is held until he confirms OUR reading of his words: the grey head (the product's blue G6, drawn grey by
+the sheet's colour reduction) is printed and belongs. Two process lessons from his answers:
+- **Ties across a barline were not drawn** on any tile (Verovio draws no tie with one end; tiles 6/7). Fixed: a tie
+  into or out of the bar is drawn to a hidden note in a short bar beside it (`fill.score_xml`).
+- **The sheet's colour reduction turned blue into grey** on the first version; the palette now keeps orange and
+  blue (`answers`/tiles commit). A colour the question depends on is checked on the reduced file.
+- A unison of two voices on one head is one note (tiles 3, 5 "correct"): the scorer counts it once.
