@@ -1346,16 +1346,45 @@ def reading_for(view: Any, side: Optional[str]) -> Optional[Dict[str, Any]]:
     return pb.get("top" if side == "up" else "bottom")
 
 
+def ends_at_its_own_beam(st: Dict[str, Any], by_o: Dict[int, Any]) -> bool:
+    """ROADMAP 2.442: a beam the count read at this stem's tip is a flat stroke one beam thick, long enough to join two stems
+    (`beam_strokes.one_beam_shaped`): the stem ends at its own beam."""
+    from .beam_strokes import one_beam_shaped
+    return any(o in by_o and one_beam_shaped(by_o[o]) for o in st.get("beams") or ())
+
+
+def read_at_its_tip(view: Any, st: Dict[str, Any]) -> bool:
+    """ROADMAP 2.442 (`beam_strokes.stem_ends_at_its_own_beam_enabled`): the stroke `view` (whose page reading the join would take) ends where the stem
+    the count used ends, at its tip side. A stem the count cut at its beam (`beam_strokes._stem_cut_at_its_beam`: the stroke runs on past the beam into a
+    letter) ends inside the stroke, so the stroke's own end reading was read past the stem's tip: not this stem's. A chained stem ends at its far piece's
+    end (the chain only takes a piece that reaches farther), so it passes. No stem box on the count: passes (nothing to compare)."""
+    sb = st.get("stem_box")
+    if view is None or not sb or len(sb) < 4 or st.get("side") not in ("up", "down"):
+        return True
+    bx, by, bw, bh = (float(v) for v in view.box[:4])
+    if st["side"] == "up":
+        return abs(float(sb[1]) - by) <= 0.5
+    return abs(float(sb[1]) + float(sb[3]) - (by + bh)) <= 0.5
+
+
 def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
     """The one beam count (`beam_strokes.beam_count`'s dict) with each stem's count taken from the page reading at its tip, in place of the tip window's
-    stroke walk. A stem whose view carries no reading keeps its count (`page_beam` None); a reading that cannot tell narrows, never answers. Pure."""
+    stroke walk. A stem whose view carries no reading keeps its count (`page_beam` None); a reading that cannot tell narrows, never answers. Pure.
+    2.442 (flag on): where the stem ends at its own beam and the stroke runs on past it, the reading at the stroke's end is not this stem's; the stem
+    keeps the count read at its beam."""
     if got.get("state") == "silent" or not got.get("stems"):
         return got
+    from .beam_strokes import stem_ends_at_its_own_beam_enabled
+    at_tip = stem_ends_at_its_own_beam_enabled()
     per = []
     for st in got["stems"]:
         st = dict(st)
-        rd = reading_for(by_o.get(st.get("stem")), st.get("side"))
-        if rd is None:
+        view = by_o.get(st.get("stem"))
+        rd = reading_for(view, st.get("side"))
+        if rd is not None and at_tip and not read_at_its_tip(view, st) and ends_at_its_own_beam(st, by_o):
+            st["page_beam"] = None
+            st["page_beam_past_the_tip"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}   # 2.442: shown, not taken
+        elif rd is None:
             st["page_beam"] = None
         else:
             st["page_beam"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}

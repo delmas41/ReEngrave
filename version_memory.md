@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.442 landed ON (Sean: "Land it")
+
+- `OMR_STEM_ENDS_AT_ITS_OWN_BEAM` default ON, deny-list form (0/false/no/off/empty disables); STAGED ADJUDICATE `beam_strokes._chain_members` + `beam_ink.join_count`: a stem ends at the outer edge of its own beam; a stroke beyond is another mark's unless its ink meets that beam, and a page reading taken inside a letter past a stem cut at its beam is set aside. Litolff p4/7/12 12 values quarter -> eighth, red bars 71 -> 66, Brahms p18 unchanged, judged right->wrong 0 (`benchmarks/stem-ends-at-its-beam-2026-12/FINDINGS.md`).
+
 ## 2026-12-12 -- ROADMAP 2.441 landed ON (Sean: "All of it")
 
 - `OMR_TWO_HEADS_ON_ONE_STEM` default ON, deny-list form (0/false/no/off/empty disables); STAGED ADJUDICATE `notehead_precision._stacked_head_duplicate_refusal`: two heads a step or more apart on one stem are two notes, a box over a head and its stem is not a second head (cut-off 2.2 sp). Also `judged.duplicate_twins` (no flag): a refused twin box is scored on the note written from its same-ink twin. Measures in `benchmarks/hollow-head-boxed-kept-2026-12/FINDINGS.md`.

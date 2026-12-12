@@ -202,7 +202,7 @@ class TestNeverWrongOnSeansNotes(unittest.TestCase):
     def test_r6_a_stem_is_not_followed_through_a_head_past_its_own_beam(self):
         c = new_count(NOTES["glyph/4/1/2/14/7"])
         self.assertEqual((c["state"], c["certain"]), ("read", 1))
-        with mock.patch.object(BS, "CHAIN_STOPS_AT_A_BEAM", False):
+        with mock.patch.object(BS, "CHAIN_STOPS_AT_A_BEAM", False), mock.patch.dict(os.environ, {"OMR_STEM_ENDS_AT_ITS_OWN_BEAM": "0"}):   # 2.442 ON also stops it
             self.assertEqual(new_count(NOTES["glyph/4/1/2/14/7"])["certain"], 0)            # r5: a quarter
 
     def test_r6_a_beam_fused_with_a_letter_cut_in_pieces_by_the_claim_still_marks_the_note(self):

@@ -65,7 +65,7 @@ def _count(glyph: str, thin_on: bool):
     from tools.omr.staged import beam_strokes as BS
     n = _fx()["notes"][glyph]
     v = _views(n["plate"], "/".join(glyph.split("/")[1:5]))
-    with mock.patch.dict(os.environ, {FLAG_B: "1" if thin_on else "0"}):
+    with mock.patch.dict(os.environ, {FLAG_B: "1" if thin_on else "0", "OMR_STEM_ENDS_AT_ITS_OWN_BEAM": "0"}):  # 2.442 ON would change this pinned count
         return BS.beam_count(v, BS.roles(v, face_join=True, trough=True, one_count=True), n["box"], None)
 
 
