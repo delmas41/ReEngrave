@@ -15,7 +15,7 @@ place where a counter said what it counted, so every lane re-derived it. LESSON:
 * Four kinds. LOSS: shown on the print or in a FINDINGS file (the test refuses a LOSS without `print:`/`findings:`). ROUTE: bookkeeping by its own
   definition (a box a page arc REPLACED, a path RETIRED, a duplicate, a twin) or shown. UNSORTED: not yet shown either way -- an abstention is
   UNSORTED, never ROUTE, because it can hide a real loss (2.127: ~65 of 596 ambiguous dots sit beside a plain head). COUNT (my addition to the
-  briefed three): a population or what the file holds; without it 280 populations would bury the 3 losses.
+  briefed three): a population or what the file holds; without it ~280 populations would bury the 3 losses.
 * Wildcards only for declared families whose members are data (mark kind in `claimed_by:*`, system key, `guessed_by_rule:*`, class names). A new
   REASON in an existing section, or a new section, fails the test (control: `dot_role_not_placed.augmentation_attached_by_ink` and a new section).
 * Counter = `(section, key)` of the report's dict sections; a scalar/list/empty section is `(section, "<self>")`. By that definition the night export
@@ -56,4 +56,4 @@ unproved as a loss -- including every `*_not_written` reason, which is the point
   `detector_role`/`detector_class` only, not the head it names, and `_place_dot_role_marks` is 2.437's. The parts are recorded as numbers with their source
   in `NOTES`. The owning lane should record the named head on the verdict and fold the split into the function (then ROUTE 1,260 becomes four counters).
 * `beams_ambiguous`, `too_narrow`: in `REASON_NOTES` (verdict reasons, not report keys); `duration_narrowed` / `too_narrow` carry them.
-* Nothing relabelled LOSS without a print: 280 UNSORTED counters are the honest backlog; a lane that measures one moves it with its FINDINGS path in `NOTES`.
+* Nothing relabelled LOSS without a print: 254 (Brahms) / 216 (Litolff) UNSORTED counters are the honest backlog; a lane that measures one moves it with its FINDINGS path in `NOTES`.
