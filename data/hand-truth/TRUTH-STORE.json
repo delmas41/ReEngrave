@@ -121,6 +121,45 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "n": 4,
+    "said": "The 4th tile is missing the note you have grayed in. ... [asked: is the grey top note in the print?] Tile 4 is a B natural and a G.",
+    "sheets": "465836a6a"
+   },
+   "edition": "imslp984073",
+   "file": "data/hand-truth/bars/imslp984073/2.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "pdf_page_index": 2,
+   "place": {
+    "bar": "21",
+    "cell": 4,
+    "cell_box_page_px": [
+     979.0,
+     316.0,
+     1081.0,
+     546.0
+    ],
+    "staff": 0,
+    "staff_name": "Flutes",
+    "system": 0
+   },
+   "publisher": "Litolff",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 5,
     "said": "Tile 5 is correct .",
     "sheets": "465836a6a"
@@ -95610,7 +95649,7 @@
    "pages": 5
   },
   "Litolff": {
-   "bars_content_judged": 32,
+   "bars_content_judged": 33,
    "bars_every_mark": 0,
    "bars_labelled_not_swept": 73,
    "bars_some_kinds": {
