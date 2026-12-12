@@ -209,15 +209,15 @@ def slash_rule_enabled() -> bool:
 # JOINS STEMS: band ink at a stem's tip that is joined by ink to no second stem front and back is not a beam -- a dynamic's letter, a slur crossing the
 # tip, a staff line -- and the tip reads no beam there. Never at a stem's end that stands at a notehead (that end may be the stem's foot: the head's
 # own ink is no reading of the tip, and the reading is left as it was), never on a stroke too short to tell its tip from its foot.
-#: the switch (built OFF: unset = OFF; 1/true/yes/on enables)
+#: the switch (default ON: unset = ON; 0/false/no/off/empty disables)
 JOINS_ENV = "OMR_BEAM_JOINS_STEMS"
 #: a notehead box (the detector's: where to look) standing within this far of the stem's end marks that end as one that may be the stem's foot. OURS.
 JOINS_HEAD_PAD_SPACES = 0.25
 
 
 def joins_rule_enabled() -> bool:
-    """`OMR_BEAM_JOINS_STEMS` (ROADMAP 2.423), built OFF (unset = OFF; 1/true/yes/on enables)."""
-    return os.environ.get(JOINS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_BEAM_JOINS_STEMS` (ROADMAP 2.423), default ON (landed 2026-12-11, Sean "Yes"; unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(JOINS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def enabled() -> bool:

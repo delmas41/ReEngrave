@@ -56,9 +56,9 @@ def test_the_fixture_holds_both_kinds():
     assert len(FIXED) >= 5 and len(KEPT) >= 6
 
 
-def test_the_switch_is_built_off(monkeypatch):
+def test_the_switch_is_default_on(monkeypatch):
     monkeypatch.delenv(BI.JOINS_ENV, raising=False)
-    assert not BI.joins_rule_enabled()
+    assert BI.joins_rule_enabled()
     for on in ("1", "true", "yes", "on"):
         monkeypatch.setenv(BI.JOINS_ENV, on)
         assert BI.joins_rule_enabled()
