@@ -139,3 +139,18 @@ it is Sean's question.
 
 Tiles 174 and 251 answered later the same day (Vl I 35 B-flat x3 D, no sign before the first note; Cl 17 a whole
 rest): all 352 bars of the page are Sean's truth. The score above was run on 350; rerun `score.py` for the 352.
+
+## What a filled reading must carry (from Sean's answers on Litolff p2) -- the checklist for the next pages
+
+Sean (2026-12-12): *"I like this process, but I do think that I would prefer no more than four sheets at a time"*:
+sheets now go in batches of four (`tiles.py --batch`, default 4). Before a page is sent, its filled reading carries:
+- **Every rest at its onset**, the opening eighth rest above all (bar 18's missing rest cost three wrong pitches each).
+- **Two players on one staff**: both playing one pitch = a2 unison, two voices `X || X` (stems both ways, ties above
+  and below); one resting = `X || R` (the whole rest hangs below the staff); a chord on one stem = both players.
+- **A string staff that divides** ("Basso" in Vc/Cb 18: cello above, bass below) = two voices.
+- **Accidentals in force**: a natural or sharp printed earlier in the bar holds for the bar; a note tied over the
+  barline carries its accidental with no sign printed; a courtesy accidental is noted.
+- **Marks**: every dynamic (sf is not f; ff is not fff), cresc./dim. words (on EVERY staff of the bar), fermatas
+  (over a rest too), "Basso"/"a2"-type words, slurs and staccato dots, ties into and out of the bar.
+- **Clef changes** at their printed place (Fag tenor clef at the END of bar 35, bass clef again at the end of 37).
+- The program's draft of a page (`tiles.py --draft FILE`) is the starting point; it is never truth.

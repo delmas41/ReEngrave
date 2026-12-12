@@ -177,6 +177,20 @@ def mini_score(root: ET.Element, part_id: str, number: str) -> Tuple[Optional[st
     return ET.tostring(score, encoding="unicode"), target
 
 
+def _divisions(root: ET.Element, part_id: str, number: str) -> int:
+    d = 1
+    for p in root.findall("part"):
+        if p.get("id") != part_id:
+            continue
+        for m in p.findall("measure"):
+            x = m.findtext("attributes/divisions")
+            if x:
+                d = int(x)
+            if m.get("number") == number:
+                break
+    return d
+
+
 def pitch_name(n: ET.Element) -> str:
     p = n.find("pitch")
     if p is None:
@@ -389,6 +403,11 @@ def main() -> int:
     ap.add_argument("--skip-answered", help="answers/<plate>-p<page>.jsonl: sheets hold only the bars he has not "
                                             "answered (tile numbers unchanged)")
     ap.add_argument("--round", default="", help="a name for this round of sheets, e.g. round2")
+    ap.add_argument("--title", help="what the page is, for the sheet header, e.g. 'Beethoven 5, Litolff, page 3 (bars 49-80)'")
+    ap.add_argument("--staff-names", help="comma-separated staff names, top to bottom (default: the export's part names)")
+    ap.add_argument("--draft", help="write the program's reading of every staff-bar in the filled grammar to this "
+                                    "file (a draft to fill from) and stop")
+    ap.add_argument("--batch", type=int, default=4, help="sheets per batch sent to Sean (Sean 2026-12-12: no more than four)")
     a = ap.parse_args()
     filled = F.parse_file(a.filled) if a.filled else None
     out = pathlib.Path(a.out)
@@ -439,7 +458,12 @@ def main() -> int:
                 bar = meas.get((s, c))
                 xml, m = mini_score(root, part, bar) if part and bar else (None, None)
                 text, flags = bar_text(m) if m is not None else ("nothing written for this bar", {"blue": 0, "red": 1, "words": []})
-                sname = STAFF_NAMES_LITOLFF_P2[st] if a.plate == "litolff" and a.page == 2 else names.get(part, "staff %d" % st)
+                if a.staff_names:
+                    sname = [x.strip() for x in a.staff_names.split(",")][st]
+                elif a.plate == "litolff" and a.page == 2:
+                    sname = STAFF_NAMES_LITOLFF_P2[st]
+                else:
+                    sname = names.get(part, "staff %d" % st)
                 e_ = dict(edition=EDITION.get(a.plate), plate=a.plate, pdf_page_index=a.page, system=s,
                           staff=st, cell=c, cell_box_page_px=cells[(s, st, c)], part=part,
                           part_name=names.get(part), staff_name=sname, bar=bar, ours_text=text,
@@ -447,6 +471,28 @@ def main() -> int:
                 if filled is not None:
                     e_.update(filled_entry(root, part, bar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1))))
                 entries.append(e_)
+    if a.draft:
+        lines = ["# %s: the PROGRAM's reading of every staff-bar (draft; grammar in filled/litolff-p2.txt header)."
+                 % (a.title or stem), "# Provenance: %s" % (read / (stem + ".provenance.json")), ""]
+        by_staff: Dict[int, List[dict]] = {}
+        for e in entries:
+            by_staff.setdefault(e["staff"], []).append(e)
+        for st in sorted(by_staff):
+            lines.append("[%d %s]" % (st, by_staff[st][0]["staff_name"]))
+            for e in sorted(by_staff[st], key=lambda e: int(e["bar"])):
+                pa = e["part"]
+                pm = None
+                if pa and e["bar"]:
+                    p_ = [x for x in root.findall("part") if x.get("id") == pa]
+                    mm = [x for x in p_[0].findall("measure") if x.get("number") == e["bar"]] if p_ else []
+                    pm = mm[0] if mm else None
+                ev = F.voices_text(F.program_events(pm)) if pm is not None else "?"
+                mk = " ".join("%s@%g" % x for x in F.program_marks(pm, _divisions(root, pa, e["bar"]))) if pm is not None else ""
+                lines.append("%s: %s%s" % (e["bar"], ev, ("  {%s}" % mk) if mk else ""))
+            lines.append("")
+        pathlib.Path(a.draft).write_text("\n".join(lines))
+        print("draft", len(entries), "staff-bars ->", a.draft)
+        return 0
     # sending order: every bar with music (system, staff, bar), then the bars we read as one whole rest
     wkey = "mine_whole_rest_only" if filled is not None else "ours_whole_rest_only"
     music = [e for e in entries if not e[wkey]]
@@ -461,7 +507,7 @@ def main() -> int:
         else:
             right = Image.new("RGB", (300, 120), "white")
             ImageDraw.Draw(right).text((10, 40), "nothing written", fill=(208, 0, 0), font=font(28))
-        compact = e["ours_whole_rest_only"]
+        compact = e[wkey]    # the sheet it goes on decides its width (tile 251 was built wide and cut off)
         if filled is not None:
             t = tile(num, "%s · bar %s" % (e["staff_name"], e["bar"]), left, right, e["mine_text"],
                      h=190 if compact else 300, width=575 if compact else 1200, label="mine", ask=e.get("mine_ask"))
@@ -487,11 +533,14 @@ def main() -> int:
         sheets.append(("rests", [e["n"] for e in rests[i:i + 24]]))
     sdir = out / ("sheets-" + a.round if a.round else "sheets")
     sdir.mkdir(exist_ok=True)
+    title = a.title or ("Beethoven 5, Litolff, page 2 (bars 17-48)" if a.plate == "litolff" and a.page == 2
+                        else "%s, page %d" % (a.plate.capitalize(), a.page))
+    n_batches = (len(sheets) + a.batch - 1) // a.batch
     for si, (kind, nums) in enumerate(sheets, 1):
         ims = [Image.open(out / "tiles" / ("%03d.png" % n)) for n in nums]
-        head = "%sSheet %d of %d  ·  Beethoven 5, Litolff, page 2 (bars 17-48)  ·  tiles %d-%d" % (
-            (a.round.capitalize() + " · ") if a.round else "", si, len(sheets), nums[0], nums[-1]) \
-            if a.plate == "litolff" else "Sheet %d" % si
+        bi = (si - 1) // a.batch + 1
+        head = "%sBatch %d of %d  ·  sheet %d of %d  ·  %s  ·  tiles %d-%d" % (
+            (a.round.capitalize() + " · ") if a.round else "", bi, n_batches, si, len(sheets), title, nums[0], nums[-1])
         if filled is not None:
             head += "\nRight side: my reading. Black = the program read it; orange = I added or changed it."
         if kind == "rests":
@@ -501,8 +550,11 @@ def main() -> int:
                 for j, x in enumerate(r):
                     c_im.paste(x, (j * 600, 0))
             ims = col
-        sheet(ims, head, width=1200).save(sdir / ("sheet-%02d.png" % si))
-    (out / ("sheets-%s.json" % a.round if a.round else "sheets.json")).write_text(json.dumps([dict(sheet=i, kind=k, tiles=n) for i, (k, n) in enumerate(sheets, 1)], indent=1))
+        bdir = sdir / ("batch-%02d" % bi)
+        bdir.mkdir(exist_ok=True)
+        sheet(ims, head, width=1200).save(bdir / ("sheet-%02d.png" % si))
+    (out / ("sheets-%s.json" % a.round if a.round else "sheets.json")).write_text(json.dumps(
+        [dict(sheet=i, batch=(i - 1) // a.batch + 1, kind=k, tiles=n) for i, (k, n) in enumerate(sheets, 1)], indent=1))
     num = len(key)
     (out / "key.json").write_text(json.dumps(dict(plate=a.plate, page=a.page, read=str(read),
                                                   provenance=json.loads((read / (stem + ".provenance.json")).read_text()),

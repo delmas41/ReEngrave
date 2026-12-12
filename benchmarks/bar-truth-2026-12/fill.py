@@ -520,3 +520,39 @@ def marks_words(marks: List[Tuple[str, Optional[float]]], mprov: List[str]) -> s
         w = "fermata" if k == "fermata" else k
         ws.append(w + (" [added]" if src == "mine" else ""))
     return "marks: " + ", ".join(ws)
+
+
+# ───────────────────────────── the program's bar written in this file's grammar (a draft to fill from) ─────────────
+
+_DUR = {4.0: "1", 2.0: "2", 1.0: "4", 0.5: "8", 0.25: "16", 0.125: "32"}
+
+
+def event_text(e: dict) -> str:
+    if e["rest"] and e["whole"]:
+        return "R"
+    q = e["dur_q"] or 0.0
+    base, dots = q, 0
+    for d in (0, 1, 2):
+        b = q / (2 - 0.5 ** d) if d else q
+        if round(b, 4) in _DUR:
+            base, dots = round(b, 4), d
+            break
+    dur = _DUR.get(base, "?") + "." * dots
+    if e["rest"]:
+        return "r/" + dur
+    ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("" if not p.get("natural") else "") for p in e["pitches"])
+    return ps + "/" + dur + ("~" if e["tie"] else "") + ("*" if e.get("trem") else "")
+
+
+def voices_text(voices: List[List[dict]]) -> str:
+    out = []
+    for v in voices:
+        toks = [event_text(e) for e in v]
+        run = []
+        for t in toks:      # X X X -> X*3 only for plain events (no '*' already)
+            if run and run[-1][0] == t and "*" not in t:
+                run[-1][1] += 1
+            else:
+                run.append([t, 1])
+        out.append(" ".join(t if n == 1 else "%s*%d" % (t, n) for t, n in run))
+    return " || ".join(out) if out else "?"
