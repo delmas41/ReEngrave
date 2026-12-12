@@ -13,7 +13,7 @@ name). FAIL OFF / PASS ON (our crop look at the print, labelled ours): Brahms 4/
 on main), Litolff 4/0/6/0/1+5 (a black head written a half), Litolff 9/0/0/5/7+8 (a hollow head; its chord held unwritten on main).
 NEVER (unchanged OFF and ON): Brahms 3/0/7/0/8 (a flagged black head whose trimmed ink reads a slit; the black box's own first read says
 black), Litolff 9/0/0/2/1 (a hollow head whose black box's first read says black: divided, left as it is), Litolff 15/0/0/0/5 (the head's
-ink unread).
+ink unread), Litolff 6/1/0/10/11 (a black box twinned with a whole box: half or whole is its stem's question).
 """
 from __future__ import annotations
 
@@ -40,7 +40,10 @@ FIXED = [("brahms|cell/4/0/11/5", ("glyph/4/0/11/5/0", "glyph/4/0/11/5/14"), (1.
          ("litolff|cell/9/0/0/5", ("glyph/9/0/0/5/7", "glyph/9/0/0/5/8"), (1.0, 2.0), 2.0)]
 NEVER = [("brahms|cell/3/0/7/0", ("glyph/3/0/7/0/8", "glyph/3/0/7/0/14")),
          ("litolff|cell/9/0/0/2", ("glyph/9/0/0/2/1", "glyph/9/0/0/2/7")),
-         ("litolff|cell/15/0/0/0", ("glyph/15/0/0/0/5", "glyph/15/0/0/0/10"))]
+         ("litolff|cell/15/0/0/0", ("glyph/15/0/0/0/5", "glyph/15/0/0/0/10")),
+         # a black box twinned with a WHOLE box on a stemmed head: half or whole is the stem's question, never the fill's (page read r1
+         # made the black box a whole and moved the chord's value)
+         ("litolff|cell/6/1/0/10", ("glyph/6/1/0/10/11", "glyph/6/1/0/10/5"))]
 
 _CACHE = {}
 

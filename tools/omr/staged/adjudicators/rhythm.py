@@ -2628,7 +2628,8 @@ def _head_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
 # The rule: every twin of the head reads as the class of the twins whose fill the head's ink (`Q.HEAD_INK`, the trimmed head, 2.220) reads.
 # Never: where the head's ink is unread or its readings disagree; where a black box's own first-step fill read (2.148, `Q.NOTEHEAD_INK`
 # interior white) reads the other way (2.220 fix B: a black head 2.148 read is never overturned -- Brahms 3/0/7/0, a flagged black head whose
-# trimmed ink reads a slit); where the agreeing twins name different lengths (a half and a whole box); and never by box class or confidence.
+# trimmed ink reads a slit); where the agreeing twins name different lengths (a half and a whole box); where the hollow twin is a whole box
+# (half or whole is the stem's question, not the fill's: Litolff 6/1/0/10 made a black box on a stem a whole); never by box class or confidence.
 # CONVENTION ASSUMED (ours): a head is black or hollow by its ink alone. WHAT WOULD FALSIFY IT: a head this writes with the other fill.
 # ─────────────────────────────────────────────────────────────────────────────
 TWIN_FILL_ENV = "OMR_TWIN_FILL_FROM_INK"
@@ -2714,6 +2715,8 @@ def _twin_class_from_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
     agree = [(s, c, sc) for s, c, sc in twins if _fill_of_class(c) == fill]
     if len({_beats_of_class(c) for _s, c, _sc in agree}) != 1:
         return None
+    if fill == "hollow" and not str(agree[0][1]).startswith("noteheadHalf"):
+        return None     # a whole box: half or whole is its stem's question, never the fill's (Litolff 6/1/0/10, a black box made a whole)
     best = max(agree, key=lambda t: (t[2], -(t[0].glyph or 0)))
     return {"class": best[1], "fill": fill, "twins": sorted(s.to_key() for s, _c, _sc in twins), "ink": ink, "used": used,
             "rule": TWIN_FILL_RULE}
