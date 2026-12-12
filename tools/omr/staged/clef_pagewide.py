@@ -1497,17 +1497,18 @@ F_JOINT_SHIFT_SPACES = 0.25
 #: the body's PAPER: inside the body's outline (its convex hull) and further than this (staff spaces) from its ink -- the paper inside
 #: the curl and under the ball. A mark touching the clef from outside (a rest's tail, the next note's head) lies mostly outside it
 F_JOINT_NEAR_SPACES = 0.2
-#: the fit's score is the share of the body's ink the page has there, less the share of its paper the page inks. A place below this
-#: is no F clef; at or above it, with the dots and no stem, a STRONG candidate (the clef in force stops; INFER guesses bass, blue)
-F_JOINT_CANDIDATE_SCORE = 0.55
-#: ... and READ (written plain) at this score with both dots at `F_DOT_PLAIN_FILL`. MEASURED (lane 2.453 probe, every staff of Brahms
-#: pp. 0-26 and Litolff pp. 1-16, the page's own templates; FINDINGS): see the lane report for both sides of the cut
+#: the fit's score is the share of the clef's ink (body and dots) the page has there, less the share of its paper the page inks. A place
+#: below this is no F clef; at or above it, with both dots and no stem, a STRONG candidate (the clef in force stops; INFER guesses bass)
+F_JOINT_CANDIDATE_SCORE = 0.62
+#: ... and READ (written plain) at this score with both dots at `F_JOINT_DOT_PLAIN_COVER`. MEASURED (lane 2.453, every staff of Brahms
+#: pp. 0-26 and Litolff pp. 1-16 right of the header, the page's own templates, raw page ink): real F clefs not yet read 0.674-0.809
+#: (the seven Brahms misses, two Brahms end-of-line clefs), F changes already claimed 0.62-1.0; every place that is no clef and passes
+#: the stem and dot nevers <= 0.583 on Brahms, <= 0.61 on Litolff (a dotted half note by a flat, a notehead and its dot). Cuts on two
+#: plates (CLAUDE s4): the read margin above the highest non-clef is 0.04
 F_JOINT_READ_SCORE = 0.65
 #: an F clef has NO STEM: no upright stroke longer than this (staff spaces, the raw ink, lines and all) runs down any column of its
 #: body. MEASURED on Brahms pp. 2-26: the real clefs' longest run 1.4-2.6, a note's stem through a body-like chord 3.0 and more
 F_NO_STEM_SPACES = 2.9
-#: the dots are looked for this close (staff spaces) to where the fitted body's own dots stand
-F_JOINT_DOT_REACH_SPACES = (-0.25, 0.6)
 
 
 def f_joint_prepare(templates: Sequence[Dict[str, Any]], sp: float) -> List[Dict[str, Any]]:
@@ -1593,11 +1594,11 @@ def f_joint_scan(ink: np.ndarray, lines: Sequence[float], sp: float, x0: float, 
 
 def f_joint_read(ink: np.ndarray, lines: Sequence[float], sp: float, fit: Dict[str, Any]) -> Dict[str, Any]:
     """ROADMAP 2.453: an F clef at a body fit (`f_joint_scan`), read as a musician reads it -- the body AND its two dots together:
-      * dot ink in BOTH spaces either side of the fourth line, where the body's own dots stand (`f_dot_places`, `F_JOINT_DOT_REACH_SPACES`);
+      * BOTH dots on the page where the body puts them, each its own share of ink (`f_joint_dot_cover`, `F_JOINT_DOT_COVER`);
       * NEVER over a stem: no upright stroke longer than `F_NO_STEM_SPACES` runs down a column of the body (a chord's or a dotted note's
         heads fill the body and the dot places, their stem does not belong to an F clef);
       * never a G clef's ink (past the staff above AND below: `g_witness`), never on a C clef's two bars (`c_bars`).
-    {passed, plain, why, dots, longest_upright, ...}: READ (plain) at `F_JOINT_READ_SCORE` with both dots at `F_DOT_PLAIN_FILL`, else a
+    {passed, plain, why, dots, longest_upright, ...}: READ (plain) at `F_JOINT_READ_SCORE` with both dots at `F_JOINT_DOT_PLAIN_COVER`, else a
     possible clef (passed, not plain)."""
     b = [float(v) for v in fit["box"]]
     ll = local_lines(ink, lines, sp, b[0])
