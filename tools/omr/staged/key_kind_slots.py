@@ -153,7 +153,7 @@ def fifths_of(res: Dict[str, Any]) -> Optional[int]:
 # ROADMAP 2.428 -- a printed key is READ before it is filled: the signs the detector boxed, read by WHERE they stand
 # ─────────────────────────────────────────────────────────────────────────────
 #
-# Flag `OMR_KEY_READ_BEFORE_FILL` (default OFF; "1"/"true"/"yes"/"on" turns it on). STAGED ADJUDICATE; GATHER rows only read.
+# Flag `OMR_KEY_READ_BEFORE_FILL` (default ON, landed 2026-12-11, Sean "Yes"; unset = ON, 0/false/no/off/empty disables). STAGED ADJUDICATE; GATHER rows only read.
 #
 # CAUSE (benchmarks/key-read-before-fill-2026-12/FINDINGS.md): Litolff prints its three flats crushed together. The detector boxes the first and
 # the LAST and misses the middle one (or boxes two and misses the last), and the stroke reader (2.201) files a crushed flat as a natural.
@@ -184,7 +184,7 @@ _SHARP_CLASSES = ("keySharp", "accidentalSharp")
 
 
 def place_enabled() -> bool:
-    return os.environ.get(ENV_PLACE, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_PLACE, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _stands_at(clef: str, acc: str, k: int, step: float) -> bool:

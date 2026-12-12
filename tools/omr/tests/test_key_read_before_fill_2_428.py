@@ -28,13 +28,13 @@ L_6_0_2 = [_m("keyFlat", 512, 4.97, "keyFlat")]
 L_12_1_3 = [_m("keySharp", 545, 4.69, "accidentalSharp")]
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(K.ENV_PLACE, raising=False)
-    assert not K.place_enabled()
+    assert K.place_enabled()
     for v in ("1", "true", "on"):
         monkeypatch.setenv(K.ENV_PLACE, v)
         assert K.place_enabled()
-    for v in ("0", "", "off"):
+    for v in ("0", "", "off", "false", "no"):
         monkeypatch.setenv(K.ENV_PLACE, v)
         assert not K.place_enabled()
 

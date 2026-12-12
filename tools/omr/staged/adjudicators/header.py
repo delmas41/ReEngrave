@@ -442,7 +442,7 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     space0 = _cell0_space(ev, subject)
     fifths, reason, detail = _marker_run(marks, space0, clef.value)
 
-    # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default OFF): the signs the detector boxed, read by WHERE they stand -- the first is the
+    # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default ON): the signs the detector boxed, read by WHERE they stand -- the first is the
     # key's first sign, a later one is the k-th where it stands k-1 slots right at the k-th sign's step, and the last one names the count
     # (`key_kind_slots.read_by_place`). It only RAISES a one-kind run's count, or reads the kind of a run the boxes' labels left natural / mixed;
     # never lowers, never reads a staff with no box. `key_before_raise` keeps the value before the header-ink / slot raises below, so
@@ -1618,7 +1618,7 @@ def adjudicate_key_signature(ev: Evidence) -> Ruling:
     if checked.value is not None:
         return checked
 
-    # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default OFF): A RAISE STANDS ONLY WHERE THE PAGE'S OTHER PRINTINGS CONFIRM IT. The header-ink
+    # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default ON): A RAISE STANDS ONLY WHERE THE PAGE'S OTHER PRINTINGS CONFIRM IT. The header-ink
     # / slot raise counts the key object's pieces, and since 2.378 stage 4e (the key read before the time signature) a system that prints its
     # meter at the start chains the meter's digits as a 4th and 5th "flat" (Brahms p0 6/8, p1 9/8: three flats read 4-5 on every staff, so the
     # system's own count agrees with them). Where the raised count disagrees with the system or the document, the staff's own boxed signs -- the
