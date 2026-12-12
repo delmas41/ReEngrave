@@ -231,6 +231,16 @@ def from_raw_enabled() -> bool:
     return os.environ.get(RAW_ENV, "").strip().lower() in ("1", "true", "yes", "on") and _SLC.enabled()
 
 
+#: ROADMAP 2.433 r2, a sub-switch of S2 (read only with S2 on): the staff line's overlapping rows count in a beam's thickness only where the beam needs
+#: them. Default ON under S2 (S2 itself is built OFF); 0/false/no/off reads r1's "always" for comparison.
+NEEDED_ENV = "OMR_BEAM_LINE_ONLY_WHERE_NEEDED"
+
+
+def only_where_needed_enabled() -> bool:
+    """`OMR_BEAM_LINE_ONLY_WHERE_NEEDED` (ROADMAP 2.433 r2): read only under S2 (`OMR_BEAMS_FROM_THE_RAW_PAGE`); unset = ON, 0/false/no/off/empty = r1."""
+    return os.environ.get(NEEDED_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
 def enabled() -> bool:
     """`OMR_BEAMS_READ_ON_THE_PAGE` (ROADMAP 2.402), default ON (landed 2026-12-10, Sean "Read one Brahms page then land"; unset = ON, 0/false/no/off/empty disables)."""
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
@@ -269,6 +279,7 @@ class Page:
     line_px: Optional[float] = None                                     # 2.419: the page's staff-line thickness (bare line runs of the render)
     band_boxes: Optional[list] = field(default=None, repr=False)       # 2.407 r6: each band component's slice (`labels`), filled when first asked
     head_boxes: Optional[List[Sequence[float]]] = field(default=None, repr=False)   # 2.423: the page's notehead boxes (page px x0, y0, x1, y1)
+    band_whole: Optional[np.ndarray] = field(default=None, repr=False)  # 2.433 r2: the band ink with every overlapping line row left in (the beam's claim)
 
 
 def staff_line_thickness(raw: np.ndarray, lines: np.ndarray) -> Optional[float]:
@@ -356,21 +367,28 @@ def restore_on_lines(ink: np.ndarray, raw: np.ndarray, sp: float, lines: Optiona
             if any(e - s_ >= floor for s_, e in _runs(ci[a:b] & ~on_line)):
                 continue                                       # a beam already stands beside the line: the line stays out
             out[a:b, x] |= cr[a:b]
-    band = out.copy()
-    t_px = floor / BEAM_STANDS_SHARE
+    return out, line_out_where_not_needed(out, lines, floor / BEAM_STANDS_SHARE)
+
+
+def line_out_where_not_needed(ink: np.ndarray, lines: np.ndarray, t_px: float) -> np.ndarray:
+    """`ink` with the staff line's rows taken out of every column run where the beam beside them stands as one beam WITHOUT them -- the line counts in
+    a beam's thickness only where the beam needs it (Sean 2026-12-11, asked "always" or "only where the beam would be too thin without it":
+    *"Whichever gets us more right answers"*; ROADMAP 2.433 r2 measured it). Pure; `t_px` the page's single-beam thickness (px).
+    The line is out only where ONE piece is left and it is one beam (`LINE_OUT_SHARE` .. `BEAM_ONE_MAX_BEAMS` of a beam: a beam that hangs from the
+    line, or is hung under it); a beam thinner than that without the line keeps it (the beam needs it); a line with ink standing on both sides of it (a
+    beam over a line over a head) lies inside the ink, and the run stays whole. Never a row outside the line's own rows."""
+    band = ink.copy()
     ceil, floor_out = t_px * BEAM_ONE_MAX_BEAMS, t_px * LINE_OUT_SHARE
-    for x in np.flatnonzero((lines & out).any(axis=0)).tolist():
-        co, cl = out[:, x], lines[:, x]
+    for x in np.flatnonzero((lines & ink).any(axis=0)).tolist():
+        co, cl = ink[:, x], lines[:, x]
         for a, b in _runs(co):
             seg = cl[a:b]
             if not seg.any():
                 continue
             rest = [e - s_ for s_, e in _runs(~seg)]
-            # the line is out only where ONE piece is left and it is one beam (a beam that hangs from the line, or is hung under it); a line with ink
-            # standing on both sides of it (a beam over a line over a head) lies inside the ink, and the run stays whole
             if 0 < sum(1 for r_ in rest if r_ >= LINE_SIDE_MIN_PX) <= LINE_SIDE_MAX_PIECES and any(floor_out <= r_ <= ceil for r_ in rest):
                 band[a:b, x] &= ~seg
-    return out, band
+    return band
 
 
 def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, raw: Optional[np.ndarray] = None, t: Optional[float] = None,
@@ -392,12 +410,18 @@ def prepare(ink: np.ndarray, sp: float, claimed: Optional[np.ndarray] = None, ra
         floor = _page_beam_floor(ink, lines, sp, t)
         cl = np.zeros_like(ink) if claimed is None else (np.asarray(claimed, dtype=bool) & ink)
         run = max(2, int(round(ROW_RUN_MIN_SPACES * sp)))
-        band = _row_runs_at_least(ink & ~cl, run)
+        src, whole = ink, None
+        if only_where_needed_enabled():
+            # r2 (Sean 2026-12-11: *"Whichever gets us more right answers"*): the overlapping rows stay both marks' (the beam's claim holds them, `whole`),
+            # but count in the beam's THICKNESS only where the beam alone is thinner than one beam (`line_out_where_not_needed`)
+            src = line_out_where_not_needed(ink, lines, floor / BEAM_STANDS_SHARE)
+            whole = _row_runs_at_least(ink & ~cl, run)
+        band = _row_runs_at_least(src & ~cl, run)
         labels, n = ndimage.label(band, structure=np.ones((3, 3), dtype=bool))
         return Page(ink=ink, band=band, claimed=cl, sp=float(sp), labels=labels.astype(np.int32), n_bands=int(n),
-                    band_all=_row_runs_at_least(ink, run) if cl.any() else None, raw=None if raw is None else np.asarray(raw, dtype=bool),
+                    band_all=_row_runs_at_least(src, run) if cl.any() else None, raw=None if raw is None else np.asarray(raw, dtype=bool),
                     lines=lines, floor_px=floor, letters=None if letters is None else (np.asarray(letters, dtype=bool) & ink),
-                    slashes=None if slashes is None else (np.asarray(slashes, dtype=bool) & cl), line_px=line_px)
+                    slashes=None if slashes is None else (np.asarray(slashes, dtype=bool) & cl), line_px=line_px, band_whole=whole)
     if raw is not None:
         raw = np.asarray(raw, dtype=bool)
         lines = staff_line_rows(ink, raw, sp)
@@ -447,6 +471,14 @@ def band_ink_runs(page: Page, label: int) -> List[List[int]]:
     if sl is None:
         return []
     sub = page.labels[sl] == label
+    if page.band_whole is not None and page.lines is not None:
+        # r2: the beam's claim holds the line rows it overlaps (both marks'), though they were left out of its thickness
+        reach = int(np.ceil(page.line_px or 0.0)) + 2
+        h = page.labels.shape[0]
+        y0, y1 = max(0, sl[0].start - reach), min(h, sl[0].stop + reach)
+        sl = (slice(y0, y1), sl[1])
+        own = page.labels[sl] == label
+        sub = own | (page.band_whole[sl] & page.lines[sl] & _grow_rows(own, reach))
     out: List[List[int]] = []
     for i in range(sub.shape[0]):
         for a, b in _runs(sub[i]):

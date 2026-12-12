@@ -61,9 +61,10 @@ def barline_first_file():
 def test_move_makes_stage_2s_bench_order_from_the_default_in_one_line():
     names = B.move(CO.NAMES, "barline", before="meter_box")
     assert names == json.loads((BENCH / "order_barline_above_meter_box.json").read_text())
-    assert B.move(CO.NAMES, "hairpin", before="arc")[:4] == ["meter_box", "barline", "hairpin", "arc"]
+    # 2.433 S1: the staff line's own claim stands first in the order (OFF; the settle does not read it)
+    assert B.move(CO.NAMES, "hairpin", before="arc")[:5] == ["staff_line", "meter_box", "barline", "hairpin", "arc"]
     after = B.move(CO.NAMES, "meter_box", after="barline")
-    assert after[:2] == ["barline", "meter_box"] and sorted(after) == sorted(CO.NAMES)
+    assert after[:3] == ["staff_line", "barline", "meter_box"] and sorted(after) == sorted(CO.NAMES)
     with pytest.raises(B.BenchError):
         B.move(CO.NAMES, "barline")                                   # neither --before nor --after
     with pytest.raises(B.BenchError):
@@ -92,7 +93,7 @@ def test_a_bench_run_names_every_order_and_the_first_is_the_one_the_rest_are_com
     orders = B.build_orders([], [("barline", "before", "meter_box")])
     assert [n for n, _ in orders][0] == "default" and orders[0][1] == list(CO.NAMES)
     assert orders[1][1] == B.move(CO.NAMES, "barline", before="meter_box")
-    assert B.describe(orders[1][1]).startswith("barline now stands first, before meter_box") and B.describe(CO.NAMES) == "the default"
+    assert B.describe(orders[1][1]).startswith("barline now stands just after staff_line, before meter_box") and B.describe(CO.NAMES) == "the default"
 
 
 # ── what changed in the written file, by place ────────────────────────────────────────────────────────────────────────────────────────

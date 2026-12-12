@@ -5,7 +5,8 @@ Controls are REAL pixels (CLAUDE rule 7): 2.430's boundary crops bc1-5 (`fixture
 `benchmarks/staff-line-as-a-mark-2026-12/dev/make_fixture_2433.py` from the pages, lines measured on the whole page from the cells' own fits), and the
 2.402 / 2.419 / 2.423 beam controls read again with S1+S2 (their crops carry no cell fits: a crop's lines are seeded where the eraser took ink across
 the crop, then measured on the render by S1). The rule (Sean 2026-12-11): where a beam lies along a staff line the overlapping ink is the line's AND
-the beam's, and counts in the beam's own thickness. No record, no gather, no PDF."""
+the beam's; r2 (Sean 2026-12-11 *"Whichever gets us more right answers"*): it counts in the beam's thickness only where the beam needs it
+(`OMR_BEAM_LINE_ONLY_WHERE_NEEDED`, ON under S2; 0 reads r1's "always"). No record, no gather, no PDF."""
 from __future__ import annotations
 
 import json
@@ -148,8 +149,9 @@ def test_a_beam_along_a_line_holds_the_overlapping_rows():
     for x in range(mx - 6, mx + 7):
         line = np.flatnonzero(a["rows"][:, x] & a["raw"][:, x])
         line = line[np.abs(line - (c["mark_page_px"][1] - c["crop_page_px"][1])) < 0.6 * sp]
-        assert line.size and on.band[line, x].all(), x
-        runs = [r for r in BI._runs(on.band[:, x]) if r[0] <= line.min() and r[1] > line.max()]
+        held = on.band if on.band_whole is None else on.band_whole       # r2: the beam's CLAIM holds the overlap (its thickness may not)
+        assert line.size and held[line, x].all(), x
+        runs = [r for r in BI._runs(held[:, x]) if r[0] <= line.min() and r[1] > line.max()]
         assert len(runs) == 1 and runs[0][1] - runs[0][0] > line.size, x
         split += int(not today.band[line, x].all())
     assert split > 0
@@ -164,7 +166,18 @@ def test_s2_never_drops_a_line_row_a_mark_shares(name):
     assert not (shared & ~on.ink).any()
     assert not (on.ink & a["claim"]).any()
     run = max(2, int(round(BI.ROW_RUN_MIN_SPACES * c["sp"])))
-    assert (on.band == BI._row_runs_at_least(on.ink & ~on.claimed, run)).all()
+    held = on.band if on.band_whole is None else on.band_whole
+    assert (held == BI._row_runs_at_least(on.ink & ~on.claimed, run)).all()
+    assert not (on.band & ~held).any()                                   # r2 takes line rows out of the thickness only, never adds
+
+
+def test_r1_always_reads_the_same_band_as_built(monkeypatch):
+    """`OMR_BEAM_LINE_ONLY_WHERE_NEEDED=0` reads r1 ("always"): the band is the claim, nothing taken out."""
+    monkeypatch.setenv(BI.NEEDED_ENV, "0")
+    c, a = _bc("bc3")
+    on = _s2(a["ink"], a["raw"], c["sp"], None, a["rows"], a["claim"])
+    run = max(2, int(round(BI.ROW_RUN_MIN_SPACES * c["sp"])))
+    assert on.band_whole is None and (on.band == BI._row_runs_at_least(on.ink & ~on.claimed, run)).all()
 
 
 # the 2.419 and 2.423 controls, read again with S1+S2: each reads as it does today
@@ -213,8 +226,9 @@ def test_the_2423_controls_read_the_same_with_s2(name, monkeypatch):
 J = json.loads((FX / "beam_ink_2_402" / "controls.json").read_text())["controls"]
 JC = np.load(FX / "beam_ink_2_402" / "crops.npz")
 NO_BEAM_AT_THIS_TIP = {"glyph/13/0/0/8/12"}
-#: a beam that only TOUCHES a line (hung under it, or between two lines): with the overlapping rows counted in its thickness (Sean 2026-12-11) the run is
-#: between one beam and two and never seen apart -- open 1-2 (2.393: a slab is never made two); today's path took the line out and read one
+#: a beam that only TOUCHES a line (hung under it, or between two lines; Sean judged both "8th": one beam): r1 ("always", the overlapping rows counted in
+#: its thickness) reads the run between one beam and two, never seen apart -- open 1-2 (2.393); r2 ("only where the beam needs it") takes the line out
+#: of the thickness, as today's path did, and reads one. The control fails on r1 and passes on r2.
 TOUCHES = {"glyph/6/0/8/0/3", "stem/6/1/9/9/375009"}
 
 
@@ -238,4 +252,11 @@ def test_no_judged_count_is_read_wrong_with_s2(key):
         else:
             assert r["certain"] <= truth <= r["possible"], (key, r)
         if key in TOUCHES:
-            assert _key(r) == ("narrowed", 1, 2), (key, r)
+            assert _key(r) == ("read", 1, 1), (key, r)
+
+
+@pytest.mark.parametrize("key", sorted(TOUCHES))
+def test_r1_always_leaves_the_touching_beams_open(key, monkeypatch):
+    monkeypatch.setenv(BI.NEEDED_ENV, "0")
+    c = next(c for c in J if c["key"] == key)
+    assert _key(_judged_s2(c, None)) == ("narrowed", 1, 2)
