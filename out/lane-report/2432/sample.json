@@ -1,0 +1,2 @@
+{"what": "ROADMAP 2.432 page read: Brahms p11 (the only page where the rule can fire on either plate, census of the 20261210-night records), with p10 and p12 either side of the change as must-not-change controls", "seed": 2432, "n_per_plate": 3, "record_tag": "20261210-night",
+ "plates": {"brahms": {"candidates": [10, 11, 12], "pages": [10, 11, 12], "context_pages": [0]}}}

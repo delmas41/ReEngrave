@@ -1,0 +1,35 @@
+tree 9c54444ec0ec6eedb485b9809f96d8f48524c56b started Fri Dec 11 20:16:05 MST 2026
+lane_report exit 0
+LANE REPORT  OMR_FILL_KEEPS_OWN_KEY (OFF=0 ON=1)  --from adjudicate
+  OMR_FILL_KEEPS_OWN_KEY: read in staged/inferences.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a3ac04b1027493b6f/out/lane-report/2432/sample.json (a development control)
+brahms  pages [10, 11, 12]  (2386 notes+rests OFF, 2386 ON, 2386 paired)
+  file:   pitches ~19 | blue marks +1 -18 | clefs -2 | keys -2 | meters -2
+  red bars 26 -> 26 | notes not written 1333 -> 1333
+  control: OFF and ON both reproduce the record: duration/rest verdicts differing from the record OFF 0 / ON 0 of 4513
+  Sean's judged answers (220 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 5 (at another id than asked 2) | by id key, no position 380 | position but no mark here 29
+  NOT JUDGED: 35 changed places no tile of Sean's covers (3 are covered; 6 have no page place): blue 16, pitch 19 -> unjudged.txt
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+tiles: 9 (9 from the changes, 0 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 401 s
+-- judged score brahms off
+2.98-review                                0         0         0         0         0         8
+2.99-review                                0         0         0         0         4         0
+dynamic-not-a-head-review                  0         0         0         0         0         1
+rhythm-leftovers-2                         0         0         0         0         5         0
+rhythm-leftovers-3                         3         0         0         0         0         0
+rhythm-leftovers-review                    3         0         0         0         2         0
+TOTAL                                     48         4         0         0       194       168
+matched: by place 5 (2 at another id than the one asked) | by id key, no position 380 | position but no mark here 29 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms on
+2.98-review                                0         0         0         0         0         8
+2.99-review                                0         0         0         0         4         0
+dynamic-not-a-head-review                  0         0         0         0         0         1
+rhythm-leftovers-2                         0         0         0         0         5         0
+rhythm-leftovers-3                         3         0         0         0         0         0
+rhythm-leftovers-review                    3         0         0         0         2         0
+TOTAL                                     48         4         0         0       194       168
+matched: by place 5 (2 at another id than the one asked) | by id key, no position 380 | position but no mark here 29 | arc answers scored on the page arc the file writes at their place 0
+finished Fri Dec 11 20:22:55 MST 2026
