@@ -136,9 +136,9 @@ VOTE_REGULARITY_MIN_SAMPLE = 4
 # ROADMAP 2.446 (flag `OMR_ONE_SIGN_ONE_BARLINE`, default OFF; STAGED only). A double barline or a repeat sign is two strokes side by side with no
 # room for a note between them, and it is ONE barline. Measured on both acceptance movements (`benchmarks/a-bar-is-a-printed-bar-2026-12/`):
 # the two strokes of every double barline / repeat sign stand 0.38-0.76 staff spaces apart centre to centre; a barline and the stem of the
-# note after it 1.24 sp (Brahms p5 s1); the narrowest real bar 4.13 sp (Litolff), 6.87 sp (Brahms). The number stands beside the rule:
-# no room for a note = closer than one staff space.
-ONE_SIGN_MAX_SP = 1.0
+# note right after it 0.95-1.43 sp (Litolff p9 s0, p13 s0; Brahms p5 s1); the narrowest real bar 4.13 sp (Litolff), 6.87 sp (Brahms). The
+# number stands beside the rule: closer together than a barline and the first note after it.
+ONE_SIGN_MAX_SP = 0.85
 # Paper between the strokes: the clearest column between them (staff lines aside) is mostly paper. Every real sign on both plates: at most
 # 0.33 of it ink (scan grain between strokes ~5 px apart). The other side -- a mark printed between two strokes closer than a staff space --
 # occurs on neither plate (ours: the half-way point, NOT CONFIRMED by a judged mark).
@@ -1172,13 +1172,12 @@ def strokes_are_one_sign(bin_img: np.ndarray, staves: list[Staff], xa: float, xb
     """ROADMAP 2.446. Are the barline columns at `xa` < `xb` the two strokes of ONE sign (a double barline, a repeat sign)?
 
     The rule, as a musician says it: two barline strokes side by side with no room for a note between them -- only paper and the staff
-    lines between -- are one sign, and one barline. Closer than a staff space (`ONE_SIGN_MAX_SP`); each staff's two strokes found by their
+    lines between -- are one sign, and one barline. Closer together than a barline and the first note after it (`ONE_SIGN_MAX_SP`); each staff's two strokes found by their
     own ink (two full-height strokes as far apart as the two columns, wherever the staff's lean puts them); and on the staves that show
     both, a majority show paper between them (the clearest column between, staff lines aside, at most `ONE_SIGN_BLANK_INK_SHARE` ink).
     The repeat dots stand OUTSIDE the two strokes and are not looked at here. NEVER two barlines with a note, a rest or any other mark
     between them, however narrow the bar: that ink says two (and no bar of music is narrower than a notehead). NEVER a barline and a stem: only
-    columns the barline pass accepted are joined, and a note's stem after a barline stands a staff space or more from it (Brahms p5 s1:
-    1.24 sp). Pure; reads the page raster (ink dark, < 128)."""
+    columns the barline pass accepted are joined, and a note's stem after a barline stands farther off (0.95-1.43 sp on both plates). Pure; reads the page raster (ink dark, < 128)."""
     five = [s for s in staves if len(s.line_ys) >= 5]
     if not five or xb <= xa:
         return False

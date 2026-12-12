@@ -68,7 +68,7 @@ class TestOneSignOneBarline(unittest.TestCase):
 
     def test_a_barline_and_the_stem_after_it_are_two(self):
         """NEVER: Brahms p5 s1, a barline and the stem of the (stem-down) note right after it, 1.24 sp apart, full height on three
-        staves with paper between: a staff space or more apart, so not one sign."""
+        staves with paper between: as far apart as a barline and the note after it, so not one sign."""
         c, img, staves = CASES[("brahms", 5, 1)]
         self.assertFalse(M.strokes_are_one_sign(img, staves, float(c["xa"]), float(c["xb"])))
 
