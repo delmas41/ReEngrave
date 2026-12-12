@@ -3132,6 +3132,2352 @@
     "n": 91,
     "said": "91 is correct."
    }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 10,
+    "bar": "27",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1651.0,
+     1664.0,
+     1797.0,
+     1868.0
+    ]
+   },
+   "events": "r/8 Ab3/8*3",
+   "marks": "p@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 92,
+    "said": "92 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 11,
+    "bar": "28",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1797.0,
+     1664.0,
+     1936.0,
+     1868.0
+    ]
+   },
+   "events": "G3/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 93,
+    "said": "93 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 12,
+    "bar": "29",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1936.0,
+     1664.0,
+     2075.0,
+     1868.0
+    ]
+   },
+   "events": "G3/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 94,
+    "said": "94 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 14,
+    "bar": "31",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2208.0,
+     1664.0,
+     2351.0,
+     1868.0
+    ]
+   },
+   "events": "r/8 Ab3/8*3",
+   "marks": "p@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 95,
+    "said": "95 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 15,
+    "bar": "32",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2351.0,
+     1664.0,
+     2477.0,
+     1868.0
+    ]
+   },
+   "events": "G3/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 96,
+    "said": "96 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 16,
+    "bar": "33",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2477.0,
+     1664.0,
+     2627.0,
+     1868.0
+    ]
+   },
+   "events": "G3/8 Eb4/8 Eb4/8 C4/8",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 97,
+    "said": "97 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 0,
+    "bar": "17",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     336.0,
+     1811.0,
+     617.0,
+     2037.0
+    ]
+   },
+   "events": "C4/2 || R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 98,
+    "said": "98 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 1,
+    "bar": "18",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     617.0,
+     1811.0,
+     774.0,
+     2037.0
+    ]
+   },
+   "events": "Bn3/8*4 || r/8 Bn2/8*3",
+   "marks": "Basso@0 p@0 cresc.@0",
+   "note": "'Basso' printed at the start: the staff divides, cello above, bass below; cresc. begins here and runs into bar 19",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 99,
+    "said": "Tile 99 close. On the lower voice, the first note is an 8th note rest. All the rest of the notes are correct. The P is correct. It starts a crescendo, a C-R-E. The rest of it goes into the next bar. And it also says basso at the very beginning of it, implying that this line would now be divided between the cello up above and the contrabass below. So it needs to say basso, P, which it does, and then cres, C-R-E-S-C, and then just the 8th note on that first lower voice. But those stems should go in opposite directions because it is 2 voices, not 1 beam. It needs a beam above and a beam below."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 2,
+    "bar": "19",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     774.0,
+     1811.0,
+     872.0,
+     2037.0
+    ]
+   },
+   "events": "C4/4 r/4 || C3/4 r/4",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 100,
+    "said": "Number 100. Top voice should have the stem going up because it's 2 voices. Otherwise, that is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 3,
+    "bar": "20",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     872.0,
+     1811.0,
+     979.0,
+     2037.0
+    ]
+   },
+   "events": "Ab2/4 r/4 || Ab2/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 101,
+    "said": "101 is unison, so it should have stems going both directions."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 4,
+    "bar": "21",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     979.0,
+     1811.0,
+     1081.0,
+     2037.0
+    ]
+   },
+   "events": "G2/4 r/4 || G2/4 r/4",
+   "marks": "fermata@1",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 102,
+    "said": "(102), that first quarter note should be unison with stems going both directions."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 5,
+    "bar": "22",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1081.0,
+     1811.0,
+     1218.0,
+     2037.0
+    ]
+   },
+   "events": "r/8 Ab2/8*3",
+   "marks": "ff@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 103,
+    "said": "103 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 6,
+    "bar": "23",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1218.0,
+     1811.0,
+     1288.0,
+     2037.0
+    ]
+   },
+   "events": "F2/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 104,
+    "said": "104 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 7,
+    "bar": "24",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1288.0,
+     1811.0,
+     1365.0,
+     2037.0
+    ]
+   },
+   "events": "F2/2",
+   "marks": "fermata@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 105,
+    "said": "105 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 11,
+    "bar": "28",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1797.0,
+     1811.0,
+     1936.0,
+     2037.0
+    ]
+   },
+   "events": "r/8 G2/8*3",
+   "marks": "p@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 106,
+    "said": "106 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 12,
+    "bar": "29",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1936.0,
+     1811.0,
+     2075.0,
+     2037.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 107,
+    "said": "107 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 15,
+    "bar": "32",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2351.0,
+     1811.0,
+     2477.0,
+     2037.0
+    ]
+   },
+   "events": "r/8 G2/8*3",
+   "marks": "p@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 108,
+    "said": "108 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 16,
+    "bar": "33",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2477.0,
+     1811.0,
+     2627.0,
+     2037.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 109,
+    "said": "109 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 5,
+    "bar": "39",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1179.0,
+     2050.0,
+     1362.0,
+     2275.87
+    ]
+   },
+   "events": "C6/4 r/4 || R",
+   "marks": "sf@0",
+   "note": "voice-2 whole rest hangs below the staff",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 110,
+    "said": "110 it should have an SF instead of just an F for sforzando underneath that first quarter note. And the engraving, the way it has it, is the lower voice whole note rest is hanging off the bottom of the staff, which seems to be the standard when you're doing multiple voice writing."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 6,
+    "bar": "40",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1362.0,
+     2050.0,
+     1493.0,
+     2275.87
+    ]
+   },
+   "events": "C6/4 r/4 || R",
+   "marks": "sf@0",
+   "note": "voice-2 whole rest hangs below the staff",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 111,
+    "said": "111, again, SF, and move the whole rest to under the staff."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 7,
+    "bar": "41",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1493.0,
+     2050.0,
+     1632.0,
+     2275.87
+    ]
+   },
+   "events": "C6/4 r/4 || R",
+   "marks": "sf@0",
+   "note": "voice-2 whole rest hangs below the staff",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 112,
+    "said": "112, same, SF instead of F, and whole rest move to the bottom of the staff."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 8,
+    "bar": "42",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1632.0,
+     2050.0,
+     1773.0,
+     2275.6
+    ]
+   },
+   "events": "C6/4 r/4 || R",
+   "marks": "sf@0",
+   "note": "voice-2 whole rest hangs below the staff",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 113,
+    "said": "113, same as 112 and earlier."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 9,
+    "bar": "43",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1773.0,
+     2050.0,
+     1935.0,
+     2275.6
+    ]
+   },
+   "events": "Bn5+D6/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 114,
+    "said": "114 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 10,
+    "bar": "44",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1935.0,
+     2050.0,
+     2086.0,
+     2275.87
+    ]
+   },
+   "events": "C6+Eb6/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 115,
+    "said": "115 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 11,
+    "bar": "45",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2086.0,
+     2050.0,
+     2201.0,
+     2275.87
+    ]
+   },
+   "events": "C6+Eb6/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 116,
+    "said": "116 I can't see if it has ties come from before it or not. It probably does, but I just can't see it, so I can't confirm that in 116. Actually, I can, because I can see that we're going from flutes bar 44 to bar 45. So yes, so then that means 116 is correct"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 12,
+    "bar": "46",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2201.0,
+     2044.0,
+     2326.0,
+     2275.87
+    ]
+   },
+   "events": "C6+Eb6/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 117,
+    "said": "117 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 13,
+    "bar": "47",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2326.0,
+     2049.985,
+     2453.0,
+     2275.87
+    ]
+   },
+   "events": "C6+Eb6/2",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 118,
+    "said": "118 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 14,
+    "bar": "48",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2453.0,
+     2044.0,
+     2634.0,
+     2275.87
+    ]
+   },
+   "events": "D6+F6/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 119,
+    "said": "119 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 2,
+    "bar": "36",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     758.0,
+     2206.0,
+     889.0,
+     2410.0
+    ]
+   },
+   "events": "Eb5+G5/2~",
+   "marks": "cresc.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 120,
+    "said": "120 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 3,
+    "bar": "37",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     889.0,
+     2206.0,
+     1020.0,
+     2410.0
+    ]
+   },
+   "events": "Eb5+G5/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 121,
+    "said": "121 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 4,
+    "bar": "38",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1020.0,
+     2206.0,
+     1179.0,
+     2410.0
+    ]
+   },
+   "events": "F5+Ab5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 122,
+    "said": "122 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 5,
+    "bar": "39",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1179.0,
+     2206.0,
+     1362.0,
+     2410.0
+    ]
+   },
+   "events": "En5+G5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 123,
+    "said": "123 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 6,
+    "bar": "40",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1362.0,
+     2206.0,
+     1493.0,
+     2410.0
+    ]
+   },
+   "events": "F5+Ab5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 124,
+    "said": "124 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 7,
+    "bar": "41",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1493.0,
+     2206.0,
+     1632.0,
+     2410.0
+    ]
+   },
+   "events": "G5+Bb5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 125,
+    "said": "125 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 8,
+    "bar": "42",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1632.0,
+     2206.0,
+     1773.0,
+     2410.0
+    ]
+   },
+   "events": "F5+Ab5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 126,
+    "said": "126 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 9,
+    "bar": "43",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1773.0,
+     2206.0,
+     1935.0,
+     2410.0
+    ]
+   },
+   "events": "F5+Ab5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 127,
+    "said": "127 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 10,
+    "bar": "44",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1935.0,
+     2206.0,
+     2086.0,
+     2410.0
+    ]
+   },
+   "events": "Eb5+G5/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 128,
+    "said": "128 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 11,
+    "bar": "45",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2086.0,
+     2206.0,
+     2201.0,
+     2410.0
+    ]
+   },
+   "events": "Eb5+G5/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 129,
+    "said": "129 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 12,
+    "bar": "46",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2201.0,
+     2206.0,
+     2326.0,
+     2410.0
+    ]
+   },
+   "events": "Eb5+G5/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 130,
+    "said": "130 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 13,
+    "bar": "47",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2326.0,
+     2206.0,
+     2453.0,
+     2410.0
+    ]
+   },
+   "events": "Eb5+G5/2",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 131,
+    "said": "131 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 14,
+    "bar": "48",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2453.0,
+     2206.0,
+     2634.0,
+     2410.0
+    ]
+   },
+   "events": "F5+G5/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 132,
+    "said": "132 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 4,
+    "bar": "38",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1020.0,
+     2342.0,
+     1179.0,
+     2546.0
+    ]
+   },
+   "events": "G4+Bb4/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 133,
+    "said": "133 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 5,
+    "bar": "39",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1179.0,
+     2342.0,
+     1362.0,
+     2546.0
+    ]
+   },
+   "events": "F#4+A4/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 134,
+    "said": "134 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 6,
+    "bar": "40",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1362.0,
+     2342.0,
+     1493.0,
+     2546.0
+    ]
+   },
+   "events": "G4+Bb4/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 135,
+    "said": "135 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 7,
+    "bar": "41",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1493.0,
+     2342.0,
+     1632.0,
+     2546.0
+    ]
+   },
+   "events": "A4+C5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 136,
+    "said": "136 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 8,
+    "bar": "42",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1632.0,
+     2342.0,
+     1773.0,
+     2546.0
+    ]
+   },
+   "events": "G4+Bb4/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 137,
+    "said": "137 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 9,
+    "bar": "43",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1773.0,
+     2342.0,
+     1935.0,
+     2546.0
+    ]
+   },
+   "events": "E4+G4/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 138,
+    "said": "138 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 10,
+    "bar": "44",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1935.0,
+     2342.0,
+     2086.0,
+     2546.0
+    ]
+   },
+   "events": "F4+A4/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 139,
+    "said": "139 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 11,
+    "bar": "45",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2086.0,
+     2342.0,
+     2201.0,
+     2546.0
+    ]
+   },
+   "events": "F4+A4/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 140,
+    "said": "140 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 12,
+    "bar": "46",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2201.0,
+     2342.0,
+     2326.0,
+     2546.0
+    ]
+   },
+   "events": "F4+A4/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 141,
+    "said": "141 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 13,
+    "bar": "47",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2326.0,
+     2342.0,
+     2453.0,
+     2546.0
+    ]
+   },
+   "events": "F4+A4/2",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 142,
+    "said": "142 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 2,
+    "cell": 14,
+    "bar": "48",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2453.0,
+     2342.0,
+     2634.0,
+     2546.0
+    ]
+   },
+   "events": "E4+G4/2~",
+   "marks": null,
+   "note": "answers my question 'E and A, or D and G?': E and G",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 143,
+    "said": "143, the top note should be a G, not an A."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 3,
+    "bar": "37",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     889.0,
+     2490.0,
+     1020.0,
+     2685.0
+    ]
+   },
+   "events": "Eb4+G4/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 145,
+    "said": "145 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 4,
+    "bar": "38",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1020.0,
+     2490.0,
+     1179.0,
+     2685.0
+    ]
+   },
+   "events": "Bn3/4 r/4 || Bn3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 146,
+    "said": "146 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 5,
+    "bar": "39",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1179.0,
+     2490.0,
+     1362.0,
+     2685.0
+    ]
+   },
+   "events": "C3+Bb3/4 r/4",
+   "marks": "sf@0",
+   "note": "a courtesy flat is printed on the B",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 147,
+    "said": "147, the top note should have a flat written into it. I don't know if it's obviously there because there's a B flat in the key, so I'm guessing it's just to be helpful, but that is a B flat, so it's written correctly. There's just a flat written in the chart, in the original chart, I think probably just to help the player, but it's written correctly the way you have it. Oh, it should have an SF though, not an F in 147."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 6,
+    "bar": "40",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1362.0,
+     2490.0,
+     1493.0,
+     2685.0
+    ]
+   },
+   "events": "C3+Ab3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 148,
+    "said": "148 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 7,
+    "bar": "41",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1493.0,
+     2490.0,
+     1632.0,
+     2685.0
+    ]
+   },
+   "events": "C3+En3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 149,
+    "said": "149 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 8,
+    "bar": "42",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1632.0,
+     2490.0,
+     1773.0,
+     2685.0
+    ]
+   },
+   "events": "C3+F3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 150,
+    "said": "150 should be an SF instead of F."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 9,
+    "bar": "43",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1773.0,
+     2490.0,
+     1935.0,
+     2685.0
+    ]
+   },
+   "events": "C3+C4/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 151,
+    "said": "151 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 10,
+    "bar": "44",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1935.0,
+     2490.0,
+     2086.0,
+     2691.0
+    ]
+   },
+   "events": "C3+Eb3/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 152,
+    "said": "152 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 11,
+    "bar": "45",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2086.0,
+     2490.0,
+     2201.0,
+     2691.0
+    ]
+   },
+   "events": "C3+Eb3/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 153,
+    "said": "153 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 12,
+    "bar": "46",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2201.0,
+     2490.0,
+     2326.0,
+     2691.0
+    ]
+   },
+   "events": "C3+Eb3/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 154,
+    "said": "154 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 13,
+    "bar": "47",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2326.0,
+     2490.0,
+     2453.0,
+     2685.0
+    ]
+   },
+   "events": "C3+Eb3/2",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 155,
+    "said": "155 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 14,
+    "bar": "48",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2453.0,
+     2490.0,
+     2634.0,
+     2691.0
+    ]
+   },
+   "events": "Bn2+D3/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 156,
+    "said": "156 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 0,
+    "bar": "34",
+    "staff_name": "Horns",
+    "cell_box_page_px": [
+     335.0,
+     2637.0,
+     628.0,
+     2838.0
+    ]
+   },
+   "events": "D5+F5/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 157,
+    "said": "157 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 1,
+    "bar": "35",
+    "staff_name": "Horns",
+    "cell_box_page_px": [
+     628.0,
+     2643.0,
+     758.0,
+     2838.0
+    ]
+   },
+   "events": "D5+F5/4 r/4",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 158,
+    "said": "158 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 9,
+    "bar": "43",
+    "staff_name": "Horns",
+    "cell_box_page_px": [
+     1773.0,
+     2637.0,
+     1935.0,
+     2838.0
+    ]
+   },
+   "events": "D5+F5/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 159,
+    "said": "159 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 10,
+    "bar": "44",
+    "staff_name": "Horns",
+    "cell_box_page_px": [
+     1935.0,
+     2637.0,
+     2086.0,
+     2838.0
+    ]
+   },
+   "events": "C5+E5/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 160,
+    "said": "160 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 11,
+    "bar": "45",
+    "staff_name": "Horns",
+    "cell_box_page_px": [
+     2086.0,
+     2637.0,
+     2201.0,
+     2838.0
+    ]
+   },
+   "events": "C5+E5/2~",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
+    "sheets": "round2 bcbdba8c0",
+    "n": 161,
+    "said": "161 is correct."
+   }
   }
  ]
 }
