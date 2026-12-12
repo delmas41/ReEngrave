@@ -1637,7 +1637,8 @@ MARKS: Tuple[Mark, ...] = (
          ("adjudicate_instrument", "adjudicate_slot_index", "adjudicate_part_partition"), (), (),
          "`<part-name>`; a staff that cannot be named is held out of the file and counted."),
     Mark("staff", "Staff and system", "The five lines of a part, and the staves played together as one system.",
-         {G + "gather_geometry": "ink", G + "gather_systems": "ink"},
+         {G + "gather_geometry": "ink", G + "gather_systems": "ink",
+          "staff_line_claim.py:gather_staff_line_claim": "ink"},     # ROADMAP 2.433 S1 (OMR_STAFF_LINE_CLAIM, built OFF): the line's own claim, first
          ("adjudicate_system_membership", "adjudicate_system_staff_count", "adjudicate_staff_ordinal"), ("staff_line",), (), ""),
     Mark("voices", "Voices", "Two lines of music on one staff (stems up and down).", {}, ("adjudicate_voices", "adjudicate_unison_voices"),
          (), (), ""),

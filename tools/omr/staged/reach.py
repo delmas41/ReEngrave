@@ -106,6 +106,10 @@ KNOWN_GAPS: Dict[str, str] = {
     Q.PAGE_BEAM_INK: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.402: the bands of beam ink the page read (and its census); the readings per stem end (`Q.BEAM_INK_AT_STEM`) "
         "are what the count reads. A reader that appears removes this entry."),
+    Q.STAFF_LINE_CLAIM: (
+        "PRODUCER FOR GATHER BY DESIGN -- ROADMAP 2.433 S1 (`OMR_STAFF_LINE_CLAIM`, built OFF): the staff line's own claim, read only by another GATHER reader "
+        "(`beam_ink.gather_beam_ink` with S2, `OMR_BEAMS_FROM_THE_RAW_PAGE`, through `staff_line_claim.page_lines`); no ADJUDICATE stage reads it. A later step "
+        "(2.430's S3-S6) that reads it at ADJUDICATE removes this entry."),
     Q.PAGE_BEAM_TIP: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260c M4a: the beam levels at each stem tip on the page map; read by NOTHING until M4c (levels and join retire the "
         "cell reads). Byte-identical export with `OMR_PAGE_BEAMS` on is the proof. A reader that appears removes this entry."),

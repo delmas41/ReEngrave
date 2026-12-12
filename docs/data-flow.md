@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 151 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 290 flag predicates; 29 record calls this map cannot resolve.
+Today: 151 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 291 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -197,19 +197,18 @@ The thick bar joining stems; each beam halves the value.
 - **found from**: box, ink, record
 - **readers** (GATHER): `gather.py:gather_cv_lines` [ink beam_stroke] runs; `gather.py:_stub_cv_lines` [record beam_stroke] runs; `gather.py:gather_detector_beams` [box] runs; `gather.py:gather_beam_stem_levels` [ink] runs; `gather.py:gather_beam_stroke_ink` [ink] runs; `gather.py:_observe_beam_stem_join` [ink] runs; `page_beams.py:gather_page_beams` [ink] OFF by default; `page_beams.py:gather_page_beam_views` [ink] OFF by default; `beam_ink.py:gather_beam_ink` [ink] runs
 - **claims**: `beam` (stroke-owner tier 8 of 8, claim order 10 of 13 (stem_beam_flag)) a consumer: reads only ink no earlier claim took
-- **hands on** (facts): `beam_ink_at_stem`, `beam_stem_join` (FILED-BUT-NEVER-READ), `beam_stroke`, `beam_stroke_ink`, `duration`, `page_beam` (ONLY-BEHIND-AN-OFF-FLAG), `page_beam_ink` (FILED-BUT-NEVER-READ), `page_beam_tip` (ONLY-BEHIND-AN-OFF-FLAG)
+- **hands on** (facts): `beam_ink_at_stem`, `beam_stem_join` (FILED-BUT-NEVER-READ), `beam_stroke`, `beam_stroke_ink`, `duration`, `page_beam` (ONLY-BEHIND-AN-OFF-FLAG), `page_beam_ink` (READ-ONLY-INSIDE-GATHER), `page_beam_tip` (ONLY-BEHIND-AN-OFF-FLAG)
 - **decided by** (ADJUDICATE): `adjudicate_duration` -> `duration`
-- **read by GATHER** (2): `gather.py:gather_notehead_stem_cross_ink`, `page_beams.py:views_filed`
+- **read by GATHER** (3): `beam_ink.py:beam_claim_mask`, `gather.py:gather_notehead_stem_cross_ink`, `page_beams.py:views_filed`
 - **read by ADJUDICATE** (12): `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/beam_piece_ink.py:refusal`, `adjudicators/notehead_precision.py:_beam_piece_refusal`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:_beam_state`, `adjudicators/rhythm.py:_direction_from_a_beam_mate`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_stroke_views` +4 more
 - **read by EVALUATE** (13): `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_group_length`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads`, `consequences.py:_white_guess_settled_by_the_stem`, `consequences.py:reconcile_chord_duration`, `consequences.py:reconcile_duration` +5 more
 - **read by INFER** (9): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline` +1 more
 - **read by EXPORT** (7): `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_from_written_events`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
 - **written** (declared): `<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count cannot settle is narrowed and marked.
 - **flags on its readers' paths** (as the code resolves them today): `page_beams.enabled()=OFF`, `page_pass.ledger_enabled()=ON`
-- **open gaps** (4):
+- **open gaps** (3):
   - UNREAD: `beam_stem_join` is filed and read by no stage
   - OFF_FLAG: `page_beam` is filed only by code off by default, and nothing reads it
-  - UNREAD: `page_beam_ink` is filed and read by no stage
   - OFF_FLAG: `page_beam_tip` is filed only by code off by default, and nothing reads it
 
 ### Flag -- `--mark flag`
@@ -509,14 +508,17 @@ The name in the left margin that says which part a staff is.
 The five lines of a part, and the staves played together as one system.
 
 - **found from**: ink
-- **readers** (GATHER): `gather.py:gather_geometry` [ink] runs; `gather.py:gather_systems` [ink] runs
+- **readers** (GATHER): `gather.py:gather_geometry` [ink] runs; `gather.py:gather_systems` [ink] runs; `staff_line_claim.py:gather_staff_line_claim` [ink] OFF by default
 - **claims**: `staff_line` (claim order 1 of 13 (staff_line)) OWNS its ink (a later box on it is refused)
-- **hands on** (facts): `gap_bridging` (FILED-BUT-NEVER-READ), `staff_extent`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `system_membership` (FILED-BUT-NEVER-READ), `system_staff_count`
+- **hands on** (facts): `gap_bridging` (FILED-BUT-NEVER-READ), `staff_extent`, `staff_line_claim` (ONLY-BEHIND-AN-OFF-FLAG), `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `system_membership` (FILED-BUT-NEVER-READ), `system_staff_count`
 - **decided by** (ADJUDICATE): `adjudicate_staff_ordinal` -> `staff_ordinal`; `adjudicate_system_membership` -> `system_membership`; `adjudicate_system_staff_count` -> `system_staff_count`
+- **read by GATHER** (1): `staff_line_claim.py:page_lines`
 - **read by ADJUDICATE** (30): `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/key_change.py:adjudicate_key_change`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_is_a_meter_digit` +22 more
 - **read by EVALUATE** (1): `consequences.py:_bar_heads_are_clean`
 - **read by EXPORT** (3): `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`
-- **open gaps** (2):
+- **flags on its readers' paths** (as the code resolves them today): `staff_line_claim.enabled()=OFF`
+- **open gaps** (3):
+  - STARVED: `staff_line_claim` is read and every row that would file it is behind an off flag: staff_line_claim.py:gather_staff_line_claim (after `if not enabled(): return` (True by default))
   - UNREAD: `gap_bridging` is filed and read by no stage
   - UNREAD: `system_membership` is filed and read by no stage
 
@@ -598,9 +600,9 @@ Which edition and movement this is; scanned or engraved.
 ## PART 2 -- by fact
 
 - **LIVE** (151): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_stem`, `head_stem_reach`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_stem_cross_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
-- **ONLY-BEHIND-AN-OFF-FLAG** (8): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
-- **FILED-BUT-NEVER-READ** (8): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `dynamic_anchor`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
-- **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
+- **ONLY-BEHIND-AN-OFF-FLAG** (9): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `staff_line_claim`, `wedge_band_position`
+- **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `dynamic_anchor`, `gap_bridging`, `system_membership`, `vertical_run`
+- **READ-ONLY-INSIDE-GATHER** (2): `dossier_fact`, `page_beam_ink`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
 - **NOT-IN-USE** (15): `arc_position`, `articulation_position`, `cell_position_basis`, `clef_located`, `clef_refusal_branch`, `direction_band_position`, `fermata_position`, `human_verdict_stance`, `left_edge_ink`, `ornament_position`, `page_head`, `rest_position`, `systemic_column`, `text_layer`, `tuplet_marker_position`
 
@@ -1605,10 +1607,11 @@ Which edition and movement this is; scanned or engraved.
 - `page_beam` abstained by (not a producer): `page_beams.py:gather_page_beams`
 - `page_beam` belongs to: `--mark beam`
 
-### `page_beam_ink` (Q.PAGE_BEAM_INK) -- FILED-BUT-NEVER-READ
+### `page_beam_ink` (Q.PAGE_BEAM_INK) -- READ-ONLY-INSIDE-GATHER
 
 - `page_beam_ink` filed by: GATHER `beam_ink.py:gather_beam_ink`
 - `page_beam_ink` abstained by (not a producer): `beam_ink.py:gather_beam_ink`
+- `page_beam_ink` read by GATHER: `beam_ink.py:beam_claim_mask`
 - `page_beam_ink` belongs to: `--mark beam`
 
 ### `page_beam_tip` (Q.PAGE_BEAM_TIP) -- ONLY-BEHIND-AN-OFF-FLAG
@@ -1800,6 +1803,13 @@ Which edition and movement this is; scanned or engraved.
 - `staff_group` declared in `wants` (not a read): `adjudicate_dynamic`, `adjudicate_group_symbol`, `adjudicate_instrument`, `adjudicate_pedal_owner`, `adjudicate_slot_index`
 - `staff_group` read by ADJUDICATE: `adjudicators/identity.py:_constrained_slots`, `adjudicators/ownership.py:adjudicate_pedal_owner`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/structure.py:grand_staff_partner_staff`, `adjudicators/text.py:_canonical_grand_staff_owner`
 - `staff_group` belongs to: `--mark bracket`
+
+### `staff_line_claim` (Q.STAFF_LINE_CLAIM) -- ONLY-BEHIND-AN-OFF-FLAG
+
+- `staff_line_claim` filed OFF by default: `staff_line_claim.py:gather_staff_line_claim` (after `if not enabled(): return` (True by default))
+- `staff_line_claim` abstained by (not a producer): `staff_line_claim.py:gather_staff_line_claim`
+- `staff_line_claim` read by GATHER: `staff_line_claim.py:page_lines`
+- `staff_line_claim` belongs to: `--mark staff`
 
 ### `staff_lines` (Q.STAFF_LINES) -- LIVE
 
@@ -2076,11 +2086,12 @@ Which edition and movement this is; scanned or engraved.
 
 Every line is derived from the code. What the code cannot show (a rule that reads the wrong evidence, a value that is wrong) stays in `benchmarks/data-flow-audit-2026-11/FINDINGS.md`.
 
-### STARVED CONSUMER: a stage reads a fact nothing files under the default flags (3)
+### STARVED CONSUMER: a stage reads a fact nothing files under the default flags (4)
 
 - `dynamic_band_position` is read and every row that would file it is behind an off flag: positions.py:gather_band_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default)) -- at `adjudicators/text.py:adjudicate_dynamic`
 - `meter_ocr_at_bar` is read and every row that would file it is behind an off flag: gather.py:gather_meter_ocr_at_bars (after `if not _meter_ocr_at_bar_enabled(): return` (True by default)) -- at `adjudicators/notehead_precision.py:_meter_read_at_this_cell`, `adjudicators/rhythm.py:_ocr_at_bar_candidates`, `gather.py:gather_meter_object`
 - `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default) -- at `adjudicators/rhythm.py:_second_hollow_row`, `gather.py:_is_second_only_head`
+- `staff_line_claim` is read and every row that would file it is behind an off flag: staff_line_claim.py:gather_staff_line_claim (after `if not enabled(): return` (True by default)) -- at `staff_line_claim.py:page_lines`
 
 ### OLD READER BESIDE A NEW ONE: an old reader still runs and a later step still reads what it files (7)
 
@@ -2108,14 +2119,13 @@ none
 - detail key `head_ink_guess` is read and filed by nothing -- at `consequences.py:_white_guess_settled_by_the_stem`
 - detail key `trimmed` is read and filed by nothing -- at `adjudicators/aug_dot_join.py:head_oval_from_ink`
 
-### FILED, NEVER READ BY A STAGE: a live producer whose fact no stage reads (a human or a tool may) (8)
+### FILED, NEVER READ BY A STAGE: a live producer whose fact no stage reads (a human or a tool may) (7)
 
 - `barline_column_fit` is filed and read by no stage -- at `barline_columns.py:gather_barline_columns`
 - `beam_stem_join` is filed and read by no stage -- at `gather.py:_observe_beam_stem_join`
 - `beam_stem_levels` is filed and read by no stage -- at `gather.py:beam_stem_levels_for`
 - `dynamic_anchor` is filed and read by no stage -- at `ADJUDICATE adjudicators/text.py:adjudicate_dynamic_anchor`
 - `gap_bridging` is filed and read by no stage -- at `gather.py:gather_systems`
-- `page_beam_ink` is filed and read by no stage -- at `beam_ink.py:gather_beam_ink`
 - `system_membership` is filed and read by no stage -- at `ADJUDICATE adjudicators/structure.py:adjudicate_system_membership`
 - `vertical_run` is filed and read by no stage -- at `gather.py:_emit_vertical_runs`
 
