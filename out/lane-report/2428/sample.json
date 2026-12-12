@@ -1,0 +1,3 @@
+{"what": "ROADMAP 2.428 page read: the pages with the most fill_part_key notes that the change touches (census 2.426)", "seed": 2428, "n_per_plate": 2, "record_tag": "20261210-night",
+ "plates": {"litolff": {"candidates": [2, 4], "pages": [2, 4], "context_pages": [1]},
+            "brahms": {"candidates": [0, 1], "pages": [0, 1], "context_pages": [0]}}}

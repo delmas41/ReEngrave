@@ -147,3 +147,105 @@ def fifths_of(res: Dict[str, Any]) -> Optional[int]:
     if res.get("standing") != "READ":
         return None
     return -int(res["count"]) if res["kind"] == "flat" else int(res["count"])
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.428 -- a printed key is READ before it is filled: the signs the detector boxed, read by WHERE they stand
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Flag `OMR_KEY_READ_BEFORE_FILL` (default OFF; "1"/"true"/"yes"/"on" turns it on). STAGED ADJUDICATE; GATHER rows only read.
+#
+# CAUSE (benchmarks/key-read-before-fill-2026-12/FINDINGS.md): Litolff prints its three flats crushed together. The detector boxes the first and
+# the LAST and misses the middle one (or boxes two and misses the last), and the stroke reader (2.201) files a crushed flat as a natural.
+# `header._marker_run` counts the slots it SAW (2 where 3 are printed) or abstains on the natural / mixed labels, and INFER then fills the key
+# from the other systems, blue -- on a staff that prints its key plainly (the census's 2.426 lane B).
+#
+# THE RULE, as a musician reads it: the flats (or sharps) after the clef come in their fixed order, each at its own line or space, one slot
+# apart; the LAST one names how many there are (A-flat is never printed without B-flat and E-flat before it). So each sign the detector boxed is
+# given its PLACE in the order -- the first one seen is the first of the key, a later one is the k-th where it stands (k-1) slots to the right
+# AND at the k-th sign's own step -- and the count is the place of the last one. Its KIND is the order whose steps the signs stand at, and
+# every slot must hold a box the detector (or its stroke reader) called that kind; where both orders fit, or neither, it abstains.
+# NEVER: a first sign that does not stand at the first sign's step (a key whose first sign the detector missed is not read here); a sign whose
+# place by distance and place by height disagree; a count past the system's agreed count (`key_object` N, two staves read in full) or MAX_SLOTS;
+# no system slot pitch or no clef. It never lowers a count and never reads a key with no box at all (the fill's case: no key printed).
+#
+# CONVENTION ASSUMED: the fixed flat / sharp order at the clef's steps and one slot apart (Sean 2026-10-12/10-22, page-facts §2). WHAT WOULD
+# FALSIFY IT: an in-bar accidental standing (k-1) slots right of the key's first sign at the k-th sign's step (then a count too high; the
+# system and part checks still judge it). NOT CONFIRMED: sharps (no saved sharp-key page of either plate); the tolerances are the existing ones
+# (`header.ORDER_TOL_STEPS`, `header.MARKER_SLOT_TOLERANCE_SPACES`), not tuned here.
+
+ENV_PLACE = "OMR_KEY_READ_BEFORE_FILL"
+#: = `header.ORDER_TOL_STEPS` (the positional fitter's max_residual after the glyph anchor): a sign's centre within this of its step's interval
+PLACE_TOL_STEPS = 0.6
+#: = `header.MARKER_SLOT_TOLERANCE_SPACES`: two boxes closer than this (cell spaces) are one slot
+PLACE_SAME_SLOT_SPACES = 0.5
+_FLAT_CLASSES = ("keyFlat", "accidentalFlat")
+_SHARP_CLASSES = ("keySharp", "accidentalSharp")
+
+
+def place_enabled() -> bool:
+    return os.environ.get(ENV_PLACE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _stands_at(clef: str, acc: str, k: int, step: float) -> bool:
+    from . import key_object as KO
+    e = KO.expected_step(clef, acc, k)
+    if e is None:
+        return False
+    lo, hi = _feasible(acc, e)
+    d = 0.0 if lo <= step <= hi else min(abs(step - lo), abs(step - hi))
+    return d <= PLACE_TOL_STEPS
+
+
+def read_by_place(marks: Sequence[Any], clef: Optional[str], cell_space: float, pitch_spaces: Optional[float],
+                  system_count: Optional[int]) -> Dict[str, Any]:
+    """`{"fifths": n|None, "why": str, "kind", "places"}` for ONE staff's `Q.KEYSIG_MARKER` rows (PURE; `.value` and `.detail` with `x` in the
+    cell's frame, `step`, `detector_class`). `cell_space`: one staff space in that frame; `pitch_spaces`: the system's slot pitch in spaces
+    (`key_object.pitch_spaces`); `system_count`: the system's agreed count (`key_object.system_count`). See the block comment above."""
+    if not clef:
+        return {"fifths": None, "why": "no_clef"}
+    if not cell_space or cell_space <= 0:
+        return {"fifths": None, "why": "no_cell_scale"}
+    if not pitch_spaces or pitch_spaces <= 0:
+        return {"fifths": None, "why": "no_slot_pitch"}
+    if not isinstance(system_count, int) or system_count < 1:
+        return {"fifths": None, "why": "no_system_count"}
+    ms = []
+    for m in marks or ():
+        d = getattr(m, "detail", None) or {}
+        if d.get("step") is None or d.get("x") is None:
+            continue
+        ms.append((float(d["x"]), float(d["step"]), str(d.get("detector_class") or ""), str(getattr(m, "value", ""))))
+    if not ms:
+        return {"fifths": None, "why": "no_measured_marker"}
+    ms.sort()
+    slots = [[ms[0]]]
+    for m in ms[1:]:
+        if m[0] - slots[-1][-1][0] > PLACE_SAME_SLOT_SPACES * cell_space:
+            slots.append([m])
+        else:
+            slots[-1].append(m)
+    top = min(system_count, MAX_SLOTS)
+    read = {}
+    for acc, classes, value in (("b", _FLAT_CLASSES, "keyFlat"), ("#", _SHARP_CLASSES, "keySharp")):
+        if not all(any(m[2] in classes or m[3] == value for m in s) for s in slots):
+            continue
+        x1 = sum(m[0] for m in slots[0]) / len(slots[0])
+        if not any(_stands_at(clef, acc, 1, m[1]) for m in slots[0]):
+            continue
+        places = [1]
+        for s in slots[1:]:
+            xs = sum(m[0] for m in s) / len(s)
+            k = 1 + int(round((xs - x1) / cell_space / float(pitch_spaces)))
+            if k <= places[-1] or k > top or not any(_stands_at(clef, acc, k, m[1]) for m in s):
+                places = None
+                break
+            places.append(k)
+        if places:
+            read[acc] = places
+    if len(read) != 1:
+        return {"fifths": None, "why": "both_orders_fit" if len(read) == 2 else "no_order_fits", "slots": len(slots)}
+    acc, places = next(iter(read.items()))
+    n = places[-1]
+    return {"fifths": -n if acc == "b" else n, "why": "last_sign_names_the_count", "kind": "flat" if acc == "b" else "sharp",
+            "places": places, "slots": len(slots)}
