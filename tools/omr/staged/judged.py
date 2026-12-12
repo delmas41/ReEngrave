@@ -567,6 +567,62 @@ def split_children(path: pathlib.Path, subjects: Iterable[str]) -> Dict[str, Lis
     return out
 
 
+#: ROADMAP 2.441 (counter fix, DECISIONS 2026-12-12 "a lane that finds a counter misleads fixes the counter itself"): refusals that say
+#: "this box is a second box on a head another box writes" -- the head is written from `detail.duplicate_of`'s box
+TWIN_REFUSALS = frozenset({"notehead_is_a_duplicate_box", "stacked_head_duplicate", "head_cut_piece"})
+#: two boxes are the same ink when at least this share of the smaller lies inside the other (the 2.441 measure on the Litolff
+#: 20261210-night record: boxes over one head share 0.74-1.00, a second head on the stem 0.00-0.28)
+TWIN_SHARE_MIN = 0.5
+
+
+def _box_share_held(a: Sequence[float], b: Sequence[float]) -> float:
+    """`Q.GLYPH_BOX` values `(class, x, y, w, h)`: the share of the smaller box's area inside the other."""
+    ax, ay, aw, ah = (float(v) for v in a[1:5])
+    bx, by, bw, bh = (float(v) for v in b[1:5])
+    ix = max(0.0, min(ax + aw, bx + bw) - max(ax, bx))
+    iy = max(0.0, min(ay + ah, by + bh) - max(ay, by))
+    small = min(aw * ah, bw * bh)
+    return (ix * iy) / small if small > 0 else 0.0
+
+
+def duplicate_twins(path: pathlib.Path, S: Dict[Tuple[str, str], Dict[str, Any]]) -> Dict[str, str]:
+    """ROADMAP 2.441: `{refused box: the box the head is written from}` for each box in `S` refused as a second box on a head
+    (`TWIN_REFUSALS`, `detail.duplicate_of`) whose keeper is the SAME INK -- at least `TWIN_SHARE_MIN` of the smaller box inside the
+    other, in the same cell. A judged answer on such a box is the answer on the note written from its twin (CLAUDE.md s6: matched by
+    place, never by box id alone: twins). Before this, Sean's answer on the twin scored "wrong" with the note written right beside
+    it (10 of his 26 judged-wrong hollow heads on Litolff, 2026-12-12). NEVER a keeper on other ink (a second head on the stem a step
+    away stays a loss and scores wrong)."""
+    want: Dict[str, str] = {}
+    for (sub, q), n in S.items():
+        if q == "notehead_is_not_a_notehead" and isinstance(sub, str) and n.get("outcome") == "decided" \
+                and n.get("value") is True and n.get("reason") in TWIN_REFUSALS:
+            dup = (n.get("detail") or {}).get("duplicate_of")
+            if isinstance(dup, str):
+                want[sub] = dup
+    if not want:
+        return {}
+    ids = set(want.values())
+    cells = {sub.rsplit("/", 1)[0] for sub in want}
+    id_sub: Dict[str, str] = {}
+    boxes: Dict[str, Sequence[float]] = {}
+    for o in iter_array(path, "observations"):
+        if o.get("id") in ids:
+            id_sub[o["id"]] = o.get("subject")
+        sub = o.get("subject")
+        if o.get("quantity") == "glyph_box" and isinstance(sub, str) and sub.rsplit("/", 1)[0] in cells and sub not in boxes:
+            v = o.get("value")
+            if isinstance(v, (list, tuple)) and len(v) == 5:
+                boxes[sub] = v
+    out: Dict[str, str] = {}
+    for sub, dup in want.items():
+        k = id_sub.get(dup)
+        if not k or k == sub or k.rsplit("/", 1)[0] != sub.rsplit("/", 1)[0] or sub not in boxes or k not in boxes:
+            continue
+        if _box_share_held(boxes[sub], boxes[k]) >= TWIN_SHARE_MIN:
+            out[sub] = k
+    return out
+
+
 def box_matches(rec_box: Sequence[float], tile_box: Sequence[float],
                 slack: float = 40.0) -> bool:
     """Centre of the record's box inside the tile's bracket (+/- `slack` px at
@@ -825,6 +881,10 @@ def _duration(sub: str, want: float, S: Dict) -> Tuple[str, str]:
                 return st, "tall box split; child %s: %s" % (k, note)
         k, (st, note) = res[0]
         return st, "tall box split; child %s: %s" % (k, note)
+    twin = S.get(("__twin__", sub))
+    if twin and n and n["outcome"] == "decided" and n["value"] is True:
+        st, note = _duration(twin, want, S)
+        return st, "a second box on the head written from %s: %s" % (twin, note)
     if n and n["outcome"] == "decided" and n["value"] is True:
         return "wrong", "refused as not a note (%s)" % n["reason"]
     if v is None:
@@ -902,6 +962,10 @@ def _is_a_note(sub: str, S: Dict) -> Tuple[str, str]:
                 return st, "tall box split; child %s: %s" % (k, note)
         k, (st, note) = res[0]
         return st, "tall box split; child %s: %s" % (k, note)
+    twin = S.get(("__twin__", sub))
+    if twin and n and n["outcome"] == "decided" and n["value"] is True:
+        st, note = _is_a_note(twin, S)
+        return st, "a second box on the head written from %s: %s" % (twin, note)
     if n is None:
         return "not_found", "no note-or-not verdict at this key"
     if n["outcome"] != "decided":
@@ -1058,6 +1122,11 @@ def score(index: Dict[str, Any], record_path: pathlib.Path, doc: str, by: str = 
     S = standing_for(record_path, subjects | {k for ks in splits.values() for k in ks})
     for sub_, ks in splits.items():
         S[("__tall_split__", sub_)] = ks
+    twins = duplicate_twins(record_path, S)                 # ROADMAP 2.441: a refused twin's answer is its keeper's note
+    if twins:
+        S.update(standing_for(record_path, set(twins.values()) - subjects))
+        for sub_, k in twins.items():
+            S[("__twin__", sub_)] = k
     per_item: Dict[str, Counter] = defaultdict(Counter)
     detail: List[Dict[str, Any]] = []
     matched: Counter = Counter()

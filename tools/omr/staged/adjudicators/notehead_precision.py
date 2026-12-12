@@ -2234,6 +2234,46 @@ def _box_centres_a_step_apart(a, b, spacing: float) -> bool:
     return abs(ca - cb) / spacing >= NOTEHEAD_SAME_SIDE_MAX_DY_STAFF_SPACES
 
 
+#: ROADMAP 2.441 (`OMR_TWO_HEADS_ON_ONE_STEM`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: two heads on one
+#: stem that stand a step or more apart are two notes, whatever the size of the boxes drawn on them. NEVER a box taller than two
+#: heads (a box drawn over a head and its stem, or over a stem alone, is one mark with the head inside it -- it stays in the
+#: competition as before); NEVER a sliver narrower than a head (`PLAUSIBLE_HEAD_WIDTH_SPACES`' floor stands: only the black-head
+#: HEIGHT cap is no longer asked here).
+#: CAUSE (the 20261210-night Litolff record, whole movement): 2.232's step-apart test and 2.73's "only boxes on this head compete"
+#: test both step aside when either box is outside `PLAUSIBLE_HEAD_HEIGHT_SPACES` (0.5-1.6 sp, measured on BLACK heads). A hollow
+#: head's box runs taller: 225 of the 1,824 boxes written as half notes are over 1.6 sp tall (12%), against 42 of 2,936 quarters
+#: (1.4%) and 28 of 3,649 eighths (0.8%). Where one head on a stem carries such a box, two heads 1.1 to 4.3 sp apart (an octave, a
+#: sixth) became ONE slot of the stack fit and the box with less ink was refused as `stacked_head_duplicate`: 20 such refusals on
+#: Litolff, 19 of them a second real head on the print (our crop look; Sean's 2418-question tile 19 among them).
+#: BOTH SIDES OF THE BOUNDARY, every `stacked_head_duplicate` whose keeper stands a step or more away (both records): the taller box
+#: of the pair is 1.27-2.05 sp on the 20 real second heads (19 Litolff, 1 Brahms) and 2.48-4.56 sp on the 44 boxes drawn over a
+#: head and its stem or over a stem (40 Litolff, 4 Brahms; every one holds the other box or most of it, all rightly refused and
+#: kept so). The cap is two standard heads (`geometry.STANDARD_HEAD_HEIGHT_SPACES`, 2.2 sp), between the two. CONVENTION ASSUMED
+#: (ours): two heads a step apart on one stem, each boxed no taller than two heads, are two printed notes. WHAT WOULD FALSIFY IT: a
+#: tile Sean calls one head where this keeps two. NOT CONFIRMED beyond Litolff (Brahms holds one such refusal).
+TWO_HEADS_ON_ONE_STEM_ENV = "OMR_TWO_HEADS_ON_ONE_STEM"
+TWO_HEADS_BOX_MAX_HEADS_TALL = 2.0
+
+
+def two_heads_on_one_stem_enabled() -> bool:
+    """ROADMAP 2.441, `OMR_TWO_HEADS_ON_ONE_STEM`, default OFF (allow-list 1/true/yes/on)."""
+    return os.environ.get(TWO_HEADS_ON_ONE_STEM_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
+    """2.441: are the boxes `a` and `b` (one stem, one side) two printed heads -- their centres a step or more apart, neither box
+    taller than two heads nor narrower than a head? Within that the size of a box is NOT asked (2.232/2.73's black-head height cap
+    is what lost the hollow heads)."""
+    if not spacing:
+        return False
+    tall = TWO_HEADS_BOX_MAX_HEADS_TALL * _geom.STANDARD_HEAD_HEIGHT_SPACES
+    if float(a[4]) / spacing > tall or float(b[4]) / spacing > tall:
+        return False
+    if min(float(a[3]), float(b[3])) / spacing < PLAUSIBLE_HEAD_WIDTH_SPACES[0]:
+        return False        # a sliver narrower than any head is no head of its own (the black-head WIDTH floor stands)
+    return _box_centres_a_step_apart(a, b, spacing)
+
+
 def _stacked_head_duplicate_refusal(ev: Evidence, this_row,
                                     detail: Dict[str, Any]
                                     ) -> Optional[Ruling]:
@@ -2317,6 +2357,14 @@ def _stacked_head_duplicate_refusal(ev: Evidence, this_row,
                      or not (_plausible_head_box(mine, spacing)
                              and _plausible_head_box(
                                  cell_boxes[r.subject].value, spacing))))]
+        if two_heads_on_one_stem_enabled():
+            # ROADMAP 2.441: two heads a step apart on one stem, each boxed no taller than two heads, are two notes, never one slot --
+            # asked of every rival the filter above let in (it let in every pair with a box over the black-head size cap)
+            apart = [r.subject for r in group_rows if r.subject != ev.subject
+                     and _two_heads_a_step_apart(mine, cell_boxes[r.subject].value, spacing)]
+            if apart:
+                detail["two_heads_on_one_stem"] = [str(s.to_key()) if hasattr(s, "to_key") else str(s) for s in apart]
+                group_rows = [r for r in group_rows if r.subject not in set(apart)]
     signal: Dict[str, Any] = {
         "k": k, "slot": slot, "pos_float": round(float(pos_float), 3),
         "margin": margin, "candidates_at_slot": len(group_rows)}

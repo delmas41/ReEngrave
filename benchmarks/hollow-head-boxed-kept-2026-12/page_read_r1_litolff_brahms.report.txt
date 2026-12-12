@@ -1,0 +1,26 @@
+LANE REPORT  OMR_TWO_HEADS_ON_ONE_STEM (OFF=0 ON=1)  --from adjudicate
+  OMR_TWO_HEADS_ON_ONE_STEM: read in staged/adjudicators/notehead_precision.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: out/lane-report/2441/sample.json (a development control)
+
+litolff  pages [4, 9, 14]  (2238 notes+rests OFF, 2245 ON, 2238 paired)
+  file:   notes +7 | ties +8 | slurs -2 | fermatas +1 | pitches ~1 | blue marks +1 | words +1 -4
+  red bars 44 -> 44 [LOSS] | notes not written (a sum of reasons, UNSORTED: NOT lost notes) 904 -> 897
+  control: OFF reproduces the record (ON is the arm that moves): duration/rest verdicts differing from the record OFF 0 / ON 1 of 3498 (e.g. glyph/9/0/3/5/9)
+  Sean's judged answers (208 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 1
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 23 (at another id than asked 0) | by id key, no position 379 | position but no mark here 71
+  NOT JUDGED: 23 changed places no tile of Sean's covers (2 are covered; 0 have no page place): fermata 1, note 6, pitch 1, slur 2, tie 8, words 5 -> unjudged.txt
+
+brahms  pages [8]  (437 notes+rests OFF, 437 ON, 437 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 11 -> 11 [LOSS] | notes not written (a sum of reasons, UNSORTED: NOT lost notes) 409 -> 409
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 12 / ON 13 of 1056 (e.g. glyph/8/0/6/11/4, glyph/8/0/6/12/0, glyph/8/0/6/12/3)
+  Sean's judged answers (206 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 3 (at another id than asked 2) | by id key, no position 373 | position but no mark here 31
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 1)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 272 s
