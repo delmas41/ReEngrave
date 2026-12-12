@@ -1,0 +1,1 @@
+{"what": "2.442 read", "seed": 1212, "n_per_plate": 3, "record_tag": "20261210-night", "plates": {"litolff": {"candidates": [1,4,7,12], "pages": [4,7,12], "context_pages": [1]}, "brahms": {"candidates": [0,18], "pages": [18], "context_pages": [0]}}}

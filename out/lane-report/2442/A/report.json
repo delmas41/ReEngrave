@@ -1,0 +1,259 @@
+{
+ "flags": [
+  [
+   "OMR_STEM_ENDS_AT_ITS_OWN_BEAM",
+   "0",
+   "1"
+  ]
+ ],
+ "mode": "adjudicate",
+ "plates": {
+  "litolff": {
+   "pages": [
+    4,
+    7,
+    12
+   ],
+   "counts": {
+    "note": {
+     "gained": 3,
+     "lost": 3,
+     "changed": 0
+    },
+    "beam": {
+     "gained": 9,
+     "lost": 1,
+     "changed": 2
+    },
+    "flag": {
+     "gained": 7,
+     "lost": 4,
+     "changed": 0
+    },
+    "value": {
+     "gained": 0,
+     "lost": 0,
+     "changed": 11
+    },
+    "blue": {
+     "gained": 6,
+     "lost": 1,
+     "changed": 0
+    },
+    "words": {
+     "gained": 1,
+     "lost": 7,
+     "changed": 0
+    }
+   },
+   "hosts": [
+    2459,
+    2459
+   ],
+   "paired": 2457,
+   "red_bars": [
+    71,
+    66
+   ],
+   "notes_not_written": [
+    1126,
+    1126
+   ],
+   "control": {
+    "reproduces": "off",
+    "off": {
+     "stored": 4001,
+     "same": 4001,
+     "differ": 0,
+     "first_differ": []
+    },
+    "on": {
+     "stored": 4001,
+     "same": 3989,
+     "differ": 12,
+     "first_differ": [
+      "glyph/12/1/2/10/20",
+      "glyph/12/1/2/10/3",
+      "glyph/12/1/2/9/14",
+      "glyph/12/1/2/9/6",
+      "glyph/12/1/2/9/9",
+      "glyph/7/0/1/4/3",
+      "glyph/7/0/1/4/4",
+      "glyph/7/0/1/4/8",
+      "glyph/7/0/1/4/9",
+      "glyph/7/0/10/4/1"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 199,
+    "matched": {
+     "off": {
+      "key": 381,
+      "place_no_mark": 80,
+      "place": 14
+     },
+     "on": {
+      "key": 381,
+      "place_no_mark": 80,
+      "place": 14
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    183.1,
+    185.7
+   ],
+   "unjudged": {
+    "n": 40,
+    "judged": 8,
+    "no_place": 7,
+    "by_kind": {
+     "note": 4,
+     "beam": 10,
+     "flag": 9,
+     "value": 7,
+     "blue": 7,
+     "words": 3
+    },
+    "places": [
+     "litolff p7 7/0/1/4  beam gained begin",
+     "litolff p7 7/0/1/4  flag lost eighth",
+     "litolff p7 7/0/10/4  beam changed continue (was end)",
+     "litolff p7 7/0/10/4  beam gained end",
+     "litolff p7 7/0/10/4  blue lost guessed",
+     "litolff p7 7/0/10/4  value changed eighth (was quarter)",
+     "litolff p7 7/1/1/7  beam gained begin",
+     "litolff p7 7/1/1/7  beam gained continue",
+     "litolff p7 7/1/1/7  beam gained end",
+     "litolff p7 7/1/1/7  flag lost eighth",
+     "litolff p7 7/1/1/7  flag gained eighth",
+     "litolff p7 7/1/1/7  flag lost eighth",
+     "litolff p7 7/1/1/7  value changed eighth (was quarter)",
+     "litolff p7 7/1/1/7  value changed eighth (was quarter)",
+     "litolff p12 12/1/2/9  beam gained begin",
+     "litolff p12 12/1/2/9  beam gained continue",
+     "litolff p12 12/1/2/9  beam lost end",
+     "litolff p12 12/1/2/9  beam changed end (was begin)",
+     "litolff p12 12/1/2/9  flag lost eighth",
+     "litolff p12 12/1/2/9  flag gained eighth",
+     "litolff p12 12/1/2/9  flag gained eighth",
+     "litolff p12 12/1/2/9  note lost eighth",
+     "litolff p12 12/1/2/9  note lost eighth",
+     "litolff p12 12/1/2/9  note gained eighth",
+     "litolff p12 12/1/2/9  note gained eighth",
+     "litolff p12 12/1/2/9  value changed eighth (was quarter)",
+     "litolff p12 12/1/2/9  value changed eighth (was quarter)",
+     "litolff p12 12/1/2/10  blue gained guessed",
+     "litolff p12 12/1/2/10  blue gained guessed",
+     "litolff p12 12/1/2/10  blue gained guessed",
+     "litolff p12 12/1/2/10  blue gained guessed",
+     "litolff p12 12/1/2/10  blue gained guessed",
+     "litolff p12 12/1/2/10  blue gained guessed",
+     "litolff p12 12/1/2/10  flag gained eighth",
+     "litolff p12 12/1/2/10  flag gained eighth",
+     "litolff p12 12/1/2/10  value changed eighth (was quarter)",
+     "litolff p12 12/1/2/10  value changed eighth (was quarter)",
+     "litolff p12 12/1/2/10  words gained unread",
+     "litolff p12 12/1/2/10  words lost unread note",
+     "litolff p12 12/1/2/10  words lost unread note"
+    ]
+   }
+  },
+  "brahms": {
+   "pages": [
+    18
+   ],
+   "counts": {},
+   "hosts": [
+    1019,
+    1019
+   ],
+   "paired": 1019,
+   "red_bars": [
+    10,
+    10
+   ],
+   "notes_not_written": [
+    524,
+    524
+   ],
+   "control": {
+    "reproduces": "neither",
+    "off": {
+     "stored": 1725,
+     "same": 1724,
+     "differ": 1,
+     "first_differ": [
+      "glyph/18/1/11/6/11"
+     ]
+    },
+    "on": {
+     "stored": 1725,
+     "same": 1724,
+     "differ": 1,
+     "first_differ": [
+      "glyph/18/1/11/6/11"
+     ]
+    }
+   },
+   "judged": {
+    "worse": [],
+    "lost": [],
+    "better": [],
+    "unwritten_wrong": [],
+    "unwritten_right": [],
+    "still_wrong": [],
+    "scored": 216,
+    "matched": {
+     "off": {
+      "key": 375,
+      "place_no_mark": 30,
+      "place": 4,
+      "place_moved_id": 2
+     },
+     "on": {
+      "key": 375,
+      "place_no_mark": 30,
+      "place": 4,
+      "place_moved_id": 2
+     }
+    },
+    "same_music": [],
+    "not_found": [],
+    "invented_removed": []
+   },
+   "seconds": [
+    131.7,
+    132.7
+   ],
+   "unjudged": {
+    "n": 0,
+    "judged": 0,
+    "no_place": 0,
+    "by_kind": {},
+    "places": []
+   }
+  }
+ },
+ "notes": [
+  "OMR_STEM_ENDS_AT_ITS_OWN_BEAM: read in staged/beam_strokes.py -> ADJUDICATE..EXPORT",
+  "NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a3d3d7f39b431882d/out/lane-report/2442/sample.json (a development control)"
+ ],
+ "tiles": {
+  "n": 12,
+  "cases": 9,
+  "controls": 3
+ },
+ "tile_seed": 2188,
+ "wall_seconds": 375.0
+}

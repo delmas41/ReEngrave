@@ -1,0 +1,41 @@
+tree 21ac6993d82c42ff353d1bf3aaa3e7fdd76463a3 started Sat Dec 12 11:07:15 MST 2026
+lane_report exit 0
+LANE REPORT  OMR_STEM_ENDS_AT_ITS_OWN_BEAM (OFF=0 ON=1)  --from adjudicate
+  OMR_STEM_ENDS_AT_ITS_OWN_BEAM: read in staged/beam_strokes.py -> ADJUDICATE..EXPORT
+  NOT THE FROZEN SAMPLE: /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a3d3d7f39b431882d/out/lane-report/2442/sample.json (a development control)
+litolff  pages [4, 7, 12]  (2459 notes+rests OFF, 2459 ON, 2457 paired)
+  file:   notes +3 -3 | flags +7 -4 | beams +9 -1 ~2 | note values ~11 | blue marks +6 -1 | words +1 -7
+  red bars 71 -> 66 [LOSS] | notes not written (a sum of reasons, UNSORTED: NOT lost notes) 1126 -> 1126
+  control: OFF reproduces the record (ON is the arm that moves): duration/rest verdicts differing from the record OFF 0 / ON 12 of 4001 (e.g. glyph/12/1/2/10/20, glyph/12/1/2/10/3, glyph/12/1/2/9/14)
+  Sean's judged answers (199 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 14 (at another id than asked 0) | by id key, no position 381 | position but no mark here 80
+  NOT JUDGED: 40 changed places no tile of Sean's covers (8 are covered; 7 have no page place): beam 10, blue 7, flag 9, note 4, value 7, words 3 -> unjudged.txt
+brahms  pages [18]  (1019 notes+rests OFF, 1019 ON, 1019 paired)
+  file:   NOTHING CHANGED in the exported file
+  red bars 10 -> 10 [LOSS] | notes not written (a sum of reasons, UNSORTED: NOT lost notes) 524 -> 524
+  control: NEITHER ARM REPRODUCES THE RECORD -- the tree moved, not only the flag; distrust every number: duration/rest verdicts differing from the record OFF 1 / ON 1 of 1725 (e.g. glyph/18/1/11/6/11)
+  Sean's judged answers (216 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 4 (at another id than asked 2) | by id key, no position 375 | position but no mark here 30
+  NOT JUDGED: 0 changed places no tile of Sean's covers (0 are covered; 0 have no page place): none -> unjudged.txt
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 375 s
+-- judged score litolff off
+stem-finder/round2                         0         0         0         0         0         1
+TOTAL                                     47         4         0         0       276       148
+matched: by place 14 (0 at another id than the one asked) | by id key, no position 381 | position but no mark here 80 | arc answers scored on the page arc the file writes at their place 0
+-- judged score litolff on
+stem-finder/round2                         0         0         0         0         0         1
+TOTAL                                     47         4         0         0       276       148
+matched: by place 14 (0 at another id than the one asked) | by id key, no position 381 | position but no mark here 80 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms off
+rhythm-leftovers-review                    3         0         0         0         2         0
+TOTAL                                     48         5         0         0       193       163
+matched: by place 4 (2 at another id than the one asked) | by id key, no position 375 | position but no mark here 30 | arc answers scored on the page arc the file writes at their place 0
+-- judged score brahms on
+rhythm-leftovers-review                    3         0         0         0         2         0
+TOTAL                                     48         5         0         0       193       163
+matched: by place 4 (2 at another id than the one asked) | by id key, no position 375 | position but no mark here 30 | arc answers scored on the page arc the file writes at their place 0
+finished Sat Dec 12 11:13:39 MST 2026
