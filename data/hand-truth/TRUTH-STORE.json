@@ -3204,6 +3204,166 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 81,
+    "said": "Tile 81 looks great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "20",
+    "cell": 5,
+    "cell_box_page_px": [
+     3993.0,
+     4763.0,
+     4534.0,
+     5149.5
+    ],
+    "staff": 3,
+    "staff_name": "Bassoon",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 82,
+    "said": "Tile 82 is missing a slur into the first note.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "21",
+    "cell": 6,
+    "cell_box_page_px": [
+     4534.0,
+     4763.0,
+     4975.0,
+     5149.5
+    ],
+    "staff": 3,
+    "staff_name": "Bassoon",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 83,
+    "said": "Tile 83 looks great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "21",
+    "cell": 6,
+    "cell_box_page_px": [
+     4534.0,
+     5390.0,
+     4975.0,
+     5732.0
+    ],
+    "staff": 6,
+    "staff_name": "Horn",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 84,
+    "said": "Tile 84 is great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "22",
+    "cell": 7,
+    "cell_box_page_px": [
+     4975.0,
+     5390.0,
+     5517.0,
+     5732.0
+    ],
+    "staff": 6,
+    "staff_name": "Horn",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
     "n": 85,
     "said": "Measure 85 is very interesting because it has a single slash measured tremolo through the stem, but then it has 6 small staccato dots above that one note. All of that is meant to communicate to the timpanist to roll, but with very short, bouncy, staccato-like notes. Essentially 6/8 notes in that bar.",
     "sheets": "batch-03 a207460d6"
@@ -3236,6 +3396,806 @@
     ],
     "staff": 7,
     "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 86,
+    "said": "Tile 86 is great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "22",
+    "cell": 7,
+    "cell_box_page_px": [
+     4975.0,
+     5620.0,
+     5517.0,
+     5953.0
+    ],
+    "staff": 7,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 87,
+    "said": "Tile 87 is just missing a slur from the first quarter note to the second eighth note, and then a slur out of the last note, along with the tie out of the last note.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "15",
+    "cell": 0,
+    "cell_box_page_px": [
+     641.0,
+     5877.0,
+     1478.0,
+     6209.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 88,
+    "said": "88, slur into the second eighth note, slur from the third eighth to the fifth eighth, and a slur out of the last note.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "16",
+    "cell": 1,
+    "cell_box_page_px": [
+     1478.0,
+     5883.0,
+     2147.0,
+     6226.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 89,
+    "said": "89, same thing, it's just missing those three slurs into the second, from the third to the fifth, and out of the last.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "17",
+    "cell": 2,
+    "cell_box_page_px": [
+     2147.0,
+     5883.0,
+     2800.0,
+     6209.4
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 90,
+    "said": "90, same thing, slurs into the second, slur from the third to the fifth, and a slur out of the last one. Oh, it looks like it does have the slur out of the last one. That's good. That's 90.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "18",
+    "cell": 3,
+    "cell_box_page_px": [
+     2800.0,
+     5883.0,
+     3419.0,
+     6210.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 91,
+    "said": "91, it's just missing a hairpin decrescendo under the first three. Looks like it starts in the previous bar, but it goes through half of that bar. And it has a slur over all the notes, but it starts in the previous bar and ends in the next bar.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "19",
+    "cell": 4,
+    "cell_box_page_px": [
+     3419.0,
+     5883.0,
+     3993.0,
+     6210.2
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 92,
+    "said": "92, looks like it's just missing a P dynamic after that last eighth note. But that may be in the next bar.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "20",
+    "cell": 5,
+    "cell_box_page_px": [
+     3993.0,
+     5883.0,
+     4534.0,
+     6210.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 93,
+    "said": "93, looks great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "21",
+    "cell": 6,
+    "cell_box_page_px": [
+     4534.0,
+     5877.0,
+     4975.0,
+     6210.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 94,
+    "said": "94, looks great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "22",
+    "cell": 7,
+    "cell_box_page_px": [
+     4975.0,
+     5883.0,
+     5517.0,
+     6210.0
+    ],
+    "staff": 8,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 95,
+    "said": "95, missing the slurs from third to the fifth note and out of the last one. Sorry, not third to fifth, second to fourth note. So from the quarter note to the eighth note, second eighth note, and then out of the last eighth note are slurs.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "15",
+    "cell": 0,
+    "cell_box_page_px": [
+     641.0,
+     6112.0,
+     1478.0,
+     6482.0
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 96,
+    "said": "96 is the same as the previous one, slur into the second note, slur from the third to the fifth, and a slur out of the sixth.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "16",
+    "cell": 1,
+    "cell_box_page_px": [
+     1478.0,
+     6112.0,
+     2147.0,
+     6501.0
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 97,
+    "said": "97 is the same with the slurs.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "17",
+    "cell": 2,
+    "cell_box_page_px": [
+     2147.0,
+     6112.0,
+     2800.0,
+     6451.1
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 98,
+    "said": "98 is the same going into the second and from the third to the fifth, but I can't tell what the last one is, if that's just a tie or a slur. But there's only one arc coming off that last eighth note.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "18",
+    "cell": 3,
+    "cell_box_page_px": [
+     2800.0,
+     6112.0,
+     3419.0,
+     6454.0
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 99,
+    "said": "99 just needs an arc going to the first, like a tie or something going to that first note.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "19",
+    "cell": 4,
+    "cell_box_page_px": [
+     3419.0,
+     6112.0,
+     3993.0,
+     6451.1
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 100,
+    "said": "And 100 looks great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "21",
+    "cell": 6,
+    "cell_box_page_px": [
+     4534.0,
+     6112.0,
+     4975.0,
+     6451.0
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 101,
+    "said": "101 looks great.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "22",
+    "cell": 7,
+    "cell_box_page_px": [
+     4975.0,
+     6112.0,
+     5517.0,
+     6451.0
+    ],
+    "staff": 9,
+    "staff_name": "Violin",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 102,
+    "said": "102, slur from the quarter to the second eighth note and a slur out of the last eighth note.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "15",
+    "cell": 0,
+    "cell_box_page_px": [
+     641.0,
+     6395.0,
+     1478.0,
+     6745.0
+    ],
+    "staff": 10,
+    "staff_name": "Viola",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 103,
+    "said": "103, slur into the second eighth note, slur from the third to the fifth, and a slur out of the sixth.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "16",
+    "cell": 1,
+    "cell_box_page_px": [
+     1478.0,
+     6395.0,
+     2147.0,
+     6741.0
+    ],
+    "staff": 10,
+    "staff_name": "Viola",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 104,
+    "said": "104, same thing with the slurs.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "17",
+    "cell": 2,
+    "cell_box_page_px": [
+     2147.0,
+     6395.0,
+     2800.0,
+     6739.9
+    ],
+    "staff": 10,
+    "staff_name": "Viola",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 105,
+    "said": "105, same thing with the slurs. It is also missing a hairpin that starts in the previous bag and goes till the 5th 8th note in the bar.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "18",
+    "cell": 3,
+    "cell_box_page_px": [
+     2800.0,
+     6395.0,
+     3419.0,
+     6739.8
+    ],
+    "staff": 10,
+    "staff_name": "Viola",
     "system": 1
    },
    "publisher": "Breitkopf",
@@ -124417,7 +125377,7 @@
  "schema": "reengrave-truth-store/1",
  "summary": {
   "Breitkopf": {
-   "bars_content_judged": 81,
+   "bars_content_judged": 105,
    "bars_every_mark": 104,
    "bars_labelled_not_swept": 10,
    "bars_some_kinds": {

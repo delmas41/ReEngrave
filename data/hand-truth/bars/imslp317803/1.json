@@ -2808,6 +2808,146 @@
   {
    "place": {
     "system": 1,
+    "staff": 3,
+    "cell": 5,
+    "bar": "20",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     3993.0,
+     4763.0,
+     4534.0,
+     5149.5
+    ]
+   },
+   "events": "Ab3/8 G3/8 F3/8 Eb3/8 Db3/8 Ab2/8",
+   "marks": "slur-stop@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 81,
+    "said": "Tile 81 looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 6,
+    "bar": "21",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     4534.0,
+     4763.0,
+     4975.0,
+     5149.5
+    ]
+   },
+   "events": "G2/4 r/8 r/4 r/8",
+   "marks": "pp@0 slur-stop@0",
+   "note": "slur from bar 20 into the first note",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 82,
+    "said": "Tile 82 is missing a slur into the first note."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 6,
+    "bar": "21",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     4534.0,
+     5390.0,
+     4975.0,
+     5732.0
+    ]
+   },
+   "events": "R || E4/2.~",
+   "marks": "pp@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 83,
+    "said": "Tile 83 looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 7,
+    "bar": "22",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     4975.0,
+     5390.0,
+     5517.0,
+     5732.0
+    ]
+   },
+   "events": "C5/2.~ || E4/2.~",
+   "marks": "pp@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 84,
+    "said": "Tile 84 is great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
     "staff": 7,
     "cell": 6,
     "bar": "21",
@@ -2838,6 +2978,706 @@
     "sheets": "batch-03 a207460d6",
     "n": 85,
     "said": "Measure 85 is very interesting because it has a single slash measured tremolo through the stem, but then it has 6 small staccato dots above that one note. All of that is meant to communicate to the timpanist to roll, but with very short, bouncy, staccato-like notes. Essentially 6/8 notes in that bar."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 7,
+    "bar": "22",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     4975.0,
+     5620.0,
+     5517.0,
+     5953.0
+    ]
+   },
+   "events": "G2/2.*",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 86,
+    "said": "Tile 86 is great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 0,
+    "bar": "15",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     641.0,
+     5877.0,
+     1478.0,
+     6209.0
+    ]
+   },
+   "events": "r/8 Fb4/4~ Fb4/8 Eb4/8 Fb4/8~",
+   "marks": "arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 87,
+    "said": "Tile 87 is just missing a slur from the first quarter note to the second eighth note, and then a slur out of the last note, along with the tie out of the last note."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 1,
+    "bar": "16",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1478.0,
+     5883.0,
+     2147.0,
+     6226.0
+    ]
+   },
+   "events": "Fb4/8 Eb4/8 En4/8~ E4/8 Fn4/8 Gb4/8~",
+   "marks": "hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 88,
+    "said": "88, slur into the second eighth note, slur from the third eighth to the fifth eighth, and a slur out of the last note."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 2,
+    "bar": "17",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2147.0,
+     5883.0,
+     2800.0,
+     6209.4
+    ]
+   },
+   "events": "Gb4/8 F4/8 F#4/8~ F#4/8 Gn4/8 Ab4/8~",
+   "marks": "hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 89,
+    "said": "89, same thing, it's just missing those three slurs into the second, from the third to the fifth, and out of the last."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 3,
+    "bar": "18",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2800.0,
+     5883.0,
+     3419.0,
+     6210.0
+    ]
+   },
+   "events": "Ab4/8 G4/8 Ab4/8~ Ab4/8 G4/8 Ab5/8~",
+   "marks": "f@2.5 hairpin-dim@2.5 slur-start@2.5 slur-stop@0.5 slur-start@1 slur-stop@2",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 90,
+    "said": "90, same thing, slurs into the second, slur from the third to the fifth, and a slur out of the last one. Oh, it looks like it does have the slur out of the last one. That's good. That's 90."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 4,
+    "bar": "19",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     3419.0,
+     5883.0,
+     3993.0,
+     6210.2
+    ]
+   },
+   "events": "Ab5/8 G5/8 F5/8 Eb5/8 Db5/8 Bb4/8",
+   "marks": "dim.@1.5 hairpin-dim-cont@0 hairpin-stop@1 slur-through@0",
+   "note": "decrescendo hairpin from bar 18 ends on the 3rd eighth; one slur from bar 18 through this bar into bar 20",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 91,
+    "said": "91, it's just missing a hairpin decrescendo under the first three. Looks like it starts in the previous bar, but it goes through half of that bar. And it has a slur over all the notes, but it starts in the previous bar and ends in the next bar."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 5,
+    "bar": "20",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     3993.0,
+     5883.0,
+     4534.0,
+     6210.0
+    ]
+   },
+   "events": "Ab4/8 G4/8 F4/8 Eb4/8 Db4/8 Ab3/8",
+   "marks": "slur-stop@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 92,
+    "said": "92, looks like it's just missing a P dynamic after that last eighth note. But that may be in the next bar."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 6,
+    "bar": "21",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4534.0,
+     5877.0,
+     4975.0,
+     6210.0
+    ]
+   },
+   "events": "G3/4 Eb4/8 G4/4.",
+   "marks": "pp@0 slur-start@0 slur-stop@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 93,
+    "said": "93, looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 7,
+    "bar": "22",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4975.0,
+     5883.0,
+     5517.0,
+     6210.0
+    ]
+   },
+   "events": "Eb4/8 G3/8 Eb4/8 G4/4 Eb4/8",
+   "marks": "slur-start@0 slur-stop@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 94,
+    "said": "94, looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 0,
+    "bar": "15",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     641.0,
+     6112.0,
+     1478.0,
+     6482.0
+    ]
+   },
+   "events": "Db4/8 Bb3/4~ Bb3/8 Cb4/8 Bb3/8~",
+   "marks": "arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 95,
+    "said": "95, missing the slurs from third to the fifth note and out of the last one. Sorry, not third to fifth, second to fourth note. So from the quarter note to the eighth note, second eighth note, and then out of the last eighth note are slurs."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 1,
+    "bar": "16",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1478.0,
+     6112.0,
+     2147.0,
+     6501.0
+    ]
+   },
+   "events": "Bb3/8 Db4/8 Db4/8~ Db4/8 C4/8 C4/8~",
+   "marks": "hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 96,
+    "said": "96 is the same as the previous one, slur into the second note, slur from the third to the fifth, and a slur out of the sixth."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 2,
+    "bar": "17",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2147.0,
+     6112.0,
+     2800.0,
+     6451.1
+    ]
+   },
+   "events": "C4/8 Eb4/8 Eb4/8~ Eb4/8 Dn4/8 D4/8~",
+   "marks": "hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 97,
+    "said": "97 is the same with the slurs."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 3,
+    "bar": "18",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2800.0,
+     6112.0,
+     3419.0,
+     6454.0
+    ]
+   },
+   "events": "D4/8 F4/8 Eb4/8 F4/8 F4/8 Eb4/8",
+   "marks": "f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": "the one arc off the last eighth (E-flat) goes to bar 19's first note (D-flat): different pitches, so a slur (print crop checked)",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 98,
+    "said": "98 is the same going into the second and from the third to the fifth, but I can't tell what the last one is, if that's just a tie or a slur. But there's only one arc coming off that last eighth note."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 4,
+    "bar": "19",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     3419.0,
+     6112.0,
+     3993.0,
+     6451.1
+    ]
+   },
+   "events": "Db4/8 Db4/8 r/8 r/4 r/8",
+   "marks": "slur-stop@0",
+   "note": "the slur from bar 18's last eighth ends on the first note",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 99,
+    "said": "99 just needs an arc going to the first, like a tie or something going to that first note."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 6,
+    "bar": "21",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4534.0,
+     6112.0,
+     4975.0,
+     6451.0
+    ]
+   },
+   "events": "G3/4 Eb4/8 G4/4.",
+   "marks": "pp@0 slur-start@0 slur-stop@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 100,
+    "said": "And 100 looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 7,
+    "bar": "22",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4975.0,
+     6112.0,
+     5517.0,
+     6451.0
+    ]
+   },
+   "events": "Eb4/8 G3/8 Eb4/8 G4/4 Eb4/8",
+   "marks": "slur-start@0 slur-stop@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 101,
+    "said": "101 looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 0,
+    "bar": "15",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     641.0,
+     6395.0,
+     1478.0,
+     6745.0
+    ]
+   },
+   "events": "r/8 Db3/4~ Db3/8 Eb3/8 Db3/8~",
+   "marks": "arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 102,
+    "said": "102, slur from the quarter to the second eighth note and a slur out of the last eighth note."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 1,
+    "bar": "16",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1478.0,
+     6395.0,
+     2147.0,
+     6741.0
+    ]
+   },
+   "events": "Db3/8 Bb3/8 Bb3/8~ Bb3/8 Ab3/8 Eb3/8~",
+   "marks": "hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 103,
+    "said": "103, slur into the second eighth note, slur from the third to the fifth, and a slur out of the sixth."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 2,
+    "bar": "17",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2147.0,
+     6395.0,
+     2800.0,
+     6739.9
+    ]
+   },
+   "events": "Eb3/8 C4/8 C4/8~ C4/8 Bb3/8 F3/8~",
+   "marks": "hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 104,
+    "said": "104, same thing with the slurs."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 3,
+    "bar": "18",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2800.0,
+     6395.0,
+     3419.0,
+     6739.8
+    ]
+   },
+   "events": "F3/8 D4/8 C4/8 Bn3/8 B3/8 C4/8",
+   "marks": "f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5 hairpin-cresc-cont@0 hairpin-stop@2",
+   "note": "crescendo hairpin from bar 17 runs to the 5th eighth (the f)",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 105,
+    "said": "105, same thing with the slurs. It is also missing a hairpin that starts in the previous bag and goes till the 5th 8th note in the bar."
    }
   }
  ]
