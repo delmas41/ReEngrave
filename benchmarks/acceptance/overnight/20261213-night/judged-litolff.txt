@@ -1,0 +1,18 @@
+judged tiles, litolff, today's scorer on BOTH records (index 2381 tiles)
+                right      wrong   narrowed  abstained  not_found   unscored
+  BASE            263         25          3          4         39        179
+  TAG             266         25          2          3         39        179
+  right/wrong/narrowed  BASE 263/25/3  ->  TAG 266/25/2
+  moves: right->wrong 0 (must be 0) | right->gone 0 | wrong->right 1 | unwritten->wrong 1 | unwritten->right 1 | still wrong (narrowed without his answer on both nights) 1 | tiles scored on both 474
+  status transitions that are not 'same' (BASE -> TAG: n):
+    narrowed   -> right      1
+    abstained  -> wrong      1
+    wrong      -> right      1
+  RIGHT -> WRONG (0)
+  RIGHT -> GONE (0)
+  WRONG -> RIGHT (1):
+    2418-question              tile 8    glyph/14/1/3/16/5 
+  UNWRITTEN -> WRONG (1):
+    2.166-review               tile 18   glyph/13/1/3/2/5 read as slur (slur)
+  STILL WRONG (same on both nights) (1):
+    2418-question              tile 34   glyph/16/1/10/1/1 narrowed [0.25, 0.5], answer NOT in set (beams_ambiguous)
