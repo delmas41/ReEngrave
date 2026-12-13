@@ -24,3 +24,15 @@ before it opens a lane).
 ## Built OFF: `OMR_NO_STEM_NOTE_BY_THE_BAR` (INFER `inferences._no_stem_guesses`, GUESSED blue; 71d18692d)
 Fills 0 notes on Litolff p2, p3, p4, p6, p10, Brahms p0, p25 (every such bar has another unsure note). Risk: Brahms p25 a bass clef boxed as a
 black head is turned away only because the meter is undecided. Do not land. Measures: no file change; judged r->w 0.
+
+## Round 2 (lane-2.459 ab413c92f; manager-written, the lane's append was refused) -- stopped, <= 6 real
+**Cause:** the "ink another mark holds at the stem tip may hide a beam" doubt is decided at GATHER (`beam_ink.gather_beam_ink` -> `read_end`);
+only state + reason are filed, so ADJUDICATE (`beam_ink.join_count`) has no page ink to ask -- (b) cannot be done honestly at ADJUDICATE.
+**Lesson:** name the stage that holds a fact before fencing a lane to a stage (CLAUDE s6).
+(a) `OMR_STEM_FROM_PAGE_INK` (2.386; left OFF 12-06 after a p15 micro-measure, never refused) OFF vs ON, adjudicate, whole frozen sample
+(`out/lane-report/2459-r2-pageink/` in the lane worktree): Litolff notes +4 (all p6: 6/0/0/10/4, /6 eighths; 6/1/1/9/1 Bb5 eighth;
+6/1/3/8/2 quarter), beams +3, red 86 -> 85, blue +1 -3, unread words -3; Brahms nothing, red 74. Judged r->w 0 both plates. CHECKED RIGHT 4
+(ours), WRONG 0; a stray blue rest box at 6/1/1/9/7 stays wrong (not new).
+(b) not built: of 8 real held-tip-ink notes only 2 show the held ink at ADJUDICATE (B 12/0/13/7/0 slur end, 19/0/1/7/8 ledger). The GATHER rule
+(`OMR_CLAIMED_TIP_INK_JOINS_NO_STEM`: held tip ink through 2.423's "joins stems front and back" test) is kept unread as
+`draft_gather_claimed_tip_joins.diff` (lane worktree); 2.367's warning (arc traces along real beams) applies.
