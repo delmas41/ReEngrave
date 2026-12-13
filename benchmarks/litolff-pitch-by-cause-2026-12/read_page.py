@@ -1,0 +1,61 @@
+"""2.454 (copied from 2.448 read_page.py; also writes the record so a wrong pitch can be followed to its verdicts).
+2.448 step 2: OUR reading of one page, re-adjudicated from a night record on this tree, exported traced.
+
+    PYTHONPATH=. python3 benchmarks/litolff-pitch-by-cause-2026-12/read_page.py --plate litolff --page 2 --tag 20261210-night --out DIR
+
+The night record is cut to the page plus the plate's opening page (meter/key context, never counted) with the lane
+report's own slicer, then ADJUDICATE..EXPORT run on this tree exactly as `lane_report --from adjudicate` runs an arm
+(no flags set: today's defaults). Writes DIR/<plate>-p<page>.musicxml (every <note> stamped rg="glyph key", so a written
+note has a place on the page), DIR/<plate>-p<page>.boxes.json (glyph key -> page box at 600 dpi) and a provenance file.
+Our reading is a PRE-FILL for Sean's tiles, never truth.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import subprocess
+import time
+
+from tools.omr.staged import lane_report as LR
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plate", default="litolff")
+    ap.add_argument("--page", type=int, required=True)
+    ap.add_argument("--context", default="1")
+    ap.add_argument("--tag", default="20261210-night")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pages = sorted({a.page} | {int(x) for x in a.context.split(",") if x})
+    t0 = time.time()
+    sd = LR.ensure_slices(a.plate, pages, a.tag)
+    from tools.omr.staged import export as E
+    from tools.omr.staged.review import rerun as RR
+    rec = LR.load_slices(sd)
+    boxes = LR.glyph_boxes(rec["observations"])
+    rec["verdicts"] = []
+    log, _ = RR.rebuild_gather(rec)
+    RR.run_stages(log)
+    result = {"record": log.to_json(), "summary": log.summary()}
+    with LR.traced_export():
+        xml, report = E.to_musicxml(result)
+    stem = "%s-p%d" % (a.plate, a.page)
+    (out / (stem + ".musicxml")).write_text(xml)
+    (out / (stem + ".boxes.json")).write_text(json.dumps({k: v for k, v in boxes.items() if v.get("page") == a.page}))
+    (out / (stem + ".record.json")).write_text(json.dumps(result["record"], default=str))
+    (out / (stem + ".report.json")).write_text(json.dumps(report, default=str, indent=1))
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = bool(subprocess.run(["git", "status", "--porcelain", "tools/"], capture_output=True, text=True).stdout.strip())
+    (out / (stem + ".provenance.json")).write_text(json.dumps(dict(
+        plate=a.plate, page=a.page, context_pages=pages, tag=a.tag, slice=str(sd), commit=head, tools_dirty=dirty,
+        stages="ADJUDICATE..EXPORT re-run on the night GATHER", seconds=round(time.time() - t0, 1)), indent=1))
+    print("wrote", out / (stem + ".musicxml"), round(time.time() - t0, 1), "s")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
