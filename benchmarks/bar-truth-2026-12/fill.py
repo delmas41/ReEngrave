@@ -316,7 +316,8 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 cur = local.get(where, ka.get(p["step"], 0))
                 # a note tied in from the bar before carries its accidental over the tie: none is printed (Sean
                 # 2026-12-12, tiles 78/82: "it would be carried over from the tie")
-                if not stop and (p["alter"] != cur or p["natural"] and cur != 0):
+                # 'n' = a natural the page PRINTS: drawn even where the key or the bar already makes it natural
+                if not stop and (p["alter"] != cur or p["natural"]):
                     ET.SubElement(n, "accidental").text = {-2: "flat-flat", -1: "flat", 0: "natural", 1: "sharp", 2: "double-sharp"}[p["alter"]]
                 local[where] = p["alter"]
                 if len(voices) > 1:
