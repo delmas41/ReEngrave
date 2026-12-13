@@ -26,6 +26,9 @@ def main() -> int:
     ap.add_argument("--context", default="1")
     ap.add_argument("--tag", default="20261210-night")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--all-pages", action="store_true",
+                    help="write a page file for EVERY page read (the context pages too): one run reads a plate's "
+                         "whole frozen sample from its cached slice, no new slice on disk")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -42,16 +45,17 @@ def main() -> int:
     result = {"record": log.to_json(), "summary": log.summary()}
     with LR.traced_export():
         xml, report = E.to_musicxml(result)
-    stem = "%s-p%d" % (a.plate, a.page)
-    (out / (stem + ".musicxml")).write_text(xml)
-    (out / (stem + ".boxes.json")).write_text(json.dumps({k: v for k, v in boxes.items() if v.get("page") == a.page}))
-    (out / (stem + ".report.json")).write_text(json.dumps(report, default=str, indent=1))
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(["git", "status", "--porcelain", "tools/"], capture_output=True, text=True).stdout.strip())
-    (out / (stem + ".provenance.json")).write_text(json.dumps(dict(
-        plate=a.plate, page=a.page, context_pages=pages, tag=a.tag, slice=str(sd), commit=head, tools_dirty=dirty,
-        stages="ADJUDICATE..EXPORT re-run on the night GATHER", seconds=round(time.time() - t0, 1)), indent=1))
-    print("wrote", out / (stem + ".musicxml"), round(time.time() - t0, 1), "s")
+    for pg in (pages if a.all_pages else [a.page]):
+        stem = "%s-p%d" % (a.plate, pg)
+        (out / (stem + ".musicxml")).write_text(xml)
+        (out / (stem + ".boxes.json")).write_text(json.dumps({k: v for k, v in boxes.items() if v.get("page") == pg}))
+        (out / (stem + ".report.json")).write_text(json.dumps(report, default=str, indent=1))
+        (out / (stem + ".provenance.json")).write_text(json.dumps(dict(
+            plate=a.plate, page=pg, context_pages=pages, tag=a.tag, slice=str(sd), commit=head, tools_dirty=dirty,
+            stages="ADJUDICATE..EXPORT re-run on the night GATHER", seconds=round(time.time() - t0, 1)), indent=1))
+        print("wrote", out / (stem + ".musicxml"), round(time.time() - t0, 1), "s")
     return 0
 
 
