@@ -208,17 +208,40 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
         local: Dict[str, int] = {}
         # beam runs of consecutive eighths (notes, not rests) within the voice
         beams = [None] * len(v)
+        beams2 = [None] * len(v)
+        # eighths and 16ths beam together; in a compound meter (6/8, 9/8) by dotted-quarter beat (Sean, Brahms p1
+        # tile 35: "the 8ths are broken in to groups of 3 and the 16ths are barred as groups of 6")
+        compound = bar_q and abs((bar_q * 2) % 3) < 1e-6
+        ons = onsets(v)
+        beat = (lambda t_: int((t_ + 1e-6) // 1.5)) if compound else (lambda t_: 0)
+        beamable = lambda e_: not e_["rest"] and e_["type"] in ("eighth", "16th")
         i = 0
         while i < len(v):
-            if not v[i]["rest"] and v[i]["type"] == "eighth":
+            if beamable(v[i]):
                 j = i
-                while j + 1 < len(v) and not v[j + 1]["rest"] and v[j + 1]["type"] == "eighth":
+                while j + 1 < len(v) and beamable(v[j + 1]) and beat(ons[j + 1]) == beat(ons[i]):
                     j += 1
                 if j > i:
                     beams[i] = "begin"
                     for k in range(i + 1, j):
                         beams[k] = "continue"
                     beams[j] = "end"
+                    k = i
+                    while k <= j:      # the second beam over consecutive 16ths of the group
+                        if v[k]["type"] == "16th":
+                            l_ = k
+                            while l_ + 1 <= j and v[l_ + 1]["type"] == "16th":
+                                l_ += 1
+                            if l_ > k:
+                                beams2[k] = "begin"
+                                for x in range(k + 1, l_):
+                                    beams2[x] = "continue"
+                                beams2[l_] = "end"
+                            else:
+                                beams2[k] = "forward hook" if k < j else "backward hook"
+                            k = l_ + 1
+                        else:
+                            k += 1
                 i = j + 1
             else:
                 i += 1
@@ -231,7 +254,7 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 tt += e0["dur_q"] or 0.0
         t_here = 0.0
         prev_tied: set = set()     # pitch names the event before tied on: their next note takes the tie's stop
-        for e, src, bm in zip(v, pv, beams):
+        for e, src, bm, bm2 in zip(v, pv, beams, beams2):
             col = MINE if src == "mine" else None
             on_here = round(t_here, 4)
             t_here += e["dur_q"] or 0.0
@@ -297,6 +320,8 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                     ET.SubElement(n, "stem").text = "up" if vi == 0 else "down"
                 if bm and pi == 0:
                     ET.SubElement(n, "beam", number="1").text = bm
+                    if bm2:
+                        ET.SubElement(n, "beam", number="2").text = bm2
                 nots = None
                 if stop or e["tie"]:
                     nots = ET.SubElement(n, "notations")
@@ -388,6 +413,7 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
     tie_in = {vi: names for vi, names in (tie_in or {}).items() if vi < len(voices)}
     m = measure_xml(attrs, voices, prov, bar_q, tie_in)
     add_marks(m, marks or [], mprov or [])
+    add_graces(m, marks or [], mprov or [])
     slur_pre, slur_post = m.attrib.pop("_slur_pre", ""), m.attrib.pop("_slur_post", "")
     slur_place, slur_double = m.attrib.pop("_slur_place", "above"), m.attrib.pop("_slur_double", "")
     mid = middle_line(attrs)
@@ -664,7 +690,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     dyn_at = {int(round((on or 0.0) * DIV)) for k, on in marks if k in DYNAMICS}
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
-        if k not in DYNAMICS and k != "fermata" and q in dyn_at:
+        if k not in DYNAMICS and k != "fermata" and k != "tr" and k.lower() not in WORDS_ABOVE and q in dyn_at:
             # a word beside a dynamic at the same note is printed after it: draw it at the next note
             q = next((tt for tt, _ in v1 if tt > q), q)
         target = next((el for tt, el in v1 if tt == q), v1[0][1] if v1 else None)
@@ -679,7 +705,18 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             if col:
                 f.set("color", col)
             continue
-        d = ET.Element("direction", placement="below")
+        if k == "tr":
+            nots = target.find("notations")
+            if nots is None:
+                nots = ET.SubElement(target, "notations")
+            orn = ET.SubElement(nots, "ornaments")
+            tm = ET.SubElement(orn, "trill-mark")
+            if col:
+                tm.set("color", col)
+            continue
+        if k.startswith("grace-"):
+            continue          # drawn as notes below
+        d = ET.Element("direction", placement="above" if k.lower() in WORDS_ABOVE else "below")
         dt = ET.SubElement(d, "direction-type")
         if k in DYNAMICS:
             dy = ET.SubElement(dt, "dynamics")
@@ -693,6 +730,57 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 w.set("color", col)
         idx = list(meas).index(target)
         meas.insert(idx, d)
+
+
+WORDS_ABOVE = {"1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti"}
+
+
+def add_graces(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov: List[str]) -> None:
+    """grace-X@t marks as small 16th notes, beamed, in voice 1: before the note at onset t, or after the bar's last
+    note when t lies past it (after-graces, e.g. the turn ending a trill: Sean, Brahms p1 tile 35)."""
+    gr = [((k[6:], on), src) for (k, on), src in zip(marks, mprov) if k.startswith("grace-")]
+    if not gr:
+        return
+    v1, t = [], 0
+    for el in list(meas):
+        if el.tag == "backup":
+            break
+        if el.tag == "note" and el.find("chord") is None:
+            v1.append((t, el))
+            t += int(el.findtext("duration") or 0)
+    by_on: Dict[int, list] = {}
+    for (nm, on), src in gr:
+        by_on.setdefault(int(round((on or 0.0) * DIV)), []).append((nm, src))
+    for q, notes in sorted(by_on.items()):
+        target = next((el for tt, el in v1 if tt >= q), None)
+        els = []
+        for i, (nm, src) in enumerate(notes):
+            step, octv, alt, nat = _pitch(nm)
+            n = ET.Element("note")
+            if src == "mine":
+                n.set("color", MINE)
+            ET.SubElement(n, "grace")
+            pe = ET.SubElement(n, "pitch")
+            ET.SubElement(pe, "step").text = step
+            if alt:
+                ET.SubElement(pe, "alter").text = str(alt)
+            ET.SubElement(pe, "octave").text = str(octv)
+            ET.SubElement(n, "voice").text = "1"
+            ET.SubElement(n, "type").text = "16th"
+            if nat or alt:
+                ET.SubElement(n, "accidental").text = {-1: "flat", 0: "natural", 1: "sharp"}.get(alt, "natural")
+            if len(notes) > 1:
+                pos = "begin" if i == 0 else "end" if i == len(notes) - 1 else "continue"
+                ET.SubElement(n, "beam", number="1").text = pos
+                ET.SubElement(n, "beam", number="2").text = pos
+            els.append(n)
+        kids = list(meas)
+        if target is not None:
+            at = kids.index(target)
+        else:
+            at = next((i for i, el in enumerate(kids) if el.tag == "backup"), len(kids))
+        for j, n in enumerate(els):
+            meas.insert(at + j, n)
 
 
 def marks_words(marks: List[Tuple[str, Optional[float]]], mprov: List[str]) -> str:
