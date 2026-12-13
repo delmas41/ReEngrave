@@ -2496,6 +2496,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
     _export_unison.settle(runs, divisi if divisi is not None else {})
     # ⚠️ ROADMAP 2.89, LAST, after relocation, because a relocated head joins
     # a chord too. See `_chords_whose_value_would_be_voted`.
+    _settle_string_stems_first(rec, runs, divisi)     # ROADMAP 2.449 (`OMR_STRING_CHORD_REPRINT`): BEFORE the bar decisions, which time it
     _decide_two_stems_bars(rec, runs)     # ROADMAP 2.314 r4: BEFORE 2.89, which must see a declined bar's heads as flag OFF groups them
     for _det in _chords_whose_value_would_be_voted(runs, rec=rec, stats=divisi):
         _sub = _det.get("glyph")
@@ -2791,6 +2792,88 @@ def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stat
                 count("written_dot_not_shared_guessed")
     count("written_string_own_values", len(known))
     return hold
+
+
+#: ROADMAP 2.449 (`OMR_STRING_CHORD_REPRINT`, default OFF; allow-list 1/true/yes/on). Sean 2026-12-12 (page-facts, stem / string staff entry):
+#: a string chord whose printed notes differ in length is REPRINTED AS PRINTED -- ONE chord on one stem lasting its longest printed note (a
+#: double/triple/quadruple stop); the shorter notes keep their printed look (a black head on the chord's longer value, no dot where none is
+#: printed); never a second voice, never an invented rest.
+STRING_CHORD_REPRINT_ENV = "OMR_STRING_CHORD_REPRINT"
+
+
+def string_chord_reprint_enabled() -> bool:
+    """ROADMAP 2.449, `OMR_STRING_CHORD_REPRINT`, default OFF."""
+    return os.environ.get(STRING_CHORD_REPRINT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _string_stem_writes_own_values(heads: Sequence[Dict[str, Any]], family: Optional[str]) -> bool:
+    """True where `_settle_by_stem` WRITES this group as one string stop whose notes differ in length: every head on one known stem, the staff
+    a string staff, the values differing, the beams and flags the same (they hang at the stem's tip). Pure."""
+    from . import staff_family as _SF
+    if len(heads) < 2 or family != _SF.STRINGS:
+        return False
+    if any(not h.get("stem_id") for h in heads) or len({h["stem_id"] for h in heads}) != 1:
+        return False
+    if len({(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in heads}) < 2:
+        return False
+    return len({_beam_levels_of(h) for h in heads}) == 1
+
+
+def _settle_string_stems_first(rec: Record, runs: Dict[str, "StaffRun"], stats: Optional[Dict[str, int]] = None) -> None:
+    """ROADMAP 2.449 (`OMR_STRING_CHORD_REPRINT`). A STRING CHORD LASTS AS LONG AS ITS LONGEST PRINTED NOTE, and every step that times the bar
+    must know it.
+
+    Cause (2.449): `_settle_by_stem` (2.375) marks a string stem whose notes differ in length, and `_order_string_stops` then times the chord by
+    its longest note -- but only inside 2.89's refusal, which runs AFTER `_decide_two_stems_bars` has already timed every bar. Until then the
+    chord was timed by its LOWEST note (`_event_units` reads the chord's first head, and the chord is grouped lowest first), so a bar holding a
+    triple stop whose undotted bottom note stands first came up short (Brahms 5/1/10/6: the two-voice bar was declined and written as the old
+    split, its two eighth rests in both voices). Here the same marking is done once, before any bar is timed. Never on a wind, brass or unknown
+    staff, never where a head's stem is not known, never where beams or flags differ (held, as 2.375 holds them)."""
+    if not string_chord_reprint_enabled():
+        return
+    from . import stem_ink_join as _SIJ
+    if not _SIJ.enabled():
+        return
+    from . import staff_family as _SF
+    st = stats if stats is not None else {}
+    families = _SF.families_of_record(rec, [r.key for r in runs.values()])
+    one_chord.bar_declines(False)
+    for run in runs.values():
+        family = (families.get(run.key) or {}).get("family")
+        if family != _SF.STRINGS:
+            continue
+        for cell in run.cells.values():
+            if not cell.detections:
+                continue
+            for ev in _group_chords(cell.detections):
+                heads = list(ev.get("noteheads") or ())
+                if _string_stem_writes_own_values(heads, family):
+                    st["string_chord_settled_before_the_bar_is_timed"] = st.get("string_chord_settled_before_the_bar_is_timed", 0) + 1
+                    _settle_by_stem(heads, family, st)
+
+
+#: a value whose printed head is black (filled): a quarter or shorter
+_BLACK_HEAD_TYPES = ("quarter", "eighth", "16th", "32nd", "64th", "128th")
+
+
+def _string_chord_reprint(ev: Dict[str, Any], head: Dict[str, Any]) -> Optional[Tuple[str, bool]]:
+    """ROADMAP 2.449: where `head` is a shorter note of a string chord written as printed, (the chord's `<type>`, whether its head needs
+    `<notehead filled="yes">`), else None. Its `<duration>` is the chord's; its dots stay its own."""
+    if not (string_chord_reprint_enabled() and ev.get("string_stop_mixed")):
+        return None
+    if float(head.get("duration_beats") or 0) >= float(ev.get("duration_beats") or 0):
+        return None
+    chord_type = ev.get("duration_type") or head.get("duration_type")
+    return chord_type, str(head.get("duration_type")) in _BLACK_HEAD_TYPES      # its printed head is black: said so, whatever the chord's type
+
+
+_NOTEHEAD_BEFORE = re.compile(r"\n(\s*)(<beam |<notations>|</note>)")
+
+
+def _with_filled_notehead(xml: str) -> str:
+    """Put `<notehead filled="yes">normal</notehead>` in its schema place: after type/dot/accidental/time-modification, before beam/notations."""
+    return _NOTEHEAD_BEFORE.sub(lambda m: "\n" + m.group(1) + ("  " if m.group(2) == "</note>" else "")
+                                + '<notehead filled="yes">normal</notehead>\n' + m.group(1) + m.group(2), xml, count=1)
 
 
 def _decide_two_stems_bars(rec: Record, runs: Dict[str, "StaffRun"]) -> None:
@@ -8950,6 +9033,12 @@ def _event_duration_certain(ev: Dict[str, Any]) -> bool:
             if (ev.get("string_stop_mixed") and g.get("rule") == STRING_STOP_DOT_RULE
                     and float(h.get("duration_beats") or 0) < float(ev.get("duration_beats") or 0)):
                 continue
+            # ROADMAP 2.449 (`OMR_STRING_CHORD_REPRINT`): the same for 2.375's dot-less stem-mate (`_settle_by_stem`): the chord ends when its
+            # longest, READ note ends; a shorter note whose every candidate ends no later leaves that end read
+            if (ev.get("string_stop_mixed") and string_chord_reprint_enabled() and g.get("rule") == STEM_CHORD_DOT_RULE
+                    and all(float(c.get("beats") or 0) <= float(ev.get("duration_beats") or 0)
+                            for c in (g.get("candidates") or ()) if isinstance(c, dict))):
+                continue
             return False
     return True
 
@@ -9480,7 +9569,14 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 counters["tuplet_notes"] += 1
             _lily, xml_type, dots = _legacy._duration_to_lily_xml(
                 head["duration_type"], int(head.get("dots") or 0))
-            out.append(mark_guessed_note_xml(_legacy._mxl_note(
+            _reprint = None if tup else _string_chord_reprint(ev, head)
+            if _reprint is not None:
+                # ROADMAP 2.449 (Sean 2026-12-12): a string chord reprinted as printed -- the shorter note lasts the chord's length on the chord's
+                # value, keeps its own dots (none where none is printed) and its black head
+                beats = float(ev["duration_beats"])
+                _lily, xml_type, _chord_dots = _legacy._duration_to_lily_xml(_reprint[0], int(ev.get("dots") or 0))
+                counters["string_chord_notes_reprinted"] += 1
+            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(mark_guessed_note_xml(_legacy._mxl_note(
                 head["pitch"], "", xml_type, dots, beats, divisions,
                 is_chord=(n > 0), is_rest=False, indent="      ",
                 voice=voice,
@@ -9535,7 +9631,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), head.get("guess")))
+                ), head.get("guess"))))
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance
