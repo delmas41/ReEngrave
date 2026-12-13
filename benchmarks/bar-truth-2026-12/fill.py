@@ -79,8 +79,9 @@ def parse_bar(s: str) -> List[List[dict]]:
                 raise ValueError("bad event %r in %r" % (tok, s))
             body, d, dots, tie, trem = m.group(1), int(m.group(2)), len(m.group(3)), bool(m.group(4)), bool(m.group(5))
             q = 4.0 / d * (1.5 if dots == 1 else 1.75 if dots == 2 else 1.0)
-            if body == "r":
-                ev = dict(rest=True, whole=False, pitches=[], dur_q=q, type=TYPES[d], dots=dots, tie=False, trem=False)
+            if body in ("r", "s"):     # s: a spacer -- the voice holds the time and nothing is printed
+                ev = dict(rest=True, whole=False, pitches=[], dur_q=q, type=TYPES[d], dots=dots, tie=False, trem=False,
+                          hidden=body == "s")
             else:
                 ps = []
                 for p in body.split("+"):
@@ -262,7 +263,7 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
             tied_from_before, prev_tied = prev_tied, this_tied
             if e["rest"]:
                 n = ET.SubElement(m, "note")
-                if vi and (on_here, e["dur_q"], e["whole"]) in v1_rests:
+                if e.get("hidden") or (vi and (on_here, e["dur_q"], e["whole"]) in v1_rests):
                     n.set("print-object", "no")
                 if col:
                     n.set("color", col)
@@ -642,11 +643,15 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     need_pre = need_pre or need_through
     # hairpins: a wedge from its onset to the next hairpin or dynamic, or the bar's end; clef changes at their place
     v1_end = max([tt for tt, _ in v1] + [0])
-    starts = sorted({int(round((on or 0.0) * DIV)) for k, on in marks if is_hairpin(k) or k in DYNAMICS})
+    # a hairpin runs to the next hairpin, dynamic, cresc./dim. word or its own stop mark, else to the bar's end
+    starts = sorted({int(round((on or 0.0) * DIV)) for k, on in marks
+                     if is_hairpin(k) or k in DYNAMICS or norm_mark(k) in ("cresc.", "dim.")})
     v1_els = [el for el in meas if el.tag in ("note", "backup")]
     first_backup = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
+        if k == "hairpin-stop":
+            continue
         if is_hairpin(k):
             nxt = next((x for x in starts if x > q), None)
             start_el = next((el for tt, el in v1 if tt >= q), None)
@@ -696,7 +701,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             key = on or 0.0
             if key in seen:
                 i_ = seen[key]
-                merged[i_] = (merged[i_][0] + " " + k, on)
+                merged[i_] = (merged[i_][0] + "\n" + k, on)   # one above the other (Sean, tile 50)
                 if src == "mine":
                     mprov2[i_] = "mine"
                 continue
@@ -706,7 +711,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     marks, mprov = merged, mprov2
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
-        if k not in DYNAMICS and k != "fermata" and k != "tr" and k.lower().split(" ")[0] not in WORDS_ABOVE and q in dyn_at:
+        if k not in DYNAMICS and k != "fermata" and k != "tr" and not k.startswith("rehearsal-") \
+                and k.lower().split()[0] not in WORDS_ABOVE and q in dyn_at:
             # a word beside a dynamic at the same note is printed after it: draw it at the next note
             q = next((tt for tt, _ in v1 if tt > q), q)
         target = next((el for tt, el in v1 if tt == q), v1[0][1] if v1 else None)
@@ -732,7 +738,15 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             continue
         if k.startswith("grace-"):
             continue          # drawn as notes below
-        d = ET.Element("direction", placement="above" if k.lower().split(" ")[0] in WORDS_ABOVE else "below")
+        if k.startswith("rehearsal-"):
+            d = ET.Element("direction", placement="above")
+            r_ = ET.SubElement(ET.SubElement(d, "direction-type"), "rehearsal", enclosure="square")
+            r_.text = k[len("rehearsal-"):]
+            if col:
+                r_.set("color", col)
+            meas.insert(list(meas).index(v1[0][1]) if v1 else 1, d)
+            continue
+        d = ET.Element("direction", placement="above" if k.lower().split()[0] in WORDS_ABOVE else "below")
         dt = ET.SubElement(d, "direction-type")
         if k in DYNAMICS:
             dy = ET.SubElement(dt, "dynamics")

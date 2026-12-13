@@ -40,6 +40,8 @@ def items(voices: List[List[dict]]) -> Tuple[list, list]:
     for v in voices:
         for t, e in zip(F.onsets(v), v):
             t = round(t, 4)
+            if e["rest"] and e.get("hidden"):
+                continue          # a spacer: no printed rest
             if e["rest"]:
                 r = (t, "bar" if e["whole"] else e["dur_q"])
                 if r not in seen_r:
@@ -184,6 +186,10 @@ def canon(marks: List[str]) -> List[str]:
             out.append(kl)
         elif kl.startswith("slur") or kl.startswith("stacc") or kl == "fermata" or k0 in F.DYNAMICS:
             out.append("staccato" if kl.startswith("stacc") else k0 if k0 in F.DYNAMICS else kl)
+        elif kl == "hairpin-stop" or kl.endswith("-cont"):
+            continue          # a hairpin's end, or one running on from the bar before: its start is scored there
+        elif kl.startswith("rehearsal-"):
+            out.append("rehearsal-" + k0[len("rehearsal-"):])
         elif "hairpin" in kl or kl in ("wedge-crescendo", "wedge-diminuendo"):
             out.append("hairpin-dim" if ("dim" in kl or "decresc" in kl) else "hairpin-cresc")
         elif F.clef_of(kl):
@@ -262,6 +268,8 @@ def program_part_marks(root: ET.Element, part: Optional[str]) -> Dict[str, List[
                         continue
                     if txt and not F.norm_mark(txt):
                         ks.append(txt)
+                for rh in el.findall("direction-type/rehearsal"):
+                    ks.append("rehearsal-" + (rh.text or "").strip())
                 for wd in el.findall("direction-type/wedge"):
                     if wd.get("type") in ("crescendo", "diminuendo"):
                         ks.append("hairpin-" + ("cresc" if wd.get("type") == "crescendo" else "dim"))
