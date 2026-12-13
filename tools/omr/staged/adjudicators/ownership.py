@@ -3437,6 +3437,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
         sa, src_a = _head_step(ev, rows[lk])
         sb, src_b = _head_step(ev, rows[rk])
     from ..arcs_system import SAME_POSITION_SPACES
+    from .. import page_arc_bind as PB
     # ROADMAP 2.260b r3 (OMR_PAGE_CLAIMS; Sean 2026-11-03, page-facts s1: *same pitch is read from POSITION*): where a step is unread, the two
     # heads' positions are compared as each was MEASURED AGAINST ITS OWN BAR'S STAFF (`Q.NOTEHEAD_STAFF_POSITION`, the cell's frame: local
     # to the head's x, tilt and all), never as two box centres in page pixels -- a box drawn tall or short moves its centre by half a space
@@ -3464,6 +3465,10 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                          else "unread"), "positions_local", local_dy)
             return ("same" if near_ else "different" if dy_ >= BIND_DIFFERENT_POSITION_SPACES else "unread"), "boxes_only", dy_
         if sa_ == sb_:
+            if not near_ and PB.equal_steps_one_position_enabled() and PB.equal_steps_one_position(sa_, sb_, dy_, local_dy, BIND_DIFFERENT_POSITION_SPACES):
+                # ROADMAP 2.460 (`OMR_ARC_EQUAL_STEPS_ONE_POSITION`): one step at both ends, the positions not shown to be two -- one note (the interval between 0.25 and
+                # 0.435 sp is not a contradiction of an equal step, it is a position that does not say)
+                return "same", "equal_steps_positions_not_two", dy_
             return ("same" if near_ else "conflict"), None, dy_
         return ("different" if not near_ else "conflict"), None, dy_
 

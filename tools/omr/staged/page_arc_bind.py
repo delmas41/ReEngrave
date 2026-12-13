@@ -53,6 +53,34 @@ def write_enabled() -> bool:
     return _flag_on(ENV_WRITE)
 
 
+# ── ROADMAP 2.460: TWO ENDS READ TO ONE STEP, AND NOT SHOWN AT TWO POSITIONS, ARE ONE NOTE ──────────────────────────────────────────────────
+#
+# THE RULE (our wording; page-facts s1: *same pitch is read from POSITION*, Sean 2026-11-03, and *a tie only ever happens between 2 adjacent notes of the same pitch*,
+# 2026-10-29): two end heads of one staff that each read to the SAME step, and whose measured positions are NOT shown to be two (closer than `BIND_DIFFERENT_POSITION_SPACES`),
+# are one pitch, and an arc between them with no note between is a tie. NEVER: two steps that differ (adjacent steps stay `between` / unread), two heads the positions show apart
+# (>= `BIND_DIFFERENT_POSITION_SPACES`), a ledger count that disagrees by one at one height (`conflict` stays refused), a head between the ends (a slur over notes stays a slur).
+#
+# THE CAUSE (benchmarks/same-pitch-arc-is-a-tie-2026-12, Sean's bar truth on Litolff p2 + p3): the binder compared the two heads' BOX height to `SAME_POSITION_SPACES` (0.25 sp) and
+# called an equal-step pair that missed it `conflict`: refused, written as NOTHING (the old tie pairing is retired where the page pass is on) and not even marked. Page-facts record the
+# interval between one position (<= 0.168) and two (>= 0.435) as EMPTY; on Litolff the same-step pairs of two consecutive bars sit 0.27-0.42 sp apart (scan tilt, a staff sagging between
+# two bars) and every one of them Sean judged a tie. A cut-off here is a measurement (CLAUDE s4): the 0.435 is the binder's own, already measured on both plates.
+ENV_EQUAL_STEPS_ONE_POSITION = "OMR_ARC_EQUAL_STEPS_ONE_POSITION"
+
+
+def equal_steps_one_position_enabled() -> bool:
+    """`OMR_ARC_EQUAL_STEPS_ONE_POSITION` (ROADMAP 2.460), default ON since its landing 2026-12-12 (deny-list; 0/false/no/off opts out)."""
+    return _flag_on(ENV_EQUAL_STEPS_ONE_POSITION)
+
+
+def equal_steps_one_position(step_a: Optional[int], step_b: Optional[int], dy_spaces: float, local_dy_spaces: Optional[float], different_spaces: float) -> bool:
+    """Both heads read to ONE step and neither measure (the boxes' height difference, the local-position difference where read) shows two positions."""
+    if step_a is None or step_b is None or step_a != step_b:
+        return False
+    if dy_spaces >= different_spaces:
+        return False
+    return local_dy_spaces is None or local_dy_spaces < different_spaces
+
+
 # ── ROADMAP 2.338: AN ARC BELONGS TO THE NOTE ITS INK REACHES ─────────────────────────────────────────────────────────────────────────────────
 #
 # THE RULE (our wording, put to Sean as the lane's brief; it joins page-facts "An arc ends at the notes standing where its ink ends", Sean 2026-11-15, and

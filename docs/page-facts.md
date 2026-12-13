@@ -187,8 +187,10 @@ machine-readable form.
   - EVIDENCE (beside the rule, not in it): our earlier wording "binds to the CLOSEST note ... no fixed reach cut-off" once bound a head 83 staff spaces away (`page_arc_bind.py`); every reach number in the binder is a measurement on Litolff and Brahms, never the rule; 2.305 r1 tile 5 (an arc written between two notes with no arc between them) is the judged "never" case.
   - An arc running off one system joins the piece that picks up on the next (Sean, 2026-11-05: *"Anything that needs to be done to connect arc separated by systems is fine"*; ROADMAP 2.271; see "An arc across a system break is ONE arc in two pieces" below).
 - An arc is drawn OVER its notes, a hairpin BETWEEN them. A tie's two heads
-  are at one staff position (empty interval 0.168 vs 0.435 spaces,
-  `benchmarks/omr-arc-grammar-2026-09/FINDINGS.md`). Of two stacked arcs
+  are at one staff position. Our measurement (September 2026, `benchmarks/omr-arc-grammar-2026-09/FINDINGS.md`, Brahms and the first Litolff pages) found an empty interval between one position
+  (<= 0.168 sp) and two (>= 0.435 sp); SCOPE: not general -- on Litolff pp 2-3, 25 arc ends sit inside it (0.08-0.42 sp, scan tilt). Where both
+  ends read to the SAME step, 8 of 8 are ties in Sean's bar truth, so equal steps under 0.435 sp are one note (ROADMAP 2.460); where the steps
+  differ by one (7 ties and 6 slurs in truth) position cannot tell them and the arc stays unread. Of two stacked arcs
   the one NEARER the noteheads is the tie (ROADMAP 2.75). *"There is never a
   tie between 2 notes on the same beat"* (Sean, 2026-10-02; scope: general):
   a tie's heads are at different onsets.
