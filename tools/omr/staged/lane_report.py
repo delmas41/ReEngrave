@@ -472,6 +472,25 @@ def own_direction_box(d: dict, boxes: Dict[str, dict]) -> Optional[list]:
     return d.get("box")
 
 
+_LONG_TYPES = ("whole", "half")
+
+
+def printed_type(el: "ET.Element") -> str:
+    """ROADMAP 2.455: the value a written note's OWN head shows, from its `<type>` and `<notehead filled>`.
+
+    A note of a string chord reprinted as printed (2.449, `_string_chord_reprint`) is written on the chord's `<type>` with
+    `<notehead filled="yes">` where its printed head is black: a black head on a whole or a half is the quarter head it is printed with,
+    not the half the `<type>` says. Read from `<type>` alone, the counters showed such a note as "value changed half (was quarter)".
+    Every other note is its `<type>`. The file holds no more than that: a black head says "a quarter or shorter", and the head's own shape
+    on a half or a whole is the quarter's (a shorter note shows its flag or beam, which the note keeps); a hollow head shorter than the chord
+    (a half under a whole) carries no mark, so it reads as the chord's type. Reads the file, changes no byte of it."""
+    typ = el.findtext("type") or "?"
+    nh = el.find("notehead")
+    if nh is not None and nh.get("filled") == "yes" and typ in _LONG_TYPES and el.find("rest") is None:
+        return "quarter"
+    return typ
+
+
 def parse_symbols(xml: str, boxes: Dict[str, dict]) -> Dict[str, Any]:
     """The written file as symbols: `hosts` (notes / rests with their sub-marks), `loose` (directions anchored to the
     next note, and attributes) -- each with page and centre where the glyph key gives one."""
@@ -549,12 +568,13 @@ def parse_symbols(xml: str, boxes: Dict[str, dict]) -> Dict[str, Any]:
                     if acc:
                         sub["accidental"].append(acc)
                     sub["dot"].extend(["."] * len(el.findall("dot")))
-                    typ = el.findtext("type") or "?"
+                    xml_type = el.findtext("type") or "?"
+                    typ = printed_type(el)
                     beams = [b.text for b in el.findall("beam")]
                     if beams:
                         sub["beam"].append("/".join(beams))
-                    elif typ in SHORT and not is_rest:
-                        sub["flag"].append(typ)
+                    elif xml_type in SHORT and not is_rest:
+                        sub["flag"].append(xml_type)
                     for t in el.findall("tie"):
                         sub["tie"].append(t.get("type"))
                     tm = el.find("time-modification")
