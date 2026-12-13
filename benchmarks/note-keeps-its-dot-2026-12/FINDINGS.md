@@ -25,3 +25,18 @@ Judged right->wrong 0 (L 227, B 222). Of 17 held: 8 printed a dot (plain was wro
 ## What would fix it
 The dot-role reader upstream: a round dot right of the head in its own space must win over `centred_and_offset` (C, and A's ambiguity); or an
 INFER bar-sum collapse of a held {plain, dotted} to GUESSED blue. B's twins and the half-stem-vs-dotted-black case are separate.
+
+## Round 2 (lane-2.456 7c3cf4cbf; manager-written) -- `OMR_DOT_OWN_SPACE_BEATS_STACK`, built OFF, NOT landing
+**Cause:** the dot role is decided at ADJUDICATE (`rhythm.adjudicate_dot_role`, Q.DOT_ROLE). `_dot_page_context` sets `stacked` when any head of
+this or the neighbouring staff sits in the dot's column (within 0.5 sp of centre, up to 2 sp above/below), and then SKIPS the augmentation loop
+entirely -- the dot can only be a staccato. **Lesson:** a test meant to catch staccatos was applied as a VETO on augmentation, not as one witness,
+and was never run where it could fail on a real augmentation dot.
+**Built:** a round dot right of ONE head, level with it, in that head's own dot space (position gate clear) is that head's augmentation dot even
+with a note above/below in its column. Never where two heads fit; never above/below the head's extent; never past 0.6 sp right of the head's edge
+(measured on 3 cases: 0.28, 0.28, 0.34); never where the position is unclear (Brahms p26 26/0/0/2/5 and 26/0/2/2/11 stay staccato, rule 8).
+Test `test_dot_own_space_beats_stack_2_456.py` (5 pass; real-pixel fixture; ~20 real staccatos stay).
+**Measures** (adjudicate, case pages only): Brahms p14, 16, 26 dots +1, articulations -1; Litolff p4 dots +2, articulations -2; nothing else; judged
+r->w 0. CHECKED by us: Brahms 16/0/10/5/1 right (dotted quarter). NOT CHECKED: Litolff 4/1/7/0/8 and 4/1/7/8/8 -- dot or staccato unclear to the
+lane and to the manager (crops `/private/tmp/claude-501/s/885800263654/scratchpad/2456/crops_stl/`). Size 1 real (+2 unclear) vs the stop rule.
+**Not landed** (overnight test: doubtful). Question for Sean in the morning: the two Litolff p4 dots. The 17 held narrowings (r1) are a different
+cause (`dot_role_ambiguous` / `dot_ink_no_box`), untouched; 18/0/10/6/2 stays abstained `on_a_stroke` (rule 8).
