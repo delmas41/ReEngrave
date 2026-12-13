@@ -4621,14 +4621,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "mine_events": "C3+Eb3/2",
+   "mine_events": "C3+En3/2",
    "mine_ask": null,
    "mine_marks": "slur2-start@0",
    "program_marks": "",
    "mine_marks_added": 1,
-   "mine_text": "C3+Eb3 half   marks: slur2-start [added]",
-   "mine_events_from_program": 1,
-   "mine_events_added": 0,
+   "mine_text": "C3+E3(natural) half [added]   marks: slur2-start [added]",
+   "mine_events_from_program": 0,
+   "mine_events_added": 1,
    "program_events": 1,
    "mine_whole_rest_only": false,
    "n": 124

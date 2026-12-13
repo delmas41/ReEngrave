@@ -493,6 +493,21 @@ def main() -> int:
                 ev = re.sub(r"\{.*?\}", "", raw.split(":", 1)[1]).split("?")[0].strip()
                 prev_page[name_] = {"events": ev}
     first_bar = min((int(v) + a.bar_offset for v in meas.values()), default=None)
+    def prev_bar_of(st, s, c, sname, bar):
+        """The bar before, on the same INSTRUMENT: within the system the same staff; at a system's first bar the staff
+        of that name in the system before (staff numbers differ between systems); at the page's first bar the
+        previous page."""
+        if bar == first_bar:
+            return prev_page.get(sname)
+        if c > 0 or s == systems[0]:
+            return filled.get((st, bar - 1))
+        s_prev = systems[systems.index(s) - 1]
+        occ = sum(1 for (s_, n_, o_) in staff_of_name if s_ == s and n_ == sname and staff_of_name[(s_, n_, o_)] < st)
+        st_prev = staff_of_name.get((s_prev, sname, occ))
+        return filled.get((st_prev, bar - 1)) if st_prev is not None else None
+
+    staff_of_name: Dict[tuple, int] = {}
+
     entries: List[dict] = []
     for s in systems:
         sts = sorted({k[1] for k in cells if k[0] == s})
@@ -516,9 +531,12 @@ def main() -> int:
                           staff=st, cell=c, cell_box_page_px=cells[(s, st, c)], part=part,
                           part_name=names.get(part), staff_name=sname, bar=bar, export_bar=xbar, ours_text=text,
                           ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml)
+                if c == 0 or not any(v == st and k[0] == s for k, v in staff_of_name.items()):
+                    occ_ = sum(1 for (s_, n_, o_), v in staff_of_name.items() if s_ == s and n_ == sname and v != st)
+                    staff_of_name.setdefault((s, sname, occ_), st)
                 if filled is not None:
                     e_.update(filled_entry(root, part, xbar, m, filled.get((st, int(bar))),
-                                                filled.get((st, int(bar) - 1)) or (prev_page.get(sname) if int(bar) == first_bar else None),
+                                                prev_bar_of(st, s, c, sname, int(bar)),
                                                 clef_start.get((st, int(bar)))))
                 entries.append(e_)
     if a.draft:

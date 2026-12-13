@@ -256,7 +256,7 @@
 74: Eb3+G3/2  {slur2-stop@0}
 75: G3+Bb3/2  {slur2-start@0}
 76: En3+G3/2  {slur2-stop@0}
-77: C3+Eb3/2  {slur2-start@0}
+77: C3+En3/2  {slur2-start@0}
 78: F3+Ab3/2  {slur2-stop@0}
 79: Ab3+Db4/2  {slur2-start@0}
 80: G3+Bb3/2  {slur2-stop@0}
