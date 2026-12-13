@@ -316,8 +316,9 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 cur = local.get(where, ka.get(p["step"], 0))
                 # a note tied in from the bar before carries its accidental over the tie: none is printed (Sean
                 # 2026-12-12, tiles 78/82: "it would be carried over from the tie")
-                # 'n' = a natural the page PRINTS: drawn even where the key or the bar already makes it natural
-                if not stop and (p["alter"] != cur or p["natural"]):
+                # 'n' = a natural the page PRINTS: drawn even where the key makes it natural (a courtesy sign), but
+                # once a sign has stood at that place in the bar it holds, as on the page (Brahms p19 tiles 196-200)
+                if not stop and (p["alter"] != cur or p["natural"] and where not in local):
                     ET.SubElement(n, "accidental").text = {-2: "flat-flat", -1: "flat", 0: "natural", 1: "sharp", 2: "double-sharp"}[p["alter"]]
                 local[where] = p["alter"]
                 if len(voices) > 1:
@@ -760,12 +761,9 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     dyn_dir: Dict[int, ET.Element] = {}
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
-        if is_word_below(k) and q in dyn_dir:
-            w = ET.SubElement(ET.SubElement(dyn_dir[q], "direction-type"), "words")
-            w.text = k
-            if src == "mine":
-                w.set("color", MINE)
-            continue
+        # a word at a dynamic's note: its own direction (a dynamic and words in one direction draw the dynamic as a
+        # missing glyph), led by spaces so Verovio sets it under the dynamic, not on top of it
+        lead = "\u00a0\u00a0\u00a0" if is_word_below(k) and q in dyn_dir else ""
         target = next((el for tt, el in v1 if tt == q), v1[0][1] if v1 else None)
         if target is None:
             continue
@@ -806,7 +804,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             ET.SubElement(dy, k)
         else:
             w = ET.SubElement(dt, "words")
-            w.text = k
+            w.text = lead + k
             if col:
                 w.set("color", col)
         idx = list(meas).index(target)

@@ -1991,7 +1991,7 @@
    "mine_marks": "staccato@1.5",
    "program_marks": "",
    "mine_marks_added": 1,
-   "mine_text": "voice 1: E5 dotted quarter [added], E4+E5 eighth [added], rest eighth [added], rest eighth | voice 2: rest quarter, rest eighth x3 [added], rest eighth   marks: staccato [added]",
+   "mine_text": "voice 1: E5 dotted quarter [added], E4+E5 eighth [added], rest eighth [added], rest eighth | voice 2: rest quarter, rest eighth [added]   marks: staccato [added]",
    "mine_events_from_program": 3,
    "mine_events_added": 6,
    "program_events": 6,
