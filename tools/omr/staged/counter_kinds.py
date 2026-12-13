@@ -157,6 +157,8 @@ _s("partial_bars", "bars written with an unread gap (PARTIAL_BARS): the read par
 _s("dropped_head_marks", "spots marked where a head was dropped", COUNT="flag mode filed bars bars_marked spots_marked list")
 _s("bars_written_red", "bars written red: the durations do not add up, a cleanup action each (2.435 sampled what makes a bar red)",
    COUNT="flag color noteheads_and_rests read guessed two_voice bars_list", LOSS="bars")
+_s("red_bar_reasons", "every unread / red / partial bar with the reason it was FIRST lost (2.464; a counter over the three bar lists, writes nothing)",
+   COUNT="unread red partial")
 _s("possibly_unread_mark", "bars with a possible unread mark", UNSORTED="bars holds_out of_bars_with_events marked")
 _s("bars_held_out_sum", "bars held out because the bar sum fails", UNSORTED="bars bars_on_a_doubled_staff of_bars_with_events "
    "bars_with_events_without_a_meter bars_judged_by_a_carried_meter fraction noteheads_and_rests held held_doubled_staff_copies")
@@ -327,6 +329,9 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("dot_role_not_placed", "augmentation_head_not_written"): "2.452 split of augmentation_decided_but_unattached",
     ("dot_role_not_placed", "augmentation_note_already_dotted"): "2.452 split of augmentation_decided_but_unattached",
     ("dot_role_not_placed", "augmentation_unattached"): "2.452 split of augmentation_decided_but_unattached",
+    ("red_bar_reasons", "unread"): "2.464 new report section (read-only counter)",
+    ("red_bar_reasons", "red"): "2.464 new report section (read-only counter)",
+    ("red_bar_reasons", "partial"): "2.464 new report section (read-only counter)",
 }
 
 

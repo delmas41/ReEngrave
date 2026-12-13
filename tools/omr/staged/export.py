@@ -60,6 +60,7 @@ from .. import export as _legacy
 from . import export_unison as _export_unison
 from ..voicing import group_chords_in_measure, split_events_into_voices
 from . import one_chord
+from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
@@ -1240,6 +1241,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     if partial_bars_mode() != "off":
         _attach_unplaced(rec, runs, fates)
     rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates)     # ROADMAP 2.333: files nothing while the flag is off
+    rec.__dict__["_place_refused"] = _RBR.refused_fates(fates)     # ROADMAP 2.464: the boxes placement did not write, for the red-bar reasons (read only)
     # ⚠️ AN EQUALITY, and it is not decoration: it is the only thing that
     # catches a refusal added later at one call site and not the other, which
     # is precisely how the arm's copy went stale in the first place.
@@ -10643,6 +10645,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # already built; the file above is not touched.
     report["conservation"] = _conservation_report(
         report, counters, red_bars, held_bars, partial_bars)
+    # ROADMAP 2.464: REPORT ONLY -- every unread / red / partial bar with the reason it was first lost; reads the three lists above
+    report["red_bar_reasons"] = _RBR.classify(rec, report, rec.__dict__.get("_place_refused") or {})
     return xml, report
 
 
