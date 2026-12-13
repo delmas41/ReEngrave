@@ -53,7 +53,7 @@ def items(voices: List[List[dict]]) -> Tuple[list, list]:
                 if k in seen_n:
                     continue
                 seen_n.add(k)
-                notes.append((t, F.pname(p["step"], p["octave"], p["alter"]), e["dur_q"], e["tie"], e.get("trem", False),
+                notes.append((t, F.pname(p["step"], p["octave"], p["alter"]), e["dur_q"], F.ptied(p, e), e.get("trem", False),
                               e.get("blue", False)))
     return notes, rests
 
