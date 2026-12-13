@@ -2794,7 +2794,7 @@ def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stat
     return hold
 
 
-#: ROADMAP 2.449 (`OMR_STRING_CHORD_REPRINT`, default OFF; allow-list 1/true/yes/on). Sean 2026-12-12 (page-facts, stem / string staff entry):
+#: ROADMAP 2.449 (`OMR_STRING_CHORD_REPRINT`, default ON since 2026-12-12, Sean "Land both"; deny-list: unset = ON, 0/false/no/off/empty disables). Sean 2026-12-12 (page-facts, stem / string staff entry):
 #: a string chord whose printed notes differ in length is REPRINTED AS PRINTED -- ONE chord on one stem lasting its longest printed note (a
 #: double/triple/quadruple stop); the shorter notes keep their printed look (a black head on the chord's longer value, no dot where none is
 #: printed); never a second voice, never an invented rest.
@@ -2802,8 +2802,8 @@ STRING_CHORD_REPRINT_ENV = "OMR_STRING_CHORD_REPRINT"
 
 
 def string_chord_reprint_enabled() -> bool:
-    """ROADMAP 2.449, `OMR_STRING_CHORD_REPRINT`, default OFF."""
-    return os.environ.get(STRING_CHORD_REPRINT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.449, `OMR_STRING_CHORD_REPRINT`, default ON since 2026-12-12."""
+    return os.environ.get(STRING_CHORD_REPRINT_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _string_stem_writes_own_values(heads: Sequence[Dict[str, Any]], family: Optional[str]) -> bool:

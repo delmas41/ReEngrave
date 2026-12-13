@@ -1,5 +1,5 @@
 """ROADMAP 2.447 -- A DECIDED NOTE KEEPS ITS LENGTH: on a string staff, the stem does not move it (flag `OMR_STRING_NOTE_KEEPS_ITS_LENGTH`,
-default OFF). STAGED EVALUATE `consequences.share_stem_value` / `_string_note_keeps_its_length`; family from `staff_family.family_on_log`.
+default ON since 2026-12-12). STAGED EVALUATE `consequences.share_stem_value` / `_string_note_keeps_its_length`; family from `staff_family.family_on_log`.
 
 THE RULE, as a musician says it: on a string staff, a note printed on one stem with others keeps the length its own head and its own dot
 show; it is not given a dot it does not have, and it is not made open or black against its own ink. The beams and flags hang at the stem's
@@ -73,7 +73,7 @@ def on(monkeypatch):
 
 @pytest.fixture
 def off(monkeypatch):
-    monkeypatch.delenv(C.STRING_NOTE_KEEPS_ITS_LENGTH_ENV, raising=False)
+    monkeypatch.setenv(C.STRING_NOTE_KEEPS_ITS_LENGTH_ENV, "0")
 
 
 TRIPLE_STOPS = ["glyph/5/1/9/2/0", "glyph/5/1/10/2/7", "glyph/3/0/10/4/10", "glyph/4/0/9/8/7"]

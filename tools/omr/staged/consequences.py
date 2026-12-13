@@ -750,17 +750,17 @@ def _stem_value_also_reads(log: Log, subject: Subject,
     return out
 
 
-#: ROADMAP 2.447 (Sean 2026-12-12 "Start it"): the flag of `_string_note_keeps_its_length`. Default OFF; 1/true/yes/on turns it on.
+#: ROADMAP 2.447 (Sean 2026-12-12 "Start it"): the flag of `_string_note_keeps_its_length`. Default ON since 2026-12-12 (Sean "Land both"); unset = ON, 0/false/no/off/empty disables.
 STRING_NOTE_KEEPS_ITS_LENGTH_ENV = "OMR_STRING_NOTE_KEEPS_ITS_LENGTH"
 
 
 def string_note_keeps_its_length_enabled() -> bool:
     import os
-    return os.environ.get(STRING_NOTE_KEEPS_ITS_LENGTH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(STRING_NOTE_KEEPS_ITS_LENGTH_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _string_note_keeps_its_length(log: Log, subject: Subject, own: Verdict, value: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.447 (flag `OMR_STRING_NOTE_KEEPS_ITS_LENGTH`, default OFF). THE RULE, as a musician says it: on a string staff, a note
+    """ROADMAP 2.447 (flag `OMR_STRING_NOTE_KEEPS_ITS_LENGTH`, default ON since 2026-12-12). THE RULE, as a musician says it: on a string staff, a note
     printed on one stem with others keeps the length its own head and its own dot show; it is not given a dot it does not have, and it is
     not made open or black against its own ink. The beams and flags hang at the stem's tip and stay the stem's.
 

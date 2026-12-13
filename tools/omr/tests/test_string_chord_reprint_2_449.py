@@ -39,13 +39,13 @@ def _stop(events):
     return next(e for e in events if len({h["duration_beats"] for h in e.get("noteheads") or ()}) > 1)
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     from tools.omr.staged import export as E
     monkeypatch.delenv(FLAG, raising=False)
-    assert not E.string_chord_reprint_enabled()
-    for on in ("1", "true", "yes", "on"):
-        monkeypatch.setenv(FLAG, on)
-        assert E.string_chord_reprint_enabled()
+    assert E.string_chord_reprint_enabled()
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(FLAG, off)
+        assert not E.string_chord_reprint_enabled()
 
 
 @pytest.mark.parametrize("bar", sorted(FX))
@@ -53,7 +53,7 @@ def test_the_cause_a_triple_stop_was_timed_by_its_lowest_note(bar, monkeypatch):
     """OFF: before 2.89 runs, the chord is grouped lowest first and `_event_units` reads its first head -- the undotted bottom note, a quarter
     (8 units); ON: the chord lasts its longest printed note, the dotted quarter (12), from the first bar decision on."""
     from tools.omr.staged import export as E
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     _, evs = _settled(bar, "strings", monkeypatch)
     assert E._event_units(_stop(evs), DIV) == 8
     monkeypatch.setenv(FLAG, "1")
@@ -72,7 +72,7 @@ def test_5_1_10_6_the_two_voice_bar_adds_up_so_its_rests_are_written_once(monkey
         if flag:
             monkeypatch.setenv(FLAG, flag)
         else:
-            monkeypatch.delenv(FLAG, raising=False)
+            monkeypatch.setenv(FLAG, "0")
         _, evs = _settled("5/1/10/6", "strings", monkeypatch)
         c = collections.Counter()
         got = E._place_voices_in_time(split_events_into_voices(evs), meter, DIV, (), c)
@@ -91,7 +91,7 @@ def test_3_0_10_4_the_short_timing_no_longer_lets_a_wrong_split_through(monkeypa
         if flag:
             monkeypatch.setenv(FLAG, flag)
         else:
-            monkeypatch.delenv(FLAG, raising=False)
+            monkeypatch.setenv(FLAG, "0")
         _, evs = _settled("3/0/10/4", "strings", monkeypatch)
         streams = E._stem_pair_streams(evs)
         assert streams is not None
@@ -110,7 +110,7 @@ def test_the_dotless_bottom_note_does_not_unsettle_the_chords_end(bar, monkeypat
     short = [h for h in stop["noteheads"] if h["duration_beats"] < stop["duration_beats"]]
     assert short and all(h.get("guess") for h in short)
     assert E._event_duration_certain(stop)
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     assert not E._event_duration_certain(stop)
 
 
@@ -128,7 +128,7 @@ def test_the_shorter_note_is_reprinted_on_the_chords_value_with_its_own_look(mon
     short = [n for n in notes if "<dot/>" not in n]
     assert len(short) == 1 and '<notehead filled="yes">normal</notehead>' in short[0] and "<type>quarter</type>" in short[0]
     assert re.search(r"<type>quarter</type>\s*<notehead", short[0])
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     lines, _ = E._measure_events_xml([_stop(evs)], DIV, collections.Counter())
     assert sum("<duration>8</duration>" in ln for ln in lines if "<note" in ln) == 1
     assert not any("notehead filled" in ln for ln in lines)

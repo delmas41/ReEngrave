@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.447 + 2.449 landed ON, 2.452 counter landed (Sean: "Land both")
+
+- `OMR_STRING_NOTE_KEEPS_ITS_LENGTH` (STAGED EVALUATE `consequences._string_note_keeps_its_length`) and `OMR_STRING_CHORD_REPRINT` (STAGED EXPORT `_settle_string_stems_first`, `_string_chord_reprint`) default ON, deny-list form. On a string staff a note on a shared stem keeps the length its own head and dot show; the chord is reprinted as printed (one chord lasting its longest note, shorter notes keeping black heads and own dots). 2.447 fixes 15 of 17 wrong string notes, costs 2 Brahms printed dots missed and 2 clef-ink heads written as halves; 2.449 repairs 3/0/10/4 and 5/1/10/6, red unchanged, blue Brahms -2. 2.452: report-only counter split of "unattached dots" (`export._unattached_dot_fate`); ~1,184 of 1,260 are second boxes of dots already written, ~13 real losses; no music changes. Tests pinning the old default set the flag OFF explicitly. Gate: fast tier on the merged tree.
+
 ## 2026-12-12 -- ROADMAP 2.450 landed ON (Sean: "Land it")
 
 - `OMR_TWIN_FILL_FROM_INK` (STAGED ADJUDICATE `rhythm._twin_class_from_ink`, `_with_head_ink_guess`) default ON, deny-list form (0/false/no/off/empty disables). When one printed notehead carries two boxes, one called black and one hollow, the note is black or hollow as its own ink shows, never as a box's label; a note changed only by its ink is written blue. About 12 notes change over both movements (checked right by our look: Litolff 2, Brahms 10; 3 not checked); red Litolff 87 -> 86, Brahms 75 -> 74 on the frozen sample; judged right->wrong 0; Brahms p0 truth score unchanged. One box over two printed heads (4 cases) not built. `benchmarks/one-head-one-note-2026-12/FINDINGS.md`.
