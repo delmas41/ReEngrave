@@ -2804,6 +2804,41 @@
     "n": 80,
     "said": "80, there should be the end of a hairpin that finishes on the third eighth note of the bar, and then there is a slur that's covering all of those that starts in the previous bar and ends in the bar after that. That's great."
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 6,
+    "bar": "21",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     4534.0,
+     5620.0,
+     4975.0,
+     5953.0
+    ]
+   },
+   "events": "G2/2.*",
+   "marks": "pp@0 staccato@0",
+   "note": "one slash through the stem (measured tremolo) and six staccato dots above the one note: six short eighths. Our grammar holds one staccato per onset; the six dots are in this note",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-03 a207460d6",
+    "n": 85,
+    "said": "Measure 85 is very interesting because it has a single slash measured tremolo through the stem, but then it has 6 small staccato dots above that one note. All of that is meant to communicate to the timpanist to roll, but with very short, bouncy, staccato-like notes. Essentially 6/8 notes in that bar."
+   }
   }
  ]
 }

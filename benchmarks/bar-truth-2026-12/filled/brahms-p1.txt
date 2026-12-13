@@ -208,7 +208,7 @@
 18: R
 19: R
 20: R
-21: G2/2.*  {pp@0}   ? Is the stroke on the stem one slash, or a roll (three slashes run together)?
+21: G2/2.*  {pp@0 staccato@0}
 22: G2/2.*
 
 [8 Violin]   # system 1, staff 8

@@ -3203,6 +3203,46 @@
   },
   {
    "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 85,
+    "said": "Measure 85 is very interesting because it has a single slash measured tremolo through the stem, but then it has 6 small staccato dots above that one note. All of that is meant to communicate to the timpanist to roll, but with very short, bouncy, staccato-like notes. Essentially 6/8 notes in that bar.",
+    "sheets": "batch-03 a207460d6"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "21",
+    "cell": 6,
+    "cell_box_page_px": [
+     4534.0,
+     5620.0,
+     4975.0,
+     5953.0
+    ],
+    "staff": 7,
+    "staff_name": "Timpani",
+    "system": 1
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 233,
     "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
@@ -124377,7 +124417,7 @@
  "schema": "reengrave-truth-store/1",
  "summary": {
   "Breitkopf": {
-   "bars_content_judged": 80,
+   "bars_content_judged": 81,
    "bars_every_mark": 104,
    "bars_labelled_not_swept": 10,
    "bars_some_kinds": {

@@ -221,3 +221,6 @@ first sheets showed none; p3's reading scores clean only because it IS the truth
 timp. Those markings were being written above the staff they correspond to."* -- pizz./arco name only a string
 staff, and are printed ABOVE the staff they belong to (so a pizz. just below the timpani is the violins'). Not yet
 in `docs/page-facts.md` (this lane does not land; the manager to carry it).
+
+
+**Timpani tremolo with dots (Sean, 2026-12-12, Brahms p1 bar 21, tile 85).** One slash through the stem of a dotted half and six small staccato dots above the one note: a measured tremolo played as six short, bouncing eighths. The truth writes it `G2/2.*` with `staccato@0`; the six dots live in the answer's note, since the grammar holds one staccato per onset.
