@@ -377,6 +377,17 @@ def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: O
         c_ = ET.SubElement(attrs, "clef")
         ET.SubElement(c_, "sign").text = clef_start[0]
         ET.SubElement(c_, "line").text = str(clef_start[1])
+    for k_, _ in F.parse_marks(reading.get("marks")):    # key=N: the key printed for this staff (N fifths, flats <0)
+        mk_ = re.fullmatch(r"key=(-?\d+)", k_)
+        if mk_:
+            attrs = copy.deepcopy(attrs)
+            ke = attrs.find("key")
+            if ke is None:
+                ke = ET.Element("key")
+                attrs.insert(1, ke)
+            for c_ in list(ke):
+                ke.remove(c_)
+            ET.SubElement(ke, "fifths").text = mk_.group(1)
     m_div = attrs.findtext("divisions") or "1"
     beats, bt = int(attrs.findtext("time/beats") or 2), int(attrs.findtext("time/beat-type") or 4)
     bar_q = beats * 4.0 / bt

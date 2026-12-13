@@ -689,7 +689,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 fb = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
                 meas.append(a_) if fb is None else meas.insert(fb, a_)
     marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov)
-                  if not m_[0].startswith("slur") and m_[0] not in ARTICS and not is_hairpin(m_[0])
+                  if not m_[0].startswith(("slur", "key=")) and m_[0] not in ARTICS and not is_hairpin(m_[0])
                   and not clef_of(m_[0])]
     marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
     meas.set("_slur_pre", "1" if need_pre else "")
