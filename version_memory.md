@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.464 red-bar reasons counter landed (counter only; overnight, manager)
+Merged `lane-2.464`: new `tools/omr/staged/red_bar_reasons.py` (unread / red / partial bars per plate, each with the stage and reason of its first loss), a report section in `export.py`, labels in `counter_kinds.py`, `lane_report.py` prints it and labels the old line "red kind only". No flag; exported file unchanged. Registered the module in `reach.py` (check `staged.reach` was broken by the unregistered file); `docs/data-flow.md` regenerated. Gate: fast tier on the merged tree; check TOTAL 251 = main.
+
 ## 2026-12-12 -- ROADMAP 2.465 `OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN` landed ON (manager, under Sean's overnight handover)
 
 - `OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN` (STAGED ADJUDICATE `ownership._page_binding`, rule `page_arc_bind.drop_other_voice` / `stem_directions`) default ON, deny-list form: a tie between two notes of one voice stays a tie when the other voice's note stands under it; never drops a note of the same voice, never where the ends' stems differ or are unread. Frozen sample OFF vs ON: one arc changes (Litolff p4 s0 st1 cells 1-2, slur -> tie, Sean's own answer), red flat, judged right->wrong 0 (`benchmarks/tie-bends-away-in-two-voices-2026-12/FINDINGS.md`). Both `docs/flags-2026-09.md` rows; `docs/data-flow.md` regenerated; ROADMAP 2.465 marked landed.

@@ -204,6 +204,7 @@ The thick bar joining stems; each beam halves the value.
 - **read by EVALUATE** (14): `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_group_length`, `consequences.py:_read_duration`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads`, `consequences.py:_white_guess_settled_by_the_stem`, `consequences.py:reconcile_chord_duration` +6 more
 - **read by INFER** (9): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline` +1 more
 - **read by EXPORT** (8): `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_from_written_events`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
+- **read by tools** (1): `red_bar_reasons.py:classify.verdict_of`
 - **written** (declared): `<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count cannot settle is narrowed and marked.
 - **flags on its readers' paths** (as the code resolves them today): `page_beams.enabled()=OFF`, `page_pass.ledger_enabled()=ON`
 - **open gaps** (4):
@@ -225,6 +226,7 @@ The hook on a lone stem; each hook halves the value.
 - **read by EVALUATE** (14): `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_group_length`, `consequences.py:_read_duration`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads`, `consequences.py:_white_guess_settled_by_the_stem`, `consequences.py:reconcile_chord_duration` +6 more
 - **read by INFER** (9): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline` +1 more
 - **read by EXPORT** (8): `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_from_written_events`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
+- **read by tools** (1): `red_bar_reasons.py:classify.verdict_of`
 - **written** (declared): the note value (an eighth or shorter); a flagged note is never put in a beam group.
 - **open gaps**: none derived
 
@@ -486,7 +488,6 @@ The small number printed above a system.
 - **decided by** (ADJUDICATE): `adjudicate_printed_bar_number` -> `printed_bar_number`
 - **read by GATHER** (1): `gather.py:gather_page_claims`
 - **read by EXPORT** (1): `export.py:_printed_bar_number_check`
-- **flags on its readers' paths** (as the code resolves them today): `bar_number_text.surya_available()=OFF`
 - **open gaps**: none derived
 
 ### Instrument name -- `--mark instrument`
@@ -944,6 +945,7 @@ Which edition and movement this is; scanned or engraved.
 - `duration` read by EVALUATE: `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_group_length`, `consequences.py:_read_duration`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads`, `consequences.py:_white_guess_settled_by_the_stem`, `consequences.py:reconcile_chord_duration`, `consequences.py:reconcile_duration`, `consequences.py:share_stem_value`, `consequences.py:size_head_ink_rest`, `consequences.py:size_measure_rest`, `consequences.py:size_reinstated_rest`, `consequences.py:size_unboxed_rest`
 - `duration` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`
 - `duration` read by EXPORT: `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_from_written_events`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
+- `duration` read by tools: `red_bar_reasons.py:classify.verdict_of`
 - `duration` read only OFF by default: `consequences.py:_left_the_bar`
 - `duration` belongs to: `--mark beam`, `--mark flag`
 
@@ -1701,8 +1703,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
-- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`
-- `printed_bar_number` filed OFF by default: `gather.py:_printed_bar_numbers_surya` (after `if not BNT.surya_available(): return` (True by default))
+- `printed_bar_number` filed by: GATHER `gather.py:gather_printed_bar_numbers`, GATHER `gather.py:_printed_bar_numbers_surya`
 - `printed_bar_number` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_printed_bar_number`
 - `printed_bar_number` abstained by (not a producer): `gather.py:_printed_bar_numbers_surya`, `gather.py:_printed_bar_numbers_surya._unavailable`, `gather.py:gather_printed_bar_numbers`
 - `printed_bar_number` declared in `wants` (not a read): `adjudicate_printed_bar_number`

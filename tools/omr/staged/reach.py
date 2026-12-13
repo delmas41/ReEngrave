@@ -504,6 +504,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.440. The counter-kinds registry: labels every export counter a real LOSS or BOOKKEEPING for the reports that print
     # them; files no row, names no quantity, decides nothing.
     "counter_kinds.py",
+    # ROADMAP 2.464. The red-bar reasons readout: counts unread / red / partial bars per plate with the stage and reason of the first loss;
+    # reads the export's report, files no row, names no quantity, decides nothing.
+    "red_bar_reasons.py",
     # ROADMAP 2.231. The master cell map: freezes / loads / compares what `pipeline.prepare_pages` cut (before GATHER);
     # files no row, names no quantity, decides nothing.
     "cell_map.py",
