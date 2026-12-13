@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.465 `OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN` landed ON (manager, under Sean's overnight handover)
+
+- `OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN` (STAGED ADJUDICATE `ownership._page_binding`, rule `page_arc_bind.drop_other_voice` / `stem_directions`) default ON, deny-list form: a tie between two notes of one voice stays a tie when the other voice's note stands under it; never drops a note of the same voice, never where the ends' stems differ or are unread. Frozen sample OFF vs ON: one arc changes (Litolff p4 s0 st1 cells 1-2, slur -> tie, Sean's own answer), red flat, judged right->wrong 0 (`benchmarks/tie-bends-away-in-two-voices-2026-12/FINDINGS.md`). Both `docs/flags-2026-09.md` rows; `docs/data-flow.md` regenerated; ROADMAP 2.465 marked landed.
+
 ## 2026-12-12 -- ROADMAP 2.386 `OMR_STEM_FROM_PAGE_INK` landed ON, 2.458 open findings cleared (manager, under Sean's overnight handover)
 
 - `OMR_STEM_FROM_PAGE_INK` (STAGED ADJUDICATE `rhythm._with_page_stem`) default ON, deny-list form (0/false/no/off/empty disables): a stem the bar's crop cut off is read from the page's own ink, so the note keeps the flag or beam printed on it; never a stem where the page shows no vertical stroke at the head. Litolff +4 notes (all p6, checked right on the print by us), red 86 -> 85, Brahms unchanged, judged right->wrong 0 (frozen sample, `--from adjudicate`, OFF vs ON, 2.459 r2 read, `benchmarks/value-narrowed-gap-2026-12/FINDINGS.md` Round 2). Both `docs/flags-2026-09.md` rows updated; `docs/data-flow.md` regenerated.

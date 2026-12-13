@@ -81,6 +81,62 @@ def equal_steps_one_position(step_a: Optional[int], step_b: Optional[int], dy_sp
     return local_dy_spaces is None or local_dy_spaces < different_spaces
 
 
+# ── ROADMAP 2.465: IN A BAR OF TWO VOICES, THE OTHER VOICE'S NOTE IS NOT A NOTE THE TIE PASSES ─────────────────────────────────────────────────
+#
+# THE RULE (Sean 2026-12-12, page-facts: *"when there's multiple voices, the tie arc arcs away from the middle, the top voice arcs up and the bottom voice arcs down"*; our
+# wording below): where both ends of an arc are heads of ONE voice (their stems point the same way) and the arc is drawn on that voice's side (up stems, arc above; down
+# stems, arc below), a head standing between them whose stem points the OTHER way is the other voice's note: the arc does not pass it. NEVER: a between head whose stem points
+# the SAME way as the ends (a slur over the voice's own notes stays a slur); a between head with no stem read (it stays counted); ends whose stems differ or are unread; an arc
+# on the far side of its ends' stems (no voice is named by it).
+# THE CAUSE (Litolff p4 s0 st1 cells 1-2, Sean's tie): the two-note rule counted the lower voice's head between the ends -> `page_binding_same_pitch_notes_between` -> a slur.
+ENV_OTHER_VOICE_NOT_BETWEEN = "OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN"
+
+
+def other_voice_not_between_enabled() -> bool:
+    """`OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN` (ROADMAP 2.465), default ON since its landing 2026-12-12 (deny-list; 0/false/no/off opts out)."""
+    return _flag_on(ENV_OTHER_VOICE_NOT_BETWEEN)
+
+
+def stem_directions(heads: Sequence[Dict[str, Any]], stems: Sequence[Sequence[float]]) -> Dict[str, int]:
+    """`{head key: +1 (stem up) | -1 (stem down)}` for each head a stem box touches (the `arc_claim.stem_tips` touch test); a head no stem touches is absent."""
+    out: Dict[str, int] = {}
+    for sx0, sy0, sx1, sy1 in stems:
+        scx = (sx0 + sx1) / 2.0
+        on = [h for h in heads if not h.get("tip") and abs(h["cx"] - scx) <= h["w"] and sy0 - h["h"] / 2.0 <= h["cy"] <= sy1 + h["h"] / 2.0]
+        if not on:
+            continue
+        up = sum(h["cy"] for h in on) / len(on) > (sy0 + sy1) / 2.0
+        for h in on:
+            out.setdefault(h["key"], 1 if up else -1)
+    return out
+
+
+def drop_other_voice(between: Sequence[str], left_key: str, right_key: str, side: Optional[str], dirs: Dict[str, int],
+                     by: Dict[str, Dict[str, Any]], d: Dict[str, Any], sp: float) -> List[str]:
+    """`between` without the heads of the other voice (see the rule above). A head whose stem was NOT read is the other voice's only where it stands farther from the
+    straight line joining the arc's ends, on the notes' side, than a stem is long (`arc_claim.TIP_MAX_SPACES`): no note of the ends' voice stands so far under its own slur."""
+    from . import arc_claim as AC
+    dl, dr = dirs.get(left_key), dirs.get(right_key)
+    if dl is None or dl != dr or side != ("above" if dl > 0 else "below"):
+        return list(between)
+    try:
+        xl, yl, xr, yr = (float(d[k]) for k in ("x_left_page", "y_left_page", "x_right_page", "y_right_page"))
+    except (KeyError, TypeError, ValueError):
+        xl = xr = yl = yr = 0.0
+    out = []
+    for k in between:
+        dk = dirs.get(k)
+        if dk == -dl:
+            continue
+        if dk is None and xr > xl and sp > 0 and k in by:
+            line_y = yl + (float(by[k]["cx"]) - xl) / (xr - xl) * (yr - yl)
+            far = (float(by[k]["cy"]) - line_y) * (1 if dl > 0 else -1) / sp
+            if far > AC.TIP_MAX_SPACES:
+                continue
+        out.append(k)
+    return out
+
+
 # ── ROADMAP 2.338: AN ARC BELONGS TO THE NOTE ITS INK REACHES ─────────────────────────────────────────────────────────────────────────────────
 #
 # THE RULE (our wording, put to Sean as the lane's brief; it joins page-facts "An arc ends at the notes standing where its ink ends", Sean 2026-11-15, and

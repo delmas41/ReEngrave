@@ -10,5 +10,5 @@ rec["verdicts"] = []
 log, _ = RR.rebuild_gather(rec)
 RR.run_stages(log)
 result = {"record": log.to_json(), "summary": log.summary()}
-pathlib.Path(out).write_text(json.dumps(result["record"]))
+pathlib.Path(out).write_text(json.dumps(result["record"], default=str))
 print("ok", list(result["record"].keys()) if isinstance(result["record"], dict) else type(result["record"]))

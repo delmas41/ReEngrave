@@ -3406,6 +3406,11 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     between = _arc_claim.heads_between(hl, hr, between_pool, usable)
     # ROADMAP 2.369 r2 (a): `OMR_ARC_SECOND_IS_NOT_BETWEEN` only turns "a slur over notes" into the tie it is; a refusal never becomes a write by it (Litolff tile 2, Sean: ledger lines)
     between_full = _arc_claim.heads_between(hl, hr, between_pool, usable, seconds=False) if _arc_claim.second_not_between_enabled() else between
+    if _page_arc_bind_mod().other_voice_not_between_enabled() and (between or between_full):
+        # ROADMAP 2.465 (`OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN`): the other voice's head is not a note the arc passes (page-facts, Sean 2026-12-12)
+        _dirs = _page_arc_bind_mod().stem_directions([h for h in heads if not h.get("tip")], stems)
+        between = _page_arc_bind_mod().drop_other_voice(between, lk, rk, b.get("side"), _dirs, by, d, sp)
+        between_full = _page_arc_bind_mod().drop_other_voice(between_full, lk, rk, b.get("side"), _dirs, by, d, sp)
     cya, cyb = hl["cy"], hr["cy"]
     ea = eb = None
     if end_pitch:
