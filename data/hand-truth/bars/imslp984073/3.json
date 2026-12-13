@@ -896,7 +896,7 @@
    },
    "events": "Ab4+F5/4 r/4",
    "marks": null,
-   "note": null,
+   "note": "a flat is printed before the A (the clarinets' key has only B-flat)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -912,7 +912,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
     "sheets": "batch-01 e4b94b359",
     "n": 26,
-    "said": "Tile 26 is correct."
+    "said": "Tile 26 is correct. ... It would have to be a flat because the key signature only had a B flat in it. So there's no reason for it to be an A natural."
    }
   },
   {
