@@ -1,5 +1,5 @@
 """ROADMAP 2.458 -- A TREMOLO SLASH IS READ AS THE REPEAT IT MEANS: THE SLASH IS BOUND TO ITS NOTE AND WRITTEN. PATH: STAGED. PURE helpers: no pipeline import,
-no row filed, nothing decided by itself. The callers are `adjudicators/ownership.adjudicate_tremolo_binding` (ADJUDICATE, flag ON) and `export._place_slash_tremolos`
+no row filed, nothing decided by itself. The callers are `adjudicators/tremolo_binding.adjudicate_tremolo_binding` (ADJUDICATE, flag ON) and `export._place_slash_tremolos`
 (EXPORT, flag ON). Flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF (allow-list: 1/true/yes/on).
 
 CAUSE (2.458 census, both whole movements of the 20261210-night records; the night files hold ZERO `<tremolo>`): the page tremolo reader (2.276, GATHER, ON) reads each
@@ -16,6 +16,14 @@ Where the stem carries a chord, the tremolo is the chord's: it is written once, 
 NEVER: a slash whose own ink touches a head's ink binds nothing (`slash_touches_a_head`: a tie or a rim leaving a head beside its stem, Brahms p0's false claim on a
 hollow head with its tie, is not a slash -- the claim stays, nothing is written from it); a stem whose ink touches no head binds nothing (`no_head_on_its_stem`); a head a
 decision refused as a notehead is never a candidate (the caller's); nothing here makes, moves or removes a note, a value or a pitch.
+
+THE COUNT: the slashes of one tremolo are stacked one slash apart on the stem. The page reader can claim one of two: Breitkopf's ink fuses the pair with the stem
+and the page map cuts the unclaimed one into pieces (census crops, Brahms pp11-16: 11 of 28 one-claim stems carry two printed slashes). So the count is told only
+where the stem carries no other unread ink in its slashes' reach (`count_not_told` otherwise: no reader holds that ink and it is no head's), and where no claimed slash
+holds two slash-wide strokes of its own (two slashes read as one). Where it is not told, nothing is written for that stem (as today, counted). NEVER writes a count
+it did not see all of. Measured on those 28 crops (ours): the rule stops 8 of the 11 two-slash stems and none of the 17 one-slash stems; 3 two-slash stems leave no
+trace in the page map (their second slash is in the stem's or the claim's own strokes) and are still written ONE -- a wrong count the map cannot see; the count
+belongs at GATHER, where the ink is (named in the 2.458 report).
 
 CONVENTION ASSUMED: one slash crossing a stem is one tremolo stroke (`tremolo1`), the single-note (unmeasured or measured) tremolo of that note. WHAT WOULD FALSIFY IT:
 a slash between two stems (a two-note tremolo) -- the finder reads a slash only across ONE stem, so such a mark is not claimed. NOT CONFIRMED: Sean's judged slashes
@@ -35,7 +43,17 @@ HEAD_OWNER = "head"
 COLLINEAR_WIDTHS = 1.5
 MAX_STROKES = 8
 
+#: THE COUNT (module doc): other ink on the stem is in the slashes' reach where its centre lies within this many slash heights of a claimed slash's centre; a claimed
+#: slash's own stroke is a slash's where it is at least this share of the slash's width
+TWIN_AWAY = 1.5
+SLASH_WIDE = 0.8
+#: a stroke wider than this many slash widths is a ledger line or a beam the stem crosses (Brahms ledgers 1.29-1.41, Litolff 3.9), never a piece of a slash
+TWIN_WIDER = 1.25
+#: a stroke whose longer side is under this many slash heights is a speck of the scan (Litolff p2: 4 x 5 px beside a slash), never a piece of a slash
+TWIN_SPECK = 0.25
+
 BOUND = "bound"
+WHY_COUNT = "count_not_told"
 WHY_HEAD = "slash_touches_a_head"
 WHY_NO_HEAD = "no_head_on_its_stem"
 WHY_REFUSED = "heads_refused"
@@ -153,12 +171,51 @@ def bind(slashes: Sequence[Dict[str, Any]], strokes: Dict[int, Dict[str, Any]], 
         def _far(c: Tuple[int, List[str]]) -> float:
             hb = heads[c[0]]["box"]
             return abs((float(hb[1]) + float(hb[3])) / 2.0 - sy)
+        twins = unclaimed_twins(g, strokes, touch, held, owner)
+        if twins:
+            entry["status"] = WHY_COUNT
+            entry["twins"] = twins
+            continue
         cands.sort(key=_far, reverse=True)
         entry["heads"] = [k for _i, keys in cands for k in keys]
         rep = heads[cands[0][0]].get("rep")
         entry["head"] = rep if rep in cands[0][1] else cands[0][1][0]
         entry["status"] = BOUND
     return out
+
+
+def unclaimed_twins(g: Dict[str, Any], strokes: Dict[int, Dict[str, Any]], touch: Dict[int, Set[int]], held: Dict[int, str],
+                    owner: Dict[int, Set[int]]) -> List[int]:
+    """THE COUNT (module doc): the ink that says the stem may carry a slash the reader did not claim -- every stroke touching the stem's ink within `TWIN_AWAY` slash
+    heights of a claimed slash that no reader holds and no head's ink is (not an upright: an upright touching the stem is more of the stem, or a neighbour's; not wider than a slash: a ledger line or a beam), and every
+    claimed slash's own second slash-wide stroke. Empty = the count is told. Pure."""
+    areas = [[float(v) for v in s["area"]] for s in g["slashes"]]
+    sw = min(a[2] - a[0] for a in areas)
+    sh = min(a[3] - a[1] for a in areas)
+    if sw <= 0 or sh <= 0:
+        return []
+    near: Set[int] = set()
+    for o in g["stem_ink"]:
+        near |= touch.get(o, set())
+    out = []
+    for j in sorted(near):
+        s = strokes.get(j)
+        if s is None or j in held or j in owner or s.get("kind") in ("vertical", "barline"):
+            continue
+        b = [float(v) for v in s["box"]]
+        cy = (b[1] + b[3]) / 2.0
+        if b[2] - b[0] > TWIN_WIDER * sw:
+            continue                                       # wider than a slash: a ledger line or a beam the stem crosses, never a slash's piece
+        if max(b[2] - b[0], b[3] - b[1]) < TWIN_SPECK * sh:
+            continue                                       # a speck of the scan, never a slash's piece
+        if min(abs(cy - (a[1] + a[3]) / 2.0) for a in areas) <= TWIN_AWAY * sh:
+            out.append(j)
+    for sl in g["slashes"]:
+        wide = [int(o) for o in (sl.get("page_strokes") or ()) if int(o) in strokes and strokes[int(o)].get("kind") == "horizontal"
+                and float(strokes[int(o)]["box"][2]) - float(strokes[int(o)]["box"][0]) >= SLASH_WIDE * sw]
+        if len(wide) >= 2:
+            out.extend(wide[1:])
+    return sorted(set(out))
 
 
 def plan_of(details: Iterable[Dict[str, Any]]) -> List[Tuple[List[str], int]]:

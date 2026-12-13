@@ -143,3 +143,20 @@ def test_export_counts_a_bound_note_that_was_never_written(monkeypatch):
     v = {"quantity": Q.TREMOLO_BINDING, "subject": "page/2", "outcome": "decided", "value": {},
          "detail": {"stems": [{"status": TN.BOUND, "head": "glyph/2/1/8/11/0", "heads": ["glyph/2/1/8/11/0"], "strokes": 1}]}}
     assert E._place_slash_tremolos(_Rec([v]), _runs(["glyph/2/1/8/12/0"])) == {"bound": 1, "head_not_written": 1}
+
+
+def test_brahms_p11_a_count_the_reader_did_not_see_all_of_is_not_written(monkeypatch):
+    """THE COUNT (real rows, Brahms p11): the stem at x~3600 prints two slashes and the page reader claimed one; the second's ink is on the stem, unheld. The count
+    is not told: nothing is written for it. Without the rule the same rows write ONE (the control fails), and a stem with both slashes claimed binds TWO."""
+    slashes, strokes, heads, fx = _load("tremolo_note_2_458_brahms_p11.json")
+    out = TN.bind(slashes, strokes, heads, usable=_usable(fx))
+    by = {s["id"]: s for s in slashes}
+
+    def at(entries, x):
+        return next(e for e in entries if any(abs(by[i]["area"][0] - x) < 20 for i in e["slashes"]))
+    assert at(out, 3591)["status"] == TN.WHY_COUNT
+    two = at(out, 4133)
+    assert two["status"] == TN.BOUND and two["strokes"] == 2
+    monkeypatch.setattr(TN, "unclaimed_twins", lambda *a, **k: [])
+    blind = TN.bind(slashes, strokes, heads, usable=_usable(fx))
+    assert at(blind, 3591)["status"] == TN.BOUND and at(blind, 3591)["strokes"] == 1
