@@ -1733,6 +1733,10 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
                                      if str(d.smufl_name).startswith(SEH._OTHER_FAMILY_PREFIXES)
                                      and not str(d.smufl_name).startswith(SEH.BLOCK_RESTS) and float(d.confidence) >= SEH.CLAIM_FLOOR)
                        if pb is not None]
+            header = [pb for pb in (_page_box(c, d) for d in existing
+                                    if str(d.smufl_name).lower().startswith(DHR.HEADER_PREFIXES) and float(d.confidence) >= SEH.CLAIM_FLOOR)
+                      if pb is not None] if c.measure_index == 0 else []
+            header_right = max((pb[2] for pb in header), default=None)
             rerun = _rescue_detect(detector, c, DHR.FLOOR, imgsz)
             sub_cut = sorted((d for d in rerun if SEH.is_head(d.smufl_name) and not str(d.smufl_name).startswith("noteheadWhole")
                               and float(d.confidence) < DHR.CUT), key=lambda d: -float(d.confidence))
@@ -1751,7 +1755,8 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
                 if any(SEH.same_ink(cb, h) and abs(ccy - (h[1] + h[3]) / 2.0) < DHR.STEP_NEAR_SPACES * sp_page for h in heads_c):
                     continue
                 reads, refused = DHR.chord_heads_at_step(page_binary, cb, heads_c, seen, foreign, sp_page, line_ys,
-                                                         head_interior_white, notehead_ink_under)
+                                                         head_interior_white, notehead_ink_under, bar_span=(bbox[0], bbox[2]),
+                                                         header_right=header_right)
                 for rf in refused:
                     log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
                                 why="dyad_step:" + str(rf["why"]), step=rf["step"], candidate_class=d.smufl_name, score=float(d.confidence),

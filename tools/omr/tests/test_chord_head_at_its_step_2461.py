@@ -7,8 +7,9 @@ Controls are REAL pixels of the Litolff plate (Beethoven 5/i, pp. 2-3, the 600 d
 
 * 15 chord notes Sean's 2.454 never-boxed sheets name (out/print/2454-never-boxed/, key.json) -- each FAILS with the flag off (no head
   box holds it, and the dyad rescue's own read of the detector's box refuses it) and PASSES on (one head read at the mark);
-* 16 NEVER cases beside a read head's stem that the step read must not take (our look at the print): a beam, a tremolo slash, a staff
-  line, blank paper between stems and heads, a C clef's bars, the flats of a key change.
+* 18 NEVER cases beside a read head's stem that the step read must not take (our look at the print): a beam, a tremolo slash, a staff
+  line, blank paper between stems and heads, a C clef's bars, the flats of a key change; and two Brahms sharps (pp. 6, 11) beside a
+  head, the detector boxing a sharp's lower half as a head (the 2.461 census).
 """
 import json
 import os
@@ -52,7 +53,15 @@ def _at(m, reads):
 
 
 def test_fixture_counts():
-    assert len(REAL) == 15 and len(NEVER) == 16
+    assert len(REAL) == 15 and len(NEVER) == 18
+
+
+def test_sharp_control_can_fail(monkeypatch):
+    """The Brahms sharps ARE read as a chord head without the upright rule (the never-cases above can fail)."""
+    monkeypatch.setattr(DHR, "_upright_through", lambda *a, **k: False)
+    for name in ("bra_sharp_p6_1_7_3", "bra_sharp_p11_1_1_7"):
+        m, b = next(c for c in NEVER if c[0]["name"] == name)
+        assert _at(m, _reads(m, b)), name
 
 
 @pytest.mark.parametrize("m,b", REAL, ids=[c[0]["name"] for c in REAL])
@@ -66,7 +75,11 @@ def test_chord_note_fails_off_passes_on(m, b):
     assert at[0]["value"] in ("filled", "hollow")
 
 
-@pytest.mark.parametrize("m,b", NEVER, ids=[c[0]["name"] for c in NEVER])
+KNOWN_OPEN = {"bra_sharp_p11_1_1_7"}  # a sharp the upright rule does not yet refuse (its strokes run short of a head's height + 0.4 sp)
+
+
+@pytest.mark.parametrize("m,b", [pytest.param(*c, marks=pytest.mark.xfail(strict=True, reason="2.461: Brahms sharp still read"))
+                                 if c[0]["name"] in KNOWN_OPEN else c for c in NEVER], ids=[c[0]["name"] for c in NEVER])
 def test_never_a_head(m, b):
     assert not _at(m, _reads(m, b)), m["words"]
 
@@ -102,3 +115,26 @@ def test_far_head_needs_its_ledger_lines():
                 if 0 <= xx < b2.shape[1]:
                     b2[yy, xx] = 255
     assert not _at(m, _reads(m, b2))
+
+
+def test_never_on_the_barline_or_before_the_header():
+    """The same real chord note (n6, Oboes bar 36) is refused where its stem is the bar's own barline, and where, in a system's first
+    bar, it would stand left of the clef / key / meter."""
+    m, b = next(c for c in REAL if c[0]["name"] == "n6")
+    seen = [list(h) for h in m["seen"]]
+
+    def reads(**kw):
+        out = []
+        for cb in m["cands"]:
+            r, _f = DHR.chord_heads_at_step(b, cb, m["heads"], seen, m["foreign"], m["space"], m["line_ys"],
+                                            head_interior_white, notehead_ink_under, **kw)
+            out.extend(r)
+        return _at(m, DHR.one_head_per_place(out, [])[0])
+
+    got = reads()
+    assert len(got) == 1
+    sx = float(got[0]["stem"]["x"])
+    assert len(reads(bar_span=(sx - 3 * m["space"], sx + 3 * m["space"]))) == 1
+    assert not reads(bar_span=(sx - 0.2 * m["space"], sx + 6 * m["space"]))
+    assert not reads(header_right=m["target"][0] + 2 * m["space"])
+    assert len(reads(header_right=m["target"][0] - 3 * m["space"])) == 1

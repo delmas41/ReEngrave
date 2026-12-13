@@ -166,6 +166,10 @@ def is_dyad(detail: Optional[Dict[str, Any]]) -> bool:
 # NEVER: over a read head's ink (a head already boxed at that step), over another mark's confident box (accidental, flag, clef, rest
 # other than a block rest, dynamic ...), over blank paper (a filled read whose middle holds no ink), a narrow stroke (a clef's bar, a
 # flat's bowl, a slash: narrower than a head), or a far head without its ledger lines (page-facts: the ledger lines name a far head).
+# Never where a thin upright runs through the place from above to below it (an accidental's other stroke; a head has one stem).
+# A hollow read's enclosed white leans as a half note's does (2.444's test): never a sharp's, natural's or clef's upright white.
+# Never on a barline taken for a stem, across the stem from its mate (a second there stands exactly where an accidental's upright does:
+# this rule reads same-side chord notes only), or before the clef/key/meter in a system's first bar.
 # Every later claim (arcs, words, clef/key, barlines) still refuses it at ADJUDICATE, as for this module's own rescue (`is_dyad`).
 #
 # CONVENTION ASSUMED: notes of one chord share one stem and stand at staff steps beside it (page-facts "Stems"); a head is about a space
@@ -194,6 +198,15 @@ STEP_FILLED_MIN_WIDTH_SPACES = 1.0
 #: the head's ink is centred on its step: the ink of the place's columns (the stem out) within this of the step, the read head's own
 #: rows and the staff/ledger lines set aside, is nearer this step than any other; of two reads of one place, the nearer-centred stands
 STEP_CENTRE_WINDOW_SPACES = 0.75
+#: a stroke this close (spaces) to the bar's own barline is the barline itself, never a stem (ours: a Litolff bar's first stem stands
+#: 0.6 sp or more from its barline)
+STEP_BARLINE_SPACES = 0.35
+#: an accidental's upright through a place: no wider than this (spaces), reaching this far (spaces) past the head's height each way
+#: (ours: Brahms p6/p11 sharps; a stack of chord heads is a head wide)
+STEP_UPRIGHT_MAX_SPACES = 0.35
+STEP_UPRIGHT_BEYOND_SPACES = 0.4
+#: the classes of a system's opening header: no note stands left of them in the first bar ("only a clef stands before the key")
+HEADER_PREFIXES = ("clef", "keyflat", "keysharp", "keynatural", "timesig")
 
 
 def step_enabled() -> bool:
@@ -290,6 +303,48 @@ def step_ladder(b: Any, line_ys: Sequence[float], x0: float, x1: float, sp: floa
     return out
 
 
+def _upright_white_only(b: Any, box: Sequence[float], sp: float) -> bool:
+    """The head's ink encloses white, and none of it leans as a half note's does (`stem_end_heads.inside_leans`): an accidental's or
+    a clef's upright white. False where no white is enclosed (a rim the scan broke open: the slit alone read it hollow)."""
+    from . import stem_end_heads as SEH
+    whites = [w for w in SEH.enclosed_whites(b, box, sp) if w["width_sp"] >= SEH.HOLE_MIN_WIDTH_SP]
+    return bool(whites) and not SEH.inside_leans(b, box, sp)
+
+
+def _upright_through(b: Any, x0: int, x1: int, ys: float, hh: float, sp: float) -> bool:
+    """A thin vertical stroke (`STEP_UPRIGHT_MAX_SPACES` wide or less) through the place's columns `x0..x1` (the stem out), running
+    from `STEP_UPRIGHT_BEYOND_SPACES` above the head's height to as far below it. A stack of heads is wide, never thin."""
+    import numpy as np
+    from . import stem_end_heads as SEH
+    H, W = b.shape[:2]
+    lo, hi = ys - hh / 2.0 - STEP_UPRIGHT_BEYOND_SPACES * sp, ys + hh / 2.0 + STEP_UPRIGHT_BEYOND_SPACES * sp
+    cols = []
+    for x in range(max(0, x0), min(W, x1)):
+        hit = False
+        for dy in range(0, int(round(0.25 * sp)) + 1):
+            for yy in (int(round(ys)) + dy, int(round(ys)) - dy):
+                if 0 <= yy < H and b[yy, x] == 0:
+                    n, a, z = SEH.vertical_run(b, x, yy)
+                    hit = a <= lo and z >= hi
+                    break
+            else:
+                continue
+            break
+        cols.append(hit)
+    i = 0
+    while i < len(cols):
+        if not cols[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(cols) and cols[j]:
+            j += 1
+        if (j - i) <= STEP_UPRIGHT_MAX_SPACES * sp:
+            return True
+        i = j
+    return False
+
+
 def _share(a: Sequence[float], c: Sequence[float]) -> float:
     """Share of box `a` inside box `c`."""
     return _share_inside(a, c)
@@ -297,14 +352,16 @@ def _share(a: Sequence[float], c: Sequence[float]) -> float:
 
 def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence[Sequence[float]], seen: Sequence[Sequence[float]],
                         foreign: Sequence[Sequence[float]], space_px: float, line_ys: Sequence[float],
-                        slit_fn: Any, window_fn: Any = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+                        slit_fn: Any, window_fn: Any = None, bar_span: Optional[Sequence[float]] = None,
+                        header_right: Optional[float] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Pure (ROADMAP 2.461): the chord heads a sub-cut head candidate `cand` (page px) stands for -- `(reads, refusals)`.
 
     `heads` = the cell's head boxes (page px, any reader: the read heads whose stems are tried), `seen` = every head box on the page
     (a place one of them holds is that head's), `foreign` = other marks' confident boxes, `line_ys` = the staff's five lines AT this bar
     (page px, measured locally). Each read: `step` (half spaces below the top line), `place`, `box` (the head's ink across, its step's
     head height along), `value` ('filled' / 'hollow'), `extent_sp`, `stem`, `partner` (index in `heads`), `slit`. Each refusal: `step`,
-    `why`. One read per place."""
+    `why`. One read per place. `bar_span` = the bar's barline x's (page px): a stroke there is the barline, never a stem;
+    `header_right` = in a system's first bar, the right edge of its clef / key / meter: no note stands before it."""
     import numpy as np
     from . import head_ink
     from . import stem_end_heads as SEH
@@ -329,10 +386,22 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
                 continue
             sx = float(st["x"])
             left = cx < sx
+            partner_left = hx < sx
+            if left != partner_left:
+                # across the stem from its mate a head stands only a second off (page-facts: higher note right of the stem, a
+                # second) -- exactly where an accidental's upright stands beside a head read as its stem (Brahms p6/p11, ours): this
+                # rule reads the same-side chord notes only; a second across the stem stays the detector's and 2.444's
+                refused.append({"step": k, "why": "across_the_stem"})
+                continue
+            if bar_span is not None and min(abs(sx - float(bar_span[0])), abs(sx - float(bar_span[1]))) < STEP_BARLINE_SPACES * sp:
+                refused.append({"step": k, "why": "a_barline_not_a_stem"})
+                continue
             hw, hh = SEH.HEAD_WIDTH_SPACES * sp, SEH.HEAD_HEIGHT_SPACES * sp
             pl = [sx - hw, ys - hh / 2.0, sx + 0.1 * sp, ys + hh / 2.0] if left else [sx - 0.1 * sp, ys - hh / 2.0, sx + hw, ys + hh / 2.0]
             why = None
-            if _share(pl, cand) < STEP_IN_CANDIDATE_SHARE:
+            if header_right is not None and (pl[0] + pl[2]) / 2.0 < float(header_right):
+                why = "before_the_header_ends"
+            elif _share(pl, cand) < STEP_IN_CANDIDATE_SHARE:
                 why = "not_the_candidates_place"
             elif any(_share(pl, s) >= STEP_READ_HEAD_SHARE for s in seen):
                 why = "a_read_head"
@@ -352,6 +421,13 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
 
             if centre is None or min(ladder, key=lambda kk: abs(ladder[kk] - centre)) != k:
                 refused.append({"step": k, "why": "ink_centred_on_another_step"})
+                continue
+            # the head's own middle: a quarter space in from its far edge (a neighbour's stem or a barline may stand there)
+            ux0, ux1 = (x0 + int(round(0.25 * sp)), x1) if left else (x0, x1 - int(round(0.25 * sp)))
+            if _upright_through(b, ux0, ux1, ys, hh, sp):
+                # a thin upright runs through the place from above it to below it: an accidental's (a sharp's, a natural's) other
+                # stroke -- a head has one stem, at its edge, and no stroke through its middle
+                refused.append({"step": k, "why": "an_upright_through_it"})
                 continue
             got = head_ink.read_head_ink(b, pl, sp, [], slit_fn, window_fn)
             if got is None or got.get("trimmed") is None:
@@ -374,6 +450,9 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
                 why = "fill_unread"
             elif value == "filled" and (core_share < STEP_FILLED_CORE_MIN or w_sp < STEP_FILLED_MIN_WIDTH_SPACES):
                 why = "filled_not_a_head"
+            elif value == "hollow" and _upright_white_only(b, [cx0, ty0, cx1, ty1], sp):
+                # a half note's white inside leans (2.444); a sharp's, a natural's or a clef's stands upright
+                why = "hollow_white_does_not_lean"
             if why is not None:
                 refused.append({"step": k, "why": why, "extent_sp": [round(w_sp, 3), round(h_sp, 3)], "core": round(core_share, 3)})
                 continue
