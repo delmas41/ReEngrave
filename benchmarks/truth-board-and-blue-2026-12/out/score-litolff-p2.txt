@@ -1,0 +1,88 @@
+the program's export -- 352 bars judged by Sean (of 352 on the page)
+WRONG first:
+  pitch          wrong   37   unread   33   right  461
+  value          wrong    2   unread   33   right  494
+  rest           wrong    3   unread    5   right  231
+  extra          wrong    9   unread    0   right    0
+  tie            wrong    5   unread   17   right   49
+  slash          wrong    0   unread   14   right    0
+  mark:dynamic   wrong   11   unread    9   right   74
+  mark:word      wrong    0   unread    9   right    7
+  mark:hairpin   wrong    0   unread    0   right    0
+  mark:fermata   wrong    1   unread    6   right   15
+  mark:slur      wrong    0   unread    1   right   14
+  mark:staccato  wrong    5   unread    0   right   10
+  mark:clef      wrong    0   unread    0   right    0
+wrong, by place:
+  Bassoons bar 18  [dynamic] truth p, written f
+  Bassoons bar 22  [extra] beat 0: Ab2 written, truth has no such note
+  Bassoons bar 23  [tie] F2 at beat 0: truth tied, written not tied
+  Bassoons bar 39  [dynamic] truth sf, written f
+  Bassoons bar 40  [pitch] beat 0: truth C3, written Ab3
+  Bassoons bar 42  [dynamic] truth sf, written f
+  Bassoons bar 48  [pitch] beat 0: truth B2, written C3
+  Cello & Bass bar 18  [pitch] beat 0.5: truth B2, written Bb2
+  Cello & Bass bar 18  [pitch] beat 1.5: truth B2, written Bb2
+  Cello & Bass bar 18  [pitch] beat 1: truth B2, written Bb2
+  Cello & Bass bar 19  [pitch] beat 0: truth C4, written C3
+  Cello & Bass bar 48  [tie] G2 at beat 0: truth tied, written not tied
+  Clarinets bar 18  [pitch] beat 0.5: truth A3, written Bb3
+  Clarinets bar 18  [pitch] beat 1: truth A3, written C4
+  Clarinets bar 18  [pitch] beat 1: truth C#4, written E4
+  Clarinets bar 21  [pitch] beat 0: truth C#4, written C4
+  Clarinets bar 22  [dynamic] truth ff, written fff
+  Clarinets bar 22  [extra] beat 0: Bb4 written, truth has no such note
+  Clarinets bar 32  [extra] beat 5: E5 written, truth has no such note
+  Clarinets bar 32  [pitch] beat 1: truth E5, written a rest
+  Clarinets bar 45  [pitch] beat 0: truth A4, written Bb4
+  Clarinets bar 48  [pitch] beat 0: truth G4, written A4
+  Clarinets bar 48  [tie] E4 at beat 0: truth tied, written not tied
+  Flutes bar 18  [pitch] beat 1: truth G6, written F6
+  Flutes bar 18  [rest] beat 0: truth a rest, written G6
+  Flutes bar 39  [dynamic] truth sf, written f
+  Flutes bar 41  [dynamic] truth sf, written f
+  Flutes bar 42  [dynamic] truth sf, written f
+  Flutes bar 45  [pitch] beat 0: truth C6, written Bb5
+  Flutes bar 48  [pitch] beat 0: truth D6, written F6
+  Horns bar 18  [extra] beat 0: E5 written, truth has no such note
+  Horns bar 19  [staccato] staccato written, truth has none
+  Horns bar 22  [extra] beat 0: F5 written, truth has no such note
+  Horns bar 23  [pitch] beat 0: truth D5, written C5
+  Horns bar 48  [pitch] beat 0: truth D5, written E5
+  Oboes bar 18  [pitch] beat 1: truth G5, written F5
+  Oboes bar 18  [rest] beat 0: truth a rest, written D5+G5
+  Oboes bar 21  [extra] beat 0: Bb4 written, truth has no such note
+  Oboes bar 21  [extra] beat 0: Eb5 written, truth has no such note
+  Oboes bar 21  [extra] beat 2: rest written, truth has none there
+  Oboes bar 21  [pitch] beat 0: truth B4, written F4
+  Oboes bar 21  [value] G5 at beat 0: truth 1 quarters, written 2
+  Oboes bar 22  [dynamic] truth ff, written fff
+  Oboes bar 22  [rest] beat 0: truth a rest, written Ab5
+  Oboes bar 32  [pitch] beat 0.5: truth G5, written F5
+  Oboes bar 32  [pitch] beat 1.5: truth G5, written F5
+  Oboes bar 32  [pitch] beat 1: truth G5, written F5
+  Oboes bar 41  [pitch] beat 0: truth G5, written Bb5
+  Oboes bar 45  [pitch] beat 0: truth Eb5, written G5
+  Oboes bar 48  [extra] beat 2: G5 written, truth has no such note
+  Oboes bar 48  [pitch] beat 0: truth F5, written G5
+  Timpani bar 18  [dynamic] f written, truth has none
+  Timpani bar 21  [fermata] fermata written, truth has none
+  Trumpets bar 18  [staccato] staccato written, truth has none
+  Trumpets bar 43  [dynamic] truth sf, written ff
+  Viola bar 41  [staccato] staccato written, truth has none
+  Viola bar 45  [pitch] beat 0: truth C3, written D3
+  Viola bar 45  [pitch] beat 0: truth Eb3, written a rest
+  Viola bar 48  [pitch] beat 0: truth D3, written G3
+  Violin I bar 22  [dynamic] truth ff, written fff
+  Violin I bar 26  [tie] F4 at beat 0: truth tied, written not tied
+  Violin I bar 29  [staccato] staccato written, truth has none
+  Violin I bar 35  [pitch] beat 1: truth Bb4, written D5
+  Violin I bar 36  [pitch] beat 0: truth D5, written Eb5
+  Violin I bar 39  [pitch] beat 0.5: truth E5, written Eb5
+  Violin I bar 39  [pitch] beat 1: truth E5, written Eb5
+  Violin II bar 19  [pitch] beat 0: truth Eb5, written F5
+  Violin II bar 20  [pitch] beat 0: truth F#4, written E#4
+  Violin II bar 21  [pitch] beat 0: truth B4, written Bb4
+  Violin II bar 22  [staccato] staccato written, truth has none
+  Violin II bar 31  [tie] B3 at beat 0: truth tied, written not tied
+  Violin II bar 32  [pitch] beat 0: truth B3, written C4
