@@ -688,9 +688,25 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     meas.set("_slur_pre", "1" if need_pre else "")
     meas.set("_slur_post", "1" if need_post else "")
     dyn_at = {int(round((on or 0.0) * DIV)) for k, on in marks if k in DYNAMICS}
+    # words above the staff at one note are drawn as one line ("unis. pizz."), or Verovio prints them on top of
+    # each other (Brahms p1 tile 50)
+    merged, mprov2, seen = [], [], {}
+    for (k, on), src in zip(marks, mprov):
+        if k.lower() in WORDS_ABOVE:
+            key = on or 0.0
+            if key in seen:
+                i_ = seen[key]
+                merged[i_] = (merged[i_][0] + " " + k, on)
+                if src == "mine":
+                    mprov2[i_] = "mine"
+                continue
+            seen[key] = len(merged)
+        merged.append((k, on))
+        mprov2.append(src)
+    marks, mprov = merged, mprov2
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
-        if k not in DYNAMICS and k != "fermata" and k != "tr" and k.lower() not in WORDS_ABOVE and q in dyn_at:
+        if k not in DYNAMICS and k != "fermata" and k != "tr" and k.lower().split(" ")[0] not in WORDS_ABOVE and q in dyn_at:
             # a word beside a dynamic at the same note is printed after it: draw it at the next note
             q = next((tt for tt, _ in v1 if tt > q), q)
         target = next((el for tt, el in v1 if tt == q), v1[0][1] if v1 else None)
@@ -716,7 +732,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             continue
         if k.startswith("grace-"):
             continue          # drawn as notes below
-        d = ET.Element("direction", placement="above" if k.lower() in WORDS_ABOVE else "below")
+        d = ET.Element("direction", placement="above" if k.lower().split(" ")[0] in WORDS_ABOVE else "below")
         dt = ET.SubElement(d, "direction-type")
         if k in DYNAMICS:
             dy = ET.SubElement(dt, "dynamics")

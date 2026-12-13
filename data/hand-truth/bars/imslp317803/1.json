@@ -1404,6 +1404,356 @@
     "n": 40,
     "said": "40. Good but pizz should be above"
    }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 6,
+    "bar": "14",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4896.0,
+     2629.0,
+     5507.0,
+     2962.6
+    ]
+   },
+   "events": "r/8 Bb4/8*3 r/8 r/8",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 41,
+    "said": "Tile 41 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 0,
+    "bar": "8",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     625.0,
+     2845.0,
+     1830.0,
+     3242.4
+    ]
+   },
+   "events": "Bb4/16 Ab4/16 En4/16 F4/16 Ab4/16 C5/16 F4/4. F#4/4.",
+   "marks": "hairpin-cresc@0 slur-start@0 slur-stop@1.25 slur-start@3 tr@3 grace-En4@4.25 grace-F4@4.25",
+   "note": "the first 16th is tied in from bar 7 (the page before: not drawn, the tile has no reading of page 0); the slur covers all six 16ths",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 42,
+    "said": "Tile 42, the first note should have a tie from the previous bar, and then the slur should include all the 16th notes. It looks like it only includes the last 7 of them."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 1,
+    "bar": "9",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1830.0,
+     2845.0,
+     2488.0,
+     3242.9
+    ]
+   },
+   "events": "Bn3+G4/8 r/8 r/8 r/8 Bn4/8 B4/8",
+   "marks": "f@0 staccato@0 pizz.@2 p@2",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 43,
+    "said": "For 43, everything looks good."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 2,
+    "bar": "10",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2488.0,
+     2845.0,
+     3024.0,
+     3242.0
+    ]
+   },
+   "events": "Bn4/8 r/8 r/8 r/8 Ab4/8 Ab4/8",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 44,
+    "said": "44, great."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 3,
+    "bar": "11",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     3024.0,
+     2845.0,
+     3582.0,
+     3242.0
+    ]
+   },
+   "events": "Ab4/8 F4/4~ F4/8 Gb4/8 F4/8~",
+   "marks": "arco@0.5 espr.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+   "note": "slur from the quarter to the G-flat; a slur starts on the last eighth with its tie",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 45,
+    "said": "45, there's a slur missing from the quarter note to the 8th note after the one right next to it, to the G flat. And then along with the tie on that last 8th note, there's also a slur that starts on it."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 4,
+    "bar": "12",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     3582.0,
+     2845.0,
+     4284.0,
+     3242.3
+    ]
+   },
+   "events": "F4/8 Ab4/8 F4/8~ F4/8 Eb4/8 C4/8",
+   "marks": "hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur-stop@0.5 slur-start@1 slur-stop@2.5",
+   "note": "slur from bar 11 ending on the 2nd eighth; slur from the 3rd eighth to the last",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 46,
+    "said": "46 should have a slur coming in from the previous bar that goes to the second 8th note, and then a slur that goes from the third 8th note to the last 8th note."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 5,
+    "bar": "13",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4284.0,
+     2845.0,
+     4896.0,
+     3241.9
+    ]
+   },
+   "events": "Bn3/8 r/8 r/8 r/8 En4/8 E4/8",
+   "marks": "pizz.@2",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 47,
+    "said": "47 looks good."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 6,
+    "bar": "14",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     4896.0,
+     2845.0,
+     5507.0,
+     3241.3
+    ]
+   },
+   "events": "En4/8 r/8 r/8 r/8 Db4/8 Db4/8",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 48,
+    "said": "48 looks good."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 11,
+    "cell": 0,
+    "bar": "8",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     625.0,
+     3115.0,
+     1830.0,
+     3512.4
+    ]
+   },
+   "events": "En4+G4/8 F4+Ab4/8 Eb4+C5/8~ Eb4+C5/8 D4+Bn4/8 Eb4+C5/8~ Eb4+C5/8 D4+Bb4/8 C4+Ab4/8",
+   "marks": "hairpin-cresc@0 slur-start@0 slur-stop@4",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 49,
+    "said": "49 looks great."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 11,
+    "cell": 1,
+    "bar": "9",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1830.0,
+     3115.0,
+     2488.0,
+     3511.6
+    ]
+   },
+   "events": "Bn3+G4/8 Ab4/8*3 r/8 r/8",
+   "marks": "f@0 staccato@0 unis.@0.5 pizz.@0.5 p@0.5",
+   "note": "'unis.' printed above 'pizz.' at the 2nd eighth; the tile drew the two words on top of each other -- drawing fixed",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-02 160af9983",
+    "n": 50,
+    "said": "50, it's just missing above the pits. It also says unis for unison, because starting on that second 8th note, those two voices collapse down into one."
+   }
   }
  ]
 }
