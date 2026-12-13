@@ -27,3 +27,4 @@ from . import head_rest_shape     # noqa: F401  ROADMAP 2.145
 from . import unison_two          # noqa: F401  ROADMAP 2.175
 from . import stroke_owner      # noqa: F401  ROADMAP 2.205
 from . import key_change        # noqa: F401  ROADMAP 2.380
+from . import tremolo_binding   # noqa: F401  ROADMAP 2.458
