@@ -1,6 +1,6 @@
 """ROADMAP 2.440 -- every export counter says what it counts (tools/omr/staged/counter_kinds.py).
 
-Fixtures are the REAL saved night export (benchmarks/acceptance/overnight/20261210-night/current.json, both plates): no library/, no weights, no gather."""
+Fixtures are the REAL saved night export (benchmarks/acceptance/overnight/20261213-night/current.json, both plates): no library/, no weights, no gather."""
 import copy
 import json
 import pathlib
@@ -9,15 +9,16 @@ import pytest
 
 from tools.omr.staged import counter_kinds as CK
 
-NIGHT = pathlib.Path(__file__).resolve().parents[3] / "benchmarks/acceptance/overnight/20261210-night/current.json"
-_D = json.loads(NIGHT.read_text())["documents"]
-REPORTS = {doc: v["export"]["report"] for doc, v in _D.items()}
+_OV = pathlib.Path(__file__).resolve().parents[3] / "benchmarks/acceptance/overnight"
+# 20261210: the numbers the 2.437/2.440 tests quote (the old dot counter, the arc split); 20261213: the counters the lanes added since (2.452, 2.458, ...)
+REPORTS = {doc: v["export"]["report"] for doc, v in json.loads((_OV / "20261210-night/current.json").read_text())["documents"].items()}
+REPORTS_1213 = {doc + "@1213": v["export"]["report"] for doc, v in json.loads((_OV / "20261213-night/current.json").read_text())["documents"].items()}
 BRAHMS, LITOLFF = REPORTS["brahms1-breitkopf"], REPORTS["beethoven5-litolff"]
 
 
-@pytest.mark.parametrize("doc", sorted(REPORTS))
+@pytest.mark.parametrize("doc", sorted(list(REPORTS) + list(REPORTS_1213)))
 def test_every_counter_of_the_night_export_is_labelled(doc):
-    assert CK.unlabelled(REPORTS[doc]) == []
+    assert CK.unlabelled({**REPORTS, **REPORTS_1213}[doc]) == []
 
 
 def test_a_counter_the_registry_does_not_know_fails_the_check():
@@ -39,7 +40,7 @@ def test_a_wildcard_family_labels_a_new_mark_but_not_a_new_reason():
 
 
 def test_the_registry_holds_no_name_the_night_export_lacks_and_none_twice():
-    have = {x for r in REPORTS.values() for x in CK.report_counters(r)}
+    have = {x for r in list(REPORTS.values()) + list(REPORTS_1213.values()) for x in CK.report_counters(r)}      # every saved night: an old name stays labelled
     assert [k for k in CK._TABLE if k not in have and k not in CK.AWAITING_NIGHT] == []        # a typo would label nothing
     # ROADMAP 2.452: a name waits for the night only while no night report holds it, and only if the registry labels it
     assert all(k in CK._TABLE and k not in have for k in CK.AWAITING_NIGHT), [k for k in CK.AWAITING_NIGHT if k in have or k not in CK._TABLE]
@@ -77,7 +78,7 @@ def test_loss_counters_read_as_losses_and_the_sums_never_do():
 
 
 def test_tally_covers_every_counter():
-    for r in REPORTS.values():
+    for r in list(REPORTS.values()) + list(REPORTS_1213.values()):
         t = CK.tally(r)
         assert t["UNLABELLED"] == 0 and sum(t[k] for k in CK.KINDS) == len(CK.report_counters(r))
 

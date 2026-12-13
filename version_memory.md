@@ -9,6 +9,12 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-13 -- ROADMAP 2.466 housekeeping after the 20261213 night (bookkeeping; no exported byte changes)
+
+- `counter_kinds.py`: `AWAITING_NIGHT` emptied (2.452's four dot names and 2.464's `red_bar_reasons` names are in the 20261213-night report). That night also carries counters later lanes added with no label (`written.voices_placed_by_x_*`, `slash_tremolos*`, `string_chord_notes_reprinted`, `two_voice_bars_refused_a_stream_is_another_staffs_heads`, `part_join.slash_tremolos`, `notes_not_written.cell_past_the_last_bar`, the `slash_tremolo_balance` section): labelled COUNT / UNSORTED (no LOSS or ROUTE: no source). `test_counter_kinds_2_440.py` now reads BOTH saved nights (12-10 for the numbers it quotes, 12-13 for the new names); the registry keeps an old name while any saved night holds it.
+- `benchmarks/rule-page/rule_kinds.py`: `red_bar_reasons.py` added to INFRA (a read-only report counter); `docs/ink-rules.md` regenerated (it no longer shows it NOT YET CLASSIFIED).
+- 2.462 re-count on the 20261213-night Litolff record: see the ROADMAP 2.462 row. `staged.check` TOTAL 251 -> 251.
+
 ## 2026-12-13 -- Overnight 12-12/13 (manager): lane queue closed, re-gather 20261213-night, compare, disk cleanup
 
 - Landed overnight under Sean's handover (DECISIONS 7002d17cc), each against the landing test written in advance (judged right->wrong 0, red not up, nothing on blank paper, fast tier green): 2.458 + 2.455 (24c976924), 2.460 (720e6880d), 2.386 `OMR_STEM_FROM_PAGE_INK` (6b7ccf9d1), 2.465 (2b45e8e46), 2.464 counter (adb758760).
