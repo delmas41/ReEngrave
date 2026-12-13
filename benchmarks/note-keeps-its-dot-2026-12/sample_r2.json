@@ -1,0 +1,30 @@
+{
+ "what": "2.456 r2 page read: dot-role stack override; Brahms 14,16,26 (stacked-dot staccato cases), Litolff 4",
+ "seed": 2456,
+ "n_per_plate": 12,
+ "record_tag": "20261210-night",
+ "plates": {
+  "litolff": {
+   "candidates": [
+    4
+   ],
+   "pages": [
+    4
+   ],
+   "context_pages": []
+  },
+  "brahms": {
+   "candidates": [
+    14,
+    16,
+    26
+   ],
+   "pages": [
+    14,
+    16,
+    26
+   ],
+   "context_pages": []
+  }
+ }
+}

@@ -1334,6 +1334,17 @@ def _cell_head_boxes(ev: Evidence, cell, boxes):
     return out
 
 
+#: ROADMAP 2.456 r2: the flag of the stack override in `adjudicate_dot_role`. Default OFF; 1/true/yes/on enables.
+OWN_SPACE_BEATS_STACK_ENV = "OMR_DOT_OWN_SPACE_BEATS_STACK"
+#: how far right of its head's edge such a dot may stand, in staff spaces (measured on the three Brahms cases: 0.28, 0.28, 0.34)
+STACK_OVERRIDE_MAX_GAP_SPACES = 0.6
+
+
+def own_space_beats_the_stack_enabled() -> bool:
+    import os
+    return os.environ.get(OWN_SPACE_BEATS_STACK_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _in_augmentation_window(dot_box, head_box, max_above, max_below):
     """Does `dot_box` sit in `head_box`'s augmentation-dot window?
 
@@ -2210,6 +2221,17 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
 
     dot_cx = dot_box[0] + dot_box[2] / 2.0
     dot_cy = dot_box[1] + dot_box[3] / 2.0
+    if stacked and pos_of is not None and own_space_beats_the_stack_enabled():
+        # ROADMAP 2.456 r2 (`OMR_DOT_OWN_SPACE_BEATS_STACK`, default OFF). THE RULE, as a musician says it: a round dot standing right of a head,
+        # level with it, in that head's own dot space, is that head's augmentation dot -- a note above or below in its column does not make it a
+        # staccato. NEVER where two heads fit (a chord of seconds: left unplaced as before), never a dot above or below the head's own extent
+        # (a staccato), never where the position cannot tell (rule 8).
+        fits = [key for key, hb in zip(all_keys, all_targets)
+                if pos_of(key) is True and _in_augmentation_window(dot_box, hb, max_above, max_below)
+                and hb[1] <= dot_cy <= hb[1] + hb[3] and 0 <= dot_box[0] - (hb[0] + hb[2]) <= STACK_OVERRIDE_MAX_GAP_SPACES * space]
+        if len(fits) == 1:
+            return Ruling(value="augmentation", reason="right_of_a_head_at_its_dot_step", used=used,
+                          detail={**detail, "head": fits[0], "position_admitted": True, "stack_overridden": True})
     best_owner, best_dist = None, float("inf")
     for key, hb in note_targets:
         if not _in_staccato_window(dot_box, hb, space):
