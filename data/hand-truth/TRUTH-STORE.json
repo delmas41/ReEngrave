@@ -15997,7 +15997,7 @@
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
     "n": 49,
-    "said": "49 the hairpin is going the wrong direction. And it looks like there may be some type of tie or slur, but I can't tell because of where it goes to the next. So I might need to see a bigger version of 49. But the hairpin is a decrescendo.",
+    "said": "49 the hairpin is going the wrong direction... the hairpin is a decrescendo. [on the larger crop:] There is a tie from the first G above the SF.",
     "sheets": "batch-02 07a252b6e"
    },
    "edition": "imslp984073",
