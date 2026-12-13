@@ -1325,7 +1325,7 @@
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
     "n": 34,
-    "said": "34. Is just missing the word pizz",
+    "said": "34. Is just missing the word pizz [asked whose it is:] Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to.",
     "sheets": "batch-01 0ea659d1e"
    },
    "edition": "imslp317803",

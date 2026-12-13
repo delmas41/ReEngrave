@@ -1176,7 +1176,7 @@
    },
    "events": "G2/8 r/8 r/8 r/4 r/8",
    "marks": "f@0 staccato@0",
-   "note": null,
+   "note": "no pizz. on the timpani: the pizz. in the crop is Violin I's, printed above the staff it belongs to (Sean)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1192,7 +1192,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
     "sheets": "batch-01 0ea659d1e",
     "n": 34,
-    "said": "34. Is just missing the word pizz"
+    "said": "34. Is just missing the word pizz [asked whose it is:] Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."
    }
   },
   {

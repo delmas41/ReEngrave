@@ -216,3 +216,8 @@ all of the page's. Most of p3's 17 wrong slurs are TIES the program wrote as slu
 pitch (horns 62-64, clarinets 50-55, oboes and horns 49-51). Of the 32 unread: strings 19 (Vl I 9, Vl II 6, Va 4),
 bassoons 8 (on the double slurs of bars 67-82), flutes 5. My filled reading on p2 drew no slurs or staccato (15 and 10 unread) -- the
 first sheets showed none; p3's reading scores clean only because it IS the truth with Sean's corrections applied.
+
+**Sean 2026-12-12 (Brahms p1 tile 34), a page fact for the word readers:** *"Pizz can only belong to strings - never a
+timp. Those markings were being written above the staff they correspond to."* -- pizz./arco name only a string
+staff, and are printed ABOVE the staff they belong to (so a pizz. just below the timpani is the violins'). Not yet
+in `docs/page-facts.md` (this lane does not land; the manager to carry it).
