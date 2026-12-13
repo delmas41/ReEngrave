@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.453 landed ON (Sean: "Land clef reader")
+
+- `OMR_CLEF_CHANGE_FROM_INK` (STAGED GATHER `clef_pagewide.f_joint_scan`/`f_joint_read`, `c_bars`, `read_g`; `gather._clef_f_from_ink`) flipped to default ON, deny-list form (unset = ON, 0/false/no/off/empty disables). A clef changed mid-line is read from its own ink: an F clef is body and both dots together, never over a stem. Brahms: all 10 missed clef changes read, red 92->90, blue -39 on read pages, 50 plain notes re-pitched, 38 blue->plain; cost: 2 real heads fused to the p3 tenor clef go unwritten. Fixture test pins OFF via env "0". `docs/data-flow.md` regenerated; flags doc rows updated; DECISIONS line added. FINDINGS: `benchmarks/clef-change-read-from-ink-2026-12/`.
+
 ## 2026-12-12 -- ROADMAP 2.447 + 2.449 landed ON, 2.452 counter landed (Sean: "Land both")
 
 - `OMR_STRING_NOTE_KEEPS_ITS_LENGTH` (STAGED EVALUATE `consequences._string_note_keeps_its_length`) and `OMR_STRING_CHORD_REPRINT` (STAGED EXPORT `_settle_string_stems_first`, `_string_chord_reprint`) default ON, deny-list form. On a string staff a note on a shared stem keeps the length its own head and dot show; the chord is reprinted as printed (one chord lasting its longest note, shorter notes keeping black heads and own dots). 2.447 fixes 15 of 17 wrong string notes, costs 2 Brahms printed dots missed and 2 clef-ink heads written as halves; 2.449 repairs 3/0/10/4 and 5/1/10/6, red unchanged, blue Brahms -2. 2.452: report-only counter split of "unattached dots" (`export._unattached_dot_fate`); ~1,184 of 1,260 are second boxes of dots already written, ~13 real losses; no music changes. Tests pinning the old default set the flag OFF explicitly. Gate: fast tier on the merged tree.
