@@ -76,10 +76,10 @@ def parse_bar(s: str) -> List[List[dict]]:
             if tok == "R":
                 evs.append(dict(rest=True, whole=True, pitches=[], dur_q=None, type="whole", dots=0, tie=False, trem=False))
                 continue
-            m = re.fullmatch(r"(.+)/(\d+)(\.*)(~?)(\*?)", tok)
+            m = re.fullmatch(r"(.+)/(\d+)(\.*)(~?)(\**)", tok)
             if not m:
                 raise ValueError("bad event %r in %r" % (tok, s))
-            body, d, dots, tie, trem = m.group(1), int(m.group(2)), len(m.group(3)), bool(m.group(4)), bool(m.group(5))
+            body, d, dots, tie, trem = m.group(1), int(m.group(2)), len(m.group(3)), bool(m.group(4)), len(m.group(5))
             q = 4.0 / d * (1.5 if dots == 1 else 1.75 if dots == 2 else 1.0)
             if body in ("r", "s"):     # s: a spacer -- the voice holds the time and nothing is printed
                 ev = dict(rest=True, whole=False, pitches=[], dur_q=q, type=TYPES[d], dots=dots, tie=False, trem=False,
@@ -340,7 +340,7 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 if e["trem"] and pi == 0:
                     nots = nots if nots is not None else ET.SubElement(n, "notations")
                     orn = ET.SubElement(nots, "ornaments")
-                    ET.SubElement(orn, "tremolo", type="single").text = "1"
+                    ET.SubElement(orn, "tremolo", type="single").text = str(int(e["trem"]))
     return m
 
 
@@ -484,7 +484,7 @@ def ev_words(e: dict) -> str:
     ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("(natural)" if p["natural"] else "") for p in e["pitches"])
     w = "%s %s%s" % (ps, "dotted " if e["dots"] else "", e["type"])
     if e["trem"]:
-        w += " with a slash on the stem"
+        w += " with a slash on the stem" if int(e["trem"]) == 1 else " with %d slashes on the stem" % int(e["trem"])
     if e["tie"]:
         w += " tied over"
     return w
@@ -493,6 +493,8 @@ def ev_words(e: dict) -> str:
 def words(voices: List[List[dict]], prov: List[List[str]]) -> str:
     parts = []
     for vi, (v, pv) in enumerate(zip(voices, prov)):
+        keep = [i for i, e in enumerate(v) if not e.get("hidden")]       # a spacer prints nothing: not named
+        v, pv = [v[i] for i in keep], [pv[i] for i in keep]
         ws, k = [], 0
         while k < len(v):
             j = k
@@ -788,7 +790,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
         meas.insert(idx, d)
 
 
-WORDS_ABOVE = {"1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti"}
+WORDS_ABOVE = {"1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
+               "vcl.", "vc.", "basso", "basso.", "bassi", "bassi.", "cb."}
 
 
 def add_graces(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov: List[str]) -> None:
@@ -868,7 +871,7 @@ def event_text(e: dict) -> str:
     if e["rest"]:
         return "r/" + dur
     ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("" if not p.get("natural") else "") for p in e["pitches"])
-    return ps + "/" + dur + ("~" if e["tie"] else "") + ("*" if e.get("trem") else "")
+    return ps + "/" + dur + ("~" if e["tie"] else "") + ("*" * int(e.get("trem") or 0))
 
 
 def voices_text(voices: List[List[dict]]) -> str:
