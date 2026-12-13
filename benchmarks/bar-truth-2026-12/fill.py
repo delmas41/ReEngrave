@@ -605,17 +605,40 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     meas.set("_slur_place", place)
     meas.set("_slur_double", "1" if double else "")
     for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, not x[0][0].endswith("-stop"))):
+        orig_k = k
         k = k.replace("slur2-", "slur-")
         if k not in ("slur-start", "slur-stop") + ARTICS:
             continue
         q = int(round((on or 0.0) * DIV))
-        target = next((el for tt, el in v1 if tt == q), None)
+        is_double = orig_k.startswith("slur2-")
+        # the mark sits on voice 1's note at its onset; where voice 1 rests there, on voice 2's (Brahms p8 Cl 136)
+        t1 = next((el for tt, el in v1 if tt == q and el.find("rest") is None), None)
+        t2 = next((el for tt, el in v2 if tt == q), None)
+        two_voices = meas.find("backup") is not None
+        if is_double and two_voices:
+            # one slur per player: each player's own note, never both on one note of a two-voice bar
+            ends = [(t_, num_, pl_) for t_, num_, pl_ in ((t1, "1", "above"), (t2, "2", "below")) if t_ is not None]
+            for t_, num_, pl_ in ends:
+                n_ = t_.find("notations")
+                if n_ is None:
+                    n_ = ET.SubElement(t_, "notations")
+                if k == "slur-stop" and open_slurs == 0:
+                    need_pre = True
+                el = ET.SubElement(n_, "slur", type="start" if k == "slur-start" else "stop", number=num_, placement=pl_)
+                if src == "mine":
+                    el.set("color", MINE)
+            if k == "slur-start":
+                open_slurs += 1
+            elif open_slurs > 0:
+                open_slurs -= 1
+            continue
+        target = t1 if t1 is not None else t2
         if target is None:
             continue
         nots = target.find("notations")
         if nots is None:
             nots = ET.SubElement(target, "notations")
-        t2 = next((el for tt, el in v2 if tt == q), None) if double else None
+        t2 = None if not is_double else t2
         nots2 = None
         if t2 is not None:
             nots2 = t2.find("notations")
@@ -633,7 +656,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 open_slurs -= 1
             else:
                 open_slurs += 1
-            for num, pl in ((("1", "above"), ("2", "below")) if double else (("1", place),)):
+            for num, pl in ((("1", "above"), ("2", "below")) if is_double else (("1", place),)):
                 el = ET.SubElement(nots2 if (num == "2" and nots2 is not None) else nots, "slur",
                                    type="start" if k == "slur-start" else "stop", number=num, placement=pl)
                 if src == "mine":
