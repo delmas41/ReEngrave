@@ -86,6 +86,14 @@ def main():
     if a.export_bar_is_bar:
         for t in tiles:
             t["export_bar"] = None
+    # two staves of one name in a system (Brahms "Violin" I and II) are told apart by their order in the system
+    names = collections.defaultdict(set)
+    for t in tiles:
+        names[(t["system"], t["staff_name"])].add(t["staff"])
+    for t in tiles:
+        same = sorted(names[(t["system"], t["staff_name"])])
+        if len(same) > 1:
+            t["staff_name"] = "%s %d" % (t["staff_name"], same.index(t["staff"]) + 1)
     by_place = {(t["system"], t["staff"], t["cell"]): t for t in tiles}
     truth = json.load(open(a.truth))["bars"]
     root = ET.parse(a.xml).getroot()
@@ -157,6 +165,15 @@ def main():
                     return n["rg"]
         return None
 
+    def mates(rg):
+        """Every written note at the same place (part, bar, onset) as the note `rg`: its chord, both voices."""
+        for pid, bars in fn.items():
+            for m, ns in bars.items():
+                for n in ns:
+                    if n["rg"] == rg:
+                        return [k["rg"] for k in ns if k["onset"] == n["onset"]]
+        return [rg] if rg else []
+
     res = collections.defaultdict(list)
     # ── ties
     for x in T_ties:
@@ -201,7 +218,7 @@ def main():
             if e["type"] == "start":
                 open_.append(e)
             else:
-                s = open_.pop(0) if open_ else None
+                s = open_.pop() if open_ else None      # the most recent open start: a stale unmatched start never shifts the rest
                 T_arcs.append(dict(staff=nm, start=s, stop=e))
         for s in open_:
             T_arcs.append(dict(staff=nm, start=s, stop=None))
@@ -246,6 +263,8 @@ def main():
                 best = (sc, i, hs, he)
         rec = dict(staff=ta["staff"], start=s, stop=e, tile_start=(ta["start"] or {}).get("tile"), tile_stop=(ta["stop"] or {}).get("tile"),
                    sysst=((ta["start"] or ta["stop"])["sys"], (ta["start"] or ta["stop"])["st"]))
+        rec.update(truth_rg_start=[n["rg"] for n in fnotes(*s[:2]) if n["onset"] == s[2]] if s else [],
+                   truth_rg_stop=[n["rg"] for n in fnotes(*e[:2]) if n["onset"] == e[2]] if e else [])
         if best:
             sc, i, hs, he = best
             f = F2[i]
@@ -283,9 +302,19 @@ def main():
     summ["judged_bars"] = len(judged)
     summ["judged_mark_bars"] = len(judged_marks)
     print(json.dumps(summ))
+    tied_rg = {n["rg"] for bars in fn.values() for ns in bars.values() for n in ns if n["tie_start"]}
+    written_rg = sorted({n["rg"] for bars in fn.values() for ns in bars.values() for n in ns if n["rg"]})
+    for k, v in res.items():
+        for it in v:
+            if k.startswith("tie"):
+                it["mate_tied"] = [m for m in mates(it.get("rg")) if m != it.get("rg") and m in tied_rg]
+                it["chord_start"] = mates(it.get("rg"))
+                it["chord_stop"] = mates(it.get("rg_stop"))
+            else:
+                for e in ("truth_rg_start", "truth_rg_stop"):
+                    it[e + "_chord"] = sorted({m for g in (it.get(e) or []) for m in mates(g)})
     if a.json:
-        json.dump(dict(summary=summ, items=res), open(a.json, "w"), indent=1, default=str)
-
+        json.dump(dict(summary=summ, items=res, written=written_rg), open(a.json, "w"), indent=1, default=str)
 
 if __name__ == "__main__":
     main()
