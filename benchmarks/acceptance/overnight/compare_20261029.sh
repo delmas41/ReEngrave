@@ -117,6 +117,15 @@ for doc in $READY; do
   cp "$OUT/rank/rank-table-$s.txt" "$SUM/ranking-$s.txt"
 done
 
+# 4b. ROADMAP 2.475: Sean's answered BARS (pitch, value, rest, ties, slurs), scored BY PLACE on the whole-movement file, BASE -> TAG, plain vs blue,
+#     right->wrong / wrong->right / unwritten->wrong / right->gone per kind. The *-all files are the saved-verdict exports of step 4 (rg-stamped).
+for doc in $READY; do
+  s=$(short $doc)
+  python3 -m tools.omr.staged.bar_truth compare "$OUT/rank/$s.base-all.musicxml" "$OUT/rank/$s.tag-all.musicxml" --plate "$s" \
+      --off-symbols "$OUT/rank/$s.base-all.symbols.json" --on-symbols "$OUT/rank/$s.tag-all.symbols.json" \
+      --json "$OUT/bar-truth-$s.json" > "$SUM/bar-truth-$s.txt" 2>&1 || echo "$doc: bar_truth compare exit $?" >> "$LOGF"
+done
+
 # 5. the process: logs, records' provenance, the code between the commits
 python3 "$HERE/logs_diff.py" "$R" "$BASE" "$TAG" $READY > "$SUM/logs-diff.txt" 2>&1
 sed -n '1,2p' "$SUM/logs-diff.txt" > "$SUM/logs-wall.txt"
