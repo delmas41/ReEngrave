@@ -491,9 +491,13 @@ def main() -> int:
                 c0e = ET.fromstring(xml0).find("part/measure/attributes/clef") if xml0 else None
                 cur = (c0e.findtext("sign"), int(c0e.findtext("line"))) if c0e is not None else None
                 for b_ in bars_:
+                    mk_ = sorted(F.parse_marks((filled.get((st, b_)) or {}).get("marks")), key=lambda x: x[1] or 0)
+                    for k, on_ in mk_:      # a clef marked at the bar's first beat is the clef the bar starts in
+                        if F.clef_of(k) and not on_:
+                            cur = F.clef_of(k)
                     if cur:
                         clef_start[(st, b_)] = cur
-                    for k, _ in sorted(F.parse_marks((filled.get((st, b_)) or {}).get("marks")), key=lambda x: x[1] or 0):
+                    for k, _ in mk_:
                         if F.clef_of(k):
                             cur = F.clef_of(k)
     prev_page: Dict[str, dict] = {}

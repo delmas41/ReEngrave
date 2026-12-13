@@ -680,6 +680,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
         q = int(round((on or 0.0) * DIV))
         if k == "hairpin-stop":
             continue
+        if is_hairpin(k) and any(k2 == "hairpin-stop" and int(round((o2 or 0.0) * DIV)) == q for k2, o2 in marks):
+            continue          # it ends where it stands (a wedge carried in that stops on the bar's first note)
         if is_hairpin(k):
             nxt = next((x for x in starts if x > q), None)
             start_el = next((el for tt, el in v1 if tt >= q), None)
@@ -737,12 +739,33 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
         merged.append((k, on))
         mprov2.append(src)
     marks, mprov = merged, mprov2
+    # words below the staff at one note are one line ("dolce sempre"; Brahms p14 tile 172 drew them overlapped)
+    merged, mprov2, seen = [], [], {}
+    for (k, on), src in zip(marks, mprov):
+        if is_word_below(k):
+            key = on or 0.0
+            if key in seen:
+                i_ = seen[key]
+                merged[i_] = (merged[i_][0] + " " + k, on)
+                if src == "mine":
+                    mprov2[i_] = "mine"
+                continue
+            seen[key] = len(merged)
+        merged.append((k, on))
+        mprov2.append(src)
+    marks, mprov = merged, mprov2
+    # dynamics first, so a word at a dynamic's note joins the dynamic's own direction, printed after it ("p dim.")
+    order = sorted(range(len(marks)), key=lambda i: marks[i][0] not in DYNAMICS)
+    marks, mprov = [marks[i] for i in order], [mprov[i] for i in order]
+    dyn_dir: Dict[int, ET.Element] = {}
     for (k, on), src in zip(marks, mprov):
         q = int(round((on or 0.0) * DIV))
-        if k not in DYNAMICS and k != "fermata" and k != "tr" and not k.startswith("rehearsal-") \
-                and k.lower().split()[0] not in WORDS_ABOVE and q in dyn_at:
-            # a word beside a dynamic at the same note is printed after it: draw it at the next note
-            q = next((tt for tt, _ in v1 if tt > q), q)
+        if is_word_below(k) and q in dyn_dir:
+            w = ET.SubElement(ET.SubElement(dyn_dir[q], "direction-type"), "words")
+            w.text = k
+            if src == "mine":
+                w.set("color", MINE)
+            continue
         target = next((el for tt, el in v1 if tt == q), v1[0][1] if v1 else None)
         if target is None:
             continue
@@ -788,6 +811,15 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 w.set("color", col)
         idx = list(meas).index(target)
         meas.insert(idx, d)
+        if k in DYNAMICS:
+            dyn_dir[q] = d
+
+
+def is_word_below(k: str) -> bool:
+    """A printed word drawn below the staff (cresc., dim., dolce, espr. ...): not a dynamic, fermata, trill, grace,
+    rehearsal letter or one of the words printed above."""
+    return bool(k) and k not in DYNAMICS and k not in ("fermata", "tr") and not k.startswith(("rehearsal-", "grace-")) \
+        and k.lower().split()[0] not in WORDS_ABOVE
 
 
 WORDS_ABOVE = {"1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
