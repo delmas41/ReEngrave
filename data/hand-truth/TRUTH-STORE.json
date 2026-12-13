@@ -3,6 +3,366 @@
  "bar": [
   {
    "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 1,
+    "said": "1. Ties missing from the 3-4  and 6-7 eigth notes.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "8",
+    "cell": 0,
+    "cell_box_page_px": [
+     625.0,
+     399.0,
+     1830.0,
+     786.3
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 2,
+    "said": "2. Tie missing from high quarter to eigth.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "9",
+    "cell": 1,
+    "cell_box_page_px": [
+     1830.0,
+     393.0,
+     2488.0,
+     785.7275390625
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 3,
+    "said": "3. Tie missing from quarter to eighth.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "10",
+    "cell": 2,
+    "cell_box_page_px": [
+     2488.0,
+     393.0,
+     3024.0,
+     786.5
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 4,
+    "said": "4. Slurs and ties are wrong. The quarter to eighths have ties and the quarter to the next 2 eighths have slurs above and below but they are separate from the last eighth notes in the bar. Those last 2 notes have ties and slurs going from both notes- above and below.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "11",
+    "cell": 3,
+    "cell_box_page_px": [
+     3024.0,
+     393.0,
+     3582.0,
+     786.5
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 5,
+    "said": "5. 3-4 eighth. Notes have a tie between them and the slur should be above and below",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "12",
+    "cell": 4,
+    "cell_box_page_px": [
+     3582.0,
+     393.0,
+     4284.0,
+     786.5
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 6,
+    "said": "6 there is no p dynamic and the high quarter to eighth should have a tie.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "13",
+    "cell": 5,
+    "cell_box_page_px": [
+     4284.0,
+     393.0,
+     4896.0,
+     785.1
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 7,
+    "said": "7. High quarter to eighth needs a tie.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "14",
+    "cell": 6,
+    "cell_box_page_px": [
+     4896.0,
+     399.0,
+     5507.0,
+     786.3
+    ],
+    "staff": 0,
+    "staff_name": "Flute",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 8,
+    "said": "8. Should be same as tile 1.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "8",
+    "cell": 0,
+    "cell_box_page_px": [
+     625.0,
+     706.0,
+     1830.0,
+     1044.6
+    ],
+    "staff": 1,
+    "staff_name": "Oboe",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 9,
+    "said": "9. Tie missing from quarter to eighth.",
+    "sheets": "batch-01 0910ceb23"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "9",
+    "cell": 1,
+    "cell_box_page_px": [
+     1830.0,
+     706.0,
+     2488.0,
+     1044.7509765625
+    ],
+    "staff": 1,
+    "staff_name": "Oboe",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
     "n": 233,
     "said": "233, yes. 'See, these are all rests, whole note rests. So these are all correct. All the way through. Yeah, I don't see one for 251, but aside from that, all the way through 257 is correct.",
@@ -121177,7 +121537,7 @@
  "schema": "reengrave-truth-store/1",
  "summary": {
   "Breitkopf": {
-   "bars_content_judged": 0,
+   "bars_content_judged": 9,
    "bars_every_mark": 104,
    "bars_labelled_not_swept": 10,
    "bars_some_kinds": {

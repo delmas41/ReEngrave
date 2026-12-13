@@ -9,9 +9,9 @@
 8: En5+G5/8 F5+Ab5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bn5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bb5/8 C5+Ab5/8  {hairpin-cresc@0 slur-start@0 slur-stop@4}
 9: G5/8 Ab6/4~ Ab6/8 Bn5/4~ || Bn4/8 r/8 r/8 r/4 r/8  {f@0 staccato@0 p@0.5}
 10: B5/8 F6/4~ F6/8 Ab5/4~ || R
-11: Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~  {p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5}
-12: Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8  {hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur-stop@0.5 slur-start@1 slur-stop@2.5}
-13: D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8  {p@0.5}
+11: Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~  {p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5}
+12: Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8  {hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5}
+13: D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8
 14: E5/8 Bb5/4~ Bb5/8 Db5/4~ || R
 
 [1 Oboe]   # system 0, staff 1

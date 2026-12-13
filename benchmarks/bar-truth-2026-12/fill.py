@@ -230,10 +230,13 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                     v1_rests.add((round(tt, 4), e0["dur_q"], e0["whole"]))
                 tt += e0["dur_q"] or 0.0
         t_here = 0.0
+        prev_tied: set = set()     # pitch names the event before tied on: their next note takes the tie's stop
         for e, src, bm in zip(v, pv, beams):
             col = MINE if src == "mine" else None
             on_here = round(t_here, 4)
             t_here += e["dur_q"] or 0.0
+            this_tied = {pname(p["step"], p["octave"], p["alter"]) for p in e["pitches"]} if e["tie"] and not e["rest"] else set()
+            tied_from_before, prev_tied = prev_tied, this_tied
             if e["rest"]:
                 n = ET.SubElement(m, "note")
                 if vi and (on_here, e["dur_q"], e["whole"]) in v1_rests:
@@ -272,7 +275,9 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                     ET.SubElement(pe, "alter").text = str(p["alter"])
                 ET.SubElement(pe, "octave").text = str(p["octave"])
                 ET.SubElement(n, "duration").text = str(int(round(e["dur_q"] * DIV)))
-                stop = e is v[0] and pname(p["step"], p["octave"], p["alter"]) in tie_in_v.get(vi, set())
+                nm_ = pname(p["step"], p["octave"], p["alter"])
+                # a tie ends here when it comes in from the bar before, or from the note before IN this bar
+                stop = (e is v[0] and nm_ in tie_in_v.get(vi, set())) or nm_ in tied_from_before
                 if stop:
                     ET.SubElement(n, "tie", type="stop")
                 if e["tie"]:
@@ -548,6 +553,18 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             if el.find("chord") is None:
                 v1.append((t, el))
                 t += int(el.findtext("duration") or 0)
+    # voice 2's notes with their onsets (after the first backup)
+    v2, t, in2 = [], 0, False
+    for el in list(meas):
+        if el.tag == "backup":
+            if in2:
+                break
+            in2, t = True, 0
+            continue
+        if in2 and el.tag == "note" and el.find("chord") is None:
+            if el.find("rest") is None and el.get("print-object") != "no":
+                v2.append((t, el))
+            t += int(el.findtext("duration") or 0)
     open_slurs, need_pre, need_post = 0, False, False
     need_through = any(k in ("slur-through", "slur2-through") for k, _ in marks)   # a slur from an earlier bar runs on
     double = any(k.startswith("slur2") for k, _ in marks)
@@ -569,6 +586,12 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
         nots = target.find("notations")
         if nots is None:
             nots = ET.SubElement(target, "notations")
+        t2 = next((el for tt, el in v2 if tt == q), None) if double else None
+        nots2 = None
+        if t2 is not None:
+            nots2 = t2.find("notations")
+            if nots2 is None:
+                nots2 = ET.SubElement(t2, "notations")
         if k == "staccato":
             art = nots.find("articulations")
             if art is None:
@@ -582,8 +605,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             else:
                 open_slurs += 1
             for num, pl in ((("1", "above"), ("2", "below")) if double else (("1", place),)):
-                el = ET.SubElement(nots, "slur", type="start" if k == "slur-start" else "stop", number=num,
-                                   placement=pl)
+                el = ET.SubElement(nots2 if (num == "2" and nots2 is not None) else nots, "slur",
+                                   type="start" if k == "slur-start" else "stop", number=num, placement=pl)
                 if src == "mine":
                     el.set("color", MINE)
             continue
