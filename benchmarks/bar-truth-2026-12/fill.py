@@ -87,9 +87,12 @@ def parse_bar(s: str) -> List[List[dict]]:
             else:
                 ps = []
                 for p in body.split("+"):
-                    step, octv, alt, nat = _pitch(p)
-                    ps.append(dict(step=step, octave=octv, alter=alt, natural=nat))
-                ev = dict(rest=False, whole=False, pitches=ps, dur_q=q, type=TYPES[d], dots=dots, tie=tie, trem=trem)
+                    # 'F6~' inside a chord: that note alone is tied on (Brahms p25 flute 484: only the top note)
+                    ptie = p.endswith("~")
+                    step, octv, alt, nat = _pitch(p.rstrip("~"))
+                    ps.append(dict(step=step, octave=octv, alter=alt, natural=nat, tie=tie or ptie))
+                ev = dict(rest=False, whole=False, pitches=ps, dur_q=q, type=TYPES[d], dots=dots,
+                          tie=any(p["tie"] for p in ps), trem=trem)
             for _ in range(rep):
                 evs.append(copy.deepcopy(ev))
         voices.append(evs)
@@ -261,7 +264,7 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
             col = MINE if src == "mine" else None
             on_here = round(t_here, 4)
             t_here += e["dur_q"] or 0.0
-            this_tied = {pname(p["step"], p["octave"], p["alter"]) for p in e["pitches"]} if e["tie"] and not e["rest"] else set()
+            this_tied = {pname(p["step"], p["octave"], p["alter"]) for p in e["pitches"] if ptied(p, e)} if not e["rest"] else set()
             tied_from_before, prev_tied = prev_tied, this_tied
             if e["rest"]:
                 n = ET.SubElement(m, "note")
@@ -306,7 +309,7 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 stop = (e is v[0] and nm_ in tie_in_v.get(vi, set())) or nm_ in tied_from_before
                 if stop:
                     ET.SubElement(n, "tie", type="stop")
-                if e["tie"]:
+                if ptied(p, e):
                     ET.SubElement(n, "tie", type="start")
                 ET.SubElement(n, "voice").text = str(vi + 1)
                 ET.SubElement(n, "type").text = e["type"]
@@ -328,13 +331,13 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                     if bm2:
                         ET.SubElement(n, "beam", number="2").text = bm2
                 nots = None
-                if stop or e["tie"]:
+                if stop or ptied(p, e):
                     nots = ET.SubElement(n, "notations")
                     if stop:
                         t_ = ET.SubElement(nots, "tied", type="stop")
                         if len(voices) > 1:
                             t_.set("orientation", "over" if vi == 0 else "under")
-                    if e["tie"]:
+                    if ptied(p, e):
                         t_ = ET.SubElement(nots, "tied", type="start")
                         if len(voices) > 1:
                             t_.set("orientation", "over" if vi == 0 else "under")
@@ -375,7 +378,7 @@ def tied_out_by_voice(voices: List[List[dict]]) -> Dict[int, List[str]]:
     out = {}
     for vi, v in enumerate(voices):
         if v and v[-1]["tie"] and not v[-1]["rest"]:
-            out[vi] = [pname(p["step"], p["octave"], p["alter"]) for p in v[-1]["pitches"]]
+            out[vi] = [pname(p["step"], p["octave"], p["alter"]) for p in v[-1]["pitches"] if ptied(p, v[-1])]
     return out
 
 
@@ -404,7 +407,7 @@ def tied_out(voices: List[List[dict]]) -> List[str]:
     out = []
     for v in voices:
         if v and v[-1]["tie"] and not v[-1]["rest"]:
-            out += [pname(p["step"], p["octave"], p["alter"]) for p in v[-1]["pitches"]]
+            out += [pname(p["step"], p["octave"], p["alter"]) for p in v[-1]["pitches"] if ptied(p, v[-1])]
     return out
 
 
@@ -487,8 +490,15 @@ def ev_words(e: dict) -> str:
     if e["trem"]:
         w += " with a slash on the stem" if int(e["trem"]) == 1 else " with %d slashes on the stem" % int(e["trem"])
     if e["tie"]:
-        w += " tied over"
+        part = [p for p in e["pitches"] if not ptied(p, e)]
+        w += " tied over" if not part else " (%s tied over)" % "+".join(
+            pname(p["step"], p["octave"], p["alter"]) for p in e["pitches"] if ptied(p, e))
     return w
+
+
+def ptied(p: dict, e: dict) -> bool:
+    """Is this note of the event tied on? A chord tied whole ('A4+C5/4~') ties every note; 'A4+C5~/4' only C5."""
+    return bool(p.get("tie", e["tie"]))
 
 
 def words(voices: List[List[dict]], prov: List[List[str]]) -> str:
@@ -807,6 +817,12 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             w.text = lead + k
             if col:
                 w.set("color", col)
+        # no note starts where the word is printed (dim. half-way through a held note): set it after the last note
+        # begun before it, moved on by the difference, not on top of that note's own marks (Brahms p25 tile 120)
+        before = [(tt, el) for tt, el in v1 if tt <= q]
+        if before and before[-1][0] < q and not any(tt == q for tt, _ in v1):
+            target = before[-1][1]
+            ET.SubElement(d, "offset").text = str(q - before[-1][0])
         idx = list(meas).index(target)
         meas.insert(idx, d)
         if k in DYNAMICS:
@@ -900,8 +916,10 @@ def event_text(e: dict) -> str:
     dur = _DUR.get(base, "?") + "." * dots
     if e["rest"]:
         return "r/" + dur
-    ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("" if not p.get("natural") else "") for p in e["pitches"])
-    return ps + "/" + dur + ("~" if e["tie"] else "") + ("*" * int(e.get("trem") or 0))
+    whole_tie = e["tie"] and all(ptied(p, e) for p in e["pitches"])
+    ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("~" if ptied(p, e) and not whole_tie else "")
+                  for p in e["pitches"])
+    return ps + "/" + dur + ("~" if whole_tie else "") + ("*" * int(e.get("trem") or 0))
 
 
 def voices_text(voices: List[List[dict]]) -> str:
