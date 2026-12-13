@@ -101,6 +101,8 @@ def left_image(img: Image.Image, cells, staves, key: tuple) -> Image.Image:
     # clef + key + meter: never past 12 staff spaces, never past the first bar (Sean 2026-12-12: the Fag 18-24 tiles
     # showed the whole system because a clef/key claim on that staff ran across it)
     hx1 = min((sv.get("header_x1") or (hx0 + 90)) + 8, hx0 + 12 * sp, c0[2])
+    if hx1 <= hx0 + 4:        # a header box left of where the crop starts (Brahms p4 Cb, system 1): no header read
+        hx1 = min(hx0 + 90, hx0 + 12 * sp, c0[2])
     head = img.crop((int(hx0), int(y0), int(hx1), int(y1)))
     gap = 14
     out = Image.new("L", (head.width + gap + bar.width, bar.height), 255)

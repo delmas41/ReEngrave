@@ -18,6 +18,8 @@ import xml.etree.ElementTree as ET
 from typing import Dict, List, Optional, Tuple
 
 MINE = "#E07000"
+# marks drawn ON the note: staccato dot, staccatissimo wedge, accent (>), marcato (^), tenuto (-)
+ARTICS = ("staccato", "staccatissimo", "accent", "marcato", "tenuto")
 TYPES = {1: "whole", 2: "half", 4: "quarter", 8: "eighth", 16: "16th"}
 DIV = 4                                   # divisions per quarter in the bars we write
 STEP_ALT = {"": None, "#": 1, "b": -1, "n": 0, "x": 2, "bb": -2}
@@ -604,7 +606,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     meas.set("_slur_double", "1" if double else "")
     for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, not x[0][0].endswith("-stop"))):
         k = k.replace("slur2-", "slur-")
-        if k not in ("slur-start", "slur-stop", "staccato"):
+        if k not in ("slur-start", "slur-stop") + ARTICS:
             continue
         q = int(round((on or 0.0) * DIV))
         target = next((el for tt, el in v1 if tt == q), None)
@@ -619,11 +621,11 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             nots2 = t2.find("notations")
             if nots2 is None:
                 nots2 = ET.SubElement(t2, "notations")
-        if k == "staccato":
+        if k in ARTICS:
             art = nots.find("articulations")
             if art is None:
                 art = ET.SubElement(nots, "articulations")
-            el = ET.SubElement(art, "staccato")
+            el = ET.SubElement(art, {"marcato": "strong-accent"}.get(k, k))
         else:
             if k == "slur-stop" and open_slurs == 0:
                 need_pre = True
@@ -687,7 +689,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 fb = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
                 meas.append(a_) if fb is None else meas.insert(fb, a_)
     marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov)
-                  if not m_[0].startswith("slur") and m_[0] != "staccato" and not is_hairpin(m_[0])
+                  if not m_[0].startswith("slur") and m_[0] not in ARTICS and not is_hairpin(m_[0])
                   and not clef_of(m_[0])]
     marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
     meas.set("_slur_pre", "1" if need_pre else "")
