@@ -2281,6 +2281,129 @@ def _missed_dot_guesses(log: Log, cell: Subject) -> List[Proposal]:
     return out
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.459 (flag `OMR_NO_STEM_NOTE_BY_THE_BAR`, default OFF). A BLACK HEAD WITH NO STEM JOINED IS A QUARTER OR AN EIGHTH, EITHER; THE BAR
+# CHOOSES WHEN EVERYTHING ELSE IN IT IS SURE (Sean 2026-12-09, asked "quarter or eighth?": *"with no stem it could be either. Probably best to
+# determine with measure math if everything else is sure."*; page-facts "A black head with ink beside it and no stem joined"; CLAUDE section 4).
+#
+# THE RULE, as a musician says it: a black notehead whose stem we could not find (the one beam count has no stem for it in the stroke map) is a
+# quarter or an eighth. Where every other note and rest in the bar is read, the bar is one voice under a printed meter with no tuplet, the bar
+# chooses the one of the two that makes it add up, and the note is written GUESSED (blue, both values carried). NEVER: a hollow head; a note whose
+# stem WAS found (its doubt at the tip is another question -- the bar never supplies an eighth on a seen stem with no beam or flag seen); a bar
+# holding a second unsure length, anything unread, or a length already guessed (the bar then is no witness); a note in a chord; a bar that adds
+# up under neither value (rule 8: it stays narrowed and the gap stays red).
+#
+# Why here: the answer does not FOLLOW (a missed rest or a wrong read neighbour moves the sum), it is merely BEST, so it is INFER's, labelled, and
+# bounded to the reader's own two candidates. Built on `missed_dot_decline`'s gates (2.359), which the same ruling shape ("the rest of the bar is
+# read") already passed with Sean.
+NO_STEM_BAR_ENV = "OMR_NO_STEM_NOTE_BY_THE_BAR"
+NO_STEM_BAR_REASON = "no_stem_note_fills_bar"
+#: the ADJUDICATE narrowing this rule may speak into: `adjudicate_duration`'s `beams_ambiguous` filed where the one beam count found no stem
+_NO_STEM_NARROWED_REASON = "beams_ambiguous"
+
+
+def no_stem_bar_enabled() -> bool:
+    """`OMR_NO_STEM_NOTE_BY_THE_BAR` (ROADMAP 2.459), default OFF (1/true/yes/on switches it on). INFER only."""
+    import os
+    return os.environ.get(NO_STEM_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _quarter_or_eighth(v: Verdict) -> Optional[Tuple[dict, dict]]:
+    """(quarter, eighth) candidate values of a NARROWED duration that holds exactly those two (same dots), else None."""
+    vals = [c.value for c in (v.candidates or ()) if isinstance(c.value, dict)]
+    if len(vals) != 2:
+        return None
+    by_written = {_frac(x.get("written")): x for x in vals}
+    q, e = by_written.get(_frac(1.0)), by_written.get(_frac(0.5))
+    if q is None or e is None or int(q.get("dots") or 0) != int(e.get("dots") or 0):
+        return None
+    return q, e
+
+
+def is_no_stem_note(v: Verdict) -> bool:
+    """A NARROWED black head the one beam count found no stem for (its map is `silent`), held between a quarter and an eighth."""
+    if v.outcome is not Outcome.NARROWED or v.reason != _NO_STEM_NARROWED_REASON:
+        return False
+    d = v.detail or {}
+    if d.get("head_is_open") or not str(d.get("head") or "").startswith("noteheadBlack"):
+        return False
+    if ((d.get("one_beam_count") or {}).get("state")) != "silent":
+        return False
+    return _quarter_or_eighth(v) is not None
+
+
+def no_stem_bar_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Verdict], Optional[dict]]:
+    """ROADMAP 2.459: `(None, note, value)` where this staff's bar may be guessed to choose `value` for its one no-stem note, else
+    `(why, None, None)`. Gates as `missed_dot_decline` (2.359): every other standing event DECIDED and not already guessed, a meter from the
+    print, no tuplet, one voice, a decided event grouping, the note not in a chord, and exactly one of its two values filling the bar."""
+    from . import one_note as _one
+    from .bar_length import bar_length
+    from .consequences import _bar_beats_at, _bar_has_tuplet, _left_the_bar, _standing
+    standing = [v for v in _standing(log, cell, Q.DURATION) if _left_the_bar(log, v.subject) is None]
+    marked = [v for v in standing if is_no_stem_note(v)]
+    if not marked:
+        return "no_no_stem_note", None, None
+    if len(marked) > 1:
+        return "two_unsure_notes", None, None
+    note = marked[0]
+    for v in standing:
+        if v is note:
+            continue
+        if v.outcome is not Outcome.DECIDED:
+            return "something_else_in_the_bar_unread", None, None
+        if any((v.decider or "").startswith(p) for p in _GUESSED_LENGTH_DECIDERS):
+            return "a_length_in_the_bar_is_already_guessed", None, None
+    meter = log.verdict(Q.METER, cell.at(Kind.SYSTEM))
+    if meter is None or meter.outcome is not Outcome.DECIDED:
+        return "meter_not_decided", None, None
+    if _printed_meter_roots(log, meter, cell) is None:
+        return "meter_not_from_the_print", None, None
+    expected = _bar_beats_at(meter, cell)
+    if expected is None:
+        return "no_meter_in_force", None, None
+    if bar_has_tuplet(log, cell) or _bar_has_tuplet(log, cell, standing):
+        return "tuplet_in_bar", None, None
+    if not _one.one_voice(log, cell):
+        return "not_one_voice", None, None
+    grouping = log.verdict(Q.EVENT, cell)
+    if grouping is None or grouping.outcome is not Outcome.DECIDED:
+        return "no_event_grouping", None, None
+    glyphs = {v.subject.glyph for v in standing}
+    for ev in (grouping.value or {}).get("events", ()):
+        members = set(ev.get("glyphs", ())) & glyphs
+        if len(members) > 1 and note.subject.glyph in members:
+            return "note_in_a_chord", None, None
+    q, e = _quarter_or_eighth(note)
+    first = (note.candidates or ())[0].value
+    with_first = bar_length(log, cell, standing, first_candidate=True)
+    if with_first.unknown:
+        return "bar_length_unknown", None, None
+    rest = _frac(with_first.value) - _frac(first.get("beats"))
+    fills = [x for x in (q, e) if rest + _frac(x.get("beats")) == _frac(expected)]
+    if len(fills) != 1:
+        return "neither_value_fills", None, None
+    why, _basis = _missed_dot_basis(log, cell, [note], standing)
+    if why is not None:
+        return why, None, None
+    return None, note, fills[0]
+
+
+def _no_stem_guesses(log: Log, cell: Subject) -> List[Proposal]:
+    """ROADMAP 2.459: the bar's one no-stem note, at the value that fills the bar -- GUESSED (blue; the harness carries both candidates)."""
+    if not no_stem_bar_enabled():
+        return []
+    why, note, value = no_stem_bar_decline(log, cell)
+    if why is not None:
+        return []
+    from .consequences import _bar_beats_at, _left_the_bar, _standing
+    standing = [v for v in _standing(log, cell, Q.DURATION) if _left_the_bar(log, v.subject) is None]
+    _, basis = _missed_dot_basis(log, cell, [note], standing)
+    expected = _bar_beats_at(log.verdict(Q.METER, cell.at(Kind.SYSTEM)), cell)
+    return [Proposal(subject=note.subject, value=value, reason=NO_STEM_BAR_REASON, basis=basis, witnesses=(),
+                     detail={"expected_beats": float(expected), "chose": "eighth" if _frac(value.get("written")) == _frac(0.5) else "quarter",
+                             "no_stem": ((note.detail or {}).get("one_beam_count") or {}).get("why"), "reads_meter": True})]
+
+
 @rule(
     inference=Inference.COLLAPSE_NARROWED_BY_BAR,
     target=Q.DURATION,
@@ -2337,6 +2460,12 @@ def collapse_narrowed_by_bar(log: Log, cell: Subject) -> List[Proposal]:
     if dots:
         mine = {p.subject for p in dots}
         props = [p for p in props if p.subject not in mine] + dots
+    # ROADMAP 2.459 (`OMR_NO_STEM_NOTE_BY_THE_BAR`, default OFF): the bar's one black head with no stem joined, quarter or eighth, where every
+    # other event of the bar is read (Sean 2026-12-09); its own label, and it takes the note from any other guess of this rule.
+    no_stem = _no_stem_guesses(log, cell)
+    if no_stem:
+        mine = {p.subject for p in no_stem}
+        props = [p for p in props if p.subject not in mine] + no_stem
     return props
 
 
