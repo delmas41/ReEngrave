@@ -245,6 +245,7 @@ machine-readable form.
   A dynamic on a note anchors to it; between notes, to the NEXT one. Any other
   mark between two staves with nothing more specific to decide it belongs to
   the staff BELOW (2026-10-11, *"Yes, it's a convention"*).
+  **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter
 
