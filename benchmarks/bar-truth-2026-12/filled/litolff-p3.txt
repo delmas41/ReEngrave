@@ -336,7 +336,7 @@
 74: Eb4/2  {slur-stop@0}
 75: Eb4/2  {slur-start@0}
 76: En4/2  {slur-stop@0}
-77: Eb4/2  {slur-start@0}
+77: En4/2  {slur-start@0}
 78: C4/2  {slur-stop@0}
 79: F4/2  {slur-start@0}
 80: G4/2  {slur-stop@0}
