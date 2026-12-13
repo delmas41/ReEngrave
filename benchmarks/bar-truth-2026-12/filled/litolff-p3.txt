@@ -246,22 +246,22 @@
 [2 Bassoons]   # system 1, staff 2
 65: R
 66: R
-67: G3+Bb3/2  {p@0 slur-start@0}
-68: F3+Ab3/2  {slur-stop@0}
-69: Bb2+F3/2  {slur-start@0}
-70: Eb3+G3/2  {slur-stop@0}
-71: G3+Bb3/2  {slur-start@0}
-72: F3+Ab3/2  {slur-stop@0}
-73: Bb2+F3/2  {slur-start@0}
-74: Eb3+G3/2  {slur-stop@0}
-75: G3+Bb3/2  {slur-start@0}
-76: En3+G3/2  {slur-stop@0}
-77: C3+Eb3/2  {slur-start@0}
-78: F3+Ab3/2  {slur-stop@0}
-79: Ab3+Db4/2  {slur-start@0}
-80: G3+Bb3/2  {slur-stop@0}
-81: Eb3+G3/2  {slur-start@0}   ? Is the small sign before the chord a natural, a flat (G-flat), or a mark of nothing?
-82: Ab3+C4/2  {slur-stop@0}   ? Is the chord A-flat and C, or A-flat, C and E-flat?
+67: G3+Bb3/2  {p@0 slur2-start@0}
+68: F3+Ab3/2  {slur2-stop@0}
+69: Bb2+F3/2  {slur2-start@0}
+70: Eb3+G3/2  {slur2-stop@0}
+71: G3+Bb3/2  {slur2-start@0}
+72: F3+Ab3/2  {slur2-stop@0}
+73: Bb2+F3/2  {slur2-start@0}
+74: Eb3+G3/2  {slur2-stop@0}
+75: G3+Bb3/2  {slur2-start@0}
+76: En3+G3/2  {slur2-stop@0}
+77: C3+Eb3/2  {slur2-start@0}
+78: F3+Ab3/2  {slur2-stop@0}
+79: Ab3+Db4/2  {slur2-start@0}
+80: G3+Bb3/2  {slur2-stop@0}
+81: Eb3+G3/2  {slur2-start@0}   ? Is the small sign before the chord a natural, a flat (G-flat), or a mark of nothing?
+82: Ab3+C4/2  {slur2-stop@0}   ? Is the chord A-flat and C, or A-flat, C and E-flat?
 
 [3 Horns]   # system 1, staff 3
 65: G4/2~

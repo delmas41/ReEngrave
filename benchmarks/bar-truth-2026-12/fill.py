@@ -229,6 +229,14 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 if col:
                     n.set("color", col)
                 r = ET.SubElement(n, "rest")
+                if e["whole"] and len(voices) > 1:
+                    bl = bottom_line(a)
+                    other = [diatonic(p["step"], p["octave"]) for vo in (voices[1:] if vi == 0 else voices[:1])
+                             for x in vo if not x["rest"] for p in x["pitches"]]
+                    if bl is not None and other and ((vi and min(other) >= bl + 8) or (not vi and max(other) <= bl + 3)):
+                        st_, oc_ = undiatonic(bl + 6)
+                        ET.SubElement(r, "display-step").text = st_
+                        ET.SubElement(r, "display-octave").text = str(oc_)
                 if e["whole"]:
                     r.set("measure", "yes")
                     ET.SubElement(n, "duration").text = str(bar_div)
@@ -324,13 +332,22 @@ def tied_out_by_voice(voices: List[List[dict]]) -> Dict[int, List[str]]:
     return out
 
 
-def _hidden_bar(number: str, by_voice: Dict[int, List[str]], tie: str) -> ET.Element:
+def _hidden_bar(number: str, by_voice: Dict[int, List[str]], tie: str, mid: Optional[int] = None) -> ET.Element:
     bar = ET.Element("measure", number=number)
     for i, (vi, names) in enumerate(sorted(by_voice.items())):
         if i:
             b = ET.SubElement(bar, "backup")
             ET.SubElement(b, "duration").text = str(DIV)
-        for n in _hidden(names, tie, vi + 1, ("up" if vi == 0 else "down") if len(by_voice) > 1 else None):
+        ns = _hidden(names, tie, vi + 1, ("up" if vi == 0 else "down") if len(by_voice) > 1 else None)
+        if len(by_voice) == 1 and mid is not None:
+            ds = [diatonic(*_pitch(nm)[:2]) for nm in names]
+            for n, d_ in zip(ns, ds):
+                if len(ds) > 1:
+                    o = "over" if d_ == max(ds) else "under" if d_ == min(ds) else ("over" if d_ >= mid else "under")
+                else:
+                    o = "over" if d_ >= mid else "under"
+                n.find("notations/tied").set("orientation", o)
+        for n in ns:
             bar.append(n)
     return bar
 
@@ -355,6 +372,8 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
     m = measure_xml(attrs, voices, prov, bar_q, tie_in)
     add_marks(m, marks or [], mprov or [])
     slur_pre, slur_post = m.attrib.pop("_slur_pre", ""), m.attrib.pop("_slur_post", "")
+    slur_place, slur_double = m.attrib.pop("_slur_place", "above"), m.attrib.pop("_slur_double", "")
+    mid = middle_line(attrs)
     ms = [m]
     v1_notes = [e for e in (voices[0] if voices else []) if not e["rest"]]
 
@@ -368,11 +387,12 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
             nots = n.find("notations")
             if nots is None:
                 nots = ET.SubElement(n, "notations")
-            ET.SubElement(nots, "slur", type=typ, number="1", placement="above")
+            for num, pl in ((("1", "above"), ("2", "below")) if slur_double else (("1", slur_place),)):
+                ET.SubElement(nots, "slur", type=typ, number=num, placement=pl)
 
     if slur_pre and v1_notes and not tie_in:
         tie_in = {}
-        pre = _hidden_bar("0", {0: [first_name(v1_notes[0])]}, "start")
+        pre = _hidden_bar("0", {0: [first_name(v1_notes[0])]}, "start", mid)
         for n in pre.findall("note"):      # an anchor for the slur only: no tie
             for x in n.findall("tie") + n.findall("notations/tied"):
                 (n if x.tag == "tie" else n.find("notations")).remove(x)
@@ -384,19 +404,19 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
     elif tie_in:
         a = m.find("attributes")
         m.remove(a)
-        pre = _hidden_bar("0", tie_in, "start")
+        pre = _hidden_bar("0", tie_in, "start", mid)
         pre.insert(0, a)
         if slur_pre:
             add_slur(pre, "start")
         ms.insert(0, pre)
     out = tied_out_by_voice(voices)
     if out:
-        post = _hidden_bar("2", out, "stop")
+        post = _hidden_bar("2", out, "stop", mid)
         if slur_post:
             add_slur(post, "stop")
         ms.append(post)
     elif slur_post and v1_notes:
-        post = _hidden_bar("2", {0: [first_name(v1_notes[-1])]}, "stop")
+        post = _hidden_bar("2", {0: [first_name(v1_notes[-1])]}, "stop", mid)
         for n in post.findall("note"):
             for x in n.findall("tie") + n.findall("notations/tied"):
                 (n if x.tag == "tie" else n.find("notations")).remove(x)
@@ -517,8 +537,17 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 v1.append((t, el))
                 t += int(el.findtext("duration") or 0)
     open_slurs, need_pre, need_post = 0, False, False
-    need_through = any(k == "slur-through" for k, _ in marks)   # a slur from an earlier bar runs over this whole bar
-    for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, x[0][0] != "slur-stop")):
+    need_through = any(k in ("slur-through", "slur2-through") for k, _ in marks)   # a slur from an earlier bar runs on
+    double = any(k.startswith("slur2") for k, _ in marks)
+    # a slur goes on the side opposite the stems: below when every note of the bar sits below the middle line
+    # (stems up) and the bar has one voice; above otherwise
+    mid = middle_line(meas.find("attributes"))
+    pos = [diatonic(p.findtext("step"), int(p.findtext("octave"))) for p in meas.iter("pitch")]
+    place = "below" if (mid is not None and pos and meas.find("backup") is None and max(pos) < mid) else "above"
+    meas.set("_slur_place", place)
+    meas.set("_slur_double", "1" if double else "")
+    for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, not x[0][0].endswith("-stop"))):
+        k = k.replace("slur2-", "slur-")
         if k not in ("slur-start", "slur-stop", "staccato"):
             continue
         q = int(round((on or 0.0) * DIV))
@@ -540,8 +569,12 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 open_slurs -= 1
             else:
                 open_slurs += 1
-            el = ET.SubElement(nots, "slur", type="start" if k == "slur-start" else "stop", number="1",
-                               placement="above")
+            for num, pl in ((("1", "above"), ("2", "below")) if double else (("1", place),)):
+                el = ET.SubElement(nots, "slur", type="start" if k == "slur-start" else "stop", number=num,
+                                   placement=pl)
+                if src == "mine":
+                    el.set("color", MINE)
+            continue
         if src == "mine":
             el.set("color", MINE)
     need_post = open_slurs > 0 or need_through
@@ -588,7 +621,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 fb = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
                 meas.append(a_) if fb is None else meas.insert(fb, a_)
     marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov)
-                  if m_[0] not in ("slur-start", "slur-stop", "staccato", "slur-through") and not is_hairpin(m_[0])
+                  if not m_[0].startswith("slur") and m_[0] != "staccato" and not is_hairpin(m_[0])
                   and not clef_of(m_[0])]
     marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
     meas.set("_slur_pre", "1" if need_pre else "")
@@ -689,3 +722,30 @@ def clef_of(k: str):
 
 def is_hairpin(k: str) -> bool:
     return "hairpin" in (k or "").lower()
+
+
+BOTTOM_LINE = {("G", 2): ("E", 4), ("F", 4): ("G", 2), ("C", 3): ("F", 3), ("C", 4): ("D", 3), ("C", 1): ("C", 4)}
+
+
+def diatonic(step: str, octave: int) -> int:
+    return int(octave) * 7 + "CDEFGAB".index(step)
+
+
+def undiatonic(d: int):
+    return "CDEFGAB"[d % 7], d // 7
+
+
+def bottom_line(attrs) -> Optional[int]:
+    """The diatonic step of the staff's bottom line under the clef in these attributes."""
+    if attrs is None:
+        return None
+    c = attrs.find("clef")
+    if c is None:
+        return None
+    k = BOTTOM_LINE.get((c.findtext("sign"), int(c.findtext("line") or 0)))
+    return diatonic(*k) if k else None
+
+
+def middle_line(attrs) -> Optional[int]:
+    b = bottom_line(attrs)
+    return None if b is None else b + 4
