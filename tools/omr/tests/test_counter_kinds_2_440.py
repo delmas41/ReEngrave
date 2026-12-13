@@ -40,7 +40,9 @@ def test_a_wildcard_family_labels_a_new_mark_but_not_a_new_reason():
 
 def test_the_registry_holds_no_name_the_night_export_lacks_and_none_twice():
     have = {x for r in REPORTS.values() for x in CK.report_counters(r)}
-    assert [k for k in CK._TABLE if k not in have] == []        # a typo would label nothing
+    assert [k for k in CK._TABLE if k not in have and k not in CK.AWAITING_NIGHT] == []        # a typo would label nothing
+    # ROADMAP 2.452: a name waits for the night only while no night report holds it, and only if the registry labels it
+    assert all(k in CK._TABLE and k not in have for k in CK.AWAITING_NIGHT), [k for k in CK.AWAITING_NIGHT if k in have or k not in CK._TABLE]
 
 
 def test_a_loss_or_route_carries_its_source():

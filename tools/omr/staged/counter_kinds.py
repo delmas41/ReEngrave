@@ -192,8 +192,8 @@ _s("articulations_not_written_total", "sum of articulations_not_written", UNSORT
 _s("articulation_balance", "articulation marks in the log -> written + not written", COUNT="marks_in_log written balanced",
    UNSORTED="not_written")
 _s("dot_role_not_placed", "dots (augmentation and staccato) the file did not place, by the fate of the dot's ROLE verdict",
-   ROUTE="augmentation_decided_but_unattached",
-   UNSORTED="abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
+   ROUTE="augmentation_decided_but_unattached augmentation_same_dot_carried_by_its_other_box",
+   UNSORTED="augmentation_head_not_written augmentation_note_already_dotted augmentation_unattached abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
             "staccato_owning_notehead_not_written abstained_no_notehead_or_rest_in_cell abstained_wedge_points_away "
             "abstained_wedge_without_a_head bar_does_not_add_up")
 _s("dot_role_not_placed_total", "sum of dot_role_not_placed: includes augmentation_decided_but_unattached, so it is NOT a count of "
@@ -242,7 +242,20 @@ NOTES: Dict[Tuple[str, str], Tuple[str, str]] = {
         "LEDGER, not the file. 2.127 (Brahms 1,108): 555 name a ghost head another staff owns (the real head carries the dot in 385), 377 are "
         "the SAME dot a head already carries from its own cell, 149 name a head whose duration is narrowed, 16 real-or-flag-curl, 11 other. "
         "2.437 (Brahms 1,260): 635 foreign ghost heads whose real head IS dotted, 547 heads another staff owns (533 of those owners dotted), "
-        "38 duplicate/superseded rows; ~30 real. Third time it misled a lane (2.127, 2.234, 2.435). Size dotted notes from the written file."),
+        "38 duplicate/superseded rows; ~30 real. Third time it misled a lane (2.127, 2.234, 2.435). Size dotted notes from the written file. "
+        "2.452 (main 231fb5892, Brahms 1,260 reproduced): SPLIT by the export into the four names below; a 40-row seeded print look found 0 of 40 "
+        "a dotted note written plain (38 the other box of a dot whose note IS dotted, 1 dot carried by another row, 1 a flag tip)."),
+    ("dot_role_not_placed", "augmentation_same_dot_carried_by_its_other_box"): (
+        "print: lane-2.452 (ours, 40 seeded Brahms rows, crops out/print/2452/seed40)",
+        "The same printed dot (one page mark, or one stroke of the cell) is attached through its other box: NOT a loss. Brahms 1,184 of 1,260."),
+    ("dot_role_not_placed", "augmentation_note_already_dotted"): (
+        "print: lane-2.452 (ours)", "The note this dot names is written dotted through another dot row: NOT a loss. Brahms ~25."),
+    ("dot_role_not_placed", "augmentation_head_not_written"): (
+        "print: lane-2.452 (ours, Brahms p0-8)", "The note the dot names was not written (a ghost copy another staff owns, or a head the file lost): a head question "
+        "first; a dot loss only where the written note beside the dot is plain. Brahms 35."),
+    ("dot_role_not_placed", "augmentation_unattached"): (
+        "print: lane-2.452 (ours, Brahms p0-8: 9 rows)", "Nothing carries it: p0-8 5 of 9 an eighth's flag tip (file right), 1 inside a rest, 2 real dots whose "
+        "note is written dotted, 1 pair whose head is not written. Brahms ~16."),
     ("dot_role_not_placed", "abstained_dot_role_ambiguous"): (
         "findings: benchmarks/omr-aug-dots-2026-10/FINDINGS.md; benchmarks/acceptance/FINDINGS.md ranking row 5 (2.234)",
         "An abstention, not a decision (2.234 counted it as decided). 2.127: of 596 Brahms dots ~65 sit beside a decided-plain head (the real "
@@ -301,8 +314,19 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
     "beams_ambiguous": ("findings: lane-2.427 benchmarks/beams-on-the-page-2026-12/FINDINGS.md",
                         "a duration verdict filed for ANY box that reaches the duration decider (clef, letter, slash included): of the 125 boxes sampled, 69 were already refused as "
                         "notes (a label, not a loss); of the rest ~20 are not notes; over four pages about a quarter are real notes, a third of those unbeamed quarters."),
-    "augmentation_decided_but_unattached": ("findings: omr-aug-dots-2026-10 + lane-2.437", "a ledger count; ~30 real of 1,260 (see NOTES)."),
+    "augmentation_decided_but_unattached": ("findings: omr-aug-dots-2026-10 + lane-2.437; print: lane-2.452",
+                                            "a ledger count; 0 of 40 seeded Brahms rows a dotted note written plain (2.452 split it into four names; see NOTES)."),
     "too_narrow": ("findings: lane-2.435", "19/20 Brahms sampled are not notes."),
+}
+
+
+# ROADMAP 2.452: counters a lane renamed or split AFTER the last night export, so no night report holds them yet. The registry test
+# accepts these as known until a night export carries them (then the entry is deleted); the old name stays labelled until then.
+AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
+    ("dot_role_not_placed", "augmentation_same_dot_carried_by_its_other_box"): "2.452 split of augmentation_decided_but_unattached",
+    ("dot_role_not_placed", "augmentation_head_not_written"): "2.452 split of augmentation_decided_but_unattached",
+    ("dot_role_not_placed", "augmentation_note_already_dotted"): "2.452 split of augmentation_decided_but_unattached",
+    ("dot_role_not_placed", "augmentation_unattached"): "2.452 split of augmentation_decided_but_unattached",
 }
 
 
