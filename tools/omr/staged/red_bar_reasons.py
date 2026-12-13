@@ -143,7 +143,8 @@ def first_loss(kind: str, bar: Dict[str, Any], cells: Dict[Tuple[int, int, int, 
     unplaced = [str(u) for u in bar.get("unread_glyphs") or () if u and u not in not_a_gap and not str(u).startswith("owned_by")]
     real_unplaced = [u for u in unplaced if u not in NARROWED_FATES and not _is_piece(u)]
     if real_unplaced:
-        return "box_refused:" + _strip(real_unplaced[0])
+        u0 = real_unplaced[0]
+        return ("rest_box_refused:" if u0.startswith("not_a_rest:") else "box_refused:") + _strip(u0)
     rests = _refusals(c["rest"], fates, not_a_gap)
     real_rests = [f for f in rests if f not in NARROWED_FATES and not _is_piece(f)]
     pieces += [f for f in rests if _is_piece(f)]
