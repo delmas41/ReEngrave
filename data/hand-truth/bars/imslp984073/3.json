@@ -289,6 +289,41 @@
    "place": {
     "system": 0,
     "staff": 0,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1802.0,
+     357.0,
+     1884.0,
+     580.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 200,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
     "cell": 9,
     "bar": "58",
     "staff_name": "Flutes",
@@ -318,6 +353,216 @@
     "sheets": "batch-01 e4b94b359",
     "n": 9,
     "said": "Tile 9 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1989.0,
+     357.0,
+     2140.0,
+     580.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 201,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2140.0,
+     357.0,
+     2234.0,
+     574.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 202,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2234.0,
+     357.0,
+     2311.0,
+     580.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 203,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2311.0,
+     357.0,
+     2389.0,
+     580.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 204,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2389.0,
+     357.0,
+     2497.0,
+     580.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 205,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 0,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2497.0,
+     357.0,
+     2616.0,
+     580.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 206,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -604,6 +849,41 @@
    "place": {
     "system": 0,
     "staff": 1,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1802.0,
+     527.0,
+     1884.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 207,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
     "cell": 9,
     "bar": "58",
     "staff_name": "Oboes",
@@ -633,6 +913,216 @@
     "sheets": "batch-01 e4b94b359",
     "n": 18,
     "said": "Tile 18 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     1989.0,
+     527.0,
+     2140.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 208,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2140.0,
+     533.0,
+     2234.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 209,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2234.0,
+     527.0,
+     2311.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 210,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2311.0,
+     527.0,
+     2389.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 211,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2389.0,
+     527.0,
+     2497.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 212,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Oboes",
+    "cell_box_page_px": [
+     2497.0,
+     527.0,
+     2616.0,
+     728.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 213,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -919,6 +1409,41 @@
    "place": {
     "system": 0,
     "staff": 2,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1802.0,
+     657.0,
+     1884.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 214,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
     "cell": 9,
     "bar": "58",
     "staff_name": "Clarinets",
@@ -948,6 +1473,216 @@
     "sheets": "batch-01 e4b94b359",
     "n": 27,
     "said": "Tile 27 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1989.0,
+     657.0,
+     2140.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 215,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2140.0,
+     663.0,
+     2234.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 216,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2234.0,
+     657.0,
+     2311.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 217,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2311.0,
+     657.0,
+     2389.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 218,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2389.0,
+     657.0,
+     2497.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 219,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 2,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2497.0,
+     657.0,
+     2616.0,
+     858.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 220,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -1234,6 +1969,41 @@
    "place": {
     "system": 0,
     "staff": 3,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1802.0,
+     797.0,
+     1884.0,
+     992.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 221,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
     "cell": 9,
     "bar": "58",
     "staff_name": "Bassoons",
@@ -1263,6 +2033,216 @@
     "sheets": "batch-01 e4b94b359",
     "n": 36,
     "said": "Tile 36 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     1989.0,
+     797.0,
+     2140.0,
+     998.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 222,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2140.0,
+     797.0,
+     2234.0,
+     992.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 223,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2234.0,
+     797.0,
+     2311.0,
+     992.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 224,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2311.0,
+     797.0,
+     2389.0,
+     992.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 225,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2389.0,
+     797.0,
+     2497.0,
+     992.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 226,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Bassoons",
+    "cell_box_page_px": [
+     2497.0,
+     797.0,
+     2616.0,
+     998.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 227,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -1549,6 +2529,41 @@
    "place": {
     "system": 0,
     "staff": 4,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Horns",
+    "cell_box_page_px": [
+     1802.0,
+     958.0,
+     1884.0,
+     1156.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 228,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
     "cell": 9,
     "bar": "58",
     "staff_name": "Horns",
@@ -1794,6 +2809,76 @@
    "place": {
     "system": 0,
     "staff": 5,
+    "cell": 0,
+    "bar": "49",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     343.0,
+     1085.0,
+     636.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 229,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 1,
+    "bar": "50",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     636.0,
+     1085.0,
+     808.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 230,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
     "cell": 2,
     "bar": "51",
     "staff_name": "Trumpets",
@@ -1998,6 +3083,356 @@
     "sheets": "batch-02 07a252b6e",
     "n": 57,
     "said": "57 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     1802.0,
+     1085.0,
+     1884.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 231,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 9,
+    "bar": "58",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     1884.0,
+     1085.0,
+     1989.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 232,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     1989.0,
+     1085.0,
+     2140.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 233,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     2140.0,
+     1085.0,
+     2234.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 234,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     2234.0,
+     1085.0,
+     2311.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 235,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     2311.0,
+     1085.0,
+     2389.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 236,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     2389.0,
+     1085.0,
+     2497.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 237,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Trumpets",
+    "cell_box_page_px": [
+     2497.0,
+     1085.0,
+     2616.0,
+     1286.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 238,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 0,
+    "bar": "49",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     343.0,
+     1231.0,
+     636.0,
+     1462.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 239,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 1,
+    "bar": "50",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     636.0,
+     1231.0,
+     808.0,
+     1462.87
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 240,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -2208,6 +3643,286 @@
     "sheets": "batch-02 07a252b6e",
     "n": 63,
     "said": "63 correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1802.0,
+     1231.0,
+     1884.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 241,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 9,
+    "bar": "58",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1884.0,
+     1231.0,
+     1989.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 242,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1989.0,
+     1231.0,
+     2140.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 243,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2140.0,
+     1231.0,
+     2234.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 244,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2234.0,
+     1231.0,
+     2311.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 245,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2311.0,
+     1231.0,
+     2389.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 246,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2389.0,
+     1231.0,
+     2497.0,
+     1457.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 247,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 6,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2497.0,
+     1231.0,
+     2616.0,
+     1462.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 248,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -2494,6 +4209,41 @@
    "place": {
     "system": 0,
     "staff": 7,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Violin I",
+    "cell_box_page_px": [
+     1802.0,
+     1390.0,
+     1884.0,
+     1620.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 249,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 7,
     "cell": 9,
     "bar": "58",
     "staff_name": "Violin I",
@@ -2523,6 +4273,146 @@
     "sheets": "batch-02 07a252b6e",
     "n": 72,
     "said": "72 correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 7,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Violin I",
+    "cell_box_page_px": [
+     1989.0,
+     1390.0,
+     2140.0,
+     1620.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 250,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 7,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Violin I",
+    "cell_box_page_px": [
+     2140.0,
+     1390.0,
+     2234.0,
+     1620.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 251,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 7,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Violin I",
+    "cell_box_page_px": [
+     2234.0,
+     1390.0,
+     2311.0,
+     1620.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 252,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 7,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Violin I",
+    "cell_box_page_px": [
+     2311.0,
+     1390.0,
+     2389.0,
+     1620.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 253,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -2879,6 +4769,41 @@
    "place": {
     "system": 0,
     "staff": 8,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Violin II",
+    "cell_box_page_px": [
+     1802.0,
+     1575.0,
+     1884.0,
+     1773.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 254,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
     "cell": 9,
     "bar": "58",
     "staff_name": "Violin II",
@@ -2908,6 +4833,146 @@
     "sheets": "batch-03 a96e66f00",
     "n": 83,
     "said": "Tile 83 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Violin II",
+    "cell_box_page_px": [
+     1989.0,
+     1575.0,
+     2140.0,
+     1773.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 255,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Violin II",
+    "cell_box_page_px": [
+     2140.0,
+     1575.0,
+     2234.0,
+     1773.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 256,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Violin II",
+    "cell_box_page_px": [
+     2234.0,
+     1575.0,
+     2311.0,
+     1773.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 257,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Violin II",
+    "cell_box_page_px": [
+     2311.0,
+     1575.0,
+     2389.0,
+     1773.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 258,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -3264,6 +5329,41 @@
    "place": {
     "system": 0,
     "staff": 9,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1802.0,
+     1731.0,
+     1884.0,
+     1932.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 259,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
     "cell": 9,
     "bar": "58",
     "staff_name": "Viola",
@@ -3293,6 +5393,146 @@
     "sheets": "batch-03 a96e66f00",
     "n": 94,
     "said": "94 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1989.0,
+     1731.0,
+     2140.0,
+     1932.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 260,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2140.0,
+     1731.0,
+     2234.0,
+     1932.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 261,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2234.0,
+     1731.0,
+     2311.0,
+     1932.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 262,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2311.0,
+     1731.0,
+     2389.0,
+     1932.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 263,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -3649,6 +5889,41 @@
    "place": {
     "system": 0,
     "staff": 10,
+    "cell": 8,
+    "bar": "57",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1802.0,
+     1888.0,
+     1884.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 264,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
     "cell": 9,
     "bar": "58",
     "staff_name": "Cello & Bass",
@@ -3678,6 +5953,426 @@
     "sheets": "batch-03 a96e66f00",
     "n": 105,
     "said": "105 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 10,
+    "bar": "59",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     1989.0,
+     1888.0,
+     2140.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 265,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 11,
+    "bar": "60",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2140.0,
+     1888.0,
+     2234.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 266,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 12,
+    "bar": "61",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2234.0,
+     1888.0,
+     2311.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 267,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 13,
+    "bar": "62",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2311.0,
+     1888.0,
+     2389.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 268,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 14,
+    "bar": "63",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2389.0,
+     1888.0,
+     2497.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 269,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 15,
+    "bar": "64",
+    "staff_name": "Cello & Bass",
+    "cell_box_page_px": [
+     2497.0,
+     1888.0,
+     2616.0,
+     2114.0
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 270,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 0,
+    "bar": "65",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     341.0,
+     2223.0,
+     657.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 271,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 1,
+    "bar": "66",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     657.0,
+     2223.0,
+     761.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 272,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 2,
+    "bar": "67",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     761.0,
+     2223.0,
+     869.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 273,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 3,
+    "bar": "68",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     869.0,
+     2223.0,
+     979.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 274,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 4,
+    "bar": "69",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     979.0,
+     2223.0,
+     1130.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 275,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 5,
+    "bar": "70",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1130.0,
+     2223.0,
+     1237.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 276,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
@@ -3823,6 +6518,356 @@
   {
    "place": {
     "system": 1,
+    "staff": 0,
+    "cell": 10,
+    "bar": "75",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1719.0,
+     2223.0,
+     1820.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 277,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 11,
+    "bar": "76",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1820.0,
+     2223.0,
+     1926.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 278,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 12,
+    "bar": "77",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     1926.0,
+     2223.0,
+     2059.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 279,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 13,
+    "bar": "78",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2059.0,
+     2223.0,
+     2147.0,
+     2479.9
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 280,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 14,
+    "bar": "79",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2147.0,
+     2223.0,
+     2248.0,
+     2479.9
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 281,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 15,
+    "bar": "80",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2248.0,
+     2223.0,
+     2345.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 282,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 16,
+    "bar": "81",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2345.0,
+     2223.0,
+     2479.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 283,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 17,
+    "bar": "82",
+    "staff_name": "Flutes",
+    "cell_box_page_px": [
+     2479.0,
+     2223.0,
+     2614.0,
+     2480.1
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 284,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 0,
+    "bar": "65",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     341.0,
+     2386.0,
+     657.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 285,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 1,
+    "bar": "66",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     657.0,
+     2386.0,
+     761.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 286,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
     "staff": 1,
     "cell": 2,
     "bar": "67",
@@ -3958,6 +7003,321 @@
     "sheets": "batch-03 a96e66f00",
     "n": 113,
     "said": "113 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 6,
+    "bar": "71",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1237.0,
+     2386.0,
+     1346.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 287,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 7,
+    "bar": "72",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1346.0,
+     2386.0,
+     1464.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 288,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 8,
+    "bar": "73",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1464.0,
+     2386.0,
+     1612.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 289,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 9,
+    "bar": "74",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1612.0,
+     2386.0,
+     1719.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 290,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 10,
+    "bar": "75",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1719.0,
+     2386.0,
+     1820.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 291,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 11,
+    "bar": "76",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1820.0,
+     2386.0,
+     1926.0,
+     2617.87
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 292,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 12,
+    "bar": "77",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     1926.0,
+     2386.0,
+     2059.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 293,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 13,
+    "bar": "78",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2059.0,
+     2386.0,
+     2147.0,
+     2617.6
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 294,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 1,
+    "cell": 14,
+    "bar": "79",
+    "staff_name": "Clarinets",
+    "cell_box_page_px": [
+     2147.0,
+     2386.0,
+     2248.0,
+     2617.87
+    ]
+   },
+   "events": "R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p3.jsonl",
+    "sheets": "batch-06 5c00562d3",
+    "n": 295,
+    "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
    }
   },
   {
