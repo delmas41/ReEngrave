@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.450 landed ON (Sean: "Land it")
+
+- `OMR_TWIN_FILL_FROM_INK` (STAGED ADJUDICATE `rhythm._twin_class_from_ink`, `_with_head_ink_guess`) default ON, deny-list form (0/false/no/off/empty disables). When one printed notehead carries two boxes, one called black and one hollow, the note is black or hollow as its own ink shows, never as a box's label; a note changed only by its ink is written blue. About 12 notes change over both movements (checked right by our look: Litolff 2, Brahms 10; 3 not checked); red Litolff 87 -> 86, Brahms 75 -> 74 on the frozen sample; judged right->wrong 0; Brahms p0 truth score unchanged. One box over two printed heads (4 cases) not built. `benchmarks/one-head-one-note-2026-12/FINDINGS.md`.
+
 ## 2026-12-12 -- ROADMAP 2.444 + 2.446 landed ON (Sean: "Land both.")
 
 - `OMR_CHORD_HEAD_RINGS` (STAGED GATHER `gather.gather_chord_head_rings`), `OMR_ONE_SIGN_ONE_BARLINE` (STAGED GATHER, shared barline pass `measure_extractor`, read only when `pws.staged_page_wide`, so LEGACY never sees it) and `OMR_SIGNATURE_SLOT_IS_NO_BAR` (STAGED ADJUDICATE `structure`) default ON, deny-list form (0/false/no/off/empty disables). 2.444: beside a boxed head a further ring on the same stem whose white leans as a half note's is a head, written blue; Litolff p8/12/13 +29 halves (crop-checked), red 55 -> 54. 2.446: a repeat or double barline is one barline, a slot after the last barline holding only a clef/key/meter sign is no bar; Brahms bars 503 -> 501, bar numbers matching the print 1/32 -> 32/32, red -2 on p3/p11. Judged right->wrong 0 on both. Merged both lanes onto main (2.444 was built before 2.442/2.445). `benchmarks/half-notes-the-rest-2026-12/FINDINGS.md`, `benchmarks/a-bar-is-a-printed-bar-2026-12/FINDINGS.md`.

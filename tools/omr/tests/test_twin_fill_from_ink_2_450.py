@@ -1,5 +1,5 @@
 """ROADMAP 2.450 -- one printed head, one fill: two boxes on one head take its fill from its ink (STAGED ADJUDICATE,
-`OMR_TWIN_FILL_FROM_INK`, default OFF; `rhythm._twin_class_from_ink`).
+`OMR_TWIN_FILL_FROM_INK`, default ON; `rhythm._twin_class_from_ink`).
 
 THE RULE, as a musician says it: a head is black or hollow by its ink. Where the detector drew two boxes on one printed head, one called
 black and one hollow, both are that one head, and both are as black or as hollow as the head's own ink -- never as the box was called.
@@ -66,13 +66,13 @@ def _value(log, glyph):
 
 class TwinFillFromInk(unittest.TestCase):
 
-    def test_flag_default_off(self):
+    def test_flag_default_on(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(FLAG, None)
-            self.assertFalse(RH.twin_fill_from_ink_enabled())
-        for w in ("1", "true", "yes", "on"):
+            self.assertTrue(RH.twin_fill_from_ink_enabled())
+        for w in ("0", "", "false", "no", "off"):
             with mock.patch.dict(os.environ, {FLAG: w}):
-                self.assertTrue(RH.twin_fill_from_ink_enabled())
+                self.assertFalse(RH.twin_fill_from_ink_enabled())
 
     def test_twins_disagree_off(self):
         for key, boxes, off, _on in FIXED:
@@ -90,7 +90,7 @@ class TwinFillFromInk(unittest.TestCase):
                 for b in moved:
                     tf = (log.verdict(Q.DURATION, Subject.from_key(b)).detail or {}).get("twin_fill_from_ink") or {}
                     self.assertEqual(tf.get("rule"), RH.TWIN_FILL_RULE)
-                    self.assertTrue(set(boxes) <= set(tf.get("twins") or ()))     # 9/0/0/5 has a third box on the head
+                    self.assertTrue(set(boxes) <= set(tf.get("same_head_boxes") or ()))     # 9/0/0/5 has a third box on the head
 
     def test_hollow_by_ink_alone_is_written_guessed(self):
         """A black-classed box read hollow only by the head's ink is one witness: GUESSED (blue), never promoted to plain."""

@@ -2615,7 +2615,7 @@ def _head_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.450 (flag `OMR_TWIN_FILL_FROM_INK`, default OFF). ONE PRINTED HEAD, ONE FILL: two boxes the detector drew on the same printed
+# ROADMAP 2.450 (flag `OMR_TWIN_FILL_FROM_INK`, default ON since 2026-12-12). ONE PRINTED HEAD, ONE FILL: two boxes the detector drew on the same printed
 # head (one page head, 2.290's identity read from the ink, in one cell) whose CLASSES disagree -- one black, one hollow -- are one head,
 # and its fill comes from the head's own ink, never from either box's class.
 #
@@ -2637,8 +2637,8 @@ TWIN_FILL_RULE = "twin_fill_from_ink"
 
 
 def twin_fill_from_ink_enabled() -> bool:
-    """`OMR_TWIN_FILL_FROM_INK` (ROADMAP 2.450), default OFF; only 1/true/yes/on enables."""
-    return os.environ.get(TWIN_FILL_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TWIN_FILL_FROM_INK` (ROADMAP 2.450), default ON (landed 2026-12-12); unset = ON, 0/false/no/off/empty disables."""
+    return os.environ.get(TWIN_FILL_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _fill_of_class(cls: Any) -> Optional[str]:
@@ -2658,7 +2658,7 @@ def _beats_of_class(cls: Any) -> Optional[float]:
 
 
 def _twin_class_from_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.450: `{"class", "fill", "twins", "ink", "used"}` -- the class every box of this head reads as, its twins (same page head,
+    """ROADMAP 2.450: `{"class", "fill", "same_head_boxes", "ink", "used"}` -- the class every box of this head reads as, its twins (same page head,
     same cell) and the ink readings that settled it -- or None where the rule does not speak (no twin of the other class, the head's ink
     unread or divided, a 2.148 black read against a hollow ink or a hollow read against a filled one, agreeing twins of two lengths)."""
     mg = ev.rows(Q.MARK_GROUP)
@@ -2718,7 +2718,7 @@ def _twin_class_from_ink(ev: Evidence) -> Optional[Dict[str, Any]]:
     if fill == "hollow" and not str(agree[0][1]).startswith("noteheadHalf"):
         return None     # a whole box: half or whole is its stem's question, never the fill's (Litolff 6/1/0/10, a black box made a whole)
     best = max(agree, key=lambda t: (t[2], -(t[0].glyph or 0)))
-    return {"class": best[1], "fill": fill, "twins": sorted(s.to_key() for s, _c, _sc in twins), "ink": ink, "used": used,
+    return {"class": best[1], "fill": fill, "same_head_boxes": sorted(s.to_key() for s, _c, _sc in twins), "ink": ink, "used": used,
             "rule": TWIN_FILL_RULE}
 
 
