@@ -1,0 +1,92 @@
+{
+ "program": {
+  "pitch": {
+   "right": 332,
+   "wrong": 42,
+   "unread": 16
+  },
+  "value": {
+   "right": 367,
+   "unread": 16,
+   "wrong": 2
+  },
+  "tie": {
+   "right": 38,
+   "wrong": 12,
+   "unread": 21
+  },
+  "mark:dynamic": {
+   "right": 23,
+   "unread": 0,
+   "wrong": 1
+  },
+  "mark:word": {
+   "right": 0,
+   "unread": 4
+  },
+  "mark:fermata": {
+   "right": 0,
+   "unread": 0
+  },
+  "mark:slur": {
+   "right": 0,
+   "unread": 82
+  },
+  "mark:staccato": {
+   "right": 0,
+   "unread": 0
+  },
+  "extra": {
+   "wrong": 10
+  },
+  "rest": {
+   "right": 32,
+   "wrong": 122,
+   "unread": 8
+  },
+  "slash": {
+   "unread": 18
+  }
+ },
+ "mine": {
+  "mark:dynamic": {
+   "right": 24,
+   "unread": 0
+  },
+  "mark:word": {
+   "right": 4,
+   "unread": 0
+  },
+  "mark:fermata": {
+   "right": 0,
+   "unread": 0
+  },
+  "mark:slur": {
+   "right": 82,
+   "unread": 0
+  },
+  "mark:staccato": {
+   "right": 0,
+   "unread": 0
+  },
+  "pitch": {
+   "right": 390
+  },
+  "value": {
+   "right": 390
+  },
+  "tie": {
+   "right": 71
+  },
+  "rest": {
+   "right": 162
+  },
+  "slash": {
+   "right": 18
+  },
+  "extra": {}
+ },
+ "my_additions": {
+  "right": 181
+ }
+}

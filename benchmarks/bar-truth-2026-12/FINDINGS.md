@@ -161,3 +161,24 @@ a shorter note on a string staff right when it is written at the chord's longest
 quarter heads written as halves); on every other staff mixed lengths stay separate voices and are scored as such.
 Program: pitch 458 right / 39 wrong / 34 unread; value 493 / 2 / 34 (was 5 wrong: the three were Vl I 21); rest
 231 / 3 / 5; marks unchanged. My filled reading: pitch 523 / 7 / 1; value 530 / 0 / 1; my additions 56 right, 3 wrong.
+
+## Litolff page 3 (bars 49-82): all 320 staff-bars are Sean's truth (2026-12-12)
+
+Seven batches of at most four sheets (Sean 12-12: long voice answers get lost). Of 320 tiles sent filled, Sean
+changed the notes of 2 (bassoons and viola bar 77: an E-natural printed against the key) and one tie (horns bar 62
+tied into 63, settled on a larger crop). Marks he corrected: the bassoons' slurs in bars 67-82 are two, one per
+player, above and below; violin I bar 64 lies under a slur from bar 63. The rest of his notes were faults of our
+DRAWING, each fixed in `fill.py`/`tiles.py` and the sheets rebuilt with numbering unchanged: decrescendo hairpins
+drawn as crescendo; arcs forced above (now opposite the stems, Sean's question answered: yes); a tie into a bar
+drawn on the wrong side; a page's and a system's first bar not taking their ties in from the bar before (the
+system one looked up the staff by NUMBER, and the second system has fewer staves -- same fault on Brahms p1); a
+lone whole rest of one player drawn low (now at the fourth line where the other player leaves room); rest bars cut
+off at the right (the drawn bar had no meter, so Verovio sized it too narrow).
+
+`score.py` on page 3 (program read at 7df763208, context pages 2-3) -- the program's export: pitch 332 right / 42
+wrong / 16 unread; value 367/2/16; tie 38/12/21; extra 10; dynamics 23/1/0; slurs 0/0/82; slashes 0/0/18.
+**The rest line (32 right / 122 wrong) is an artifact of how we ran it, not a program fault on a movement**: the
+run starts at page 2, which prints no meter, so the export carries no `<time>` at all on page 3 and writes each
+whole-bar rest as four quarters in a 2/4 bar. A whole-movement run sees the meter on page 1; re-read page 3 with
+context from page 1 before using its rest count. My filled reading scores 0 wrong only because the truth is my
+reading with Sean's corrections applied -- the fair measure is the line above (2 notes, 1 tie, the bassoon slurs).
