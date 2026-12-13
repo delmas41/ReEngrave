@@ -9,6 +9,13 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-13 -- Overnight 12-12/13 (manager): lane queue closed, re-gather 20261213-night, compare, disk cleanup
+
+- Landed overnight under Sean's handover (DECISIONS 7002d17cc), each against the landing test written in advance (judged right->wrong 0, red not up, nothing on blank paper, fast tier green): 2.458 + 2.455 (24c976924), 2.460 (720e6880d), 2.386 `OMR_STEM_FROM_PAGE_INK` (6b7ccf9d1), 2.465 (2b45e8e46), 2.464 counter (adb758760).
+- Not landed: 2.456 built OFF (two Litolff p4 dots for Sean), 2.459 stopped (GATHER draft unread), 2.461 built OFF (bar truth ~8 right / ~8 wrong), 2.462 and 2.463 stopped (premise wrong). ROADMAP rows carry each outcome.
+- Re-gather 20261213-night on adb758760, through INFER: Litolff 96 min, Brahms 352 min, exit 0 both. Compare vs 20261210-night on main e077e2d71 (`benchmarks/acceptance/overnight/20261213-night/README.txt`): judged right->wrong 0 both plates; red L 218->205, B 276->262; unread L 88->48, B 51->19; Litolff notes +168 -14, ties +160 -4; Brahms 136 pitch changes NOT checked.
+- Disk 41 GB -> 268 GB free: 34 finished lane worktrees and the 12-08/12-10 night worktrees removed (untracked files kept in `archive/worktree-rescue-2026-12-13`), four idle sessions archived, Oct-Nov night records and slices deleted except `lane-report-slices-20261029-night` (read by the slow `test_clef_pagewide_r2_pages`).
+
 ## 2026-12-12 -- ROADMAP 2.464 red-bar reasons counter landed (counter only; overnight, manager)
 Merged `lane-2.464`: new `tools/omr/staged/red_bar_reasons.py` (unread / red / partial bars per plate, each with the stage and reason of its first loss), a report section in `export.py`, labels in `counter_kinds.py`, `lane_report.py` prints it and labels the old line "red kind only". No flag; exported file unchanged. Registered the module in `reach.py` (check `staged.reach` was broken by the unregistered file); `docs/data-flow.md` regenerated. Gate: fast tier on the merged tree; check TOTAL 251 = main.
 
