@@ -55,6 +55,7 @@ from fractions import Fraction
 from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
 from tools.omr.staged import counter_kinds as _CK     # ROADMAP 2.440
+from tools.omr.staged import red_bar_reasons as _RBR     # ROADMAP 2.464
 
 DERIVED_CHECK = False
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -720,6 +721,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
     out = dict(plate=plate, arm=arm, mode=mode, flags=[list(f) for f in flags], hosts=sym["hosts"], loose=sym["loose"],
                red_bars=_count(red.get("bars") if isinstance(red, dict) else red), bars_held_out=_count(report.get("bars_held_out_sum")),
                notes_not_written=report.get("notes_not_written_total"), control=control,
+               red_bar_reasons=_RBR.restrict(report["red_bar_reasons"], cp),      # ROADMAP 2.464: unread / red / partial by first-loss reason
                # ROADMAP 2.323: not-printed copies (print-object="no", counted on the sample pages) and `<forward>` elements (the whole file)
                unprinted=sym["unprinted"], part_names=sym.get("part_names"),
                unprinted_copies=sum(1 for u in sym["unprinted"] if u["page"] is None or u["page"] in cp), forwards=sym["forwards"],
@@ -1841,6 +1843,7 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
         rep["plates"][p] = dict(pages=pages[p], counts=d["counts"], hosts=d["hosts"], paired=d["paired"],
                                 red_bars=[off["red_bars"], on["red_bars"]],
                                 notes_not_written=[off["notes_not_written"], on["notes_not_written"]],
+                                red_bar_reasons=[off.get("red_bar_reasons"), on.get("red_bar_reasons")],
                                 control=control_of(off["control"], on["control"]), judged=jm, seconds=[off["seconds"], on["seconds"]],
                                 unjudged=dict(n=len(un["unjudged"]), judged=un["judged"], no_place=un["no_place"],
                                               by_kind=dict(collections.Counter(c["kind"] for c in un["unjudged"])),
@@ -1873,6 +1876,31 @@ def landing_line(rep: Dict[str, Any]) -> str:
     return "LANDING CHECK FAILS: judged right->wrong " + rwt + ", UNWRITTEN->WRONG %d (a note OFF left unwritten that ON writes against Sean's answer) -- must be 0 to land (wrong->right %s)" % (uw, bt)
 
 
+_RED_KIND_SAYS = (("unread", "UNREAD  (nothing read in the bar; written empty, marked)"),
+                  ("red", "RED     (written, every note red: does not add up)"),
+                  ("partial", "PARTIAL (read part kept, red gap)"))
+
+
+def red_reason_lines(pair: Optional[Sequence[Optional[Dict[str, Any]]]], top: int = 6) -> List[str]:
+    """ROADMAP 2.464: every bar the file marks red, by kind and the reason it was FIRST lost (`red_bar_reasons.py`), counted on the
+    sample's pages, OFF -> ON. The `red bars` line above counts only the RED kind (and says so); this is the whole table."""
+    if not pair or not pair[0] or not pair[1]:
+        return ["  every red bar by first-loss reason: not in this report (an arm written before 2.464)"]
+    off, on = pair
+    tot = [sum(a[k]["bars"] for k in a) for a in (off, on)]
+    L = ["  EVERY RED BAR, by kind and the reason it was first lost (sample pages; OFF -> ON): %d -> %d" % tuple(tot)]
+    for kind, says in _RED_KIND_SAYS:
+        L.append("    %s %d -> %d" % (says, off[kind]["bars"], on[kind]["bars"]))
+        names = sorted(set(off[kind]["by_reason"]) | set(on[kind]["by_reason"]),
+                       key=lambda n: -max(off[kind]["by_reason"].get(n, 0), on[kind]["by_reason"].get(n, 0)))
+        for n in names[:top]:
+            L.append("        %-46s %3d -> %3d" % (n, off[kind]["by_reason"].get(n, 0), on[kind]["by_reason"].get(n, 0)))
+        if len(names) > top:
+            L.append("        (%d more reasons: %d -> %d bars)" % (len(names) - top, sum(off[kind]["by_reason"].get(n, 0) for n in names[top:]),
+                                                               sum(on[kind]["by_reason"].get(n, 0) for n in names[top:])))
+    return L
+
+
 def render_text(rep: Dict[str, Any]) -> str:
     L = []
     flags = ", ".join("%s (OFF=%s ON=%s)" % tuple(f) for f in rep["flags"]) or "(no flag)"
@@ -1885,9 +1913,10 @@ def render_text(rep: Dict[str, Any]) -> str:
         L.append("  file:   " + format_counts(r["counts"]))
         # ROADMAP 2.440: say what each counter counts (counter_kinds.py) -- red bars are a LOSS shown on the print; `notes not written` is a
         # SUM of reasons (duplicates, another staff's copy, refusals and real misses together), never a count of lost notes
-        L.append("  red bars %s -> %s %s | notes not written (a sum of reasons, %s: NOT lost notes) %s -> %s"
+        L.append("  red bars (the RED kind only, whole file: bars written with every note red; NOT unread bars, NOT partial bars -- see below) %s -> %s %s | notes not written (a sum of reasons, %s: NOT lost notes) %s -> %s"
                  % (r["red_bars"][0], r["red_bars"][1], _CK.tag("bars_written_red", "bars"), _CK.kind_of("notes_not_written_total"),
                     r["notes_not_written"][0], r["notes_not_written"][1]))
+        L.extend(red_reason_lines(r.get("red_bar_reasons")))
         c = r["control"]
         if c is None:
             L.append("  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED")
