@@ -277,11 +277,13 @@ def render_ours(xml: str, tmp: pathlib.Path, name: str) -> Image.Image:
     tk = verovio.toolkit()
     tk.setOptions({"pageWidth": 1400, "pageHeight": 600, "scale": 60, "adjustPageHeight": True, "adjustPageWidth": True,
                    "header": "none", "footer": "none", "breaks": "none", "pageMarginLeft": 20, "pageMarginRight": 20,
-                   "pageMarginTop": 10, "pageMarginBottom": 10, "svgViewBox": False})
+                   "pageMarginTop": 10, "pageMarginBottom": 10, "svgViewBox": False,
+                   "measureMinWidth": 15})   # a bar of one whole rest was drawn too narrow and looked cut off
     tk.loadData(xml)
     svg = tmp / (name + ".svg")
     png = tmp / (name + ".png")
     svg.write_text(tk.renderToSVG(1))
+    (tmp / (name + ".xml")).write_text(xml)
     subprocess.run(["rsvg-convert", "-b", "white", "-z", "1.6", "-o", str(png), str(svg)], check=True)
     im = Image.open(png).convert("RGB")
     bbox = ImageOps.invert(im.convert("L")).getbbox()

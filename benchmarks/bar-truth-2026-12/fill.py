@@ -185,6 +185,18 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
         d = ET.Element("divisions")
         a.insert(0, d)
     d.text = str(DIV)
+    if a.find("time") is None and bar_q:
+        # no meter in force in the program's attributes: a hidden one of the bar's length, or the drawing is sized
+        # too narrow and cut off at the right (Sean, Litolff p3 rest tiles)
+        tm = ET.Element("time", {"print-object": "no"})
+        beats, bt = (int(round(bar_q)), 4) if abs(bar_q - round(bar_q)) < 1e-6 else (int(round(bar_q * 2)), 8)
+        ET.SubElement(tm, "beats").text = str(beats)
+        ET.SubElement(tm, "beat-type").text = str(bt)
+        kids = list(a)
+        pos = next((i for i, el in enumerate(kids) if el.tag in ("clef", "staves", "staff-details", "transpose")), len(kids))
+        if a.find("key") is not None:
+            pos = kids.index(a.find("key")) + 1
+        a.insert(pos, tm)
     m.append(a)
     fifths = int(a.findtext("key/fifths") or 0)
     ka = key_alters(fifths)
