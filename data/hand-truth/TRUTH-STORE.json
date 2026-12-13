@@ -364,6 +364,46 @@
   {
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "n": 10,
+    "said": "10 is correct",
+    "sheets": "batch-01 0ea659d1e"
+   },
+   "edition": "imslp317803",
+   "file": "data/hand-truth/bars/imslp317803/1.json",
+   "judged_by": [
+    "sean"
+   ],
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "pdf_page_index": 1,
+   "place": {
+    "bar": "10",
+    "cell": 2,
+    "cell_box_page_px": [
+     2488.0,
+     706.0,
+     3024.0,
+     1045.0
+    ],
+    "staff": 1,
+    "staff_name": "Oboe",
+    "system": 0
+   },
+   "publisher": "Breitkopf",
+   "source": "bar"
+  },
+  {
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
     "n": 11,
     "said": "11.  Good",
     "sheets": "batch-01 0ea659d1e"
@@ -122737,7 +122777,7 @@
  "schema": "reengrave-truth-store/1",
  "summary": {
   "Breitkopf": {
-   "bars_content_judged": 39,
+   "bars_content_judged": 40,
    "bars_every_mark": 104,
    "bars_labelled_not_swept": 10,
    "bars_some_kinds": {

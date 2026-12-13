@@ -324,6 +324,41 @@
    "place": {
     "system": 0,
     "staff": 1,
+    "cell": 2,
+    "bar": "10",
+    "staff_name": "Oboe",
+    "cell_box_page_px": [
+     2488.0,
+     706.0,
+     3024.0,
+     1045.0
+    ]
+   },
+   "events": "B4/8 F5/4~ F5/8 Ab4/4~ || R",
+   "marks": null,
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
+    "sheets": "batch-01 0ea659d1e",
+    "n": 10,
+    "said": "10 is correct"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 1,
     "cell": 3,
     "bar": "11",
     "staff_name": "Oboe",
