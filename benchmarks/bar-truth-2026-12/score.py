@@ -176,6 +176,8 @@ def canon(marks: List[str]) -> List[str]:
     for k in marks:
         k0 = (k or "").strip()
         kl = k0.lower()
+        if kl.startswith("key="):
+            continue          # the key a staff prints (a drawing fact for the tile), not a mark scored here
         if kl.startswith("slur2-"):
             out += ["slur-" + kl[6:]] * 2
         elif kl == "arc-to-next":
