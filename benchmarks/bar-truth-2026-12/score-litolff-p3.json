@@ -17,24 +17,34 @@
   },
   "mark:dynamic": {
    "right": 23,
-   "unread": 0,
-   "wrong": 1
+   "wrong": 3,
+   "unread": 0
   },
   "mark:word": {
+   "right": 1,
+   "unread": 1
+  },
+  "mark:hairpin": {
    "right": 0,
-   "unread": 4
+   "unread": 1
   },
   "mark:fermata": {
    "right": 0,
    "unread": 0
   },
   "mark:slur": {
-   "right": 0,
-   "unread": 82
+   "right": 66,
+   "unread": 32,
+   "wrong": 17
   },
   "mark:staccato": {
    "right": 0,
-   "unread": 0
+   "unread": 0,
+   "wrong": 2
+  },
+  "mark:clef": {
+   "right": 0,
+   "unread": 1
   },
   "extra": {
    "wrong": 10
@@ -54,7 +64,11 @@
    "unread": 0
   },
   "mark:word": {
-   "right": 4,
+   "right": 2,
+   "unread": 0
+  },
+  "mark:hairpin": {
+   "right": 1,
    "unread": 0
   },
   "mark:fermata": {
@@ -62,11 +76,15 @@
    "unread": 0
   },
   "mark:slur": {
-   "right": 82,
+   "right": 98,
    "unread": 0
   },
   "mark:staccato": {
    "right": 0,
+   "unread": 0
+  },
+  "mark:clef": {
+   "right": 1,
    "unread": 0
   },
   "pitch": {

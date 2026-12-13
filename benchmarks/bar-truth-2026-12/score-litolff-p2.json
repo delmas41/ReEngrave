@@ -12,7 +12,11 @@
   },
   "mark:word": {
    "right": 7,
-   "unread": 12
+   "unread": 9
+  },
+  "mark:hairpin": {
+   "right": 0,
+   "unread": 0
   },
   "mark:fermata": {
    "right": 15,
@@ -20,12 +24,13 @@
    "wrong": 1
   },
   "mark:slur": {
-   "right": 0,
-   "unread": 12
+   "right": 14,
+   "unread": 1
   },
   "mark:staccato": {
-   "right": 0,
-   "unread": 10
+   "right": 10,
+   "unread": 0,
+   "wrong": 5
   },
   "pitch": {
    "right": 458,
@@ -47,7 +52,8 @@
   },
   "slash": {
    "unread": 14
-  }
+  },
+  "mark:clef": {}
  },
  "mine": {
   "mark:dynamic": {
@@ -57,7 +63,11 @@
   },
   "mark:word": {
    "right": 7,
-   "unread": 12
+   "unread": 9
+  },
+  "mark:hairpin": {
+   "right": 0,
+   "unread": 0
   },
   "mark:fermata": {
    "right": 14,
@@ -65,7 +75,7 @@
   },
   "mark:slur": {
    "right": 0,
-   "unread": 12
+   "unread": 15
   },
   "mark:staccato": {
    "right": 0,
@@ -92,7 +102,8 @@
   "slash": {
    "right": 14
   },
-  "extra": {}
+  "extra": {},
+  "mark:clef": {}
  },
  "my_additions": {
   "right": 56,

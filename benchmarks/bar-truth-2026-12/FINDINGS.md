@@ -118,8 +118,10 @@ GATHER (`read_page.py`; 2.444 and 2.446, landed since, change GATHER and are not
 `PYTHONPATH=. python3 benchmarks/bar-truth-2026-12/score.py --sheet-dir out/print/2448-bar-truth/litolff-p2 --read <read dir> --filled benchmarks/bar-truth-2026-12/filled/litolff-p2.txt`
 (counts in `score-litolff-p2.json`). Of the notes on the page the program wrote 456 pitches right, 38 wrong and left
 33 unread; values 487 right / 5 wrong / 33 unread; rests 230 / 3 / 5; 9 notes or rests the page does not have; ties
-45 / 6 / 20; tremolo slashes 0 / 0 / 14; dynamics 74 / 11 / 9; cresc. words 7 / 0 / 12; fermatas 15 / 1 / 6; slurs
-and staccato are not written at all (12 and 10 on this page). Where the wrong ones are:
+45 / 6 / 20; tremolo slashes 0 / 0 / 14; dynamics 74 / 11 / 9; cresc. words 7 / 0 / 12; fermatas 15 / 1 / 6.
+~~slurs and staccato are not written at all~~ -- **withdrawn 2026-12-12: a scorer fault** (`fill.program_marks` never
+read `<slur>` or `<staccato>`; the manager caught it). Re-scored below ("The scorer reads every mark"). Where the
+wrong ones are:
 - **The opening rest of a bar read as a note** (bar 18 Fl/Ob/Cl): the eighth rest is missed and every pitch after it
   slides one place, so one miss costs three or four wrong pitches.
 - **Naturals and sharps not carried** (Vc 18 B natural x3, Vl I 39 E natural x2, Vl II 21 B natural, Cl 21 C#,
@@ -176,9 +178,41 @@ lone whole rest of one player drawn low (now at the fourth line where the other 
 off at the right (the drawn bar had no meter, so Verovio sized it too narrow).
 
 `score.py` on page 3 (program read at 7df763208, context pages 2-3) -- the program's export: pitch 332 right / 42
-wrong / 16 unread; value 367/2/16; tie 38/12/21; extra 10; dynamics 23/1/0; slurs 0/0/82; slashes 0/0/18.
+wrong / 16 unread; value 367/2/16; tie 38/12/21; extra 10; slashes 0/0/18. (~~dynamics 23/1/0; slurs 0/0/82~~:
+withdrawn, a scorer fault -- see the next section.)
 **The rest line (32 right / 122 wrong) is an artifact of how we ran it, not a program fault on a movement**: the
 run starts at page 2, which prints no meter, so the export carries no `<time>` at all on page 3 and writes each
 whole-bar rest as four quarters in a 2/4 bar. A whole-movement run sees the meter on page 1; re-read page 3 with
 context from page 1 before using its rest count. My filled reading scores 0 wrong only because the truth is my
 reading with Sean's corrections applied -- the fair measure is the line above (2 notes, 1 tie, the bassoon slurs).
+
+## The scorer reads every mark -- the "0 slurs" was ours, not the program's (2026-12-12)
+
+The manager found that `fill.program_marks` read only dynamics, cresc./dim. words and fermatas from the program's
+file, so every slur and staccato the program wrote counted as unread (Sean had asked whether we had slurs and lost
+them: we had them -- p3's file holds 47 slur starts, 47 stops, 21 staccatos). `score.py` now reads every mark the
+truth can name, one spelling for the truth, the program and my reading (`canon`): each `<slur>` start/stop (one per
+slur number and onset, not one per chord note), a slur open over a whole bar = `slur-through` (followed bar to bar
+through the part), one staccato per event, wedges (hairpins), printed words, clef changes. Matching decisions:
+- `slur2-x` (both players on one stem, a slur each: Sean, p3 tiles 114-120) counts as TWO slurs: a file with one
+  slur there scores one right and one unread.
+- p2's `arc-to-next` / `arc-from-prev` are a slur leaving / entering the bar.
+- The program's own red UNREAD words are not printed words: an "arc: tie or slur unread" / "slur to unread note"
+  stands against a truth slur as UNREAD (never wrong; a leftover one may be a tie, scored with the events, and counts
+  nowhere); the blue "dyn." (a dynamic seen, not named) stands against a truth dynamic as unread, and is wrong where
+  the truth has none. The red "unread note", "meter?" and tie notes are scored with the events.
+- Clef changes are scored only where the page's truth records them as marks (p3 yes; p2's answers predate clef
+  marks -- its tenor clefs are in the notes of tiles 144 and 323).
+
+Corrected marks, the program's export (right / wrong / unread):
+
+| page | slur | staccato | dynamic | word | fermata | hairpin |
+|---|---|---|---|---|---|---|
+| Litolff p2 (352 bars) | 14 / 0 / 1 | 10 / 5 / 0 | 74 / 11 / 9 | 7 / 0 / 9 | 15 / 1 / 6 | 0 / 0 / 0 |
+| Litolff p3 (320 bars) | 66 / 17 / 32 | 0 / 2 / 0 | 23 / 3 / 0 | 1 / 0 / 1 | 0 / 0 / 0 | 0 / 0 / 1 |
+
+p2's marks are judged only on the sheets after the first ones (where marks were shown), so its slur count is 15, not
+all of the page's. Most of p3's 17 wrong slurs are TIES the program wrote as slurs: an arc over held notes of one
+pitch (horns 62-64, clarinets 50-55, oboes and horns 49-51). Of the 32 unread, 8 are the bassoons' second-player
+slurs (the file has one slur per chord). My filled reading on p2 drew no slurs or staccato (15 and 10 unread) -- the
+first sheets showed none; p3's reading scores clean only because it IS the truth with Sean's corrections applied.
