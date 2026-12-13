@@ -213,6 +213,6 @@ Corrected marks, the program's export (right / wrong / unread):
 
 p2's marks are judged only on the sheets after the first ones (where marks were shown), so its slur count is 15, not
 all of the page's. Most of p3's 17 wrong slurs are TIES the program wrote as slurs: an arc over held notes of one
-pitch (horns 62-64, clarinets 50-55, oboes and horns 49-51). Of the 32 unread, 8 are the bassoons' second-player
-slurs (the file has one slur per chord). My filled reading on p2 drew no slurs or staccato (15 and 10 unread) -- the
+pitch (horns 62-64, clarinets 50-55, oboes and horns 49-51). Of the 32 unread: strings 19 (Vl I 9, Vl II 6, Va 4),
+bassoons 8 (on the double slurs of bars 67-82), flutes 5. My filled reading on p2 drew no slurs or staccato (15 and 10 unread) -- the
 first sheets showed none; p3's reading scores clean only because it IS the truth with Sean's corrections applied.
