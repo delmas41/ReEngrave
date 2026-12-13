@@ -9,6 +9,11 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.386 `OMR_STEM_FROM_PAGE_INK` landed ON, 2.458 open findings cleared (manager, under Sean's overnight handover)
+
+- `OMR_STEM_FROM_PAGE_INK` (STAGED ADJUDICATE `rhythm._with_page_stem`) default ON, deny-list form (0/false/no/off/empty disables): a stem the bar's crop cut off is read from the page's own ink, so the note keeps the flag or beam printed on it; never a stem where the page shows no vertical stroke at the head. Litolff +4 notes (all p6, checked right on the print by us), red 86 -> 85, Brahms unchanged, judged right->wrong 0 (frozen sample, `--from adjudicate`, OFF vs ON, 2.459 r2 read, `benchmarks/value-narrowed-gap-2026-12/FINDINGS.md` Round 2). Both `docs/flags-2026-09.md` rows updated; `docs/data-flow.md` regenerated.
+- 2.458's two open findings: `tests/test_staged_tremolo_binding_2_458.py` (decides / no-slash abstain+records, real Litolff p2 rows) for staged.health; `tremolo_binding` returns its two reason words as literals (same value as before) for staged.brakes.
+
 ## 2026-12-12 -- ROADMAP 2.460 landed ON (manager, under Sean's overnight handover)
 
 - `OMR_ARC_EQUAL_STEPS_ONE_POSITION` default ON (deny-list; STAGED ADJUDICATE `ownership._page_binding._relation`, rule `page_arc_bind.equal_steps_one_position`): two arc ends reading to the SAME step and not shown at two positions (under 0.435 sp) are one note, so the arc is a tie; never adjacent steps, never an unread step. Evidence: Sean's bar truth Litolff p2/p3 ties +6 right, 0 wrong; 14 of 16 other changes right by our look, 2 cannot tell; judged right->wrong 0. `docs/page-facts.md` tie sentence scoped (our September measurement, not a ruling). Test `test_arc_equal_steps_2_460.py` now pins default ON.

@@ -79,4 +79,7 @@ def adjudicate_tremolo_binding(ev: Evidence) -> Ruling:
             heads.append({"strokes": [], "members": [k], "rep": k, "box": b})
     stems = TN.bind(slashes, strokes, heads, usable=lambda k: _usable(ev, k))
     n_bound = sum(1 for e in stems if e["status"] == TN.BOUND)
-    return Ruling(value={"stems": len(stems), "bound": n_bound}, reason="bound" if n_bound else "none_bound", detail={"stems": stems})
+    value = {"stems": len(stems), "bound": n_bound}
+    if n_bound:
+        return Ruling(value=value, reason="bound", detail={"stems": stems})
+    return Ruling(value=value, reason="none_bound", detail={"stems": stems})

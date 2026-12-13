@@ -3658,7 +3658,7 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-# ROADMAP 2.386 (flag `OMR_STEM_FROM_PAGE_INK`, default OFF): A PRINTED STEM IS FOUND FROM THE PAGE'S INK, NOT THE BAR'S CROP.
+# ROADMAP 2.386 (flag `OMR_STEM_FROM_PAGE_INK`, default ON since 2026-12-12): A PRINTED STEM IS FOUND FROM THE PAGE'S INK, NOT THE BAR'S CROP.
 #
 # THE RULE, as a musician says it: a note's stem is the upright stroke whose ink touches the head's ink -- rising from its right side or hanging
 # from its left -- and runs on, whole, to its tip, where the beam or flag hangs. NEVER a barline, never a letter's or an accidental's stroke (ink an
@@ -3682,8 +3682,10 @@ _PAGE_INK_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
 
 
 def stem_from_page_ink_enabled() -> bool:
-    """`OMR_STEM_FROM_PAGE_INK` (ROADMAP 2.386), default OFF (1/true/yes/on switches it on). ADJUDICATE only."""
-    return os.environ.get(STEM_FROM_PAGE_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_STEM_FROM_PAGE_INK` (ROADMAP 2.386), default ON (landed 2026-12-12, manager under Sean's 12-12 handover; deny-list: unset = ON,
+    0/false/no/off/empty disables). A stem the bar's crop cut off is read from the page's own ink, so the note keeps the flag or beam printed
+    on it; never a stem where the page shows no vertical stroke at the head. ADJUDICATE only."""
+    return os.environ.get(STEM_FROM_PAGE_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
