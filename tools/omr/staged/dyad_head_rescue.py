@@ -141,3 +141,256 @@ def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], pool: Seq
 def is_dyad(detail: Optional[Dict[str, Any]]) -> bool:
     """A `Q.GLYPH_BOX` detail of a head this rescue filed."""
     return bool(detail) and detail.get("source") == "dyad_head_rescue"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF, allow-list) -- A CHORD'S HALF-SEEN SECOND NOTE IS READ AT ITS STEP, ON THE
+# STEM OF A NOTE ALREADY READ. STAGED GATHER; decides nothing.
+#
+# CAUSE (Sean 2026-12-12 on the 2.454 never-boxed sheets: "I don't see any reason why the reader would see other notes that are harder to
+# read ... and then randomly misses some"): of 19 Litolff p2/p3 chord notes the detector never boxed, 17 ARE scored as heads (0.08-0.24,
+# under the 0.25 cut), and this module's rescue above reaches the right ones and then measures each head's ink INSIDE THE DETECTOR'S OWN
+# BOX -- a box that, for a half-seen chord member, is drawn over the head AND its touching mate (a third), across two stems (an octave of
+# beamed eighths), or half a space off. Its ink test then reads the mate too (`too_tall` / `too_wide` / `a_seen_head`), a sliver of the
+# head (`too_small`), the stem through the merged ink (`stem_not_at_the_ink_edge`), or the tall box is dropped before any test (no hole
+# split for a black head; a stem the cell's stem finder missed). The 2.55 low-confidence rescue (0.10) never looks: it runs only in a bar
+# with no head box at all, and a chord member's mate is boxed.
+#
+# THE RULE: a chord's other head stands at a staff step on its mate's stem, beside that stem. So the head is looked for WHERE IT MUST BE --
+# at each staff step the candidate's box covers, a step or more from the read head, beside the stem the two share BY INK (one vertical
+# stroke through the read head's row and the step's row, `stem_end_heads.stem_through`), on the candidate's side of it -- and its ink is
+# measured there (`head_ink.read_head_ink` on that head-sized place, the stem's far side set aside), never in the detector's box. It is
+# a head where that ink is ONE head about a head wide, filled or hollow by its own slit, and centred on that step. The detector's
+# candidate is the second witness: nothing is read where the detector scored no head (CLAUDE s7), and the cut is never lowered page-wide.
+# Written GUESSED (blue): its score is below the cut.
+# NEVER: over a read head's ink (a head already boxed at that step), over another mark's confident box (accidental, flag, clef, rest
+# other than a block rest, dynamic ...), over blank paper (a filled read whose middle holds no ink), a narrow stroke (a clef's bar, a
+# flat's bowl, a slash: narrower than a head), or a far head without its ledger lines (page-facts: the ledger lines name a far head).
+# Every later claim (arcs, words, clef/key, barlines) still refuses it at ADJUDICATE, as for this module's own rescue (`is_dyad`).
+#
+# CONVENTION ASSUMED: notes of one chord share one stem and stand at staff steps beside it (page-facts "Stems"); a head is about a space
+# and a third wide (`stem_end_heads.HEAD_WIDTH_SPACES`). WHAT WOULD FALSIFY IT: a read here that the print shows is a slash, a beam, an
+# accidental's box or a head written a step off. NOT CONFIRMED beyond Litolff and Brahms; the width and fill numbers below are ours,
+# measured on the 2.461 census (the print, our look; Sean's 2.454 sheets for the 19 never-boxed notes).
+
+STEP_ENV = "OMR_CHORD_HEAD_AT_ITS_STEP"
+STEP_SOURCE_READ = "chord_head_at_its_step"
+#: a read head shares the candidate's stem within this many spaces across (its centre to the candidate's) and along
+STEP_COLUMN_SPACES = 1.6
+STEP_REACH_SPACES = 4.5
+#: a step closer than this to the read head's centre is the read head's own ink
+STEP_NEAR_SPACES = 0.4
+#: the head's place is mostly inside the detector's candidate (the candidate says where to look; it may cover two places)
+STEP_IN_CANDIDATE_SHARE = 0.5
+#: the place is a read head's when this share of it lies inside one (2.444's `CHORD_SEEN_SHARE`)
+STEP_READ_HEAD_SHARE = 0.35
+#: the head's own ink, the stem's far side set aside: at least this wide (the narrowest head read 0.99 sp; a clef's bar or a flat's
+#: bowl 0.76-0.83 sp: ours, 2.461 census) and no wider than `head_ink.MAX_WIDTH_SPACES`
+STEP_MIN_WIDTH_SPACES = 0.95
+#: a FILLED read: its middle (a quarter space each way of the step, the inner 60% across) holds ink at this share at least -- never blank
+#: paper (heads 0.78-1.0, a place beside a beam or between heads 0.0-0.22: ours) -- and it is at least a space wide (a tremolo slash 0.97)
+STEP_FILLED_CORE_MIN = 0.5
+STEP_FILLED_MIN_WIDTH_SPACES = 1.0
+#: the head's ink is centred on its step: the ink of the place's columns (the stem out) within this of the step, the read head's own
+#: rows and the staff/ledger lines set aside, is nearer this step than any other; of two reads of one place, the nearer-centred stands
+STEP_CENTRE_WINDOW_SPACES = 0.75
+
+
+def step_enabled() -> bool:
+    """`OMR_CHORD_HEAD_AT_ITS_STEP` (ROADMAP 2.461), default OFF (allow-list): "1"/"true"/"yes"/"on" turns it on."""
+    return os.environ.get(STEP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def is_step_read(detail: Optional[Dict[str, Any]]) -> bool:
+    """A `Q.GLYPH_BOX` detail of a head 2.461 read at its step."""
+    return is_dyad(detail) and (detail or {}).get("read_as") == STEP_SOURCE_READ
+
+
+def _ledger_run_sp(b: Any, y: float, x0: float, x1: float, sp: float, half_width: float = 0.25) -> float:
+    """The longest row of ink (staff spaces) within `half_width` spaces of `y` that runs through the head's columns `x0..x1`."""
+    import numpy as np
+    H, W = b.shape[:2]
+    best = 0.0
+    lo, hi = max(0, int(x0 - 1.0 * sp)), min(W, int(x1 + 1.0 * sp))
+    for yy in range(int(round(y - half_width * sp)), int(round(y + half_width * sp)) + 1):
+        if not (0 <= yy < H):
+            continue
+        row = np.asarray(b[yy, lo:hi]) == 0
+        i, n = 0, len(row)
+        while i < n:
+            if not row[i]:
+                i += 1
+                continue
+            j = i
+            while j < n and row[j]:
+                j += 1
+            if lo + i <= x0 + 0.3 * sp and lo + j >= x1 - 0.3 * sp:
+                best = max(best, (j - i) / sp)
+            i = j
+    return best
+
+
+def _head_rows_centre(b: Any, ys: float, x0: int, x1: int, partner: Sequence[float], sp: float,
+                      line_rows: Sequence[float] = ()) -> Optional[float]:
+    """The middle of the ink at a step: the ink-weighted mean row of the columns `x0..x1` within `STEP_CENTRE_WINDOW_SPACES` of `ys`,
+    the read head's own rows (`partner`, its box: the head already read is set aside) and the rows of the staff and ledger lines
+    (`line_rows`, a sixth of a space each side: a line crosses every step alike) counted as none. None where the window holds no ink."""
+    import numpy as np
+    H = b.shape[0]
+    x0, x1 = max(0, x0), max(0, x1)
+    if x1 - x0 < 2:
+        return None
+    num = den = 0.0
+    for yy in range(int(round(ys - STEP_CENTRE_WINDOW_SPACES * sp)), int(round(ys + STEP_CENTRE_WINDOW_SPACES * sp)) + 1):
+        if not (0 <= yy < H) or float(partner[1]) <= yy <= float(partner[3]) or any(abs(yy - ly) <= sp / 6.0 for ly in line_rows):
+            continue
+        n_ink = float((np.asarray(b[yy, x0:x1]) == 0).sum())
+        num += yy * n_ink
+        den += n_ink
+    return num / den if den > 0 else None
+
+
+def step_ladder(b: Any, line_ys: Sequence[float], x0: float, x1: float, sp: float) -> Dict[int, float]:
+    """The staff's steps at the columns `x0..x1` (page px): `{step: y}`, step 0 = the top line, one per half space. Inside the staff
+    the five lines measured at this bar; OUTSIDE it only the ledger lines printed there (page-facts: the ledger lines name a far head):
+    each ledger the next row of ink longer than any head (`head_ink.LEDGER_MIN_SPACES`) crossing these columns, three quarters of a
+    space to a space and a half past the last; a space between two rungs at their middle, the space past the last rung half its gap
+    beyond. A step past the last space has no y: a far head is never placed without its ledger lines."""
+    from . import head_ink
+    ys = [float(v) for v in line_ys]
+    out: Dict[int, float] = {}
+    for i, y in enumerate(ys):
+        out[2 * i] = y
+    for i in range(len(ys) - 1):
+        out[2 * i + 1] = (ys[i] + ys[i + 1]) / 2.0
+    gap = (ys[-1] - ys[0]) / max(1, len(ys) - 1)
+    for sign, edge_k, edge_y in ((-1, 0, ys[0]), (1, 2 * (len(ys) - 1), ys[-1])):
+        prev_y, k, last_gap = edge_y, edge_k, gap
+        while True:
+            found = None
+            d = 0.75 * sp
+            while d <= 1.5 * sp:
+                y = prev_y + sign * d
+                if _ledger_run_sp(b, y, x0, x1, sp, half_width=0.1) >= head_ink.LEDGER_MIN_SPACES:
+                    found = y
+                    break
+                d += 1.0
+            if found is None:
+                break
+            # the ledger's own middle row
+            rows = [yy for yy in range(int(round(found - 0.2 * sp)), int(round(found + 0.2 * sp)) + 1)
+                    if _ledger_run_sp(b, yy, x0, x1, sp, half_width=0.0) >= head_ink.LEDGER_MIN_SPACES]
+            found = (min(rows) + max(rows)) / 2.0 if rows else found
+            last_gap = abs(found - prev_y)
+            out[k + sign] = (prev_y + found) / 2.0
+            k += 2 * sign
+            out[k] = found
+            prev_y = found
+        out[k + sign] = prev_y + sign * last_gap / 2.0
+    return out
+
+
+def _share(a: Sequence[float], c: Sequence[float]) -> float:
+    """Share of box `a` inside box `c`."""
+    return _share_inside(a, c)
+
+
+def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence[Sequence[float]], seen: Sequence[Sequence[float]],
+                        foreign: Sequence[Sequence[float]], space_px: float, line_ys: Sequence[float],
+                        slit_fn: Any, window_fn: Any = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Pure (ROADMAP 2.461): the chord heads a sub-cut head candidate `cand` (page px) stands for -- `(reads, refusals)`.
+
+    `heads` = the cell's head boxes (page px, any reader: the read heads whose stems are tried), `seen` = every head box on the page
+    (a place one of them holds is that head's), `foreign` = other marks' confident boxes, `line_ys` = the staff's five lines AT this bar
+    (page px, measured locally). Each read: `step` (half spaces below the top line), `place`, `box` (the head's ink across, its step's
+    head height along), `value` ('filled' / 'hollow'), `extent_sp`, `stem`, `partner` (index in `heads`), `slit`. Each refusal: `step`,
+    `why`. One read per place."""
+    import numpy as np
+    from . import head_ink
+    from . import stem_end_heads as SEH
+    b = np.asarray(page_binary)
+    sp = float(space_px)
+    half = sp / 2.0
+    top, bot = float(line_ys[0]), float(line_ys[-1])
+    cx = (float(cand[0]) + float(cand[2])) / 2.0
+    ladder = step_ladder(b, line_ys, cx - 0.5 * sp, cx + 0.5 * sp, sp)
+    steps = sorted(k for k, y in ladder.items() if float(cand[1]) + 0.2 * sp <= y <= float(cand[3]) - 0.2 * sp)
+    reads: List[Dict[str, Any]] = []
+    refused: List[Dict[str, Any]] = []
+    for k in steps:
+        ys = ladder[k]
+        for pi, h in enumerate(heads):
+            hx, hy = (float(h[0]) + float(h[2])) / 2.0, (float(h[1]) + float(h[3])) / 2.0
+            if abs(hx - cx) > STEP_COLUMN_SPACES * sp or abs(hy - ys) > STEP_REACH_SPACES * sp or abs(hy - ys) < STEP_NEAR_SPACES * sp:
+                continue
+            st = SEH.stem_through(b, h, hy, ys, sp)
+            if st is None:
+                refused.append({"step": k, "why": "no_stem_joins_it"})
+                continue
+            sx = float(st["x"])
+            left = cx < sx
+            hw, hh = SEH.HEAD_WIDTH_SPACES * sp, SEH.HEAD_HEIGHT_SPACES * sp
+            pl = [sx - hw, ys - hh / 2.0, sx + 0.1 * sp, ys + hh / 2.0] if left else [sx - 0.1 * sp, ys - hh / 2.0, sx + hw, ys + hh / 2.0]
+            why = None
+            if _share(pl, cand) < STEP_IN_CANDIDATE_SHARE:
+                why = "not_the_candidates_place"
+            elif any(_share(pl, s) >= STEP_READ_HEAD_SHARE for s in seen):
+                why = "a_read_head"
+            elif any(f[0] <= (pl[0] + pl[2]) / 2.0 <= f[2] and f[1] <= ys <= f[3] for f in foreign):
+                why = "another_mark"
+            if why is not None:
+                refused.append({"step": k, "why": why})
+                continue
+            # where the head's ink is centred: the place's columns (the stem out), the read head's own step set aside
+            x0, x1 = int(round(pl[0])), int(round(pl[2]))
+            if left:
+                x1 = int(round(sx - 0.2 * sp))
+            else:
+                x0 = int(round(sx + 0.2 * sp))
+            rungs = [ladder[kk] for kk in ladder if kk % 2 == 0]
+            centre = _head_rows_centre(b, ys, x0, x1, h, sp, rungs)
+
+            if centre is None or min(ladder, key=lambda kk: abs(ladder[kk] - centre)) != k:
+                refused.append({"step": k, "why": "ink_centred_on_another_step"})
+                continue
+            got = head_ink.read_head_ink(b, pl, sp, [], slit_fn, window_fn)
+            if got is None or got.get("trimmed") is None:
+                refused.append({"step": k, "why": "no_head_ink"})
+                continue
+            if got.get("not_one_head") not in (None, "too_wide"):
+                refused.append({"step": k, "why": "not_one_head:" + str(got["not_one_head"])})
+                continue
+            tx0, ty0, tx1, ty1 = got["trimmed"]
+            cx0, cx1 = (tx0, min(tx1, sx + 0.1 * sp)) if left else (max(tx0, sx - 0.1 * sp), tx1)
+            w_sp, h_sp = (cx1 - cx0) / sp, (ty1 - ty0) / sp
+            value = head_ink.fill_from_slit(got.get("slit"))[0]
+            cy0, cy1 = int(round(ys - 0.25 * sp)), int(round(ys + 0.25 * sp))
+            cw = x1 - x0
+            core = b[cy0:cy1, x0 + int(0.2 * cw):x1 - int(0.2 * cw)] == 0
+            core_share = float(core.mean()) if core.size else 0.0
+            if w_sp < STEP_MIN_WIDTH_SPACES or w_sp > head_ink.MAX_WIDTH_SPACES or h_sp < head_ink.MIN_SPACES:
+                why = "not_a_head_wide"
+            elif value not in ("filled", "hollow"):
+                why = "fill_unread"
+            elif value == "filled" and (core_share < STEP_FILLED_CORE_MIN or w_sp < STEP_FILLED_MIN_WIDTH_SPACES):
+                why = "filled_not_a_head"
+            if why is not None:
+                refused.append({"step": k, "why": why, "extent_sp": [round(w_sp, 3), round(h_sp, 3)], "core": round(core_share, 3)})
+                continue
+            reads.append({"step": k, "place": pl, "box": [float(cx0), ys - hh / 2.0, float(cx1), ys + hh / 2.0], "value": value,
+                          "extent_sp": [round(w_sp, 3), round(h_sp, 3)], "core": round(core_share, 3), "slit": got.get("slit"),
+                          "stem": st, "partner": pi, "off_centre_sp": round(abs(centre - ys) / sp, 3)})
+            break
+    return one_head_per_place(reads, refused)
+
+
+def one_head_per_place(reads: Sequence[Dict[str, Any]], refused: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Pure: one head, one place -- of reads (one candidate's, or every candidate's in a bar) whose places overlap, the one whose ink is
+    centred nearest its step stands; the rest are refused `one_head_read_nearer_its_step`."""
+    kept: List[Dict[str, Any]] = []
+    for r in sorted(reads, key=lambda r: r["off_centre_sp"]):
+        if any(_share(r["place"], q["place"]) >= STEP_READ_HEAD_SHARE for q in kept):
+            refused.append({"step": r["step"], "why": "one_head_read_nearer_its_step"})
+            continue
+        kept.append(r)
+    return kept, refused

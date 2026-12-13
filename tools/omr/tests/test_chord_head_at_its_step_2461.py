@@ -1,0 +1,104 @@
+"""ROADMAP 2.461 -- a chord's half-seen second note is read at its staff step, on the stem of a note already read (STAGED GATHER,
+`OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF).
+
+Controls are REAL pixels of the Litolff plate (Beethoven 5/i, pp. 2-3, the 600 dpi page raster GATHER reads), cut around the mark
+(`fixtures/chord_head_at_step_2461.npz`, crop px): `cands` = the detector's own head candidates scored under the 0.25 cut there,
+`heads` = the head boxes the 20261210-night GATHER filed in that bar before this rescue, `target` = the mark.
+
+* 15 chord notes Sean's 2.454 never-boxed sheets name (out/print/2454-never-boxed/, key.json) -- each FAILS with the flag off (no head
+  box holds it, and the dyad rescue's own read of the detector's box refuses it) and PASSES on (one head read at the mark);
+* 16 NEVER cases beside a read head's stem that the step read must not take (our look at the print): a beam, a tremolo slash, a staff
+  line, blank paper between stems and heads, a C clef's bars, the flats of a key change.
+"""
+import json
+import os
+import pathlib
+
+import numpy as np
+import pytest
+
+from tools.omr.staged import dyad_head_rescue as DHR
+from tools.omr.staged.gather import head_interior_white, notehead_ink_under
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "chord_head_at_step_2461.npz"
+
+
+def _cases():
+    z = np.load(FIX)
+    meta = json.loads(str(z["meta"]))
+    return [(m, z[m["name"]]) for m in meta]
+
+
+CASES = _cases()
+REAL = [c for c in CASES if c[0]["kind"] == "real"]
+NEVER = [c for c in CASES if c[0]["kind"] == "never"]
+
+
+def _reads(m, b):
+    """As `gather_chord_heads_at_step` does in one bar: every candidate read, then one head per place."""
+    seen = [list(h) for h in m["seen"]]
+    out = []
+    for cb in m["cands"]:
+        reads, _ref = DHR.chord_heads_at_step(b, cb, m["heads"], seen, m["foreign"], m["space"], m["line_ys"],
+                                              head_interior_white, notehead_ink_under)
+        out.extend(reads)
+    return DHR.one_head_per_place(out, [])[0]
+
+
+def _at(m, reads):
+    tx, ty = m["target"]
+    sp = m["space"]
+    return [r for r in reads if r["box"][0] - 0.3 * sp <= tx <= r["box"][2] + 0.3 * sp and r["box"][1] - 0.2 * sp <= ty <= r["box"][3] + 0.2 * sp]
+
+
+def test_fixture_counts():
+    assert len(REAL) == 15 and len(NEVER) == 16
+
+
+@pytest.mark.parametrize("m,b", REAL, ids=[c[0]["name"] for c in REAL])
+def test_chord_note_fails_off_passes_on(m, b):
+    tx, ty = m["target"]
+    # OFF: no head box holds the mark (the dyad rescue's own read of the detector's box refused it on the night record)
+    assert not [h for h in m["heads"] if h[0] <= tx <= h[2] and h[1] <= ty <= h[3]], m["words"]
+    # ON: exactly one head read at the mark, at a staff step, filled or hollow by its own ink
+    at = _at(m, _reads(m, b))
+    assert len(at) == 1, (m["words"], [(r["step"], r["value"]) for r in at])
+    assert at[0]["value"] in ("filled", "hollow")
+
+
+@pytest.mark.parametrize("m,b", NEVER, ids=[c[0]["name"] for c in NEVER])
+def test_never_a_head(m, b):
+    assert not _at(m, _reads(m, b)), m["words"]
+
+
+def test_hollow_and_black_read_by_their_own_ink():
+    vals = {m["name"]: [r["value"] for r in _at(m, _reads(m, b))] for m, b in REAL}
+    assert vals["n0"] == ["filled"] and vals["n2"] == ["filled"] and vals["n1b"] == ["filled"]
+    assert vals["n6"] == ["hollow"] and vals["n12a"] == ["hollow"] and vals["n5"] == ["hollow"]
+
+
+def test_flag_default_off(monkeypatch):
+    monkeypatch.delenv(DHR.STEP_ENV, raising=False)
+    assert not DHR.step_enabled()
+    monkeypatch.setenv(DHR.STEP_ENV, "1")
+    assert DHR.step_enabled()
+
+
+def test_far_head_needs_its_ledger_lines():
+    """n4 (Flutes bar 48, lower D above two ledger lines) is read, at the step its ledgers give (Litolff's ledgers stand wider than its
+    staff spaces); with those two ledger rows erased beside the head it is refused, never placed by the staff's spacing alone."""
+    m, b = next(c for c in REAL if c[0]["name"] == "n4")
+    sp = m["space"]
+    tx = m["target"][0]
+    ladder = DHR.step_ladder(b, m["line_ys"], tx - 0.5 * sp, tx + 0.5 * sp, sp)
+    assert -2 in ladder and -4 in ladder
+    at = _at(m, _reads(m, b))
+    assert len(at) == 1 and at[0]["step"] == -5
+    b2 = b.copy()
+    for k in (-2, -4):
+        y = ladder[k]
+        for yy in range(int(round(y - 0.2 * sp)), int(round(y + 0.2 * sp)) + 1):
+            for xx in list(range(int(tx - 2.5 * sp), int(tx - 0.7 * sp))) + list(range(int(tx + 0.9 * sp), int(tx + 2.5 * sp))):
+                if 0 <= xx < b2.shape[1]:
+                    b2[yy, xx] = 255
+    assert not _at(m, _reads(m, b2))
