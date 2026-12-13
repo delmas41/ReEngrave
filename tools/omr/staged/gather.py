@@ -1672,6 +1672,142 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             n_filed += 1
         if progress:
             print(f"  gather dyad heads {cell_key}: {n_filed} box(es) of {len(kept)} candidate(s)")
+    # ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF): the candidates this rescue could not read in the detector's box are
+    # read again at their staff step on a read head's stem. AFTER the rescue above (its boxes count as read), same cells, same re-run.
+    if DHR.step_enabled():
+        gather_chord_heads_at_step(log, cells, local, detections, detector=detector, imgsz=imgsz, progress=progress, pws=pws)
+
+
+def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
+                               detector: Any = None, imgsz: Optional[int] = None, progress: bool = False, pws: Any = None) -> None:
+    """ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF; `gather_dyad_head_rescue` calls it). STAGED GATHER; decides nothing.
+
+    A chord's half-seen other note: every head-class candidate the detector scored below the production cut (the dyad rescue's own
+    shared re-run, `dyad_head_rescue.FLOOR`) that no head box of its cell already holds at its own step is read again WHERE THE HEAD
+    MUST BE -- at each staff step its box covers, beside the stem it shares BY INK with a head of the cell already read, its ink measured
+    in that head's place (`dyad_head_rescue.chord_heads_at_step` holds the rule). Each read is APPENDED to the cell's `detections` under
+    `READERS.RESCUE_STEM_HEAD` (`source` `dyad_head_rescue`, `read_as` `chord_head_at_its_step`, so ADJUDICATE treats it as the dyad
+    rescue's: GUESSED, refused where a later claim holds its ink); every refusal is filed as an abstention with why (`dyad_step:...`).
+    Production boxes and every glyph index already filed are unchanged."""
+    from . import dyad_head_rescue as DHR
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    if detector is None:
+        return
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None:
+        return
+    for p in sorted({c.page_index for c in cells or ()}):
+        home_of = _staff_home_finder(pws, cells, local, p)
+        seen: List[Sequence[float]] = []
+        for c2 in cells:
+            k2 = local.get(c2.staff_index)
+            if c2.page_index != p or k2 is None:
+                continue
+            for d2 in detections.get(R.cell(p, k2[0], k2[1], c2.measure_index).to_key()) or ():
+                if SEH.is_head(d2.smufl_name):
+                    pb = _page_box(c2, d2)
+                    if pb is not None:
+                        seen.append(pb)
+        for c in cells:
+            key = local.get(c.staff_index)
+            bbox = getattr(c, "bbox_page_px", None)
+            up = getattr(c, "upscale_factor", None)
+            grid = _cell_grid(c)
+            lines_c = list(getattr(c, "staff_line_ys_canonical", None) or ())
+            if c.page_index != p or key is None or grid is None or not bbox or not up or len(lines_c) < 2:
+                continue
+            sys_idx, st_idx = key
+            cell_sub = R.cell(p, sys_idx, st_idx, c.measure_index)
+            cell_key = cell_sub.to_key()
+            frame = frame_cell(c.measure_index)
+            existing = list(detections.get(cell_key) or [])
+            heads_c = [pb for pb in (_page_box(c, d) for d in existing if SEH.is_head(d.smufl_name)) if pb is not None]
+            if not heads_c:
+                continue
+            up = float(up)
+            space = 2.0 * grid[1]
+            sp_page = space / up
+            line_ys = [bbox[1] + y / up for y in lines_c]
+            foreign = [pb for pb in (_page_box(c, d) for d in existing
+                                     if str(d.smufl_name).startswith(SEH._OTHER_FAMILY_PREFIXES)
+                                     and not str(d.smufl_name).startswith(SEH.BLOCK_RESTS) and float(d.confidence) >= SEH.CLAIM_FLOOR)
+                       if pb is not None]
+            header = [pb for pb in (_page_box(c, d) for d in existing
+                                    if str(d.smufl_name).lower().startswith(DHR.HEADER_PREFIXES) and float(d.confidence) >= SEH.CLAIM_FLOOR)
+                      if pb is not None] if c.measure_index == 0 else []
+            header_right = max((pb[2] for pb in header), default=None)
+            rerun = _rescue_detect(detector, c, DHR.FLOOR, imgsz)
+            sub_cut = sorted((d for d in rerun if SEH.is_head(d.smufl_name) and not str(d.smufl_name).startswith("noteheadWhole")
+                              and float(d.confidence) < DHR.CUT), key=lambda d: -float(d.confidence))
+            lst = detections.get(cell_key)
+            if lst is None:
+                lst = []
+                detections[cell_key] = lst
+            n_filed = 0
+            cell_reads: List[Dict[str, Any]] = []
+            for d in sub_cut:
+                cb = _page_box(c, d)
+                if cb is None:
+                    continue
+                ccy = (cb[1] + cb[3]) / 2.0
+                # a candidate a head box already holds at its own step is that head, boxed again
+                if any(SEH.same_ink(cb, h) and abs(ccy - (h[1] + h[3]) / 2.0) < DHR.STEP_NEAR_SPACES * sp_page for h in heads_c):
+                    continue
+                reads, refused = DHR.chord_heads_at_step(page_binary, cb, heads_c, seen, foreign, sp_page, line_ys,
+                                                         head_interior_white, notehead_ink_under, bar_span=(bbox[0], bbox[2]),
+                                                         header_right=header_right)
+                for rf in refused:
+                    log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                why="dyad_step:" + str(rf["why"]), step=rf["step"], candidate_class=d.smufl_name, score=float(d.confidence),
+                                box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical])
+                for rd in reads:
+                    rd["candidate"] = d
+                cell_reads.extend(reads)
+            # one head, one place, across every candidate of the bar
+            dropped: List[Dict[str, Any]] = []
+            cell_reads, dropped = DHR.one_head_per_place(cell_reads, dropped)
+            for rf in dropped:
+                log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                            why="dyad_step:" + str(rf["why"]), step=rf["step"])
+            for rd in cell_reads:
+                d = rd["candidate"]
+                bx0, by0, bx1, by1 = rd["box"]
+                if home_of((bx0 + bx1) / 2.0, (by0 + by1) / 2.0, c) is not None:
+                    log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                why="dyad_step:on_another_staff", step=rd["step"], candidate_class=d.smufl_name,
+                                score=float(d.confidence))
+                    continue
+                cx0, cy0, cx1, cy1 = (bx0 - bbox[0]) * up, (by0 - bbox[1]) * up, (bx1 - bbox[0]) * up, (by1 - bbox[1]) * up
+                name = SEH.ink_head_class(rd["value"], (cy0 + cy1) / 2.0, grid[0], grid[1])
+                nd = SymbolDetection(cell=c, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
+                                     y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
+                                     height_canonical=int(round(cy1 - cy0)), confidence=float(d.confidence))
+                g = R.glyph(p, sys_idx, st_idx, c.measure_index, len(lst))
+                partner = heads_c[rd["partner"]]
+                box_detail: Dict[str, Any] = {
+                    "category": "notehead", "source": "dyad_head_rescue", "read_as": DHR.STEP_SOURCE_READ,
+                    "read_from": str(d.smufl_name), "detector_score": float(d.confidence),
+                    "detector_box_canonical": [d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                    "partner_bbox_page_px": [float(v) for v in partner], "step": rd["step"], "stem_page": rd["stem"],
+                    "ink_fill": rd["value"], "ink_extent_sp": rd["extent_sp"], "ink_core": rd["core"], "slit": rd["slit"],
+                    "off_centre_sp": rd["off_centre_sp"]}
+                page_box = _page_box(c, nd)
+                if page_box is not None:
+                    px0, py0, px1, py1 = page_box
+                    box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0,
+                                      y_center_page=(py0 + py1) / 2.0)
+                    seen.append(page_box)
+                log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                            reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+                log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                            score=float(nd.confidence))
+                log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                            score=float(nd.confidence))
+                lst.append(nd)
+                n_filed += 1
+            if progress and n_filed:
+                print(f"  gather chord heads at their step {cell_key}: {n_filed} box(es)")
 
 
 def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
