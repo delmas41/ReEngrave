@@ -9,7 +9,8 @@ Controls are REAL pixels of the Litolff plate (Beethoven 5/i, pp. 2-3, the 600 d
   box holds it, and the dyad rescue's own read of the detector's box refuses it) and PASSES on (one head read at the mark);
 * 18 NEVER cases beside a read head's stem that the step read must not take (our look at the print): a beam, a tremolo slash, a staff
   line, blank paper between stems and heads, a C clef's bars, the flats of a key change; and two Brahms sharps (pp. 6, 11) beside a
-  head, the detector boxing a sharp's lower half as a head (the 2.461 census).
+  head, the detector boxing a sharp's lower half as a head (the 2.461 census); and one half note on Litolff p1 that Sean judged
+  right, boxed by the detector over its upper half (the 2.461 lane read moved it right->narrowed before the a-third rule).
 """
 import json
 import os
@@ -53,7 +54,7 @@ def _at(m, reads):
 
 
 def test_fixture_counts():
-    assert len(REAL) == 15 and len(NEVER) == 18
+    assert len(REAL) == 15 and len(NEVER) == 19
 
 
 def test_sharp_control_can_fail(monkeypatch):
@@ -138,3 +139,10 @@ def test_never_on_the_barline_or_before_the_header():
     assert not reads(bar_span=(sx - 0.2 * m["space"], sx + 6 * m["space"]))
     assert not reads(header_right=m["target"][0] + 2 * m["space"])
     assert len(reads(header_right=m["target"][0] - 3 * m["space"])) == 1
+
+
+def test_one_head_boxed_by_half_control_can_fail(monkeypatch):
+    """Without the a-third-or-more rule the Litolff p1 half note IS read a second time below its own box."""
+    monkeypatch.setattr(DHR, "STEP_SAME_SIDE_MIN_SPACES", 0.0)
+    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p1_one_half_note")
+    assert _at(m, _reads(m, b))

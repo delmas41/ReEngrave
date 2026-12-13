@@ -168,7 +168,7 @@ def is_dyad(detail: Optional[Dict[str, Any]]) -> bool:
 # flat's bowl, a slash: narrower than a head), or a far head without its ledger lines (page-facts: the ledger lines name a far head).
 # Never where a thin upright runs through the place from above to below it (an accidental's other stroke; a head has one stem).
 # A hollow read's enclosed white leans as a half note's does (2.444's test): never a sharp's, natural's or clef's upright white.
-# Never on a barline taken for a stem, across the stem from its mate (a second there stands exactly where an accidental's upright does:
+# Never nearer its mate than a third on the mate's side (the mate's own ink, boxed by half). Never on a barline taken for a stem, across the stem from its mate (a second there stands exactly where an accidental's upright does:
 # this rule reads same-side chord notes only), or before the clef/key/meter in a system's first bar.
 # Every later claim (arcs, words, clef/key, barlines) still refuses it at ADJUDICATE, as for this module's own rescue (`is_dyad`).
 #
@@ -201,6 +201,9 @@ STEP_CENTRE_WINDOW_SPACES = 0.75
 #: a stroke this close (spaces) to the bar's own barline is the barline itself, never a stem (ours: a Litolff bar's first stem stands
 #: 0.6 sp or more from its barline)
 STEP_BARLINE_SPACES = 0.35
+#: on the mate's side of the stem the other head stands a third (a space) or more from the mate's centre (ours: real thirds 0.94-1.52 sp
+#: on Litolff p2/p3; one head boxed half and read again below its box 0.75 sp)
+STEP_SAME_SIDE_MIN_SPACES = 0.85
 #: an accidental's upright through a place: no wider than this (spaces), reaching this far (spaces) past the head's height each way
 #: (ours: Brahms p6/p11 sharps; a stack of chord heads is a head wide)
 STEP_UPRIGHT_MAX_SPACES = 0.35
@@ -387,6 +390,11 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
             sx = float(st["x"])
             left = cx < sx
             partner_left = hx < sx
+            if left == partner_left and abs(hy - ys) < STEP_SAME_SIDE_MIN_SPACES * sp:
+                # on the mate's own side a chord's other head stands a third or more off (a space): nearer is the read head's own
+                # ink, boxed by the detector over half of it (Litolff p1, a half note Sean judged, ours: 0.75 sp; real thirds 0.94+)
+                refused.append({"step": k, "why": "the_read_heads_own_ink"})
+                continue
             if left != partner_left:
                 # across the stem from its mate a head stands only a second off (page-facts: higher note right of the stem, a
                 # second) -- exactly where an accidental's upright stands beside a head read as its stem (Brahms p6/p11, ours): this
