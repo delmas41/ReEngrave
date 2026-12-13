@@ -53,6 +53,7 @@ def _before_r11(monkeypatch):
     monkeypatch.setattr(CP, "C_PAIR_MIN_WIDTH_SPACES", 99.0)
     monkeypatch.setattr(CP, "_own_past_ink", _raw_past_ink)
     monkeypatch.setattr(CP, "F_NEVER_C_REACH_SPACES", 0.5)
+    monkeypatch.setenv(CP.ENV_FROM_INK, "0")      # 2.453 now ON reads this tenor clef itself; this control checks r11 alone
 
 
 def _read(name):

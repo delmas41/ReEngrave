@@ -146,6 +146,23 @@ def carry_enabled() -> bool:
     return os.environ.get(ENV_CARRY, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+ENV_FROM_INK = "OMR_CLEF_CHANGE_FROM_INK"
+
+
+def from_ink_enabled() -> bool:
+    """`OMR_CLEF_CHANGE_FROM_INK` (ROADMAP 2.453), default ON (landed 2026-12-12, Sean "Land clef reader"; deny-list: unset = ON, 0/false/no/off/empty disables). A CLEF CHANGED MID-LINE IS READ FROM ITS OWN INK,
+    as a musician reads it, wherever the detector drew no box or a box whose one test came out near its cut:
+      * an F clef is a body (a ball on the fourth line curling right and down) AND two dots, one in each space either side of that line,
+        just right of the body -- the page's own F body laid over the ink with its dots where that body puts them (`f_joint_scan` /
+        `f_joint_read`), never over a stem (a note's upright stroke through the body), never a G's or a C's ink;
+      * a C clef is two bars side by side, the same height: where the thick bar has its thin twin, ink past the staff in its columns is
+        another mark's, never a treble clef's curl or tail (`c_bars`);
+      * a small treble clef inside a line runs past the staff above and below by its own ink and curls round line 2 (`read_g`).
+    CONVENTION ASSUMED: these are the shapes of the printed clefs (SMuFL; Breitkopf prints changes smaller). WHAT WOULD FALSIFY IT: a
+    chord, dotted note or word fused into a clef-like blob that passes the body AND both dots with no stem. NOT CONFIRMED by Sean."""
+    return os.environ.get(ENV_FROM_INK, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
 ENV_STRONG_STOP = "OMR_CLEF_CARRY_STRONG_STOP"
 #: the `why` of a candidate that is a detector `clef*` box too small to be a clef-sized claim and NOTHING else (no body template score, no
 #: clef-sized box failing a later shape test): `gather` files it for a clef the detector boxed small (Litolff Vc bar 411).
@@ -256,7 +273,8 @@ F_DOT_MIN_FILL = 0.7
 F_DOT_SPACE_MIDDLE = (0.25, 0.75)
 
 
-def f_dot_places(ink: np.ndarray, box: Sequence[float], lines: Sequence[float], sp: float) -> Dict[str, Any]:
+def f_dot_places(ink: np.ndarray, box: Sequence[float], lines: Sequence[float], sp: float,
+                 search: Sequence[float] = F_DOT_SEARCH_SPACES) -> Dict[str, Any]:
     """ROADMAP 2.324 r2 (a musician's look at an F clef's dots): dot ink at BOTH places -- half a space above and half a space below the
     clef's line 4, at one x just right of its body -- whatever that ink touches. {passed, x, upper, lower}: the best x (both fills' smaller
     one largest) and its two fills. NEVER an F clef with no ink at either place: both fills must reach `F_DOT_MIN_FILL`."""
@@ -264,8 +282,8 @@ def f_dot_places(ink: np.ndarray, box: Sequence[float], lines: Sequence[float], 
     ll = [float(v) for v in lines]
     line4 = ll[1]
     half = max(1, int(round(F_DOT_SQUARE_SPACES * sp / 2.0)))
-    xa = max(0, int(float(box[2]) + F_DOT_SEARCH_SPACES[0] * sp) - half)
-    xb = min(W, int(float(box[2]) + F_DOT_SEARCH_SPACES[1] * sp) + half + 1)
+    xa = max(0, int(float(box[2]) + float(search[0]) * sp) - half)
+    xb = min(W, int(float(box[2]) + float(search[1]) * sp) + half + 1)
     ya, yb = max(0, int(ll[0] - sp)), min(H, int(ll[2] + sp))
     out: Dict[str, Any] = {"passed": False, "x": None, "upper": 0.0, "lower": 0.0}
     if xb - xa < 2 * half + 1 or yb - ya < 3:
@@ -381,6 +399,9 @@ def read_mid_f(name: str, box: Sequence[float], ink: np.ndarray, lines: Sequence
 #: (tile 10) 1, stem (tile 1) 0; the 788 hollow heads of the nine touched pages looked at as a clef's place: 2 reach 2 with ink past
 #: the staff (one is the treble clef of Litolff p6 s1 staff 0 itself, one an 'ff' under a ledger note). C clefs' bowls reach 2 too --
 #: the C clef's own bar is read first. The band and the area are cuts on two plates; the count of 2 is the shape.
+#: ROADMAP 2.453: a small treble clef's own ink runs at least this far past the top line AND past the bottom line (staff spaces); the
+#: curl round line 2 is the shape witness beside it. MEASURED: Brahms p26 s1 staff 5's horn clef 0.44 above / 1.16 below
+G_OWN_PAST_MIN_SPACES = 0.3
 G_CURL_BAND_SPACES = 0.3
 G_CURL_MIN_SPACES2 = 0.05
 G_CURL_MIN_REGIONS = 2
@@ -557,6 +578,14 @@ def read_g(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: 
     if any(v >= G_HEAD_INK_SHARE for v in hin):
         # round 5b: never a G clef over a notehead (Sean's r5 tile 1 "just a stem", tile 10 "2 half notes in a chord")
         return dict(out, passed=False, why="g_over_a_notehead")         # a second witness (r5b); the curl refuses Sean's tiles alone
+    if not gw["passed"] and from_ink_enabled() and gw["why"] == "g_no_ink_past_the_staff" and curl >= G_CURL_MIN_REGIONS:
+        # ROADMAP 2.453 (cause 4, Brahms p26 s1 staff 5, a horn's treble clef printed small inside the line): its loop stands only 0.44
+        # space above the top line, short of the full-size band `G_BOX_ABOVE_SPACES` starts at. A treble clef runs past the staff above
+        # AND below by ITS OWN INK (the glyph's piece, `glyph_piece`) and curls round line 2 -- both seen, it is no "no ink past the staff"
+        past_up, past_dn = (float(lines[0]) - pc["box"][1]) / sp, (pc["box"][3] - float(lines[-1])) / sp
+        out["own_past_spaces"] = [round(past_up, 3), round(past_dn, 3)]
+        if min(past_up, past_dn) >= G_OWN_PAST_MIN_SPACES:
+            gw = dict(gw, passed=True, why=None)
     if not gw["passed"]:
         return dict(out, passed=False, why=gw["why"])
     if curl < G_CURL_MIN_REGIONS and not box_witness:
@@ -734,7 +763,7 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int)
                                 "bar_width_spaces": round(w, 3), "bar_run_spaces": round((y_bot - y_top) / sp, 3)}
         why = None
         thin_beside = None
-        if w < C_BAR_MIN_WIDTH_SPACES:
+        if w < C_BAR_MIN_WIDTH_SPACES or from_ink_enabled():
             # 2.324 r2: the bar is thick COMPARED WITH THE THIN LINE BESIDE IT (the C clef's own thin bar, just right of it), not with a
             # figure from one plate -- Breitkopf's C clef bar is 0.43 sp, under Litolff's 0.45 cut, and still ~3x its thin companion
             m = k
@@ -809,6 +838,14 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int)
                 cand["middle_y"] = round(float(yt + axis), 1)
                 cand["symmetry"] = round(float(sym), 3)
             cand["g_shape"] = g_shape
+            if g_shape and from_ink_enabled() and same_height and thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES \
+                    and w >= C_PAIR_THICK_RATIO * thin_beside:
+                # ROADMAP 2.453 (cause 3, Brahms p3 s0 staves 3 and 12 bars 47-48: "piu f" under a tenor clef, the next chord's stem fused
+                # to its bowls): A C CLEF IS TWO BARS SIDE BY SIDE, THE SAME HEIGHT; A TREBLE CLEF HAS ONE SPINE. Where the thick bar has its
+                # thin twin beside it, the ink past the staff in its columns is another mark's (a word under it, a note touching the bowls),
+                # never a treble clef's curl or tail. The bowls still decide below.
+                cand["g_shape_is_another_marks"] = True
+                g_shape = False
             if g_shape:
                 why = "g_clef_shape"
             elif min(fu, fl) < C_BOWL_MIN_FILL:
@@ -1406,6 +1443,15 @@ def f_templates(ink: np.ndarray, staves: Sequence[Tuple[Sequence[float], float, 
                 continue
             t = f_template(ink, lines, sp, body, dl)
             if t is not None:
+                # ROADMAP 2.453: the WHOLE clef as well -- its body and its two dots, lines cleared, from the body's left edge to the dots'
+                # right edge -- so a fit lays the body and its dots together (`f_joint_prepare`); the body-only mask above is unchanged
+                ll2 = local_lines(ink, lines, sp, body[0])
+                x0, y0, x1, y1 = int(body[0]), int(body[1]), int(round(float(got["dots_right"]))), int(round(body[3]))
+                if x1 - x0 >= 3 and y1 - y0 >= 3:
+                    half = max(1, int(round(BOWL_LINE_HALF_SPACES * sp)))
+                    t["whole"] = _without_lines(ink[y0:y1, x0:x1], [int(round(l)) - y0 for l in ll2], half)
+                    t["whole_dot_left"] = (dl - float(x0)) / sp
+                    t["body_width"] = (float(body[2]) - float(x0)) / sp
                 out.append(t)
     return out
 
@@ -1439,6 +1485,182 @@ def f_nobox(ink: np.ndarray, lines: Sequence[float], sp: float, x0: float, x1: f
         area = nobox_area(b, p, left, sp)
         out.append({"pair": p, "match": m, "read": m["score"] >= F_TEMPLATE_READ_SCORE, "area": area})
     return out
+
+
+# --------------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.453: an F clef read from its own ink -- the body and its dots fitted together (`OMR_CLEF_CHANGE_FROM_INK`)
+# --------------------------------------------------------------------------------------------------------------------------------------
+#: the page's own F body is laid at these sizes (Breitkopf prints a change at 0.7-0.8 of its start-of-staff clef) ...
+F_JOINT_SCALES = (0.7, 0.8, 0.9, 1.0)
+#: ... up or down this far (staff spaces) from where its own fourth line puts it
+F_JOINT_SHIFT_SPACES = 0.25
+#: the body's PAPER: inside the body's outline (its convex hull) and further than this (staff spaces) from its ink -- the paper inside
+#: the curl and under the ball. A mark touching the clef from outside (a rest's tail, the next note's head) lies mostly outside it
+F_JOINT_NEAR_SPACES = 0.2
+#: the fit's score is the share of the clef's ink (body and dots) the page has there, less the share of its paper the page inks. A place
+#: below this is no F clef; at or above it, with both dots and no stem, a STRONG candidate (the clef in force stops; INFER guesses bass)
+F_JOINT_CANDIDATE_SCORE = 0.62
+#: ... and READ (written plain) at this score with both dots at `F_JOINT_DOT_PLAIN_COVER`. MEASURED (lane 2.453, every staff of Brahms
+#: pp. 0-26 and Litolff pp. 1-16 right of the header, the page's own templates, raw page ink): real F clefs not yet read 0.674-0.809
+#: (the seven Brahms misses, two Brahms end-of-line clefs), F changes already claimed 0.62-1.0; every place that is no clef and passes
+#: the stem and dot nevers <= 0.583 on Brahms, <= 0.61 on Litolff (a dotted half note by a flat, a notehead and its dot). Cuts on two
+#: plates (CLAUDE s4): the read margin above the highest non-clef is 0.04
+F_JOINT_READ_SCORE = 0.65
+#: an F clef has NO STEM: no upright stroke longer than this (staff spaces, the raw ink, lines and all) runs down any column of its
+#: body. MEASURED on Brahms pp. 2-26: the real clefs' longest run 1.4-2.6, a note's stem through a body-like chord 3.0 and more
+F_NO_STEM_SPACES = 2.9
+
+
+def f_joint_prepare(templates: Sequence[Dict[str, Any]], sp: float) -> List[Dict[str, Any]]:
+    """The page's own F bodies (`f_templates`) at this staff's size, each at the `F_JOINT_SCALES`: {mask, paper, w, h, dx, dy, scale}."""
+    import cv2
+    out: List[Dict[str, Any]] = []
+    for t in templates:
+        if t.get("whole") is None:
+            continue
+        for s in F_JOINT_SCALES:
+            k = s * sp / t["sp"]
+            th, tw = max(3, int(round(t["whole"].shape[0] * k))), max(3, int(round(t["whole"].shape[1] * k)))
+            tm = cv2.resize(t["whole"].astype(np.uint8), (tw, th), interpolation=cv2.INTER_NEAREST)
+            if tm.sum() == 0:
+                continue
+            cs, _h = cv2.findContours(tm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            hull = np.zeros_like(tm)
+            cv2.fillPoly(hull, [cv2.convexHull(np.vstack(cs))], 1)
+            r = max(3, int(round(F_JOINT_NEAR_SPACES * sp)) | 1)
+            near = cv2.dilate(tm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
+            out.append({"mask": tm.astype(np.float32), "paper": ((hull > 0) & (near == 0)).astype(np.float32), "w": tw, "h": th,
+                        "dot_off": float(t["whole_dot_left"]) * s * sp, "body_w": float(t["body_width"]) * s * sp,
+                        "dy": float(t["dy_line"]) * s * sp, "scale": s})
+    return out
+
+
+def f_joint_scan(ink: np.ndarray, lines: Sequence[float], sp: float, x0: float, x1: float,
+                 prepared: Sequence[Dict[str, Any]], *, min_score: float = F_JOINT_CANDIDATE_SCORE) -> List[Dict[str, Any]]:
+    """The page's own F body slid along one staff between page columns x0..x1 (staff lines cleared at the lines measured locally, every
+    `F_SCAN_WINDOW_SPACES`), its top placed against the fourth line as its own clef stands (+- `F_JOINT_SHIFT_SPACES`). Every local best
+    at `min_score` or more: {x, score, cover, paper_ink, scale, box (the body, page px), dot_x (where its dots begin)}. Measures."""
+    import cv2
+    H, W = ink.shape
+    xa, xb = max(0, int(x0)), min(W, int(x1))
+    if xb - xa < 3 or not prepared:
+        return []
+    wmax = max(t["w"] for t in prepared)
+    half = max(1, int(round(BOWL_LINE_HALF_SPACES * sp)))
+    sh = int(round(F_JOINT_SHIFT_SPACES * sp))
+    n = xb - xa
+    best = np.full(n, -1.0, np.float32)
+    arg: List[Optional[Tuple[Dict[str, Any], int, float, float]]] = [None] * n
+    step = max(4, int(round(F_SCAN_WINDOW_SPACES * sp)))
+    for c0 in range(xa, xb, step):
+        c1 = min(xb, c0 + step)
+        ll = local_lines(ink, lines, sp, (c0 + c1) / 2.0)
+        y0, y1 = max(0, int(ll[0] - 2 * sp)), min(H, int(ll[4] + 2 * sp))
+        w1 = min(W, c1 + wmax)
+        band = ink[y0:y1, c0:w1].copy()
+        for L in ll:
+            r = int(round(L)) - y0
+            band[max(0, r - half):r + half + 1, :] = False
+        band = band.astype(np.float32)
+        for t in prepared:
+            if t["w"] >= band.shape[1] or t["h"] >= band.shape[0]:
+                continue
+            cov = cv2.matchTemplate(band, t["mask"], cv2.TM_CCORR) / float(t["mask"].sum())
+            pin = cv2.matchTemplate(band, t["paper"], cv2.TM_CCORR) / max(1.0, float(t["paper"].sum()))
+            sc = cov - pin
+            yc = int(round(ll[1] + t["dy"])) - y0
+            r0, r1 = max(0, yc - sh), min(sc.shape[0], yc + sh + 1)
+            if r1 <= r0:
+                continue
+            sub = sc[r0:r1, : c1 - c0]
+            m, am = sub.max(axis=0), sub.argmax(axis=0)
+            for j in np.flatnonzero(m > best[c0 - xa:c0 - xa + len(m)]):
+                best[c0 - xa + j] = m[j]
+                arg[c0 - xa + j] = (t, int(r0 + am[j] + y0), float(cov[r0 + am[j], j]), float(pin[r0 + am[j], j]))
+    out: List[Dict[str, Any]] = []
+    w = max(2, int(0.8 * sp))
+    for i in range(n):
+        if best[i] < min_score or arg[i] is None:
+            continue
+        lo, hi = max(0, i - w), min(n, i + w + 1)
+        if best[i] < best[lo:hi].max() or any(abs(o["x"] - (xa + i)) <= w for o in out):
+            continue
+        t, y, cov, pin = arg[i]
+        out.append({"x": float(xa + i), "score": round(float(best[i]), 3), "cover": round(cov, 3), "paper_ink": round(pin, 3),
+                    "scale": t["scale"], "box": [float(xa + i), float(y), float(xa + i + t["w"]), float(y + t["h"])],
+                    "body_right": float(xa + i + t["body_w"]), "dot_x": float(xa + i + t["dot_off"]), "tmpl": t})
+    return out
+
+
+def f_joint_read(ink: np.ndarray, lines: Sequence[float], sp: float, fit: Dict[str, Any]) -> Dict[str, Any]:
+    """ROADMAP 2.453: an F clef at a body fit (`f_joint_scan`), read as a musician reads it -- the body AND its two dots together:
+      * BOTH dots on the page where the body puts them, each its own share of ink (`f_joint_dot_cover`, `F_JOINT_DOT_COVER`);
+      * NEVER over a stem: no upright stroke longer than `F_NO_STEM_SPACES` runs down a column of the body (a chord's or a dotted note's
+        heads fill the body and the dot places, their stem does not belong to an F clef);
+      * never a G clef's ink (past the staff above AND below: `g_witness`), never on a C clef's two bars (`c_bars`).
+    {passed, plain, why, dots, longest_upright, ...}: READ (plain) at `F_JOINT_READ_SCORE` with both dots at `F_JOINT_DOT_PLAIN_COVER`, else a
+    possible clef (passed, not plain)."""
+    b = [float(v) for v in fit["box"]]
+    ll = local_lines(ink, lines, sp, b[0])
+    out: Dict[str, Any] = {"family": "F", "cls": None, "kind": None, "line": None, "residual": None, "plain": False,
+                           "body": b, "body_score": fit["score"], "cover": fit["cover"], "paper_ink": fit["paper_ink"], "scale": fit["scale"]}
+    H, W = ink.shape
+    ya, yb = max(0, int(ll[0] - 1.5 * sp)), min(H, int(ll[4] + 1.5 * sp))
+    up = max((_longest_run(ink[ya:yb, c])[0] for c in range(max(0, int(b[0])), min(W, int(round(fit["body_right"]))))), default=0) / sp
+    out["longest_upright"] = round(up, 3)
+    if up > F_NO_STEM_SPACES:
+        return dict(out, passed=False, why="f_body_on_a_stem")
+    body = [b[0], b[1], float(fit["body_right"]), b[3]]
+    if g_witness(ink, body, ll, sp)["passed"]:
+        return dict(out, passed=False, why="f_box_ink_past_the_staff_like_a_g")
+    if any(c["passed"] for c in c_bars(ink, ll, sp, b[0] - F_NEVER_C_REACH_SPACES * sp, body[2])):
+        return dict(out, passed=False, why="f_box_on_a_c_bar")
+    dc = f_joint_dot_cover(ink, ll, sp, fit)
+    out["dots"] = dc
+    if dc["upper"] < F_JOINT_DOT_COVER or dc["lower"] < F_JOINT_DOT_COVER:
+        return dict(out, passed=False, why="f_no_dot_ink_in_both_spaces")
+    out["dots_right"] = b[2]
+    plain = fit["score"] >= F_JOINT_READ_SCORE and min(dc["upper"], dc["lower"]) >= F_JOINT_DOT_PLAIN_COVER
+    return dict(out, passed=True, plain=bool(plain), why=None, kind="bass", line=4, witness="f_body_and_dots")
+
+
+#: each of the clef's two dots, as its own page template lays them: at least this share of the dot's ink is on the page there (a
+#: possible clef), and this share for a READ
+F_JOINT_DOT_COVER = 0.6
+#: ... each dot may stand this far (staff spaces) from where the body puts it (a change's dots are set a little closer or further)
+F_JOINT_DOT_SHIFT_SPACES = 0.15
+F_JOINT_DOT_PLAIN_COVER = 0.8
+
+
+def f_joint_dot_cover(ink: np.ndarray, ll: Sequence[float], sp: float, fit: Dict[str, Any]) -> Dict[str, Any]:
+    """ROADMAP 2.453: the share of EACH dot's ink (the template's own dots: its ink right of the body, above and below the fourth line)
+    the page has where the fit lays it, staff lines cleared as the fit cleared them. {upper, lower}. Measures."""
+    t = fit["tmpl"]
+    H, W = ink.shape
+    x0, y0 = int(round(fit["box"][0])), int(round(fit["box"][1]))
+    r = max(1, int(round(F_JOINT_DOT_SHIFT_SPACES * sp)))
+    if x0 - r < 0 or y0 - r < 0 or x0 + t["w"] + r > W or y0 + t["h"] + r > H:
+        return {"upper": 0.0, "lower": 0.0}
+    half = max(1, int(round(BOWL_LINE_HALF_SPACES * sp)))
+    im = _without_lines(ink[y0 - r:y0 + t["h"] + r, x0 - r:x0 + t["w"] + r], [int(round(l)) - (y0 - r) for l in ll], half)
+    tm = t["mask"] > 0
+    c0 = max(0, int(round(t["body_w"])))
+    ym = int(round(ll[1])) - y0
+    got: Dict[str, Any] = {}
+    for name, (ra, rb) in (("upper", (0, max(0, ym))), ("lower", (max(0, ym + 1), t["h"]))):
+        d = tm[ra:rb, c0:]
+        if not d.sum():
+            got[name] = 0.0
+            continue
+        best = 0.0
+        for dy in range(-r, r + 1):
+            for dx in range(-r, r + 1):
+                w = im[r + ra + dy:r + rb + dy, r + c0 + dx:r + t["w"] + dx]
+                if w.shape != d.shape:
+                    continue
+                best = max(best, float((d & w).sum()) / float(d.sum()))
+        got[name] = round(best, 3)
+    return got
 
 
 # --------------------------------------------------------------------------------------------------------------------------------------
