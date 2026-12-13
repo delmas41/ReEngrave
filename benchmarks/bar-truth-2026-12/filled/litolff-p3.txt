@@ -91,7 +91,7 @@
 59: r/8 G5/8*3  {ff@0.5 a2@0.5}
 60: C5/2  {sf@0}
 61: D5/2  {sf@0}
-62: G4/2  {sf@0 decresc-hairpin@0}
+62: G4/2~  {sf@0 decresc-hairpin@0}
 63: G4/2~  {p@0}
 64: G4/2~
 
@@ -147,7 +147,7 @@
 61: R
 62: R
 63: Bb4/4 Eb5/4  {p@0 dolce@0 slur-start@0}
-64: D5/4 Eb5/4
+64: D5/4 Eb5/4  {slur-through@0}
 
 [8 Violin II]   # system 0, staff 8
 49: Bn4/8 G4/8 F4/8 F4/8
@@ -211,7 +211,7 @@
 69: R
 70: R
 71: Bb5/4 Eb6/4 || R  {p@0 slur-start@0}
-72: D6/4 Eb6/4 || R
+72: D6/4 Eb6/4 || R  {slur-through@0}
 73: F6/4 C6/4 || R  {slur-stop@1}
 74: C6/4 Bb5/4 || R  {slur-start@0 slur-stop@1}
 75: R
@@ -227,7 +227,7 @@
 65: R
 66: R
 67: C5/4 F5/4 || R  {p@0 slur-start@0}
-68: E5/4 F5/4 || R
+68: E5/4 F5/4 || R  {slur-through@0}
 69: G5/4 D5/4 || R  {slur-stop@1}
 70: D5/4 C5/4 || R  {slur-start@0 slur-stop@1}
 71: R
@@ -291,7 +291,7 @@
 69: R
 70: R
 71: Bb4/4 Eb5/4  {p@0 slur-start@0}
-72: D5/4 Eb5/4
+72: D5/4 Eb5/4  {slur-through@0}
 73: F5/4 C5/4  {slur-stop@1}
 74: C5/4 Bb4/4  {slur-start@0 slur-stop@1}
 75: Bb4/4 C5/4  {slur-start@0}

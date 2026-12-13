@@ -517,6 +517,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 v1.append((t, el))
                 t += int(el.findtext("duration") or 0)
     open_slurs, need_pre, need_post = 0, False, False
+    need_through = any(k == "slur-through" for k, _ in marks)   # a slur from an earlier bar runs over this whole bar
     for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, x[0][0] != "slur-stop")):
         if k not in ("slur-start", "slur-stop", "staccato"):
             continue
@@ -543,7 +544,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                                placement="above")
         if src == "mine":
             el.set("color", MINE)
-    need_post = open_slurs > 0
+    need_post = open_slurs > 0 or need_through
+    need_pre = need_pre or need_through
     # hairpins: a wedge from its onset to the next hairpin or dynamic, or the bar's end; clef changes at their place
     v1_end = max([tt for tt, _ in v1] + [0])
     starts = sorted({int(round((on or 0.0) * DIV)) for k, on in marks if is_hairpin(k) or k in DYNAMICS})
@@ -559,7 +561,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 continue
             d = ET.Element("direction", placement="below")
             w = ET.SubElement(ET.SubElement(d, "direction-type"), "wedge",
-                              type="crescendo" if "cresc" in k else "diminuendo", number="1")
+                              type="diminuendo" if ("dim" in k or "decresc" in k) else "crescendo", number="1")
             if src == "mine":
                 w.set("color", MINE)
             meas.insert(list(meas).index(start_el), d)
@@ -586,7 +588,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 fb = next((i for i, el in enumerate(list(meas)) if el.tag == "backup"), None)
                 meas.append(a_) if fb is None else meas.insert(fb, a_)
     marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov)
-                  if m_[0] not in ("slur-start", "slur-stop", "staccato") and not is_hairpin(m_[0]) and not clef_of(m_[0])]
+                  if m_[0] not in ("slur-start", "slur-stop", "staccato", "slur-through") and not is_hairpin(m_[0])
+                  and not clef_of(m_[0])]
     marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
     meas.set("_slur_pre", "1" if need_pre else "")
     meas.set("_slur_post", "1" if need_post else "")
