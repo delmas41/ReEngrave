@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-12 -- ROADMAP 2.458 landed ON, 2.455 counter landed (manager, under Sean's overnight handover)
+
+- `OMR_SLASH_TREMOLO_ON_ITS_NOTE` default ON (STAGED ADJUDICATE `adjudicators/tremolo_binding`, `tremolo_note`; EXPORT `_place_slash_tremolos`, `_head_ornaments`): `<tremolo type="single">N</tremolo>` on the note a slash's stem holds. Deny-list. Judged right->wrong 0; only `<tremolo>` added. 2.455: `lane_report.printed_type` (no flag, no exported byte). data-flow regenerated; the `tremolo_binding` gap cleared. Benchmarks `tremolo-slash-2026-12/`, `other-staves-voices-2026-12/`.
+
 ## 2026-12-12 -- ROADMAP 2.453 landed ON (Sean: "Land clef reader")
 
 - `OMR_CLEF_CHANGE_FROM_INK` (STAGED GATHER `clef_pagewide.f_joint_scan`/`f_joint_read`, `c_bars`, `read_g`; `gather._clef_f_from_ink`) flipped to default ON, deny-list form (unset = ON, 0/false/no/off/empty disables). A clef changed mid-line is read from its own ink: an F clef is body and both dots together, never over a stem. Brahms: all 10 missed clef changes read, red 92->90, blue -39 on read pages, 50 plain notes re-pitched, 38 blue->plain; cost: 2 real heads fused to the p3 tenor clef go unwritten. Fixture test pins OFF via env "0". `docs/data-flow.md` regenerated; flags doc rows updated; DECISIONS line added. FINDINGS: `benchmarks/clef-change-read-from-ink-2026-12/`.

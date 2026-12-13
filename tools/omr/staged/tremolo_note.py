@@ -1,6 +1,6 @@
 """ROADMAP 2.458 -- A TREMOLO SLASH IS READ AS THE REPEAT IT MEANS: THE SLASH IS BOUND TO ITS NOTE AND WRITTEN. PATH: STAGED. PURE helpers: no pipeline import,
 no row filed, nothing decided by itself. The callers are `adjudicators/tremolo_binding.adjudicate_tremolo_binding` (ADJUDICATE, flag ON) and `export._place_slash_tremolos`
-(EXPORT, flag ON). Flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF (allow-list: 1/true/yes/on).
+(EXPORT, flag ON). Flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON (deny-list: 0/false/no/off/empty disables).
 
 CAUSE (2.458 census, both whole movements of the 20261210-night records; the night files hold ZERO `<tremolo>`): the page tremolo reader (2.276, GATHER, ON) reads each
 slash once and CLAIMS its ink -- and that is all it does; its own docstring says the slash "is not bound to the stem's note (a later step)", and no later step was ever
@@ -60,8 +60,8 @@ WHY_REFUSED = "heads_refused"
 
 
 def enabled() -> bool:
-    """`OMR_SLASH_TREMOLO_ON_ITS_NOTE` (ROADMAP 2.458), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SLASH_TREMOLO_ON_ITS_NOTE` (ROADMAP 2.458), default ON (landed 2026-12-12, manager under Sean's overnight handover; deny-list: unset = ON, 0/false/no/off/empty disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _box(b: Sequence[float]) -> Tuple[float, float, float, float]:
@@ -174,7 +174,7 @@ def bind(slashes: Sequence[Dict[str, Any]], strokes: Dict[int, Dict[str, Any]], 
         twins = unclaimed_twins(g, strokes, touch, held, owner)
         if twins:
             entry["status"] = WHY_COUNT
-            entry["twins"] = twins
+            entry["unclaimed_twins"] = twins
             continue
         cands.sort(key=_far, reverse=True)
         entry["heads"] = [k for _i, keys in cands for k in keys]

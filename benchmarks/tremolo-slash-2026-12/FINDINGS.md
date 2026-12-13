@@ -1,4 +1,4 @@
-# 2.458 — a tremolo slash is never a note, and is written as the repeat it means (STAGED; `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, OFF)
+# 2.458 — a tremolo slash is never a note, and is written as the repeat it means (STAGED; `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, landed ON 2026-12-12)
 
 Manager-written from the lane report (hook refused the lane's write). Branch `lane-2.458` ec93afe6d (base main 1e5f3b9af, 2.449 in). Scratch
 (machine-local): `/private/tmp/claude-501/s/885800263654/scratchpad/2458`. Code: `tools/omr/staged/tremolo_note.py`,

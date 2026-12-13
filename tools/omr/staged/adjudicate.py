@@ -1031,7 +1031,7 @@ ORDER: Tuple[str, ...] = (
     # `Q.GLYPH_OWNER` (a relocated copy is not a candidate). ADJUDICATE reads
     # a frozen log, so a verdict decided after this line would be None here.
     Q.TIE_PAIR,
-    # ROADMAP 2.274 step 2 (flag `OMR_PAGE_ARC_WRITE`, see `page_arc_bind`), AFTER the heads, `Q.ARC_OWNER` and `Q.ARC_KIND` it reads; files nothing with the flag OFF.
+    # ROADMAP 2.274 step 2 (flag `OMR_PAGE_ARC_WRITE`, see `page_arc_bind`), AFTER the heads, `Q.ARC_OWNER` and `Q.ARC_KIND` it reads; files nothing with the flag OFF (default ON).
     Q.PAGE_ARC_BINDING,
     # ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, see `tremolo_note`), AFTER `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` it reads; files nothing with the flag OFF.
     Q.TREMOLO_BINDING,

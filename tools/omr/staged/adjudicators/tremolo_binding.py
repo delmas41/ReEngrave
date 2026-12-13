@@ -1,4 +1,4 @@
-"""ROADMAP 2.458 -- a tremolo slash bound to the note its stem belongs to (STAGED ADJUDICATE; flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF).
+"""ROADMAP 2.458 -- a tremolo slash bound to the note its stem belongs to (STAGED ADJUDICATE; flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON).
 
 The rule, the cause and the nevers are `tremolo_note`'s docstring; this module only reads the record's rows into that pure binder and files one verdict per page.
 """

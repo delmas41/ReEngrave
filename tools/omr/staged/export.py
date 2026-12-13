@@ -5304,7 +5304,7 @@ def _place_ornaments(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
 
 
 def _place_slash_tremolos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
-    """ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF): every tremolo slash ADJUDICATE bound to its note (`Q.TREMOLO_BINDING`, rule in
+    """ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON): every tremolo slash ADJUDICATE bound to its note (`Q.TREMOLO_BINDING`, rule in
     `tremolo_note`) onto that notehead as `slash_tremolo` = the number of slashes on its stem; `_head_ornaments` writes it as `<tremolo type="single">N</tremolo>`.
     Its OWN key, not `ornaments`: `ornament_balance` is an equality over `Q.ORNAMENT_MARK` rows, which a page claim is not. A bound note that never reached a cell is
     COUNTED (`head_not_written`), never swallowed. Returns the counts for the report's `slash_tremolo_balance`."""

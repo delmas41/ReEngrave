@@ -1619,7 +1619,7 @@ MARKS: Tuple[Mark, ...] = (
          ("adjudicate_ornament_owner",), (), (), ""),
     Mark("tremolo", "Tremolo slash", "A slash through a stem that repeats the note.",
          {"page_tremolo.py:gather_page_tremolo": "ink", G + "_observe_stem_slashes": "ink"}, ("adjudicate_tremolo_binding",), ("tremolo",), (),
-         "`<tremolo type=\"single\">N</tremolo>` on the note its stem grows from (ROADMAP 2.458, flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, default OFF; OFF: never written)."),
+         "`<tremolo type=\"single\">N</tremolo>` on the note its stem grows from (ROADMAP 2.458, flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, default ON; OFF: never written)."),
     Mark("tuplet", "Tuplet", "The 3 (or 5, 6 ...) over a group; a tuplet exists only where its marking is seen.",
          {G + "gather_rhythm_marks": "box:only=tuplet_marker"}, ("adjudicate_tuplet", "adjudicate_tuplet_marker_is_not_a_marker"), (), (), ""),
     Mark("barline", "Barline", "The vertical line that ends a bar.",

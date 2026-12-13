@@ -1009,7 +1009,7 @@ class Q(_Vocab):
     #: arc per `written` run and drops the detector arcs of its witnesses (one mark, one arc).
     PAGE_ARC_BINDING = "page_arc_binding"
 
-    #: ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF; `adjudicators/tremolo_binding.adjudicate_tremolo_binding`, rule in `tremolo_note`): ONE VERDICT
+    #: ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON; `adjudicators/tremolo_binding.adjudicate_tremolo_binding`, rule in `tremolo_note`): ONE VERDICT
     #: PER PAGE, AFTER the heads are read: each stem's tremolo slashes (the 2.276 page claims, owner `tremolo`) bound BY INK to the head whose ink the stem touches.
     #: `value` = `{"stems": n, "bound": n}`; `detail["stems"]` one entry per stem: `status` (`bound` | `slash_touches_a_head` | `no_head_on_its_stem` |
     #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo

@@ -1,5 +1,5 @@
 """ROADMAP 2.458 -- a tremolo slash is bound to the note its stem belongs to and written as `<tremolo type="single">N</tremolo>` (STAGED ADJUDICATE + EXPORT,
-flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF).
+flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON since 2026-12-12).
 
 Real rows (CLAUDE rule 7): `fixtures/tremolo_note_2_458_litolff_p2.json` is the 20261210-night record's page-2 rows of Litolff 984073 in the window of bars 45-48,
 Violin II and Viola -- the seven half-note double stops with one slash on the stem that Sean's 2.448 bar truth names (`data/hand-truth/bars/imslp984073/2.json`, on
@@ -29,11 +29,11 @@ def _usable(fx):
     return lambda k: k not in refused
 
 
-def test_flag_is_off_by_default(monkeypatch):
+def test_flag_is_on_by_default(monkeypatch):
     monkeypatch.delenv(TN.ENV, raising=False)
-    assert not TN.enabled()
-    monkeypatch.setenv(TN.ENV, "1")
     assert TN.enabled()
+    monkeypatch.setenv(TN.ENV, "0")
+    assert not TN.enabled()
 
 
 def test_litolff_p2_slashed_half_notes_bind_to_their_chord():
@@ -124,7 +124,7 @@ def test_export_writes_the_tremolo_on_the_bound_note_only_with_the_flag(monkeypa
     from tools.omr.staged.record import Q
     v = {"quantity": Q.TREMOLO_BINDING, "subject": "page/2", "outcome": "decided", "value": {"stems": 1, "bound": 1},
          "detail": {"stems": [{"status": TN.BOUND, "head": "glyph/2/1/8/11/0", "heads": ["glyph/2/1/8/11/0"], "strokes": 1}]}}
-    monkeypatch.delenv(TN.ENV, raising=False)
+    monkeypatch.setenv(TN.ENV, "0")
     runs = _runs(["glyph/2/1/8/11/0", "glyph/2/1/8/11/1"])
     assert E._place_slash_tremolos(_Rec([v]), runs) == {}
     head = runs["r"].cells[0].detections[0]
