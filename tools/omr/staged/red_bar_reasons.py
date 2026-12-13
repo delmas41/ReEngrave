@@ -17,6 +17,7 @@ stages in the order the page goes through them (the first stage that lost someth
   bar_sum_short_with_guessed_value / bar_sum_short_all_read
   bar_sum_mixed                         two voices, one long and one short
   doubled_staff_copy                    an unread bar that is a doubled staff's copy (not a loss of its own)
+  only_pieces_of_other_marks            an unread bar whose every box is a clipped piece / duplicate of another mark (not a mark of its own)
   boxes_written_bar_not_placed          boxes were written but the bar still has no event (a placement fault: look)
   not_classified                        none of the above (a gap in this module, never a guess)
 
@@ -78,6 +79,15 @@ NARROWED_FATES = frozenset({"duration_narrowed", "duration_abstained", "rest_dur
                             "chord_value_undecided"})
 
 
+#: refusals that are NOT a loss of this bar's own mark (2.457 `rb.py`'s own "scrap" list): a clipped piece of the next staff's ink, a head
+#: drawn on a dynamic letter, a duplicate box, a head that belongs to a nearer staff. `claimed_by:*` is NOT here (2.462: the barline eats a head).
+PIECE_FATES = ("clipped_fragment", "on_a_dynamic_letter", "is_a_duplicate_box", "_duplicate_box", "belongs_to_a_nearer_staff")
+
+
+def _is_piece(reason: str) -> bool:
+    return any(p in reason for p in PIECE_FATES)
+
+
 def _strip(reason: str) -> str:
     for pre in ("not_a_notehead:", "not_a_rest:"):
         if reason.startswith(pre):
@@ -125,22 +135,24 @@ def first_loss(kind: str, bar: Dict[str, Any], cells: Dict[Tuple[int, int, int, 
     if not c["head"] and not c["rest"]:
         return "no_box_drawn"
     heads = [f for f in _refusals(c["head"], fates, not_a_gap)]
-    real = [f for f in heads if f not in NARROWED_FATES]
+    pieces = [f for f in heads if _is_piece(f)]
+    real = [f for f in heads if f not in NARROWED_FATES and not _is_piece(f)]
     if real:
         return "box_refused:" + _strip(real[0])
     # a partial bar names its own unplaced glyphs: the export already filed the reason of each one it left in the gap
     unplaced = [str(u) for u in bar.get("unread_glyphs") or () if u and u not in not_a_gap and not str(u).startswith("owned_by")]
-    real_unplaced = [u for u in unplaced if u not in NARROWED_FATES]
+    real_unplaced = [u for u in unplaced if u not in NARROWED_FATES and not _is_piece(u)]
     if real_unplaced:
         return "box_refused:" + _strip(real_unplaced[0])
     rests = _refusals(c["rest"], fates, not_a_gap)
-    real_rests = [f for f in rests if f not in NARROWED_FATES]
+    real_rests = [f for f in rests if f not in NARROWED_FATES and not _is_piece(f)]
+    pieces += [f for f in rests if _is_piece(f)]
     if real_rests:
         return "rest_box_refused:" + _strip(real_rests[0])
-    if unplaced or len(real) < len(heads) or len(real_rests) < len(rests) or _narrowed(c["head"] + c["rest"], verdict_of):
+    if any(u in NARROWED_FATES for u in unplaced) or len(real) < len(heads) or len(real_rests) < len(rests) or _narrowed(c["head"] + c["rest"], verdict_of):
         return "value_narrowed"
     if kind == "unread":
-        return "boxes_written_bar_not_placed"
+        return "only_pieces_of_other_marks" if pieces else "boxes_written_bar_not_placed"
     if kind == "red":
         return _sum_reason(bar)
     return "not_classified"
