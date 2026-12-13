@@ -1275,6 +1275,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     # would make the note-accounting control raise about a different family.
     fermatas_dropped = _place_fermatas(rec, runs)
     ornaments_dropped = _place_ornaments(rec, runs)
+    slash_tremolos = _place_slash_tremolos(rec, runs)          # ROADMAP 2.458 (flag OFF: nothing placed, the file is as before)
 
     # ── the join ────────────────────────────────────────────────────────────
     join = rec.value(Q.PART_PARTITION, "document") or {}
@@ -1412,6 +1413,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         "parts": len(parts),
         "fragmented": used == "fragments",
         **provenance_extra,
+        **({"slash_tremolos": slash_tremolos} if slash_tremolos else {}),       # ROADMAP 2.458 (absent with the flag OFF)
     }
     # ⚠️ ITS OWN SLOT, not folded into `arcs_dropped`. Two families' drops in
     # one counter is the shape `_claims` was made longest-prefix-wins to
@@ -5301,6 +5303,47 @@ def _place_ornaments(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     return dict(dropped)
 
 
+def _place_slash_tremolos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
+    """ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF): every tremolo slash ADJUDICATE bound to its note (`Q.TREMOLO_BINDING`, rule in
+    `tremolo_note`) onto that notehead as `slash_tremolo` = the number of slashes on its stem; `_head_ornaments` writes it as `<tremolo type="single">N</tremolo>`.
+    Its OWN key, not `ornaments`: `ornament_balance` is an equality over `Q.ORNAMENT_MARK` rows, which a page claim is not. A bound note that never reached a cell is
+    COUNTED (`head_not_written`), never swallowed. Returns the counts for the report's `slash_tremolo_balance`."""
+    from . import tremolo_note as _tn
+    out: Dict[str, int] = collections.Counter()
+    if not _tn.enabled():
+        return dict(out)
+    standing = [v for v in rec.verdicts_of(Q.TREMOLO_BINDING) if rec.verdict(Q.TREMOLO_BINDING, v["subject"]) is v]
+    plan = _tn.plan_of(v.get("detail") or {} for v in standing if v.get("outcome") == "decided")
+    if not plan:
+        return dict(out)
+    heads: Dict[str, Dict[str, Any]] = {}
+    for run in runs.values():
+        for cell in run.cells.values():
+            for det in cell.detections:
+                if det.get("category") == "notehead" and det.get("glyph"):
+                    heads[str(det["glyph"])] = det
+    for keys, n in plan:
+        out["bound"] += 1
+        head = next((heads[k] for k in keys if k in heads), None)
+        if head is None:
+            out["head_not_written"] += 1
+            continue
+        if head.get("slash_tremolo"):
+            out["same_head_as_another_stem"] += 1          # one head, one `<tremolo>`: counted, never written twice
+        else:
+            out["attached"] += 1
+        head["slash_tremolo"] = max(int(n), int(head.get("slash_tremolo") or 0))
+    return dict(out)
+
+
+def _head_ornaments(head: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The head's `<ornaments>` entries: its decided ornaments, then (ROADMAP 2.458) the tremolo its stem's slashes make (`_place_slash_tremolos`). Pure."""
+    out = list(head.get("ornaments") or ())
+    if head.get("slash_tremolo"):
+        out.append({"kind": "tremolo", "strokes": int(head["slash_tremolo"])})
+    return out
+
+
 def _count_directions(counters: Dict[str, int],
                       directions: Sequence[Tuple[float, str, str]]) -> None:
     """One counter per KIND, at the place the element is written.
@@ -8655,6 +8698,7 @@ def _held_bar_marks(events: Sequence[Dict[str, Any]]) -> Dict[str, int]:
                 head.get("dot_role_articulations") or ())
             out["ornaments"] += len(
                 _legacy._mxl_ornament_elements(head.get("ornaments") or []))
+            out["slash_tremolos"] += int(bool(head.get("slash_tremolo")))       # ROADMAP 2.458
             if head.get("tied_to_next"):
                 out["ties"] += 1
         if any(h.get("fermata") for h in heads):
@@ -9665,7 +9709,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # ⚠️ PER HEAD, like the articulations and unlike the fermata:
                 # a trill is played on a NOTE, so a chord can carry one on any
                 # subset of its members.
-                ornaments=(head.get("ornaments") or None),
+                ornaments=(_head_ornaments(head) or None),
                 fermata=(ev_fermata if n == 0 else False),
                 # ⚠️⚠️ THE PRINTED GLYPH, AND ONLY WHERE ONE WAS ADJUDICATED
                 # ONTO THIS NOTE -- ROADMAP 2.7. This argument was deliberately
@@ -9728,6 +9772,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             # says what reached the FILE, which is the `FAMILIES` rule.
             counters["ornaments"] += len(
                 _legacy._mxl_ornament_elements(head.get("ornaments") or []))
+            if head.get("slash_tremolo"):
+                # ROADMAP 2.458: its own key (see `_place_slash_tremolos`); a condensed copy's is the same mark written twice
+                counters["slash_tremolos_on_a_doubled_copy" if doubled else "slash_tremolos"] += 1
             if n == 0:
                 # ⚠️ COUNTED AT THE RENDER, where the ELEMENT is written, and
                 # ONCE PER EVENT rather than once per mark. Two fermatas
@@ -10393,6 +10440,16 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         "balanced": orn_marks == (int(counters.get("ornaments", 0))
                                   + report["ornaments_not_written_total"]),
     }
+    # ROADMAP 2.458: the tremolos bound from the page's slashes -- an equality like the ornaments': every bound note's tremolo is written, held in a
+    # held-out bar, or its head never reached a cell.
+    slash_tremolos = provenance.get("slash_tremolos") or {}
+    if slash_tremolos:
+        _st_written = int(counters.get("slash_tremolos", 0))
+        _st_held = int(held_marks.get("slash_tremolos", 0)) if held_marks else 0
+        report["slash_tremolo_balance"] = dict(slash_tremolos, written=_st_written, held_in_a_bar=_st_held,
+                                               balanced=int(slash_tremolos.get("bound", 0)) == _st_written + _st_held
+                                               + int(slash_tremolos.get("head_not_written", 0))
+                                               + int(slash_tremolos.get("same_head_as_another_stem", 0)))
     # ⚠️ THE WEDGE CONTROL IS A PARTITION OF THE HAIRPIN ROWS, NOT AN
     # EQUALITY OF WRITTEN-PLUS-DROPPED, and the difference is the ABSTENTIONS.
     # Unlike an ornament, most of this family never reaches `_place_wedges` at

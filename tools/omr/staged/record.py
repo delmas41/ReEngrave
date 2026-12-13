@@ -1009,6 +1009,13 @@ class Q(_Vocab):
     #: arc per `written` run and drops the detector arcs of its witnesses (one mark, one arc).
     PAGE_ARC_BINDING = "page_arc_binding"
 
+    #: ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default OFF; `adjudicators/tremolo_binding.adjudicate_tremolo_binding`, rule in `tremolo_note`): ONE VERDICT
+    #: PER PAGE, AFTER the heads are read: each stem's tremolo slashes (the 2.276 page claims, owner `tremolo`) bound BY INK to the head whose ink the stem touches.
+    #: `value` = `{"stems": n, "bound": n}`; `detail["stems"]` one entry per stem: `status` (`bound` | `slash_touches_a_head` | `no_head_on_its_stem` |
+    #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
+    #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
+    TREMOLO_BINDING = "tremolo_binding"
+
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
     #: (IoU), its ink the page strokes the box stands on: `value` = `box` | `ink_only` (head-shaped ink no detector box stands on, census only: no Glyph, no note)
@@ -2434,6 +2441,8 @@ CLAIMS: "dict[str, str]" = {
     "BEAM_INK_AT_STEM": CLAIM.MEASUREMENT,
     "PAGE_ARC": CLAIM.MEASUREMENT,
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
+    "TREMOLO_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
