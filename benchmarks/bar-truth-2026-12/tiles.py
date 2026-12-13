@@ -419,6 +419,8 @@ def main() -> int:
                                     "file (a draft to fill from) and stop")
     ap.add_argument("--bar-offset", type=int, default=0, help="printed bar = the export's measure number + this "
                                                                  "(the export numbers from its first context page)")
+    ap.add_argument("--prev-filled", help="the previous page's filled reading: its last bar per staff NAME ties into "
+                                          "this page's first bar")
     ap.add_argument("--batch", type=int, default=4, help="sheets per batch sent to Sean (Sean 2026-12-12: no more than four)")
     a = ap.parse_args()
     filled = F.parse_file(a.filled) if a.filled else None
@@ -479,6 +481,18 @@ def main() -> int:
                     for k, _ in sorted(F.parse_marks((filled.get((st, b_)) or {}).get("marks")), key=lambda x: x[1] or 0):
                         if F.clef_of(k):
                             cur = F.clef_of(k)
+    prev_page: Dict[str, dict] = {}
+    if a.prev_filled:
+        name_ = None
+        for raw in open(a.prev_filled, encoding="utf-8"):
+            mh = re.match(r"\[(\d+) ([^\]]+)\]", raw.strip())
+            if mh:
+                name_ = mh.group(2).strip()
+                continue
+            if name_ and re.match(r"\s*\d+:", raw) and not raw.lstrip().startswith("#"):
+                ev = re.sub(r"\{.*?\}", "", raw.split(":", 1)[1]).split("?")[0].strip()
+                prev_page[name_] = {"events": ev}
+    first_bar = min((int(v) + a.bar_offset for v in meas.values()), default=None)
     entries: List[dict] = []
     for s in systems:
         sts = sorted({k[1] for k in cells if k[0] == s})
@@ -503,7 +517,8 @@ def main() -> int:
                           part_name=names.get(part), staff_name=sname, bar=bar, export_bar=xbar, ours_text=text,
                           ours_flags=flags, ours_whole_rest_only=bool(text == "whole-bar rest"), _xml=xml)
                 if filled is not None:
-                    e_.update(filled_entry(root, part, xbar, m, filled.get((st, int(bar))), filled.get((st, int(bar) - 1)),
+                    e_.update(filled_entry(root, part, xbar, m, filled.get((st, int(bar))),
+                                                filled.get((st, int(bar) - 1)) or (prev_page.get(sname) if int(bar) == first_bar else None),
                                                 clef_start.get((st, int(bar)))))
                 entries.append(e_)
     if a.draft:
