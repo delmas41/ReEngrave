@@ -13,3 +13,7 @@ likely the flag's own head, so the loss is upstream in barline claiming (2.446 /
 nothing refused") mixes causes; split by the first loss before opening a lane (cf. 2.457's own proposal).
 ## Stop: 8 real (< ~10), concentrated. Folded into 2.462 (heads against the barline). Fix site if ever built: `adjudicators/rhythm.py`
 `_flags_on_ink_stem` / `flag_ink_meets_stem`, after the barline claim; never-cases: a quarter beside a barline, a barline stub, a neighbour's flag.
+
+**Correction (2.462, 2026-12-12):** the barline link above is FALSE. In all 8 bars the refused boxes are slivers on the barline; the flag's own
+head stands ~1 sp clear and is read and accepted. In 2 (5/1/10/0, 5/0/13/0) no box was drawn on the flag. The loss is the flag join (6) or
+detection (2), not the barline claim. 8 real stays under the stop rule.
