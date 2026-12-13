@@ -8,7 +8,7 @@ from tools.omr.staged import lane_report as LR
 from tools.omr.staged import export as E
 from tools.omr.staged.review import rerun as RR
 
-NEAR_SP = 1.0
+NEAR_SP = float(os.environ.get("CENSUS_NEAR_SP", "1.0"))   # 99: every refused head, at any distance
 plate, outdir = sys.argv[1], pathlib.Path(sys.argv[2])
 tag = sys.argv[3] if len(sys.argv) > 3 else "20261210-night"
 outdir.mkdir(parents=True, exist_ok=True)
