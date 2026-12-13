@@ -54,7 +54,7 @@ def _at(m, reads):
 
 
 def test_fixture_counts():
-    assert len(REAL) == 15 and len(NEVER) == 19
+    assert len(REAL) == 15 and len(NEVER) == 20
 
 
 def test_sharp_control_can_fail(monkeypatch):
@@ -145,4 +145,11 @@ def test_one_head_boxed_by_half_control_can_fail(monkeypatch):
     """Without the a-third-or-more rule the Litolff p1 half note IS read a second time below its own box."""
     monkeypatch.setattr(DHR, "STEP_SAME_SIDE_MIN_SPACES", 0.0)
     m, b = next(c for c in NEVER if c[0]["name"] == "lit_p1_one_half_note")
+    assert _at(m, _reads(m, b))
+
+
+def test_far_half_paper_control_can_fail(monkeypatch):
+    """Without the far-half rule the Litolff p2 Oboes half note's lower edge IS read as a second head (Sean's bar truth: one note)."""
+    monkeypatch.setattr(DHR, "STEP_FAR_HALF_MIN", 0.0)
+    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p2_one_half_note_oboes")
     assert _at(m, _reads(m, b))

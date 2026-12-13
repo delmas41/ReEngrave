@@ -167,6 +167,7 @@ def is_dyad(detail: Optional[Dict[str, Any]]) -> bool:
 # other than a block rest, dynamic ...), over blank paper (a filled read whose middle holds no ink), a narrow stroke (a clef's bar, a
 # flat's bowl, a slash: narrower than a head), or a far head without its ledger lines (page-facts: the ledger lines name a far head).
 # Never where a thin upright runs through the place from above to below it (an accidental's other stroke; a head has one stem).
+# Never a hollow read whose white is the read head's own (one half note's hole running from its box into the step).
 # A hollow read's enclosed white leans as a half note's does (2.444's test): never a sharp's, natural's or clef's upright white.
 # Never nearer its mate than a third on the mate's side (the mate's own ink, boxed by half). Never on a barline taken for a stem, across the stem from its mate (a second there stands exactly where an accidental's upright does:
 # this rule reads same-side chord notes only), or before the clef/key/meter in a system's first bar.
@@ -204,6 +205,8 @@ STEP_BARLINE_SPACES = 0.35
 #: on the mate's side of the stem the other head stands a third (a space) or more from the mate's centre (ours: real thirds 0.94-1.52 sp
 #: on Litolff p2/p3; one head boxed half and read again below its box 0.75 sp)
 STEP_SAME_SIDE_MIN_SPACES = 0.85
+#: the half of a read head away from its mate is ink (mean over its rows): under this it is paper
+STEP_FAR_HALF_MIN = 0.3
 #: an accidental's upright through a place: no wider than this (spaces), reaching this far (spaces) past the head's height each way
 #: (ours: Brahms p6/p11 sharps; a stack of chord heads is a head wide)
 STEP_UPRIGHT_MAX_SPACES = 0.35
@@ -306,6 +309,51 @@ def step_ladder(b: Any, line_ys: Sequence[float], x0: float, x1: float, sp: floa
     return out
 
 
+def _far_half_is_paper(b: Any, x0: float, x1: float, ys: float, mate_y: float, sp: float, rungs: Sequence[float]) -> bool:
+    """The rows a sixth to a third of a space from the place's middle, on the side AWAY from the mate (line rows set aside), across the
+    head's middle (0.15 sp in from each side): a head is ink there, its mate's edge never reaches. Mean ink under
+    STEP_FAR_HALF_MIN = paper. Every row on a line: cannot tell, not refused (ours: real reads 0.44-1.0, wrong 0.0-0.09)."""
+    import numpy as np
+    d = 1.0 if ys > mate_y else -1.0
+    a, z = int(round(x0 + 0.15 * sp)), int(round(x1 - 0.15 * sp))
+    if z <= a:
+        return False
+    vals = []
+    for f in (0.15, 0.2, 0.25, 0.3, 0.35):
+        y = int(round(ys + d * f * sp))
+        if y < 0 or y >= b.shape[0] or any(abs(y - r) <= sp / 5.0 for r in rungs):
+            continue
+        vals.append(float((np.asarray(b)[y, a:z] == 0).mean()))
+    return bool(vals) and sum(vals) / len(vals) < STEP_FAR_HALF_MIN
+
+
+def _mate_centre_y(b: Any, mate: Sequence[float], sp: float) -> float:
+    """The read head's own middle row: a half note's by its leaning white inside (the hole a box may sit off by half a head), else the
+    middle of its box."""
+    from . import stem_end_heads as SEH
+    my = (float(mate[1]) + float(mate[3])) / 2.0
+    holes = [w for w in SEH.leaning_whites(b, mate, sp)]
+    if not holes:
+        return my
+    return float(min(holes, key=lambda w: abs(float(w["cy"]) - my))["cy"])
+
+
+def _mates_white_reaches(b: Any, mate: Sequence[float], pl: Sequence[float], ys: float, sp: float) -> bool:
+    """A half note's leaning white (`stem_end_heads.leaning_whites`) that lies in the read head's box rows AND crosses the step's middle
+    rows (a quarter space each side of `ys`): the mate's own hole, so the step's ink is the mate's -- one head boxed by part. Two heads
+    a third apart have two whites a space apart; neither reaches the other's middle."""
+    from . import stem_end_heads as SEH
+    pad = 0.2 * sp
+    box = [min(mate[0], pl[0]) - pad, min(mate[1], pl[1]) - pad, max(mate[2], pl[2]) + pad, max(mate[3], pl[3]) + pad]
+    for w in SEH.leaning_whites(b, box, sp):
+        wy0, wy1 = float(w["box"][1]), float(w["box"][3])
+        in_mate = min(wy1, float(mate[3])) - max(wy0, float(mate[1])) >= 0.1 * sp
+        at_step = wy0 <= ys + 0.25 * sp and wy1 >= ys - 0.25 * sp
+        if in_mate and at_step:
+            return True
+    return False
+
+
 def _upright_white_only(b: Any, box: Sequence[float], sp: float) -> bool:
     """The head's ink encloses white, and none of it leans as a half note's does (`stem_end_heads.inside_leans`): an accidental's or
     a clef's upright white. False where no white is enclosed (a rim the scan broke open: the slit alone read it hollow)."""
@@ -390,7 +438,7 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
             sx = float(st["x"])
             left = cx < sx
             partner_left = hx < sx
-            if left == partner_left and abs(hy - ys) < STEP_SAME_SIDE_MIN_SPACES * sp:
+            if left == partner_left and abs(_mate_centre_y(b, h, sp) - ys) < STEP_SAME_SIDE_MIN_SPACES * sp:
                 # on the mate's own side a chord's other head stands a third or more off (a space): nearer is the read head's own
                 # ink, boxed by the detector over half of it (Litolff p1, a half note Sean judged, ours: 0.75 sp; real thirds 0.94+)
                 refused.append({"step": k, "why": "the_read_heads_own_ink"})
@@ -458,6 +506,13 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
                 why = "fill_unread"
             elif value == "filled" and (core_share < STEP_FILLED_CORE_MIN or w_sp < STEP_FILLED_MIN_WIDTH_SPACES):
                 why = "filled_not_a_head"
+            elif _far_half_is_paper(b, cx0, cx1, ys, hy, sp, rungs):
+                # the half of the place away from the mate is paper: the read head's own edge (and a line) boxed as a second head,
+                # or a box sitting a step off its head (Litolff p2 Oboes/Clarinets, Sean's bar truth: no such note / a step off)
+                why = "its_far_half_is_paper"
+            elif value == "hollow" and _mates_white_reaches(b, h, pl, ys, sp):
+                # the half note's one white inside runs from the read head's box into this step: one head, boxed by part
+                why = "the_read_heads_own_white"
             elif value == "hollow" and _upright_white_only(b, [cx0, ty0, cx1, ty1], sp):
                 # a half note's white inside leans (2.444); a sharp's, a natural's or a clef's stands upright
                 why = "hollow_white_does_not_lean"
