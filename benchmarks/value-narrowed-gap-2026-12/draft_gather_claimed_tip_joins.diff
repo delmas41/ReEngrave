@@ -1,0 +1,94 @@
+diff --git a/tools/omr/staged/beam_ink.py b/tools/omr/staged/beam_ink.py
+index 67dbd8710..df2f66d26 100644
+--- a/tools/omr/staged/beam_ink.py
++++ b/tools/omr/staged/beam_ink.py
+@@ -640,19 +640,23 @@ def _tip(page: Page, x0: int, x1: int, end_y: float, outward: int) -> int:
+     return last
+ 
+ 
+-def band_stems(page: Page, label: int, inward: int) -> List[float]:
++def band_stems(page: Page, label: int, inward: int, labels: Optional[np.ndarray] = None, slices: Optional[list] = None,
++               cache_key: str = "") -> List[float]:
+     """The stems band `label` joins: columns where ink runs on inward from the band's inner edge (across at most a hair of paper, `HAIR_GAP_SPACES`) for
+-    at least `STEM_FROM_BAND_SPACES`, grouped into stems (their x, page px). Joined by ink, never by box (Sean 2026-11-18). Cached on the page."""
+-    key = (label, inward)
++    at least `STEM_FROM_BAND_SPACES`, grouped into stems (their x, page px). Joined by ink, never by box (Sean 2026-11-18). Cached on the page.
++    `labels`/`slices`/`cache_key` (2.459 r2): ask the same of another labelling of band ink (the claimed ink left in); default the page's bands."""
++    key = (label, inward) if not cache_key else (cache_key, label, inward)
+     if key in page.stems_of:
+         return page.stems_of[key]
+     from scipy import ndimage
+-    if page.slices is None:
+-        page.slices = ndimage.find_objects(page.labels)
+-    sl = page.slices[label - 1] if 0 < label <= len(page.slices) else None
++    if labels is None:
++        if page.slices is None:
++            page.slices = ndimage.find_objects(page.labels)
++        labels, slices = page.labels, page.slices
++    sl = slices[label - 1] if 0 < label <= len(slices) else None
+     xs: List[int] = []
+     if sl is not None:
+-        sub = page.labels[sl] == label
++        sub = labels[sl] == label
+         sp = page.sp
+         hair, need = int(round(HAIR_GAP_SPACES * sp)), int(round(STEM_FROM_BAND_SPACES * sp))
+         h, w = page.ink.shape
+@@ -987,6 +991,44 @@ def _not_a_beam(page: Page, x0: float, x1: float, tip: int, inward: int, length_
+     return out
+ 
+ 
++# ROADMAP 2.459 r2 (flag `OMR_CLAIMED_TIP_INK_JOINS_NO_STEM`, default OFF). 2.423's rule (Sean 2026-12-10: *"beams are unique because they have stems
++# attached to them at the edge of its unique thickness, both in the front and behind"*; 2026-10-09: *"A beam must not only connect to its note but also to
++# another note"*) asked of the ink another page-wide mark already claims at a stem's tip. THE RULE, as a musician says it: ink of another mark at a stem's
++# tip -- a slur's end, an accent, a ledger line, a hairpin -- is a beam only if it runs on to a second stem; where it joins no other stem the tip has no
++# beam, and the note keeps the value its head, dots and own ink give. NEVER: where the claimed ink runs on as band ink to a second stem front and back (a
++# real beam a slur's trace or a word's area has claimed: 2.367's reason for leaving arcs out -- Sean's tiles 4, 8, 14, Brahms p1); at a stem end standing
++# at a notehead (it may be the stem's foot); on a stroke too short to tell tip from foot; where the claimed ink cannot be labelled (cannot tell: rule 8).
++CLAIMED_TIP_JOINS_ENV = "OMR_CLAIMED_TIP_INK_JOINS_NO_STEM"
++
++
++def claimed_tip_joins_enabled() -> bool:
++    """`OMR_CLAIMED_TIP_INK_JOINS_NO_STEM` (ROADMAP 2.459 r2), default OFF (1/true/yes/on switches it on). ADJUDICATE only."""
++    return os.environ.get(CLAIMED_TIP_JOINS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
++
++
++def _claimed_tip_joins(page: Page, x0: float, x1: float, tip: int, inward: int, length_px: Optional[float], y0: int, y1: int, xs0: int, xs1: int,
++                       other: np.ndarray) -> Optional[bool]:
++    """2.459 r2: does the claimed ink held at this tip (`other`, the window [y0:y1, xs0:xs1] of claimed ink that could hide a beam) run on, as band ink
++    with the claims left in (`page.band_all`), to a second stem front and back? True / False; None = cannot tell (no such ink, an end at a head, a stroke
++    too short, the rule's guards) -- the caller then keeps "claimed ink may hide a beam". Fills the page's band-all labelling once."""
++    if page.band_all is None or not length_px or length_px < OWN_STROKE_MIN_SPACES * page.sp or _at_a_head(page, x0, x1, tip):
++        return None
++    from scipy import ndimage
++    if getattr(page, "_all_labels", None) is None:
++        lab, _n = ndimage.label(page.band_all, structure=np.ones((3, 3), dtype=bool))
++        page._all_labels = lab.astype(np.int32)
++        page._all_slices = ndimage.find_objects(page._all_labels)
++    win = page._all_labels[y0:y1, xs0:xs1]
++    labs = sorted({int(v) for v in np.unique(win[other & (win > 0)]) if v})
++    if not labs:
++        return None
++    for lb in labs:
++        xs = band_stems(page, lb, inward, labels=page._all_labels, slices=page._all_slices, cache_key="all")
++        if len(xs) >= 2 and (max(xs) - min(xs)) >= STEMS_APART_SPACES * page.sp:
++            return True
++    return False
++
++
+ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px: Optional[float] = None) -> Dict[str, Any]:
+     """The beams one stem END carries, read off the band ink. Pure. `x0`, `x1`: the stem's ink edges (page px) near this end; `end_y`: the stroke's end row;
+     `end`: "top" (the tip is the top end: stem up) or "bottom"; `length_px`: the stroke's length (2.419: how far inward its beam may stand short of its
+@@ -1043,6 +1085,13 @@ def read_end(page: Page, x0: float, x1: float, end_y: float, end: str, length_px
+             def _share(xs: Sequence[int]) -> float:
+                 return (sum(1 for x in xs if _column_stack(page, x, tip, inward, band=page.band_all)) / float(len(xs))) if xs else 0.0
+             held = max(_share(left), _share(right)) >= SIDE_FULL_SHARE
++        if held and claimed_tip_joins_enabled():
++            # 2.459 r2: 2.423's rule asked of the claimed ink too -- a beam joins stems front and back; claimed ink at the tip joined to no second stem
++            # (a slur's end, an accent, a ledger line, a hairpin crossing the tip) is that mark's, and the tip carries no beam there
++            joined = _claimed_tip_joins(page, x0, x1, tip, inward, length_px, y0, y1, xs0, xs1, other)
++            if joined is not None and not joined:
++                res["claimed_joins_no_stem"] = True
++                held = False
+         if held:
+             res.update(state="narrowed", certain=0, possible=1, why="claimed_ink_at_tip")
+         else:
