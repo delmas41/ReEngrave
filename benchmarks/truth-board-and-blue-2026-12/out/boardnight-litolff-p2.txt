@@ -1,0 +1,13 @@
+litolff-p2: 352 bars judged
+  pitch    WRONG  37 (plain  27, blue  10)  unread  33  right  461
+  value    WRONG   2 (plain   2, blue   0)  unread  33  right  494
+  rest     WRONG   3 (plain   3, blue   0)  unread   5  right  231
+  extra    WRONG   9 (plain   8, blue   1)  unread   0  right    0
+  tie      WRONG   4 (plain   4, blue   0)  unread  17  right   50
+  slash    WRONG   0 (plain   0, blue   0)  unread  14  right    0
+  mark:dynamic   WRONG  11  unread   9  right   74
+  mark:fermata   WRONG   1  unread   6  right   15
+  mark:hairpin   WRONG   0  unread   0  right    0
+  mark:slur      WRONG   1  unread   1  right   14
+  mark:staccato  WRONG   5  unread   0  right   10
+  mark:word      WRONG   0  unread   9  right    7

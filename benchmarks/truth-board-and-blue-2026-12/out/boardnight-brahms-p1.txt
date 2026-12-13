@@ -1,0 +1,14 @@
+brahms-p1: 105 bars judged
+  pitch    WRONG  24 (plain  15, blue   9)  unread  28  right  501
+  value    WRONG   8 (plain   8, blue   0)  unread  28  right  508
+  rest     WRONG   6 (plain   5, blue   1)  unread  17  right  114
+  extra    WRONG  38 (plain  29, blue   9)  unread   0  right    0
+  tie      WRONG  17 (plain  14, blue   3)  unread  17  right   89
+  slash    WRONG   0 (plain   0, blue   0)  unread   2  right    0
+  mark:clef      WRONG   0  unread   0  right    2
+  mark:dynamic   WRONG  11  unread   5  right   36
+  mark:fermata   WRONG   0  unread   0  right    0
+  mark:hairpin   WRONG   0  unread  33  right   46
+  mark:slur      WRONG  17  unread  34  right  115
+  mark:staccato  WRONG   0  unread   1  right   13
+  mark:word      WRONG   3  unread  21  right   19

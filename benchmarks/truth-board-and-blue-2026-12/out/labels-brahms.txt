@@ -1,0 +1,43 @@
+per label (A: truth-driven by part+measure; B: written-driven by glyph cell)  right/wrong/not-covered
+  fill_part_key                              A right  25 wrong   0 unread  0 | pitch r/w  25/  0 value r/w  25/  0 | B right  25 wrong   0
+  onset_from_partial_bar_suffix              A right  10 wrong  10 unread  0 | pitch r/w   7/  5 value r/w  12/  0 | B right  10 wrong  10
+  accidental_family                          A right  17 wrong   2 unread  0 | pitch r/w  17/  2 value r/w  19/  0 | B right  17 wrong   2
+  onset_from_partial_bar_prefix              A right  10 wrong   2 unread  0 | pitch r/w  10/  2 value r/w  12/  0 | B right  10 wrong   2
+  bar_sum_wrong_after_claimed_gap            A right   5 wrong   3 unread  0 | pitch r/w   4/  0 value r/w   4/  0 | B right   5 wrong   3
+  stem_end_ink_only                          A right   2 wrong   1 unread  0 | pitch r/w   2/  0 value r/w   2/  0 | B right   2 wrong   1
+  rest_value_from_ink_height                 A right   2 wrong   0 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   2 wrong   0
+  voice_guessed                              A right   0 wrong   1 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   0 wrong   1
+  bar_corrects_one_note                      A right   1 wrong   0 unread  0 | pitch r/w   1/  0 value r/w   1/  0 | B right   1 wrong   0
+A/B disagree on labels: []
+accidental_family by printed type (chosen) and margin:
+   flat     right   8 wrong   2 unread   0
+   natural  right   7 wrong   0 unread   0
+   sharp    right   2 wrong   0 unread   0
+   margins filed: 2 of 19
+   margin [None,0.0): right 0 wrong 0 unread 0
+   margin [0.0,0.25): right 0 wrong 0 unread 0
+   margin [0.25,0.5): right 2 wrong 0 unread 0
+   margin [0.5,1.0): right 0 wrong 0 unread 0
+   margin [1.0,99): right 0 wrong 0 unread 0
+   margin None: right 15 wrong 2 unread 0
+wrong blue notes:
+   Clarinet bar 9 t=1.0 [bar_sum_wrong_after_claimed_gap] pitch=None value=None extra=False
+   Clarinet bar 9 t=0.0 [bar_sum_wrong_after_claimed_gap] pitch=None value=None extra=True
+   Clarinet bar 9 t=2.0 [bar_sum_wrong_after_claimed_gap] pitch=None value=None extra=True
+   Bassoon bar 12 t=0.5 [onset_from_partial_bar_prefix] pitch=wrong value=right extra=False
+   Bassoon bar 12 t=1.5 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
+   Bassoon bar 12 t=0.5 [onset_from_partial_bar_prefix] pitch=wrong value=right extra=False
+   Bassoon bar 12 t=1.5 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
+   Bassoon bar 12 t=1.0 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
+   Bassoon bar 12 t=1.5 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
+   Horn bar 8 t=3.5 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
+   Horn bar 8 t=0.0 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
+   Horn bar 8 t=0.5 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
+   Horn bar 8 t=0.5 [voice_guessed] pitch=None value=None extra=True
+   Horn bar 8 t=1.0 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
+   Violin bar 8 t=4.5 [stem_end_ink_only] pitch=None value=None extra=True
+   Violin bar 12 t=1.5 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
+   Violin bar 12 t=2.0 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
+   Cello bar 9 t=2.0 [accidental_family] pitch=wrong value=right extra=False
+   Cello bar 9 t=2.5 [accidental_family] pitch=wrong value=right extra=False
+first->also pairs on judged blue notes: []

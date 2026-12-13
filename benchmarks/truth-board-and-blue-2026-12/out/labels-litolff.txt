@@ -1,34 +1,34 @@
 per label (A: truth-driven by part+measure; B: written-driven by glyph cell)  right/wrong/not-covered
-  accidental_family                          A right  11 wrong  14 unread  0 | pitch r/w  12/  6 value r/w  16/  2 | B right  17 wrong   6
-  fill_part_key                              A right  19 wrong   5 unread  0 | pitch r/w  19/  3 value r/w  22/  0 | B right  26 wrong   6
-  stem_end_ink_only                          A right  12 wrong  11 unread  0 | pitch r/w  13/  4 value r/w  15/  2 | B right  17 wrong   2
-  far_head_ledger_unread                     A right   8 wrong   4 unread  0 | pitch r/w   8/  0 value r/w   8/  0 | B right   9 wrong   1
-  bar_sum_wrong_after_claimed_gap            A right   5 wrong   5 unread  0 | pitch r/w   5/  5 value r/w   8/  2 | B right   5 wrong   0
-  onset_from_partial_bar_suffix              A right   2 wrong   8 unread  0 | pitch r/w   2/  4 value r/w   6/  0 | B right   5 wrong   2
-  onset_from_partial_bar_prefix              A right   4 wrong   5 unread  0 | pitch r/w   4/  1 value r/w   4/  1 | B right   6 wrong   0
-  whole_rest_from_ink                        A right   4 wrong   2 unread  0 | pitch r/w   0/  2 value r/w   0/  0 | B right   3 wrong   0
-  empty_bar_whole_rest_found                 A right   5 wrong   0 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   4 wrong   0
-  length_read_without_a_stem                 A right   2 wrong   2 unread  0 | pitch r/w   2/  2 value r/w   2/  2 | B right   3 wrong   0
+  fill_part_key                              A right  26 wrong   6 unread  0 | pitch r/w  26/  6 value r/w  32/  0 | B right  26 wrong   6
+  accidental_family                          A right  17 wrong   6 unread  0 | pitch r/w  17/  6 value r/w  23/  0 | B right  17 wrong   6
+  stem_end_ink_only                          A right  17 wrong   2 unread  0 | pitch r/w  17/  1 value r/w  18/  0 | B right  17 wrong   2
+  far_head_ledger_unread                     A right   9 wrong   1 unread  0 | pitch r/w   9/  0 value r/w   9/  0 | B right   9 wrong   1
+  bar_sum_wrong_after_claimed_gap            A right   5 wrong   0 unread  0 | pitch r/w   5/  0 value r/w   5/  0 | B right   5 wrong   0
+  empty_bar_whole_rest_found                 A right   3 wrong   1 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   3 wrong   1
+  onset_from_partial_bar_prefix              A right   4 wrong   0 unread  0 | pitch r/w   4/  0 value r/w   4/  0 | B right   4 wrong   0
+  whole_rest_from_ink                        A right   3 wrong   0 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   3 wrong   0
   head_ink_hollow_over_black                 A right   2 wrong   1 unread  0 | pitch r/w   2/  1 value r/w   3/  0 | B right   2 wrong   1
-  folded_head_pitch_disagrees                A right   0 wrong   2 unread  0 | pitch r/w   0/  1 value r/w   1/  0 | B right   1 wrong   0
+  length_read_without_a_stem                 A right   3 wrong   0 unread  0 | pitch r/w   3/  0 value r/w   3/  0 | B right   3 wrong   0
+  onset_from_partial_bar_suffix              A right   2 wrong   1 unread  0 | pitch r/w   2/  1 value r/w   3/  0 | B right   2 wrong   1
   hollow_head_never_a_quarter                A right   1 wrong   1 unread  0 | pitch r/w   1/  1 value r/w   2/  0 | B right   1 wrong   1
   voice_guessed                              A right   1 wrong   0 unread  0 | pitch r/w   1/  0 value r/w   1/  0 | B right   1 wrong   0
   whole_rest_hangs                           A right   1 wrong   0 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   1 wrong   0
   quarter_rest_boxed_as_other                A right   1 wrong   0 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   1 wrong   0
-  bar_disagrees_with_decided                 A right   0 wrong   1 unread  0 | pitch r/w   0/  1 value r/w   0/  1 | B right   1 wrong   0
+  folded_head_pitch_disagrees                A right   0 wrong   1 unread  0 | pitch r/w   0/  1 value r/w   1/  0 | B right   1 wrong   0
+  stem_of_a_second                           A right   1 wrong   0 unread  0 | pitch r/w   1/  0 value r/w   1/  0 | B right   1 wrong   0
   length_of_a_black_head_with_no_stem_found  A right   0 wrong   1 unread  0 | pitch r/w   0/  0 value r/w   0/  0 | B right   0 wrong   1
-A/B disagree on labels: ['accidental_family', 'fill_part_key', 'stem_end_ink_only', 'far_head_ledger_unread', 'bar_sum_wrong_after_claimed_gap', 'onset_from_partial_bar_suffix', 'onset_from_partial_bar_prefix', 'whole_rest_from_ink', 'empty_bar_whole_rest_found', 'length_read_without_a_stem', 'folded_head_pitch_disagrees', 'bar_disagrees_with_decided']
+A/B disagree on labels: ['folded_head_pitch_disagrees']
 accidental_family by printed type (chosen) and margin:
-   flat     right   1 wrong   3 unread   0
-   natural  right   7 wrong   9 unread   0
+   flat     right   3 wrong   2 unread   0
+   natural  right  11 wrong   2 unread   0
    sharp    right   3 wrong   2 unread   0
-   margins filed: 4 of 25
-   margin [None,0.0): right 0 wrong 1 unread 0
+   margins filed: 5 of 23
+   margin [None,0.0): right 0 wrong 2 unread 0
    margin [0.0,0.25): right 0 wrong 2 unread 0
    margin [0.25,0.5): right 1 wrong 0 unread 0
    margin [0.5,1.0): right 0 wrong 0 unread 0
    margin [1.0,99): right 0 wrong 0 unread 0
-   margin None: right 10 wrong 11 unread 0
+   margin None: right 16 wrong 2 unread 0
 wrong blue notes:
    Clarinets bar 21 t=0.0 [accidental_family] pitch=wrong value=right extra=False
    Clarinets bar 32 t=5.0 [stem_end_ink_only] pitch=None value=None extra=True
@@ -41,55 +41,14 @@ wrong blue notes:
    Oboes bar 48 t=0.0 [folded_head_pitch_disagrees] pitch=wrong value=right extra=False
    Bassoons bar 48 t=0.0 [accidental_family] pitch=wrong value=right extra=False
    Violin I bar 35 t=1.0 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
-   Flutes bar 49 t=0.0 [whole_rest_from_ink] pitch=wrong value=None extra=False
-   Flutes bar 55 t=0.0 [whole_rest_from_ink] pitch=wrong value=None extra=False
-   Flutes bar 61 t=0.0 [stem_end_ink_only] pitch=None value=None extra=False
-   Oboes bar 63 t=0.0 [stem_end_ink_only] pitch=None value=None extra=False
-   Oboes bar 64 t=0.0 [folded_head_pitch_disagrees] pitch=None value=None extra=False
-   Clarinets bar 55 t=0.0 [length_read_without_a_stem] pitch=wrong value=wrong extra=False
-   Clarinets bar 55 t=0.0 [length_read_without_a_stem] pitch=wrong value=wrong extra=False
-   Bassoons bar 52 t=0.0 [hollow_head_never_a_quarter] pitch=wrong value=right extra=False
-   Bassoons bar 53 t=0.0 [bar_sum_wrong_after_claimed_gap] pitch=wrong value=wrong extra=False
-   Bassoons bar 53 t=0.0 [bar_sum_wrong_after_claimed_gap] pitch=wrong value=wrong extra=False
-   Bassoons bar 64 t=0.0 [accidental_family] pitch=None value=None extra=False
-   Horns bar 49 t=0.0 [stem_end_ink_only] pitch=right value=wrong extra=False
-   Violin I bar 51 t=0.0 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
-   Violin I bar 51 t=0.5 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
-   Violin I bar 51 t=1.0 [onset_from_partial_bar_suffix] pitch=wrong value=right extra=False
-   Violin II bar 51 t=0.0 [bar_sum_wrong_after_claimed_gap] pitch=wrong value=right extra=False
-   Violin II bar 51 t=0.5 [bar_sum_wrong_after_claimed_gap] pitch=wrong value=right extra=False
-   Violin II bar 51 t=1.0 [bar_sum_wrong_after_claimed_gap] pitch=wrong value=right extra=False
-   Violin II bar 56 t=0.5 [far_head_ledger_unread] pitch=None value=None extra=True
-   Violin II bar 57 t=0.0 [accidental_family] pitch=None value=None extra=False
-   Violin II bar 57 t=0.5 [accidental_family] pitch=None value=None extra=True
-   Violin II bar 57 t=1.0 [accidental_family] pitch=None value=None extra=True
-   Violin II bar 60 t=0.5 [stem_end_ink_only] pitch=None value=None extra=True
-   Violin II bar 63 t=0.0 [stem_end_ink_only] pitch=None value=None extra=True
-   Violin II bar 64 t=0.0 [accidental_family] pitch=None value=None extra=True
-   Viola bar 49 t=0.5 [fill_part_key] pitch=None value=None extra=True
-   Viola bar 49 t=1.0 [fill_part_key] pitch=None value=None extra=True
-   Viola bar 54 t=0.0 [onset_from_partial_bar_prefix] pitch=wrong value=wrong extra=False
-   Viola bar 54 t=0.5 [onset_from_partial_bar_prefix] pitch=None value=None extra=True
-   Viola bar 54 t=1.0 [onset_from_partial_bar_prefix] pitch=None value=None extra=True
-   Viola bar 55 t=1.5 [accidental_family] pitch=None value=None extra=True
-   Viola bar 60 t=1.5 [far_head_ledger_unread] pitch=None value=None extra=True
-   Viola bar 62 t=0.0 [far_head_ledger_unread] pitch=None value=None extra=False
-   Flutes bar 65 t=0.0 [far_head_ledger_unread] pitch=None value=None extra=False
-   Flutes bar 72 t=0.0 [accidental_family] pitch=wrong value=right extra=False
-   Clarinets bar 68 t=0.0 [accidental_family] pitch=wrong value=wrong extra=False
-   Clarinets bar 70 t=0.0 [stem_end_ink_only] pitch=wrong value=wrong extra=False
-   Bassoons bar 65 t=0.0 [accidental_family] pitch=None value=None extra=False
-   Bassoons bar 68 t=0.0 [accidental_family] pitch=wrong value=right extra=False
-   Bassoons bar 72 t=0.0 [accidental_family] pitch=right value=wrong extra=False
-   Horns bar 70 t=0.0 [stem_end_ink_only] pitch=wrong value=right extra=False
-   Horns bar 75 t=0.0 [onset_from_partial_bar_prefix] pitch=None value=None extra=False
-   Horns bar 75 t=0.5 [onset_from_partial_bar_prefix] pitch=None value=None extra=True
-   Horns bar 75 t=1.0 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
-   Violin I bar 68 t=0.0 [onset_from_partial_bar_suffix] pitch=None value=None extra=False
-   Violin I bar 68 t=0.5 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
-   Violin I bar 68 t=1.0 [onset_from_partial_bar_suffix] pitch=None value=None extra=True
-   Violin II bar 80 t=0.0 [stem_end_ink_only] pitch=wrong value=right extra=False
-   Viola bar 69 t=0.0 [stem_end_ink_only] pitch=None value=None extra=True
-   Cello & Bass bar 70 t=0.0 [bar_disagrees_with_decided] pitch=wrong value=wrong extra=False
-   Cello & Bass bar 70 t=2.0 [length_of_a_black_head_with_no_stem_found] pitch=None value=None extra=True
+   Flutes bar 50 t=0.0 [far_head_ledger_unread] pitch=None value=None extra=True
+   Flutes bar 54 t=0.0 [hollow_head_never_a_quarter] pitch=wrong value=right extra=False
+   Oboes bar 49 t=0.0 [fill_part_key] pitch=wrong value=right extra=False
+   Oboes bar 53 t=0.0 [fill_part_key] pitch=wrong value=right extra=False
+   Oboes bar 55 t=0.0 [fill_part_key] pitch=wrong value=right extra=False
+   Bassoons bar 52 t=0.0 [accidental_family] pitch=wrong value=right extra=False
+   Bassoons bar 56 t=0.0 [accidental_family] pitch=wrong value=right extra=False
+   Cello & Bass bar 54 t=2.0 [length_of_a_black_head_with_no_stem_found] pitch=None value=None extra=True
+   Clarinets bar 82 t=0.0 [empty_bar_whole_rest_found] pitch=None value=None extra=False
+   Viola bar 77 t=0.0 [accidental_family] pitch=wrong value=right extra=False
 first->also pairs on judged blue notes: []

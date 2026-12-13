@@ -1,14 +1,14 @@
 litolff-p3: 320 bars judged
-  pitch    WRONG 251 (plain 230, blue  21)  unread 121  right   18
-  value    WRONG  79 (plain  69, blue  10)  unread 121  right  119
-  rest     WRONG 103 (plain  93, blue  10)  unread  12  right   47
-  extra    WRONG 226 (plain 208, blue  18)  unread   0  right    0
-  tie      WRONG   4 (plain   3, blue   1)  unread  67  right    2
+  pitch    WRONG  41 (plain  34, blue   7)  unread  14  right  335
+  value    WRONG   2 (plain   2, blue   0)  unread  14  right  369
+  rest     WRONG 122 (plain 121, blue   1)  unread   8  right   32
+  extra    WRONG  10 (plain   8, blue   2)  unread   0  right    0
+  tie      WRONG   7 (plain   6, blue   1)  unread  20  right   44
   slash    WRONG   0 (plain   0, blue   0)  unread  18  right    0
-  mark:clef      WRONG   2  unread   1  right    0
-  mark:dynamic   WRONG  80  unread  22  right    0
+  mark:clef      WRONG   0  unread   1  right    0
+  mark:dynamic   WRONG   3  unread   0  right   23
   mark:fermata   WRONG   0  unread   0  right    0
   mark:hairpin   WRONG   0  unread   1  right    0
-  mark:slur      WRONG  26  unread  91  right    5
-  mark:staccato  WRONG  12  unread   0  right    0
-  mark:word      WRONG   4  unread   2  right    0
+  mark:slur      WRONG  16  unread  32  right   66
+  mark:staccato  WRONG   2  unread   0  right    0
+  mark:word      WRONG   0  unread   1  right    1

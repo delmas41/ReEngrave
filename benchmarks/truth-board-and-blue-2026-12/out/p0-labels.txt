@@ -1,0 +1,12 @@
+Brahms p0 blue written heads in his fully-judged cells, by first guess label (right = note, value, accidental all right)
+  accidental_family                        right   9 wrong   3 unread   0 | note r/w 12/0 value r/w 12/0 accidental r/w 7/3
+  length_of_a_black_head_with_no_stem_found right   4 wrong   0 unread   0 | note r/w 4/0 value r/w 4/0 accidental r/w 0/0
+  stem_end_ink_only                        right   1 wrong   0 unread   0 | note r/w 1/0 value r/w 1/0 accidental r/w 0/0
+  far_head_ledger_unread                   right   1 wrong   0 unread   0 | note r/w 1/0 value r/w 1/0 accidental r/w 0/0
+  collapse_narrowed_by_bar                 right   1 wrong   0 unread   0 | note r/w 1/0 value r/w 1/0 accidental r/w 0/0
+plain (not blue) judged heads: 375
+accidental_family on p0 by (printed type, margin bucket):
+   ('flat', 'None') {'right': 1, 'wrong': 2, 'unread': 1}
+   ('natural', '<0.25') {'right': 2, 'wrong': 1}
+   ('sharp', '<0.25') {'right': 1}
+   ('sharp', '<0.5') {'right': 3, 'unread': 1}
