@@ -69,12 +69,15 @@ def main() -> int:
     ap.add_argument("--page", type=int, default=2)
     ap.add_argument("--plate", default="litolff")
     ap.add_argument("--out")
+    ap.add_argument("--all", action="store_true", help="also write the RIGHT pitches (kind right), for never-cases")
+    ap.add_argument("--key", help="key dir (default key-p<page>)")
     a = ap.parse_args()
-    key = json.loads((HERE / ("key-p%d" % a.page) / "key.json").read_text())
+    key = json.loads(((pathlib.Path(a.key) if a.key else HERE / ("key-p%d" % a.page)) / "key.json").read_text())
     tiles = {(t["system"], t["staff"], t["cell"]): t for t in key["tiles"]}
     truth = json.loads((HERE / "truth" / ("%d.json" % a.page)).read_text())["bars"]
     root = ET.parse(pathlib.Path(a.read) / ("%s-p%d.musicxml" % (a.plate, a.page))).getroot()
     rows = []
+    rights = []
     for b in truth:
         pl = b["place"]
         t = tiles[(pl["system"], pl["staff"], pl["cell"])]
@@ -91,6 +94,10 @@ def main() -> int:
             same = [g for g in left if g[0] == on and g[1] == p]
             if same:
                 left.remove(same[0])
+                if a.all:
+                    rights.append(dict(page=a.page, staff=t["staff_name"], staff_idx=pl["staff"], system=pl["system"],
+                                       cell=pl["cell"], bar=t["bar"], onset=on, truth=p, kind="right", written=p,
+                                       rg=same[0][3], truth_bar=b["events"], written_bar=""))
             else:
                 unmatched.append((on, p, q))
         for (on, p, q) in unmatched:
@@ -118,7 +125,7 @@ def main() -> int:
             r["kind"], r["staff"], r["bar"], r["onset"], r["truth"], r.get("written") or "-", r.get("rg") or "",
             r["truth_bar"], r["written_bar"]))
     if a.out:
-        pathlib.Path(a.out).write_text(json.dumps(rows, indent=1))
+        pathlib.Path(a.out).write_text(json.dumps(rows + rights, indent=1))
     return 0
 
 

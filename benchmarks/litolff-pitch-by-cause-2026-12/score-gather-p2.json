@@ -1,0 +1,52 @@
+{
+ "program": {
+  "rest": {
+   "right": 231,
+   "wrong": 3,
+   "unread": 5
+  },
+  "mark:dynamic": {
+   "right": 74,
+   "unread": 9,
+   "wrong": 11
+  },
+  "mark:word": {
+   "right": 7,
+   "unread": 12
+  },
+  "mark:fermata": {
+   "right": 15,
+   "unread": 6,
+   "wrong": 1
+  },
+  "mark:slur": {
+   "right": 0,
+   "unread": 12
+  },
+  "mark:staccato": {
+   "right": 0,
+   "unread": 10
+  },
+  "pitch": {
+   "right": 436,
+   "unread": 33,
+   "wrong": 62
+  },
+  "value": {
+   "right": 494,
+   "unread": 33,
+   "wrong": 2
+  },
+  "tie": {
+   "right": 46,
+   "wrong": 5,
+   "unread": 20
+  },
+  "extra": {
+   "wrong": 9
+  },
+  "slash": {
+   "unread": 14
+  }
+ }
+}
