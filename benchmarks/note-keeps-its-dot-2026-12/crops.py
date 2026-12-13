@@ -14,7 +14,7 @@ from tools.omr.staged import lane_report as LR
 
 
 def main(items_path, out_dir, plate):
-    items = json.load(open(items_path))
+    items = [i for i in json.load(open(items_path)) if i.get("dot_box")]   # an unwritten head has no box to look at
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     u = LR.PLATES[plate]["unit"]

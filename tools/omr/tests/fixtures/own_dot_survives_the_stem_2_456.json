@@ -1,0 +1,1002 @@
+{
+ "plate": "brahms",
+ "cases": {
+  "glyph/3/1/3/1/3": {
+   "duration": {
+    "subject": "glyph/3/1/3/1/3",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "adjudicate_duration",
+    "reason": "dot_ink_no_box",
+    "candidates": [
+     {
+      "value": {
+       "beats": 0.5,
+       "written": 0.5,
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 0.75,
+       "written": 0.75,
+       "dots": 1,
+       "beam_levels": 1
+      },
+      "support": 0.5
+     }
+    ],
+    "detail": {
+     "head_ink": {
+      "value": "filled",
+      "why": null,
+      "row": "obs:059218",
+      "margin": 0.06,
+      "slit": 0.0,
+      "extent_sp": [
+       1.382,
+       0.945
+      ],
+      "not_one_head": null
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/3/1/3/1/3",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1,
+     "head_fill": "black",
+     "stem": "obs:052070"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/3/1/3/1/3",
+      "glyph/3/1/3/1/11"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1,
+    "head_fill": "black",
+    "shared_stem": "obs:052070"
+   }
+  },
+  "glyph/6/1/3/6/17": {
+   "duration": {
+    "subject": "glyph/6/1/3/6/17",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 2.0,
+       "written": 2.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 3.0,
+       "written": 3.0,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/6/1/3/6/22",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 2.0,
+      "written": 2.0,
+      "dots": 0,
+      "beam_levels": 0
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/6/1/3/6/17",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:190327"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/6/1/3/6/17",
+      "glyph/6/1/3/6/20"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:190327"
+   }
+  },
+  "glyph/7/1/3/10/11": {
+   "duration": {
+    "subject": "glyph/7/1/3/10/11",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 2.0,
+       "written": 2.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 3.0,
+       "written": 3.0,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/7/1/3/10/8",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 2.0,
+      "written": 2.0,
+      "dots": 0,
+      "beam_levels": 0
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/7/1/3/10/11",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:241545"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/7/1/3/10/11",
+      "glyph/7/1/3/10/17"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:241545"
+   }
+  },
+  "glyph/8/0/2/7/0": {
+   "duration": {
+    "subject": "glyph/8/0/2/7/0",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 1.0,
+       "written": 1.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 1.5,
+       "written": 1.5,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/8/0/2/7/13",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 1.0,
+      "written": 1.0,
+      "dots": 0,
+      "beam_levels": 0
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/8/0/2/7/0",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:284740"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/8/0/2/7/0",
+      "glyph/8/0/2/7/11"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:284740"
+   }
+  },
+  "glyph/10/1/3/5/11": {
+   "duration": {
+    "subject": "glyph/10/1/3/5/11",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 2.0,
+       "written": 2.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 3.0,
+       "written": 3.0,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/10/1/3/5/14",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 2.0,
+      "written": 2.0,
+      "dots": 0,
+      "beam_levels": 0
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/10/1/3/5/11",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:346448"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/10/1/3/5/11",
+      "glyph/10/1/3/5/13"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:346448"
+   }
+  },
+  "glyph/11/1/9/4/4": {
+   "duration": {
+    "subject": "glyph/11/1/9/4/4",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "adjudicate_duration",
+    "reason": "dot_ink_no_box",
+    "candidates": [
+     {
+      "value": {
+       "beats": 1.0,
+       "written": 1.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 1.5,
+       "written": 1.5,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 0.5
+     }
+    ],
+    "detail": {
+     "head_ink": {
+      "value": "filled",
+      "why": null,
+      "row": "obs:414180",
+      "margin": 0.06,
+      "slit": 0.0,
+      "extent_sp": [
+       1.405,
+       1.297
+      ],
+      "not_one_head": null
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/11/1/9/4/4",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "black",
+     "stem": "obs:409090"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/11/1/9/4/3",
+      "glyph/11/1/9/4/4",
+      "glyph/11/1/9/4/11"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "black",
+    "shared_stem": "obs:409090"
+   }
+  },
+  "glyph/12/0/9/6/6": {
+   "duration": {
+    "subject": "glyph/12/0/9/6/6",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "adjudicate_duration",
+    "reason": "dot_ink_no_box",
+    "candidates": [
+     {
+      "value": {
+       "beats": 2.0,
+       "written": 2.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 3.0,
+       "written": 3.0,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 0.5
+     }
+    ],
+    "detail": {
+     "head_ink": {
+      "value": "hollow",
+      "why": null,
+      "row": "obs:481948",
+      "margin": 0.82,
+      "slit": 1.0,
+      "extent_sp": [
+       1.477,
+       0.757
+      ],
+      "not_one_head": null
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/12/0/9/6/6",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:474686"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/12/0/9/6/6",
+      "glyph/12/0/9/6/8"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:474686"
+   }
+  },
+  "glyph/14/0/3/4/5": {
+   "duration": {
+    "subject": "glyph/14/0/3/4/5",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 0.5,
+       "written": 0.5,
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 0.75,
+       "written": 0.75,
+       "dots": 1,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/14/0/2/4/9",
+     "dot_role": "right_of_and_level_with_a_head",
+     "kind": "narrowed_decided_dot_named_this_head",
+     "was": {
+      "beats": 0.5,
+      "written": 0.5,
+      "dots": 0,
+      "beam_levels": 1
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/14/0/3/4/5",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1,
+     "head_fill": "black",
+     "stem": "obs:609635"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/14/0/3/4/5",
+      "glyph/14/0/3/4/20"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1,
+    "head_fill": "black",
+    "shared_stem": "obs:609635"
+   }
+  },
+  "glyph/16/0/11/4/0": {
+   "duration": {
+    "subject": "glyph/16/0/11/4/0",
+    "quantity": "duration",
+    "outcome": "decided",
+    "value": {
+     "beats": 0.375,
+     "written": 0.375,
+     "dots": 1,
+     "beam_levels": 2
+    },
+    "decider": "adjudicate_duration",
+    "reason": "head_and_marks",
+    "candidates": [],
+    "detail": {
+     "head_ink": {
+      "value": "filled",
+      "why": null,
+      "row": "obs:689523",
+      "margin": 0.06,
+      "slit": 0.0,
+      "extent_sp": [
+       1.382,
+       1.127
+      ],
+      "not_one_head": null
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/16/0/11/4/0",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:680783"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/16/0/11/4/0",
+      "glyph/16/0/11/4/5",
+      "glyph/16/0/11/4/7"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:680783"
+   }
+  },
+  "glyph/22/1/6/5/4": {
+   "duration": {
+    "subject": "glyph/22/1/6/5/4",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "adjudicate_duration",
+    "reason": "dot_ink_no_box",
+    "candidates": [
+     {
+      "value": {
+       "beats": 2.0,
+       "written": 2.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 3.0,
+       "written": 3.0,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 0.5
+     }
+    ],
+    "detail": {
+     "head_ink": {
+      "value": "hollow",
+      "why": null,
+      "row": "obs:816906",
+      "margin": 0.7724,
+      "slit": 0.9524,
+      "extent_sp": [
+       1.688,
+       1.248
+      ],
+      "not_one_head": null
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/22/1/6/5/4",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 2.0,
+     "written": 2.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "half",
+     "stem": "obs:813272"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/22/1/6/5/4",
+      "glyph/22/1/6/5/8"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 2.0,
+    "written": 2.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "half",
+    "shared_stem": "obs:813272"
+   }
+  },
+  "glyph/4/0/10/8/16": {
+   "duration": {
+    "subject": "glyph/4/0/10/8/16",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 0.5,
+       "written": 0.5,
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 0.75,
+       "written": 0.75,
+       "dots": 1,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/4/0/10/8/26",
+     "dot_role": "claimed_by:barline",
+     "kind": "narrowed_dot_boxed_as_a_head",
+     "was": {
+      "beats": 0.5,
+      "written": 0.5,
+      "dots": 0,
+      "beam_levels": 1
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/4/0/10/8/16",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1,
+     "head_fill": "black",
+     "stem": "obs:125044"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/4/0/10/8/12",
+      "glyph/4/0/10/8/16"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1,
+    "head_fill": "black",
+    "shared_stem": "obs:125044"
+   }
+  },
+  "glyph/13/1/5/0/4": {
+   "duration": {
+    "subject": "glyph/13/1/5/0/4",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 0.5,
+       "written": 0.5,
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 0.75,
+       "written": 0.75,
+       "dots": 1,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/13/1/4/0/9",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 0.5,
+      "written": 0.5,
+      "dots": 0,
+      "beam_levels": 1
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/13/1/5/0/4",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1,
+     "head_fill": "black",
+     "stem": "obs:549101"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/13/1/5/0/4",
+      "glyph/13/1/5/0/7"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1,
+    "head_fill": "black",
+    "shared_stem": "obs:549101"
+   }
+  },
+  "glyph/18/1/10/4/1": {
+   "duration": {
+    "subject": "glyph/18/1/10/4/1",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 0.5,
+       "written": 0.5,
+       "dots": 0,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 0.75,
+       "written": 0.75,
+       "dots": 1,
+       "beam_levels": 1
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/18/1/10/4/15",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 0.5,
+      "written": 0.5,
+      "dots": 0,
+      "beam_levels": 1
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/18/1/10/4/1",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 0.5,
+     "written": 0.5,
+     "dots": 0,
+     "beam_levels": 1,
+     "head_fill": "black",
+     "stem": "obs:757174"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/18/1/10/4/1",
+      "glyph/18/1/10/4/13"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 0.5,
+    "written": 0.5,
+    "dots": 0,
+    "beam_levels": 1,
+    "head_fill": "black",
+    "shared_stem": "obs:757174"
+   }
+  },
+  "glyph/23/0/3/6/4": {
+   "duration": {
+    "subject": "glyph/23/0/3/6/4",
+    "quantity": "duration",
+    "outcome": "narrowed",
+    "value": null,
+    "decider": "reconcile_unjoined_dots",
+    "reason": "dot_seen_beside_a_plain_note",
+    "candidates": [
+     {
+      "value": {
+       "beats": 1.0,
+       "written": 1.0,
+       "dots": 0,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     },
+     {
+      "value": {
+       "beats": 1.5,
+       "written": 1.5,
+       "dots": 1,
+       "beam_levels": 0
+      },
+      "support": 1.0
+     }
+    ],
+    "detail": {
+     "dot": "glyph/23/0/3/6/10",
+     "dot_role": "dot_role_ambiguous",
+     "kind": "narrowed_unplaced_dot_beside_this_head",
+     "was": {
+      "beats": 1.0,
+      "written": 1.0,
+      "dots": 0,
+      "beam_levels": 0
+     }
+    }
+   },
+   "stem_value": {
+    "subject": "glyph/23/0/3/6/4",
+    "quantity": "stem_value",
+    "outcome": "decided",
+    "value": {
+     "beats": 1.0,
+     "written": 1.0,
+     "dots": 0,
+     "beam_levels": 0,
+     "head_fill": "black",
+     "stem": "obs:873439"
+    },
+    "decider": "adjudicate_stem_value",
+    "reason": "stem_value_from_evidence",
+    "candidates": [],
+    "detail": {
+     "members": [
+      "glyph/23/0/3/6/0",
+      "glyph/23/0/3/6/4"
+     ]
+    }
+   },
+   "moved_to_on_main": {
+    "beats": 1.0,
+    "written": 1.0,
+    "dots": 0,
+    "beam_levels": 0,
+    "head_fill": "black",
+    "shared_stem": "obs:873439"
+   }
+  }
+ }
+}

@@ -806,6 +806,47 @@ def _string_note_keeps_its_length(log: Log, subject: Subject, own: Verdict, valu
     return {"family": fam, "own": list(mine), "stem": list(stem)}
 
 
+#: ROADMAP 2.456 (built OFF): the flag of `_own_dot_survives_the_stem`. Default OFF; 1/true/yes/on enables.
+OWN_DOT_SURVIVES_THE_STEM_ENV = "OMR_OWN_DOT_SURVIVES_THE_STEM"
+
+
+#: The two narrowings that say "a dot is printed beside THIS head's own ink": `reconcile_unjoined_dots` (a dot box beside a plain head,
+#: `aug_dot_join.NARROWED_REASON`) and ADJUDICATE's own `rhythm.MISSED_DOT_REASON` (dot-shaped ink with no box).
+OWN_DOT_SEEN_REASONS = ("dot_seen_beside_a_plain_note", "dot_ink_no_box")
+
+
+def own_dot_survives_the_stem_enabled() -> bool:
+    import os
+    return os.environ.get(OWN_DOT_SURVIVES_THE_STEM_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _own_dot_survives_the_stem(log: Log, subject: Subject, own: Verdict, value: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.456 (flag `OMR_OWN_DOT_SURVIVES_THE_STEM`, default OFF). THE RULE, as a musician says it: a dot printed beside a note's own head
+    stays with that head; a plain value for the stem does not take it away. Where the head's dot and the stem's plain value disagree, the
+    disagreement is HELD (the note stays narrowed -- plain or dotted -- for INFER and EXPORT to mark), never written plain unmarked.
+
+    WHY (cause, 2026-12-12): ADJUDICATE read the head plain, then saw a dot beside the head's own ink and narrowed it {plain, dotted}
+    (`reconcile_unjoined_dots`: `dot_seen_beside_a_plain_note`; or `adjudicate_duration` itself: `dot_ink_no_box`). The stem's value was decided BEFORE that dot was seen (it is
+    read off the heads' first readings), so it says plain by the very reading the dot just put in doubt; `share_stem_value` then replaced
+    the narrowing by that plain value -- one witness overruling the other, and the printed dot lost, written plain and unmarked.
+    2.447's string rule needs a DECIDED head and did not reach it.
+
+    Fires only where the head's duration is NARROWED for a dot seen beside its own ink (`OWN_DOT_SEEN_REASONS`), the stem's value has FEWER dots than one of the
+    head's candidates, and the stem's value is exactly the head's other (undotted) candidate -- the stem agrees with the head in every way
+    but the dot. NEVER a head whose own reading is decided (a decided plain head is not given a dot: Sean 2026-11-30, "Not necessarily");
+    never where the stem's value has the dot (the dotted candidate is then what the stem says and it is shared as before); never where the stem
+    disagrees with the head in length or beams (that is another disagreement, left as it was); never gives a dot to any head."""
+    if not own_dot_survives_the_stem_enabled() or own.outcome is not Outcome.NARROWED or own.reason not in OWN_DOT_SEEN_REASONS:
+        return None
+    stem_dots = int(value.get("dots") or 0)
+    cands = [c.value for c in (own.candidates or ()) if isinstance(c.value, dict)]
+    if not any(int(c.get("dots") or 0) > stem_dots for c in cands):
+        return None
+    if not any(_same_value(c, value) for c in cands):
+        return None
+    return {"candidates": cands, "stem": value.get("stem")}
+
+
 def _read_duration(log: Log, sub: Subject) -> Optional[Verdict]:
     """The head's duration as ADJUDICATE read it off its own marks (never a value a stem gave it on this pass)."""
     read = [v for v in log.verdicts(Q.DURATION, sub) if v.decider == "adjudicate_duration"]
@@ -936,6 +977,8 @@ def share_stem_value(log: Log, subject: Subject,
             return []
     if _string_note_keeps_its_length(log, subject, own, value) is not None:
         return []       # ROADMAP 2.447: on a string staff the head keeps its own length; EXPORT `_settle_by_stem` writes the stop
+    if _own_dot_survives_the_stem(log, subject, own, value) is not None:
+        return []       # ROADMAP 2.456: a dot printed beside the head's own ink is held against the stem's plain value, not overwritten
     base = dict(own.value) if (own.outcome is Outcome.DECIDED
                                and isinstance(own.value, dict)) else {}
     new_value = {**base,

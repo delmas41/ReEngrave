@@ -19,7 +19,7 @@ def main(plate, prefix, probe, out, n0=1):
         rg = key_to_rg(k)
         h = hosts.get(rg)
         if not h or not h["box"]:
-            items.append(dict(n=n, kind="A", rg=rg, written=False, chain=[(c["decider"], c["outcome"], c["dots"]) for c in ch])); n += 1
+            items.append(dict(n=n, kind="A", rg=rg, page=int(rg.split("/")[1]), written=False, chain=[(c["decider"], c["outcome"], c["dots"]) for c in ch])); n += 1
             continue
         hb = h["box"]
         items.append(dict(n=n, kind="A", rg=rg, page=h["page"], part=h["part"], measure=h["measure"], type=h["type"], blue=h["blue"],
