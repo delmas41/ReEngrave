@@ -5128,6 +5128,103 @@ def reconcile_articulation_twins(log: R.Log) -> Dict[str, int]:
     return dict(census)
 
 
+#: ── ROADMAP 2.473, the signs of one column (flag `OMR_SIGN_COLUMN`, default OFF) ──────────────────────────
+#:
+#: THE RULE, as a musician says it: before a chord or a second, signs that would collide are set side by side; every
+#: sign still belongs to the note at ITS OWN height, and reaches it across the signs set between them. One note takes one
+#: sign. A sign stands immediately before its note: a later note at the same height takes it by the bar rule, never
+#: instead. Where a sign's ink runs into a neighbour (another sign, a barline, a dynamic), its height is read from the
+#: part the size of one sign, never from the joined ink.
+#: NEVER: reach across a notehead, a word, a dynamic or a barline (only accidental signs chain); never an owner two notes
+#: at different heights could both claim (then abstain, as before); never a key-signature sign in a chain.
+#: CONVENTION ASSUMED (engraving practice for chord accidentals; Sean 2026-12-13 confirmed only that the 12 boxed notes
+#: carry naturals). WHAT WOULD FALSIFY IT: a column sign Sean names as belonging to a note not at its height.
+#: NOT CONFIRMED as a page fact; the numbers below are measurements on Sean's 12 (benchmarks/natural-beside-a-sign-2026-12).
+SIGN_COLUMN_ENV = "OMR_SIGN_COLUMN"
+
+#: two signs are side by side when the right one starts no further than this from the left one's right edge (spaces) and
+#: their boxes overlap in height. Sean's 12: the gaps between the column's signs measured 0.1-0.3 sp.
+COLUMN_GAP_MAX_SP = 0.5
+
+#: a sign's ink taller than this share of its glyph's height holds a neighbour's ink (the page reader's `GLYPH_H_MAX_FRAC`,
+#: 1.3: Breitkopf prints ~10% over the font); the detector's own box is used only when it is at most `COLUMN_BOX_MAX_FRAC` of it
+#: (`accidental_family.class_sign_stands`' 1.5).
+COLUMN_INK_MAX_FRAC = 1.3
+COLUMN_BOX_MAX_FRAC = 1.5
+
+
+def sign_column_enabled() -> bool:
+    """`OMR_SIGN_COLUMN` (ROADMAP 2.473), default OFF; only 1/true/yes/on enables."""
+    return os.environ.get(SIGN_COLUMN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _column_signs(ev: Evidence, cell: Any, me: str) -> List[Dict[str, Any]]:
+    """The other in-bar signs of this cell, as plain dicts (canonical cell frame): key, x0, x1, y0, y1, position, class.
+    An absorbed box, a refused accidental and a key-signature class are not signs here."""
+    out = []
+    for r in ev.rows(Q.ACCIDENTAL_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        k = r.subject.to_key()
+        d = r.detail or {}
+        if k == me or d.get("one_ink_absorbed") or str(d.get("detector_class") or "").lower().startswith("key"):
+            continue
+        if d.get("x0") is None or d.get("x1") is None or not isinstance(r.value, (int, float)):
+            continue
+        rv = ev.verdict(Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL, subject=r.subject)
+        if rv is not None and rv.outcome is Outcome.DECIDED and rv.value is True:
+            continue
+        out.append({"key": k, "x0": float(d["x0"]), "x1": float(d["x1"]), "y0": float(d.get("y0", 0.0)),
+                    "y1": float(d.get("y1", 0.0)), "position": float(r.value), "class": str(d.get("detector_class"))})
+    return out
+
+
+def column_right_edge(x0: float, x1: float, y0: float, y1: float, others: Sequence[Dict[str, Any]], space: float) -> Tuple[float, List[str]]:
+    """ROADMAP 2.473: the right edge of the column a sign stands in -- the sign's own right edge, moved past every sign set
+    side by side to its right (starting within `COLUMN_GAP_MAX_SP` of the edge, overlapping it in height), chained. Pure.
+    Returns (edge, keys of the signs passed)."""
+    edge, passed = float(x1), []
+    left = float(x0)
+    moved = True
+    while moved:
+        moved = False
+        for o in others:
+            if o["key"] in passed or o["x0"] <= left + 0.3 * space:
+                continue
+            if o["x0"] - edge > COLUMN_GAP_MAX_SP * space or o["x1"] <= edge:
+                continue
+            if min(o["y1"], y1) - max(o["y0"], y0) <= 0:
+                continue
+            edge, left = o["x1"], o["x0"]
+            passed.append(o["key"])
+            moved = True
+    return edge, passed
+
+
+def own_part_position(detail: Dict[str, Any], det_box: Optional[Sequence[float]], frac: float, space: float) -> Optional[float]:
+    """ROADMAP 2.473: the sign's height read from the part one sign tall, where its filed ink holds a neighbour's. `detail` = the
+    `Q.ACCIDENTAL_STAFF_POSITION` row detail (its ink box y0/y1, anchor fraction), `det_box` = the detector's (x, y, w, h) in the same
+    canonical frame, `frac` = the anchor fraction of the sign's kind. None where the filed ink is one sign's size, or the detector's box is
+    not one sign's size either (nothing better to read: the filed position stands). Pure."""
+    from .. import accidental_family as AF
+    if det_box is None or space <= 0:
+        return None
+    g = AF._GLYPH_H_SP.get(str(detail.get("detector_class") or "").lower())
+    fam = detail.get("family") or {}
+    if g is None:
+        g = AF._GLYPH_H_SP.get(str(AF.class_of_type(fam.get("type") or "") or "").lower())
+    if g is None:
+        return None
+    y0, y1 = float(detail.get("y0", 0.0)), float(detail.get("y1", 0.0))
+    if (y1 - y0) / space <= COLUMN_INK_MAX_FRAC * g:
+        return None
+    dy, dh = float(det_box[1]), float(det_box[3])
+    if dh / space > COLUMN_BOX_MAX_FRAC * g:
+        return None
+    half = space / 2.0
+    filed_frac = float(detail.get("anchor_fraction") or 0.5)
+    top_y = (y0 + (y1 - y0) * filed_frac) - float(detail["_value"]) * half
+    return (dy + dh * frac - top_y) / half
+
+
 #: ── ROADMAP 2.7, the printed in-bar accidental ──────────────────────────────
 #:
 #: How far to the RIGHT of an accidental its notehead may stand, in STAFF
@@ -5503,6 +5600,30 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
     ax1 = float(detail.get("x1", 0.0))
     apos = float(acc.value) if apos_override is None else apos_override
 
+    # ROADMAP 2.473 (flag `OMR_SIGN_COLUMN`): the sign's height from its own part where its ink ran into a neighbour; its reach measured
+    # from the right edge of the column of signs it stands in; and below, one note one sign, and the nearer of two notes at its height.
+    column = None
+    others: List[Dict[str, Any]] = []
+    if sign_column_enabled():
+        others = _column_signs(ev, cell, ev.subject.to_key())
+        if apos_override is None and str(alteration) in ("natural", "#"):
+            # only a sign centred on its note (a sharp or a natural: the font's anchor is its middle, whichever of the two it is); a
+            # flat's bowl sits low and a wrong kind would move it -- a merged flat keeps its filed height (Sean's tiles 8/9: two
+            # naturals in one column, boxed as flats)
+            mine = ev.rows(Q.GLYPH_BOX)
+            det = tuple(float(v) for v in mine[-1].value[1:5]) if mine and isinstance(mine[-1].value, (list, tuple)) \
+                and len(mine[-1].value) >= 5 else None
+            frac = _acc_family.anchor_fraction({"b": "flat", "natural": "natural", "#": "sharp"}.get(str(alteration), "")) or 0.5
+            own = own_part_position({**detail, "_value": float(acc.value)}, det, frac, space)
+            if own is not None:
+                column = {"own_part_position": round(own, 3), "filed_position": round(apos, 3)}
+                apos = own
+        edge, passed = column_right_edge(float(detail.get("x0", ax1)), ax1, float(detail.get("y0", 0.0)), float(detail.get("y1", 0.0)),
+                                         others, space)
+        if passed:
+            column = {**(column or {}), "column_edge": round(edge, 1), "reached_past": passed}
+            ax1 = edge
+
     cands = []
     for key, row in list(heads.items()) + list(elsewhere.items()):
         _cls, hx, hy, hw, hh = row.value[:5]
@@ -5527,7 +5648,8 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             heads_in_cell=len(heads),
             heads_excluded=excluded or None,
             max_dx_spaces=_ACC_MAX_DX_SPACES,
-            max_dy_positions=_ACC_MAX_DY_POSITIONS)
+            max_dy_positions=_ACC_MAX_DY_POSITIONS,
+            **({"sign_column": column} if column else {}))
 
     cands.sort(key=lambda t: (t[0], t[1]))
     # ⚠️⚠️ ROADMAP 2.7b — THE ACCIDENTAL FOLLOWS ITS HEAD. A head refused
@@ -5543,12 +5665,42 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
                               alteration=alteration, head=cands[0][2],
                               heads_excluded=excluded or None)
     cands = [c for c in cands if c[2] not in elsewhere]
+    taken_by: Dict[str, str] = {}
+    if sign_column_enabled() and len(cands) > 1:
+        # ROADMAP 2.473: ONE NOTE, ONE SIGN. A head another sign of this bar fits clearly better (at its height within half a step, and
+        # better than this sign by `_ACC_AMBIGUOUS_MARGIN_POSITIONS`) is that sign's note, not a candidate here.
+        for o in others:
+            oedge, _p = column_right_edge(o["x0"], o["x1"], o["y0"], o["y1"], [x for x in others if x is not o], space)
+            for c in cands:
+                _cls, hx, _hy, hw, _hh = c[3].value[:5]
+                if float(hx) + float(hw) < o["x1"] or max(0.0, float(hx) - oedge) / space > _ACC_MAX_DX_SPACES:
+                    continue
+                od = abs(c[7] - o["position"])
+                if od <= _ACC_AMBIGUOUS_MARGIN_POSITIONS and od + _ACC_AMBIGUOUS_MARGIN_POSITIONS <= c[0]:
+                    taken_by[c[2]] = o["key"]
+        left = [c for c in cands if c[2] not in taken_by]
+        if left:
+            cands = left
+        else:
+            taken_by = {}
+        # ROADMAP 2.473: A SIGN STANDS IMMEDIATELY BEFORE ITS NOTE. Of the notes at the best one's height (one staff position), the
+        # nearest to the sign is its note; a later note at that height takes it by the bar rule (EVALUATE), never instead.
+        b0 = cands[0]
+        same = [c for c in cands if abs(c[7] - b0[7]) < 0.5 and c[0] - b0[0] < _ACC_AMBIGUOUS_MARGIN_POSITIONS]
+        nearest = min(same, key=lambda c: c[1])
+        if nearest is not b0:
+            cands = [nearest] + [c for c in cands if c is not nearest]
+            column = {**(column or {}), "nearer_note_at_its_height": nearest[2]}
+        if taken_by:
+            column = {**(column or {}), "heads_taken_by_another_sign": taken_by}
     best = cands[0]
     widths = sorted(float(r.value[3]) for r in heads.values())
     nh_width = widths[len(widths) // 2] or 1.0
     for other in cands[1:]:
         if other[0] - best[0] >= _ACC_AMBIGUOUS_MARGIN_POSITIONS:
             break
+        if sign_column_enabled() and abs(other[7] - best[7]) < 0.5 and other[5] > best[5]:
+            continue                    # ROADMAP 2.473: a later note at the sign's height (above)
         # ⚠️ THE ONE EXEMPTION, AND IT IS NARROW ON PURPOSE: the two boxes are
         # THE SAME NOTE -- one column AND one staff position -- so they are a
         # unison in two voices, or one head the detector drew twice. The
@@ -5564,7 +5716,8 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             "ambiguous_height", alteration=alteration,
             candidates=[best[2], other[2]],
             offsets_positions=[round(best[0], 3), round(other[0], 3)],
-            margin_positions=_ACC_AMBIGUOUS_MARGIN_POSITIONS)
+            margin_positions=_ACC_AMBIGUOUS_MARGIN_POSITIONS,
+            **({"sign_column": column} if column else {}))
 
     dpos, dx, key, _row, hrow, _hx, _hw, _hp = best
     return Ruling(
@@ -5586,7 +5739,9 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
                 # ROADMAP 2.190: what the shape check said about this ink (flag ON, a measured box only)
                 **({"shape_check": shape_choice} if shape_choice else {}),
                 # ROADMAP 2.201: the family reading of this ink (type from its strokes, the detector's label as a fact); export writes it GUESSED
-                **({"family": family} if family else {})})
+                **({"family": family} if family else {}),
+                # ROADMAP 2.473 (flag OMR_SIGN_COLUMN): what the column rules did for this sign
+                **({"sign_column": column} if column else {})})
 
 
 def _keysig_marker_row(ev: Evidence):
