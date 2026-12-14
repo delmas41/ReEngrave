@@ -1,0 +1,130 @@
+
+#4 beside p2 Flutes bar 46 C6 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ONE FOR TWO: this note's
+   A=['1/0/12/10'] B=['1/0/13/3']
+     box 1/0/12/10 [2221, 2088, 2250, 2111]
+     box 1/0/13/3 [2344, 2100, 2370, 2117]
+   run s:061123  st=[1, 0] bb=[2092, 2114, 2245, 2163] abstained  why=end_unbound kind=None | L H:1/0/11/9 | R U:continues_in_another_curve c=['1/0/12/10'] m=None | wit=0
+   run s:061125  st=[1, 0] bb=[2224, 2132, 2332, 2152] abstained  why=end_unbound kind=None | L U:continues_in_another_curve c=['1/0/12/10'] m=None | R U:end_far_beyond_head c=['1/0/13/3'] m=-0.1 | wit=1
+
+#5 across p2 Flutes bar 48 F6 | tie_missing | ACROSS: the arc runs over a system/page break; 2 edge piece(s) on its notes read, not joined
+   A=['1/0/14/5'] B=['0/0/0/7']
+     box 1/0/14/5 [2481, 2064, 2505, 2085]
+     box 0/0/0/7 [509, 381, 528, 400]
+   run s:061131  st=[1, 0] bb=[2478, 2118, 2601, 2162] abstained  why=system_edge kind=None | L H:1/0/14/5 | R EDGE | wit=0
+   run s:061186  st=[1, 0] bb=[2493, 2228, 2592, 2266] abstained  why=system_edge kind=None | L H:1/1/14/2 | R EDGE | wit=2
+   run s:061189  st=[1, 0] bb=[2507, 2046, 2610, 2078] abstained  why=system_edge kind=None | L H:1/0/14/5 | R EDGE | wit=1
+   run s:092692  st=[0, 0] bb=[462, 368, 534, 414] abstained  why=system_edge kind=None | L EDGE | R H:0/0/0/7 | wit=1
+   run s:092695  st=[0, 0] bb=[464, 434, 533, 450] abstained  why=system_edge kind=None | L EDGE | R H:0/0/0/15 | wit=2
+   run s:092700  st=[0, 0] bb=[558, 354, 683, 386] written  why=None kind=tie | L H:0/0/0/7 | R H:0/0/1/2 | wit=2
+
+#6 beside p2 Oboes bar 44 Eb5 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ADJ REFUSED: end_unbound
+   A=['1/1/10/4'] B=['1/1/12/5']
+     box 1/1/10/4 [1959, 2274, 1985, 2292]
+     box 1/1/12/5 [2225, 2272, 2247, 2292]
+   run s:061120  st=[1, 1] bb=[1969, 2282, 2078, 2325] abstained  why=end_unbound kind=None | L H:1/1/10/4 | R U:unread_ink_at_end c=[['1/1/11/3'], 'page_stroke:3549'] m=-0.343 | wit=0
+   run s:061126  st=[1, 1] bb=[2220, 2286, 2350, 2327] written  why=None kind=tie | L H:1/1/12/5 | R H:1/1/13/3 | wit=0
+
+#10 across p2 Clarinets bar 48 E4 | tie_missing | ACROSS: the arc runs over a system/page break; 2 edge piece(s) on its notes read, not joined
+   A=['1/2/14/3'] B=[]
+     box 1/2/14/3 [2479, 2469, 2507, 2490]
+   run s:061128  st=[1, 2] bb=[2510, 2428, 2595, 2462] abstained  why=system_edge kind=None | L H:1/2/14/13 | R EDGE | wit=1
+   run s:061188  st=[1, 2] bb=[2512, 2484, 2609, 2508] abstained  why=system_edge kind=None | L H:1/2/14/3 | R EDGE | wit=3
+
+#11 beside p2 Bassoons bar 45 C3 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ONE FOR TWO: this note's
+   A=['1/3/11/5'] B=['1/3/12/6']
+     box 1/3/11/5 [2104, 2593, 2129, 2609]
+     box 1/3/12/6 [2219, 2589, 2243, 2609]
+   run s:061118 0 st=[1, 3] bb=[2117, 2606, 2250, 2640] abstained  why=end_unbound kind=None | L H:1/3/11/5 | R U:end_far_beyond_head c=['1/3/12/6'] m=-0.031 | wit=0
+   run s:061127  st=[1, 3] bb=[2215, 2600, 2360, 2639] written  why=None kind=tie | L H:1/3/12/6 | R H:1/3/13/2 | wit=1
+   run s:061171  st=[1, 3] bb=[1961, 2572, 2128, 2636] written  why=None kind=tie | L H:1/3/10/11 | R H:1/3/11/5 | wit=0
+
+#13 beside p2 Horns bar 44 C5 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ONE FOR TWO: this note's
+   A=['1/4/10/3'] B=['1/4/11/1']
+     box 1/4/10/3 [1964, 2723, 1989, 2741]
+     box 1/4/11/1 [2099, 2722, 2125, 2740]
+   run s:061116  st=[1, 4] bb=[1975, 2731, 2089, 2762] abstained  why=end_unbound kind=None | L U:unread_ink_at_end c=[['1/4/10/3'], 'page_stroke:3374'] m=-0.5 | R H:1/4/11/1 | wit=1
+   run s:061122  st=[1, 4] bb=[2099, 2716, 2245, 2774] written  why=None kind=tie | L H:1/4/11/1 | R H:1/4/12/7 | wit=1
+
+#14 across p2 Horns bar 48 E5 | tie_missing | ACROSS: the arc runs over a system/page break; 1 edge piece(s) on its notes read, not joined
+   A=['1/4/14/8'] B=['0/4/0/7']
+     box 1/4/14/8 [2481, 2706, 2507, 2727]
+     box 0/4/0/7 [519, 1020, 539, 1041]
+   run s:061132  st=[1, 4] bb=[2475, 2714, 2604, 2754] abstained  why=system_edge kind=None | L H:1/4/14/6 | R EDGE | wit=0
+   run s:061187  st=[1, 4] bb=[2494, 2682, 2596, 2718] abstained  why=system_edge kind=None | L H:1/4/14/8 | R EDGE | wit=1
+   run s:092703  st=[0, 4] bb=[526, 992, 680, 1042] written  why=None kind=tie | L H:0/4/0/7 | R H:0/4/1/4 | wit=3
+   run s:092795  st=[0, 4] bb=[2514, 1078, 2593, 1111] abstained  why=system_edge kind=None | L H:0/4/15/1 | R EDGE | wit=3
+
+#15 across p2 Violin II ?-17 | slur_missing | ACROSS: the arc runs over a system/page break; 1 edge piece(s) on its notes read, not joined
+   A=[] B=['0/8/0/3']
+     box 0/8/0/3 [508, 1626, 531, 1651]
+   run s:061133  st=[0, 8] bb=[474, 1650, 533, 1668] abstained  why=system_edge kind=None | L EDGE | R H:0/8/0/3 | wit=1
+
+#19 beside p3 Flutes bar 49 D6 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ONE FOR TWO: this note's
+   A=['0/0/0/15'] B=['0/0/1/8']
+     box 0/0/0/15 [508, 401, 534, 427]
+     box 0/0/1/8 [663, 409, 686, 425]
+   run s:092684  st=[0, 0] bb=[509, 446, 623, 486] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/0/15'] m=-0.483 | R U:end_far_beyond_head c=['0/0/1/8'] m=-1.513 | wit=2
+   run s:092695  st=[0, 0] bb=[464, 434, 533, 450] abstained  why=system_edge kind=None | L EDGE | R H:0/0/0/15 | wit=2
+   run s:092712  st=[0, 0] bb=[662, 434, 791, 467] abstained  why=end_unbound kind=None | L H:0/0/1/8 | R U:end_far_beyond_head c=['0/0/2/9'] m=-0.931 | wit=0
+
+#20 beside p3 Flutes bar 50 D6 | tie_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['0/0/1/8'] B=['0/0/2/9']
+     box 0/0/1/8 [663, 409, 686, 425]
+     box 0/0/2/9 [830, 398, 854, 418]
+   run s:092684  st=[0, 0] bb=[509, 446, 623, 486] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/0/15'] m=-0.483 | R U:end_far_beyond_head c=['0/0/1/8'] m=-1.513 | wit=2
+   run s:092712  st=[0, 0] bb=[662, 434, 791, 467] abstained  why=end_unbound kind=None | L H:0/0/1/8 | R U:end_far_beyond_head c=['0/0/2/9'] m=-0.931 | wit=0
+
+#25 beside p3 Oboes bar 50 F5 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ADJ REFUSED: end_unbound
+   A=['0/1/1/6'] B=['0/1/2/1']
+     box 0/1/1/6 [641, 586, 661, 600]
+     box 0/1/2/1 [816, 587, 838, 607]
+   run s:092697  st=[0, 1] bb=[512, 612, 624, 642] written  why=None kind=slur | L H:0/1/0/10 | R H:0/1/1/6 | wit=1
+   run s:092707  st=[0, 1] bb=[662, 611, 808, 640] abstained  why=end_unbound kind=None | L U:unread_ink_at_end c=[['0/1/1/6'], 'page_stroke:529'] m=-0.875 | R H:0/1/2/1 | wit=2
+   run s:092717  st=[0, 1] bb=[654, 554, 847, 592] abstained  why=end_unbound kind=None | L H:0/1/1/3 | R U:two_columns_at_end c=[['0/1/2/2'], ['0/1/2/1', '0/1/2/1']] m=-0.003 | wit=4
+
+#29 beside p3 Horns bar 49 D5 | tie_missing | DYAD: the other note of this chord is tied in the file; this note's own tie is not -- ADJ REFUSED: end_unbound
+   A=['0/4/0/8'] B=['0/4/2/0']
+     box 0/4/0/8 [491, 1027, 515, 1051]
+     box 0/4/2/0 [821, 1029, 843, 1050]
+   run s:092698  st=[0, 4] bb=[518, 1048, 630, 1082] abstained  why=end_unbound kind=None | L H:0/4/0/8 | R U:continues_in_another_curve c=['0/4/1/4'] m=None | wit=1
+   run s:092708  st=[0, 4] bb=[630, 1050, 817, 1092] abstained  why=end_unbound kind=None | L U:continues_in_another_curve c=['0/4/1/4'] m=None | R H:0/4/2/0 | wit=3
+
+#31 across p3 Horns bar 64 G4 | tie_missing | ACROSS: the arc runs over a system/page break; 1 edge piece(s) on its notes read, not joined
+   A=['0/4/15/1'] B=['1/3/0/7']
+     box 0/4/15/1 [2510, 1062, 2536, 1084]
+     box 1/3/0/7 [532, 2856, 557, 2883]
+   run s:092704  st=[1, 3] bb=[537, 2876, 684, 2918] written  why=None kind=tie | L H:1/3/0/7 | R H:1/3/1/1 | wit=3
+   run s:092792  st=[0, 4] bb=[2411, 1076, 2522, 1112] written  why=None kind=tie | L H:0/4/14/2 | R H:0/4/15/1 | wit=2
+   run s:092795  st=[0, 4] bb=[2514, 1078, 2593, 1111] abstained  why=system_edge kind=None | L H:0/4/15/1 | R EDGE | wit=3
+
+#32 across p3 Violin I 63-65 | slur_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=['0/7/14/0'] B=['1/4/0/10']
+     box 0/7/14/0 [2410, 1509, 2432, 1529]
+     box 1/4/0/10 [598, 3024, 620, 3043]
+   run s:092696  st=[1, 4] bb=[510, 2978, 604, 3011] abstained  why=system_edge kind=None | L EDGE | R H:1/4/0/10 | wit=1
+   run s:092797  st=[0, 7] bb=[2427, 1454, 2621, 1480] abstained  why=system_edge kind=None | L U:two_columns_at_end c=[['0/7/14/2', '0/7/14/2'], ['0/7/14/0', '0/7/14/0']] m=-0.059 | R EDGE | wit=2
+
+#34 beside p3 Violin I 75-76 | slur_missing | ADJ REFUSED: end_unbound / two_columns_at_end,two_columns_at_end
+   A=['1/4/10/0'] B=['1/4/11/3']
+     box 1/4/10/0 [1749, 3023, 1772, 3043]
+     box 1/4/11/3 [1890, 3015, 1912, 3034]
+   run s:092777  st=[1, 4] bb=[1759, 2974, 1892, 3008] abstained  why=end_unbound kind=None | L U:two_columns_at_end c=[['1/4/10/0', '1/4/10/0'], ['1/4/10/2', '1/4/10/2']] m=-0.483 | R U:two_columns_at_end c=[['1/4/11/3', '1/4/11/3'], ['1/4/11/0', '1/4/11/0']] m=-0.305 | wit=2
+
+#35 beside p3 Violin I 81-82 | slur_missing | ADJ REFUSED: end_unbound / two_columns_at_end
+   A=['1/4/16/1'] B=['1/4/17/1']
+     box 1/4/16/1 [2372, 3005, 2394, 3025]
+     box 1/4/17/1 [2533, 3016, 2553, 3032]
+   run s:092794  st=[1, 4] bb=[2388, 2966, 2545, 3001] abstained  why=end_unbound kind=None | L H:1/4/16/1 | R U:two_columns_at_end c=[['1/4/17/1', '1/4/17/1'], ['1/4/17/0', '1/4/17/0']] m=-0.249 | wit=4
+
+#40 beside p3 Viola 77-78 | slur_missing | ADJ REFUSED: end_unbound / unread_ink_at_end
+   A=['1/6/12/1'] B=['1/6/13/0']
+     box 1/6/12/1 [1948, 3321, 1976, 3345]
+     box 1/6/13/0 [2078, 3335, 2105, 3363]
+   run s:092781  st=[1, 6] bb=[1962, 3296, 2103, 3354] abstained  why=end_unbound kind=None | L H:1/6/12/1 | R U:unread_ink_at_end c=[['1/6/13/0', '1/6/13/0'], 'page_stroke:2512'] m=-0.652 | wit=3
+
+#41 beside p3 Flutes 71-73 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['1/0/6/1'] B=['1/0/8/1']
+     box 1/0/6/1 [1259, 2284, 1281, 2307]
+     box 1/0/8/1 [1540, 2275, 1564, 2295]
+   run s:092723  st=[1, 0] bb=[804, 2415, 1073, 2454] abstained  why=system_edge kind=None | L EDGE | R U:nearer_note_on_another_staff c=[['1/0/6/1', '1/0/6/1'], '1/1/4/2'] m=-12.547 | wit=6
+   run s:092766  st=[1, 0] bb=[1274, 2187, 1555, 2242] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['1/0/6/1'] m=-2.683 | R H:1/0/8/1(ink) | wit=0

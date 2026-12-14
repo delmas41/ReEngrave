@@ -1,0 +1,268 @@
+
+#8 beside p0 p0 label P161 ?-? | slur_missing | ADJ REFUSED: end_unbound / unread_ink_at_end
+   A=['0/0/6/9'] B=['0/0/6/8']
+     box 0/0/6/9 [4710, 1534, 4752, 1572]
+     box 0/0/6/8 [5275, 1489, 5315, 1522]
+   run s:030174  st=[0, 0] bb=[4732, 1410, 5324, 1494] abstained  why=end_unbound kind=None | L U:unread_ink_at_end c=[['0/0/6/9', '0/0/6/9', '0/0/6/9'], 'page_stroke:2821'] m=-1.306 | R H:0/0/6/6 | wit=1
+
+#9 across p0 p0 label P166 ?-? | slur_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=[] B=['0/1/4/3']
+     box 0/1/4/3 [4005, 1951, 4047, 1989]
+   run s:030153  st=[0, 1] bb=[3630, 1905, 4028, 1972] written  why=None kind=slur | L H:0/1/4/8 | R H:0/1/4/3 | wit=1
+
+#10 beside p0 p0 label P170 ?-? | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['0/2/3/5'] B=['0/2/3/7']
+     box 0/2/3/5 [3136, 2356, 3179, 2391]
+     box 0/2/3/7 [3457, 2434, 3497, 2470]
+   run s:030141  st=[0, 2] bb=[3160, 2302, 3482, 2349] abstained  why=end_unbound kind=None | L H:0/2/3/5 | R U:end_far_beyond_head c=['0/2/3/7'] m=-1.405 | wit=1
+
+#13 beside p0 p0 label P243 ?-? | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['0/11/4/7'] B=['0/11/5/12']
+     box 0/11/4/7 [3617, 6062, 3657, 6095]
+     box 0/11/5/12 [4517, 5995, 4558, 6029]
+   run s:030160  st=[0, 11] bb=[3592, 6089, 4596, 6209] abstained  why=end_unbound kind=None | L H:0/11/4/7 | R U:end_far_beyond_head c=['0/11/5/11'] m=-1.987 | wit=3
+
+#19 across p1 Flute bar 14 Db5 | tie_missing | ACROSS: the arc runs over a system/page break; 1 edge piece(s) on its notes read, not joined
+   A=['0/0/6/5'] B=['1/0/0/6']
+     box 0/0/6/5 [5305, 575, 5341, 607]
+     box 1/0/0/6 [940, 4247, 977, 4282]
+   run s:097708  st=[0, 0] bb=[5278, 537, 5484, 612] abstained  why=system_edge kind=None | L H:0/0/6/5 | R EDGE | wit=1
+
+#20 across p1 Clarinet bar 14 Eb4 | tie_missing | ACROSS: the arc runs over a system/page break; 1 edge piece(s) on its notes read, not joined
+   A=['0/2/6/20'] B=['1/2/0/18']
+     box 0/2/6/20 [4954, 1140, 4997, 1173]
+     box 1/2/0/18 [943, 4734, 978, 4766]
+   run s:097504  st=[1, 2] bb=[897, 4621, 974, 4659] abstained  why=system_edge kind=None | L EDGE | R H:1/2/0/15 | wit=3
+   run s:097704  st=[0, 2] bb=[4952, 1246, 5474, 1287] abstained  why=system_edge kind=None | L U:head_on_the_arcs_far_side c=['0/2/6/13'] m=-5.56 | R EDGE | wit=3
+   run s:097706 1 st=[0, 2] bb=[4417, 1147, 4995, 1207] written  why=None kind=tie | L H:0/2/5/9 | R H:0/2/6/20 | wit=6
+   run s:097707  st=[0, 2] bb=[4959, 1161, 5478, 1216] abstained  why=system_edge kind=None | L H:0/2/6/20 | R EDGE | wit=2
+   run s:097711  st=[0, 2] bb=[5228, 1027, 5488, 1083] abstained  why=system_edge kind=None | L H:0/2/6/8 | R EDGE | wit=2
+
+#22 beside p1 Bassoon bar 11 F3 | tie_missing | ADJ REFUSED: end_unbound / two_columns_at_end
+   A=['0/3/3/11'] B=['0/3/3/14']
+     box 0/3/3/11 [3302, 1368, 3341, 1402]
+     box 0/3/3/14 [3465, 1369, 3504, 1405]
+   run s:097495  st=[0, 3] bb=[3489, 1395, 3633, 1437] written  why=None kind=tie | L H:0/3/3/14 | R H:0/3/4/3 | wit=2
+   run s:097629  st=[0, 3] bb=[3168, 1406, 3310, 1433] written  why=None kind=tie | L H:0/3/3/7 | R H:0/3/3/11 | wit=1
+   run s:097636  st=[0, 3] bb=[3176, 1458, 3393, 1506] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/3/3/7'] m=-1.075 | R U:two_columns_at_end c=[['0/3/3/14', '0/3/3/15', '0/3/3/14'], ['0/3/3/11', '0/3/3/11', '0/3/3/12']] m=-0.195 | wit=2
+   run s:097662  st=[0, 3] bb=[3465, 1458, 3747, 1506] abstained  why=end_unbound kind=None | L H:0/3/3/14(ink) | R U:two_columns_at_end c=[['0/3/4/19', '0/3/4/15', '0/3/4/19'], ['0/3/4/3', '0/3/4/9', '0/3/4/3']] m=-0.099 | wit=0
+
+#23 across p1 Bassoon bar 14 E4 | tie_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=['0/3/6/12'] B=['1/3/0/14']
+     box 0/3/6/12 [4953, 1286, 4997, 1320]
+     box 1/3/0/14 [941, 4859, 981, 4891]
+   run s:097502  st=[1, 3] bb=[847, 4957, 944, 5033] abstained  why=system_edge kind=None | L EDGE | R H:1/3/0/17 | wit=2
+   run s:097561  st=[1, 3] bb=[1757, 5058, 1872, 5097] abstained  why=system_edge kind=None | L EDGE | R EDGE | wit=0
+   run s:097695  st=[0, 3] bb=[4754, 1249, 5017, 1312] written  why=None kind=tie | L H:0/3/5/4 | R H:0/3/6/12 | wit=4
+   run s:097709  st=[0, 3] bb=[5340, 1424, 5484, 1458] abstained  why=system_edge kind=None | L H:0/3/6/3 | R EDGE | wit=2
+
+#24 across p1 Bassoon bar 14 Db3 | tie_missing | ACROSS: the arc runs over a system/page break; 1 edge piece(s) on its notes read, not joined
+   A=['0/3/6/3'] B=['1/3/0/17']
+     box 0/3/6/3 [5309, 1396, 5347, 1429]
+     box 1/3/0/17 [943, 4969, 982, 5003]
+   run s:097502  st=[1, 3] bb=[847, 4957, 944, 5033] abstained  why=system_edge kind=None | L EDGE | R H:1/3/0/17 | wit=2
+   run s:097561  st=[1, 3] bb=[1757, 5058, 1872, 5097] abstained  why=system_edge kind=None | L EDGE | R EDGE | wit=0
+   run s:097709  st=[0, 3] bb=[5340, 1424, 5484, 1458] abstained  why=system_edge kind=None | L H:0/3/6/3 | R EDGE | wit=2
+
+#25 beside p1 Viola bar 11 Ab3 | tie_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['0/11/3/4'] B=['0/11/4/3']
+     box 0/11/3/4 [3475, 3351, 3515, 3384]
+     box 0/11/4/3 [3641, 3351, 3680, 3385]
+   run s:097653  st=[0, 11] bb=[3542, 3317, 3678, 3371] abstained  why=end_unbound kind=None | L U:unread_ink_at_end c=[['0/11/3/4', '0/11/3/4'], 'page_stroke:4218'] m=-1.456 | R H:0/11/4/3 | wit=2
+   run s:097658  st=[0, 11] bb=[3492, 3247, 3731, 3306] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/11/3/4'] m=-0.441 | R H:0/11/4/8 | wit=3
+
+#26 across p1 Horn 2 bar 22 C5 | tie_missing | ACROSS: the arc runs over a system/page break; 2 edge piece(s) on its notes read, not joined
+   A=['1/6/7/3'] B=['0/6/0/5']
+     box 1/6/7/3 [5019, 5519, 5064, 5549]
+     box 0/6/0/5 [943, 1883, 982, 1916]
+   run s:097712  st=[1, 6] bb=[5024, 5617, 5491, 5659] abstained  why=system_edge kind=None | L H:1/6/7/2 | R EDGE | wit=2
+   run s:097713 0 st=[1, 6] bb=[4962, 5463, 5503, 5526] abstained  why=system_edge kind=None | L H:1/6/7/3 | R EDGE | wit=4
+   run s:149573  st=[0, 6] bb=[884, 1972, 971, 2007] abstained  why=system_edge kind=None | L EDGE | R H:0/6/0/6 | wit=2
+
+#27 beside p1 Violin 2 bar 16 C4 | tie_missing | ADJ REFUSED: end_unbound / two_columns_at_end
+   A=['1/9/1/5'] B=['1/9/2/1']
+     box 1/9/1/5 [2053, 6349, 2091, 6382]
+     box 1/9/2/1 [2216, 6348, 2254, 6382]
+   run s:097581  st=[1, 9] bb=[2050, 6341, 2293, 6415] abstained  why=end_unbound kind=None | L H:1/9/1/5 | R U:two_columns_at_end c=[['1/9/2/4', '1/9/2/4'], ['1/9/2/1', '1/9/2/1']] m=-0.395 | wit=2
+   run s:097585  st=[1, 9] bb=[2064, 6370, 2341, 6431] written  why=None kind=slur | L H:1/9/1/5 | R H:1/9/2/4 | wit=2
+
+#32 beside p1 Flute 11-11 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head,end_far_beyond_head
+   A=['0/0/3/19', '0/0/3/10'] B=['0/0/3/26', '0/0/3/6']
+     box 0/0/3/19 [3169, 489, 3208, 522]
+     box 0/0/3/10 [3168, 520, 3208, 551]
+     box 0/0/3/26 [3391, 533, 3430, 564]
+     box 0/0/3/6 [3389, 503, 3429, 536]
+   run s:097628  st=[0, 0] bb=[3106, 468, 3288, 581] written  why=None kind=tie | L H:0/0/3/10 | R H:0/0/3/12 | wit=2
+   run s:097634  st=[0, 0] bb=[3176, 596, 3384, 663] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/10'] m=-0.427 | R U:two_columns_at_end c=[['0/0/3/12', '0/0/3/11', '0/0/3/12'], ['0/0/3/16', '0/0/3/15', '0/0/3/16']] m=-0.437 | wit=1
+   run s:097635  st=[0, 0] bb=[3228, 460, 3389, 560] written  why=None kind=tie | L H:0/0/3/19 | R H:0/0/3/11 | wit=2
+   run s:097637  st=[0, 0] bb=[3152, 678, 3417, 722] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/10'] m=-3.929 | R U:end_far_beyond_head c=['0/0/3/16'] m=-4.06 | wit=0
+   run s:097638  st=[0, 0] bb=[3181, 388, 3420, 434] abstained  why=end_unbound kind=None | L H:0/0/3/19 | R U:two_columns_at_end c=[['0/0/3/16', '0/0/3/15'], ['0/0/3/11']] m=-0.216 | wit=2
+
+#33 beside p1 Flute 11-11 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head,end_far_beyond_head
+   A=['0/0/3/19', '0/0/3/10'] B=['0/0/3/26', '0/0/3/6']
+     box 0/0/3/19 [3169, 489, 3208, 522]
+     box 0/0/3/10 [3168, 520, 3208, 551]
+     box 0/0/3/26 [3391, 533, 3430, 564]
+     box 0/0/3/6 [3389, 503, 3429, 536]
+   run s:097628  st=[0, 0] bb=[3106, 468, 3288, 581] written  why=None kind=tie | L H:0/0/3/10 | R H:0/0/3/12 | wit=2
+   run s:097634  st=[0, 0] bb=[3176, 596, 3384, 663] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/10'] m=-0.427 | R U:two_columns_at_end c=[['0/0/3/12', '0/0/3/11', '0/0/3/12'], ['0/0/3/16', '0/0/3/15', '0/0/3/16']] m=-0.437 | wit=1
+   run s:097635  st=[0, 0] bb=[3228, 460, 3389, 560] written  why=None kind=tie | L H:0/0/3/19 | R H:0/0/3/11 | wit=2
+   run s:097637  st=[0, 0] bb=[3152, 678, 3417, 722] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/10'] m=-3.929 | R U:end_far_beyond_head c=['0/0/3/16'] m=-4.06 | wit=0
+   run s:097638  st=[0, 0] bb=[3181, 388, 3420, 434] abstained  why=end_unbound kind=None | L H:0/0/3/19 | R U:two_columns_at_end c=[['0/0/3/16', '0/0/3/15'], ['0/0/3/11']] m=-0.216 | wit=2
+
+#34 beside p1 Flute 11-12 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head,end_far_beyond_head
+   A=['0/0/3/16', '0/0/3/15'] B=['0/0/4/5', '0/0/4/12']
+     box 0/0/3/16 [3458, 520, 3499, 553]
+     box 0/0/3/15 [3455, 490, 3501, 522]
+     box 0/0/4/5 [3705, 548, 3744, 579]
+     box 0/0/4/12 [3704, 502, 3742, 535]
+   run s:097634  st=[0, 0] bb=[3176, 596, 3384, 663] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/10'] m=-0.427 | R U:two_columns_at_end c=[['0/0/3/12', '0/0/3/11', '0/0/3/12'], ['0/0/3/16', '0/0/3/15', '0/0/3/16']] m=-0.437 | wit=1
+   run s:097637  st=[0, 0] bb=[3152, 678, 3417, 722] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/10'] m=-3.929 | R U:end_far_beyond_head c=['0/0/3/16'] m=-4.06 | wit=0
+   run s:097638  st=[0, 0] bb=[3181, 388, 3420, 434] abstained  why=end_unbound kind=None | L H:0/0/3/19 | R U:two_columns_at_end c=[['0/0/3/16', '0/0/3/15'], ['0/0/3/11']] m=-0.216 | wit=2
+   run s:097650  st=[0, 0] bb=[3456, 530, 3625, 584] written  why=None kind=tie | L H:0/0/3/16 | R H:0/0/4/15 | wit=0
+   run s:097654  st=[0, 0] bb=[3501, 458, 3670, 513] written  why=None kind=tie | L H:0/0/3/15 | R H:0/0/4/24 | wit=3
+   run s:097656  st=[0, 0] bb=[3479, 600, 3700, 670] written  why=None kind=slur | L H:0/0/3/16(ink) | R H:0/0/4/35 | wit=0
+   run s:097659  st=[0, 0] bb=[3480, 388, 3733, 434] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/0/3/15'] m=-0.845 | R U:end_far_beyond_head c=['0/0/4/12'] m=-1.361 | wit=2
+
+#35 beside p1 Flute 12-12 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['0/0/4/21'] B=['0/0/4/7']
+     box 0/0/4/21 [3838, 504, 3876, 537]
+     box 0/0/4/7 [4177, 590, 4214, 619]
+   run s:097667  st=[0, 0] bb=[3869, 469, 4063, 586] abstained  why=end_unbound kind=None | L U:unread_ink_at_end c=[['0/0/4/21', '0/0/4/21', '0/0/4/20'], 'page_stroke:4507'] m=-0.038 | R H:0/0/4/33 | wit=1
+   run s:097671  st=[0, 0] bb=[3869, 590, 4177, 706] written  why=None kind=slur | L H:0/0/4/20 | R H:0/0/4/7(ink) | wit=0
+   run s:097673  st=[0, 0] bb=[3860, 389, 4192, 447] abstained  why=end_unbound kind=None | L H:0/0/4/21 | R U:end_far_beyond_head c=['0/0/4/11'] m=-3.478 | wit=1
+
+#36 beside p1 Flute 12-12 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['0/0/4/21'] B=['0/0/4/7']
+     box 0/0/4/21 [3838, 504, 3876, 537]
+     box 0/0/4/7 [4177, 590, 4214, 619]
+   run s:097667  st=[0, 0] bb=[3869, 469, 4063, 586] abstained  why=end_unbound kind=None | L U:unread_ink_at_end c=[['0/0/4/21', '0/0/4/21', '0/0/4/20'], 'page_stroke:4507'] m=-0.038 | R H:0/0/4/33 | wit=1
+   run s:097671  st=[0, 0] bb=[3869, 590, 4177, 706] written  why=None kind=slur | L H:0/0/4/20 | R H:0/0/4/7(ink) | wit=0
+   run s:097673  st=[0, 0] bb=[3860, 389, 4192, 447] abstained  why=end_unbound kind=None | L H:0/0/4/21 | R U:end_far_beyond_head c=['0/0/4/11'] m=-3.478 | wit=1
+
+#37 across p1 Flute ?-20 | slur_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=[] B=['1/0/5/6']
+     box 1/0/5/6 [4427, 4284, 4468, 4317]
+   NO RUN near
+
+#38 beside p1 Bassoon 11-12 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head (far side)
+   A=['0/3/3/11', '0/3/3/12'] B=['0/3/4/15', '0/3/4/19']
+     box 0/3/3/11 [3302, 1368, 3341, 1402]
+     box 0/3/3/12 [3302, 1311, 3341, 1345]
+     box 0/3/4/15 [3843, 1327, 3880, 1362]
+     box 0/3/4/19 [3842, 1370, 3882, 1402]
+   run s:097629  st=[0, 3] bb=[3168, 1406, 3310, 1433] written  why=None kind=tie | L H:0/3/3/7 | R H:0/3/3/11 | wit=1
+   run s:097633  st=[0, 3] bb=[3200, 1287, 3334, 1314] written  why=None kind=tie | L H:0/3/3/6 | R H:0/3/3/12 | wit=2
+   run s:097636  st=[0, 3] bb=[3176, 1458, 3393, 1506] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/3/3/7'] m=-1.075 | R U:two_columns_at_end c=[['0/3/3/14', '0/3/3/15', '0/3/3/14'], ['0/3/3/11', '0/3/3/11', '0/3/3/12']] m=-0.195 | wit=2
+   run s:097662  st=[0, 3] bb=[3465, 1458, 3747, 1506] abstained  why=end_unbound kind=None | L H:0/3/3/14(ink) | R U:two_columns_at_end c=[['0/3/4/19', '0/3/4/15', '0/3/4/19'], ['0/3/4/3', '0/3/4/9', '0/3/4/3']] m=-0.099 | wit=0
+   run s:097663  st=[0, 3] bb=[3841, 1412, 3957, 1431] written  why=None kind=tie | L H:0/3/4/19 | R H:0/3/4/2 | wit=2
+   run s:097665  st=[0, 3] bb=[3874, 1300, 4000, 1343] written  why=None kind=tie | L H:0/3/4/15 | R H:0/3/4/6 | wit=2
+   run s:097672  st=[0, 3] bb=[3874, 1433, 4183, 1533] written  why=None kind=slur | L H:0/3/4/19 | R H:0/3/4/12(ink) | wit=0
+   run s:097674  st=[0, 2] bb=[3871, 1220, 4201, 1262] abstained  why=end_unbound kind=None | L H:0/3/4/15 | R U:end_far_beyond_head c=['0/3/4/11'] m=-3.278 | wit=1
+
+#39 beside p1 Bassoon 11-12 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head (far side)
+   A=['0/3/3/11', '0/3/3/12'] B=['0/3/4/15', '0/3/4/19']
+     box 0/3/3/11 [3302, 1368, 3341, 1402]
+     box 0/3/3/12 [3302, 1311, 3341, 1345]
+     box 0/3/4/15 [3843, 1327, 3880, 1362]
+     box 0/3/4/19 [3842, 1370, 3882, 1402]
+   run s:097629  st=[0, 3] bb=[3168, 1406, 3310, 1433] written  why=None kind=tie | L H:0/3/3/7 | R H:0/3/3/11 | wit=1
+   run s:097633  st=[0, 3] bb=[3200, 1287, 3334, 1314] written  why=None kind=tie | L H:0/3/3/6 | R H:0/3/3/12 | wit=2
+   run s:097636  st=[0, 3] bb=[3176, 1458, 3393, 1506] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['0/3/3/7'] m=-1.075 | R U:two_columns_at_end c=[['0/3/3/14', '0/3/3/15', '0/3/3/14'], ['0/3/3/11', '0/3/3/11', '0/3/3/12']] m=-0.195 | wit=2
+   run s:097662  st=[0, 3] bb=[3465, 1458, 3747, 1506] abstained  why=end_unbound kind=None | L H:0/3/3/14(ink) | R U:two_columns_at_end c=[['0/3/4/19', '0/3/4/15', '0/3/4/19'], ['0/3/4/3', '0/3/4/9', '0/3/4/3']] m=-0.099 | wit=0
+   run s:097663  st=[0, 3] bb=[3841, 1412, 3957, 1431] written  why=None kind=tie | L H:0/3/4/19 | R H:0/3/4/2 | wit=2
+   run s:097665  st=[0, 3] bb=[3874, 1300, 4000, 1343] written  why=None kind=tie | L H:0/3/4/15 | R H:0/3/4/6 | wit=2
+   run s:097672  st=[0, 3] bb=[3874, 1433, 4183, 1533] written  why=None kind=slur | L H:0/3/4/19 | R H:0/3/4/12(ink) | wit=0
+   run s:097674  st=[0, 2] bb=[3871, 1220, 4201, 1262] abstained  why=end_unbound kind=None | L H:0/3/4/15 | R U:end_far_beyond_head c=['0/3/4/11'] m=-3.278 | wit=1
+
+#40 across p1 Bassoon ?-21 | slur_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=[] B=['1/3/6/0']
+     box 1/3/6/0 [4578, 5013, 4617, 5046]
+   run s:097502  st=[1, 3] bb=[847, 4957, 944, 5033] abstained  why=system_edge kind=None | L EDGE | R H:1/3/0/17 | wit=2
+   run s:097561  st=[1, 3] bb=[1757, 5058, 1872, 5097] abstained  why=system_edge kind=None | L EDGE | R EDGE | wit=0
+   run s:097684  st=[1, 2] bb=[3338, 4811, 4617, 5010] written  why=None kind=slur | L H:1/3/3/2 | R H:1/3/6/0 | wit=5
+
+#41 beside p1 Violin 1 12-12 | slur_missing | ADJ REFUSED: system_edge / continues_in_another_curve,edge
+   A=['0/9/4/8'] B=['0/9/4/3']
+     box 0/9/4/8 [3846, 2776, 3886, 2810]
+     box 0/9/4/3 [4185, 2829, 4222, 2862]
+   run s:097669  st=[0, 9] bb=[3821, 2741, 4005, 2814] written  why=None kind=tie | L H:0/9/4/8 | R H:0/9/4/7 | wit=1
+
+#43 beside p1 Violin 1 22-22 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['1/8/7/2'] B=['1/8/7/6']
+     box 1/8/7/2 [5017, 6069, 5055, 6102]
+     box 1/8/7/6 [5393, 6067, 5430, 6101]
+   run s:097701  st=[1, 9] bb=[5029, 6114, 5416, 6191] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['1/8/7/2'] m=-0.069 | R H:1/8/7/6 | wit=2
+
+#44 beside p1 Violin 2 8-8 | slur_missing | ADJ REFUSED: end_unbound / two_columns_at_end
+   A=['0/10/0/7'] B=['0/10/0/21']
+     box 0/10/0/7 [989, 2999, 1027, 3033]
+     box 0/10/0/21 [1270, 2986, 1308, 3019]
+   run s:097506  st=[0, 10] bb=[947, 3041, 1011, 3062] abstained  why=system_edge kind=None | L EDGE | R H:0/10/0/7 | wit=1
+   run s:097515  st=[0, 10] bb=[1018, 3024, 1296, 3120] abstained  why=end_unbound kind=None | L U:two_columns_at_end c=[['0/10/0/7', '0/10/0/7'], ['0/10/0/11', '0/10/0/11']] m=-0.417 | R H:0/10/0/21 | wit=0
+
+#45 across p1 Violin 2 8-? | slur_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=['0/10/0/9'] B=[]
+     box 0/10/0/9 [1573, 3045, 1612, 3075]
+   run s:097506  st=[0, 10] bb=[947, 3041, 1011, 3062] abstained  why=system_edge kind=None | L EDGE | R H:0/10/0/7 | wit=1
+   run s:097563  st=[0, 10] bb=[1538, 3040, 1851, 3118] abstained  why=end_unbound kind=None | L H:0/10/0/9 | R U:unread_ink_at_end c=[['0/10/0/43', '0/10/0/43'], 'page_stroke:1927'] m=-0.736 | wit=1
+
+#46 beside p1 Viola 16-16 | slur_missing | ADJ REFUSED: end_unbound / end_far_beyond_head,end_far_beyond_head
+   A=['1/10/1/10'] B=['1/10/1/2']
+     box 1/10/1/10 [1739, 6568, 1779, 6598]
+     box 1/10/1/2 [1950, 6577, 1990, 6611]
+   run s:097565  st=[1, 10] bb=[1757, 6606, 1867, 6636] written  why=None kind=tie | L H:1/10/1/10 | R H:1/10/1/11 | wit=2
+   run s:097570  st=[1, 10] bb=[1755, 6620, 1966, 6663] abstained  why=step_between kind=None | L H:1/10/1/10 | R H:1/10/1/2 | wit=3
+   run s:097573  st=[1, 10] bb=[1744, 6417, 1980, 6447] abstained  why=end_unbound kind=None | L U:end_far_beyond_head c=['1/10/1/10'] m=-3.401 | R U:end_far_beyond_head c=['1/10/1/2'] m=-3.589 | wit=3
+
+#47 beside p1 Viola 17-18 | slur_missing | ADJ REFUSED: end_unbound / two_columns_at_end
+   A=['1/10/2/1'] B=['1/10/3/7']
+     box 1/10/2/1 [2695, 6605, 2736, 6638]
+     box 1/10/3/7 [2932, 6533, 2972, 6565]
+   run s:097606  st=[1, 10] bb=[2733, 6603, 2936, 6670] abstained  why=end_unbound kind=None | L H:1/10/2/1 | R U:two_columns_at_end c=[['1/10/3/8', '1/10/3/8'], ['1/10/3/7', '1/10/3/7']] m=-0.261 | wit=2
+   run s:097626  st=[1, 10] bb=[3018, 6469, 3216, 6520] abstained  why=end_unbound kind=None | L U:two_columns_at_end c=[['1/10/3/4', '1/10/3/4'], ['1/10/3/7', '1/10/3/7']] m=-0.169 | R U:end_far_beyond_head c=['1/10/3/9'] m=-1.149 | wit=1
+
+#48 across p1 Cello 8-? | slur_missing | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=['0/12/0/15'] B=[]
+     box 0/12/0/15 [1575, 3556, 1613, 3589]
+   run s:097507  st=[0, 12] bb=[950, 3487, 1019, 3507] abstained  why=system_edge kind=None | L EDGE | R H:0/12/0/1 | wit=3
+   run s:097562  st=[0, 12] bb=[1540, 3503, 1830, 3572] written  why=None kind=slur | L H:0/12/0/15 | R H:0/12/0/43 | wit=0
+
+#49 beside p1 Oboe 8-8 | slur_wrong_end | ADJ REFUSED: end_unbound / continues_in_another_curve
+   A=['0/1/0/24', '0/1/0/11'] B=['0/1/0/30', '0/1/0/12']
+     box 0/1/0/24 [987, 818, 1025, 847]
+     box 0/1/0/11 [986, 786, 1025, 818]
+     box 0/1/0/30 [1727, 844, 1769, 877]
+     box 0/1/0/12 [1728, 774, 1766, 808]
+   run s:097529  st=[0, 0] bb=[1024, 701, 1447, 780] abstained  why=end_unbound kind=None | L H:0/1/0/11 | R U:continues_in_another_curve c=['0/1/0/15'] m=None | wit=4
+   run s:097553  st=[0, 0] bb=[1519, 697, 1776, 800] abstained  why=end_unbound kind=None | L U:continues_in_another_curve c=['0/1/0/15'] m=None | R H:0/1/0/12 | wit=1
+
+#50 across p1 Bassoon 12-12 | slur_wrong_end | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=[] B=['0/3/4/16', '0/3/4/12', '0/3/4/11']
+     box 0/3/4/16 [4108, 1315, 4142, 1348]
+     box 0/3/4/12 [4179, 1413, 4218, 1442]
+     box 0/3/4/11 [4178, 1384, 4217, 1414]
+   run s:097672  st=[0, 3] bb=[3874, 1433, 4183, 1533] written  why=None kind=slur | L H:0/3/4/19 | R H:0/3/4/12(ink) | wit=0
+   run s:097674  st=[0, 2] bb=[3871, 1220, 4201, 1262] abstained  why=end_unbound kind=None | L H:0/3/4/15 | R U:end_far_beyond_head c=['0/3/4/11'] m=-3.278 | wit=1
+   run s:097709  st=[0, 3] bb=[5340, 1424, 5484, 1458] abstained  why=system_edge kind=None | L H:0/3/6/3 | R EDGE | wit=2
+
+#52 across p1 Horn 2 8-8 | slur_wrong_end | ACROSS: the arc runs over a system/page break; 0 edge piece(s) on its notes read, not joined
+   A=[] B=['0/6/0/13', '0/6/0/13']
+     box 0/6/0/13 [1731, 2120, 1771, 2147]
+     box 0/6/0/13 [1731, 2120, 1771, 2147]
+   run s:097533  st=[0, 6] bb=[937, 1967, 1043, 2027] abstained  why=system_edge kind=None | L EDGE | R U:continues_in_another_curve c=['0/6/0/3'] m=None | wit=2
+   run s:097558  st=[0, 6] bb=[1526, 2006, 1758, 2044] written  why=None kind=slur | L H:0/6/0/3(ink) | R H:0/6/0/13 | wit=0
+
+#54 beside p1 Violin 1 18-20 | slur_wrong_end | ADJ REFUSED: end_unbound / end_far_beyond_head
+   A=['1/8/3/8'] B=['1/8/5/0']
+     box 1/8/3/8 [3322, 5941, 3360, 5974]
+     box 1/8/5/0 [4445, 6125, 4486, 6158]
+   run s:097647  st=[1, 8] bb=[3312, 5908, 3548, 5981] written  why=None kind=tie | L H:1/8/3/8 | R H:1/8/4/4 | wit=6
+   run s:097679  st=[1, 8] bb=[3345, 5894, 4462, 6009] abstained  why=end_unbound kind=None | L H:1/8/3/8 | R U:end_far_beyond_head c=['1/8/5/0'] m=-3.073 | wit=8
+
+#55 beside p1 Viola 18-18 | slur_wrong_end | ADJ REFUSED: end_unbound / two_columns_at_end,end_far_beyond_head
+   A=['1/10/3/4'] B=['1/10/3/9']
+     box 1/10/3/4 [3009, 6547, 3048, 6580]
+     box 1/10/3/9 [3188, 6560, 3227, 6592]
+   run s:097494  st=[1, 10] bb=[3035, 6512, 3149, 6580] written  why=None kind=slur | L H:1/10/3/4 | R H:1/10/3/5 | wit=1
+   run s:097626  st=[1, 10] bb=[3018, 6469, 3216, 6520] abstained  why=end_unbound kind=None | L U:two_columns_at_end c=[['1/10/3/4', '1/10/3/4'], ['1/10/3/7', '1/10/3/7']] m=-0.169 | R U:end_far_beyond_head c=['1/10/3/9'] m=-1.149 | wit=1
