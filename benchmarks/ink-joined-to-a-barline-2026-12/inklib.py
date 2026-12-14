@@ -166,3 +166,38 @@ class Page:
         sub = self.lab[max(0, y0):y1, max(0, x0):x1]
         v, c = np.unique(sub[sub > 0], return_counts=True)
         return {int(a): int(n) for a, n in zip(v, c) if n >= minpx}
+
+
+import json
+SYM = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave-measure-raw-1213/night/compare/rank")
+_sym = {}
+
+
+def symbols(plate):
+    """the 20261213 night's own exported symbols (notes, rests with page, box, pitch, blue) -- the file as written"""
+    if plate not in _sym:
+        _sym[plate] = json.load(open(SYM / f"{plate}.tag-all.symbols.json"))
+    return _sym[plate]
+
+
+def iou(a, b):
+    ix = max(0, min(a[2], b[2]) - max(a[0], b[0])); iy = max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    i = ix * iy
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i
+    return i / u if u > 0 else 0.0
+
+
+def written_at(plate, page, box, min_iou=0.25):
+    """exported notes / rests whose own box overlaps this box (twins included): [(kind, pitch/type, measure, blue)]"""
+    out = []
+    for h in symbols(plate)["hosts"]:
+        if h.get("page") == page and h.get("box") and iou(h["box"], box) >= min_iou:
+            out.append((h["kind"], h.get("pitch") or h.get("type"), h.get("measure"), h.get("blue"), h.get("part")))
+    return out
+
+
+def verdict_for(rows, gid, quantity):
+    for r in verdicts_only(rows):
+        if r["subject"] == gid and r["quantity"] == quantity:
+            return (r["outcome"], r.get("value"), r.get("reason"))
+    return None
