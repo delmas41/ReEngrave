@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="22"><attributes><divisions>24</divisions></attributes><direction placement="below">
+        <direction-type>
+          <dynamics><fff /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/2/0/2/5/350000">
+        <rest />
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/2/0/2/5/7">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/2/0/2/5/3">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/2/0/2/5/2">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+      <backup>
+        <duration>48</duration>
+      </backup>
+      <note rg="glyph/2/0/2/5/350000" print-object="no" print-spacing="no">
+        <rest />
+        <duration>12</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/2/0/2/5/7">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/2/0/2/5/3">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/2/0/2/5/2">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+    </measure></part>
+</score-partwise>
