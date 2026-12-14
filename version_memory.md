@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.480 landed: `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE` ON (lane-2.480, tip 6e361043b)
+STAGED GATHER, `far_head_reader.clean_head_by_page_enabled()`, now default ON in the deny-list form (0, false, no, off or empty disables). A clean head's size ceiling comes from the page's own heads where the constant leaves a page under 8; a page the constant serves is unchanged. On Sean's Litolff bars right -> wrong 0, judged 0 of 277. Bookkeeping only at landing: flag table row, the default-pin test. Fast tier 13257 passed.
+
 ## 2026-12-14 -- ROADMAP 2.507 landed (rounds 1 + 2): the score against Sean's bars names each error's first loss and counts a slur once (lane-2.507, tip fde92008b; tooling only)
 `bar_truth.py` and its tests; no flag, no exported byte. What `bar_truth score` now says: every wrong or unwritten item is attributed to the note or event it hangs on, and the ranking is printed by FIRST LOSS (one wrong note counted once, not again on its tie, slash or shifted neighbours). A slur is counted ONCE by its two ends (matched by staff, voice and order), not once per bar it crosses; an extra slur or tie hangs on the note it sits on; a slur is hidden only if neither bar is marked; a slur the truth cannot pair is listed apart. The printed kind `slur (each)` replaces `mark:slur`. Gate: targeted pytest 253 passed after the lane's whole fast tier 13182 passed; `staged.check` TOTAL 250.
 
