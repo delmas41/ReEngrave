@@ -251,6 +251,33 @@ def meter_slot_enabled() -> bool:
     return os.environ.get(ENV_METER_SLOT, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.477 flag, default OFF (STAGED `gather_meter`'s HEADER read only; LEGACY, the bar-head readers and every
+#: plausibility list built from `DEFAULT_METERS` unchanged).
+ENV_METER_LINE_START = "OMR_METER_LINE_START"
+
+#: ROADMAP 2.477: the meters a line's opening may print, with the flag ON. `4/8` is a real opening (Dvorak 9 / Simrock,
+#: Adagio, "4 over 8" on every staff; the Dvorak 9 dossier names 4/8 from bar 1) that was not in the vocabulary, so the
+#: stack matched it as `7/8` / `4/4` at 0.43-0.50 and every staff refused; with it, 14 of 15 staves read `4/8` at
+#: 0.57-0.74 against a runner-up of 0.46-0.50. The boundary against `4/4` is the LOWER digit's shape, and the lower half
+#: is the half `_split_reading` re-reads against the denominators a `4` can have (`2`, `4`, `8`).
+LINE_START_METERS: tuple[tuple[int, int, str], ...] = DEFAULT_METERS + ((4, 8, "4/8"),)
+
+#: ROADMAP 2.477: the clef is the first sign of a line, so the meter slot's clef is looked for only this far (staff
+#: spaces) from the header window's left edge; a clef-shaped match further right is other ink (on Dvorak 8 / Novello p4
+#: the clef template's best match on 10 of 17 staves was the `C` meter itself, at 10.9-11.3 spaces, which pushed the
+#: slot past the meter). Both sides measured (2.477): the printed clef's left edge stands at up to 7.4 spaces on Litolff
+#: (a wide window at p2/1, p7/0), and at 6 a Litolff staff's slot opened onto ink that read `C` where nothing is printed
+#: (5 staves); the Novello `C` taken for a clef starts at 10.9. 8.0 sits in that gap -- a number from three plates
+#: (Litolff, Brahms, Novello), so it may only NARROW where the clef is looked for, never decide a meter.
+LINE_START_CLEF_WITHIN_SPACES = 8.0
+
+
+def meter_line_start_enabled() -> bool:
+    """ROADMAP 2.477: ON only where `OMR_METER_LINE_START` is 1/true/yes/on (default OFF)."""
+    import os
+    return os.environ.get(ENV_METER_LINE_START, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 @dataclass(frozen=True)
 class LocatedTimeSignature:
     numerator: int
