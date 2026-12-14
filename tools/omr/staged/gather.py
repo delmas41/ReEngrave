@@ -14089,14 +14089,14 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
             from ..time_signature_locator import meter_slot_enabled
             if meter_slot_enabled():
                 from ..key_signature_template import claimed_header_edge
-                # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, default OFF): the clef is the line's first sign, looked for only near its start
+                # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, ON since 2026-12-14): the clef is the line's first sign, looked for only near its start
                 x_min = claimed_header_edge(crop, clef_within_spaces=(_TSL.LINE_START_CLEF_WITHIN_SPACES
                                                                       if _TSL.meter_line_start_enabled() else None))
                 trace["x_min_claimed"] = None if x_min is None else round(float(x_min), 1)
         except Exception:                                     # noqa: BLE001
             x_min = None
         try:
-            # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, default OFF): a line's opening may print 4 over 8
+            # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, ON since 2026-12-14): a line's opening may print 4 over 8
             found = (locate_time_signature(crop, trace=trace, x_min_canonical=x_min, config=_TSL_LINE_START_CONFIG())
                      if _TSL.meter_line_start_enabled()
                      else locate_time_signature(crop, trace=trace, x_min_canonical=x_min))
