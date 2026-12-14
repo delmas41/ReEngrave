@@ -4514,10 +4514,15 @@ def _hold_arcs_on_guessed_step_heads(spans: Sequence[tuple], step_heads: set, ki
                                      counters: Dict[str, int]) -> List[tuple]:
     """ROADMAP 2.469 round 4 (only with `OMR_CHORD_HEAD_AT_ITS_STEP` on; CLAUDE.md section 4 "nothing uncertain is ever written unmarked").
 
-    THE RULE, as a musician would say it: never a plain slur or tie on a note we guessed. An arc (slur or tie) with a head this rule wrote at
-    either end is NOT written; the arc is held unread and its first note says so in red (`arc: tie or slur unread`, the word a both-ends-written arc
+    THE RULE, as a musician would say it: never a plain slur or tie on a note we guessed. A SLUR with a head this rule wrote at
+    either end is NOT written (ties: see below); the arc is held unread and its first note says so in red (`arc: tie or slur unread`, the word a both-ends-written arc
     of unread kind already uses) -- the exporter draws no blue arc (a `<slur>` carries no colour), so held-and-marked is the honest form. Which of
     slur or tie it is stays the binder's question, not decided here. Counted `arc_held_on_a_guessed_step_head_<kind>`. Returns the spans kept."""
+    if kind != "slur":
+        # A TIE joins two heads of ONE pitch: the record's pairing already needs the same pitch read at both ends, a second witness a slur
+        # (two pitches) has not. Measured 2026-12-14 (Litolff p2 + p3): holding ties as well turned two RIGHT ties of Sean's bars (Oboes 36,
+        # Clarinets 53) into marked-unread ones, the note being the one OFF wrote. Ties stay as the record's verdict.
+        return list(spans)
     kept: List[tuple] = []
     for sp in spans:
         first, last = sp[2], sp[3]

@@ -56,9 +56,11 @@ def test_flag_on_arc_on_the_rules_head_is_held_and_marked(monkeypatch):
     assert counters["arc_held_on_a_guessed_step_head_slur"] == 1
 
 
-def test_tie_on_the_rules_head_is_held_too(monkeypatch):
+def test_a_tie_stays_the_records_verdict(monkeypatch):
+    """A tie joins two heads of one pitch (the record's pairing reads both): measured on Litolff p2 + p3, holding ties on the rule's heads
+    turned two right ties of Sean's bars into marked-unread ones. Only slurs are held."""
     monkeypatch.setenv(DHR.STEP_ENV, "1")
     on_rule, _ = _spans()
     halves, held = [], set()
-    assert E._hold_arcs_on_guessed_step_heads([on_rule], {HEAD_RULE}, "tie", halves, held, collections.Counter()) == []
-    assert held
+    assert E._hold_arcs_on_guessed_step_heads([on_rule], {HEAD_RULE}, "tie", halves, held, collections.Counter()) == [on_rule]
+    assert not held
