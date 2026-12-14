@@ -1,0 +1,121 @@
+{
+ "out/print/2471-simrock/meter_p4_s0.0.png": {
+  "digits_detected": [
+   "[1094.341796875, 1418.015625, 1130.083984375, 1473.05859375]",
+   "[1091.83984375, 1364.759765625, 1128.654296875, 1415.87109375]"
+  ]
+ },
+ "out/print/2471-simrock/meter_p5_s0.2.png": {
+  "digits_detected": [
+   "[3192.05859375, 1536.953125, 3249.099609375, 1640.8837890625]"
+  ]
+ },
+ "out/print/2471-simrock/meter_p7_s0.3.png": {
+  "digits_detected": null
+ },
+ "out/print/2471-simrock/meter_p8_s1.1.png": {
+  "digits_detected": null
+ },
+ "out/print/2471-simrock/meter_p9_s1.5.png": {
+  "digits_detected": null
+ },
+ "out/print/2471-simrock/meter_p10_s0.5.png": {
+  "digits_detected": null
+ },
+ "out/print/2471-simrock/clef_p4_s0.0.png": {
+  "verdicts": [
+   [
+    "narrowed",
+    "adjudicate_clef",
+    "None",
+    "margin_below_floor"
+   ],
+   [
+    "decided",
+    "infer:fill_clef_gap",
+    "treble",
+    "clef_from_other_systems"
+   ]
+  ]
+ },
+ "out/print/2471-simrock/clef_p7_s0.3.png": {
+  "verdicts": [
+   [
+    "narrowed",
+    "adjudicate_clef",
+    "None",
+    "margin_below_floor"
+   ],
+   [
+    "decided",
+    "infer:fill_clef_gap",
+    "bass",
+    "clef_from_other_systems"
+   ]
+  ]
+ },
+ "out/print/2471-simrock/clef_p8_s0.4.png": {
+  "verdicts": [
+   [
+    "narrowed",
+    "adjudicate_clef",
+    "None",
+    "margin_below_floor"
+   ],
+   [
+    "decided",
+    "infer:fill_clef_gap",
+    "treble",
+    "clef_from_other_systems"
+   ]
+  ]
+ },
+ "out/print/2471-simrock/clef_p8_s1.4.png": {
+  "verdicts": [
+   [
+    "abstained",
+    "adjudicate_clef",
+    "None",
+    "no_candidates"
+   ],
+   [
+    "decided",
+    "infer:fill_clef_gap",
+    "treble",
+    "clef_from_other_systems"
+   ]
+  ]
+ },
+ "out/print/2471-simrock/clef_p9_s0.4.png": {
+  "verdicts": [
+   [
+    "abstained",
+    "adjudicate_clef",
+    "None",
+    "no_candidates"
+   ],
+   [
+    "decided",
+    "infer:fill_clef_gap",
+    "treble",
+    "clef_from_other_systems"
+   ]
+  ]
+ },
+ "out/print/2471-simrock/clef_p9_s1.3.png": {
+  "verdicts": [
+   [
+    "abstained",
+    "adjudicate_clef",
+    "None",
+    "no_candidates"
+   ],
+   [
+    "decided",
+    "infer:fill_clef_gap",
+    "bass",
+    "clef_from_other_systems"
+   ]
+  ]
+ }
+}
