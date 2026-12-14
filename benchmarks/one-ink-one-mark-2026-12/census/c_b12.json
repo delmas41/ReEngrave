@@ -1,0 +1,1641 @@
+[
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/0/4/12",
+"box": [
+2203.6425,
+746.52,
+2219.1825,
+765.9449999999999
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/0/10/9",
+"box": [
+4100.935,
+575.025,
+4118.9725,
+598.6125
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/2/3",
+"box": [
+1874.3725,
+676.735,
+1881.865,
+699.49
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/2/6",
+"box": [
+1874.095,
+710.3125,
+1881.865,
+730.5699999999999
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/2/12",
+"box": [
+1874.095,
+665.08,
+1881.865,
+683.395
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/2/14",
+"box": [
+1873.2625,
+747.775,
+1881.865,
+770.2525
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/1/7/3",
+"box": [
+3216.135,
+775.525,
+3230.01,
+791.3425
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/9/8",
+"box": [
+3916.675,
+798.28,
+3925.0,
+822.4225
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/10/0",
+"box": [
+4274.65,
+803.5525,
+4282.975,
+822.7
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/1/10/3",
+"box": [
+4274.65,
+773.3050000000001,
+4282.975,
+790.7875
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/1/10/4",
+"box": [
+4157.2675,
+953.125,
+4181.41,
+967.0
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/2/0/11",
+"box": [
+1136.10546875,
+1070.37109375,
+1151.896484375,
+1087.59765625
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/2/0/13",
+"box": [
+1223.38671875,
+1043.3828125,
+1232.0,
+1064.62890625
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/2/0/17",
+"box": [
+1002.599609375,
+960.408203125,
+1018.96484375,
+978.208984375
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/2/0/19",
+"box": [
+1223.38671875,
+1084.439453125,
+1232.0,
+1107.982421875
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/2/2/8",
+"box": [
+1611.94,
+1043.56,
+1627.87,
+1058.95
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/2/9/13",
+"box": [
+3916.27,
+1014.67,
+3924.91,
+1030.87
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/2/10/7",
+"box": [
+4275.19,
+1035.46,
+4282.75,
+1058.1399999999999
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/3/9/0",
+"box": [
+3917.6,
+1334.7,
+3924.75,
+1352.85
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/3/9/5",
+"box": [
+3916.775,
+1282.725,
+3924.75,
+1302.8
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/4/5/9",
+"box": [
+2661.43,
+1620.12,
+2680.5775,
+1629.0
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/4/9/1",
+"box": [
+3917.5075,
+1337.07,
+3925.0,
+1352.61
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/5/0/9",
+"box": [
+1222.525390625,
+1529.40234375,
+1232.0,
+1551.22265625
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/5/12/3",
+"box": [
+5059.13,
+1585.0575,
+5065.79,
+1602.8175
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/5/12/6",
+"box": [
+5059.13,
+1487.655,
+5065.79,
+1509.5775
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "word>head",
+"key": "glyph/12/0/5/12/7",
+"box": [
+4821.035,
+1792.35,
+4845.7325,
+1808.1675
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/6/0/6",
+"box": [
+1223.9609375,
+1898.296875,
+1232.0,
+1917.24609375
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/6/0/8",
+"box": [
+1224.248046875,
+1873.60546875,
+1232.0,
+1889.970703125
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/7/5/7",
+"box": [
+2529.895,
+2093.5775,
+2551.54,
+2118.83
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/9/0/13",
+"box": [
+941.158203125,
+2653.529296875,
+983.9375,
+2683.962890625
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.282
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/9/1/9",
+"box": [
+1269.185,
+2665.095,
+1304.705,
+2693.1225
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/9/2/0",
+"box": [
+1564.96,
+2660.1,
+1590.2125,
+2687.85
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/9/2/5",
+"box": [
+1547.755,
+2637.6225,
+1571.3425,
+2664.2625
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/9/2/8",
+"box": [
+1565.7925,
+2633.1825,
+1589.935,
+2658.7125
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/9/6/4",
+"box": [
+2816.24,
+2528.01,
+2842.325,
+2551.875
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/9/7/8",
+"box": [
+3079.8825,
+2529.9525,
+3118.455,
+2553.2625
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/10/0/8",
+"box": [
+941.4453125,
+2656.5234375,
+983.9375,
+2683.51171875
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.348
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/1/3",
+"box": [
+1304.15,
+2770.2,
+1345.775,
+2842.35
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/1/5",
+"box": [
+1310.5325,
+2769.9225,
+1345.4975,
+2794.8975
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/10/2/0",
+"box": [
+1565.515,
+2660.0325,
+1590.7675,
+2686.6725
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/10/2/5",
+"box": [
+1530.2725,
+2642.8275,
+1568.5675,
+2665.86
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.405
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/10/2/6",
+"box": [
+1548.0325,
+2669.745,
+1567.735,
+2690.835
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/10/2/8",
+"box": [
+1538.0425,
+2641.1625,
+1566.3475,
+2665.86
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.364
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/3/4",
+"box": [
+1944.16,
+2768.2575,
+1986.0625,
+2795.73
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/4/5",
+"box": [
+2178.39,
+2778.8025,
+2212.245,
+2813.2125
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/10/4/9",
+"box": [
+2196.15,
+2779.3575,
+2220.2925,
+2809.8825
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.32
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/5/10",
+"box": [
+2606.7625,
+2783.2425,
+2639.785,
+2805.4425
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/6/2",
+"box": [
+2801.81,
+2813.7675,
+2839.8275,
+2842.35
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/6/7",
+"box": [
+2807.36,
+2811.825,
+2843.99,
+2839.8525
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/7/5",
+"box": [
+3079.05,
+2778.8025,
+3115.9575,
+2807.385
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/7/6",
+"box": [
+3089.3175,
+2779.635,
+3115.68,
+2801.835
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/7/8",
+"box": [
+3089.595,
+2779.3575,
+3115.68,
+2814.8775
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/10/8/7",
+"box": [
+3357.3125,
+2776.0275,
+3396.44,
+2797.1175
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/10/10/10",
+"box": [
+3925.0,
+2803.5,
+3937.21,
+2836.245
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/10/13/12",
+"box": [
+5416.205,
+2771.865,
+5435.3525,
+2792.6775
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/10/13/13",
+"box": [
+5483.36,
+2824.59,
+5491.9625,
+2845.125
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/11/0/14",
+"box": [
+956.375,
+3058.998046875,
+986.521484375,
+3086.2734375
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/11/2/1",
+"box": [
+1607.4175,
+3002.6025,
+1632.9475,
+3027.855
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/11/2/5",
+"box": [
+1525.0,
+3047.0025,
+1532.77,
+3070.035
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/11/4/6",
+"box": [
+2179.7775,
+2999.8275,
+2217.795,
+3025.635
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/11/5/4",
+"box": [
+2484.1075,
+3052.275,
+2521.015,
+3076.14
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/11/5/5",
+"box": [
+2494.93,
+3051.9975,
+2521.8475,
+3075.585
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "page_claim>head",
+"key": "glyph/12/0/11/6/5",
+"box": [
+2807.0825,
+3050.055,
+2845.3775,
+3075.03
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/11/8/7",
+"box": [
+3356.7575,
+3046.725,
+3398.105,
+3076.14
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/11/13/9",
+"box": [
+5415.9275,
+3010.9275,
+5436.74,
+3036.4575
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/12/3/7",
+"box": [
+2075.4175,
+3334.35,
+2089.57,
+3349.89
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/0/12/10/20",
+"box": [
+4166.7025,
+3248.88,
+4195.84,
+3293.5575
+],
+"cls": "noteheadBlackInSpace",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/12/11/15",
+"box": [
+4283.0,
+3443.685,
+4290.215,
+3460.89
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/0/12/13/6",
+"box": [
+5481.695,
+3342.12,
+5491.9625,
+3362.9325
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/0/13/5/6",
+"box": [
+2637.3,
+3575.2,
+2652.7,
+3589.775
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "word>head",
+"key": "glyph/12/1/0/0/14",
+"box": [
+1184.265625,
+4118.3076171875,
+1214.20556640625,
+4136.41943359375
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/2/1/20",
+"box": [
+1863.3,
+4512.475,
+1874.85,
+4538.6
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/2/3/9",
+"box": [
+2752.5,
+4566.375,
+2761.85,
+4586.725
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/2/3/13",
+"box": [
+2751.95,
+4546.3,
+2761.85,
+4562.525
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/2/4/2",
+"box": [
+3159.375,
+4543.0,
+3169.825,
+4560.05
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dynamic>head",
+"key": "glyph/12/1/2/5/19",
+"box": [
+3319.05,
+4550.15,
+3356.45,
+4612.025
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/2/5/21",
+"box": [
+3599.825,
+4533.375,
+3610.0,
+4558.4
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/1/2/9/22",
+"box": [
+5103.175,
+4664.0,
+5116.65,
+4675.0
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/0/7",
+"box": [
+1399.02001953125,
+4985.6826171875,
+1409.0,
+5004.53369140625
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/1/1",
+"box": [
+1866.5974999999999,
+4989.0975,
+1874.9225000000001,
+5003.805
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/2/2",
+"box": [
+2353.6875,
+4957.74,
+2361.735,
+4976.055
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/2/3",
+"box": [
+2353.965,
+4975.5,
+2361.735,
+4993.5375
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/2/4",
+"box": [
+2353.1325,
+4927.4925,
+2361.735,
+4946.9175
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/2/5",
+"box": [
+2353.6875,
+4946.9175,
+2361.735,
+4964.4
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/2/6",
+"box": [
+2353.1325,
+5010.1875,
+2361.735,
+5031.555
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/3/1",
+"box": [
+2753.83,
+4950.2475,
+2761.8775,
+4965.51
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/4/0",
+"box": [
+3160.2125,
+5006.58,
+3169.925,
+5027.115
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/4/3",
+"box": [
+3160.7675,
+4946.3625,
+3169.925,
+4965.51
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/4/6/0",
+"box": [
+4012.0975,
+5005.47,
+4021.81,
+5026.8375
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "rest>head",
+"key": "glyph/12/1/4/7/4",
+"box": [
+4087.2125,
+5123.4075,
+4107.7475,
+5140.6125
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/5/1/4",
+"box": [
+1866.5974999999999,
+5172.265,
+1874.9225000000001,
+5186.9725
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/5/3/2",
+"box": [
+2754.385,
+5006.32,
+2761.8775,
+5029.63
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/5/5/1",
+"box": [
+3601.79,
+5134.2475,
+3609.8375,
+5153.1175
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/6/0/16",
+"box": [
+1401.97705078125,
+5453.9091796875,
+1409.0,
+5473.49951171875
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dot>head",
+"key": "glyph/12/1/6/1/10",
+"box": [
+1511.675,
+5379.4,
+1526.3825,
+5394.1075
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/6/3/15",
+"box": [
+2754.6625,
+5447.11,
+2761.8775,
+5468.4775
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/6/6/5",
+"box": [
+4014.3175,
+5360.53,
+4021.81,
+5384.395
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/7/0/9",
+"box": [
+1402.3466796875,
+5459.32666015625,
+1409.0,
+5470.78515625
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "accidental_ink>head",
+"key": "glyph/12/1/7/3/8",
+"box": [
+2501.15,
+5456.0,
+2526.725,
+5472.5
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.5
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/7/4/1",
+"box": [
+3162.4,
+5561.325,
+3169.825,
+5584.975
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/7/4/5",
+"box": [
+3162.675,
+5593.5,
+3169.825,
+5614.95
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/8/2/20",
+"box": [
+2355.2,
+5636.0,
+2361.92,
+5654.48
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/10/3/18",
+"box": [
+2752.22,
+6372.915,
+2761.7575,
+6407.25
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "barline>head",
+"key": "glyph/12/1/10/8/9",
+"box": [
+4492.0,
+6250.0175,
+4499.9025,
+6271.8175
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "dynamic>head",
+"key": "glyph/12/1/11/3/9",
+"box": [
+2540.75,
+6585.55,
+2594.65,
+6604.25
+],
+"cls": "noteheadBlackOnLine",
+"margin": 0.301
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "word>head",
+"key": "glyph/12/1/12/3/2",
+"box": [
+2526.8625,
+6635.0,
+2558.745,
+6655.165
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "word>head",
+"key": "glyph/12/1/12/3/5",
+"box": [
+2513.2375,
+6635.0,
+2530.95,
+6651.0775
+],
+"cls": "noteheadBlackInSpace",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "word>head",
+"key": "glyph/12/1/12/3/6",
+"box": [
+2496.07,
+6636.3625,
+2521.9575,
+6655.9825
+],
+"cls": "noteheadBlackOnLine",
+"margin": null
+},
+{
+"census": "C1_head_refused_by_claim",
+"pair": "tremolo>head",
+"key": "glyph/12/0/9/1/12",
+"box": [
+1278.8975,
+2637.9,
+1305.815,
+2659.8225
+],
+"cls": "noteheadHalfOnLine",
+"margin": 0.5
+},
+{
+"census": "C2_rest_joined_to_head",
+"pair": "rest~head",
+"key": "glyph/12/0/1/4/6",
+"box": [
+2203.365,
+728.35,
+2219.46,
+790.7875
+],
+"cls": "restQuarter",
+"heads": [
+"glyph/12/0/1/4/8"
+],
+"margin": -0.85
+},
+{
+"census": "C2_rest_joined_to_head",
+"pair": "rest~head",
+"key": "glyph/12/0/2/9/0",
+"box": [
+3798.28,
+1036.81,
+3829.87,
+1122.67
+],
+"cls": "restQuarter",
+"heads": [
+"glyph/12/0/2/9/2"
+],
+"margin": null
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "arc/head",
+"key": "glyph/12/0/0/8/13",
+"box": [
+3328.4525,
+465.4125,
+3371.1875,
+496.77
+],
+"cls": "noteheadWholeOnLine",
+"px": 54,
+"claim": "staff/12/0/0"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "arc/head",
+"key": "glyph/12/0/0/8/14",
+"box": [
+3329.0075,
+466.8,
+3370.6325,
+501.4875
+],
+"cls": "noteheadHalfOnLine",
+"px": 54,
+"claim": "staff/12/0/0"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "arc/head",
+"key": "glyph/12/0/1/8/5",
+"box": [
+3327.62,
+767.2,
+3371.465,
+798.0025
+],
+"cls": "noteheadHalfInSpace",
+"px": 49,
+"claim": "staff/12/0/0"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "arc/head",
+"key": "glyph/12/0/1/8/5",
+"box": [
+3327.62,
+767.2,
+3371.465,
+798.0025
+],
+"cls": "noteheadHalfInSpace",
+"px": 49,
+"claim": "staff/12/0/1"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "arc/head",
+"key": "glyph/12/0/2/4/8",
+"box": [
+2149.11,
+1037.08,
+2194.2,
+1068.94
+],
+"cls": "noteheadHalfInSpace",
+"px": 81,
+"claim": "staff/12/0/2"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "clef/head",
+"key": "glyph/12/0/4/0/15",
+"box": [
+693.669921875,
+1296.0,
+751.091796875,
+1329.017578125
+],
+"cls": "noteheadBlackOnLine",
+"px": 246,
+"claim": "staff/12/0/3"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "clef/head",
+"key": "glyph/12/0/4/0/17",
+"box": [
+692.521484375,
+1310.642578125,
+728.984375,
+1329.3046875
+],
+"cls": "noteheadBlackOnLine",
+"px": 109,
+"claim": "staff/12/0/3"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "key_signature/head",
+"key": "glyph/12/0/4/0/12",
+"box": [
+798.46484375,
+1298.296875,
+828.611328125,
+1337.34375
+],
+"cls": "noteheadBlackOnLine",
+"px": 285,
+"claim": "staff/12/0/3"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "key_signature/head",
+"key": "glyph/12/0/4/0/12",
+"box": [
+798.46484375,
+1298.296875,
+828.611328125,
+1337.34375
+],
+"cls": "noteheadBlackOnLine",
+"px": 285,
+"claim": "staff/12/0/3"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "clef/head",
+"key": "glyph/12/0/5/0/5",
+"box": [
+693.095703125,
+1476.0,
+751.953125,
+1507.294921875
+],
+"cls": "noteheadBlackOnLine",
+"px": 243,
+"claim": "staff/12/0/4"
+},
+{
+"census": "C3_head_on_claimed_ink",
+"pair": "clef/head",
+"key": "glyph/12/1/5/0/1",
+"box": [
+702.26953125,
+4993.0,
+753.2783203125,
+5020.72216796875
+],
+"cls": "noteheadBlackOnLine",
+"px": 165,
+"claim": "staff/12/1/4"
+},
+{
+"census": "C4_head_in_read_meter_column",
+"pair": "meter/head",
+"key": "glyph/12/0/4/0/15",
+"box": [
+693.669921875,
+1296.0,
+751.091796875,
+1329.017578125
+],
+"cls": "noteheadBlackOnLine"
+},
+{
+"census": "C4_head_in_read_meter_column",
+"pair": "meter/head",
+"key": "glyph/12/0/4/0/17",
+"box": [
+692.521484375,
+1310.642578125,
+728.984375,
+1329.3046875
+],
+"cls": "noteheadBlackOnLine"
+},
+{
+"census": "C4_head_in_read_meter_column",
+"pair": "meter/head",
+"key": "glyph/12/0/5/0/5",
+"box": [
+693.095703125,
+1476.0,
+751.953125,
+1507.294921875
+],
+"cls": "noteheadBlackOnLine"
+}
+]
