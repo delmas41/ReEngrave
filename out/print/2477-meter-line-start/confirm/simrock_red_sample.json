@@ -1,0 +1,137 @@
+[
+ {
+  "i": 0,
+  "bar": [
+   5,
+   0,
+   11,
+   4
+  ],
+  "measure": 14,
+  "words": "does not add up: should hold 2, counted 3.5 (quarters)",
+  "want": 2.0,
+  "counted": [
+   3.5
+  ]
+ },
+ {
+  "i": 1,
+  "bar": [
+   6,
+   0,
+   3,
+   1
+  ],
+  "measure": 18,
+  "words": "does not add up: should hold 2, counted 3 (quarters)",
+  "want": 2.0,
+  "counted": [
+   3.0
+  ]
+ },
+ {
+  "i": 2,
+  "bar": [
+   6,
+   0,
+   1,
+   1
+  ],
+  "measure": 18,
+  "words": "does not add up: should hold 2, counted 7.062 (quarters)",
+  "want": 2.0,
+  "counted": [
+   7.0625
+  ]
+ },
+ {
+  "i": 3,
+  "bar": [
+   6,
+   0,
+   13,
+   3
+  ],
+  "measure": 20,
+  "words": "does not add up: should hold 2, counted 3.375 (quarters)",
+  "want": 2.0,
+  "counted": [
+   3.375
+  ]
+ },
+ {
+  "i": 4,
+  "bar": [
+   6,
+   1,
+   14,
+   1
+  ],
+  "measure": 23,
+  "words": "does not add up: should hold 2, counted 3 (quarters)",
+  "want": 2.0,
+  "counted": [
+   3.0
+  ]
+ },
+ {
+  "i": 5,
+  "bar": [
+   6,
+   0,
+   13,
+   4
+  ],
+  "measure": 21,
+  "words": "does not add up: should hold 2, counted 5.25 (quarters)",
+  "want": 2.0,
+  "counted": [
+   5.25
+  ]
+ },
+ {
+  "i": 6,
+  "bar": [
+   6,
+   1,
+   10,
+   0
+  ],
+  "measure": 22,
+  "words": "does not add up: should hold 2, counted 2.812 (quarters)",
+  "want": 2.0,
+  "counted": [
+   2.8125
+  ]
+ },
+ {
+  "i": 7,
+  "bar": [
+   6,
+   1,
+   1,
+   1
+  ],
+  "measure": 23,
+  "words": "does not add up: should hold 2, counted 5.25 (quarters)",
+  "want": 2.0,
+  "counted": [
+   5.25
+  ]
+ },
+ {
+  "i": 8,
+  "bar": [
+   6,
+   0,
+   3,
+   2
+  ],
+  "measure": 19,
+  "words": "does not add up: should hold 2, counted 1.75 (quarters)",
+  "want": 2.0,
+  "counted": [
+   1.75
+  ]
+ }
+]
