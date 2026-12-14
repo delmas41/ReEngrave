@@ -208,6 +208,12 @@ STEP_HALF_HEAD_SPACES = 0.62
 #: a hollow head's white: at least this area (square spaces), its middle within this of the free-edge middle (never the mate's white)
 STEP_WHITE_MIN_AREA_SP2 = 0.08
 STEP_WHITE_NEAR_SPACES = 0.45
+#: a head's whole white is at least this area (square spaces); smaller is half of one a line cuts (ours, Litolff p2/p3: whole whites
+#: 0.32-0.42, halves 0.08-0.14)
+STEP_WHOLE_WHITE_MIN_AREA_SP2 = 0.22
+#: ... and a half white's middle lies nearer its line than this (spaces; a space's middle is half a space from either line. Ours:
+#: halves 0.25-0.31, a black eighth's slit in its space 0.44)
+STEP_HALF_WHITE_FROM_LINE_SPACES = 0.35
 #: the middle must lie this much nearer its step than the half-way to the next (spaces): closer to half-way, the ink does not decide
 #: the step and the head is refused, never guessed (ours: Litolff p2 Cl 47 by its edge alone 0.02 sp from half-way)
 STEP_MARGIN_SPACES = 0.07
@@ -302,9 +308,10 @@ def _own_far_edge(b: Any, x0: int, x1: int, ys: float, d: int, sp: float, rungs:
     return None
 
 
-def _own_whites(b: Any, x0: float, x1: float, ya: float, yb: float, sp: float) -> List[float]:
-    """The middles (page y) of the whites the ink ENCLOSES in columns `x0..x1`, rows `ya..yb`: a hollow head's inside (a line
-    through the head splits it in two, one each side of the line). A white touching the window's edge is open paper."""
+def _own_whites(b: Any, x0: float, x1: float, ya: float, yb: float, sp: float) -> List[Tuple[float, float, float]]:
+    """`(middle y, area in square spaces, height px)` of each white the ink ENCLOSES in columns `x0..x1`, rows `ya..yb`: a hollow head's inside
+    (a line through the head splits it in two small ones, one each side of the line). A white touching the window's edge is open
+    paper."""
     import numpy as np
     from scipy import ndimage
     x0, x1, ya, yb = max(0, int(x0)), int(x1), max(0, int(ya)), int(yb)
@@ -319,7 +326,7 @@ def _own_whites(b: Any, x0: float, x1: float, ya: float, yb: float, sp: float) -
         ys_, _xs = np.nonzero(lab[sl] == i)
         if len(ys_) < STEP_WHITE_MIN_AREA_SP2 * sp * sp:
             continue
-        out.append(float(ya + sl[0].start + ys_.mean()))
+        out.append((float(ya + sl[0].start + ys_.mean()), float(len(ys_)) / (sp * sp), float(sl[0].stop - sl[0].start)))
     return out
 
 
@@ -331,14 +338,17 @@ def own_centre(b: Any, x0: int, x1: int, ys: float, d: int, sp: float, rungs: Se
     if e is None:
         return None, "its_free_edge_unseen"
     c_edge = e - d * STEP_HALF_HEAD_SPACES * sp
-    near = [w for w in _own_whites(b, x0 - 0.2 * sp, x1 + 0.2 * sp, c_edge - sp, c_edge + sp, sp)
-            if abs(w - c_edge) <= STEP_WHITE_NEAR_SPACES * sp]
-    if len(near) == 1:
-        return near[0], "its_white"
-    if len(near) == 2:
-        between = [r for r in rungs if min(near) < r < max(near)]
-        if len(between) == 1:
-            return between[0], "its_white_split_by_a_line"
+    whites = _own_whites(b, x0 - 0.2 * sp, x1 + 0.2 * sp, c_edge - sp, c_edge + sp, sp)
+    for wy, area, wh in sorted((w for w in whites if abs(w[0] - c_edge) <= STEP_WHITE_NEAR_SPACES * sp),
+                               key=lambda w: abs(w[0] - c_edge)):
+        if area >= STEP_WHOLE_WHITE_MIN_AREA_SP2:
+            return wy, "its_white"
+        # a HALF white against a staff or ledger line: the line cuts the head's inside in two and the head stands ON it (Litolff p2
+        # Hn 23/24: one half note on a line, its upper half read as a second head a step above in round 2's first read). A small
+        # white in the middle of a space is a small head's own (a black head's slit): read by its free edge
+        r = min(rungs, key=lambda r: abs(r - wy)) if rungs else None
+        if r is not None and abs(r - wy) <= STEP_HALF_WHITE_FROM_LINE_SPACES * sp:
+            return r, "its_white_split_by_a_line"
     return c_edge, "its_free_edge"
 
 

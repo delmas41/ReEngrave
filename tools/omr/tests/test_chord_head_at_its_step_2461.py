@@ -54,7 +54,7 @@ def _at(m, reads):
 
 
 def test_fixture_counts():
-    assert len(REAL) == 15 and len(NEVER) == 21
+    assert len(REAL) == 15 and len(NEVER) == 23
 
 
 def test_sharp_control_can_fail(monkeypatch):
@@ -176,9 +176,26 @@ def test_step_from_own_ink_control_can_fail(monkeypatch):
     assert _at(m, _reads(m, b))      # p2 Vn II 47: the lower head's top read again as a third note (Sean: no such note)
 
 
-def test_mate_and_margin_control_can_fail(monkeypatch):
-    """Without the mate's-own-step rule and the half-way margin, the Litolff p1 half note (Sean judged it one note) IS read twice."""
-    monkeypatch.setattr(DHR, "_mate_too_near", lambda *a, **k: False)
-    monkeypatch.setattr(DHR, "STEP_MARGIN_SPACES", 0.0)
+def test_one_head_on_a_line_control_can_fail(monkeypatch):
+    """The Litolff p1 half note on the top line (Sean judged it one note), boxed over its upper half: its own ink (its white, cut in
+    two by the line) puts the place below its box on the line, the read head's own step. With the step trusted and the mate's-own-
+    step rule off, it IS read twice."""
     m, b = next(c for c in NEVER if c[0]["name"] == "lit_p1_one_half_note")
+    whys = []
+    for cb in m["cands"]:
+        _r, f = DHR.chord_heads_at_step(b, cb, m["heads"], [list(h) for h in m["seen"]], m["foreign"], m["space"], m["line_ys"],
+                                        head_interior_white, notehead_ink_under)
+        whys += [(x["why"], x.get("own_step"), x.get("how")) for x in f]
+    assert ("ink_centred_on_another_step", 0, "its_white_split_by_a_line") in whys
+    monkeypatch.setattr(DHR, "own_centre", lambda b, x0, x1, ys, d, sp, rungs: (ys, "trusted"))
+    monkeypatch.setattr(DHR, "_mate_too_near", lambda *a, **k: False)
     assert _at(m, _reads(m, b))
+
+
+def test_half_white_control_can_fail(monkeypatch):
+    """ROADMAP 2.469 (real pixels, Sean's bar truth: Litolff p2 Hn 23 is one half note on the D line): a line cuts the head's white in
+    two, and the small half white says the head stands ON the line. Without that rule its upper half IS read as a second head, an E."""
+    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p2_hn23_one_head")
+    assert not _at(m, _reads(m, b))
+    monkeypatch.setattr(DHR, "STEP_HALF_WHITE_FROM_LINE_SPACES", 0.0)
+    assert [r["step"] for r in _at(m, _reads(m, b))] == [1]
