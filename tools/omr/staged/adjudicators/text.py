@@ -362,16 +362,6 @@ def _box_share(a: Sequence[float], b: Sequence[float]) -> float:
     return (ix * iy) / max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
 
 
-def _witness_fold(core: str) -> str:
-    """The key two sibling readings of one printed word share. Flag off (and always before 2.496): the text with its spaces removed and lower-cased. ROADMAP 2.496 (flag `OMR_DYNAMIC_ORCHESTRA`): the
-    LETTERS alone, accents and the full stop dropped, because the OCR spells one printed `cresc.` as `crésc.`, `cresc.` and `cresc` on staves of one system and the lexicon accepts each: three
-    readings of one word are one witness, not a disagreement."""
-    if not dynamic_orchestra_enabled():
-        return "".join(core.lower().split())
-    import unicodedata
-    return "".join(ch for ch in unicodedata.normalize("NFKD", core.lower()) if ch.isascii() and ch.isalpha())
-
-
 def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
     """The UNREAD TEXT LINES of `system` (ROADMAP 2.303 part 1): candidate boxes the text reader proposed on one staff that no READ word of that staff covers, merged where windows
     overlap, that hold at least `UNREAD_LINE_MIN_LETTERS` detector dynamic letters. Each: `box` (page px), `staff` (key), `home_cell` (the cell of its leftmost candidate), `letters` (row ids),
@@ -429,7 +419,6 @@ def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
         # dynamic is the dynamic reader's -- Sean 2026-10-08 "read the dynamic glyph and the word separately, then JOIN them")
         from ...direction_lexicon import _DYNAMIC_LETTERS, _normalise
         texts: Dict[str, Dict[str, Any]] = {}
-        cores_of_fold: Dict[str, List[str]] = {}
         lead_n = trail_n = 0
         for r in read:
             if r["staff"] == ln["staff"]:
@@ -452,17 +441,11 @@ def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
             if groups_ and all(_MT.is_heading(m.term) for m in groups_[0]):
                 continue                    # a movement / tempo heading (`Adagio.`) is printed once above a system, not on every staff: it witnesses nothing (Litolff p9 staff 5)
             # readings that differ only in WHERE the OCR put a space (`pesan te` / `pesante`, Brahms p4) are one reading; the one with the fewest tokens is written
-            fold = _witness_fold(core)
-            cores_of_fold.setdefault(fold, []).append(core)
+            fold = "".join(core.lower().split())
             if fold not in texts or len(core.split()) < len(texts[fold]["core"].split()):
                 texts[fold] = dict(r, core=core)
             lead_n = max(lead_n, sum(len(_normalise(t)) for t in toks[:i]))
             trail_n = max(trail_n, sum(len(_normalise(t)) for t in toks[j:]))
-        if dynamic_orchestra_enabled():
-            # ROADMAP 2.496: the siblings agree on the WORD, written as most of them wrote it (the commonest spelling; a tie goes to the longer, `cresc.` over `cresc`)
-            for fold_, cores_ in cores_of_fold.items():
-                best_ = max(set(cores_), key=lambda c_: (cores_.count(c_), len(c_)))
-                texts[fold_] = dict(texts[fold_], core=best_)
         ln["witness_texts"] = sorted(texts)
         # two different readings of the marking: cannot tell, the line stays UNREAD (rule 8)
         one = next(iter(texts.values())) if len(texts) == 1 else None
