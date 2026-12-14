@@ -142,6 +142,29 @@ def _meter_statement_fires(meter_glyph_rows: Sequence[Observation],
     return (len(staves_with_a_statement) / n_staves) >= majority
 
 
+#: ROADMAP 2.477 flag, default OFF.
+MOVEMENT_NEEDS_NAMES_ENV = "OMR_MOVEMENT_NEEDS_NAMES"
+
+
+def movement_needs_names_enabled() -> bool:
+    """ROADMAP 2.477: ON only where `OMR_MOVEMENT_NEEDS_NAMES` is 1/true/yes/on (default OFF)."""
+    import os
+    return os.environ.get(MOVEMENT_NEEDS_NAMES_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _labels_that_name_an_instrument(rows: Sequence[Observation]) -> List[Observation]:
+    """ROADMAP 2.477 (flag `OMR_MOVEMENT_NEEDS_NAMES`, default OFF; STAGED ADJUDICATE). A new movement reprints the
+    instruments' NAMES; margin text that names no instrument is not a name and is no label reset (never a movement cut
+    where the margin names no instrument). "Names an instrument" is the label reader's own lexicon hit (`reader_alias`
+    filed by GATHER), never re-read here. The case: Dvorak 9 / Simrock p7 system 0, whose staff extent starts ~1250 px
+    right of the printed staff, so the "margin" held music and OCR read 15 strings of notes (no alias on any) -- that
+    and the same wrong extent's "wider indent" were the two cues of a false movement cut (one source, counted twice).
+    OFF: every non-empty label counts, as before."""
+    if not movement_needs_names_enabled():
+        return list(rows)
+    return [r for r in rows if str((r.detail or {}).get("reader_alias") or "").strip()]
+
+
 def _label_lengths(margin_label_rows: Sequence[Observation]) -> Dict[str, int]:
     out: Dict[str, int] = {}
     for row in margin_label_rows:
@@ -340,7 +363,8 @@ def adjudicate_movement_start(ev: Evidence) -> Ruling:
             ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_DESCENDANTS,
                     subject=ev.subject))[0])
     label_by_system = _group_by_system(
-        ev.rows(Q.MARGIN_LABEL, scope=Scope.SELF_AND_DESCENDANTS))
+        _labels_that_name_an_instrument(
+            ev.rows(Q.MARGIN_LABEL, scope=Scope.SELF_AND_DESCENDANTS)))
     staff_by_system = _group_by_system(
         ev.rows(Q.STAFF_LINES, scope=Scope.SELF_AND_DESCENDANTS))
     extent_by_system = _group_by_system(

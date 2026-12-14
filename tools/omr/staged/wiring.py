@@ -332,12 +332,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "probability taxonomy, and an uncalibrated number consumed as "
         "evidence measured ECE 0.1277 — worse than none. Opening it means "
         "deciding what a tier is FOR, which is a judgement and not a wire."),
-    "DETAIL Q.MARGIN_LABEL.reader_alias": (
-        "the alias the READER's own lexicon fired on, beside the raw text. "
-        "⚠️ WORTH OPENING: `adjudicate_instrument` deliberately re-runs the "
-        "lexicon on the STRING so the resolution is re-interpretable, and "
-        "this field is the reader's competing answer — a second reading of "
-        "the same ink, which is what the record exists to keep apart."),
     "DETAIL Q.DIRECTION_WORD.page_n_read": (
         "⚠️ RANKED WORK, and CLAUDE.md already names it: *the ranked next "
         "step is to move the two OCR rungs into the record as INDEPENDENT "
