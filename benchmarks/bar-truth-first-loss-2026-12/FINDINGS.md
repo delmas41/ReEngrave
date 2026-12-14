@@ -95,3 +95,22 @@ Brahms p1 46 (21 hidden, 25 marked) -> 30 failing of 77 (71 printed, 47 right, 1
 before); Brahms 7 (Flute stops at bars 20 and 21; Bassoon stop bar 21; Violin I, Violin II, Cello bar 8 starts at beat 3 with no stop; Viola
 bar 18 start at beat 2.5). Not seen by the score: Viola bar 8 prints two long slurs where his truth has one (counted as one extra).
 Not run: gathers, page reads; the pairing of two slurs open at once is by nesting (a choice, flagged `ambiguous`, 0 tonight).
+
+## Round 3 (2026-12-14, lane-2.507-r3; tooling only, no exported byte)
+
+**Cause and lesson.** `part_marks` read the written file for dynamics, words, fermatas, slurs, staccato, wedges and clefs, and never `<trill-mark/>`, so a
+trill the file wrote scored as unread (2.513's "2 of 3 trills are written"). `moves_table` printed four of the six moves `compare_items` counts; a lane read "0"
+from it when two notes had come right. Both were the yardstick's, not the pipeline's: list what the scorer can see before counting a kind unread.
+
+**Trill.** A written `<trill-mark/>` is the truth's `tr`, one per onset. The other elements the exporter writes in `<notations>` that `part_marks` does not read:
+`<accent>`, `<strong-accent>`, `<tenuto>`, `<staccatissimo>` (`export._MXL_ARTICULATION`), `<turn>`, `<inverted-turn>`, `<mordent>` (`_MXL_ORNAMENT`). Sean's truth
+has no kind for any of them (the truth's mark names are dynamics, cresc./dim., words, `tr`, `grace-<pitch>`, slurs, hairpins, clef, rehearsal), so none is read;
+`<tremolo>` is already the slash; `<grace/>` is not written by the staged exporter (no reader, 2.156), so `grace-*` stays unread.
+Brahms p1, 12-13 night: trills 2 unread -> 2 right (Violin I and II bar 8); a trill the file writes where the truth has NONE shows now: Oboe bar 13 and Flute
+bar 17, 2 extras (hidden). "Other mark's own" 39 -> 39 (HIDDEN 18 -> 20, marked 21 -> 19): two losses removed, two extras seen. Controls (real bars, fail before):
+`brahms_violin_i_ii_8_trill_written`, `brahms_oboe_13_trill_written_none_printed`; `controls_2507_r3.py`.
+
+**The table.** `unwritten->right` is printed last on each kind's line, with the same HIDDEN / in a marked bar / blue / red split; no other column moves. Control: a
+real pair of 2.511's one-third arms cut to Litolff Trumpets bar 52 (`litolff_trumpets_52_unwritten_to_right.{off,on}.xml`; `real_cases.py --pairs ARM_WORK_DIR`):
+pitch C5, its value and its tie, 1 each, HIDDEN. The column was already in `res["counts"]`, so `lane_report` prints it through `lines_for_report` unchanged.
+`test_bar_truth_2_485.py::brahms_violin_8_grace_trill` asserted the trill UNREAD (the fault itself); it now asserts the trill right, the two graces unread.

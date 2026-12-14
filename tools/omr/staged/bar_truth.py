@@ -450,7 +450,7 @@ def mark_kind(k: str) -> str:
 
 def part_marks(part: ET.Element) -> List[List[str]]:
     """Every mark the file wrote, per bar of one part IN ORDER (a list aligned with the part's measures), spelled as the truth names
-    them: dynamics, words, fermatas, each `<slur>` start/stop (one per slur number and onset), a slur still open over a whole bar =
+    them: dynamics, words, fermatas, trills (`tr`), each `<slur>` start/stop (one per slur number and onset), a slur still open over a whole bar =
     slur-through, one staccato per event, each wedge's start, a clef change. (2.448 `program_part_marks`, keyed by position, not number.)"""
     out: List[List[str]] = []
     open_: set = set()
@@ -461,7 +461,7 @@ def part_marks(part: ET.Element) -> List[List[str]]:
         if d_ is not None:
             div = int(d_.text)
         ks = [k for k, _ in _program_marks(m, div)]
-        slurs, stacc, t, last = set(), set(), 0, 0
+        slurs, stacc, trills, t, last = set(), set(), set(), 0, 0
         touched = set()
         for el in m:
             if el.tag == "backup":
@@ -508,6 +508,12 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                 if el.find("notations/articulations/staccato") is not None and on not in stacc:
                     stacc.add(on)
                     ks.append("staccato")
+                # ROADMAP 2.507 round 3 (TRILL): a written `<trill-mark/>` is the truth's `tr`, one per onset (a chord's members share one).
+                # Not read, because Sean's truth has no kind for them: accent, strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
+                # (the other marks `_MXL_ARTICULATION` / `_MXL_ORNAMENT` write); `<tremolo>` is read as the slash.
+                if el.find("notations/ornaments/trill-mark") is not None and on not in trills:
+                    trills.add(on)
+                    ks.append("tr")
                 if el.find("chord") is None:
                     last = t
                     t += int(el.findtext("duration") or 0)
@@ -1718,8 +1724,10 @@ def moves_table(res: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> L
             if not n:
                 return "%3d" % 0
             return "%3d (%s)" % (n, _split_text(v, m))
-        L.append("  %-14s right->wrong %s | wrong->right %s | unwritten->wrong %s | right->gone %s" % (
-            KIND_LABEL.get(k, k), sp("right->wrong"), sp("wrong->right"), sp("unwritten->wrong"), sp("right->gone")))
+        # ROADMAP 2.507 round 3: `unwritten->right` (a note or mark the OFF arm left out and the ON arm wrote right) is counted by `compare_items` and
+        # was left out of this table (2.511 round 1 read "0" from it when 2 notes had come right). Printed last, with the same split.
+        L.append("  %-14s right->wrong %s | wrong->right %s | unwritten->wrong %s | right->gone %s | unwritten->right %s" % (
+            KIND_LABEL.get(k, k), sp("right->wrong"), sp("wrong->right"), sp("unwritten->wrong"), sp("right->gone"), sp("unwritten->right")))
     return L
 
 

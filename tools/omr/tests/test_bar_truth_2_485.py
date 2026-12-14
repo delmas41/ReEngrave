@@ -120,10 +120,10 @@ def check_case(mod, name):
         n = _one(items, "pitch", "beat 0 Eb3")
         if not a or a["verdict"] != "right" or not b or b["verdict"] != "unread" or not n or n["verdict"] != "unread":
             f.append("C3 slash %s, Eb3 slash %s, Eb3 pitch %s" % (a and a["verdict"], b and b["verdict"], n and n["verdict"]))
-    elif name == "brahms_violin_8_grace_trill":        # no reader: counted as grace notes and a trill, not as words
-        kinds = sorted((i["kind"], i["sub"]) for i in items if i["kind"].startswith("mark:") and i["verdict"] == "unread"
+    elif name == "brahms_violin_8_grace_trill":        # grace notes: no reader, counted as grace notes, not words; the trill: WRITTEN, so right (2.507 round 3)
+        kinds = sorted((i["kind"], i["sub"], i["verdict"]) for i in items if i["kind"].startswith("mark:")
                        and i["sub"].split()[0] in ("grace-en5", "grace-f5", "tr"))
-        if kinds != [("mark:grace", "grace-en5 #0"), ("mark:grace", "grace-f5 #0"), ("mark:trill", "tr #0")]:
+        if kinds != [("mark:grace", "grace-en5 #0", "unread"), ("mark:grace", "grace-f5 #0", "unread"), ("mark:trill", "tr #0", "right")]:
             f.append("kinds %s" % kinds)
     elif name == "brahms_flute_21_rehearsal":
         i = _one(items, "mark:rehearsal", "rehearsal-A #0")
