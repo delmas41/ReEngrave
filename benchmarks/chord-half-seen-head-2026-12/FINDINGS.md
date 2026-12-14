@@ -24,3 +24,27 @@ p3 Va 49), wrong pitch (p2 Fl 48), flat not carried to the new head (p3 Va 52, 5
 twice, later refused by the a-third rule).
 **Not landed:** checked wrong equals checked right (overnight test). Open: placing the step (3 one step off); binding the accidental to a newly
 read head; the Brahms sharp; n1a, n3, n11, n15 unread.
+
+## Round 2 on the full frozen sample, 2026-12-14 (manager-written from the lane's report; lane-2.469 08218b390)
+Flag `OMR_CHORD_HEAD_AT_ITS_STEP` (reader `dyad_head_rescue.step_enabled()`), still OFF. STAGED GATHER.
+**Reads.** Litolff 8 pages: both arms 0 OCR timeout lines; the far-head ledger reader fires in both (98 OFF / 100 ON on p2, the
+night's 98), and OFF scores p2 pitch-wrong 37, the night's figure -- the baseline reproduces. Brahms 8 pages: the ON arm was
+degraded twice by OCR timeouts (17, then 4 "worker silent for" lines -- each time a landing gate's pytest was running beside
+it) and is NOT compared; the third run, alone on a quiet machine, has 0, as does OFF. Margin labels, roster and part names
+identical between arms on both plates.
+**Litolff (8 pages), OFF -> ON:** notes +48, blue +49 (all 66 heads the rule writes are blue, 0 plain), rests +1, accidentals
++2, flags +9, ties +16, slurs +10 / -12, pitches changed 9. Red bars 84 -> 84; marked bars 150 -> 149; notes not written
+2046 -> 2050. Judged right->wrong 0, unwritten->wrong 0, of 348 tiles.
+Sean's p2 bars (p3 is not in the sample): right 461 -> 473, unread 33 -> 23, pitch-wrong 37 -> 35 (2 wrong->right, 0
+right->wrong). THREE FAULTS: an extra blue F5 in Horns bar 24 (a slur's end read as a head), extra 9 -> 10; a plain slur start
+and stop at Horns 23-24 that Sean's bars do not have; Flutes bar 48 F6 written without its tie, plain (it was unwritten).
+Off the truth pages, 12 added notes looked at on the print (the lane's look): 3 right; 2 wrong (Clarinet 116, 120: the step
+is right, the natural printed before the head is not carried, B written Bb -- OFF had them a step off); 7 not called.
+Some "added" notes are existing boxes whose step moved (Cl 116, 120, 191, 197; Ob 128; Va 191).
+**Brahms (8 pages), OFF -> ON:** notes +2, blue +1, dots +1, ties +4, one pitch changed; red 74 -> 74; marked bars 107 -> 107;
+not written 2889 -> 2890; judged right->wrong 0 of 263. Both added notes blue and right on the print (the lane's look): p8
+Clarinet 69 Ab4, p12 Clarinet 73 C#5. Brahms p0 truth score identical OFF and ON (note 2 / 376 / 6 wrong / right / unread).
+Brahms p1 (Sean's truth page) is not in the sample: NOT SEEN.
+**Against the landing test:** judged right->wrong 0 PASS; red flat PASS; p2 pitch-wrong does not rise PASS; extra on p2 rises
+9 -> 10 FAIL. Against Sean's "Land if it is clean" (CLEAN: DECISIONS 2026-12-13): NOT CLEAN on Litolff by the three faults
+above; clean on Brahms. It goes to Sean with the gain and the three faults named.
