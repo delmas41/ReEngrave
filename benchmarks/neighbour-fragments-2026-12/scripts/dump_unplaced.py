@@ -4,6 +4,7 @@ import sys, json, pathlib, time, pickle, collections
 from tools.omr.staged import lane_report as LR
 from tools.omr.staged import export as E
 from tools.omr.staged.review import rerun as RR
+from tools.omr.staged.judged import _QUANTITIES as JQ_
 D = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 cells = {}      # (page,sys,staff,cell) -> dict
 calls = []
@@ -30,6 +31,18 @@ print("stages", round(time.time() - t0), flush=True)
 with LR.traced_export():
     xml, report = E.to_musicxml(result)
 (out / "export.musicxml").write_text(xml)
+# the arm files lane_report.rescore reads (plate.arm.{musicxml,symbols.json,mini-record.json}), so the judged check can run on this arm
+if len(sys.argv) > 3:
+    plate, arm = sys.argv[3], sys.argv[4]
+    obs = result["record"]["observations"]; boxes = LR.glyph_boxes(obs)
+    sym = LR.parse_symbols(xml, boxes)
+    glyph_obs = [o for o in obs if o.get("quantity") == "glyph_box"]
+    vs = result["record"]["verdicts"]
+    mini = {"observations": glyph_obs, "abstentions": [], "verdicts": [v for v in vs if v["quantity"] in JQ_]}
+    stem = "%s.%s" % (plate, arm)
+    (out / (stem + ".musicxml")).write_text(xml)
+    (out / (stem + ".symbols.json")).write_text(json.dumps(dict(plate=plate, arm=arm, hosts=sym["hosts"], loose=sym["loose"]), default=str))
+    (out / (stem + ".mini-record.json")).write_text(json.dumps(mini, default=str))
 json.dump(report, open(out / "report.json", "w"), default=str)
 json.dump(dict(cells=cells, calls=calls), open(out / "cells.json", "w"), default=str)
 # the rows the owner test needs, for every unplaced glyph's subject and every staff of its page
