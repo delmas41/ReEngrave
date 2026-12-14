@@ -94,7 +94,8 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    accidentals_printed_on_a_doubled_copy bars_held_out_sum notes_held_out_sum bars_held_out_sum_on_a_doubled_staff
    bars_held_out_unread_mark notes_held_out_unread_mark bars_held_out_unread_mark_on_a_doubled_staff two_voice_bars_held_out_by_unread_mark
    bars_with_a_possible_unread_mark parts divisions wedges tuplet_notes notes_in_partial_gaps
-   arc_across_systems_other_kind_span_replaced fermatas_duplicated_across_voices""",
+   arc_across_systems_other_kind_span_replaced fermatas_duplicated_across_voices voices_placed_by_x_bars slash_tremolos
+   slash_tremolos_on_a_doubled_copy string_chord_notes_reprinted""",
    ROUTE="page_arc_boxes_replaced old_tie_pairing_retired page_arc_boxes_shared_with_an_unwritten_run_kept "
          "tie_arcs_naming_an_already_named_pair slur_bound_same_two_notes_as_another_reading arc_across_systems_end_already_spanned",
    LOSS="bars_written_red",
@@ -107,12 +108,14 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    arcs_marked_for_an_unread_note two_voice_bars_refused_a_stream_has_no_written_note unread_mates_marked
    two_voice_bars_refused_event_straddles_two_streams two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar
    two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written bars_marked_clef_unread bars_marked_key_unread
-   rests_duplicated_across_voices""")
+   rests_duplicated_across_voices voices_placed_by_x_refused two_voice_bars_refused_a_stream_is_another_staffs_heads""")
 _s("guessed", "blue marks (GUESSED): the file carries them flagged; a guess may still be wrong", COUNT="notes rests dynamics total by_rule")
 _s("guess_guard_hits", "where a later step met a note already carrying a guess (2.412)", COUNT="hits log")
 _s("part_join", "which staff is which part, and what was relocated, reinstated or doubled at export",
    COUNT="unidentified_parts held_out_staves relocated_at_export unboxed_rests_placed divisi_at_export refusals_reinstated "
-         "marks_census join_decided join_used join_reason systems staves_per_system parts fragmented slots stranded condensed_doubling")
+         "marks_census join_decided join_used join_reason systems staves_per_system parts fragmented slots stranded condensed_doubling slash_tremolos")
+_s("slash_tremolo_balance", "tremolo slashes (2.458): bound to a note's stem -> written, held in a bar, or counted unwritten (a ledger split, not a loss count)",
+   COUNT="bound attached written held_in_a_bar balanced", UNSORTED="head_not_written same_head_as_another_stem")
 _s("marks_census", "marks by family: read, written, and where the rest went", COUNT="notehead accidental rest")
 _s("measure_numbering", "bar numbers the file carries", COUNT="systems document_bars scheme endings printed_bar_check")
 _s("tacet_padding", "silent bars padded so parts line up", COUNT="tacet_bar_total parts_tacet_somewhere bars_padded balanced spans",
@@ -132,7 +135,7 @@ _s("notes_not_written", "reasons a note or rest box did not reach the file, ONE 
    not_a_notehead:claimed_by:clef not_a_notehead:taller_than_a_head relocation_not_a_head_by_ink not_a_notehead:claimed_by:beam
    not_a_notehead:claimed_by:bracket not_a_notehead:tremolo_slash_crosses_stem not_a_notehead:is_an_arc_tail rest_duration_abstained
    rest_duration_narrowed not_a_notehead:claimed_by:dynamic relocation_inside_owner_view not_a_notehead:head_cut_piece
-   not_a_rest:rest_stroke_into_a_head relocation_on_another_mark not_a_notehead:stem_end_ink_disagrees not_a_notehead:wider_than_a_head
+   not_a_rest:rest_stroke_into_a_head relocation_on_another_mark not_a_notehead:stem_end_ink_disagrees not_a_notehead:wider_than_a_head cell_past_the_last_bar
    not_a_rest:rest_overlaps_a_notehead not_a_notehead:is_a_rest_shape not_a_notehead:stem_end_ink_claimed
    not_a_rest:rest_touches_two_staff_lines not_a_notehead:claimed_by:articulation not_a_rest:rest_is_a_slashed_stem duration_abstained
    ink_is_a_whole_rest chord_value_undecided not_a_notehead:on_a_read_meter not_a_notehead:claimed_by:dot
@@ -324,15 +327,7 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
 
 # ROADMAP 2.452: counters a lane renamed or split AFTER the last night export, so no night report holds them yet. The registry test
 # accepts these as known until a night export carries them (then the entry is deleted); the old name stays labelled until then.
-AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
-    ("dot_role_not_placed", "augmentation_same_dot_carried_by_its_other_box"): "2.452 split of augmentation_decided_but_unattached",
-    ("dot_role_not_placed", "augmentation_head_not_written"): "2.452 split of augmentation_decided_but_unattached",
-    ("dot_role_not_placed", "augmentation_note_already_dotted"): "2.452 split of augmentation_decided_but_unattached",
-    ("dot_role_not_placed", "augmentation_unattached"): "2.452 split of augmentation_decided_but_unattached",
-    ("red_bar_reasons", "unread"): "2.464 new report section (read-only counter)",
-    ("red_bar_reasons", "red"): "2.464 new report section (read-only counter)",
-    ("red_bar_reasons", "partial"): "2.464 new report section (read-only counter)",
-}
+AWAITING_NIGHT: Dict[Tuple[str, str], str] = {}
 
 
 # ---------------------------------------------------------------- the lookup
