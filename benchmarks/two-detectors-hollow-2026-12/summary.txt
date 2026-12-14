@@ -1,0 +1,16 @@
+chords with a cell and a column: 63 of 77
+PROD both(all) heads boxed: 27 of 77
+FT both(all) heads boxed: 32 of 77
+FTC both(all) heads boxed: 21 of 77
+PROD upper box centre minus head centre (sp): n=50 median -0.21 IQR -0.32..-0.14
+FT upper box centre minus head centre (sp): n=50 median -0.23 IQR -0.32..-0.17
+FTC upper box centre minus head centre (sp): n=46 median -0.25 IQR -0.34..-0.18
+FT completes 9 of PROD's 50 incomplete chords
+FT loses 4 chords PROD boxed both
+FT vs PROD upper centre on chords both box (n=23): PROD median -0.18, FT median -0.21
+FTC completes 4 of PROD's 50 incomplete chords
+FTC loses 10 chords PROD boxed both
+FTC vs PROD upper centre on chords both box (n=17): PROD median -0.18, FTC median -0.24
+night(ON) RIGHT n=38: PROD both 13, FT both 18, FTC both 10
+night(ON) WRONG n=39: PROD both 14, FT both 14, FTC both 11
+B: hollow-class boxes with no hollow-note row of Sean in that cell (all cells with a chord): {'PROD': 15, 'FT': 14, 'FTC': 14} over 77 cells

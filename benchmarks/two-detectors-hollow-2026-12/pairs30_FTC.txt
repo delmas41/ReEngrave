@@ -1,0 +1,13 @@
+UPPER   ALL       n=30 missed=12 | top med -0.22 IQR -0.34..-0.13 | bot med -0.00 IQR -0.17..+0.05 | cen med -0.09 IQR -0.26..+0.02
+UPPER   TRAINED   n=16 missed=4 | top med -0.26 IQR -0.37..-0.17 | bot med -0.08 IQR -0.24..+0.04 | cen med -0.16 IQR -0.32..-0.06
+UPPER   VALIDATED n=7 missed=4 | top med -0.04 IQR -0.16..+0.01 | bot med +0.00 IQR -0.05..+0.05 | cen med +0.03 IQR -0.09..+0.03
+UPPER   NEVER     n=7 missed=4 | top med -0.15 IQR -0.20..-0.14 | bot med -0.00 IQR -0.03..+0.43 | cen med -0.06 IQR -0.08..+0.13
+LOWER   ALL       n=29 missed=8 | top med -0.02 IQR -0.18..+0.03 | bot med +0.11 IQR +0.01..+0.19 | cen med +0.03 IQR -0.04..+0.09
+LOWER   TRAINED   n=16 missed=4 | top med -0.01 IQR -0.20..+0.07 | bot med +0.09 IQR -0.03..+0.22 | cen med +0.02 IQR -0.13..+0.21
+LOWER   VALIDATED n=6 missed=1 | top med -0.08 IQR -0.12..+0.00 | bot med +0.14 IQR +0.08..+0.15 | cen med +0.04 IQR +0.01..+0.06
+LOWER   NEVER     n=7 missed=3 | top med -0.02 IQR -0.08..+0.04 | bot med +0.11 IQR +0.08..+0.14 | cen med +0.02 IQR -0.00..+0.06
+SINGLE  ALL       n=14 missed=1 | top med -0.09 IQR -0.16..-0.06 | bot med +0.07 IQR -0.01..+0.11 | cen med -0.04 IQR -0.08..+0.01
+SINGLE  TRAINED   n=5 missed=0 | top med -0.15 IQR -0.16..-0.11 | bot med +0.07 IQR -0.01..+0.09 | cen med -0.06 IQR -0.08..-0.04
+SINGLE  VALIDATED n=4 missed=0 | top med -0.08 IQR -0.14..-0.03 | bot med -0.03 IQR -0.18..+0.03 | cen med -0.10 IQR -0.18..-0.03
+SINGLE  NEVER     n=5 missed=1 | top med -0.06 IQR -0.10..-0.02 | bot med +0.11 IQR +0.10..+0.12 | cen med +0.03 IQR -0.00..+0.05
+Sean box height / estimated staff space: median 1.00 IQR 0.99..1.03

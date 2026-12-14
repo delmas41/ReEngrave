@@ -1,0 +1,74 @@
+split	ver	cell	role	sp	boxh_over_sp	found	top	bot	cen	hs	cls	conf
+NEVER	v24	elgar1-p41-sys0-s9-m0	UPPER	73.00	1.00	0						
+NEVER	v24	elgar1-p41-sys0-s9-m0	LOWER	73.00	1.00	1	-0.05	0.08	0.01	0.14	noteheadHalfOnLine	0.54
+NEVER	v24	litolff-p13-sys1-s15-m1	UPPER	95.00	1.05	0						
+NEVER	v24	litolff-p13-sys1-s15-m1	LOWER	95.00	1.05	0						
+NEVER	v24	litolff-p13-sys1-s15-m1	SINGLE	95.00	0.53	0						
+NEVER	v24	litolff-p13-sys1-s13-m2	UPPER	97.00	1.05	1	-0.26	0.85	0.29	1.10	noteheadHalfInSpace	0.40
+NEVER	v24	litolff-p13-sys1-s13-m2	LOWER	97.00	0.93	0						
+NEVER	v24	mahler1-p41-sys0-s8-m2	UPPER	96.00	1.00	0						
+NEVER	v24	mahler1-p41-sys0-s8-m2	LOWER	96.00	1.00	1	0.14	0.20	0.17	0.06	noteheadHalfInSpace	0.39
+NEVER	v24	litolff-p13-sys0-s3-m8	UPPER	97.00	1.05	1	-0.19	-0.06	-0.12	0.12	noteheadHalfInSpace	0.46
+NEVER	v24	litolff-p13-sys0-s3-m8	LOWER	97.00	1.05	1	-0.21	0.20	-0.01	0.40	noteheadHalfInSpace	0.41
+NEVER	v24	peters-p31-sys0-s3-m3	UPPER	101.00	0.99	0						
+NEVER	v24	peters-p31-sys0-s3-m3	LOWER	101.00	0.99	1	0.32	-0.31	0.00	-0.62	ledgerLine	0.25
+NEVER	v24	elgar2-p31-sys0-s6-m3	UPPER	68.00	1.01	1	-0.12	0.01	-0.05	0.13	noteheadHalfInSpace	0.60
+NEVER	v24	elgar2-p31-sys0-s6-m3	LOWER	68.00	1.01	1	-0.01	0.01	-0.00	0.03	noteheadHalfInSpace	0.58
+NEVER	v24	elgar2-p31-sys0-s6-m3	SINGLE	68.00	1.01	1	0.01	0.15	0.08	0.13	noteheadHalfOnLine	0.43
+TRAINED	v22	dvorak9-p15-sys0-s3-m0	UPPER	103.00	0.98	1	-0.48	-0.35	-0.41	0.13	noteheadHalfInSpace	0.58
+TRAINED	v22	dvorak9-p15-sys0-s3-m0	LOWER	103.00	0.98	1	-0.28	-0.24	-0.26	0.04	noteheadHalfInSpace	0.33
+TRAINED	v22	dvorak9-p17-sys0-s5-m6	UPPER	99.00	1.03	1	0.01	0.20	0.11	0.19	noteheadHalfInSpace	0.36
+TRAINED	v22	dvorak9-p17-sys0-s5-m6	LOWER	99.00	1.03	1	0.00	0.12	0.06	0.12	noteheadHalfInSpace	0.44
+TRAINED	v13	beet5-p6-sys1-s9-m9	UPPER	96.00	1.62	0						
+TRAINED	v13	beet5-p6-sys1-s9-m9	LOWER	96.00	1.60	0						
+TRAINED	v22	dvorak9-p18-sys0-s9-m9	UPPER	100.00	0.99	0						
+TRAINED	v22	dvorak9-p18-sys0-s9-m9	LOWER	100.00	0.99	1	-0.64	-0.02	-0.33	0.62	noteheadHalfOnLine	0.34
+TRAINED	v22	dvorak9-p12-sys1-s15-m2	UPPER	94.00	1.00	1	0.28	0.36	0.32	0.09	noteheadHalfInSpace	0.27
+TRAINED	v22	dvorak9-p12-sys1-s15-m2	LOWER	94.00	1.00	0						
+TRAINED	v16	schehe-p3-sys0-s2-m1	UPPER	101.00	0.99	0						
+TRAINED	v16	schehe-p3-sys0-s2-m1	LOWER	101.00	0.99	1	-0.02	0.00	-0.01	0.02	noteheadHalfInSpace	0.41
+TRAINED	v14	beet5hr-p48-sys0-s13-m0	UPPER	91.00	1.03	1	0.74	0.05	0.40	-0.68	augmentationDot	0.39
+TRAINED	v14	beet5hr-p48-sys0-s13-m0	LOWER	91.00	1.03	1	0.03	0.36	0.20	0.33	noteheadHalfInSpace	0.48
+TRAINED	v14	beet5hr-p48-sys0-s13-m0	UPPER	91.00	1.03	0						
+TRAINED	v14	beet5hr-p48-sys0-s13-m0	LOWER	91.00	1.03	1	0.11	0.30	0.20	0.19	noteheadHalfInSpace	0.42
+TRAINED	v18	brahms1-p4-sys0-s0-m3	UPPER	98.00	1.03	1	-0.17	0.01	-0.08	0.18	noteheadHalfInSpace	0.58
+TRAINED	v18	brahms1-p4-sys0-s0-m3	LOWER	98.00	1.03	1	-0.07	0.13	0.03	0.20	noteheadHalfInSpace	0.28
+TRAINED	v19	mahler1-p4-sys0-s0-m9	UPPER	101.00	0.99	1	-0.36	-0.18	-0.27	0.18	noteheadHalfOnLine	0.63
+TRAINED	v19	mahler1-p4-sys0-s0-m9	LOWER	101.00	0.99	1	0.23	0.20	0.21	-0.03	noteheadHalfInSpace	0.46
+TRAINED	v22	dvorak9-p12-sys1-s17-m3	UPPER	92.00	1.01	1	-0.16	0.02	-0.07	0.18	noteheadHalfInSpace	0.65
+TRAINED	v22	dvorak9-p12-sys1-s17-m3	LOWER	92.00	1.01	1	-0.10	0.13	0.02	0.23	noteheadHalfOnLine	0.57
+TRAINED	v22	dvorak9-p18-sys0-s23-m4	UPPER	97.00	1.02	1	-0.23	0.01	-0.11	0.24	noteheadHalfInSpace	0.35
+TRAINED	v22	dvorak9-p18-sys0-s23-m4	LOWER	97.00	1.02	1	-0.12	0.02	-0.05	0.14	noteheadHalfInSpace	0.30
+TRAINED	v22	dvorak9-p18-sys0-s14-m4	UPPER	97.00	1.05	1	-0.30	-0.15	-0.23	0.14	noteheadHalfInSpace	0.50
+TRAINED	v22	dvorak9-p18-sys0-s14-m4	LOWER	97.00	1.05	1	-0.19	-0.04	-0.11	0.14	noteheadHalfInSpace	0.49
+TRAINED	v22	dvorak9-p12-sys1-s27-m8	UPPER	92.00	1.04	1	-0.47	-0.29	-0.38	0.17	noteheadHalfInSpace	0.46
+TRAINED	v22	dvorak9-p12-sys1-s27-m8	LOWER	92.00	1.04	1	-0.29	-0.14	-0.22	0.15	noteheadHalfInSpace	0.56
+TRAINED	v17	dvorak9-p8-sys0-s4-m12	UPPER	99.00	1.02	1	-0.21	0.20	-0.01	0.41	noteheadHalfOnLine	0.56
+TRAINED	v17	dvorak9-p8-sys0-s4-m12	LOWER	99.00	1.02	1	-0.02	0.08	0.03	0.10	noteheadHalfOnLine	0.41
+TRAINED	v22	dvorak9-p15-sys0-s2-m0	UPPER	100.00	0.99	1	-0.40	-0.22	-0.31	0.18	noteheadHalfInSpace	0.60
+TRAINED	v22	dvorak9-p15-sys0-s2-m0	LOWER	100.00	0.99	1	0.17	0.53	0.35	0.36	noteheadHalfOnLine	0.43
+VALIDATED	v15	mahler5-p175-sys0-s4-m4	UPPER	100.00	1.00	1	-0.06	0.05	-0.01	0.11	noteheadHalfInSpace	0.33
+VALIDATED	v15	mahler5-p175-sys0-s4-m4	LOWER	100.00	1.00	1	-0.11	0.14	0.01	0.25	noteheadHalfOnLine	0.37
+VALIDATED	v15	mahler5-p175-sys0-s4-m4	UPPER	100.00	1.26	1	0.05	0.01	0.03	-0.04	noteheadHalfOnLine	0.48
+VALIDATED	v15	mahler5-p175-sys0-s4-m4	LOWER	100.00	1.00	1	-0.08	0.18	0.05	0.26	noteheadHalfInSpace	0.47
+VALIDATED	v19	mahler1-p4-sys0-s1-m9	UPPER	101.00	1.00	1	-0.29	-0.09	-0.19	0.20	noteheadHalfOnLine	0.40
+VALIDATED	v19	mahler1-p4-sys0-s1-m9	LOWER	101.00	1.00	1	-0.19	-0.14	-0.16	0.05	noteheadHalfOnLine	0.36
+VALIDATED	v16	schehe-p3-sys0-s5-m1	UPPER	98.00	1.02	0						
+VALIDATED	v16	schehe-p3-sys0-s5-m1	UPPER	98.00	1.02	0						
+VALIDATED	v16	schehe-p3-sys0-s5-m1	LOWER	98.00	1.02	1	-0.01	0.09	0.04	0.10	noteheadHalfInSpace	0.36
+VALIDATED	v21	lamer-p3-sys1-s12-m1	UPPER	54.00	1.00	1	-0.04	0.11	0.04	0.15	noteheadHalfOnLine	0.41
+VALIDATED	v21	lamer-p3-sys1-s12-m1	LOWER	54.00	1.00	0						
+VALIDATED	v19	mahler1-p4-sys0-s7-m6	UPPER	100.00	0.99	0						
+VALIDATED	v19	mahler1-p4-sys0-s7-m6	LOWER	100.00	0.99	1	-0.01	0.15	0.07	0.16	noteheadHalfInSpace	0.36
+TRAINED	v15	mahler5-p175-sys1-s12-m7	SINGLE	96.00	1.01	1	-0.16	0.01	-0.07	0.17	noteheadHalfInSpace	0.45
+TRAINED	v15	mahler5-p176-sys0-s4-m2	SINGLE	100.00	1.00	1	-0.15	0.07	-0.04	0.22	noteheadHalfInSpace	0.56
+TRAINED	v13	beet5-p2-sys0-s2-m3	SINGLE	95.00	1.78	1	-0.09	-0.17	-0.13	-0.07	noteheadHalfOnLine	0.39
+TRAINED	v17	dvorak9-p8-sys1-s21-m0	SINGLE	100.00	0.99	1	-0.19	0.08	-0.05	0.27	noteheadHalfInSpace	0.38
+TRAINED	v17	dvorak9-p8-sys1-s21-m0	SINGLE	100.00	0.99	1	-0.11	0.11	0.00	0.22	noteheadHalfOnLine	0.55
+VALIDATED	v22	dvorak9-p13-sys1-s15-m7	SINGLE	99.00	1.00	1	-0.27	-0.04	-0.16	0.23	noteheadHalfInSpace	0.61
+VALIDATED	v18	brahms1-p3-sys1-s23-m5	SINGLE	100.00	1.00	1	-0.09	0.02	-0.04	0.11	noteheadHalfInSpace	0.51
+VALIDATED	v19	mahler1-p1-sys0-s1-m2	SINGLE	99.00	1.00	1	0.08	-0.56	-0.24	-0.64	ledgerLine	0.33
+VALIDATED	v19	mahler1-p1-sys0-s1-m2	SINGLE	99.00	1.00	1	-0.07	0.09	0.01	0.16	noteheadHalfInSpace	0.42
+NEVER	v24	elgar2-p31-sys0-s7-m1	SINGLE	56.00	1.00	1	-0.20	0.05	-0.07	0.25	noteheadHalfOnLine	0.58
+NEVER	v24	simrock-p25-sys0-s13-m8	SINGLE	102.00	0.99	1	-0.08	0.11	0.01	0.19	noteheadHalfInSpace	0.60
+NEVER	v24	simrock-p61-sys1-s25-m5	SINGLE	88.00	1.00	1	-0.03	0.12	0.05	0.16	noteheadHalfInSpace	0.60

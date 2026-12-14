@@ -10,7 +10,7 @@ import sys, os, json, glob, types, statistics as st, random
 import numpy as np, cv2
 MAIN = '/Users/seanjohnson/Desktop/ReEngrave'
 UL = MAIN + '/data/user-labeled'
-W = MAIN + '/omr-weights/deepscoresv2-yolov8l-hollow-graft-shift09-2026-09-04.pt'
+W = os.environ.get('LVD_WEIGHTS') or MAIN + '/omr-weights/deepscoresv2-yolov8l-hollow-graft-shift09-2026-09-04.pt'
 HOLLOW = (28, 30)   # noteheadHalfOnLine / InSpace
 VERS = ['v13-2026-09-03-complete-v7-beet5-bolero', 'v14-2026-09-03-complete-litolff', 'v15-2026-09-03-complete-peters', 'v16-2026-09-03-complete-eulenburg',
         'v17-2026-09-03-complete-simrock', 'v18-2026-09-03-complete-breitkopf', 'v19-2026-09-03-complete-mahler1', 'v20-2026-09-03-complete-elgar1',
