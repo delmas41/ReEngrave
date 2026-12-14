@@ -2063,7 +2063,10 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     # elsewhere (`head_hole_position`).
     from . import head_hole_position as _hole_pos
     hole_on = _hole_pos.enabled()
-    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on) else None
+    # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default OFF): the upper of two stacked heads, measured as a whole head
+    from . import stacked_upper as _stacked_upper
+    stacked_on = _stacked_upper.enabled()
+    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on) else None
 
     def foreign_by_cell(c: Any, dets: Sequence[Any]) -> List[Any]:
         return [pb for pb in (_page_box(c, od) for od in dets if head_ink.is_foreign_class(od.smufl_name)) if pb is not None]
@@ -2116,6 +2119,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
                 continue
             pos_float = (d.y_center - top_y) / half_step
+            box_pos = pos_float
             g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
@@ -2167,6 +2171,12 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                             extra = {"from_head_ink": [round(v, 1) for v in got["extent"]],
                                      "detector_position_float": round(pos_float, 3)}
                             pos_float = moved
+            # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default OFF): the UPPER of two heads stacked on one stem is measured as a whole head
+            # -- the ink between the two heads is shared -- see `stacked_upper`. `box_pos` is the detector's own position, kept on the row.
+            if stacked_on and page_binary is not None and not cut_rows and "from_head_ink" not in extra:
+                su = _stacked_upper_position(c, dets, gi, d, page_binary, half_step, box_pos, pos_float, extra)
+                if su is not None:
+                    pos_float, extra = su
             if far_guess_on and page_binary is not None and not cut_rows and (int(round(pos_float)) < -1 or int(round(pos_float)) > 9):
                 # r3: the ink centre of a FAR head, as a candidate only (the row's value stays the box centre's)
                 pbf = _page_box(c, d)
@@ -2187,6 +2197,57 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         residual=abs(pos_float - round(pos_float)),
                         rounded=int(round(pos_float)), **extra)
+
+
+def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_binary: Any, half_step: float,
+                            box_pos: float, pos_float: float, extra: Dict[str, Any]) -> Optional[Tuple[float, Dict[str, Any]]]:
+    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`; see `stacked_upper`): the position of the UPPER of two heads stacked on one stem,
+    from the middle of the whole head -- its box's top down over the ink it shares with the head below to that head's top. Returns the new
+    `(pos_float, extra)` or None where nothing changes.
+
+    NEVER: for a head with no boxed notehead below it in its cell, across white paper, where the two boxes already touch (`stacked_upper`), over
+    a head the hole reader or 2.73's line cut already placed, to a step outside the staff (a far head is placed by its ledger lines only,
+    page-facts). The lower head is not touched (this runs for the upper head's own row only).
+    WRITTEN: PLAIN where the head's one hole (read, refused by its second witness) stands on the same step as the whole head's middle -- two
+    witnesses from two sources; GUESSED (blue, both steps carried as `stacked_upper_candidates`) where no hole was read; where a hole was read and
+    stands on another step nothing moves and the row says so (`stacked_upper_kept`)."""
+    from . import stacked_upper as SU
+    from .head_extent import STAFF_POSITIONS
+    up = getattr(c, "upscale_factor", None)
+    pbu = _page_box(c, d)
+    if pbu is None or not up or not half_step:
+        return None
+    lower, best = None, None
+    for oj, od in enumerate(dets):
+        if oj == gi or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
+            continue
+        pbl = _page_box(c, od)
+        if pbl is None or (pbl[1] + pbl[3]) <= (pbu[1] + pbu[3]):
+            continue
+        dy = (pbl[1] + pbl[3]) / 2.0 - (pbu[1] + pbu[3]) / 2.0
+        if best is None or dy < best:
+            best, lower = dy, pbl
+    if lower is None:
+        return None
+    hs_page = float(half_step) / float(up)
+    r = SU.whole_head_middle(page_binary, pbu, lower, 2.0 * hs_page)
+    if r["middle"] is None:
+        return None
+    new_pos = float(box_pos) + (float(r["middle"]) - (pbu[1] + pbu[3]) / 2.0) / hs_page
+    new_step, cur_step, box_step = int(round(new_pos)), int(round(pos_float)), int(round(box_pos))
+    lo, hi = STAFF_POSITIONS
+    if new_step == cur_step or not (lo <= new_step <= hi):
+        return None
+    detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
+              "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3))}
+    if "from_head_hole" in extra:
+        return pos_float, dict(extra, stacked_upper_kept="hole_placed", stacked_upper_step=new_step)
+    holes = extra.get("hole_steps") if extra.get("hole_refused") else None
+    if holes and len(holes) == 1:
+        if int(round(float(holes[0]))) != new_step:
+            return pos_float, dict(extra, stacked_upper_kept="hole_on_another_step", stacked_upper_step=new_step)
+        return new_pos, dict(extra, **detail, stacked_upper_hole=round(float(holes[0]), 3))
+    return new_pos, dict(extra, **detail, stacked_upper_candidates=[new_step, box_step])
 
 
 # ─────────────────────────────────────────────────────────────────────────────

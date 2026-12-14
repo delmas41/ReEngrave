@@ -159,6 +159,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             name = _pitch_from_position(pos, str(kind))
             if name is None:
                 continue
+            sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id))
+            if sv is not None:
+                out.append(sv)
+                continue
             out.append(_verdict(
                 log, row.subject, Q.PITCH, name,
                 decider="restate_pitch", reason="position_and_clef_change",
@@ -196,11 +200,38 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
+        sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id))
+        if sv is not None:
+            out.append(sv)
+            continue
         out.append(_verdict(
             log, row.subject, Q.PITCH, name,
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis: tuple) -> Optional[Verdict]:
+    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`; the row carries `stacked_upper_candidates` only with the flag ON): a stacked upper head
+    whose position the whole-head middle moved and no hole confirmed is PITCHED at that step and carries both steps -- the whole head's and the
+    box's -- as candidates, so EXPORT writes it GUESSED (blue; `export.stacked_upper_guess_of`). None for any other head, and for a head a decided
+    far-head ledger count placed (`pos_basis` is then the ledger verdict, never this row)."""
+    from ..pitch_resolver import _pitch_from_position
+    from . import stacked_upper as _SU
+    d = row.detail or {}
+    sc = d.get("stacked_upper_candidates")
+    if not sc or pos_basis != row.id or len(sc) != 2:
+        return None
+    names = [_pitch_from_position(int(s), kind) for s in sc]
+    if names[0] is None:
+        return None
+    cands = [Candidate(names[0], 1.0)]
+    if names[1] is not None and names[1] != names[0]:
+        cands.append(Candidate(names[1], 1.0))
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=names[0],
+        decider="restate_pitch", reason=_SU.GUESS_PITCH_REASON, considered=basis, basis=basis, candidates=tuple(cands),
+        detail=dict(stacked_upper=True, candidate_sources=list(_SU.SOURCES), whole_head_step=int(sc[0]), box_step=int(sc[1]))))
 
 
 def _clef_changes(log: Log, staff: Subject) -> list:

@@ -661,6 +661,22 @@ def far_unread_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             "chosen": {"value": v.get("value")}}
 
 
+def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`): the upper of two stacked heads whose position the whole-head middle moved and no hole
+    confirmed -- pitched by `consequences.restate_pitch` at that step with the box's step beside it -- written GUESSED (blue). Only a PITCH
+    verdict whose reason is `position_and_clef_stacked_upper` counts (none is filed with the flag OFF); a later INFER / `move_glyph` pitch
+    supersedes it and is its own matter."""
+    from . import stacked_upper as _su
+    v = rec.verdict(Q.PITCH, sub)
+    if v is None or v.get("outcome") != "decided" or v.get("reason") != _su.GUESS_PITCH_REASON:
+        return None
+    src = list((v.get("detail") or {}).get("candidate_sources") or ())
+    cands = []
+    for i, c in enumerate(v.get("candidates") or ()):
+        cands.append({"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None})
+    return {"stage": "ADJUDICATE", "rule": _su.GUESS_REASON, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -694,7 +710,7 @@ def every_guess_shown_enabled() -> bool:
 def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
-    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, unread_carry_guess_of, no_stem_guess_of):
+    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -711,7 +727,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
             first["also"] = [dict(x) for x in gs[1:]]
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
-         or far_unread_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
+         or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
