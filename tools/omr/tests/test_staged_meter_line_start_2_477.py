@@ -8,16 +8,13 @@ from __future__ import annotations
 
 import os
 import unittest
-from pathlib import Path
-
-import pytest
 
 from tools.omr import time_signature_locator as T
 from tools.omr.staged import adjudicate
 from tools.omr.staged import adjudicators  # noqa: F401 -- registers ADJUDICATE
 from tools.omr.staged import record as R
 from tools.omr.staged.adjudicators import movement as MOV
-from tools.omr.staged.record import Kind, Log, Outcome, Q, READERS
+from tools.omr.staged.record import Log, Outcome, Q, READERS
 
 DOC = R.DOCUMENT
 SPEC = adjudicate.REGISTRY[Q.MOVEMENT_SPANS]
@@ -103,3 +100,32 @@ class TestLineStartVocabulary(_Env):
         self.assertNotIn((4, 8, "4/8"), T.DEFAULT_METERS)          # every plausibility list built from it is unchanged
         self.assertIn((4, 8, "4/8"), T.LINE_START_METERS)
         self.assertEqual(T.LINE_START_METERS[:len(T.DEFAULT_METERS)], T.DEFAULT_METERS)
+
+
+class TestCarryFromAReadChange(_Env):
+    """The value Simrock p6 system 1 files with the line-start read ON: a carried 4/8 opening and 2/4 read from cell 4."""
+    from types import SimpleNamespace as _NS
+    P6S1 = _NS(reason="carried", value={"numerator": 4, "denominator": 8, "raw": "4/8", "segments": [
+        {"from_cell": 0, "numerator": 4, "denominator": 8, "raw": "4/8"},
+        {"from_cell": 4, "numerator": 2, "denominator": 4, "raw": "2/4", "corroborated": True}]})
+
+    def test_off_by_default(self):
+        from tools.omr.staged.adjudicators import rhythm
+        os.environ.pop(rhythm.METER_CARRY_FROM_A_READ_CHANGE_ENV, None)
+        self.assertIsNone(rhythm._read_change_at_end(self.P6S1))
+
+    def test_on_the_read_change_is_the_source(self):
+        from tools.omr.staged.adjudicators import rhythm
+        self._arm(rhythm.METER_CARRY_FROM_A_READ_CHANGE_ENV, "1")
+        self.assertEqual(rhythm._read_change_at_end(self.P6S1)["raw"], "2/4")
+
+    def test_never_a_carried_opening_nor_a_one_staff_change(self):
+        from types import SimpleNamespace as NS
+        from tools.omr.staged.adjudicators import rhythm
+        self._arm(rhythm.METER_CARRY_FROM_A_READ_CHANGE_ENV, "1")
+        plain = NS(reason="carried", value={"segments": [{"from_cell": 0, "numerator": 4, "denominator": 8}]})
+        lone = NS(reason="carried", value={"segments": [{"from_cell": 0, "numerator": 4, "denominator": 8},
+                                                        {"from_cell": 4, "numerator": 2, "denominator": 4, "corroborated": False}]})
+        self.assertIsNone(rhythm._read_change_at_end(plain))
+        self.assertIsNone(rhythm._read_change_at_end(lone))
+        self.assertIsNone(rhythm._read_change_at_end(NS(reason="voted", value=self.P6S1.value)))
