@@ -1,0 +1,50 @@
+[
+ {
+  "glyph": "glyph/5/0/4/3/6",
+  "off": "note quarter",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": true,
+  "red_words": "does not add up: should hold 4, counted 5 (quarters)",
+  "on_bar": [
+   [
+    [
+     "P5",
+     "12"
+    ],
+    false,
+    [
+     "does not add up: should hold 4, counted 5 (quarters)",
+     "slur to unread note"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/4/3/11",
+  "off": "note half",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": true,
+  "red_words": "does not add up: should hold 4, counted 5 (quarters)",
+  "on_bar": [
+   [
+    [
+     "P5",
+     "12"
+    ],
+    false,
+    [
+     "does not add up: should hold 4, counted 5 (quarters)",
+     "slur to unread note"
+    ],
+    []
+   ]
+  ]
+ }
+]

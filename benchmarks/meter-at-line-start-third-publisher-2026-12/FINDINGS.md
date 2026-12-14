@@ -68,3 +68,16 @@ Real pipeline reads, OFF and ON, same tree (10c0cdd13): Simrock p4-6, Novello p4
   and name came from other systems ON; record ids shift (head_stem etc. differ only by obs id).
 - Names flag OFF, p7-p10 by replay: the false cut at 7/0 stays; 7/0-10/1 abstain exactly as on main today. The only harm is the
   carry stopping.
+
+## The notes the ON file dropped, checked on the print (2026-12-14; our look; `lost_notes.py`, `red_sample.py`)
+Read noise first: the ON arms hold Surya timeouts (2 Simrock, 1 Novello). The only staff whose instrument / part name / clef
+source / key source verdict differs is Simrock 4/0/3 (Bassoon label lost). On the other 14 p4/0 staves the label was read by
+tesseract instead of Surya, with the same name and no verdict change. Novello: none. No dropped note sits on 4/0/3.
+Of the 36 rows the diff matched as lost (34 notes/rests + 2 chord heads), 10 are still written ON (the two files differ only in
+an unprinted copy or its place). The other 26 are not written ON: Simrock 24, Novello 2. All 11 heads newly not written
+(`chord_value_undecided`) are among them; the other 15 fall inside a bar ON writes partly, as an "unread" span.
+Every one of the 26 sits in a bar marked red ON ("unread" or "does not add up"). OFF value against the print:
+right 13 (Simrock 11, Novello 2), wrong 12 (mostly rest values in the p5 intro figure, two half notes with black heads), 1 not sure.
+Counts: right and lost in a red bar 13; right and lost in an unmarked bar 0; wrong and lost 12; not a note 0; not sure 1.
+New red bars, 12 seeded (9 Simrock, 3 Novello): in all 12 the meter is right, the printed bar adds up, and our read does
+not (two voices summed, chord or rest values misread). 12 real misreads now marked; 0 false alarms.
