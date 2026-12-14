@@ -9038,12 +9038,20 @@ def _fragment_of_another_staff(rec: "Record", sub: str, reason: str, fates: Dict
         if len(cands) != 1:
             return None
         owner_staff, how = cands[0], "on_its_lines"
-    area = max(1e-6, (pb[2] - pb[0]) * (pb[3] - pb[1]))
-    for wb in _written_marks_by_staff(rec, fates).get((page, system, owner_staff), ()):
-        iw = min(pb[2], wb[2]) - max(pb[0], wb[0])
-        ih = min(pb[3], wb[3]) - max(pb[1], wb[1])
-        if iw > 0 and ih > 0 and (iw * ih) / area >= _NEIGHBOUR_FRAGMENT_MIN_COVER:
-            return {"owner": _staff_key(page, system, owner_staff), "how": how}
+    # the share of the fragment's own box that the other staff's WRITTEN marks (all of them together: a piece may stand between a chord's two heads)
+    # cover, sampled on an 8 x 8 grid
+    wbs = _written_marks_by_staff(rec, fates).get((page, system, owner_staff), ())
+    if not wbs:
+        return None
+    hit = 0
+    for i in range(8):
+        px = pb[0] + (pb[2] - pb[0]) * (i + 0.5) / 8.0
+        for j in range(8):
+            py = pb[1] + (pb[3] - pb[1]) * (j + 0.5) / 8.0
+            if any(wb[0] <= px <= wb[2] and wb[1] <= py <= wb[3] for wb in wbs):
+                hit += 1
+    if hit / 64.0 >= _NEIGHBOUR_FRAGMENT_MIN_COVER:
+        return {"owner": _staff_key(page, system, owner_staff), "how": how}
     return None
 
 
