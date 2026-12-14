@@ -1,0 +1,47 @@
+n	plate	where	pitch	tie_verdict	start_note	stop_note	first_loss
+0	litolff p2	Bassoons bar 23	F2	wrong	right:F2	unread: c7 beat 0 F2	NOTE (stop note not written at its pitch) -- note lane
+1	litolff p2	Violin II bar 31	B3	wrong	right:B3	wrong:C4 c15 beat 0 B3	NOTE (stop note not written at its pitch) -- note lane
+2	litolff p2	Flutes bar 45	C6	unread	wrong:Bb5	right:C6 c12 beat 0 C6	NOTE (start note not written at its pitch) -- note lane
+3	litolff p2	Flutes bar 46	C6	wrong	right:C6	right:C6 c13 beat 0 C6	TIE: ADJ? two runs, neither joined (arc cut: continues_in_another_curve / end_far_beyond_head -0.1 sp); GATHER cut
+4	litolff p2	Flutes bar 48	D6	unread	wrong:F6	NEXT-SYSTEM?	NOTE (start note not written at its pitch) -- note lane
+5	litolff p2	Flutes bar 48	F6	unread	unread:	NEXT-SYSTEM?	NOTE (start note not written at its pitch) -- note lane
+6	litolff p2	Oboes bar 44	Eb5	wrong	right:Eb5	wrong:G5 c11 beat 0 Eb5	NOTE (stop note not written at its pitch) -- note lane
+7	litolff p2	Oboes bar 45	Eb5	unread	wrong:G5	right:Eb5 c12 beat 0 Eb5	NOTE (start note not written at its pitch) -- note lane
+8	litolff p2	Oboes bar 45	G5	unread	unread:	right:G5 c12 beat 0 G5	NOTE (start note not written at its pitch) -- note lane
+9	litolff p2	Clarinets bar 46	A4	wrong	right:A4	unread: c13 beat 0 A4	NOTE (stop note not written at its pitch) -- note lane
+10	litolff p2	Clarinets bar 48	E4	wrong	right:E4	NEXT-SYSTEM?	TIE: ACROSS: line-end piece bound, R=EDGE; next-line piece never read (GATHER page_arcs, 2.484)
+11	litolff p2	Clarinets bar 48	G4	unread	wrong:A4	NEXT-SYSTEM?	NOTE (start note not written at its pitch) -- note lane
+12	litolff p2	Bassoons bar 45	C3	wrong	right:C3	right:C3 c12 beat 0 C3	TIE: ADJ end_far_beyond_head -0.031 sp (2.474 ON turns it right)
+13	litolff p2	Bassoons bar 46	Eb3	wrong	right:Eb3	right:Eb3 c13 beat 0 Eb3	TIE: GATHER: no second run read for this note (one run over the chord, written on its other note)
+14	litolff p2	Bassoons bar 48	B2	unread	wrong:C3	NEXT-SYSTEM?	NOTE (start note not written at its pitch) -- note lane
+15	litolff p2	Bassoons bar 48	D3	unread	unread:	NEXT-SYSTEM?	NOTE (start note not written at its pitch) -- note lane
+16	litolff p2	Horns bar 44	C5	wrong	right:C5	right:C5 c11 beat 0 C5	TIE: ADJ end_unbound unread_ink_at_end (candidate page_stroke:3374, margin -0.5)
+17	litolff p3	Flutes bar 50	D6	wrong	right:D6	right:D6 c2 beat 0 D6	TIE: ADJ end_far_beyond_head -0.93 sp (arc stops at the barline short of the next head)
+18	litolff p3	Flutes bar 50	F6	wrong	right:F6	wrong:Eb6 c2 beat 0 F6	NOTE (stop note not written at its pitch) -- note lane
+19	litolff p3	Flutes bar 52	C6	wrong	right:C6	wrong:Bb5 c4 beat 0 C6	NOTE (stop note not written at its pitch) -- note lane
+20	litolff p3	Flutes bar 53	C6	unread	wrong:Bb5	right:C6 c5 beat 0 C6	NOTE (start note not written at its pitch) -- note lane
+21	litolff p3	Flutes bar 53	Eb6	wrong	right:Eb6	wrong:D6 c5 beat 0 Eb6	NOTE (stop note not written at its pitch) -- note lane
+22	litolff p3	Flutes bar 54	C6	wrong	right:C6	wrong:D6 c6 beat 0 C6	NOTE (stop note not written at its pitch) -- note lane
+23	litolff p3	Flutes bar 54	Eb6	unread	wrong:D6	right:Eb6 c6 beat 0 Eb6	NOTE (start note not written at its pitch) -- note lane
+24	litolff p3	Oboes bar 49	F5	unread	wrong:Eb5	right:F5 c1 beat 0 F5	NOTE (start note not written at its pitch) -- note lane
+25	litolff p3	Oboes bar 49	G5	unread	unread:	right:G5 c1 beat 0 G5	NOTE (start note not written at its pitch) -- note lane
+26	litolff p3	Oboes bar 52	Gb5	wrong	right:Gb5	wrong:Ab5 c4 beat 0 Gb5	NOTE (stop note not written at its pitch) -- note lane
+27	litolff p3	Oboes bar 53	Gb5	unread	wrong:Ab5	wrong:G5 c5 beat 0 Gb5	NOTE (start note not written at its pitch) -- note lane
+28	litolff p3	Oboes bar 54	Gb5	unread	wrong:G5	wrong:Ab5 c6 beat 0 Gb5	NOTE (start note not written at its pitch) -- note lane
+29	litolff p3	Clarinets bar 49	E4	unread	wrong:F4	wrong:A4 c1 beat 0 E4	NOTE (start note not written at its pitch) -- note lane
+30	litolff p3	Clarinets bar 49	G4	unread	wrong:A4	unread: c1 beat 0 G4	NOTE (start note not written at its pitch) -- note lane
+31	litolff p3	Bassoons bar 49	D3	unread	wrong:Eb3	wrong:Eb3 c1 beat 0 D3	NOTE (start note not written at its pitch) -- note lane
+32	litolff p3	Bassoons bar 52	A3	unread	wrong:B#3	wrong:B#3 c4 beat 0 A3	NOTE (start note not written at its pitch) -- note lane
+33	litolff p3	Bassoons bar 54	A3	unread	wrong:Ab3	wrong:Ab3 c6 beat 0 A3	NOTE (start note not written at its pitch) -- note lane
+34	litolff p3	Horns bar 49	D5	wrong	right:D5	wrong:E5 c1 beat 0 D5	NOTE (stop note not written at its pitch) -- note lane
+35	litolff p3	Horns bar 50	D5	unread	wrong:E5	right:D5 c2 beat 0 D5	NOTE (start note not written at its pitch) -- note lane
+36	litolff p3	Horns bar 50	E5	unread	unread:	right:E5 c2 beat 0 E5	NOTE (start note not written at its pitch) -- note lane
+37	litolff p3	Horns bar 62	G4	wrong	right:G4	right:G4 c14 beat 0 G4	TIE: GATHER: no page run, no box (arc ink touches the 'sf' below; print look)
+38	litolff p3	Horns bar 64	G4	wrong	right:G4	NEXT-SYSTEM?	TIE: ACROSS: line-end piece bound, R=EDGE; next-line piece never read (GATHER page_arcs, 2.484)
+39	litolff p3	Trumpets bar 52	C5	unread	unread:	right:C5 c4 beat 0 C5	NOTE (start note not written at its pitch) -- note lane
+b0	brahms p1	Flute bar 14	Db5	wrong	right	right	TIE: ACROSS: next-line piece never read (2.484)
+b1	brahms p1	Clarinet bar 14	Eb4	wrong	right	right	TIE: ACROSS: next-line piece never read (2.484)
+b2	brahms p1	Bassoon bar 14	E4	wrong	right	right	TIE: ACROSS: next-line piece filed on the staff above (2.484)
+b3	brahms p1	Bassoon bar 14	Db3	wrong	right	right	TIE: ACROSS: both pieces bound, join refused 'two voices' at EXPORT (2.484)
+b4	brahms p1	Horn bar 22	C5	wrong	right	right	TIE: ACROSS: next-line piece never read (2.484)
+b5	brahms p1	Violin bar 16	C4	wrong	right	right	TIE: ADJ end_unbound two_columns_at_end (2.470 key #27)
