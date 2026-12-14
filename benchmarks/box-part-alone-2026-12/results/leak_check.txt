@@ -1,0 +1,5 @@
+training source cells 559 | on a never-train page (guard key): 0 [] | guard cannot place: 0 []
+no STAGED cell map for imslp405834 4 -> page-key check only for this page
+test cells (truth pages, STAGED cell map): 986 Counter({('imslp984073', 2): 352, ('imslp984073', 3): 320, ('imslp317803', 1): 202, ('imslp317803', 0): 112})
+leakage_guard.check_leak: exact 0, same-key 0, near 0
+RESULT: CLEAN

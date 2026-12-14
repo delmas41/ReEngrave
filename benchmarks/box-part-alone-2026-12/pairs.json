@@ -1,0 +1,1757 @@
+[
+{
+"ed": "imslp984073",
+"page": 34,
+"cellkey": [
+"imslp984073",
+34,
+0,
+3,
+0
+],
+"held": false,
+"versions": [
+[
+"v1-2026-05-18-orchestral",
+"beet5-p35-sys0-s3-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v1-2026-05-18-orchestral/images/beet5-p35-sys0-s3-m0.png",
+"up": [
+38.352506999999996,
+232.30351499999998,
+43.306605,
+372.766605
+],
+"lw": [
+37.350561,
+587.0622725,
+43.083963000000004,
+862.5853375
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 4,
+"cellkey": [
+"imslp984073",
+4,
+1,
+9,
+0
+],
+"held": false,
+"versions": [
+[
+"v1-2026-05-18-orchestral",
+"beet5-p5-sys1-s9-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v1-2026-05-18-orchestral/images/beet5-p5-sys1-s9-m0.png",
+"up": [
+1365.9996159999998,
+0.0,
+1414.00064,
+35.999888
+],
+"lw": [
+1366.00064,
+58.000113000000006,
+1412.000768,
+102.00000700000001
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 4,
+"cellkey": [
+"imslp984073",
+4,
+1,
+9,
+0
+],
+"held": false,
+"versions": [
+[
+"v1-2026-05-18-orchestral",
+"beet5-p5-sys1-s9-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v1-2026-05-18-orchestral/images/beet5-p5-sys1-s9-m0.png",
+"up": [
+1662.000128,
+0.0,
+1708.000256,
+33.999956
+],
+"lw": [
+1662.999552,
+61.00001100000001,
+1709.9991040000002,
+106.00014900000001
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 44,
+"cellkey": [
+"imslp984073",
+44,
+0,
+1,
+0
+],
+"held": false,
+"versions": [
+[
+"v2-2026-06-08-beet5",
+"beet5-p45-sys0-s1-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v2-2026-06-08-beet5/images/beet5-p45-sys0-s1-m0.png",
+"up": [
+1203.9987199999998,
+327.9999185,
+1358.999552,
+435.00010549999996
+],
+"lw": [
+1189.999616,
+506.000061,
+1356.99968,
+637.9999310000001
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 44,
+"cellkey": [
+"imslp984073",
+44,
+0,
+1,
+0
+],
+"held": false,
+"versions": [
+[
+"v2-2026-06-08-beet5",
+"beet5-p45-sys0-s1-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v2-2026-06-08-beet5/images/beet5-p45-sys0-s1-m0.png",
+"up": [
+1591.0000639999998,
+220.00006300000004,
+1744.0,
+335.000115
+],
+"lw": [
+1681.000448,
+406.00007050000005,
+1717.9996159999998,
+439.00045750000004
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 44,
+"cellkey": [
+"imslp984073",
+44,
+0,
+4,
+0
+],
+"held": false,
+"versions": [
+[
+"v2-2026-06-08-beet5",
+"beet5-p45-sys0-s4-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v2-2026-06-08-beet5/images/beet5-p45-sys0-s4-m0.png",
+"up": [
+1228.9996800000001,
+314.999777,
+1382.99904,
+430.99986899999993
+],
+"lw": [
+1205.001216,
+539.999985,
+1380.0007679999999,
+628.000173
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "mahler_5_.pdf",
+"page": 24,
+"cellkey": [
+"mahler_5_.pdf",
+24,
+0,
+8,
+6
+],
+"held": false,
+"versions": [
+[
+"v3-2026-06-09-mahler5",
+"mahler5-p25-sys0-s8-m6"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v3-2026-06-09-mahler5/images/mahler5-p25-sys0-s8-m6.png",
+"up": [
+176.00049600000003,
+173.9997,
+335.0004,
+323.00010000000003
+],
+"lw": [
+166.999854,
+382.00005,
+366.999402,
+517.99995
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "mahler_5_.pdf",
+"page": 89,
+"cellkey": [
+"mahler_5_.pdf",
+89,
+0,
+8,
+4
+],
+"held": false,
+"versions": [
+[
+"v3-2026-06-09-mahler5",
+"mahler5-p90-sys0-s8-m4"
+],
+[
+"v3-2026-06-09-mahler5",
+"mahler5-p90-sys0-s8-m4"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v3-2026-06-09-mahler5/images/mahler5-p90-sys0-s8-m4.png",
+"up": [
+589.000704,
+440.00069399999995,
+760.9999359999999,
+579.000366
+],
+"lw": [
+595.00032,
+545.999454,
+755.9997440000001,
+686.999502
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "mahler_5_.pdf",
+"page": 89,
+"cellkey": [
+"mahler_5_.pdf",
+89,
+0,
+8,
+4
+],
+"held": false,
+"versions": [
+[
+"v3-2026-06-09-mahler5",
+"mahler5-p90-sys0-s8-m4"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v3-2026-06-09-mahler5/images/mahler5-p90-sys0-s8-m4.png",
+"up": [
+595.00032,
+545.999454,
+755.9997440000001,
+686.999502
+],
+"lw": [
+577.9988480000001,
+678.0004559999999,
+775.999488,
+835.000866
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp15420",
+"page": 74,
+"cellkey": [
+"imslp15420",
+74,
+0,
+6,
+1
+],
+"held": false,
+"versions": [
+[
+"v4-2026-06-10-la-mer",
+"debussy-la-mer-p75-p75-sys0-s6-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v4-2026-06-10-la-mer/images/debussy-la-mer-p75-p75-sys0-s6-m1.png",
+"up": [
+651.000832,
+296.99970299999995,
+748.000256,
+384.000021
+],
+"lw": [
+656.999424,
+372.99977550000006,
+753.9988480000001,
+462.99992849999995
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 3,
+"cellkey": [
+"imslp984073",
+3,
+0,
+2,
+6
+],
+"held": true,
+"versions": [
+[
+"v7-2026-09-02-hollow",
+"beet5-p4-sys0-s2-m6"
+],
+[
+"v13-2026-09-03-complete-v7-beet5-bolero",
+"beet5-p4-sys0-s2-m6"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v7-2026-09-02-hollow/images/beet5-p4-sys0-s2-m6.png",
+"up": [
+146.0005575,
+295.0002,
+349.0001325,
+474.00059999999996
+],
+"lw": [
+181.9998765,
+572.0004000000001,
+340.99964550000004,
+725.0004
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp984073",
+"page": 3,
+"cellkey": [
+"imslp984073",
+3,
+0,
+5,
+5
+],
+"held": true,
+"versions": [
+[
+"v7-2026-09-02-hollow",
+"beet5-p4-sys0-s5-m5"
+],
+[
+"v13-2026-09-03-complete-v7-beet5-bolero",
+"beet5-p4-sys0-s5-m5"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v7-2026-09-02-hollow/images/beet5-p4-sys0-s5-m5.png",
+"up": [
+196.00013700000002,
+453.0006,
+360.999891,
+631.0002
+],
+"lw": [
+156.000546,
+824.9993999999999,
+392.000274,
+1000.9998
+],
+"ship_train": true,
+"d25_train": true
+},
+{
+"ed": "imslp984073",
+"page": 5,
+"cellkey": [
+"imslp984073",
+5,
+1,
+9,
+9
+],
+"held": false,
+"versions": [
+[
+"v7-2026-09-02-hollow",
+"beet5-p6-sys1-s9-m9"
+],
+[
+"v13-2026-09-03-complete-v7-beet5-bolero",
+"beet5-p6-sys1-s9-m9"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v7-2026-09-02-hollow/images/beet5-p6-sys1-s9-m9.png",
+"up": [
+102.99962350000001,
+416.0004,
+330.9994485,
+572.0004
+],
+"lw": [
+148.99998749999997,
+579.0006,
+320.0000885,
+733.0002000000001
+],
+"ship_train": true,
+"d25_train": true
+},
+{
+"ed": "imslp575951",
+"page": 47,
+"cellkey": [
+"imslp575951",
+47,
+0,
+13,
+0
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"beet5hr-p48-sys0-s13-m0"
+],
+[
+"v14-2026-09-03-complete-litolff",
+"beet5hr-p48-sys0-s13-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/beet5hr-p48-sys0-s13-m0.png",
+"up": [
+825.99936,
+945.0005539999999,
+938.0003839999999,
+1038.9998640000001
+],
+"lw": [
+818.9992960000001,
+1038.999864,
+931.00032,
+1132.999174
+],
+"ship_train": true,
+"d25_train": true
+},
+{
+"ed": "imslp575951",
+"page": 47,
+"cellkey": [
+"imslp575951",
+47,
+0,
+13,
+0
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"beet5hr-p48-sys0-s13-m0"
+],
+[
+"v14-2026-09-03-complete-litolff",
+"beet5hr-p48-sys0-s13-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/beet5hr-p48-sys0-s13-m0.png",
+"up": [
+1287.999488,
+945.0005539999999,
+1400.000512,
+1038.9998640000001
+],
+"lw": [
+1294.999552,
+1038.999864,
+1407.0005760000001,
+1132.999174
+],
+"ship_train": true,
+"d25_train": true
+},
+{
+"ed": "imslp317803",
+"page": 3,
+"cellkey": [
+"imslp317803",
+3,
+0,
+0,
+3
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"brahms1-p4-sys0-s0-m3"
+],
+[
+"v18-2026-09-03-complete-breitkopf",
+"brahms1-p4-sys0-s0-m3"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/brahms1-p4-sys0-s0-m3.png",
+"up": [
+254.9993505,
+194.00046,
+374.9991415,
+295.000368
+],
+"lw": [
+257.9994685,
+396.00027599999993,
+377.9992595,
+497.000184
+],
+"ship_train": true,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 7,
+"cellkey": [
+"imslp405834",
+7,
+0,
+4,
+12
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"dvorak9-p8-sys0-s4-m12"
+],
+[
+"v17-2026-09-03-complete-simrock",
+"dvorak9-p8-sys0-s4-m12"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/dvorak9-p8-sys0-s4-m12.png",
+"up": [
+227.99944200000002,
+398.9994,
+347.99971800000003,
+499.9998
+],
+"lw": [
+225.999708,
+499.9998,
+345.999984,
+601.0002000000001
+],
+"ship_train": true,
+"d25_train": true
+},
+{
+"ed": "mahler--symphony-5--unidentified-scan-20",
+"page": 174,
+"cellkey": [
+"mahler--symphony-5--unidentified-scan-20",
+174,
+0,
+4,
+2
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"mahler5-p175-sys0-s4-m2"
+],
+[
+"v15-2026-09-03-complete-peters",
+"mahler5-p175-sys0-s4-m2"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/mahler5-p175-sys0-s4-m2.png",
+"up": [
+135.999354,
+376.0002,
+317.999994,
+523.9998
+],
+"lw": [
+141.998994,
+579.0006,
+309.999318,
+727.0002
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "mahler--symphony-5--unidentified-scan-20",
+"page": 174,
+"cellkey": [
+"mahler--symphony-5--unidentified-scan-20",
+174,
+0,
+4,
+4
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"mahler5-p175-sys0-s4-m4"
+],
+[
+"v15-2026-09-03-complete-peters",
+"mahler5-p175-sys0-s4-m4"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/mahler5-p175-sys0-s4-m4.png",
+"up": [
+169.99950500000003,
+604.0002,
+288.999335,
+703.9998000000002
+],
+"lw": [
+164.00027,
+750.0006,
+283.0001,
+850.0002000000001
+],
+"ship_train": true,
+"d25_train": false
+},
+{
+"ed": "mahler--symphony-5--unidentified-scan-20",
+"page": 174,
+"cellkey": [
+"mahler--symphony-5--unidentified-scan-20",
+174,
+0,
+4,
+4
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"mahler5-p175-sys0-s4-m4"
+],
+[
+"v15-2026-09-03-complete-peters",
+"mahler5-p175-sys0-s4-m4"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/mahler5-p175-sys0-s4-m4.png",
+"up": [
+981.0002375,
+627.9996000000001,
+1122.9997824999998,
+753.9996
+],
+"lw": [
+983.0008649999999,
+799.9997999999999,
+1102.000695,
+899.9994
+],
+"ship_train": true,
+"d25_train": false
+},
+{
+"ed": "imslp1010338",
+"page": 2,
+"cellkey": [
+"imslp1010338",
+2,
+0,
+2,
+1
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"schehe-p3-sys0-s2-m1"
+],
+[
+"v16-2026-09-03-complete-eulenburg",
+"schehe-p3-sys0-s2-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/schehe-p3-sys0-s2-m1.png",
+"up": [
+173.999415,
+199.9998,
+292.998981,
+299.9994
+],
+"lw": [
+179.000091,
+397.99980000000005,
+297.999657,
+497.99940000000004
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp1010338",
+"page": 2,
+"cellkey": [
+"imslp1010338",
+2,
+0,
+5,
+1
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"schehe-p3-sys0-s5-m1"
+],
+[
+"v16-2026-09-03-complete-eulenburg",
+"schehe-p3-sys0-s5-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/schehe-p3-sys0-s5-m1.png",
+"up": [
+200.99914399999997,
+451.9998,
+319.99957599999993,
+551.9994
+],
+"lw": [
+225.99930400000002,
+550.0002,
+344.999736,
+649.9998
+],
+"ship_train": true,
+"d25_train": false
+},
+{
+"ed": "imslp1010338",
+"page": 2,
+"cellkey": [
+"imslp1010338",
+2,
+0,
+5,
+1
+],
+"held": false,
+"versions": [
+[
+"v8-2026-09-02-hollow2-5pub",
+"schehe-p3-sys0-s5-m1"
+],
+[
+"v16-2026-09-03-complete-eulenburg",
+"schehe-p3-sys0-s5-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v8-2026-09-02-hollow2-5pub/images/schehe-p3-sys0-s5-m1.png",
+"up": [
+225.99930400000002,
+550.0002,
+344.999736,
+649.9998
+],
+"lw": [
+210.00052000000005,
+700.9997999999999,
+329.000952,
+800.9994
+],
+"ship_train": true,
+"d25_train": false
+},
+{
+"ed": "imslp17070",
+"page": 3,
+"cellkey": [
+"imslp17070",
+3,
+0,
+0,
+9
+],
+"held": false,
+"versions": [
+[
+"v9-2026-09-03-hollow3-mahler1",
+"mahler1-p4-sys0-s0-m9"
+],
+[
+"v19-2026-09-03-complete-mahler1",
+"mahler1-p4-sys0-s0-m9"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v9-2026-09-03-hollow3-mahler1/images/mahler1-p4-sys0-s0-m9.png",
+"up": [
+204.999665,
+697.0,
+323.999247,
+797.0
+],
+"lw": [
+233.000573,
+797.0000000000001,
+352.000155,
+897.0000000000001
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp17070",
+"page": 3,
+"cellkey": [
+"imslp17070",
+3,
+0,
+1,
+9
+],
+"held": false,
+"versions": [
+[
+"v9-2026-09-03-hollow3-mahler1",
+"mahler1-p4-sys0-s1-m9"
+],
+[
+"v19-2026-09-03-complete-mahler1",
+"mahler1-p4-sys0-s1-m9"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v9-2026-09-03-hollow3-mahler1/images/mahler1-p4-sys0-s1-m9.png",
+"up": [
+203.999327,
+597.0005580000001,
+323.99965699999996,
+698.000226
+],
+"lw": [
+224.99953899999997,
+698.000226,
+344.999869,
+798.9998939999999
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp17070",
+"page": 3,
+"cellkey": [
+"imslp17070",
+3,
+0,
+7,
+6
+],
+"held": false,
+"versions": [
+[
+"v9-2026-09-03-hollow3-mahler1",
+"mahler1-p4-sys0-s7-m6"
+],
+[
+"v19-2026-09-03-complete-mahler1",
+"mahler1-p4-sys0-s7-m6"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v9-2026-09-03-hollow3-mahler1/images/mahler1-p4-sys0-s7-m6.png",
+"up": [
+802.999296,
+583.9993125,
+920.998912,
+682.9996474999999
+],
+"lw": [
+798.999552,
+678.9995075,
+916.999168,
+777.9998425
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp15420",
+"page": 2,
+"cellkey": [
+"imslp15420",
+2,
+1,
+12,
+1
+],
+"held": false,
+"versions": [
+[
+"v11-2026-09-03-hollow3-lamer",
+"lamer-p3-sys1-s12-m1"
+],
+[
+"v21-2026-09-03-complete-lamer",
+"lamer-p3-sys1-s12-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v11-2026-09-03-hollow3-lamer/images/lamer-p3-sys1-s12-m1.png",
+"up": [
+1116.99968,
+347.999952,
+1180.99968,
+401.99985599999997
+],
+"lw": [
+1112.999936,
+401.000262,
+1176.999936,
+455.000166
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+0,
+1,
+3
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys0-s1-m3"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys0-s1-m3.png",
+"up": [
+81.998848,
+400.999571,
+176.99942399999998,
+480.99963099999997
+],
+"lw": [
+74.998784,
+484.99963400000007,
+169.99936,
+564.999694
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+0,
+3,
+0
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys0-s3-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys0-s3-m0.png",
+"up": [
+670.999552,
+198.000188,
+759.9994879999999,
+272.000532
+],
+"lw": [
+652.99968,
+272.99998,
+741.999616,
+347.00032400000003
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+0,
+3,
+0
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys0-s3-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys0-s3-m0.png",
+"up": [
+1430.00064,
+235.999808,
+1519.0005760000001,
+310.00015199999996
+],
+"lw": [
+1435.999232,
+310.00015199999996,
+1524.999168,
+384.000496
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+0,
+3,
+2
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys0-s3-m2"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys0-s3-m2.png",
+"up": [
+111.99999999999999,
+217.99918800000003,
+208.99942399999998,
+299.9997
+],
+"lw": [
+97.999872,
+298.99940399999997,
+194.99929600000002,
+380.999916
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+0,
+3,
+2
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys0-s3-m2"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys0-s3-m2.png",
+"up": [
+1096.0005119999998,
+177.00012,
+1192.999936,
+259.000632
+],
+"lw": [
+1100.000256,
+258.00033600000006,
+1196.9996800000001,
+340.000848
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+1,
+13,
+0
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys1-s13-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys1-s13-m0.png",
+"up": [
+525.000704,
+113.99975199999999,
+597.000192,
+174.000052
+],
+"lw": [
+525.000704,
+204.00020199999997,
+597.000192,
+264.000502
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 42,
+"cellkey": [
+"imslp369941",
+42,
+1,
+13,
+0
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p43-sys1-s13-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p43-sys1-s13-m0.png",
+"up": [
+1184.999424,
+83.999602,
+1256.998912,
+143.999902
+],
+"lw": [
+1194.999808,
+174.000052,
+1266.999296,
+234.000352
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp369941",
+"page": 43,
+"cellkey": [
+"imslp369941",
+43,
+1,
+10,
+1
+],
+"held": false,
+"versions": [
+[
+"v12-2026-09-03-hollow3-tchaikovsky1-lowres",
+"tchaik1-p44-sys1-s10-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v12-2026-09-03-hollow3-tchaikovsky1-lowres/images/tchaik1-p44-sys1-s10-m1.png",
+"up": [
+909.9998309999999,
+349.9993,
+1029.000609,
+449.9999
+],
+"lw": [
+904.9989519999999,
+449.9999,
+1023.9997300000001,
+550.0005
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp405834",
+"page": 11,
+"cellkey": [
+"imslp405834",
+11,
+1,
+15,
+2
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p12-sys1-s15-m2"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p12-sys1-s15-m2.png",
+"up": [
+231.00108799999998,
+142.00032,
+342.00064,
+235.999808
+],
+"lw": [
+228.000768,
+235.999808,
+339.00032,
+329.999296
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 11,
+"cellkey": [
+"imslp405834",
+11,
+1,
+17,
+3
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p12-sys1-s17-m3"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p12-sys1-s17-m3.png",
+"up": [
+232.00051200000001,
+366.99956849999995,
+343.000064,
+459.9996295
+],
+"lw": [
+236.00025599999998,
+506.00017249999996,
+346.999808,
+599.0002335
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 11,
+"cellkey": [
+"imslp405834",
+11,
+1,
+27,
+8
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p12-sys1-s27-m8"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p12-sys1-s27-m8.png",
+"up": [
+86.99904000000001,
+671.9995974999999,
+200.998912,
+768.0002085
+],
+"lw": [
+86.99904000000001,
+766.0000564999999,
+200.998912,
+862.0006675
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 14,
+"cellkey": [
+"imslp405834",
+14,
+0,
+2,
+0
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p15-sys0-s2-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p15-sys0-s2-m0.png",
+"up": [
+972.0000469999999,
+298.999092,
+1089.999423,
+397.999602
+],
+"lw": [
+989.0001369999999,
+509.999588,
+1106.999513,
+609.000098
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 14,
+"cellkey": [
+"imslp405834",
+14,
+0,
+3,
+0
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p15-sys0-s3-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p15-sys0-s3-m0.png",
+"up": [
+962.0007744999999,
+395.9999505,
+1082.0008895,
+496.99941550000005
+],
+"lw": [
+990.9999915,
+497.0008085,
+1111.0001065000001,
+598.0002735
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 16,
+"cellkey": [
+"imslp405834",
+16,
+0,
+5,
+6
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p17-sys0-s5-m6"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p17-sys0-s5-m6.png",
+"up": [
+301.99937650000004,
+497.99926800000003,
+423.9997955,
+599.999404
+],
+"lw": [
+287.9998905,
+599.999404,
+410.00030949999996,
+701.99954
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 17,
+"cellkey": [
+"imslp405834",
+17,
+0,
+14,
+4
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p18-sys0-s14-m4"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p18-sys0-s14-m4.png",
+"up": [
+279.9997035,
+294.000392,
+401.99961449999995,
+396.000528
+],
+"lw": [
+277.00026749999995,
+396.00052800000003,
+399.0001785,
+498.000664
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 17,
+"cellkey": [
+"imslp405834",
+17,
+0,
+23,
+4
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p18-sys0-s23-m4"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p18-sys0-s23-m4.png",
+"up": [
+272.00050999999996,
+397.99960200000004,
+390.000026,
+497.000112
+],
+"lw": [
+275.000194,
+498.0002860000001,
+392.99971,
+597.000796
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp405834",
+"page": 17,
+"cellkey": [
+"imslp405834",
+17,
+0,
+9,
+9
+],
+"held": false,
+"versions": [
+[
+"v22-2026-09-04-simrock-dense",
+"dvorak9-p18-sys0-s9-m9"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v22-2026-09-04-simrock-dense/images/dvorak9-p18-sys0-s9-m9.png",
+"up": [
+1035.000576,
+348.000251,
+1153.000638,
+447.000737
+],
+"lw": [
+1060.0009109999999,
+448.000235,
+1178.000973,
+547.000721
+],
+"ship_train": false,
+"d25_train": true
+},
+{
+"ed": "imslp56155",
+"page": 40,
+"cellkey": [
+"imslp56155",
+40,
+0,
+9,
+0
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"elgar1-p41-sys0-s9-m0"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/elgar1-p41-sys0-s9-m0.png",
+"up": [
+913.999872,
+363.99971800000003,
+1000.9989119999999,
+437.00005400000003
+],
+"lw": [
+909.000704,
+471.99944400000004,
+995.999744,
+544.99978
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp979455",
+"page": 30,
+"cellkey": [
+"imslp979455",
+30,
+0,
+6,
+3
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"elgar2-p31-sys0-s6-m3"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/elgar2-p31-sys0-s6-m3.png",
+"up": [
+194.99929600000002,
+273.000138,
+276.999168,
+342.000074
+],
+"lw": [
+190.99955200000002,
+342.000074,
+272.99942400000003,
+411.00001000000003
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 12,
+"cellkey": [
+"imslp984073",
+12,
+0,
+3,
+8
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"litolff-p13-sys0-s3-m8"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/litolff-p13-sys0-s3-m8.png",
+"up": [
+374.9998175,
+312.0,
+495.9998925,
+413.99999999999994
+],
+"lw": [
+384.00017249999996,
+413.0004,
+505.00024750000006,
+515.0004
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 12,
+"cellkey": [
+"imslp984073",
+12,
+1,
+13,
+2
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"litolff-p13-sys1-s13-m2"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/litolff-p13-sys1-s13-m2.png",
+"up": [
+252.999822,
+1008.9996000000001,
+373.99929,
+1110.9996
+],
+"lw": [
+261.999924,
+1110.0,
+382.999392,
+1200.0
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp984073",
+"page": 12,
+"cellkey": [
+"imslp984073",
+12,
+1,
+15,
+1
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"litolff-p13-sys1-s15-m1"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/litolff-p13-sys1-s15-m1.png",
+"up": [
+340.999463,
+550.0002,
+459.999505,
+649.9998
+],
+"lw": [
+342.999937,
+649.9997999999999,
+461.99997900000005,
+749.9994
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp17070",
+"page": 40,
+"cellkey": [
+"imslp17070",
+40,
+0,
+8,
+2
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"mahler1-p41-sys0-s8-m2"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/mahler1-p41-sys0-s8-m2.png",
+"up": [
+180.000768,
+573.000192,
+295.000064,
+669.000192
+],
+"lw": [
+174.999552,
+668.000256,
+289.998848,
+764.000256
+],
+"ship_train": false,
+"d25_train": false
+},
+{
+"ed": "imslp112218",
+"page": 30,
+"cellkey": [
+"imslp112218",
+30,
+0,
+3,
+3
+],
+"held": false,
+"versions": [
+[
+"v24-2026-10-13-hollow4-train",
+"peters-p31-sys0-s3-m3"
+]
+],
+"img": "/Users/seanjohnson/Desktop/ReEngrave/data/user-labeled/v24-2026-10-13-hollow4-train/images/peters-p31-sys0-s3-m3.png",
+"up": [
+165.000559,
+849.9995,
+284.00089699999995,
+950.0001
+],
+"lw": [
+173.999973,
+950.0001,
+293.00031099999995,
+1050.0007
+],
+"ship_train": false,
+"d25_train": false
+}
+]

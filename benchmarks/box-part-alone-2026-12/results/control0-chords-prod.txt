@@ -1,0 +1,8 @@
+chords with a cell and a column: 61 of 77
+PROD both(all) heads boxed: 27 of 77
+PROD upper box centre minus head centre (sp): n=51 median -0.21 IQR -0.31..-0.15
+PROD _lo_cen median +0.04 n=33
+PROD _any_up median -0.20 n=53
+PROD _any_lo median +0.04 n=38
+PROD any-head-class both boxed: 34 of 77
+PROD             both 27 of 77 | completes  0 of 50 | loses  0 | upper centre med -0.21 (n 51) | on chords both box (n 27): -0.21 vs PROD -0.21 | off-row hollow boxes 15
