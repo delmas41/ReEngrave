@@ -1134,6 +1134,9 @@ def _truth_slurs(chain: List[dict]) -> Tuple[List[dict], List[dict]]:
                 unpaired.append(dict(pos=pos, t=None, what="a slur through the bar with no start"))
         for s in open_:
             unpaired.append(dict(pos=s[0], t=s[1], what="a start with no stop"))
+    for a in slurs:      # two slurs one inside the other: LIFO pairs them as nested, which is what two voices usually print; it is a choice, so say so
+        a["ambiguous"] = any(b is not a and (b["start"], b["stop"]) != (a["start"], a["stop"]) and (
+            (b["start"] <= a["start"] and a["stop"] <= b["stop"]) or (a["start"] <= b["start"] and b["stop"] <= a["stop"])) for b in slurs)
     return slurs, unpaired
 
 
@@ -1190,6 +1193,13 @@ def _match_slurs(tslurs: List[dict], wslurs: List[dict]) -> List[Tuple[int, int,
     return out
 
 
+def _names_an_arc(red_mark: str) -> bool:
+    """A red mark that NAMES an arc (an unread arc's bracket, `arc: tie or slur unread`, `slur to unread note`, `tie from unread note`), as
+    against one that marks the bar (`unread`, `unread note`, `does not add up`). Kept beside `seen` (any red mark in the bar) as `named_seen`."""
+    x = (red_mark or "").lower()
+    return x == "bracket" or x.startswith(("arc", "slur", "tie"))
+
+
 def _staves_by_name(tbars: List[dict]) -> Dict[tuple, set]:
     out: Dict[tuple, set] = defaultdict(set)
     for b in tbars:
@@ -1237,7 +1247,7 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             red = [x for rb in red_bars for x in (w.bars.get(_cellkey(rb)) or {}).get("red_marks", [])]
             it.update(t=t, seen=None if verdict == "right" else ("marked" if red else "hidden"), bar_marked=bool(red), bar_marks=sorted(set(red)),
                       named_seen=None if verdict == "right" else (
-                          "marked" if any(x.lower().startswith(("arc", "slur")) for x in red) else "hidden"), **kw)
+                          "marked" if any(_names_an_arc(x) for x in red) else "hidden"), **kw)
             items.append(it)
             return it
 
