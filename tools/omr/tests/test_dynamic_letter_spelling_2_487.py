@@ -51,3 +51,10 @@ def test_flag_default_off(monkeypatch):
     assert not T.dynamic_letter_spelling_enabled()
     monkeypatch.setenv(T.DYNAMIC_LETTER_SPELLING_ENV, "1")
     assert T.dynamic_letter_spelling_enabled()
+
+
+def test_never_when_twins_remain():
+    # Litolff p13 system 1 staff 4 bar 8: a printed ff boxed five times; dropping the wide box still leaves one letter boxed twice -> nothing dropped
+    boxes = ((1573, 1619), (1557, 1606), (1583, 1619), (1557, 1623), (1557, 1597))
+    kept, n = T._drop_union_boxes([_e(a, b, "f") for a, b in boxes])
+    assert n == 0 and len(kept) == 5

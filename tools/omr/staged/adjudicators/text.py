@@ -52,6 +52,8 @@ def dynamic_letter_spelling_enabled() -> bool:
 UNION_INSIDE_SHARE = 0.7
 #: the two boxes it covers are separate letters where they overlap each other by no more than this share of the narrower (a printed `ff` overlaps by about half)
 UNION_PAIR_MAX_OVERLAP = 0.6
+#: after the drop, two boxes of one letter overlapping by more than this share of the narrower are still one letter boxed twice (Litolff p13 s1 staff 4: five boxes over a printed `ff`)
+UNION_LEFT_TWIN_OVERLAP = 0.85
 
 
 def _letter_order_key(e: Tuple[float, float, float, str, Any]) -> Tuple[float, float, float, str]:
@@ -85,6 +87,9 @@ def _drop_union_boxes(kept: List[Tuple[float, float, float, str, Any]]) -> Tuple
         if pair:
             out = [o for o in out if o is not e]
             dropped += 1
+    if dropped and any(a[3] == b[3] and min(a[1], b[1]) - max(a[0], b[0]) > UNION_LEFT_TWIN_OVERLAP * min(a[1] - a[0], b[1] - b[0])
+                       for i, a in enumerate(out) for b in out[i + 1:]):
+        return list(kept), 0        # what is left still holds boxes that are one letter boxed twice: cannot tell, so nothing is dropped (rule 8)
     return out, dropped
 
 
