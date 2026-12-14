@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="8"><attributes><divisions>16</divisions></attributes><attributes>
+        <key>
+          <fifths>0</fifths>
+          <mode>major</mode>
+        </key>
+        <time>
+          <beats>9</beats>
+          <beat-type>8</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics><f /></dynamics>
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">unread</words>
+        </direction-type>
+      </direction>
+      <forward>
+        <duration>8</duration>
+        <voice>1</voice>
+      </forward>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/6/0/7" color="#1F6FEB">
+        <rest />
+        <duration>16</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/12" color="#1F6FEB">
+        <rest />
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/9" color="#1F6FEB">
+        <rest />
+        <duration>16</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <direction placement="below">
+        <direction-type>
+          <wedge number="1" type="crescendo" />
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/6/0/3" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>eighth</type>
+        <notations>
+          <tied type="start" />
+          <slur number="1" type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/5" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <tied type="stop" />
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/13" color="#1F6FEB">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <slur number="1" type="stop" />
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <backup>
+        <duration>72</duration>
+      </backup>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="start" number="2" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">unread</words>
+        </direction-type>
+      </direction>
+      <forward>
+        <duration>48</duration>
+        <voice>2</voice>
+      </forward>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="2" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/6/0/2" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/8" color="#1F6FEB">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/11" color="#1F6FEB">
+        <chord />
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"also":[{"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}],"candidates":[{"support":1.0,"value":{"voice":1}},{"support":1.0,"value":{"voice":2}}],"chosen":{"voice":1},"quantity":"voice","rule":"voice_guessed","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/6/0/13" color="#1F6FEB">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <direction placement="below">
+        <direction-type>
+          <wedge number="1" type="stop" />
+        </direction-type>
+      </direction>
+    </measure></part>
+</score-partwise>
