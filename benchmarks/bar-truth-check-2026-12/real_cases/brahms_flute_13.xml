@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="13"><attributes><divisions>16</divisions></attributes><direction placement="below">
+        <direction-type>
+          <dynamics><p /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/0/5/19">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+      </note>
+      <note rg="glyph/1/0/0/5/13">
+        <chord />
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/1/0/0/5/7">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>6</octave>
+        </pitch>
+        <duration>16</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/1/0/0/5/12">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>6</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <voice>1</voice>
+        <type>eighth</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/1/0/0/5/8">
+        <pitch>
+          <step>E</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>natural</accidental>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+      <backup>
+        <duration>48</duration>
+      </backup>
+      <note rg="glyph/1/0/0/5/19" print-object="no" print-spacing="no">
+        <pitch>
+          <step>B</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/1/0/0/5/11">
+        <rest />
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/1/0/0/5/6">
+        <rest />
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/1/0/0/5/4">
+        <rest />
+        <duration>16</duration>
+        <voice>2</voice>
+        <type>quarter</type>
+      </note>
+      <note rg="glyph/1/0/0/5/2">
+        <rest />
+        <duration>8</duration>
+        <voice>2</voice>
+        <type>eighth</type>
+      </note>
+    </measure></part>
+</score-partwise>

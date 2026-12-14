@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="35"><attributes><divisions>24</divisions></attributes><direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">unread</words>
+        </direction-type>
+      </direction>
+      <forward>
+        <duration>12</duration>
+        <voice>1</voice>
+      </forward>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <note rg="glyph/2/1/7/1/2" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/2/1/7/1/1" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/2/1/7/1/0" color="#1F6FEB">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_suffix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>
