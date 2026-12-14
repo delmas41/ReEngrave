@@ -36,3 +36,44 @@ by design) and needs both sides measured on Sean's bars first. (b) NEVER is alre
 `consequences.py`, outside the lane's fence).
 Open question for the manager, one musician's sentence: is a Litolff head of 1.5 sp2 a clean head? (The crops are in the p2 dump; a tile of 12
 p2 heads at 1.47-1.66 would settle it.)
+
+# Round 2 (2026-12-14): both sides of the cut on Sean's bars, then the build (flag OFF `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE`)
+
+## Step 1 -- area (sp2) of every isolated on-line filled head that passes the symbol gate (`step1_areas.py`; tree = main 41c7ce023 + this lane)
+A head is CONFIRMED ONE NOTE when Sean's bar truth holds, at the written note's beat on that staff, exactly one pitch and it is the written one.
+| page | class | n | min / q1 / median / q3 / max | at or under 1.45 |
+|---|---|---|---|---|
+| Litolff p2 | single (truth) | 10 | 1.47 / 1.50 / 1.54 / 1.57 / 1.64 | 0 |
+| Litolff p2 | chord, members not a second (truth) | 6 | 1.49 / 1.58 / 1.59 / 1.60 / 1.65 | 0 |
+| Litolff p3 | single (truth) | 13 | 1.35 / 1.45 / 1.46 / 1.54 / 1.56 | 5 |
+| Litolff p3 | truth has no note at that beat | 1 | 1.52 | 0 |
+| Brahms p1 | single (truth) | 88 | 1.25 / 1.31 / 1.33 / 1.36 / 1.44 | 88 |
+| Brahms p1 | chord, not a second (truth) | 11 | 1.33 / 1.36 / 1.40 / 1.44 / 1.50 | 9 |
+| Brahms p1 | no truth bar | 29 | 1.24 / 1.27 / 1.29 / 1.33 / 1.37 | 29 |
+Population check, NOT judged: Litolff p16 62 heads 1.34-2.10 (46 pass every other test, median 1.49; the two above 1.8, 1.86 and 2.10, are fused ink and
+already fail the oval test); Brahms p4 67 heads 1.22 / 1.27 / 1.31 / 1.35 / 1.44. NO ink that Sean's truth names a chord of a second, a head with its
+accidental or a stem blob reaches the area test on his pages: they fail isolation, the symbol gate or the oval test first, so the truth pages hold
+no not-one-head ink above 1.45 to keep out (the keep-out side is p16's two fused blobs, not judged). The sides do not overlap: judged singles end at
+1.65 (every Litolff page), fused ink starts at 1.86. 1.45 falls inside Litolff's singles (p2: none of its 16 at or under it; p3: 8 of 13 above it) and just
+above Brahms' (1.44 max): the constant was tuned on Brahms.
+The rule, as a musician says it: a clean head is one oval of ink alone on its line, about the size of the page's other such heads; never two heads
+touching, never a head joined to its accidental or a stem. The number beside it: 1.15 times the median area of the page's own heads that pass every
+other test (needs 8 of them, the same 8). Singles sit within +8% of that median on every judged page; fused ink at +22% or more. Used only where the
+constant leaves a page with fewer than 8, so a page it already serves (every Brahms page, Litolff p16) is bit-identical (checked on the dumps).
+
+## Step 3 -- Litolff p2+p3 with pages 1 and 16 as context, OFF vs ON (`bar_truth compare`, traced export)
+- pitch, p2 / p3, OFF -> ON: wrong 34 -> 34 (hidden 16, marked 8, blue 10 both) / 37 -> 37 (22/5/10 both); right 474 -> 474 / 344 -> 344; unread 23 / 9 both.
+  right->wrong 0, wrong->right 0, unwritten->wrong 0, right->gone 0, on EVERY kind of the bars (all 13 kinds 0). Far heads only: no far head's pitch moved.
+- `far_head_ledger_position` readings: p2 100 -> 99, p3 72 -> 73, p1 19 -> 19, p16 175 -> 175 (night: p2 98, p3 73). Of the 346 far heads of p2+p3,
+  2 differ: glyph/2/1/8/12/1 (-2 -> abstained) and glyph/3/0/1/4/13 (abstained -> -2). Shape source: OFF "document pool n=14" on p1-p3, ON "page n=15" (p2) and
+  "page n=13" (p3). So the page's own shape places his far heads as well as the pooled one, not better: identical on his bars.
+- p2+p3 ALONE, ON vs the ON context read: far-head positions 346 heads, 0 differ (99 and 73 readings, shape "page n=15" / "page n=13"). Before (OFF, p2+p3
+  alone, same read before the merge): 0 readings, 297 abstained, pitch wrong p2 62 / p3 60 (blue 40 / 30); ON alone: wrong 34 / 42 (blue 10 / 9).
+  So the short read now matches the context read on far heads exactly. The pitch count is NOT within 3: p3 42 vs 37 (p2+p3 76 vs 71). Those 5 are not far
+  positions (0 differ): the alone read has no page-1 meter/key and had one OCR timeout ("worker silent for 20.0s", 1 line; the OFF context read also had one,
+  the ON context read none): 16 items move, onsets shifted by a whole rest (Flutes 71-74, Clarinets 69 write a rest), 1 of them a far head written at the wrong beat.
+- Judged right->wrong, Litolff, OFF vs ON context records: 0 of 277 scored. Brahms p1 OFF vs ON: no read run; by construction the flag is silent where the
+  constant already gives 8 or more clean heads (Brahms p1 129, p4 67, Litolff p16 9: shape and samples identical flag on and off on the dumps).
+- Not far-head, for a later lane (clef-change branch of `consequences.restate_pitch`, written PLAIN at the box position): glyph/2/1/3/3/1 is a black head just
+  above the top line of a staff between an alto clef and a bass clef, under a slur, stem down; glyph/2/1/3/9/1 is a black head just above the top line, sitting
+  under an sf mark in a bar of a staff where the clef is not in the crop.
