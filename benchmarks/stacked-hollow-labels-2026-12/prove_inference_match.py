@@ -1,7 +1,7 @@
 """2.503 item 2 -- the inference-match proof: a batch cell against the crop the staged pipeline hands the detector for that bar.
 
 For each named cell the staged pipeline itself is run on its page (`pipeline.run_staged(..., through='gather')`) with a DETECTOR DOUBLE that records the array it
-is handed (`cell.image`, exactly what `YoloDetector.detect` reads) and then stops the run; no weights, no OCR.  That array is compared with
+is handed (`cell.image`, exactly what `YoloDetector.detect` reads); the double finds nothing and the gather runs on to its end; no weights, no OCR.  That array is compared with
   (a) the batch PNG on disk (decoded with cv2.imread, channels swapped back), array against array, and the PNG FILE bytes against cv2.imencode of the recorded array;
   (b) where a master cell map exists for the plate (Litolff, Brahms; the maps the nights were cut from), the cell `cell_map.load_prepared` hands back;
   (c) the manifest's cell_canonical_w/h and staff_line_ys_canonical.
@@ -24,8 +24,6 @@ class Recorder:
         k = (cell.system_index, cell.staff_index, cell.measure_index)
         if k in self.want and k not in self.got:
             self.got[k] = (np.array(cell.image, copy=True), cell.width, cell.height, list(cell.staff_line_ys_canonical))
-        if self.want <= set(self.got):
-            raise Done()
         return []
     def __getattr__(self, name):
         if name.startswith('_'):

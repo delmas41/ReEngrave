@@ -13,6 +13,13 @@ WORKS = {  # tag: (imslp, work, publisher, stack cells wanted, empty cells wante
     'moz40': ('984555', 'Mozart Symphony 40 K.550', "Breitkopf & Haertel (Mozart's Werke)", 12, 1),
 }
 CAP = 4
+# Cells OUR look at the first selection's contact sheets found to hold NO stacked hollow pair (tremolo bars, beamed black heads, a clef):
+# (tag, page0, system, staff, measure); None = any.  The finder's choices are never kept on its own word.
+DROP = [('brah', None, 1, 17, 0), ('brah', 10, 1, 13, 3), ('brah', 16, 0, 11, 10), ('lit', 21, 0, 8, 1), ('lit', 20, 0, 3, 10),
+        ('moz40', 22, 1, 17, 7), ('moz40', 22, 1, 16, 7), ('moz40', 17, 0, 10, None), ('moz40', 19, 0, 6, 4),
+        ('schu3', 3, 0, 8, 0), ('schu3', 4, 1, 14, 0), ('schu3', 8, 1, 21, 0)]
+def dropped(tag, pg, c):
+    return any(d[0] == tag and d[1] in (None, pg) and d[2:4] == (c['s'], c['st']) and d[4] in (None, c['m']) for d in DROP)
 rng = random.Random(503); sel = []
 for tag, (imslp, work, pub, nst, nem) in WORKS.items():
     assert imslp not in exclusions.EXCLUDE_WORKS
@@ -21,7 +28,7 @@ for tag, (imslp, work, pub, nst, nem) in WORKS.items():
         if not k.startswith(tag + ':') or 'cells' not in v: continue
         pg = int(k.split(':')[1]); assert pg not in exclusions.EXCLUDE.get(imslp, ())
         for c in v['cells']:
-            if c['stack']: cand.append((c['stack'], rng.random(), pg, c))
+            if c['stack'] and not dropped(tag, pg, c): cand.append((c['stack'], rng.random(), pg, c))
     cand.sort(key=lambda t: (-t[0], t[1]))
     per = {}; got = 0
     for n, _, pg, c in cand:

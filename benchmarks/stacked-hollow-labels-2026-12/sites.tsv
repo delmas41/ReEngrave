@@ -1,71 +1,71 @@
 tag	pdf_page0	system	staff	measure	stratum	finder_stack_pairs	work
-lit	21	0	8	5	stack	3	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	21	1	16	0	stack	2	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	21	1	17	0	stack	2	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	21	1	18	1	stack	2	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	7	1	14	9	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	12	0	1	8	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	12	1	17	2	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	15	1	12	19	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	15	0	1	2	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	7	0	2	1	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	7	0	8	16	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
 lit	15	1	13	19	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
 lit	7	1	13	16	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	7	1	14	13	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	7	1	20	0	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	15	1	12	19	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	15	0	0	2	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	14	1	14	14	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	7	0	0	0	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	15	0	1	2	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	20	1	9	0	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	13	1	13	2	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	13	0	0	0	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	14	1	13	10	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
 lit	13	1	15	3	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	15	0	5	18	empty	0	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-lit	13	0	3	4	empty	0	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
-brah	3	1	15	0	stack	1	Brahms Symphony 1 mvt 1
+lit	13	1	11	3	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	14	1	14	12	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	20	1	14	1	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	14	1	13	11	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	15	1	14	19	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	13	0	8	11	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	14	1	13	10	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	13	1	15	2	stack	1	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	21	1	19	3	empty	0	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+lit	15	0	0	20	empty	0	Beethoven Symphony 5 mvt 1 (rest of the movement and the following pages)
+brah	24	1	24	5	stack	1	Brahms Symphony 1 mvt 1
+brah	24	1	16	3	stack	1	Brahms Symphony 1 mvt 1
+brah	10	1	14	6	stack	1	Brahms Symphony 1 mvt 1
+brah	22	1	11	11	stack	1	Brahms Symphony 1 mvt 1
 brah	7	1	13	9	stack	1	Brahms Symphony 1 mvt 1
-brah	16	0	11	10	stack	1	Brahms Symphony 1 mvt 1
-brah	3	0	11	3	stack	1	Brahms Symphony 1 mvt 1
-brah	3	0	2	3	stack	1	Brahms Symphony 1 mvt 1
-brah	21	1	13	8	stack	1	Brahms Symphony 1 mvt 1
-brah	11	1	14	0	stack	1	Brahms Symphony 1 mvt 1
-brah	15	0	2	0	stack	1	Brahms Symphony 1 mvt 1
-brah	20	1	14	0	stack	1	Brahms Symphony 1 mvt 1
 brah	21	1	14	7	stack	1	Brahms Symphony 1 mvt 1
-brah	2	1	19	6	empty	0	Brahms Symphony 1 mvt 1
+brah	21	1	15	0	stack	1	Brahms Symphony 1 mvt 1
+brah	21	1	13	8	stack	1	Brahms Symphony 1 mvt 1
+brah	11	0	10	10	stack	1	Brahms Symphony 1 mvt 1
+brah	10	1	13	4	stack	1	Brahms Symphony 1 mvt 1
+brah	6	0	4	7	empty	0	Brahms Symphony 1 mvt 1
 schu3	8	0	9	0	stack	3	Schumann Symphony 3 Op.97
-schu3	21	1	22	10	stack	2	Schumann Symphony 3 Op.97
-schu3	8	0	8	0	stack	2	Schumann Symphony 3 Op.97
-schu3	14	1	18	0	stack	2	Schumann Symphony 3 Op.97
-schu3	18	0	9	0	stack	2	Schumann Symphony 3 Op.97
-schu3	3	0	8	0	stack	2	Schumann Symphony 3 Op.97
-schu3	8	1	21	0	stack	2	Schumann Symphony 3 Op.97
-schu3	18	1	14	0	stack	2	Schumann Symphony 3 Op.97
-schu3	17	1	23	9	stack	2	Schumann Symphony 3 Op.97
-schu3	4	1	14	0	stack	2	Schumann Symphony 3 Op.97
 schu3	19	1	22	10	stack	2	Schumann Symphony 3 Op.97
-schu3	5	0	5	0	stack	2	Schumann Symphony 3 Op.97
-schu3	18	1	19	0	stack	2	Schumann Symphony 3 Op.97
+schu3	21	1	22	10	stack	2	Schumann Symphony 3 Op.97
 schu3	21	1	13	0	stack	2	Schumann Symphony 3 Op.97
-schu3	17	1	15	10	stack	1	Schumann Symphony 3 Op.97
-schu3	9	0	2	2	stack	1	Schumann Symphony 3 Op.97
-schu3	20	1	18	7	stack	1	Schumann Symphony 3 Op.97
-schu3	15	1	16	8	stack	1	Schumann Symphony 3 Op.97
-schu3	18	0	2	2	stack	1	Schumann Symphony 3 Op.97
-schu3	9	0	2	0	stack	1	Schumann Symphony 3 Op.97
-schu3	15	1	23	2	stack	1	Schumann Symphony 3 Op.97
+schu3	18	0	9	0	stack	2	Schumann Symphony 3 Op.97
+schu3	14	1	18	0	stack	2	Schumann Symphony 3 Op.97
+schu3	17	1	23	9	stack	2	Schumann Symphony 3 Op.97
+schu3	20	0	10	8	stack	1	Schumann Symphony 3 Op.97
+schu3	12	1	25	9	stack	1	Schumann Symphony 3 Op.97
 schu3	17	1	15	5	stack	1	Schumann Symphony 3 Op.97
-schu3	17	0	1	1	stack	1	Schumann Symphony 3 Op.97
-schu3	4	0	1	9	stack	1	Schumann Symphony 3 Op.97
-schu3	8	1	25	3	empty	0	Schumann Symphony 3 Op.97
-schu3	11	1	23	8	empty	0	Schumann Symphony 3 Op.97
-moz40	22	1	17	7	stack	4	Mozart Symphony 40 K.550
-moz40	22	1	16	7	stack	3	Mozart Symphony 40 K.550
+schu3	3	1	22	0	stack	1	Schumann Symphony 3 Op.97
+schu3	20	1	18	5	stack	1	Schumann Symphony 3 Op.97
+schu3	11	1	22	1	stack	1	Schumann Symphony 3 Op.97
+schu3	17	1	15	10	stack	1	Schumann Symphony 3 Op.97
+schu3	20	0	8	7	stack	1	Schumann Symphony 3 Op.97
+schu3	11	0	2	2	stack	1	Schumann Symphony 3 Op.97
+schu3	9	0	2	3	stack	1	Schumann Symphony 3 Op.97
+schu3	17	0	0	1	stack	1	Schumann Symphony 3 Op.97
+schu3	9	1	22	0	stack	1	Schumann Symphony 3 Op.97
+schu3	5	0	1	5	stack	1	Schumann Symphony 3 Op.97
+schu3	16	1	18	0	stack	1	Schumann Symphony 3 Op.97
+schu3	16	0	4	10	stack	1	Schumann Symphony 3 Op.97
+schu3	3	1	21	0	stack	1	Schumann Symphony 3 Op.97
+schu3	5	0	2	6	stack	1	Schumann Symphony 3 Op.97
+schu3	18	1	19	8	empty	0	Schumann Symphony 3 Op.97
+schu3	3	0	7	2	empty	0	Schumann Symphony 3 Op.97
 moz40	3	0	3	8	stack	2	Mozart Symphony 40 K.550
-moz40	22	1	17	5	stack	1	Mozart Symphony 40 K.550
-moz40	9	1	14	3	stack	1	Mozart Symphony 40 K.550
-moz40	22	1	16	5	stack	1	Mozart Symphony 40 K.550
-moz40	17	1	12	8	stack	1	Mozart Symphony 40 K.550
-moz40	21	1	17	2	stack	1	Mozart Symphony 40 K.550
-moz40	13	1	11	1	stack	1	Mozart Symphony 40 K.550
-moz40	13	0	3	6	stack	1	Mozart Symphony 40 K.550
+moz40	3	0	1	7	stack	1	Mozart Symphony 40 K.550
+moz40	14	1	12	2	stack	1	Mozart Symphony 40 K.550
 moz40	12	1	14	0	stack	1	Mozart Symphony 40 K.550
-moz40	21	0	6	2	stack	1	Mozart Symphony 40 K.550
-moz40	13	1	18	9	empty	0	Mozart Symphony 40 K.550
+moz40	2	1	12	0	stack	1	Mozart Symphony 40 K.550
+moz40	18	0	6	7	stack	1	Mozart Symphony 40 K.550
+moz40	3	0	1	6	stack	1	Mozart Symphony 40 K.550
+moz40	10	1	12	8	stack	1	Mozart Symphony 40 K.550
+moz40	22	0	4	4	stack	1	Mozart Symphony 40 K.550
+moz40	12	1	11	0	stack	1	Mozart Symphony 40 K.550
+moz40	17	1	12	8	stack	1	Mozart Symphony 40 K.550
+moz40	17	1	14	8	stack	1	Mozart Symphony 40 K.550
+moz40	5	1	10	4	empty	0	Mozart Symphony 40 K.550

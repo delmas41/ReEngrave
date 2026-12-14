@@ -48,6 +48,13 @@ def counters(ink, sp):
             continue
         if h < 0.18 * sp or w < 0.4 * sp or w / float(h) > 4.2:     # a head's counter is a fat slit; a tremolo or beam gap is a thin one
             continue
+        cyy = int(s[0].start + ys.mean())                 # the ink ring on this row: a head's rim is short; a beam, a tremolo bar or a staff line runs on
+        lr = 0; x = s[1].start - 1
+        while x >= 0 and ink[cyy, x] and lr < 3 * sp: lr += 1; x -= 1
+        rr = 0; x = s[1].stop
+        while x < W and ink[cyy, x] and rr < 3 * sp: rr += 1; x += 1
+        if lr > 1.1 * sp or rr > 1.1 * sp:
+            continue
         out.append(dict(cx=s[1].start + xs.mean(), cy=s[0].start + ys.mean(), w=w, h=h, a=a, y0=s[0].start, y1=s[0].stop, x0=s[1].start, x1=s[1].stop))
     return out
 
