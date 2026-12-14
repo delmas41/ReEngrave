@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.507 landed (rounds 1 + 2): the score against Sean's bars names each error's first loss and counts a slur once (lane-2.507, tip fde92008b; tooling only)
+`bar_truth.py` and its tests; no flag, no exported byte. What `bar_truth score` now says: every wrong or unwritten item is attributed to the note or event it hangs on, and the ranking is printed by FIRST LOSS (one wrong note counted once, not again on its tie, slash or shifted neighbours). A slur is counted ONCE by its two ends (matched by staff, voice and order), not once per bar it crosses; an extra slur or tie hangs on the note it sits on; a slur is hidden only if neither bar is marked; a slur the truth cannot pair is listed apart. The printed kind `slur (each)` replaces `mark:slur`. Gate: targeted pytest 253 passed after the lane's whole fast tier 13182 passed; `staged.check` TOTAL 250.
+
 ## 2026-12-14 -- ROADMAP 2.469 landed: `OMR_CHORD_HEAD_AT_ITS_STEP` ON (lane-2.469, tip 66635d8ce)
 A chord's half-seen note is read at its step (STAGED GATHER, `dyad_head_rescue.step_enabled()`), now default ON in the deny-list form (0, false, no, off or empty disables); the rule's heads are written blue and a slur on one is held and marked, a tie is left to the record. Bookkeeping only: flag row in `docs/flags-2026-09.md`, two default-pinning tests (`test_flag_default_on`; the r4 off-arm sets the flag to 0), `docs/data-flow.md` regenerated. Fast tier 13230 passed, 15 skipped, 6 xfailed; check TOTAL 250. No gather run at landing.
 
