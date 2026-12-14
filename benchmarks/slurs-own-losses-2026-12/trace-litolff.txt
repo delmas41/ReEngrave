@@ -1,0 +1,117 @@
+
+=== L0 VnII 17 slur from previous page ends at 17@0 (across page break)
+  region p2 s0 st8 cells [0, 1] [336, 1413, 774, 1821]
+   run 061133 run  bb=[474, 1650, 533, 1668] w=3.8 sag=0.285 | abstained why=system_edge kind=None rule=None | L EDGE | R H:0/8/0/3 d=1.968 m=0.038
+   run 061137 run OTHERSTAFF[0, 7] bb=[504, 1412, 673, 1466] w=10.8 sag=-1.774 | written why=None kind=slur rule=page_binding_different_pitch | L H:0/7/0/4 d=1.666 m=6.617 | R H:0/7/1/5 d=0.057 m=None
+   run 061217 box_without_run  bb=[468, 1713, 514, 1725] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   box 0/8/0/4 tie 0.66 bb=[473, 1654, 520, 1667] | sys_arc [('end_unanchored', None, '0/8/0/7')]
+=== L9 VnI 63@0 -> 65@1 across line break
+  region p3 s0 st7 cells [13, 14, 15] [2311, 1266, 2616, 1738]
+   run 092793 run OTHERSTAFF[0, 8] bb=[2410, 1686, 2523, 1728] w=7.2 sag=1.117 | abstained why=step_between kind=None rule=None | L H:0/8/14/3 d=1.365 m=4.875 | R H:0/8/15/4 d=1.395 m=4.337
+   run 092797 run  bb=[2427, 1454, 2621, 1480] w=12.4 sag=-0.969 | abstained why=system_edge kind=None rule=None | L U:two_columns_at_end m=-0.059 c=[['0/7/14/2', '0/7/14/2'], ['0/7/14/0', '0/7/14/0']] | R EDGE
+   box 0/7/14/3 slur 0.61 bb=[2427, 1457, 2497, 1477] | sys_arc [('end_unanchored', None, None)]
+   box 0/7/15/3 tie 0.43 bb=[2497, 1456, 2614, 1468] | sys_arc []
+  region p3 s1 st4 cells [0, 1] [341, 2788, 761, 3246]
+   run 092696 run  bb=[510, 2978, 604, 3011] w=6.0 sag=-1.058 | abstained why=system_edge kind=None rule=None | L EDGE | R H:1/4/0/10 d=1.973 m=1.131
+   run 092704 run OTHERSTAFF[1, 3] bb=[537, 2876, 684, 2918] w=9.4 sag=1.458 | written why=None kind=tie rule=page_binding_same_pitch_adjacent | L H:1/3/0/7 d=2.094 m=6.754 | R H:1/3/1/1 d=1.703 m=5.064
+   run 092705 run OTHERSTAFF[1, 5] bb=[563, 3222, 697, 3263] w=8.6 sag=1.312 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/5/0/10 d=2.299 m=6.289 | R H:1/5/1/0 d=1.895 m=5.081
+   run 092706 run OTHERSTAFF[1, 3] bb=[684, 2876, 785, 2910] w=6.5 sag=0.802 | written why=None kind=tie rule=page_binding_same_pitch_adjacent | L H:1/3/1/1 d=2.369 m=3.565 | R H:1/3/2/5 d=1.089 m=2.619
+   run 092826 box_without_run  bb=[500, 2888, 545, 2901] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   run 092829 box_without_run  bb=[695, 3008, 738, 3025] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   box 1/4/0/2 slur 0.90 bb=[511, 2979, 604, 3008] | sys_arc [('end_unanchored', None, '1/4/0/10')]
+   box 1/4/0/7 tie 0.68 bb=[580, 2908, 656, 2917] | sys_arc [('end_unanchored', None, None)]
+   box 1/4/1/2 tie 0.40 bb=[695, 3008, 738, 3025] | sys_arc []
+=== L10 VnII 63->64 (below, half notes)
+  region p3 s0 st8 cells [14, 15] [2389, 1476, 2616, 1872]
+   run 092791 run OTHERSTAFF[0, 9] bb=[2419, 1768, 2514, 1803] w=6.1 sag=-1.068 | abstained why=step_between kind=None rule=None | L H:0/9/14/4 d=1.332 m=4.945 | R H:0/9/15/0 d=1.948 m=3.749
+   run 092793 run  bb=[2410, 1686, 2523, 1728] w=7.2 sag=1.117 | abstained why=step_between kind=None rule=None | L H:0/8/14/3 d=1.365 m=4.875 | R H:0/8/15/4 d=1.395 m=4.337
+   run 092797 run OTHERSTAFF[0, 7] bb=[2427, 1454, 2621, 1480] w=12.4 sag=-0.969 | abstained why=system_edge kind=None rule=None | L U:two_columns_at_end m=-0.059 c=[['0/7/14/2', '0/7/14/2'], ['0/7/14/0', '0/7/14/0']] | R EDGE
+   box 0/8/14/2 slur 0.84 bb=[2425, 1705, 2492, 1726] | sys_arc [('two_heads_one_position_adjacent', '0/8/14/3', '0/8/15/4')]
+   box 0/8/15/5 slur 0.88 bb=[2497, 1704, 2517, 1724] | sys_arc []
+=== L11 Va 63->64
+  region p3 s0 st9 cells [14, 15] [2389, 1630, 2616, 2032]
+   run 092791 run  bb=[2419, 1768, 2514, 1803] w=6.1 sag=-1.068 | abstained why=step_between kind=None rule=None | L H:0/9/14/4 d=1.332 m=4.945 | R H:0/9/15/0 d=1.948 m=3.749
+   box 0/9/14/1 slur 0.86 bb=[2418, 1771, 2494, 1800] | sys_arc [('two_positions', '0/9/14/4', '0/9/15/0')]
+   box 0/9/15/4 slur 0.89 bb=[2497, 1771, 2513, 1799] | sys_arc []
+=== L12 Fl 71->73@1
+  region p3 s1 st0 cells [6, 7, 8] [1237, 2085, 1612, 2612]
+   run 092751 run OTHERSTAFF[1, 2] bb=[1272, 2602, 1387, 2634] w=7.4 sag=-0.781 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/2/6/1 d=1.357 m=1.247 | R H:1/2/7/0 d=1.798 m=0.969
+   run 092766 run  bb=[1274, 2187, 1555, 2242] w=17.9 sag=-2.384 | abstained why=end_unbound kind=None rule=None | L U:end_far_beyond_head m=-2.683 c=['1/0/6/1'] | R H:1/0/8/1 d=3.17 m=2.363
+   run 092772 run OTHERSTAFF[1, 2] bb=[1486, 2603, 1653, 2664] w=10.7 sag=-1.499 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/2/8/4 d=2.117 m=6.243 | R H:1/2/9/1 d=1.522 m=1.234
+=== L13 Fl 74 0->1
+  region p3 s1 st0 cells [9] [1612, 2094, 1719, 2609]
+   run 092774 run  bb=[1629, 2255, 1696, 2290] w=4.3 sag=-0.656 | abstained why=step_conflict kind=None rule=None | L H:1/0/9/0 d=1.896 m=0.533 | R H:1/0/9/2 d=1.703 m=1.784
+   run 092819 box_without_run  bb=[1616, 2378, 1717, 2384] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   box 1/0/9/1 slur 0.80 bb=[1650, 2256, 1692, 2271] | sys_arc [('two_heads_one_position_adjacent', '1/0/9/0', '1/0/9/2')]
+   box 1/0/9/7 tie 0.33 bb=[1616, 2378, 1717, 2384] | sys_arc []
+=== L14 Cl 67->69@1
+  region p3 s1 st1 cells [2, 3, 4] [761, 2270, 1130, 2733]
+   run 092680 run OTHERSTAFF[1, 2] bb=[790, 2605, 862, 2629] w=4.6 sag=-0.313 | abstained why=step_between kind=None rule=None | L H:1/2/2/9 d=1.426 m=5.688 | R H:1/2/3/0 d=4.253 m=-0.099
+   run 092685 run OTHERSTAFF[1, 2] bb=[789, 2681, 888, 2710] w=6.3 sag=1.091 | abstained why=end_unbound kind=None rule=None | L U:unread_ink_at_end m=-1.061 c=[['1/2/2/9'], 'page_stroke:723'] | R H:1/2/3/3 d=2.48 m=2.231
+   run 092720 run OTHERSTAFF[1, 2] bb=[790, 2605, 910, 2635] w=7.7 sag=-1.076 | abstained why=step_between kind=None rule=None | L H:1/2/2/9 d=1.426 m=5.688 | R H:1/2/3/0 d=0.952 m=-0.34
+   run 092723 run OTHERSTAFF[1, 0] bb=[804, 2415, 1073, 2454] w=17.1 sag=-2.126 | abstained why=system_edge kind=None rule=None | L EDGE | R U:nearer_note_on_another_staff m=-12.547 c=[['1/0/6/1', '1/0/6/1'], '1/1/4/2']
+   run 092725 run OTHERSTAFF[1, 2] bb=[1000, 2692, 1145, 2733] w=9.3 sag=1.361 | abstained why=end_unbound kind=None rule=None | L H:1/2/4/3 d=2.448 m=5.694 | R U:end_far_beyond_head m=-0.263 c=['1/2/5/4']
+   run 092727 run OTHERSTAFF[1, 2] bb=[1009, 2605, 1174, 2654] w=10.5 sag=-1.427 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/2/4/2 d=1.95 m=5.056 | R H:1/2/5/2 d=2.217 m=-0.221
+   box 1/1/2/2 slur 0.58 bb=[804, 2419, 868, 2453] | sys_arc [('end_unanchored', None, None)]
+   box 1/1/3/1 tie 0.59 bb=[869, 2416, 978, 2427] | sys_arc []
+   box 1/1/4/4 tie 0.56 bb=[1052, 2606, 1129, 2612] | sys_arc [('end_unanchored', None, None)]
+   box 1/1/4/7 slur 0.86 bb=[979, 2414, 1074, 2453] | sys_arc []
+=== L15 Bsn 67->68 two slurs (above+below chords)
+  region p3 s1 st2 cells [2, 3] [761, 2456, 979, 2902]
+   run 092680 run  bb=[790, 2605, 862, 2629] w=4.6 sag=-0.313 | abstained why=step_between kind=None rule=None | L H:1/2/2/9 d=1.426 m=5.688 | R H:1/2/3/0 d=4.253 m=-0.099
+   run 092685 run  bb=[789, 2681, 888, 2710] w=6.3 sag=1.091 | abstained why=end_unbound kind=None rule=None | L U:unread_ink_at_end m=-1.061 c=[['1/2/2/9'], 'page_stroke:723'] | R H:1/2/3/3 d=2.48 m=2.231
+   run 092719 run OTHERSTAFF[1, 3] bb=[789, 2872, 900, 2914] w=7.1 sag=1.001 | written why=None kind=tie rule=page_binding_same_pitch_adjacent | L H:1/3/2/5 d=1.371 m=4.125 | R H:1/3/3/1 d=2.087 m=4.325
+   run 092720 run  bb=[790, 2605, 910, 2635] w=7.7 sag=-1.076 | abstained why=step_between kind=None rule=None | L H:1/2/2/9 d=1.426 m=5.688 | R H:1/2/3/0 d=0.952 m=-0.34
+   run 092722 run OTHERSTAFF[1, 3] bb=[911, 2882, 1003, 2914] w=5.9 sag=1.015 | abstained why=end_unbound kind=None rule=None | L U:end_far_beyond_head m=-0.193 c=['1/3/3/1'] | R H:1/3/4/4 d=1.305 m=4.516
+   run 092827 box_without_run  bb=[762, 2883, 807, 2889] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   box 1/2/2/1 slur 0.79 bb=[785, 2606, 865, 2641] | sys_arc [('two_heads_one_position_adjacent', '1/2/2/9', '1/2/3/0')]
+   box 1/2/2/3 tie 0.57 bb=[800, 2687, 865, 2704] | sys_arc []
+   box 1/2/2/7 tie 0.29 bb=[798, 2687, 866, 2697] | sys_arc []
+   box 1/2/3/4 slur 0.76 bb=[869, 2606, 899, 2634] | sys_arc []
+   box 1/2/3/5 slur 0.55 bb=[869, 2685, 895, 2706] | sys_arc [('end_unanchored', None, '1/2/3/3')]
+=== L17 VnI 66 0->1
+  region p3 s1 st4 cells [1] [657, 2788, 761, 3246]
+=== L18 VnI 75->76@1
+  region p3 s1 st4 cells [10, 11] [1719, 2796, 1926, 3242]
+   run 092775 run OTHERSTAFF[1, 5] bb=[1753, 3222, 1850, 3252] w=6.2 sag=1.1 | written why=None kind=tie rule=page_binding_same_pitch_adjacent | L H:1/5/10/1 d=1.517 m=4.661 | R H:1/5/11/3 d=0.538 m=4.173
+   run 092777 run  bb=[1759, 2974, 1892, 3008] w=8.5 sag=-1.328 | abstained why=end_unbound kind=None rule=None | L U:two_columns_at_end m=-0.483 c=[['1/4/10/0', '1/4/10/0'], ['1/4/10/2', '1/4/10/2']] | R U:two_columns_at_end m=-0.305 c=[['1/4/11/3', '1/4/11/3'], ['1/4/11/0', '1/4/11/0']]
+   box 1/4/10/1 slur 0.74 bb=[1761, 2978, 1819, 3006] | sys_arc [('two_positions', '1/4/10/0', '1/4/11/3')]
+   box 1/4/11/1 slur 0.84 bb=[1820, 2976, 1898, 3003] | sys_arc []
+=== L19 VnI 81->82@1
+  region p3 s1 st4 cells [16, 17] [2345, 2788, 2614, 3246]
+   run 092790 run OTHERSTAFF[1, 5] bb=[2375, 3214, 2504, 3249] w=8.2 sag=1.508 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/5/16/1 d=2.029 m=3.761 | R H:1/5/17/0 d=2.04 m=5.718
+   run 092794 run  bb=[2388, 2966, 2545, 3001] w=10.0 sag=-1.466 | abstained why=end_unbound kind=None rule=None | L H:1/4/16/1 d=1.993 m=0.413 | R U:two_columns_at_end m=-0.249 c=[['1/4/17/1', '1/4/17/1'], ['1/4/17/0', '1/4/17/0']]
+   run 092832 box_without_run  bb=[2482, 3221, 2610, 3231] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   box 1/4/16/0 slur 0.89 bb=[2387, 2968, 2478, 2990] | sys_arc [('two_positions', '1/4/16/1', '1/4/17/1')]
+   box 1/4/17/3 slur 0.61 bb=[2480, 2969, 2546, 3002] | sys_arc []
+=== L20 VnII 73->74
+  region p3 s1 st5 cells [8, 9] [1464, 2996, 1719, 3386]
+   run 092765 run OTHERSTAFF[1, 4] bb=[1276, 2968, 1554, 3014] w=17.7 sag=-2.078 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/4/6/1 d=1.94 m=0.663 | R H:1/4/8/6 d=1.809 m=1.149
+   run 092768 run  bb=[1484, 3190, 1662, 3251] w=11.4 sag=1.446 | abstained why=step_between kind=None rule=None | L H:1/5/8/2 d=1.468 m=5.485 | R H:1/5/9/0 d=2.238 m=5.896
+   run 092769 run OTHERSTAFF[1, 6] bb=[1499, 3294, 1635, 3342] w=8.7 sag=-1.51 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/6/8/4 d=1.407 m=5.813 | R H:1/6/9/2 d=2.2 m=6.001
+   run 092773 run OTHERSTAFF[1, 4] bb=[1651, 3002, 1695, 3020] w=2.9 sag=-0.461 | written why=None kind=slur rule=page_binding_different_pitch | L H:1/4/9/0 d=1.22 m=1.054 | R H:1/4/9/1 d=1.493 m=1.118
+   box 1/5/8/0 slur 0.88 bb=[1498, 3222, 1610, 3249] | sys_arc [('end_unanchored', '1/5/8/2', None)]
+=== L21 VnII 77->78
+  region p3 s1 st5 cells [12, 13] [1926, 2996, 2147, 3386]
+   run 092780 run  bb=[1958, 3219, 2086, 3256] w=8.2 sag=1.495 | abstained why=step_between kind=None rule=None | L H:1/5/12/1 d=1.288 m=4.806 | R H:1/5/13/0 d=0.352 m=4.87
+   run 092781 run OTHERSTAFF[1, 6] bb=[1962, 3296, 2103, 3354] w=9.0 sag=-1.428 | abstained why=end_unbound kind=None rule=None | L H:1/6/12/1 d=0.998 m=5.013 | R U:unread_ink_at_end m=-0.652 c=[['1/6/13/0', '1/6/13/0'], 'page_stroke:2512']
+   run 092782 run OTHERSTAFF[1, 4] bb=[1965, 2965, 2123, 3000] w=10.1 sag=-1.629 | abstained why=end_unbound kind=None rule=None | L U:end_far_beyond_head m=-0.449 c=['1/4/12/1'] | R U:end_far_beyond_head m=-0.724 c=['1/4/13/2']
+   box 1/5/12/0 slur 0.86 bb=[1948, 3219, 2058, 3255] | sys_arc [('two_positions', '1/5/12/1', '1/5/13/0')]
+   box 1/5/13/3 slur 0.87 bb=[2059, 3220, 2084, 3254] | sys_arc []
+=== L22 Va 77->78
+  region p3 s1 st6 cells [12, 13] [1926, 3135, 2147, 3598]
+   run 092780 run OTHERSTAFF[1, 5] bb=[1958, 3219, 2086, 3256] w=8.2 sag=1.495 | abstained why=step_between kind=None rule=None | L H:1/5/12/1 d=1.288 m=4.806 | R H:1/5/13/0 d=0.352 m=4.87
+   run 092781 run  bb=[1962, 3296, 2103, 3354] w=9.0 sag=-1.428 | abstained why=end_unbound kind=None rule=None | L H:1/6/12/1 d=0.998 m=5.013 | R U:unread_ink_at_end m=-0.652 c=[['1/6/13/0', '1/6/13/0'], 'page_stroke:2512']
+   box 1/6/12/0 slur 0.70 bb=[1954, 3299, 2053, 3326] | sys_arc [('two_positions', '1/6/12/1', '1/6/13/0')]
+   box 1/6/12/3 slur 0.37 bb=[1944, 3298, 2055, 3336] | sys_arc []
+   box 1/6/13/1 slur 0.63 bb=[2059, 3299, 2083, 3324] | sys_arc []
+=== L8 Hn G4 ties 62-63-64-(65) written as slur 62->64 + tie 63
+  region p3 s0 st4 cells [13, 14, 15] [2311, 850, 2616, 1258]
+   run 092792 run  bb=[2411, 1076, 2522, 1112] w=7.1 sag=1.117 | written why=None kind=tie rule=page_binding_same_pitch_adjacent | L H:0/4/14/2 d=1.166 m=3.083 | R H:0/4/15/1 d=1.531 m=4.575
+   run 092795 run  bb=[2514, 1078, 2593, 1111] w=5.1 sag=0.766 | abstained why=system_edge kind=None rule=None | L H:0/4/15/1 d=1.679 m=5.104 | R EDGE
+   run 092808 box_without_run  bb=[2358, 1093, 2386, 1102] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   run 092812 box_without_run  bb=[2451, 1185, 2468, 1189] w=0.0 sag=None | NOBIND why=None kind=None rule=None | L - | R -
+   box 0/4/13/5 tie 0.34 bb=[2358, 1093, 2386, 1102] | sys_arc [('one_position_heads_between', '0/4/13/2', '0/4/15/1')]
+   box 0/4/14/1 slur 0.73 bb=[2409, 1087, 2495, 1111] | sys_arc []
+   box 0/4/15/0 slur 0.80 bb=[2529, 1094, 2594, 1111] | sys_arc [('end_unanchored', '0/4/15/1', None)]
+   box 0/4/15/2 tie 0.39 bb=[2529, 1094, 2594, 1111] | sys_arc []

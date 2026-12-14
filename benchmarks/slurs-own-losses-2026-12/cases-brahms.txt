@@ -1,0 +1,224 @@
+
+#0 U Flute 11:slur-start #1@0.5/marked 11:slur-stop #0@2.0/marked
+   p1 s0 st0 c2 bar 10 | T B5/8 F6/4~ F6/8 Ab5/4~ || R || None
+      W marks [] red []
+   p1 s0 st0 c3 bar 11 | T Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~ || p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['p', 'hairpin-cresc', 'slur?', 'slur-start'] red ['slur to unread note']
+   p1 s0 st0 c4 bar 12 | T Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-stop'] red ['unread note', 'unread note', 'unread note', 'unread note', 'unread note', 'tie to unread note', 'tie to unread note']
+
+#1 U Flute 11:slur-stop #1@2.0/marked
+   p1 s0 st0 c2 bar 10 | T B5/8 F6/4~ F6/8 Ab5/4~ || R || None
+      W marks [] red []
+   p1 s0 st0 c3 bar 11 | T Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~ || p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['p', 'hairpin-cresc', 'slur?', 'slur-start'] red ['slur to unread note']
+   p1 s0 st0 c4 bar 12 | T Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-stop'] red ['unread note', 'unread note', 'unread note', 'unread note', 'unread note', 'tie to unread note', 'tie to unread note']
+
+#2 U Flute 11:slur-start #2@2.5/marked 12:slur-stop #1@0.5/marked
+   p1 s0 st0 c2 bar 10 | T B5/8 F6/4~ F6/8 Ab5/4~ || R || None
+      W marks [] red []
+   p1 s0 st0 c3 bar 11 | T Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~ || p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['p', 'hairpin-cresc', 'slur?', 'slur-start'] red ['slur to unread note']
+   p1 s0 st0 c4 bar 12 | T Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-stop'] red ['unread note', 'unread note', 'unread note', 'unread note', 'unread note', 'tie to unread note', 'tie to unread note']
+   p1 s0 st0 c5 bar 13 | T D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8 || None
+      W marks ['p'] red []
+
+#3 U Flute 11:slur-start #3@2.5/marked 12:slur-stop #2@2.5/marked
+   p1 s0 st0 c2 bar 10 | T B5/8 F6/4~ F6/8 Ab5/4~ || R || None
+      W marks [] red []
+   p1 s0 st0 c3 bar 11 | T Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~ || p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['p', 'hairpin-cresc', 'slur?', 'slur-start'] red ['slur to unread note']
+   p1 s0 st0 c4 bar 12 | T Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-stop'] red ['unread note', 'unread note', 'unread note', 'unread note', 'unread note', 'tie to unread note', 'tie to unread note']
+   p1 s0 st0 c5 bar 13 | T D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8 || None
+      W marks ['p'] red []
+
+#4 U Flute 12:slur-start #0@1.0/marked 12:slur-stop #3@2.5/marked
+   p1 s0 st0 c3 bar 11 | T Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~ || p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['p', 'hairpin-cresc', 'slur?', 'slur-start'] red ['slur to unread note']
+   p1 s0 st0 c4 bar 12 | T Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-stop'] red ['unread note', 'unread note', 'unread note', 'unread note', 'unread note', 'tie to unread note', 'tie to unread note']
+   p1 s0 st0 c5 bar 13 | T D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8 || None
+      W marks ['p'] red []
+
+#5 U Flute 12:slur-start #1@1.0/marked 20:slur-stop #0@2.5/hidden
+   p1 s0 st0 c3 bar 11 | T Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~ || p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['p', 'hairpin-cresc', 'slur?', 'slur-start'] red ['slur to unread note']
+   p1 s0 st0 c4 bar 12 | T Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-stop'] red ['unread note', 'unread note', 'unread note', 'unread note', 'unread note', 'tie to unread note', 'tie to unread note']
+   p1 s0 st0 c5 bar 13 | T D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8 || None
+      W marks ['p'] red []
+   p1 s1 st0 c4 bar 19 | T Ab6/8 G6/8 F6/8 Eb6/8 Db6/8 Bb5/8 || dim.@1.5 hairpin-dim@0
+      W marks ['dim.', 'f', 'slur-through'] red []
+   p1 s1 st0 c5 bar 20 | T Ab5/8 G5/8 F5/8 Eb5/8 Db5/8 Ab4/8 || slur-stop@2.5
+      W marks ['f', 'slur-through'] red []
+   p1 s1 st0 c6 bar 21 | T G4/4 r/8 r/4 r/8 || pp@0 rehearsal-A@0 slur-stop@0
+      W marks ['pp', 'slur-stop'] red []
+
+#6 E Oboe 8:extra slur-start #1/hidden 8:extra slur-stop #1/hidden
+   p1 s0 st1 c0 bar 8 | T En5+G5/8 F5+Ab5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bn5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bb5/8 C5+Ab5/8 || hairpin-cresc@0 slur-start@0 slur-stop@4
+      W marks ['hairpin-cresc', 'slur-start', 'slur-start', 'slur-stop', 'slur-stop', 'slur-start', 'slur-stop'] red []
+   p1 s0 st1 c1 bar 9 | T G5/8 Ab5/4~ Ab5/8 Bn4/4~ || Bn4/8 r/8 r/8 r/4 r/8 || f@0 staccato@0 p@0.5
+      W marks ['f', 'a pizz'] red ['bracket', 'does not add up: should hold 3, counted 5 (quarters)', 'bracket']
+
+#7 E Oboe 8:extra slur-start #2/hidden 8:extra slur-stop #2/hidden
+   p1 s0 st1 c0 bar 8 | T En5+G5/8 F5+Ab5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bn5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bb5/8 C5+Ab5/8 || hairpin-cresc@0 slur-start@0 slur-stop@4
+      W marks ['hairpin-cresc', 'slur-start', 'slur-start', 'slur-stop', 'slur-stop', 'slur-start', 'slur-stop'] red []
+   p1 s0 st1 c1 bar 9 | T G5/8 Ab5/4~ Ab5/8 Bn4/4~ || Bn4/8 r/8 r/8 r/4 r/8 || f@0 staccato@0 p@0.5
+      W marks ['f', 'a pizz'] red ['bracket', 'does not add up: should hold 3, counted 5 (quarters)', 'bracket']
+
+#8 E Clarinet 10:extra slur-start #0/marked 11:extra slur-stop #0/hidden
+   p1 s0 st2 c1 bar 9 | T A4/8 Bb4/4~ Bb4/4.~ || C#4/8 r/8 r/8 r/4 r/8 || f@0 staccato@0 p@0.5
+      W marks ['f', 'staccato'] red ['bracket', 'does not add up: should hold 3, counted 3 / 2.5 (quarters)', 'bracket']
+   p1 s0 st2 c2 bar 10 | T Bb4/2.~ || r/8 G4/4~ G4/4.~ || p@0.5
+      W marks ['p', 'slur-start'] red ['bracket', 'does not add up: should hold 3, counted 6 (quarters)', 'bracket']
+   p1 s0 st2 c3 bar 11 | T Bb4/8 r/8 r/8 r/4 r/8 || G4/8 r/8 r/8 r/4 r/8 || None
+      W marks ['slur-stop'] red []
+
+#9 U Bassoon 11:slur-start #2@2.5/marked 12:slur-stop #2@2.5/marked
+   p1 s0 st3 c2 bar 10 | T B3/2.~ || B2/8 F3/4~ F3/8 Ab2/4~ || None
+      W marks [] red []
+   p1 s0 st3 c3 bar 11 | T B3/8 Cb4/4~ Cb4/8 Bb3/8 Cb4/8~ || Ab2/8 F3/4~ F3/8 Gb3/8 F3/8~ || hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['hairpin-cresc', 'slur-start', 'hairpin-dim', 'slur-stop'] red ['bracket', 'does not add up: should hold 3, counted 4 (quarters)', 'bracket']
+   p1 s0 st3 c4 bar 12 | T Cb4/8 Bb3/8 Bn3/8~ B3/8 Cn4/8 Eb3/8 || F3/8 Ab3/8 F3/8~ F3/8 Eb3/8 C3/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-start', 'slur-stop'] red ['bracket', 'unread', 'bracket', 'bracket', 'unread', 'bracket']
+   p1 s0 st3 c5 bar 13 | T G3/8 r/8 r/8 r/8 En4/4~ || G2/8 Db4/4~ Db4/8 En3/4~ || p@0.5 p@2
+      W marks ['p'] red ['bracket', 'does not add up: should hold 3, counted 4 (quarters)', 'bracket']
+
+#10 U Bassoon 11:slur-start #3@2.5/marked 12:slur-stop #3@2.5/marked
+   p1 s0 st3 c2 bar 10 | T B3/2.~ || B2/8 F3/4~ F3/8 Ab2/4~ || None
+      W marks [] red []
+   p1 s0 st3 c3 bar 11 | T B3/8 Cb4/4~ Cb4/8 Bb3/8 Cb4/8~ || Ab2/8 F3/4~ F3/8 Gb3/8 F3/8~ || hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5
+      W marks ['hairpin-cresc', 'slur-start', 'hairpin-dim', 'slur-stop'] red ['bracket', 'does not add up: should hold 3, counted 4 (quarters)', 'bracket']
+   p1 s0 st3 c4 bar 12 | T Cb4/8 Bb3/8 Bn3/8~ B3/8 Cn4/8 Eb3/8 || F3/8 Ab3/8 F3/8~ F3/8 Eb3/8 C3/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5
+      W marks ['slur-start', 'slur-stop'] red ['bracket', 'unread', 'bracket', 'bracket', 'unread', 'bracket']
+   p1 s0 st3 c5 bar 13 | T G3/8 r/8 r/8 r/8 En4/4~ || G2/8 Db4/4~ Db4/8 En3/4~ || p@0.5 p@2
+      W marks ['p'] red ['bracket', 'does not add up: should hold 3, counted 4 (quarters)', 'bracket']
+
+#11 E Violin 8:extra slur-stop #1/marked
+   p1 s0 st9 c0 bar 8 | T Bb5/16 Ab5/16 En5/16 F5/16 Ab5/16 C6/16 F5/4. F#5/4. || hairpin-cresc@0 slur-start@0.25 slur-stop@1.25 slur-start@3 tr@3 grace-En5@4.25 grace-F5@4.25
+      W marks ['hairpin-cresc', 'slur-start', 'slur-stop', 'slur-start', 'slur-stop'] red ['bracket', 'does not add up: should hold 4.5, counted 4.75 (quarters)', 'bracket']
+   p1 s0 st9 c1 bar 9 | T G3+D4+Bn4+G5/8 Ab5/8*3 r/8 r/8 || f@0 staccato@0 pizz.@0.5 p@0.5
+      W marks ['f', 'p', 'a pizz', 'staccato'] red []
+
+#12 U Violin 12:slur-start #0@1.0/hidden 12:slur-stop #1@2.5/marked
+   p1 s0 st9 c3 bar 11 | T r/8 Cb5/4~ Cb5/8 Bb4/8 Cb5/8~ || arco@0.5 espr.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5
+      W marks ['espr', 'dyn?', 'hairpin-cresc', 'slur-start', 'hairpin-dim', 'slur-stop', 'hairpin-cresc', 'slur-start'] red []
+   p1 s0 st9 c4 bar 12 | T Cb5/8 Bb4/8 Bn4/8~ B4/8 Cn5/8 Eb4/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur-stop@0.5 slur-start@1 slur-stop@2.5
+      W marks ['hairpin-dim', 'slur-stop', 'hairpin-dim'] red []
+   p1 s0 st9 c5 bar 13 | T D4/8 Db5/8*3 r/8 r/8 || pizz.@0.5
+      W marks ['pizz'] red []
+   p1 s0 st10 c3 bar 11 | T Ab4/8 F4/4~ F4/8 Gb4/8 F4/8~ || arco@0.5 espr.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5
+      W marks ['espr', 'hairpin-cresc', 'slur-start', 'hairpin-dim', 'slur-stop', 'slur-start'] red []
+   p1 s0 st10 c4 bar 12 | T F4/8 Ab4/8 F4/8~ F4/8 Eb4/8 C4/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur-stop@0.5 slur-start@1 slur-stop@2.5
+      W marks ['hairpin-dim', 'slur-stop', 'hairpin-dim', 'slur?'] red ['bracket', 'unread', 'bracket', 'tie from unread note', 'slur from unread note']
+   p1 s0 st10 c5 bar 13 | T Bn3/8 r/8 r/8 r/8 En4/8 E4/8 || pizz.@2
+      W marks ['pizz'] red []
+
+#13 U Violin 8:slur-start #0@0.0/marked 8:slur-stop #0@1.25/marked
+   p1 s0 st10 c0 bar 8 | T Bb4/16 Ab4/16 En4/16 F4/16 Ab4/16 C5/16 F4/4. F#4/4. || hairpin-cresc@0 slur-start@0 slur-stop@1.25 slur-start@3 tr@3 grace-En4@4.25 grace-F4@4.25
+      W marks [] red ['bracket', 'does not add up: should hold 4.5, counted 6.5 (quarters)', 'bracket']
+   p1 s0 st10 c1 bar 9 | T Bn3+G4/8 r/8 r/8 r/8 Bn4/8 B4/8 || f@0 staccato@0 pizz.@2 p@2
+      W marks ['f', 'p', 'pizz', 'staccato'] red []
+
+#14 U Violin 8:slur-start #1@3.0/marked 12:slur-stop #1@2.5/hidden
+   p1 s0 st9 c3 bar 11 | T r/8 Cb5/4~ Cb5/8 Bb4/8 Cb5/8~ || arco@0.5 espr.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5
+      W marks ['espr', 'dyn?', 'hairpin-cresc', 'slur-start', 'hairpin-dim', 'slur-stop', 'hairpin-cresc', 'slur-start'] red []
+   p1 s0 st9 c4 bar 12 | T Cb5/8 Bb4/8 Bn4/8~ B4/8 Cn5/8 Eb4/8 || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur-stop@0.5 slur-start@1 slur-stop@2.5
+      W marks ['hairpin-dim', 'slur-stop', 'hairpin-dim'] red []
+   p1 s0 st9 c5 bar 13 | T D4/8 Db5/8*3 r/8 r/8 || pizz.@0.5
+      W marks ['pizz'] red []
+   p1 s0 st10 c0 bar 8 | T Bb4/16 Ab4/16 En4/16 F4/16 Ab4/16 C5/16 F4/4. F#4/4. || hairpin-cresc@0 slur-start@0 slur-stop@1.25 slur-start@3 tr@3 grace-En4@4.25 grace-F4@4.25
+      W marks [] red ['bracket', 'does not add up: should hold 4.5, counted 6.5 (quarters)', 'bracket']
+   p1 s0 st10 c1 bar 9 | T Bn3+G4/8 r/8 r/8 r/8 Bn4/8 B4/8 || f@0 staccato@0 pizz.@2 p@2
+      W marks ['f', 'p', 'pizz', 'staccato'] red []
+
+#15 E Viola 8:extra slur-start #1/hidden 8:extra slur-stop #1/hidden
+   p1 s0 st11 c0 bar 8 | T En4+G4/8 F4+Ab4/8 Eb4+C5/8~ Eb4+C5/8 D4+Bn4/8 Eb4+C5/8~ Eb4+C5/8 D4+Bb4/8 C4+Ab4/8 || hairpin-cresc@0 slur-start@0 slur-stop@4
+      W marks ['ff', 'slur-start', 'slur-start', 'slur-stop', 'slur-stop'] red []
+   p1 s0 st11 c1 bar 9 | T Bn3+G4/8 Ab4/8*3 r/8 r/8 || f@0 staccato@0 unis.@0.5 pizz.@0.5 p@0.5
+      W marks ['f', 'p', 'unis', 'pizz', 'staccato'] red []
+
+#16 U Cello 8:slur-start #1@0.0/marked
+   p1 s0 st12 c0 bar 8 | T Bb3/16 Ab3/16 En3/16 F3/16 Ab3/16 C4/16 F3/4. F#3/4. || hairpin-cresc@0 slur-stop@1.25 slur-start@3 tr@3 grace-En3@4.25 grace-F3@4.25 slur-start@0
+      W marks ['slur-start', 'slur-stop', 'slur?'] red ['unread note', 'unread note', 'slur to unread note']
+   p1 s0 st12 c1 bar 9 | T G3/8 r/8 r/8 r/8 Bn3/8 B3/8 || f@0 staccato@0 pizz.@2 p@2
+      W marks ['f', 'p', 'pizz', 'staccato'] red []
+
+#17 E Flute 18:extra slur-start #1/hidden 18:extra slur-stop #2/hidden
+   p1 s1 st0 c2 bar 17 | T r/4 r/8 r/4 Ab5/8~ || 1.@2.5 mf@2.5 hairpin-cresc@2.5 slur-start@2.5
+      W marks ['mf', 'hairpin-cresc', 'slur-start'] red []
+   p1 s1 st0 c3 bar 18 | T Ab5/8 G5/8 Ab5/8~ Ab5/8 G5/8 Ab6/8~ || f@2.5 hairpin-dim@2.5 hairpin-cresc@0 slur-stop@0.5 slur-start@1 slur-stop@2
+      W marks ['f', 'slur-stop', 'slur-start', 'slur-start', 'slur-stop', 'slur-stop', 'slur-start'] red []
+   p1 s1 st0 c4 bar 19 | T Ab6/8 G6/8 F6/8 Eb6/8 Db6/8 Bb5/8 || dim.@1.5 hairpin-dim@0
+      W marks ['dim.', 'f', 'slur-through'] red []
+
+#18 E Flute 18:extra slur-start #2/hidden 19:extra slur-through #0/hidden
+   p1 s1 st0 c2 bar 17 | T r/4 r/8 r/4 Ab5/8~ || 1.@2.5 mf@2.5 hairpin-cresc@2.5 slur-start@2.5
+      W marks ['mf', 'hairpin-cresc', 'slur-start'] red []
+   p1 s1 st0 c3 bar 18 | T Ab5/8 G5/8 Ab5/8~ Ab5/8 G5/8 Ab6/8~ || f@2.5 hairpin-dim@2.5 hairpin-cresc@0 slur-stop@0.5 slur-start@1 slur-stop@2
+      W marks ['f', 'slur-stop', 'slur-start', 'slur-start', 'slur-stop', 'slur-stop', 'slur-start'] red []
+   p1 s1 st0 c4 bar 19 | T Ab6/8 G6/8 F6/8 Eb6/8 Db6/8 Bb5/8 || dim.@1.5 hairpin-dim@0
+      W marks ['dim.', 'f', 'slur-through'] red []
+   p1 s1 st0 c5 bar 20 | T Ab5/8 G5/8 F5/8 Eb5/8 Db5/8 Ab4/8 || slur-stop@2.5
+      W marks ['f', 'slur-through'] red []
+
+#19 U Bassoon 20:slur-stop #0@2.5/hidden
+   p1 s1 st3 c4 bar 19 | T Ab4/8 G4/8 F4/8 Eb4/8 Db4/8 Bb3/8 || dim.@1.5 clef-bass@3 hairpin-dim-cont@0 hairpin-stop@1 slur-through@0
+      W marks ['dim.', 'clef-bass', 'slur-through'] red []
+   p1 s1 st3 c5 bar 20 | T Ab3/8 G3/8 F3/8 Eb3/8 Db3/8 Ab2/8 || slur-stop@2.5
+      W marks ['slur-through'] red []
+   p1 s1 st3 c6 bar 21 | T G2/4 r/8 r/4 r/8 || pp@0 slur-stop@0
+      W marks ['pp', 'slur-stop'] red []
+
+#20 U Violin 18:slur-start #1@1.0/marked 18:slur-stop #1@2.0/marked
+   p1 s1 st8 c2 bar 17 | T Gb4/8 F4/8 F#4/8~ F#4/8 Gn4/8 Ab4/8~ || hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['slur-stop', 'hairpin-cresc', 'slur-start', 'slur-stop', 'slur-start'] red []
+   p1 s1 st8 c3 bar 18 | T Ab4/8 G4/8 Ab4/8~ Ab4/8 G4/8 Ab5/8~ || f@2.5 hairpin-dim@2.5 slur-start@2.5 slur-stop@0.5 slur-start@1 slur-stop@2
+      W marks ['f', 'slur-stop', 'slur?', 'slur-start'] red ['arc: tie or slur unread']
+   p1 s1 st8 c4 bar 19 | T Ab5/8 G5/8 F5/8 Eb5/8 Db5/8 Bb4/8 || dim.@1.5 hairpin-dim-cont@0 hairpin-stop@1 slur-through@0
+      W marks ['dim.', 'slur-through'] red []
+
+#21 U Violin 22:slur-start #0@0.0/hidden 22:slur-stop #0@2.5/hidden
+   p1 s1 st8 c6 bar 21 | T G3/4 Eb4/8 G4/4. || pp@0 slur-start@0 slur-stop@1.5
+      W marks ['p', 'slur-start', 'slur-stop'] red []
+   p1 s1 st8 c7 bar 22 | T Eb4/8 G3/8 Eb4/8 G4/4 Eb4/8 || slur-start@0 slur-stop@2.5
+      W marks [] red []
+
+#22 E Violin 18:extra slur-start #2/hidden 18:extra slur-stop #2/hidden
+   p1 s1 st9 c2 bar 17 | T C4/8 Eb4/8 Eb4/8~ Eb4/8 Dn4/8 D4/8~ || hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['slur-stop', 'hairpin-cresc', 'slur-start', 'slur-stop', 'slur-start'] red []
+   p1 s1 st9 c3 bar 18 | T D4/8 F4/8 Eb4/8 F4/8 F4/8 Eb4/8 || f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['f', 'slur-stop', 'slur-start', 'slur-start', 'slur-stop', 'slur-stop', 'slur-start'] red []
+   p1 s1 st9 c4 bar 19 | T Db4/8 Db4/8 r/8 r/4 r/8 || slur-stop@0
+      W marks ['slur-stop'] red []
+
+#23 U Viola 16:slur-stop #1@2.0/marked
+   p1 s1 st10 c0 bar 15 | T r/8 Db3/4~ Db3/8 Eb3/8 Db3/8~ || arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5
+      W marks ['hairpin-cresc', 'slur-start', 'slur-stop', 'hairpin-cresc', 'slur-start'] red []
+   p1 s1 st10 c1 bar 16 | T Db3/8 Bb3/8 Bb3/8~ Bb3/8 Ab3/8 Eb3/8~ || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['hairpin-dim', 'slur-stop', 'slur?', 'hairpin-dim', 'slur-start'] red ['arc: tie or slur unread']
+   p1 s1 st10 c2 bar 17 | T Eb3/8 C4/8 C4/8~ C4/8 Bb3/8 F3/8~ || hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['slur-stop', 'hairpin-cresc', 'slur-start', 'slur-stop'] red []
+
+#24 U Viola 16:slur-start #1@2.5/marked 18:slur-stop #1@2.0/hidden
+   p1 s1 st10 c0 bar 15 | T r/8 Db3/4~ Db3/8 Eb3/8 Db3/8~ || arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5
+      W marks ['hairpin-cresc', 'slur-start', 'slur-stop', 'hairpin-cresc', 'slur-start'] red []
+   p1 s1 st10 c1 bar 16 | T Db3/8 Bb3/8 Bb3/8~ Bb3/8 Ab3/8 Eb3/8~ || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['hairpin-dim', 'slur-stop', 'slur?', 'hairpin-dim', 'slur-start'] red ['arc: tie or slur unread']
+   p1 s1 st10 c2 bar 17 | T Eb3/8 C4/8 C4/8~ C4/8 Bb3/8 F3/8~ || hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['slur-stop', 'hairpin-cresc', 'slur-start', 'slur-stop'] red []
+   p1 s1 st10 c3 bar 18 | T F3/8 D4/8 C4/8 Bn3/8 B3/8 C4/8 || f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5 hairpin-cresc-cont@0 hairpin-stop@2
+      W marks ['f', 'slur-start', 'slur-stop', 'slur-start'] red []
+
+#25 U Viola 17:slur-start #1@2.5/hidden
+   p1 s1 st10 c1 bar 16 | T Db3/8 Bb3/8 Bb3/8~ Bb3/8 Ab3/8 Eb3/8~ || hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['hairpin-dim', 'slur-stop', 'slur?', 'hairpin-dim', 'slur-start'] red ['arc: tie or slur unread']
+   p1 s1 st10 c2 bar 17 | T Eb3/8 C4/8 C4/8~ C4/8 Bb3/8 F3/8~ || hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5
+      W marks ['slur-stop', 'hairpin-cresc', 'slur-start', 'slur-stop'] red []
+   p1 s1 st10 c3 bar 18 | T F3/8 D4/8 C4/8 Bn3/8 B3/8 C4/8 || f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5 hairpin-cresc-cont@0 hairpin-stop@2
+      W marks ['f', 'slur-start', 'slur-stop', 'slur-start'] red []
+
+cases 26 Counter({'U': 18, 'E': 8})

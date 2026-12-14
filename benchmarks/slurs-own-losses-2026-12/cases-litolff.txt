@@ -1,0 +1,218 @@
+
+#0 U Violin II 17:slur-stop #0@0.0/hidden
+   p2 s0 st8 c0 bar 17 | T G4/8 Eb4/8 Eb4/8 F4/8 || arc-from-prev@0
+      W marks [] red []
+   p2 s0 st8 c1 bar 18 | T G4/8 D5/8 D5/8 G4/8 || cresc.@0
+      W marks ['cresc.'] red []
+
+#1 E Flutes 48:extra slur-start #0/hidden 49:extra slur-stop #0/hidden
+   p2 s1 st0 c13 bar 47 | T C6+Eb6/2 || None
+      W marks [] red []
+   p2 s1 st0 c14 bar 48 | T D6+F6/2~ || None
+      W marks ['slur-start'] red []
+   p3 s0 st0 c0 bar 49 | T D6+F6/2~ || None
+      W marks ['dyn?', 'slur-stop'] red []
+   p3 s0 st0 c1 bar 50 | T D6+F6/2~ || None
+      W marks [] red []
+
+#2 E Flutes 54:extra slur-start #0/hidden 55:extra slur-stop #0/hidden
+   p3 s0 st0 c4 bar 53 | T C6+Eb6/2~ || None
+      W marks [] red []
+   p3 s0 st0 c5 bar 54 | T C6+Eb6/2~ || None
+      W marks ['slur-start', 'staccato'] red []
+   p3 s0 st0 c6 bar 55 | T C6+Eb6/2 || None
+      W marks ['slur-stop'] red []
+   p3 s0 st0 c7 bar 56 | T An5+Gb6/4 r/4 || None
+      W marks [] red []
+
+#3 E Oboes 49:extra slur-start #0/hidden 50:extra slur-stop #0/hidden
+   p3 s0 st1 c0 bar 49 | T F5+G5/2~ || None
+      W marks ['slur-start'] red []
+   p3 s0 st1 c1 bar 50 | T F5+G5/2~ || None
+      W marks ['slur-stop'] red []
+   p3 s0 st1 c2 bar 51 | T F5+G5/4 Eb5+G5/4 || None
+      W marks [] red []
+
+#4 E Clarinets 50:extra slur-start #0/marked 51:extra slur-stop #0/hidden
+   p3 s0 st2 c0 bar 49 | T E4+G4/2~ || None
+      W marks [] red []
+   p3 s0 st2 c1 bar 50 | T E4+G4/2~ || None
+      W marks ['slur?', 'slur-start'] red ['arc: tie or slur unread']
+   p3 s0 st2 c2 bar 51 | T E4+G4/4 D4+F4/4 || None
+      W marks ['slur-stop'] red []
+   p3 s0 st2 c3 bar 52 | T Ab4+F5/2~ || ff@0
+      W marks ['fff', 'slur?'] red ['slur to unread note']
+
+#5 E Clarinets 54:extra slur-start #0/marked 55:extra slur-stop #0/hidden
+   p3 s0 st2 c4 bar 53 | T Ab4+F5/2~ || None
+      W marks [] red ['unread note']
+   p3 s0 st2 c5 bar 54 | T Ab4+F5/2~ || None
+      W marks ['slur?', 'slur-start'] red ['arc: tie or slur unread', 'tie from unread note']
+   p3 s0 st2 c6 bar 55 | T Ab4+F5/2 || None
+      W marks ['slur-stop'] red []
+   p3 s0 st2 c7 bar 56 | T Ab4+F5/4 r/4 || None
+      W marks [] red []
+
+#6 E Horns 49:extra slur-start #0/hidden 50:extra slur-stop #0/hidden
+   p3 s0 st4 c0 bar 49 | T D5+E5/2~ || None
+      W marks ['slur-start'] red []
+   p3 s0 st4 c1 bar 50 | T D5+E5/2~ || None
+      W marks ['slur-stop', 'slur-start'] red []
+   p3 s0 st4 c2 bar 51 | T D5+E5/4 C5+E5/4 || None
+      W marks ['slur-stop'] red []
+
+#7 E Horns 50:extra slur-start #0/hidden 51:extra slur-stop #0/hidden
+   p3 s0 st4 c0 bar 49 | T D5+E5/2~ || None
+      W marks ['slur-start'] red []
+   p3 s0 st4 c1 bar 50 | T D5+E5/2~ || None
+      W marks ['slur-stop', 'slur-start'] red []
+   p3 s0 st4 c2 bar 51 | T D5+E5/4 C5+E5/4 || None
+      W marks ['slur-stop'] red []
+   p3 s0 st4 c3 bar 52 | T C5+Eb5/2~ || ff@0
+      W marks ['ff'] red []
+
+#8 E Horns 62:extra slur-start #0/hidden 63:extra slur-through #0/hidden 64:extra slur-stop #0/hidden
+   p3 s0 st4 c12 bar 61 | T D5/2 || sf@0
+      W marks ['sf'] red []
+   p3 s0 st4 c13 bar 62 | T G4/2~ || sf@0 decresc-hairpin@0
+      W marks ['sf', 'slur-start'] red []
+   p3 s0 st4 c14 bar 63 | T G4/2~ || p@0
+      W marks ['p', 'slur-through'] red []
+   p3 s0 st4 c15 bar 64 | T G4/2~ || None
+      W marks ['slur-stop'] red []
+
+#9 U Violin I 63:slur-start #0@0.0/hidden 64:slur-through #0@0.0/hidden 65:slur-stop #0@1.0/hidden
+   p3 s0 st7 c13 bar 62 | T R || None
+      W marks [] red []
+   p3 s0 st7 c14 bar 63 | T Bb4/4 Eb5/4 || p@0 dolce@0 slur-start@0
+      W marks ['p', 'dolce'] red []
+   p3 s0 st7 c15 bar 64 | T D5/4 Eb5/4 || slur-through@0
+      W marks [] red []
+   p3 s1 st4 c0 bar 65 | T F5/4 C5/4 || slur-stop@1
+      W marks [] red []
+   p3 s1 st4 c1 bar 66 | T C5/4 Bb4/4 || slur-start@0 slur-stop@1
+      W marks [] red []
+
+#10 U Violin II 63:slur-start #0@0.0/marked 64:slur-stop #0@0.0/hidden
+   p3 s0 st8 c13 bar 62 | T R || None
+      W marks [] red []
+   p3 s0 st8 c14 bar 63 | T G4/2 || p@0 slur-start@0
+      W marks ['p', 'slur?'] red ['arc: tie or slur unread']
+   p3 s0 st8 c15 bar 64 | T Ab4/2 || slur-stop@0
+      W marks [] red []
+
+#11 U Viola 63:slur-start #0@0.0/marked 64:slur-stop #0@0.0/hidden
+   p3 s0 st9 c13 bar 62 | T R || None
+      W marks [] red []
+   p3 s0 st9 c14 bar 63 | T Eb4/2 || p@0 slur-start@0
+      W marks ['p', 'slur?'] red ['arc: tie or slur unread']
+   p3 s0 st9 c15 bar 64 | T F4/2 || slur-stop@0
+      W marks [] red []
+
+#12 U Flutes 71:slur-start #0@0.0/hidden 72:slur-through #0@0.0/hidden 73:slur-stop #0@1.0/hidden
+   p3 s1 st0 c5 bar 70 | T R || None
+      W marks [] red []
+   p3 s1 st0 c6 bar 71 | T Bb5/4 Eb6/4 || R || p@0 slur-start@0
+      W marks ['p'] red []
+   p3 s1 st0 c7 bar 72 | T D6/4 Eb6/4 || R || slur-through@0
+      W marks [] red []
+   p3 s1 st0 c8 bar 73 | T F6/4 C6/4 || R || slur-stop@1
+      W marks [] red []
+   p3 s1 st0 c9 bar 74 | T C6/4 Bb5/4 || R || slur-start@0 slur-stop@1
+      W marks [] red []
+
+#13 U Flutes 74:slur-start #0@0.0/hidden 74:slur-stop #0@1.0/hidden
+   p3 s1 st0 c8 bar 73 | T F6/4 C6/4 || R || slur-stop@1
+      W marks [] red []
+   p3 s1 st0 c9 bar 74 | T C6/4 Bb5/4 || R || slur-start@0 slur-stop@1
+      W marks [] red []
+   p3 s1 st0 c10 bar 75 | T R || None
+      W marks [] red []
+
+#14 U Clarinets 67:slur-start #0@0.0/hidden 68:slur-through #0@0.0/hidden 69:slur-stop #0@1.0/hidden
+   p3 s1 st1 c1 bar 66 | T R || None
+      W marks [] red []
+   p3 s1 st1 c2 bar 67 | T C5/4 F5/4 || R || p@0 slur-start@0
+      W marks ['p'] red []
+   p3 s1 st1 c3 bar 68 | T E5/4 F5/4 || R || slur-through@0
+      W marks [] red []
+   p3 s1 st1 c4 bar 69 | T G5/4 D5/4 || R || slur-stop@1
+      W marks [] red []
+   p3 s1 st1 c5 bar 70 | T D5/4 C5/4 || R || slur-start@0 slur-stop@1
+      W marks ['slur-start', 'slur-stop'] red []
+
+#15 U Bassoons 67:slur-start #0@0.0/marked 68:slur-stop #0@0.0/hidden
+   p3 s1 st2 c1 bar 66 | T R || None
+      W marks [] red []
+   p3 s1 st2 c2 bar 67 | T G3+Bb3/2 || p@0 slur2-start@0
+      W marks ['p', 'slur?'] red ['arc: tie or slur unread']
+   p3 s1 st2 c3 bar 68 | T F3+Ab3/2 || slur2-stop@0
+      W marks [] red []
+   p3 s1 st2 c4 bar 69 | T Bb2+F3/2 || slur2-start@0
+      W marks ['slur-start', 'slur-start'] red []
+
+#16 U Bassoons 67:slur-start #1@0.0/marked 68:slur-stop #1@0.0/hidden
+   p3 s1 st2 c1 bar 66 | T R || None
+      W marks [] red []
+   p3 s1 st2 c2 bar 67 | T G3+Bb3/2 || p@0 slur2-start@0
+      W marks ['p', 'slur?'] red ['arc: tie or slur unread']
+   p3 s1 st2 c3 bar 68 | T F3+Ab3/2 || slur2-stop@0
+      W marks [] red []
+   p3 s1 st2 c4 bar 69 | T Bb2+F3/2 || slur2-start@0
+      W marks ['slur-start', 'slur-start'] red []
+
+#17 U Violin I 66:slur-start #0@0.0/hidden 66:slur-stop #0@1.0/hidden
+   p3 s1 st4 c0 bar 65 | T F5/4 C5/4 || slur-stop@1
+      W marks [] red []
+   p3 s1 st4 c1 bar 66 | T C5/4 Bb4/4 || slur-start@0 slur-stop@1
+      W marks [] red []
+   p3 s1 st4 c2 bar 67 | T R || None
+      W marks [] red []
+
+#18 U Violin I 75:slur-start #0@0.0/hidden 76:slur-stop #0@1.0/hidden
+   p3 s1 st4 c9 bar 74 | T C5/4 Bb4/4 || slur-start@0 slur-stop@1
+      W marks ['slur-start', 'slur-stop'] red []
+   p3 s1 st4 c10 bar 75 | T Bb4/4 C5/4 || slur-start@0
+      W marks ['staccato'] red []
+   p3 s1 st4 c11 bar 76 | T Db5/4 C5/4 || slur-stop@1
+      W marks [] red []
+   p3 s1 st4 c12 bar 77 | T Bb4/4 C5/4 || slur-start@0
+      W marks ['slur-start'] red []
+
+#19 U Violin I 81:slur-start #0@0.0/hidden 82:slur-stop #0@1.0/hidden
+   p3 s1 st4 c15 bar 80 | T F5/4 Eb5/4 || slur-stop@1
+      W marks ['slur-stop'] red []
+   p3 s1 st4 c16 bar 81 | T Db5/4 Eb5/4 || slur-start@0
+      W marks [] red []
+   p3 s1 st4 c17 bar 82 | T Db5/4 C5/4 || slur-stop@1
+      W marks [] red []
+
+#20 U Violin II 73:slur-start #0@0.0/marked 74:slur-stop #0@0.0/hidden
+   p3 s1 st5 c7 bar 72 | T Ab4/2 || slur-stop@0
+      W marks ['slur-stop'] red []
+   p3 s1 st5 c8 bar 73 | T Ab4/2 || slur-start@0
+      W marks ['slur?'] red ['arc: tie or slur unread']
+   p3 s1 st5 c9 bar 74 | T G4/2 || slur-stop@0
+      W marks [] red []
+   p3 s1 st5 c10 bar 75 | T G4/2~ || None
+      W marks [] red []
+
+#21 U Violin II 77:slur-start #0@0.0/marked 78:slur-stop #0@0.0/hidden
+   p3 s1 st5 c11 bar 76 | T G4/2 || None
+      W marks [] red []
+   p3 s1 st5 c12 bar 77 | T G4/2 || slur-start@0
+      W marks ['slur?'] red ['arc: tie or slur unread']
+   p3 s1 st5 c13 bar 78 | T F4/2 || slur-stop@0
+      W marks [] red []
+   p3 s1 st5 c14 bar 79 | T Ab4/2 || slur-start@0
+      W marks ['slur-start'] red []
+
+#22 U Viola 78:slur-stop #0@0.0/hidden
+   p3 s1 st6 c12 bar 77 | T En4/2 || slur-start@0
+      W marks [] red []
+   p3 s1 st6 c13 bar 78 | T C4/2 || slur-stop@0
+      W marks [] red []
+   p3 s1 st6 c14 bar 79 | T F4/2 || slur-start@0
+      W marks ['slur-start'] red []
+
+cases 23 Counter({'U': 15, 'E': 8})

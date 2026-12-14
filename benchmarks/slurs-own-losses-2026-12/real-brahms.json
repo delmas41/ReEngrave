@@ -1,0 +1,13 @@
+[{"n":"B-Fl11-12","what":"Flute 11-12 two voices: 6 slurs printed (each voice 0.5->2, 2.5->12@0.5, 12@1->2.5), 1 written","where":[[1,0,0,[3,4]]]},
+{"n":"B-Bsn11-12","what":"Bassoon 11-12 two voices, 6 slurs printed, 2 written with wrong ends","where":[[1,0,3,[3,4]]]},
+{"n":"B-Cl10","what":"Clarinet 10->11 extra slur G4->G4 beside the tie","where":[[1,0,2,[2,3]]]},
+{"n":"B-Ob8","what":"Oboe 8 one slur over the bar, ties on chords; 3 slurs written","where":[[1,0,1,[0]]]},
+{"n":"B-VnII8","what":"Violin II 8 slur 0->1.25 below and trill slur @3 unwritten","where":[[1,0,10,[0]]]},
+{"n":"B-Vc8","what":"Cello 8 trill slur @3 unwritten","where":[[1,0,12,[0]]]},
+{"n":"B-VnI12","what":"Violin I 12 slur 1->2.5 over the tie 1->1.5 unwritten","where":[[1,0,9,[4]]]},
+{"n":"B-VnII12","what":"Violin II 12 slur 1->2.5 under the tie unwritten","where":[[1,0,10,[4]]]},
+{"n":"B-Fl18","what":"Flute 18 extra short slur 1.5->2","where":[[1,1,0,[3]]]},
+{"n":"B-VnI18","what":"Violin I 18 slur 1->2 over the tie 1->1.5 unwritten","where":[[1,1,8,[3]]]},
+{"n":"B-VnI22","what":"Violin I 22 slur 0->2.5 unwritten","where":[[1,1,8,[7]]]},
+{"n":"B-VnII18","what":"Violin II 18 duplicate slur 1->1.5 written","where":[[1,1,9,[3]]]},
+{"n":"B-Va16-18","what":"Viola 16 slur 1->2 (stacked over tie), 17@2.5->18@0.5 (stacked over tie F3), 18 slur 1->2 written 1->1.5","where":[[1,1,10,[1,2,3]]]}]
