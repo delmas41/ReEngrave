@@ -1,4 +1,5 @@
 # 2.511 -- the hollow-only second detector (OMR_SECOND_HOLLOW_DETECTOR) on Sean's bars. STOPPED.
+**CORRECTION (round 2): the round-1 lines "unwritten->right 0" and "9 second_only_hollow rows, 9 refused by ink" below are WRONG. The bar_truth table omits the unwritten->right column; counted from the compare rows the one-third arm has unwritten->right 2 chord members (Clarinets bar 55 Ab4, Trumpets bar 52 C5, plain, right) and the 9 second-only rows are 3 refused by ink, 4 narrowed, 2 owned by another staff. Verdict unchanged (STOPPED). Round-2 trace: `per_box_table.tsv`; the text is in the lane's final report.**
 Lane-written 2026-12-14. Tree 78b66c876. Pages: Litolff p2+p3 (context p1), Brahms p1 (context p0), `--from gather --cell-map master --tag 20261213-night`.
 Weights: oct = scale2110-OLD896 (2.114's), third = 2509-third-s1-revB (pointed by a worktree-local symlink at the flag's DEFAULT_WEIGHTS path; no code changed).
 ## Cause / lesson

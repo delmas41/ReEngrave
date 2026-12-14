@@ -1,0 +1,115 @@
+{
+ "oct": [
+  {
+   "note_rg": "glyph/2/1/1/14/3",
+   "rule": "folded_head_pitch_disagrees",
+   "quantity": "pitch",
+   "chosen": "G5",
+   "written": "G5",
+   "second_hits": [
+    [
+     "glyph/2/1/1/14/3",
+     "agrees"
+    ]
+   ],
+   "cands": [
+    [
+     "glyph/2/1/1/14/3",
+     "G5",
+     0.447
+    ],
+    [
+     "glyph/2/1/1/14/5",
+     "F5",
+     0.05
+    ]
+   ],
+   "truth_bar": [
+    "F5",
+    "G5"
+   ],
+   "cell": [
+    2,
+    1,
+    1,
+    14
+   ]
+  }
+ ],
+ "third2-litolff": [
+  {
+   "note_rg": "glyph/2/1/1/14/3",
+   "rule": "folded_head_pitch_disagrees",
+   "quantity": "pitch",
+   "chosen": "G5",
+   "written": "G5",
+   "second_hits": [
+    [
+     "glyph/2/1/1/14/3",
+     "agrees"
+    ]
+   ],
+   "cands": [
+    [
+     "glyph/2/1/1/14/3",
+     "G5",
+     0.447
+    ],
+    [
+     "glyph/2/1/1/14/5",
+     "F5",
+     0.05
+    ]
+   ],
+   "truth_bar": [
+    "F5",
+    "G5"
+   ],
+   "cell": [
+    2,
+    1,
+    1,
+    14
+   ]
+  },
+  {
+   "note_rg": "glyph/3/0/2/0/9",
+   "rule": "folded_head_pitch_disagrees",
+   "quantity": "pitch",
+   "chosen": "F4",
+   "written": "F4",
+   "second_hits": [
+    [
+     "glyph/3/0/2/0/9",
+     "agrees"
+    ],
+    [
+     "glyph/3/0/2/0/12",
+     "second_only"
+    ]
+   ],
+   "cands": [
+    [
+     "glyph/3/0/2/0/9",
+     "F4",
+     0.336
+    ],
+    [
+     "glyph/3/0/2/0/12",
+     "E4",
+     0.255
+    ]
+   ],
+   "truth_bar": [
+    "E4",
+    "G4"
+   ],
+   "cell": [
+    3,
+    0,
+    2,
+    0
+   ]
+  }
+ ]
+}

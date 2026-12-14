@@ -1,0 +1,1223 @@
+[
+ {
+  "truth": "Bassoons bar 24 F2",
+  "cell": [
+   2,
+   0,
+   3,
+   7
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 24 F2",
+  "cell": [
+   2,
+   0,
+   3,
+   7
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": []
+ },
+ {
+  "truth": "Horns bar 23 D5",
+  "cell": [
+   2,
+   0,
+   4,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": []
+ },
+ {
+  "truth": "Horns bar 23 D5",
+  "cell": [
+   2,
+   0,
+   4,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": []
+ },
+ {
+  "truth": "Violin I bar 27 F4",
+  "cell": [
+   2,
+   0,
+   7,
+   10
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": [
+   {
+    "glyph": "glyph/2/0/7/10/3",
+    "dur_outcome": "abstained",
+    "dur_reason": "wide_box_unread",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     0.56,
+     0.37,
+     0.43
+    ],
+    "ink_reading": "light",
+    "box": "noteheadBlackOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Violin II bar 32 B3",
+  "cell": [
+   2,
+   0,
+   8,
+   15
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": [
+   {
+    "glyph": "glyph/2/0/8/15/2",
+    "dur_outcome": null,
+    "dur_reason": null,
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     null,
+     null,
+     null
+    ],
+    "ink_reading": "unread",
+    "box": "slur"
+   }
+  ]
+ },
+ {
+  "truth": "Flutes bar 44 C6",
+  "cell": [
+   2,
+   1,
+   0,
+   10
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/2/1/0/10/8",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.88,
+     0.88,
+     0.86
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadHalfOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Flutes bar 44 Eb6",
+  "cell": [
+   2,
+   1,
+   0,
+   10
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/2/1/0/10/9",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.82,
+     0.82,
+     0.74
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Flutes bar 45 Eb6",
+  "cell": [
+   2,
+   1,
+   0,
+   11
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 46 C6",
+  "cell": [
+   2,
+   1,
+   0,
+   12
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 46 Eb6",
+  "cell": [
+   2,
+   1,
+   0,
+   12
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 47 C6",
+  "cell": [
+   2,
+   1,
+   0,
+   13
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/2/1/0/13/7",
+    "dur_outcome": null,
+    "dur_reason": null,
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     null,
+     null,
+     null
+    ],
+    "ink_reading": "unread",
+    "box": "slur"
+   }
+  ]
+ },
+ {
+  "truth": "Flutes bar 47 Eb6",
+  "cell": [
+   2,
+   1,
+   0,
+   13
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 48 D6",
+  "cell": [
+   2,
+   1,
+   0,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 48 F6",
+  "cell": [
+   2,
+   1,
+   0,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Oboes bar 45 Eb5",
+  "cell": [
+   2,
+   1,
+   1,
+   11
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Oboes bar 48 F5",
+  "cell": [
+   2,
+   1,
+   1,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/2/1/1/14/5",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.82,
+     0.82,
+     0.48
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Clarinets bar 45 A4",
+  "cell": [
+   2,
+   1,
+   2,
+   11
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 47 A4",
+  "cell": [
+   2,
+   1,
+   2,
+   13
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 48 G4",
+  "cell": [
+   2,
+   1,
+   2,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 36 G4",
+  "cell": [
+   2,
+   1,
+   3,
+   2
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 48 B2",
+  "cell": [
+   2,
+   1,
+   3,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 48 D3",
+  "cell": [
+   2,
+   1,
+   3,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Horns bar 48 D5",
+  "cell": [
+   2,
+   1,
+   4,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/2/1/4/14/6",
+    "dur_outcome": "narrowed",
+    "dur_reason": "beams_ambiguous",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     0.9,
+     0.9,
+     null
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadBlackInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Violin I bar 36 D5",
+  "cell": [
+   2,
+   1,
+   7,
+   2
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": []
+ },
+ {
+  "truth": "Viola bar 45 Eb3",
+  "cell": [
+   2,
+   1,
+   9,
+   11
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Viola bar 46 Eb3",
+  "cell": [
+   2,
+   1,
+   9,
+   12
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Viola bar 47 Eb3",
+  "cell": [
+   2,
+   1,
+   9,
+   13
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Viola bar 48 D3",
+  "cell": [
+   2,
+   1,
+   9,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/2/1/9/14/11",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": "hollow",
+    "ink_centers": [
+     0.89,
+     0.89,
+     0.78
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadHalfOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Viola bar 48 F3",
+  "cell": [
+   2,
+   1,
+   9,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 49 F6",
+  "cell": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 50 F6",
+  "cell": [
+   3,
+   0,
+   0,
+   1
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 52 Eb6",
+  "cell": [
+   3,
+   0,
+   0,
+   3
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 54 Eb6",
+  "cell": [
+   3,
+   0,
+   0,
+   5
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Flutes bar 55 C6",
+  "cell": [
+   3,
+   0,
+   0,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/0/6/9",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.75,
+     0.75,
+     0.44
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfOnLine"
+   },
+   {
+    "glyph": "glyph/3/0/0/6/11",
+    "dur_outcome": null,
+    "dur_reason": null,
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     null,
+     null,
+     null
+    ],
+    "ink_reading": "unread",
+    "box": "slur"
+   }
+  ]
+ },
+ {
+  "truth": "Flutes bar 55 Eb6",
+  "cell": [
+   3,
+   0,
+   0,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Oboes bar 49 F5",
+  "cell": [
+   3,
+   0,
+   1,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/1/0/11",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.6,
+     0.58,
+     0.28
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Oboes bar 49 G5",
+  "cell": [
+   3,
+   0,
+   1,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/1/0/12",
+    "dur_outcome": "abstained",
+    "dur_reason": "second_hollow_refuted_by_ink",
+    "dur_value": null,
+    "head_ink": "hollow",
+    "ink_centers": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Oboes bar 53 Gb5",
+  "cell": [
+   3,
+   0,
+   1,
+   4
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/1/4/6",
+    "dur_outcome": "abstained",
+    "dur_reason": "owned_by_another_staff",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     0.72,
+     0.72,
+     0.72
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   },
+   {
+    "glyph": "glyph/3/0/1/4/12",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": "hollow",
+    "ink_centers": [
+     0.38,
+     0.38,
+     0.38
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Oboes bar 54 Gb5",
+  "cell": [
+   3,
+   0,
+   1,
+   5
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/1/5/2",
+    "dur_outcome": "abstained",
+    "dur_reason": "owned_by_another_staff",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     0.86,
+     0.86,
+     0.86
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadBlackInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Oboes bar 55 Gb5",
+  "cell": [
+   3,
+   0,
+   1,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/1/6/2",
+    "dur_outcome": "abstained",
+    "dur_reason": "owned_by_another_staff",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     0.69,
+     0.69,
+     0.69
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Clarinets bar 49 E4",
+  "cell": [
+   3,
+   0,
+   2,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/2/0/12",
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.7,
+     0.62,
+     0.29
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Clarinets bar 49 G4",
+  "cell": [
+   3,
+   0,
+   2,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 50 E4",
+  "cell": [
+   3,
+   0,
+   2,
+   1
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 50 G4",
+  "cell": [
+   3,
+   0,
+   2,
+   1
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 53 F5",
+  "cell": [
+   3,
+   0,
+   2,
+   4
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "other chord",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 54 F5",
+  "cell": [
+   3,
+   0,
+   2,
+   5
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "other chord",
+  "cands": []
+ },
+ {
+  "truth": "Clarinets bar 55 Ab4",
+  "cell": [
+   3,
+   0,
+   2,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "other chord",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/2/6/8",
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.43,
+     0.4,
+     0.43
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Bassoons bar 49 D3",
+  "cell": [
+   3,
+   0,
+   3,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 50 B2",
+  "cell": [
+   3,
+   0,
+   3,
+   1
+  ],
+  "kind": "written as half",
+  "role": null,
+  "cands": [
+   {
+    "glyph": "glyph/3/0/3/1/4",
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_value": 3.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.75,
+     0.69,
+     0.54
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Bassoons bar 50 D3",
+  "cell": [
+   3,
+   0,
+   3,
+   1
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 52 A3",
+  "cell": [
+   3,
+   0,
+   3,
+   3
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/3/3/2",
+    "dur_outcome": null,
+    "dur_reason": null,
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     null,
+     null,
+     null
+    ],
+    "ink_reading": "unread",
+    "box": "dynamicF"
+   },
+   {
+    "glyph": "glyph/3/0/3/3/3",
+    "dur_outcome": null,
+    "dur_reason": null,
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     null,
+     null,
+     null
+    ],
+    "ink_reading": "unread",
+    "box": "dynamicF"
+   },
+   {
+    "glyph": "glyph/3/0/3/3/10",
+    "dur_outcome": null,
+    "dur_reason": null,
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     null,
+     null,
+     null
+    ],
+    "ink_reading": "unread",
+    "box": "dynamicF"
+   }
+  ]
+ },
+ {
+  "truth": "Bassoons bar 53 A3",
+  "cell": [
+   3,
+   0,
+   3,
+   4
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 54 A3",
+  "cell": [
+   3,
+   0,
+   3,
+   5
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 55 A3",
+  "cell": [
+   3,
+   0,
+   3,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Horns bar 50 D5",
+  "cell": [
+   3,
+   0,
+   4,
+   1
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Trumpets bar 52 C5",
+  "cell": [
+   3,
+   0,
+   5,
+   3
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "other chord",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/5/3/13",
+    "dur_outcome": "decided",
+    "dur_reason": "stem_value_follows",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.39,
+     0.39,
+     0.39
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Viola bar 49 F3",
+  "cell": [
+   3,
+   0,
+   9,
+   0
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/9/0/9",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": "hollow",
+    "ink_centers": [
+     0.77,
+     0.77,
+     0.53
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Viola bar 54 Gb3",
+  "cell": [
+   3,
+   0,
+   9,
+   5
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Viola bar 55 Gb3",
+  "cell": [
+   3,
+   0,
+   9,
+   6
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/0/9/6/1",
+    "dur_outcome": "abstained",
+    "dur_reason": "owned_by_another_staff",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadBlackOnLine"
+   },
+   {
+    "glyph": "glyph/3/0/9/6/3",
+    "dur_outcome": "abstained",
+    "dur_reason": "owned_by_another_staff",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadBlackOnLine"
+   },
+   {
+    "glyph": "glyph/3/0/9/6/4",
+    "dur_outcome": "abstained",
+    "dur_reason": "owned_by_another_staff",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "ink_reading": "filled",
+    "box": "noteheadBlackOnLine"
+   }
+  ]
+ },
+ {
+  "truth": "Bassoons bar 67 G3",
+  "cell": [
+   3,
+   1,
+   2,
+   2
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 77 E3",
+  "cell": [
+   3,
+   1,
+   2,
+   12
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 79 Db4",
+  "cell": [
+   3,
+   1,
+   2,
+   14
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": []
+ },
+ {
+  "truth": "Bassoons bar 82 Ab3",
+  "cell": [
+   3,
+   1,
+   2,
+   17
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-lower",
+  "cands": [
+   {
+    "glyph": "glyph/3/1/2/17/7",
+    "dur_outcome": "narrowed",
+    "dur_reason": "second_only_hollow",
+    "dur_value": null,
+    "head_ink": null,
+    "ink_centers": [
+     0.74,
+     0.74,
+     0.56
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Bassoons bar 82 C4",
+  "cell": [
+   3,
+   1,
+   2,
+   17
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "stacked-upper",
+  "cands": [
+   {
+    "glyph": "glyph/3/1/2/17/5",
+    "dur_outcome": "decided",
+    "dur_reason": "head_and_marks",
+    "dur_value": 2.0,
+    "head_ink": null,
+    "ink_centers": [
+     0.72,
+     0.72,
+     0.59
+    ],
+    "ink_reading": "light",
+    "box": "noteheadHalfInSpace"
+   }
+  ]
+ },
+ {
+  "truth": "Viola bar 77 E4",
+  "cell": [
+   3,
+   1,
+   6,
+   12
+  ],
+  "kind": "no note at that pitch+beat",
+  "role": "single",
+  "cands": []
+ }
+]
