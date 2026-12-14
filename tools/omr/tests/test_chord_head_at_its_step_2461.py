@@ -54,12 +54,13 @@ def _at(m, reads):
 
 
 def test_fixture_counts():
-    assert len(REAL) == 15 and len(NEVER) == 23
+    assert len(REAL) == 15 and len(NEVER) == 24
 
 
 def test_sharp_control_can_fail(monkeypatch):
     """The Brahms sharps ARE read as a chord head without the upright rule (the never-cases above can fail)."""
     monkeypatch.setattr(DHR, "_upright_through", lambda *a, **k: False)
+    monkeypatch.setattr(DHR, "STEP_THIN_STROKE_SPACES", 0.0)      # 2.469 r3: a sharp's thin strokes are not a head's free edge either
     for name in ("bra_sharp_p6_1_7_3", "bra_sharp_p11_1_1_7"):
         m, b = next(c for c in NEVER if c[0]["name"] == name)
         assert _at(m, _reads(m, b)), name
@@ -199,3 +200,14 @@ def test_half_white_control_can_fail(monkeypatch):
     assert not _at(m, _reads(m, b))
     monkeypatch.setattr(DHR, "STEP_HALF_WHITE_FROM_LINE_SPACES", 0.0)
     assert [r["step"] for r in _at(m, _reads(m, b))] == [1]
+
+
+def test_tie_end_and_stem_are_not_a_head_control_can_fail(monkeypatch):
+    """ROADMAP 2.469 r3 (real pixels, Sean's bar truth: Litolff p2 Hn 24 is one half note on the D line, unison, with ties above and
+    below): a tie's end touching the head's upper right and the up stem stand above the head; read as the free edge of a head, they
+    made an F a third above it (round 2's extra blue F5, then a slur written plain beside it). A head begins in ink as wide as half a
+    head; a stem, a slur's end or a line is thinner. With that width at nothing, the F IS read."""
+    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p2_hn24_arc_end_and_stem")
+    assert not _at(m, _reads(m, b))
+    monkeypatch.setattr(DHR, "STEP_THIN_STROKE_SPACES", 0.0)
+    assert [r["step"] for r in _at(m, _reads(m, b))] == [0]

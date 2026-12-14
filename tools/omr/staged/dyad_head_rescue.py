@@ -231,6 +231,8 @@ STEP_BARLINE_SPACES = 0.35
 STEP_SAME_SIDE_MIN_SPACES = 0.85
 #: the half of a read head away from its mate is ink (mean over its rows): under this it is paper
 STEP_FAR_HALF_MIN = 0.3
+# ROADMAP 2.469 r3: ink counts as a HEAD's only in a run across the row as wide as half a head (a stem, a slur's end or a line is thinner)
+STEP_THIN_STROKE_SPACES = 0.45
 #: an accidental's upright through a place: no wider than this (spaces), reaching this far (spaces) past the head's height each way
 #: (ours: Brahms p6/p11 sharps; a stack of chord heads is a head wide)
 STEP_UPRIGHT_MAX_SPACES = 0.35
@@ -273,6 +275,30 @@ def _ledger_run_sp(b: Any, y: float, x0: float, x1: float, sp: float, half_width
     return best
 
 
+def _wide_share(row: Any, sp: float) -> float:
+    """ROADMAP 2.469 r3: the share of a row of ink (`row` True where black) that lies in runs at least `STEP_THIN_STROKE_SPACES` wide: a head's
+    rim or body is that wide across a row; a stem beside it, a slur's end touching it or a staff line is a thin stroke and never the head's
+    (Litolff p2 Hn 24: a slur's end and the unison pair's up stem were read as a half note's upper edge, a head a third above it)."""
+    import numpy as np
+    r = np.asarray(row).astype(bool)
+    n = len(r)
+    if n == 0:
+        return 0.0
+    need = max(2, int(round(STEP_THIN_STROKE_SPACES * sp)))
+    tot, i = 0, 0
+    while i < n:
+        if not r[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and r[j]:
+            j += 1
+        if j - i >= need:
+            tot += j - i
+        i = j
+    return tot / float(n)
+
+
 def _own_far_edge(b: Any, x0: int, x1: int, ys: float, d: int, sp: float, rungs: Sequence[float]) -> Optional[float]:
     """ROADMAP 2.469: the head's FREE edge -- the edge AWAY from its mate (`d` = +1 the head stands below its mate, -1 above), the
     one edge of a touching chord member no other head shares. Rows are walked from the step `ys` outward across the head's columns
@@ -294,7 +320,9 @@ def _own_far_edge(b: Any, x0: int, x1: int, ys: float, d: int, sp: float, rungs:
         if not (0 <= yy < H):
             return None
         near = [r for r in rungs if abs(yy - r) <= sp / 6.0]
-        share = float((np.asarray(b[yy, x0:x1]) == 0).mean())
+        row_ink = np.asarray(b[yy, x0:x1]) == 0
+        # the head BEGINS in a row of ink as wide as half a head; once begun its narrowing rim (the apex) still counts
+        share = float(row_ink.mean()) if last_ink is not None else _wide_share(row_ink, sp)
         if near:
             if last_ink is not None and on_line is None:
                 on_line = float(near[0])
