@@ -208,11 +208,13 @@ def mouth_two_arms(mask: np.ndarray, kind: str) -> float:
 #: isolated, are refused at rms 0.104-0.159 sp (limit 0.10) while their outline is straight to 0.013-0.022 sp once the worst 15% of columns
 #: are set aside -- and the reach passes cannot read them because closing the 0.5 sp gap glues each to the hairpin beside it (`<>`), so
 #: the pair is neither straight nor a hairpin. With this on, the plain pass accepts an outline that is straight after the same trim the reach
-#: passes use (`robust_outline_rms`), for a find at least a letter wide (`REACH_MIN_W_SP`) whose arms converge.
-#: NEVER: a slur (it bows in EVERY column: trimmed, it stays 0.27-0.88 sp, 2.254), a beam or stem (not isolated), a letter (narrower than 1.6 sp).
+#: passes use (`robust_outline_rms`), for a find WIDER THAN AN ACCENT (3 sp, `hairpin_reach.ACCENT_MAX_W_SP`) whose arms converge.
+#: NEVER: a slur (it bows in EVERY column: trimmed, it stays 0.27-0.88 sp, 2.254), a beam or stem (not isolated), a letter or an accent (not
+#: wider than 3 sp: with the cut at 1.6 sp the flag added 8 accents on Brahms p5 and 3 letters of 'dim.' on p12 / p14 -- all 2.3 sp or less --
+#: and every one of the 10 hairpins it reads on Brahms p1 is 3.3 sp or wider).
 #: CONVENTION ASSUMED: a printed hairpin's arms are straight lines meeting at the apex. WHAT WOULD FALSIFY IT: a mark that is not a hairpin
 #: filed by the trimmed test on the print (an accent, a letter's serif, a flag). NOT CONFIRMED beyond Brahms p1.
-STRAIGHT_ARMS_MIN_W_SP = 1.6
+STRAIGHT_ARMS_MIN_W_SP = 3.0
 
 
 def _band_bounds(staves: list[dict], i: int) -> tuple[int, int]:
@@ -325,7 +327,7 @@ def _search_bands(iso_ink: np.ndarray, search: np.ndarray, staves: list[dict], *
             if m["open_spaces"] < MIN_OPEN_SPACES:
                 continue
             if m["outline_rms_spaces"] > MAX_OUTLINE_RMS_SPACES:
-                if not reach and not (straight_arms and w >= STRAIGHT_ARMS_MIN_W_SP * sp and converges(m)):
+                if not reach and not (straight_arms and w > STRAIGHT_ARMS_MIN_W_SP * sp and converges(m)):
                     continue
                 r = robust_outline_rms(mask, sp)
                 if r is None or r > MAX_OUTLINE_RMS_SPACES:
