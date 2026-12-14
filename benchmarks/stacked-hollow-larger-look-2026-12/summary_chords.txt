@@ -1,0 +1,7 @@
+COLX mode C16; chords with cell 77 of 77; with a column 61
+C16 both 27 | one 30 | none 20 | completed vs C16 0 | lost vs C16 0 | upper centre (sp, vs head row) all-both n=27 median -0.21 ; completed n=0 median -, within 0.25: 0 | off-row hollow boxes in 77 chord cells: 15
+V16 both 27 | one 28 | none 22 | completed vs C16 1 | lost vs C16 1 | upper centre (sp, vs head row) all-both n=27 median -0.21 ; completed n=1 median -0.56, within 0.25: 0 | off-row hollow boxes in 77 chord cells: 15
+V20 both 10 | one 37 | none 30 | completed vs C16 2 | lost vs C16 19 | upper centre (sp, vs head row) all-both n=10 median -0.17 ; completed n=2 median -0.22, within 0.25: 2 | off-row hollow boxes in 77 chord cells: 8
+V24 both 9 | one 24 | none 44 | completed vs C16 4 | lost vs C16 22 | upper centre (sp, vs head row) all-both n=9 median -0.18 ; completed n=4 median -0.21, within 0.25: 3 | off-row hollow boxes in 77 chord cells: 11
+V32 both 1 | one 5 | none 71 | completed vs C16 0 | lost vs C16 26 | upper centre (sp, vs head row) all-both n=1 median -0.04 ; completed n=0 median -, within 0.25: 0 | off-row hollow boxes in 77 chord cells: 5
+night(ON) cross-tab (both boxed): RIGHT: C16=13/38 V16=13/38 V20=7/38 V24=4/38 V32=0/38 ; WRONG: C16=14/39 V16=14/39 V20=3/39 V24=5/39 V32=1/39

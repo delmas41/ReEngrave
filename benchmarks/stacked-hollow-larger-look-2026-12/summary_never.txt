@@ -1,0 +1,12 @@
+hollow: candidates 5, used 5
+  C16 kept 5 dropped 0 moved>0.25sp 0 (of 5)
+  V16 kept 4 dropped 1 moved>0.25sp 0 (of 5)
+  V20 kept 4 dropped 1 moved>0.25sp 0 (of 5)
+  V24 kept 3 dropped 2 moved>0.25sp 0 (of 5)
+  V32 kept 0 dropped 5 moved>0.25sp 0 (of 5)
+black: candidates 10, used 10
+  C16 kept 10 dropped 0 moved>0.25sp 0 (of 10)
+  V16 kept 8 dropped 1 moved>0.25sp 1 (of 10)
+  V20 kept 9 dropped 0 moved>0.25sp 1 (of 10)
+  V24 kept 9 dropped 0 moved>0.25sp 1 (of 10)
+  V32 kept 9 dropped 1 moved>0.25sp 0 (of 10)
