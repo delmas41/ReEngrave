@@ -195,6 +195,9 @@ class _Bar:
     #: ROADMAP 2.345. The 2.333 spot words (`SX.DROPPED_HEAD_SPOT_WORD`) of a decided whole-bar rest bar: that bar's rest is built from the meter
     #: alone (`_lily_measure_rest`), so the words an unwritten head filed on it cannot ride the event and are carried here.
     spot_words: Tuple[str, ...] = ()
+    #: ROADMAP 2.481. True on a run's first bar when its header clef rests on no clef mark read (`SX.header_clef_guessed_at`):
+    #: the `\\clef` written there is blue, and a blue "clef" stands over the bar on every line the guess governs.
+    clef_guess: bool = False
 
 
 def _lily_gap_text(gap_units: int, divisions: int,
@@ -822,6 +825,9 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     % (run.page, run.system, run.staff, len(bars) - _run_first_bar, run.n_measures))
             bars[_run_first_bar + meter_unread_cell].meter_unread = True
             counters["meters_not_read"] += 1
+        if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
+            # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
+            bars[_run_first_bar].clef_guess = True
     SX.one_chord.bar_declines(False)
     return bars, lane0, lane1
 
@@ -1217,9 +1223,15 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
             # the next REAL bar's directive change is computed against
             # whatever the LAST REAL bar left standing.
             if bar.clef != prev_clef:
+                if bar.clef_guess:
+                    lines.append(f'{indent}  \\once \\override Staff.Clef.color = #guessedColor')
                 lines.append(f'{indent}  \\clef '
                             f'{_legacy._clef_to_lily(bar.clef or "treble")}')
                 prev_clef = bar.clef
+            if bar.clef_guess:
+                # ROADMAP 2.481: said on every line the guessed clef governs, written anew or carried
+                lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "clef" }}')
+                counters["clef_guess_marks"] += 1
             if bar.key != prev_key:
                 lines.append(f'{indent}  \\key '
                             f'{_legacy._lily_key_name(bar.key or {})} \\major')
@@ -1301,7 +1313,8 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
 
     n_guessed = int(counters.get("guessed_notes", 0)
                     + counters.get("guessed_rests", 0)
-                    + counters.get("guessed_dynamics", 0))
+                    + counters.get("guessed_dynamics", 0)
+                    + counters.get("clef_guess_marks", 0))     # ROADMAP 2.481: a guessed clef is a blue symbol too
     lines = [f'\\version "{version}"', ""]
     if n_guessed:
         lines += [f"guessedColor = #{SX.GUESS_COLOR_LILY}", ""]

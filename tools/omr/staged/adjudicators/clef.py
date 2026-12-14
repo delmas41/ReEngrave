@@ -176,6 +176,40 @@ OFF_STAFF_REASON = "clef_box_off_the_staff"
 W_KEYSIG_FIT = 1.5
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.481 (flag `OMR_CLEF_UNSEEN_GUESS`, default OFF) -- A CLEF NOBODY SAW IS A GUESS.
+#
+# Sean 2026-12-13, asked whether a clef taken only from the instrument's name should be written blue instead of plain:
+# *"Clef blue from instrument name"* (page-facts s2). In a musician's words: a clef is READ only where a clef mark was
+# read on this staff's line. The instrument's usual clef and a key-signature fit are priors: they may choose among the
+# clefs a mark offers and may confirm a mark; ALONE they make a GUESS -- the same clef, written, flagged blue with its
+# candidates. Ours, one level up and not yet put to him: a key-signature fit alone, or the two together, is the same.
+# NEVER a change in which clef is chosen, its margin or its candidates; NEVER a clef a mark supports (a weak mark plus
+# the instrument is still a reading -- the boundary: any term below that is not a prior, even a C-clef mark whose
+# line the instrument named, keeps the verdict as it was).
+#
+# WHY A PRIOR COULD DECIDE ALONE: `W_INSTRUMENT` (1.0) equals `MARGIN_FLOOR` (1.0), so a lone instrument term against
+# no rival clears the floor by exactly its weight (A-CLEF-6 meant the floor to stop a lone reading, not a prior). When
+# this file was written (2026-09-07) the instrument abstained on 22 of 22 and 27 of 27 scanned staves, so the term
+# almost never spoke; once identity began deciding, the prior began deciding staves the page reader had missed.
+# ─────────────────────────────────────────────────────────────────────────────
+CLEF_UNSEEN_ENV = "OMR_CLEF_UNSEEN_GUESS"
+#: The reason word a DECIDED clef carries when it rests on priors only; EXPORT writes it blue (`staged.export`).
+CLEF_UNSEEN_REASON = "no_clef_mark_read"
+#: The term names that are priors, never a reading of ink on this staff.
+PRIOR_TERMS = ("instrument", "keysig_slot_fit")
+
+
+def clef_unseen_guess_on() -> bool:
+    return os.environ.get(CLEF_UNSEEN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def rests_on_priors_only(terms: Sequence[Term]) -> bool:
+    """True where every term behind a clef is a prior (the instrument's usual clef, a key-signature fit) -- no clef
+    mark, no carried reading, no supplied sheet. An empty list is not "priors only": nothing stands behind it."""
+    return bool(terms) and all(t.name in PRIOR_TERMS for t in terms)
+
+
 def _clef_of(glyph_name: str) -> Optional[str]:
     """⚠️ A CLASS NAME CANNOT NAME A C CLEF. Every C clef returns None, on
     purpose -- `clefC` AND the fine `clefCAlto` / `clefCTenor`.
@@ -756,7 +790,7 @@ def _worst_case_margin(candidates: Dict[str, List[Term]],
            Q.NOTEHEAD_STAFF_POSITION, Q.INSTRUMENT, Q.KEYSIG_CLEF_FIT,
            Q.CLAIMED_AREA),       # ROADMAP 2.324: the page-wide pass's header reads
     reasons=("scored", "no_candidates", "margin_below_floor",
-             "all_candidates_excluded"),
+             "all_candidates_excluded", CLEF_UNSEEN_REASON),
     mode=Mode.COMPETITIVE,
     margin_floor=MARGIN_FLOOR,
     # ⚠️ A QUALITY hold-out, NOT a circularity one, and kept separate on
@@ -941,5 +975,11 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
         # staff's clef did NOT let vote, not only the ones that mattered to
         # the final margin.
         detail[OFF_STAFF_REASON] = discounted
+    if clef_unseen_guess_on() and rests_on_priors_only(candidates.get(top_name, ())):
+        # ROADMAP 2.481: same value, margin and candidates; only how sure it is said to be changes. The word is spelled
+        # here (== CLEF_UNSEEN_REASON, pinned by its test) so `brakes`' vocabulary check can read every reason statically.
+        detail["clef_rests_on"] = sorted({t.name for t in candidates[top_name]})
+        return Ruling(value=top_name, reason="no_clef_mark_read", margin=margin, used=used,
+                      candidates=cands, detail=detail)
     return Ruling(value=top_name, reason="scored", margin=margin, used=used,
                   candidates=cands, detail=detail)
