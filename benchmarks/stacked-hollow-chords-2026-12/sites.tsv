@@ -1,0 +1,443 @@
+who	page	system	staff	family	x	y0	y1	interval	n_heads	shape	boxing	n_boxes_near	refused	written	written_vs_ink	truth_check	how
+lit	1	0	3	bassoon	1617	1606	1626	second	2	half	other	2		C4	inconsistent		lenses
+lit	1	0	3	bassoon	2494	1617	1637	fourth	2	half	one_per_head	1		C4	inconsistent		lenses
+lit	1	0	7	violin1	2184	2386	2406	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	1	0	11	?	1299	3112	3132	third	2	half	one_per_head	1		D3	inconsistent		lenses
+lit	2	0	2	clarinet	898	701	721	third	2	half	one_per_head	1		G14	inconsistent	no_such_chord_in_truth	lenses
+lit	2	0	2	clarinet	1247	708	728	third	2	half	one_per_head	1		G4	inconsistent	no_such_chord_in_truth	lenses
+lit	2	0	4	horn	1321	1016	1036	third	2	half	twin_refused	2	notehead_is_a_duplicate_box	D5	inconsistent	no_such_chord_in_truth	lenses
+lit	2	0	5	trumpet	667	1159	1179	third	2	half	twin_refused	3	stacked_head_duplicate	G4	inconsistent	no_such_chord_in_truth	lenses
+lit	2	1	0	flute	2106	2082	2119	third	2	half	one_per_head	2		E-16 B-15	inconsistent	written_differs_from_truth	lenses
+lit	2	1	1	oboe	2234	2255	2292	third	2	half	twin_refused	5	notehead_is_a_duplicate_box;stacked_head_duplicate	E-15 G5	inconsistent	written_matches_truth	lenses
+lit	2	1	1	oboe	2358	2255	2292	third	2	half	other	3		E-15 G5	inconsistent	written_matches_truth	lenses
+lit	2	1	2	clarinet	1973	2441	2477	third	2	half	one_per_head	2		F4 A4	consistent	written_matches_truth	lenses
+lit	2	1	2	clarinet	2111	2441	2477	third	2	half	one_per_head	2		B-14 F4	inconsistent	written_differs_from_truth	lenses
+lit	2	1	2	clarinet	2224	2442	2492	third	3	half	across_both	3	other:taller_than_a_head	F4 A4	partner_not_written	written_matches_truth	lenses
+lit	2	1	2	clarinet	2357	2443	2479	third	2	half	no_box	1		F4	partner_not_written	written_differs_from_truth	lenses
+lit	2	1	2	clarinet	2493	2468	2488	fourth	2	half	one_per_head	2		E4	inconsistent	written_differs_from_truth	lenses
+lit	2	1	3	bassoon	1975	2573	2608	third	2	half	twin_refused	4	stacked_head_duplicate	E-13 C3	inconsistent	written_matches_truth	lenses
+lit	2	1	3	bassoon	2115	2572	2608	third	2	half	one_per_head	2		E-13 C3	inconsistent	written_matches_truth	lenses
+lit	2	1	3	bassoon	2228	2574	2610	third	2	half	one_per_head	3	other:taller_than_a_head	E-13 C3	inconsistent	written_matches_truth	lenses
+lit	2	1	3	bassoon	2358	2575	2611	third	2	half	twin_refused	4	notehead_is_a_duplicate_box	E-13 C3	inconsistent	written_matches_truth	lenses
+lit	2	1	3	bassoon	2477	2576	2629	third	3	half	across_both	2	notehead_is_a_duplicate_box	C3	partner_not_written	written_differs_from_truth	lenses
+lit	2	1	4	horn	1975	2704	2740	third	2	half	one_per_head	2		C5 E5	consistent	written_matches_truth	lenses
+lit	2	1	4	horn	2111	2704	2740	third	2	half	one_per_head	2		C5 E5	consistent	written_matches_truth	lenses
+lit	2	1	4	horn	2232	2706	2741	third	2	half	one_per_head	3	other:taller_than_a_head	C5 E5	consistent	written_matches_truth	lenses
+lit	2	1	4	horn	2356	2707	2743	third	2	half	one_per_head	2		C5 E5	consistent	written_matches_truth	lenses
+lit	2	1	4	horn	2480	2708	2743	third	2	half	other	3		E5	partner_not_written	written_differs_from_truth	lenses
+lit	2	1	7	violin1	796	3114	3134	third	2	half	one_per_head	1		E-15	inconsistent	no_such_chord_in_truth	lenses
+lit	3	0	0	flute	1193	392	430	third	2	half	other	3		E-16 B-15 D6	inconsistent	written_differs_from_truth	lenses
+lit	3	0	1	oboe	1379	576	613	third	2	half	one_per_head	2		E-15 G5	inconsistent	written_matches_truth	lenses
+lit	3	0	2	clarinet	527	758	795	third	2	half	one_per_head	2		F4 A4	consistent	written_differs_from_truth	lenses
+lit	3	0	3	bassoon	523	884	924	second	3	half	across_both	2		E-13 B2	partner_not_written	written_differs_from_truth	lenses
+lit	3	0	3	bassoon	1198	863	900	third	2	half	no_box	2		E-13	partner_not_written	written_differs_from_truth	lenses
+lit	3	0	3	bassoon	1377	855	899	fourth	2	half	one_per_head	2		E-13 A-13	consistent	written_matches_truth	lenses
+lit	3	0	3	bassoon	1551	878	898	second	2	half	twin_refused	2	stacked_head_duplicate	E-13	inconsistent	written_differs_from_truth	lenses
+lit	3	0	4	horn	515	1021	1057	third	2	half	one_per_head	2		D5 E5	inconsistent	written_matches_truth	lenses
+lit	3	0	4	horn	1032	1021	1056	third	2	half	twin_refused	3	notehead_is_a_duplicate_box	E-15 C5	inconsistent	written_matches_truth	lenses
+lit	3	0	4	horn	1203	1019	1057	third	2	half	one_per_head	3	other:taller_than_a_head	E-15 C5	inconsistent	written_matches_truth	lenses
+lit	3	0	4	horn	1378	1019	1054	third	2	half	one_per_head	2		E-15 C5	inconsistent	written_matches_truth	lenses
+lit	3	0	4	horn	1551	1020	1056	third	2	half	twin_refused	4	notehead_is_a_duplicate_box;stacked_head_duplicate	E-15 C5	inconsistent	written_matches_truth	lenses
+lit	3	0	4	horn	2522	1062	1082	third	2	half	one_per_head	1		G4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	0	9	viola	539	1878	1898	fourth	2	half	one_per_head	2		D3	inconsistent	written_differs_from_truth	lenses
+lit	3	0	9	viola	1208	1847	1885	third	2	half	one_per_head	2		E-13 G-13	consistent	written_matches_truth	lenses
+lit	3	0	9	viola	1552	1847	1882	third	2	half	no_box	1		E-13	partner_not_written	written_differs_from_truth	lenses
+lit	3	1	2	clarinet	1160	2637	2673	third	2	half	one_per_head	2		E-13 G3	inconsistent	written_matches_truth	lenses
+lit	3	1	2	clarinet	1649	2634	2669	third	2	half	across_both	3	other:taller_than_a_head	E-13 G3	inconsistent	written_matches_truth	lenses
+lit	3	1	2	clarinet	1755	2616	2653	third	2	half	one_per_head	2		B-13 G3	inconsistent	written_matches_truth	lenses
+lit	3	1	2	clarinet	1859	2632	2668	third	2	half	one_per_head	3	other:taller_than_a_head	E3 G3	consistent	written_matches_truth	lenses
+lit	3	1	2	clarinet	1960	2648	2684	third	2	half	twin_refused	3	stacked_head_duplicate	E-13 C3	inconsistent	written_matches_truth	lenses
+lit	3	1	2	clarinet	2093	2619	2659	fourth	2	half	one_per_head	2		A-13 F3	inconsistent	written_matches_truth	lenses
+lit	3	1	2	clarinet	2186	2624	2644	fourth	2	half	one_per_head	1		A-13	inconsistent	written_differs_from_truth	lenses
+lit	3	1	2	clarinet	2385	2632	2668	third	2	half	one_per_head	2		E-13 G3	inconsistent	written_matches_truth	lenses
+lit	3	1	3	bassoon	1004	2863	2883	third	2	half	one_per_head	1		G4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	3	bassoon	1161	2857	2877	third	2	half	one_per_head	1		G4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	3	bassoon	1492	2862	2882	third	2	half	twin_refused	3	notehead_is_a_duplicate_box	G4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	5	trumpet	1755	3200	3220	third	2	half	one_per_head	1		G4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	6	timpani	701	3328	3348	third	2	half	one_per_head	1		F4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	6	timpani	800	3326	3346	third	2	half	one_per_head	1		E-14	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	6	timpani	1654	3322	3342	third	2	half	one_per_head	1		E-14	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	6	timpani	1760	3321	3341	third	2	half	one_per_head	1		E-14	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	6	timpani	1859	3325	3345	third	2	half	twin_refused	2	notehead_is_a_duplicate_box	E4	inconsistent	no_such_chord_in_truth	lenses
+lit	3	1	7	violin1	2579	3495	3515	third	2	half	twin_refused	4	other:too_narrow;stacked_head_duplicate	A-13	inconsistent	no_such_chord_in_truth	lenses
+lit	4	0	2	clarinet	806	721	741	fourth	2	half	one_per_head	2		C5	inconsistent		lenses
+lit	4	0	2	clarinet	1187	700	760	third	3	half	no_box	1		F5	partner_not_written		lenses
+lit	4	0	2	clarinet	1359	698	718	third	3	half	one_per_head	1		F5	inconsistent		lenses
+lit	4	0	2	clarinet	1474	729	749	third	3	half	one_per_head	1		B-14	inconsistent		lenses
+lit	4	0	2	clarinet	1637	694	714	third	3	half	one_per_head	1		F5	inconsistent		lenses
+lit	4	0	2	clarinet	2085	715	743	second	2	half	no_box	1	other:claimed_by:page_claim		none_written		lenses
+lit	4	0	3	bassoon	2098	853	873	third	2	half	one_per_head	1		D3	inconsistent		lenses
+lit	4	0	4	horn	1071	1010	1049	fourth	2	half	no_box	1		C5	partner_not_written		lenses
+lit	4	0	6	timpani	2101	1342	1362	third	2	half	no_box	0			none_written		lenses
+lit	4	1	2	clarinet	1290	2466	2502	third	2	half	between_lines	2			none_written		lenses
+lit	4	1	3	bassoon	1075	2563	2583	fourth	2	half	no_box	1	other:on_a_dynamic_letter		none_written		lenses
+lit	4	1	3	bassoon	1075	2612	2647	third	2	half	no_box	3	other:clipped_fragment;other:too_narrow		none_written		lenses
+lit	4	1	3	bassoon	1720	2577	2614	third	2	half	no_box	0			none_written		lenses
+lit	4	1	3	bassoon	2183	2572	2592	third	2	half	no_box	3	other:claimed_by:clef;other:too_narrow		none_written		lenses
+lit	4	1	3	bassoon	2352	2582	2602	third	2	half	no_box	1	other:stem_end_ink_disagrees		none_written		lenses
+lit	4	1	7	violin1	1585	3124	3162	third	2	half	other	1		D5	partner_not_written		lenses
+lit	4	1	8	violin2	2514	3314	3334	third	2	half	one_per_head	1		E-14	inconsistent		lenses
+lit	5	0	0	flute	549	482	502	third	2	half	other	2		B-14	inconsistent		lenses
+lit	5	0	0	flute	1136	489	509	third	2	half	other	2		B-14	inconsistent		lenses
+lit	5	0	2	clarinet	2287	836	868	third	2	half	no_box	1		B-14	partner_not_written		lenses
+lit	5	0	3	bassoon	2077	993	1013	third	2	half	no_box	3	other:claimed_by:clef		none_written		lenses
+lit	5	0	4	horn	1133	1263	1283	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	5	0	4	horn	1427	1248	1268	third	2	half	one_per_head	2		G4	inconsistent		lenses
+lit	5	0	6	timpani	1190	1607	1627	third	2	half	one_per_head	2		D5	inconsistent		lenses
+lit	5	0	8	violin2	1605	1910	1930	third	2	half	one_per_head	1		B-12	inconsistent		lenses
+lit	5	0	8	violin2	2594	1878	1917	third	2	half	no_box	0			none_written		lenses
+lit	5	1	0	flute	697	2333	2353	third	2	half	one_per_head	2		D5	inconsistent		lenses
+lit	5	1	0	flute	984	2328	2348	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	5	1	0	flute	1863	2357	2377	third	3	half	no_box	1	other:stem_end_ink_disagrees		none_written		lenses
+lit	5	1	0	flute	1999	2357	2377	third	3	half	no_box	1			none_written		lenses
+lit	5	1	0	flute	2133	2356	2376	fourth	2	half	one_per_head	1		A4	inconsistent		lenses
+lit	5	1	1	oboe	550	2522	2542	third	2	half	one_per_head	1		F3	inconsistent		lenses
+lit	5	1	1	oboe	981	2514	2534	third	2	half	one_per_head	1		F3	inconsistent		lenses
+lit	5	1	1	oboe	1865	2529	2549	fourth	2	half	one_per_head	1		E3	inconsistent		lenses
+lit	5	1	2	clarinet	2563	2710	2730	third	2	half	one_per_head	3	other:claimed_by:page_claim	D15	inconsistent		lenses
+lit	5	1	4	horn	1300	3168	3188	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	5	1	4	horn	1440	3168	3188	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	5	1	5	trumpet	979	3342	3362	third	2	half	one_per_head	1		C4	inconsistent		lenses
+lit	5	1	6	timpani	557	3512	3532	third	2	half	one_per_head	1		D4	inconsistent		lenses
+lit	5	1	6	timpani	983	3511	3531	third	2	half	one_per_head	1		C4	inconsistent		lenses
+lit	5	1	6	timpani	2260	3524	3544	third	2	half	one_per_head	1		C4	inconsistent		lenses
+lit	6	0	1	oboe	1825	532	552	third	2	half	one_per_head	5	other:claimed_by:page_claim		none_written		lenses
+lit	6	0	2	clarinet	694	673	709	third	2	half	one_per_head	2		E5 G5	consistent		lenses
+lit	6	0	2	clarinet	848	686	721	third	2	half	twin_refused	3	stacked_head_duplicate	E5 C15	inconsistent		lenses
+lit	6	0	2	clarinet	1166	683	718	third	2	half	twin_refused	3	stacked_head_duplicate	E5 C15	inconsistent		lenses
+lit	6	0	2	clarinet	1964	693	729	third	2	half	twin_refused	2	stacked_head_duplicate	C5	partner_not_written		lenses
+lit	6	0	2	clarinet	2309	690	725	third	2	half	no_box	1		C5	partner_not_written		lenses
+lit	6	0	2	clarinet	2483	705	739	third	2	half	one_per_head	2		B-14 F14	inconsistent		lenses
+lit	6	0	3	bassoon	691	822	863	fourth	2	half	across_both	3		E-14 C4	inconsistent		lenses
+lit	6	0	3	bassoon	847	835	871	third	2	half	across_both	2		B3 D4	consistent		lenses
+lit	6	0	3	bassoon	1155	832	868	third	2	half	one_per_head	3	other:claimed_by:barline	B-13 D4	inconsistent		lenses
+lit	6	0	3	bassoon	1964	842	878	third	2	half	other	3		B-13 G3	inconsistent		lenses
+lit	6	0	3	bassoon	2305	839	874	third	2	half	no_box	1		B-13	partner_not_written		lenses
+lit	6	0	3	bassoon	2484	837	882	second	3	half	other	3		B-13 F13	partner_not_written		lenses
+lit	6	0	7	violin1	688	1452	1472	third	2	half	one_per_head	1		E-14	inconsistent		lenses
+lit	6	0	8	violin2	1905	1588	1608	third	2	half	no_box	1	other:claimed_by:clef		none_written		lenses
+lit	6	1	2	clarinet	522	2290	2326	third	2	half	across_both	2		A4 C5	consistent		lenses
+lit	6	1	2	clarinet	859	2325	2345	third	2	half	one_per_head	1		G14	inconsistent		lenses
+lit	6	1	2	clarinet	2455	2316	2336	third	3	half	one_per_head	2		G4	inconsistent		lenses
+lit	6	1	3	bassoon	694	2487	2507	second	2	half	one_per_head	1		G2	inconsistent		lenses
+lit	6	1	3	bassoon	1643	2473	2493	third	2	half	other	2		B-12	inconsistent		lenses
+lit	6	1	10	cello_bass	1808	3478	3498	third	2	half	one_per_head	1		B-12	inconsistent		lenses
+lit	6	1	3	bassoon	639	2432	2469	third	2	half	no_box	0			none_written		lenses
+lit	7	0	1	oboe	2217	576	596	third	2	half	one_per_head	1		F5	inconsistent		lenses
+lit	7	0	2	clarinet	685	711	746	third	2	half	across_both	2		A4 C5	consistent		lenses
+lit	7	0	2	clarinet	861	712	747	third	2	half	other	3		A4 C5	consistent		lenses
+lit	7	0	3	bassoon	568	860	880	third	2	half	no_box	0			none_written		lenses
+lit	7	0	3	bassoon	688	874	894	third	2	half	no_box	2	other:too_narrow		none_written		lenses
+lit	7	0	3	bassoon	1438	845	865	third	2	half	one_per_head	1		F13	inconsistent		lenses
+lit	7	0	7	violin1	2070	1446	1466	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	7	0	8	violin2	2572	1620	1640	third	2	half	one_per_head	2		G4	inconsistent		lenses
+lit	7	0	10	cello_bass	691	1849	1869	fourth	2	half	one_per_head	1		C3	inconsistent		lenses
+lit	7	0	10	cello_bass	864	1849	1869	third	2	half	one_per_head	1		C13	inconsistent		lenses
+lit	7	1	2	clarinet	1411	2389	2426	third	2	half	between_lines	2		C5	partner_not_written		lenses
+lit	7	1	2	clarinet	1711	2422	2442	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	7	1	2	clarinet	2087	2430	2450	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	7	1	2	clarinet	2468	2394	2435	fourth	2	half	one_per_head	3	other:taller_than_a_head	B-14 E5	inconsistent		lenses
+lit	7	1	3	bassoon	1707	2527	2561	third	2	half	other	2		B-13 C4	inconsistent		lenses
+lit	7	1	3	bassoon	1801	2512	2552	third	2	half	one_per_head	3	other:clipped_fragment	D-14 B-13	inconsistent		lenses
+lit	7	1	3	bassoon	2185	2512	2550	third	2	half	no_box	3	other:clipped_fragment		none_written		lenses
+lit	7	1	3	bassoon	2466	2540	2560	fourth	2	half	one_per_head	2		B-13	inconsistent		lenses
+lit	7	1	4	horn	1711	2698	2718	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	7	1	7	violin1	878	3117	3137	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	7	1	7	violin1	2272	3133	3153	third	2	half	one_per_head	2	other:claimed_by:accidental	D4	inconsistent		lenses
+lit	7	1	9	viola	2370	3438	3458	third	2	half	one_per_head	1		A-13	inconsistent		lenses
+lit	8	0	0	flute	956	393	413	second	2	half	other	2		C-16 B-15	inconsistent		lenses
+lit	8	0	2	clarinet	793	720	756	third	2	half	other	3		E-15 C5	inconsistent		lenses
+lit	8	0	2	clarinet	1926	713	745	third	2	half	across_both	3		C5 E5	consistent		lenses
+lit	8	0	3	bassoon	704	831	851	fourth	2	half	other	3	other:stem_end_ink_unladdered	E-14	inconsistent		lenses
+lit	8	0	3	bassoon	794	814	853	fourth	2	half	other	3		D-14 F4	inconsistent		lenses
+lit	8	0	3	bassoon	901	886	906	third	3	half	no_box	3	other:claimed_by:clef		none_written		lenses
+lit	8	0	3	bassoon	1135	829	869	fourth	2	half	other	4		A-14 F4	inconsistent		lenses
+lit	8	0	3	bassoon	1928	822	864	fourth	2	half	no_box	2		A4	partner_not_written		lenses
+lit	8	0	3	bassoon	2117	824	863	third	2	half	other	3		F4 A4	consistent		lenses
+lit	8	0	3	bassoon	2339	822	862	fourth	2	half	other	3		G4 A4	inconsistent		lenses
+lit	8	0	4	horn	710	1041	1061	third	2	half	twin_refused	2	notehead_is_a_duplicate_box	D5	inconsistent		lenses
+lit	8	0	7	violin1	1633	1535	1555	third	2	half	one_per_head	1		F3	inconsistent		lenses
+lit	8	0	7	violin1	2012	1551	1571	third	2	half	other	2		D3	inconsistent		lenses
+lit	8	0	7	violin1	2218	1552	1572	second	2	half	other	4		D3	inconsistent		lenses
+lit	8	1	0	flute	707	1880	1919	third	2	half	one_per_head	2		E-16 B5	inconsistent		lenses
+lit	8	1	0	flute	1754	1897	1917	second	2	half	one_per_head	2		A-15	inconsistent		lenses
+lit	8	1	0	flute	1862	1925	1945	third	2	half	one_per_head	1		F5	inconsistent		lenses
+lit	8	1	1	oboe	707	2105	2125	third	2	half	one_per_head	1		C5	inconsistent		lenses
+lit	8	1	1	oboe	853	2115	2135	fourth	2	half	one_per_head	1		A4	inconsistent		lenses
+lit	8	1	2	clarinet	711	2250	2270	third	2	half	other	2		C15	inconsistent		lenses
+lit	8	1	2	clarinet	784	2242	2262	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	8	1	2	clarinet	926	2257	2277	third	2	half	one_per_head	1		B4	inconsistent		lenses
+lit	8	1	2	clarinet	1003	2233	2278	fourth	2	half	one_per_head	2		B-14 E5	inconsistent		lenses
+lit	8	1	2	clarinet	1163	2233	2269	third	2	half	one_per_head	2		B-14 E5	inconsistent		lenses
+lit	8	1	2	clarinet	1333	2234	2278	fourth	2	half	one_per_head	2		B-14 E5	inconsistent		lenses
+lit	8	1	2	clarinet	1494	2233	2273	fourth	2	half	one_per_head	2		B-14 E5	inconsistent		lenses
+lit	8	1	2	clarinet	1732	2248	2268	third	2	half	no_box	1			none_written		lenses
+lit	8	1	2	clarinet	2183	2266	2286	third	2	half	twin_refused	2	notehead_is_a_duplicate_box	G4	inconsistent		lenses
+lit	8	1	2	clarinet	2333	2283	2303	third	2	half	twin_refused	2	notehead_is_a_duplicate_box	G4	inconsistent		lenses
+lit	8	1	3	bassoon	710	2424	2444	third	2	half	one_per_head	1		C3	inconsistent		lenses
+lit	8	1	3	bassoon	1165	2367	2387	third	2	half	one_per_head	1		B3	inconsistent		lenses
+lit	8	1	4	horn	2024	2567	2587	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	8	1	5	trumpet	785	2733	2753	third	2	half	other	2		D5	inconsistent		lenses
+lit	8	1	5	trumpet	916	2730	2767	third	2	half	no_box	1		D5	partner_not_written		lenses
+lit	8	1	6	timpani	714	2927	2947	third	2	half	one_per_head	1		B4	inconsistent		lenses
+lit	8	1	8	violin2	2077	3237	3257	third	2	half	one_per_head	2		A-13	inconsistent		lenses
+lit	8	1	9	viola	1086	3399	3419	third	2	half	one_per_head	1		B-12	inconsistent		lenses
+lit	8	1	9	viola	1252	3399	3419	third	2	half	one_per_head	1		B-12	inconsistent		lenses
+lit	8	1	9	viola	1424	3395	3415	third	2	half	other	3		C3	inconsistent		lenses
+lit	8	1	9	viola	1547	3409	3429	third	2	half	no_box	0			none_written		lenses
+lit	8	1	10	cello_bass	711	3548	3577	second	2	half	across_both	1		B-12	partner_not_written		lenses
+lit	8	1	10	cello_bass	1256	3550	3570	third	2	half	one_per_head	3	other:head_cut_piece	B2	inconsistent		lenses
+lit	8	1	10	cello_bass	2497	3546	3566	third	2	half	one_per_head	1		F3	inconsistent		lenses
+lit	9	0	0	flute	865	343	363	third	2	half	other	3			none_written		lenses
+lit	9	0	1	oboe	1132	561	581	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	9	0	2	clarinet	1710	728	763	third	2	half	one_per_head	2		F4 A4	consistent		lenses
+lit	9	0	2	clarinet	1827	729	765	third	2	half	one_per_head	3	other:taller_than_a_head	F4 A4	consistent		lenses
+lit	9	0	2	clarinet	2476	732	770	fourth	2	half	one_per_head	2		E4 A4	consistent		lenses
+lit	9	0	3	bassoon	2156	872	909	third	2	half	across_both	1		B-12	partner_not_written		lenses
+lit	9	0	7	violin1	1132	1401	1421	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	9	0	8	violin2	760	1548	1568	third	2	half	one_per_head	2		G4	inconsistent		lenses
+lit	9	1	0	flute	1388	2213	2233	fourth	2	half	one_per_head	1		F15	inconsistent		lenses
+lit	9	1	1	oboe	1997	2365	2385	fourth	2	half	one_per_head	2		F5	inconsistent		lenses
+lit	9	1	1	oboe	2161	2372	2392	fourth	2	half	one_per_head	2		E-15	inconsistent		lenses
+lit	9	1	1	oboe	2331	2359	2379	fourth	2	half	no_box	2	other:stem_end_ink_disagrees		none_written		lenses
+lit	9	1	2	clarinet	1388	2552	2572	third	2	half	one_per_head	1		G14	inconsistent		lenses
+lit	10	0	1	oboe	684	538	558	fourth	2	half	other	2		B5	inconsistent		lenses
+lit	10	0	1	oboe	1437	577	597	third	2	half	no_box	1			none_written		lenses
+lit	10	0	2	clarinet	684	733	753	third	2	half	one_per_head	1		C5	inconsistent		lenses
+lit	10	0	3	bassoon	1439	869	889	fourth	2	half	no_box	1			none_written		lenses
+lit	10	0	4	horn	1440	1025	1045	third	2	half	between_lines	2			none_written		lenses
+lit	10	0	7	violin1	1432	1419	1439	third	2	half	other	2		D5	inconsistent		lenses
+lit	10	0	8	violin2	1431	1594	1614	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	10	1	0	flute	790	2050	2086	third	2	half	other	2		E-16 C6	inconsistent		lenses
+lit	10	1	0	flute	1070	2032	2071	third	2	half	one_per_head	2		D6 F6	consistent		lenses
+lit	10	1	0	flute	1233	2032	2070	third	2	half	one_per_head	2		D6 F6	consistent		lenses
+lit	10	1	0	flute	1399	2035	2073	third	2	half	one_per_head	2		D6 F6	consistent		lenses
+lit	10	1	1	oboe	1390	2228	2259	second	2	half	no_box	3		G5	partner_not_written		lenses
+lit	10	1	2	clarinet	536	2405	2441	third	2	half	one_per_head	3	other:taller_than_a_head	F4 A4	consistent		lenses
+lit	10	1	2	clarinet	669	2405	2441	third	2	half	no_box	2	other:stem_end_ink_disagrees	A4	partner_not_written		lenses
+lit	10	1	2	clarinet	797	2404	2440	third	2	half	one_per_head	2		F4 A4	consistent		lenses
+lit	10	1	3	bassoon	537	2524	2561	third	2	half	one_per_head	2		E-13 C3	inconsistent		lenses
+lit	10	1	3	bassoon	668	2525	2561	third	2	half	no_box	1		C3	partner_not_written		lenses
+lit	10	1	3	bassoon	1061	2541	2574	third	2	half	other	2		B-12 D3	inconsistent		lenses
+lit	10	1	3	bassoon	1405	2528	2569	fourth	2	half	one_per_head	2		E-13 B-12	inconsistent		lenses
+lit	10	1	4	horn	532	2663	2699	third	2	half	one_per_head	2		C5 E5	consistent		lenses
+lit	10	1	4	horn	670	2663	2698	third	2	half	one_per_head	3	other:taller_than_a_head	C5 E5	consistent		lenses
+lit	10	1	4	horn	801	2663	2698	third	2	half	twin_refused	3	stacked_head_duplicate	C5 E5	consistent		lenses
+lit	10	1	4	horn	920	2663	2699	third	2	half	other	3		C5 E5	consistent		lenses
+lit	10	1	4	horn	1073	2662	2682	third	2	half	no_box	1			none_written		lenses
+lit	10	1	8	violin2	2074	3259	3291	third	2	half	no_box	1		F15	partner_not_written		lenses
+lit	10	1	9	viola	677	3469	3508	third	2	half	one_per_head	2		E-13 C3	inconsistent		lenses
+lit	10	1	9	viola	804	3469	3506	third	2	half	no_box	2	other:on_a_dynamic_letter	E-13	partner_not_written		lenses
+lit	10	1	9	viola	922	3470	3510	fourth	2	half	no_box	2	other:on_a_dynamic_letter	E-13	partner_not_written		lenses
+lit	10	1	9	viola	1242	3455	3475	fourth	2	half	one_per_head	2	other:stem_end_ink_unladdered	G3	inconsistent		lenses
+lit	10	1	9	viola	1402	3466	3486	third	2	half	no_box	1	other:stem_end_ink_unladdered		none_written		lenses
+lit	10	1	3	bassoon	798	2525	2561	third	2	half	other	3		E-13 C3	inconsistent		lenses
+lit	11	0	1	oboe	1416	580	616	third	2	half	no_box	0			none_written		lenses
+lit	11	0	1	oboe	1775	580	616	third	2	half	one_per_head	2		C5 E5	consistent		lenses
+lit	11	0	1	oboe	2406	581	617	third	2	half	other	2		D-15 C5	inconsistent		lenses
+lit	11	0	2	clarinet	564	720	740	third	2	half	no_box	2	other:claimed_by:clef		none_written		lenses
+lit	11	0	2	clarinet	720	735	755	third	2	half	other	2		C4	inconsistent		lenses
+lit	11	0	2	clarinet	1417	711	731	third	2	half	one_per_head	2		E-14	inconsistent		lenses
+lit	11	0	2	clarinet	1522	710	747	third	2	half	twin_refused	3	stacked_head_duplicate	D4 F4	consistent		lenses
+lit	11	0	2	clarinet	1765	726	746	third	3	half	one_per_head	2	other:tremolo_slash_crosses_stem	C4	inconsistent		lenses
+lit	11	0	2	clarinet	1887	727	763	third	2	half	twin_refused	3	stacked_head_duplicate	E3 G3	consistent		lenses
+lit	11	0	2	clarinet	2286	744	779	third	2	half	across_both	1		D3	partner_not_written		lenses
+lit	11	0	2	clarinet	2404	710	746	third	2	half	other	3		D4 F4 G4	inconsistent		lenses
+lit	11	0	6	timpani	1311	1356	1376	third	2	half	one_per_head	1		E4	inconsistent		lenses
+lit	11	1	1	oboe	539	2059	2079	third	2	half	one_per_head	1		B-14	inconsistent		lenses
+lit	11	1	1	oboe	686	2035	2071	third	2	half	no_box	1		E5	partner_not_written		lenses
+lit	11	1	3	bassoon	702	2363	2383	fourth	2	half	no_box	1			none_written		lenses
+lit	11	1	3	bassoon	736	2362	2399	third	2	half	no_box	0			none_written		lenses
+lit	11	1	3	bassoon	901	2363	2399	third	2	half	across_both	2		E3 G3	consistent		lenses
+lit	11	1	3	bassoon	1010	2378	2413	third	2	half	one_per_head	2		C3 E3	consistent		lenses
+lit	11	1	3	bassoon	1278	2354	2374	third	2	half	twin_refused	2	stacked_head_duplicate	B-13	inconsistent		lenses
+lit	11	1	3	bassoon	1417	2370	2390	second	2	half	no_box	2	other:stem_end_ink_disagrees		none_written		lenses
+lit	11	1	3	bassoon	1521	2361	2399	second	3	half	across_both	7	notehead_is_a_duplicate_box;other:claimed_by:page_claim;other:too_narrow		none_written		lenses
+lit	11	1	3	bassoon	2157	2400	2420	third	3	half	one_per_head	1		B-12	inconsistent		lenses
+lit	11	1	3	bassoon	2559	2387	2407	third	2	half	no_box	0			none_written		lenses
+lit	11	1	6	timpani	761	2885	2905	third	2	half	no_box	0			none_written		lenses
+lit	11	1	7	violin1	790	3050	3070	third	2	half	one_per_head	1		B-14	inconsistent		lenses
+lit	11	1	8	violin2	899	3189	3209	third	2	half	one_per_head	1		F4	inconsistent		lenses
+lit	11	1	8	violin2	1003	3180	3209	second	2	half	other	1		E-14	partner_not_written		lenses
+lit	11	1	8	violin2	1416	3181	3201	third	2	half	one_per_head	1		F14	inconsistent		lenses
+lit	11	1	8	violin2	1531	3181	3201	third	2	half	one_per_head	1		F14	inconsistent		lenses
+lit	11	1	9	viola	1777	3348	3409	second	4	half	no_box	1	other:claimed_by:clef		none_written		lenses
+lit	12	0	1	oboe	1565	533	572	fourth	2	half	no_box	5	other:on_a_dynamic_letter		none_written		lenses
+lit	12	0	2	clarinet	1552	692	717	second	2	half	no_box	3	other:claimed_by:page_claim;other:clipped_fragment	A5	partner_not_written		lenses
+lit	12	0	3	bassoon	540	869	889	third	2	half	one_per_head	1		E-13	inconsistent		lenses
+lit	12	0	3	bassoon	952	868	888	third	2	half	other	2		D3	inconsistent		lenses
+lit	12	0	3	bassoon	1173	861	881	third	2	half	one_per_head	1		D3	inconsistent		lenses
+lit	12	0	3	bassoon	1393	864	884	third	2	half	one_per_head	1		D3	inconsistent		lenses
+lit	12	0	3	bassoon	1463	838	858	third	2	half	no_box	1	other:claimed_by:clef		none_written		lenses
+lit	12	0	3	bassoon	2273	835	872	third	2	half	no_box	0			none_written		lenses
+lit	12	1	0	flute	2466	2240	2260	third	2	half	other	2		G4	inconsistent		lenses
+lit	12	1	1	oboe	736	2326	2346	third	2	half	one_per_head	1		G5	inconsistent		lenses
+lit	12	1	1	oboe	2471	2370	2390	third	2	half	twin_refused	4	notehead_is_a_duplicate_box;other:clipped_fragment	G4	inconsistent		lenses
+lit	12	1	2	clarinet	892	2436	2473	third	2	half	across_both	3		E5 G5	consistent		lenses
+lit	12	1	3	bassoon	729	2607	2651	second	3	half	no_box	1		B2	partner_not_written		lenses
+lit	12	1	9	viola	1658	3420	3440	third	2	half	one_per_head	1		A-13	inconsistent		lenses
+lit	12	0	10	cello_bass	1487	1783	1820	third	2	half	no_box	0			none_written		lenses
+lit	13	0	1	oboe	1645	545	565	fourth	2	half	no_box	0			none_written		lenses
+lit	13	0	1	oboe	2382	579	614	third	2	half	no_box	3	other:tremolo_slash_crosses_stem	C5	partner_not_written		lenses
+lit	13	0	2	clarinet	926	716	736	third	2	half	one_per_head	2		D5	inconsistent		lenses
+lit	13	0	3	bassoon	2384	927	964	third	2	half	no_box	2		C3	partner_not_written		lenses
+lit	13	0	8	violin2	1266	1612	1632	third	2	half	no_box	0			none_written		lenses
+lit	13	0	8	violin2	1525	1612	1632	third	2	half	no_box	0			none_written		lenses
+lit	13	0	8	violin2	2085	1585	1630	fourth	2	half	other	3		C5 F5	consistent		lenses
+lit	13	0	8	violin2	2396	1573	1593	second	2	half	other	2		B-15	inconsistent		lenses
+lit	13	0	8	violin2	2400	1610	1647	third	2	half	no_box	1		C5	partner_not_written		lenses
+lit	13	1	1	oboe	716	2310	2330	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	13	1	1	oboe	809	2310	2330	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	13	1	1	oboe	897	2309	2329	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	13	1	1	oboe	1731	2299	2319	fourth	2	half	one_per_head	1		E-15	inconsistent		lenses
+lit	13	1	1	oboe	2089	2273	2318	fourth	2	half	twin_refused	4	notehead_is_a_duplicate_box;other:clipped_fragment	E-15 A-15	consistent		lenses
+lit	13	1	2	clarinet	550	2428	2461	third	2	half	one_per_head	3	other:clipped_fragment	E-15 B-14	inconsistent		lenses
+lit	13	1	2	clarinet	717	2428	2472	fourth	2	half	one_per_head	2		E-15 B-14	inconsistent		lenses
+lit	13	1	2	clarinet	813	2428	2467	third	2	half	one_per_head	2		E-15 B-14	inconsistent		lenses
+lit	13	1	2	clarinet	897	2427	2463	third	2	half	one_per_head	2		E-15 B-14	inconsistent		lenses
+lit	13	1	2	clarinet	1730	2455	2475	third	2	half	one_per_head	1		A4	inconsistent		lenses
+lit	13	1	2	clarinet	1912	2438	2474	third	2	half	one_per_head	2		B-14 D5	inconsistent		lenses
+lit	13	1	3	bassoon	816	2563	2583	fourth	2	half	twin_refused	3	stacked_head_duplicate	G3	inconsistent		lenses
+lit	13	1	3	bassoon	1500	2572	2592	third	2	half	no_box	0			none_written		lenses
+lit	13	1	3	bassoon	1735	2580	2600	fourth	2	half	one_per_head	2		F13	inconsistent		lenses
+lit	13	1	3	bassoon	1999	2579	2599	fourth	2	half	one_per_head	3		F13	inconsistent		lenses
+lit	13	1	3	bassoon	2091	2571	2591	fourth	2	half	one_per_head	3		F3	inconsistent		lenses
+lit	13	1	4	horn	551	2742	2762	fourth	2	half	one_per_head	1		C5	inconsistent		lenses
+lit	13	1	4	horn	816	2712	2748	third	2	half	one_per_head	2		D5 F5	consistent		lenses
+lit	13	1	4	horn	894	2721	2757	third	2	half	one_per_head	2		C5 F5	inconsistent		lenses
+lit	13	1	4	horn	1168	2791	2811	second	2	half	no_box	0			none_written		lenses
+lit	13	1	8	violin2	546	3283	3313	second	2	half	other	1		D5	partner_not_written		lenses
+lit	13	1	10	cello_bass	723	3538	3558	third	2	half	one_per_head	1		F3	inconsistent		lenses
+lit	13	1	10	cello_bass	1908	3522	3559	third	2	half	no_box	4	other:claimed_by:page_claim;other:clipped_fragment	F13	partner_not_written		lenses
+lit	13	1	10	cello_bass	1994	3522	3559	third	2	half	across_both	1		F13	partner_not_written		lenses
+lit	13	1	10	cello_bass	2084	3521	3541	third	2	half	one_per_head	3	other:claimed_by:page_claim;other:too_narrow	F-13	inconsistent		lenses
+lit	14	0	2	clarinet	1443	692	729	third	2	half	no_box	0			none_written		lenses
+lit	14	0	2	clarinet	1574	707	743	third	2	half	no_box	1		C5	partner_not_written		lenses
+lit	14	0	3	bassoon	2280	833	869	third	2	half	no_box	3	other:claimed_by:clef		none_written		lenses
+lit	14	0	4	horn	1457	964	984	fourth	2	half	one_per_head	1		G5	inconsistent		lenses
+lit	14	0	8	violin2	1337	1578	1598	third	2	half	one_per_head	2		B-14	inconsistent		lenses
+lit	14	0	10	cello_bass	2289	1796	1833	third	2	half	no_box	1	other:claimed_by:clef		none_written		lenses
+lit	14	1	1	oboe	1985	2326	2362	third	2	half	twin_refused	3	stacked_head_duplicate	E-15 C5	inconsistent		lenses
+lit	14	1	1	oboe	2079	2326	2363	third	2	half	no_box	1		E-15	partner_not_written		lenses
+lit	14	1	1	oboe	2266	2342	2362	second	2	half	no_box	0			none_written		lenses
+lit	14	1	2	clarinet	2182	2509	2529	third	3	half	one_per_head	1		G4	inconsistent		lenses
+lit	14	1	2	clarinet	2557	2480	2500	third	2	half	twin_refused	4	other:taller_than_a_head;stacked_head_duplicate	D5	inconsistent		lenses
+lit	14	1	4	horn	2275	2754	2774	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	14	1	10	cello_bass	2174	3554	3582	second	2	half	no_box	1		A-13	partner_not_written		lenses
+lit	15	0	0	flute	728	335	373	fourth	2	half	no_box	2		F6	partner_not_written		lenses
+lit	15	0	1	oboe	535	545	589	fourth	2	half	one_per_head	2		C5 F5	consistent		lenses
+lit	15	0	1	oboe	740	536	576	fourth	2	half	one_per_head	2		D5 G5	consistent		lenses
+lit	15	0	2	clarinet	536	713	733	third	3	half	one_per_head	1		D5	inconsistent		lenses
+lit	15	0	2	clarinet	632	721	741	third	2	half	no_box	0			none_written		lenses
+lit	15	0	2	clarinet	739	720	756	third	2	half	twin_refused	4	notehead_is_a_duplicate_box;stacked_head_duplicate	A4 C5	consistent		lenses
+lit	15	0	3	bassoon	1991	867	887	third	2	half	twin_refused	4	stacked_head_duplicate	A-13	inconsistent		lenses
+lit	15	0	9	viola	2112	1818	1838	third	2	half	one_per_head	1		A13	inconsistent		lenses
+lit	15	1	2	clarinet	582	2527	2564	fourth	2	half	no_box	2			none_written		lenses
+lit	15	1	2	clarinet	688	2527	2547	third	3	half	one_per_head	2		C5	inconsistent		lenses
+lit	15	1	2	clarinet	2577	2503	2538	third	2	half	other	1		E5	partner_not_written		lenses
+lit	15	1	3	bassoon	2578	2618	2654	third	2	half	other	4		D4 F4	consistent		lenses
+lit	15	1	4	horn	1151	2799	2819	third	3	half	no_box	1			none_written		lenses
+lit	16	0	0	flute	1397	427	463	third	2	half	twin_refused	3	stacked_head_duplicate	A-14 F4	inconsistent		lenses
+lit	16	0	1	oboe	1683	538	558	third	2	half	one_per_head	2		D5	inconsistent		lenses
+lit	16	0	3	bassoon	974	824	860	third	2	half	no_box	0			none_written		lenses
+lit	16	0	5	trumpet	1767	1139	1159	third	2	half	one_per_head	1		F4	inconsistent		lenses
+lit	16	0	7	violin1	1684	1389	1409	third	2	half	twin_refused	2	notehead_is_a_duplicate_box	D5	inconsistent		lenses
+lit	16	0	7	violin1	1774	1384	1404	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	16	0	8	violin2	1254	1542	1562	third	2	half	one_per_head	1		G4	inconsistent		lenses
+lit	16	1	2	clarinet	717	2364	2384	third	2	half	one_per_head	1		D5	inconsistent		lenses
+lit	16	1	3	bassoon	2331	2482	2502	third	2	half	no_box	0			none_written		lenses
+lit	16	1	10	cello_bass	731	3578	3598	third	2	half	one_per_head	2	other:head_cut_piece		none_written		lenses
+brah	0	0	3	brahms_staff3	2187	2732	2783	third	2	half	no_box	0			not_joined		lenses
+brah	4	0	1	brahms_staff1	2526	825	874	second	3	half	no_box	0			not_joined		lenses
+brah	4	0	2	brahms_staff2	1287	993	1013	third	2	half	one_per_head	2			not_joined		lenses
+brah	4	0	5	brahms_staff5	3384	1719	1739	third	2	half	one_per_head	2	other:clipped_fragment		not_joined		lenses
+brah	4	0	6	brahms_staff6	5128	1955	1988	second	2	half	twin_refused	3	notehead_is_a_duplicate_box		not_joined		lenses
+brah	4	0	10	brahms_staff10	1629	2909	2971	fourth	2	half	between_lines	2			not_joined		lenses
+brah	4	0	10	brahms_staff10	3243	2969	3003	second	2	half	no_box	2	other:claimed_by:barline		not_joined		lenses
+brah	4	0	10	brahms_staff10	3680	2968	3005	second	2	half	no_box	0			not_joined		lenses
+brah	4	0	11	brahms_staff11	1262	3086	3154	fourth	2	half	no_box	0			not_joined		lenses
+brah	4	1	1	brahms_staff1	4738	4376	4416	second	2	half	no_box	1			not_joined		lenses
+brah	4	1	9	brahms_staff9	2874	6177	6213	second	2	half	no_box	1			not_joined		lenses
+brah	4	1	9	brahms_staff9	3001	6121	6141	second	2	half	one_per_head	1			not_joined		lenses
+brah	4	1	10	brahms_staff10	2554	6389	6427	second	2	half	twin_refused	2	stacked_head_duplicate		not_joined		lenses
+brah	4	1	11	brahms_staff11	5020	6579	6619	second	2	half	no_box	1			not_joined		lenses
+brah	4	1	13	brahms_staff13	3302	6975	7017	third	2	half	no_box	0			not_joined		lenses
+brah	4	1	13	brahms_staff13	3818	7112	7132	second	2	half	no_box	0			not_joined		lenses
+brah	5	0	1	brahms_staff1	4772	732	775	third	2	half	no_box	1			not_joined		lenses
+brah	5	0	2	brahms_staff2	3757	1057	1089	second	2	half	no_box	1	other:claimed_by:barline		not_joined		lenses
+brah	5	0	2	brahms_staff2	4205	1105	1125	second	2	half	no_box	0			not_joined		lenses
+brah	5	0	3	brahms_staff3	1735	1318	1356	second	2	half	no_box	1	other:claimed_by:clef		not_joined		lenses
+brah	5	0	9	brahms_staff9	3649	2599	2639	second	2	half	no_box	1			not_joined		lenses
+brah	5	0	11	brahms_staff11	2784	3072	3131	second	3	half	no_box	1			not_joined		lenses
+brah	5	0	11	brahms_staff11	3213	3119	3159	second	2	half	no_box	1			not_joined		lenses
+brah	5	0	12	brahms_staff12	4992	3380	3420	second	2	half	no_box	2	other:claimed_by:page_claim		not_joined		lenses
+brah	5	1	1	brahms_staff1	4391	4307	4346	second	2	half	no_box	1			not_joined		lenses
+brah	5	1	2	brahms_staff2	2328	4560	4598	second	2	half	no_box	1			not_joined		lenses
+brah	5	1	3	brahms_staff3	2012	4758	4778	third	3	half	no_box	1	other:claimed_by:clef		not_joined		lenses
+brah	5	1	3	brahms_staff3	5209	4754	4804	second	3	half	no_box	0			not_joined		lenses
+brah	5	1	3	brahms_staff3	5483	4758	4778	third	2	half	no_box	1	other:claimed_by:clef		not_joined		lenses
+brah	5	1	10	brahms_staff10	1602	6363	6401	second	2	half	no_box	1			not_joined		lenses
+brah	5	1	11	brahms_staff11	2806	6625	6666	second	2	half	no_box	1			not_joined		lenses
+brah	5	0	3	brahms_staff3	1684	1303	1352	third	2	half	no_box	2	other:claimed_by:clef		not_joined		lenses
+brah	8	1	0	brahms_staff0	4512	4069	4116	third	2	half	one_per_head	2			not_joined		lenses
+brah	8	1	2	brahms_staff2	5017	4554	4601	third	2	half	no_box	2	other:belongs_to_a_nearer_staff		not_joined		lenses
+brah	12	0	0	brahms_staff0	4708	520	568	third	2	half	one_per_head	2			not_joined		lenses
+brah	12	0	0	brahms_staff0	5130	490	553	fourth	2	half	one_per_head	2			not_joined		lenses
+brah	12	0	1	brahms_staff1	2769	728	782	third	2	half	no_box	1			not_joined		lenses
+brah	12	0	2	brahms_staff2	2798	999	1046	third	2	half	one_per_head	3	other:too_narrow		not_joined		lenses
+brah	12	0	2	brahms_staff2	3073	991	1044	third	2	half	other	4			not_joined		lenses
+brah	12	0	2	brahms_staff2	3339	1011	1055	third	2	half	across_both	2			not_joined		lenses
+brah	12	0	2	brahms_staff2	4696	1011	1055	third	2	half	one_per_head	2			not_joined		lenses
+brah	12	0	2	brahms_staff2	5131	981	1041	fourth	2	half	one_per_head	2			not_joined		lenses
+brah	12	0	3	brahms_staff3	5130	1199	1259	fourth	2	half	other	3			not_joined		lenses
+brah	12	0	9	brahms_staff9	1927	2579	2608	second	2	half	no_box	1			not_joined		lenses
+brah	12	0	10	brahms_staff10	4336	2847	2867	second	2	half	no_box	1			not_joined		lenses
+brah	12	1	3	brahms_staff3	3359	4720	4757	second	2	half	no_box	0			not_joined		lenses
+brah	12	1	3	brahms_staff3	3646	4720	4756	second	2	half	between_lines	1			not_joined		lenses
+brah	14	0	1	brahms_staff1	2962	829	849	third	2	half	between_lines	1			not_joined		lenses
+brah	14	0	2	brahms_staff2	1087	1041	1061	third	2	half	other	2			not_joined		lenses
+brah	14	0	2	brahms_staff2	2941	1039	1059	third	2	half	other	2			not_joined		lenses
+brah	14	0	3	brahms_staff3	1057	1234	1269	second	2	half	no_box	2			not_joined		lenses
+brah	14	0	6	brahms_staff6	2088	1988	2024	second	2	half	no_box	1	other:too_narrow		not_joined		lenses
+brah	14	1	1	brahms_staff1	1495	4480	4515	second	2	half	no_box	0			not_joined		lenses
+brah	14	1	2	brahms_staff2	2753	4727	4762	second	2	half	no_box	2			not_joined		lenses
+brah	14	1	2	brahms_staff2	3040	4770	4790	third	2	half	other	4	other:claimed_by:page_claim		not_joined		lenses
+brah	14	1	3	brahms_staff3	2745	4936	4956	third	2	half	between_lines	2			not_joined		lenses
+brah	14	1	9	brahms_staff9	1167	6561	6609	third	2	half	no_box	0			not_joined		lenses
+brah	14	1	9	brahms_staff9	1515	6520	6555	second	2	half	no_box	0			not_joined		lenses
+brah	14	1	9	brahms_staff9	3257	6584	6620	second	2	half	no_box	2			not_joined		lenses
+brah	19	0	1	brahms_staff1	1589	823	862	second	2	half	no_box	2			not_joined		lenses
+brah	19	0	5	brahms_staff5	4069	1824	1862	second	2	half	no_box	1			not_joined		lenses
+brah	19	0	5	brahms_staff5	5236	1731	1766	second	2	half	no_box	2			not_joined		lenses
+brah	19	1	1	brahms_staff1	2002	4438	4469	second	2	half	no_box	0			not_joined		lenses
+brah	19	1	1	brahms_staff1	2521	4436	4470	second	2	half	no_box	0			not_joined		lenses
+brah	19	1	2	brahms_staff2	3865	4582	4629	third	2	half	no_box	0			not_joined		lenses
+brah	19	1	5	brahms_staff5	1481	5345	5365	third	2	half	between_lines	1			not_joined		lenses
+brah	19	1	5	brahms_staff5	2432	5346	5366	third	2	half	between_lines	2	other:claimed_by:page_claim		not_joined		lenses
+brah	19	1	5	brahms_staff5	3001	5364	5384	third	2	half	one_per_head	1			not_joined		lenses
+brah	19	1	5	brahms_staff5	4959	5392	5431	second	2	half	no_box	1			not_joined		lenses
+brah	19	1	8	brahms_staff8	1361	5980	6015	second	2	half	no_box	2	other:claimed_by:accidental		not_joined		lenses
+brah	19	1	8	brahms_staff8	4978	6044	6084	second	2	half	no_box	1			not_joined		lenses
+brah	19	1	9	brahms_staff9	2299	6233	6253	third	2	half	between_lines	1			not_joined		lenses
+brah	25	0	1	brahms_staff1	1337	862	902	second	2	half	no_box	1			not_joined		lenses
+brah	25	0	2	brahms_staff2	1486	1143	1183	second	2	half	no_box	1			not_joined		lenses
+brah	25	0	3	brahms_staff3	1439	1364	1396	second	2	half	no_box	1	other:claimed_by:clef		not_joined		lenses
+brah	25	0	3	brahms_staff3	2232	1448	1507	second	3	half	no_box	1			not_joined		lenses
+brah	25	0	3	brahms_staff3	2653	1405	1441	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	3	brahms_staff3	2996	1440	1489	second	3	half	no_box	3	other:claimed_by:accidental		not_joined		lenses
+brah	25	0	3	brahms_staff3	3110	1405	1441	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	3	brahms_staff3	4071	1409	1445	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	3	brahms_staff3	4954	1411	1447	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	6	brahms_staff6	2142	2139	2179	second	2	half	no_box	1			not_joined		lenses
+brah	25	0	11	brahms_staff11	2573	3357	3396	second	2	half	no_box	1			not_joined		lenses
+brah	25	0	12	brahms_staff12	2651	3678	3715	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	12	brahms_staff12	3105	3679	3715	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	12	brahms_staff12	3602	3680	3716	second	2	half	no_box	0			not_joined		lenses
+brah	25	0	12	brahms_staff12	4097	3697	3736	second	2	half	no_box	1			not_joined		lenses
+brah	25	0	12	brahms_staff12	4978	3698	3734	second	2	half	between_lines	1			not_joined		lenses
+brah	25	0	13	brahms_staff13	2646	3952	3988	second	2	half	no_box	1	other:claimed_by:page_claim		not_joined		lenses
+brah	25	0	13	brahms_staff13	3102	3954	3989	second	2	half	no_box	0			not_joined		lenses
+brah	25	1	2	brahms_staff2	4634	4947	4982	second	2	half	no_box	2			not_joined		lenses
+brah	25	1	3	brahms_staff3	1373	5243	5282	second	2	half	no_box	1			not_joined		lenses
+brah	25	1	3	brahms_staff3	2774	5195	5250	fourth	2	half	no_box	0			not_joined		lenses
+brah	25	1	5	brahms_staff5	4664	5596	5642	third	2	half	one_per_head	2			not_joined		lenses

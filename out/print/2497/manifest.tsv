@@ -1,0 +1,40 @@
+one_per_head	0	6	1	clarinet	2455	G4	
+one_per_head	1	13	1	clarinet	897	E-15 B-14	
+one_per_head	2	4	0	clarinet	1474	B-14	
+one_per_head	3	8	0	violin1	1633	F3	
+one_per_head	4	5	1	flute	2133	A4	
+one_per_head	5	7	0	violin1	2070	D5	
+one_per_head	6	5	1	timpani	2260	C4	
+one_per_head	7	14	0	violin2	1337	B-14	
+one_per_head	8	3	1	clarinet	1755	B-13 G3	written_matches_truth
+one_per_head	9	3	0	viola	539	D3	written_differs_from_truth
+across_both	0	3	0	bassoon	523	E-13 B2	written_differs_from_truth
+across_both	1	6	0	bassoon	691	E-14 C4	
+across_both	2	8	0	clarinet	1926	C5 E5	
+across_both	3	6	0	bassoon	847	B3 D4	
+across_both	4	11	0	clarinet	2286	D3	
+across_both	5	11	1	bassoon	901	E3 G3	
+across_both	6	2	1	bassoon	2477	C3	written_differs_from_truth
+across_both	7	7	0	clarinet	685	A4 C5	
+across_both	8	12	1	clarinet	892	E5 G5	
+across_both	9	6	1	clarinet	522	A4 C5	
+no_box	0	4	0	horn	1071	C5	
+no_box	1	5	0	violin2	2594		
+no_box	2	7	0	bassoon	688		
+no_box	3	4	0	timpani	2101		
+no_box	4	6	0	bassoon	2305	B-13	
+no_box	5	11	1	bassoon	2559		
+no_box	6	15	1	horn	1151		
+no_box	7	14	0	bassoon	2280		
+no_box	8	10	0	bassoon	1439		
+no_box	9	11	1	bassoon	736		
+twin_refused	0	11	0	clarinet	1522	D4 F4	
+twin_refused	1	14	1	oboe	1985	E-15 C5	
+twin_refused	2	2	1	bassoon	1975	E-13 C3	written_matches_truth
+twin_refused	3	3	0	horn	1032	E-15 C5	written_matches_truth
+twin_refused	4	11	1	bassoon	1278	B-13	
+twin_refused	5	13	1	oboe	2089	E-15 A-15	
+twin_refused	6	13	1	bassoon	816	G3	
+twin_refused	7	3	1	timpani	1859	E4	no_such_chord_in_truth
+twin_refused	8	16	0	violin1	1684	D5	
+twin_refused	9	2	0	trumpet	667	G4	no_such_chord_in_truth

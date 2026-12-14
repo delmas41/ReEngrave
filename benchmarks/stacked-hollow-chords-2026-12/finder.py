@@ -18,6 +18,11 @@ DEBUG = []
 DEBUGH = []
 FILL_MAX = 0.62
 LINE_GAP = 5.5
+SYM_MIN = 0.3
+PARTNER_FILL = 0.8
+PARTNER_A = 22
+PARTNER_W = 8
+PARTNER_DY = 1.3
 BLOB_THR = 0.4
 HB_MIN = 1.85
 LENS_H_MAX = 1.0
@@ -81,7 +86,7 @@ def local_lines(ink, x, ys, sp, mask_cols=()):
     return [v if v is not None else v0 + (i - i0) * g for i, v in enumerate(out)]
 
 
-def holes_of(ink):
+def holes_of(ink, f=1.0):
     """enclosed white components that could be a hollow head's lens (or a sliver of it): returns list of dicts"""
     white = ~ink
     lab, n = ndi.label(white)
@@ -90,7 +95,7 @@ def holes_of(ink):
     out = []
     for i in range(1, n + 1):
         a = int(sizes[i - 1])
-        if a < 4 or a > 260:
+        if a < 4 * f * f or a > 260 * f * f:
             continue
         s = sl[i - 1]
         h = s[0].stop - s[0].start
@@ -103,6 +108,7 @@ def holes_of(ink):
         sub = lab[o['y0']:o['y1'], o['x0']:o['x1']] == o['lab']
         ys, xs = np.nonzero(sub)
         o['cx'] = o['x0'] + xs.mean(); o['cy'] = o['y0'] + ys.mean()
+        r = sub[::-1, ::-1]; o['sym'] = float((sub & r).sum()) / max(1.0, float((sub | r).sum()))
     return out, lab
 
 
@@ -127,7 +133,9 @@ def find_page(who, p, P=None):
     P = P or {}
     ink = ink_page(who, p)
     staves, barlines = cmap(who, p)
-    hs, lab = holes_of(ink)
+    sps_ = [(s_['line_ys'][4] - s_['line_ys'][0]) / 4.0 for s_ in staves]
+    FP_ = float(np.median(sps_)) / 16.0
+    hs, lab = holes_of(ink, FP_)
     V = vruns(ink)
     bl_x = [b['x'] for b in barlines]
     # staff geometry
@@ -151,11 +159,20 @@ def find_page(who, p, P=None):
         sp = st_info[k]['sp']
         if o['cx'] < st_info[k]['s']['x_start'] + HEADER_SP * sp:
             continue      # clef, key signature and meter stand here: flats and clef loops are holes with a stem too
-        if o['h'] > LENS_H_MAX * sp or o['w'] > 1.45 * sp or o['fill'] > 0.9 or o['a'] > LENS_A_MAX:
+        if o['h'] > LENS_H_MAX * sp or o['w'] > 1.45 * sp or o['fill'] > 0.9 or o['a'] > LENS_A_MAX * (sp / 16.0) ** 2:
             continue
         o['st'] = k
-        o['lens'] = o['fill'] <= FILL_MAX and o['a'] >= LENS_A_MIN and o['w'] >= LENS_W_MIN
+        o['lens'] = o['sym'] >= SYM_MIN and o['fill'] <= FILL_MAX and o['a'] >= LENS_A_MIN * (sp / 16.0) ** 2 and o['w'] >= LENS_W_MIN * (sp / 16.0)
         cand.append(o)
+    # a weaker lens (fill up to PARTNER_FILL) is accepted beside a clear one in the same column: a stack's heads differ in how well the scan kept the slit
+    for o in cand:
+        o['partner'] = False
+        if (not o['lens']) and o['sym'] >= SYM_MIN and o['fill'] <= PARTNER_FILL and o['a'] >= PARTNER_A * (st_info[o['st']]['sp'] / 16.0) ** 2 and o['w'] >= PARTNER_W * (st_info[o['st']]['sp'] / 16.0):
+            for q in cand:
+                if q is not o and q['st'] == o['st'] and q['lens'] and abs(q['cx'] - o['cx']) <= 0.6 * st_info[o['st']]['sp'] and 0.5 * st_info[o['st']]['sp'] <= abs(q['cy'] - o['cy']) <= PARTNER_DY * st_info[o['st']]['sp']:
+                    o['partner'] = True; break
+    for o in cand:
+        if o['partner']: o['lens'] = True
     # sliver merge across a staff line: two lenses one line apart, same column, belong to one head on that line
     per = {}
     for o in cand: per.setdefault(o['st'], []).append(o)
@@ -203,7 +220,7 @@ def find_page(who, p, P=None):
             cands = xs[ok]
             groups = np.split(cands, np.where(np.diff(cands) > 1)[0] + 1)
             for g in groups:
-                if len(g) <= 8:
+                if len(g) <= 8 * (sp / 16.0):
                     h['cands'].append((float(g.mean()), int(g.min()), int(g.max()), float(cols[ok][np.isin(cands, g)].max())))
     # a stem shared by the most heads wins them (a head's nearest stem may be a neighbour's)
     by_staff0 = {}

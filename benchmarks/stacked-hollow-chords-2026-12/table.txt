@@ -1,0 +1,11 @@
+Sean-truth-confirmed stacks found by the finder on Litolff p2,p3 (n=41): boxing x written-vs-truth (ours: letter+octave match)
+  ('across_both', 'written_differs_from_truth') 2
+  ('across_both', 'written_matches_truth') 2
+  ('no_box', 'written_differs_from_truth') 3
+  ('one_per_head', 'written_differs_from_truth') 6
+  ('one_per_head', 'written_matches_truth') 18
+  ('other', 'written_differs_from_truth') 2
+  ('other', 'written_matches_truth') 1
+  ('twin_refused', 'written_differs_from_truth') 1
+  ('twin_refused', 'written_matches_truth') 6
+all-page finder sites by boxing (includes ~30-45% non-stacks): {'other': 42, 'one_per_head': 179, 'twin_refused': 31, 'across_both': 16, 'no_box': 77, 'between_lines': 3}
