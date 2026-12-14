@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.483 landed: `OMR_HAIRPIN_STRAIGHT_ARMS` ON (lane-2.483)
+
+A hairpin whose arms are straight is accepted even with a speck of ink at its tip or mouth (`hairpin_reach.straight_arms_enabled()`, deny-list form: 0/false/no/off/empty disables). Brahms p1: hairpins right 46 -> 56, 0 right->wrong, judged right->wrong 0 of 249. Flag rows added to docs/flags-2026-09.md; docs/data-flow.md regenerated. Fast tier: 13154 passed on the first run (only failure: the data-flow freshness test, fixed by regenerating after merging main).
+
 ## 2026-12-14 -- ROADMAP 2.477 landed: `OMR_METER_LINE_START` + `OMR_METER_CARRY_FROM_A_READ_CHANGE` ON (lane-2.477 78f4f9d1b)
 
 Both flags moved to the deny-list form (on unless 0/false/no/off/empty); `OMR_MOVEMENT_NEEDS_NAMES` stays OFF. Bookkeeping: flag-table rows, one stale `staged/wiring.py` KNOWN_GAPS entry (`Q.MARGIN_LABEL.reader_alias`, now read), two default-pin tests, data-flow regenerated. Gate: fast tier 13129 passed / 2 bookkeeping failures (fixed); after merging the bar-grid landing, 3006 passed in the targeted re-run. check TOTAL 250.
