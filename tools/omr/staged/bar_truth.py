@@ -1065,7 +1065,7 @@ def lines_for_report(res: Optional[Dict[str, Any]]) -> List[str]:
         n_ = nat["on"].get("natural", {})
         L.append("  Sean's 12 naturals (\"%s\"), ON writes: %d natural, %d at another pitch (%d plain), %d nothing%s; OFF -> ON %s" % (
             nat.get("said") or "", n_.get("right", 0), n_.get("wrong", 0), n_.get("wrong_plain", 0), n_.get("unread", 0),
-            "; not in this run's pages: tile %s" % ", ".join(nat["not_covered"]) if nat["not_covered"] else "",
+            "; not in this run's pages: tile %s" % ", ".join(str(t) for t in nat["not_covered"]) if nat["not_covered"] else "",
             ", ".join("%s %d" % (m, v) for m, v in sorted(nat["counts"].get("natural", {}).items()) if "->" in m and ":" not in m) or "unchanged"))
         L.extend("  " + x for x in bad_rows(nat))
     return L
@@ -1091,7 +1091,7 @@ def render(res: Dict[str, Any], nat: Optional[Dict[str, Any]] = None, list_moves
         L.extend(bad_rows(res))
     if nat is not None:
         L.append("  Sean's single-note answers (%s%s): %s" % (
-            nat.get("said") and '"%s"' % nat["said"] or "", "", "not seen: tile %s" % ", ".join(nat["not_covered"]) if nat["not_covered"] else "all held"))
+            nat.get("said") and '"%s"' % nat["said"] or "", "", "not seen: tile %s" % ", ".join(str(t) for t in nat["not_covered"]) if nat["not_covered"] else "all held"))
         L.extend(moves_table(nat, ("natural",)))
     return "\n".join(L)
 
