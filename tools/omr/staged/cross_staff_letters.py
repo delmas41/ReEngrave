@@ -38,6 +38,8 @@ _STEPS = "CDEFGAB"
 _PC = (0, 2, 4, 5, 7, 9, 11)
 _NO_CROOK_FROM_KEY = re.compile(r"\b(horn|corno|corni|hr|cor|trumpet|tromba|trombe|trp|tr|clarino|timpani|pauken|timp|pk)\b", re.I)
 _STAMP_RE = re.compile(r' %s="[^"]*"' % STAMP)
+#: The witness: any note of another staff (False), or only one whose own accidental was READ (True). Measured both ways (ROADMAP 2.486).
+WITNESS_MUST_BE_READ = False
 
 
 def enabled() -> bool:
@@ -161,7 +163,8 @@ def clashes(parts_notes: Sequence[List[Dict[str, Any]]], names: Sequence[str], o
             if own_sign(n["glyph"]):
                 continue
             other = [(j, m, pm) for (j, m, lm, pm) in use
-                     if j != i and lm == letter and pm != pc and m["t0"] < n["t1"] and n["t0"] < m["t1"]]
+                     if j != i and lm == letter and pm != pc and m["t0"] < n["t1"] and n["t0"] < m["t1"]
+                     and (not WITNESS_MUST_BE_READ or own_sign(m["glyph"]))]
             if not other:
                 continue
             alts = []
