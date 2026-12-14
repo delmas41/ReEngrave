@@ -109,7 +109,7 @@ EXCLUSION_RULES: Dict[str, bool] = dict(connected=True, one_sided=True,
 #: the reader ABSTAINS (`no_page_shape`) rather than borrow a size.
 MIN_PAGE_SHAPE_HEADS = 8
 
-#: ROADMAP 2.480 (flag `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE`, default OFF). As a musician says it: a clean head is one oval of ink alone on its line,
+#: ROADMAP 2.480 (flag `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE`, default ON, deny-list). As a musician says it: a clean head is one oval of ink alone on its line,
 #: about the size of the page's other such heads; never two heads touching, never a head joined to its accidental or a stem's blob. The
 #: constant ceiling `AREA_SP2[1]` (1.45) sits inside Litolff's own single heads (p2 1.47-1.64, p3 1.35-1.56 sp2; Sean's bar truth says each is
 #: one note), so its pages offer 0-5 clean heads. Where the constant leaves a page with fewer than `MIN_PAGE_SHAPE_HEADS`, the ceiling is
@@ -129,7 +129,7 @@ def page_clean_ceiling(areas: Sequence[float]) -> Optional[float]:
 
 
 def clean_head_by_page_enabled() -> bool:
-    return os.environ.get(CLEAN_HEAD_BY_PAGE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(CLEAN_HEAD_BY_PAGE_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 ACCIDENTAL_CLASSES = frozenset({
     "accidentalFlat", "accidentalSharp", "accidentalNatural",

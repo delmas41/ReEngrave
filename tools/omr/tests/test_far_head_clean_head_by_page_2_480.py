@@ -1,4 +1,4 @@
-"""ROADMAP 2.480: a clean head's ceiling from the page's own heads (flag OMR_FARHEAD_CLEAN_HEAD_BY_PAGE, default OFF).
+"""ROADMAP 2.480: a clean head's ceiling from the page's own heads (flag OMR_FARHEAD_CLEAN_HEAD_BY_PAGE, default ON).
 Controls are REAL pixels (benchmarks/far-head-short-read-2480/real_heads.npz): three Litolff p2 heads Sean's bar truth confirms as one note
 (areas 1.47 / 1.54 / 1.64 sp2, above the old constant 1.45) and two fused blobs from p16 (1.86 / 2.10 sp2; NOT judged by Sean)."""
 import pathlib
@@ -34,8 +34,12 @@ def test_fused_blob_stays_refused(name):
     assert not _measure(name, ceil)["ok"]
 
 
-def test_ceiling_needs_the_minimum_and_flag_is_off(monkeypatch):
+def test_ceiling_needs_the_minimum_and_flag_is_on_by_default(monkeypatch):
     assert FH.page_clean_ceiling(P2_AREAS[:FH.MIN_PAGE_SHAPE_HEADS - 1]) is None
     monkeypatch.delenv(FH.CLEAN_HEAD_BY_PAGE_ENV, raising=False)
-    assert not FH.clean_head_by_page_enabled()
+    assert FH.clean_head_by_page_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(FH.CLEAN_HEAD_BY_PAGE_ENV, off)
+        assert not FH.clean_head_by_page_enabled()
+    monkeypatch.delenv(FH.CLEAN_HEAD_BY_PAGE_ENV, raising=False)
     assert 1.7 < FH.page_clean_ceiling(P2_AREAS) < 1.9
