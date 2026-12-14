@@ -975,10 +975,11 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
         # staff's clef did NOT let vote, not only the ones that mattered to
         # the final margin.
         detail[OFF_STAFF_REASON] = discounted
-    reason = "scored"
     if clef_unseen_guess_on() and rests_on_priors_only(candidates.get(top_name, ())):
-        # ROADMAP 2.481: same value, margin and candidates; only how sure it is said to be changes
-        reason = CLEF_UNSEEN_REASON
+        # ROADMAP 2.481: same value, margin and candidates; only how sure it is said to be changes. The word is spelled
+        # here (== CLEF_UNSEEN_REASON, pinned by its test) so `brakes`' vocabulary check can read every reason statically.
         detail["clef_rests_on"] = sorted({t.name for t in candidates[top_name]})
-    return Ruling(value=top_name, reason=reason, margin=margin, used=used,
+        return Ruling(value=top_name, reason="no_clef_mark_read", margin=margin, used=used,
+                      candidates=cands, detail=detail)
+    return Ruling(value=top_name, reason="scored", margin=margin, used=used,
                   candidates=cands, detail=detail)
