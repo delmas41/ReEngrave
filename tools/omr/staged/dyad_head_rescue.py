@@ -196,9 +196,27 @@ STEP_MIN_WIDTH_SPACES = 0.95
 #: paper (heads 0.78-1.0, a place beside a beam or between heads 0.0-0.22: ours) -- and it is at least a space wide (a tremolo slash 0.97)
 STEP_FILLED_CORE_MIN = 0.5
 STEP_FILLED_MIN_WIDTH_SPACES = 1.0
-#: the head's ink is centred on its step: the ink of the place's columns (the stem out) within this of the step, the read head's own
-#: rows and the staff/ledger lines set aside, is nearer this step than any other; of two reads of one place, the nearer-centred stands
-STEP_CENTRE_WINDOW_SPACES = 0.75
+#: ROADMAP 2.469 -- the head's step from ITS OWN ink (round 1 took an ink-weighted mean with the mate's BOX rows cut out: for touching
+#: heads that box holds half the new head, so the mean slid a step away from the mate -- Litolff p2 Cl 47, p3 Va 49 -- or, under a
+#: mate boxed a step off, toward it -- p3 Cl 50). A head's free edge is a row of ink across this share of its columns ...
+STEP_EDGE_INK_SHARE = 0.2
+#: ... looked for no further than this from the step (ink running on is another head or mark touching it: unseen)
+STEP_EDGE_REACH_SPACES = 1.6
+#: half a head, edge to middle (ours: Litolff p2/p3 chord members Sean's bar truth places, free edge to their step 0.51-0.87 sp; 0.62
+#: puts all 16 within a quarter space of their step)
+STEP_HALF_HEAD_SPACES = 0.62
+#: a hollow head's white: at least this area (square spaces), its middle within this of the free-edge middle (never the mate's white)
+STEP_WHITE_MIN_AREA_SP2 = 0.08
+STEP_WHITE_NEAR_SPACES = 0.45
+#: the middle must lie this much nearer its step than the half-way to the next (spaces): closer to half-way, the ink does not decide
+#: the step and the head is refused, never guessed (ours: Litolff p2 Cl 47 by its edge alone 0.02 sp from half-way)
+STEP_MARGIN_SPACES = 0.07
+#: ROADMAP 2.469: a thin upright from just inside the head's free edge, through it and its mate, out past the mate's own free edge is
+#: an accidental's stroke and its "mate" the accidental's other half (Brahms p6: a sharp's left upright, its lower half boxed as a
+#: head); a head's rim never runs through its mate and out beyond it
+STEP_UPRIGHT_INSIDE_EDGE_SPACES = 0.25
+#: the shared stem reaches this far into the head from its middle, on its mate's side (a quarter of the head's height and more)
+STEP_STEM_REACH_SPACES = 0.35
 #: a stroke this close (spaces) to the bar's own barline is the barline itself, never a stem (ours: a Litolff bar's first stem stands
 #: 0.6 sp or more from its barline)
 STEP_BARLINE_SPACES = 0.35
@@ -249,24 +267,79 @@ def _ledger_run_sp(b: Any, y: float, x0: float, x1: float, sp: float, half_width
     return best
 
 
-def _head_rows_centre(b: Any, ys: float, x0: int, x1: int, partner: Sequence[float], sp: float,
-                      line_rows: Sequence[float] = ()) -> Optional[float]:
-    """The middle of the ink at a step: the ink-weighted mean row of the columns `x0..x1` within `STEP_CENTRE_WINDOW_SPACES` of `ys`,
-    the read head's own rows (`partner`, its box: the head already read is set aside) and the rows of the staff and ledger lines
-    (`line_rows`, a sixth of a space each side: a line crosses every step alike) counted as none. None where the window holds no ink."""
+def _own_far_edge(b: Any, x0: int, x1: int, ys: float, d: int, sp: float, rungs: Sequence[float]) -> Optional[float]:
+    """ROADMAP 2.469: the head's FREE edge -- the edge AWAY from its mate (`d` = +1 the head stands below its mate, -1 above), the
+    one edge of a touching chord member no other head shares. Rows are walked from the step `ys` outward across the head's columns
+    `x0..x1` (the stem out); a row with ink across `STEP_EDGE_INK_SHARE` of them is the head's, a staff or ledger line row (a sixth
+    of a space each side of a rung) is neither; the first paper row ends the head: the edge is the last ink row, or the line the
+    head ran into (a head in a space touches its line). None where ink runs on past `STEP_EDGE_REACH_SPACES` (another head or mark
+    touches it: the head's own edge cannot be seen)."""
     import numpy as np
     H = b.shape[0]
-    x0, x1 = max(0, x0), max(0, x1)
+    x0, x1 = max(0, int(x0)), max(0, int(x1))
     if x1 - x0 < 2:
         return None
-    num = den = 0.0
-    for yy in range(int(round(ys - STEP_CENTRE_WINDOW_SPACES * sp)), int(round(ys + STEP_CENTRE_WINDOW_SPACES * sp)) + 1):
-        if not (0 <= yy < H) or float(partner[1]) <= yy <= float(partner[3]) or any(abs(yy - ly) <= sp / 6.0 for ly in line_rows):
+    last_ink: Optional[float] = None
+    on_line: Optional[float] = None
+    y = float(ys)
+    end = float(ys) + d * STEP_EDGE_REACH_SPACES * sp
+    while (y - end) * d <= 0:
+        yy = int(round(y))
+        if not (0 <= yy < H):
+            return None
+        near = [r for r in rungs if abs(yy - r) <= sp / 6.0]
+        share = float((np.asarray(b[yy, x0:x1]) == 0).mean())
+        if near:
+            if last_ink is not None and on_line is None:
+                on_line = float(near[0])
+        elif share >= STEP_EDGE_INK_SHARE:
+            last_ink, on_line = float(yy), None
+        elif last_ink is not None or (y - ys) * d > 0.3 * sp:
+            if on_line is not None:
+                return on_line
+            return last_ink if last_ink is not None else None
+        y += d
+    return None
+
+
+def _own_whites(b: Any, x0: float, x1: float, ya: float, yb: float, sp: float) -> List[float]:
+    """The middles (page y) of the whites the ink ENCLOSES in columns `x0..x1`, rows `ya..yb`: a hollow head's inside (a line
+    through the head splits it in two, one each side of the line). A white touching the window's edge is open paper."""
+    import numpy as np
+    from scipy import ndimage
+    x0, x1, ya, yb = max(0, int(x0)), int(x1), max(0, int(ya)), int(yb)
+    sub = np.asarray(b)[ya:yb, x0:x1] != 0
+    if sub.size == 0:
+        return []
+    lab, _n = ndimage.label(sub)
+    out: List[float] = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None or sl[0].start == 0 or sl[1].start == 0 or sl[0].stop >= sub.shape[0] or sl[1].stop >= sub.shape[1]:
             continue
-        n_ink = float((np.asarray(b[yy, x0:x1]) == 0).sum())
-        num += yy * n_ink
-        den += n_ink
-    return num / den if den > 0 else None
+        ys_, _xs = np.nonzero(lab[sl] == i)
+        if len(ys_) < STEP_WHITE_MIN_AREA_SP2 * sp * sp:
+            continue
+        out.append(float(ya + sl[0].start + ys_.mean()))
+    return out
+
+
+def own_centre(b: Any, x0: int, x1: int, ys: float, d: int, sp: float, rungs: Sequence[float]) -> Tuple[Optional[float], str]:
+    """ROADMAP 2.469: the middle of a chord member's OWN ink, never off its mate's box: from its free edge (`_own_far_edge`) half a
+    head in (`STEP_HALF_HEAD_SPACES`); where the head encloses white (a hollow head) near there, the white's middle, or the line
+    between two whites a line splits. `(y, how)`, `(None, why)` where the free edge cannot be seen."""
+    e = _own_far_edge(b, x0, x1, ys, d, sp, rungs)
+    if e is None:
+        return None, "its_free_edge_unseen"
+    c_edge = e - d * STEP_HALF_HEAD_SPACES * sp
+    near = [w for w in _own_whites(b, x0 - 0.2 * sp, x1 + 0.2 * sp, c_edge - sp, c_edge + sp, sp)
+            if abs(w - c_edge) <= STEP_WHITE_NEAR_SPACES * sp]
+    if len(near) == 1:
+        return near[0], "its_white"
+    if len(near) == 2:
+        between = [r for r in rungs if min(near) < r < max(near)]
+        if len(between) == 1:
+            return between[0], "its_white_split_by_a_line"
+    return c_edge, "its_free_edge"
 
 
 def step_ladder(b: Any, line_ys: Sequence[float], x0: float, x1: float, sp: float) -> Dict[int, float]:
@@ -362,13 +435,17 @@ def _upright_white_only(b: Any, box: Sequence[float], sp: float) -> bool:
     return bool(whites) and not SEH.inside_leans(b, box, sp)
 
 
-def _upright_through(b: Any, x0: int, x1: int, ys: float, hh: float, sp: float) -> bool:
+def _upright_through(b: Any, x0: int, x1: int, ys: float, hh: float, sp: float,
+                     span: Optional[Tuple[float, float]] = None) -> bool:
     """A thin vertical stroke (`STEP_UPRIGHT_MAX_SPACES` wide or less) through the place's columns `x0..x1` (the stem out), running
-    from `STEP_UPRIGHT_BEYOND_SPACES` above the head's height to as far below it. A stack of heads is wide, never thin."""
+    from `STEP_UPRIGHT_BEYOND_SPACES` above the head's height to as far below it (or over `span` = (top, bottom) page rows where
+    given). A stack of heads is wide, never thin."""
     import numpy as np
     from . import stem_end_heads as SEH
     H, W = b.shape[:2]
     lo, hi = ys - hh / 2.0 - STEP_UPRIGHT_BEYOND_SPACES * sp, ys + hh / 2.0 + STEP_UPRIGHT_BEYOND_SPACES * sp
+    if span is not None:
+        lo, hi = float(span[0]), float(span[1])
     cols = []
     for x in range(max(0, x0), min(W, x1)):
         hit = False
@@ -393,6 +470,36 @@ def _upright_through(b: Any, x0: int, x1: int, ys: float, hh: float, sp: float) 
         if (j - i) <= STEP_UPRIGHT_MAX_SPACES * sp:
             return True
         i = j
+    return False
+
+
+def _mate_too_near(b: Any, x0: int, x1: int, h: Sequence[float], hy: float, ys: float, d: int, k: int, ladder: Dict[int, float],
+                   rungs: Sequence[float], sp: float) -> bool:
+    """On the mate's own side a chord's other head stands a third or more off: nearer is the read head's own ink, boxed by the
+    detector over half of it (Litolff p1, a half note Sean judged). ROADMAP 2.469: the mate's step from ITS own ink (its free edge
+    the other way, its white); where that cannot be seen, its white or box middle as round 1 read it."""
+    m_centre, _how = own_centre(b, x0, x1, hy, -d, sp, rungs)
+    if m_centre is not None:
+        return abs(min(ladder, key=lambda kk: abs(ladder[kk] - m_centre)) - k) < 2
+    return abs(_mate_centre_y(b, h, sp) - ys) < STEP_SAME_SIDE_MIN_SPACES * sp
+
+
+def _a_read_heads_step(b: Any, pl: Sequence[float], ys: float, k: int, ladder: Dict[int, float], seen: Sequence[Sequence[float]],
+                       sp: float) -> bool:
+    """ROADMAP 2.469: the place is a read head's own -- a read head's box holds `STEP_READ_HEAD_SHARE` of it AND that head stands
+    at this step or the next by its OWN ink (its free edge away from this place, `own_centre`; its box middle within half a space
+    where that cannot be seen). A box that only overhangs the place (a neighbour a third off, boxed tall: Litolff p3 Va 49) leaves it
+    free; joining and separating go by ink, never by box overlap."""
+    for s in seen:
+        if _share(pl, s) < STEP_READ_HEAD_SHARE:
+            continue
+        sy = (float(s[1]) + float(s[3])) / 2.0
+        if abs(sy - ys) < 0.5 * sp:
+            return True
+        c, _how = own_centre(b, int(round(pl[0])), int(round(pl[2])), sy, 1 if sy > ys else -1, sp,
+                             [ladder[kk] for kk in ladder if kk % 2 == 0])
+        if c is None or abs(min(ladder, key=lambda kk: abs(ladder[kk] - c)) - k) < 2:
+            return True
     return False
 
 
@@ -431,18 +538,15 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
             hx, hy = (float(h[0]) + float(h[2])) / 2.0, (float(h[1]) + float(h[3])) / 2.0
             if abs(hx - cx) > STEP_COLUMN_SPACES * sp or abs(hy - ys) > STEP_REACH_SPACES * sp or abs(hy - ys) < STEP_NEAR_SPACES * sp:
                 continue
-            st = SEH.stem_through(b, h, hy, ys, sp)
+            # ROADMAP 2.469: the stem reaches the head's ink on its mate's side (a chord's end head takes its stem at its near half,
+            # Litolff p3 Cl 50 / Va 49), never only its middle row
+            st = SEH.stem_through(b, h, hy, ys - (1 if ys > hy else -1) * STEP_STEM_REACH_SPACES * sp, sp)
             if st is None:
                 refused.append({"step": k, "why": "no_stem_joins_it"})
                 continue
             sx = float(st["x"])
             left = cx < sx
             partner_left = hx < sx
-            if left == partner_left and abs(_mate_centre_y(b, h, sp) - ys) < STEP_SAME_SIDE_MIN_SPACES * sp:
-                # on the mate's own side a chord's other head stands a third or more off (a space): nearer is the read head's own
-                # ink, boxed by the detector over half of it (Litolff p1, a half note Sean judged, ours: 0.75 sp; real thirds 0.94+)
-                refused.append({"step": k, "why": "the_read_heads_own_ink"})
-                continue
             if left != partner_left:
                 # across the stem from its mate a head stands only a second off (page-facts: higher note right of the stem, a
                 # second) -- exactly where an accidental's upright stands beside a head read as its stem (Brahms p6/p11, ours): this
@@ -459,7 +563,7 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
                 why = "before_the_header_ends"
             elif _share(pl, cand) < STEP_IN_CANDIDATE_SHARE:
                 why = "not_the_candidates_place"
-            elif any(_share(pl, s) >= STEP_READ_HEAD_SHARE for s in seen):
+            elif _a_read_heads_step(b, pl, ys, k, ladder, seen, sp):
                 why = "a_read_head"
             elif any(f[0] <= (pl[0] + pl[2]) / 2.0 <= f[2] and f[1] <= ys <= f[3] for f in foreign):
                 why = "another_mark"
@@ -473,14 +577,38 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
             else:
                 x0 = int(round(sx + 0.2 * sp))
             rungs = [ladder[kk] for kk in ladder if kk % 2 == 0]
-            centre = _head_rows_centre(b, ys, x0, x1, h, sp, rungs)
-
-            if centre is None or min(ladder, key=lambda kk: abs(ladder[kk] - centre)) != k:
-                refused.append({"step": k, "why": "ink_centred_on_another_step"})
+            # ROADMAP 2.469: the step from the head's OWN ink -- its free edge (away from its mate) and its own white -- against the
+            # staff and ledger lines measured here; never off the mate's box
+            d = 1 if ys > hy else -1
+            centre, how = own_centre(b, x0, x1, ys, d, sp, rungs)
+            if centre is None:
+                refused.append({"step": k, "why": how})
                 continue
+            by_dist = sorted(ladder, key=lambda kk: abs(ladder[kk] - centre))
+            k_own = by_dist[0]
+            if k_own != k:
+                refused.append({"step": k, "why": "ink_centred_on_another_step", "own_step": k_own, "how": how})
+                continue
+            if (abs(ladder[by_dist[1]] - centre) - abs(ladder[k_own] - centre)) / 2.0 < STEP_MARGIN_SPACES * sp:
+                refused.append({"step": k, "why": "ink_between_two_steps", "how": how})
+                continue
+            # on the mate's own side a chord's other head stands a third or more off: nearer is the read head's own ink, boxed by the
+            # detector over half of it (Litolff p1, a half note Sean judged). The mate's step from ITS own ink (free edge the other
+            # way, its white); where that cannot be seen, its white or box middle as round 1 read it
+            if _mate_too_near(b, x0, x1, h, hy, ys, d, k, ladder, rungs, sp):
+                refused.append({"step": k, "why": "the_read_heads_own_ink"})
+                continue
+            centre_off = abs(centre - ys)
             # the head's own middle: a quarter space in from its far edge (a neighbour's stem or a barline may stand there)
             ux0, ux1 = (x0 + int(round(0.25 * sp)), x1) if left else (x0, x1 - int(round(0.25 * sp)))
-            if _upright_through(b, ux0, ux1, ys, hh, sp):
+            edge = _own_far_edge(b, x0, x1, ys, d, sp, rungs)
+            m_edge = _own_far_edge(b, x0, x1, hy, -d, sp, rungs)
+            if m_edge is None:      # the mate's own edge unseen: half a head past its middle
+                m_edge = hy - d * STEP_HALF_HEAD_SPACES * sp
+            free_span = None if edge is None else tuple(sorted(
+                (edge - d * STEP_UPRIGHT_INSIDE_EDGE_SPACES * sp, m_edge + d * STEP_UPRIGHT_INSIDE_EDGE_SPACES * sp)))
+            if _upright_through(b, ux0, ux1, ys, hh, sp) or (free_span is not None and _upright_through(b, ux0, ux1, ys, hh, sp,
+                                                                                                          span=free_span)):
                 # a thin upright runs through the place from above it to below it: an accidental's (a sharp's, a natural's) other
                 # stroke -- a head has one stem, at its edge, and no stroke through its middle
                 refused.append({"step": k, "why": "an_upright_through_it"})
@@ -521,7 +649,7 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
                 continue
             reads.append({"step": k, "place": pl, "box": [float(cx0), ys - hh / 2.0, float(cx1), ys + hh / 2.0], "value": value,
                           "extent_sp": [round(w_sp, 3), round(h_sp, 3)], "core": round(core_share, 3), "slit": got.get("slit"),
-                          "stem": st, "partner": pi, "off_centre_sp": round(abs(centre - ys) / sp, 3)})
+                          "stem": st, "partner": pi, "off_centre_sp": round(centre_off / sp, 3), "centre_from": how})
             break
     return one_head_per_place(reads, refused)
 

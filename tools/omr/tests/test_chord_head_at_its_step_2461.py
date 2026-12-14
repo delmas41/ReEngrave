@@ -54,7 +54,7 @@ def _at(m, reads):
 
 
 def test_fixture_counts():
-    assert len(REAL) == 15 and len(NEVER) == 20
+    assert len(REAL) == 15 and len(NEVER) == 21
 
 
 def test_sharp_control_can_fail(monkeypatch):
@@ -76,7 +76,7 @@ def test_chord_note_fails_off_passes_on(m, b):
     assert at[0]["value"] in ("filled", "hollow")
 
 
-KNOWN_OPEN = {"bra_sharp_p11_1_1_7"}  # a sharp the upright rule does not yet refuse (its strokes run short of a head's height + 0.4 sp)
+KNOWN_OPEN: set = set()  # 2.469: the Brahms p11 sharp is refused now (its upright runs from the "head's" free edge through its "mate")
 
 
 @pytest.mark.parametrize("m,b", [pytest.param(*c, marks=pytest.mark.xfail(strict=True, reason="2.461: Brahms sharp still read"))
@@ -141,15 +141,44 @@ def test_never_on_the_barline_or_before_the_header():
     assert len(reads(header_right=m["target"][0] - 3 * m["space"])) == 1
 
 
-def test_one_head_boxed_by_half_control_can_fail(monkeypatch):
-    """Without the a-third-or-more rule the Litolff p1 half note IS read a second time below its own box."""
-    monkeypatch.setattr(DHR, "STEP_SAME_SIDE_MIN_SPACES", 0.0)
-    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p1_one_half_note")
-    assert _at(m, _reads(m, b))
-
-
-def test_far_half_paper_control_can_fail(monkeypatch):
-    """Without the far-half rule the Litolff p2 Oboes half note's lower edge IS read as a second head (Sean's bar truth: one note)."""
-    monkeypatch.setattr(DHR, "STEP_FAR_HALF_MIN", 0.0)
+def test_one_half_note_oboes_refused_by_its_own_step():
+    """ROADMAP 2.469: the Litolff p2 Oboes half note's lower edge (Sean's bar truth: one note) -- the place a step below is refused
+    because its own ink is centred on the read head's step (the far-half rule of round 1 is no longer the only guard)."""
     m, b = next(c for c in NEVER if c[0]["name"] == "lit_p2_one_half_note_oboes")
+    whys = []
+    for cb in m["cands"]:
+        _r, f = DHR.chord_heads_at_step(b, cb, m["heads"], [list(h) for h in m["seen"]], m["foreign"], m["space"], m["line_ys"],
+                                        head_interior_white, notehead_ink_under)
+        whys += [(x["step"], x["why"], x.get("own_step")) for x in f]
+    assert (2, "ink_centred_on_another_step", 1) in whys
+
+
+# ROADMAP 2.469 -- the step each real chord note stands at, from the print: Sean's 2.448 bar truth (Litolff p2/p3) and the 2.454
+# never-boxed sheets (`words`). Round 1 read n8 (p2 Cl 47), n10 (p3 Cl 50) and n13 (p3 Va 49) a step off (Sean's bar truth).
+EXPECT_STEP = {"n0": 5, "n1b": 1, "n1c": 1, "n2": 5, "n4": -5, "n6": 1, "n7": 1, "n8": 5, "n12a": 9, "n12b": 9, "n5": 3, "n9": 2,
+               "n10": 8, "n13": 8, "n14": 7}
+
+
+@pytest.mark.parametrize("m,b", REAL, ids=[c[0]["name"] for c in REAL])
+def test_chord_note_at_its_own_step(m, b):
+    at = _at(m, _reads(m, b))
+    assert [r["step"] for r in at] == [EXPECT_STEP[m["name"]]], m["words"]
+
+
+def test_step_from_own_ink_control_can_fail(monkeypatch):
+    """Control (real pixels, Sean's bar truth): with the step taken where the detector's place puts it (round 1 trusted its centre
+    test; here the own-ink middle is replaced by the step itself), p3 Cl 50 and Va 49 ARE read a step off -- the free-edge rule is
+    what puts them right."""
+    monkeypatch.setattr(DHR, "own_centre", lambda b, x0, x1, ys, d, sp, rungs: (ys, "trusted"))
+    got = {m["name"]: [r["step"] for r in _at(m, _reads(m, b))] for m, b in REAL if m["name"] in ("n10", "n13")}
+    assert got == {"n10": [7], "n13": [7]}
+    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p2_vn2_47_extra")
+    assert _at(m, _reads(m, b))      # p2 Vn II 47: the lower head's top read again as a third note (Sean: no such note)
+
+
+def test_mate_and_margin_control_can_fail(monkeypatch):
+    """Without the mate's-own-step rule and the half-way margin, the Litolff p1 half note (Sean judged it one note) IS read twice."""
+    monkeypatch.setattr(DHR, "_mate_too_near", lambda *a, **k: False)
+    monkeypatch.setattr(DHR, "STEP_MARGIN_SPACES", 0.0)
+    m, b = next(c for c in NEVER if c[0]["name"] == "lit_p1_one_half_note")
     assert _at(m, _reads(m, b))

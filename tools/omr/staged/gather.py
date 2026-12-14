@@ -1779,6 +1779,12 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
                                 score=float(d.confidence))
                     continue
                 cx0, cy0, cx1, cy1 = (bx0 - bbox[0]) * up, (by0 - bbox[1]) * up, (bx1 - bbox[0]) * up, (by1 - bbox[1]) * up
+                # ROADMAP 2.469: the step was counted off the staff and ledger lines AT the head (page-facts: a far head is placed by its
+                # ledger lines only); the box is written at that step in the cell's own grid, so the position read from it later is
+                # that step (round 1 wrote the ink's y, and p2 Fl 48's D above two widely set ledgers came back a step high off the grid)
+                ink_cy_page = (by0 + by1) / 2.0
+                shift = float(grid[0]) + float(rd["step"]) * float(grid[1]) - (cy0 + cy1) / 2.0
+                cy0, cy1 = cy0 + shift, cy1 + shift
                 name = SEH.ink_head_class(rd["value"], (cy0 + cy1) / 2.0, grid[0], grid[1])
                 nd = SymbolDetection(cell=c, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
                                      y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
@@ -1791,13 +1797,14 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
                     "detector_box_canonical": [d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
                     "partner_bbox_page_px": [float(v) for v in partner], "step": rd["step"], "stem_page": rd["stem"],
                     "ink_fill": rd["value"], "ink_extent_sp": rd["extent_sp"], "ink_core": rd["core"], "slit": rd["slit"],
-                    "off_centre_sp": rd["off_centre_sp"]}
+                    "off_centre_sp": rd["off_centre_sp"], "centre_from": rd.get("centre_from"),
+                    "ink_box_page_px": [float(v) for v in rd["box"]], "ink_cy_page": ink_cy_page}
                 page_box = _page_box(c, nd)
                 if page_box is not None:
                     px0, py0, px1, py1 = page_box
                     box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0,
                                       y_center_page=(py0 + py1) / 2.0)
-                    seen.append(page_box)
+                    seen.append([float(v) for v in rd["box"]])
                 log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
                             reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
                 log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame,
