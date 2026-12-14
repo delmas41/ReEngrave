@@ -1,0 +1,47 @@
+page	instrument	bar	printed	written_3page	written_night	class	upper_box_offset_steps	upper_written_offset	lower_box_offset_steps	upper_box_bottom_to_lower_box_top_steps	upper_reader	upper_hole	hole_refusal
+2	Oboes	36	Eb5 G5	Eb5 G5	Eb5 G5	upper-right	-0.4	-0.4	0.0	0.0	box_centre		
+2	Oboes	44	Eb5 G5	Eb5 G5	Eb5 G5	upper-right	-0.36	-0.36	0.12	0.1	box_centre		
+2	Oboes	46	Eb5 G5	Eb5 G5	Eb5 G5	upper-right	-0.1	-0.1	0.0	-0.5	box_centre		
+2	Oboes	47	Eb5 G5	Eb5 G5	Eb5 G5	upper-right	-0.54	-0.17	-0.26	-0.64	hole	[-1.17]	
+2	Clarinets	44	F4 A4	F4 A4	F4 A4	upper-right	-0.12	-0.12	0.22	-0.1	box_centre		
+2	Clarinets	45	F4 A4	F4 Bb4	F4 Bb4	upper-high	-0.54	-0.54	-0.04	-0.18	box_centre	[4.91]	ink_disagrees
+2	Clarinets	46	F4 A4	F4 A4	F4 A4	upper-right	-0.38	-0.38	0.0	-0.66	box_centre		
+2	Clarinets	48	E4 G4	E4 A4	E4 A4	upper-high	-0.64	-0.64	0.06	0.12	box_centre	[5.36]	off_grid
+2	Bassoons	44	C3 Eb3	C3 Eb3	C3 Eb3	upper-right	-0.22	-0.22	-0.08	-0.76	box_centre		
+2	Bassoons	45	C3 Eb3	C3 Eb3	C3 Eb3	upper-right	-0.4	-0.4	0.34	0.5	box_centre		
+2	Bassoons	46	C3 Eb3	C3 Eb3	C3 Eb3	upper-right	-0.36	-0.36	-0.18	-0.58	box_centre		
+2	Bassoons	47	C3 Eb3	C3 Eb3	C3 Eb3	upper-right	-0.5	-0.03	-0.1	-0.26	hole	[2.97]	
+2	Bassoons	48	Bn2 D3	C3	C3	other	1.1	1.1	-0.9	-6.0	box_centre		
+2	Horns	34	D5 F5	D5 F5	D5 F5	upper-right	-0.54	0.0	-0.08	-0.04	hole	[0.0]	
+2	Horns	44	C5 E5	C5 E5	C5 E5	upper-right	-0.44	-0.44	0.28	0.3	box_centre		
+2	Horns	45	C5 E5	C5 E5	C5 E5	upper-right	-0.38	-0.38	0.1	0.06	box_centre		
+2	Horns	46	C5 E5	C5 E5	C5 E5	upper-right	-0.34	-0.34	-0.02	-0.38	box_centre		
+2	Horns	47	C5 E5	C5 E5	C5 E5	upper-right	-0.64	-0.21	-0.44	-0.38	hole	[0.79]	
+3	Oboes	52	Eb5 Gb5	Eb5 Gb5	Eb5 Gb5	upper-right	-0.44	-0.44	-0.06	-0.04	box_centre		
+3	Oboes	53	Eb5 Gb5	Eb5 Ab5	Eb5 Ab5	upper-high	-0.68	-0.68	0.04	0.88	box_centre		
+3	Oboes	54	Eb5 Gb5	Eb5 G5	Eb5 G5	upper-right	-0.38	-0.38	0.04	-0.02	box_centre		
+3	Oboes	55	Eb5 Gb5	Eb5 Ab5	Eb5 Ab5	upper-high	-0.5	-0.5	0.24	0.42	box_centre		
+3	Clarinets	49	E4 G4	F4 A4	F4 A4	other	-0.72	-0.72	-0.86	-0.66	box_centre		
+3	Bassoons	49	Bn2 D3	B2 Eb3	B2 Eb3	upper-high	-0.9	-0.9	-0.2	-0.24	box_centre	[3.44]	off_grid
+3	Bassoons	50	B2 D3	B2 Eb3	B2 Eb3	upper-high	-0.62	-0.62	0.26	0.52	box_centre	[3.45]	off_grid
+3	Bassoons	52	Eb3 An3	Eb3 B#3	Eb3 B#3	upper-high	-0.52	-0.52	0.24	1.5	box_centre		
+3	Bassoons	53	Eb3 A3	Eb3 B#3	Eb3 B#3	upper-high	-0.68	-0.68	-0.12	1.26	box_centre		
+3	Bassoons	54	Eb3 A3	Eb3 Ab3	Eb3 Ab3	upper-right	-0.26	-0.26	-0.12	0.34	box_centre		
+3	Bassoons	55	Eb3 A3	Eb3 Ab3	Eb3 Ab3	upper-right	-0.06	-0.06	-0.12	0.28	box_centre		
+3	Horns	52	C5 Eb5	C5 Eb5	C5 Eb5	upper-right	-0.12	-0.12	0.24	0.1	box_centre		
+3	Horns	53	C5 Eb5	C5 Eb5	C5 Eb5	upper-right	-0.24	-0.24	0.14	-0.26	box_centre		
+3	Horns	54	C5 Eb5	C5 Eb5	C5 Eb5	upper-right	-0.28	-0.28	-0.46	-0.9	box_centre		
+3	Horns	55	C5 Eb5	C5 Eb5	C5 Eb5	upper-right	-0.24	-0.24	0.34	0.3	box_centre		
+3	Viola	53	Eb3 Gb3	Eb3 Gb3	Eb3 Gb3	upper-right	-0.08	-0.08	0.34	-0.14	box_centre		
+3	Viola	54	Eb3 Gb3	Eb3 G3	Eb3 G3	upper-right	-0.1	-0.1	0.28	-0.18	box_centre		
+3	Bassoons	68	F3 Ab3	F3 Ab3	F3 Ab3	upper-right	-0.66	0.0	0.56	0.86	hole	[0.0]	
+3	Bassoons	70	Eb3 G3	Eb3 G3	Eb3 G3	upper-right	-0.32	-0.32	0.14	0.02	box_centre		
+3	Bassoons	71	G3 Bb3	G3 Bb3	G3 Bb3	upper-right	-0.44	-0.44	-0.3	-0.6	box_centre		
+3	Bassoons	72	F3 Ab3	F3 Ab3	F3 Ab3	upper-right	-0.64	0.0	-0.32	-0.44	hole	[0.0]	
+3	Bassoons	74	Eb3 G3	Eb3 G3	Eb3 G3	upper-right	-0.32	-0.32	-0.4	-1.22	box_centre		
+3	Bassoons	75	G3 Bb3	G3 Bb3	G3 Bb3	upper-right	-0.38	-0.38	0.04	-0.1	box_centre		
+3	Bassoons	76	En3 G3	E3 G3	E3 G3	upper-right	-0.58	-0.06	0.22	0.46	hole	[0.94]	
+3	Bassoons	77	C3 En3	C3 Eb3	C3 Eb3	upper-right	-0.02	-0.02	0.04	-0.54	box_centre		
+3	Bassoons	78	F3 Ab3	F3 Ab3	F3 Ab3	upper-right	-0.48	-0.48	-0.08	-0.32	box_centre		
+3	Bassoons	80	G3 Bb3	G3 Bb3	G3 Bb3	upper-right	-0.34	-0.34	0.22	0.16	box_centre		
+3	Bassoons	81	Eb3 G3	Eb3 G3	Eb3 G3	upper-right	-0.46	-0.46	0.06	0.12	box_centre		

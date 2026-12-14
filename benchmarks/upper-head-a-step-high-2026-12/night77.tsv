@@ -1,0 +1,77 @@
+2	Flutes	44	C6 Eb6	nothing	nothing	0
+2	Flutes	45	C6 Eb6	C6 F6	Bb5 Eb6	1
+2	Flutes	46	C6 Eb6	D6 F6	C6 Eb6	1
+2	Flutes	47	C6 Eb6	D6 F6	C6 Eb6	1
+2	Flutes	48	D6 F6	Ab6	F6	1
+2	Oboes	36	Eb5 G5	Eb5 G5	Eb5 G5	1
+2	Oboes	44	Eb5 G5	Eb5 G5	Eb5 G5	1
+2	Oboes	45	Eb5 G5	G5	G5	1
+2	Oboes	46	Eb5 G5	Eb5 G5	Eb5 G5	1
+2	Oboes	47	Eb5 G5	Eb5 G5	Eb5 G5	1
+2	Oboes	48	F5 G5	G5	G5	2
+2	Clarinets	44	F4 A4	F4 A4	F4 A4	1
+2	Clarinets	45	F4 A4	F4 Bb4	F4 Bb4	1
+2	Clarinets	46	F4 A4	F4 A4	F4 A4	1
+2	Clarinets	47	F4 A4	F4	F4	1
+2	Clarinets	48	E4 G4	E4 A4	E4 A4	1
+2	Bassoons	36	Eb4 G4	Eb4 Ab4	Eb4 G4	1
+2	Bassoons	44	C3 Eb3	C3 Eb3	C3 Eb3	1
+2	Bassoons	45	C3 Eb3	C3 Eb3	C3 Eb3	1
+2	Bassoons	46	C3 Eb3	C3 Eb3	C3 Eb3	1
+2	Bassoons	47	C3 Eb3	C3 Eb3	C3 Eb3	1
+2	Bassoons	48	Bn2 D3	C3	C3	1
+2	Horns	34	D5 F5	D5 F5	D5 F5	1
+2	Horns	44	C5 E5	C5 E5	C5 E5	1
+2	Horns	45	C5 E5	C5 E5	C5 E5	1
+2	Horns	46	C5 E5	C5 E5	C5 E5	1
+2	Horns	47	C5 E5	C5 E5	C5 E5	1
+2	Horns	48	D5 E5	E5	E5	1
+2	Viola	45	C3 Eb3	C3	D3	1
+2	Viola	46	C3 Eb3	C3	C3	1
+2	Viola	47	C3 Eb3	C3	C3	1
+2	Viola	48	D3 F3	G3	G3	1
+3	Flutes	49	D6 F6	D6 G6	D6 F6	1
+3	Flutes	50	D6 F6	D6 Eb6 G6	D6 Eb6 F6	1
+3	Flutes	52	C6 Eb6	C6 F6	C6 Eb6	1
+3	Flutes	53	C6 Eb6	C6 Eb6 F6	Bb5 D6 Eb6	1
+3	Flutes	54	C6 Eb6	C6 F6	C6 D6	1
+3	Flutes	55	C6 Eb6	D6 F6	D6 Eb6	1
+3	Oboes	49	F5 G5	Eb5	Eb5	1
+3	Oboes	50	F5 G5	F5 G5	F5 G5	1
+3	Oboes	52	Eb5 Gb5	Eb5 Gb5	Eb5 Gb5	1
+3	Oboes	53	Eb5 Gb5	Eb5 Ab5	Eb5 Ab5	1
+3	Oboes	54	Eb5 Gb5	Eb5 G5	Eb5 G5	1
+3	Oboes	55	Eb5 Gb5	Eb5 Ab5	Eb5 Ab5	1
+3	Clarinets	49	E4 G4	F4 A4	F4 A4	1
+3	Clarinets	50	E4 G4	A4	A4	1
+3	Bassoons	49	Bn2 D3	B2 Eb3	B2 Eb3	1
+3	Bassoons	50	B2 D3	B2 Eb3	B2 Eb3	1
+3	Bassoons	52	Eb3 An3	Eb3 B#3	Eb3 B#3	1
+3	Bassoons	53	Eb3 A3	Eb3 B#3	Eb3 B#3	1
+3	Bassoons	54	Eb3 A3	Eb3 Ab3	Eb3 Ab3	1
+3	Bassoons	55	Eb3 A3	Eb3 Ab3	Eb3 Ab3	1
+3	Horns	49	D5 E5	D5 E5	D5 E5	1
+3	Horns	50	D5 E5	E5	E5	1
+3	Horns	52	C5 Eb5	C5 Eb5	C5 Eb5	1
+3	Horns	53	C5 Eb5	C5 Eb5	C5 Eb5	1
+3	Horns	54	C5 Eb5	C5 Eb5	C5 Eb5	1
+3	Horns	55	C5 Eb5	C5 Eb5	C5 Eb5	1
+3	Viola	49	D3 F3	D3	D3	1
+3	Viola	50	D3 F3	D3 F3	D3 F3	1
+3	Viola	53	Eb3 Gb3	Eb3 Gb3	Eb3 Gb3	1
+3	Viola	54	Eb3 Gb3	Eb3 G3	Eb3 G3	1
+3	Viola	55	Eb3 Gb3	Eb3	Eb3	1
+3	Bassoons	67	G3 Bb3	Bb3	Bb3	1
+3	Bassoons	68	F3 Ab3	F3 Ab3	F3 Ab3	1
+3	Bassoons	70	Eb3 G3	Eb3 G3	Eb3 G3	1
+3	Bassoons	71	G3 Bb3	G3 Bb3	G3 Bb3	1
+3	Bassoons	72	F3 Ab3	F3 Ab3	F3 Ab3	1
+3	Bassoons	74	Eb3 G3	Eb3 G3	Eb3 G3	1
+3	Bassoons	75	G3 Bb3	G3 Bb3	G3 Bb3	1
+3	Bassoons	76	En3 G3	E3 G3	E3 G3	1
+3	Bassoons	77	C3 En3	C3 Eb3	C3 Eb3	1
+3	Bassoons	78	F3 Ab3	F3 Ab3	F3 Ab3	1
+3	Bassoons	79	Ab3 Db4	Ab3 Eb4	Ab3 Db4	1
+3	Bassoons	80	G3 Bb3	G3 Bb3	G3 Bb3	1
+3	Bassoons	81	Eb3 G3	Eb3 G3	Eb3 G3	1
+3	Bassoons	82	Ab3 C4	D4	C4	1
