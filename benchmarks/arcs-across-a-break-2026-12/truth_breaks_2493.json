@@ -1,0 +1,593 @@
+[
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 0,
+"name": "Flutes",
+"bar": "48",
+"pitch": "D6",
+"tok": "D6+F6/2~",
+"cell": 14,
+"start_hosts": [],
+"stop_hosts": [
+[
+"glyph/3/0/0/0/15",
+"D6",
+null
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": true
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 0,
+"name": "Flutes",
+"bar": "48",
+"pitch": "F6",
+"tok": "D6+F6/2~",
+"cell": 14,
+"start_hosts": [
+[
+"glyph/2/1/0/14/5",
+"F6",
+null
+]
+],
+"stop_hosts": [
+[
+"glyph/3/0/0/0/7",
+"F6",
+[
+"start"
+]
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 1,
+"name": "Oboes",
+"bar": "48",
+"pitch": "F5",
+"tok": "F5+G5/2~",
+"cell": 14,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 1,
+"name": "Oboes",
+"bar": "48",
+"pitch": "G5",
+"tok": "F5+G5/2~",
+"cell": 14,
+"start_hosts": [
+[
+"glyph/2/1/1/14/3",
+"G5",
+null
+],
+[
+"glyph/2/1/1/14/2",
+"G5",
+null
+]
+],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": false
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 2,
+"name": "Clarinets",
+"bar": "48",
+"pitch": "E4",
+"tok": "E4+G4/2~",
+"cell": 14,
+"start_hosts": [
+[
+"glyph/2/1/2/14/3",
+"E4",
+null
+]
+],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": false
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 2,
+"name": "Clarinets",
+"bar": "48",
+"pitch": "G4",
+"tok": "E4+G4/2~",
+"cell": 14,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 3,
+"name": "Bassoons",
+"bar": "48",
+"pitch": "B2",
+"tok": "Bn2+D3/2~",
+"cell": 14,
+"start_hosts": [],
+"stop_hosts": [
+[
+"glyph/3/0/3/0/11",
+"B2",
+[
+"start"
+]
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": true
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 3,
+"name": "Bassoons",
+"bar": "48",
+"pitch": "D3",
+"tok": "Bn2+D3/2~",
+"cell": 14,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 4,
+"name": "Horns",
+"bar": "48",
+"pitch": "D5",
+"tok": "D5+E5/2~",
+"cell": 14,
+"start_hosts": [],
+"stop_hosts": [
+[
+"glyph/3/0/4/0/8",
+"D5",
+null
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": true
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 4,
+"name": "Horns",
+"bar": "48",
+"pitch": "E5",
+"tok": "D5+E5/2~",
+"cell": 14,
+"start_hosts": [
+[
+"glyph/2/1/4/14/8",
+"E5",
+null
+]
+],
+"stop_hosts": [
+[
+"glyph/3/0/4/0/7",
+"E5",
+[
+"start"
+]
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "litolff",
+"page": 2,
+"system": 1,
+"staff": 10,
+"name": "Cello & Bass",
+"bar": "48",
+"pitch": "G2",
+"tok": "G2/2~",
+"cell": 14,
+"start_hosts": [
+[
+"glyph/2/1/10/14/2",
+"G2",
+[
+"start"
+]
+]
+],
+"stop_hosts": [
+[
+"glyph/3/0/10/0/5",
+"G2",
+[
+"stop",
+"start"
+]
+]
+],
+"leave_written": true,
+"arrive_written": true,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "litolff",
+"page": 3,
+"system": 0,
+"staff": 4,
+"name": "Horns",
+"bar": "64",
+"pitch": "G4",
+"tok": "G4/2~",
+"cell": 15,
+"start_hosts": [
+[
+"glyph/3/0/4/15/1",
+"G4",
+[
+"stop"
+]
+]
+],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 0,
+"name": "Flute",
+"bar": "14",
+"pitch": "Bb5",
+"tok": "Bb5/4~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 0,
+"name": "Flute",
+"bar": "14",
+"pitch": "Db5",
+"tok": "Db5/4~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 1,
+"name": "Oboe",
+"bar": "14",
+"pitch": "Bb4",
+"tok": "Bb4/4~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 1,
+"name": "Oboe",
+"bar": "14",
+"pitch": "Db4",
+"tok": "Db4/4~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 2,
+"name": "Clarinet",
+"bar": "14",
+"pitch": "C5",
+"tok": "C5/4~",
+"cell": 6,
+"start_hosts": [
+[
+"glyph/1/0/2/6/3",
+"C5",
+[
+"start"
+]
+],
+[
+"glyph/1/0/2/6/8",
+"C5",
+[
+"stop",
+"start"
+]
+]
+],
+"stop_hosts": [
+[
+"glyph/1/1/2/0/15",
+"C5",
+[
+"stop"
+]
+]
+],
+"leave_written": true,
+"arrive_written": true,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 2,
+"name": "Clarinet",
+"bar": "14",
+"pitch": "C5",
+"tok": "C5/4.~",
+"cell": 6,
+"start_hosts": [
+[
+"glyph/1/0/2/6/3",
+"C5",
+[
+"start"
+]
+],
+[
+"glyph/1/0/2/6/8",
+"C5",
+[
+"stop",
+"start"
+]
+]
+],
+"stop_hosts": [
+[
+"glyph/1/1/2/0/15",
+"C5",
+[
+"stop"
+]
+]
+],
+"leave_written": true,
+"arrive_written": true,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 2,
+"name": "Clarinet",
+"bar": "14",
+"pitch": "Eb4",
+"tok": "Eb4/2.~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 3,
+"name": "Bassoon",
+"bar": "14",
+"pitch": "E4",
+"tok": "E4/2.~",
+"cell": 6,
+"start_hosts": [
+[
+"glyph/1/0/3/6/12",
+"E4",
+[
+"stop"
+]
+]
+],
+"stop_hosts": [
+[
+"glyph/1/1/3/0/14",
+"E4",
+null
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 3,
+"name": "Bassoon",
+"bar": "14",
+"pitch": "Bb3",
+"tok": "Bb3/4~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 0,
+"staff": 3,
+"name": "Bassoon",
+"bar": "14",
+"pitch": "Db3",
+"tok": "Db3/4~",
+"cell": 6,
+"start_hosts": [],
+"stop_hosts": [],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": false,
+"arrive_note": false
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 1,
+"staff": 6,
+"name": "Horn",
+"bar": "22",
+"pitch": "C5",
+"tok": "C5/2.~",
+"cell": 7,
+"start_hosts": [
+[
+"glyph/1/1/6/7/3",
+"C5",
+null
+]
+],
+"stop_hosts": [
+[
+"glyph/2/0/6/0/5",
+"C5",
+[
+"start"
+]
+]
+],
+"leave_written": false,
+"arrive_written": false,
+"leave_note": true,
+"arrive_note": true
+},
+{
+"plate": "brahms",
+"page": 1,
+"system": 1,
+"staff": 6,
+"name": "Horn",
+"bar": "22",
+"pitch": "E4",
+"tok": "E4/2.~",
+"cell": 7,
+"start_hosts": [
+[
+"glyph/1/1/6/7/2",
+"E4",
+[
+"stop",
+"start"
+]
+]
+],
+"stop_hosts": [
+[
+"glyph/2/0/6/0/6",
+"E4",
+[
+"stop"
+]
+]
+],
+"leave_written": true,
+"arrive_written": true,
+"leave_note": true,
+"arrive_note": true
+}
+]
