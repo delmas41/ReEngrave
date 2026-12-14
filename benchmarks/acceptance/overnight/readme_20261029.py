@@ -113,6 +113,39 @@ for doc in DOCS:
     if mv["unwritten_wrong"]:
         worse.append("%s: %d judged answers went unwritten -> WRONG" % (NAME[SHORT[doc]], len(mv["unwritten_wrong"])))
 
+# ROADMAP 2.475: Sean's answered bars (pitch included), by place, BASE -> TAG; the gate says what it cannot see
+P("Sean's answered BARS (pitch, value, rest, extra, tie, slur, marks), scored BY PLACE on the whole-movement file, BASE -> TAG (bar_truth.py):")
+for doc in DOCS:
+    sh = SHORT[doc]
+    j = jload(OUT / ("bar-truth-%s.json" % sh))
+    if not j or "counts" not in j:
+        P("  %s: NOT SCORED (bar_truth compare did not run: see %s)" % (NAME[sh], SUM / ("bar-truth-%s.txt" % sh)))
+        continue
+    c = j["counts"]
+    rw = sum(v.get("right->wrong", 0) for v in c.values())
+    wr = sum(v.get("wrong->right", 0) for v in c.values())
+    uw = sum(v.get("unwritten->wrong", 0) for v in c.values())
+    rg = sum(v.get("right->gone", 0) for v in c.values())
+    pl = sum(v.get("right->wrong:plain", 0) + v.get("unwritten->wrong:plain", 0) for v in c.values())
+    P("  %s truth pages %s scored, NOT SEEN %s: right->wrong %d, unwritten->wrong %d (%d written plain), right->gone %d, wrong->right %d" % (
+        NAME[sh], ",".join(map(str, j["pages_both"])) or "none", ",".join(map(str, j["pages_not_both"])) or "none", rw, uw, pl, rg, wr))
+    by = ["%s %d/%d/%d/%d" % (k, v.get("right->wrong", 0), v.get("unwritten->wrong", 0), v.get("right->gone", 0), v.get("wrong->right", 0))
+          for k, v in c.items() if any(v.get(m, 0) for m in ("right->wrong", "unwritten->wrong", "right->gone", "wrong->right"))]
+    P("      by kind (right->wrong/unwritten->wrong/right->gone/wrong->right): " + (", ".join(by) or "no move"))
+    for r in j["rows"]:
+        if r["move"] in ("right->wrong", "unwritten->wrong"):
+            P("      %s p%d %s [%s] %s: Sean %s | BASE %s -> TAG %s (%s)" % (r["move"].upper(), r["page"], r["where"], r["kind"], r["sub"], r["truth"], r["off"] or "-", r["on"] or "-", r["flag"]))
+    nat = j.get("naturals")
+    if nat:
+        nn = nat["on"].get("natural", {})
+        P("      Sean's single-note answers (the naturals): TAG writes %d natural, %d at another pitch (%d plain); not held: %s" % (
+            nn.get("right", 0), nn.get("wrong", 0), nn.get("wrong_plain", 0), ",".join(nat["not_covered"]) or "none"))
+    if rw:
+        worse.append("%s: %d notes/marks of Sean's answered bars went RIGHT -> WRONG (must be 0; bar_truth)" % (NAME[sh], rw))
+    if uw:
+        worse.append("%s: %d of Sean's answered bars went unwritten -> WRONG (bar_truth)" % (NAME[sh], uw))
+    P("      cannot see: bars he has not answered (truth pages %s of the movement); kinds his answers do not sweep" % ",".join(map(str, j["pages_truth"])))
+
 P("What changed in the exported file (gained/lost by kind; place-matched, lane_report.diff_arms; BASE and TAG both exported by THIS tree from SAVED verdicts):")
 for doc in DOCS:
     sh = SHORT[doc]
