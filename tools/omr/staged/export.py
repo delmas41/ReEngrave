@@ -661,6 +661,15 @@ def far_unread_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             "chosen": {"value": v.get("value")}}
 
 
+def _own_accidental_read(rec: "Record", sub: Optional[str]) -> bool:
+    """ROADMAP 2.486: whether this head's accidental was READ on the page -- a printed sign bound to it, or one carried from earlier in its
+    bar (`respell_accidental`'s `printed_glyph` / `carried_in_bar`) -- rather than resting on the key signature or nothing."""
+    if not sub:
+        return False
+    v = rec.verdict(Q.ACCIDENTAL, sub)
+    return v is not None and v.get("outcome") == "decided" and v.get("reason") in ("printed_glyph", "carried_in_bar")
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -10032,37 +10041,54 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
 
     part_list: List[str] = []
     parts_xml: List[str] = []
-    for i, part in enumerate(parts):
-        pid = f"P{i + 1}"
-        name = next((r.name for r in part if r.name), None) or _default_name(part)
-        part_list.append(
-            f'    <score-part id="{pid}">\n'
-            f'      <part-name>{_legacy._xml_escape(name)}</part-name>\n'
-            f'    </score-part>')
-        # ⚠️⚠️ A FRAGMENT IS NOT PADDED, AND THAT IS THE WHOLE OF THIS FIX.
-        # Padding a part the join could not identify asserts *"this
-        # instrument is silent on that system"*; what we know is *"we could
-        # not identify this staff"*. Converting the second into the first is
-        # the CANNOT-TELL-into-a-definite-answer failure this file forbids at
-        # four other sites -- and composed with the 2026-09-15 join it put 25
-        # blank staves under every printed system, so the first system of the
-        # cleanup artefact showed 37 staves against the print's 12 and a human
-        # could not count it. ⚠️ Each repair was measured ALONE and neither in
-        # the presence of the other: when the padding landed it reached ZERO
-        # bars on this document, because the meter was not yet carried.
-        pad = spans if i not in unnamed_parts else None
-        if i in unnamed_parts:
-            counters["tacet_spans_declined_unidentified_part"] += 1
-        parts_xml.append(_part_xml(rec, part, pid, divisions, counters,
-                                   offsets, pad, meters,
-                                   drops=_drop_at_render,
-                                   held_bars=held_bars, marks=held_marks,
-                                   marked_bars=marked_bars, plan=plan,
-                                   partial_bars=partial_bars,
-                                   unread_bars=unread_bars,
-                                   doubled_held_bars=doubled_held_bars,
-                                   red_bars=red_bars,
-                                   dropped_head_bars=dropped_head_bars))
+    part_names: List[str] = []
+    # ROADMAP 2.486 (flag `OMR_CROSS_STAFF_LETTER_DOUBT`, default OFF): every written note carries its glyph key through the render so the
+    # pass after it can name the notes that clash across staves; the key is stripped before the file is written (OFF: nothing is wrapped).
+    from . import cross_staff_letters as _CSL
+    _csl_on = _CSL.enabled()
+    _csl_inner = globals()["_measure_events_xml"]
+    if _csl_on:
+        def _csl_stamped(events, divisions_, counters_, voice=1, doubled=False):
+            out_, units_ = _csl_inner(events, divisions_, counters_, voice=voice, doubled=doubled)
+            return _CSL.stamp(out_, _CSL.glyphs_of(events, UNISON_COPY_KIND, _chord_head_order), _NOTE_ELEMENT), units_
+        globals()["_measure_events_xml"] = _csl_stamped
+    try:
+        for i, part in enumerate(parts):
+            pid = f"P{i + 1}"
+            name = next((r.name for r in part if r.name), None) or _default_name(part)
+            part_list.append(
+                f'    <score-part id="{pid}">\n'
+                f'      <part-name>{_legacy._xml_escape(name)}</part-name>\n'
+                f'    </score-part>')
+            # ⚠️⚠️ A FRAGMENT IS NOT PADDED, AND THAT IS THE WHOLE OF THIS FIX.
+            # Padding a part the join could not identify asserts *"this
+            # instrument is silent on that system"*; what we know is *"we could
+            # not identify this staff"*. Converting the second into the first is
+            # the CANNOT-TELL-into-a-definite-answer failure this file forbids at
+            # four other sites -- and composed with the 2026-09-15 join it put 25
+            # blank staves under every printed system, so the first system of the
+            # cleanup artefact showed 37 staves against the print's 12 and a human
+            # could not count it. ⚠️ Each repair was measured ALONE and neither in
+            # the presence of the other: when the padding landed it reached ZERO
+            # bars on this document, because the meter was not yet carried.
+            pad = spans if i not in unnamed_parts else None
+            if i in unnamed_parts:
+                counters["tacet_spans_declined_unidentified_part"] += 1
+            parts_xml.append(_part_xml(rec, part, pid, divisions, counters,
+                                       offsets, pad, meters,
+                                       drops=_drop_at_render,
+                                       held_bars=held_bars, marks=held_marks,
+                                       marked_bars=marked_bars, plan=plan,
+                                       partial_bars=partial_bars,
+                                       unread_bars=unread_bars,
+                                       doubled_held_bars=doubled_held_bars,
+                                       red_bars=red_bars,
+                                       dropped_head_bars=dropped_head_bars))
+            part_names.append(name)
+    finally:
+        globals()["_measure_events_xml"] = _csl_inner
+    if _csl_on:
+        parts_xml = _CSL.mark(parts_xml, part_names, lambda g: _own_accidental_read(rec, g), counters, GUESS_COLOR)
 
     # ⚠️ WRITTEN EVEN WHEN ZERO, the `empty_bars_padded_without_meter` lesson
     # again: on a document where every bar adds up, *"we held out none"* must
