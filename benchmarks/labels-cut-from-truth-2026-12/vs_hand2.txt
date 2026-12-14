@@ -1,0 +1,16 @@
+A. Brahms p1 page, black (model box he audited), paired by IoU>=0.3: n=42 | edge medians top/bot/left/right [0.05, -0.0, 0.07, 0.02] sp | centre dy +0.031, |dy|<=0.1 37/42 | dx +0.021, |dx|<=0.1 27/42
+A. Brahms p1 page, hollow (his hand), paired by IoU>=0.3: n=2 | edge medians top/bot/left/right [-0.02, -0.0, -0.02, -0.03] sp | centre dy -0.015, |dy|<=0.1 2/2 | dx -0.023, |dx|<=0.1 1/2
+B. his cells: the truth-step y (step nearest his centre, local lines) minus his centre y, sp:
+   brahms black lower n=11 median +0.051 |dy|<=0.1 8 (73%)
+   brahms black single n=135 median +0.036 |dy|<=0.1 110 (81%)
+   brahms black upper n=12 median +0.066 |dy|<=0.1 7 (58%)
+   brahms hollow single n=11 median -0.002 |dy|<=0.1 8 (73%)
+   litolff black lower n=25 median -0.004 |dy|<=0.1 10 (40%)
+   litolff black single n=102 median +0.007 |dy|<=0.1 66 (65%)
+   litolff black upper n=28 median +0.031 |dy|<=0.1 15 (54%)
+   litolff hollow lower n=3 median -0.110 |dy|<=0.1 1 (33%)
+   litolff hollow single n=17 median +0.002 |dy|<=0.1 17 (100%)
+   litolff hollow upper n=5 median -0.106 |dy|<=0.1 1 (20%)
+   litolff whole lower n=5 median +0.004 |dy|<=0.1 4 (80%)
+   litolff whole single n=24 median -0.011 |dy|<=0.1 23 (96%)
+   litolff whole upper n=4 median +0.001 |dy|<=0.1 4 (100%)

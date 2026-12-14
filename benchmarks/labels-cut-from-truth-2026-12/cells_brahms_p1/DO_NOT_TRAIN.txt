@@ -1,0 +1,7 @@
+2.510 round 2: the page labels cut into DETECTOR CELLS -- Brahms p1 only, as the proof the path reaches a trainable file.
+Cell geometry from `prepare_pages` (the staged cut: bbox_page_px, canonical image = the crop scaled to the canonical staff span);
+a label goes to the cell whose page box holds its centre (a head in the shared pad of two staves goes to the staff it was read on).
+Writes cells_brahms_p1/{images,labels}/brahms1-p1-sys{S}-s{T}-m{M}.{png,txt} (YOLO: cls xc yc w h, normalised to the cell image).
+NEVER TRAIN ON: Litolff p2 / p3 or Brahms p1 (the TEST pages of this work), nor the 14 frozen-sample pages (Litolff 4, 6, 8-11, 16;
+Brahms 4, 5, 8, 12, 14, 19, 25).  This directory exists to prove the format, not to be trained on.
+    python3 to_cells.py ROWS2_PKL CELLS_PKL OUT

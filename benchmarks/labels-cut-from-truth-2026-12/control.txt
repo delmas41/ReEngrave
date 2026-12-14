@@ -1,0 +1,6 @@
+CONTROL: 5 truth notes moved one step
+  litolff p3 Violin II bar 69 beat 0 G4 (truth written -1 step; single-hollow): FLAGGED bottom_off_-0.44
+  litolff p3 Bassoons bar 53 beat 0 D3 (truth written -1 step; single-hollow): REFUSED no_ink_at_step
+  litolff p3 Viola bar 65 beat 0 E4 (truth written +1 step; single-hollow): FLAGGED bottom_off_-0.34
+  brahms p1 Contrabassoon bar 8 beat 4 D3 (truth written +1 step; beamed-black): FLAGGED top_off_+0.52,bottom_off_+0.58
+  litolff p2 Cello & Bass bar 47 beat 0.5 D3 (truth written +1 step; beamed-black): REFUSED no_x_column
