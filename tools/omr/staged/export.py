@@ -5623,6 +5623,24 @@ def _place_direction_words(rec: Record, runs: Dict[str, StaffRun]) -> None:
                 cell = run.cells.setdefault(cell_index, Cell(run.page, run.system, run.staff, cell_index))
                 cell.directions.append((float(u.get("x_page") or 0.0), "words_unread", UNREAD_TEXT_LINE_WORD))
                 cell.directions.sort()
+            # ROADMAP 2.496 (flag OMR_DYNAMIC_ORCHESTRA, default OFF; the key exists only where the flag filed it): this staff's own copy of a dynamic printed down the orchestra, read short or unspelled, is
+            # REPLACED by the orchestra's dynamic as a GUESS (blue), its own reading kept as the other candidate. Replaced, never doubled: where the own entry is not in the cell, nothing is written.
+            for g in (detail.get("guessed_dynamics") or ()):
+                cell = run.cells.get(cell_index)
+                ox = g.get("own_x_page")
+                at = None if cell is None or ox is None else next(
+                    (i for i, (x, kind, text) in enumerate(cell.directions)
+                     if abs(float(x) - float(ox)) < 1.0 and ((kind == "dynamics" and text == g.get("own_text")) or (kind == "dynamics_guess" and not g.get("own_spelled")))), None)
+                if at is None:
+                    continue
+                cell.directions.pop(at)
+                cell.directions.append((float(ox), "dynamics_guess", json.dumps(
+                    {"text": g["text"], "guess": {
+                        "stage": "ADJUDICATE", "rule": "dynamic_down_the_orchestra", "quantity": Q.DYNAMIC,
+                        "candidates": g.get("guess_candidates") or [], "chosen": {"value": g["text"]},
+                        "evidence": "most other staves of this system read this dynamic at the same moment, and this staff's own copy is read short or unspelled; its own page ink shows the missing letter",
+                        "witness": g.get("witness"), "how": g.get("how"), "s_ink_share": g.get("s_ink_share")}}, sort_keys=True, ensure_ascii=False)))
+                cell.directions.sort()
             if not isinstance(words, list) or not words:
                 continue
             by_text: Dict[str, Any] = {}

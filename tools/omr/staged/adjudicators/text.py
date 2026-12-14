@@ -362,6 +362,16 @@ def _box_share(a: Sequence[float], b: Sequence[float]) -> float:
     return (ix * iy) / max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
 
 
+def _witness_fold(core: str) -> str:
+    """The key two sibling readings of one printed word share. Flag off (and always before 2.496): the text with its spaces removed and lower-cased. ROADMAP 2.496 (flag `OMR_DYNAMIC_ORCHESTRA`): the
+    LETTERS alone, accents and the full stop dropped, because the OCR spells one printed `cresc.` as `crésc.`, `cresc.` and `cresc` on staves of one system and the lexicon accepts each: three
+    readings of one word are one witness, not a disagreement."""
+    if not dynamic_orchestra_enabled():
+        return "".join(core.lower().split())
+    import unicodedata
+    return "".join(ch for ch in unicodedata.normalize("NFKD", core.lower()) if ch.isascii() and ch.isalpha())
+
+
 def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
     """The UNREAD TEXT LINES of `system` (ROADMAP 2.303 part 1): candidate boxes the text reader proposed on one staff that no READ word of that staff covers, merged where windows
     overlap, that hold at least `UNREAD_LINE_MIN_LETTERS` detector dynamic letters. Each: `box` (page px), `staff` (key), `home_cell` (the cell of its leftmost candidate), `letters` (row ids),
@@ -419,6 +429,7 @@ def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
         # dynamic is the dynamic reader's -- Sean 2026-10-08 "read the dynamic glyph and the word separately, then JOIN them")
         from ...direction_lexicon import _DYNAMIC_LETTERS, _normalise
         texts: Dict[str, Dict[str, Any]] = {}
+        cores_of_fold: Dict[str, List[str]] = {}
         lead_n = trail_n = 0
         for r in read:
             if r["staff"] == ln["staff"]:
@@ -441,11 +452,17 @@ def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
             if groups_ and all(_MT.is_heading(m.term) for m in groups_[0]):
                 continue                    # a movement / tempo heading (`Adagio.`) is printed once above a system, not on every staff: it witnesses nothing (Litolff p9 staff 5)
             # readings that differ only in WHERE the OCR put a space (`pesan te` / `pesante`, Brahms p4) are one reading; the one with the fewest tokens is written
-            fold = "".join(core.lower().split())
+            fold = _witness_fold(core)
+            cores_of_fold.setdefault(fold, []).append(core)
             if fold not in texts or len(core.split()) < len(texts[fold]["core"].split()):
                 texts[fold] = dict(r, core=core)
             lead_n = max(lead_n, sum(len(_normalise(t)) for t in toks[:i]))
             trail_n = max(trail_n, sum(len(_normalise(t)) for t in toks[j:]))
+        if dynamic_orchestra_enabled():
+            # ROADMAP 2.496: the siblings agree on the WORD, written as most of them wrote it (the commonest spelling; a tie goes to the longer, `cresc.` over `cresc`)
+            for fold_, cores_ in cores_of_fold.items():
+                best_ = max(set(cores_), key=lambda c_: (cores_.count(c_), len(c_)))
+                texts[fold_] = dict(texts[fold_], core=best_)
         ln["witness_texts"] = sorted(texts)
         # two different readings of the marking: cannot tell, the line stays UNREAD (rule 8)
         one = next(iter(texts.values())) if len(texts) == 1 else None
@@ -1554,12 +1571,147 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     return out
 
 
+#: ROADMAP 2.496 (flag `OMR_DYNAMIC_ORCHESTRA`, default OFF). A dynamic printed down the orchestra at one moment (`sf` on every staff that plays) is, where one staff's own copy is
+#: read short (`f`, `ff`) or not spelled, written as the others' and flagged BLUE with the staff's own reading kept as the other candidate -- only where THAT staff's page ink shows the
+#: missing letter (an `s` left of its `f`). Written out on its own line so the AST scan in `test_flag_default_direction.py` sees this flag's own `os.environ.get`.
+DYNAMIC_ORCHESTRA_ENV = "OMR_DYNAMIC_ORCHESTRA"
+
+
+def dynamic_orchestra_enabled() -> bool:
+    """Default OFF (2.496, built, not landed); only an explicit on-word enables."""
+    return os.environ.get(DYNAMIC_ORCHESTRA_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: staves of the system, other than this one, that must each READ the same dynamic at the moment (two witnesses off one raster fall silent together: different staves, each with its own ink)
+ORCHESTRA_MIN_STAVES = 3
+#: and they must be at least this many times the staves that read a different, fully spelled dynamic there (a moment where the orchestra disagrees is not a moment printed down the orchestra)
+ORCHESTRA_AGREE_RATIO = 2
+#: two staves print the same moment where their marks' x-extents overlap by this share of the narrower (Litolff p2: `sf` at 1208-1259 on one staff, 1212-1263 on the next)
+ORCHESTRA_MOMENT_OVERLAP = 0.5
+#: an `s` stands left of its `f`: the page's own ink in the left third, middle of the staff's mark (strokes of the page stroke map, by box area). A cut-off MEASURED ON Litolff p2 ALONE (staves whose
+#: truth is `sf`: 0.48-1.12; plain `f` there: 0.0-0.10 and one 0.46): it only ever GUESSES (blue), and another publisher must confirm it before it may do more (CLAUDE 4)
+ORCHESTRA_S_INK_MIN = 0.30
+ORCHESTRA_S_ZONE = (0.0, 0.3, 0.3, 0.7)         # x from, y from, x to, y to: shares of the mark's own box
+
+
+def _is_subsequence(short: str, long: str) -> bool:
+    it = iter(long)
+    return all(c in it for c in short)
+
+
+def _overlap_share(a0: float, a1: float, b0: float, b1: float) -> float:
+    return max(0.0, min(a1, b1) - max(a0, b0)) / max(1.0, min(a1 - a0, b1 - b0))
+
+
+def _zone_ink(strokes: Sequence[Sequence[float]], box: Tuple[float, float, float, float]) -> float:
+    """Share of the left-middle zone of `box` the page's strokes cover (their box areas x 0.9: a stroke box is not all ink; the factor is the one the cut-off was measured with)."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    zx0, zy0, zx1, zy1 = (x0 + ORCHESTRA_S_ZONE[0] * w, y0 + ORCHESTRA_S_ZONE[1] * h, x0 + ORCHESTRA_S_ZONE[2] * w, y0 + ORCHESTRA_S_ZONE[3] * h)
+    area = max(1.0, (zx1 - zx0) * (zy1 - zy0))
+    tot = 0.0
+    for b in strokes:
+        ix = max(0.0, min(zx1, b[2]) - max(zx0, b[0]))
+        iy = max(0.0, min(zy1, b[3]) - max(zy0, b[1]))
+        tot += ix * iy * 0.9
+    return tot / area
+
+
+def _orchestra_dynamic_extras(ev: Evidence) -> Dict[str, Any]:
+    """ROADMAP 2.496 (flag `OMR_DYNAMIC_ORCHESTRA`, default OFF): the dynamics of THIS cell that the rest of the orchestra, at the same moment, reads differently. `{"guessed_dynamics": [...]}`.
+
+    STAGE: ADJUDICATE, as 2.303's unread-word sibling is, and not INFER: it needs this system's other staves' own readings (`Q.DYNAMIC_ANCHOR`, all filed before this decision) and writes ONLY a GUESS. CLAUDE s3
+    asks whether the answer FOLLOWS or is merely BEST: it is BEST (the orchestra's reading, not a necessity), so it is labelled and blue; INFER may not overturn a DECIDED `f`, and this narrows a decided `f`
+    to a blue guess, so it is the manager's / Sean's to rule on, not a default.
+
+    THE RULE, as a musician says it: a dynamic printed for the whole orchestra stands under every staff that plays, at one moment. Where most of the other staves of the system read ONE dynamic at that
+    moment (`sf`) and this staff's own copy is read short (`f`, `ff`) or could not be spelled, and its own page ink shows the missing letter (an `s` left of its `f`), it is written as the others' (blue),
+    its own reading kept as the other candidate.
+    NEVER where this staff holds nothing at the moment (a part may rest or be unmarked); never over a dynamic read in full that the page ink does not contradict (the timpani's real `f` among `sf`: no
+    `s` ink); never from fewer than `ORCHESTRA_MIN_STAVES` staves; never across systems; never a marking of another family."""
+    if not dynamic_orchestra_enabled():
+        return {}
+    cell = ev.subject
+    staff_sub = cell.at(Kind.STAFF)
+    system = cell.at(Kind.SYSTEM)
+    if staff_sub is None or system is None or cell.cell is None:
+        return {}
+    mine = ev.verdict(Q.DYNAMIC_ANCHOR, subject=staff_sub)
+    own_marks = [m for m in ((mine.value if mine is not None else None) or []) if isinstance(m, dict) and m.get("detected_in_cell") == cell.cell]
+    if not own_marks:
+        return {}
+    letter_rows = {r.id: r for r in ev.rows(Q.DYNAMIC_LETTER, scope=Scope.SELF_AND_DESCENDANTS, subject=system)}
+    staves = sorted({r.subject.staff for r in letter_rows.values() if r.subject.staff is not None and r.subject.staff != staff_sub.staff})
+    others: Dict[int, List[Dict[str, Any]]] = {}
+    for st in staves:
+        v = ev.verdict(Q.DYNAMIC_ANCHOR, subject=Subject(Kind.STAFF, page=system.page, system=system.system, staff=st))
+        if v is not None and isinstance(v.value, list):
+            others[st] = [m for m in v.value if isinstance(m, dict) and m.get("spelled") and isinstance(m.get("text"), str)]
+    cell_dyn = ev.verdict(Q.DYNAMIC, subject=cell)
+    dyn_words = list(((cell_dyn.detail or {}).get("words") or [])) if cell_dyn is not None else []
+    out: List[Dict[str, Any]] = []
+    strokes: Optional[List[Sequence[float]]] = None
+    for m in own_marks:
+        x0, x1 = float(m["x0"]), float(m["x1"])
+        word = next((w for w in dyn_words if isinstance(w, dict) and set(w.get("letters") or ()) == set(m.get("letters") or ())), None)
+        if word is None:
+            continue
+        own_text = str(word.get("text") or "")
+        # THE MOMENT: one reading per other staff, its extent overlapping this mark's
+        seen: Dict[int, Dict[str, Any]] = {}
+        for st, marks in others.items():
+            best = max(marks, key=lambda mm: _overlap_share(x0, x1, float(mm["x0"]), float(mm["x1"])), default=None)
+            if best is not None and _overlap_share(x0, x1, float(best["x0"]), float(best["x1"])) >= ORCHESTRA_MOMENT_OVERLAP:
+                seen[st] = best
+        if len(seen) < ORCHESTRA_MIN_STAVES:
+            continue
+        tally: Dict[str, List[int]] = {}
+        for st, mm in seen.items():
+            tally.setdefault(mm["text"], []).append(st)
+        agreed, agreed_staves = max(tally.items(), key=lambda kv: (len(kv[1]), kv[0]))
+        n_other = sum(len(s) for t, s in tally.items() if t != agreed)
+        if agreed not in DYNAMIC_WORDS or len(agreed_staves) < ORCHESTRA_MIN_STAVES or len(agreed_staves) < ORCHESTRA_AGREE_RATIO * n_other:
+            continue
+        if own_text == agreed:
+            continue
+        how: Optional[str] = None
+        ink: Optional[float] = None
+        completions = [str(c) for c in (word.get("completions") or ())]
+        if not word.get("spelled"):
+            # the staff's own run could not be spelled: the orchestra's reading stands among what its letters could be, or is the run with one letter too many (a twin box counted twice)
+            if agreed in completions:
+                how = "own_candidates"
+            elif own_text and "?" not in own_text and _is_subsequence(agreed, own_text) and len(own_text) - len(agreed) <= 1:
+                how = "own_run_one_letter_over"
+        elif agreed.startswith("s") and "s" not in own_text and own_text and set(own_text) <= set(agreed[1:]):
+            # a shorter run of the same letters (`f`, or `ff` for `sf`): the missing `s` must show in this staff's own page ink
+            boxes = [letter_rows[i].detail["bbox_page_px"] for i in (m.get("letters") or ()) if i in letter_rows and (letter_rows[i].detail or {}).get("bbox_page_px")]
+            if boxes:
+                if strokes is None:
+                    strokes = [list(map(float, (r.detail or {})["bbox_page_px"])) for r in ev.rows(Q.PAGE_STROKE, subject=Subject(Kind.PAGE, system.page))
+                               if len(((r.detail or {}).get("bbox_page_px")) or ()) == 4]
+                box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+                ink = _zone_ink(strokes, box)
+                if ink >= ORCHESTRA_S_INK_MIN:
+                    how = "own_ink_shows_the_missing_s"
+        if how is None:
+            continue
+        out.append({"text": agreed, "x_page": x0, "own_text": own_text, "own_spelled": bool(word.get("spelled")), "own_x_page": word.get("x_page"),
+                    "own_letters": list(m.get("letters") or ()), "how": how, "s_ink_share": None if ink is None else round(ink, 3),
+                    "guess_candidates": [{"value": agreed, "support": None}, {"value": own_text if word.get("spelled") else "dyn.", "support": None}],
+                    "witness": {"staves": [Subject(Kind.STAFF, page=system.page, system=system.system, staff=s).to_key() for s in sorted(agreed_staves)],
+                                "n_other_readings": n_other}})
+    return {"guessed_dynamics": out} if out else {}
+
+
 @decision(
     quantity=Q.DIRECTION,
     checkable=Checkable.UNCHECKABLE,
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
-    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS),
+    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
+           # ROADMAP 2.496: read only with `OMR_DYNAMIC_ORCHESTRA` on (`_orchestra_dynamic_extras`); all three are decided before this one (`adjudicate.ORDER`: DYNAMIC, DYNAMIC_ANCHOR, DIRECTION)
+           Q.DYNAMIC, Q.DYNAMIC_ANCHOR, Q.PAGE_STROKE),
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
@@ -1673,7 +1825,7 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
                       used=tuple(r.id for r in rows),
                       detail={"words": kept, "n_words": len(kept),
                               "held_back": held, "n_held_back": len(held),
-                              **_unread_line_extras(ev)})
+                              **_unread_line_extras(ev), **_orchestra_dynamic_extras(ev)})
 
     blocked = [a for a in ev.refusals(Q.DIRECTION_WORD,
                        scope=Scope.SELF_AND_DESCENDANTS)
@@ -1714,7 +1866,7 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
                               n for r, n in reasons.items()
                               if r in (ABSTAIN.NO_READING,
                                        ABSTAIN.NOT_IN_LEXICON)),
-                          **_unread_line_extras(ev)})
+                          **_unread_line_extras(ev), **_orchestra_dynamic_extras(ev)})
 
 
 def _term_groups(text: str):
