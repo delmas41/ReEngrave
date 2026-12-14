@@ -86,3 +86,64 @@ Lane report, 2026-12-14. Branch `lane-2.515` at 0554f079c, off origin/main d6a82
 - Any pipeline run or `--through adjudicate` A/B.
 - The NEAR leak check on the Simrock idx 4 cells (it has no cell map).
 - No weights were routed, no default was flipped, and nothing was pushed to main.
+
+## Round 2 (manager, 2026-12-14): the side gain. STOPPED at the 10-box look: none of e3's new boxes is a new head.
+
+**Step 1: the extra Litolff p2 hollow boxes.** Script `extra_hollow.py`: detector alone, conf 0.25, the cells STAGED hands the detector.
+- Production has 92 hollow boxes and `2515-s0-e3` has 103.
+- I matched them one to one (greedy, IoU ≥ 0.5). 11 of e3's boxes have no production partner; no production box is lost.
+- A first run with a plain overlap test (IoU ≥ 0.3) found 0 new boxes. That was the clue: every extra box sits on top of a box production already has.
+
+**My look** (ours, not Sean's), from the crops and from each box's centre in staff spaces against the boxes production already has in the same cell:
+
+| category | count | boxes |
+|---|--:|---|
+| real second head of a chord | 0 | – |
+| real head elsewhere | 0 | – |
+| a SECOND box on a head that already has a hollow box (a duplicate) | 11 | all of them |
+
+How the duplicates look:
+- **Same head, two classes:**
+  - box 00 (s0 st0 c7): HalfOn at 0.00 beside HalfIn at -0.26;
+  - box 02 (s0 st9 c7): HalfIn at 3.71 beside HalfOn at 4.00 and a black box at 3.73.
+- **Same head, two HalfIn boxes 0.15 to 0.3 sp apart:**
+  - box 01 (5.43 / 5.63);
+  - box 03 (0.40 / 0.61);
+  - box 04 (-0.21 / 0.18);
+  - box 05 (1.28 / 1.58);
+  - boxes 06 and 07 (0.25 / 0.47 and 1.39 / 1.55);
+  - boxes 08 and 09 (0.95 beside 1.29 / 1.57);
+  - box 10 (-2.39 / -2.16).
+- **Why they survive:** the retrained box part shrinks and shifts the boxes slightly. The two boxes then overlap below the detector's own cut for merging overlapping boxes (IoU 0.7), so both are kept. Inferred, not measured.
+- **By the brief's rule this is a STOP:** 11 of the +11 are not new heads (the rule stops at 4 or more false). No pipeline read was run.
+
+**What the "33-35 of 77 both boxed" actually was** (the 8 chords e3 completes; each head's row and box centres in sp from the upper head):
+
+| page, bar | heads at | production | e3 |
+|---|---|---|---|
+| p2 b47 Bsn | 0 and 1 | -0.24, 0.90 | -0.26, 1.03 |
+| p3 b72 Bsn | 0 and 1 | -0.32, 0.84 | -0.35, 1.06 |
+| p3 b78 Bsn | 0 and 1 | -0.24, 0.96 | -0.32, 0.52, 1.00 |
+| p2 b44 Bsn | 0 and 1 | -0.10, 0.30, 0.61 | -0.21, 0.09, 0.78, 1.00 |
+| p2 b46 Hn | 0 and 1 | -0.17, 0.67 | -0.22, 0.46, 0.79, 1.07 |
+| p3 b67 Bsn | 0 and 1 | 0.23, 0.58 | 0.12, 0.72, 1.01 |
+| p3 b74 Bsn | 0 and 1 | -0.15, 0.45, 0.80 | -0.18, 0.50, 0.79, 1.06 |
+| p3 b49 Hn | 0 and 0.5 | 0.51 | 0.29, 0.45 |
+
+- **Production did not miss the lower head in these chords.** It boxed it about 0.1 to 0.3 sp too high, so the 77-chord scorer, with its ±0.15 sp tolerance, did not count it.
+- e3 moves that lower box down onto the row (p2 b47, p3 b72), or adds a duplicate box lower down (p2 b44, b46, p3 b67, b74, b78).
+- So the side gain is mostly the scorer's tolerance plus duplicate boxes. It is not missing heads being found.
+- Whether the pipeline already reads production's slightly high lower box as the right note was not measured: no pipeline read. Only p3 b49 (production one box, e3 two, a second apart) looks like a possible real second head, and that is my reading.
+- **Lesson:** "both heads boxed" is a scorer count with a 0.15 sp tolerance. Before a box-count gain opens a pipeline test, count the boxes per head (one-to-one) and look at the crops; an overlap test hid 11 duplicates.
+
+**Files:**
+- Crops: `/Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/2515-sheets/litolff-p2-new-hollow-boxes-e3.png`. Blue is e3's new box, red is production's hollow boxes, and boxes are numbered 00-10.
+- Table: `benchmarks/box-part-alone-2026-12/results/round2-litolff-p2-new-hollow-e3.tsv`.
+
+**Production weights sha256:** 2cb6eb3e00c2e96e… before and after; never written.
+
+**Not run:**
+- the whole-pipeline OFF/ON reads on Litolff p2+p3 and Brahms p1;
+- `bar_truth` and `judged` scoring;
+- the list of upper notes that moved a step.
+All of these were stopped by the 10-box rule. No weights were routed and nothing was pushed to main.
