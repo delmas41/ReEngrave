@@ -157,13 +157,13 @@ ENV_C_BAR_IN_BOX = "OMR_C_CLEF_BAR_IN_ITS_BOX"
 
 
 def c_bar_in_box_enabled() -> bool:
-    """`OMR_C_CLEF_BAR_IN_ITS_BOX` (ROADMAP 2.488), default OFF (allow-list: only 1/true/yes/on enables). A C CLEF AT THE START OF A LINE
+    """`OMR_C_CLEF_BAR_IN_ITS_BOX` (ROADMAP 2.488), default ON (landed 2026-12-14; deny-list: unset = ON, 0/false/no/off/empty disables). A C CLEF AT THE START OF A LINE
     IS ITS THICK BAR AND ITS MIRRORED BOWLS: where the detector drew a C-clef box over a thick bar of the clef's height in the header,
     that bar is the clef's thick bar even when the thin bar printed beside it is too faint for the scan to keep (Simrock: the thin bar
     binarises to 0-2 px or breaks, so the 2.324 r11 pair test never sees it); the bowls still decide (filled, mirrored, no G shape).
     Never without the box (a G clef's spine is as thick: 0.43 space on Simrock), never a bar thinner than any barline
     (`C_PAIR_MIN_WIDTH_SPACES`), never inside a line (the header window only). STAGED GATHER (`c_bars`, `read_box`)."""
-    return os.environ.get(ENV_C_BAR_IN_BOX, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_C_BAR_IN_BOX, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def from_ink_enabled() -> bool:

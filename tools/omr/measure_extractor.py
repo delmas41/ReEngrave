@@ -1543,9 +1543,9 @@ OPENING_RULE_REACH_SPACES = 4.0
 
 
 def _first_bar_at_opening_rule_enabled() -> bool:
-    """ROADMAP 2.479: `OMR_FIRST_BAR_AT_OPENING_RULE`, default OFF (1/true/yes enables). SHARED extraction, a bug fix under both readers
-    (LEGACY frozen: no new mechanism there; the flag stays OFF until Sean's word)."""
-    return os.environ.get(FIRST_BAR_AT_OPENING_RULE_ENV, "0").strip().lower() in ("1", "true", "yes")
+    """ROADMAP 2.479: `OMR_FIRST_BAR_AT_OPENING_RULE`, default ON (landed 2026-12-14; deny-list: unset = ON, 0/false/no/off/empty disables). SHARED extraction, a bug fix under both readers
+    (LEGACY frozen: no new mechanism there)."""
+    return os.environ.get(FIRST_BAR_AT_OPENING_RULE_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def _first_bar_at_opening_rule(
