@@ -1,0 +1,78 @@
+page	system	staff	bar	instrument	printed	shape	interval	boxing_off	clef_off	written_off	result_off	wrong_kind_off	blue_in_bar_off	red_bar_off	seen_off	boxing_on	clef_on	written_on	result_on	wrong_kind_on	blue_in_bar_on	red_bar_on	seen_on
+2	1	0	44	Flutes	C6 Eb6	half	third	partner_no_box	G	nothing	WRONG	missing_all	False	True	red	partner_no_box	G	nothing	WRONG	missing_all	False	True	red
+2	1	0	45	Flutes	C6 Eb6	half	third	other	G	C6 F6	WRONG	step_off	True	False	blue	other	G	C6 F6	WRONG	step_off	True	False	blue
+2	1	0	46	Flutes	C6 Eb6	half	third	between_lines	G	D6 F6	WRONG	step_off	True	False	blue	between_lines	G	D6 F6	WRONG	step_off	True	False	blue
+2	1	0	47	Flutes	C6 Eb6	half	third	one_per_head	G	D6 F6	WRONG	step_off	True	False	blue	one_per_head	G	D6 F6	WRONG	step_off	True	False	blue
+2	1	0	48	Flutes	D6 F6	half	third	no_box	G	Ab6	WRONG	step_off_or_mixed	True	False	blue	between_lines	G	D6 Ab6	WRONG	step_off_or_mixed	True	False	blue
+2	1	1	36	Oboes	Eb5 G5	half	third	other	G	Eb5 G5	RIGHT		True	False		other	G	Eb5 G5	RIGHT		True	False	
+2	1	1	44	Oboes	Eb5 G5	half	third	other	G	Eb5 G5	RIGHT		False	False		other	G	Eb5 G5	RIGHT		False	False	
+2	1	1	45	Oboes	Eb5 G5	half	third	partner_no_box	G	G5	WRONG	note_missing	False	False	hidden	other	G	Eb5 G5	RIGHT		True	False	
+2	1	1	46	Oboes	Eb5 G5	half	third	other	G	Eb5 G5	RIGHT		False	False		other	G	Eb5 G5	RIGHT		False	False	
+2	1	1	47	Oboes	Eb5 G5	half	third	across_both	G	Eb5 G5	RIGHT		True	False		across_both	G	Eb5 G5	RIGHT		True	False	
+2	1	1	48	Oboes	F5 G5	half	second	other	G	G5	WRONG	note_missing	True	True	red	other	G	G5	WRONG	note_missing	True	True	red
+2	1	2	44	Clarinets	F4 A4	half	third	one_per_head	G	F4 A4	RIGHT		True	False		one_per_head	G	F4 A4	RIGHT		True	False	
+2	1	2	45	Clarinets	F4 A4	half	third	one_per_head	G	F4 Bb4	WRONG	step_off	False	False	hidden	one_per_head	G	F4 Bb4	WRONG	step_off	False	False	hidden
+2	1	2	46	Clarinets	F4 A4	half	third	one_per_head	G	F4 A4	RIGHT		False	False		one_per_head	G	F4 A4	RIGHT		False	False	
+2	1	2	47	Clarinets	F4 A4	half	third	partner_no_box	G	F4	WRONG	note_missing	False	False	hidden	one_per_head	G	F4 A4	RIGHT		True	False	
+2	1	2	48	Clarinets	E4 G4	half	third	one_per_head	G	E4 A4	WRONG	step_off	False	False	hidden	one_per_head	G	E4 A4	WRONG	step_off	False	False	hidden
+2	1	3	36	Bassoons	Eb4 G4	half	third	partner_no_box	F	Eb4 Ab4	WRONG	step_off	True	False	blue	partner_no_box	F	Eb4 Ab4	WRONG	step_off	True	False	blue
+2	1	3	44	Bassoons	C3 Eb3	half	third	one_per_head	F	C3 Eb3	RIGHT		False	False		one_per_head	F	C3 Eb3	RIGHT		False	False	
+2	1	3	45	Bassoons	C3 Eb3	half	third	one_per_head	F	C3 Eb3	RIGHT		False	False		one_per_head	F	C3 Eb3	RIGHT		False	False	
+2	1	3	46	Bassoons	C3 Eb3	half	third	one_per_head	F	C3 Eb3	RIGHT		False	False		one_per_head	F	C3 Eb3	RIGHT		False	False	
+2	1	3	47	Bassoons	C3 Eb3	half	third	other	F	C3 Eb3	RIGHT		False	False		other	F	C3 Eb3	RIGHT		False	False	
+2	1	3	48	Bassoons	Bn2 D3	half	third	across_both	F	C3	WRONG	step_off_or_mixed	True	False	blue	across_both	F	C3	WRONG	step_off_or_mixed	True	False	blue
+2	1	4	34	Horns	D5 F5	half	third	other	G	D5 F5	RIGHT		False	False		other	G	D5 F5	RIGHT		False	False	
+2	1	4	44	Horns	C5 E5	half	third	one_per_head	G	C5 E5	RIGHT		False	False		one_per_head	G	C5 E5	RIGHT		False	False	
+2	1	4	45	Horns	C5 E5	half	third	one_per_head	G	C5 E5	RIGHT		False	False		one_per_head	G	C5 E5	RIGHT		False	False	
+2	1	4	46	Horns	C5 E5	half	third	one_per_head	G	C5 E5	RIGHT		False	False		one_per_head	G	C5 E5	RIGHT		False	False	
+2	1	4	47	Horns	C5 E5	half	third	one_per_head	G	C5 E5	RIGHT		False	False		one_per_head	G	C5 E5	RIGHT		False	False	
+2	1	4	48	Horns	D5 E5	half	second	other	G	E5	WRONG	note_missing	False	False	hidden	other	G	E5	WRONG	note_missing	False	False	hidden
+2	1	9	45	Viola	C3 Eb3	half	third	partner_no_box	F	C3	WRONG	note_missing	True	False	blue	partner_no_box	F	C3	WRONG	note_missing	True	False	blue
+2	1	9	46	Viola	C3 Eb3	half	third	partner_no_box	F	C3	WRONG	note_missing	True	False	blue	partner_no_box	F	C3 Eb3	RIGHT		True	False	
+2	1	9	47	Viola	C3 Eb3	half	third	no_box	G	C3	WRONG	note_missing	True	False	blue	between_lines	alto	C3 Eb3	RIGHT		True	False	
+2	1	9	48	Viola	D3 F3	half	third	other	alto	G3	WRONG	step_off_or_mixed	False	False	hidden	other	alto	G3	WRONG	step_off_or_mixed	False	False	hidden
+3	0	0	49	Flutes	D6 F6	half	third	one_per_head	G	D6 G6	WRONG	step_off	True	False	blue	one_per_head	G	D6 G6	WRONG	step_off	True	False	blue
+3	0	0	50	Flutes	D6 F6	half	third	other	G	D6 Eb6 G6	WRONG	step_off_or_mixed	True	False	blue	other	G	D6 Eb6 G6	WRONG	step_off_or_mixed	True	False	blue
+3	0	0	52	Flutes	C6 Eb6	half	third	one_per_head	G	C6 F6	WRONG	step_off	True	False	blue	one_per_head	G	C6 F6	WRONG	step_off	True	False	blue
+3	0	0	53	Flutes	C6 Eb6	half	third	other	G	C6 Eb6 F6	WRONG	extra_note	True	False	blue	other	G	C6 Eb6 F6	WRONG	extra_note	True	False	blue
+3	0	0	54	Flutes	C6 Eb6	half	third	one_per_head	G	C6 F6	WRONG	step_off	True	False	blue	one_per_head	G	C6 F6	WRONG	step_off	True	False	blue
+3	0	0	55	Flutes	C6 Eb6	half	third	twin_refused	G	D6 F6	WRONG	step_off	True	False	blue	twin_refused	G	D6 F6	WRONG	step_off	True	False	blue
+3	0	1	49	Oboes	F5 G5	half	second	other	G	Eb5	WRONG	step_off_or_mixed	True	False	blue	other	G	Eb5	WRONG	step_off_or_mixed	True	False	blue
+3	0	1	50	Oboes	F5 G5	half	second	one_per_head	G	F5 G5	RIGHT		True	False		one_per_head	G	F5 G5	RIGHT		True	False	
+3	0	1	52	Oboes	Eb5 Gb5	half	third	one_per_head	G	Eb5 Gb5	RIGHT		True	False		one_per_head	G	Eb5 Gb5	RIGHT		True	False	
+3	0	1	53	Oboes	Eb5 Gb5	half	third	one_per_head	G	Eb5 Ab5	WRONG	step_off	True	False	blue	one_per_head	G	Eb5 Ab5	WRONG	step_off	True	False	blue
+3	0	1	54	Oboes	Eb5 Gb5	half	third	one_per_head	G	Eb5 G5	WRONG	accidental_only	True	False	blue	one_per_head	G	Eb5 G5	WRONG	accidental_only	True	False	blue
+3	0	1	55	Oboes	Eb5 Gb5	half	third	one_per_head	G	Eb5 Ab5	WRONG	step_off	True	False	blue	one_per_head	G	Eb5 Ab5	WRONG	step_off	True	False	blue
+3	0	2	49	Clarinets	E4 G4	half	third	other	G	F4 A4	WRONG	step_off	False	False	hidden	other	G	F4 A4	WRONG	step_off	False	False	hidden
+3	0	2	50	Clarinets	E4 G4	half	third	partner_no_box	G	A4	WRONG	step_off_or_mixed	False	False	hidden	one_per_head	G	E4 A4	WRONG	step_off	True	False	blue
+3	0	3	49	Bassoons	Bn2 D3	half	third	across_both	F	B2 Eb3	WRONG	step_off	True	False	blue	across_both	F	B2 Eb3	WRONG	step_off	True	False	blue
+3	0	3	50	Bassoons	B2 D3	half	third	one_per_head	F	B2 Eb3	WRONG	step_off	False	True	red	one_per_head	F	B2 Eb3	WRONG	step_off	False	True	red
+3	0	3	52	Bassoons	Eb3 An3	half	fourth+	one_per_head	F	Eb3 B#3	WRONG	step_off	True	False	blue	one_per_head	F	Eb3 B#3	WRONG	step_off	True	False	blue
+3	0	3	53	Bassoons	Eb3 A3	half	fourth+	one_per_head	F	Eb3 B#3	WRONG	step_off	False	False	hidden	one_per_head	F	Eb3 B#3	WRONG	step_off	False	False	hidden
+3	0	3	54	Bassoons	Eb3 A3	half	fourth+	one_per_head	F	Eb3 Ab3	WRONG	accidental_only	False	False	hidden	one_per_head	F	Eb3 Ab3	WRONG	accidental_only	False	False	hidden
+3	0	3	55	Bassoons	Eb3 A3	half	fourth+	one_per_head	F	Eb3 Ab3	WRONG	accidental_only	False	False	hidden	one_per_head	F	Eb3 Ab3	WRONG	accidental_only	False	False	hidden
+3	0	4	49	Horns	D5 E5	half	second	one_per_head	G	D5 E5	RIGHT		False	False		one_per_head	G	D5 E5	RIGHT		False	False	
+3	0	4	50	Horns	D5 E5	half	second	one_per_head	G	E5	WRONG	note_missing	False	False	hidden	one_per_head	G	E5	WRONG	note_missing	False	False	hidden
+3	0	4	52	Horns	C5 Eb5	half	third	one_per_head	G	C5 Eb5	RIGHT		False	False		one_per_head	G	C5 Eb5	RIGHT		False	False	
+3	0	4	53	Horns	C5 Eb5	half	third	one_per_head	G	C5 Eb5	RIGHT		False	False		one_per_head	G	C5 Eb5	RIGHT		False	False	
+3	0	4	54	Horns	C5 Eb5	half	third	other	G	C5 Eb5	RIGHT		True	False		other	G	C5 Eb5	RIGHT		True	False	
+3	0	4	55	Horns	C5 Eb5	half	third	one_per_head	G	C5 Eb5	RIGHT		False	False		one_per_head	G	C5 Eb5	RIGHT		False	False	
+3	0	9	49	Viola	D3 F3	half	third	other	alto	D3	WRONG	note_missing	True	False	blue	other	alto	D3	WRONG	note_missing	True	False	blue
+3	0	9	50	Viola	D3 F3	half	third	other	alto	D3 F3	RIGHT		True	False		other	alto	D3 F3	RIGHT		True	False	
+3	0	9	53	Viola	Eb3 Gb3	half	third	other	alto	Eb3 Gb3	RIGHT		True	False		other	alto	Eb3 Gb3	RIGHT		True	False	
+3	0	9	54	Viola	Eb3 Gb3	half	third	one_per_head	alto	Eb3 G3	WRONG	accidental_only	False	False	hidden	one_per_head	alto	Eb3 G3	WRONG	accidental_only	False	False	hidden
+3	0	9	55	Viola	Eb3 Gb3	half	third	partner_no_box	F	Eb3	WRONG	note_missing	False	False	hidden	partner_no_box	F	Eb3 G3	WRONG	accidental_only	True	False	blue
+3	1	2	67	Bassoons	G3 Bb3	half	third	across_both	F	Bb3	WRONG	note_missing	False	False	hidden	across_both	F	Bb3	WRONG	note_missing	False	False	hidden
+3	1	2	68	Bassoons	F3 Ab3	half	third	one_per_head	F	F3 Ab3	RIGHT		True	False		one_per_head	F	F3 Ab3	RIGHT		True	False	
+3	1	2	70	Bassoons	Eb3 G3	half	third	one_per_head	F	Eb3 G3	RIGHT		False	False		one_per_head	F	Eb3 G3	RIGHT		False	False	
+3	1	2	71	Bassoons	G3 Bb3	half	third	one_per_head	F	G3 Bb3	RIGHT		False	False		one_per_head	F	G3 Bb3	RIGHT		False	False	
+3	1	2	72	Bassoons	F3 Ab3	half	third	one_per_head	F	F3 Ab3	RIGHT		False	False		one_per_head	F	F3 Ab3	RIGHT		False	False	
+3	1	2	74	Bassoons	Eb3 G3	half	third	across_both	F	Eb3 G3	RIGHT		False	False		across_both	F	Eb3 G3	RIGHT		False	False	
+3	1	2	75	Bassoons	G3 Bb3	half	third	one_per_head	F	G3 Bb3	RIGHT		False	False		one_per_head	F	G3 Bb3	RIGHT		False	False	
+3	1	2	76	Bassoons	En3 G3	half	third	one_per_head	F	E3 G3	RIGHT		True	False		one_per_head	F	E3 G3	RIGHT		True	False	
+3	1	2	77	Bassoons	C3 En3	half	third	one_per_head	F	C3 Eb3	WRONG	accidental_only	False	False	hidden	one_per_head	F	C3 Eb3	WRONG	accidental_only	False	False	hidden
+3	1	2	78	Bassoons	F3 Ab3	half	third	across_both	F	F3 Ab3	RIGHT		False	False		across_both	F	F3 Ab3	RIGHT		False	False	
+3	1	2	79	Bassoons	Ab3 Db4	half	fourth+	other	F	Ab3 Eb4	WRONG	step_off	True	False	blue	other	F	Ab3 Eb4	WRONG	step_off	True	False	blue
+3	1	2	80	Bassoons	G3 Bb3	half	third	one_per_head	F	G3 Bb3	RIGHT		False	False		one_per_head	F	G3 Bb3	RIGHT		False	False	
+3	1	2	81	Bassoons	Eb3 G3	half	third	one_per_head	F	Eb3 G3	RIGHT		True	False		one_per_head	F	Eb3 G3	RIGHT		True	False	
+3	1	2	82	Bassoons	Ab3 C4	half	third	partner_no_box	F	D4	WRONG	step_off_or_mixed	True	False	blue	partner_no_box	F	D4	WRONG	step_off_or_mixed	True	False	blue
