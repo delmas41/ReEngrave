@@ -54,3 +54,17 @@ decision; the OFF replay matched the saved records row for row. NOT a gather.)
 ## Not done
 No confirming gather (asked for 2026-12-13, flags 1 + 2 only). The bar of the p6/1 change (record: cell 4) not checked. No never-case
 for a 4/4 printed in digits exists on our plates. No exported-file delta. No tiles.
+
+## Confirming gather, 2026-12-14 (flags OMR_METER_LINE_START + OMR_METER_CARRY_FROM_A_READ_CHANGE; names flag out)
+Real pipeline reads, OFF and ON, same tree (10c0cdd13): Simrock p4-6, Novello p4-5 (`run_confirm.sh`; records and files in
+`library/_shared-records/lane-2477/`; compared by `confirm_compare.py`, `confirm_export_diff.py`).
+- Line starts, against the print (our look): Simrock 4/0 4/8, 5/0 4/8, 6/0 4/8, 6/1 4/8 then 2/4 at cell 4; Novello 4/0 C, 5/0 C.
+  OFF: all abstain except Simrock 6/1 (2/4 change only, opening unknown). ON: all 6 right (4/0 voted, the rest carried).
+- Header rows: the ON gather equals the replay row for row (Simrock 60/60, Novello 34/34, 0 differ).
+- Exported files: a known meter writes whole-bar rests as bar rests (Simrock 157, Novello 115 whole -> measure rest), turns on
+  the bar-sum check (red bars Simrock 17 -> 122, Novello 0 -> 27: bars that do not add up, newly marked, not newly misread),
+  blue +156 / +17 (bar-sum confirmations), notes not written +18 / +2 (chord_value_undecided, read_head_between_unread_marks).
+  Not caused by the flags: Simrock staff 4/0/3's Surya label read "Fagotti" OFF, nothing ON (OCR run-to-run), so its clef, key
+  and name came from other systems ON; record ids shift (head_stem etc. differ only by obs id).
+- Names flag OFF, p7-p10 by replay: the false cut at 7/0 stays; 7/0-10/1 abstain exactly as on main today. The only harm is the
+  carry stopping.
