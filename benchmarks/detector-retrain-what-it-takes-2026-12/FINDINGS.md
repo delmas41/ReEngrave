@@ -212,3 +212,10 @@ The script is `tdiff_2514.py` (beside this file). Tensors differing, by part (fe
 | distill25 e0 | 0/510 | 0/42 | 0/1 | 0/36 | 6/6 |
 | 09-03 ship | 348/510 | 30/42 | 0/1 | 24/36 | 6/6 |
 | pre-hollow | 349/510 | 30/42 | 0/1 | 24/36 | 6/6 |
+
+## Side check (run 2026-12-14)
+Scorer: 2.509 `score_curve.py`, CPU, conf 0.25, hollow-class boxes. One copy in `scratchpad/s2509/` adds the lower-box median and the same measure for any notehead class. Control reproduces: production 27 of 77, upper -0.21. Production sha 2cb6eb3e before and after; nothing written under `omr-weights/`. Output: `scratchpad/s2509/out/`, `run.log`.
+- production: both heads boxed 27 of 77; upper box centre minus head row median -0.21 sp (n 51); lower +0.04 (n 33). Any notehead class: upper -0.20 (n 53), lower +0.04 (n 38).
+- pre-hollow `imgsz2048-ft-30ep`: both heads boxed 5 of 77; upper -0.20 (n 18); lower +0.02 (n 12). Any notehead class: upper -0.12 (n 35), lower +0.07 (n 23).
+- 09-03 ship: both heads boxed 22 of 77; upper -0.20 (n 42); lower +0.06 (n 30). Any notehead class: upper -0.18 (n 47), lower +0.06 (n 33).
+Reading: the high upper box was already in the DeepScores base before any of our 896 tunes (-0.20 on its few hollow boxes, n 18). It is inherited, not brought in by our training. Counting its black-class boxes too, the base sits a little less high (-0.12), so our tunes may have added a few hundredths at most.
