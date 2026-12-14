@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 304 flag predicates; 29 record calls this map cannot resolve.
+Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 308 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -74,7 +74,7 @@ The sign at a staff's start (and where it changes) that says which line is which
 - **read by ADJUDICATE** (8): `adjudicators/clef.py:_carry_terms`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`
 - **read by EVALUATE** (4): `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - **read by INFER** (4): `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
-- **read by EXPORT** (3): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
+- **read by EXPORT** (4): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
 - **read by tools** (2): `staff_family.py:families_of_record`, `staff_family.py:family_on_log`
 - **written** (declared): `<clef>` at the start and at each change; a clef it cannot read leaves its bars red and their heads unwritten.
 - **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=ON`
@@ -840,7 +840,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`
 - `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
-- `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`
+- `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
 - `clef` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`
 - `clef` belongs to: `--mark clef`
 

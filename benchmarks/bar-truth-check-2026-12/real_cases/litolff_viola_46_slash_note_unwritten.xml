@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="46"><attributes><divisions>24</divisions></attributes><note rg="glyph/2/1/9/12/0" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <ornaments>
+            <tremolo type="single">1</tremolo>
+          </ornaments>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"source":"box_centre","support":1.0,"value":"C3"}],"chosen":{"value":"C3"},"quantity":"pitch","rule":"far_head_ledger_unread","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>

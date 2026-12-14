@@ -9,6 +9,23 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.483 landed: `OMR_HAIRPIN_STRAIGHT_ARMS` ON (lane-2.483)
+
+A hairpin whose arms are straight is accepted even with a speck of ink at its tip or mouth (`hairpin_reach.straight_arms_enabled()`, deny-list form: 0/false/no/off/empty disables). Brahms p1: hairpins right 46 -> 56, 0 right->wrong, judged right->wrong 0 of 249. Flag rows added to docs/flags-2026-09.md; docs/data-flow.md regenerated. Fast tier: 13154 passed on the first run (only failure: the data-flow freshness test, fixed by regenerating after merging main).
+
+## 2026-12-14 -- ROADMAP 2.477 landed: `OMR_METER_LINE_START` + `OMR_METER_CARRY_FROM_A_READ_CHANGE` ON (lane-2.477 78f4f9d1b)
+
+Both flags moved to the deny-list form (on unless 0/false/no/off/empty); `OMR_MOVEMENT_NEEDS_NAMES` stays OFF. Bookkeeping: flag-table rows, one stale `staged/wiring.py` KNOWN_GAPS entry (`Q.MARGIN_LABEL.reader_alias`, now read), two default-pin tests, data-flow regenerated. Gate: fast tier 13129 passed / 2 bookkeeping failures (fixed); after merging the bar-grid landing, 3006 passed in the targeted re-run. check TOTAL 250.
+
+## 2026-12-14 -- ROADMAP 2.479 + 2.488 landed ON together (lane-2.488 2357bdcd9)
+Bar grid (`OMR_FIRST_BAR_AT_OPENING_RULE`, SHARED extraction) and line-start C clef (`OMR_C_CLEF_BAR_IN_ITS_BOX`, STAGED GATHER) both default ON, deny-list form (0/false/no/off/empty disables). Merge, flag flip, flags-table rows, regenerated `docs/data-flow.md`. Gate: fast tier on the merged tree, 13149 passed, 2 bookkeeping failures (flag-table cell read as unreadable; data-flow stale), both fixed and re-run green. Check TOTAL 251. No new measurement.
+
+## 2026-12-14 -- ROADMAP 2.481 landed ON + 2.485 landed (tooling, rounds 1 and 2)
+
+- 2.481 (STAGED ADJUDICATE `adjudicators/clef.py`, EXPORT `export.py`, `lilypond.py`; flag `OMR_CLEF_UNSEEN_GUESS`, now ON, deny-list): a clef that nobody saw on the page -- taken from the instrument's name or from the key signature's fit alone -- is written, and flagged blue with the word "clef" over the first bar of each line it governs; never where a clef mark was read. Which clef is chosen does not change. Sean 2026-12-13 *"Clef blue from instrument name"*; landed under 2026-12-14 *"Land anything that is finished and meets our general criteria"*.
+- 2.485 (tooling only, `bar_truth.py`, `test_bar_truth_2_485.py`, `benchmarks/bar-truth-check-2026-12/`, `docs/measuring.md`, `acceptance/overnight/readme_20261029.py`; lane commit 9a9e2e814): the scoring tool now says, for every wrong or missing thing on Sean's checked pages, whether he can SEE it: hidden, in a marked bar, blue or red; invisible notes keep their time. No exported byte changes.
+- `docs/data-flow.md`, `docs/ink-rules.md` regenerated; flag row added to `docs/flags-2026-09.md`; `docs/page-facts.md` unchanged.
+
 ## 2026-12-13 -- ROADMAP 2.472 + 2.475 landed (merge 4281fad40; Sean "Go ahead with all")
 
 - 2.472 (STAGED GATHER, `clef_pagewide.read_g`): a barline's ragged edge joined by ink to a bass clef at a line's start made 2.453's small-treble branch read treble (Brahms p22 cello `staff/22/1/9`, 24 wrong plain notes). The branch now requires a treble's loop and tail to be strokes as thick as its own (`own_stroke_reach`, `G_OWN_STROKE_MIN_SPACES` 0.25 sp; measured on one plate, not tested on another publisher). Real-pixel test + fixture `test_bass_clef_at_line_start_2_472.py`; can only take a treble read away. FINDINGS-2.472.md in `benchmarks/clef-change-read-from-ink-2026-12/`.

@@ -1,0 +1,784 @@
+[
+ {
+  "glyph": "glyph/4/0/2/3/1",
+  "off": "rest quarter",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P3",
+     "4"
+    ],
+    true,
+    [
+     "tie to unread note"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/4/0/12/3/15",
+  "off": "rest 16th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P13",
+     "4"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/4/0/14/4/1",
+  "off": "rest eighth",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P15",
+     "5"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/1/3/1",
+  "off": "note 16th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P2",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/1/3/2",
+  "off": "note 64th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P2",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/1/3/7",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P2",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/1/3/23",
+  "off": "note 16th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P2",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/1/3/26",
+  "off": "rest 64th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P2",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/2/3/2",
+  "off": "note 64th",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P3",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/2/3/5",
+  "off": "rest quarter",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P3",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/2/3/25",
+  "off": "rest 64th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P3",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/4/1/3",
+  "off": "note 64th",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P5",
+     "11"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/4/2/6",
+  "off": "head (no place change)",
+  "lost": false,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": true,
+  "red_words": "does not add up: should hold 2, counted 2.625 (quarters)",
+  "on_bar": [
+   [
+    [
+     "P5",
+     "12"
+    ],
+    false,
+    [
+     "does not add up: should hold 2, counted 2.625 (quarters)"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/4/2/9",
+  "off": "note half",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": true,
+  "red_words": "does not add up: should hold 2, counted 2.625 (quarters)",
+  "on_bar": [
+   [
+    [
+     "P5",
+     "12"
+    ],
+    true,
+    [
+     "does not add up: should hold 2, counted 2.625 (quarters)"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/5/3/0",
+  "off": "note 64th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P6",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/5/3/12",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P6",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/5/0/5/3/13",
+  "off": "rest 64th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P6",
+     "13"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/2/3/3",
+  "off": "note 16th",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P3",
+     "20"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/2/4/13",
+  "off": "note 32nd",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P3",
+     "21"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/5/3/7",
+  "off": "rest eighth",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P6",
+     "20"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/8/3/5",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P9",
+     "20"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/8/3/7",
+  "off": "rest eighth",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P9",
+     "20"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/10/3/3",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": true,
+  "red_words": "does not add up: should hold 2, counted 1.75 (quarters)",
+  "on_bar": [
+   [
+    [
+     "P11",
+     "20"
+    ],
+    true,
+    [
+     "does not add up: should hold 2, counted 1.75 (quarters)"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/10/3/10",
+  "off": "head (no place change)",
+  "lost": false,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": true,
+  "red_words": "does not add up: should hold 2, counted 1.75 (quarters)",
+  "on_bar": [
+   [
+    [
+     "P11",
+     "20"
+    ],
+    false,
+    [
+     "does not add up: should hold 2, counted 1.75 (quarters)"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/14/4/2",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P15",
+     "21"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/0/14/4/3",
+  "off": "rest 16th",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P15",
+     "21"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/3/0/2",
+  "off": "rest eighth",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P4",
+     "22"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/6/1/20",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P7",
+     "23"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/10/1/0",
+  "off": "rest quarter",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P11",
+     "23"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/10/1/3",
+  "off": "note half",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P11",
+     "23"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/10/1/5",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P11",
+     "23"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/10/1/7",
+  "off": "note 32nd",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P11",
+     "23"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/10/1/10",
+  "off": "rest 32nd",
+  "lost": true,
+  "newly": false,
+  "fate_on": "written",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P11",
+     "23"
+    ],
+    true,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ },
+ {
+  "glyph": "glyph/6/1/10/1/21",
+  "off": "note half",
+  "lost": true,
+  "newly": true,
+  "fate_on": "chord_value_undecided",
+  "fate_off": "written",
+  "red_on": false,
+  "red_words": null,
+  "on_bar": [
+   [
+    [
+     "P11",
+     "23"
+    ],
+    false,
+    [
+     "unread"
+    ],
+    []
+   ]
+  ]
+ }
+]

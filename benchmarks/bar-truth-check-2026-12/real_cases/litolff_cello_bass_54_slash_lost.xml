@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="54"><attributes><divisions>24</divisions></attributes><direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">does not add up: should hold 2, counted 3 (quarters)</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/0/10/5/1" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"beam_levels":0,"beats":2.0,"dots":0,"support":0.0,"written":2.0},{"beam_levels":1,"beats":1.0,"dots":0,"support":0.0,"written":1.0}],"chosen":{"beam_levels":0,"beats":2.0,"dots":0,"written":2.0},"quantity":"duration","rule":"bar_disagrees_with_decided","stage":"EVALUATE"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/10/5/5" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+        </pitch>
+        <duration>24</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"beam_levels":0,"beats":1.0,"dots":0,"support":1.0,"written":1.0},{"beam_levels":1,"beats":0.5,"dots":0,"support":1.0,"written":0.5}],"chosen":{"beam_levels":0,"beats":1.0,"dots":0,"written":1.0},"quantity":"duration","rule":"length_of_a_black_head_with_no_stem_found","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+    </measure></part>
+</score-partwise>

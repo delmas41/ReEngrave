@@ -7833,6 +7833,26 @@ def _meter_in_force_at_end(value: dict, n_cells: int) -> Optional[dict]:
 
 METER_SOURCE_REASONS = ("voted", "change_only")
 
+#: ROADMAP 2.477 flag, default ON (deny-list).
+METER_CARRY_FROM_A_READ_CHANGE_ENV = "OMR_METER_CARRY_FROM_A_READ_CHANGE"
+
+
+def _read_change_at_end(found: Any) -> Optional[dict]:
+    """ROADMAP 2.477 (flag `OMR_METER_CARRY_FROM_A_READ_CHANGE`, default OFF; STAGED ADJUDICATE `_carry_meter`). A change
+    HOLDS until the printed return, so a line whose OPENING was carried but which READ a change on its own staves is the
+    source of the meter after it: the change is ink on that line. Returns the corroborated change segment in force at
+    the line's end (`from_cell` > 0), or None -- never the carried opening (a carry still never chains onto a carry).
+    The case: Dvorak 9 / Simrock p6 system 1 carries 4/8 and reads 2/4 from its 5th cell; without this the next lines
+    walked past it to p4's 4/8 (the same bar length, so the bars could not object) and wrote 4/8 where 2/4 holds."""
+    if not (os.environ.get(METER_CARRY_FROM_A_READ_CHANGE_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")):
+        return None
+    if found is None or found.reason in METER_SOURCE_REASONS:
+        return None
+    segs = [sg for sg in ((found.value or {}).get("segments") or []) if sg.get("corroborated", True)]
+    if not segs or not segs[-1].get("from_cell"):
+        return None
+    return segs[-1]
+
 #: ROADMAP 2.22b: a carried meter DECIDED because the bars were silent (too
 #: few assessable, none contradicting) -- Sean 2026-09-28, "a change holds
 #: until the plate prints a change back". Not a carry SOURCE (above): a carry
@@ -8047,7 +8067,7 @@ def _carry_meter(ev: Evidence, instead_of: str) -> Optional[Ruling]:
         found = ev.verdict(Q.METER, subject=src)
         if found is None or found.outcome is not Outcome.DECIDED:
             continue
-        if found.reason not in METER_SOURCE_REASONS:
+        if found.reason not in METER_SOURCE_REASONS and _read_change_at_end(found) is None:
             continue
         pages = (here.page or 0) - (src.page or 0)
         # ⚠️ 2.12h: THIS source, and only this one, may be the cautionary's

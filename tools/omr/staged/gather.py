@@ -5219,7 +5219,8 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
         found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
                                 no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
-                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke)
+                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
+                                straight_arms=_hairpin_reach.straight_arms_enabled())   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -14023,6 +14024,15 @@ def _gather_keysig_markers(log: Log, sub: Subject, detections, p: int,
 _METER_CLASSES = ("timeSigCommon", "timeSigCutCommon")
 
 
+from .. import time_signature_locator as _TSL
+
+
+def _TSL_LINE_START_CONFIG():
+    """ROADMAP 2.477: the header reader's config with `LINE_START_METERS` (flag `OMR_METER_LINE_START`)."""
+    import dataclasses
+    return dataclasses.replace(_TSL.DEFAULT_LOCATOR_CONFIG, meters=_TSL.LINE_START_METERS)
+
+
 def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
                  local: Dict[int, Tuple[int, int]],
                  detections: Dict[str, List[Any]]) -> None:
@@ -14080,12 +14090,17 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
             from ..time_signature_locator import meter_slot_enabled
             if meter_slot_enabled():
                 from ..key_signature_template import claimed_header_edge
-                x_min = claimed_header_edge(crop)
+                # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, ON since 2026-12-14): the clef is the line's first sign, looked for only near its start
+                x_min = claimed_header_edge(crop, clef_within_spaces=(_TSL.LINE_START_CLEF_WITHIN_SPACES
+                                                                      if _TSL.meter_line_start_enabled() else None))
                 trace["x_min_claimed"] = None if x_min is None else round(float(x_min), 1)
         except Exception:                                     # noqa: BLE001
             x_min = None
         try:
-            found = locate_time_signature(crop, trace=trace, x_min_canonical=x_min)
+            # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, ON since 2026-12-14): a line's opening may print 4 over 8
+            found = (locate_time_signature(crop, trace=trace, x_min_canonical=x_min, config=_TSL_LINE_START_CONFIG())
+                     if _TSL.meter_line_start_enabled()
+                     else locate_time_signature(crop, trace=trace, x_min_canonical=x_min))
         except Exception:                                     # noqa: BLE001
             log.abstain(sub, Q.METER_TEMPLATE, reader=READERS.TEMPLATE,
                         frame=FRAME_HEADER_WINDOW,
