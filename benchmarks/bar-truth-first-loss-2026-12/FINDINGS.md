@@ -76,3 +76,22 @@ once its notes are counted (13 own, 9 hidden); the slash neither (6).
 - The accidental-carry rule assumes a sign carries to the bar's end (page-facts); not tested against a bar where the sign is repeated.
 - Ties across a system break are looked up on the next system's first bar of the SAME staff index, on the same page only.
 - Hand-checked on the print: nothing (tooling, scored against his truth; no crops). The fast tier beyond the three bar_truth files was not run.
+
+## Round 2 -- the slur row counts SLURS (lane-written, 2026-12-14; `bar_truth.py`, tooling only, no exported byte)
+Cause (2.512's trace): the row counted slur ENDS matched within a bar by name only, so a three-bar slur was three items and a wrong end inside
+its bar scored right; an extra mark never hung on the note it sat on; "hidden" was stamped per end. Litolff's "48" was 24 slurs, Brahms's "46" 30.
+**Lesson: a thing with two ends is one item; pair the ends before you score them, and say what the truth could not pair.**
+Built: `score_slurs` (kind `slur`, printed `slur (each)`): his marks paired by staff and order, the newest open start first (his marks carry no
+voice; oldest-first let one stray start carry every later slur off by one: Brahms Violin bar 8); the file's by staff and slur number; matched
+by ends (same bar and beat); scored right / wrong end (which) / not written / written where none is printed. A slur his marks cannot pair
+(a stop with no start, a start with no stop before the answered bars end or break) is `unpaired_slurs`, an entry, never an item. An extra slur
+hangs on its note (the note it is written on if wrong or an extra; else the note a lost TIE at that beat hangs on: the chord's second tie
+read as a slur). HIDDEN only if neither bar of the slur (his or the file's) carries a red mark; `named_seen` keeps the stricter reading
+(only a red mark that names an arc: bracket, arc, slur, tie) -- it gives the same counts on both plates tonight.
+12-13 night, slurs (before = round 1's slur ENDS): Litolff p2+p3 48 (40 hidden, 8 marked) -> 24 failing of 62 (54 printed, 38 right, 14 not
+written, 2 wrong stop, 8 written where none printed; 16 hidden, 8 marked; 8 hang on a note, 16 are the slur's own: 10 hidden, 6 marked);
+Brahms p1 46 (21 hidden, 25 marked) -> 30 failing of 77 (71 printed, 47 right, 16 not written, 8 wrong end, 6 where none printed; 11 hidden,
+19 marked; 9 hang on a note, 21 own: 11 hidden, 10 marked). UNPAIRED IN THE TRUTH: Litolff 1 (Violin II bar 17 stop, slur from the page
+before); Brahms 7 (Flute stops at bars 20 and 21; Bassoon stop bar 21; Violin I, Violin II, Cello bar 8 starts at beat 3 with no stop; Viola
+bar 18 start at beat 2.5). Not seen by the score: Viola bar 8 prints two long slurs where his truth has one (counted as one extra).
+Not run: gathers, page reads; the pairing of two slurs open at once is by nesting (a choice, flagged `ambiguous`, 0 tonight).
