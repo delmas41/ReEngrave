@@ -56,6 +56,7 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Tupl
 
 from tools.omr.staged import counter_kinds as _CK     # ROADMAP 2.440
 from tools.omr.staged import red_bar_reasons as _RBR     # ROADMAP 2.464
+from tools.omr.staged import bar_truth as _BT     # ROADMAP 2.475: Sean's answered bars, by place, pitch included
 
 DERIVED_CHECK = False
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -1837,6 +1838,7 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
         d = diff_arms(off, on, tol=0.5 * PLATES[p]["unit"])
         jm = judged_moves(work / ("%s.off.mini-record.json" % p), work / ("%s.on.mini-record.json" % p), p,
                           off["hosts"], on["hosts"])
+        btm = _BT.moves_for_arms(p, work / ("%s.off.musicxml" % p), work / ("%s.on.musicxml" % p), off["hosts"], on["hosts"])      # ROADMAP 2.475
         all_changes[p], all_same[p] = d["changes"], d["same"]
         un = unjudged_for_plate(p, d["changes"], work / ("%s.on.mini-record.json" % p))
         all_unjudged[p] = un["unjudged"]
@@ -1844,7 +1846,7 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
                                 red_bars=[off["red_bars"], on["red_bars"]],
                                 notes_not_written=[off["notes_not_written"], on["notes_not_written"]],
                                 red_bar_reasons=[off.get("red_bar_reasons"), on.get("red_bar_reasons")],
-                                control=control_of(off["control"], on["control"]), judged=jm, seconds=[off["seconds"], on["seconds"]],
+                                control=control_of(off["control"], on["control"]), judged=jm, bar_truth=btm, seconds=[off["seconds"], on["seconds"]],
                                 unjudged=dict(n=len(un["unjudged"]), judged=un["judged"], no_place=un["no_place"],
                                               by_kind=dict(collections.Counter(c["kind"] for c in un["unjudged"])),
                                               places=unjudged_lines(p, un["unjudged"])))
@@ -1945,6 +1947,7 @@ def render_text(rep: Dict[str, Any]) -> str:
         if m:
             L.append("  judged tiles found by place %d (at another id than asked %d) | by id key, no position %d | position but no mark here %d"
                      % (m.get("place", 0), m.get("place_moved_id", 0), m.get("key", 0), m.get("place_no_mark", 0) + m.get("place_no_box", 0)))
+        L.extend(_BT.lines_for_report(r.get("bar_truth")))      # ROADMAP 2.475: Sean's answered BARS, pitch included, by place
         u = r.get("unjudged")
         if u:
             L.append("  NOT JUDGED: %d changed places no tile of Sean's covers (%d are covered; %d have no page place): %s -> unjudged.txt"
@@ -1957,6 +1960,7 @@ def render_text(rep: Dict[str, Any]) -> str:
             L.append("      NOT FOUND (no written event at its place; neither right nor wrong)  %s tile %s %s  was %s" % (w["item"], w["tile"], w["subject"], w["was"]))
     L.append("")
     L.append(landing_line(rep))
+    L.append(_BT.landing_line({p: r.get("bar_truth") for p, r in rep["plates"].items()}))
     t = rep["tiles"]
     L.append("")
     L.append("tiles: %d (%d from the changes, %d controls), seed %d -> tiles/ (sheet.png), key.json outside the folder"
