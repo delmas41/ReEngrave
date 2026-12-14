@@ -288,6 +288,11 @@ machine-readable form.
   carry is WEIGHED by the bars, not gated.
 - Sean's middle-line convention is strong and where it looks wrong it is
   measuring the grid.
+- **A clef nobody saw is a guess** (Sean 2026-12-13: *"Clef blue from instrument name"*, answering whether a
+  clef taken only from the instrument's name should be written blue instead of plain; found on Novello, where
+  the bassoon and trombone lines print C clefs and the name alone said bass). The instrument's usual clef is a
+  prior, never a reading: written, flagged blue, and it stays a guess wherever it is carried. SCOPE: general.
+  Ours, not yet put to him: the same for a clef resting only on a key-signature fit (ROADMAP 2.481).
 - **A page truth is not an encoding truth**: a clef prints per system and is
   declared once; MusicXML writes a slur at each end; Verovio draws one
   accidental per `<alter>`. Do not divide one by the other.

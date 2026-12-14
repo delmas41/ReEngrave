@@ -556,6 +556,30 @@ def heads_in_glyph(ink: np.ndarray, pc: Dict[str, Any], heads: Sequence[Sequence
     return out
 
 
+#: ROADMAP 2.472 (Brahms p22 s1 staff 9: a cello's BASS clef at the line's start read as a treble clef): the clef's own ink past the staff
+#: is measured on strokes at least this thick (staff spaces) -- the hair-thin ragged edge of the system's barline stuck to the glyph's left
+#: side runs 2.5 spaces past the staff both ways and is no part of a clef. MEASURED on real places: that edge goes at an opening 0.2 space
+#: wide; the small treble clefs' own strokes (Brahms p26 s1 staff 5 reach 0.40 above / 1.16 below, p9 s0 staff 9 2.18 / 1.35) stand at 0.25.
+#: A cut-off on three places of one plate (CLAUDE s4): it narrows the 2.453 branch, which never read the full-size clef's place anyway.
+G_OWN_STROKE_MIN_SPACES = 0.25
+
+
+def own_stroke_reach(pc: Dict[str, Any], lines: Sequence[float], sp: float) -> Tuple[float, float]:
+    """ROADMAP 2.472: how far (staff spaces) the glyph's ink past the top line and past the bottom line reaches, counting only strokes at
+    least `G_OWN_STROKE_MIN_SPACES` thick -- the clef's own loop and tail, never a barline's hair-thin edge fused to its side (the piece
+    joins by ink; a sliver is ink too, and made a bass clef's piece run 2.5 spaces past the staff). Measures. (up, down); (-9, -9) where
+    no thick stroke stands."""
+    import cv2
+    piece = pc["piece"].astype(np.uint8)
+    w = max(1, int(round(G_OWN_STROKE_MIN_SPACES * sp)))
+    op = cv2.morphologyEx(piece, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (w, 1)))
+    ys = np.where(op.any(axis=1))[0]
+    if ys.size == 0:
+        return -9.0, -9.0
+    y0 = float(pc["box"][1])
+    return (float(lines[0]) - (y0 + float(ys[0]))) / sp, (y0 + float(ys[-1]) + 1.0 - float(lines[-1])) / sp
+
+
 def read_g(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: float, *, box_witness: bool,
            heads: Sequence[Sequence[float]] = ()) -> Dict[str, Any]:
     """ROADMAP 2.324 r5/r6: the ONE G-clef test, wherever the clef stands. A musician: a treble clef is one stroke that curls round
@@ -582,7 +606,7 @@ def read_g(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: 
         # ROADMAP 2.453 (cause 4, Brahms p26 s1 staff 5, a horn's treble clef printed small inside the line): its loop stands only 0.44
         # space above the top line, short of the full-size band `G_BOX_ABOVE_SPACES` starts at. A treble clef runs past the staff above
         # AND below by ITS OWN INK (the glyph's piece, `glyph_piece`) and curls round line 2 -- both seen, it is no "no ink past the staff"
-        past_up, past_dn = (float(lines[0]) - pc["box"][1]) / sp, (pc["box"][3] - float(lines[-1])) / sp
+        past_up, past_dn = own_stroke_reach(pc, lines, sp)
         out["own_past_spaces"] = [round(past_up, 3), round(past_dn, 3)]
         if min(past_up, past_dn) >= G_OWN_PAST_MIN_SPACES:
             gw = dict(gw, passed=True, why=None)
