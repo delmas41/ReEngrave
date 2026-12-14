@@ -4501,6 +4501,41 @@ def _retire_old_tie_pairs(record_ties: Dict[str, Any]) -> int:
     return n
 
 
+def _step_rule_heads(rec: Record) -> set:
+    """ROADMAP 2.469 round 4 (STAGED EXPORT; only with `OMR_CHORD_HEAD_AT_ITS_STEP` on): the glyph keys of the heads the chord-head-at-its-step
+    rule wrote (`dyad_head_rescue.STEP_SOURCE_READ` in the box's `read_as`). Empty with the flag off."""
+    from . import dyad_head_rescue as _DHR
+    if not _DHR.step_enabled():
+        return set()
+    return {o["subject"] for o in rec.obs_of(Q.GLYPH_BOX) if (o.get("detail") or {}).get("read_as") == _DHR.STEP_SOURCE_READ}
+
+
+def _hold_arcs_on_guessed_step_heads(spans: Sequence[tuple], step_heads: set, kind: str, halves: List[Dict[str, Any]], held: set,
+                                     counters: Dict[str, int]) -> List[tuple]:
+    """ROADMAP 2.469 round 4 (only with `OMR_CHORD_HEAD_AT_ITS_STEP` on; CLAUDE.md section 4 "nothing uncertain is ever written unmarked").
+
+    THE RULE, as a musician would say it: never a plain slur or tie on a note we guessed. A SLUR with a head this rule wrote at
+    either end is NOT written (ties: see below); the arc is held unread and its first note says so in red (`arc: tie or slur unread`, the word a both-ends-written arc
+    of unread kind already uses) -- the exporter draws no blue arc (a `<slur>` carries no colour), so held-and-marked is the honest form. Which of
+    slur or tie it is stays the binder's question, not decided here. Counted `arc_held_on_a_guessed_step_head_<kind>`. Returns the spans kept."""
+    if kind != "slur":
+        # A TIE joins two heads of ONE pitch: the record's pairing already needs the same pitch read at both ends, a second witness a slur
+        # (two pitches) has not. Measured 2026-12-14 (Litolff p2 + p3): holding ties as well turned two RIGHT ties of Sean's bars (Oboes 36,
+        # Clarinets 53) into marked-unread ones, the note being the one OFF wrote. Ties stay as the record's verdict.
+        return list(spans)
+    kept: List[tuple] = []
+    for sp in spans:
+        first, last = sp[2], sp[3]
+        if str(first.get("glyph")) in step_heads or str(last.get("glyph")) in step_heads:
+            key = ("run", ("step_head_arc", kind, id(first), id(last)))
+            halves.append({"key": key, "kind": "arc", "which": "both", "det": first, "missing": None})
+            held.add(key)
+            counters["arc_held_on_a_guessed_step_head_" + kind] += 1
+            continue
+        kept.append(sp)
+    return kept
+
+
 def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                counters: Dict[str, int],
                tie_report: Optional[Dict[str, Any]] = None
@@ -4565,6 +4600,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             across_edges.append({"curve": "page_arc/%s" % r_["row"], "side": r_["edge"], "head": r_["edge_head"], "x_end": r_["x_end"], "sp": r_["sp"],
                                  "home": r_.get("staff_key"), "shape": r_.get("shape"), "y_end_spaces": r_.get("y_end_spaces")})
     halves: List[Dict[str, Any]] = []              # ROADMAP 2.343: an arc with one written end, per part
+    step_heads = _step_rule_heads(rec)               # ROADMAP 2.469 r4 (flag OMR_CHORD_HEAD_AT_ITS_STEP): the heads that rule wrote
+    step_held: set = set()
     # ROADMAP 2.343 r2: a page run bound at both ends whose KIND was not read is written as nothing (counted above); its written note says so
     unread_runs = [r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ())
                    if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None]
@@ -4655,6 +4692,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             if kind == "slur":
                 # main 2.290: after the joins too
                 spans = _drop_unison_same_pitch_slurs(spans, counters)
+            if step_heads:
+                spans = _hold_arcs_on_guessed_step_heads(spans, step_heads, kind, halves, step_held, counters)
             if kind == "tie":
                 # ⚠️⚠️ THE CHAIN IS COUNTED HERE BECAUSE THIS IS THE ONLY
                 # PLACE THAT KNOWS IT. Since ROADMAP 3.2b the record names each
@@ -4742,6 +4781,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     if record_ties is not None:
         _unwritten |= {("tie", k) for k in record_ties["pairs"] if k not in record_ties["consumed"]}
     _unwritten |= {("run", r_["row"]) for r_ in unread_runs}
+    _unwritten |= step_held
     _mark_half_written_arcs(_halves, _unwritten, rec, counters)
     if tie_report is not None:
         tie_report["tie_pairing"] = ("record" if record_ties is not None
