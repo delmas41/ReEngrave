@@ -97,6 +97,96 @@ def other_voice_not_between_enabled() -> bool:
     return _flag_on(ENV_OTHER_VOICE_NOT_BETWEEN)
 
 
+# ── ROADMAP 2.474: EACH NOTE OF A TWO-NOTE CHORD CARRIES ITS OWN TIE: THE UPPER ARC IS THE UPPER NOTE'S, THE LOWER ARC THE LOWER NOTE'S ──────────────────────
+#
+# THE RULE (Sean 2026-12-13 *"Yes, start both"* on "each note of a chord carries its own tie: two notes, two ties, one above and one below"; page-facts: a tie only ever joins
+# two adjacent notes of the same pitch, Sean 10-29 / 11-24; the top voice's tie arcs up and the bottom's down, Sean 12-12; our wording below): where TWO arcs leave one
+# two-note chord for the same next two-note chord, one drawn above and one below, the arc above belongs to the upper note at both chords and the arc below to the lower note.
+# The other arc's binding is the second witness (a different source: its own ink), so the lower arc's end is the lower note's even where it hangs farther under that note than
+# a lone arc's end may (`END_BEYOND_HEAD_SPACES`), meets the next tie of a chain there (`continues_in_another_curve`), or stands between two notes (`two_columns_at_end`).
+# The kind then follows Sean's tie rule on the two notes it binds, as for any arc, and the rule WRITES only a tie: a re-bound pair that reads two pitches (or no kind)
+# leaves the arc as its own binding left it -- the twin names the note, never the pitch.
+# NEVER: one tie for both notes (an arc never binds the note its twin binds: where the chord shows only ONE read note at an end, the other arc there is UNREAD, never a slur
+# across the two pitches); a tie joining two pitches (the kind is the binder's own rule); a second tie where only one arc's ink is printed (an arc is bound only where its
+# own ink was read: nothing is created); a chord of three notes or more (not named by this rule: unchanged); a slur over two DIFFERENT chords (the twin must span the same two
+# chords at both ends); an arc on the same side as its twin (two arcs above one chord are not this case).
+# THE CAUSE (benchmarks/chord-notes-own-ties-2026-12; Sean's bar truth Litolff p2/p3, Brahms p0/p1): the binder already sends a two-member chord's cap to the top note and cup to
+# the bottom (`closest_binder`, round 2 cause c) -- but it binds each arc ALONE, so the lower tie of a dyad, which hangs under the chord, is measured against the lower head's
+# BOX and refused, and a tie chain's lower ties meet each other at the chord and are refused as halves of one arc; and where a second's heads stand side by side the cup takes
+# the one note the column holds, which is its twin's, and is written as a slur across the two pitches.
+ENV_CHORD_NOTE_OWN_TIE = "OMR_ARC_CHORD_NOTE_OWN_TIE"
+#: the refusals the twin's binding answers (each names "which note", never "is there a note"): an end hanging past its note, the meeting of two ties of a chain, two notes about
+#: equally near. NOT here: `unread_ink_at_end` (a note nobody read may be the end's: cannot tell, rule 8), `head_on_the_arcs_far_side`, `nearer_note_on_another_staff`, `edge`.
+TWIN_ANSWERS = ("end_far_beyond_head", "continues_in_another_curve", "two_columns_at_end")
+#: two heads of one chord stand within this many head widths in x (a second's heads stand side by side on the stem, one width apart); the next chord stands 3 spaces and more on.
+#: (Ours, from the head's own size; only groups heads of one cell.)
+CHORD_DX_WIDTHS = 1.5
+
+
+def chord_note_own_tie_enabled() -> bool:
+    """`OMR_ARC_CHORD_NOTE_OWN_TIE` (ROADMAP 2.474), default OFF (built OFF; allow-list: 1/true/yes/on)."""
+    return _on(ENV_CHORD_NOTE_OWN_TIE)
+
+
+def chord_at(ex: float, heads: Sequence[Dict[str, Any]], usable: Any) -> List[Dict[str, Any]]:
+    """The chord an arc end at page x `ex` stands at: the usable read head (not a stem tip) nearest the end in x, and every usable head of its cell within `CHORD_DX_WIDTHS`
+    head widths of it; a head boxed twice (`head_id`) counts once. Top to bottom (by ink centre where read)."""
+    hs = [h for h in heads if not h.get("tip") and (usable is None or usable(h["key"]))]
+    if not hs:
+        return []
+    near = min(hs, key=lambda h: abs(float(h.get("ink_cx", h["cx"])) - ex))
+    out: Dict[str, Dict[str, Any]] = {}
+    for h in hs:
+        if h.get("cell", 0) != near.get("cell", 0):
+            continue
+        if abs(float(h.get("ink_cx", h["cx"])) - float(near.get("ink_cx", near["cx"]))) <= CHORD_DX_WIDTHS * max(float(h["w"]), float(near["w"])):
+            out.setdefault(h.get("head_id") or h["key"], h)
+    return sorted(out.values(), key=lambda h: float(h.get("ink_cy", h["cy"])))
+
+
+def _member_of(chord: Sequence[Dict[str, Any]], key: Optional[str]) -> Optional[Dict[str, Any]]:
+    for h in chord:
+        if key is not None and (h["key"] == key or (h.get("head_id") is not None and h.get("head_id") == key)):
+            return h
+    return None
+
+
+def chord_twin(me: Dict[str, Any], twin: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The rule above for ONE arc `me` against ONE candidate twin. Each is `{side, ends: [(x, y), (x, y)], start, stop, heads, usable}` (`start`/`stop` the heads its ends are
+    bound to or None; `heads`/`usable` its staff's heads as the binder saw them; `twin` must have both ends bound). Returns None where the rule does not apply, else
+    `{"left": key, "right": key}` (the notes `me` binds) or `{"unread": side, "why": ...}` (the arc is the other note's at that end, and that note was not read)."""
+    if me.get("side") not in ("above", "below") or twin.get("side") not in ("above", "below") or me["side"] == twin["side"]:
+        return None
+    if not twin.get("start") or not twin.get("stop"):
+        return None
+    out: Dict[str, Any] = {}
+    unread = None
+    for k, s_ in ((0, "left"), (1, "right")):
+        ex, ey = float(me["ends"][k][0]), float(me["ends"][k][1])
+        ch = chord_at(ex, me["heads"], me.get("usable"))
+        tch = chord_at(float(twin["ends"][k][0]), twin["heads"], twin.get("usable"))
+        if not ch or {h["key"] for h in ch} != {h["key"] for h in tch}:
+            return None          # not the same chord at this end: two different chords stay what they are
+        tk = twin["start"] if k == 0 else twin["stop"]
+        tm = _member_of(ch, tk)
+        if tm is None or len(ch) > 2:
+            return None          # the twin is not on this chord's note, or three notes and more: not this rule
+        if len(ch) == 1:
+            unread = s_          # one note read where the twin stands: this arc's note is the other one, unread
+            continue
+        top, bot = ch[0], ch[-1]
+        if (twin["side"] == "above" and tm is not top) or (twin["side"] == "below" and tm is not bot):
+            return None          # the twin is not on its own side's note: the rule names nothing
+        mine = bot if me["side"] == "below" else top
+        if (me["side"] == "below" and ey < float(top.get("ink_cy", top["cy"]))) or (me["side"] == "above" and ey > float(bot.get("ink_cy", bot["cy"]))):
+            return None          # this arc's end does not stand on its own side of the chord: an arc is OVER its notes
+        out[s_] = mine["key"]
+    if unread is not None:
+        # one note read at this end and two at the other: a two-note chord whose second note here nobody read (both ends single notes: not a chord, not this rule)
+        return {"unread": unread, "why": "chord_twin_note_unread"} if len(out) == 1 else None
+    return {"left": out["left"], "right": out["right"]}
+
+
 def stem_directions(heads: Sequence[Dict[str, Any]], stems: Sequence[Sequence[float]]) -> Dict[str, int]:
     """`{head key: +1 (stem up) | -1 (stem down)}` for each head a stem box touches (the `arc_claim.stem_tips` touch test); a head no stem touches is absent."""
     out: Dict[str, int] = {}
