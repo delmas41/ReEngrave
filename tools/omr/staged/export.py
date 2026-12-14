@@ -853,6 +853,10 @@ class Cell:
     #: ROADMAP 2.333 (flag `OMR_DROPPED_HEAD_MARKS`, default `spot`): heads of THIS bar refused on the way out that may be real notes
     #: (`_file_dropped_heads`), `{"sub", "reason", "x", "w"}`. EMPTY unless the flag is `bar` or `spot`.
     dropped_heads: List[Dict[str, Any]] = field(default_factory=list)
+    #: ROADMAP 2.500 (flag `OMR_NEIGHBOUR_FRAGMENT_NOT_UNPLACED`, default OFF): glyphs of THIS bar's crop that stand on ANOTHER staff's lines and are
+    #: already written there (`_fragment_of_another_staff`), `{"sub", "reason", "x", "w", "owner", "how"}`. Filed here instead of `unplaced`, so they
+    #: neither stop the voice placing nor stretch a gap; counted in the report, never silent. EMPTY with the flag off.
+    neighbour_fragments: List[Dict[str, Any]] = field(default_factory=list)
 
 
 def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
@@ -8919,6 +8923,119 @@ def _mark_claimed_gap_events(events: List[Dict[str, Any]]) -> int:
     return n
 
 
+#: ROADMAP 2.500 (flag `OMR_NEIGHBOUR_FRAGMENT_NOT_UNPLACED`, default OFF). THE RULE, as a musician says it: a mark that stands on another staff's lines
+#: says nothing about this staff's bar. A piece of a head or a rest that the crop of THIS bar cut out of the staff above or below, where that
+#: staff's own bar already writes the mark, is not an unread mark of this bar: it must not stop this bar's voices being placed in time, nor
+#: stretch a red gap over notes that were read. NEVER: a glyph whose own ink lies on this staff's lines, or that has ledger lines running to
+#: this staff (the ledger lines name the owner of a far note, Sean 2026-10-28), or whose ink is not written as a mark on the other staff
+#: (then it is the one place that ink is counted, and it stays unread here), or that stands in the gap between two staves and is nearer neither's lines.
+#: Cause (2.498 / 2.500 step 0): the glyph is refused as a clipped piece / rest cut by the crop BEFORE its owner is consulted, so a page owner that
+#: had already named the other staff was never asked and the refusal went into `Cell.unplaced`.
+NEIGHBOUR_FRAGMENT_ENV = "OMR_NEIGHBOUR_FRAGMENT_NOT_UNPLACED"
+
+
+def neighbour_fragment_enabled() -> bool:
+    return os.environ.get(NEIGHBOUR_FRAGMENT_ENV, "0").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+#: the refusals that say "a piece, cut by the crop, or a stroke the reader could not make into a mark" -- a decided OTHER owner is asked only for these;
+#: a narrowed value, a pitch not read, a chord value undecided are marks of THIS bar's ink and stay
+_NEIGHBOUR_FRAGMENT_REASONS = frozenset({
+    "not_a_notehead:clipped_fragment", "not_a_rest:rest_clipped_by_crop", "not_a_rest:rest_outside_its_staff",
+    "not_a_rest:rest_stroke_into_a_head", "not_a_notehead:too_narrow", "not_a_notehead:head_cut_piece"})
+#: a written mark of the other staff must cover at least this share of the fragment's own box (its ink lies inside the whole mark's box)
+_NEIGHBOUR_FRAGMENT_MIN_COVER = 0.5
+
+
+def _written_marks_by_staff(rec: "Record", fates: Dict[str, str]) -> Dict[Tuple[int, int, int], List[List[float]]]:
+    """The page boxes of every head and rest EXPORT wrote, by the staff it was written on (a relocated head by its owner's staff)."""
+    idx = rec.__dict__.get("_written_marks_by_staff")
+    if idx is not None and idx[0] is fates:
+        return idx[1]
+    out: Dict[Tuple[int, int, int], List[List[float]]] = {}
+    for sub, f in fates.items():
+        if f not in ("written", "written_relocated"):
+            continue
+        rows = rec.obs(Q.GLYPH_BOX, sub)
+        pb = _page_box_of(rows[-1]) if rows else None
+        if not pb:
+            continue
+        s = _parse_subject(sub)
+        st = s["staff"]
+        if f == "written_relocated":
+            ow = rec.value(Q.GLYPH_OWNER, sub)
+            if isinstance(ow, str) and ow.startswith("staff/"):
+                po = _parse_subject(ow)
+                st = po["staff"]
+        out.setdefault((s["page"] or 0, s["system"] or 0, st or 0), []).append(pb)
+    rec.__dict__["_written_marks_by_staff"] = (fates, out)
+    return out
+
+
+def _fragment_of_another_staff(rec: "Record", sub: str, reason: str, fates: Dict[str, str],
+                               runs: Dict[str, "StaffRun"]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.500. None (the glyph stays in `Cell.unplaced`) unless the glyph is a piece of a mark that belongs to ANOTHER staff of its system and
+    that staff's own bar already writes that mark. Two witnesses of the owner, either is enough: `how="owner_decided"` -- the page owner (`Q.GLYPH_OWNER`,
+    decided) names the other staff; `how="on_its_lines"` -- no owner decided, and the glyph's ink stands on the other staff's five lines, none of it on this
+    staff's, with no ledger-line ink read toward this staff. Both then require the written mark (`_written_marks_by_staff`): the ink is counted once, there."""
+    if reason not in _NEIGHBOUR_FRAGMENT_REASONS:
+        return None
+    s = _parse_subject(sub)
+    page, system, staff = s["page"] or 0, s["system"] or 0, s["staff"] or 0
+    rows = rec.obs(Q.GLYPH_BOX, sub)
+    pb = _page_box_of(rows[-1]) if rows else None
+    if not pb:
+        return None
+    own_key = _staff_key(page, system, staff)
+    owner_staff: Optional[int] = None
+    how = None
+    ov = rec.verdict(Q.GLYPH_OWNER, sub)
+    if ov and ov.get("outcome") == "decided" and isinstance(ov.get("value"), str) and ov["value"].startswith("staff/"):
+        po = _parse_subject(ov["value"])
+        if ov["value"] == own_key or (po["page"], po["system"]) != (page, system) or po["staff"] is None:
+            return None             # this staff's own, or a staff of another system: not this rule's
+        owner_staff, how = po["staff"], "owner_decided"
+    elif ov and ov.get("outcome") == "decided":
+        return None
+    else:
+        def _span(k: int) -> Optional[Tuple[float, float, float]]:
+            lr = rec.obs(Q.STAFF_LINES, _staff_key(page, system, k))
+            ls = lr[-1]["value"] if lr else None
+            if not isinstance(ls, (list, tuple)) or len(ls) < 5:
+                return None
+            ys = sorted(float(y) for y in ls)
+            return ys[0], ys[-1], (ys[-1] - ys[0]) / 4.0
+        mine = _span(staff)
+        if mine is None or mine[2] <= 0:
+            return None
+        if pb[3] > mine[0] and pb[1] < mine[1]:
+            return None             # some of its ink is on THIS staff's lines
+        for r in rec.obs(Q.LEDGER_RUNG_INK, sub):
+            if r.get("value") is True and (r.get("detail") or {}).get("candidate") == own_key:
+                return None         # ledger-line ink runs to this staff: the ledger lines name the owner
+        cands = []
+        for k in range(0, 64):
+            if k == staff:
+                continue
+            sp_ = _span(k)
+            if sp_ is None:
+                if k > staff + 3:
+                    break
+                continue
+            if pb[3] > sp_[0] and pb[1] < sp_[1]:
+                cands.append(k)
+        if len(cands) != 1:
+            return None
+        owner_staff, how = cands[0], "on_its_lines"
+    area = max(1e-6, (pb[2] - pb[0]) * (pb[3] - pb[1]))
+    for wb in _written_marks_by_staff(rec, fates).get((page, system, owner_staff), ()):
+        iw = min(pb[2], wb[2]) - max(pb[0], wb[0])
+        ih = min(pb[3], wb[3]) - max(pb[1], wb[1])
+        if iw > 0 and ih > 0 and (iw * ih) / area >= _NEIGHBOUR_FRAGMENT_MIN_COVER:
+            return {"owner": _staff_key(page, system, owner_staff), "how": how}
+    return None
+
+
 def _attach_unplaced(rec: Record, runs: Dict[str, StaffRun],
                      fates: Dict[str, str]) -> None:
     """File every refused glyph that may be a real symbol onto its bar's
@@ -8954,6 +9071,12 @@ def _attach_unplaced(rec: Record, runs: Dict[str, StaffRun],
         if cell is None:
             continue
         _name, x, _y, w, _h = v
+        if neighbour_fragment_enabled():
+            _nf = _fragment_of_another_staff(rec, sub, reason, fates, runs)
+            if _nf is not None:
+                cell.neighbour_fragments.append({"sub": sub, "reason": reason, "x": float(x) + float(w) / 2.0, "w": float(w), **_nf})
+                rec.__dict__.setdefault("_neighbour_fragments", []).append({"sub": sub, "reason": reason, **_nf})
+                continue
         cell.unplaced.append({"sub": sub, "reason": reason,
                               "x": float(x) + float(w) / 2.0,
                               "w": float(w), "y": float(_y), "h": float(_h)})      # ROADMAP 2.374 (a): y, h say whether the box is a read head's own ink
@@ -10207,6 +10330,12 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         "stay_held_by_reason": dict(_still),
         "bars": partial_bars,
     }
+    # ROADMAP 2.500: only present when the flag is on, so OFF writes the report it always wrote. Every glyph filed here is a piece of a mark
+    # another staff's bar wrote; the list is the accounting (the ink is counted once, on `owner`).
+    if neighbour_fragment_enabled():
+        _nfs = rec.__dict__.get("_neighbour_fragments") or []
+        report["neighbour_fragments"] = {"flag": NEIGHBOUR_FRAGMENT_ENV, "total": len(_nfs), "list": _nfs,
+                                         "by_how": {h: sum(1 for f in _nfs if f.get("how") == h) for h in ("owner_decided", "on_its_lines")}}
     # ROADMAP 2.333: only present when the flag is on, so OFF writes the report it always wrote.
     if dropped_head_marks_mode() != "off":
         report["dropped_head_marks"] = {
