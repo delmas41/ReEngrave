@@ -179,14 +179,56 @@ def flag_of(el: ET.Element) -> str:
     return "plain"
 
 
-def written_events(m: ET.Element, legacy_chord_tie: bool = False) -> List[List[dict]]:
-    """The written bar as events per voice (written value from `<type>`, as Sean reads the page); each pitch carries its own tie
-    (`<tie type="start">` on its note) and its draw flag."""
-    voices: Dict[str, List[dict]] = {}
+def _hidden_event(q: Optional[float]) -> dict:
+    """A voice's time that nothing is printed over: an invisible note (`print-object="no"`) or a `<forward>`. It keeps its time and is never
+    scored (a rest that holds the time and prints nothing: `_items_of` skips it, as it skips Sean's spacer `s`)."""
+    return dict(rest=True, whole=False, hidden=True, pitches=[], flag="plain", dur_q=q, type=None, dots=0, tie=False, trem=False)
+
+
+def _divisions_of(m: ET.Element, divisions: Optional[int]) -> Optional[float]:
+    """The bar's divisions per quarter: the part's running `<divisions>`, else read off the first typed note of the bar."""
+    d_ = m.find("attributes/divisions")
+    if d_ is not None:
+        return float(d_.text)
+    if divisions:
+        return float(divisions)
     for el in m:
-        if el.tag != "note" or el.get("print-object") == "no":
+        if el.tag == "note" and el.findtext("duration") and el.findtext("type") and el.find("chord") is None:
+            q = _type_q(el.findtext("type"), len(el.findall("dot")))
+            if q:
+                return float(el.findtext("duration")) / q
+    return None
+
+
+def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Optional[int] = None) -> List[List[dict]]:
+    """The written bar as events per voice (written value from `<type>`, as Sean reads the page); each pitch carries its own tie
+    (`<tie type="start"/>` on its note) and its draw flag. ROADMAP 2.485 (TIME): an invisible note (`print-object="no"`) and a `<forward>`
+    keep their time in their voice and are never scored as written notes, so what follows them in the voice keeps its own onset. Before,
+    they were skipped and the rest of that voice slid by their length (scored as an extra note and an unread one)."""
+    voices: Dict[str, List[dict]] = {}
+    div = _divisions_of(m, divisions)
+    cur = "1"
+    for el in m:
+        if el.tag == "forward":
+            v = el.findtext("voice") or cur
+            dur = el.findtext("duration")
+            if div and dur:
+                voices.setdefault(v, []).append(_hidden_event(float(dur) / div))
+            continue
+        if el.tag != "note":
             continue
         v = el.findtext("voice") or "1"
+        cur = v
+        if el.get("print-object") == "no":
+            if el.find("chord") is not None:
+                continue            # another head of an invisible chord: its time was kept with the first
+            if el.find("rest") is not None and el.find("rest").get("measure") == "yes":
+                q = float(el.findtext("duration")) / div if div and el.findtext("duration") else None
+            else:
+                q = _type_q(el.findtext("type") or "", len(el.findall("dot"))) or (
+                    float(el.findtext("duration")) / div if div and el.findtext("duration") else 0.0)
+            voices.setdefault(v, []).append(_hidden_event(q))
+            continue
         fl = flag_of(el)
         r = el.find("rest")
         if r is not None:
@@ -203,14 +245,31 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False) -> List[List[d
                    natural=False, flag=fl)
         if not legacy_chord_tie:
             pit["tie"] = tie
-        if el.find("chord") is not None and voices.get(v):
-            voices[v][-1]["pitches"].append(pit)
-            voices[v][-1]["tie"] = voices[v][-1]["tie"] or tie
+        last = voices.get(v) and voices[v][-1]
+        if el.find("chord") is not None and last:
+            if last.get("hidden"):      # a visible head on an invisible one's time: it takes that time
+                last.update(rest=False, hidden=False, pitches=[pit], flag=fl, type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie)
+                last["dur_q"] = _type_q(el.findtext("type") or "", len(el.findall("dot"))) or last["dur_q"]
+                continue
+            last["pitches"].append(pit)
+            last["tie"] = last["tie"] or tie
             continue
         voices.setdefault(v, []).append(dict(rest=False, whole=False, pitches=[pit], flag=fl,
                                              dur_q=_type_q(el.findtext("type") or "", len(el.findall("dot"))),
                                              type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie, trem=False))
     return [voices[k] for k in sorted(voices)]
+
+
+#: ROADMAP 2.485 (SEEN). Every way the exporter marks a bar red -- `export.UNREAD_BAR_MARK_COLOR` on a `<words>` direction (a bar that
+#: "does not add up", `unread`, `unread note`, `clef?`, `key?`, `meter?`, an arc or slur it could not place, `unread text`) or on a
+#: `<bracket>` (an unread arc's span). The mark is read from THIS part's own measure only (never another staff's bar, never a
+#: neighbouring bar). A note's own red is the case's `red`; a bar mark is what makes a plain note's error "in a marked bar".
+def red_marks_of(m: ET.Element) -> List[str]:
+    out = []
+    for el in m.iter():
+        if el.tag in ("words", "bracket") and (el.get("color") or "").upper() == RED.upper():
+            out.append(((el.text or "").strip() if el.tag == "words" else "bracket") or "?")
+    return out
 
 
 def _items_of(voices: List[List[dict]]) -> Tuple[list, list]:
@@ -512,21 +571,26 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
         parts.append((part, ms, marks, seq))
     for part, ms, marks, seq in parts:
         full = _fill_gaps(seq, ncells, nsys, w.pages)
+        div_now: Optional[int] = None
         for mi, m in enumerate(ms):
+            d_ = m.find("attributes/divisions")
+            if d_ is not None:
+                div_now = int(d_.text)
             cell = full[mi]
             if cell is None:
                 w.unplaced += 1
                 continue
             if seq[mi] is None:
                 w.filled += 1
-            voices = written_events(m, legacy_chord_tie)
+            voices = written_events(m, legacy_chord_tie, div_now)
             # two parts' measures can carry one cell (a part the system does not hold is padded with a rest stamped from a neighbouring
             # staff): the bar is the one with the most stamped PITCHED notes of this cell, then the most stamped marks of it, then events
             stamped = [e for e in m.iter("note") if cell_of_rg(e.get("rg")) is not None and cell_of_rg(e.get("rg")) == cell]
             rank = (sum(1 for e in stamped if e.find("pitch") is not None), len(stamped), sum(len(v) for v in voices))
             keep = w.bars.get(cell)
             if keep is None or rank > keep["rank"]:
-                w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None)
+                w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
+                                    red_marks=red_marks_of(m))
     return w
 
 
@@ -660,6 +724,29 @@ def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List
             out.append(_item("mark:" + kind, page, pl, "extra " + sub_of(g_, "g"), "wrong", "plain", "none", g_, bar))
 
 
+SEEN = ("hidden", "marked", "blue", "red")      # what Sean can SEE of a wrong or unwritten case, hidden first
+
+
+def seen_of(verdict: str, flag: Optional[str], bar_marks: Sequence[str]) -> Optional[str]:
+    """ROADMAP 2.485. What Sean can see of a case that is not right: the NOTE's own colour first (red, blue), else whether this part's own
+    bar carries a red mark (`marked`), else `hidden` (written plain in a bar with no red mark, or nothing written in one). A right case has
+    no `seen`."""
+    if verdict == "right":
+        return None
+    if flag == "red":
+        return "red"
+    if flag == "blue":
+        return "blue"
+    return "marked" if bar_marks else "hidden"
+
+
+def _stamp(items: List[dict], n0: int, bar_marks: Sequence[str]) -> None:
+    for it in items[n0:]:
+        it["seen"] = seen_of(it["verdict"], it["flag"], bar_marks)
+        it["bar_marked"] = bool(bar_marks)
+        it["bar_marks"] = sorted(set(bar_marks))
+
+
 def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth: Optional[Dict[Tuple[str, int], List[dict]]] = None,
                legacy_chord_tie: bool = False) -> Dict[str, Any]:
     """Score one written file against Sean's answered bars of `plate` (the pages he answered, or `pages`). Returns {items, covered,
@@ -682,9 +769,11 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             pl = b["place"]
             got = w.bars.get((page, pl["system"], pl["staff"], pl["cell"]))
             n_found += got is not None
+            n0 = len(items)
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
             if "marks" in (b.get("kinds_complete") or []):
                 score_marks(canon([k for k, _ in parse_marks(b.get("marks") or "")]), got["marks"] if got else [], page, pl, items, mk)
+            _stamp(items, n0, got["red_marks"] if got else [])
         bars[page] = dict(answered=len(tbars), found=n_found)
     return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
                 multi_cell=w.multi_cell)
@@ -775,6 +864,13 @@ def transition(a: Optional[str], b: Optional[str]) -> str:
 MOVES = ("right->wrong", "wrong->right", "unwritten->wrong", "right->gone", "wrong->gone", "unwritten->right")
 
 
+def _seen_label(it: Optional[dict]) -> str:
+    """What Sean can see of this case (2.485); a case with no bar (the single-note answers, an absent extra) falls back to its note's colour."""
+    if not it:
+        return "hidden"
+    return it.get("seen") or ("hidden" if (it.get("flag") or "plain") == "plain" else it["flag"])
+
+
 def compare_items(a_items: Sequence[dict], b_items: Sequence[dict], pages: Optional[Iterable[Tuple[str, int]]] = None) -> Dict[str, Any]:
     """OFF -> ON, item by item (an item is a kind at a place, never a measure number). `pages`: restrict to (kind-agnostic) pages both arms
     cover. An extra written in one arm only is a right (absent) there. Returns counts per kind and per page, every move listed."""
@@ -790,22 +886,30 @@ def compare_items(a_items: Sequence[dict], b_items: Sequence[dict], pages: Optio
         if tr in ("same",):
             continue
         ref = b or a
-        flag = (b or {}).get("flag") if tr in ("right->wrong", "unwritten->wrong", "wrong->wrong") else (a or {}).get("flag")
-        counts[kind]["%s:%s" % (tr, flag or "plain")] += 1
+        side = b if tr in ("right->wrong", "unwritten->wrong", "wrong->wrong") else a
+        flag = (side or {}).get("flag")
+        seen = _seen_label(b if b and b["verdict"] != "right" else a)      # the case that is not right: ON's if ON is not right, else OFF's
+        counts[kind]["%s:%s" % (tr, flag or "plain")] += 1          # the NOTE's own colour (as before 2.485)
+        counts[kind]["%s@%s" % (tr, seen)] += 1                      # what Sean can see: hidden / marked / blue / red
         rows.append(dict(move=tr, kind=kind, page=k[1], system=k[2], staff=k[3], cell=k[4], where=ref["where"], sub=ref["sub"],
                          truth=ref["truth"], off=(a or {}).get("got", "") if a else "(absent)", on=(b or {}).get("got", "") if b else "(absent)",
-                         off_flag=(a or {}).get("flag"), on_flag=(b or {}).get("flag"), flag=flag or "plain"))
+                         off_flag=(a or {}).get("flag"), on_flag=(b or {}).get("flag"), flag=flag or "plain", seen=seen,
+                         off_seen=(a or {}).get("seen"), on_seen=(b or {}).get("seen"),
+                         bar_marks=sorted(set((side or {}).get("bar_marks") or []))))
     return dict(counts={k: dict(v) for k, v in counts.items()}, rows=rows)
 
 
 def tally(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
-    """One arm: per kind, wrong (plain / blue / red), unread, right."""
+    """One arm: per kind, wrong (plain / blue / red, the NOTE's own colour) and, ROADMAP 2.485, wrong_ and unread_ split by what Sean can see
+    (hidden / marked = plain in a bar the file marks red / blue / red), unread, right."""
     out: Dict[str, Counter] = defaultdict(Counter)
     for i in items:
         c = out[i["kind"]]
         c[i["verdict"]] += 1
         if i["verdict"] == "wrong":
             c["wrong_" + (i["flag"] or "plain")] += 1
+        if i["verdict"] != "right" and i.get("seen"):
+            c["%s@%s" % ("wrong" if i["verdict"] == "wrong" else "unread", i["seen"])] += 1
     return {k: dict(v) for k, v in out.items()}
 
 
@@ -855,6 +959,23 @@ def covered_lines(res: Dict[str, Any]) -> List[str]:
     return L
 
 
+SEEN_WORDS = (("hidden", "HIDDEN"), ("marked", "in a marked bar"), ("blue", "blue"), ("red", "red"))
+
+
+def _split_text(v: Dict[str, int], move: str, sep: str = "@") -> str:
+    """`hidden 2, in a marked bar 27, blue 9` -- hidden first; a part that is 0 is left out. `v` holds `<move>@<seen>` counts (a tally's
+    `wrong@hidden` uses the same words)."""
+    return ", ".join("%s %d" % (w, v["%s%s%s" % (move, sep, k)]) for k, w in SEEN_WORDS if v.get("%s%s%s" % (move, sep, k)))
+
+
+def _sum_split(counts: Dict[str, Dict[str, int]], moves: Sequence[str]) -> Dict[str, int]:
+    return {k: sum(v.get("%s@%s" % (m, k), 0) for v in counts.values() for m in moves) for k, _ in SEEN_WORDS}
+
+
+def _split_phrase(parts: Dict[str, int]) -> str:
+    return "%d HIDDEN, %d in a marked bar, %d blue, %d red" % tuple(parts[k] for k, _ in SEEN_WORDS)
+
+
 def moves_table(res: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> List[str]:
     c = res["counts"]
     L = []
@@ -867,8 +988,7 @@ def moves_table(res: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> L
             n = v.get(m, 0)
             if not n:
                 return "%3d" % 0
-            parts = [("%s %d" % (f, v.get("%s:%s" % (m, f), 0))) for f in ("plain", "blue", "red") if v.get("%s:%s" % (m, f))]
-            return "%3d (%s)" % (n, ", ".join(parts))
+            return "%3d (%s)" % (n, _split_text(v, m))
         L.append("  %-14s right->wrong %s | wrong->right %s | unwritten->wrong %s | right->gone %s" % (
             k, sp("right->wrong"), sp("wrong->right"), sp("unwritten->wrong"), sp("right->gone")))
     return L
@@ -887,13 +1007,12 @@ def verdict_line(res: Dict[str, Any]) -> str:
     c = res["counts"]
     rw = sum(v.get("right->wrong", 0) for v in c.values())
     uw = sum(v.get("unwritten->wrong", 0) for v in c.values())
-    plain = sum(v.get("right->wrong:plain", 0) + v.get("unwritten->wrong:plain", 0) for v in c.values())
     pages = ", ".join(map(str, res["pages_both"]))
     miss = "; NOT SEEN: page(s) %s" % ", ".join(map(str, res["pages_not_both"])) if res["pages_not_both"] else ""
     if rw == 0 and uw == 0:
         return "BAR TRUTH CHECK (%s): right->wrong 0, unwritten->wrong 0 on page(s) %s%s" % (res["plate"], pages, miss)
-    return "BAR TRUTH CHECK FAILS (%s): right->wrong %d, unwritten->wrong %d (%d written plain) on page(s) %s%s -- must be 0 to land" % (
-        res["plate"], rw, uw, plain, pages, miss)
+    return "BAR TRUTH CHECK FAILS (%s): right->wrong %d (%s), unwritten->wrong %d (%s) on page(s) %s%s -- must be 0 to land" % (
+        res["plate"], rw, _split_phrase(_sum_split(c, ("right->wrong",))), uw, _split_phrase(_sum_split(c, ("unwritten->wrong",))), pages, miss)
 
 
 def landing_line(results: Dict[str, Dict[str, Any]]) -> str:
@@ -911,7 +1030,12 @@ def landing_line(results: Dict[str, Dict[str, Any]]) -> str:
     tail = " (scored: %s%s%s)" % (seen, "; NOT SEEN: " + miss if miss else "", "; NOT CHECKED: " + none if none else "")
     if rw == 0 and uw == 0:
         return "BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0" + tail
-    return "BAR TRUTH CHECK FAILS: right->wrong %d, UNWRITTEN->WRONG %d against Sean's answered bars -- must be 0 to land%s" % (rw, uw, tail)
+    parts = {k: 0 for k, _ in SEEN_WORDS}
+    for r in seen_p.values():
+        for k, n in _sum_split(r["counts"], ("right->wrong", "unwritten->wrong")).items():
+            parts[k] += n
+    return "BAR TRUTH CHECK FAILS: right->wrong %d, UNWRITTEN->WRONG %d against Sean's answered bars (%s) -- must be 0 to land%s" % (
+        rw, uw, _split_phrase(parts), tail)
 
 
 def moves_for_arms(plate: str, off_xml: pathlib.Path, on_xml: pathlib.Path, off_hosts: Optional[Sequence[dict]] = None,
@@ -948,11 +1072,13 @@ def lines_for_report(res: Optional[Dict[str, Any]]) -> List[str]:
 
 
 def bad_rows(res: Dict[str, Any], moves: Sequence[str] = ("right->wrong", "unwritten->wrong")) -> List[str]:
+    """Every case that went worse, HIDDEN first (2.485), then in a marked bar, blue, red."""
+    order = {k: i for i, (k, _) in enumerate(SEEN_WORDS)}
     L = []
-    for r in res["rows"]:
-        if r["move"] in moves:
-            L.append("      %s  p%d %s [%s] %s: Sean %s | OFF %s -> ON %s (%s)" % (
-                r["move"].upper(), r["page"], r["where"], r["kind"], r["sub"], r["truth"], r["off"] or "-", r["on"] or "-", r["flag"]))
+    for r in sorted((r for r in res["rows"] if r["move"] in moves), key=lambda r: order.get(r.get("seen") or "hidden", 0)):
+        L.append("      %s  p%d %s [%s] %s: Sean %s | OFF %s -> ON %s (%s%s)" % (
+            r["move"].upper(), r["page"], r["where"], r["kind"], r["sub"], r["truth"], r["off"] or "-", r["on"] or "-",
+            dict(SEEN_WORDS).get(r.get("seen") or "hidden"), " -- " + "; ".join(r["bar_marks"][:2]) if r.get("bar_marks") else ""))
     return L
 
 
@@ -1035,11 +1161,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         t = tally(res["items"])
         print("bar truth, %s, page(s) held %s (not held: %s); bars found by place %s; %d measures, %d with no glyph"
               % (a.plate, res["covered"], res["not_covered"], res["bars"], res["measures"], res["unplaced"]))
+        print("  (wrong = HIDDEN: written plain in a bar with no red mark | in a marked bar: plain, but the file marks that bar red | blue | red;"
+              " unread = nothing written, split the same way)")
         for k in ALL_KINDS:
             if k in t:
                 v = t[k]
-                print("  %-14s wrong %4d (plain %d, blue %d, red %d)  unread %4d  right %4d" % (
-                    k, v.get("wrong", 0), v.get("wrong_plain", 0), v.get("wrong_blue", 0), v.get("wrong_red", 0), v.get("unread", 0), v.get("right", 0)))
+                print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
+                    k, v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
         if a.json:
             pathlib.Path(a.json).write_text(json.dumps(res, default=str))
         return 0
