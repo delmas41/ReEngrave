@@ -55,7 +55,7 @@ PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
 #: the kinds, in the order a report lists them
 EVENT_KINDS = ("pitch", "value", "rest", "extra", "tie", "slash")
-MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "clef")
+MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "clef", "grace", "trill", "rehearsal")
 ALL_KINDS = EVENT_KINDS + tuple("mark:" + k for k in MARK_KINDS) + ("natural",)
 
 # ───────────────────────────── the note grammar (2.448 session's fill.py, copied) ─────────────────────────────
@@ -179,6 +179,19 @@ def flag_of(el: ET.Element) -> str:
     return "plain"
 
 
+def _strokes(el: ET.Element) -> int:
+    """ROADMAP 2.485 round 2 (SLASH): the strokes of a single-note tremolo the file wrote (`<tremolo type="single">3</tremolo>`; 2.458), 0 if
+    none. The count is the mark: a truth of one stroke against two written is WRONG, not right. (A two-note tremolo, `start`/`stop`, is not
+    a slash on one stem and is not read here.)"""
+    for t in el.findall("notations/ornaments/tremolo"):
+        if (t.get("type") or "single") == "single":
+            try:
+                return max(1, int((t.text or "1").strip()))
+            except ValueError:
+                return 1
+    return 0
+
+
 def _hidden_event(q: Optional[float]) -> dict:
     """A voice's time that nothing is printed over: an invisible note (`print-object="no"`) or a `<forward>`. It keeps its time and is never
     scored (a rest that holds the time and prints nothing: `_items_of` skips it, as it skips Sean's spacer `s`)."""
@@ -230,6 +243,7 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
             voices.setdefault(v, []).append(_hidden_event(q))
             continue
         fl = flag_of(el)
+        trem = _strokes(el)
         r = el.find("rest")
         if r is not None:
             whole = r.get("measure") == "yes"
@@ -253,10 +267,11 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
                 continue
             last["pitches"].append(pit)
             last["tie"] = last["tie"] or tie
+            last["trem"] = max(last.get("trem") or 0, trem)
             continue
         voices.setdefault(v, []).append(dict(rest=False, whole=False, pitches=[pit], flag=fl,
                                              dur_q=_type_q(el.findtext("type") or "", len(el.findall("dot"))),
-                                             type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie, trem=False))
+                                             type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie, trem=trem))
     return [voices[k] for k in sorted(voices)]
 
 
@@ -375,6 +390,15 @@ def mark_kind(k: str) -> str:
         return "hairpin"
     if k.startswith("clef-"):
         return "clef"
+    # ROADMAP 2.485 round 2 (KIND): the truth session's own spellings -- `grace-<pitch>` (a grace note), `tr` (a trill), `rehearsal-<letter>`.
+    # The program has no reader for the first two: they are counted as what they are, so "words unread" counts words. The solo `1.` stays a
+    # word: the truth session lists it with the printed words above the staff (`fill.py` WORDS_ABOVE).
+    if k.startswith("grace-"):
+        return "grace"
+    if k == "tr":
+        return "trill"
+    if k.startswith("rehearsal-"):
+        return "rehearsal"
     return "word"
 
 
@@ -443,6 +467,26 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                     t += int(el.findtext("duration") or 0)
         ks += ["slur-through"] * len([n for n in open_ if n not in touched])
         out.append(canon(ks))
+    return out
+
+
+def part_mark_flags(part: ET.Element) -> List[Dict[str, str]]:
+    """ROADMAP 2.485 round 2 (BLUE AS PLAIN): per bar of one part, the marks the file wrote BLUE (a GUESSED word: `<words color=blue>` with its
+    `reengrave:guessed` label -- the only mark the exporter draws blue; slurs, ties, staccato and wedges carry no colour), spelled as
+    `part_marks` spells them. `score_marks` read a mark as plain whatever its colour (a guessed `a pizz.` was counted hidden)."""
+    out: List[Dict[str, str]] = []
+    for m in part.findall("measure"):
+        fl: Dict[str, str] = {}
+        for d in m.findall("direction"):
+            for w in d.findall("direction-type/words"):
+                if (w.get("color") or "").upper() != BLUE.upper():
+                    continue
+                txt = (w.text or "").strip()
+                if txt.lower().startswith("dyn"):
+                    fl["dyn?"] = "blue"
+                elif txt:
+                    fl[canon([txt])[0]] = "blue"
+        out.append(fl)
     return out
 
 
@@ -551,6 +595,7 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
     nsys: Dict[int, int] = {}
     for part in root.findall("part"):
         marks = part_marks(part)
+        mflags = part_mark_flags(part)
         ms = part.findall("measure")
         seq: List[Optional[Tuple[int, int, int, int]]] = []
         for m in ms:
@@ -568,8 +613,8 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
                 ncells[cell[:2]] = max(ncells.get(cell[:2], 0), cell[3] + 1)
                 nsys[cell[0]] = max(nsys.get(cell[0], 0), cell[1] + 1)
             seq.append(cell)
-        parts.append((part, ms, marks, seq))
-    for part, ms, marks, seq in parts:
+        parts.append((part, ms, marks, seq, mflags))
+    for part, ms, marks, seq, mflags in parts:
         full = _fill_gaps(seq, ncells, nsys, w.pages)
         div_now: Optional[int] = None
         for mi, m in enumerate(ms):
@@ -590,7 +635,7 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             keep = w.bars.get(cell)
             if keep is None or rank > keep["rank"]:
                 w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
-                                    red_marks=red_marks_of(m))
+                                    red_marks=red_marks_of(m), mark_flags=mflags[mi])
     return w
 
 
@@ -647,7 +692,9 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
             if tie or g[3]:
                 add("tie", sub, "right" if tie == g[3] else "wrong", g[5], "tied" if tie else "not tied", "tied" if g[3] else "not tied")
             if sl:
-                add("slash", sub, "right" if g[4] else "unread", g[5] if g[4] else None, "slash", "slash" if g[4] else "")
+                ts, ws = int(sl), int(g[4] or 0)      # strokes: Sean's `*` count against the file's `<tremolo>`
+                add("slash", sub, "right" if ws == ts else "wrong" if ws else "unread", g[5] if ws else None,
+                    "%d stroke%s" % (ts, "" if ts == 1 else "s"), ("%d stroke%s" % (ws, "" if ws == 1 else "s")) if ws else "")
             continue
         other = [g for g in gn_left if g[0] == t]
         if other:
@@ -688,17 +735,19 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
         add("extra", "beat %g rest" % r[0], "wrong", r[2], "none", "rest")
 
 
-def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List[dict], kinds: Sequence[str]) -> None:
+def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List[dict], kinds: Sequence[str],
+                flags: Optional[Dict[str, str]] = None) -> None:
     """Marks in a bar, matched by what they are (2.448): same mark = right; another mark of the same kind (fff for ff) = wrong; a truth mark
     the file lacks = unread; one the truth lacks = wrong. A mark the file saw and could not name stands as unread, never wrong."""
     bar = pl.get("bar")
+    flags = flags or {}
     for kind in kinds:
         tc = Counter(k for k in truth if mark_kind(k) == kind)
         gc = Counter(k for k in got if mark_kind(k) == kind)
         same = tc & gc
         for name, n in sorted(same.items()):
             for i in range(n):
-                out.append(_item("mark:" + kind, page, pl, "%s #%d" % (name, i), "right", "plain", name, name, bar))
+                out.append(_item("mark:" + kind, page, pl, "%s #%d" % (name, i), "right", flags.get(name, "plain"), name, name, bar))
         tl, gl = sorted((tc - same).elements()), sorted((gc - same).elements())
         unk = [g_ for g_ in gl if g_.endswith("?")]
         gl = [g_ for g_ in gl if not g_.endswith("?")]
@@ -717,11 +766,11 @@ def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List
                 out.append(_item("mark:" + kind, page, pl, "unnamed dynamic", "wrong", "blue", "none", "an unnamed dynamic", bar))
         while tl and gl:
             t_, g_ = tl.pop(0), gl.pop(0)
-            out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "wrong", "plain", t_, g_, bar))
+            out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "wrong", flags.get(g_, "plain"), t_, g_, bar))
         for t_ in tl:
             out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "unread", None, t_, "", bar))
         for g_ in gl:
-            out.append(_item("mark:" + kind, page, pl, "extra " + sub_of(g_, "g"), "wrong", "plain", "none", g_, bar))
+            out.append(_item("mark:" + kind, page, pl, "extra " + sub_of(g_, "g"), "wrong", flags.get(g_, "plain"), "none", g_, bar))
 
 
 SEEN = ("hidden", "marked", "blue", "red")      # what Sean can SEE of a wrong or unwritten case, hidden first
@@ -772,7 +821,8 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             n0 = len(items)
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
             if "marks" in (b.get("kinds_complete") or []):
-                score_marks(canon([k for k, _ in parse_marks(b.get("marks") or "")]), got["marks"] if got else [], page, pl, items, mk)
+                score_marks(canon([k for k, _ in parse_marks(b.get("marks") or "")]), got["marks"] if got else [], page, pl, items, mk,
+                            got["mark_flags"] if got else None)
             _stamp(items, n0, got["red_marks"] if got else [])
         bars[page] = dict(answered=len(tbars), found=n_found)
     return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
