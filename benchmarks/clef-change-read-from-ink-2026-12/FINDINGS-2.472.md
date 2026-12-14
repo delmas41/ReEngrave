@@ -39,3 +39,19 @@ No judged answer of Sean's covers it.
 ## Not done
 No EVALUATE / EXPORT run at report time (a one-page file measure was asked for afterwards); no tiles (no question arose); `docs/data-flow.md`
 not regenerated.
+
+## What the fix changes in the file on p22 (matched one-page reads, added 2026-12-13)
+Two one-page p22 gathers `--through infer`, same command and context, differing only in the clef test (OFF = the old box extent patched in
+by a scratch runner, nothing committed; control: OFF reads `staff/22/1/9` treble, reproducing the night's wrong clef; ON reads bass).
+- Staff 9 (cello): 96 pitched in both, 49 pitches differ (the 24 of 2.467 were only the ones written plain).
+- Staff 8 (viola): 118 -> 156 pitched; 38 absent OFF, present ON; none differ.
+- Staff 10 (bass): 72 -> 52 pitched; 23 differ; 20 present OFF, absent ON.
+- All ~130 differences match what the 12-10 night wrote. Nothing differs outside staves 8, 9, 10 except 55 accidentals on staff 9 and the
+  staff 9 clef verdict. Page totals: pitched notes 924 -> 942; unread marks 275 -> 275; empty-bar whole rests 275 -> 275. Blue not counted.
+- Mechanism, from the record: ADJUDICATE `glyph_owner` (which staff a head belongs to). The wrong cello clef moved head ownership between
+  the three staves -- staff 8: 38 heads abstained -> owned; staff 10: 20 heads owned by staff 9 -> abstained; staff 9: 68 owner verdicts
+  flip -- and pitch follows ownership. The verdicts' reason text was not read (range check or ledger lines: unknown).
+- So 2.453's wrong clef cost about 130 pitches on this page, not 24. NOT CHECKED: whether the 20 bass heads now abstained are right to be
+  unwritten -- the ON state equals the 12-10 night, which nobody has checked against the print for that staff.
+- Lesson: one wrong clef is not one staff's error; ownership between neighbouring staves reads the clef. A clef change is measured on the
+  staves above and below as well.
