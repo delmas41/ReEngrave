@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="63"><attributes><divisions>24</divisions></attributes><direction placement="below">
+        <direction-type>
+          <dynamics><p /></dynamics>
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">arc: tie or slur unread</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/0/8/14/3">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+      </note>
+    </measure></part>
+<part id="P2"><measure number="64"><attributes><divisions>24</divisions></attributes><note rg="glyph/3/0/8/15/4" color="#1F6FEB">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"symbol"},{"support":1.0,"value":"not_a_head"}],"chosen":{"value":"symbol"},"quantity":"notehead_is_not_a_notehead","rule":"stem_end_ink_only","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>

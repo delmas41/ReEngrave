@@ -24,6 +24,17 @@ CASES = {
     "litolff_flutes_46_47_tie_own": ("litolff", [(2, 1, 0, 12), (2, 1, 0, 13)]),
     # ACCIDENTAL CARRIES: a flat the page prints once, read as natural, is wrong on every later note of its pitch in the bar
     "litolff_cello_bass_18_accidental_carry": ("litolff", [(2, 0, 10, 1)]),
+    # ROUND 2 (a slur is ONE item): a three-bar slur, written right (the old row counted it three times: start, through, stop)
+    "litolff_violin_i_71_73_three_bar_slur": ("litolff", [(3, 1, 4, 6), (3, 1, 4, 7), (3, 1, 4, 8)]),
+    # ROUND 2: a slur printed bar 38 beat 0 -> beat 0.5, written 0 -> 1 (the old row matched `slur-stop` by name and called it right)
+    "litolff_violin_i_38_slur_wrong_end": ("litolff", [(2, 1, 7, 4)]),
+    # ROUND 2: a chord printed with one tie above and one below; the file wrote ONE of them as a slur (start on F6 in bar 48, stop on D6 in 49)
+    # because D6 of bar 48 is not written: the slur is that note's loss
+    "litolff_flutes_48_49_chord_arc_read_as_slur": ("litolff", [(2, 1, 0, 14), (3, 0, 0, 0)]),
+    # ROUND 2: a slur the file marks red at its START bar only (the old row marked its start end and counted its stop end hidden)
+    "litolff_violin_ii_63_64_slur_marked_at_its_start": ("litolff", [(3, 0, 8, 14), (3, 0, 8, 15)]),
+    # ROUND 2: ONE slur printed from bar 18 beat 2.5 to bar 21 beat 0; the file wrote exactly that; the truth holds two stops and no start
+    "brahms_flute_18_21_stray_stops_in_the_truth": ("brahms", [(1, 1, 0, 3), (1, 1, 0, 4), (1, 1, 0, 5), (1, 1, 0, 6)]),
 }
 
 if __name__ == "__main__":

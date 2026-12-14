@@ -56,7 +56,7 @@ PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 #: the kinds, in the order a report lists them
 EVENT_KINDS = ("pitch", "value", "rest", "extra", "tie", "slash")
 MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "clef", "grace", "trill", "rehearsal")
-ALL_KINDS = EVENT_KINDS + tuple("mark:" + k for k in MARK_KINDS) + ("natural",)
+ALL_KINDS = EVENT_KINDS + ("slur",) + tuple("mark:" + k for k in MARK_KINDS if k != "slur") + ("natural",)
 
 # ───────────────────────────── the note grammar (2.448 session's fill.py, copied) ─────────────────────────────
 
@@ -284,6 +284,52 @@ def red_marks_of(m: ET.Element) -> List[str]:
     for el in m.iter():
         if el.tag in ("words", "bracket") and (el.get("color") or "").upper() == RED.upper():
             out.append(((el.text or "").strip() if el.tag == "words" else "bracket") or "?")
+    return out
+
+
+def slur_ends_of(m: ET.Element, divisions: Optional[int] = None) -> List[dict]:
+    """ROADMAP 2.507 round 2. Every slur END the file wrote in one bar: type (start / stop), number, onset `t` (quarters, in the SAME time
+    frame as `written_events`: each voice counts its own written values, so a slur end and the note it sits on agree), the note's pitch
+    (None on a rest) and voice. A chord's ends are each on their own note."""
+    div = _divisions_of(m, divisions)
+    vt: Dict[str, float] = {}
+    last_on: Dict[str, float] = {}
+    cur = "1"
+    out: List[dict] = []
+    for el in m:
+        if el.tag == "forward":
+            v = el.findtext("voice") or cur
+            dur = el.findtext("duration")
+            if div and dur:
+                vt[v] = vt.get(v, 0.0) + float(dur) / div
+            continue
+        if el.tag != "note":
+            continue
+        v = el.findtext("voice") or "1"
+        cur = v
+        chord = el.find("chord") is not None
+        r = el.find("rest")
+        if el.get("print-object") == "no":
+            if chord:
+                continue
+            if r is not None and r.get("measure") == "yes":
+                q = float(el.findtext("duration")) / div if div and el.findtext("duration") else 0.0
+            else:
+                q = _type_q(el.findtext("type") or "", len(el.findall("dot"))) or (
+                    float(el.findtext("duration")) / div if div and el.findtext("duration") else 0.0)
+            vt[v] = vt.get(v, 0.0) + (q or 0.0)
+            continue
+        q = 0.0 if (r is not None and r.get("measure") == "yes") else (_type_q(el.findtext("type") or "", len(el.findall("dot"))) or 0.0)
+        on = last_on.get(v, vt.get(v, 0.0)) if (chord and r is None and v in last_on) else vt.get(v, 0.0)
+        p = el.find("pitch")
+        if p is not None:
+            for sl in el.findall("notations/slur"):
+                if sl.get("type") in ("start", "stop"):
+                    out.append(dict(type=sl.get("type"), number=sl.get("number") or "1", t=round(on, 4), voice=v,
+                                    pitch=pname(p.findtext("step"), int(p.findtext("octave")), int(float(p.findtext("alter") or 0)))))
+        if not chord or r is not None:
+            last_on[v] = vt.get(v, 0.0)
+            vt[v] = vt.get(v, 0.0) + q
     return out
 
 
@@ -635,7 +681,7 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             keep = w.bars.get(cell)
             if keep is None or rank > keep["rank"]:
                 w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
-                                    red_marks=red_marks_of(m), mark_flags=mflags[mi])
+                                    red_marks=red_marks_of(m), mark_flags=mflags[mi], slur_ends=slur_ends_of(m, div_now))
     return w
 
 
@@ -997,7 +1043,7 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             continue
         covered.append(page)
         clef_judged = any(mark_kind(k) == "clef" for b_ in tbars for k in canon([x for x, _ in parse_marks(b_.get("marks") or "")]))
-        mk = MARK_KINDS if clef_judged else tuple(k for k in MARK_KINDS if k != "clef")
+        mk = tuple(k for k in MARK_KINDS if k != "slur" and (clef_judged or k != "clef"))      # slurs are scored whole, below (2.507 r2)
         n_found = 0
         for b in tbars:
             pl = b["place"]
@@ -1012,9 +1058,236 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
                 _mark_onsets(b.get("marks") or "", items[n1:])
             _stamp(items, n0, got["red_marks"] if got else [])
         bars[page] = dict(answered=len(tbars), found=n_found)
+    sl_items, unpaired, sl_counts = score_slurs(truth, w, plate, covered)
+    items.extend(sl_items)
     name_first_losses(items)
     return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
-                multi_cell=w.multi_cell)
+                multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts)
+
+
+# ───────────────────────────── ROADMAP 2.507 round 2: a SLUR is one item, paired by its two ends ─────────────────────────────
+
+#: The slur row counted slur ENDS matched within a bar by name only: a slur over three bars three times, a slur written with a wrong end
+#: inside its bar right, an extra mark never on the note it sat on, "hidden" stamped per end. A slur is ONE thing now: its start and stop
+#: paired through the truth by staff and order (Sean's marks name no voice), and through the written file by staff and the slur number the
+#: file gave it (MusicXML's own pairing); then the two are compared end by end.
+SLUR_TOL = 0.01
+#: What a kind prints as. `slur` counts SLURS (one per start-and-stop pair); before ROADMAP 2.507 r2 the printed `mark:slur` counted slur ENDS.
+KIND_LABEL = {"slur": "slur (each)"}
+
+
+def _same_t(a: Optional[float], b: Optional[float]) -> bool:
+    return a is not None and b is not None and abs(a - b) < SLUR_TOL
+
+
+def _adjacent(a: dict, b: dict) -> bool:
+    """Is truth bar `b` the bar right after `a` on one staff: the next cell, the next system's first, the next page's first."""
+    pa, pb = a["place"], b["place"]
+    if a["page"] == b["page"]:
+        return (pb["system"] == pa["system"] and pb["cell"] == pa["cell"] + 1) or (pb["system"] == pa["system"] + 1 and pb["cell"] == 0)
+    return b["page"] == a["page"] + 1 and pb["system"] == 0 and pb["cell"] == 0
+
+
+def _cellkey(b: dict) -> tuple:
+    p = b["place"]
+    return (b["page"], p["system"], p["staff"], p["cell"])
+
+
+def _truth_slurs(chain: List[dict]) -> Tuple[List[dict], List[dict]]:
+    """One staff's answered bars in order -> (slurs, unpaired). A stop closes the NEWEST open start of the staff (his marks name no voice;
+    two slurs open at once nest, as two voices' slurs do, and the pair is flagged `ambiguous`; oldest-first let one stray start of his
+    carry every later slur of the staff one pair off: Brahms Violin bar 8). A stop with nothing open, a start never stopped
+    before the answered bars end or break (a bar whose marks he did not answer, a page he did not answer), a `slur-through` with nothing
+    open: UNPAIRED IN THE TRUTH -- the truth cannot say, so it is never our error and never right."""
+    slurs: List[dict] = []
+    unpaired: List[dict] = []
+    i = 0
+    while i < len(chain):
+        if "marks" not in (chain[i].get("kinds_complete") or []):
+            i += 1
+            continue
+        seg = [i]
+        while i + 1 < len(chain) and "marks" in (chain[i + 1].get("kinds_complete") or []) and _adjacent(chain[i], chain[i + 1]):
+            i += 1
+            seg.append(i)
+        i += 1
+        ev: List[tuple] = []
+        for pos in seg:
+            for n, (tok, t) in enumerate(parse_marks(chain[pos].get("marks") or "")):
+                for nm in canon([tok]):
+                    if nm in ("slur-start", "slur-stop") and t is not None:
+                        ev.append((pos, t, 0 if nm == "slur-stop" else 1, n, nm))
+                    elif nm == "slur-through":
+                        ev.append((pos, -1.0, 2, n, nm))
+        ev.sort()
+        open_: List[tuple] = []
+        for pos, t, _o, _n, nm in ev:
+            if nm == "slur-start":
+                open_.append((pos, t))
+            elif nm == "slur-stop":
+                if open_:
+                    s = open_.pop()
+                    slurs.append(dict(start=s, stop=(pos, t), ambiguous=bool(open_)))
+                else:
+                    unpaired.append(dict(pos=pos, t=t, what="a stop with no start"))
+            elif not open_:
+                unpaired.append(dict(pos=pos, t=None, what="a slur through the bar with no start"))
+        for s in open_:
+            unpaired.append(dict(pos=s[0], t=s[1], what="a start with no stop"))
+    return slurs, unpaired
+
+
+def _written_slurs(chain: List[dict], wbars: List[Optional[dict]]) -> List[dict]:
+    """The file's slurs on one staff in the answered bars: a start waits for the stop of the same number. An end the file left open, or a
+    stop with no start, is a slur with one end None. A bar whose marks he did not answer is not judged: its ends are left out."""
+    ev: List[tuple] = []
+    for pos, wb in enumerate(wbars):
+        if wb is None or "marks" not in (chain[pos].get("kinds_complete") or []):
+            continue
+        for n, e in enumerate(wb.get("slur_ends") or []):
+            ev.append((pos, e["t"], 0 if e["type"] == "stop" else 1, n, e))
+    ev.sort(key=lambda x: x[:4])
+    open_: Dict[str, tuple] = {}
+    out: List[dict] = []
+    for pos, t, _o, _n, e in ev:
+        end = (pos, t, e.get("pitch"))
+        if e["type"] == "start":
+            if e["number"] in open_:
+                out.append(dict(start=open_.pop(e["number"]), stop=None))
+            open_[e["number"]] = end
+        elif e["number"] in open_:
+            out.append(dict(start=open_.pop(e["number"]), stop=end))
+        else:
+            out.append(dict(start=None, stop=end))
+    out.extend(dict(start=s, stop=None) for s in open_.values())
+    return out
+
+
+def _end_score(a: Optional[tuple], b: Optional[tuple]) -> int:
+    """2 = the same bar and beat, 1 = the same bar at another beat, 0 = elsewhere, or an end that is not there."""
+    if a is None or b is None:
+        return 0
+    return 2 if (a[0] == b[0] and _same_t(a[1], b[1])) else 1 if a[0] == b[0] else 0
+
+
+def _match_slurs(tslurs: List[dict], wslurs: List[dict]) -> List[Tuple[int, int, Tuple[int, int]]]:
+    """Truth slur <-> written slur, the most alike first (both ends the same, then one end the same, then both ends in the right bars at the
+    wrong beats). One end alone, in the right bar at the wrong beat, is another slur."""
+    cand = []
+    for i, ts in enumerate(tslurs):
+        for j, ws in enumerate(wslurs):
+            a, b = _end_score(ts["start"], ws["start"]), _end_score(ts["stop"], ws["stop"])
+            if a + b >= 2:
+                cand.append((-(a + b), i, j, (a, b)))
+    cand.sort()
+    used_i, used_j, out = set(), set(), []
+    for _s, i, j, sc in cand:
+        if i in used_i or j in used_j:
+            continue
+        used_i.add(i)
+        used_j.add(j)
+        out.append((i, j, sc))
+    return out
+
+
+def _staves_by_name(tbars: List[dict]) -> Dict[tuple, set]:
+    out: Dict[tuple, set] = defaultdict(set)
+    for b in tbars:
+        out[(b["place"]["system"], b["place"].get("staff_name"))].add(b["place"]["staff"])
+    return out
+
+
+def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: str, pages: Iterable[int]) -> Tuple[List[dict], List[dict], Dict[str, int]]:
+    """ROADMAP 2.507 round 2. Every slur of Sean's answered bars as ONE item: right / wrong (an end at another bar or beat; `lost` names the
+    end) / unread (the file wrote none); and every slur the file wrote where he printed none, a wrong item with truth `none`. A slur the
+    truth cannot pair (`_truth_slurs`) is returned in `unpaired` and is no item; a written slur that crosses one of those places and
+    matches no slur of his is that slur's written side, not an extra. `seen`: hidden only if NEITHER bar of the slur (his, and the file's)
+    carries a red mark. Returns (items, unpaired, counts)."""
+    pages = set(pages)
+    chains: Dict[tuple, List[dict]] = defaultdict(list)
+    for (pl_, pg), tb in sorted(truth.items()):
+        if pl_ == plate and pg in pages:
+            # A staff is the same staff on the next line by its NAME (a staff index shifts where a line drops a tacet staff); two staves of
+            # one name on one line (Brahms: two Violin, two Horn) are told apart by their order on the line.
+            rank = {(sy, nm, ix): k for (sy, nm), ixs in
+                    ((key, sorted(ixs)) for key, ixs in _staves_by_name(tb).items()) for k, ix in enumerate(ixs)}
+            for b in tb:
+                p = b["place"]
+                chains[(p.get("staff_name"), rank[(p["system"], p.get("staff_name"), p["staff"])])].append(dict(b, page=pg))
+    items: List[dict] = []
+    unpaired: List[dict] = []
+    cnt: Counter = Counter()
+    dup: Counter = Counter()
+
+    for chain in chains.values():
+        chain.sort(key=lambda b: (b["page"], b["place"]["system"], b["place"]["cell"]))
+        wbars = [w.bars.get(_cellkey(b)) for b in chain]
+
+        def d(s, e):
+            """`bar 48 beat 0 -> bar 50 beat 0.5` for a start and an end given as (pos, t, ...), either may be None."""
+            f = lambda x: "bar %s beat %g" % (chain[x[0]]["place"]["bar"], x[1]) if x else "no end"      # noqa: E731
+            return "%s -> %s" % (f(s) if s else "no start", f(e))
+
+        def make(b, sub, verdict, truth_s, got_s, red_bars, t, **kw):
+            p = b["place"]
+            k = (b["page"], p["system"], p["staff"], p["cell"], sub)
+            dup[k] += 1
+            it = _item("slur", b["page"], p, sub if dup[k] == 1 else "%s #%d" % (sub, dup[k]), verdict, "plain" if verdict != "unread" else None,
+                       truth_s, got_s, p.get("bar"))
+            red = [x for rb in red_bars for x in (w.bars.get(_cellkey(rb)) or {}).get("red_marks", [])]
+            it.update(t=t, seen=None if verdict == "right" else ("marked" if red else "hidden"), bar_marked=bool(red), bar_marks=sorted(set(red)),
+                      named_seen=None if verdict == "right" else (
+                          "marked" if any(x.lower().startswith(("arc", "slur")) for x in red) else "hidden"), **kw)
+            items.append(it)
+            return it
+
+        tslurs, un = _truth_slurs(chain)
+        wslurs = _written_slurs(chain, wbars)
+        matched = {i: (j, sc) for i, j, sc in _match_slurs(tslurs, wslurs)}
+        used_w = {j for j, _sc in matched.values()}
+        for i, s in enumerate(tslurs):
+            b0, b1 = chain[s["start"][0]], chain[s["stop"][0]]
+            sub = "slur beat %g -> bar %s beat %g" % (s["start"][1], b1["place"]["bar"], s["stop"][1])
+            tru = "slur " + d(s["start"], s["stop"])
+            ends = [dict(cell=_cellkey(b0), t=s["start"][1], end="start"), dict(cell=_cellkey(b1), t=s["stop"][1], end="stop")]
+            if i not in matched:
+                make(b0, sub, "unread", tru, "", [b0, b1], s["start"][1], lost="both", ends=ends, ambiguous=s["ambiguous"])
+                cnt["not written"] += 1
+                continue
+            j, sc = matched[i]
+            ws = wslurs[j]
+            red_bars = [b0, b1] + [chain[e[0]] for e in (ws["start"], ws["stop"]) if e]
+            if sc == (2, 2):
+                make(b0, sub, "right", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=None, ends=[], ambiguous=s["ambiguous"])
+                cnt["right"] += 1
+                continue
+            lost = "start" if sc[0] != 2 and sc[1] == 2 else "stop" if sc[1] != 2 and sc[0] == 2 else "both"
+            make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=lost,
+                 ends=[e for e, x in zip(ends, sc) if x != 2], ambiguous=s["ambiguous"])
+            cnt["wrong end: " + lost] += 1
+        for j, ws in enumerate(wslurs):
+            if j in used_w:
+                continue
+            poss = [e[0] for e in (ws["start"], ws["stop"]) if e]
+            lo = 0 if ws["start"] is None else ws["start"][0]
+            hi = len(chain) - 1 if ws["stop"] is None else ws["stop"][0]
+            claimed = [u for u in un if lo <= u["pos"] <= hi]
+            if claimed:                  # it crosses a place the truth cannot pair: that slur's written side, never an extra
+                for u in claimed:
+                    u.setdefault("written", []).append("slur " + d(ws["start"], ws["stop"]))
+                continue
+            e0 = ws["start"] or ws["stop"]
+            b0 = chain[e0[0]]
+            sub = "extra slur beat %g" % e0[1] + (" -> bar %s beat %g" % (chain[ws["stop"][0]]["place"]["bar"], ws["stop"][1]) if ws["start"] and ws["stop"] else "")
+            make(b0, sub, "wrong", "none", "slur " + d(ws["start"], ws["stop"]), [chain[p] for p in poss], e0[1], lost=None, ends=[], ambiguous=False,
+                 wends=[dict(cell=_cellkey(chain[e[0]]), t=e[1], pitch=e[2]) for e in (ws["start"], ws["stop"]) if e])
+            cnt["written where none is printed"] += 1
+        for u in un:
+            b = chain[u["pos"]]
+            unpaired.append(dict(page=b["page"], staff=b["place"].get("staff_name"), staff_index=b["place"]["staff"], bar=b["place"].get("bar"),
+                                 t=u["t"], what=u["what"], written=u.get("written", [])))
+    cnt["unpaired in the truth"] = len(unpaired)
+    return items, unpaired, dict(cnt)
 
 
 # ───────────────────────────── ROADMAP 2.507: each error's FIRST LOSS ─────────────────────────────
@@ -1061,7 +1334,7 @@ def _category(it: dict) -> str:
         return "tie's own"
     if k == "slash":
         return "slash's own"
-    if k == "mark:slur":
+    if k == "slur":
         return "slur's own"
     if k in ("mark:dynamic",):
         return "dynamic's own"
@@ -1143,6 +1416,26 @@ def name_first_losses(items: List[dict]) -> None:
                     if (j is not it and j["kind"] == "pitch" and j["verdict"] == "wrong" and (j["t"] or 0) < (it["t"] or 0) and jm and jg
                             and (jm.group(1), jm.group(3), jm.group(2) or "", jg.group(2) or "") == (tm.group(1), tm.group(3), tm.group(2) or "", gm.group(2) or "")):
                         return j
+            return None
+        if k == "slur" and it["verdict"] != "right":
+            # ROADMAP 2.507 r2. A slur lost at an end hangs on the note at that end when every note there is itself wrong or unwritten; an
+            # EXTRA slur hangs on the note the file wrote it on when that note is not right (a wrong pitch, an extra note).
+            for e in it.get("ends") or []:
+                ev = [j for j in idx[e["cell"]] if j["kind"] in ("pitch", "rest") and j.get("t") is not None and abs(j["t"] - e["t"]) < 1e-6]
+                if ev and all(j["verdict"] != "right" for j in ev):
+                    return sorted(ev, key=lambda j: j["sub"])[0]
+            for e in it.get("wends") or []:
+                here = [j for j in idx[e["cell"]] if j.get("t") is not None and abs(j["t"] - e["t"]) < 1e-6]
+                on = [j for j in here if j["kind"] in ("pitch", "extra") and j["got"] == e["pitch"]]
+                if on and all(j["verdict"] != "right" for j in on):
+                    return sorted(on, key=lambda j: (j["kind"], j["sub"]))[0]
+                # the arc he prints here is a TIE whose note (this chord member, or the one it ends on) is not right: the file read that
+                # arc as a slur on the member beside it. The slur is that note's loss. A lost tie with no note behind it (its own loss) is not.
+                for j in sorted(here, key=lambda j: j["sub"]):
+                    if j["kind"] == "tie" and j["verdict"] != "right":
+                        up = parent(j)
+                        if up is not None:
+                            return up
             return None
         if k.startswith("mark:") and it.get("t") is not None and it["verdict"] != "right" and not it["sub"].startswith("extra "):
             cell = idx[(it["page"], it["system"], it["staff"], it["cell"])]
@@ -1351,8 +1644,8 @@ def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterabl
     cmp_ = compare_items(ai, bi)
     all_pages = sorted(p for (pl_, p) in truth if pl_ == plate)
     return dict(plate=plate, pages_truth=all_pages, pages_both=both, pages_not_both=[p for p in all_pages if p not in both],
-                off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"]),
-                on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"]),
+                off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"], unpaired_slurs=a["unpaired_slurs"]),
+                on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"], unpaired_slurs=b["unpaired_slurs"]),
                 **cmp_, answered_bars={str(p): len(truth[(plate, p)]) for p in all_pages})
 
 
@@ -1416,7 +1709,7 @@ def moves_table(res: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> L
                 return "%3d" % 0
             return "%3d (%s)" % (n, _split_text(v, m))
         L.append("  %-14s right->wrong %s | wrong->right %s | unwritten->wrong %s | right->gone %s" % (
-            k, sp("right->wrong"), sp("wrong->right"), sp("unwritten->wrong"), sp("right->gone")))
+            KIND_LABEL.get(k, k), sp("right->wrong"), sp("wrong->right"), sp("unwritten->wrong"), sp("right->gone")))
     return L
 
 
@@ -1483,8 +1776,12 @@ def lines_for_report(res: Optional[Dict[str, Any]]) -> List[str]:
     if "error" in res:
         return ["  BAR TRUTH CHECK COULD NOT RUN: " + res["error"]]
     L = ["  " + x for x in covered_lines(res)]
-    L.append("  Sean's answered BARS (his pitches, values, rests, ties, slurs), OFF -> ON by kind -- right->wrong must be 0:")
+    L.append("  Sean's answered BARS (his pitches, values, rests, ties, slurs), OFF -> ON by kind -- right->wrong must be 0 (`slur (each)` counts "
+             "slurs, not their ends, since 2.507 round 2):")
     L.extend("  " + x for x in moves_table(res))
+    n_un = len(res.get("on", {}).get("unpaired_slurs") or [])
+    if n_un:
+        L.append("  slurs UNPAIRED IN THE TRUTH (his marks cannot pair a start with a stop; counted apart, never right or wrong): %d" % n_un)
     L.extend(bad_rows(res))
     nat = res.get("naturals")
     if nat:
@@ -1503,7 +1800,7 @@ def bad_rows(res: Dict[str, Any], moves: Sequence[str] = ("right->wrong", "unwri
     L = []
     for r in sorted((r for r in res["rows"] if r["move"] in moves), key=lambda r: order.get(r.get("seen") or "hidden", 0)):
         L.append("      %s  p%d %s [%s] %s: Sean %s | OFF %s -> ON %s (%s%s)" % (
-            r["move"].upper(), r["page"], r["where"], r["kind"], r["sub"], r["truth"], r["off"] or "-", r["on"] or "-",
+            r["move"].upper(), r["page"], r["where"], KIND_LABEL.get(r["kind"], r["kind"]), r["sub"], r["truth"], r["off"] or "-", r["on"] or "-",
             dict(SEEN_WORDS).get(r.get("seen") or "hidden"), " -- " + "; ".join(r["bar_marks"][:2]) if r.get("bar_marks") else ""))
     return L
 
@@ -1593,7 +1890,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if k in t:
                 v = t[k]
                 print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
-                    k, v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
+                    KIND_LABEL.get(k, k), v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
+        print("  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end "
+              "or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: %d, never an error.)"
+              % len(res["unpaired_slurs"]))
+        for u in res["unpaired_slurs"]:
+            print("    UNPAIRED IN THE TRUTH p%d %s bar %s beat %s: %s%s" % (
+                u["page"], u["staff"], u["bar"], "-" if u["t"] is None else "%g" % u["t"], u["what"],
+                "; the file wrote %s" % " and ".join(u["written"]) if u["written"] else ""))
         for pg in sorted(set(i["page"] for i in res["items"])) if len(set(i["page"] for i in res["items"])) > 1 else []:
             for x in ranking_lines([i for i in res["items"] if i["page"] == pg], "p%d" % pg):
                 print(x)
