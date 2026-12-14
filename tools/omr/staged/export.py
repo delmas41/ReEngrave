@@ -4502,7 +4502,7 @@ def _retire_old_tie_pairs(record_ties: Dict[str, Any]) -> int:
 
 
 def _step_rule_heads(rec: Record) -> set:
-    """ROADMAP 2.469 round 4 (STAGED EXPORT; only with `OMR_CHORD_HEAD_AT_ITS_STEP` on): the glyph keys of the heads the chord-head-at-its-step
+    """ROADMAP 2.469 round 4 (STAGED EXPORT; only with `OMR_CHORD_HEAD_AT_ITS_STEP` on, its default): the glyph keys of the heads the chord-head-at-its-step
     rule wrote (`dyad_head_rescue.STEP_SOURCE_READ` in the box's `read_as`). Empty with the flag off."""
     from . import dyad_head_rescue as _DHR
     if not _DHR.step_enabled():
@@ -4512,7 +4512,7 @@ def _step_rule_heads(rec: Record) -> set:
 
 def _hold_arcs_on_guessed_step_heads(spans: Sequence[tuple], step_heads: set, kind: str, halves: List[Dict[str, Any]], held: set,
                                      counters: Dict[str, int]) -> List[tuple]:
-    """ROADMAP 2.469 round 4 (only with `OMR_CHORD_HEAD_AT_ITS_STEP` on; CLAUDE.md section 4 "nothing uncertain is ever written unmarked").
+    """ROADMAP 2.469 round 4 (only with `OMR_CHORD_HEAD_AT_ITS_STEP` on, its default; CLAUDE.md section 4 "nothing uncertain is ever written unmarked").
 
     THE RULE, as a musician would say it: never a plain slur or tie on a note we guessed. A SLUR with a head this rule wrote at
     either end is NOT written (ties: see below); the arc is held unread and its first note says so in red (`arc: tie or slur unread`, the word a both-ends-written arc

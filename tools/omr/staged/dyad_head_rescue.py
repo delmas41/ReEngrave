@@ -144,7 +144,7 @@ def is_dyad(detail: Optional[Dict[str, Any]]) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------
-# ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF, allow-list) -- A CHORD'S HALF-SEEN SECOND NOTE IS READ AT ITS STEP, ON THE
+# ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default ON, deny-list) -- A CHORD'S HALF-SEEN SECOND NOTE IS READ AT ITS STEP, ON THE
 # STEM OF A NOTE ALREADY READ. STAGED GATHER; decides nothing.
 #
 # CAUSE (Sean 2026-12-12 on the 2.454 never-boxed sheets: "I don't see any reason why the reader would see other notes that are harder to
@@ -242,8 +242,8 @@ HEADER_PREFIXES = ("clef", "keyflat", "keysharp", "keynatural", "timesig")
 
 
 def step_enabled() -> bool:
-    """`OMR_CHORD_HEAD_AT_ITS_STEP` (ROADMAP 2.461), default OFF (allow-list): "1"/"true"/"yes"/"on" turns it on."""
-    return os.environ.get(STEP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_CHORD_HEAD_AT_ITS_STEP` (ROADMAP 2.461, 2.469), default ON (deny-list): only "0"/"false"/"no"/"off"/empty turns it off."""
+    return os.environ.get(STEP_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def is_step_read(detail: Optional[Dict[str, Any]]) -> bool:

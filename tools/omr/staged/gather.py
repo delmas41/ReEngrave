@@ -1672,7 +1672,7 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             n_filed += 1
         if progress:
             print(f"  gather dyad heads {cell_key}: {n_filed} box(es) of {len(kept)} candidate(s)")
-    # ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF): the candidates this rescue could not read in the detector's box are
+    # ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default ON): the candidates this rescue could not read in the detector's box are
     # read again at their staff step on a read head's stem. AFTER the rescue above (its boxes count as read), same cells, same re-run.
     if DHR.step_enabled():
         gather_chord_heads_at_step(log, cells, local, detections, detector=detector, imgsz=imgsz, progress=progress, pws=pws)
@@ -1680,7 +1680,7 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
 
 def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
                                detector: Any = None, imgsz: Optional[int] = None, progress: bool = False, pws: Any = None) -> None:
-    """ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF; `gather_dyad_head_rescue` calls it). STAGED GATHER; decides nothing.
+    """ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default ON; `gather_dyad_head_rescue` calls it). STAGED GATHER; decides nothing.
 
     A chord's half-seen other note: every head-class candidate the detector scored below the production cut (the dyad rescue's own
     shared re-run, `dyad_head_rescue.FLOOR`) that no head box of its cell already holds at its own step is read again WHERE THE HEAD

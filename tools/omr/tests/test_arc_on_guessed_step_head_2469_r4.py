@@ -39,7 +39,7 @@ def _spans():
 def test_flag_off_no_head_is_the_rules(monkeypatch):
     """The control that can fail: the same record with the flag OFF names no head as the rule's, so `_pair_arcs` (which holds arcs only
     `if step_heads`) writes the plain slur on the D6 as before; with the flag ON the next test holds it."""
-    monkeypatch.delenv(DHR.STEP_ENV, raising=False)
+    monkeypatch.setenv(DHR.STEP_ENV, "0")
     assert E._step_rule_heads(_rec()) == set()
 
 

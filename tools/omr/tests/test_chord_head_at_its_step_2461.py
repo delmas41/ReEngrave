@@ -1,5 +1,5 @@
 """ROADMAP 2.461 -- a chord's half-seen second note is read at its staff step, on the stem of a note already read (STAGED GATHER,
-`OMR_CHORD_HEAD_AT_ITS_STEP`, default OFF).
+`OMR_CHORD_HEAD_AT_ITS_STEP`, default ON).
 
 Controls are REAL pixels of the Litolff plate (Beethoven 5/i, pp. 2-3, the 600 dpi page raster GATHER reads), cut around the mark
 (`fixtures/chord_head_at_step_2461.npz`, crop px): `cands` = the detector's own head candidates scored under the 0.25 cut there,
@@ -92,9 +92,12 @@ def test_hollow_and_black_read_by_their_own_ink():
     assert vals["n6"] == ["hollow"] and vals["n12a"] == ["hollow"] and vals["n5"] == ["hollow"]
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(DHR.STEP_ENV, raising=False)
-    assert not DHR.step_enabled()
+    assert DHR.step_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(DHR.STEP_ENV, off)
+        assert not DHR.step_enabled()
     monkeypatch.setenv(DHR.STEP_ENV, "1")
     assert DHR.step_enabled()
 
