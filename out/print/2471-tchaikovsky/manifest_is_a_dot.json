@@ -1,0 +1,62 @@
+{
+ "out/print/2471-tchaikovsky/is_a_dot_p2_s0.6_3.png": {
+  "glyph": "glyph/2/0/6/3/3",
+  "class": "noteheadWholeOnLine",
+  "bbox": [
+   3148.535,
+   3020.175,
+   3163.715,
+   3036.39
+  ]
+ },
+ "out/print/2471-tchaikovsky/is_a_dot_p3_s0.7_17.png": {
+  "glyph": "glyph/3/0/7/1/17",
+  "class": "noteheadHalfOnLine",
+  "bbox": [
+   1497.4275,
+   3188.4575,
+   1513.8675,
+   3208.665
+  ]
+ },
+ "out/print/2471-tchaikovsky/is_a_dot_p4_s0.3_23.png": {
+  "glyph": "glyph/4/0/3/6/23",
+  "class": "noteheadHalfInSpace",
+  "bbox": [
+   2664.69,
+   1545.185,
+   2687.625,
+   1566.035
+  ]
+ },
+ "out/print/2471-tchaikovsky/is_a_dot_p5_s0.10_9.png": {
+  "glyph": "glyph/5/0/10/2/9",
+  "class": "noteheadHalfOnLine",
+  "bbox": [
+   2030.335,
+   4319.85,
+   2054.83,
+   4345.725
+  ]
+ },
+ "out/print/2471-tchaikovsky/is_a_dot_p2_s0.6_12.png": {
+  "glyph": "glyph/2/0/6/3/12",
+  "class": "noteheadHalfOnLine",
+  "bbox": [
+   2960.165,
+   3134.715,
+   2980.52,
+   3153.0
+  ]
+ },
+ "out/print/2471-tchaikovsky/is_a_dot_p3_s0.6_3.png": {
+  "glyph": "glyph/3/0/6/5/3",
+  "class": "noteheadHalfOnLine",
+  "bbox": [
+   3301.4275,
+   2838.5925,
+   3324.0325000000003,
+   2855.375
+  ]
+ }
+}

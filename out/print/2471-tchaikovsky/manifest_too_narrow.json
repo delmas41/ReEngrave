@@ -1,0 +1,62 @@
+{
+ "out/print/2471-tchaikovsky/too_narrow_p2_s0.5_4.png": {
+  "glyph": "glyph/2/0/5/3/4",
+  "class": "noteheadBlackOnLine",
+  "bbox": [
+   3011.445,
+   2679.9925,
+   3022.9125,
+   2695.2825
+  ]
+ },
+ "out/print/2471-tchaikovsky/too_narrow_p3_s0.6_13.png": {
+  "glyph": "glyph/3/0/6/3/13",
+  "class": "noteheadBlackOnLine",
+  "bbox": [
+   2331.0925,
+   2769.065,
+   2350.9575,
+   2785.8475
+  ]
+ },
+ "out/print/2471-tchaikovsky/too_narrow_p4_s0.6_11.png": {
+  "glyph": "glyph/4/0/6/3/11",
+  "class": "noteheadBlackInSpace",
+  "bbox": [
+   2055.02,
+   2575.32,
+   2075.455,
+   2601.115
+  ]
+ },
+ "out/print/2471-tchaikovsky/too_narrow_p5_s0.13_17.png": {
+  "glyph": "glyph/5/0/13/2/17",
+  "class": "noteheadBlackInSpace",
+  "bbox": [
+   2291.665,
+   5342.4325,
+   2316.3375,
+   5366.0625
+  ]
+ },
+ "out/print/2471-tchaikovsky/too_narrow_p2_s0.5_7.png": {
+  "glyph": "glyph/2/0/5/1/7",
+  "class": "noteheadBlackOnLine",
+  "bbox": [
+   1997.975,
+   2790.8450000000003,
+   2029.945,
+   2820.73
+  ]
+ },
+ "out/print/2471-tchaikovsky/too_narrow_p3_s0.6_11.png": {
+  "glyph": "glyph/3/0/6/3/11",
+  "class": "noteheadBlackInSpace",
+  "bbox": [
+   2469.12,
+   2782.08,
+   2488.3,
+   2800.2325
+  ]
+ }
+}
