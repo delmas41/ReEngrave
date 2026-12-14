@@ -2222,7 +2222,12 @@ def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_b
         if oj == gi or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
             continue
         pbl = _page_box(c, od)
-        if pbl is None or (pbl[1] + pbl[3]) <= (pbu[1] + pbu[3]):
+        # the head BELOW stands with its centre under the upper box's bottom edge: a second box drawn over the same head (a twin, centre
+        # within the upper box) is the same head, not the one below it
+        if pbl is None or (pbl[1] + pbl[3]) / 2.0 <= pbu[3]:
+            continue
+        # a head in the same column only (ink-sharing needs a shared column of heads); a nearer head to one side is not the one below
+        if min(pbu[2], pbl[2]) - max(pbu[0], pbl[0]) < SU.MIN_X_OVERLAP_SHARE * min(pbu[2] - pbu[0], pbl[2] - pbl[0]):
             continue
         dy = (pbl[1] + pbl[3]) / 2.0 - (pbu[1] + pbu[3]) / 2.0
         if best is None or dy < best:
