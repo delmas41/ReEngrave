@@ -141,3 +141,26 @@ def test_the_session_branch_copy_loads_and_keeps_sean_s_words():
     b = t[("litolff", 2)][0]
     assert set(("system", "staff", "cell", "bar", "staff_name", "cell_box_page_px")) <= set(b["place"])
     BT.parse_bar(b["events"])
+
+
+def test_a_plain_file_with_no_stamps_is_not_checked_never_a_zero(capsys, tmp_path):
+    plain = _file([_note("C", 5, None) + _note("D", 5, None)])        # the night's plain export: notes carry no rg
+    truth = _truth([(0, "C5/4 D5/4")])
+    res = BT.compare_files(plain, plain, "litolff", truth=truth)
+    assert res["pages_both"] == [] and res["pages_not_both"] == [2]
+    line = BT.verdict_line(res)
+    assert line.startswith("BAR TRUTH NOT CHECKED (litolff): no truth page is held by both files") and "rg stamps" in line
+    assert "right->wrong 0" not in line
+    assert BT.landing_line({"litolff": res}).startswith("BAR TRUTH NOT CHECKED")
+    # some pages held: the figure stays and names what was not seen
+    truth[("litolff", 3)] = truth[("litolff", 2)]
+    part = BT.compare_files(_file([FOUR]), _file([FOUR]), "litolff", truth=truth)
+    assert "NOT SEEN: page(s) 3" in BT.verdict_line(part) and "right->wrong 0" in BT.verdict_line(part)
+    # the command exits non-zero
+    f = tmp_path / "plain.musicxml"
+    f.write_text(plain)
+    import pytest
+    from unittest import mock
+    with mock.patch.object(BT, "load_truth", return_value=truth):
+        assert BT.main(["compare", str(f), str(f), "--plate", "litolff"]) == 1
+    assert "NOT CHECKED" in capsys.readouterr().out

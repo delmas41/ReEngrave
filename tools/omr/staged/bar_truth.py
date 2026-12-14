@@ -874,27 +874,41 @@ def moves_table(res: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> L
     return L
 
 
+NOT_CHECKED_WHY = "likely the file has no rg stamps: use the traced export (lane_report arm / export_saved *-all.musicxml) and pass the symbols files"
+
+
+def not_checked_line(plate: Optional[str] = None) -> str:
+    return "BAR TRUTH NOT CHECKED%s: no truth page is held by both files (%s)" % (" (%s)" % plate if plate else "", NOT_CHECKED_WHY)
+
+
 def verdict_line(res: Dict[str, Any]) -> str:
+    if not res["pages_both"]:
+        return not_checked_line(res["plate"])
     c = res["counts"]
     rw = sum(v.get("right->wrong", 0) for v in c.values())
     uw = sum(v.get("unwritten->wrong", 0) for v in c.values())
     plain = sum(v.get("right->wrong:plain", 0) + v.get("unwritten->wrong:plain", 0) for v in c.values())
+    pages = ", ".join(map(str, res["pages_both"]))
+    miss = "; NOT SEEN: page(s) %s" % ", ".join(map(str, res["pages_not_both"])) if res["pages_not_both"] else ""
     if rw == 0 and uw == 0:
-        return "BAR TRUTH CHECK (%s): right->wrong 0, unwritten->wrong 0 on page(s) %s" % (res["plate"], ", ".join(map(str, res["pages_both"])) or "NONE")
-    return "BAR TRUTH CHECK FAILS (%s): right->wrong %d, unwritten->wrong %d (%d written plain) on page(s) %s -- must be 0 to land" % (
-        res["plate"], rw, uw, plain, ", ".join(map(str, res["pages_both"])))
+        return "BAR TRUTH CHECK (%s): right->wrong 0, unwritten->wrong 0 on page(s) %s%s" % (res["plate"], pages, miss)
+    return "BAR TRUTH CHECK FAILS (%s): right->wrong %d, unwritten->wrong %d (%d written plain) on page(s) %s%s -- must be 0 to land" % (
+        res["plate"], rw, uw, plain, pages, miss)
 
 
 def landing_line(results: Dict[str, Dict[str, Any]]) -> str:
-    """One line for the lane report's foot: the check on every plate that ran, and what it did not see."""
+    """One line for the lane report's foot: the check on every plate that ran, and what it did not see. A plate whose files share no truth
+    page is NOT CHECKED, never a zero."""
     ran = {p: r for p, r in results.items() if r and "counts" in r}
-    if not ran:
-        return "BAR TRUTH CHECK: not run (no plate's file held a page of Sean's answered bars)"
-    rw = sum(sum(v.get("right->wrong", 0) for v in r["counts"].values()) for r in ran.values())
-    uw = sum(sum(v.get("unwritten->wrong", 0) for v in r["counts"].values()) for r in ran.values())
-    seen = "; ".join("%s p%s" % (p, ",".join(map(str, r["pages_both"])) or "none") for p, r in ran.items())
-    miss = "; ".join("%s p%s" % (p, ",".join(map(str, r["pages_not_both"]))) for p, r in ran.items() if r["pages_not_both"])
-    tail = " (scored: %s%s)" % (seen, "; NOT SEEN: " + miss if miss else "")
+    seen_p = {p: r for p, r in ran.items() if r["pages_both"]}
+    if not seen_p:
+        return not_checked_line()
+    rw = sum(sum(v.get("right->wrong", 0) for v in r["counts"].values()) for r in seen_p.values())
+    uw = sum(sum(v.get("unwritten->wrong", 0) for v in r["counts"].values()) for r in seen_p.values())
+    seen = "; ".join("%s p%s" % (p, ",".join(map(str, r["pages_both"]))) for p, r in seen_p.items())
+    miss = "; ".join("%s p%s" % (p, ",".join(map(str, r["pages_not_both"]))) for p, r in seen_p.items() if r["pages_not_both"])
+    none = ", ".join(p for p in results if p not in seen_p)
+    tail = " (scored: %s%s%s)" % (seen, "; NOT SEEN: " + miss if miss else "", "; NOT CHECKED: " + none if none else "")
     if rw == 0 and uw == 0:
         return "BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0" + tail
     return "BAR TRUTH CHECK FAILS: right->wrong %d, UNWRITTEN->WRONG %d against Sean's answered bars -- must be 0 to land%s" % (rw, uw, tail)
@@ -1037,7 +1051,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(render(res, nat))
         if a.json:
             pathlib.Path(a.json).write_text(json.dumps(dict(res, naturals=nat), default=str))
-        return 0
+        return 0 if res["pages_both"] else 1
     if a.cmd == "naturals":
         hosts = json.loads(pathlib.Path(a.symbols).read_text())["hosts"]
         r_ = score_naturals(hosts, a.plate)
