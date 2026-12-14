@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="18"><attributes><divisions>24</divisions></attributes><direction placement="below">
+        <direction-type>
+          <dynamics><p /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/2/0/10/1/0">
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/2/0/10/1/5" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{"value":-3},"quantity":"key_signature","rule":"fill_part_key","stage":"INFER"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/2/0/10/1/7">
+        <chord />
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/2/0/10/1/9" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{"value":-3},"quantity":"key_signature","rule":"fill_part_key","stage":"INFER"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/2/0/10/1/8">
+        <chord />
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/2/0/10/1/3" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>2</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{"value":-3},"quantity":"key_signature","rule":"fill_part_key","stage":"INFER"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/2/0/10/1/6">
+        <chord />
+        <pitch>
+          <step>B</step>
+          <octave>3</octave>
+        </pitch>
+        <duration>12</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+    </measure></part>
+</score-partwise>

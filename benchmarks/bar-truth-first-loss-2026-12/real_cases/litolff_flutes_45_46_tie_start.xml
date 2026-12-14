@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="45"><attributes><divisions>24</divisions></attributes><note rg="glyph/2/1/0/11/9" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"symbol"},{"support":1.0,"value":"not_a_head"}],"chosen":{"value":"symbol"},"quantity":"notehead_is_not_a_notehead","rule":"stem_end_ink_only","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/2/1/0/11/2" color="#1F6FEB">
+        <chord />
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>6</octave>
+        </pitch>
+        <duration>48</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"beam_levels":0,"beats":2.0,"dots":0,"support":2.0,"written":2.0},{"beam_levels":0,"beats":1.0,"dots":0,"support":1.0,"written":1.0}],"chosen":{"beam_levels":0,"beats":2.0,"dots":0,"written":2.0},"quantity":"duration","rule":"head_ink_hollow_over_black","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure></part>
+<part id="P2"><measure number="46"><attributes><divisions>24</divisions></attributes><note rg="glyph/2/1/0/12/10">
+        <pitch>
+          <step>C</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+      </note>
+      <note rg="glyph/2/1/0/12/8" color="#1F6FEB">
+        <chord />
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>6</octave>
+        </pitch>
+        <duration>48</duration>
+        <tie type="stop" />
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="stop" />
+          <tied type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"beam_levels":0,"beats":2.0,"dots":0,"support":2.0,"written":2.0},{"beam_levels":0,"beats":1.0,"dots":0,"support":1.0,"written":1.0}],"chosen":{"beam_levels":0,"beats":2.0,"dots":0,"written":2.0},"quantity":"duration","rule":"head_ink_hollow_over_black","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>

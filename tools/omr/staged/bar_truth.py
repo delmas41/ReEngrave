@@ -664,8 +664,30 @@ def _item(kind: str, page: int, pl: dict, sub: str, verdict: str, flag: Optional
                 truth=truth, got=got, where="%s bar %s" % (pl.get("staff_name"), bar))
 
 
+_PN = re.compile(r"([A-G])(bb|b|#|x)?(-?\d+)")
+_ALT = {"": 0, "b": -1, "bb": -2, "#": 1, "x": 2}
+_STEP_I = {"C": 0, "D": 1, "E": 2, "F": 3, "G": 4, "A": 5, "B": 6}
+_STEP_SEMI = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def pitch_distance(a: str, b: str) -> Tuple[int, int]:
+    """(diatonic steps apart, semitones apart) of two spelled pitches ('Eb5', 'F#4'); a name that is not a pitch is (99, 99)."""
+    ma, mb = _PN.fullmatch(a or ""), _PN.fullmatch(b or "")
+    if not ma or not mb:
+        return 99, 99
+    da = int(ma.group(3)) * 7 + _STEP_I[ma.group(1)]
+    db = int(mb.group(3)) * 7 + _STEP_I[mb.group(1)]
+    sa = int(ma.group(3)) * 12 + _STEP_SEMI[ma.group(1)] + _ALT[ma.group(2) or ""]
+    sb = int(mb.group(3)) * 12 + _STEP_SEMI[mb.group(1)] + _ALT[mb.group(2) or ""]
+    return abs(da - db), abs(sa - sb)
+
+
 def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dict, string_staff: bool, out: List[dict]) -> None:
-    """The 2.448 scorer's bar matching (notes by onset + pitch, then by onset alone; rests; what is left is extra), each outcome an item."""
+    """The 2.448 scorer's bar matching, each outcome an item. ROADMAP 2.507 (CHORD PAIRING): a truth note is paired to the written note
+    of ITS OWN pitch and onset first, for the whole bar; only then is a leftover truth note paired with a leftover written note at its
+    onset -- the NEAREST in pitch, never the first in order. (Before, a chord with one member unwritten paired the truth note with the
+    chord's other written member, which the next truth note then lacked: one missing member scored as one wrong note and one unwritten.)
+    Rests, extras and the item list are as before; each item also carries its onset `t` (and a written note's `wt`) for `name_first_losses`."""
     bar = pl.get("bar")
     tn, tr = _items_of(truth)
     longest: Dict[float, float] = {}
@@ -673,66 +695,229 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
         longest[t] = max(longest.get(t, 0), q)
     gn, gr = _items_of(got)
     gn_left, gr_left = list(gn), list(gr)
+    n0 = len(out)
 
-    def add(kind, sub, verdict, flag, tru, gt):
-        out.append(_item(kind, page, pl, sub, verdict, flag, tru, gt, bar))
+    def add(kind, sub, verdict, flag, tru, gt, t=None, **kw):
+        it = _item(kind, page, pl, sub, verdict, flag, tru, gt, bar)
+        it["t"] = t
+        it["q"] = _TQ.get((kind, sub, t))
+        it.update(kw)
+        out.append(it)
+        return it
 
-    for (t, p, q, tie, sl, _) in tn:
+    _TQ = {}
+    for (t, p, q, *_r) in tn:
+        for k_ in ("pitch", "value", "tie", "slash"):
+            _TQ[(k_, "beat %g %s" % (t, p), t)] = q
+    for (t, q) in [(x[0], x[1]) for x in tr]:
+        _TQ[("rest", "beat %g rest" % t, t)] = q if isinstance(q, (int, float)) else None
+    pair: Dict[int, Optional[tuple]] = {}
+    for i, (t, p, q, *_r) in enumerate(tn):                  # pass 1: the note's own pitch at its own onset
+        for g in gn_left:
+            if g[0] == t and g[1] == p:
+                gn_left.remove(g)
+                pair[i] = g
+                break
+    left = [i for i in range(len(tn)) if i not in pair]       # pass 2: a leftover with a leftover at its onset, nearest pitch first
+    cand = sorted(((pitch_distance(tn[i][1], g[1]), i, k, g) for i in left for k, g in enumerate(gn_left) if g[0] == tn[i][0]),
+                  key=lambda c: (c[0], c[1], c[2]))
+    taken = set()
+    for _d, i, _k, g in cand:
+        if i in pair or id(g) in taken:
+            continue
+        taken.add(id(g))
+        pair[i] = g
+    gn_left = [g for g in gn_left if id(g) not in taken]
+    exact = {i for i in pair if pair[i][1] == tn[i][1]}
+
+    for i, (t, p, q, tie, sl, _) in enumerate(tn):
         sub = "beat %g %s" % (t, p)
-        same = [g for g in gn_left if g[0] == t and g[1] == p]
-        if same:
-            g = same[0]
-            gn_left.remove(g)
+        g = pair.get(i)
+        if g is not None and i in exact:
             chord_ok = string_staff and q < g[2] == longest.get(t)
-            add("pitch", sub, "right", g[5], p, g[1])
+            add("pitch", sub, "right", g[5], p, g[1], t)
             if g[2] == q or chord_ok:
-                add("value", sub, "right", g[5], "%g" % q, "%g" % g[2])
+                add("value", sub, "right", g[5], "%g" % q, "%g" % g[2], t)
             else:
-                add("value", sub, "wrong", g[5], "%g" % q, "%g" % g[2])
+                add("value", sub, "wrong", g[5], "%g" % q, "%g" % g[2], t)
             if tie or g[3]:
-                add("tie", sub, "right" if tie == g[3] else "wrong", g[5], "tied" if tie else "not tied", "tied" if g[3] else "not tied")
+                add("tie", sub, "right" if tie == g[3] else "wrong", g[5], "tied" if tie else "not tied", "tied" if g[3] else "not tied", t)
             if sl:
                 ts, ws = int(sl), int(g[4] or 0)      # strokes: Sean's `*` count against the file's `<tremolo>`
                 add("slash", sub, "right" if ws == ts else "wrong" if ws else "unread", g[5] if ws else None,
-                    "%d stroke%s" % (ts, "" if ts == 1 else "s"), ("%d stroke%s" % (ws, "" if ws == 1 else "s")) if ws else "")
+                    "%d stroke%s" % (ts, "" if ts == 1 else "s"), ("%d stroke%s" % (ws, "" if ws == 1 else "s")) if ws else "", t)
             continue
-        other = [g for g in gn_left if g[0] == t]
-        if other:
-            g = other[0]
-            gn_left.remove(g)
-            add("pitch", sub, "wrong", g[5], p, g[1])
-            add("value", sub, "right" if g[2] == q else "wrong", g[5], "%g" % q, "%g" % g[2])
+        if g is not None:
+            add("pitch", sub, "wrong", g[5], p, g[1], t)
+            add("value", sub, "right" if g[2] == q else "wrong", g[5], "%g" % q, "%g" % g[2], t)
         else:
             rest_there = [r for r in gr_left if r[0] == t]
             if rest_there:
                 gr_left.remove(rest_there[0])
-                add("pitch", sub, "wrong", rest_there[0][2], p, "a rest")
+                add("pitch", sub, "wrong", rest_there[0][2], p, "a rest", t)
             else:
-                add("pitch", sub, "unread", None, p, "")
-                add("value", sub, "unread", None, "%g" % q, "")
+                add("pitch", sub, "unread", None, p, "", t)
+                add("value", sub, "unread", None, "%g" % q, "", t)
         if tie:
-            add("tie", sub, "unread", None, "tied", "")
+            add("tie", sub, "unread", None, "tied", "", t)
         if sl:
-            add("slash", sub, "unread", None, "slash", "")
+            add("slash", sub, "unread", None, "slash", "", t)
     for (t, q) in [(x[0], x[1]) for x in tr]:
         sub = "beat %g rest" % t
         same = [r for r in gr_left if r[0] == t]
         if same:
             r = same[0]
             gr_left.remove(r)
-            add("rest", sub, "right" if r[1] == q else "wrong", r[2], "%s" % q, "%s" % r[1])
+            add("rest", sub, "right" if r[1] == q else "wrong", r[2], "%s" % q, "%s" % r[1], t)
             continue
         note_there = [g for g in gn_left if g[0] == t]
         if note_there:
             for g in note_there:
                 gn_left.remove(g)
-            add("rest", sub, "wrong", note_there[0][5], "a rest", "+".join(g[1] for g in note_there))
+            add("rest", sub, "wrong", note_there[0][5], "a rest", "+".join(g[1] for g in note_there), t)
         else:
-            add("rest", sub, "unread", None, "a rest", "")
+            add("rest", sub, "unread", None, "a rest", "", t)
     for g in gn_left:
-        add("extra", "beat %g %s" % (g[0], g[1]), "wrong", g[5], "none", g[1])
+        add("extra", "beat %g %s" % (g[0], g[1]), "wrong", g[5], "none", g[1], g[0], wq=g[2])
     for r in gr_left:
-        add("extra", "beat %g rest" % r[0], "wrong", r[2], "none", "rest")
+        add("extra", "beat %g rest" % r[0], "wrong", r[2], "none", "rest", r[0], wq=r[1])
+    _shifted_overlay(tn, tr, pair, exact, out[n0:])
+
+
+def _ikey(it: dict) -> tuple:
+    return (it["kind"], it["page"], it["system"], it["staff"], it["cell"], it["sub"])
+
+
+def _shifted_overlay(tn: list, tr: list, pair: Dict[int, tuple], exact: set, local: List[dict]) -> None:
+    """ROADMAP 2.507 (SHIFTED). One early wrong event in a bar -- a rest boxed over a head, a meter digit read as a head, an extra note --
+    moves every later event of its voice by its own length, and the old pairing (by time slot) then scores each later note that was
+    written RIGHT as 'unwritten' (or 'wrong' against the note that now stands in its slot) plus one 'extra'. A truth note or rest that is
+    not right, and a written note or rest that no truth note claimed (a leftover, or one paired 'wrong'), are paired here by sequence: the
+    same pitch (or a rest) and the same value, at a time that differs by ONE amount d for the whole run. A run of two or more such pairs
+    is shifted; a run of one only where the truth note is wholly unwritten and the written note is a plain extra (nothing else claims
+    either). The verdicts are NOT changed (`score` counts what it always counted); each member item gets `via="shifted"`, `shift=d` and
+    `hang` = the key of the one early event the run hangs on (the earliest leftover event of the bar before the run; a second run hangs
+    on the latest leftover event before it); no early event found = the run's first note is its own first loss (`hang` absent)."""
+    by = {(i["kind"], i["sub"]): i for i in local}
+    T: List[dict] = []
+    W: List[dict] = []
+    for i, n in enumerate(tn):
+        if i in exact:
+            # the right pitch at the right onset but another VALUE is a coincidence of the slot when a shift explains it better (a note
+            # of a repeated pitch lands where the shifted one stands): its value, tie and slash may join a run; its pitch stays right
+            vi = by.get(("value", "beat %g %s" % (n[0], n[1])))
+            if vi is not None and vi["verdict"] == "wrong":
+                T.append(dict(t=n[0], name=n[1], q=n[2], item=vi, kinds=("value", "tie", "slash"), sub=vi["sub"], whole=False))
+                W.append(dict(t=pair[i][0], name=pair[i][1], q=pair[i][2], extra=None))
+            continue
+        T.append(dict(t=n[0], name=n[1], q=n[2], item=by.get(("pitch", "beat %g %s" % (n[0], n[1]))), kinds=("pitch", "value", "tie", "slash"),
+                      sub="beat %g %s" % (n[0], n[1]), whole=False))
+    for r in tr:
+        it = by.get(("rest", "beat %g rest" % r[0]))
+        if it is not None and it["verdict"] != "right":
+            T.append(dict(t=r[0], name="rest", q=r[1], item=it, kinds=("rest",), sub="beat %g rest" % r[0], whole=False))
+    for i, g in pair.items():
+        # a written note that stands one accidental from its own truth note's pitch (Bb3 written B3) is that note's wrong spelling, not
+        # a note of the run
+        if i not in exact and pitch_distance(tn[i][1], g[1])[0] != 0:
+            W.append(dict(t=g[0], name=g[1], q=g[2], extra=None))
+    for it in local:
+        if it["kind"] == "extra":
+            nm = "rest" if it["got"] == "rest" else it["got"]
+            W.append(dict(t=it["t"], name=nm, q=it.get("wq"), extra=it))
+    # candidate pairs of NOTES, grouped by the one shift that explains them; rests only join a run notes have already made (a bar of
+    # eighth rests pairs with itself at any distance)
+    groups: Dict[float, List[Tuple[int, int]]] = defaultdict(list)
+    for a, x in enumerate(T):
+        for b, y in enumerate(W):
+            if x["name"] != "rest" and x["name"] == y["name"] and x["q"] == y["q"] and round(y["t"] - x["t"], 4) != 0:
+                groups[round(y["t"] - x["t"], 4)].append((a, b))
+    used_t, used_w = set(), set()
+    chains: List[Tuple[float, List[Tuple[int, int]]]] = []
+    for d, _g in sorted(groups.items(), key=lambda kv: (-len(kv[1]), abs(kv[0]))):
+        got: List[Tuple[int, int]] = []
+        ut, uw = set(), set()
+        for a, b in sorted(_g, key=lambda ab: (T[ab[0]]["t"], ab[0], ab[1])):
+            if a in used_t or b in used_w or a in ut or b in uw:
+                continue
+            got.append((a, b))
+            ut.add(a)
+            uw.add(b)
+        solo_ok = len(got) == 1 and (T[got[0][0]]["item"] or {}).get("verdict") == "unread" and W[got[0][1]]["extra"] is not None
+        if len(got) >= 2 or solo_ok:
+            for a, x in enumerate(T):
+                if x["name"] != "rest" or a in used_t or a in ut:
+                    continue
+                for b, y in enumerate(W):
+                    if y["name"] == "rest" and b not in used_w and b not in uw and y["q"] == x["q"] and round(y["t"] - x["t"], 4) == d:
+                        got.append((a, b))
+                        ut.add(a)
+                        uw.add(b)
+                        break
+            chains.append((d, got))
+            used_t |= ut
+            used_w |= uw
+    if not chains:
+        return
+    member_ids = set()
+    for d, got in chains:
+        for a, b in got:
+            member_ids.add(id(T[a]["item"]))
+            if W[b]["extra"] is not None:
+                member_ids.add(id(W[b]["extra"]))
+    cands = []
+    for it in local:
+        if id(it) in member_ids or it["verdict"] == "right":
+            continue
+        if it["kind"] == "pitch" and it["verdict"] == "wrong" and by.get(("value", it["sub"]), {}).get("verdict") == "right":
+            continue            # the wrong note has the right length: it moves nothing after it
+        if it["kind"] in ("pitch", "rest", "extra") or (it["kind"] == "value" and by.get(("pitch", it["sub"]), {}).get("verdict") == "right"):
+            cands.append(it)
+    chains.sort(key=lambda c: min(min(T[a]["t"], W[b]["t"]) for a, b in c[1]))
+    prev_first = None
+    last_top = None
+    for d, got in chains:
+        first = min(min(T[a]["t"], W[b]["t"]) for a, b in got)
+        before = [c for c in cands if c["t"] is not None and c["t"] < first] or [c for c in cands if c["t"] is not None and c["t"] <= first]
+        root = None
+        if before:
+            if prev_first is not None:
+                later = [c for c in before if c["t"] >= prev_first]
+                root = max(later, key=lambda c: c["t"]) if later else min(before, key=lambda c: c["t"])
+            else:
+                root = min(before, key=lambda c: c["t"])
+        order = sorted(got, key=lambda ab: (T[ab[0]]["t"], ab[0]))
+        occupier = None
+        if root is None:
+            # no early event of its own: the first truth note of the run, when ANOTHER written note (a rest, a note) stands in its slot, is
+            # the early event itself -- the head that was boxed or read as something else is the one that moved the rest of the voice
+            for a, b in order:
+                it = T[a]["item"]
+                if T[a]["t"] == first and it is not None and it["kind"] == "pitch" and it["verdict"] == "wrong":
+                    occupier = it
+                    break
+        prev_first = first
+        top = _ikey(root) if root is not None else (_ikey(occupier) if occupier is not None else last_top)
+        last_top = top if top is not None else last_top
+        for n_, (a, b) in enumerate(order):
+            x, y = T[a], W[b]
+            first_no_root = top is None and n_ == 0
+            for it in local:
+                if it["sub"] == x["sub"] and it["kind"] in x["kinds"]:
+                    if it is occupier or (occupier is not None and _ikey(it) == top):
+                        continue
+                    it["via"], it["shift"] = "shifted", d
+                    if top is not None and not (_ikey(it) == top):
+                        it["hang"] = top
+            if y["extra"] is not None:
+                y["extra"]["via"], y["extra"]["shift"] = "shifted", d
+                if top is not None:
+                    y["extra"]["hang"] = top
+        if top is None:
+            for a, b in order[:1]:
+                for it in local:
+                    if it["sub"] == T[a]["sub"] and it["kind"] in T[a]["kinds"]:
+                        it.pop("hang", None)
 
 
 def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List[dict], kinds: Sequence[str],
@@ -821,12 +1006,203 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             n0 = len(items)
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
             if "marks" in (b.get("kinds_complete") or []):
+                n1 = len(items)
                 score_marks(canon([k for k, _ in parse_marks(b.get("marks") or "")]), got["marks"] if got else [], page, pl, items, mk,
                             got["mark_flags"] if got else None)
+                _mark_onsets(b.get("marks") or "", items[n1:])
             _stamp(items, n0, got["red_marks"] if got else [])
         bars[page] = dict(answered=len(tbars), found=n_found)
+    name_first_losses(items)
     return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
                 multi_cell=w.multi_cell)
+
+
+# ───────────────────────────── ROADMAP 2.507: each error's FIRST LOSS ─────────────────────────────
+
+def _mark_onsets(marks: str, items: List[dict]) -> None:
+    """Sean's marks carry the beat they hang on (`slur-stop@0.5`, `p@0`). `score_marks` matches by name and numbers the repeats (`name #i`);
+    the i-th of a name is given the i-th onset of that name in his bar, so a lost mark knows the event it hangs on. A mark with no `@` has
+    none (a word over the bar)."""
+    ons: Dict[str, List[Optional[float]]] = defaultdict(list)
+    for tok, t in parse_marks(marks):
+        for name in canon([tok]):
+            ons[name].append(t)
+    for it in items:
+        m = re.fullmatch(r"(?:extra )?(.*) #(\d+)", it["sub"])
+        it["t"] = None
+        if m and not it["sub"].startswith("extra ") and m.group(1) in ons and int(m.group(2)) < len(ons[m.group(1)]):
+            it["t"] = ons[m.group(1)][int(m.group(2))]
+
+
+ROW_ORDER = ("note written as a rest", "note one step off", "note two or more steps off", "note: accidental only", "chord member missing",
+             "note missing alone", "rest or value", "extra note", "shifted: no early event found", "tie's own", "slur's own", "slash's own",
+             "dynamic's own", "word's own", "other mark's own")
+
+
+def _category(it: dict) -> str:
+    """The first loss's own kind, in the words of the ranking. An item that hangs on a shifted run with no early event is the run's own."""
+    k = it["kind"]
+    if it.get("via") == "shifted" and "hang" not in it:
+        return "shifted: no early event found"
+    if k == "pitch":
+        if it["verdict"] == "wrong":
+            if it["got"] == "a rest":
+                return "note written as a rest"
+            ds, dm = pitch_distance(it["truth"], it["got"])
+            if ds == 0 and dm != 0:
+                return "note: accidental only"
+            return "note one step off" if ds == 1 else "note two or more steps off"
+        return "chord member missing" if it.get("partner_written") else "note missing alone"
+    if k in ("value", "rest"):
+        return "rest or value"
+    if k == "extra":
+        return "extra note"
+    if k == "tie":
+        return "tie's own"
+    if k == "slash":
+        return "slash's own"
+    if k == "mark:slur":
+        return "slur's own"
+    if k in ("mark:dynamic",):
+        return "dynamic's own"
+    if k in ("mark:word", "mark:rehearsal"):
+        return "word's own"
+    return "other mark's own"
+
+
+def name_first_losses(items: List[dict]) -> None:
+    """ROADMAP 2.507. For every wrong or unwritten item set `root` (the key of the ONE item the error first happens at: itself, or the
+    note or event it hangs on), `loss` (the root's kind, `_category`), `hangs_on` (the immediate parent) and `root_seen`. A tie, a slash, a
+    value, a slur end, a staccato or a dynamic is not an error of its own when the note it hangs on is itself wrong or unwritten:
+      * value, tie, slash: the same note's pitch, when that is not right;
+      * a tie also hangs on the note it ENDS on (the next note of its pitch, where this one's value runs out -- over the barline into the
+        next bar, or the next line's first bar on the same staff) when that note is not right; a tie whose end note is not in Sean's truth
+        is its own (`stop_unseen`);
+      * a mark with a beat (`slur-stop@0.5`, `p@0`): the event at that beat of its bar when every note of it is not right (or its rest);
+      * an accidental-only pitch error hangs on an earlier one of the same letter, octave and accidental in its bar (a sign carries to the
+        bar's end: the first unbound sign is the loss, the later notes read from it);
+      * a run shifted by one early event (see `_shifted_overlay`): that event.
+    `partner_written`: a chord member that is unwritten while another note of its chord is written (`chord member missing`)."""
+    idx: Dict[tuple, List[dict]] = defaultdict(list)
+    byk: Dict[tuple, dict] = {}
+    for it in items:
+        idx[(it["page"], it["system"], it["staff"], it["cell"])].append(it)
+        byk[_ikey(it)] = it
+    last_cell: Dict[tuple, int] = {}
+    for (pg, sy, sf, ce) in idx:
+        last_cell[(pg, sy, sf)] = max(last_cell.get((pg, sy, sf), -1), ce)
+
+    def pitch_of(it):
+        return byk.get(("pitch", it["page"], it["system"], it["staff"], it["cell"], it["sub"]))
+
+    # chord members unwritten while another note of the chord is written
+    for it in items:
+        if it["kind"] == "pitch" and it["verdict"] == "unread":
+            same_t = [j for j in idx[(it["page"], it["system"], it["staff"], it["cell"])]
+                      if j["kind"] == "pitch" and j["t"] == it["t"] and j is not it]
+            it["partner_written"] = any(j["verdict"] != "unread" for j in same_t)
+
+    def stop_of(it) -> Optional[dict]:
+        """The truth pitch item a tie ends on, or None when Sean's truth has none to look at."""
+        q = it.get("q")
+        if q is None or it.get("t") is None:
+            return None
+        p = it["sub"].split()[-1]
+        cell = (it["page"], it["system"], it["staff"], it["cell"])
+        end = round(it["t"] + q, 4)
+        bar_end = max([(j["t"] or 0) + (j.get("q") or 0) for j in idx[cell] if j["kind"] in ("pitch", "rest") and j.get("q")] or [0])
+        if end < round(bar_end, 4) - 1e-6:
+            return byk.get(("pitch",) + cell + ("beat %g %s" % (end, p),))
+        nxt = None
+        if it["cell"] < last_cell.get(cell[:3], -1):
+            nxt = (it["page"], it["system"], it["staff"], it["cell"] + 1)
+        elif (it["page"], it["system"] + 1, it["staff"], 0) in idx:
+            nxt = (it["page"], it["system"] + 1, it["staff"], 0)
+        return byk.get(("pitch",) + nxt + ("beat 0 %s" % p,)) if nxt else None
+
+    def parent(it) -> Optional[dict]:
+        if "hang" in it:
+            return byk.get(it["hang"])
+        k = it["kind"]
+        if k in ("value", "tie", "slash"):
+            pi = pitch_of(it)
+            if pi is not None and pi["verdict"] != "right":
+                return pi
+            if k == "tie":
+                st = stop_of(it)
+                if st is None:
+                    it["stop_unseen"] = True
+                elif st["verdict"] != "right":
+                    return st
+            return None
+        if k == "pitch" and it["verdict"] == "wrong" and it["got"] != "a rest":
+            tm, gm = _PN.fullmatch(it["truth"]), _PN.fullmatch(it["got"])
+            if tm and gm and tm.group(1) == gm.group(1) and tm.group(3) == gm.group(3):
+                for j in idx[(it["page"], it["system"], it["staff"], it["cell"])]:
+                    jm, jg = _PN.fullmatch(j["truth"]), _PN.fullmatch(j["got"] or "")
+                    if (j is not it and j["kind"] == "pitch" and j["verdict"] == "wrong" and (j["t"] or 0) < (it["t"] or 0) and jm and jg
+                            and (jm.group(1), jm.group(3), jm.group(2) or "", jg.group(2) or "") == (tm.group(1), tm.group(3), tm.group(2) or "", gm.group(2) or "")):
+                        return j
+            return None
+        if k.startswith("mark:") and it.get("t") is not None and it["verdict"] != "right" and not it["sub"].startswith("extra "):
+            cell = idx[(it["page"], it["system"], it["staff"], it["cell"])]
+            ev = [j for j in cell if j["kind"] in ("pitch", "rest") and j.get("t") is not None and abs(j["t"] - it["t"]) < 1e-6]
+            if ev and all(j["verdict"] != "right" for j in ev):
+                return sorted(ev, key=lambda j: j["sub"])[0]
+        return None
+
+    for it in items:
+        if it["verdict"] == "right":
+            continue
+        cur, seen_ids = it, set()
+        up = None
+        while True:
+            if id(cur) in seen_ids:
+                break
+            seen_ids.add(id(cur))
+            nxt = parent(cur)
+            if nxt is None:
+                break
+            cur = nxt
+        it["hangs_on"] = None if cur is it else list(_ikey(parent(it))) if parent(it) is not None else None
+        it["root"] = list(_ikey(cur))
+        it["loss"] = _category(cur)
+        it["root_seen"] = cur.get("seen") or "hidden"
+
+
+def first_losses(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
+    """{category: {hidden, marked, hangs}}: every first loss counted ONCE (a root item), split HIDDEN / MARKED (a note in a bar the file marks
+    red, a blue guess and a red unread all count as marked: Sean sees them); `hangs` = the other items that hang on those roots."""
+    roots: Dict[tuple, dict] = {}
+    hangs: Counter = Counter()
+    for it in items:
+        if it["verdict"] == "right" or "root" not in it:
+            continue
+        r = tuple(it["root"])
+        if r == _ikey(it):
+            roots[r] = it
+        else:
+            hangs[r] += 1
+    out: Dict[str, Dict[str, int]] = {}
+    for r, it in roots.items():
+        c = out.setdefault(it["loss"], dict(hidden=0, marked=0, hangs=0))
+        c["hidden" if (it.get("seen") or "hidden") == "hidden" else "marked"] += 1
+        c["hangs"] += hangs.get(r, 0)
+    return out
+
+
+def ranking_lines(items: Sequence[dict], title: str = "") -> List[str]:
+    """The ranking printed by FIRST LOSS, largest first, hidden and marked split. Items that hang on another are counted under it, once."""
+    fl = first_losses(items)
+    tot_h = sum(v["hidden"] for v in fl.values())
+    tot_m = sum(v["marked"] for v in fl.values())
+    bad = sum(1 for i in items if i["verdict"] != "right")
+    L = ["  FIRST LOSSES%s: %d errors counted once (HIDDEN %d, marked %d) out of %d wrong or unwritten items"
+         % (" " + title if title else "", tot_h + tot_m, tot_h, tot_m, bad)]
+    for name, v in sorted(fl.items(), key=lambda kv: (-(kv[1]["hidden"] + kv[1]["marked"]), kv[0])):
+        L.append("    %-32s %4d  (HIDDEN %3d, marked %3d)%s" % (name, v["hidden"] + v["marked"], v["hidden"], v["marked"],
+                                                                 "  + %d more items hang on these" % v["hangs"] if v["hangs"] else ""))
+    return L
 
 
 # ───────────────────────────── the single-note answers (Sean's 12 naturals) ─────────────────────────────
@@ -941,8 +1317,8 @@ def compare_items(a_items: Sequence[dict], b_items: Sequence[dict], pages: Optio
         seen = _seen_label(b if b and b["verdict"] != "right" else a)      # the case that is not right: ON's if ON is not right, else OFF's
         counts[kind]["%s:%s" % (tr, flag or "plain")] += 1          # the NOTE's own colour (as before 2.485)
         counts[kind]["%s@%s" % (tr, seen)] += 1                      # what Sean can see: hidden / marked / blue / red
-        rows.append(dict(move=tr, kind=kind, page=k[1], system=k[2], staff=k[3], cell=k[4], where=ref["where"], sub=ref["sub"],
-                         truth=ref["truth"], off=(a or {}).get("got", "") if a else "(absent)", on=(b or {}).get("got", "") if b else "(absent)",
+        rows.append(dict(move=tr, kind=kind, page=k[1], system=k[2], staff=k[3], cell=k[4], where=ref.get("where", ""), sub=ref["sub"],
+                         truth=ref.get("truth", ""), off=(a or {}).get("got", "") if a else "(absent)", on=(b or {}).get("got", "") if b else "(absent)",
                          off_flag=(a or {}).get("flag"), on_flag=(b or {}).get("flag"), flag=flag or "plain", seen=seen,
                          off_seen=(a or {}).get("seen"), on_seen=(b or {}).get("seen"),
                          bar_marks=sorted(set((side or {}).get("bar_marks") or []))))
@@ -1218,6 +1594,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 v = t[k]
                 print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
                     k, v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
+        for pg in sorted(set(i["page"] for i in res["items"])) if len(set(i["page"] for i in res["items"])) > 1 else []:
+            for x in ranking_lines([i for i in res["items"] if i["page"] == pg], "p%d" % pg):
+                print(x)
+        for x in ranking_lines(res["items"], "(all pages held)"):
+            print(x)
         if a.json:
             pathlib.Path(a.json).write_text(json.dumps(res, default=str))
         return 0
