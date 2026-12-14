@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.469 landed: `OMR_CHORD_HEAD_AT_ITS_STEP` ON (lane-2.469, tip 66635d8ce)
+A chord's half-seen note is read at its step (STAGED GATHER, `dyad_head_rescue.step_enabled()`), now default ON in the deny-list form (0, false, no, off or empty disables); the rule's heads are written blue and a slur on one is held and marked, a tie is left to the record. Bookkeeping only: flag row in `docs/flags-2026-09.md`, two default-pinning tests (`test_flag_default_on`; the r4 off-arm sets the flag to 0), `docs/data-flow.md` regenerated. Fast tier 13230 passed, 15 skipped, 6 xfailed; check TOTAL 250. No gather run at landing.
+
 ## 2026-12-14 -- ROADMAP 2.483 landed: `OMR_HAIRPIN_STRAIGHT_ARMS` ON (lane-2.483)
 
 A hairpin whose arms are straight is accepted even with a speck of ink at its tip or mouth (`hairpin_reach.straight_arms_enabled()`, deny-list form: 0/false/no/off/empty disables). Brahms p1: hairpins right 46 -> 56, 0 right->wrong, judged right->wrong 0 of 249. Flag rows added to docs/flags-2026-09.md; docs/data-flow.md regenerated. Fast tier: 13154 passed on the first run (only failure: the data-flow freshness test, fixed by regenerating after merging main).
