@@ -6766,6 +6766,14 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
         unb = [((e.get(s_) or {}).get("unbound")) for s_ in ("left", "right")]
         refused = (e.get("status") == PB.ABSTAINED and e.get("why") == "end_unbound" and any(unb)
                    and all(u in PB.TWIN_ANSWERS for u in unb if u))
+        if refused:
+            for s_ in ("left", "right"):
+                en = e.get(s_) or {}
+                m_ = en.get("margin_spaces")
+                if en.get("unbound") == "end_far_beyond_head" and (m_ is None or float(m_) < -PB.TWIN_REACH_SPACES):
+                    refused = False          # hangs well past the note: another staff's or another note's arc, not this chord's (Brahms p1 bar 11)
+                if en.get("head") and (en.get("outside_window") or en.get("via_stem_tip")):
+                    refused = False          # its other end reached its note from afar: not a tie hanging at its chord
         slur = e.get("status") == PB.WRITTEN and e.get("kind") == "slur"
         if not (refused or slur):
             continue
@@ -6795,6 +6803,8 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
                          kind_unread=True, start=me["start"], stop=me["stop"])          # its first note says "arc: tie or slur unread"
             continue
         lk, rk = got["left"], got["right"]
+        if any(o is not c and o["entry"].get("status") == PB.WRITTEN and o["entry"].get("kind") == "tie" and bound(o) == (lk, rk) for o in ready.values()):
+            continue              # those two notes already carry their tie: never a second tie where one arc's ink is printed
         orig = c["binder"]
 
         def forced(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_=None, _o=orig, _l=lk, _r=rk, _t=twin["row"].id):

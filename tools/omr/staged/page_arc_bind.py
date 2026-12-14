@@ -106,6 +106,8 @@ def other_voice_not_between_enabled() -> bool:
 # a lone arc's end may (`END_BEYOND_HEAD_SPACES`), meets the next tie of a chain there (`continues_in_another_curve`), or stands between two notes (`two_columns_at_end`).
 # The kind then follows Sean's tie rule on the two notes it binds, as for any arc, and the rule WRITES only a tie: a re-bound pair that reads two pitches (or no kind)
 # leaves the arc as its own binding left it -- the twin names the note, never the pitch.
+# An end that hangs past its note is answered only where it came close (`TWIN_REACH_SPACES`); an end bound to a note far off (by a stem tip, outside the window) is not
+# re-read from the twin at all.
 # NEVER: one tie for both notes (an arc never binds the note its twin binds: where the chord shows only ONE read note at an end, the other arc there is UNREAD, never a slur
 # across the two pitches); a tie joining two pitches (the kind is the binder's own rule); a second tie where only one arc's ink is printed (an arc is bound only where its
 # own ink was read: nothing is created); a chord of three notes or more (not named by this rule: unchanged); a slur over two DIFFERENT chords (the twin must span the same two
@@ -118,6 +120,10 @@ ENV_CHORD_NOTE_OWN_TIE = "OMR_ARC_CHORD_NOTE_OWN_TIE"
 #: the refusals the twin's binding answers (each names "which note", never "is there a note"): an end hanging past its note, the meeting of two ties of a chain, two notes about
 #: equally near. NOT here: `unread_ink_at_end` (a note nobody read may be the end's: cannot tell, rule 8), `head_on_the_arcs_far_side`, `nearer_note_on_another_staff`, `edge`.
 TWIN_ANSWERS = ("end_far_beyond_head", "continues_in_another_curve", "two_columns_at_end")
+#: an end refused as hanging past its note is answered by the twin only where it came CLOSE: at most this many spaces past where a lone arc's end may stand (the
+#: dyad's lower tie hangs just under the lower note). Farther, the arc is another staff's or another note's (Brahms p1 bar 11: Sean's clarinet slur, glyph/1/0/2/3/26, hangs
+#: a space past the bassoon chord under it and would be bound to it). Ours; the cases it lets through refused by 0.03 and 0.10 sp, the ones it keeps out by 0.36 sp and more.
+TWIN_REACH_SPACES = 0.25
 #: two heads of one chord stand within this many head widths in x (a second's heads stand side by side on the stem, one width apart); the next chord stands 3 spaces and more on.
 #: (Ours, from the head's own size; only groups heads of one cell.)
 CHORD_DX_WIDTHS = 1.5
