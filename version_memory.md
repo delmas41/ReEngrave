@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.479 + 2.488 landed ON together (lane-2.488 2357bdcd9)
+Bar grid (`OMR_FIRST_BAR_AT_OPENING_RULE`, SHARED extraction) and line-start C clef (`OMR_C_CLEF_BAR_IN_ITS_BOX`, STAGED GATHER) both default ON, deny-list form (0/false/no/off/empty disables). Merge, flag flip, flags-table rows, regenerated `docs/data-flow.md`. Gate: fast tier on the merged tree, 13149 passed, 2 bookkeeping failures (flag-table cell read as unreadable; data-flow stale), both fixed and re-run green. Check TOTAL 251. No new measurement.
+
 ## 2026-12-14 -- ROADMAP 2.481 landed ON + 2.485 landed (tooling, rounds 1 and 2)
 
 - 2.481 (STAGED ADJUDICATE `adjudicators/clef.py`, EXPORT `export.py`, `lilypond.py`; flag `OMR_CLEF_UNSEEN_GUESS`, now ON, deny-list): a clef that nobody saw on the page -- taken from the instrument's name or from the key signature's fit alone -- is written, and flagged blue with the word "clef" over the first bar of each line it governs; never where a clef mark was read. Which clef is chosen does not change. Sean 2026-12-13 *"Clef blue from instrument name"*; landed under 2026-12-14 *"Land anything that is finished and meets our general criteria"*.
