@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="13"><attributes><divisions>16</divisions></attributes><direction placement="below">
+        <direction-type>
+          <dynamics><p /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/1/5/1">
+        <rest />
+        <duration>8</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/1/0/1/5/6">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>16</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+        <notations>
+          <tied type="start" />
+          <ornaments>
+            <trill-mark />
+          </ornaments>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/1/5/7">
+        <pitch>
+          <step>D</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <voice>1</voice>
+        <type>eighth</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/1/0/1/5/3">
+        <pitch>
+          <step>E</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>16</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>natural</accidental>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>

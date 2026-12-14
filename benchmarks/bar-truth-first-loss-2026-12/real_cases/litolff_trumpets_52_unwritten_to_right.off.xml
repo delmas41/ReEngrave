@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="52"><attributes><divisions>4</divisions></attributes><direction placement="below">
+        <direction-type>
+          <dynamics><ff /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/0/5/3/7" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"source":"box_centre","support":1.0,"value":"C4"}],"chosen":{"value":"C4"},"quantity":"pitch","rule":"far_head_ledger_unread","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>
