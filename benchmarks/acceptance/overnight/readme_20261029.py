@@ -126,9 +126,11 @@ for doc in DOCS:
     wr = sum(v.get("wrong->right", 0) for v in c.values())
     uw = sum(v.get("unwritten->wrong", 0) for v in c.values())
     rg = sum(v.get("right->gone", 0) for v in c.values())
-    pl = sum(v.get("right->wrong:plain", 0) + v.get("unwritten->wrong:plain", 0) for v in c.values())
-    P("  %s truth pages %s scored, NOT SEEN %s: right->wrong %d, unwritten->wrong %d (%d written plain), right->gone %d, wrong->right %d" % (
-        NAME[sh], ",".join(map(str, j["pages_both"])) or "none", ",".join(map(str, j["pages_not_both"])) or "none", rw, uw, pl, rg, wr))
+    # ROADMAP 2.485: split by what Sean can SEE -- hidden (plain, no red mark in its bar) / in a marked bar / blue / red
+    sp = {k: sum(v.get("right->wrong@%s" % k, 0) + v.get("unwritten->wrong@%s" % k, 0) for v in c.values()) for k in ("hidden", "marked", "blue", "red")}
+    P("  %s truth pages %s scored, NOT SEEN %s: right->wrong %d, unwritten->wrong %d (hidden %d, in a marked bar %d, blue %d, red %d), right->gone %d, wrong->right %d" % (
+        NAME[sh], ",".join(map(str, j["pages_both"])) or "none", ",".join(map(str, j["pages_not_both"])) or "none", rw, uw,
+        sp["hidden"], sp["marked"], sp["blue"], sp["red"], rg, wr))
     by = ["%s %d/%d/%d/%d" % (k, v.get("right->wrong", 0), v.get("unwritten->wrong", 0), v.get("right->gone", 0), v.get("wrong->right", 0))
           for k, v in c.items() if any(v.get(m, 0) for m in ("right->wrong", "unwritten->wrong", "right->gone", "wrong->right"))]
     P("      by kind (right->wrong/unwritten->wrong/right->gone/wrong->right): " + (", ".join(by) or "no move"))
