@@ -11,7 +11,7 @@ import numpy as np, cv2
 MAIN = '/Users/seanjohnson/Desktop/ReEngrave'
 UL = MAIN + '/data/user-labeled'
 W = MAIN + '/omr-weights/deepscoresv2-yolov8l-hollow-graft-shift09-2026-09-04.pt'
-HOLLOW = (28, 30, 32, 34)
+HOLLOW = (28, 30)   # noteheadHalfOnLine / InSpace
 VERS = ['v13-2026-09-03-complete-v7-beet5-bolero', 'v14-2026-09-03-complete-litolff', 'v15-2026-09-03-complete-peters', 'v16-2026-09-03-complete-eulenburg',
         'v17-2026-09-03-complete-simrock', 'v18-2026-09-03-complete-breitkopf', 'v19-2026-09-03-complete-mahler1', 'v20-2026-09-03-complete-elgar1',
         'v21-2026-09-03-complete-lamer', 'v22-2026-09-04-simrock-dense', 'v24-2026-10-13-hollow4-train']
@@ -42,7 +42,7 @@ def est_lines_fast(gray):
     r = np.convolve(rows, np.ones(3) / 3, 'same'); r = r - r.mean()
     ys0 = np.arange(H)
     best = (-1e18, 0, 0)
-    for sp in np.arange(8.0, 45.0, 0.5):
+    for sp in np.arange(10.0, 130.0, 1.0):
         lim = int(H - 4 * sp)
         if lim <= 0:
             continue
@@ -80,16 +80,23 @@ def split_of(v, cid):
     return 'UNLISTED'
 
 def pairs_singles(bx, W_, H_, sp):
+    """Pair rule (agreed with the manager, checked on 10 images: 9 are two hollow heads on one stem a third or fourth apart; the rule is the label-file rule): two half boxes,
+    x-centres within 0.8 of their mean width, y-centres 0.7..2.2 mean heights apart (box height standing in for a staff space).  `sp` (image estimate) is only the unit of the differences."""
     B = [(c, (x - w / 2) * W_, (y - h / 2) * H_, (x + w / 2) * W_, (y + h / 2) * H_) for c, x, y, w, h in bx]
-    cen = [((b[1] + b[3]) / 2, (b[2] + b[4]) / 2, b[3] - b[1]) for b in B]
-    used = set(); pairs = []
+    pairs = []; inpair = set()
     for i in range(len(B)):
         for j in range(len(B)):
             if i == j: continue
-            dy = (cen[j][1] - cen[i][1]) / sp; dx = abs(cen[j][0] - cen[i][0]) / sp
-            if 0.7 <= dy <= 2.2 and dx <= 0.8:       # i upper, j lower, a third or a fourth apart on one stem line
-                pairs.append((i, j)); used.add(i); used.add(j)
-    singles = [i for i in range(len(B)) if all(abs(cen[i][0] - cen[k][0]) / sp > 1.5 or abs(cen[i][1] - cen[k][1]) / sp > 3.5 for k in range(len(B)) if k != i)]
+            mw = ((B[i][3] - B[i][1]) + (B[j][3] - B[j][1])) / 2; mh = ((B[i][4] - B[i][2]) + (B[j][4] - B[j][2])) / 2
+            cxi = (B[i][1] + B[i][3]) / 2; cxj = (B[j][1] + B[j][3]) / 2; cyi = (B[i][2] + B[i][4]) / 2; cyj = (B[j][2] + B[j][4]) / 2
+            if abs(cxi - cxj) < 0.8 * mw and 0.7 <= (cyj - cyi) / mh <= 2.2:
+                pairs.append((i, j)); inpair.add(i); inpair.add(j)
+    singles = []
+    for i in range(len(B)):
+        if i in inpair: continue
+        h = B[i][4] - B[i][2]; cx = (B[i][1] + B[i][3]) / 2; cy = (B[i][2] + B[i][4]) / 2
+        if all(abs((B[k][1] + B[k][3]) / 2 - cx) > 1.5 * h or abs((B[k][2] + B[k][4]) / 2 - cy) > 3.5 * h for k in range(len(B)) if k != i):
+            singles.append(i)
     return B, pairs, singles
 
 def iou(a, b):
@@ -111,12 +118,15 @@ def main():
         cand[split_of(v, cid)].append(dict(v=v, cid=cid, img=img, sp=sp, lines=lines, B=B, pairs=pairs, singles=singles))
     print({k: (len(x), sum(len(c['pairs']) for c in x), sum(len(c['singles']) for c in x)) for k, x in cand.items()}, '(cells, pairs, singles)')
     # pick cells with pairs, up to 40 pairs in total, spread across splits; plus singles from the same cells (up to 20)
-    chosen = []; npairs = {'TRAINED': 0, 'VALIDATED': 0, 'NEVER': 0, 'UNLISTED': 0}; cap = {'TRAINED': 14, 'VALIDATED': 8, 'NEVER': 18, 'UNLISTED': 0}
+    chosen = []; npairs = {'TRAINED': 0, 'VALIDATED': 0, 'NEVER': 0, 'UNLISTED': 0}; cap = {'TRAINED': 16, 'VALIDATED': 12, 'NEVER': 12, 'UNLISTED': 0}
     for s in ('NEVER', 'TRAINED', 'VALIDATED'):
         cs = [c for c in cand[s] if c['pairs']]; rnd.shuffle(cs)
         for c in cs:
             if npairs[s] >= cap[s]: break
             chosen.append((s, c)); npairs[s] += len(c['pairs'])
+    for s_ in ('TRAINED', 'VALIDATED', 'NEVER'):
+        extra = [c for c in cand[s_] if not c['pairs'] and c['singles']]; rnd.shuffle(extra)
+        for c in extra[:3 if s_ != 'TRAINED' else 4]: chosen.append((s_, c))
     nsing = 0; rows = []; sheet = []
     for s, c in chosen:
         cell = types.SimpleNamespace(image=cv2.cvtColor(c['img'], cv2.COLOR_BGR2RGB), staff_line_ys_canonical=list(c['lines']), width=c['img'].shape[1], height=c['img'].shape[0],
@@ -124,8 +134,8 @@ def main():
         ds = det.detect(cell, conf_threshold=0.25)
         D = []
         for d in ds:
-            bb = getattr(d, 'bbox', None) or (d.x0, d.y0, d.x1, d.y1)
-            D.append((tuple(float(t) for t in bb), getattr(d, 'class_name', getattr(d, 'name', '?')), float(getattr(d, 'confidence', 0))))
+            bb = (d.x_canonical, d.y_canonical, d.x_canonical + d.width_canonical, d.y_canonical + d.height_canonical)
+            D.append((tuple(float(t) for t in bb), d.smufl_name, float(getattr(d, 'confidence', 0))))
         B = c['B']; sp = c['sp']
         cand_m = sorted(((iou(B[i][1:], D[k][0]), i, k) for i in range(len(B)) for k in range(len(D))), reverse=True)
         match = {}; usedk = set()
@@ -136,12 +146,12 @@ def main():
         roles = {}
         for (i, j) in c['pairs']:
             roles[i] = 'UPPER'; roles[j] = 'LOWER'
-        if nsing < 20:
-            for i in c['singles']:
-                if i not in roles and nsing < 20:
+        if nsing < 24:
+            for i in c['singles'][:2]:
+                if i not in roles and nsing < 24:
                     roles[i] = 'SINGLE'; nsing += 1
         for i, role in roles.items():
-            r = dict(split=s, ver=c['v'][:3], cell=c['cid'], role=role, sp=round(sp, 1), found=int(i in match))
+            r = dict(split=s, ver=c['v'][:3], cell=c['cid'], role=role, sp=round(sp, 1), boxh_over_sp=round((B[i][4] - B[i][2]) / sp, 2), found=int(i in match))
             if i in match:
                 (x0, y0, x1, y1), nm, cf = D[match[i]]
                 b = B[i]
@@ -150,7 +160,7 @@ def main():
         for (i, j) in c['pairs']:
             sheet.append((s, c, D, B, i, j, match))
     with open(out + '/label_vs_detector.tsv', 'w') as f:
-        cols = ['split', 'ver', 'cell', 'role', 'sp', 'found', 'top', 'bot', 'cen', 'hs', 'cls', 'conf']
+        cols = ['split', 'ver', 'cell', 'role', 'sp', 'boxh_over_sp', 'found', 'top', 'bot', 'cen', 'hs', 'cls', 'conf']
         f.write('\t'.join(cols) + '\n')
         for r in rows:
             f.write('\t'.join('' if r.get(k) is None else (('%.2f' % r[k]) if isinstance(r[k], float) else str(r[k])) for k in cols) + '\n')
@@ -167,6 +177,7 @@ def main():
         for sp_ in ('ALL', 'TRAINED', 'VALIDATED', 'NEVER'):
             rs = [r for r in rows if r['role'] == role and (sp_ == 'ALL' or r['split'] == sp_)]
             lines_out.append(f'{role:7s} {sp_:9s} {summ(rs)}')
+    bh = [r['boxh_over_sp'] for r in rows]; lines_out.append('Sean box height / estimated staff space: median %.2f IQR %.2f..%.2f' % (st.median(bh), np.percentile(bh, 25), np.percentile(bh, 75)))
     print('\n'.join(lines_out)); open(out + '/summary.txt', 'w').write('\n'.join(lines_out) + '\n')
     # sheet: 8 pairs, mixed splits
     pick = []
