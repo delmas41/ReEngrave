@@ -60,6 +60,11 @@ def _letter_order_key(e: Tuple[float, float, float, str, Any]) -> Tuple[float, f
     return ((e[0] + e[1]) / 2.0, e[0], e[1], e[3])
 
 
+def _spelling_order(run):
+    """The letters of ONE assembled run, in the order they stand (box centre). The runs themselves are formed exactly as before, so a letter at another height is never pulled in between."""
+    return sorted(run, key=_letter_order_key) if dynamic_letter_spelling_enabled() else run
+
+
 def _drop_union_boxes(kept: List[Tuple[float, float, float, str, Any]]) -> Tuple[List[Tuple[float, float, float, str, Any]], int]:
     """ROADMAP 2.487. A box wider than one printed letter, with two other letter boxes standing side by side inside it, is drawn over those two letters (the detector boxes the left `f`,
     the right `f` and the pair): it is those two, never a third letter. NEVER: a wide box with fewer than two separate letters in it is a lone wide letter and stays; a letter that is
@@ -941,10 +946,9 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
 
     if dynamic_letter_spelling_enabled():
         kept, union_dropped = _drop_union_boxes(kept)
-        kept.sort(key=_letter_order_key)
     else:
         union_dropped = 0
-        kept.sort()
+    kept.sort()
     width = max(x1 - x0 for x0, x1, _y, _l, _r in kept) or 1.0
 
     words: List[Dict[str, Any]] = []
@@ -956,10 +960,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         if x0 - prev_right <= width and abs(y - run[0][2]) <= width:
             run.append(entry)
         else:
-            words.append(_close(run, alts_of, alt_scores))
+            words.append(_close(_spelling_order(run), alts_of, alt_scores))
             run = [entry]
         prev_right = x1
-    words.append(_close(run, alts_of, alt_scores))
+    words.append(_close(_spelling_order(run), alts_of, alt_scores))
     for w in words:
         # ⚠️ KEPT PER RUN AS `letters` (ROADMAP 2.68): `used` flattens every
         # run's letters into one list, and the pairing of a word with ITS
