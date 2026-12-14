@@ -1,0 +1,5 @@
+box counts (Litolff p2 | Brahms p0), detector alone:
+weights                             beam        ledgerLine               tie              slur              flag   augmentationDot        accidental              rest           timeSig     noteheadBlack        hollowHead
+PROD                        164|178           613|231           114|193            79|155             9|47             13|139            54|69            227|21              2|64            566|422            92|64      
+Brahms p0 recall against Sean's hand truth (IoU>=0.3, same family; -- = could not map cells to page px):
+PROD                   beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33

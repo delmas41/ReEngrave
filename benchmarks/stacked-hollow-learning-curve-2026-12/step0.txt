@@ -1,0 +1,48 @@
+pair rows over all versions: 69; physical pairs (deduplicated by edition/page/system/staff/measure and place): 51
+distill25 split recomputed from the hash agrees with _catalog_train.txt on 26 of 26 pair rows (control)
+
+Q4 physical pairs by edition: imslp984073 12, imslp405834 10, imslp369941 8, imslp17070 4, mahler_5_.pdf 3, mahler--symphony-5--unidentified-scan-20 3, imslp1010338 3, imslp15420 2, imslp575951 2, imslp317803 1, imslp56155 1, imslp979455 1, imslp112218 1
+by page (edition, 0-based page index):
+  imslp1010338 p2 : 3
+  imslp112218 p30 : 1
+  imslp15420 p2 : 1
+  imslp15420 p74 : 1
+  imslp17070 p3 : 3
+  imslp17070 p40 : 1
+  imslp317803 p3 : 1
+  imslp369941 p42 : 7
+  imslp369941 p43 : 1
+  imslp405834 p7 : 1
+  imslp405834 p11 : 3
+  imslp405834 p14 : 2
+  imslp405834 p16 : 1
+  imslp405834 p17 : 3
+  imslp56155 p40 : 1
+  imslp575951 p47 : 2
+  imslp979455 p30 : 1
+  imslp984073 p3 HELD: 2
+  imslp984073 p4 : 2
+  imslp984073 p5 : 1
+  imslp984073 p12 : 3
+  imslp984073 p34 : 1
+  imslp984073 p44 : 3
+  mahler--symphony-5--unidentified-scan-20 p174 : 3
+  mahler_5_.pdf p24 : 1
+  mahler_5_.pdf p89 : 2
+usable (held-out pages removed): 49, of them Litolff (984073 + 575951) 12
+  HELD-OUT pair in a label set: v7-2026-09-02-hollow beet5-p4-sys0-s2-m6 ('imslp984073', 3, 0, 2, 6) (ship-train False, d25-train True)
+  HELD-OUT pair in a label set: v7-2026-09-02-hollow beet5-p4-sys0-s5-m5 ('imslp984073', 3, 0, 5, 5) (ship-train True, d25-train True)
+
+Q1 box at training time vs now (upper box, pixels):
+  v7/v8 (the ship that owns box regression) at ef516123f vs now: identical hollow boxes on 13 of 13 pair cells
+  distill25 copy (what d25e0 read) vs user-labeled now: every one of Sean hollow boxes present unchanged on 26 of 26 pair cells
+
+Q2 Sean's boxes against the staff step and the head's ink (staff spaces; + = box lower than the ink/step):
+  UPPER all                      n= 51 | box centre - step med -0.03 IQR -0.09..+0.05 (|x|>0.15: 15) | box centre - ink hollow centre n=45 med +0.02 IQR -0.04..+0.12 (|x|>0.15: 12) | box top - ink top med +0.15 | box h/sp 1.02
+  UPPER in ship train (v7/v8)    n= 10 | box centre - step med -0.05 IQR -0.06..+0.06 (|x|>0.15: 0) | box centre - ink hollow centre n=10 med +0.07 IQR +0.01..+0.10 (|x|>0.15: 3) | box top - ink top med +0.18 | box h/sp 1.01
+  UPPER in distill25 train       n= 19 | box centre - step med -0.01 IQR -0.10..+0.11 (|x|>0.15: 5) | box centre - ink hollow centre n=19 med +0.10 IQR +0.01..+0.13 (|x|>0.15: 4) | box top - ink top med +0.22 | box h/sp 1.01
+  UPPER Litolff                  n= 14 | box centre - step med -0.03 IQR -0.09..+0.01 (|x|>0.15: 2) | box centre - ink hollow centre n=13 med +0.04 IQR +0.01..+0.15 (|x|>0.15: 2) | box top - ink top med +0.13 | box h/sp 1.16
+  LOWER all                      n= 51 | box centre - step med -0.00 IQR -0.06..+0.10 (|x|>0.15: 16) | box centre - ink hollow centre n=42 med -0.02 IQR -0.13..+0.12 (|x|>0.15: 16) | box top - ink top med +0.13 | box h/sp 1.01
+  LOWER in ship train (v7/v8)    n= 10 | box centre - step med +0.03 IQR -0.03..+0.09 (|x|>0.15: 0) | box centre - ink hollow centre n=10 med -0.02 IQR -0.06..+0.07 (|x|>0.15: 2) | box top - ink top med +0.12 | box h/sp 1.00
+  LOWER in distill25 train       n= 19 | box centre - step med +0.03 IQR -0.03..+0.11 (|x|>0.15: 5) | box centre - ink hollow centre n=19 med +0.06 IQR -0.13..+0.09 (|x|>0.15: 7) | box top - ink top med +0.16 | box h/sp 1.01
+  LOWER Litolff                  n= 14 | box centre - step med +0.02 IQR -0.01..+0.11 (|x|>0.15: 2) | box centre - ink hollow centre n=12 med -0.08 IQR -0.14..+0.08 (|x|>0.15: 4) | box top - ink top med +0.22 | box h/sp 1.22
