@@ -7844,7 +7844,7 @@ def _read_change_at_end(found: Any) -> Optional[dict]:
     the line's end (`from_cell` > 0), or None -- never the carried opening (a carry still never chains onto a carry).
     The case: Dvorak 9 / Simrock p6 system 1 carries 4/8 and reads 2/4 from its 5th cell; without this the next lines
     walked past it to p4's 4/8 (the same bar length, so the bars could not object) and wrote 4/8 where 2/4 holds."""
-    if os.environ.get(METER_CARRY_FROM_A_READ_CHANGE_ENV, "1").strip().lower() in ("0", "false", "no", "off", ""):
+    if not (os.environ.get(METER_CARRY_FROM_A_READ_CHANGE_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")):
         return None
     if found is None or found.reason in METER_SOURCE_REASONS:
         return None
