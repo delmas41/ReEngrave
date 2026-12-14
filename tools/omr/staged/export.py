@@ -8945,6 +8945,10 @@ _NEIGHBOUR_FRAGMENT_REASONS = frozenset({
     "not_a_rest:rest_stroke_into_a_head", "not_a_notehead:too_narrow", "not_a_notehead:head_cut_piece"})
 #: a written mark of the other staff must cover at least this share of the fragment's own box (its ink lies inside the whole mark's box)
 _NEIGHBOUR_FRAGMENT_MIN_COVER = 0.5
+#: a glyph nearer than this (in staff spaces) to this staff's outer lines is never filed as a neighbour's (a far note with a ledger line or two, or a rest
+#: the staff holds, stands there). Measured on Brahms p0-1 (2.500): of 38 filed fragments the nearest but one stands 2.2 spaces off; the one that stood 0.5
+#: was a barline's piece, which is no mark of any bar.
+_NEIGHBOUR_FRAGMENT_MIN_BEYOND_SP = 2.0
 
 
 def _written_marks_by_staff(rec: "Record", fates: Dict[str, str]) -> Dict[Tuple[int, int, int], List[List[float]]]:
@@ -8977,7 +8981,7 @@ def _fragment_of_another_staff(rec: "Record", sub: str, reason: str, fates: Dict
     """ROADMAP 2.500. None (the glyph stays in `Cell.unplaced`) unless the glyph is a piece of a mark that belongs to ANOTHER staff of its system and
     that staff's own bar already writes that mark. Two witnesses of the owner, either is enough: `how="owner_decided"` -- the page owner (`Q.GLYPH_OWNER`,
     decided) names the other staff; `how="on_its_lines"` -- no owner decided, and the glyph's ink stands on the other staff's five lines, none of it on this
-    staff's, with no ledger-line ink read toward this staff. Both then require the written mark (`_written_marks_by_staff`): the ink is counted once, there."""
+    staff's. Both need NO ledger-line ink read toward this staff (the ledger lines name the owner), and both then require the written mark (`_written_marks_by_staff`): the ink is counted once, there."""
     if reason not in _NEIGHBOUR_FRAGMENT_REASONS:
         return None
     s = _parse_subject(sub)
@@ -8989,6 +8993,16 @@ def _fragment_of_another_staff(rec: "Record", sub: str, reason: str, fates: Dict
     own_key = _staff_key(page, system, staff)
     owner_staff: Optional[int] = None
     how = None
+    _lr = rec.obs(Q.STAFF_LINES, own_key)
+    _ls = sorted(float(y) for y in _lr[-1]["value"]) if _lr and isinstance(_lr[-1]["value"], (list, tuple)) and len(_lr[-1]["value"]) >= 5 else None
+    if _ls is None or (_ls[-1] - _ls[0]) <= 0:
+        return None
+    _sp = (_ls[-1] - _ls[0]) / 4.0
+    if pb[1] < _ls[-1] + _NEIGHBOUR_FRAGMENT_MIN_BEYOND_SP * _sp and pb[3] > _ls[0] - _NEIGHBOUR_FRAGMENT_MIN_BEYOND_SP * _sp:
+        return None                 # within two spaces of this staff: its own far note or rest may stand there; never dropped
+    for r in rec.obs(Q.LEDGER_RUNG_INK, sub):
+        if r.get("value") is True and (r.get("detail") or {}).get("candidate") == own_key:
+            return None             # ledger-line ink runs to this staff: the ledger lines name the owner, whatever else is read
     ov = rec.verdict(Q.GLYPH_OWNER, sub)
     if ov and ov.get("outcome") == "decided" and isinstance(ov.get("value"), str) and ov["value"].startswith("staff/"):
         po = _parse_subject(ov["value"])
@@ -9010,9 +9024,6 @@ def _fragment_of_another_staff(rec: "Record", sub: str, reason: str, fates: Dict
             return None
         if pb[3] > mine[0] and pb[1] < mine[1]:
             return None             # some of its ink is on THIS staff's lines
-        for r in rec.obs(Q.LEDGER_RUNG_INK, sub):
-            if r.get("value") is True and (r.get("detail") or {}).get("candidate") == own_key:
-                return None         # ledger-line ink runs to this staff: the ledger lines name the owner
         cands = []
         for k in range(0, 64):
             if k == staff:
