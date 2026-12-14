@@ -1,0 +1,28 @@
+chords with a cell and a column: 61 of 77
+PROD both(all) heads boxed: 27 of 77
+all-s0-revB both(all) heads boxed: 33 of 77
+all-s1-revB both(all) heads boxed: 35 of 77
+third-s0-revB both(all) heads boxed: 38 of 77
+third-s1-revB both(all) heads boxed: 40 of 77
+twothirds-s0-revB both(all) heads boxed: 29 of 77
+twothirds-s1-revB both(all) heads boxed: 26 of 77
+zero-s0-revB both(all) heads boxed: 18 of 77
+zero-s1-revB both(all) heads boxed: 19 of 77
+PROD upper box centre minus head centre (sp): n=51 median -0.21 IQR -0.31..-0.15
+all-s0-revB upper box centre minus head centre (sp): n=49 median -0.23 IQR -0.32..-0.12
+all-s1-revB upper box centre minus head centre (sp): n=51 median -0.23 IQR -0.32..-0.10
+third-s0-revB upper box centre minus head centre (sp): n=55 median -0.21 IQR -0.30..-0.12
+third-s1-revB upper box centre minus head centre (sp): n=55 median -0.20 IQR -0.30..-0.08
+twothirds-s0-revB upper box centre minus head centre (sp): n=49 median -0.24 IQR -0.32..-0.17
+twothirds-s1-revB upper box centre minus head centre (sp): n=49 median -0.24 IQR -0.32..-0.17
+zero-s0-revB upper box centre minus head centre (sp): n=45 median -0.24 IQR -0.33..-0.18
+zero-s1-revB upper box centre minus head centre (sp): n=42 median -0.26 IQR -0.37..-0.19
+PROD             both 27 of 77 | completes  0 of 50 | loses  0 | upper centre med -0.21 (n 51) | on chords both box (n 27): -0.21 vs PROD -0.21 | off-row hollow boxes 15
+all-s0-revB      both 33 of 77 | completes  9 of 50 | loses  3 | upper centre med -0.23 (n 49) | on chords both box (n 24): -0.22 vs PROD -0.20 | off-row hollow boxes 16
+all-s1-revB      both 35 of 77 | completes 11 of 50 | loses  3 | upper centre med -0.23 (n 51) | on chords both box (n 24): -0.19 vs PROD -0.20 | off-row hollow boxes 17
+third-s0-revB    both 38 of 77 | completes 12 of 50 | loses  1 | upper centre med -0.21 (n 55) | on chords both box (n 26): -0.19 vs PROD -0.20 | off-row hollow boxes 17
+third-s1-revB    both 40 of 77 | completes 15 of 50 | loses  2 | upper centre med -0.20 (n 55) | on chords both box (n 25): -0.20 vs PROD -0.18 | off-row hollow boxes 17
+twothirds-s0-revB both 29 of 77 | completes  6 of 50 | loses  4 | upper centre med -0.24 (n 49) | on chords both box (n 23): -0.23 vs PROD -0.21 | off-row hollow boxes 14
+twothirds-s1-revB both 26 of 77 | completes  7 of 50 | loses  8 | upper centre med -0.24 (n 49) | on chords both box (n 19): -0.24 vs PROD -0.18 | off-row hollow boxes 14
+zero-s0-revB     both 18 of 77 | completes  4 of 50 | loses 13 | upper centre med -0.24 (n 45) | on chords both box (n 14): -0.22 vs PROD -0.20 | off-row hollow boxes 14
+zero-s1-revB     both 19 of 77 | completes  3 of 50 | loses 11 | upper centre med -0.26 (n 42) | on chords both box (n 16): -0.25 vs PROD -0.21 | off-row hollow boxes 13

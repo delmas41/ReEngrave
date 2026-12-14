@@ -1,0 +1,483 @@
+{
+ "PROD": {
+  "litolff_p2": {
+   "rest": 227,
+   "noteheadBlack": 566,
+   "ledgerLine": 613,
+   "accidental": 54,
+   "beam": 164,
+   "tie": 114,
+   "hollowHead": 92,
+   "slur": 79,
+   "augmentationDot": 13,
+   "flag": 9,
+   "timeSig": 2
+  },
+  "brahms_p0": {
+   "timeSig": 64,
+   "noteheadBlack": 422,
+   "augmentationDot": 139,
+   "accidental": 69,
+   "slur": 155,
+   "ledgerLine": 231,
+   "tie": 193,
+   "beam": 178,
+   "flag": 47,
+   "hollowHead": 64,
+   "rest": 21
+  },
+  "brahms_p0_recall": {
+   "timeSig": "40/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "41/41",
+   "flag": "39/42",
+   "slur": "63/69",
+   "ledgerLine": "177/248",
+   "beam": "40/50",
+   "hollowHead": "33/33",
+   "tie": "47/84",
+   "rest": "16/16"
+  }
+ },
+ "all-s0-revB": {
+  "litolff_p2": {
+   "rest": 178,
+   "noteheadBlack": 438,
+   "ledgerLine": 199,
+   "accidental": 47,
+   "beam": 47,
+   "tie": 46,
+   "hollowHead": 98,
+   "slur": 76,
+   "augmentationDot": 8,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "noteheadBlack": 403,
+   "augmentationDot": 140,
+   "accidental": 69,
+   "ledgerLine": 168,
+   "timeSig": 41,
+   "slur": 120,
+   "tie": 72,
+   "flag": 24,
+   "beam": 51,
+   "hollowHead": 73,
+   "rest": 15
+  },
+  "brahms_p0_recall": {
+   "timeSig": "27/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "22/42",
+   "slur": "60/69",
+   "ledgerLine": "144/248",
+   "beam": "22/50",
+   "hollowHead": "30/33",
+   "tie": "45/84",
+   "rest": "14/16"
+  }
+ },
+ "all-s1-revB": {
+  "litolff_p2": {
+   "rest": 166,
+   "noteheadBlack": 421,
+   "ledgerLine": 232,
+   "accidental": 43,
+   "beam": 44,
+   "tie": 44,
+   "hollowHead": 106,
+   "slur": 83,
+   "augmentationDot": 8,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "noteheadBlack": 396,
+   "augmentationDot": 141,
+   "ledgerLine": 178,
+   "timeSig": 40,
+   "accidental": 70,
+   "slur": 133,
+   "flag": 31,
+   "beam": 51,
+   "hollowHead": 75,
+   "tie": 67,
+   "rest": 13
+  },
+  "brahms_p0_recall": {
+   "timeSig": "26/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "28/42",
+   "slur": "62/69",
+   "ledgerLine": "147/248",
+   "beam": "22/50",
+   "hollowHead": "29/33",
+   "tie": "44/84",
+   "rest": "13/16"
+  }
+ },
+ "third-s0-revB": {
+  "litolff_p2": {
+   "rest": 159,
+   "accidental": 43,
+   "noteheadBlack": 426,
+   "ledgerLine": 250,
+   "beam": 51,
+   "hollowHead": 108,
+   "tie": 42,
+   "slur": 79,
+   "augmentationDot": 7,
+   "flag": 2
+  },
+  "brahms_p0": {
+   "noteheadBlack": 401,
+   "augmentationDot": 141,
+   "accidental": 79,
+   "ledgerLine": 185,
+   "hollowHead": 81,
+   "tie": 71,
+   "slur": 119,
+   "flag": 30,
+   "beam": 64,
+   "timeSig": 36,
+   "rest": 12
+  },
+  "brahms_p0_recall": {
+   "timeSig": "23/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "27/42",
+   "slur": "57/69",
+   "ledgerLine": "150/248",
+   "beam": "21/50",
+   "hollowHead": "30/33",
+   "tie": "43/84",
+   "rest": "12/16"
+  }
+ },
+ "third-s1-revB": {
+  "litolff_p2": {
+   "rest": 159,
+   "noteheadBlack": 440,
+   "ledgerLine": 286,
+   "accidental": 34,
+   "beam": 55,
+   "hollowHead": 116,
+   "tie": 44,
+   "slur": 79,
+   "augmentationDot": 7,
+   "flag": 3
+  },
+  "brahms_p0": {
+   "noteheadBlack": 398,
+   "augmentationDot": 139,
+   "ledgerLine": 187,
+   "accidental": 68,
+   "slur": 127,
+   "hollowHead": 79,
+   "tie": 73,
+   "flag": 31,
+   "beam": 57,
+   "timeSig": 37,
+   "rest": 12
+  },
+  "brahms_p0_recall": {
+   "timeSig": "25/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "129/131",
+   "accidental": "39/41",
+   "flag": "28/42",
+   "slur": "61/69",
+   "ledgerLine": "155/248",
+   "beam": "20/50",
+   "hollowHead": "30/33",
+   "tie": "43/84",
+   "rest": "12/16"
+  }
+ },
+ "twothirds-s0-revB": {
+  "litolff_p2": {
+   "rest": 161,
+   "noteheadBlack": 409,
+   "ledgerLine": 244,
+   "accidental": 42,
+   "beam": 46,
+   "tie": 42,
+   "hollowHead": 91,
+   "slur": 76,
+   "augmentationDot": 7,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "accidental": 76,
+   "noteheadBlack": 396,
+   "augmentationDot": 140,
+   "ledgerLine": 195,
+   "hollowHead": 77,
+   "slur": 120,
+   "flag": 23,
+   "beam": 43,
+   "tie": 69,
+   "timeSig": 34,
+   "rest": 12
+  },
+  "brahms_p0_recall": {
+   "timeSig": "25/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "38/41",
+   "flag": "21/42",
+   "slur": "58/69",
+   "ledgerLine": "163/248",
+   "beam": "20/50",
+   "hollowHead": "30/33",
+   "tie": "43/84",
+   "rest": "12/16"
+  }
+ },
+ "twothirds-s1-revB": {
+  "litolff_p2": {
+   "rest": 162,
+   "noteheadBlack": 418,
+   "ledgerLine": 213,
+   "accidental": 45,
+   "beam": 55,
+   "tie": 41,
+   "hollowHead": 89,
+   "slur": 81,
+   "augmentationDot": 9,
+   "flag": 2
+  },
+  "brahms_p0": {
+   "noteheadBlack": 394,
+   "augmentationDot": 140,
+   "ledgerLine": 164,
+   "timeSig": 42,
+   "accidental": 71,
+   "slur": 136,
+   "flag": 32,
+   "beam": 62,
+   "hollowHead": 73,
+   "tie": 60,
+   "rest": 12
+  },
+  "brahms_p0_recall": {
+   "timeSig": "28/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "29/42",
+   "slur": "62/69",
+   "ledgerLine": "139/248",
+   "beam": "23/50",
+   "hollowHead": "29/33",
+   "tie": "37/84",
+   "rest": "12/16"
+  }
+ },
+ "zero-s0-revB": {
+  "litolff_p2": {
+   "rest": 166,
+   "noteheadBlack": 429,
+   "ledgerLine": 292,
+   "accidental": 48,
+   "beam": 41,
+   "tie": 47,
+   "hollowHead": 85,
+   "slur": 80,
+   "augmentationDot": 8,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "noteheadBlack": 398,
+   "augmentationDot": 141,
+   "accidental": 71,
+   "ledgerLine": 196,
+   "hollowHead": 77,
+   "slur": 133,
+   "tie": 75,
+   "flag": 30,
+   "beam": 41,
+   "timeSig": 39,
+   "rest": 13
+  },
+  "brahms_p0_recall": {
+   "timeSig": "25/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "131/131",
+   "accidental": "40/41",
+   "flag": "27/42",
+   "slur": "62/69",
+   "ledgerLine": "160/248",
+   "beam": "20/50",
+   "hollowHead": "30/33",
+   "tie": "45/84",
+   "rest": "13/16"
+  }
+ },
+ "zero-s1-revB": {
+  "litolff_p2": {
+   "rest": 159,
+   "noteheadBlack": 417,
+   "ledgerLine": 289,
+   "accidental": 49,
+   "beam": 39,
+   "tie": 43,
+   "hollowHead": 82,
+   "slur": 83,
+   "augmentationDot": 7,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "accidental": 73,
+   "augmentationDot": 140,
+   "noteheadBlack": 396,
+   "ledgerLine": 198,
+   "hollowHead": 74,
+   "slur": 134,
+   "flag": 32,
+   "beam": 43,
+   "tie": 64,
+   "timeSig": 34,
+   "rest": 12
+  },
+  "brahms_p0_recall": {
+   "timeSig": "25/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "29/42",
+   "slur": "62/69",
+   "ledgerLine": "165/248",
+   "beam": "21/50",
+   "hollowHead": "30/33",
+   "tie": "39/84",
+   "rest": "12/16"
+  }
+ },
+ "all-s0-raw": {
+  "litolff_p2": {
+   "rest": 178,
+   "noteheadBlack": 432,
+   "ledgerLine": 193,
+   "accidental": 48,
+   "beam": 44,
+   "tie": 42,
+   "hollowHead": 98,
+   "slur": 76,
+   "augmentationDot": 8,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "augmentationDot": 140,
+   "noteheadBlack": 402,
+   "accidental": 69,
+   "ledgerLine": 167,
+   "timeSig": 40,
+   "slur": 118,
+   "tie": 70,
+   "flag": 24,
+   "beam": 48,
+   "hollowHead": 73,
+   "rest": 14
+  },
+  "brahms_p0_recall": {
+   "timeSig": "26/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "22/42",
+   "slur": "60/69",
+   "ledgerLine": "144/248",
+   "beam": "21/50",
+   "hollowHead": "30/33",
+   "tie": "44/84",
+   "rest": "13/16"
+  }
+ },
+ "all-s1-raw": {
+  "litolff_p2": {
+   "rest": 165,
+   "noteheadBlack": 418,
+   "ledgerLine": 239,
+   "accidental": 43,
+   "beam": 43,
+   "tie": 41,
+   "hollowHead": 106,
+   "slur": 80,
+   "augmentationDot": 8,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "augmentationDot": 141,
+   "noteheadBlack": 395,
+   "ledgerLine": 181,
+   "timeSig": 40,
+   "accidental": 69,
+   "slur": 131,
+   "flag": 30,
+   "beam": 47,
+   "hollowHead": 75,
+   "tie": 66,
+   "rest": 13
+  },
+  "brahms_p0_recall": {
+   "timeSig": "26/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "130/131",
+   "accidental": "40/41",
+   "flag": "28/42",
+   "slur": "62/69",
+   "ledgerLine": "149/248",
+   "beam": "22/50",
+   "hollowHead": "29/33",
+   "tie": "43/84",
+   "rest": "13/16"
+  }
+ },
+ "zero-s0-raw": {
+  "litolff_p2": {
+   "rest": 166,
+   "noteheadBlack": 425,
+   "ledgerLine": 301,
+   "accidental": 48,
+   "beam": 37,
+   "tie": 43,
+   "hollowHead": 85,
+   "slur": 77,
+   "augmentationDot": 8,
+   "flag": 1
+  },
+  "brahms_p0": {
+   "augmentationDot": 141,
+   "accidental": 71,
+   "noteheadBlack": 397,
+   "ledgerLine": 198,
+   "hollowHead": 77,
+   "slur": 131,
+   "tie": 74,
+   "flag": 27,
+   "beam": 39,
+   "timeSig": 38,
+   "rest": 12
+  },
+  "brahms_p0_recall": {
+   "timeSig": "25/50",
+   "noteheadBlack": "378/378",
+   "augmentationDot": "131/131",
+   "accidental": "40/41",
+   "flag": "25/42",
+   "slur": "62/69",
+   "ledgerLine": "161/248",
+   "beam": "20/50",
+   "hollowHead": "30/33",
+   "tie": "45/84",
+   "rest": "12/16"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+start Mon Dec 14 09:53:31 MST 2026 prod sha 2cb6eb3e00c2e96e arms: all third twothirds zero
+all-s0 rc=0 minutes=14 out=88011094
+third-s0 rc=0 minutes=18 out=88012304
+twothirds-s0 rc=0 minutes=31 out=88014788
+zero-s0 rc=0 minutes=10 out=88011699
+all-s1 rc=0 minutes=9 out=88011094
+third-s1 rc=0 minutes=9 out=88012304
+twothirds-s1 rc=0 minutes=8 out=88014788
+zero-s1 rc=0 minutes=12 out=88011699
+end Mon Dec 14 11:48:13 MST 2026 prod sha 2cb6eb3e00c2e96e (before 2cb6eb3e00c2e96e)
+scored Mon Dec 14 11:57:36 MST 2026
