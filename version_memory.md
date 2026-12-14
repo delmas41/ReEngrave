@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.477 landed: `OMR_METER_LINE_START` + `OMR_METER_CARRY_FROM_A_READ_CHANGE` ON (lane-2.477 78f4f9d1b)
+
+Both flags moved to the deny-list form (on unless 0/false/no/off/empty); `OMR_MOVEMENT_NEEDS_NAMES` stays OFF. Bookkeeping: flag-table rows, one stale `staged/wiring.py` KNOWN_GAPS entry (`Q.MARGIN_LABEL.reader_alias`, now read), two default-pin tests, data-flow regenerated. Gate: fast tier 13129 passed / 2 bookkeeping failures (fixed); after merging the bar-grid landing, 3006 passed in the targeted re-run. check TOTAL 250.
+
 ## 2026-12-14 -- ROADMAP 2.479 + 2.488 landed ON together (lane-2.488 2357bdcd9)
 Bar grid (`OMR_FIRST_BAR_AT_OPENING_RULE`, SHARED extraction) and line-start C clef (`OMR_C_CLEF_BAR_IN_ITS_BOX`, STAGED GATHER) both default ON, deny-list form (0/false/no/off/empty disables). Merge, flag flip, flags-table rows, regenerated `docs/data-flow.md`. Gate: fast tier on the merged tree, 13149 passed, 2 bookkeeping failures (flag-table cell read as unreadable; data-flow stale), both fixed and re-run green. Check TOTAL 251. No new measurement.
 
