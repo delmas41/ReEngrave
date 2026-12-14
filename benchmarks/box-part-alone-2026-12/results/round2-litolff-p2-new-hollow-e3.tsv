@@ -1,0 +1,12 @@
+k	system	staff	cell	class	conf	centre_steps_below_top_line_sp
+0	0	0	7	noteheadHalfOnLine	0.33	0.0
+1	0	8	14	noteheadHalfInSpace	0.27	5.5
+2	0	9	7	noteheadHalfInSpace	0.45	3.5
+3	1	12	10	noteheadHalfInSpace	0.34	0.5
+4	1	12	12	noteheadHalfInSpace	0.35	0.5
+5	1	14	10	noteheadHalfInSpace	0.54	2.5
+6	1	15	11	noteheadHalfInSpace	0.31	1.5
+7	1	15	11	noteheadHalfInSpace	0.31	0.5
+8	1	15	12	noteheadHalfInSpace	0.37	1.5
+9	1	15	12	noteheadHalfInSpace	0.27	1.0
+10	1	21	12	noteheadHalfInSpace	0.59	-2.0
