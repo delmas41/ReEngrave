@@ -1,0 +1,135 @@
+('brahms', 'accidental_only') 3
+('brahms', 'beamed', 'written_R', 'box_local', 'R') 228
+('brahms', 'beamed', 'written_R', 'hole', 'R') 1
+('brahms', 'beamed', 'written_R', 'hole', 'none') 227
+('brahms', 'beamed', 'written_R', 'hole_cut', 'R') 1
+('brahms', 'beamed', 'written_R', 'hole_cut', 'none') 227
+('brahms', 'beamed', 'written_R', 'ink', 'R') 228
+('brahms', 'far') 105
+('brahms', 'single-black', 'written_R', 'box_local', 'R') 138
+('brahms', 'single-black', 'written_R', 'hole', 'W') 22
+('brahms', 'single-black', 'written_R', 'hole', 'none') 116
+('brahms', 'single-black', 'written_R', 'hole_cut', 'W') 22
+('brahms', 'single-black', 'written_R', 'hole_cut', 'none') 116
+('brahms', 'single-black', 'written_R', 'ink', 'R') 138
+('brahms', 'single-hollow', 'written_R', 'box_local', 'R') 7
+('brahms', 'single-hollow', 'written_R', 'hole', 'R') 7
+('brahms', 'single-hollow', 'written_R', 'hole_cut', 'R') 7
+('brahms', 'single-hollow', 'written_R', 'ink', 'R') 4
+('brahms', 'single-hollow', 'written_R', 'ink', 'W') 3
+('brahms', 'stack-lower-black', 'written_R', 'box_local', 'R') 18
+('brahms', 'stack-lower-black', 'written_R', 'hole', 'W') 2
+('brahms', 'stack-lower-black', 'written_R', 'hole', 'none') 16
+('brahms', 'stack-lower-black', 'written_R', 'hole_cut', 'W') 2
+('brahms', 'stack-lower-black', 'written_R', 'hole_cut', 'none') 16
+('brahms', 'stack-lower-black', 'written_R', 'ink', 'R') 3
+('brahms', 'stack-lower-black', 'written_R', 'ink', 'none') 15
+('brahms', 'stack-upper-black', 'written_R', 'box_local', 'R') 13
+('brahms', 'stack-upper-black', 'written_R', 'hole', 'none') 13
+('brahms', 'stack-upper-black', 'written_R', 'hole_cut', 'none') 13
+('brahms', 'stack-upper-black', 'written_R', 'ink', 'R') 1
+('brahms', 'stack-upper-black', 'written_R', 'ink', 'none') 12
+('brahms', 'wrong_by_15') 1
+('brahms', 'wrong_by_2') 3
+('brahms', 'wrong_by_3') 1
+('brahms', 'wrong_by_4') 1
+('litolff', 'accidental_only') 22
+('litolff', 'beamed', 'written_R', 'box_local', 'R') 234
+('litolff', 'beamed', 'written_R', 'hole', 'R') 3
+('litolff', 'beamed', 'written_R', 'hole', 'W') 14
+('litolff', 'beamed', 'written_R', 'hole', 'none') 217
+('litolff', 'beamed', 'written_R', 'hole_cut', 'R') 3
+('litolff', 'beamed', 'written_R', 'hole_cut', 'W') 14
+('litolff', 'beamed', 'written_R', 'hole_cut', 'none') 217
+('litolff', 'beamed', 'written_R', 'ink', 'R') 142
+('litolff', 'beamed', 'written_R', 'ink', 'none') 92
+('litolff', 'beamed', 'written_W', 'box_local', 'W') 3
+('litolff', 'beamed', 'written_W', 'hole', 'none') 3
+('litolff', 'beamed', 'written_W', 'hole_cut', 'none') 3
+('litolff', 'beamed', 'written_W', 'ink', 'W') 2
+('litolff', 'beamed', 'written_W', 'ink', 'none') 1
+('litolff', 'far') 168
+('litolff', 'single-black', 'written_R', 'box_local', 'R') 133
+('litolff', 'single-black', 'written_R', 'hole', 'R') 1
+('litolff', 'single-black', 'written_R', 'hole', 'W') 3
+('litolff', 'single-black', 'written_R', 'hole', 'none') 129
+('litolff', 'single-black', 'written_R', 'hole_cut', 'W') 4
+('litolff', 'single-black', 'written_R', 'hole_cut', 'none') 129
+('litolff', 'single-black', 'written_R', 'ink', 'R') 77
+('litolff', 'single-black', 'written_R', 'ink', 'none') 56
+('litolff', 'single-black', 'written_W', 'box_local', 'W') 2
+('litolff', 'single-black', 'written_W', 'hole', 'none') 2
+('litolff', 'single-black', 'written_W', 'hole_cut', 'none') 2
+('litolff', 'single-black', 'written_W', 'ink', 'R') 2
+('litolff', 'single-hollow', 'written_R', 'box_local', 'R') 113
+('litolff', 'single-hollow', 'written_R', 'box_local', 'W') 4
+('litolff', 'single-hollow', 'written_R', 'hole', 'R') 110
+('litolff', 'single-hollow', 'written_R', 'hole', 'W') 7
+('litolff', 'single-hollow', 'written_R', 'hole_cut', 'R') 115
+('litolff', 'single-hollow', 'written_R', 'hole_cut', 'W') 2
+('litolff', 'single-hollow', 'written_R', 'ink', 'R') 17
+('litolff', 'single-hollow', 'written_R', 'ink', 'W') 38
+('litolff', 'single-hollow', 'written_R', 'ink', 'none') 62
+('litolff', 'single-hollow', 'written_W', 'box_local', 'W') 8
+('litolff', 'single-hollow', 'written_W', 'hole', 'R') 1
+('litolff', 'single-hollow', 'written_W', 'hole', 'W') 7
+('litolff', 'single-hollow', 'written_W', 'hole_cut', 'R') 3
+('litolff', 'single-hollow', 'written_W', 'hole_cut', 'W') 5
+('litolff', 'single-hollow', 'written_W', 'ink', 'W') 4
+('litolff', 'single-hollow', 'written_W', 'ink', 'none') 4
+('litolff', 'stack-lower-black', 'written_R', 'box_local', 'R') 40
+('litolff', 'stack-lower-black', 'written_R', 'hole', 'none') 40
+('litolff', 'stack-lower-black', 'written_R', 'hole_cut', 'none') 40
+('litolff', 'stack-lower-black', 'written_R', 'ink', 'R') 8
+('litolff', 'stack-lower-black', 'written_R', 'ink', 'none') 32
+('litolff', 'stack-lower-hollow', 'written_R', 'box_local', 'R') 47
+('litolff', 'stack-lower-hollow', 'written_R', 'box_local', 'W') 1
+('litolff', 'stack-lower-hollow', 'written_R', 'hole', 'R') 40
+('litolff', 'stack-lower-hollow', 'written_R', 'hole', 'W') 7
+('litolff', 'stack-lower-hollow', 'written_R', 'hole', 'none') 1
+('litolff', 'stack-lower-hollow', 'written_R', 'hole_cut', 'R') 44
+('litolff', 'stack-lower-hollow', 'written_R', 'hole_cut', 'W') 3
+('litolff', 'stack-lower-hollow', 'written_R', 'hole_cut', 'none') 1
+('litolff', 'stack-lower-hollow', 'written_R', 'ink', 'R') 5
+('litolff', 'stack-lower-hollow', 'written_R', 'ink', 'W') 31
+('litolff', 'stack-lower-hollow', 'written_R', 'ink', 'none') 12
+('litolff', 'stack-lower-hollow', 'written_W', 'box_local', 'W') 1
+('litolff', 'stack-lower-hollow', 'written_W', 'hole', 'W') 1
+('litolff', 'stack-lower-hollow', 'written_W', 'hole_cut', 'R') 1
+('litolff', 'stack-lower-hollow', 'written_W', 'ink', 'W') 1
+('litolff', 'stack-upper-black', 'written_R', 'box_local', 'R') 42
+('litolff', 'stack-upper-black', 'written_R', 'hole', 'W') 2
+('litolff', 'stack-upper-black', 'written_R', 'hole', 'none') 40
+('litolff', 'stack-upper-black', 'written_R', 'hole_cut', 'W') 2
+('litolff', 'stack-upper-black', 'written_R', 'hole_cut', 'none') 40
+('litolff', 'stack-upper-black', 'written_R', 'ink', 'R') 9
+('litolff', 'stack-upper-black', 'written_R', 'ink', 'none') 33
+('litolff', 'stack-upper-black', 'written_W', 'box_local', 'W') 2
+('litolff', 'stack-upper-black', 'written_W', 'hole', 'none') 2
+('litolff', 'stack-upper-black', 'written_W', 'hole_cut', 'none') 2
+('litolff', 'stack-upper-black', 'written_W', 'ink', 'R') 1
+('litolff', 'stack-upper-black', 'written_W', 'ink', 'none') 1
+('litolff', 'stack-upper-hollow', 'written_R', 'box_local', 'R') 29
+('litolff', 'stack-upper-hollow', 'written_R', 'box_local', 'W') 6
+('litolff', 'stack-upper-hollow', 'written_R', 'hole', 'R') 28
+('litolff', 'stack-upper-hollow', 'written_R', 'hole', 'W') 1
+('litolff', 'stack-upper-hollow', 'written_R', 'hole', 'none') 6
+('litolff', 'stack-upper-hollow', 'written_R', 'hole_cut', 'R') 29
+('litolff', 'stack-upper-hollow', 'written_R', 'hole_cut', 'none') 6
+('litolff', 'stack-upper-hollow', 'written_R', 'ink', 'R') 2
+('litolff', 'stack-upper-hollow', 'written_R', 'ink', 'W') 29
+('litolff', 'stack-upper-hollow', 'written_R', 'ink', 'none') 4
+('litolff', 'stack-upper-hollow', 'written_W', 'box_local', 'R') 1
+('litolff', 'stack-upper-hollow', 'written_W', 'box_local', 'W') 8
+('litolff', 'stack-upper-hollow', 'written_W', 'hole', 'R') 1
+('litolff', 'stack-upper-hollow', 'written_W', 'hole', 'W') 4
+('litolff', 'stack-upper-hollow', 'written_W', 'hole', 'none') 4
+('litolff', 'stack-upper-hollow', 'written_W', 'hole_cut', 'R') 5
+('litolff', 'stack-upper-hollow', 'written_W', 'hole_cut', 'none') 4
+('litolff', 'stack-upper-hollow', 'written_W', 'ink', 'R') 2
+('litolff', 'stack-upper-hollow', 'written_W', 'ink', 'W') 6
+('litolff', 'stack-upper-hollow', 'written_W', 'ink', 'none') 1
+('litolff', 'wrong_by_2') 3
+('litolff', 'wrong_by_3') 3
+('litolff', 'wrong_by_5') 2
+('litolff', 'wrong_by_7') 1

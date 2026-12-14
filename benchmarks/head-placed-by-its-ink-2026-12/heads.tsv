@@ -1,0 +1,1079 @@
+plate	page	where	beat	written	sean	rg	kind	record_pos	sean_step	hole_cut	ink_rows
+litolff	2	Flutes bar 23	beat 0 F5	F5	F5	glyph/2/0/0/6/4	single-hollow	-0.42	0	0.06	
+litolff	2	Flutes bar 24	beat 0 F5	F5	F5	glyph/2/0/0/7/4	single-hollow	-0.44	0	0.01	-0.99
+litolff	2	Oboes bar 18	beat 0.5 D5	D5	D5	glyph/2/0/1/1/6	stack-lower-black	2.08	2		2.16
+litolff	2	Oboes bar 18	beat 0.5 G5	G5	G5	glyph/2/0/1/1/2	stack-upper-black	-1.12	-1		-0.95
+litolff	2	Oboes bar 18	beat 1 D5	D5	D5	glyph/2/0/1/1/7	stack-lower-black	2.10	2		
+litolff	2	Oboes bar 18	beat 1 G5	F5	G5	glyph/2/0/1/1/4	stack-upper-black	-0.06	-1		
+litolff	2	Oboes bar 19	beat 0 C5	C5	C5	glyph/2/0/1/2/5	stack-lower-black	3.14	3		
+litolff	2	Oboes bar 19	beat 0 Eb5	Eb5	Eb5	glyph/2/0/1/2/2	stack-upper-black	1.10	1		
+litolff	2	Oboes bar 20	beat 0 C5	C5	C5	glyph/2/0/1/3/5	stack-lower-black	3.16	3		3.11
+litolff	2	Oboes bar 20	beat 0 F#5	F#5	F#5	glyph/2/0/1/3/0	stack-upper-black	0.04	0		-0.01
+litolff	2	Oboes bar 21	beat 0 G5	G5	G5	glyph/2/0/1/4/0	stack-upper-hollow	-1.36	-1		
+litolff	2	Oboes bar 23	beat 0 F5	F5	F5	glyph/2/0/1/6/1	single-hollow	0.18	0	-0.06	
+litolff	2	Oboes bar 24	beat 0 F5	F5	F5	glyph/2/0/1/7/4	single-hollow	-0.12	0	0.06	
+litolff	2	Oboes bar 32	beat 0.5 G5	F5	G5	glyph/2/0/1/15/1	beamed	-0.08	-1		-0.01
+litolff	2	Oboes bar 32	beat 1 G5	F5	G5	glyph/2/0/1/15/5	beamed	0.00	-1		0.06
+litolff	2	Oboes bar 32	beat 1.5 G5	F5	G5	glyph/2/0/1/15/7	beamed	0.16	-1		
+litolff	2	Oboes bar 33	beat 0 Eb5	Eb5	Eb5	glyph/2/0/1/16/5	single-black	1.00	1		
+litolff	2	Clarinets bar 18	beat 1.5 E4	E4	E4	glyph/2/0/2/1/1	stack-lower-black	8.02	8		8.07
+litolff	2	Clarinets bar 18	beat 1.5 A4	A4	A4	glyph/2/0/2/1/15	stack-upper-black	4.96	5		
+litolff	2	Clarinets bar 19	beat 0 F4	F4	F4	glyph/2/0/2/2/4	single-black	7.42	7		
+litolff	2	Clarinets bar 20	beat 0 D4	D4	D4	glyph/2/0/2/3/0	stack-lower-black	9.24	9		
+litolff	2	Clarinets bar 20	beat 0 G#4	G#4	G#4	glyph/2/0/2/3/2	stack-upper-black	5.96	6		6.03
+litolff	2	Clarinets bar 21	beat 0 E4	E4	E4	glyph/2/0/2/4/3	stack-upper-black	7.86	8	9.01	
+litolff	2	Clarinets bar 22	beat 0.5 Bb4	Bb4	Bb4	glyph/2/0/2/5/7	beamed	4.02	4		4.07
+litolff	2	Clarinets bar 22	beat 1 Bb4	Bb4	Bb4	glyph/2/0/2/5/3	beamed	4.00	4		4.01
+litolff	2	Clarinets bar 22	beat 1.5 Bb4	Bb4	Bb4	glyph/2/0/2/5/2	beamed	3.92	4		4.01
+litolff	2	Clarinets bar 23	beat 0 G4	G4	G4	glyph/2/0/2/6/8	single-hollow	5.82	6	5.91	
+litolff	2	Clarinets bar 24	beat 0 G4	G4	G4	glyph/2/0/2/7/2	single-hollow	5.92	6	6.03	
+litolff	2	Clarinets bar 32	beat 0.5 E5	E5	E5	glyph/2/0/2/15/6	beamed	0.98	1		0.95
+litolff	2	Clarinets bar 33	beat 0 D5	D5	D5	glyph/2/0/2/16/2	single-black	1.98	2		2.02
+litolff	2	Bassoons bar 18	beat 0 B3	B3	B3	glyph/2/0/3/1/0	beamed	-1.12	-1	0.00	
+litolff	2	Bassoons bar 18	beat 0.5 B3	B3	B3	glyph/2/0/3/1/2	beamed	-1.10	-1		-0.95
+litolff	2	Bassoons bar 18	beat 1 B3	B3	B3	glyph/2/0/3/1/3	beamed	-0.88	-1		-0.82
+litolff	2	Bassoons bar 18	beat 1.5 B3	B3	B3	glyph/2/0/3/1/7	beamed	-1.16	-1		-0.88
+litolff	2	Bassoons bar 20	beat 0 Ab2	Ab2	Ab2	glyph/2/0/3/3/2	single-black	7.04	7		7.05
+litolff	2	Bassoons bar 21	beat 0 G2	G2	G2	glyph/2/0/3/4/0	single-black	8.08	8		
+litolff	2	Bassoons bar 22	beat 0.5 Ab2	Ab2	Ab2	glyph/2/0/3/5/7	beamed	7.14	7		7.18
+litolff	2	Bassoons bar 22	beat 1 Ab2	Ab2	Ab2	glyph/2/0/3/5/4	beamed	7.22	7		7.05
+litolff	2	Bassoons bar 22	beat 1.5 Ab2	Ab2	Ab2	glyph/2/0/3/5/6	beamed	7.28	7		
+litolff	2	Bassoons bar 23	beat 0 F2	F2	F2	glyph/2/0/3/6/1	single-hollow	9.22	9	9.27	
+litolff	2	Horns bar 18	beat 0.5 E5	E5	E5	glyph/2/0/4/1/2	beamed	1.08	1		
+litolff	2	Horns bar 18	beat 1 E5	E5	E5	glyph/2/0/4/1/12	beamed	1.10	1		1.08
+litolff	2	Horns bar 18	beat 1.5 E5	E5	E5	glyph/2/0/4/1/5	beamed	1.06	1		1.08
+litolff	2	Horns bar 19	beat 0 E5	E5	E5	glyph/2/0/4/2/1	single-black	1.02	1		1.08
+litolff	2	Horns bar 20	beat 0 C5	C5	C5	glyph/2/0/4/3/2	single-black	3.00	3		
+litolff	2	Horns bar 21	beat 0 E4	E4	E4	glyph/2/0/4/4/1	single-black	8.04	8		8.06
+litolff	2	Horns bar 21	beat 0 E5	E5	E5	glyph/2/0/4/4/8	single-black	0.94	1		0.95
+litolff	2	Horns bar 22	beat 0.5 F5	F5	F5	glyph/2/0/4/5/2	beamed	-0.08	0	2.00	
+litolff	2	Horns bar 22	beat 1 F5	F5	F5	glyph/2/0/4/5/6	beamed	-0.08	0		-0.01
+litolff	2	Horns bar 22	beat 1.5 F5	F5	F5	glyph/2/0/4/5/3	beamed	-0.08	0		-0.07
+litolff	2	Horns bar 23	beat 0 D5	C5	D5	glyph/2/0/4/6/6	single-hollow	2.68	2	2.00	3.56
+litolff	2	Horns bar 24	beat 0 D5	D5	D5	glyph/2/0/4/7/5	single-hollow	1.98	2	2.16	
+litolff	2	Horns bar 32	beat 0.5 E4	E4	E4	glyph/2/0/4/15/0	beamed	8.16	8		8.20
+litolff	2	Horns bar 32	beat 1 E4	E4	E4	glyph/2/0/4/15/3	beamed	8.22	8	7.12	
+litolff	2	Horns bar 32	beat 1.5 E4	E4	E4	glyph/2/0/4/15/2	beamed	8.20	8		
+litolff	2	Horns bar 33	beat 0 E4	E4	E4	glyph/2/0/4/16/0	single-black	8.10	8		8.20
+litolff	2	Horns bar 33	beat 0 E5	E5	E5	glyph/2/0/4/16/4	single-black	1.02	1		
+litolff	2	Trumpets bar 18	beat 0.5 G4	G4	G4	glyph/2/0/5/1/1	single-black	6.16	6	8.00	
+litolff	2	Trumpets bar 18	beat 1 G4	G4	G4	glyph/2/0/5/1/4	single-black	6.00	6		6.03
+litolff	2	Trumpets bar 18	beat 1.5 G4	G4	G4	glyph/2/0/5/1/2	single-black	6.10	6	8.00	
+litolff	2	Trumpets bar 19	beat 0 C5	C5	C5	glyph/2/0/5/2/2	single-black	3.06	3		3.11
+litolff	2	Trumpets bar 20	beat 0 C5	C5	C5	glyph/2/0/5/3/5	single-black	3.08	3		2.98
+litolff	2	Trumpets bar 21	beat 0 G4	G4	G4	glyph/2/0/5/4/4	single-black	5.98	6		6.09
+litolff	2	Timpani bar 18	beat 0.5 G2	G2	G2	glyph/2/0/6/1/1	beamed	8.00	8		8.06
+litolff	2	Timpani bar 18	beat 1 G2	G2	G2	glyph/2/0/6/1/0	beamed	8.08	8		8.06
+litolff	2	Timpani bar 18	beat 1.5 G2	G2	G2	glyph/2/0/6/1/2	beamed	7.98	8		8.06
+litolff	2	Timpani bar 19	beat 0 C3	C3	C3	glyph/2/0/6/2/3	single-black	5.02	5		5.00
+litolff	2	Timpani bar 20	beat 0 C3	C3	C3	glyph/2/0/6/3/3	single-black	5.02	5		
+litolff	2	Timpani bar 21	beat 0 G2	G2	G2	glyph/2/0/6/4/2	single-black	8.04	8		8.05
+litolff	2	Violin I bar 17	beat 0 Eb5	Eb5	Eb5	glyph/2/0/7/0/4	single-hollow	0.82	1	1.05	
+litolff	2	Violin I bar 18	beat 0 D5	D5	D5	glyph/2/0/7/1/5	beamed	1.98	2	3.18	
+litolff	2	Violin I bar 18	beat 0.5 G5	G5	G5	glyph/2/0/7/1/3	beamed	-1.00	-1		-0.95
+litolff	2	Violin I bar 18	beat 1 G5	G5	G5	glyph/2/0/7/1/1	beamed	-1.08	-1		
+litolff	2	Violin I bar 18	beat 1.5 F5	F5	F5	glyph/2/0/7/1/4	beamed	0.00	0		0.05
+litolff	2	Violin I bar 19	beat 0 Eb5	Eb5	Eb5	glyph/2/0/7/2/2	single-black	1.22	1		1.19
+litolff	2	Violin I bar 20	beat 0 F#4	F#4	F#4	glyph/2/0/7/3/1	single-black	7.16	7		7.06
+litolff	2	Violin I bar 21	beat 0 G5	G5	G5	glyph/2/0/7/4/8	single-hollow	-1.36	-1	-1.12	-1.94
+litolff	2	Violin I bar 21	beat 0 D4	D4	D4	glyph/2/0/7/4/3	stack-upper-black	9.22	9		
+litolff	2	Violin I bar 21	beat 0 B4	B4	B4	glyph/2/0/7/4/2	single-black	4.04	4		4.06
+litolff	2	Violin I bar 22	beat 0.5 Ab4	Ab4	Ab4	glyph/2/0/7/5/9	beamed	5.32	5		
+litolff	2	Violin I bar 22	beat 1 Ab4	Ab4	Ab4	glyph/2/0/7/5/10	beamed	4.92	5		4.93
+litolff	2	Violin I bar 22	beat 1.5 Ab4	Ab4	Ab4	glyph/2/0/7/5/8	beamed	4.70	5		4.93
+litolff	2	Violin I bar 23	beat 0 F4	F4	F4	glyph/2/0/7/6/1	single-hollow	7.18	7	7.07	
+litolff	2	Violin I bar 24	beat 0 F4	F4	F4	glyph/2/0/7/7/1	single-hollow	6.76	7	7.07	6.13
+litolff	2	Violin I bar 25	beat 0.5 Ab4	Ab4	Ab4	glyph/2/0/7/8/6	beamed	5.06	5		5.13
+litolff	2	Violin I bar 25	beat 1 Ab4	Ab4	Ab4	glyph/2/0/7/8/3	beamed	5.04	5		5.07
+litolff	2	Violin I bar 25	beat 1.5 Ab4	Ab4	Ab4	glyph/2/0/7/8/1	beamed	5.12	5		
+litolff	2	Violin I bar 26	beat 0 F4	F4	F4	glyph/2/0/7/9/1	single-hollow	7.26	7	7.19	7.62
+litolff	2	Violin I bar 28	beat 0 F4	F4	F4	glyph/2/0/7/11/2	single-hollow	7.04	7	6.93	7.50
+litolff	2	Violin I bar 29	beat 0 Eb4	Eb4	Eb4	glyph/2/0/7/12/2	beamed	8.18	8		
+litolff	2	Violin I bar 29	beat 0.5 Ab4	Ab4	Ab4	glyph/2/0/7/12/1	beamed	5.18	5		5.18
+litolff	2	Violin I bar 29	beat 1 Ab4	Ab4	Ab4	glyph/2/0/7/12/0	beamed	5.14	5		5.18
+litolff	2	Violin I bar 29	beat 1.5 Ab4	Ab4	Ab4	glyph/2/0/7/12/3	beamed	5.08	5		5.05
+litolff	2	Violin I bar 30	beat 0 F4	F4	F4	glyph/2/0/7/13/5	single-hollow	6.68	7	7.05	
+litolff	2	Violin I bar 31	beat 0 F4	F4	F4	glyph/2/0/7/14/3	single-hollow	6.90	7	7.05	
+litolff	2	Violin I bar 32	beat 0 F4	F4	F4	glyph/2/0/7/15/0	single-hollow	7.20	7	7.00	7.62
+litolff	2	Violin I bar 33	beat 0 Eb4	Eb4	Eb4	glyph/2/0/7/16/0	beamed	8.00	8		
+litolff	2	Violin I bar 33	beat 0.5 G4	G4	G4	glyph/2/0/7/16/2	beamed	6.04	6		6.06
+litolff	2	Violin I bar 33	beat 1 C5	C5	C5	glyph/2/0/7/16/8	beamed	3.04	3		3.06
+litolff	2	Violin I bar 33	beat 1.5 C5	C5	C5	glyph/2/0/7/16/3	beamed	3.24	3		
+litolff	2	Violin II bar 17	beat 0 G4	G4	G4	glyph/2/0/8/0/3	beamed	6.20	6		6.06
+litolff	2	Violin II bar 17	beat 0.5 Eb4	Eb4	Eb4	glyph/2/0/8/0/2	beamed	8.04	8		8.06
+litolff	2	Violin II bar 17	beat 1 Eb4	Eb4	Eb4	glyph/2/0/8/0/1	beamed	7.96	8		8.06
+litolff	2	Violin II bar 17	beat 1.5 F4	F4	F4	glyph/2/0/8/0/5	beamed	6.90	7		
+litolff	2	Violin II bar 18	beat 0 G4	G4	G4	glyph/2/0/8/1/0	beamed	6.06	6		
+litolff	2	Violin II bar 18	beat 0.5 D5	D5	D5	glyph/2/0/8/1/2	beamed	2.02	2		
+litolff	2	Violin II bar 18	beat 1 D5	D5	D5	glyph/2/0/8/1/3	beamed	2.04	2		
+litolff	2	Violin II bar 18	beat 1.5 G4	G4	G4	glyph/2/0/8/1/1	beamed	6.00	6		
+litolff	2	Violin II bar 19	beat 0 G4	G4	G4	glyph/2/0/8/2/3	stack-upper-black	6.04	6		6.12
+litolff	2	Violin II bar 19	beat 0 Eb5	F5	Eb5	glyph/2/0/8/2/15	single-black	0.14	1		1.06
+litolff	2	Violin II bar 20	beat 0 F#4	E#4	F#4	glyph/2/0/8/3/3	stack-upper-black	7.76	7		7.06
+litolff	2	Violin II bar 21	beat 0 D4	D4	D4	glyph/2/0/8/4/8	stack-upper-black	9.22	9		
+litolff	2	Violin II bar 22	beat 0.5 Ab4	Ab4	Ab4	glyph/2/0/8/5/5	beamed	5.12	5		5.07
+litolff	2	Violin II bar 22	beat 1 Ab4	Ab4	Ab4	glyph/2/0/8/5/3	beamed	5.04	5		5.01
+litolff	2	Violin II bar 22	beat 1.5 Ab4	Ab4	Ab4	glyph/2/0/8/5/6	beamed	5.02	5		
+litolff	2	Violin II bar 23	beat 0 F4	F4	F4	glyph/2/0/8/6/6	single-hollow	7.10	7	6.95	7.45
+litolff	2	Violin II bar 24	beat 0 F4	F4	F4	glyph/2/0/8/7/11	single-hollow	6.74	7	7.13	
+litolff	2	Violin II bar 26	beat 0.5 D4	D4	D4	glyph/2/0/8/9/1	beamed	9.04	9		8.94
+litolff	2	Violin II bar 26	beat 1 D4	D4	D4	glyph/2/0/8/9/2	beamed	9.02	9		8.94
+litolff	2	Violin II bar 26	beat 1.5 D4	D4	D4	glyph/2/0/8/9/0	beamed	9.02	9		8.94
+litolff	2	Violin II bar 30	beat 0.5 D4	D4	D4	glyph/2/0/8/13/2	beamed	9.00	9		
+litolff	2	Violin II bar 30	beat 1 D4	D4	D4	glyph/2/0/8/13/1	beamed	9.02	9		
+litolff	2	Violin II bar 30	beat 1.5 D4	D4	D4	glyph/2/0/8/13/0	beamed	9.04	9		
+litolff	2	Violin II bar 33	beat 0.5 G4	G4	G4	glyph/2/0/8/16/1	beamed	6.04	6		6.06
+litolff	2	Violin II bar 33	beat 1 G4	G4	G4	glyph/2/0/8/16/0	beamed	6.12	6		6.06
+litolff	2	Violin II bar 33	beat 1.5 Eb4	Eb4	Eb4	glyph/2/0/8/16/3	beamed	8.12	8		
+litolff	2	Viola bar 17	beat 0 G4	G4	G4	glyph/2/0/9/0/0	beamed	0.12	0		
+litolff	2	Viola bar 17	beat 0.5 Eb4	Eb4	Eb4	glyph/2/0/9/0/1	beamed	2.14	2	3.19	
+litolff	2	Viola bar 17	beat 1 Eb4	Eb4	Eb4	glyph/2/0/9/0/2	beamed	2.16	2		
+litolff	2	Viola bar 17	beat 1.5 F4	F4	F4	glyph/2/0/9/0/8	beamed	1.10	1		
+litolff	2	Viola bar 18	beat 0 G4	G4	G4	glyph/2/0/9/1/0	single-black	0.12	0		
+litolff	2	Viola bar 19	beat 0 Eb4	Eb4	Eb4	glyph/2/0/9/2/0	single-black	2.02	2		2.07
+litolff	2	Viola bar 20	beat 0 Ab3	Ab3	Ab3	glyph/2/0/9/3/0	single-black	6.04	6		6.06
+litolff	2	Viola bar 21	beat 0 G3	G3	G3	glyph/2/0/9/4/5	single-black	7.44	7		
+litolff	2	Viola bar 22	beat 0.5 Ab3	Ab3	Ab3	glyph/2/0/9/5/2	beamed	6.02	6		5.93
+litolff	2	Viola bar 22	beat 1 Ab3	Ab3	Ab3	glyph/2/0/9/5/1	beamed	5.98	6		
+litolff	2	Viola bar 22	beat 1.5 Ab3	Ab3	Ab3	glyph/2/0/9/5/0	beamed	5.90	6		5.93
+litolff	2	Viola bar 23	beat 0 F3	F3	F3	glyph/2/0/9/6/2	single-hollow	8.28	8	7.88	
+litolff	2	Viola bar 24	beat 0 F3	F3	F3	glyph/2/0/9/7/1	single-hollow	7.78	8	7.82	
+litolff	2	Viola bar 27	beat 0.5 Ab3	Ab3	Ab3	glyph/2/0/9/10/3	beamed	6.04	6		6.06
+litolff	2	Viola bar 27	beat 1 Ab3	Ab3	Ab3	glyph/2/0/9/10/2	beamed	6.00	6		6.06
+litolff	2	Viola bar 27	beat 1.5 Ab3	Ab3	Ab3	glyph/2/0/9/10/0	beamed	5.98	6		6.06
+litolff	2	Viola bar 28	beat 0 G3	G3	G3	glyph/2/0/9/11/4	single-hollow	6.84	7	6.93	
+litolff	2	Viola bar 29	beat 0 G3	G3	G3	glyph/2/0/9/12/1	single-black	7.10	7		7.06
+litolff	2	Viola bar 31	beat 0.5 Ab3	Ab3	Ab3	glyph/2/0/9/14/4	beamed	6.00	6		6.05
+litolff	2	Viola bar 31	beat 1 Ab3	Ab3	Ab3	glyph/2/0/9/14/2	beamed	6.06	6		6.12
+litolff	2	Viola bar 31	beat 1.5 Ab3	Ab3	Ab3	glyph/2/0/9/14/1	beamed	6.12	6	4.99	6.05
+litolff	2	Viola bar 32	beat 0 G3	G3	G3	glyph/2/0/9/15/3	single-hollow	7.12	7	6.94	
+litolff	2	Viola bar 33	beat 0 G3	G3	G3	glyph/2/0/9/16/4	beamed	6.88	7		
+litolff	2	Viola bar 33	beat 0.5 Eb4	Eb4	Eb4	glyph/2/0/9/16/1	beamed	1.94	2		1.94
+litolff	2	Viola bar 33	beat 1 Eb4	Eb4	Eb4	glyph/2/0/9/16/2	beamed	2.02	2		2.07
+litolff	2	Viola bar 33	beat 1.5 C4	C4	C4	glyph/2/0/9/16/0	beamed	4.04	4		4.07
+litolff	2	Cello & Bass bar 18	beat 0 B3	B3	B3	glyph/2/0/10/1/0	beamed	-1.06	-1		
+litolff	2	Cello & Bass bar 18	beat 0.5 B3	B3	B3	glyph/2/0/10/1/7	single-black	-1.12	-1		
+litolff	2	Cello & Bass bar 18	beat 1 B3	B3	B3	glyph/2/0/10/1/8	single-black	-1.08	-1		-0.96
+litolff	2	Cello & Bass bar 18	beat 1.5 B3	B3	B3	glyph/2/0/10/1/6	single-black	-1.16	-1		
+litolff	2	Cello & Bass bar 20	beat 0 Ab2	Ab2	Ab2	glyph/2/0/10/3/1	single-black	7.26	7		
+litolff	2	Cello & Bass bar 21	beat 0 G2	G2	G2	glyph/2/0/10/4/1	single-black	8.14	8		8.20
+litolff	2	Cello & Bass bar 22	beat 0.5 Ab2	Ab2	Ab2	glyph/2/0/10/5/5	beamed	7.10	7		7.05
+litolff	2	Cello & Bass bar 22	beat 1 Ab2	Ab2	Ab2	glyph/2/0/10/5/9	beamed	7.10	7		
+litolff	2	Cello & Bass bar 22	beat 1.5 Ab2	Ab2	Ab2	glyph/2/0/10/5/10	beamed	7.26	7		
+litolff	2	Cello & Bass bar 23	beat 0 F2	F2	F2	glyph/2/0/10/6/2	single-hollow	9.22	9	9.33	
+litolff	2	Cello & Bass bar 24	beat 0 F2	F2	F2	glyph/2/0/10/7/2	single-hollow	9.30	9	9.33	8.44
+litolff	2	Cello & Bass bar 28	beat 0.5 G2	G2	G2	glyph/2/0/10/11/0	beamed	8.18	8		8.19
+litolff	2	Cello & Bass bar 28	beat 1 G2	G2	G2	glyph/2/0/10/11/3	beamed	8.14	8		8.19
+litolff	2	Cello & Bass bar 28	beat 1.5 G2	G2	G2	glyph/2/0/10/11/2	beamed	8.12	8		8.19
+litolff	2	Cello & Bass bar 29	beat 0 C3	C3	C3	glyph/2/0/10/12/1	single-black	5.12	5		
+litolff	2	Cello & Bass bar 32	beat 0.5 G2	G2	G2	glyph/2/0/10/15/2	beamed	8.08	8		8.18
+litolff	2	Cello & Bass bar 32	beat 1 G2	G2	G2	glyph/2/0/10/15/1	beamed	8.12	8	7.04	8.18
+litolff	2	Cello & Bass bar 32	beat 1.5 G2	G2	G2	glyph/2/0/10/15/0	beamed	8.16	8		
+litolff	2	Cello & Bass bar 33	beat 0 C3	C3	C3	glyph/2/0/10/16/1	single-black	5.00	5		5.02
+litolff	2	Oboes bar 36	beat 0 Eb5	Eb5	Eb5	glyph/2/1/1/2/6	stack-lower-hollow	1.00	1	1.01	
+litolff	2	Oboes bar 36	beat 0 G5	G5	G5	glyph/2/1/1/2/2	stack-upper-hollow	-1.40	-1	-1.12	-1.93
+litolff	2	Oboes bar 37	beat 0 Eb5	Eb5	Eb5	glyph/2/1/1/3/2	stack-lower-black	1.26	1		
+litolff	2	Oboes bar 37	beat 0 G5	G5	G5	glyph/2/1/1/3/0	stack-upper-black	-0.88	-1		
+litolff	2	Oboes bar 38	beat 0 F5	F5	F5	glyph/2/1/1/4/3	stack-lower-black	0.22	0		
+litolff	2	Oboes bar 39	beat 0 E5	E5	E5	glyph/2/1/1/5/6	stack-lower-black	1.08	1		
+litolff	2	Oboes bar 39	beat 0 G5	G5	G5	glyph/2/1/1/5/1	stack-upper-black	-0.98	-1		
+litolff	2	Oboes bar 40	beat 0 F5	F5	F5	glyph/2/1/1/6/3	stack-lower-black	0.18	0		
+litolff	2	Oboes bar 42	beat 0 F5	F5	F5	glyph/2/1/1/8/2	stack-lower-black	0.20	0		
+litolff	2	Oboes bar 43	beat 0 F5	F5	F5	glyph/2/1/1/9/5	stack-lower-black	0.30	0		
+litolff	2	Oboes bar 44	beat 0 Eb5	Eb5	Eb5	glyph/2/1/1/10/4	stack-lower-hollow	1.12	1	1.12	1.74
+litolff	2	Oboes bar 44	beat 0 G5	G5	G5	glyph/2/1/1/10/3	stack-upper-hollow	-1.36	-1		-1.82
+litolff	2	Oboes bar 46	beat 0 Eb5	Eb5	Eb5	glyph/2/1/1/12/5	stack-lower-hollow	1.00	1	1.12	1.80
+litolff	2	Oboes bar 46	beat 0 G5	G5	G5	glyph/2/1/1/12/4	stack-upper-hollow	-1.10	-1	-1.07	-0.13
+litolff	2	Oboes bar 47	beat 0 Eb5	Eb5	Eb5	glyph/2/1/1/13/3	stack-lower-hollow	0.74	1	1.06	-0.13
+litolff	2	Oboes bar 47	beat 0 G5	G5	G5	glyph/2/1/1/13/1	stack-upper-hollow	-1.17	-1	-1.13	-2.13
+litolff	2	Oboes bar 48	beat 0 F5	G5	F5	glyph/2/1/1/14/3	single-hollow	-0.68	0	0.69	
+litolff	2	Clarinets bar 38	beat 0 G4	G4	G4	glyph/2/1/2/4/0	stack-lower-black	6.12	6		
+litolff	2	Clarinets bar 38	beat 0 Bb4	Bb4	Bb4	glyph/2/1/2/4/5	stack-upper-black	4.02	4		
+litolff	2	Clarinets bar 39	beat 0 F#4	F#4	F#4	glyph/2/1/2/5/6	stack-lower-black	7.18	7		
+litolff	2	Clarinets bar 39	beat 0 A4	A4	A4	glyph/2/1/2/5/8	stack-upper-black	5.10	5		
+litolff	2	Clarinets bar 40	beat 0 G4	G4	G4	glyph/2/1/2/6/3	stack-lower-black	6.02	6		
+litolff	2	Clarinets bar 40	beat 0 Bb4	Bb4	Bb4	glyph/2/1/2/6/4	stack-upper-black	4.06	4		
+litolff	2	Clarinets bar 41	beat 0 A4	A4	A4	glyph/2/1/2/7/4	stack-lower-black	5.22	5		
+litolff	2	Clarinets bar 41	beat 0 C5	C5	C5	glyph/2/1/2/7/5	stack-upper-black	3.00	3		
+litolff	2	Clarinets bar 42	beat 0 G4	G4	G4	glyph/2/1/2/8/1	stack-lower-black	6.16	6		
+litolff	2	Clarinets bar 42	beat 0 Bb4	Bb4	Bb4	glyph/2/1/2/8/3	stack-upper-black	4.02	4		
+litolff	2	Clarinets bar 43	beat 0 E4	E4	E4	glyph/2/1/2/9/3	stack-lower-black	8.18	8		
+litolff	2	Clarinets bar 43	beat 0 G4	G4	G4	glyph/2/1/2/9/4	stack-upper-black	6.02	6		
+litolff	2	Clarinets bar 44	beat 0 F4	F4	F4	glyph/2/1/2/10/3	stack-lower-hollow	7.22	7	7.06	7.18
+litolff	2	Clarinets bar 44	beat 0 A4	A4	A4	glyph/2/1/2/10/8	stack-upper-hollow	4.88	5	5.00	4.18
+litolff	2	Clarinets bar 45	beat 0 F4	F4	F4	glyph/2/1/2/11/2	stack-lower-hollow	6.96	7	6.94	
+litolff	2	Clarinets bar 45	beat 0 A4	Bb4	A4	glyph/2/1/2/11/1	stack-upper-hollow	4.46	5	4.94	3.94
+litolff	2	Clarinets bar 46	beat 0 F4	F4	F4	glyph/2/1/2/12/4	stack-lower-hollow	7.00	7	7.06	6.19
+litolff	2	Clarinets bar 46	beat 0 A4	A4	A4	glyph/2/1/2/12/3	stack-upper-hollow	4.62	5	5.00	4.19
+litolff	2	Clarinets bar 47	beat 0 F4	F4	F4	glyph/2/1/2/13/0	single-hollow	6.82	7	6.95	7.70
+litolff	2	Clarinets bar 48	beat 0 E4	E4	E4	glyph/2/1/2/14/3	stack-lower-hollow	8.06	8	7.87	
+litolff	2	Clarinets bar 48	beat 0 G4	A4	G4	glyph/2/1/2/14/13	stack-upper-hollow	5.36	6	6.00	
+litolff	2	Bassoons bar 36	beat 0 Eb4	Eb4	Eb4	glyph/2/1/3/2/5	stack-lower-hollow	0.14	0	0.75	0.56
+litolff	2	Bassoons bar 37	beat 0 Eb4	Eb4	Eb4	glyph/2/1/3/3/0	stack-lower-black	0.10	0		
+litolff	2	Bassoons bar 38	beat 0 B3	B3	B3	glyph/2/1/3/4/4	single-black	-1.20	-1		-0.96
+litolff	2	Bassoons bar 39	beat 0 C3	C3	C3	glyph/2/1/3/5/6	single-black	5.04	5		5.01
+litolff	2	Bassoons bar 39	beat 0 Bb3	Bb3	Bb3	glyph/2/1/3/5/2	single-black	-1.18	-1		-0.96
+litolff	2	Bassoons bar 41	beat 0 C3	C3	C3	glyph/2/1/3/7/4	stack-lower-black	5.20	5		
+litolff	2	Bassoons bar 41	beat 0 E3	E3	E3	glyph/2/1/3/7/3	stack-upper-black	3.08	3		
+litolff	2	Bassoons bar 42	beat 0 C3	C3	C3	glyph/2/1/3/8/5	stack-lower-black	5.02	5		
+litolff	2	Bassoons bar 42	beat 0 F3	F3	F3	glyph/2/1/3/8/2	stack-upper-black	1.98	2		2.02
+litolff	2	Bassoons bar 43	beat 0 C3	C3	C3	glyph/2/1/3/9/4	single-black	4.98	5		
+litolff	2	Bassoons bar 44	beat 0 C3	C3	C3	glyph/2/1/3/10/11	stack-lower-hollow	4.92	5	5.02	4.00
+litolff	2	Bassoons bar 44	beat 0 Eb3	Eb3	Eb3	glyph/2/1/3/10/6	stack-upper-hollow	2.78	3	3.11	1.97
+litolff	2	Bassoons bar 45	beat 0 C3	C3	C3	glyph/2/1/3/11/5	stack-lower-hollow	5.34	5	5.02	
+litolff	2	Bassoons bar 45	beat 0 Eb3	Eb3	Eb3	glyph/2/1/3/11/7	stack-upper-hollow	2.60	3	3.05	2.03
+litolff	2	Bassoons bar 46	beat 0 C3	C3	C3	glyph/2/1/3/12/6	stack-lower-hollow	4.82	5	5.01	5.77
+litolff	2	Bassoons bar 46	beat 0 Eb3	Eb3	Eb3	glyph/2/1/3/12/8	stack-upper-hollow	2.64	3	2.91	2.15
+litolff	2	Bassoons bar 47	beat 0 C3	C3	C3	glyph/2/1/3/13/2	stack-lower-hollow	4.90	5	5.08	
+litolff	2	Bassoons bar 47	beat 0 Eb3	Eb3	Eb3	glyph/2/1/3/13/0	stack-upper-hollow	2.97	3	2.99	1.97
+litolff	2	Bassoons bar 48	beat 0 B2	C3	B2	glyph/2/1/3/14/6	single-hollow	5.10	6	5.09	
+litolff	2	Horns bar 34	beat 0 D5	D5	D5	glyph/2/1/4/0/7	stack-lower-hollow	1.92	2	2.61	2.55
+litolff	2	Horns bar 34	beat 0 F5	F5	F5	glyph/2/1/4/0/8	stack-upper-hollow	0.00	0	0.07	
+litolff	2	Horns bar 35	beat 0 D5	D5	D5	glyph/2/1/4/1/3	stack-lower-black	2.16	2		
+litolff	2	Horns bar 35	beat 0 F5	F5	F5	glyph/2/1/4/1/0	stack-upper-black	-0.14	0		
+litolff	2	Horns bar 43	beat 0 D5	D5	D5	glyph/2/1/4/9/5	stack-lower-black	1.98	2		
+litolff	2	Horns bar 43	beat 0 F5	F5	F5	glyph/2/1/4/9/3	stack-upper-black	-0.06	0		
+litolff	2	Horns bar 44	beat 0 C5	C5	C5	glyph/2/1/4/10/3	stack-lower-hollow	3.28	3	3.05	3.94
+litolff	2	Horns bar 44	beat 0 E5	E5	E5	glyph/2/1/4/10/4	stack-upper-hollow	0.56	1	1.14	0.19
+litolff	2	Horns bar 45	beat 0 C5	C5	C5	glyph/2/1/4/11/1	stack-lower-hollow	3.10	3	3.05	3.94
+litolff	2	Horns bar 45	beat 0 E5	E5	E5	glyph/2/1/4/11/2	stack-upper-hollow	0.62	1	0.96	-0.06
+litolff	2	Horns bar 46	beat 0 C5	C5	C5	glyph/2/1/4/12/7	stack-lower-hollow	2.98	3	3.11	
+litolff	2	Horns bar 46	beat 0 E5	E5	E5	glyph/2/1/4/12/1	stack-upper-hollow	0.66	1	1.07	-0.01
+litolff	2	Horns bar 47	beat 0 C5	C5	C5	glyph/2/1/4/13/3	stack-lower-hollow	2.56	3	2.85	1.58
+litolff	2	Horns bar 47	beat 0 E5	E5	E5	glyph/2/1/4/13/0	stack-upper-hollow	0.79	1	0.82	-0.13
+litolff	2	Horns bar 48	beat 0 D5	E5	D5	glyph/2/1/4/14/8	single-hollow	0.81	2	0.83	-0.18
+litolff	2	Trumpets bar 43	beat 0 C5	C5	C5	glyph/2/1/5/9/7	single-black	3.18	3		
+litolff	2	Trumpets bar 44	beat 0 C5	C5	C5	glyph/2/1/5/10/2	single-black	3.12	3		
+litolff	2	Trumpets bar 47	beat 1 C5	C5	C5	glyph/2/1/5/13/4	single-black	3.10	3		
+litolff	2	Trumpets bar 47	beat 1.5 C5	C5	C5	glyph/2/1/5/13/2	single-black	3.24	3		
+litolff	2	Trumpets bar 48	beat 0 G4	G4	G4	glyph/2/1/5/14/2	single-black	5.94	6		5.91
+litolff	2	Timpani bar 43	beat 0 C3	C3	C3	glyph/2/1/6/9/10	single-black	4.86	5		
+litolff	2	Timpani bar 44	beat 0 C3	C3	C3	glyph/2/1/6/10/8	single-black	4.86	5		
+litolff	2	Timpani bar 47	beat 1 C3	C3	C3	glyph/2/1/6/13/4	beamed	5.02	5		
+litolff	2	Timpani bar 47	beat 1.5 C3	C3	C3	glyph/2/1/6/13/2	beamed	5.04	5		5.14
+litolff	2	Timpani bar 48	beat 0 G2	G2	G2	glyph/2/1/6/14/3	single-black	7.96	8		
+litolff	2	Violin I bar 34	beat 0 C5	C5	C5	glyph/2/1/7/0/5	single-hollow	2.84	3	3.11	
+litolff	2	Violin I bar 35	beat 0.5 Bb4	Bb4	Bb4	glyph/2/1/7/1/2	beamed	3.94	4	5.02	4.00
+litolff	2	Violin I bar 35	beat 1 Bb4	Bb4	Bb4	glyph/2/1/7/1/1	beamed	4.12	4		
+litolff	2	Violin I bar 35	beat 1.5 D5	D5	D5	glyph/2/1/7/1/0	beamed	2.06	2		2.10
+litolff	2	Violin I bar 36	beat 0 D5	Eb5	D5	glyph/2/1/7/2/0	single-hollow	1.44	2	1.79	
+litolff	2	Violin I bar 37	beat 0 C5	C5	C5	glyph/2/1/7/3/1	beamed	2.92	3		
+litolff	2	Violin I bar 37	beat 0.5 C5	C5	C5	glyph/2/1/7/3/2	beamed	2.98	3		
+litolff	2	Violin I bar 37	beat 1 C5	C5	C5	glyph/2/1/7/3/3	beamed	3.14	3		3.06
+litolff	2	Violin I bar 37	beat 1.5 Eb5	Eb5	Eb5	glyph/2/1/7/3/0	beamed	1.18	1		1.09
+litolff	2	Violin I bar 38	beat 0 Eb5	Eb5	Eb5	glyph/2/1/7/4/5	beamed	0.92	1		0.95
+litolff	2	Violin I bar 38	beat 0.5 D5	D5	D5	glyph/2/1/7/4/3	beamed	1.94	2		2.03
+litolff	2	Violin I bar 38	beat 1 D5	D5	D5	glyph/2/1/7/4/1	beamed	1.92	2		
+litolff	2	Violin I bar 38	beat 1.5 F5	F5	F5	glyph/2/1/7/4/2	beamed	-0.10	0		-0.07
+litolff	2	Violin I bar 39	beat 0 F5	F5	F5	glyph/2/1/7/5/2	beamed	-0.04	0		-0.00
+litolff	2	Violin I bar 39	beat 1.5 G5	G5	G5	glyph/2/1/7/5/0	beamed	-1.12	-1		-1.08
+litolff	2	Violin I bar 40	beat 0 G5	G5	G5	glyph/2/1/7/6/3	beamed	-1.14	-1		
+litolff	2	Violin I bar 40	beat 0.5 F5	F5	F5	glyph/2/1/7/6/4	beamed	-0.04	0		0.00
+litolff	2	Violin I bar 40	beat 1 F5	F5	F5	glyph/2/1/7/6/1	beamed	-0.12	0		-0.06
+litolff	2	Violin I bar 41	beat 0.5 G5	G5	G5	glyph/2/1/7/7/3	beamed	-1.14	-1		
+litolff	2	Violin I bar 41	beat 1 G5	G5	G5	glyph/2/1/7/7/1	beamed	-1.22	-1		
+litolff	2	Violin I bar 45	beat 0.5 G5	G5	G5	glyph/2/1/7/11/3	beamed	-1.48	-1		
+litolff	2	Violin I bar 45	beat 1 G5	G5	G5	glyph/2/1/7/11/1	beamed	-1.28	-1		
+litolff	2	Violin I bar 45	beat 1.5 G5	G5	G5	glyph/2/1/7/11/0	beamed	-1.20	-1		
+litolff	2	Violin I bar 46	beat 0 Eb5	Eb5	Eb5	glyph/2/1/7/12/3	single-black	0.76	1		
+litolff	2	Violin I bar 46	beat 0.5 C5	C5	C5	glyph/2/1/7/12/9	beamed	3.02	3		
+litolff	2	Violin I bar 46	beat 1 G4	G4	G4	glyph/2/1/7/12/0	beamed	5.92	6		6.03
+litolff	2	Violin I bar 46	beat 1.5 G4	G4	G4	glyph/2/1/7/12/2	beamed	5.98	6	5.14	
+litolff	2	Violin I bar 47	beat 0 Eb4	Eb4	Eb4	glyph/2/1/7/13/0	beamed	7.92	8		
+litolff	2	Violin II bar 34	beat 0 F4	F4	F4	glyph/2/1/8/0/11	single-hollow	6.76	7	7.05	6.16
+litolff	2	Violin II bar 35	beat 0 F4	F4	F4	glyph/2/1/8/1/1	beamed	7.10	7		7.05
+litolff	2	Violin II bar 35	beat 0.5 Ab4	Ab4	Ab4	glyph/2/1/8/1/2	beamed	5.22	5		
+litolff	2	Violin II bar 35	beat 1 Ab4	Ab4	Ab4	glyph/2/1/8/1/0	beamed	5.16	5		5.02
+litolff	2	Violin II bar 36	beat 0 G4	G4	G4	glyph/2/1/8/2/6	single-hollow	6.08	6	5.96	
+litolff	2	Violin II bar 37	beat 0 G4	G4	G4	glyph/2/1/8/3/2	beamed	6.08	6		
+litolff	2	Violin II bar 37	beat 0.5 G4	G4	G4	glyph/2/1/8/3/3	beamed	6.06	6		6.09
+litolff	2	Violin II bar 37	beat 1 G4	G4	G4	glyph/2/1/8/3/1	beamed	6.10	6	5.01	6.15
+litolff	2	Violin II bar 37	beat 1.5 Eb4	Eb4	Eb4	glyph/2/1/8/3/0	beamed	8.10	8		8.18
+litolff	2	Violin II bar 38	beat 0 Ab4	Ab4	Ab4	glyph/2/1/8/4/5	beamed	4.98	5		
+litolff	2	Violin II bar 38	beat 0.5 Ab4	Ab4	Ab4	glyph/2/1/8/4/3	beamed	5.02	5		
+litolff	2	Violin II bar 38	beat 1 Ab4	Ab4	Ab4	glyph/2/1/8/4/8	beamed	5.02	5		
+litolff	2	Violin II bar 38	beat 1.5 F4	F4	F4	glyph/2/1/8/4/7	beamed	7.12	7		
+litolff	2	Violin II bar 39	beat 0 Bb4	Bb4	Bb4	glyph/2/1/8/5/1	beamed	4.10	4		4.13
+litolff	2	Violin II bar 39	beat 0.5 Bb4	Bb4	Bb4	glyph/2/1/8/5/6	beamed	4.08	4		
+litolff	2	Violin II bar 39	beat 1 Bb4	Bb4	Bb4	glyph/2/1/8/5/2	beamed	4.08	4		4.13
+litolff	2	Violin II bar 39	beat 1.5 G4	G4	G4	glyph/2/1/8/5/5	beamed	6.08	6		
+litolff	2	Violin II bar 40	beat 0 C5	C5	C5	glyph/2/1/8/6/6	beamed	3.12	3		2.99
+litolff	2	Violin II bar 41	beat 0 E4	E4	E4	glyph/2/1/8/7/4	beamed	8.18	8		
+litolff	2	Violin II bar 41	beat 0.5 E4	E4	E4	glyph/2/1/8/7/5	beamed	8.18	8		
+litolff	2	Violin II bar 41	beat 1 E4	E4	E4	glyph/2/1/8/7/1	beamed	8.22	8	7.05	8.20
+litolff	2	Violin II bar 42	beat 0 F4	F4	F4	glyph/2/1/8/8/6	beamed	6.98	7		7.04
+litolff	2	Violin II bar 42	beat 0.5 F4	F4	F4	glyph/2/1/8/8/12	beamed	6.92	7		7.04
+litolff	2	Violin II bar 42	beat 1 F4	F4	F4	glyph/2/1/8/8/4	beamed	7.14	7		7.17
+litolff	2	Violin II bar 43	beat 0 Ab4	Ab4	Ab4	glyph/2/1/8/9/4	beamed	4.98	5		5.01
+litolff	2	Violin II bar 43	beat 0.5 Ab4	Ab4	Ab4	glyph/2/1/8/9/5	beamed	5.06	5		
+litolff	2	Violin II bar 43	beat 1 Ab4	Ab4	Ab4	glyph/2/1/8/9/3	beamed	5.10	5		5.14
+litolff	2	Violin II bar 43	beat 1.5 F4	F4	F4	glyph/2/1/8/9/6	beamed	7.16	7		
+litolff	2	Violin II bar 44	beat 0 G4	G4	G4	glyph/2/1/8/10/3	single-black	6.06	6		
+litolff	2	Violin II bar 44	beat 0.5 Eb4	Eb4	Eb4	glyph/2/1/8/10/2	beamed	8.14	8		
+litolff	2	Violin II bar 44	beat 0.5 C5	C5	C5	glyph/2/1/8/10/18	single-black	3.06	3		
+litolff	2	Violin II bar 44	beat 1 Eb4	Eb4	Eb4	glyph/2/1/8/10/5	beamed	8.18	8		8.20
+litolff	2	Violin II bar 44	beat 1 C5	C5	C5	glyph/2/1/8/10/9	single-black	2.90	3	4.00	2.99
+litolff	2	Violin II bar 44	beat 1.5 Eb4	Eb4	Eb4	glyph/2/1/8/10/4	beamed	8.16	8	6.99	8.20
+litolff	2	Violin II bar 44	beat 1.5 C5	C5	C5	glyph/2/1/8/10/16	single-black	3.06	3		
+litolff	2	Violin II bar 45	beat 0 Eb4	Eb4	Eb4	glyph/2/1/8/11/0	single-hollow	7.86	8	8.06	
+litolff	2	Violin II bar 45	beat 0 C5	C5	C5	glyph/2/1/8/11/4	single-hollow	2.72	3	2.98	2.15
+litolff	2	Violin II bar 46	beat 0 Eb4	Eb4	Eb4	glyph/2/1/8/12/0	single-hollow	7.96	8	8.13	
+litolff	2	Violin II bar 46	beat 0 C5	C5	C5	glyph/2/1/8/12/2	single-hollow	2.78	3	3.11	
+litolff	2	Violin II bar 47	beat 0 Eb4	Eb4	Eb4	glyph/2/1/8/13/3	single-hollow	8.38	8	8.00	
+litolff	2	Violin II bar 47	beat 0 C5	C5	C5	glyph/2/1/8/13/9	single-hollow	2.72	3	2.92	1.84
+litolff	2	Violin II bar 48	beat 0 D4	D4	D4	glyph/2/1/8/14/3	single-black	9.16	9		
+litolff	2	Violin II bar 48	beat 0 B4	B4	B4	glyph/2/1/8/14/8	single-black	4.02	4		4.01
+litolff	2	Violin II bar 48	beat 0.5 F5	F5	F5	glyph/2/1/8/14/5	beamed	-0.04	0		
+litolff	2	Violin II bar 48	beat 1 D5	D5	D5	glyph/2/1/8/14/2	beamed	2.10	2		2.11
+litolff	2	Violin II bar 48	beat 1.5 D5	D5	D5	glyph/2/1/8/14/0	beamed	2.14	2		2.23
+litolff	2	Viola bar 34	beat 0 D4	D4	D4	glyph/2/1/9/0/4	single-hollow	2.86	3	2.99	2.05
+litolff	2	Viola bar 35	beat 0 D4	D4	D4	glyph/2/1/9/1/2	beamed	3.08	3		3.06
+litolff	2	Viola bar 35	beat 0.5 F4	F4	F4	glyph/2/1/9/1/3	beamed	1.02	1		1.06
+litolff	2	Viola bar 35	beat 1 F4	F4	F4	glyph/2/1/9/1/0	beamed	1.22	1		1.18
+litolff	2	Viola bar 35	beat 1.5 D4	D4	D4	glyph/2/1/9/1/1	beamed	3.02	3		3.18
+litolff	2	Viola bar 36	beat 0 Eb4	Eb4	Eb4	glyph/2/1/9/2/3	single-hollow	1.54	2	2.00	2.50
+litolff	2	Viola bar 37	beat 0 Eb4	Eb4	Eb4	glyph/2/1/9/3/3	beamed	2.10	2	3.19	2.13
+litolff	2	Viola bar 37	beat 0.5 Eb4	Eb4	Eb4	glyph/2/1/9/3/2	beamed	2.10	2		2.07
+litolff	2	Viola bar 37	beat 1 Eb4	Eb4	Eb4	glyph/2/1/9/3/1	beamed	2.16	2		2.19
+litolff	2	Viola bar 37	beat 1.5 C4	C4	C4	glyph/2/1/9/3/0	beamed	4.12	4		4.19
+litolff	2	Viola bar 38	beat 0 F4	F4	F4	glyph/2/1/9/4/4	beamed	0.98	1		
+litolff	2	Viola bar 38	beat 0.5 F4	F4	F4	glyph/2/1/9/4/1	beamed	0.90	1		1.07
+litolff	2	Viola bar 38	beat 1 F4	F4	F4	glyph/2/1/9/4/5	beamed	1.08	1		
+litolff	2	Viola bar 39	beat 0 G4	G4	G4	glyph/2/1/9/5/2	beamed	0.00	0		0.06
+litolff	2	Viola bar 39	beat 0.5 G4	G4	G4	glyph/2/1/9/5/1	beamed	0.02	0		0.18
+litolff	2	Viola bar 39	beat 1 G4	G4	G4	glyph/2/1/9/5/3	beamed	0.14	0		0.18
+litolff	2	Viola bar 39	beat 1.5 Bb3	Bb3	Bb3	glyph/2/1/9/5/8	beamed	5.00	5		5.06
+litolff	2	Viola bar 40	beat 0 Ab4	Ab4	Ab4	glyph/2/1/9/6/0	single-black	-1.04	-1		-0.94
+litolff	2	Viola bar 40	beat 0.5 Ab3	Ab3	Ab3	glyph/2/1/9/6/4	beamed	6.00	6		6.06
+litolff	2	Viola bar 40	beat 1 Ab3	Ab3	Ab3	glyph/2/1/9/6/3	beamed	6.08	6		
+litolff	2	Viola bar 40	beat 1.5 F3	F3	F3	glyph/2/1/9/6/1	beamed	8.12	8		8.19
+litolff	2	Viola bar 41	beat 0 Bb3	Bb3	Bb3	glyph/2/1/9/7/7	beamed	5.20	5		5.19
+litolff	2	Viola bar 41	beat 0.5 Bb3	Bb3	Bb3	glyph/2/1/9/7/14	beamed	5.08	5	5.13	5.19
+litolff	2	Viola bar 41	beat 1 Bb3	Bb3	Bb3	glyph/2/1/9/7/8	beamed	5.06	5		
+litolff	2	Viola bar 41	beat 1.5 G3	G3	G3	glyph/2/1/9/7/4	beamed	7.22	7		7.19
+litolff	2	Viola bar 42	beat 0 C4	C4	C4	glyph/2/1/9/8/4	beamed	4.06	4		4.05
+litolff	2	Viola bar 42	beat 0.5 C4	C4	C4	glyph/2/1/9/8/6	beamed	4.06	4		4.18
+litolff	2	Viola bar 42	beat 1 C4	C4	C4	glyph/2/1/9/8/1	beamed	3.98	4		4.05
+litolff	2	Viola bar 42	beat 1.5 Ab3	Ab3	Ab3	glyph/2/1/9/8/5	beamed	6.06	6		6.18
+litolff	2	Viola bar 43	beat 0 F4	F4	F4	glyph/2/1/9/9/6	beamed	0.92	1		
+litolff	2	Viola bar 43	beat 0.5 F4	F4	F4	glyph/2/1/9/9/5	beamed	1.04	1		
+litolff	2	Viola bar 43	beat 1 F4	F4	F4	glyph/2/1/9/9/4	beamed	1.14	1		
+litolff	2	Viola bar 43	beat 1.5 D4	D4	D4	glyph/2/1/9/9/9	beamed	3.24	3		
+litolff	2	Viola bar 44	beat 0 Eb4	Eb4	Eb4	glyph/2/1/9/10/1	single-black	2.08	2	3.38	2.19
+litolff	2	Viola bar 44	beat 0.5 Eb3	Eb3	Eb3	glyph/2/1/9/10/7	stack-upper-black	9.16	9		
+litolff	2	Viola bar 44	beat 1 Eb3	Eb3	Eb3	glyph/2/1/9/10/8	stack-upper-black	9.06	9		
+litolff	2	Viola bar 44	beat 1.5 Eb3	Eb3	Eb3	glyph/2/1/9/10/9	stack-upper-black	9.14	9		
+litolff	2	Cello & Bass bar 34	beat 0.5 C3	C3	C3	glyph/2/1/10/0/19	beamed	5.30	5		5.23
+litolff	2	Cello & Bass bar 34	beat 1 C3	C3	C3	glyph/2/1/10/0/1	beamed	5.26	5	5.66	
+litolff	2	Cello & Bass bar 34	beat 1.5 C3	C3	C3	glyph/2/1/10/0/14	beamed	5.34	5	4.80	5.35
+litolff	2	Cello & Bass bar 35	beat 0 C3	C3	C3	glyph/2/1/10/1/7	single-black	4.86	5		4.73
+litolff	2	Cello & Bass bar 36	beat 0.5 C3	C3	C3	glyph/2/1/10/2/2	beamed	5.12	5		5.10
+litolff	2	Cello & Bass bar 36	beat 1 C3	C3	C3	glyph/2/1/10/2/0	beamed	4.98	5		4.98
+litolff	2	Cello & Bass bar 36	beat 1.5 C3	C3	C3	glyph/2/1/10/2/1	beamed	5.12	5		5.10
+litolff	2	Cello & Bass bar 37	beat 0 C3	C3	C3	glyph/2/1/10/3/2	single-black	5.20	5		
+litolff	2	Cello & Bass bar 38	beat 0 C3	C3	C3	glyph/2/1/10/4/7	single-black	5.14	5		5.10
+litolff	2	Cello & Bass bar 39	beat 0 C3	C3	C3	glyph/2/1/10/5/7	single-black	4.96	5		4.98
+litolff	2	Cello & Bass bar 40	beat 0 C3	C3	C3	glyph/2/1/10/6/5	single-black	5.02	5		4.98
+litolff	2	Cello & Bass bar 41	beat 0 C3	C3	C3	glyph/2/1/10/7/3	single-black	5.08	5		
+litolff	2	Cello & Bass bar 42	beat 0 C3	C3	C3	glyph/2/1/10/8/8	single-black	5.02	5		
+litolff	2	Cello & Bass bar 43	beat 0 C3	C3	C3	glyph/2/1/10/9/4	single-black	5.02	5		4.99
+litolff	2	Cello & Bass bar 44	beat 0 C3	C3	C3	glyph/2/1/10/10/9	single-hollow	4.72	5	5.10	4.05
+litolff	2	Cello & Bass bar 45	beat 0 C3	C3	C3	glyph/2/1/10/11/1	single-hollow	4.96	5	5.10	5.66
+litolff	2	Cello & Bass bar 46	beat 0 C3	C3	C3	glyph/2/1/10/12/1	single-hollow	5.04	5	5.11	5.91
+litolff	2	Cello & Bass bar 47	beat 0 C3	C3	C3	glyph/2/1/10/13/3	beamed	4.84	5	4.99	
+litolff	2	Cello & Bass bar 47	beat 0.5 C3	C3	C3	glyph/2/1/10/13/5	beamed	5.06	5		
+litolff	2	Cello & Bass bar 47	beat 1 C3	C3	C3	glyph/2/1/10/13/2	beamed	5.08	5		5.12
+litolff	2	Cello & Bass bar 47	beat 1.5 C3	C3	C3	glyph/2/1/10/13/0	beamed	4.96	5		
+litolff	2	Cello & Bass bar 48	beat 0 G2	G2	G2	glyph/2/1/10/14/2	single-hollow	7.70	8	7.99	8.48
+litolff	3	Oboes bar 49	beat 0 F5	Eb5	F5	glyph/3/0/1/0/10	single-hollow	0.86	0	2.00	1.65
+litolff	3	Oboes bar 50	beat 0 F5	F5	F5	glyph/3/0/1/1/6	single-hollow	-0.40	0	0.00	-0.44
+litolff	3	Oboes bar 50	beat 0 G5	G5	G5	glyph/3/0/1/1/3	single-hollow	-1.20	-1	-1.14	-2.03
+litolff	3	Oboes bar 51	beat 0 F5	F5	F5	glyph/3/0/1/2/1	single-black	0.14	0		0.25
+litolff	3	Oboes bar 51	beat 0 G5	G5	G5	glyph/3/0/1/2/2	single-black	-1.06	-1		-0.83
+litolff	3	Oboes bar 51	beat 1 Eb5	Eb5	Eb5	glyph/3/0/1/2/3	stack-lower-black	1.04	1		
+litolff	3	Oboes bar 51	beat 1 G5	G5	G5	glyph/3/0/1/2/0	stack-upper-black	-1.02	-1		
+litolff	3	Oboes bar 52	beat 0 Eb5	Eb5	Eb5	glyph/3/0/1/3/10	stack-lower-hollow	0.94	1	1.08	1.84
+litolff	3	Oboes bar 52	beat 0 Gb5	Gb5	Gb5	glyph/3/0/1/3/8	stack-upper-hollow	-1.44	-1		-1.97
+litolff	3	Oboes bar 53	beat 0 Eb5	Eb5	Eb5	glyph/3/0/1/4/10	stack-lower-hollow	1.04	1	1.02	
+litolff	3	Oboes bar 53	beat 0 Gb5	Ab5	Gb5	glyph/3/0/1/4/13	stack-upper-hollow	-1.68	-1		-1.90
+litolff	3	Oboes bar 54	beat 0 Eb5	Eb5	Eb5	glyph/3/0/1/5/10	stack-lower-hollow	1.04	1	1.02	1.71
+litolff	3	Oboes bar 55	beat 0 Eb5	Eb5	Eb5	glyph/3/0/1/6/3	stack-lower-hollow	1.24	1	1.08	1.78
+litolff	3	Oboes bar 55	beat 0 Gb5	Ab5	Gb5	glyph/3/0/1/6/4	stack-upper-hollow	-1.50	-1		-1.71
+litolff	3	Oboes bar 56	beat 0 Eb5	Eb5	Eb5	glyph/3/0/1/7/3	stack-lower-black	1.12	1		
+litolff	3	Oboes bar 56	beat 0 Gb5	Gb5	Gb5	glyph/3/0/1/7/0	stack-upper-black	-1.16	-1		
+litolff	3	Oboes bar 58	beat 0 Bb4	Bb4	Bb4	glyph/3/0/1/9/1	stack-lower-black	4.08	4		4.12
+litolff	3	Oboes bar 58	beat 0 F5	F5	F5	glyph/3/0/1/9/0	stack-upper-black	0.04	0		0.12
+litolff	3	Clarinets bar 49	beat 0 E4	F4	E4	glyph/3/0/2/0/9	stack-lower-hollow	7.14	8	8.00	6.48
+litolff	3	Clarinets bar 49	beat 0 G4	A4	G4	glyph/3/0/2/0/7	stack-upper-hollow	5.28	6	6.00	4.64
+litolff	3	Clarinets bar 51	beat 0 E4	E4	E4	glyph/3/0/2/2/0	stack-lower-black	8.06	8		
+litolff	3	Clarinets bar 51	beat 0 G4	G4	G4	glyph/3/0/2/2/7	stack-upper-black	5.94	6		
+litolff	3	Clarinets bar 51	beat 1 D4	D4	D4	glyph/3/0/2/2/1	stack-lower-black	8.74	9		
+litolff	3	Clarinets bar 51	beat 1 F4	F4	F4	glyph/3/0/2/2/3	stack-upper-black	7.08	7		
+litolff	3	Clarinets bar 52	beat 0 Ab4	Ab4	Ab4	glyph/3/0/2/3/10	single-hollow	4.72	5	5.14	4.06
+litolff	3	Clarinets bar 52	beat 0 F5	F5	F5	glyph/3/0/2/3/13	single-hollow	0.02	0	0.25	
+litolff	3	Clarinets bar 53	beat 0 Ab4	Ab4	Ab4	glyph/3/0/2/4/6	single-hollow	4.88	5	5.02	4.06
+litolff	3	Clarinets bar 54	beat 0 Ab4	Ab4	Ab4	glyph/3/0/2/5/7	single-hollow	4.88	5	5.02	
+litolff	3	Clarinets bar 54	beat 0 F5	G5	F5	glyph/3/0/2/5/4	single-hollow	-0.56	0	0.00	
+litolff	3	Clarinets bar 56	beat 0 F5	F5	F5	glyph/3/0/2/7/1	single-black	0.02	0		0.12
+litolff	3	Clarinets bar 58	beat 0 C5	C5	C5	glyph/3/0/2/9/1	single-black	2.96	3		3.04
+litolff	3	Bassoons bar 49	beat 0 B2	B2	B2	glyph/3/0/3/0/11	stack-lower-hollow	5.80	6	6.10	
+litolff	3	Bassoons bar 49	beat 0 D3	Eb3	D3	glyph/3/0/3/0/17	stack-upper-hollow	3.10	4	4.00	2.74
+litolff	3	Bassoons bar 50	beat 0 B2	B2	B2	glyph/3/0/3/1/4	stack-lower-hollow	6.26	6	5.98	6.04
+litolff	3	Bassoons bar 50	beat 0 D3	Eb3	D3	glyph/3/0/3/1/11	stack-upper-hollow	3.38	4	4.00	2.61
+litolff	3	Bassoons bar 51	beat 0 B2	B2	B2	glyph/3/0/3/2/2	stack-lower-black	6.08	6		
+litolff	3	Bassoons bar 51	beat 0 D3	D3	D3	glyph/3/0/3/2/9	stack-upper-black	3.90	4	2.00	
+litolff	3	Bassoons bar 51	beat 1 C3	C3	C3	glyph/3/0/3/2/0	stack-lower-black	5.10	5		
+litolff	3	Bassoons bar 51	beat 1 Eb3	Eb3	Eb3	glyph/3/0/3/2/1	stack-upper-black	2.96	3		
+litolff	3	Bassoons bar 52	beat 0 Eb3	Eb3	Eb3	glyph/3/0/3/3/7	stack-lower-hollow	3.24	3	3.24	2.54
+litolff	3	Bassoons bar 52	beat 0 A3	B#3	A3	glyph/3/0/3/3/8	stack-upper-hollow	-0.52	0		-0.44
+litolff	3	Bassoons bar 53	beat 0 Eb3	Eb3	Eb3	glyph/3/0/3/4/6	stack-lower-hollow	2.88	3	3.05	1.46
+litolff	3	Bassoons bar 53	beat 0 A3	B#3	A3	glyph/3/0/3/4/4	stack-upper-hollow	-0.68	0		-0.44
+litolff	3	Bassoons bar 54	beat 0 Eb3	Eb3	Eb3	glyph/3/0/3/5/10	stack-lower-hollow	2.88	3	3.04	2.79
+litolff	3	Bassoons bar 55	beat 0 Eb3	Eb3	Eb3	glyph/3/0/3/6/4	stack-lower-hollow	2.88	3	3.04	2.09
+litolff	3	Bassoons bar 56	beat 0 Eb3	Eb3	Eb3	glyph/3/0/3/7/3	stack-lower-black	3.06	3		3.10
+litolff	3	Bassoons bar 58	beat 0 D3	D3	D3	glyph/3/0/3/9/2	stack-lower-black	4.06	4		
+litolff	3	Bassoons bar 58	beat 0 F3	F3	F3	glyph/3/0/3/9/0	stack-upper-black	2.08	2		
+litolff	3	Horns bar 49	beat 0 D5	D5	D5	glyph/3/0/4/0/8	single-hollow	2.02	2	3.00	1.63
+litolff	3	Horns bar 49	beat 0 E5	E5	E5	glyph/3/0/4/0/7	single-hollow	0.92	1	1.13	1.69
+litolff	3	Horns bar 50	beat 0 D5	E5	D5	glyph/3/0/4/1/4	single-hollow	0.74	2	1.00	0.07
+litolff	3	Horns bar 51	beat 0 D5	D5	D5	glyph/3/0/4/2/0	single-black	2.04	2		2.13
+litolff	3	Horns bar 51	beat 0 E5	E5	E5	glyph/3/0/4/2/3	single-black	1.04	1		1.13
+litolff	3	Horns bar 51	beat 1 C5	C5	C5	glyph/3/0/4/2/7	stack-lower-black	3.04	3		
+litolff	3	Horns bar 51	beat 1 E5	E5	E5	glyph/3/0/4/2/6	stack-upper-black	1.12	1		
+litolff	3	Horns bar 52	beat 0 C5	C5	C5	glyph/3/0/4/3/12	stack-lower-hollow	3.24	3	3.12	3.75
+litolff	3	Horns bar 52	beat 0 Eb5	Eb5	Eb5	glyph/3/0/4/3/13	stack-upper-hollow	0.88	1	1.12	0.25
+litolff	3	Horns bar 53	beat 0 C5	C5	C5	glyph/3/0/4/4/12	stack-lower-hollow	3.14	3	3.12	3.75
+litolff	3	Horns bar 53	beat 0 Eb5	Eb5	Eb5	glyph/3/0/4/4/10	stack-upper-hollow	0.76	1	0.94	-0.06
+litolff	3	Horns bar 54	beat 0 C5	C5	C5	glyph/3/0/4/5/11	stack-lower-hollow	2.54	3	3.00	
+litolff	3	Horns bar 54	beat 0 Eb5	Eb5	Eb5	glyph/3/0/4/5/6	stack-upper-hollow	0.72	1	1.06	-0.00
+litolff	3	Horns bar 55	beat 0 C5	C5	C5	glyph/3/0/4/6/4	stack-lower-hollow	3.34	3	3.25	3.93
+litolff	3	Horns bar 55	beat 0 Eb5	Eb5	Eb5	glyph/3/0/4/6/6	stack-upper-hollow	0.76	1	1.25	0.18
+litolff	3	Horns bar 56	beat 0 C5	C5	C5	glyph/3/0/4/7/2	stack-lower-black	3.20	3		
+litolff	3	Horns bar 56	beat 0 Eb5	Eb5	Eb5	glyph/3/0/4/7/1	stack-upper-black	1.10	1		
+litolff	3	Horns bar 58	beat 0 G4	G4	G4	glyph/3/0/4/9/1	stack-lower-black	6.00	6		6.00
+litolff	3	Horns bar 58	beat 0 D5	D5	D5	glyph/3/0/4/9/0	stack-upper-black	1.94	2		2.00
+litolff	3	Horns bar 59	beat 0.5 G5	G5	G5	glyph/3/0/4/10/2	single-black	-0.96	-1		-0.88
+litolff	3	Horns bar 59	beat 1.5 G5	G5	G5	glyph/3/0/4/10/1	single-black	-1.10	-1		-0.94
+litolff	3	Horns bar 60	beat 0 C5	C5	C5	glyph/3/0/4/11/2	single-hollow	2.72	3	3.00	2.00
+litolff	3	Horns bar 61	beat 0 D5	D5	D5	glyph/3/0/4/12/2	single-hollow	2.10	2	2.00	
+litolff	3	Horns bar 62	beat 0 G4	G4	G4	glyph/3/0/4/13/2	single-hollow	6.00	6	5.88	
+litolff	3	Horns bar 63	beat 0 G4	G4	G4	glyph/3/0/4/14/2	single-hollow	5.86	6	6.00	
+litolff	3	Horns bar 64	beat 0 G4	G4	G4	glyph/3/0/4/15/1	single-hollow	5.96	6	5.87	
+litolff	3	Trumpets bar 51	beat 1 C5	D5	C5	glyph/3/0/5/2/7	single-black	2.40	3		2.98
+litolff	3	Trumpets bar 51	beat 1.5 C5	C5	C5	glyph/3/0/5/2/3	single-black	2.94	3		2.98
+litolff	3	Trumpets bar 53	beat 0 C5	C5	C5	glyph/3/0/5/4/4	single-hollow	3.02	3	3.11	2.22
+litolff	3	Trumpets bar 54	beat 0 C5	C5	C5	glyph/3/0/5/5/6	single-hollow	2.86	3	3.05	
+litolff	3	Trumpets bar 55	beat 0 C5	C5	C5	glyph/3/0/5/6/8	single-hollow	3.04	3	3.29	2.34
+litolff	3	Trumpets bar 56	beat 0 C5	C5	C5	glyph/3/0/5/7/2	single-black	3.06	3		3.10
+litolff	3	Timpani bar 51	beat 1 C3	C3	C3	glyph/3/0/6/2/1	beamed	5.12	5		5.09
+litolff	3	Timpani bar 51	beat 1.5 C3	C3	C3	glyph/3/0/6/2/5	beamed	4.96	5		5.02
+litolff	3	Timpani bar 52	beat 0 C3	C3	C3	glyph/3/0/6/3/9	single-hollow	4.76	5	5.08	4.00
+litolff	3	Timpani bar 53	beat 0 C3	C3	C3	glyph/3/0/6/4/6	single-hollow	4.96	5	5.01	4.12
+litolff	3	Timpani bar 54	beat 0 C3	C3	C3	glyph/3/0/6/5/3	single-hollow	4.84	5	5.01	4.18
+litolff	3	Timpani bar 55	beat 0 C3	C3	C3	glyph/3/0/6/6/1	single-hollow	4.70	5	5.07	3.99
+litolff	3	Timpani bar 56	beat 0 C3	C3	C3	glyph/3/0/6/7/0	single-black	5.10	5		5.09
+litolff	3	Violin I bar 49	beat 0.5 G5	G5	G5	glyph/3/0/7/0/3	beamed	-1.02	-1		-0.81
+litolff	3	Violin I bar 49	beat 1 F5	F5	F5	glyph/3/0/7/0/4	beamed	0.06	0		0.13
+litolff	3	Violin I bar 49	beat 1.5 F5	F5	F5	glyph/3/0/7/0/6	beamed	0.06	0		0.19
+litolff	3	Violin I bar 50	beat 0 D5	D5	D5	glyph/3/0/7/1/2	beamed	2.18	2		2.19
+litolff	3	Violin I bar 50	beat 1 G4	G4	G4	glyph/3/0/7/1/3	beamed	6.06	6		
+litolff	3	Violin I bar 50	beat 1.5 F4	F4	F4	glyph/3/0/7/1/4	beamed	7.12	7		7.06
+litolff	3	Violin I bar 51	beat 0 D4	D4	D4	glyph/3/0/7/2/1	beamed	9.10	9		
+litolff	3	Violin I bar 54	beat 0 Gb5	Gb5	Gb5	glyph/3/0/7/5/1	single-black	-0.96	-1		-0.81
+litolff	3	Violin I bar 54	beat 0.5 Eb5	Eb5	Eb5	glyph/3/0/7/5/4	beamed	1.20	1		1.19
+litolff	3	Violin I bar 54	beat 1 Eb5	Eb5	Eb5	glyph/3/0/7/5/3	beamed	1.12	1		1.19
+litolff	3	Violin I bar 54	beat 1.5 Eb5	Eb5	Eb5	glyph/3/0/7/5/8	beamed	1.10	1		1.13
+litolff	3	Violin I bar 55	beat 0 C5	C5	C5	glyph/3/0/7/6/4	single-black	3.16	3		
+litolff	3	Violin I bar 56	beat 0 A4	A4	A4	glyph/3/0/7/7/3	single-black	5.04	5		5.06
+litolff	3	Violin I bar 58	beat 0 F4	F4	F4	glyph/3/0/7/9/3	stack-lower-black	7.16	7		7.05
+litolff	3	Violin I bar 58	beat 0 Bb4	Bb4	Bb4	glyph/3/0/7/9/1	stack-upper-black	3.98	4		4.05
+litolff	3	Violin I bar 63	beat 0 Bb4	Bb4	Bb4	glyph/3/0/7/14/0	single-black	4.02	4		4.07
+litolff	3	Violin I bar 63	beat 1 Eb5	Eb5	Eb5	glyph/3/0/7/14/2	single-black	1.12	1		1.19
+litolff	3	Violin I bar 64	beat 0 D5	D5	D5	glyph/3/0/7/15/0	single-black	2.14	2		2.13
+litolff	3	Violin I bar 64	beat 1 Eb5	Eb5	Eb5	glyph/3/0/7/15/1	single-black	1.12	1		1.19
+litolff	3	Violin II bar 49	beat 0.5 G4	G4	G4	glyph/3/0/8/0/4	beamed	6.08	6		
+litolff	3	Violin II bar 49	beat 1 F4	F4	F4	glyph/3/0/8/0/5	beamed	7.10	7		
+litolff	3	Violin II bar 49	beat 1.5 F4	F4	F4	glyph/3/0/8/0/8	beamed	7.02	7		
+litolff	3	Violin II bar 50	beat 0 D4	D4	D4	glyph/3/0/8/1/3	beamed	9.26	9		
+litolff	3	Violin II bar 50	beat 1.5 F4	F4	F4	glyph/3/0/8/1/7	beamed	7.02	7		
+litolff	3	Violin II bar 51	beat 0 D4	D4	D4	glyph/3/0/8/2/4	beamed	9.28	9		
+litolff	3	Violin II bar 52	beat 0 C5	C5	C5	glyph/3/0/8/3/5	single-black	3.08	3		3.10
+litolff	3	Violin II bar 52	beat 0.5 Eb5	Eb5	Eb5	glyph/3/0/8/3/6	beamed	1.10	1		
+litolff	3	Violin II bar 52	beat 1 Eb5	Eb5	Eb5	glyph/3/0/8/3/4	beamed	1.00	1		
+litolff	3	Violin II bar 52	beat 1.5 Eb5	Eb5	Eb5	glyph/3/0/8/3/7	beamed	0.96	1		
+litolff	3	Violin II bar 53	beat 0 C5	C5	C5	glyph/3/0/8/4/11	single-black	3.08	3		
+litolff	3	Violin II bar 53	beat 0.5 A4	A4	A4	glyph/3/0/8/4/5	beamed	5.18	5		
+litolff	3	Violin II bar 53	beat 1 A4	A4	A4	glyph/3/0/8/4/2	beamed	5.12	5		5.16
+litolff	3	Violin II bar 53	beat 1.5 A4	A4	A4	glyph/3/0/8/4/0	beamed	5.02	5		
+litolff	3	Violin II bar 54	beat 0 Gb4	Gb4	Gb4	glyph/3/0/8/5/2	single-black	6.12	6		
+litolff	3	Violin II bar 54	beat 0.5 Eb4	Eb4	Eb4	glyph/3/0/8/5/0	beamed	8.14	8		
+litolff	3	Violin II bar 54	beat 1 Eb4	Eb4	Eb4	glyph/3/0/8/5/3	beamed	8.24	8		
+litolff	3	Violin II bar 54	beat 1.5 Eb4	Eb4	Eb4	glyph/3/0/8/5/4	beamed	8.18	8		8.27
+litolff	3	Violin II bar 55	beat 0.5 A4	A4	A4	glyph/3/0/8/6/11	single-black	5.02	5		
+litolff	3	Violin II bar 55	beat 1 A4	A4	A4	glyph/3/0/8/6/7	single-black	5.18	5		
+litolff	3	Violin II bar 55	beat 1.5 A4	A4	A4	glyph/3/0/8/6/9	single-black	5.10	5		
+litolff	3	Violin II bar 56	beat 0 A4	A4	A4	glyph/3/0/8/7/9	single-black	5.18	5		
+litolff	3	Violin II bar 58	beat 0 F4	F4	F4	glyph/3/0/8/9/3	stack-lower-black	7.08	7		7.09
+litolff	3	Violin II bar 58	beat 0 Bb4	Bb4	Bb4	glyph/3/0/8/9/2	stack-upper-black	3.98	4		4.06
+litolff	3	Violin II bar 63	beat 0 G4	G4	G4	glyph/3/0/8/14/3	single-hollow	5.80	6	6.13	5.55
+litolff	3	Violin II bar 64	beat 0 Ab4	Ab4	Ab4	glyph/3/0/8/15/4	single-hollow	5.36	5	5.04	5.69
+litolff	3	Viola bar 50	beat 0 F3	F3	F3	glyph/3/0/9/1/5	stack-upper-hollow	7.64	8	8.00	7.43
+litolff	3	Viola bar 51	beat 0 F3	F3	F3	glyph/3/0/9/2/7	stack-upper-black	8.22	8		
+litolff	3	Viola bar 51	beat 0.5 F3	F3	F3	glyph/3/0/9/2/3	stack-upper-black	7.94	8		
+litolff	3	Viola bar 51	beat 1 Eb3	Eb3	Eb3	glyph/3/0/9/2/9	stack-upper-black	9.16	9		
+litolff	3	Viola bar 51	beat 1.5 Eb3	Eb3	Eb3	glyph/3/0/9/2/8	stack-upper-black	9.04	9		
+litolff	3	Viola bar 52	beat 0 Eb3	Eb3	Eb3	glyph/3/0/9/3/11	stack-upper-black	9.24	9		
+litolff	3	Viola bar 52	beat 0.5 Eb3	Eb3	Eb3	glyph/3/0/9/3/7	beamed	9.10	9		
+litolff	3	Viola bar 52	beat 1 Eb3	Eb3	Eb3	glyph/3/0/9/3/1	stack-lower-black	9.40	9		
+litolff	3	Viola bar 52	beat 1.5 Eb3	Eb3	Eb3	glyph/3/0/9/3/4	stack-lower-black	8.94	9		
+litolff	3	Viola bar 53	beat 0 Eb3	Eb3	Eb3	glyph/3/0/9/4/0	stack-lower-hollow	9.34	9	9.27	10.10
+litolff	3	Viola bar 53	beat 0 Gb3	Gb3	Gb3	glyph/3/0/9/4/1	stack-upper-hollow	6.92	7	6.99	6.92
+litolff	3	Viola bar 54	beat 0 Eb3	Eb3	Eb3	glyph/3/0/9/5/1	stack-lower-hollow	9.28	9		8.12
+litolff	3	Viola bar 55	beat 0 Eb3	Eb3	Eb3	glyph/3/0/9/6/5	single-hollow	9.22	9	9.15	9.98
+litolff	3	Viola bar 56	beat 0 Eb3	Eb3	Eb3	glyph/3/0/9/7/0	stack-lower-black	9.18	9		
+litolff	3	Viola bar 58	beat 0 F3	F3	F3	glyph/3/0/9/9/0	single-black	7.94	8		7.99
+litolff	3	Viola bar 63	beat 0 Eb4	Eb4	Eb4	glyph/3/0/9/14/4	single-hollow	1.86	2	2.03	
+litolff	3	Viola bar 64	beat 0 F4	F4	F4	glyph/3/0/9/15/0	single-hollow	1.02	1	1.08	
+litolff	3	Cello & Bass bar 49	beat 0 G2	G2	G2	glyph/3/0/10/0/5	single-hollow	8.26	8	8.33	7.75
+litolff	3	Cello & Bass bar 50	beat 0 G2	G2	G2	glyph/3/0/10/1/3	single-hollow	7.74	8	8.00	8.07
+litolff	3	Cello & Bass bar 51	beat 0 G2	G2	G2	glyph/3/0/10/2/0	beamed	8.12	8		
+litolff	3	Cello & Bass bar 51	beat 0.5 G2	G2	G2	glyph/3/0/10/2/1	beamed	8.12	8		8.06
+litolff	3	Cello & Bass bar 51	beat 1 C3	C3	C3	glyph/3/0/10/2/2	beamed	5.16	5		5.01
+litolff	3	Cello & Bass bar 51	beat 1.5 C3	C3	C3	glyph/3/0/10/2/5	beamed	4.92	5		5.01
+litolff	3	Cello & Bass bar 52	beat 0 C3	C3	C3	glyph/3/0/10/3/6	single-hollow	4.94	5	5.15	4.26
+litolff	3	Cello & Bass bar 53	beat 0 C3	C3	C3	glyph/3/0/10/4/3	single-hollow	4.82	5	5.08	4.06
+litolff	3	Cello & Bass bar 54	beat 0 C3	C3	C3	glyph/3/0/10/5/1	single-hollow	4.86	5	5.01	4.12
+litolff	3	Cello & Bass bar 55	beat 0 C3	C3	C3	glyph/3/0/10/6/1	single-hollow	5.00	5	5.21	4.26
+litolff	3	Cello & Bass bar 56	beat 0 C3	C3	C3	glyph/3/0/10/7/1	single-black	5.10	5		5.21
+litolff	3	Cello & Bass bar 58	beat 0 D3	D3	D3	glyph/3/0/10/9/0	single-black	4.10	4		4.12
+litolff	3	Clarinets bar 67	beat 0 C5	C5	C5	glyph/3/1/1/2/3	single-black	3.10	3		3.11
+litolff	3	Clarinets bar 67	beat 1 F5	F5	F5	glyph/3/1/1/2/1	single-black	0.00	0		0.13
+litolff	3	Clarinets bar 68	beat 0 E5	E5	E5	glyph/3/1/1/3/2	single-black	1.30	1		
+litolff	3	Clarinets bar 68	beat 1 F5	F5	F5	glyph/3/1/1/3/0	single-black	0.00	0		0.05
+litolff	3	Clarinets bar 69	beat 0 G5	G5	G5	glyph/3/1/1/4/1	single-black	-1.04	-1		-0.95
+litolff	3	Clarinets bar 69	beat 1 D5	D5	D5	glyph/3/1/1/4/2	single-black	2.02	2		2.16
+litolff	3	Clarinets bar 70	beat 0 D5	D5	D5	glyph/3/1/1/5/0	single-black	2.10	2		
+litolff	3	Clarinets bar 70	beat 1 C5	C5	C5	glyph/3/1/1/5/3	single-black	3.04	3		3.11
+litolff	3	Bassoons bar 68	beat 0 F3	F3	F3	glyph/3/1/2/3/3	stack-lower-hollow	2.06	2	2.00	
+litolff	3	Bassoons bar 68	beat 0 Ab3	Ab3	Ab3	glyph/3/1/2/3/0	stack-upper-hollow	0.00	0	-0.01	-1.10
+litolff	3	Bassoons bar 69	beat 0 Bb2	Bb2	Bb2	glyph/3/1/2/4/3	stack-lower-hollow	6.04	6	6.00	6.65
+litolff	3	Bassoons bar 69	beat 0 F3	F3	F3	glyph/3/1/2/4/2	stack-upper-hollow	2.12	2	2.26	
+litolff	3	Bassoons bar 70	beat 0 Eb3	Eb3	Eb3	glyph/3/1/2/5/4	stack-lower-hollow	3.14	3	3.03	3.87
+litolff	3	Bassoons bar 70	beat 0 G3	G3	G3	glyph/3/1/2/5/2	stack-upper-hollow	0.68	1	1.03	-0.07
+litolff	3	Bassoons bar 71	beat 0 G3	G3	G3	glyph/3/1/2/6/3	stack-lower-hollow	0.70	1	0.96	-0.00
+litolff	3	Bassoons bar 71	beat 0 Bb3	Bb3	Bb3	glyph/3/1/2/6/1	stack-upper-hollow	-1.44	-1		-2.07
+litolff	3	Bassoons bar 72	beat 0 F3	F3	F3	glyph/3/1/2/7/1	stack-lower-hollow	1.68	2	1.04	
+litolff	3	Bassoons bar 72	beat 0 Ab3	Ab3	Ab3	glyph/3/1/2/7/0	stack-upper-hollow	0.00	0	-0.25	-1.15
+litolff	3	Bassoons bar 73	beat 0 Bb2	Bb2	Bb2	glyph/3/1/2/8/8	stack-lower-hollow	6.36	6	6.00	6.19
+litolff	3	Bassoons bar 73	beat 0 F3	F3	F3	glyph/3/1/2/8/4	stack-upper-hollow	1.56	2	2.45	2.32
+litolff	3	Bassoons bar 74	beat 0 Eb3	Eb3	Eb3	glyph/3/1/2/9/2	stack-lower-hollow	2.60	3	2.98	1.88
+litolff	3	Bassoons bar 74	beat 0 G3	G3	G3	glyph/3/1/2/9/1	stack-upper-hollow	0.68	1	0.98	-0.06
+litolff	3	Bassoons bar 75	beat 0 G3	G3	G3	glyph/3/1/2/10/2	stack-lower-hollow	1.04	1	1.03	1.94
+litolff	3	Bassoons bar 75	beat 0 Bb3	Bb3	Bb3	glyph/3/1/2/10/1	stack-upper-hollow	-1.38	-1		-2.13
+litolff	3	Bassoons bar 76	beat 0 E3	E3	E3	glyph/3/1/2/11/2	stack-lower-hollow	3.22	3	3.02	3.86
+litolff	3	Bassoons bar 76	beat 0 G3	G3	G3	glyph/3/1/2/11/1	stack-upper-hollow	0.94	1	0.96	-0.14
+litolff	3	Bassoons bar 77	beat 0 C3	C3	C3	glyph/3/1/2/12/4	stack-lower-hollow	5.04	5	5.02	5.93
+litolff	3	Bassoons bar 78	beat 0 F3	F3	F3	glyph/3/1/2/13/0	stack-lower-hollow	1.92	2	2.00	
+litolff	3	Bassoons bar 78	beat 0 Ab3	Ab3	Ab3	glyph/3/1/2/13/3	stack-upper-hollow	-0.48	0	0.00	
+litolff	3	Bassoons bar 79	beat 0 Ab3	Ab3	Ab3	glyph/3/1/2/14/3	stack-lower-hollow	-0.28	0	-0.20	0.51
+litolff	3	Bassoons bar 80	beat 0 G3	G3	G3	glyph/3/1/2/15/2	stack-lower-hollow	1.22	1	1.02	1.86
+litolff	3	Bassoons bar 80	beat 0 Bb3	Bb3	Bb3	glyph/3/1/2/15/0	stack-upper-hollow	-1.34	-1		-2.20
+litolff	3	Bassoons bar 81	beat 0 Eb3	Eb3	Eb3	glyph/3/1/2/16/2	stack-lower-hollow	3.06	3	2.90	3.87
+litolff	3	Bassoons bar 81	beat 0 G3	G3	G3	glyph/3/1/2/16/3	stack-upper-hollow	0.54	1	0.84	-0.06
+litolff	3	Horns bar 65	beat 0 G4	G4	G4	glyph/3/1/3/0/7	single-hollow	5.66	6	5.91	
+litolff	3	Horns bar 66	beat 0 G4	G4	G4	glyph/3/1/3/1/1	single-hollow	5.76	6	6.09	
+litolff	3	Horns bar 67	beat 0 G4	G4	G4	glyph/3/1/3/2/3	single-hollow	5.60	6	6.10	
+litolff	3	Horns bar 68	beat 0 G4	G4	G4	glyph/3/1/3/3/1	single-hollow	5.76	6	5.97	
+litolff	3	Horns bar 69	beat 0 G4	G4	G4	glyph/3/1/3/4/4	single-hollow	6.30	6	6.34	
+litolff	3	Horns bar 70	beat 0 G4	G4	G4	glyph/3/1/3/5/3	single-hollow	6.10	6	6.29	5.72
+litolff	3	Horns bar 71	beat 0 G4	G4	G4	glyph/3/1/3/6/4	single-hollow	6.10	6	6.42	5.78
+litolff	3	Horns bar 72	beat 0 G4	G4	G4	glyph/3/1/3/7/1	single-hollow	5.88	6	5.97	
+litolff	3	Horns bar 73	beat 0 G4	G4	G4	glyph/3/1/3/8/4	single-hollow	5.70	6	6.47	
+litolff	3	Horns bar 74	beat 0 G4	G4	G4	glyph/3/1/3/9/1	single-hollow	6.10	6	6.17	
+litolff	3	Violin I bar 65	beat 0 F5	F5	F5	glyph/3/1/4/0/4	single-black	0.04	0		
+litolff	3	Violin I bar 65	beat 1 C5	C5	C5	glyph/3/1/4/0/10	single-black	2.98	3		
+litolff	3	Violin I bar 66	beat 0 C5	C5	C5	glyph/3/1/4/1/1	single-black	3.14	3		
+litolff	3	Violin I bar 66	beat 1 Bb4	Bb4	Bb4	glyph/3/1/4/1/0	single-black	4.06	4		
+litolff	3	Violin I bar 71	beat 0 Bb4	Bb4	Bb4	glyph/3/1/4/6/1	single-black	4.04	4		
+litolff	3	Violin I bar 71	beat 1 Eb5	Eb5	Eb5	glyph/3/1/4/6/2	single-black	0.88	1		
+litolff	3	Violin I bar 72	beat 0 D5	D5	D5	glyph/3/1/4/7/0	single-black	2.10	2		
+litolff	3	Violin I bar 72	beat 1 Eb5	Eb5	Eb5	glyph/3/1/4/7/1	single-black	1.08	1		
+litolff	3	Violin I bar 73	beat 0 F5	F5	F5	glyph/3/1/4/8/0	single-black	0.02	0		
+litolff	3	Violin I bar 73	beat 1 C5	C5	C5	glyph/3/1/4/8/6	single-black	3.02	3		3.09
+litolff	3	Violin I bar 74	beat 0 C5	C5	C5	glyph/3/1/4/9/0	single-black	3.10	3		3.11
+litolff	3	Violin I bar 74	beat 1 Bb4	Bb4	Bb4	glyph/3/1/4/9/1	single-black	4.08	4		
+litolff	3	Violin I bar 75	beat 0 Bb4	Bb4	Bb4	glyph/3/1/4/10/0	single-black	4.00	4		4.14
+litolff	3	Violin I bar 75	beat 1 C5	C5	C5	glyph/3/1/4/10/2	single-black	2.80	3		
+litolff	3	Violin I bar 76	beat 0 Db5	Db5	Db5	glyph/3/1/4/11/0	single-black	1.98	2		2.06
+litolff	3	Violin I bar 76	beat 1 C5	C5	C5	glyph/3/1/4/11/3	single-black	3.02	3		
+litolff	3	Violin I bar 77	beat 0 Bb4	Bb4	Bb4	glyph/3/1/4/12/1	single-black	4.00	4		4.12
+litolff	3	Violin I bar 77	beat 1 C5	C5	C5	glyph/3/1/4/12/2	single-black	2.80	3		2.96
+litolff	3	Violin I bar 78	beat 0 Bb4	Bb4	Bb4	glyph/3/1/4/13/0	single-black	4.08	4		4.13
+litolff	3	Violin I bar 78	beat 1 Ab4	Ab4	Ab4	glyph/3/1/4/13/2	single-black	5.28	5		5.16
+litolff	3	Violin I bar 79	beat 0 Db5	Db5	Db5	glyph/3/1/4/14/2	single-black	1.98	2		2.06
+litolff	3	Violin I bar 79	beat 1 Eb5	Eb5	Eb5	glyph/3/1/4/14/10	single-black	1.08	1		
+litolff	3	Violin I bar 80	beat 0 F5	F5	F5	glyph/3/1/4/15/1	single-black	0.04	0		0.13
+litolff	3	Violin I bar 80	beat 1 Eb5	Eb5	Eb5	glyph/3/1/4/15/2	single-black	0.98	1		
+litolff	3	Violin I bar 81	beat 0 Db5	Db5	Db5	glyph/3/1/4/16/1	single-black	1.94	2		2.06
+litolff	3	Violin I bar 81	beat 1 Eb5	Eb5	Eb5	glyph/3/1/4/16/6	single-black	1.02	1		
+litolff	3	Violin I bar 82	beat 0 Db5	Db5	Db5	glyph/3/1/4/17/0	single-black	1.94	2		
+litolff	3	Violin I bar 82	beat 1 C5	C5	C5	glyph/3/1/4/17/1	single-black	3.00	3		2.97
+litolff	3	Violin II bar 65	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/0/10	single-hollow	4.86	5	5.05	5.83
+litolff	3	Violin II bar 66	beat 0 G4	G4	G4	glyph/3/1/5/1/0	single-hollow	5.82	6	6.00	5.64
+litolff	3	Violin II bar 67	beat 0 G4	G4	G4	glyph/3/1/5/2/4	single-hollow	5.80	6	6.22	
+litolff	3	Violin II bar 68	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/3/0	single-hollow	4.98	5	5.18	
+litolff	3	Violin II bar 69	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/4/3	single-hollow	4.72	5	5.12	
+litolff	3	Violin II bar 70	beat 0 G4	G4	G4	glyph/3/1/5/5/1	single-hollow	6.16	6	6.23	
+litolff	3	Violin II bar 71	beat 0 G4	G4	G4	glyph/3/1/5/6/2	single-hollow	5.70	6	6.11	
+litolff	3	Violin II bar 72	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/7/1	single-hollow	4.68	5	5.04	
+litolff	3	Violin II bar 73	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/8/2	single-hollow	5.04	5	5.12	4.92
+litolff	3	Violin II bar 74	beat 0 G4	G4	G4	glyph/3/1/5/9/0	single-hollow	5.80	6	6.03	
+litolff	3	Violin II bar 75	beat 0 G4	G4	G4	glyph/3/1/5/10/1	single-hollow	6.18	6	6.36	
+litolff	3	Violin II bar 76	beat 0 G4	G4	G4	glyph/3/1/5/11/3	single-hollow	5.80	6	5.70	
+litolff	3	Violin II bar 77	beat 0 G4	G4	G4	glyph/3/1/5/12/1	single-hollow	6.12	6	6.30	
+litolff	3	Violin II bar 78	beat 0 F4	F4	F4	glyph/3/1/5/13/0	single-hollow	6.94	7	7.16	
+litolff	3	Violin II bar 79	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/14/2	single-hollow	4.92	5	5.12	4.14
+litolff	3	Violin II bar 80	beat 0 Bb4	Bb4	Bb4	glyph/3/1/5/15/0	single-hollow	3.58	4	3.81	4.47
+litolff	3	Violin II bar 81	beat 0 Bb4	Bb4	Bb4	glyph/3/1/5/16/1	single-hollow	3.96	4	4.07	
+litolff	3	Violin II bar 82	beat 0 Ab4	Ab4	Ab4	glyph/3/1/5/17/0	single-hollow	5.00	5	5.05	
+litolff	3	Viola bar 65	beat 0 D4	D4	D4	glyph/3/1/6/0/9	single-hollow	2.78	3	2.92	
+litolff	3	Viola bar 66	beat 0 F4	F4	F4	glyph/3/1/6/1/0	single-hollow	1.34	1	1.21	0.57
+litolff	3	Viola bar 67	beat 0 Eb4	Eb4	Eb4	glyph/3/1/6/2/0	single-hollow	1.70	2	1.02	
+litolff	3	Viola bar 68	beat 0 F4	F4	F4	glyph/3/1/6/3/1	single-hollow	0.72	1	1.01	-0.00
+litolff	3	Viola bar 69	beat 0 D4	D4	D4	glyph/3/1/6/4/1	single-hollow	2.80	3	3.06	2.29
+litolff	3	Viola bar 70	beat 0 Eb4	Eb4	Eb4	glyph/3/1/6/5/0	single-hollow	1.52	2	1.84	
+litolff	3	Viola bar 71	beat 0 Eb4	Eb4	Eb4	glyph/3/1/6/6/1	single-hollow	1.88	2	2.04	
+litolff	3	Viola bar 72	beat 0 F4	F4	F4	glyph/3/1/6/7/0	single-hollow	0.88	1	1.08	1.72
+litolff	3	Viola bar 73	beat 0 D4	D4	D4	glyph/3/1/6/8/4	single-hollow	2.86	3	2.99	2.35
+litolff	3	Viola bar 74	beat 0 Eb4	Eb4	Eb4	glyph/3/1/6/9/2	single-hollow	1.58	2	1.77	2.41
+litolff	3	Viola bar 75	beat 0 Eb4	Eb4	Eb4	glyph/3/1/6/10/1	single-hollow	1.54	2	1.85	
+litolff	3	Viola bar 76	beat 0 E4	E4	E4	glyph/3/1/6/11/0	single-hollow	1.64	2	1.97	2.48
+litolff	3	Viola bar 78	beat 0 C4	C4	C4	glyph/3/1/6/13/0	single-hollow	3.80	4	4.18	
+litolff	3	Viola bar 79	beat 0 F4	F4	F4	glyph/3/1/6/14/2	single-hollow	0.72	1	1.01	
+litolff	3	Viola bar 80	beat 0 G4	G4	G4	glyph/3/1/6/15/1	single-hollow	-0.16	0	-0.18	
+litolff	3	Viola bar 81	beat 0 G4	G4	G4	glyph/3/1/6/16/1	single-hollow	0.30	0	0.12	-0.39
+litolff	3	Viola bar 82	beat 0 Eb4	Eb4	Eb4	glyph/3/1/6/17/1	single-hollow	1.72	2	2.02	
+litolff	3	Cello & Bass bar 65	beat 0.5 Bb2	Bb2	Bb2	glyph/3/1/7/0/3	beamed	5.82	6		
+litolff	3	Cello & Bass bar 65	beat 1 Bb2	Bb2	Bb2	glyph/3/1/7/0/4	beamed	5.88	6		6.02
+litolff	3	Cello & Bass bar 65	beat 1.5 Bb2	Bb2	Bb2	glyph/3/1/7/0/5	beamed	5.90	6		6.02
+litolff	3	Cello & Bass bar 66	beat 0 Eb3	Eb3	Eb3	glyph/3/1/7/1/0	single-black	3.00	3		
+litolff	3	Cello & Bass bar 69	beat 0.5 Bb2	Bb2	Bb2	glyph/3/1/7/4/2	beamed	6.12	6		6.16
+litolff	3	Cello & Bass bar 69	beat 1 Bb2	Bb2	Bb2	glyph/3/1/7/4/0	beamed	6.10	6		6.16
+litolff	3	Cello & Bass bar 69	beat 1.5 Bb2	Bb2	Bb2	glyph/3/1/7/4/1	beamed	6.00	6		6.10
+litolff	3	Cello & Bass bar 70	beat 0 Eb3	Eb3	Eb3	glyph/3/1/7/5/0	single-black	3.16	3		3.11
+litolff	3	Cello & Bass bar 73	beat 0.5 Bb2	Bb2	Bb2	glyph/3/1/7/8/0	beamed	6.08	6		6.15
+litolff	3	Cello & Bass bar 73	beat 1 Bb2	Bb2	Bb2	glyph/3/1/7/8/1	beamed	6.04	6		6.15
+litolff	3	Cello & Bass bar 73	beat 1.5 Bb2	Bb2	Bb2	glyph/3/1/7/8/2	beamed	6.00	6		5.96
+litolff	3	Cello & Bass bar 74	beat 0 Eb3	Eb3	Eb3	glyph/3/1/7/9/0	single-black	3.04	3		2.98
+litolff	3	Cello & Bass bar 77	beat 0.5 C3	C3	C3	glyph/3/1/7/12/5	beamed	4.94	5		
+litolff	3	Cello & Bass bar 77	beat 1 C3	C3	C3	glyph/3/1/7/12/6	beamed	4.96	5		5.14
+litolff	3	Cello & Bass bar 77	beat 1.5 C3	C3	C3	glyph/3/1/7/12/0	beamed	5.06	5		5.01
+litolff	3	Cello & Bass bar 78	beat 0 F3	F3	F3	glyph/3/1/7/13/0	single-black	1.96	2		2.03
+litolff	3	Cello & Bass bar 81	beat 0.5 Eb3	Eb3	Eb3	glyph/3/1/7/16/3	beamed	3.08	3		3.12
+litolff	3	Cello & Bass bar 81	beat 1 Eb3	Eb3	Eb3	glyph/3/1/7/16/5	beamed	3.04	3		3.12
+litolff	3	Cello & Bass bar 81	beat 1.5 Eb3	Eb3	Eb3	glyph/3/1/7/16/2	beamed	3.04	3		3.18
+litolff	3	Cello & Bass bar 82	beat 0 Ab3	Ab3	Ab3	glyph/3/1/7/17/0	single-black	-0.04	0		-0.01
+brahms	1	Flute bar 8	beat 0 E5	E5	E5	glyph/1/0/0/0/34	stack-lower-black	0.78	1		
+brahms	1	Flute bar 8	beat 0 G5	G5	G5	glyph/1/0/0/0/3	stack-upper-black	-1.25	-1		
+brahms	1	Flute bar 8	beat 0.5 F5	F5	F5	glyph/1/0/0/0/18	stack-lower-black	-0.17	0		
+brahms	1	Flute bar 8	beat 1 Eb5	Eb5	Eb5	glyph/1/0/0/0/43	beamed	0.65	1		0.81
+brahms	1	Flute bar 8	beat 1.5 Eb5	Eb5	Eb5	glyph/1/0/0/0/68	beamed	0.91	1		0.92
+brahms	1	Flute bar 8	beat 2 D5	D5	D5	glyph/1/0/0/0/16	beamed	1.90	2		1.91
+brahms	1	Flute bar 8	beat 2.5 Eb5	Eb5	Eb5	glyph/1/0/0/0/37	beamed	0.74	1		0.96
+brahms	1	Flute bar 8	beat 3 Eb5	Eb5	Eb5	glyph/1/0/0/0/32	beamed	0.95	1		0.96
+brahms	1	Flute bar 8	beat 3.5 D5	D5	D5	glyph/1/0/0/0/28	beamed	1.90	2		1.95
+brahms	1	Flute bar 8	beat 4 C5	C5	C5	glyph/1/0/0/0/31	beamed	2.81	3		2.98
+brahms	1	Flute bar 9	beat 0 G5	G5	G5	glyph/1/0/0/1/9	single-black	-1.22	-1		-1.02
+brahms	1	Flute bar 9	beat 0 B4	B4	B4	glyph/1/0/0/1/14	single-black	3.88	4	4.99	3.93
+brahms	1	Flute bar 11	beat 2 Gb5	Gb5	Gb5	glyph/1/0/0/3/26	stack-lower-black	-1.00	-1		
+brahms	1	Flute bar 12	beat 0.5 F5	F5	F5	glyph/1/0/0/4/5	stack-lower-black	0.08	0		0.14
+brahms	1	Flute bar 13	beat 0 D5	D5	D5	glyph/1/0/0/5/13	stack-upper-black	1.91	2		
+brahms	1	Flute bar 13	beat 2 E5	E5	E5	glyph/1/0/0/5/8	single-black	1.07	1		1.11
+brahms	1	Flute bar 13	beat 0 B4	B4	B4	glyph/1/0/0/5/19	stack-lower-black	4.08	4	5.40	
+brahms	1	Flute bar 14	beat 0 E5	E5	E5	glyph/1/0/0/6/3	single-black	0.92	1		0.96
+brahms	1	Flute bar 14	beat 2 Db5	Db5	Db5	glyph/1/0/0/6/5	single-black	1.97	2		2.06
+brahms	1	Oboe bar 8	beat 0 E5	E5	E5	glyph/1/0/1/0/24	stack-lower-black	0.99	1		
+brahms	1	Oboe bar 8	beat 0 G5	G5	G5	glyph/1/0/1/0/11	stack-upper-black	-1.25	-1		
+brahms	1	Oboe bar 8	beat 0.5 F5	F5	F5	glyph/1/0/1/0/22	stack-lower-black	-0.04	0		
+brahms	1	Oboe bar 8	beat 1 Eb5	Eb5	Eb5	glyph/1/0/1/0/44	beamed	0.78	1		0.91
+brahms	1	Oboe bar 8	beat 1.5 Eb5	Eb5	Eb5	glyph/1/0/1/0/49	beamed	0.86	1		1.02
+brahms	1	Oboe bar 8	beat 2 D5	D5	D5	glyph/1/0/1/0/9	beamed	2.03	2		2.13
+brahms	1	Oboe bar 8	beat 2.5 Eb5	Eb5	Eb5	glyph/1/0/1/0/31	beamed	0.99	1		1.10
+brahms	1	Oboe bar 8	beat 3 Eb5	Eb5	Eb5	glyph/1/0/1/0/69	beamed	1.04	1		1.06
+brahms	1	Oboe bar 8	beat 3.5 D5	D5	D5	glyph/1/0/1/0/16	beamed	2.03	2		2.16
+brahms	1	Oboe bar 8	beat 4 C5	C5	C5	glyph/1/0/1/0/30	beamed	3.03	3		3.08
+brahms	1	Oboe bar 10	beat 0 B4	B4	B4	glyph/1/0/1/2/2	single-black	3.94	4	2.00	3.96
+brahms	1	Oboe bar 10	beat 0.5 F5	F5	F5	glyph/1/0/1/2/0	single-black	-0.08	0		-0.04
+brahms	1	Oboe bar 10	beat 1.5 F5	F5	F5	glyph/1/0/1/2/3	single-black	-0.10	0		0.00
+brahms	1	Oboe bar 10	beat 2 Ab4	Ab4	Ab4	glyph/1/0/1/2/4	single-black	5.04	5		4.99
+brahms	1	Oboe bar 11	beat 0 Ab4	Ab4	Ab4	glyph/1/0/1/3/6	single-black	5.00	5		4.99
+brahms	1	Oboe bar 13	beat 0.5 Db5	Db5	Db5	glyph/1/0/1/5/6	single-black	2.06	2		2.09
+brahms	1	Oboe bar 13	beat 1.5 Db5	Db5	Db5	glyph/1/0/1/5/7	single-black	2.08	2	4.00	2.12
+brahms	1	Oboe bar 13	beat 2 E4	E4	E4	glyph/1/0/1/5/3	single-black	8.04	8		8.14
+brahms	1	Oboe bar 14	beat 0 E4	E4	E4	glyph/1/0/1/6/3	single-black	7.93	8		8.01
+brahms	1	Oboe bar 14	beat 0.5 Bb4	Bb4	Bb4	glyph/1/0/1/6/5	single-black	4.01	4		4.08
+brahms	1	Oboe bar 14	beat 1.5 Bb4	Bb4	Bb4	glyph/1/0/1/6/4	single-black	3.97	4	6.00	4.08
+brahms	1	Oboe bar 14	beat 2 Db4	Db4	Db4	glyph/1/0/1/6/1	single-black	8.99	9		9.04
+brahms	1	Clarinet bar 8	beat 0 F#4	F#4	F#4	glyph/1/0/2/0/15	stack-lower-black	6.97	7		
+brahms	1	Clarinet bar 8	beat 0 A4	A4	A4	glyph/1/0/2/0/22	stack-upper-black	4.88	5		
+brahms	1	Clarinet bar 8	beat 0.5 G4	G4	G4	glyph/1/0/2/0/24	stack-lower-black	5.95	6		
+brahms	1	Clarinet bar 8	beat 0.5 Bb4	Bb4	Bb4	glyph/1/0/2/0/14	stack-upper-black	3.89	4		
+brahms	1	Clarinet bar 8	beat 1 F4	F4	F4	glyph/1/0/2/0/25	beamed	7.06	7	7.07	7.04
+brahms	1	Clarinet bar 8	beat 1 D5	D5	D5	glyph/1/0/2/0/6	single-black	2.01	2		2.06
+brahms	1	Clarinet bar 8	beat 1.5 F4	F4	F4	glyph/1/0/2/0/11	beamed	7.02	7		7.07
+brahms	1	Clarinet bar 8	beat 1.5 D5	D5	D5	glyph/1/0/2/0/12	single-black	2.05	2		2.13
+brahms	1	Clarinet bar 8	beat 2 E4	E4	E4	glyph/1/0/2/0/4	beamed	8.09	8		8.16
+brahms	1	Clarinet bar 8	beat 2 C#5	C#5	C#5	glyph/1/0/2/0/33	single-black	3.21	3		3.07
+brahms	1	Clarinet bar 8	beat 2.5 F4	F4	F4	glyph/1/0/2/0/10	beamed	7.10	7		7.18
+brahms	1	Clarinet bar 8	beat 2.5 D5	D5	D5	glyph/1/0/2/0/16	single-black	2.05	2		2.13
+brahms	1	Clarinet bar 8	beat 3 F4	F4	F4	glyph/1/0/2/0/17	beamed	7.14	7		7.18
+brahms	1	Clarinet bar 8	beat 3 D5	D5	D5	glyph/1/0/2/0/18	single-black	2.14	2		2.16
+brahms	1	Clarinet bar 8	beat 3.5 E4	E4	E4	glyph/1/0/2/0/5	beamed	8.13	8		8.20
+brahms	1	Clarinet bar 8	beat 3.5 C5	C5	C5	glyph/1/0/2/0/35	single-black	3.17	3		3.15
+brahms	1	Clarinet bar 8	beat 4 D4	D4	D4	glyph/1/0/2/0/9	beamed	9.16	9		9.14
+brahms	1	Clarinet bar 8	beat 4 Bb4	Bb4	Bb4	glyph/1/0/2/0/20	single-black	4.02	4		4.09
+brahms	1	Clarinet bar 9	beat 0 A4	A4	A4	glyph/1/0/2/1/21	single-black	5.12	5		5.06
+brahms	1	Clarinet bar 9	beat 0.5 Bb4	Bb4	Bb4	glyph/1/0/2/1/11	single-black	4.00	4		4.04
+brahms	1	Clarinet bar 9	beat 1.5 Bb4	Bb4	Bb4	glyph/1/0/2/1/15	single-black	4.00	4		4.01
+brahms	1	Clarinet bar 11	beat 0 Bb4	Bb4	Bb4	glyph/1/0/2/3/6	stack-upper-black	3.84	4		
+brahms	1	Clarinet bar 11	beat 0 G4	G4	G4	glyph/1/0/2/3/9	stack-lower-black	5.94	6	8.00	
+brahms	1	Clarinet bar 13	beat 0.5 Eb5	Eb5	Eb5	glyph/1/0/2/5/7	single-black	0.91	1		0.98
+brahms	1	Clarinet bar 13	beat 1.5 Eb5	Eb5	Eb5	glyph/1/0/2/5/12	single-black	0.98	1		0.98
+brahms	1	Clarinet bar 14	beat 0 Eb5	Eb5	Eb5	glyph/1/0/2/6/13	single-black	1.02	1		1.01
+brahms	1	Clarinet bar 14	beat 0.5 C5	C5	C5	glyph/1/0/2/6/3	single-black	3.02	3		3.02
+brahms	1	Clarinet bar 14	beat 1.5 C5	C5	C5	glyph/1/0/2/6/8	single-black	3.07	3		3.02
+brahms	1	Clarinet bar 14	beat 0 Eb4	Eb4	Eb4	glyph/1/0/2/6/20	single-hollow	7.80	8	7.90	7.97
+brahms	1	Bassoon bar 8	beat 0 E3	E3	E3	glyph/1/0/3/0/18	stack-lower-black	2.94	3		
+brahms	1	Bassoon bar 8	beat 0 G3	G3	G3	glyph/1/0/3/0/37	stack-upper-black	0.91	1		
+brahms	1	Bassoon bar 8	beat 0.5 F3	F3	F3	glyph/1/0/3/0/15	stack-lower-black	1.86	2		
+brahms	1	Bassoon bar 8	beat 0.5 Ab3	Ab3	Ab3	glyph/1/0/3/0/10	stack-upper-black	-0.22	0		
+brahms	1	Bassoon bar 8	beat 1 Eb3	Eb3	Eb3	glyph/1/0/3/0/29	beamed	2.85	3		2.94
+brahms	1	Bassoon bar 8	beat 1.5 Eb3	Eb3	Eb3	glyph/1/0/3/0/25	beamed	2.94	3		3.01
+brahms	1	Bassoon bar 8	beat 2 D3	D3	D3	glyph/1/0/3/0/14	beamed	4.02	4		4.04
+brahms	1	Bassoon bar 8	beat 2 B3	B3	B3	glyph/1/0/3/0/2	single-black	-1.12	-1		-0.95
+brahms	1	Bassoon bar 8	beat 2.5 Eb3	Eb3	Eb3	glyph/1/0/3/0/20	beamed	2.90	3		3.05
+brahms	1	Bassoon bar 8	beat 3 Eb3	Eb3	Eb3	glyph/1/0/3/0/17	beamed	2.81	3		3.01
+brahms	1	Bassoon bar 8	beat 3.5 D3	D3	D3	glyph/1/0/3/0/12	beamed	3.98	4		4.04
+brahms	1	Bassoon bar 8	beat 3.5 Bb3	Bb3	Bb3	glyph/1/0/3/0/7	single-black	-1.12	-1		-0.99
+brahms	1	Bassoon bar 8	beat 4 C3	C3	C3	glyph/1/0/3/0/22	beamed	4.97	5		5.04
+brahms	1	Bassoon bar 8	beat 4 Ab3	Ab3	Ab3	glyph/1/0/3/0/1	single-black	-0.09	0		0.00
+brahms	1	Bassoon bar 9	beat 0 G3	G3	G3	glyph/1/0/3/1/9	single-black	0.94	1		1.00
+brahms	1	Bassoon bar 9	beat 2 B3	B3	B3	glyph/1/0/3/1/6	single-black	-1.13	-1		-1.02
+brahms	1	Bassoon bar 9	beat 0 B2	B2	B2	glyph/1/0/3/1/21	single-black	5.91	6	7.33	6.05
+brahms	1	Bassoon bar 9	beat 0.5 Ab3	Ab3	Ab3	glyph/1/0/3/1/10	single-black	-0.02	0		0.04
+brahms	1	Bassoon bar 9	beat 1.5 Ab3	Ab3	Ab3	glyph/1/0/3/1/13	single-black	-0.07	0	1.25	0.01
+brahms	1	Bassoon bar 9	beat 2 B2	B2	B2	glyph/1/0/3/1/3	single-black	5.88	6		6.01
+brahms	1	Bassoon bar 10	beat 0 B3	B3	B3	glyph/1/0/3/2/12	single-hollow	-1.08	-1	-1.06	-1.87
+brahms	1	Bassoon bar 10	beat 0 B2	B2	B2	glyph/1/0/3/2/4	single-black	6.00	6	8.00	6.02
+brahms	1	Bassoon bar 10	beat 0.5 F3	F3	F3	glyph/1/0/3/2/0	single-black	1.94	2		1.95
+brahms	1	Bassoon bar 10	beat 1.5 F3	F3	F3	glyph/1/0/3/2/2	single-black	1.92	2	4.00	1.98
+brahms	1	Bassoon bar 10	beat 2 Ab2	Ab2	Ab2	glyph/1/0/3/2/6	single-black	7.04	7		7.01
+brahms	1	Bassoon bar 11	beat 1.5 F3	F3	F3	glyph/1/0/3/3/7	stack-lower-black	1.98	2		1.98
+brahms	1	Bassoon bar 11	beat 2.5 F3	F3	F3	glyph/1/0/3/3/11	stack-lower-black	1.98	2		2.02
+brahms	1	Bassoon bar 12	beat 2.5 Eb3	Eb3	Eb3	glyph/1/0/3/4/11	stack-upper-black	2.87	3		
+brahms	1	Bassoon bar 12	beat 0 F3	F3	F3	glyph/1/0/3/4/3	single-black	1.94	2		1.99
+brahms	1	Bassoon bar 12	beat 2 Eb3	Eb3	Eb3	glyph/1/0/3/4/21	beamed	2.92	3		2.94
+brahms	1	Bassoon bar 12	beat 2.5 C3	C3	C3	glyph/1/0/3/4/12	stack-lower-black	4.98	5		
+brahms	1	Bassoon bar 13	beat 0 G3	G3	G3	glyph/1/0/3/5/14	single-black	0.96	1		0.92
+brahms	1	Bassoon bar 13	beat 0 G2	G2	G2	glyph/1/0/3/5/10	single-black	8.00	8		8.03
+brahms	1	Bassoon bar 14	beat 0 E3	E3	E3	glyph/1/0/3/6/9	single-black	3.06	3		3.08
+brahms	1	Bassoon bar 14	beat 0.5 Bb3	Bb3	Bb3	glyph/1/0/3/6/0	single-black	-1.01	-1		-0.87
+brahms	1	Bassoon bar 14	beat 1.5 Bb3	Bb3	Bb3	glyph/1/0/3/6/4	single-black	-1.03	-1		-0.91
+brahms	1	Bassoon bar 14	beat 2 Db3	Db3	Db3	glyph/1/0/3/6/3	single-black	4.00	4	6.00	4.07
+brahms	1	Contrabassoon bar 8	beat 0 C3	C3	C3	glyph/1/0/4/0/5	beamed	5.01	5		4.98
+brahms	1	Contrabassoon bar 8	beat 0.5 C3	C3	C3	glyph/1/0/4/0/13	beamed	4.96	5		4.98
+brahms	1	Contrabassoon bar 8	beat 1 C3	C3	C3	glyph/1/0/4/0/3	beamed	4.96	5		4.98
+brahms	1	Contrabassoon bar 8	beat 1.5 C3	C3	C3	glyph/1/0/4/0/9	beamed	4.96	5		4.98
+brahms	1	Contrabassoon bar 8	beat 2 C3	C3	C3	glyph/1/0/4/0/8	beamed	5.01	5		5.02
+brahms	1	Contrabassoon bar 8	beat 2.5 C3	C3	C3	glyph/1/0/4/0/6	beamed	4.96	5		5.02
+brahms	1	Contrabassoon bar 8	beat 3 C3	C3	C3	glyph/1/0/4/0/2	beamed	5.05	5		5.02
+brahms	1	Contrabassoon bar 8	beat 3.5 C3	C3	C3	glyph/1/0/4/0/7	beamed	5.05	5		5.05
+brahms	1	Contrabassoon bar 8	beat 4 C3	C3	C3	glyph/1/0/4/0/14	beamed	5.05	5		5.02
+brahms	1	Contrabassoon bar 9	beat 0 G2	G2	G2	glyph/1/0/4/1/0	single-black	8.09	8		8.10
+brahms	1	Horn bar 9	beat 0 G4	G4	G4	glyph/1/0/5/1/7	single-black	6.09	6		6.07
+brahms	1	Horn bar 8	beat 3 C5	C5	C5	glyph/1/0/6/0/3	single-black	2.98	3		3.01
+brahms	1	Horn bar 8	beat 3.5 B4	B4	B4	glyph/1/0/6/0/11	stack-upper-black	3.81	4		
+brahms	1	Horn bar 8	beat 4 A4	A4	A4	glyph/1/0/6/0/13	beamed	4.97	5		5.07
+brahms	1	Horn bar 8	beat 3.5 G4	G4	G4	glyph/1/0/6/0/8	stack-lower-black	6.10	6		
+brahms	1	Horn bar 9	beat 0 E4	E4	E4	glyph/1/0/6/1/0	single-black	8.02	8		8.14
+brahms	1	Horn bar 9	beat 0 E5	E5	E5	glyph/1/0/6/1/17	single-black	1.01	1		1.03
+brahms	1	Timpani bar 8	beat 0 C3	C3	C3	glyph/1/0/8/0/11	beamed	5.01	5		5.02
+brahms	1	Timpani bar 8	beat 0.5 C3	C3	C3	glyph/1/0/8/0/3	beamed	5.01	5		5.02
+brahms	1	Timpani bar 8	beat 1 C3	C3	C3	glyph/1/0/8/0/6	beamed	4.96	5		5.02
+brahms	1	Timpani bar 8	beat 1.5 C3	C3	C3	glyph/1/0/8/0/17	beamed	4.96	5		5.05
+brahms	1	Timpani bar 8	beat 2 C3	C3	C3	glyph/1/0/8/0/14	beamed	5.05	5		5.12
+brahms	1	Timpani bar 8	beat 2.5 C3	C3	C3	glyph/1/0/8/0/9	beamed	5.13	5		5.12
+brahms	1	Timpani bar 8	beat 3.5 C3	C3	C3	glyph/1/0/8/0/32	beamed	5.09	5		5.12
+brahms	1	Timpani bar 8	beat 4 C3	C3	C3	glyph/1/0/8/0/15	beamed	5.01	5		5.16
+brahms	1	Timpani bar 9	beat 0 G2	G2	G2	glyph/1/0/8/1/1	single-black	8.07	8		8.07
+brahms	1	Violin bar 8	beat 0.5 E5	E5	E5	glyph/1/0/9/0/9	beamed	0.95	1		1.03
+brahms	1	Violin bar 8	beat 0.75 F5	F5	F5	glyph/1/0/9/0/12	beamed	-0.04	0		0.05
+brahms	1	Violin bar 8	beat 1.5 F5	F5	F5	glyph/1/0/9/0/8	single-black	0.00	0		0.05
+brahms	1	Violin bar 8	beat 3 F#5	F#5	F#5	glyph/1/0/9/0/13	single-black	0.13	0		0.16
+brahms	1	Violin bar 9	beat 0 D4	D4	D4	glyph/1/0/9/1/16	stack-upper-black	9.06	9		9.12
+brahms	1	Violin bar 9	beat 0 B4	B4	B4	glyph/1/0/9/1/13	single-black	4.12	4		4.14
+brahms	1	Violin bar 9	beat 0 G5	G5	G5	glyph/1/0/9/1/7	single-black	-0.94	-1		-0.87
+brahms	1	Violin bar 10	beat 0.5 F5	F5	F5	glyph/1/0/9/2/3	beamed	-0.10	0		-0.04
+brahms	1	Violin bar 10	beat 1 F5	F5	F5	glyph/1/0/9/2/2	beamed	-0.08	0		-0.04
+brahms	1	Violin bar 10	beat 1.5 F5	F5	F5	glyph/1/0/9/2/4	single-black	-0.06	0	2.00	0.00
+brahms	1	Violin bar 11	beat 0.5 Cb5	Cb5	Cb5	glyph/1/0/9/3/3	single-black	2.92	3		2.94
+brahms	1	Violin bar 11	beat 1.5 Cb5	Cb5	Cb5	glyph/1/0/9/3/9	beamed	2.94	3		2.97
+brahms	1	Violin bar 11	beat 2 Bb4	Bb4	Bb4	glyph/1/0/9/3/0	beamed	3.88	4		3.93
+brahms	1	Violin bar 11	beat 2.5 Cb5	Cb5	Cb5	glyph/1/0/9/3/11	single-black	2.94	3		2.90
+brahms	1	Violin bar 12	beat 0 Cb5	Cb5	Cb5	glyph/1/0/9/4/11	beamed	3.02	3		2.97
+brahms	1	Violin bar 12	beat 0.5 Bb4	Bb4	Bb4	glyph/1/0/9/4/6	beamed	3.97	4		3.96
+brahms	1	Violin bar 12	beat 1 B4	B4	B4	glyph/1/0/9/4/8	single-black	4.03	4	6.00	4.04
+brahms	1	Violin bar 12	beat 1.5 B4	B4	B4	glyph/1/0/9/4/7	beamed	3.97	4		4.04
+brahms	1	Violin bar 12	beat 2 C5	C5	C5	glyph/1/0/9/4/18	beamed	2.92	3		2.97
+brahms	1	Violin bar 12	beat 2.5 Eb4	Eb4	Eb4	glyph/1/0/9/4/3	beamed	7.90	8		8.00
+brahms	1	Violin bar 13	beat 0 D4	D4	D4	glyph/1/0/9/5/1	single-black	9.05	9		8.98
+brahms	1	Violin bar 13	beat 0.5 Db5	Db5	Db5	glyph/1/0/9/5/7	beamed	1.86	2		1.98
+brahms	1	Violin bar 13	beat 1 Db5	Db5	Db5	glyph/1/0/9/5/3	beamed	1.91	2		1.94
+brahms	1	Violin bar 13	beat 1.5 Db5	Db5	Db5	glyph/1/0/9/5/5	single-black	1.93	2	4.00	1.94
+brahms	1	Violin bar 14	beat 0.5 Bb4	Bb4	Bb4	glyph/1/0/9/6/1	beamed	3.93	4		4.00
+brahms	1	Violin bar 14	beat 1 Bb4	Bb4	Bb4	glyph/1/0/9/6/0	beamed	3.89	4		4.04
+brahms	1	Violin bar 14	beat 1.5 Bb4	Bb4	Bb4	glyph/1/0/9/6/3	single-black	3.96	4	5.25	4.04
+brahms	1	Violin bar 8	beat 0 Bb4	Bb4	Bb4	glyph/1/0/10/0/7	beamed	3.98	4		4.11
+brahms	1	Violin bar 8	beat 0.25 Ab4	Ab4	Ab4	glyph/1/0/10/0/11	beamed	5.05	5		5.12
+brahms	1	Violin bar 8	beat 0.5 E4	E4	E4	glyph/1/0/10/0/4	beamed	8.13	8		8.14
+brahms	1	Violin bar 8	beat 0.75 F4	F4	F4	glyph/1/0/10/0/13	beamed	7.06	7		7.09
+brahms	1	Violin bar 8	beat 1 Ab4	Ab4	Ab4	glyph/1/0/10/0/19	beamed	5.05	5		5.09
+brahms	1	Violin bar 8	beat 1.25 C5	C5	C5	glyph/1/0/10/0/21	beamed	2.99	3		3.02
+brahms	1	Violin bar 8	beat 1.5 F4	F4	F4	glyph/1/0/10/0/15	single-black	7.10	7		7.12
+brahms	1	Violin bar 8	beat 3 F#4	F#4	F#4	glyph/1/0/10/0/9	single-black	7.19	7		7.16
+brahms	1	Violin bar 9	beat 0 G4	G4	G4	glyph/1/0/10/1/9	single-black	6.06	6		6.11
+brahms	1	Violin bar 9	beat 2 B4	B4	B4	glyph/1/0/10/1/1	beamed	4.03	4		4.04
+brahms	1	Violin bar 9	beat 2.5 B4	B4	B4	glyph/1/0/10/1/0	beamed	3.99	4		4.04
+brahms	1	Violin bar 10	beat 0 B4	B4	B4	glyph/1/0/10/2/5	single-black	3.96	4	5.38	4.00
+brahms	1	Violin bar 10	beat 2 Ab4	Ab4	Ab4	glyph/1/0/10/2/3	beamed	5.02	5		4.98
+brahms	1	Violin bar 10	beat 2.5 Ab4	Ab4	Ab4	glyph/1/0/10/2/4	beamed	5.02	5		4.98
+brahms	1	Violin bar 11	beat 0 Ab4	Ab4	Ab4	glyph/1/0/10/3/6	single-black	5.02	5		4.98
+brahms	1	Violin bar 11	beat 0.5 F4	F4	F4	glyph/1/0/10/3/13	single-black	7.06	7		6.98
+brahms	1	Violin bar 11	beat 1.5 F4	F4	F4	glyph/1/0/10/3/3	beamed	6.98	7		6.98
+brahms	1	Violin bar 11	beat 2 Gb4	Gb4	Gb4	glyph/1/0/10/3/1	beamed	5.94	6		5.96
+brahms	1	Violin bar 11	beat 2.5 F4	F4	F4	glyph/1/0/10/3/4	single-black	6.96	7		6.98
+brahms	1	Violin bar 12	beat 0 F4	F4	F4	glyph/1/0/10/4/10	beamed	6.98	7		7.05
+brahms	1	Violin bar 12	beat 0.5 Ab4	Ab4	Ab4	glyph/1/0/10/4/8	beamed	4.98	5		5.01
+brahms	1	Violin bar 12	beat 1.5 F4	F4	F4	glyph/1/0/10/4/18	beamed	7.10	7		7.12
+brahms	1	Violin bar 12	beat 2 Eb4	Eb4	Eb4	glyph/1/0/10/4/6	beamed	8.02	8		8.14
+brahms	1	Violin bar 13	beat 2 E4	E4	E4	glyph/1/0/10/5/5	beamed	8.00	8		8.11
+brahms	1	Violin bar 13	beat 2.5 E4	E4	E4	glyph/1/0/10/5/4	beamed	8.02	8		8.11
+brahms	1	Violin bar 14	beat 0 E4	E4	E4	glyph/1/0/10/6/5	single-black	8.09	8		8.15
+brahms	1	Violin bar 14	beat 2 Db4	Db4	Db4	glyph/1/0/10/6/7	beamed	9.00	9		8.96
+brahms	1	Violin bar 14	beat 2.5 Db4	Db4	Db4	glyph/1/0/10/6/3	beamed	9.11	9		8.99
+brahms	1	Viola bar 8	beat 0 E4	E4	E4	glyph/1/0/11/0/9	stack-lower-black	2.10	2		
+brahms	1	Viola bar 8	beat 0 G4	G4	G4	glyph/1/0/11/0/14	stack-upper-black	-0.04	0		
+brahms	1	Viola bar 8	beat 0.5 F4	F4	F4	glyph/1/0/11/0/17	stack-lower-black	1.07	1		
+brahms	1	Viola bar 8	beat 0.5 Ab4	Ab4	Ab4	glyph/1/0/11/0/22	stack-upper-black	-1.07	-1		
+brahms	1	Viola bar 8	beat 1 Eb4	Eb4	Eb4	glyph/1/0/11/0/4	beamed	2.01	2		2.05
+brahms	1	Viola bar 8	beat 1.5 Eb4	Eb4	Eb4	glyph/1/0/11/0/18	beamed	1.97	2		2.09
+brahms	1	Viola bar 8	beat 2 D4	D4	D4	glyph/1/0/11/0/33	beamed	3.04	3		3.07
+brahms	1	Viola bar 8	beat 2.5 Eb4	Eb4	Eb4	glyph/1/0/11/0/12	beamed	2.05	2		2.16
+brahms	1	Viola bar 8	beat 3 Eb4	Eb4	Eb4	glyph/1/0/11/0/6	beamed	2.10	2		2.16
+brahms	1	Viola bar 8	beat 3.5 D4	D4	D4	glyph/1/0/11/0/32	beamed	3.08	3		3.11
+brahms	1	Viola bar 8	beat 4 C4	C4	C4	glyph/1/0/11/0/16	beamed	4.15	4		4.13
+brahms	1	Viola bar 8	beat 4 Ab4	Ab4	Ab4	glyph/1/0/11/0/11	single-black	-0.98	-1		-0.85
+brahms	1	Viola bar 9	beat 0 B3	B3	B3	glyph/1/0/11/1/13	single-black	5.08	5		5.09
+brahms	1	Viola bar 9	beat 0 G4	G4	G4	glyph/1/0/11/1/1	single-black	0.02	0		0.06
+brahms	1	Viola bar 9	beat 0.5 Ab4	Ab4	Ab4	glyph/1/0/11/1/2	beamed	-1.03	-1		-0.88
+brahms	1	Viola bar 9	beat 1 Ab4	Ab4	Ab4	glyph/1/0/11/1/6	beamed	-1.01	-1		-0.96
+brahms	1	Viola bar 9	beat 1.5 Ab4	Ab4	Ab4	glyph/1/0/11/1/5	single-black	-1.08	-1		-0.96
+brahms	1	Viola bar 10	beat 0.5 F4	F4	F4	glyph/1/0/11/2/4	beamed	0.94	1		0.95
+brahms	1	Viola bar 10	beat 1 F4	F4	F4	glyph/1/0/11/2/6	beamed	0.90	1		0.95
+brahms	1	Viola bar 10	beat 1.5 F4	F4	F4	glyph/1/0/11/2/3	single-black	0.96	1		0.95
+brahms	1	Viola bar 11	beat 0.5 Ab3	Ab3	Ab3	glyph/1/0/11/3/5	single-black	5.86	6		5.85
+brahms	1	Viola bar 11	beat 1.5 Ab3	Ab3	Ab3	glyph/1/0/11/3/2	beamed	5.90	6		5.89
+brahms	1	Viola bar 11	beat 2 Bb3	Bb3	Bb3	glyph/1/0/11/3/9	beamed	4.90	5		4.87
+brahms	1	Viola bar 11	beat 2.5 Ab3	Ab3	Ab3	glyph/1/0/11/3/4	single-black	5.90	6		5.93
+brahms	1	Viola bar 12	beat 0 Ab3	Ab3	Ab3	glyph/1/0/11/4/3	beamed	5.98	6		5.97
+brahms	1	Viola bar 12	beat 0.5 F4	F4	F4	glyph/1/0/11/4/8	beamed	0.92	1		0.99
+brahms	1	Viola bar 12	beat 1 Ab3	Ab3	Ab3	glyph/1/0/11/4/2	single-black	5.91	6		5.97
+brahms	1	Viola bar 12	beat 1.5 Ab3	Ab3	Ab3	glyph/1/0/11/4/9	beamed	5.86	6		5.93
+brahms	1	Viola bar 12	beat 2 G3	G3	G3	glyph/1/0/11/4/13	beamed	6.93	7		6.92
+brahms	1	Viola bar 12	beat 2.5 G3	G3	G3	glyph/1/0/11/4/14	beamed	6.93	7		6.99
+brahms	1	Viola bar 13	beat 0 G3	G3	G3	glyph/1/0/11/5/0	single-black	6.91	7		6.91
+brahms	1	Viola bar 13	beat 0.5 Db4	Db4	Db4	glyph/1/0/11/5/14	beamed	2.91	3		2.91
+brahms	1	Viola bar 13	beat 1 Db4	Db4	Db4	glyph/1/0/11/5/2	beamed	3.07	3		2.91
+brahms	1	Viola bar 13	beat 1.5 Db4	Db4	Db4	glyph/1/0/11/5/6	single-black	2.98	3		2.91
+brahms	1	Viola bar 14	beat 0.5 Bb3	Bb3	Bb3	glyph/1/0/11/6/4	beamed	5.18	5		5.09
+brahms	1	Viola bar 14	beat 1 Bb3	Bb3	Bb3	glyph/1/0/11/6/3	beamed	5.12	5		5.02
+brahms	1	Viola bar 14	beat 1.5 Bb3	Bb3	Bb3	glyph/1/0/11/6/2	single-black	5.05	5		5.02
+brahms	1	Cello bar 8	beat 0 Bb3	Bb3	Bb3	glyph/1/0/12/0/1	beamed	-1.08	-1		-0.90
+brahms	1	Cello bar 8	beat 0.25 Ab3	Ab3	Ab3	glyph/1/0/12/0/2	beamed	0.00	0		0.12
+brahms	1	Cello bar 8	beat 0.5 E3	E3	E3	glyph/1/0/12/0/8	beamed	3.01	3		3.08
+brahms	1	Cello bar 8	beat 0.75 F3	F3	F3	glyph/1/0/12/0/3	beamed	2.02	2		2.06
+brahms	1	Cello bar 8	beat 1 Ab3	Ab3	Ab3	glyph/1/0/12/0/5	beamed	0.09	0		0.12
+brahms	1	Cello bar 8	beat 1.5 F3	F3	F3	glyph/1/0/12/0/7	single-black	1.98	2		2.09
+brahms	1	Cello bar 8	beat 3 F#3	F#3	F#3	glyph/1/0/12/0/15	single-black	2.06	2		2.17
+brahms	1	Cello bar 9	beat 0 G3	G3	G3	glyph/1/0/12/1/8	single-black	1.04	1		1.10
+brahms	1	Cello bar 10	beat 0 B3	B3	B3	glyph/1/0/12/2/1	single-black	-1.08	-1		-0.92
+brahms	1	Cello bar 10	beat 2 Ab3	Ab3	Ab3	glyph/1/0/12/2/3	beamed	-0.02	0		0.00
+brahms	1	Cello bar 10	beat 2.5 Ab3	Ab3	Ab3	glyph/1/0/12/2/2	beamed	-0.04	0		0.00
+brahms	1	Cello bar 11	beat 0 Ab3	Ab3	Ab3	glyph/1/0/12/3/5	single-black	0.02	0	1.25	0.00
+brahms	1	Cello bar 11	beat 0.5 Db3	Db3	Db3	glyph/1/0/12/3/1	beamed	4.00	4		4.04
+brahms	1	Cello bar 11	beat 1 Db3	Db3	Db3	glyph/1/0/12/3/0	beamed	3.96	4		4.04
+brahms	1	Cello bar 11	beat 1.5 Db3	Db3	Db3	glyph/1/0/12/3/4	beamed	3.98	4		4.04
+brahms	1	Cello bar 11	beat 2 Db3	Db3	Db3	glyph/1/0/12/3/3	beamed	4.04	4		4.04
+brahms	1	Cello bar 11	beat 2.5 Db3	Db3	Db3	glyph/1/0/12/3/2	beamed	3.94	4		4.04
+brahms	1	Cello bar 12	beat 0 D3	D3	D3	glyph/1/0/12/4/3	beamed	3.97	4		4.07
+brahms	1	Cello bar 12	beat 0.5 D3	D3	D3	glyph/1/0/12/4/4	beamed	4.00	4		4.11
+brahms	1	Cello bar 12	beat 1 D3	D3	D3	glyph/1/0/12/4/6	beamed	4.05	4		4.11
+brahms	1	Cello bar 12	beat 1.5 Eb3	Eb3	Eb3	glyph/1/0/12/4/16	beamed	3.07	3		3.08
+brahms	1	Cello bar 12	beat 2 Eb3	Eb3	Eb3	glyph/1/0/12/4/14	beamed	3.02	3		3.05
+brahms	1	Cello bar 12	beat 2.5 C3	C3	C3	glyph/1/0/12/4/15	beamed	4.96	5		4.99
+brahms	1	Cello bar 13	beat 0 G2	G2	G2	glyph/1/0/12/5/0	single-black	7.96	8		8.10
+brahms	1	Cello bar 13	beat 2 E3	E3	E3	glyph/1/0/12/5/9	beamed	2.92	3		2.93
+brahms	1	Cello bar 13	beat 2.5 E3	E3	E3	glyph/1/0/12/5/6	beamed	2.92	3		2.97
+brahms	1	Cello bar 14	beat 0 E3	E3	E3	glyph/1/0/12/6/6	single-black	2.97	3		3.08
+brahms	1	Cello bar 14	beat 2 Db3	Db3	Db3	glyph/1/0/12/6/0	beamed	3.85	4		3.93
+brahms	1	Cello bar 14	beat 2.5 Db3	Db3	Db3	glyph/1/0/12/6/2	beamed	3.85	4		3.89
+brahms	1	Contrabass bar 8	beat 0 C3	C3	C3	glyph/1/0/13/0/7	beamed	5.01	5		5.00
+brahms	1	Contrabass bar 8	beat 0.5 C3	C3	C3	glyph/1/0/13/0/2	beamed	5.01	5		5.00
+brahms	1	Contrabass bar 8	beat 1 C3	C3	C3	glyph/1/0/13/0/4	beamed	5.01	5		5.00
+brahms	1	Contrabass bar 8	beat 1.5 C3	C3	C3	glyph/1/0/13/0/1	beamed	5.01	5		5.00
+brahms	1	Contrabass bar 8	beat 2 C3	C3	C3	glyph/1/0/13/0/5	beamed	5.01	5		5.03
+brahms	1	Contrabass bar 8	beat 2.5 C3	C3	C3	glyph/1/0/13/0/3	beamed	5.01	5		5.00
+brahms	1	Contrabass bar 8	beat 3 C3	C3	C3	glyph/1/0/13/0/8	beamed	4.88	5		4.96
+brahms	1	Contrabass bar 8	beat 3.5 C3	C3	C3	glyph/1/0/13/0/14	beamed	5.05	5		5.03
+brahms	1	Contrabass bar 8	beat 4 C3	C3	C3	glyph/1/0/13/0/6	beamed	5.05	5		5.07
+brahms	1	Contrabass bar 9	beat 0 G2	G2	G2	glyph/1/0/13/1/1	single-black	8.12	8		8.14
+brahms	1	Contrabass bar 11	beat 0.5 Db3	Db3	Db3	glyph/1/0/13/3/3	beamed	3.92	4		4.00
+brahms	1	Contrabass bar 11	beat 1 Db3	Db3	Db3	glyph/1/0/13/3/0	beamed	3.94	4		4.00
+brahms	1	Contrabass bar 11	beat 1.5 Db3	Db3	Db3	glyph/1/0/13/3/4	beamed	3.92	4		3.96
+brahms	1	Contrabass bar 11	beat 2 Db3	Db3	Db3	glyph/1/0/13/3/2	beamed	3.94	4		4.00
+brahms	1	Contrabass bar 11	beat 2.5 Db3	Db3	Db3	glyph/1/0/13/3/1	beamed	3.98	4		4.00
+brahms	1	Contrabass bar 12	beat 0 D3	D3	D3	glyph/1/0/13/4/7	beamed	3.89	4		3.96
+brahms	1	Contrabass bar 12	beat 0.5 D3	D3	D3	glyph/1/0/13/4/3	beamed	3.91	4		3.96
+brahms	1	Contrabass bar 12	beat 1 D3	D3	D3	glyph/1/0/13/4/4	beamed	3.91	4		3.96
+brahms	1	Contrabass bar 12	beat 1.5 Eb3	Eb3	Eb3	glyph/1/0/13/4/20	beamed	2.94	3		2.94
+brahms	1	Contrabass bar 12	beat 2 Eb3	Eb3	Eb3	glyph/1/0/13/4/14	beamed	2.92	3		2.94
+brahms	1	Contrabass bar 12	beat 2.5 C3	C3	C3	glyph/1/0/13/4/13	beamed	4.86	5		4.87
+brahms	1	Contrabass bar 13	beat 0 G2	G2	G2	glyph/1/0/13/5/0	single-black	7.93	8		8.03
+brahms	1	Flute bar 15	beat 0 Db5	Db5	Db5	glyph/1/1/0/0/6	single-black	1.96	2		1.99
+brahms	1	Flute bar 18	beat 0.5 G5	G5	G5	glyph/1/1/0/3/0	beamed	-1.08	-1		-0.95
+brahms	1	Flute bar 18	beat 2 G5	G5	G5	glyph/1/1/0/3/1	beamed	-1.05	-1		-0.98
+brahms	1	Flute bar 20	beat 0.5 G5	G5	G5	glyph/1/1/0/5/2	beamed	-1.02	-1		-0.95
+brahms	1	Flute bar 20	beat 1 F5	F5	F5	glyph/1/1/0/5/3	beamed	0.00	0		-0.01
+brahms	1	Flute bar 20	beat 1.5 Eb5	Eb5	Eb5	glyph/1/1/0/5/13	beamed	0.92	1		0.98
+brahms	1	Flute bar 20	beat 2 Db5	Db5	Db5	glyph/1/1/0/5/5	beamed	1.96	2		1.96
+brahms	1	Flute bar 20	beat 2.5 Ab4	Ab4	Ab4	glyph/1/1/0/5/6	beamed	4.90	5		4.98
+brahms	1	Flute bar 21	beat 0 G4	G4	G4	glyph/1/1/0/6/0	single-black	6.02	6		6.05
+brahms	1	Oboe bar 15	beat 0 Db4	Db4	Db4	glyph/1/1/1/0/3	single-black	9.07	9		9.14
+brahms	1	Clarinet bar 15	beat 0 C5	C5	C5	glyph/1/1/2/0/15	single-black	2.97	3		3.06
+brahms	1	Clarinet bar 15	beat 0 Eb4	Eb4	Eb4	glyph/1/1/2/0/18	single-black	8.06	8		8.15
+brahms	1	Bassoon bar 15	beat 0.5 Fb3	Fb3	Fb3	glyph/1/1/3/0/7	single-black	1.98	2		2.05
+brahms	1	Bassoon bar 15	beat 1.5 Fb3	Fb3	Fb3	glyph/1/1/3/0/3	beamed	2.02	2		2.05
+brahms	1	Bassoon bar 15	beat 2 Eb3	Eb3	Eb3	glyph/1/1/3/0/13	beamed	2.99	3		3.06
+brahms	1	Bassoon bar 15	beat 2.5 Fb3	Fb3	Fb3	glyph/1/1/3/0/10	single-black	1.98	2	3.32	2.01
+brahms	1	Bassoon bar 15	beat 0 Db3	Db3	Db3	glyph/1/1/3/0/17	single-black	4.03	4	5.34	4.07
+brahms	1	Bassoon bar 16	beat 0 Fb3	Fb3	Fb3	glyph/1/1/3/1/0	beamed	2.13	2		2.20
+brahms	1	Bassoon bar 16	beat 0.5 Eb3	Eb3	Eb3	glyph/1/1/3/1/4	beamed	3.06	3		3.22
+brahms	1	Bassoon bar 16	beat 1 E3	E3	E3	glyph/1/1/3/1/13	single-black	3.08	3		3.22
+brahms	1	Bassoon bar 16	beat 1.5 E3	E3	E3	glyph/1/1/3/1/11	beamed	3.06	3		3.18
+brahms	1	Bassoon bar 16	beat 2 F3	F3	F3	glyph/1/1/3/1/1	beamed	1.98	2		2.02
+brahms	1	Bassoon bar 16	beat 2.5 Gb3	Gb3	Gb3	glyph/1/1/3/1/27	single-black	0.95	1		0.97
+brahms	1	Bassoon bar 17	beat 0 Gb3	Gb3	Gb3	glyph/1/1/3/2/5	beamed	0.96	1		0.97
+brahms	1	Bassoon bar 17	beat 0.5 F3	F3	F3	glyph/1/1/3/2/4	beamed	1.96	2		1.94
+brahms	1	Bassoon bar 17	beat 1 F#3	F#3	F#3	glyph/1/1/3/2/6	single-black	1.86	2	3.29	1.94
+brahms	1	Bassoon bar 17	beat 1.5 F#3	F#3	F#3	glyph/1/1/3/2/1	beamed	1.93	2		1.94
+brahms	1	Bassoon bar 17	beat 2 G3	G3	G3	glyph/1/1/3/2/11	beamed	0.88	1		0.93
+brahms	1	Bassoon bar 17	beat 2.5 Ab3	Ab3	Ab3	glyph/1/1/3/2/3	single-black	-0.17	0	2.00	-0.12
+brahms	1	Bassoon bar 18	beat 0 Ab3	Ab3	Ab3	glyph/1/1/3/3/1	beamed	-0.14	0		-0.07
+brahms	1	Bassoon bar 18	beat 0.5 G3	G3	G3	glyph/1/1/3/3/10	beamed	0.88	1		0.91
+brahms	1	Bassoon bar 18	beat 1 Ab3	Ab3	Ab3	glyph/1/1/3/3/6	single-black	-0.14	0	2.00	-0.14
+brahms	1	Bassoon bar 18	beat 1.5 Ab3	Ab3	Ab3	glyph/1/1/3/3/3	beamed	-0.20	0		-0.14
+brahms	1	Bassoon bar 18	beat 2 G3	G3	G3	glyph/1/1/3/3/12	beamed	0.84	1		0.91
+brahms	1	Bassoon bar 19	beat 1 F4	F4	F4	glyph/1/1/3/4/0	beamed	-1.15	-1		-1.01
+brahms	1	Bassoon bar 19	beat 1.5 Eb4	Eb4	Eb4	glyph/1/1/3/4/2	beamed	-0.08	0		-0.03
+brahms	1	Bassoon bar 19	beat 2 Db4	Db4	Db4	glyph/1/1/3/4/9	beamed	0.84	1		0.94
+brahms	1	Bassoon bar 19	beat 2.5 Bb3	Bb3	Bb3	glyph/1/1/3/4/6	beamed	2.91	3		2.99
+brahms	1	Bassoon bar 20	beat 0 Ab3	Ab3	Ab3	glyph/1/1/3/5/4	beamed	0.00	0		0.07
+brahms	1	Bassoon bar 20	beat 0.5 G3	G3	G3	glyph/1/1/3/5/6	beamed	1.06	1		1.04
+brahms	1	Bassoon bar 20	beat 1 F3	F3	F3	glyph/1/1/3/5/2	beamed	2.02	2		2.12
+brahms	1	Bassoon bar 20	beat 1.5 Eb3	Eb3	Eb3	glyph/1/1/3/5/1	beamed	3.02	3		3.06
+brahms	1	Bassoon bar 20	beat 2 Db3	Db3	Db3	glyph/1/1/3/5/3	beamed	3.98	4		4.03
+brahms	1	Bassoon bar 20	beat 2.5 Ab2	Ab2	Ab2	glyph/1/1/3/5/8	beamed	7.20	7		7.06
+brahms	1	Bassoon bar 21	beat 0 G2	G2	G2	glyph/1/1/3/6/0	single-black	8.24	8		8.33
+brahms	1	Horn bar 21	beat 0 E4	E4	E4	glyph/1/1/6/6/6	single-hollow	7.98	8	8.01	8.59
+brahms	1	Horn bar 22	beat 0 C5	C5	C5	glyph/1/1/6/7/3	single-hollow	3.16	3	3.14	2.30
+brahms	1	Horn bar 22	beat 0 E4	E4	E4	glyph/1/1/6/7/2	single-hollow	8.04	8	8.12	8.15
+brahms	1	Timpani bar 21	beat 0 G2	G2	G2	glyph/1/1/7/6/7	single-hollow	7.98	8	8.04	8.18
+brahms	1	Timpani bar 22	beat 0 G2	G2	G2	glyph/1/1/7/7/3	single-hollow	8.06	8	7.79	8.23
+brahms	1	Violin bar 15	beat 0.5 Fb4	Fb4	Fb4	glyph/1/1/8/0/12	single-black	7.05	7		7.11
+brahms	1	Violin bar 15	beat 1.5 Fb4	Fb4	Fb4	glyph/1/1/8/0/11	beamed	6.99	7		7.08
+brahms	1	Violin bar 15	beat 2 Eb4	Eb4	Eb4	glyph/1/1/8/0/2	beamed	8.03	8		8.13
+brahms	1	Violin bar 15	beat 2.5 Fb4	Fb4	Fb4	glyph/1/1/8/0/9	single-black	6.93	7		7.00
+brahms	1	Violin bar 16	beat 0 Fb4	Fb4	Fb4	glyph/1/1/8/1/2	beamed	7.12	7		7.22
+brahms	1	Violin bar 16	beat 0.5 Eb4	Eb4	Eb4	glyph/1/1/8/1/6	beamed	8.17	8		8.26
+brahms	1	Violin bar 16	beat 1 E4	E4	E4	glyph/1/1/8/1/11	single-black	8.20	8		8.34
+brahms	1	Violin bar 16	beat 1.5 E4	E4	E4	glyph/1/1/8/1/0	beamed	8.12	8		8.19
+brahms	1	Violin bar 16	beat 2 F4	F4	F4	glyph/1/1/8/1/7	beamed	7.07	7		7.10
+brahms	1	Violin bar 16	beat 2.5 Gb4	Gb4	Gb4	glyph/1/1/8/1/3	single-black	5.97	6		6.09
+brahms	1	Violin bar 17	beat 0 Gb4	Gb4	Gb4	glyph/1/1/8/2/0	beamed	5.97	6		6.06
+brahms	1	Violin bar 17	beat 0.5 F4	F4	F4	glyph/1/1/8/2/8	beamed	7.07	7		7.03
+brahms	1	Violin bar 17	beat 1 F#4	F#4	F#4	glyph/1/1/8/2/11	single-black	7.07	7		7.03
+brahms	1	Violin bar 17	beat 1.5 F#4	F#4	F#4	glyph/1/1/8/2/5	beamed	7.02	7		7.03
+brahms	1	Violin bar 17	beat 2 G4	G4	G4	glyph/1/1/8/2/4	beamed	6.04	6		6.06
+brahms	1	Violin bar 17	beat 2.5 Ab4	Ab4	Ab4	glyph/1/1/8/2/12	single-black	5.01	5		4.97
+brahms	1	Violin bar 18	beat 0 Ab4	Ab4	Ab4	glyph/1/1/8/3/3	beamed	5.04	5		5.13
+brahms	1	Violin bar 18	beat 0.5 G4	G4	G4	glyph/1/1/8/3/2	beamed	6.10	6		6.14
+brahms	1	Violin bar 18	beat 1 Ab4	Ab4	Ab4	glyph/1/1/8/3/4	single-black	5.06	5		5.09
+brahms	1	Violin bar 18	beat 1.5 Ab4	Ab4	Ab4	glyph/1/1/8/3/5	beamed	5.02	5		4.98
+brahms	1	Violin bar 18	beat 2 G4	G4	G4	glyph/1/1/8/3/1	beamed	5.92	6		5.99
+brahms	1	Violin bar 19	beat 0.5 G5	G5	G5	glyph/1/1/8/4/6	beamed	-1.24	-1		-1.04
+brahms	1	Violin bar 19	beat 1 F5	F5	F5	glyph/1/1/8/4/2	beamed	-0.13	0		-0.03
+brahms	1	Violin bar 19	beat 1.5 Eb5	Eb5	Eb5	glyph/1/1/8/4/7	beamed	0.86	1		0.94
+brahms	1	Violin bar 19	beat 2 Db5	Db5	Db5	glyph/1/1/8/4/3	beamed	1.88	2		1.88
+brahms	1	Violin bar 19	beat 2.5 Bb4	Bb4	Bb4	glyph/1/1/8/4/5	beamed	3.85	4		3.90
+brahms	1	Violin bar 20	beat 0 Ab4	Ab4	Ab4	glyph/1/1/8/5/2	beamed	5.12	5		5.12
+brahms	1	Violin bar 20	beat 0.5 G4	G4	G4	glyph/1/1/8/5/3	beamed	6.06	6		6.13
+brahms	1	Violin bar 20	beat 1 F4	F4	F4	glyph/1/1/8/5/6	beamed	7.16	7		7.10
+brahms	1	Violin bar 20	beat 1.5 Eb4	Eb4	Eb4	glyph/1/1/8/5/4	beamed	8.06	8		8.08
+brahms	1	Violin bar 20	beat 2 Db4	Db4	Db4	glyph/1/1/8/5/5	beamed	9.00	9		9.01
+brahms	1	Violin bar 21	beat 1 Eb4	Eb4	Eb4	glyph/1/1/8/6/3	single-black	8.00	8		8.11
+brahms	1	Violin bar 21	beat 1.5 G4	G4	G4	glyph/1/1/8/6/4	single-black	5.92	6		6.02
+brahms	1	Violin bar 22	beat 0 Eb4	Eb4	Eb4	glyph/1/1/8/7/2	beamed	8.14	8		8.19
+brahms	1	Violin bar 22	beat 1 Eb4	Eb4	Eb4	glyph/1/1/8/7/5	beamed	8.16	8		8.19
+brahms	1	Violin bar 22	beat 1.5 G4	G4	G4	glyph/1/1/8/7/1	single-black	5.94	6		5.99
+brahms	1	Violin bar 22	beat 2.5 Eb4	Eb4	Eb4	glyph/1/1/8/7/6	single-black	7.98	8		8.01
+brahms	1	Violin bar 15	beat 0 Db4	Db4	Db4	glyph/1/1/9/0/17	single-black	9.26	9		9.16
+brahms	1	Violin bar 16	beat 0.5 Db4	Db4	Db4	glyph/1/1/9/1/15	beamed	9.27	9		9.23
+brahms	1	Violin bar 16	beat 1 Db4	Db4	Db4	glyph/1/1/9/1/23	single-black	9.25	9		9.19
+brahms	1	Violin bar 16	beat 1.5 Db4	Db4	Db4	glyph/1/1/9/1/1	beamed	9.25	9		9.15
+brahms	1	Violin bar 17	beat 0.5 Eb4	Eb4	Eb4	glyph/1/1/9/2/4	beamed	8.12	8		8.21
+brahms	1	Violin bar 17	beat 1 Eb4	Eb4	Eb4	glyph/1/1/9/2/3	single-black	8.14	8		8.14
+brahms	1	Violin bar 17	beat 1.5 Eb4	Eb4	Eb4	glyph/1/1/9/2/2	beamed	8.12	8		8.21
+brahms	1	Violin bar 17	beat 2 D4	D4	D4	glyph/1/1/9/2/9	beamed	9.22	9		9.17
+brahms	1	Violin bar 17	beat 2.5 D4	D4	D4	glyph/1/1/9/2/7	single-black	9.03	9		9.09
+brahms	1	Violin bar 18	beat 0 D4	D4	D4	glyph/1/1/9/3/1	beamed	9.18	9		9.15
+brahms	1	Violin bar 18	beat 0.5 F4	F4	F4	glyph/1/1/9/3/12	beamed	7.07	7		7.12
+brahms	1	Violin bar 18	beat 1 Eb4	Eb4	Eb4	glyph/1/1/9/3/9	single-black	8.13	8		8.19
+brahms	1	Violin bar 18	beat 1.5 F4	F4	F4	glyph/1/1/9/3/7	beamed	7.11	7		7.12
+brahms	1	Violin bar 18	beat 2 F4	F4	F4	glyph/1/1/9/3/11	beamed	7.07	7		7.09
+brahms	1	Violin bar 18	beat 2.5 Eb4	Eb4	Eb4	glyph/1/1/9/3/2	single-black	7.98	8		8.04
+brahms	1	Violin bar 19	beat 0 Db4	Db4	Db4	glyph/1/1/9/4/5	beamed	9.25	9		9.24
+brahms	1	Violin bar 19	beat 0.5 Db4	Db4	Db4	glyph/1/1/9/4/2	beamed	9.21	9		9.20
+brahms	1	Violin bar 21	beat 1 Eb4	Eb4	Eb4	glyph/1/1/9/6/0	single-black	8.18	8		8.21
+brahms	1	Violin bar 21	beat 1.5 G4	G4	G4	glyph/1/1/9/6/1	single-black	6.06	6		6.08
+brahms	1	Violin bar 22	beat 0 Eb4	Eb4	Eb4	glyph/1/1/9/7/0	beamed	8.22	8		8.25
+brahms	1	Violin bar 22	beat 1 Eb4	Eb4	Eb4	glyph/1/1/9/7/3	beamed	8.14	8		8.18
+brahms	1	Violin bar 22	beat 1.5 G4	G4	G4	glyph/1/1/9/7/4	single-black	5.98	6		6.12
+brahms	1	Violin bar 22	beat 2.5 Eb4	Eb4	Eb4	glyph/1/1/9/7/5	single-black	7.96	8		8.03
+brahms	1	Viola bar 15	beat 2 Eb3	Eb3	Eb3	glyph/1/1/10/0/2	beamed	9.06	9		8.97
+brahms	1	Viola bar 16	beat 0.5 Bb3	Bb3	Bb3	glyph/1/1/10/1/6	beamed	4.96	5		5.04
+brahms	1	Viola bar 16	beat 1 Bb3	Bb3	Bb3	glyph/1/1/10/1/10	single-black	5.08	5		5.04
+brahms	1	Viola bar 16	beat 1.5 Bb3	Bb3	Bb3	glyph/1/1/10/1/11	beamed	4.96	5		4.97
+brahms	1	Viola bar 16	beat 2 Ab3	Ab3	Ab3	glyph/1/1/10/1/2	beamed	5.88	6		5.97
+brahms	1	Viola bar 16	beat 2.5 Eb3	Eb3	Eb3	glyph/1/1/10/1/3	single-black	8.94	9		8.89
+brahms	1	Viola bar 17	beat 0 Eb3	Eb3	Eb3	glyph/1/1/10/2/2	beamed	9.10	9		9.05
+brahms	1	Viola bar 17	beat 0.5 C4	C4	C4	glyph/1/1/10/2/3	beamed	3.98	4		4.03
+brahms	1	Viola bar 17	beat 1 C4	C4	C4	glyph/1/1/10/2/5	single-black	4.02	4		4.03
+brahms	1	Viola bar 17	beat 1.5 C4	C4	C4	glyph/1/1/10/2/0	beamed	4.07	4		4.11
+brahms	1	Viola bar 17	beat 2 Bb3	Bb3	Bb3	glyph/1/1/10/2/9	beamed	5.10	5		5.04
+brahms	1	Viola bar 17	beat 2.5 F3	F3	F3	glyph/1/1/10/2/1	single-black	8.02	8		8.07
+brahms	1	Viola bar 18	beat 0 F3	F3	F3	glyph/1/1/10/3/8	beamed	7.98	8		8.11
+brahms	1	Viola bar 18	beat 0.5 D4	D4	D4	glyph/1/1/10/3/7	beamed	2.96	3		3.03
+brahms	1	Viola bar 18	beat 1 C4	C4	C4	glyph/1/1/10/3/4	single-black	4.01	4	5.30	4.08
+brahms	1	Viola bar 18	beat 1.5 B3	B3	B3	glyph/1/1/10/3/5	beamed	4.95	5		4.98
+brahms	1	Viola bar 18	beat 2 B3	B3	B3	glyph/1/1/10/3/9	beamed	4.88	5		4.90
+brahms	1	Viola bar 18	beat 2.5 C4	C4	C4	glyph/1/1/10/3/11	single-black	3.79	4	5.12	3.89
