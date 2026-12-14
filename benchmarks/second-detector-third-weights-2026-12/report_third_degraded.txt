@@ -1,0 +1,101 @@
+LANE REPORT  OMR_SECOND_HOLLOW_DETECTOR (OFF=0 ON=1)  --from gather
+  OMR_SECOND_HOLLOW_DETECTOR: read in staged/adjudicators/rhythm.py, staged/gather.py, staged/record.py, staged/second_hollow.py -> GATHER
+  NOT THE FROZEN SAMPLE: /private/tmp/claude-501/s/939606582134/scratchpad/r2511/sample.json (a development control)
+  cells LOADED from master cm-54ccb4729528 (litolff) for both arms
+  cells LOADED from master cm-bad6cea6a06b (brahms) for both arms
+
+litolff  pages [2, 3]  (1294 notes+rests OFF, 1295 ON, 1293 paired)
+  file:   notes +2 -1 | rests -1 | ties +4 | slurs -6 | blue marks +1 -1 | words +7
+  red bars (the RED kind only, whole file: bars written with every note red; NOT unread bars, NOT partial bars -- see below) 17 -> 17 [LOSS] | notes not written (a sum of reasons, UNSORTED: NOT lost notes) 420 -> 431
+  EVERY RED BAR, by kind and the reason it was first lost (sample pages; OFF -> ON): 24 -> 25
+    UNREAD  (nothing read in the bar; written empty, marked) 4 -> 5
+        box_refused:unread:wide_box_unread               2 ->   2
+        box_refused:stem_end_ink_disagrees               1 ->   1
+        no_box_drawn                                     1 ->   1
+        value_narrowed                                   0 ->   1
+    RED     (written, every note red: does not add up) 14 -> 14
+        value_narrowed                                   4 ->   4
+        bar_sum_long_with_guessed_value                  3 ->   3
+        box_refused:too_narrow                           2 ->   2
+        bar_sum_long_all_read                            2 ->   2
+        rest_box_refused:rest_outside_its_staff          1 ->   1
+        bar_sum_short_with_guessed_value                 1 ->   1
+        (1 more reasons: 1 -> 1 bars)
+    PARTIAL (read part kept, red gap) 6 -> 6
+        value_narrowed                                   6 ->   6
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (260 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 1 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 17 (at another id than asked 2) | by id key, no position 410 | position but no mark here 77
+  bar truth (litolff): Sean's answered bars on page(s) 2, 3 (352+320 bars)
+    held by BOTH files and scored: page(s) 2, 3
+    cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  Sean's answered BARS (his pitches, values, rests, ties, slurs), OFF -> ON by kind -- right->wrong must be 0:
+    pitch          right->wrong   0 | wrong->right   1 (HIDDEN 1) | unwritten->wrong   0 | right->gone   0
+    value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   1 (in a marked bar 1)
+    rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    tie            right->wrong   0 | wrong->right   1 (blue 1) | unwritten->wrong   0 | right->gone   0
+    slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:hairpin   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:fermata   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:slur      right->wrong   0 | wrong->right   2 (HIDDEN 1, in a marked bar 1) | unwritten->wrong   0 | right->gone   4 (in a marked bar 4)
+    mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:clef      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+  Sean's 12 naturals ("all of those boxed notes are naturals"), ON writes: 0 natural, 1 at another pitch (1 plain), 0 nothing; OFF -> ON wrong->wrong 1, wrong->wrong@hidden 1
+  NOT JUDGED: 19 changed places no tile of Sean's covers (2 are covered; 2 have no page place): blue 1, note 2, slur 6, tie 4, words 6 -> unjudged.txt
+      right->narrowed  2.158-review tile 4 glyph/3/1/2/17/6
+
+brahms  pages [1]  (752 notes+rests OFF, 845 ON, 752 paired)
+  file:   notes +70 | rests +23 -32 | accidentals +13 | dots +3 | flags +9 | beams +54 | ties +18 | slurs +18 | pitches ~8 | blue marks +15 -1 | dynamics +7 -1 | wedges +5 | words +6 -4 | clefs +4 | keys +5 -1 | meters +4
+  red bars (the RED kind only, whole file: bars written with every note red; NOT unread bars, NOT partial bars -- see below) 14 -> 14 [LOSS] | notes not written (a sum of reasons, UNSORTED: NOT lost notes) 701 -> 614
+  EVERY RED BAR, by kind and the reason it was first lost (sample pages; OFF -> ON): 18 -> 18
+    UNREAD  (nothing read in the bar; written empty, marked) 0 -> 0
+    RED     (written, every note red: does not add up) 14 -> 14
+        rest_box_refused:rest_clipped_by_crop            4 ->   4
+        box_refused:too_narrow                           4 ->   4
+        rest_box_refused:rest_stroke_into_a_head         2 ->   2
+        rest_box_refused:rest_outside_its_staff          2 ->   2
+        value_narrowed                                   2 ->   2
+    PARTIAL (read part kept, red gap) 4 -> 4
+        rest_box_refused:rest_stroke_into_a_head         2 ->   2
+        box_refused:on_a_read_meter                      1 ->   1
+        rest_box_refused:rest_clipped_by_crop            1 ->   1
+  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED
+  Sean's judged answers (249 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0 | wrong->right 0
+  Sean's judged answers, OFF wrote nothing there: unwritten->wrong 0 (of which invented from non-note ink 0; must be 0) | unwritten->right 0 | invented->removed 0 (good)
+  judged tiles found by place 3 (at another id than asked 2) | by id key, no position 381 | position but no mark here 31
+  bar truth (brahms): Sean's answered bars on page(s) 1 (105 bars)
+    held by BOTH files and scored: page(s) 1
+    cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  Sean's answered BARS (his pitches, values, rests, ties, slurs), OFF -> ON by kind -- right->wrong must be 0:
+    pitch          right->wrong   0 | wrong->right   8 (HIDDEN 8) | unwritten->wrong   0 | right->gone   0
+    value          right->wrong   0 | wrong->right   0 | unwritten->wrong   1 (HIDDEN 1) | right->gone   0
+    rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    tie            right->wrong   0 | wrong->right   0 | unwritten->wrong   2 (HIDDEN 2) | right->gone   0
+    slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:dynamic   right->wrong   1 (HIDDEN 1) | wrong->right   0 | unwritten->wrong   1 (HIDDEN 1) | right->gone   0
+    mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:hairpin   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:slur      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:clef      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:grace     right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:trill     right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+    mark:rehearsal right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0
+      RIGHT->WRONG  p1 Violin bar 20 [mark:dynamic] extra p #0: Sean none | OFF (absent) -> ON p (HIDDEN)
+      UNWRITTEN->WRONG  p1 Violin bar 21 [mark:dynamic] pp #0: Sean pp | OFF - -> ON p (HIDDEN)
+      UNWRITTEN->WRONG  p1 Horn bar 22 [tie] beat 0 C5: Sean tied | OFF - -> ON not tied (HIDDEN)
+      UNWRITTEN->WRONG  p1 Horn bar 22 [tie] beat 0 E4: Sean tied | OFF - -> ON not tied (HIDDEN)
+      UNWRITTEN->WRONG  p1 Horn bar 22 [value] beat 0 E4: Sean 3 | OFF - -> ON 2 (HIDDEN)
+  Sean's 12 naturals ("all of those boxed notes are naturals"), ON writes: 0 natural, 0 at another pitch (0 plain), 0 nothing; not in this run's pages: tile 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11; OFF -> ON unchanged
+  NOT JUDGED: 246 changed places no tile of Sean's covers (7 are covered; 48 have no page place): accidental 13, beam 52, blue 16, dot 3, dynamic 8, flag 9, note 68, pitch 8, rest 20, slur 18, tie 18, wedge 5, words 8 -> unjudged.txt
+
+LANDING CHECK: judged right->wrong 0, unwritten->wrong 0 (unwritten->right 0; wrong->right 0)
+BAR TRUTH CHECK FAILS: right->wrong 1, UNWRITTEN->WRONG 4 against Sean's answered bars (5 HIDDEN, 0 in a marked bar, 0 blue, 0 red) -- must be 0 to land (scored: litolff p2,3; brahms p1)
+
+tiles: 12 (9 from the changes, 3 controls), seed 2188 -> tiles/ (sheet.png), key.json outside the folder
+wall time 4411 s
