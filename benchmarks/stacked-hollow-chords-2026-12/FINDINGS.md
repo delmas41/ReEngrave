@@ -21,3 +21,22 @@ readers (2.454, 2.469 r1, 2.494). Sean's bar truth was the better denominator: u
 
 ## Owed
 All 77 truth chords (not only the 41 the finder reached) by boxing class and written right or wrong: asked of the lane.
+
+## All 77 of Sean's chords (follow-up, 2026-12-14; `truth77.tsv`, both arms; crops `truth77_wrong.png`)
+Located from his truth bar and pitches, no finder. 12-13 night tree. Boxing classes and the clef choice are the lane's method.
+**43 of the 77 are written WRONG, 34 right.** All 77 are two half notes. By interval, wrong of total: second 4 of 6, third 34 of
+66, fourth or wider 5 of 5. Of the 43: 16 in a bar with no mark at all, 24 in a bar that holds a blue mark somewhere (not
+necessarily on the chord), 3 in a red bar.
+The manager's sort of the 43 by what was written against what is printed (from `truth77.tsv`; the first nine looked at on the
+sheet):
+| what was written | chords |
+|---|---|
+| one of the two heads missing | 17 |
+| THE UPPER HEAD ONE STEP TOO HIGH, the lower right (a third written as a fourth 11; a fourth written as a fifth 3) | 14 |
+| both heads one step too high, the interval right (three are Flutes on ledger lines) | 4 |
+| accidental only (another lane's ground) | 5 |
+| an extra head | 2 |
+| nothing written | 1 |
+**In all 14 interval errors the LOWER head is right and the UPPER is one step too high -- never the reverse.** One direction,
+one head: a bias, not noise. 7 of the 14 have one box per head. -> ROADMAP 2.502.
+2.469 round 2 ON: 38 right, 39 wrong (4 wrong turn right: Oboes 45, Clarinets 47, Viola 46, 47; 0 right turn wrong).
