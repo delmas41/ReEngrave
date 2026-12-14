@@ -77,6 +77,15 @@ NEVER = [
     ("brahms:cell/4/0/0/0", "glyph/4/0/0/0/1", None, "is_a_key_signature_marker"),  # a key signature's flats
     ("brahms:cell/4/0/0/0", "glyph/4/0/0/0/3", None, "is_a_key_signature_marker"),
     ("brahms:cell/4/0/0/0", "glyph/4/0/0/0/4", None, "is_a_key_signature_marker"),
+    # round 1's print check (ours): signs the first build moved off the note they stand before -- a flat with the next note's flat
+    # beyond its head (a column holds no note), and signs already at a note's height read again from their own part
+    ("brahms:cell/25/0/3/4", "glyph/25/0/3/4/6", "glyph/25/0/3/4/14", None),
+    ("brahms:cell/25/0/9/2", "glyph/25/0/9/2/3", "glyph/25/0/9/2/8", None),
+    ("brahms:cell/25/0/13/3", "glyph/25/0/13/3/2", "glyph/25/0/13/3/3", None),
+    ("brahms:cell/12/0/10/10", "glyph/12/0/10/10/5", "glyph/12/0/10/10/4", None),
+    ("litolff:cell/16/1/1/12", "glyph/16/1/1/12/4", "glyph/16/1/1/12/1", None),
+    ("litolff:cell/6/1/3/5", "glyph/6/1/3/5/8", "glyph/6/1/3/5/10", None),
+    ("litolff:cell/4/1/7/3", "glyph/4/1/7/3/3", "glyph/4/1/7/3/4", None),
 ]
 
 
@@ -109,3 +118,12 @@ def test_column_edge_chains_only_side_by_side_signs():
     assert OW.column_right_edge(70.0, 98.0, 0.0, 80.0, [sign], 20.0) == (120.0, ["a"])
     assert OW.column_right_edge(70.0, 98.0, 0.0, 80.0, [far], 20.0) == (98.0, [])
     assert OW.column_right_edge(70.0, 98.0, 0.0, 80.0, [apart], 20.0) == (98.0, [])
+    assert OW.column_right_edge(70.0, 98.0, 0.0, 80.0, [sign], 20.0, heads=[(104.0, 130.0)]) == (98.0, [])   # a note between
+
+
+def test_the_column_rule_fails_without_the_note_guard(monkeypatch):
+    """The B25 controls must be able to fail: with the note guard removed the flat reaches past its own note."""
+    real = OW.column_right_edge
+    monkeypatch.setattr(OW, "column_right_edge", lambda *a, heads=(), **k: real(*a, **k))
+    on = _owner("brahms:cell/25/0/3/4", "glyph/25/0/3/4/6", True, monkeypatch)
+    assert on[0] != "glyph/25/0/3/4/14"

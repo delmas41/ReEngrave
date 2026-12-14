@@ -5177,9 +5177,11 @@ def _column_signs(ev: Evidence, cell: Any, me: str) -> List[Dict[str, Any]]:
     return out
 
 
-def column_right_edge(x0: float, x1: float, y0: float, y1: float, others: Sequence[Dict[str, Any]], space: float) -> Tuple[float, List[str]]:
+def column_right_edge(x0: float, x1: float, y0: float, y1: float, others: Sequence[Dict[str, Any]], space: float,
+                      heads: Sequence[Tuple[float, float]] = ()) -> Tuple[float, List[str]]:
     """ROADMAP 2.473: the right edge of the column a sign stands in -- the sign's own right edge, moved past every sign set
-    side by side to its right (starting within `COLUMN_GAP_MAX_SP` of the edge, overlapping it in height), chained. Pure.
+    side by side to its right (starting within `COLUMN_GAP_MAX_SP` of the edge, overlapping it in height, with no note standing between),
+    chained. Pure. `heads` = the (x0, x1) of the bar's noteheads.
     Returns (edge, keys of the signs passed)."""
     edge, passed = float(x1), []
     left = float(x0)
@@ -5193,6 +5195,8 @@ def column_right_edge(x0: float, x1: float, y0: float, y1: float, others: Sequen
                 continue
             if min(o["y1"], y1) - max(o["y0"], y0) <= 0:
                 continue
+            if any(hx0 < o["x1"] and hx1 > edge for hx0, hx1 in heads):
+                continue            # a note stands between: that sign is the note's own, past it -- a column holds no note
             edge, left = o["x1"], o["x0"]
             passed.append(o["key"])
             moved = True
@@ -5603,6 +5607,7 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
     # ROADMAP 2.473 (flag `OMR_SIGN_COLUMN`): the sign's height from its own part where its ink ran into a neighbour; its reach measured
     # from the right edge of the column of signs it stands in; and below, one note one sign, and the nearer of two notes at its height.
     column = None
+    own_pos: Optional[float] = None
     others: List[Dict[str, Any]] = []
     if sign_column_enabled():
         others = _column_signs(ev, cell, ev.subject.to_key())
@@ -5614,32 +5619,40 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             det = tuple(float(v) for v in mine[-1].value[1:5]) if mine and isinstance(mine[-1].value, (list, tuple)) \
                 and len(mine[-1].value) >= 5 else None
             frac = _acc_family.anchor_fraction({"b": "flat", "natural": "natural", "#": "sharp"}.get(str(alteration), "")) or 0.5
-            own = own_part_position({**detail, "_value": float(acc.value)}, det, frac, space)
-            if own is not None:
-                column = {"own_part_position": round(own, 3), "filed_position": round(apos, 3)}
-                apos = own
+            own_pos = own_part_position({**detail, "_value": float(acc.value)}, det, frac, space)
+        head_spans = [(float(r.value[1]), float(r.value[1]) + float(r.value[3])) for r in heads.values()]
         edge, passed = column_right_edge(float(detail.get("x0", ax1)), ax1, float(detail.get("y0", 0.0)), float(detail.get("y1", 0.0)),
-                                         others, space)
+                                         others, space, heads=head_spans)
         if passed:
             column = {**(column or {}), "column_edge": round(edge, 1), "reached_past": passed}
             ax1 = edge
 
-    cands = []
-    for key, row in list(heads.items()) + list(elsewhere.items()):
-        _cls, hx, hy, hw, hh = row.value[:5]
-        if float(hx) + float(hw) < ax1:
-            continue                    # the head does not reach past the glyph
-        dx = max(0.0, float(hx) - ax1) / space
-        if dx > _ACC_MAX_DX_SPACES:
-            continue
-        got = pos_of.get(key)
-        if got is None:
-            continue                    # no clef-free position: nothing to compare
-        hpos, hrow = got
-        dpos = abs(hpos - apos)
-        if dpos > _ACC_MAX_DY_POSITIONS:
-            continue
-        cands.append((dpos, dx, key, row, hrow, float(hx), float(hw), hpos))
+    def _candidates(apos: float) -> List[Any]:
+        found = []
+        for key, row in list(heads.items()) + list(elsewhere.items()):
+            _cls, hx, hy, hw, hh = row.value[:5]
+            if float(hx) + float(hw) < ax1:
+                continue                    # the head does not reach past the glyph
+            dx = max(0.0, float(hx) - ax1) / space
+            if dx > _ACC_MAX_DX_SPACES:
+                continue
+            got = pos_of.get(key)
+            if got is None:
+                continue                    # no clef-free position: nothing to compare
+            hpos, hrow = got
+            dpos = abs(hpos - apos)
+            if dpos > _ACC_MAX_DY_POSITIONS:
+                continue
+            found.append((dpos, dx, key, row, hrow, float(hx), float(hw), hpos))
+        return found
+
+    cands = _candidates(apos)
+    if not cands and own_pos is not None:
+        # ROADMAP 2.473: the sign's own part is read only where its filed (merged) height finds no note at all -- never to move a sign
+        # that already stands at a note's height (the print check of round 1: four signs moved off their right note)
+        cands = _candidates(own_pos)
+        column = {**(column or {}), "own_part_position": round(own_pos, 3), "filed_position": round(apos, 3)}
+        apos = own_pos
 
     if not cands:
         return Ruling.abstain(
@@ -5670,7 +5683,8 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
         # ROADMAP 2.473: ONE NOTE, ONE SIGN. A head another sign of this bar fits clearly better (at its height within half a step, and
         # better than this sign by `_ACC_AMBIGUOUS_MARGIN_POSITIONS`) is that sign's note, not a candidate here.
         for o in others:
-            oedge, _p = column_right_edge(o["x0"], o["x1"], o["y0"], o["y1"], [x for x in others if x is not o], space)
+            oedge, _p = column_right_edge(o["x0"], o["x1"], o["y0"], o["y1"], [x for x in others if x is not o], space,
+                                          heads=head_spans)
             for c in cands:
                 _cls, hx, _hy, hw, _hh = c[3].value[:5]
                 if float(hx) + float(hw) < o["x1"] or max(0.0, float(hx) - oedge) / space > _ACC_MAX_DX_SPACES:
