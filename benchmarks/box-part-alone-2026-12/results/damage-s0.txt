@@ -1,0 +1,22 @@
+box counts (Litolff p2 | Brahms p0), detector alone:
+weights                             beam        ledgerLine               tie              slur              flag   augmentationDot        accidental              rest           timeSig     noteheadBlack        hollowHead
+PROD                        164|178           613|231           114|193            79|155             9|47             13|139            54|69            227|21              2|64            566|422            92|64      
+s0-e0                       161|187           628|230           115|184            81|162             8|46             13|139            55|69            224|22              2|69            571|426           102|64      
+s0-e1                       161|182           624|230           113|181            79|159             8|46             13|138            53|69            221|20              2|68            563|423           101|65      
+s0-e2                       164|187           624|232           114|185            83|159             9|45             13|138            54|69            221|20              2|72            568|424           103|64      
+s0-e3                       161|183           625|234           113|186            80|159             8|45             13|138            52|69            222|20              2|71            568|424           103|65      
+s0-e4                       164|187           625|233           116|189            82|158             8|45             13|138            52|69            222|20              2|72            565|425           102|65      
+Brahms p0 recall against Sean's hand truth (IoU>=0.3, same family; -- = could not map cells to page px):
+PROD                   beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33
+s0-e0                  beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33
+s0-e1                  beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33
+s0-e2                  beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33
+s0-e3                  beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33
+s0-e4                  beam 40/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 40/50 noteheadBlack 378/378 hollowHead 33/33
+Brahms p0 recall at IoU>=0.5:
+PROD                   beam 38/50 ledgerLine 177/248 tie 46/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 38/50 noteheadBlack 378/378 hollowHead 29/33
+s0-e0                  beam 38/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 38/50 noteheadBlack 378/378 hollowHead 27/33
+s0-e1                  beam 39/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 38/50 noteheadBlack 378/378 hollowHead 26/33
+s0-e2                  beam 39/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 38/50 noteheadBlack 378/378 hollowHead 27/33
+s0-e3                  beam 38/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 38/50 noteheadBlack 378/378 hollowHead 27/33
+s0-e4                  beam 38/50 ledgerLine 177/248 tie 47/84 slur 63/69 flag 39/42 augmentationDot 130/131 accidental 41/41 rest 16/16 timeSig 38/50 noteheadBlack 378/378 hollowHead 27/33

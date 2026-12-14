@@ -9,10 +9,10 @@ cells = {}
 for p in (2, 3):
     for c in cell_map.load_prepared(pdf, [p], dpi=600, root=cell_map.ROOT_DEFAULT)[0][1]:
         cells[(p, c.system_index, c.staff_index, c.measure_index)] = c
-comp = [r for r in rows if not r['PROD_boxed'] and r[arm + '_boxed']][:8]
-lost = [r for r in rows if r['PROD_boxed'] and not r[arm + '_boxed']]
+comp = [r for r in rows if not r['PROD_boxed'] and r[arm + '_boxed']][:4]
+lost = [r for r in rows if r['PROD_boxed'] and r[arm + '_boxed']][:8 - len(comp)]  # 2.515: the rest of the 8 = chords both box, to show where the upper box sits
 tiles = []
-for tag, rs in (('COMPLETED', comp), ('LOST', lost)):
+for tag, rs in (('COMPLETED', comp), ('BOTH', lost)):
     for r in rs:
         cell = cells[r['_cell_key']]; img = np.ascontiguousarray(cell.image[:, :, ::-1]) if cell.image.ndim == 3 else cv2.cvtColor(cell.image, cv2.COLOR_GRAY2BGR)
         sp = r['sp']; cx = r[arm + '_colx'] or r['PROD_colx']
