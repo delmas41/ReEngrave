@@ -32,6 +32,16 @@ CASES = {
     # SEEN, the never: a red mark in ANOTHER staff's bar of the same column (system 0, cell 4) does not mark this bar
     "litolff_flutes_53_beside_marked_staves": ("litolff", [(3, 0, 0, 4), (3, 0, 2, 4), (3, 0, 3, 4)]),
     "litolff_bassoons_73_beside_a_marked_staff": ("litolff", [(3, 1, 2, 8), (3, 1, 5, 8)]),
+    # ROUND 2 (2.485): SLASH read from `<tremolo>` -- a right one, one lost with its note right, one whose second note is not written
+    "litolff_violin_ii_45_slash_right": ("litolff", [(2, 1, 8, 11)]),
+    "litolff_cello_bass_54_slash_lost": ("litolff", [(3, 0, 10, 5)]),
+    "litolff_viola_46_slash_note_unwritten": ("litolff", [(2, 1, 9, 12)]),
+    # KIND: grace notes, a trill, a rehearsal letter are not words
+    "brahms_violin_8_grace_trill": ("brahms", [(1, 0, 9, 0)]),
+    "brahms_flute_21_rehearsal": ("brahms", [(1, 1, 0, 6)]),
+    # BLUE AS PLAIN: the guessed `a pizz.` the program wrote
+    "brahms_flute_9_blue_word": ("brahms", [(1, 0, 0, 1)]),
+    "brahms_oboe_9_blue_word": ("brahms", [(1, 0, 1, 1)]),
 }
 
 

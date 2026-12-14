@@ -32,6 +32,13 @@ PLACES = {
     "brahms_bassoon_11": ("brahms", 1, [(0, 3, 3)]),
     "litolff_flutes_53_beside_marked_staves": ("litolff", 3, [(0, 0, 4), (0, 2, 4), (0, 3, 4)]),
     "litolff_bassoons_73_beside_a_marked_staff": ("litolff", 3, [(1, 2, 8), (1, 5, 8)]),
+    "litolff_violin_ii_45_slash_right": ("litolff", 2, [(1, 8, 11)]),
+    "litolff_cello_bass_54_slash_lost": ("litolff", 3, [(0, 10, 5)]),
+    "litolff_viola_46_slash_note_unwritten": ("litolff", 2, [(1, 9, 12)]),
+    "brahms_violin_8_grace_trill": ("brahms", 1, [(0, 9, 0)]),
+    "brahms_flute_21_rehearsal": ("brahms", 1, [(1, 0, 6)]),
+    "brahms_flute_9_blue_word": ("brahms", 1, [(0, 0, 1)]),
+    "brahms_oboe_9_blue_word": ("brahms", 1, [(0, 1, 1)]),
 }
 
 
@@ -99,6 +106,33 @@ def check_case(mod, name):
         ex = [i for i in mine if i["kind"] == "extra"]
         if len(ex) != 1 or ex[0].get("seen") != "hidden":
             f.append("Bassoons bar 73's extra should be HIDDEN: %s" % [(i["sub"], i.get("seen")) for i in ex])
+    elif name == "litolff_violin_ii_45_slash_right":   # `<tremolo type="single">1` on both heads of the chord: Sean's one slash is right
+        sl = [i for i in items if i["kind"] == "slash"]
+        f += ["slash %s is %s" % (i["sub"], i["verdict"]) for i in sl if i["verdict"] != "right"]
+        if len(sl) != 2:
+            f.append("expected two slash items, got %d" % len(sl))
+    elif name == "litolff_cello_bass_54_slash_lost":   # the note is right, the slash was not written: unread, never right
+        i, n = _one(items, "slash", "beat 0 C3"), _one(items, "pitch", "beat 0 C3")
+        if not n or n["verdict"] != "right" or not i or i["verdict"] != "unread":
+            f.append("pitch %s, slash %s" % (n and n["verdict"], i and i["verdict"]))
+    elif name == "litolff_viola_46_slash_note_unwritten":   # one head right with its slash, the other head not written at all
+        a, b = _one(items, "slash", "beat 0 C3"), _one(items, "slash", "beat 0 Eb3")
+        n = _one(items, "pitch", "beat 0 Eb3")
+        if not a or a["verdict"] != "right" or not b or b["verdict"] != "unread" or not n or n["verdict"] != "unread":
+            f.append("C3 slash %s, Eb3 slash %s, Eb3 pitch %s" % (a and a["verdict"], b and b["verdict"], n and n["verdict"]))
+    elif name == "brahms_violin_8_grace_trill":        # no reader: counted as grace notes and a trill, not as words
+        kinds = sorted((i["kind"], i["sub"]) for i in items if i["kind"].startswith("mark:") and i["verdict"] == "unread"
+                       and i["sub"].split()[0] in ("grace-en5", "grace-f5", "tr"))
+        if kinds != [("mark:grace", "grace-en5 #0"), ("mark:grace", "grace-f5 #0"), ("mark:trill", "tr #0")]:
+            f.append("kinds %s" % kinds)
+    elif name == "brahms_flute_21_rehearsal":
+        i = _one(items, "mark:rehearsal", "rehearsal-A #0")
+        if not i or i["verdict"] != "unread":
+            f.append("rehearsal-A is not its own kind: %s" % [x["kind"] for x in items if "rehearsal" in x["sub"]])
+    elif name in ("brahms_flute_9_blue_word", "brahms_oboe_9_blue_word"):   # a BLUE guess the program wrote is blue, never plain / hidden
+        ex = [i for i in items if i["kind"] == "mark:word" and i["sub"].startswith("extra a pizz")]
+        if len(ex) != 1 or ex[0]["flag"] != "blue" or ex[0].get("seen") != "blue":
+            f.append("the guessed 'a pizz' is %s" % [(i["flag"], i.get("seen")) for i in ex])
     return f
 
 
@@ -251,3 +285,42 @@ def test_compare_with_symbols_renders_when_some_naturals_are_on_pages_the_arm_do
     text = BT.render(res, nat)
     assert "not seen: tile" in text
     assert "not in this run's pages: tile" in "\n".join(BT.lines_for_report(dict(res, naturals=nat, off=dict(), on=dict())))
+
+
+def test_a_slash_of_two_strokes_against_one_is_wrong_not_right():
+    """Sean's `/8*` is one stroke. The real night export has no truth slash written with another count, so this is the one mechanic a real bar
+    cannot show: the stroke count is part of the mark."""
+    def bar(strokes):
+        trem = '<notations><ornaments><tremolo type="single">%d</tremolo></ornaments></notations>' % strokes if strokes else ""
+        n = ('<note rg="glyph/2/0/0/0/1"><pitch><step>C</step><octave>5</octave></pitch><duration>8</duration><voice>1</voice>'
+             '<type>half</type>%s</note>' % trem)
+        return _bar(n)
+    for written, want in ((1, "right"), (2, "wrong"), (0, "unread")):
+        its = _score(bar(written), "C5/2*")
+        sl = [i for i in its if i["kind"] == "slash"]
+        assert [i["verdict"] for i in sl] == [want]
+    assert [i["got"] for i in _score(bar(2), "C5/2*") if i["kind"] == "slash"] == ["2 strokes"]
+    # a two-note tremolo (start/stop) is not a single-note slash
+    n = ('<note rg="glyph/2/0/0/0/1"><pitch><step>C</step><octave>5</octave></pitch><duration>8</duration><voice>1</voice><type>half</type>'
+         '<notations><ornaments><tremolo type="start">2</tremolo></ornaments></notations></note>')
+    assert [i["verdict"] for i in _score(_bar(n), "C5/2*") if i["kind"] == "slash"] == ["unread"]
+
+
+def test_a_blue_word_is_blue_for_every_mark_kind_that_can_be_blue_and_a_plain_one_is_not():
+    def bar(word, color):
+        d = '<direction><direction-type><words%s>%s</words></direction-type></direction>' % (' color="%s"' % color if color else "", word)
+        return _bar(_n("C", 5) + d)
+    truth = {("litolff", 2): [dict(place=dict(system=0, staff=0, cell=0, bar="1", staff_name="Flutes", cell_box_page_px=[0, 0, 1, 1]),
+                                   events="C5/8", marks="", kinds_complete=["notes", "marks"])]}
+    for color, flag in (("#1F6FEB", "blue"), (None, "plain")):
+        its = BT.score_file(bar("pizz.", color), "litolff", truth=truth)["items"]
+        assert [(i["flag"], i["seen"]) for i in its if i["kind"] == "mark:word"] == [(flag, "blue" if flag == "blue" else "hidden")]
+    # an unnamed blue dynamic is still read as blue
+    its = BT.score_file(bar("dyn.", "#1F6FEB"), "litolff", truth=truth)["items"]
+    assert [i["flag"] for i in its if i["kind"] == "mark:dynamic"] == ["blue"]
+
+
+def test_grace_notes_trills_and_rehearsal_letters_are_their_own_kinds_and_the_solo_one_stays_a_word():
+    assert [BT.mark_kind(k) for k in ("grace-F5", "grace-en4", "tr", "rehearsal-A", "1.", "pizz", "espr.")] == [
+        "grace", "grace", "trill", "rehearsal", "word", "word", "word"]
+    assert {"grace", "trill", "rehearsal"} <= set(BT.MARK_KINDS)

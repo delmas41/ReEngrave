@@ -14,6 +14,10 @@ from tools.omr.staged import bar_truth as NEW
 from tools.omr.tests import test_bar_truth_2_485 as T
 
 
+#: a slash lost with its note right: 2.475's module said unread too -- it must STAY unread when `<tremolo>` is read
+GUARDS = {"litolff_cello_bass_54_slash_lost"}
+
+
 def old_module(ref):
     src = subprocess.run(["git", "show", "%s:tools/omr/staged/bar_truth.py" % ref], capture_output=True, text=True, cwd=NEW.ROOT, check=True).stdout
     src = src.replace("ROOT = pathlib.Path(__file__).resolve().parents[3]", "ROOT = pathlib.Path(%r)" % str(NEW.ROOT))
@@ -38,9 +42,10 @@ if __name__ == "__main__":
         except Exception as e:      # a module without the split fails by KeyError: that is a failure too
             fo = ["%s: %s" % (type(e).__name__, e)]
         fn = T.check_case(NEW, name)
-        ok = bool(fo) and not fn
+        guard = name in GUARDS      # a case both modules score the same (right answer: unread): it guards against a scorer that over-credits
+        ok = (bool(fo) or guard) and not fn
         bad += not ok
         print("%-46s old (%s): %-4s  new: %-4s  %s" % (name, a.old_ref, "FAIL" if fo else "pass", "FAIL" if fn else "pass",
-                                                      "CONTROL OK" if ok else "CONTROL CANNOT FAIL OR NEW FAILS"))
+                                                      ("GUARD OK (old agrees)" if guard else "CONTROL OK") if ok else "CONTROL CANNOT FAIL OR NEW FAILS"))
     print("CONTROLS 2.485 %s (%d of %d)" % ("PASS" if not bad else "FAIL", len(T.PLACES) - bad, len(T.PLACES)))
     sys.exit(int(bool(bad)))
