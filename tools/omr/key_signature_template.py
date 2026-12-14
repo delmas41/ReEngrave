@@ -231,6 +231,7 @@ def claimed_header_edge(
     *,
     config: KeySignatureTemplateConfig = DEFAULT_TEMPLATE_CONFIG,
     max_run_gap_spaces: float = 2.0,
+    clef_within_spaces: float | None = None,
 ) -> float | None:
     """ROADMAP 2.206b: the x (header-cell canonical px) where the ink the CLEF and the KEY SIGNATURE own ends -- a meter stands to the right of it.
 
@@ -238,6 +239,10 @@ def claimed_header_edge(
     starts within `max_run_gap_spaces` of the clef's right edge and whose every next match starts within that gap of the last one's right edge
     (`key_object`'s run ladder: a gap wider than 2.0 spaces ends the run). None where no clef is found: nothing is claimed, the caller
     searches as before (a refusal to bound, never a guess at where the bound is).
+
+    `clef_within_spaces` (ROADMAP 2.477, flag `OMR_METER_LINE_START`, None = the whole cell, as before): the clef is the
+    first sign of the line, so only a clef match whose left edge lies within this many staff spaces of the cell's left
+    edge is the clef; a clef-shaped match further right (a `C` meter, a note) is never the clef.
     """
     metrics = staff_metrics(cell)
     if metrics is None:
@@ -263,7 +268,10 @@ def claimed_header_edge(
         t = templates.get(name)
         if t is None or not _fits(t):
             continue
-        _, score, _, loc = cv2.minMaxLoc(cv2.matchTemplate(ink, t, cv2.TM_CCOEFF_NORMED))
+        resp = cv2.matchTemplate(ink, t, cv2.TM_CCOEFF_NORMED)
+        if clef_within_spaces is not None:
+            resp[:, int(clef_within_spaces * space) + 1:] = -1.0
+        _, score, _, loc = cv2.minMaxLoc(resp)
         if best is None or score > best[0]:
             best = (float(score), loc[0] + t.shape[1])
     if best is None or best[0] < config.clef_min_score:

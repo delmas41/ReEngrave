@@ -958,6 +958,19 @@ def _key_at_bar(run: Any, i: int) -> Tuple[Optional[int], Optional[str]]:
     return got, mark
 
 
+def clef_unseen(rec: Any, staff_key: str) -> bool:
+    """ROADMAP 2.481: is this staff's header clef a GUESS that no clef mark supports? Read off the verdict's own reason
+    word (`adjudicators.clef.CLEF_UNSEEN_REASON`), never a side table; None is filed with the flag OFF."""
+    from .adjudicators.clef import CLEF_UNSEEN_REASON
+    v = rec.verdict(Q.CLEF, staff_key)
+    return bool(v) and v.get("outcome") == "decided" and v.get("reason") == CLEF_UNSEEN_REASON
+
+
+def header_clef_guessed_at(run: Any, i: int) -> bool:
+    """ROADMAP 2.481: bar `i` of `run` stands under its GUESSED header clef (no clef change read at or before it)."""
+    return bool(getattr(run, "clef_unseen", False)) and not any(b <= i for b in (run.clef_from_bar or {}))
+
+
 def _clef_at_bar(run: Any, i: int) -> Optional[str]:
     """The clef the file writes for bar `i` of `run`: the last READ change at or before it (`clef_from_bar`), else the header clef."""
     got = run.clef
@@ -990,6 +1003,9 @@ class StaffRun:
     #: ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`): bar index -> the clef READ inside this staff that is in force from that bar on
     #: (the clef change written where it is printed; empty with the flag off or no change on the staff).
     clef_from_bar: Dict[int, str] = field(default_factory=dict)
+    #: ROADMAP 2.481: the header clef rests on priors only (no clef mark read; `adjudicators.clef.CLEF_UNSEEN_REASON`,
+    #: filed only with `OMR_CLEF_UNSEEN_GUESS` on) -- written as it was, in blue, with a blue "clef" over the run's first bar.
+    clef_unseen: bool = False
     #: ROADMAP 2.251 (CLAUDE §4): bars holding a head that stands after a clef printed inside this staff whose KIND was not read --
     #: the head has no pitch and is not written; the bar carries a red "clef?" mark so it is never silently short.
     unread_clef_bars: set = field(default_factory=set)
@@ -1171,6 +1187,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
 
     for key, run in runs.items():
         run.clef = rec.value(Q.CLEF, key)
+        run.clef_unseen = clef_unseen(rec, key)
         run.clef_from_bar = _clef_changes_by_bar(rec, key)
         ks = rec.value(Q.KEY_SIGNATURE, key)
         run.fifths = int(ks) if isinstance(ks, int) else None
@@ -6598,6 +6615,10 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     include_divisions=first)
                 if condensed:
                     attrs = _insert_transpose(attrs, "      ")
+                if clef_here != prev["clef"] and header_clef_guessed_at(run, i) and "<clef>" in attrs:
+                    # ROADMAP 2.481: a clef no mark supports is written as chosen, in blue
+                    attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
+                    counters["clefs_guessed_written"] += 1
                 lines.append(attrs)
                 prev = {"clef": clef_here, "key": key, "time": meter,
                        "condensed": condensed}
@@ -6613,6 +6634,15 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             # head (after `<attributes>`); its right-hand twin closes the bar.
             _bl_left, _bl_right = plan.barlines(_here, i)
             lines.extend(_bl_left)
+            if i == 0 and header_clef_guessed_at(run, i):
+                # ROADMAP 2.481 (CLAUDE §4): the line's clef rests on no clef mark read -- said in blue over its first bar on
+                # every line it governs, so a guess carried without a new `<clef>` is still found
+                lines.append('      <direction placement="above">\n'
+                             '        <direction-type>\n'
+                             f'          <words color="{GUESS_COLOR}">clef</words>\n'
+                             '        </direction-type>\n'
+                             '      </direction>')
+                counters["clef_guess_marks"] += 1
             if i in (run.unread_clef_bars or ()):
                 # ROADMAP 2.251 (CLAUDE §4): heads in this bar stand after a printed clef whose kind was not read; they carry no pitch
                 # and are not written -- the bar says so, in red, above the staff

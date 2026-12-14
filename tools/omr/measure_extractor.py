@@ -204,6 +204,7 @@ _EXTRACT_MEASURES_COUNTER_KEYS = frozenset({
     "n_barlines_dropped_at_system_edge",
     "n_measure_tails_absorbed",
     "n_measure_cells_dropped_too_narrow",
+    "n_line_starts_moved_to_opening_rule",
 })
 _RESEGMENT_COUNTER_KEYS = frozenset({
     "n_wide_cells_unsplit_no_barline_ink",
@@ -1531,6 +1532,59 @@ def _drop_close_outliers(xs: list[int]) -> list[int]:
 # ─── Per-measure cell extraction ─────────────────────────────────────────────
 
 
+FIRST_BAR_AT_OPENING_RULE_ENV = "OMR_FIRST_BAR_AT_OPENING_RULE"
+
+#: How far the opening rule may stand from where the staff lines begin: less than the room a first bar needs for its clef, key and
+#: meter. The number beside the rule, never the rule: measured 2026-12-13 (ROADMAP 2.479 step 0) the opening rule stands 0.3-1.35
+#: spaces right of the staff-line ends on Brahms (53 system starts), 0.9-1.3 on Litolff (31), -0.35-0.41 on Jurgenson (4), 1.1-2.2 on
+#: Simrock (10) and 2.0-2.2 on Novello (4); the nearest real first barline stands 14.9 (Litolff), 19.7 (Brahms), 19.3 (Jurgenson),
+#: 18.5 (Simrock), 26.7 (Novello) spaces from them. It is the page-wide pass's own header column (`_system_barline_columns`: `edge`).
+OPENING_RULE_REACH_SPACES = 4.0
+
+
+def _first_bar_at_opening_rule_enabled() -> bool:
+    """ROADMAP 2.479: `OMR_FIRST_BAR_AT_OPENING_RULE`, default ON (landed 2026-12-14; deny-list: unset = ON, 0/false/no/off/empty disables). SHARED extraction, a bug fix under both readers
+    (LEGACY frozen: no new mechanism there)."""
+    return os.environ.get(FIRST_BAR_AT_OPENING_RULE_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
+
+
+def _first_bar_at_opening_rule(
+    x_lo: int, xs: list[int], staves: list[Staff], spacing: float, counts: dict[str, int] | None = None,
+) -> tuple[int, int | None]:
+    """ROADMAP 2.479 (flag `OMR_FIRST_BAR_AT_OPENING_RULE`, default OFF): THE FIRST BAR OF A LINE BEGINS AT THE LINE'S OPENING RULE.
+
+    The rule, as a musician says it: a line of score opens with one rule joining all its staves at the left (beside the bracket and
+    braces), and the staff lines begin at that rule. The first bar is everything from there to the first barline. NEVER a bar made of the
+    sliver of staff lines between their tips and the opening rule; NEVER a first bar that begins in its own middle because some staves'
+    lines came out broken; where no opening rule is read (a staff alone, or no rule in the system's columns) nothing changes.
+
+    THE MARK: the system's LEFTMOST barline column as the page-wide pass read it (`detect_barlines`), counted as the opening rule only where
+    the staff lines begin at it -- at least two staves' lines start at or left of it, their median start less than
+    `OPENING_RULE_REACH_SPACES` before it (no clef, key and meter fit there, so no barline that ends a bar can stand there). Then:
+      * the opening rule divides no two bars: it is returned so the caller removes it from the boundaries, counted with the system-edge
+        rules it is (on Litolff and Brahms the 2.0-space edge cut already removes it; on Simrock and Novello it stands 2.0-2.2 spaces in
+        and was made the end of a stub "bar 1");
+      * where the staves' median line start lies more than that reach RIGHT of the opening rule (Simrock p7 s0, p8 s1: thin broken staff
+        lines put it 20-25 spaces into the first bar), the line starts where the staves that reach the rule begin -- the first bar is kept
+        whole instead of lying in no cell. Otherwise the line's start stays the median line start, exactly as before.
+    Boundary named: an opening rule against a real first barline a short bar later (a pickup) -- that barline stands after the clef, key
+    and meter, beyond the reach, and is kept; only the leftmost column, the one the staff lines begin at, is the opening rule."""
+    if not xs:
+        return x_lo, None
+    rule = min(xs)
+    reach = OPENING_RULE_REACH_SPACES * spacing
+    begin = [int(s.x_start) for s in staves if s.x_start <= rule]
+    if len(begin) < 2:
+        return x_lo, None
+    line_start = int(round(float(np.median(begin))))
+    if rule - line_start >= reach:
+        return x_lo, None
+    if x_lo - rule > reach:
+        _bump(counts, "n_line_starts_moved_to_opening_rule")
+        x_lo = line_start
+    return x_lo, rule
+
+
 def _measure_x_boundaries(
     barlines: list[Barline], staves: list[Staff],
     *, counts: dict[str, int] | None = None,
@@ -1570,9 +1624,12 @@ def _measure_x_boundaries(
     # 10px margin missed it). Two staff spaces is far wider than any opening
     # rule's offset and far narrower than the narrowest real measure.
     spacing = float(np.median([s.line_spacing_px for s in staves]))
+    opening_rule = None
+    if _first_bar_at_opening_rule_enabled():
+        x_lo, opening_rule = _first_bar_at_opening_rule(x_lo, xs, staves, spacing, counts)
     edge_margin = max(10, int(round(2.0 * spacing)))
     n_before_edge_filter = len(xs)
-    xs = [x for x in xs if x > x_lo + edge_margin and x < x_hi - edge_margin]
+    xs = [x for x in xs if x != opening_rule and x > x_lo + edge_margin and x < x_hi - edge_margin]
     # The system's opening and closing rules, which divide no two measures.
     # Expected to be 0-2 per system; more than that means the system's edges
     # were measured wrong and real barlines are being eaten.
