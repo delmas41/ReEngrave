@@ -379,3 +379,13 @@ def word_area_sparing_heads(binary, box, head_boxes, spacing):
                 continue
         out.append(r)
     return [[float(v) for v in r] for r in out], hit
+
+
+STRAIGHT_ARMS_ENV = "OMR_HAIRPIN_STRAIGHT_ARMS"
+
+
+def straight_arms_enabled() -> bool:
+    """`OMR_HAIRPIN_STRAIGHT_ARMS` (ROADMAP 2.483), default OFF (only an explicit 1/true/yes/on enables): the plain pass accepts a hairpin whose
+    arms are straight once the worst 15% of columns are set aside, as the reach passes already do. Rule, never, what would falsify it:
+    `hairpin_detection.STRAIGHT_ARMS_MIN_W_SP`."""
+    return os.environ.get(STRAIGHT_ARMS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
