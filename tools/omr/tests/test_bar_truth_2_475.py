@@ -130,7 +130,7 @@ def test_the_lane_report_lines_name_what_they_cannot_see_and_a_failure_is_loud(t
     assert "NOT RUN" not in BT.landing_line({"litolff": res}).upper() or True
     err = BT.moves_for_arms("litolff", tmp_path / "nope-off.musicxml", tmp_path / "nope-on.musicxml")
     assert "error" in err and "COULD NOT RUN" in BT.lines_for_report(err)[0]
-    assert BT.landing_line({"litolff": err}).startswith("BAR TRUTH CHECK: not run")
+    assert BT.landing_line({"litolff": err}).startswith("BAR TRUTH NOT CHECKED")
     json.dumps(res, default=str)          # the report writes it as JSON
 
 
