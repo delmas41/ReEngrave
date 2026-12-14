@@ -64,6 +64,10 @@ C_PAIR_THICK_RATIO = 1.5
 C_PAIR_MIN_WIDTH_SPACES = 0.35
 #: ... "the same height": the two bars' tops, and their bottoms, within this (staff spaces)
 C_PAIR_EDGE_SPACES = 0.25
+#: ROADMAP 2.488 (`OMR_C_CLEF_BAR_IN_ITS_BOX`): the thick bar stands at the LEFT of the C-clef box drawn over it -- its left edge within
+#: this of the box's (staff spaces). The box says where to look; the bar and the bowls are measured on the ink. MEASURED (Simrock line
+#: starts, page binaries): the bar's left edge 0.0-0.12 space right of the box's left edge on the refused alto clefs.
+C_BOX_BAR_REACH_SPACES = 0.5
 #: r11: the F clef's never "no F clef on a C clef's bars" looks for the bars this far left of the F place (staff spaces). Brahms p3 s1
 #: staff 11: the ink piece the F test was handed began at the C clef's THIN bar, and half a space left of it held only part of the thick
 #: bar (0.32 space): the pair went unseen and the C clef's upper bowl passed as the two dots. A whole C clef's bars and gap are under one
@@ -147,6 +151,19 @@ def carry_enabled() -> bool:
 
 
 ENV_FROM_INK = "OMR_CLEF_CHANGE_FROM_INK"
+
+
+ENV_C_BAR_IN_BOX = "OMR_C_CLEF_BAR_IN_ITS_BOX"
+
+
+def c_bar_in_box_enabled() -> bool:
+    """`OMR_C_CLEF_BAR_IN_ITS_BOX` (ROADMAP 2.488), default OFF (allow-list: only 1/true/yes/on enables). A C CLEF AT THE START OF A LINE
+    IS ITS THICK BAR AND ITS MIRRORED BOWLS: where the detector drew a C-clef box over a thick bar of the clef's height in the header,
+    that bar is the clef's thick bar even when the thin bar printed beside it is too faint for the scan to keep (Simrock: the thin bar
+    binarises to 0-2 px or breaks, so the 2.324 r11 pair test never sees it); the bowls still decide (filled, mirrored, no G shape).
+    Never without the box (a G clef's spine is as thick: 0.43 space on Simrock), never a bar thinner than any barline
+    (`C_PAIR_MIN_WIDTH_SPACES`), never inside a line (the header window only). STAGED GATHER (`c_bars`, `read_box`)."""
+    return os.environ.get(ENV_C_BAR_IN_BOX, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
 def from_ink_enabled() -> bool:
@@ -751,9 +768,14 @@ def _own_past_ink(ink: np.ndarray, lines: Sequence[float], sp: float, ya: int, y
     return np.isin(lab, ids) if ids.size else np.zeros_like(win)
 
 
-def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int) -> List[Dict[str, Any]]:
+def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int, *,
+           c_box: Optional[Sequence[float]] = None) -> List[Dict[str, Any]]:
     """Every C-clef thick bar on one staff between page columns x0..x1 (see the module doc), with its bowls measured. Measures;
-    decides nothing beyond the shape test each candidate passed or failed (`passed`, `why`)."""
+    decides nothing beyond the shape test each candidate passed or failed (`passed`, `why`).
+
+    `c_box` (ROADMAP 2.488, `OMR_C_CLEF_BAR_IN_ITS_BOX`; given only for a C-clef detector box in a line's header): a bar standing in the
+    left part of that box (its left edge within `C_BOX_BAR_REACH_SPACES` of the box's) and at least `C_PAIR_MIN_WIDTH_SPACES` wide is
+    the clef's thick bar though no thin bar is measured beside it -- the box is the second witness for the bar; the bowls still decide."""
     H, W = ink.shape
     top, bot = float(lines[0]), float(lines[4])
     ya, yb = max(0, int(top - 3 * sp)), min(H, int(bot + 3 * sp) + 1)
@@ -809,8 +831,12 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int)
                 and w >= C_PAIR_THICK_RATIO * thin_beside)
         if pair and w < C_BAR_MIN_WIDTH_SPACES:
             cand["bar_pair"] = True
-        if w < C_BAR_MIN_WIDTH_SPACES and not pair and not (thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES
-                                                            and w >= C_BAR_THICK_RATIO * thin_beside):
+        in_box = (c_box is not None and c_bar_in_box_enabled() and w >= C_PAIR_MIN_WIDTH_SPACES
+                  and abs((x0 + j) - float(c_box[0])) <= C_BOX_BAR_REACH_SPACES * sp)
+        if in_box and w < C_BAR_MIN_WIDTH_SPACES and not pair:
+            cand["bar_in_c_box"] = True                    # 2.488: the box witnesses the bar; the bowls below still decide
+        if w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not (thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES
+                                                                          and w >= C_BAR_THICK_RATIO * thin_beside):
             why = "bar_too_thin"
         elif w > C_BAR_MAX_WIDTH_SPACES:
             why = "bar_too_wide"
@@ -1240,7 +1266,8 @@ def read_box(name: str, box: Sequence[float], ink: np.ndarray, lines: Sequence[f
             return dict(out, passed=False, why="g_not_past_the_staff")
         return dict(out, passed=False, why="g_no_second_witness")
     elif fam == "C":
-        bars = [b for b in c_bars(ink, lines, sp, box[0] - 0.5 * sp, box[2]) if b["passed"]]
+        # 2.488 (`OMR_C_CLEF_BAR_IN_ITS_BOX`): in a line's header the C-clef box is the bar's second witness (`c_bars(c_box=...)`)
+        bars = [b for b in c_bars(ink, lines, sp, box[0] - 0.5 * sp, box[2], c_box=box if header else None) if b["passed"]]
         if not bars:
             return dict(out, passed=False, why="c_no_bar_and_bowls")
         nm, ln, res = name_c_bar(dict(bars[0], lines_local=None), lines)
