@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P1"><measure number="48"><attributes><divisions>24</divisions></attributes><note rg="glyph/2/1/0/14/5">
+        <pitch>
+          <step>F</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+    </measure></part>
+<part id="P2"><measure number="49"><attributes><divisions>24</divisions></attributes><direction placement="below">
+        <direction-type>
+          <words color="#1F6FEB">dyn.</words>
+        </direction-type>
+        <direction-type>
+          <other-direction>reengrave:guessed {"candidates":[{"support":1.0,"value":"mf"},{"support":1.0,"value":"mp"}],"chosen":{"value":null},"evidence":"the letter reader's own score for the open letter(s)","quantity":"dynamic","rule":"dynamic_with_an_unread_letter","stage":"ADJUDICATE"}</other-direction>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/0/0/0/15" color="#1F6FEB">
+        <pitch>
+          <step>D</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <slur number="1" type="stop" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"source":"box_centre","support":1.0,"value":"D6"}],"chosen":{"value":"D6"},"quantity":"pitch","rule":"far_head_ledger_unread","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/0/0/7">
+        <chord />
+        <pitch>
+          <step>F</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>48</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+    </measure></part>
+</score-partwise>

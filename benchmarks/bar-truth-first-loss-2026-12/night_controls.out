@@ -1,0 +1,40 @@
+1 ties hidden on Litolff p2+p3 that hang on a note: 29 of 38   (hand count 32 of 40)
+2 slashes on Litolff p2+p3 that hang on a missing or wrong note: 9 of 15   (hand count 9 of 15)
+3 Brahms p1 unwritten pitches written right at a shifted time: 16 of 26   (hand count 18 of 26)
+   per bar: {'Bassoon bar 11': 5, 'Bassoon bar 12': 2, 'Bassoon bar 13': 2, 'Clarinet bar 10': 1, 'Clarinet bar 13': 2, 'Horn bar 8': 4}
+   per bar, all unwritten: {'Bassoon bar 11': 5, 'Bassoon bar 12': 4, 'Bassoon bar 13': 2, 'Clarinet bar 10': 1, 'Clarinet bar 13': 2, 'Flute bar 12': 4, 'Horn bar 8': 5, 'Oboe bar 9': 1, 'Timpani bar 8': 1, 'Violin bar 12': 1}
+4 chord mispairing: see score_bar (pairing by pitch first); old-vs-new table is in FINDINGS (7 of the 42 hidden wrong pitches become unwritten)
+
+== litolff, pages [2, 3]
+  FIRST LOSSES litolff: 237 errors counted once (HIDDEN 156, marked 81) out of 350 wrong or unwritten items
+    slur's own                         48  (HIDDEN  40, marked   8)
+    note one step off                  33  (HIDDEN  16, marked  17)  + 27 more items hang on these
+    chord member missing               30  (HIDDEN  24, marked   6)  + 50 more items hang on these
+    dynamic's own                      23  (HIDDEN  18, marked   5)
+    note: accidental only              19  (HIDDEN  14, marked   5)  + 11 more items hang on these
+    note missing alone                 15  (HIDDEN   0, marked  15)  + 21 more items hang on these
+    other mark's own                   15  (HIDDEN  14, marked   1)
+    rest or value                      14  (HIDDEN   4, marked  10)  + 3 more items hang on these
+    tie's own                          13  (HIDDEN   9, marked   4)
+    word's own                         10  (HIDDEN   8, marked   2)
+    extra note                          8  (HIDDEN   2, marked   6)
+    slash's own                         6  (HIDDEN   5, marked   1)
+    note written as a rest              2  (HIDDEN   1, marked   1)  + 1 more items hang on these
+    note two or more steps off          1  (HIDDEN   1, marked   0)
+
+== brahms, pages [1]
+  FIRST LOSSES brahms: 190 errors counted once (HIDDEN 67, marked 123) out of 297 wrong or unwritten items
+    slur's own                         46  (HIDDEN  21, marked  25)
+    other mark's own                   39  (HIDDEN  18, marked  21)
+    rest or value                      26  (HIDDEN   1, marked  25)  + 18 more items hang on these
+    word's own                         15  (HIDDEN  11, marked   4)
+    dynamic's own                      14  (HIDDEN   8, marked   6)
+    extra note                         13  (HIDDEN   0, marked  13)
+    tie's own                          11  (HIDDEN   6, marked   5)
+    note written as a rest              6  (HIDDEN   0, marked   6)  + 41 more items hang on these
+    chord member missing                5  (HIDDEN   0, marked   5)  + 8 more items hang on these
+    note missing alone                  5  (HIDDEN   0, marked   5)  + 21 more items hang on these
+    shifted: no early event found       4  (HIDDEN   0, marked   4)  + 4 more items hang on these
+    note: accidental only               3  (HIDDEN   1, marked   2)  + 1 more items hang on these
+    note two or more steps off          2  (HIDDEN   0, marked   2)  + 14 more items hang on these
+    slash's own                         1  (HIDDEN   1, marked   0)
