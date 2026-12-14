@@ -121,9 +121,17 @@ def test_column_edge_chains_only_side_by_side_signs():
     assert OW.column_right_edge(70.0, 98.0, 0.0, 80.0, [sign], 20.0, heads=[(104.0, 130.0)]) == (98.0, [])   # a note between
 
 
-def test_the_column_rule_fails_without_the_note_guard(monkeypatch):
-    """The B25 controls must be able to fail: with the note guard removed the flat reaches past its own note."""
-    real = OW.column_right_edge
-    monkeypatch.setattr(OW, "column_right_edge", lambda *a, heads=(), **k: real(*a, **k))
-    on = _owner("brahms:cell/25/0/3/4", "glyph/25/0/3/4/6", True, monkeypatch)
-    assert on[0] != "glyph/25/0/3/4/14"
+def test_a_column_holds_no_note_on_the_real_b25_rows():
+    """Brahms p25 st0 b3/4 (real rows): a flat, its note, then the next note's flat. Without the note guard the flat's column would
+    reach past its own note (the control can fail); with it the reach stays the sign's own."""
+    nxt = {"key": "glyph/25/0/3/4/24", "x0": 719.0, "x1": 837.0, "y0": 631.0, "y1": 862.0, "position": 7.92, "class": "accidentalFlat"}
+    assert OW.column_right_edge(569.0, 675.0, 394.0, 675.0, [nxt], 100.0)[1] == ["glyph/25/0/3/4/24"]
+    assert OW.column_right_edge(569.0, 675.0, 394.0, 675.0, [nxt], 100.0, heads=[(686.0, 823.0)]) == (675.0, [])
+
+
+def test_key_signature_flats_are_never_a_column(monkeypatch):
+    """Litolff p4 Vcl. (real rows): three key-signature flats the key reader did not count stand before the first note; the round-1
+    build read them as a column and wrote E natural. No note stands at the outer flat's height, so the reach stays its own."""
+    off = _owner("litolff:cell/4/0/9/0", "glyph/4/0/9/0/4", False, monkeypatch)
+    on = _owner("litolff:cell/4/0/9/0", "glyph/4/0/9/0/4", True, monkeypatch)
+    assert off[0] is None and on[0] is None

@@ -5624,8 +5624,14 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
         edge, passed = column_right_edge(float(detail.get("x0", ax1)), ax1, float(detail.get("y0", 0.0)), float(detail.get("y1", 0.0)),
                                          others, space, heads=head_spans)
         if passed:
-            column = {**(column or {}), "column_edge": round(edge, 1), "reached_past": passed}
-            ax1 = edge
+            # every sign of a column stands at the height of a note of the chord after it; a sign with no note at its height beyond the
+            # column is a key signature's (or another note's), never a column -- the reach stays the sign's own
+            beyond = [pos_of[k][0] for k, r in heads.items() if k in pos_of and float(r.value[1]) + float(r.value[3]) >= edge
+                      and max(0.0, float(r.value[1]) - edge) / space <= _ACC_MAX_DX_SPACES]
+            by_key = {o["key"]: o for o in others}
+            if all(any(abs(h - by_key[k]["position"]) <= _ACC_MAX_DY_POSITIONS for h in beyond) for k in passed):
+                column = {**(column or {}), "column_edge": round(edge, 1), "reached_past": passed}
+                ax1 = edge
 
     def _candidates(apos: float) -> List[Any]:
         found = []
