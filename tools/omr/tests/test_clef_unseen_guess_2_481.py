@@ -1,4 +1,4 @@
-"""ROADMAP 2.481 (flag `OMR_CLEF_UNSEEN_GUESS`, default OFF). STAGED ADJUDICATE `adjudicate_clef` + EXPORT.
+"""ROADMAP 2.481 (flag `OMR_CLEF_UNSEEN_GUESS`, default ON since 2026-12-14). STAGED ADJUDICATE `adjudicate_clef` + EXPORT.
 
 A clef nobody saw is a guess (Sean 2026-12-13: *"Clef blue from instrument name"*; page-facts s2): a clef is READ only where a
 clef mark was read on the staff's line; the instrument's usual clef and a key-signature fit are priors -- alone they make a GUESS,

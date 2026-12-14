@@ -177,7 +177,7 @@ W_KEYSIG_FIT = 1.5
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.481 (flag `OMR_CLEF_UNSEEN_GUESS`, default OFF) -- A CLEF NOBODY SAW IS A GUESS.
+# ROADMAP 2.481 (flag `OMR_CLEF_UNSEEN_GUESS`, default ON since 2026-12-14, Sean "Land anything that is finished..."; deny-list: only 0/false/no/off or empty disables) -- A CLEF NOBODY SAW IS A GUESS.
 #
 # Sean 2026-12-13, asked whether a clef taken only from the instrument's name should be written blue instead of plain:
 # *"Clef blue from instrument name"* (page-facts s2). In a musician's words: a clef is READ only where a clef mark was
@@ -201,7 +201,7 @@ PRIOR_TERMS = ("instrument", "keysig_slot_fit")
 
 
 def clef_unseen_guess_on() -> bool:
-    return os.environ.get(CLEF_UNSEEN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(CLEF_UNSEEN_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def rests_on_priors_only(terms: Sequence[Term]) -> bool:
