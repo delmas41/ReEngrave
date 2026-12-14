@@ -33,6 +33,10 @@ PAGES = (('litolff', (2, 3)), ('brahms', (1,)))
 CLS = {'noteheadBlackOnLine': 24, 'noteheadBlackInSpace': 26, 'noteheadHalfOnLine': 28, 'noteheadHalfInSpace': 30,
        'noteheadWholeOnLine': 32, 'noteheadWholeInSpace': 34}
 L = 'CDEFGAB'
+# the size of Sean's existing boxes, staff spaces (w, h), median (vs_hand.py part B, his cells; black = model boxes he audited).
+# His hollow box is a fixed 1.19 x 1.00 on both plates (10-90%: 1.17-1.32 x 0.98-1.11): placed, not drawn to the ink.
+HIS_SIZE = {('brahms', 'black'): (1.20, 1.00), ('brahms', 'hollow'): (1.19, 1.00), ('brahms', 'whole'): (1.70, 1.00),
+            ('litolff', 'black'): (1.32, 1.18), ('litolff', 'hollow'): (1.19, 1.00), ('litolff', 'whole'): (1.70, 1.00)}
 
 
 def raster(plate, page):
@@ -280,6 +284,8 @@ def write(rows, OUT, sizes):
               'x0\ty0\tx1\ty1\tsp\tcentre_off_sp\tcls\n')
     lab = open(OUT / 'labels_page.txt', 'w')
     lab.write('# plate page cls_id cls_name xc yc w h (normalised to the 600-dpi page raster render_page(pdf, page, 600)); x0 y0 x1 y1 px\n')
+    lab2 = open(OUT / 'labels_page_his_size.txt', 'w')
+    lab2.write('# as labels_page.txt, but each box is Sean\'s own box size (HIS_SIZE, sp) centred on the cut ink box\n')
     cnt = collections.Counter(); why = collections.Counter(); cat_c = collections.Counter(); cat_cut = collections.Counter()
     for r in rows:
         h = r['h']; c = r.get('cut') or {}
@@ -296,6 +302,9 @@ def write(rows, OUT, sizes):
             b = c['box']; Hh, Ww = r['ink'].shape
             lab.write('%s %d %d %s %.6f %.6f %.6f %.6f %d %d %d %d\n' % (r['plate'], r['page'], CLS[nm], nm, (b[0] + b[2]) / 2 / Ww,
                       (b[1] + b[3]) / 2 / Hh, (b[2] - b[0]) / Ww, (b[3] - b[1]) / Hh, *b))
+            hw, hh = HIS_SIZE[(r['plate'], k)]; spl = r['spl']
+            lab2.write('%s %d %d %s %.6f %.6f %.6f %.6f\n' % (r['plate'], r['page'], CLS[nm], nm, (b[0] + b[2]) / 2 / Ww, (b[1] + b[3]) / 2 / Hh,
+                       hw * spl / Ww, hh * spl / Hh))
         else:
             why[r['why'] or 'unknown'] += 1
         b = c.get('box') or ['', '', '', '']

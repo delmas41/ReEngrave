@@ -24,6 +24,8 @@ P = dict(
     at_step=0.40,       # the head's ink centre must lie within this of the step (sp) -- a step is 0.5 sp
     w_lo=0.75, w_hi=1.30, h_lo=0.70, h_hi=1.30,   # head size against the plate's own head size (w0, h0)
     black_fill=0.55,
+    edge_max=9.0,       # OFF (tried at 0.80: refused 126 heads, uppers worse; FINDINGS);      # no edge of a head lies further than this from its step (sp): more is a stem stub, slur or other mark
+    reach=0.55,         # a head reaches about half a space past its step; further, toward a neighbour, is the neighbour's
     bridge=0.35,        # a gap in a line row shorter than this between two touched columns is the head's own
     hollow_white=0.10, black_white=0.07,   # white inside the head's oval
     thin=0.17,          # half the width of a stroke that is not head (sp): stems, slur ends, joins    # a black head fills at least this of its box
@@ -102,6 +104,43 @@ def head_ink(ink, cx, yt, sp, lines, t, half_w=1.6, half_h=1.6):
     return keep, x0, y0
 
 
+def ink_extent(comp, x0, y0, lines, t):
+    """the box of the head's ink: left/right from the rows OFF the lines (a line row next to a head carries the line's own
+    thickening, not head); top/bottom from all rows, but where the head only meets a line (no head ink beyond it) the edge is the
+    line's centre, not its far side"""
+    ys, xs = np.nonzero(comp)
+    tb = max(1.0, t / 2.0 + 0.75)
+    onl = np.zeros(comp.shape[0], bool)
+    for ly in lines:
+        a, b = int(np.floor(ly - tb)) - y0, int(np.ceil(ly + tb)) - y0
+        onl[max(0, a):max(0, min(comp.shape[0], b + 1))] = True
+    off = ~onl[ys]
+    xs_ = xs[off] if off.sum() >= 0.3 * len(xs) else xs
+    bx0, bx1 = xs_.min() + x0, xs_.max() + x0 + 1
+    by0, by1 = ys.min() + y0, ys.max() + y0 + 1
+    for ly in lines:
+        if abs(by0 - ly) <= tb + 0.5 and ly < (by0 + by1) / 2:
+            by0 = int(round(ly))
+        if abs(by1 - 1 - ly) <= tb + 0.5 and ly > (by0 + by1) / 2:
+            by1 = int(round(ly)) + 1
+    return bx0, bx1, by0, by1
+
+
+def _junction(comp, y0, yt, sp, sgn, fallback):
+    """where two stacked heads' rims meet: the row of least head ink between this head's step and its neighbour's (a third: one
+    space away), searched from 0.25 to 0.75 sp off the step; the shared rim row belongs to both boxes.  No clear narrowing: fallback"""
+    prof = comp.sum(axis=1).astype(float)
+    rows = [int(round(yt + sgn * f * sp)) - y0 for f in np.arange(0.25, 0.76, 0.05)]
+    rows = sorted(set(r for r in rows if 0 <= r < len(prof)))
+    if not rows:
+        return fallback
+    v = [prof[r] for r in rows]
+    i = int(np.argmin(v))
+    if v[i] > 0.7 * prof.max():
+        return fallback
+    return rows[i] + y0
+
+
 def _comp_at(m, x0, y0, cx, yt, sp, band):
     """components of the head's rows; the one at (cx, yt): holding it, or the nearest with ink within 0.6 sp"""
     r0 = max(0, int(yt - band * sp) - y0)
@@ -155,7 +194,7 @@ def cut_head(ink, cx, yt, sp, LL, t, hollow, mates=(), size=None, pos=None):
         if bd <= 0.6 * sp:
             comp = comp & ndi.binary_dilation(lab2 == best, structure=np.ones((3, 3)), iterations=rr + 1)
     ys, xs = np.nonzero(comp)
-    bx0, bx1, by0, by1 = xs.min() + x0, xs.max() + x0 + 1, ys.min() + y0, ys.max() + y0 + 1
+    bx0, bx1, by0, by1 = ink_extent(comp, x0, y0, lines, t)
     hit_top = ys.min() <= r0
     hit_bot = ys.max() >= r1 - 1
     up = [d for d in mates if d in (-1, -2)]        # a mate one/two steps ABOVE
@@ -195,18 +234,22 @@ def cut_head(ink, cx, yt, sp, LL, t, hollow, mates=(), size=None, pos=None):
                 if seg is None:
                     return dict(ok=False, why='too_wide', box=[bx0, by0, bx1, by1])
                 comp = comp.copy(); comp[:, :seg[0]] = False; comp[:, seg[1]:] = False
-                ys, xs = np.nonzero(comp)
-                bx0, bx1, by0, by1 = xs.min() + x0, xs.max() + x0 + 1, ys.min() + y0, ys.max() + y0 + 1
+                bx0, bx1, by0, by1 = ink_extent(comp, x0, y0, lines, t)
                 h = by1 - by0
                 out['fused'] = 'split_at_narrowest'
-        # a third: rims fuse top or bottom; the shared side from the free side and the plate's head height
-        if h > P['h_hi'] * h0 or hit_top or hit_bot:
-            if (hit_top or by0 < yt - 0.75 * h0) and up and not (hit_bot and not dn):
-                by0 = by1 - int(round(h0)); out['fused'] = (out['fused'] + ' above').strip()
-            elif (hit_bot or by1 > yt + 0.75 * h0) and dn and not (hit_top and not up):
-                by1 = by0 + int(round(h0)); out['fused'] = (out['fused'] + ' below').strip()
-            elif h > P['h_hi'] * h0 or hit_top or hit_bot:
-                return dict(ok=False, why='too_tall', box=[bx0, by0, bx1, by1])
+        # a third: rims fuse top or bottom.  A head reaches about half a space past its step; ink running on past 0.55 sp toward a
+        # neighbour the truth puts there is that neighbour's: the shared edge is the narrowest ink row between the two steps (the
+        # midpoint split, as Sean's pairs meet, and an edge limit were tried and lost more than they gained: FINDINGS)
+        reach = P['reach'] * sp
+        if by0 < yt - reach and up:
+            by0 = _junction(comp, y0, yt, sp, -1, int(round(yt - 0.5 * sp))); out['fused'] = (out['fused'] + ' above').strip()
+        if by1 > yt + reach and dn:
+            by1 = _junction(comp, y0, yt, sp, +1, int(round(yt + 0.5 * sp))) + 1; out['fused'] = (out['fused'] + ' below').strip()
+        h = by1 - by0
+        if by0 < yt - P['edge_max'] * sp or by1 > yt + P['edge_max'] * sp:
+            return dict(ok=False, why='ink_past_head', box=[bx0, by0, bx1, by1])
+        if h > P['h_hi'] * h0 or (hit_top and not up) or (hit_bot and not dn):
+            return dict(ok=False, why='too_tall', box=[bx0, by0, bx1, by1])
         w, h = bx1 - bx0, by1 - by0
         if w < P['w_lo'] * w0:
             return dict(ok=False, why='too_narrow', box=[bx0, by0, bx1, by1])

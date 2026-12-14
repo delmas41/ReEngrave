@@ -1,0 +1,61 @@
+n	category	plate	page	staff	bar	beat	pitch	fused
+1	stack-upper-hollow	litolff	p3	Bassoons	bar 50	beat 0	D3	below
+2	stack-upper-hollow	litolff	p2	Viola	bar 48	beat 0	F3	below
+3	stack-upper-hollow	litolff	p3	Horns	bar 49	beat 0	E5	second below
+4	stack-upper-hollow	litolff	p3	Horns	bar 53	beat 0	Eb5	below
+5	stack-upper-hollow	litolff	p3	Oboes	bar 52	beat 0	Gb5	below
+6	stack-upper-hollow	litolff	p3	Bassoons	bar 68	beat 0	Ab3	below
+7	stack-upper-hollow	litolff	p2	Horns	bar 44	beat 0	E5	below
+8	stack-upper-hollow	litolff	p2	Clarinets	bar 45	beat 0	A4	below
+9	stack-upper-hollow	litolff	p3	Horns	bar 55	beat 0	Eb5	below
+10	stack-upper-hollow	litolff	p2	Horns	bar 34	beat 0	F5	below
+11	stack-upper-hollow	litolff	p3	Bassoons	bar 75	beat 0	Bb3	below
+12	stack-upper-hollow	litolff	p2	Viola	bar 46	beat 0	Eb3	below
+13	stack-upper-hollow	litolff	p3	Bassoons	bar 49	beat 0	D3	split_at_narrowest below
+14	stack-upper-hollow	litolff	p2	Clarinets	bar 46	beat 0	A4	below
+15	stack-upper-hollow	litolff	p2	Viola	bar 45	beat 0	Eb3	below
+16	stack-upper-hollow	litolff	p3	Bassoons	bar 80	beat 0	Bb3	below
+17	stack-upper-hollow	litolff	p3	Bassoons	bar 67	beat 0	Bb3	below
+18	stack-upper-hollow	litolff	p3	Clarinets	bar 50	beat 0	G4	below
+19	stack-upper-hollow	litolff	p3	Oboes	bar 49	beat 0	G5	
+20	stack-upper-hollow	litolff	p2	Oboes	bar 36	beat 0	G5	below
+21	stack-lower-hollow	litolff	p3	Horns	bar 52	beat 0	C5	
+22	stack-lower-hollow	litolff	p3	Bassoons	bar 67	beat 0	G3	above
+23	stack-lower-hollow	litolff	p2	Oboes	bar 46	beat 0	Eb5	above
+24	stack-lower-hollow	litolff	p3	Clarinets	bar 49	beat 0	E4	above
+25	stack-lower-hollow	litolff	p3	Horns	bar 54	beat 0	C5	above
+26	stack-lower-hollow	litolff	p2	Viola	bar 46	beat 0	C3	above
+27	stack-lower-hollow	litolff	p3	Bassoons	bar 50	beat 0	B2	above
+28	stack-lower-hollow	litolff	p3	Flutes	bar 52	beat 0	C6	above
+29	stack-lower-hollow	litolff	p2	Clarinets	bar 46	beat 0	F4	above
+30	stack-lower-hollow	litolff	p2	Bassoons	bar 47	beat 0	C3	above
+31	single-hollow	litolff	p3	Violin II	bar 73	beat 0	Ab4	
+32	single-hollow	litolff	p2	Oboes	bar 24	beat 0	F5	
+33	single-hollow	litolff	p3	Cello & Bass	bar 55	beat 0	C3	
+34	single-hollow	litolff	p3	Viola	bar 64	beat 0	F4	
+35	single-hollow	litolff	p2	Flutes	bar 23	beat 0	F5	
+36	single-hollow	litolff	p3	Violin II	bar 77	beat 0	G4	
+37	single-hollow	litolff	p3	Violin II	bar 65	beat 0	Ab4	
+38	single-hollow	litolff	p3	Viola	bar 75	beat 0	Eb4	
+39	single-hollow	litolff	p3	Violin II	bar 79	beat 0	Ab4	
+40	single-hollow	litolff	p3	Horns	bar 69	beat 0	G4	
+41	black	brahms	p1	Cello	bar 8	beat 3	F#3	split_at_narrowest
+42	black	litolff	p2	Horns	bar 20	beat 0	C5	
+43	black	brahms	p1	Bassoon	bar 21	beat 0	G2	
+44	black	brahms	p1	Cello	bar 8	beat 1.5	F3	
+45	black	litolff	p3	Clarinets	bar 56	beat 0	F5	
+46	black	litolff	p3	Violin I	bar 72	beat 0	D5	
+47	black	litolff	p3	Clarinets	bar 69	beat 1	D5	
+48	black	litolff	p2	Trumpets	bar 19	beat 0	C4	
+49	black	litolff	p2	Violin I	bar 21	beat 0	D4	
+50	black	brahms	p1	Violin	bar 21	beat 0	G3	
+51	beamed-black	brahms	p1	Viola	bar 17	beat 0	Eb3	
+52	beamed-black	litolff	p2	Timpani	bar 47	beat 1	C3	
+53	beamed-black	brahms	p1	Bassoon	bar 17	beat 2	G3	split_at_narrowest
+54	beamed-black	brahms	p1	Flute	bar 11	beat 2	Gb5	above
+55	beamed-black	brahms	p1	Bassoon	bar 16	beat 2	F3	
+56	beamed-black	brahms	p1	Oboe	bar 8	beat 2.5	C6	
+57	beamed-black	litolff	p3	Viola	bar 51	beat 0.5	F3	split_at_narrowest below
+58	beamed-black	brahms	p1	Viola	bar 12	beat 0	Ab3	
+59	beamed-black	brahms	p1	Bassoon	bar 19	beat 0.5	G4	
+60	beamed-black	brahms	p1	Flute	bar 8	beat 1.5	Eb5	

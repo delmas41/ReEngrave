@@ -1,0 +1,5 @@
+plate head sizes px (w, h, n): {'litolff': {'black': (24, 17, 491), 'hollow': (26, 22, 133)}, 'brahms': {'black': (41.0, 33.0, 462), 'hollow': (45.0, 34.0, 8)}}
+truth heads 1474, cut 1222 (82.9%), refused 252
+refused by reason: {'too_wide': 92, 'too_tall': 71, 'black_has_white': 22, 'no_place_ambiguous': 16, 'kind_unclear': 16, 'too_narrow': 15, 'no_place_record_missed': 14, 'no_ink_at_step': 3, 'too_short': 3}
+by category (cut / all): {'beamed-black': '744/869', 'black': '203/231', 'single-hollow': '105/156', 'stack-black': '67/74', 'stack-lower-hollow': '53/72', 'stack-upper-hollow': '50/72'}
+by plate: {('litolff', True): 699, ('litolff', False): 222, ('brahms', True): 523, ('brahms', False): 30}
