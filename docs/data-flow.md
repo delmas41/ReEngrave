@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 153 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 319 flag predicates; 29 record calls this map cannot resolve.
+Today: 153 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 320 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -500,7 +500,7 @@ The name in the left margin that says which part a staff is.
 - **read by ADJUDICATE** (25): `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_apply_constraints` +17 more
 - **read by EVALUATE** (2): `consequences.py:name_part`, `rule name_part`
 - **read by INFER** (11): `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of` +3 more
-- **read by EXPORT** (1): `export.py:build`
+- **read by EXPORT** (2): `export.py:_held_out_marked`, `export.py:build`
 - **read by tools** (3): `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:part_mates_on_evidence`
 - **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted.
 - **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=ON`
@@ -1790,7 +1790,7 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/text.py:_staff_family_by_part`, `groups.py:_slot_fact`
 - `slot_index` read by EVALUATE: `consequences.py:name_part`
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of`, `inferences.py:part_key_census`
-- `slot_index` read by EXPORT: `export.py:build`
+- `slot_index` read by EXPORT: `export.py:_held_out_marked`, `export.py:build`
 - `slot_index` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:part_mates_on_evidence`
 - `slot_index` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `slot_index` belongs to: `--mark instrument`

@@ -1175,13 +1175,13 @@ def join_by_first_lineup_enabled() -> bool:
     return os.environ.get(JOIN_BY_FIRST_LINEUP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
-#: ROADMAP 2.551: a staff we hold out is written as unread, never dropped (default OFF; 1/true/yes/on turns it on).
+#: ROADMAP 2.551: a staff we hold out is written as unread, never dropped (default ON since 2026-12-15; deny-list: 0/false/no/off/empty turns it off).
 HELD_OUT_IS_MARKED_ENV = "OMR_HELD_OUT_IS_MARKED"
 
 
 def held_out_is_marked_enabled() -> bool:
-    """`OMR_HELD_OUT_IS_MARKED` -- default OFF (allow-list: 1, true, yes, on)."""
-    return os.environ.get(HELD_OUT_IS_MARKED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HELD_OUT_IS_MARKED` -- default ON (landed 2026-12-15; deny-list: unset = ON, 0, false, no, off or empty turns it off)."""
+    return os.environ.get(HELD_OUT_IS_MARKED_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _held_out_marked(rec: Record, runs: Dict[str, "StaffRun"], parts: Sequence[Sequence["StaffRun"]], unidentified: set,
@@ -1194,7 +1194,7 @@ def _held_out_marked(rec: Record, runs: Dict[str, "StaffRun"], parts: Sequence[S
     reason and the notes it holds. A part that HAS a staff on that system is not touched. A system whose every staff is held out still
     stands on the number line: its held staves vote its length (`_number_line_held_runs`). A part the join itself could not name
     (`unidentified`, the fragment path) is not padded and not marked: that is 2.527's fault, not this one.
-    None with the flag off (the file and its report are as before)."""
+    None with the flag turned off (the file and its report are as before)."""
     if not held_out_is_marked_enabled():
         return None
     in_part = {r.key for p in parts for r in p}
@@ -1247,7 +1247,7 @@ def _number_line_held_runs(rec: Record) -> List["StaffRun"]:
 
 def _held_places_by_part(provenance: Dict[str, Any]) -> Dict[int, set]:
     """Per part index, the systems where the join held a staff out and this part has none of its own -- written UNREAD, never
-    tacet. 2.527's first-lineup places and 2.551's together (both empty with their flags off). Read by both exporters."""
+    tacet. 2.527's first-lineup places and 2.551's together (each empty when its flag is off). Read by both exporters."""
     out: Dict[int, set] = collections.defaultdict(set)
     for src in ((provenance.get("first_lineup") or {}).get("held_places") or {},
                 (provenance.get("held_out_marked") or {}).get("held_places") or {}):
@@ -1604,7 +1604,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         **provenance_extra,
         **({"slash_tremolos": slash_tremolos} if slash_tremolos else {}),       # ROADMAP 2.458 (absent with the flag OFF)
     }
-    # ROADMAP 2.551 (flag OFF: None, the key is absent and nothing below changes): the held-out staves' systems, marked unread
+    # ROADMAP 2.551 (flag turned off: None, the key is absent and nothing below changes): the held-out staves' systems, marked unread
     held_marked = _held_out_marked(rec, runs, parts, unidentified, notes_dropped_by_system)
     if held_marked is not None:
         provenance["held_out_marked"] = held_marked
@@ -6880,7 +6880,7 @@ def _tacet_report(parts: Sequence[Sequence[StaffRun]],
     padded = int(counters.get("tacet_bars_padded", 0))
     no_meter = int(counters.get("tacet_bars_not_padded_without_meter", 0))
     no_number = int(counters.get("tacet_bars_not_padded_without_a_number", 0))
-    unread_unsized = int(counters.get("tacet_bars_unread_without_meter", 0))      # ROADMAP 2.551 (0 with the flag off)
+    unread_unsized = int(counters.get("tacet_bars_unread_without_meter", 0))      # ROADMAP 2.551 (0 with the flag turned off)
     out: Dict[str, Any] = {
         "tacet_bar_total": total,
         "parts_tacet_somewhere": len(rows),
@@ -6911,7 +6911,7 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
                     ) -> Tuple[bool, Optional[Dict[str, Any]]]:
     """The bars of one system this part does not print.
 
-    ROADMAP 2.551 (`unsized_unread`, given only with `OMR_HELD_OUT_IS_MARKED` on: a 1-tuple holding the meter in force in the file):
+    ROADMAP 2.551 (`unsized_unread`, given unless `OMR_HELD_OUT_IS_MARKED` is turned off: a 1-tuple holding the meter in force in the file):
     a tacet bar whose length we never read is no longer left out of the part (the part came out shorter than the movement, and every
     later bar of it stood in the wrong place to a reader counting bars): it is written UNREAD (red, `_marked_empty_measure`, sized
     by the meter in force as the eventless branch sizes an unread bar, `measure="yes"` withheld) -- never a whole rest at a length
@@ -7209,7 +7209,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             first, _declared = _pad_tacet_span(
                 lines, sys_key, sys_bars, offsets or {}, meters or {},
                 divisions, counters, first, plan,
-                unsized_unread=(in_force,) if held_out_is_marked_enabled() else None)     # ROADMAP 2.551 (OFF: None, as before)
+                unsized_unread=(in_force,) if held_out_is_marked_enabled() else None)     # ROADMAP 2.551 (turned off: None, as before)
             emitted += sum(1 for _l in lines[_n0:]
                            if _l.startswith("    <measure number="))
             # ⚠️ ROADMAP 2.8: a LEADING pad can be the only place this part
@@ -10733,7 +10733,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it
     # is a fact about a PART — and only the join says which runs are one part.
-    offsets, numbering = _document_bar_offsets(parts, _number_line_held_runs(rec))       # held staves: 2.527 + 2.551 (empty OFF)
+    offsets, numbering = _document_bar_offsets(parts, _number_line_held_runs(rec))       # held staves: 2.527 + 2.551 (empty when turned off)
     # ⚠️ ROADMAP 2.13, RIGHT BESIDE THE NUMBERING IT CHECKS -- see that
     # function's own docstring for why this stays a report and never feeds
     # back into `offsets`/`numbering` itself.
@@ -10773,7 +10773,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # runs had no `Q.SLOT_INDEX` and a second derivation here would be a
     # fifth copy of a rule this session spent the day deleting copies of.
     unnamed_parts = set(provenance.get("unidentified_parts") or ())
-    # ROADMAP 2.527 / 2.551: per part, the systems where the join held a staff out and this part has none (empty with both flags off)
+    # ROADMAP 2.527 / 2.551: per part, the systems where the join held a staff out and this part has none (empty when both flags are off)
     held_by_part: Dict[int, set] = _held_places_by_part(provenance)
     counters["tacet_bars_padded"] += 0
     counters["tacet_bars_not_padded_without_meter"] += 0
@@ -11049,9 +11049,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
-    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 / 2.551 (absent with both flags off)
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 / 2.551 (absent when both flags are off)
         _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
-    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag off)
+    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag turned off)
         _ubm["tacet_without_meter"] = int(counters["tacet_bars_unread_without_meter"])
     _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"]
                      + _ubm["held_out_unread_mark"] + _ubm["partial"]

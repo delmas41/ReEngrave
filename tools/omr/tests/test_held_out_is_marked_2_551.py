@@ -1,4 +1,4 @@
-"""ROADMAP 2.551 -- A STAFF WE HOLD OUT IS WRITTEN AS UNREAD, NEVER DROPPED (flag `OMR_HELD_OUT_IS_MARKED`, default OFF). STAGED
+"""ROADMAP 2.551 -- A STAFF WE HOLD OUT IS WRITTEN AS UNREAD, NEVER DROPPED (flag `OMR_HELD_OUT_IS_MARKED`, default ON since 2026-12-15; set 0 to turn off). STAGED
 EXPORT `export._held_out_marked` (in `build`), `_number_line_held_runs`, `_held_places_by_part`, `_pad_tacet_span(unsized_unread=)`,
 written by `_held_out_span`; the LilyPond twin in `lilypond._collect_bars` / `to_lilypond`.
 
@@ -53,7 +53,7 @@ def _export(monkeypatch, on):
     if on:
         monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "1")
     else:
-        monkeypatch.delenv(E.HELD_OUT_IS_MARKED_ENV, raising=False)
+        monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "0")
     monkeypatch.delenv(E.JOIN_BY_FIRST_LINEUP_ENV, raising=False)
     return E.to_musicxml(_result())
 
@@ -180,12 +180,16 @@ def test_on_lilypond_writes_the_same_marks_and_balances(monkeypatch):
 
 
 def test_off_is_the_old_file(monkeypatch):
-    """Flag unset and flag '0' write the same file (the OFF path reads none of the new code's output)."""
+    """Flag '0' and flag 'off' write the same file; flag unset (the default, ON since 2026-12-15) writes the same file as '1'."""
     xml_a, rep_a = _export(monkeypatch, on=False)
-    monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "0")
+    monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "off")
     xml_b, rep_b = E.to_musicxml(_result())
     assert xml_a == xml_b
     assert "tacet_without_meter" not in rep_a["unread_bar_marks"]
+    xml_on, _ = _export(monkeypatch, on=True)
+    monkeypatch.delenv(E.HELD_OUT_IS_MARKED_ENV, raising=False)
+    xml_unset, _ = E.to_musicxml(_result())
+    assert xml_unset == xml_on
 
 
 def test_on_a_part_the_join_could_not_name_is_not_padded_in_either_file(monkeypatch):
@@ -197,7 +201,7 @@ def test_on_a_part_the_join_could_not_name_is_not_padded_in_either_file(monkeypa
         rows = json.load(f)["verdicts"]
     res = {"record": {"observations": [], "verdicts": rows, "abstentions": []}, "summary": {}}
     monkeypatch.delenv(E.JOIN_BY_FIRST_LINEUP_ENV, raising=False)
-    monkeypatch.delenv(E.HELD_OUT_IS_MARKED_ENV, raising=False)
+    monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "0")
     xml_off, _ = E.to_musicxml(res)
     _ly, lrep_off = L.to_lilypond(res)
     monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "1")

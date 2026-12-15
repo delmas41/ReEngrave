@@ -1310,10 +1310,10 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
 
-    offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty OFF)
+    offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)
     unnamed_parts = set(provenance.get("unidentified_parts") or ())
-    held_by_part: Dict[int, set] = SX._held_places_by_part(provenance)       # ROADMAP 2.527 / 2.551 (empty with both flags off)
+    held_by_part: Dict[int, set] = SX._held_places_by_part(provenance)       # ROADMAP 2.527 / 2.551 (empty with both flags turned off)
     meters: Dict[Tuple[int, int], Any] = {}
     for p in parts:
         for r in p:
@@ -1448,9 +1448,9 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
-    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag off)
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag turned off)
         _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
-    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag off)
+    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag turned off)
         _ubm["tacet_without_meter"] = int(counters["tacet_bars_unread_without_meter"])
     _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"] + _ubm.get("held_out_system", 0)
                      + _ubm.get("tacet_without_meter", 0))
