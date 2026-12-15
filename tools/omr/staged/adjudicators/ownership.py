@@ -6907,6 +6907,104 @@ def _witness_by_ink(ev: Evidence, page: Any, items: Sequence[Tuple[Any, Dict[str
     return out
 
 
+def _seen_by(binder: Any, ctx: Dict[str, Any]) -> Any:
+    """ROADMAP 2.474: the binder, remembering the staff's heads and the `usable` test it was handed (what the run's own binding saw; read by `_chord_note_own_ties`)."""
+    def f(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_=None):
+        ctx.update(heads=heads_, usable=usable_)
+        return binder(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_)
+    return f
+
+
+def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
+    """ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`; the rule is `page_arc_bind.chord_twin`'s block): after every run of the page is bound ALONE, an arc whose end the binder
+    refused for "which note" (`page_arc_bind.TWIN_ANSWERS`), or a slur that binds the very note its twin binds, is bound again with its TWIN -- the arc on the other side
+    of the same two two-note chords -- as the second witness: the upper arc to the upper note, the lower to the lower. The re-bound arc is written only where Sean's tie
+    rule on the two notes it now binds reads a TIE (`_page_binding`, unchanged); any other reading leaves the arc as its own binding left it (`chord_twin_tried` records
+    what was asked). Where the chord shows only one read note at an end, a SLUR that took the twin's note there is held unread (kind unread, nothing written) unless
+    the twin is itself a slur (two slurs on one chord pair stay slurs)."""
+    from .. import page_arc_bind as PB
+
+    def bound(c):
+        e = c["entry"]
+        ke = e.get("kind_evidence") or {}
+        return (e.get("start") or ke.get("start")), (e.get("stop") or ke.get("stop"))
+
+    def view(c):
+        d = c["d"]
+        st, sp_ = bound(c)
+        return {"side": c.get("side"), "ends": [(float(d["x_left_page"]), float(d["y_left_page"])), (float(d["x_right_page"]), float(d["y_right_page"]))],
+                "start": st, "stop": sp_, "heads": c.get("heads") or (), "usable": c.get("usable")}
+
+    ready = {i: c for i, c in ctx.items() if c.get("entry") is not None and c.get("heads") is not None}
+    for i, c in ready.items():
+        e = c["entry"]
+        unb = [((e.get(s_) or {}).get("unbound")) for s_ in ("left", "right")]
+        refused = (e.get("status") == PB.ABSTAINED and e.get("why") == "end_unbound" and any(unb)
+                   and all(u in PB.TWIN_ANSWERS for u in unb if u))
+        if refused:
+            for s_ in ("left", "right"):
+                en = e.get(s_) or {}
+                m_ = en.get("margin_spaces")
+                if en.get("unbound") == "end_far_beyond_head" and (m_ is None or float(m_) < -PB.TWIN_REACH_SPACES):
+                    refused = False          # hangs well past the note: another staff's or another note's arc, not this chord's (Brahms p1 bar 11)
+                if en.get("head") and (en.get("outside_window") or en.get("via_stem_tip")):
+                    refused = False          # its other end reached its note from afar: not a tie hanging at its chord
+        slur = e.get("status") == PB.WRITTEN and e.get("kind") == "slur"
+        if not (refused or slur):
+            continue
+        me = view(c)
+        got, twin = None, None
+        for j, t in ready.items():
+            if j == i or t["home"] != c["home"]:
+                continue
+            tv = view(t)
+            if slur and me["start"] != tv["start"] and me["stop"] != tv["stop"]:
+                continue          # a written slur is asked again only where it binds a note its twin binds
+            got = PB.chord_twin(me, tv)
+            if got is not None:
+                twin = t
+                break
+        if got is None:
+            continue
+        if got.get("unread"):
+            # one note read where the twin stands: this arc's note is the other one, which nobody read. A SLUR written there read its kind off the twin's note: where the
+            # twin is not itself a slur (a tie, or a kind unread), the pair may be two ties -- this arc's kind is unread, nothing written (rule 8; Sean's tied dyads
+            # Litolff p3 Clarinets 50-51 and 54-55 were written as slurs across the two pitches). Two slurs on one chord pair stay slurs (a slur is the chord's).
+            twin_slur = twin["entry"].get("status") == PB.WRITTEN and twin["entry"].get("kind") == "slur"
+            if slur and not twin_slur and me["start"] and me["stop"] and me["start"] != me["stop"]:
+                for k in ("kind", "rule", "relation", "closest"):
+                    e.pop(k, None)
+                e.update(status=PB.ABSTAINED, why=got["why"], unread_end=got["unread"], was="slur", chord_twin=twin["row"].id,
+                         kind_unread=True, start=me["start"], stop=me["stop"])          # its first note says "arc: tie or slur unread"
+            continue
+        lk, rk = got["left"], got["right"]
+        if any(o is not c and o["entry"].get("status") == PB.WRITTEN and o["entry"].get("kind") == "tie" and bound(o) == (lk, rk) for o in ready.values()):
+            continue              # those two notes already carry their tie: never a second tie where one arc's ink is printed
+        orig = c["binder"]
+
+        def forced(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_=None, _o=orig, _l=lk, _r=rk, _t=twin["row"].id):
+            b_ = _o(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_)
+            for s_, k_ in (("left", _l), ("right", _r)):
+                if b_[s_].get("head") != k_:
+                    b_[s_] = {"head": k_, "by_rule": True, "chord_twin": _t, "was": b_[s_].get("unbound") or b_[s_].get("head")}
+            return b_
+        d = c["d"]
+        r = c["row"]
+        b = _page_binding(ev, None, page_run=(d, c["home"], "page_arc/%s" % r.id, r.id,
+                                              lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=forced, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
+        if not (b.get("kind") == "tie" and b.get("start") and b.get("stop") and b["start"] != b["stop"]):
+            # the rule binds TIES: re-bound, the two notes do not read one pitch (or the kind is refused) -- the arc stays as its own binding left it (a slur over two
+            # different notes is not re-read from its twin; the notes' positions are not this rule's)
+            e["chord_twin_tried"] = {"twin": twin["row"].id, "left": lk, "right": rk, "kind": b.get("kind"), "why": b.get("why")}
+            continue
+        was = e.get("kind") or e.get("why")
+        for k in ("rule", "relation", "closest", "why", "unbound", "kind_unread", "kind_evidence"):
+            e.pop(k, None)
+        e.update(status=PB.WRITTEN, kind="tie", start=b["start"], stop=b["stop"], relation=b.get("relation"), crosses_barline=b.get("crosses_barline"),
+                 rule=b.get("rule"), left=b.get("left"), right=b.get("right"), was=was, chord_twin=twin["row"].id)
+        used.extend(b.get("head_ids") or ())
+
+
 @decision(
     quantity=Q.PAGE_ARC_BINDING,
     checkable=Checkable.MIXED,
@@ -6961,6 +7059,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     peers =[dict(ends=dt.get("core_ends") or dt.get("ends"), staff=dt.get("staff") or [0, 0]) for dt in details]          # the ink's own ends, as the binder uses
     out: List[Dict[str, Any]] = []
     used: List[str] = []
+    twin_on = PB.chord_note_own_tie_enabled()          # ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`, default OFF)
+    twin_ctx: Dict[int, Dict[str, Any]] = {}
     for r, dt0 in no_ink:
         out.append({"ordinal": dt0.get("ordinal"), "row": r.id, "status": PB.ABSTAINED, "witnesses": [], "why": "no_stretch_of_ink"})
     for i, (r, dt) in enumerate(items):
@@ -7015,6 +7115,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
                 cells_[crow.subject.cell or 0] = (float(crow.value[0]), float(crow.value[2]))
         binder = PB.closest_binder(PB.facing_ends(peers, i, st), cells_, ink_ends=not ws)
+        if twin_on:
+            binder = _seen_by(binder, twin_ctx.setdefault(i, {}))
         b = _page_binding(ev, None, page_run=(d, home, "page_arc/%s" % r.id, r.id,
                                               lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
         # ROADMAP 2.305 r9 (page-facts: an arc is OVER its notes): which ends name no note of this staff because this staff's notes stand on the arc's far side
@@ -7039,6 +7141,9 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             # the upper staff's tie bound to the lower staff's twin-tie heads, 3.4 sp below its ends). The arc's own side names the other staff: bind there, ONCE; the
             # same binder decides or abstains. Only detector boxes owned by that staff are this run's witnesses (a box of the first staff keeps its own arc).
             binder2 = PB.closest_binder(PB.facing_ends(peers, i, st), cells2, ink_ends=not ws)
+            if twin_on:
+                binder2 = _seen_by(binder2, twin_ctx.setdefault(i, {}))
+                binder = binder2
             b2 = _page_binding(ev, None, page_run=(d, near, "page_arc/%s" % r.id, r.id,
                                                    lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder2, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
             entry["owner_far_side"] = {"home": home, "ends": far}
@@ -7050,6 +7155,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             b, home, disagree = b2, near, False
             entry.update(home=home, home_from="arc_side_after_far_side", witnesses=ws_own)
         entry["left"], entry["right"] = b.get("left"), b.get("right")
+        if twin_on:
+            twin_ctx.setdefault(i, {}).update(entry=entry, d=d, home=home, row=r, binder=binder, side=b.get("side"), b=b)
         used.append(r.id)
         if disagree and b.get("kind") in ("tie", "slur") and any(float((b[s_] or {}).get("distance_spaces") or 0.0) > PB.END_REACH_SPACES for s_ in ("left", "right")):
             # arcs-r2 fix 4 (the staff is where the INK lies): the run's own staff (nearest its middle) and the witnessing box's owner disagree AND the owner's heads stand farther than the ink's reach
@@ -7122,6 +7229,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                                                                  "local_dy_spaces", "local_positions", "relation_source", "between", "between_heads",
                                                                  "crosses_barline", "accidental", "contested_end")
                                           if b.get(k) is not None}
+    if twin_on:
+        _chord_note_own_ties(ev, twin_ctx, used)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
     n_a = sum(1 for e in out if e["status"] == PB.ABSTAINED)
     if not any(e["witnesses"] or e.get("unwitnessed") for e in out):
