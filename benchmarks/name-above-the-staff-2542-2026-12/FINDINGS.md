@@ -127,3 +127,17 @@ the print).** No false row, so no new never and no new control was needed (the r
 **Limits, plainly.** (1) The reader alone does not run the gather's own guards (a name already read in the margin is never overridden): those only
 remove rows. (2) Pages with no staff in the saved record are not covered. (3) `first_bar_x1` omitted, as said. (4) Whether Mozart's pages hold any name above
 a staff was not checked by crop for the 0-filed pages beyond the refused candidates' texts. Scratch folder now 235 MB.
+
+### Round 3, Litolff page 8 (system 1, staff 9: `Vc.` -> Cello)
+
+**IDENTICAL.** The exported file (re-adjudicate and re-export of the saved Litolff `20261213-night` record, OFF against ON with the row injected as a
+`Q.MARGIN_LABEL` observation, `OMR_SURYA_KEEP_ALIVE=0`, one whole-movement job at a time) is byte-identical: no staff changes part or name, 0 notes move.
+- BEFORE the row: margin label `no_ink` (staves 8, 9, 10 of page 8 system 1); instrument abstained (`no_evidence`); slot 10 decided by `family_block`
+  (the lineup carried by position among the strings); part P11 already `Cello` in the file (named by the slot's part join).
+- AFTER the row: instrument `Cello` decided (`label`); slot 10 now `paired_by_name` (same value 10); staff 8's slot 9 reason moves `family_block` ->
+  `forced_by_constraints` (same value 9); a `part_name` verdict `Cello` (`from_instrument`) is added. No value moved.
+- Agrees with the carried slot: YES. This is the case the unbuilt ADJUDICATE guard was for; here the name and the carried slot AGREE, so the guard
+  has nothing to refuse. It is still unbuilt: a conflicting name would still be applied at ADJUDICATE, so the case where they disagree is not
+  covered (none occurs on the tuned plates).
+- Right on the print (by my look at the crop, OURS): `Vc.` is printed above that staff and the staff below prints `Basso.`; Cello is right.
+- `judged score-file OFF ON --doc litolff`: RIGHT -> WRONG 0; every other change column 0.
