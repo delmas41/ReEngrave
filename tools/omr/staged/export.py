@@ -1036,6 +1036,10 @@ class StaffRun:
     #: file writes it twice. See `docs/DECISIONS.md` 2026-09-22 and
     #: `benchmarks/omr-cello-bass-convention-2026-09/FINDINGS.md`.
     condensed_from: Optional[str] = None
+    #: ROADMAP 2.521 (flag `OMR_STAFF_KIND_FROM_ITS_PART`, default OFF): the family (`staff_family` word) of a staff that has NO name of its
+    #: own, taken from the part it continues (`_connect_unnamed_staff_kind`); None with the flag off, for a named staff, or where the part
+    #: does not settle it. Never a name: `<part-name>` and every reader of `name` are untouched.
+    kind_from_part: Optional[str] = None
 
 
 def _staff_key(page: int, system: int, staff: int) -> str:
@@ -1162,6 +1166,56 @@ def _insert_transpose(attrs_xml: str, indent: str) -> str:
     return attrs_xml + "\n" + block.rstrip("\n")
 
 
+#: ROADMAP 2.527: the part join survives one short system (default OFF; 1/true/yes/on turns it on).
+JOIN_BY_FIRST_LINEUP_ENV = "OMR_JOIN_BY_FIRST_LINEUP"
+
+
+def join_by_first_lineup_enabled() -> bool:
+    """`OMR_JOIN_BY_FIRST_LINEUP` -- default OFF (allow-list: 1, true, yes, on)."""
+    return os.environ.get(JOIN_BY_FIRST_LINEUP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _first_lineup_join(rec: Record, runs: Dict[str, "StaffRun"]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.527. STAGED EXPORT. Where the record's join is the ORDINAL one (`adjudicate_part_partition`: `ordinal`, or
+    `deduced_anchor` because the slots are the positions) and the systems print DIFFERENT numbers of staves, the file used to fall
+    to one part per staff per system (Mozart 40, Baerenreiter: names printed on page 0 only, one system with a staff not found, 395
+    parts for 9). With the flag on, the join is made system by system by `identity.first_lineup_plan` from what the record already
+    decided per staff -- the decided `Q.SLOT_INDEX`, the own `Q.INSTRUMENT`, the clef READ off its mark (`scored`, never an inferred
+    or prior-only clef) and the `Q.STAFF_GROUP` bracket block. None (today's behaviour) with the flag off, where the record's join is
+    the slot join, where the counts agree, or where there is no lineup. Reads; decides nothing the plan does not."""
+    if not join_by_first_lineup_enabled():
+        return None
+    part = rec.value(Q.PART_PARTITION, "document") or {}
+    if part.get("join") == "slot":
+        return None
+    by_system: Dict[Tuple[int, int], List[StaffRun]] = collections.defaultdict(list)
+    for r in runs.values():
+        by_system[(r.page, r.system)].append(r)
+    if len({len(v) for v in by_system.values()}) < 2:
+        return None
+    from .adjudicators.identity import first_lineup_plan
+
+    def staff_row(r: StaffRun) -> Dict[str, Any]:
+        sv = rec.verdict(Q.SLOT_INDEX, r.key)
+        slot = sv["value"] if sv and sv["outcome"] == "decided" and isinstance(sv["value"], int) else None
+        iv = rec.value(Q.INSTRUMENT, r.key)
+        cv = rec.verdict(Q.CLEF, r.key)
+        clef = (cv["value"] if cv and cv["outcome"] == "decided" and cv.get("reason") == "scored"
+                and not (cv.get("detail") or {}).get("inferred") else None)
+        g = rec.value(Q.STAFF_GROUP, r.key)
+        return {"slot": slot, "slot_reason": sv.get("reason") if sv else None,
+                "name": iv.get("name") if isinstance(iv, dict) else None,
+                "clef": clef if isinstance(clef, str) else None, "group": g if isinstance(g, int) else None}
+
+    systems = []
+    for key in sorted(by_system):
+        staves = sorted(by_system[key], key=lambda r: r.staff)
+        if [r.staff for r in staves] != list(range(len(staves))):
+            return None             # a gap in the staff numbering: the record's own subjects disagree; nothing to join on
+        systems.append((key, [staff_row(r) for r in staves]))
+    return first_lineup_plan(systems)
+
+
 def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
                                Dict[str, int], Dict[str, int]]:
     """The staged record -> parts, each a list of staff-runs in reading order.
@@ -1246,11 +1300,18 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         for _k in runs:
             if not isinstance(rec.value(Q.SLOT_INDEX, _k), int):
                 held_out_runs.add(_k)
+    # ROADMAP 2.527 (flag OFF: None, nothing below changes): the join the record refused for want of equal counts, made system by system.
+    lineup_plan = _first_lineup_join(rec, runs)
+    if lineup_plan is not None:
+        held_out_runs.update(_staff_key(p, s, i) for (p, s), i in lineup_plan["held"])
+        # the held staves still say how many bars their system prints: the number line keeps a wholly held-out system
+        rec.__dict__["_first_lineup_held_runs"] = [runs[k] for k in sorted(held_out_runs) if k in runs]
     relocated_out: Dict[str, int] = {}
     divisi_out: Dict[str, int] = {}
     reinstated_out: Dict[str, Dict[str, int]] = {"seen": {},
                                                  "dropped_after": {}}
     fates: Dict[str, str] = {}
+    _connect_unnamed_staff_kind(rec, runs)     # ROADMAP 2.521 (flag OFF: sets nothing)
     dropped = _place_notes(rec, runs, by_system=notes_dropped_by_system,
                            held_out=held_out_runs, relocated=relocated_out,
                            fates=fates, divisi=divisi_out,
@@ -1397,6 +1458,32 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
             parts.append(by_slot[slot])
         provenance_extra = {"slots": sorted(by_slot), "stranded": stranded,
                             "condensed_doubling": condensed_doubling}
+    elif lineup_plan is not None:
+        # ROADMAP 2.527: one part per slot of the first page's lineup, each system joined by `identity.first_lineup_plan`; a staff it
+        # held out is in `held_out_runs` (its notes counted `staff_not_identified`), and its part writes that system's bars UNREAD.
+        used = "first_lineup"
+        slot_runs: Dict[int, List[StaffRun]] = collections.defaultdict(list)
+        for s in systems:
+            for run in by_system[s]:
+                slot = lineup_plan["slot_of"].get((s, run.staff))
+                if slot is not None:
+                    slot_runs[slot].append(run)
+        held_places: Dict[int, List[str]] = {}
+        for slot in range(lineup_plan["lineup"]["size"]):
+            if not slot_runs.get(slot):
+                continue
+            here = {(r.page, r.system) for r in slot_runs[slot]}
+            held_places[len(parts)] = ["%d/%d" % k for k in systems if k not in here]
+            parts.append(slot_runs[slot])
+        sysrows = lineup_plan["systems"]
+        provenance_extra = {"first_lineup": {
+            "lineup": lineup_plan["lineup"],
+            "systems_joined_full": sum(1 for v in sysrows.values() if v["how"] == "full"),
+            "systems_joined_one_staff_left_out": {"%d/%d" % k: v for k, v in sysrows.items() if v["how"] == "one_staff_left_out"},
+            "systems_held_out": {"%d/%d" % k: v for k, v in sysrows.items() if v["how"] == "held_out"},
+            "staves_held_out_on_full_systems": {"%d/%d/%d" % (k[0], k[1], i): why for k, v in sysrows.items()
+                                                if v["how"] == "full" for i, why in v["held_staves"].items()},
+            "held_places": {str(i): v for i, v in held_places.items() if v}}}
     else:
         # ⚠️ THE FRAGMENT FALLBACK IS THE LEGACY BEHAVIOUR AND IS KEPT.
         # One part per system-staff. It pairs with nothing in a reference and
@@ -2656,7 +2743,7 @@ def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], st
         stats["wind_voices_" + word] = stats.get("wind_voices_" + word, 0) + 1
 
     for run in runs.values():
-        if staff_unison_family(run.name) != FAMILY_WIND:
+        if run_unison_family(run) != FAMILY_WIND:      # ROADMAP 2.530: the staff's part where it prints no name (flag OFF: its own name)
             continue
         for cell_index, cell in run.cells.items():
             if not cell.detections:
@@ -2746,7 +2833,7 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 if _untag(cell, stats, "bar_untagged_no_meter"):
                     back.add((run.key, idx))
                 continue
-            family = staff_unison_family(run.name)
+            family = run_unison_family(run)        # ROADMAP 2.530
 
             def held(tagged: bool) -> Any:
                 for d in cell.detections:
@@ -2794,7 +2881,9 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
     one_chord.bar_declines(False)
     # a tie or slur whose two ends would stand in two different voices is refused by `voice_of` (Litolff p2 Clarinets 46, p3 Trumpets 52: a tied note lost its
     # tie): a tagged bar holding such an end is given back, repeated until none is stranded (giving one back can strand its neighbour)
-    pairs = (_record_tie_pairs(rec) or {}).get("pairs") or {}
+    # ROADMAP 2.536: the ties and slurs as the one reader gives them (`_arc_reading`)
+    reading = _arc_reading(rec)
+    pairs = (reading["record_ties"] or {}).get("pairs") or {}
     kept_anyway: Set[Tuple[str, int]] = set()
     partner: Dict[str, List[str]] = {}
     for (a_, b_) in pairs:
@@ -2807,14 +2896,14 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
         from . import page_heads as _PH_
         if _PH_.one_enabled():
             alias = _export_unison.written_member(rec, index)
-    _pa = _page_arc_plan(rec)
-    for r_ in (_pa["written"] if _pa is not None else ()):       # the page pass's own slurs and ties (2.274), as `to_musicxml` adds them below
+    _pa = reading["plan"]
+    for r_ in (_pa["written"] if _pa is not None else ()):       # the page pass's own slurs and ties (2.274), as `_pair_arcs` adds them
         a_, b_ = str(r_["start"]), str(r_["stop"])
         if alias:
             a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
         partner.setdefault(a_, []).append(b_)
         partner.setdefault(b_, []).append(a_)
-    for curve, sl in _page_bound_slurs(rec).items():      # a slur is paired within one voice too (`_page_bound_slur_spans`), ends as the pairing moves them
+    for curve, sl in reading["slurs"].items():      # a slur is paired within one voice too (`_page_bound_slur_spans`), ends as the pairing moves them
         a_, b_ = sl["start"], sl["stop"]
         if alias and str(curve).startswith("page_arc/"):
             a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
@@ -3551,16 +3640,58 @@ def _corners_to_wh(box: Optional[Sequence[float]]) -> Optional[List[float]]:
 
 def _page_arc_plan(rec: Record) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`, default ON): the witnessed page-ink runs the record's `Q.PAGE_ARC_BINDING` verdicts bound (`page_arc_bind.plan_of`), or
-    None with the flag OFF or a record that holds none. Reads the record only."""
-    if not _page_arc_bind.write_enabled():
-        return None
-    standing = [v for v in rec.verdicts_of(Q.PAGE_ARC_BINDING) if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is v]
-    if not standing:
-        return None
-    details = [v.get("detail") or {} for v in standing]
-    if _arc_claim.tie_same_sounding_enabled():
-        details = [_kind_unread_same_pitch_runs(rec, d) for d in details]
-    return _page_arc_bind.plan_of(details)
+    None with the flag OFF or a record that holds none. Reads the record only, through the one reader (`_arc_reading`, ROADMAP 2.536)."""
+    return _arc_reading(rec)["plan"]
+
+
+def _arc_reading(rec: Record) -> Dict[str, Any]:
+    """ROADMAP 2.536: THE ONE EXPORT READER OF 'TIE OR SLUR, AND BETWEEN WHICH HEADS'. The old path (`Q.TIE_PAIR`, `Q.ARC_KIND`'s page binding) and the new one
+    (`Q.PAGE_ARC_BINDING`'s page-ink runs) meet HERE and nowhere else; `_place_arcs`, `_page_bound_slurs`, `_pair_arcs` and `_decide_wind_voice_bars` read the
+    answer through this function, so no two of them can combine the two paths differently (2.530's lesson: a value decided once is asked for through one function).
+
+    Returns, read fresh on every call (the caller may change what it is given):
+    - `plan`: the page-ink runs (`page_arc_bind.plan_of`), or None with `OMR_PAGE_ARC_WRITE` off or no `Q.PAGE_ARC_BINDING` verdict;
+    - `record_ties`: the tie links the RECORD names (`Q.TIE_PAIR`, as `_record_tie_pairs`), or None where it names none;
+    - `ties`: the links the FILE is to write -- `record_ties` less a pair whose box a written run replaced and an old box pairing (2.305 r9), plus each
+      written page-ink tie -- or None where the record names none (the caller pairs the old way);
+    - `pa_ties`: `{(start, stop): run row}` of the page-ink ties added to `ties`;
+    - `slurs`: every slur curve bound at both ends -- the detector curves' (`_page_bound_slurs`) then the written page-ink runs' (`page_arc/<row>`);
+    - `counts`: `(counter, n)` in the order `_pair_arcs` files them."""
+    plan = None
+    if _page_arc_bind.write_enabled():
+        standing_runs = [v for v in rec.verdicts_of(Q.PAGE_ARC_BINDING) if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is v]
+        if standing_runs:
+            details = [v.get("detail") or {} for v in standing_runs]
+            if _arc_claim.tie_same_sounding_enabled():
+                details = [_kind_unread_same_pitch_runs(rec, d) for d in details]
+            plan = _page_arc_bind.plan_of(details)
+    standing_pairs = [v for v in rec.verdicts_of(Q.TIE_PAIR) if rec.verdict(Q.TIE_PAIR, v["subject"]) is v]
+    record_ties = _tie_pairs_from(standing_pairs)
+    ties = _tie_pairs_from(standing_pairs)
+    slurs = _page_bound_slurs(rec, plan)
+    pa_ties: Dict[Tuple[str, str], str] = {}
+    counts: List[Tuple[str, int]] = []
+    if plan is not None:
+        if ties is not None:
+            n = 0
+            for key in list(ties["pairs"]):
+                if any(a in plan["replaced"] for a in ties["pairs"][key]):
+                    del ties["pairs"][key]
+                    n += 1
+            counts.append(("page_arc_tie_pairs_replaced", n))
+            counts.append(("old_tie_pairing_retired", _retire_old_tie_pairs(ties)))
+        n = 0
+        for r_ in plan["written"]:
+            if r_["kind"] == "slur":
+                slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
+            elif ties is None:
+                n += 1                    # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
+            else:
+                key = (str(r_["start"]), str(r_["stop"]))
+                ties["pairs"].setdefault(key, []).extend(r_["witnesses"])
+                pa_ties[key] = str(r_["row"])
+        counts.append(("page_arc_tie_no_record_pairing", n))
+    return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
 def _kind_unread_same_pitch_runs(rec: Record, detail: Dict[str, Any]) -> Dict[str, Any]:
@@ -3605,7 +3736,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     nothing read it, inside the architecture built to stop exactly that.
     """
     dropped: Dict[str, int] = collections.Counter()
-    pa_plan = _page_arc_plan(rec)
+    pa_plan = _arc_reading(rec)["plan"]          # ROADMAP 2.536: through the one reader
     for o in rec.obs_of(Q.ARC_BOX):
         sub = o["subject"]
         s = _parse_subject(sub)
@@ -4092,8 +4223,12 @@ def _record_tie_pairs(rec: Record) -> Optional[Dict[str, Any]]:
     pairing and the report NAMES which one ran (`tie_pairing`). One record is
     never paired both ways.
     """
-    standing = [v for v in rec.verdicts_of(Q.TIE_PAIR)
-                if rec.verdict(Q.TIE_PAIR, v["subject"]) is v]
+    return _tie_pairs_from([v for v in rec.verdicts_of(Q.TIE_PAIR)
+                            if rec.verdict(Q.TIE_PAIR, v["subject"]) is v])
+
+
+def _tie_pairs_from(standing: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """`_record_tie_pairs` over the standing `Q.TIE_PAIR` verdicts given (ROADMAP 2.536: `_arc_reading` reads them once)."""
     if not standing:
         return None
     pairs: Dict[Tuple[str, str], List[str]] = {}
@@ -4118,6 +4253,18 @@ TIE_CARRY_ENV = "OMR_TIE_CARRIES_ACCIDENTAL"
 
 def tie_carry_enabled() -> bool:
     return os.environ.get(TIE_CARRY_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+#: ROADMAP 2.536 step 2 (default OFF; "1"/"true"/"yes"/"on" turns it on): a tie the record decides follows its heads into whatever voices they are written in.
+TIE_FOLLOWS_HEAD_ENV = "OMR_TIE_FOLLOWS_ITS_HEAD"
+
+
+def tie_follows_its_head_enabled() -> bool:
+    """ROADMAP 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`, default OFF). THE RULE, as a musician would say it: a tie the record decides between two notes
+    of one pitch is written on both notes, whichever voice each note is written in -- a held note tied into a bar where the staff divides into two
+    voices keeps its tie. Never a tie between notes of two pitches (refused before this, `tie_pitch_contradiction`); never a tie the record does not
+    hold; never one end alone (both heads are in the file, or nothing is written and the half-written mark of 2.343 stands)."""
+    return os.environ.get(TIE_FOLLOWS_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _has_printed_accidental(rec: Record, head: str) -> bool:
@@ -4368,8 +4515,15 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             # one-voice bar, was refused as two voices though both ends are written `<voice>1` -- and with it the tie's carried
             # accidental (page-facts, Sean 2026-10-30), writing F5/Ab4 under a printed tie from F#5/A4.
             if (voice_of.get(id(f_det), 0) or 1) != (voice_of.get(id(l_det), 0) or 1):
-                dropped["tie_ends_in_two_voices"] += 1
-                continue
+                if not tie_follows_its_head_enabled() or abs(tm - sm) > 1:
+                    # with the flag on, still never a tie whose notes stand more than one barline apart (page-facts: a tie joins two ADJACENT
+                    # notes of one pitch; Mozart 40 p13 bars 177 -> 179, a whole bar between, was the one such pair on the three movements)
+                    dropped["tie_ends_in_two_voices"] += 1
+                    continue
+                # ROADMAP 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`): the tie follows each head into the voice it is written in (MusicXML's `<tie>` /
+                # `<tied>` name the note, not the voice); counted
+                if counters is not None:
+                    counters["tie_written_across_two_voices"] = counters.get("tie_written_across_two_voices", 0) + 1
             if voice_on:
                 if (id(f_det), id(l_det)) in seen_spans:
                     continue                    # two pairs (a mark's two boxes) name one written link: written once
@@ -4508,12 +4662,12 @@ def _page_bound_slur(kind_v: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any
     return pb
 
 
-def _page_bound_slurs(rec: Record) -> Dict[str, Dict[str, Any]]:
-    """`{curve key: {start, stop, pieces}}` -- every slur CURVE bound at both ends (one entry per printed curve, however many boxes)."""
+def _page_bound_slurs(rec: Record, pa_plan: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """`{curve key: {start, stop, pieces}}` -- every slur CURVE bound at both ends (one entry per printed curve, however many boxes), less the boxes a written
+    page-ink run of `pa_plan` replaced. Called by `_arc_reading` (ROADMAP 2.536); every other reader takes its `slurs`."""
     out: Dict[str, Dict[str, Any]] = {}
     if not _arc_claim.bind_enabled():
         return out
-    pa_plan = _page_arc_plan(rec)
     for o in rec.obs_of(Q.ARC_BOX):
         sub = o["subject"]
         if pa_plan is not None and sub in pa_plan["replaced"]:
@@ -4868,15 +5022,17 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     """
     dropped: Dict[str, int] = collections.Counter()
     stems = _stem_boxes_by_cell(rec)
-    record_ties = _record_tie_pairs(rec)
-    bound_slurs = _page_bound_slurs(rec)          # ROADMAP 2.223; {} with the flag off
+    # ROADMAP 2.536: 'tie or slur, and between which heads' is read through the one reader. With the page pass on (2.274 step 2, `OMR_PAGE_ARC_WRITE`) a written
+    # page-ink run is ONE arc on its two heads and REPLACES the detector arcs of the boxes that witness it (there: the tie pairs and the bound slurs); a run off a
+    # system's edge is offered to 2.271's join across systems below.
+    reading = _arc_reading(rec)
+    record_ties = reading["ties"]
+    bound_slurs = reading["slurs"]          # ROADMAP 2.223; {} with the flag off
     bound_written: set = set()
     # ROADMAP 2.271 step 3 (`OMR_ARC_ACROSS_SYSTEMS`, default OFF): the arcs that run off one system and pick up on the next
     across_edges = _edge_curves(rec) if _arc_claim.across_systems_enabled() else []
-    # ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`, default OFF): the witnessed page-ink runs the record bound. A written run is ONE arc on its two heads and REPLACES the detector
-    # arcs of the boxes that witness it (`_place_arcs`, `_page_bound_slurs` and here the tie pairs); a run off a system's edge is offered to 2.271's join across systems.
-    pa_plan = _page_arc_plan(rec)
-    pa_ties: Dict[Tuple[str, str], str] = {}
+    pa_plan = reading["plan"]
+    pa_ties: Dict[Tuple[str, str], str] = reading["pa_ties"]
     if pa_plan is not None:
         counters["page_arc_runs"] += len(pa_plan["runs"])
         counters["page_arc_runs_not_witnessed"] += pa_plan["counts"].get(_page_arc_bind.NOT_WITNESSED, 0)
@@ -4884,21 +5040,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         counters["page_arc_runs_kind_unread_nothing_written"] += pa_plan["counts"].get("kind_unread", 0)          # ROADMAP 2.305 r2
         counters["page_arc_boxes_replaced"] += len(pa_plan["replaced"])
         counters["page_arc_boxes_shared_with_an_unwritten_run_kept"] += len(pa_plan["shared_kept"])
-        if record_ties is not None:
-            for key in list(record_ties["pairs"]):
-                if any(a in pa_plan["replaced"] for a in record_ties["pairs"][key]):
-                    del record_ties["pairs"][key]
-                    counters["page_arc_tie_pairs_replaced"] += 1
-            counters["old_tie_pairing_retired"] += _retire_old_tie_pairs(record_ties)
-        for r_ in pa_plan["written"]:
-            if r_["kind"] == "slur":
-                bound_slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
-            elif record_ties is None:
-                counters["page_arc_tie_no_record_pairing"] += 1          # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
-            else:
-                key = (str(r_["start"]), str(r_["stop"]))
-                record_ties["pairs"].setdefault(key, []).extend(r_["witnesses"])
-                pa_ties[key] = str(r_["row"])
+        for name, n in reading["counts"]:
+            if n or name == "old_tie_pairing_retired":
+                counters[name] += n
         for r_ in pa_plan["edges"]:
             across_edges.append({"curve": "page_arc/%s" % r_["row"], "side": r_["edge"], "head": r_["edge_head"], "x_end": r_["x_end"], "sp": r_["sp"],
                                  "home": r_.get("staff_key"), "shape": r_.get("shape"), "y_end_spaces": r_.get("y_end_spaces")})
@@ -6233,7 +6377,8 @@ def _events_flag_on(cell: Optional[Cell]) -> List[Dict[str, Any]]:
 
 
 def _document_bar_offsets(
-        parts: Sequence[Sequence[StaffRun]]
+        parts: Sequence[Sequence[StaffRun]],
+        held_runs: Sequence[StaffRun] = ()
 ) -> Tuple[Optional[Dict[Tuple[int, int], int]], Dict[str, Any]]:
     """Where in the DOCUMENT's bar sequence each printed system begins.
 
@@ -6307,6 +6452,16 @@ def _document_bar_offsets(
         for key, n in sorted(seen.items()):
             if n > 1:
                 collisions.append(f"{key[0]}/{key[1]}")
+    # ROADMAP 2.527: a system the join held out WHOLE is still in the file (its bars unread in every part), so its held staves vote
+    # its length -- only where no part holds a run there (empty with the flag off).
+    covered = set(votes)
+    for run in held_runs:
+        key = (run.page, run.system)
+        if key in covered:
+            continue
+        tally = votes.setdefault(key, collections.Counter())
+        if run.n_measures_decided:
+            tally[int(run.n_measures)] += 1
 
     rows: List[Dict[str, Any]] = []
     undetermined: List[Dict[str, Any]] = []
@@ -6614,7 +6769,8 @@ def _tacet_walk(
 def _tacet_report(parts: Sequence[Sequence[StaffRun]],
                   offsets: Optional[Dict[Tuple[int, int], int]],
                   spans: Optional[Sequence[Tuple[Tuple[int, int], int]]],
-                  counters: Dict[str, int]) -> Dict[str, Any]:
+                  counters: Dict[str, int],
+                  held_by_part: Optional[Dict[int, set]] = None) -> Dict[str, Any]:
     """What the padding reached, what it wrote, and what it refused.
 
     ⚠️ IT IS A PARTITION AND IT IS ASSERTED, not three numbers side by side:
@@ -6628,6 +6784,7 @@ def _tacet_report(parts: Sequence[Sequence[StaffRun]],
     if spans is not None:
         for pi, part in enumerate(parts):
             here = {(r.page, r.system) for r in part}
+            here |= (held_by_part or {}).get(pi, set())        # ROADMAP 2.527: a held-out system is unread, not tacet
             missing = [(k, n) for k, n in spans if k not in here]
             total += sum(n for _k, n in missing)
             if missing:
@@ -6741,6 +6898,43 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
     return first, declared
 
 
+def _held_out_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
+                   offsets: Dict[Tuple[int, int], int],
+                   meters: Dict[Tuple[int, int], Any],
+                   in_force: Optional[Dict[str, Any]],
+                   divisions: int, counters: Dict[str, int], first: bool,
+                   plan: Optional["_EndingPlan"] = None
+                   ) -> Tuple[bool, Optional[Dict[str, Any]]]:
+    """ROADMAP 2.527: the bars of a system where the first-lineup join HELD this part's staff out. The page prints them for this part
+    and we could not say which printed staff is this part's, so each is written as an UNREAD bar (red, `_marked_empty_measure`, as an
+    eventless bar we read nothing in is) -- never as a tacet rest, which would assert silence. Sized as the eventless branch sizes an
+    unread bar: the system's own meter, else the meter in force in the file (`in_force`), else no `measure="yes"`. Counted
+    `bars_unread_held_out_system`. Returns `(the new first, the meter this span DECLARED)`, as `_pad_tacet_span` does."""
+    base = offsets.get(sys_key)
+    sys_meter = meters.get(sys_key)
+    plan = plan or _EndingPlan()
+    declared: Optional[Dict[str, Any]] = None
+    if base is None:
+        counters["bars_unread_held_out_system_without_a_number"] += sys_bars
+        return first, None
+    for i in range(sys_bars):
+        meter = _meter_dict(meter_at(sys_meter, i))
+        lines.append(f'    <measure number="{plan.number(sys_key, i, base)}">')
+        if first:
+            lines.append(_legacy._mxl_attributes_block(
+                None, None, meter, divisions, "      ", include_divisions=True))
+            first = False
+            declared = meter
+        _left, _right = plan.barlines(sys_key, i)
+        lines.extend(_left)
+        lines.extend(_marked_empty_measure(UNREAD_BAR_MARK_REASON_UNREAD, meter or in_force or declared, divisions, None,
+                                           "      ", counters=counters))
+        lines.extend(_right)
+        lines.append("    </measure>")
+        counters["bars_unread_held_out_system"] += 1
+    return first, declared
+
+
 def _reinstated_ledger(reinstated: Dict[str, Dict[str, int]]
                        ) -> Dict[str, Any]:
     """ROADMAP 2.122. Refused boxes that were READ AS A REST anyway.
@@ -6787,7 +6981,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
               unread_bars: Optional[List[Dict[str, Any]]] = None,
               doubled_held_bars: Optional[List[Dict[str, Any]]] = None,
               red_bars: Optional[List[Dict[str, Any]]] = None,
-              dropped_head_bars: Optional[List[Dict[str, Any]]] = None
+              dropped_head_bars: Optional[List[Dict[str, Any]]] = None,
+              held_systems: Optional[set] = None
               ) -> str:
     """One `<part>`: every measure of every system this part appears on.
 
@@ -6889,6 +7084,16 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
     in_force: Optional[Dict[str, Any]] = None
     emitted = 0                      # `<measure>` elements so far (2.123)
     for sys_key, maybe_run, sys_bars in _tacet_walk(part, offsets, spans):
+        if maybe_run is None and held_systems and sys_key in held_systems:
+            # ROADMAP 2.527: the join HELD this part's staff out here -- the page prints it and we could not say which staff it is,
+            # so its bars are written UNREAD (red), never padded as a tacet (silence would be a guess).
+            _n0 = len(lines)
+            first, _declared = _held_out_span(lines, sys_key, sys_bars, offsets or {}, meters or {}, in_force,
+                                              divisions, counters, first, plan)
+            emitted += sum(1 for _l in lines[_n0:] if _l.startswith("    <measure number="))
+            if _declared is not None:
+                in_force = _declared
+            continue
         if maybe_run is None:
             _n0 = len(lines)
             first, _declared = _pad_tacet_span(
@@ -8443,6 +8648,54 @@ def staff_unison_family(name: Optional[str]) -> str:
     return FAMILY_UNKNOWN
 
 
+STAFF_KIND_FROM_ITS_PART_ENV = "OMR_STAFF_KIND_FROM_ITS_PART"
+
+
+def staff_kind_from_its_part_enabled() -> bool:
+    """ROADMAP 2.521, `OMR_STAFF_KIND_FROM_ITS_PART`, default OFF (only 1/true/yes/on enables)."""
+    return os.environ.get(STAFF_KIND_FROM_ITS_PART_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _connect_unnamed_staff_kind(rec: Optional[Record], runs: Dict[str, "StaffRun"]) -> None:
+    """ROADMAP 2.521 (`OMR_STAFF_KIND_FROM_ITS_PART`, OFF). A CONNECTION, not a reading: a staff whose own system prints no name (later Litolff
+    pages name the winds and leave the strings bare; a Brahms horn pair prints `Hr.` once between its two staves) takes its KIND -- strings,
+    woodwind, brass -- from the part it continues, exactly as `staff_family.decide` already says it (ROADMAP 2.306: the same decided slot,
+    every named staff of that slot one family, and the same clef). That part is the one the file already writes this staff into, under the
+    name `<part-name>` already prints. Sets `run.kind_from_part` only; never `run.name`, never a part name, never a transposition.
+    NEVER: a staff with a name of its own (its own name rules), a staff whose slot was not decided, a slot whose named staves disagree, a clef
+    that differs from theirs (a cello in tenor clef stays unknown), percussion or anything but strings / woodwind / brass.
+    ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, ON): the kind follows `staff_family.part_of`, the one reader every consumer of a staff's part
+    asks -- the same rule except that a part's kind is given across a clef that differs (a cello in tenor clef is still strings; a horn read in
+    bass clef still brass); its name and transposition never are."""
+    from . import staff_family as _SF
+    one_reader = _SF.one_reader_enabled()       # ROADMAP 2.530: the one reader of a staff's part (`staff_family.part_of`)
+    if rec is None or not (staff_kind_from_its_part_enabled() or one_reader):
+        return
+    unnamed = [k for k, r in runs.items() if not r.name]
+    if not unnamed:
+        return
+    fams = _SF.families_of_record(rec, unnamed, rule=(_SF.part_of if one_reader else None))
+    for k in unnamed:
+        f = fams.get(k) or {}
+        if f.get("source") == _SF.SOURCE_SAME_PART and f.get("family") in (_SF.STRINGS, _SF.WOODWIND, _SF.BRASS):
+            runs[k].kind_from_part = f["family"]
+
+
+def run_unison_family(run: Any) -> str:
+    """ROADMAP 2.521: `staff_unison_family` of the staff's own name; for a staff with no name, the kind its part gives it
+    (`_connect_unnamed_staff_kind`, flag OMR_STAFF_KIND_FROM_ITS_PART) -- strings -> stops, woodwind / brass -> one note at a time; else not known.
+    Flag OFF this is exactly `staff_unison_family(run.name)`."""
+    name = getattr(run, "name", None)
+    if name:
+        return staff_unison_family(name)
+    kind = getattr(run, "kind_from_part", None)
+    if kind == "strings":
+        return FAMILY_STRING
+    if kind in ("woodwind", "brass"):
+        return FAMILY_WIND
+    return staff_unison_family(name)
+
+
 def _place_voices_in_time(streams: List[List[Dict[str, Any]]], judged: Optional[Dict[str, Any]], divisions: int,
                           unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """ROADMAP 2.314 r3 (`OMR_TWO_STEMS_TWO_NOTES`). A bar the flag split into two voices, each voice written with the notes and rests the page
@@ -8721,7 +8974,7 @@ def _x_placed_streams(rec: Record, run: StaffRun, cell_index: int, events: List[
         items.append((e, None if r is None else (0 if _mark_y(e) < _mark_y(r) else 1)))
     cell = run.cells.get(cell_index) if getattr(run, "cells", None) else None
     placed = _place_items_in_time(items, judged, divisions, cell.unplaced if cell is not None else (), counters,
-                                  family=staff_unison_family(getattr(run, "name", None)))
+                                  family=run_unison_family(run))
     if placed is None:
         counters["voices_placed_by_x_refused"] += 1
         return None
@@ -10369,7 +10622,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it
     # is a fact about a PART — and only the join says which runs are one part.
-    offsets, numbering = _document_bar_offsets(parts)
+    offsets, numbering = _document_bar_offsets(parts, rec.__dict__.get("_first_lineup_held_runs") or ())
     # ⚠️ ROADMAP 2.13, RIGHT BESIDE THE NUMBERING IT CHECKS -- see that
     # function's own docstring for why this stays a report and never feeds
     # back into `offsets`/`numbering` itself.
@@ -10405,6 +10658,10 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # runs had no `Q.SLOT_INDEX` and a second derivation here would be a
     # fifth copy of a rule this session spent the day deleting copies of.
     unnamed_parts = set(provenance.get("unidentified_parts") or ())
+    # ROADMAP 2.527: per part, the systems the first-lineup join held its staff out of (absent with the flag off)
+    held_by_part: Dict[int, set] = {
+        int(i): {tuple(int(x) for x in k.split("/")) for k in ks}
+        for i, ks in ((provenance.get("first_lineup") or {}).get("held_places") or {}).items()}
     counters["tacet_bars_padded"] += 0
     counters["tacet_bars_not_padded_without_meter"] += 0
     # ⚠️ WRITTEN EVEN WHEN ZERO, same reason as the two above: a document
@@ -10445,7 +10702,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
                                    unread_bars=unread_bars,
                                    doubled_held_bars=doubled_held_bars,
                                    red_bars=red_bars,
-                                   dropped_head_bars=dropped_head_bars))
+                                   dropped_head_bars=dropped_head_bars,
+                                   held_systems=held_by_part.get(i)))
 
     # ⚠️ WRITTEN EVEN WHEN ZERO, the `empty_bars_padded_without_meter` lesson
     # again: on a document where every bar adds up, *"we held out none"* must
@@ -10489,7 +10747,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # is bars this file still does not hold — which is a METER shortfall, not
     # a padding one, and the report must say so or the next reader will come
     # back to this function.
-    report["tacet_padding"] = _tacet_report(parts, offsets, spans, counters)
+    report["tacet_padding"] = _tacet_report(parts, offsets, spans, counters, held_by_part)
     # ⚠️ A NOTE THE RECORD HOLDS AND THE FILE DOES NOT. Reported beside the
     # families for the same reason: a shortfall that is not counted is
     # indistinguishable from ink that was never read.
@@ -10678,8 +10936,11 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag off)
+        _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
     _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"]
-                     + _ubm["held_out_unread_mark"] + _ubm["partial"])
+                     + _ubm["held_out_unread_mark"] + _ubm["partial"]
+                     + _ubm.get("held_out_system", 0))
     if _ubm["written"] != _ubm_expected:
         raise Unbalanced(
             "unread-bar marks written (%d) do not equal unread (%d) + "

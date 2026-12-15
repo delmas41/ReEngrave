@@ -45,6 +45,7 @@ machine-readable form.
 - **Timpani, harp and piano are one player per staff** (Sean, 2026-11-19, SCOPE: general): *Timpani is one player as long as it is on one staff. Harp and piano are only one player per staff.*
   NEVER: never two players read from one timpani, harp or piano staff. OUR READING: no unison copy and no
   sharing-out there; two stems at one place are one player's two lines.
+- **In a bar with two voices a half rest moves to another line and is still a half rest; each voice adds up on its own** (Sean, 2026-12-15, on five boxed Mozart rests, `2531-sheets/answers.json`: *"Tile 2 is a half note rest. It's above the line."* ... *"All of those are because there's multiple voices in those measures, and the lower voice adds up and the top voice adds up separately."*; SCOPE: his five Mozart (Barenreiter) tiles; the general wording is OURS). For the reader: which line a rest block stands on does not say its kind; a block sitting on top of a line is a half rest, one hanging under a line a whole rest (2.531's edge rule, OURS, confirmed on those five). Never: a bar's sum taken across both voices to decide the kind.
 - **Two silent voices on one staff share ONE whole rest** (Sean, 2026-11-17, SCOPE: general). His words, given
   to replace our vaguer wording: *"When two voices on the same staff both have a full measure of silence, it is
   standard to simplify to a single whole rest centered in the measure. Keeping two stacked whole rests in an
@@ -481,6 +482,17 @@ machine-readable form.
   two staves. The brace by itself names nothing -- it also groups
   Fag./K-Fag. and 1./2. Viol., which are different parts (ROADMAP 2.95;
   reading the brace is the named gap).
+- **A five-staff string system starts its line treble, treble, alto, bass,
+  bass** (Sean, 2026-12-15, asked *"At the start of a line, does a five-staff
+  string system always read treble, treble, alto, bass, bass (allowing the
+  cello an occasional tenor or treble clef)?"* -- *"Yes, at a line's start"*).
+  SCOPE: general; at a SYSTEM START only (a clef may change inside the line);
+  the cello's occasional tenor or treble clef was part of the question he
+  agreed to. OURS, one level up, not put to him: an unnamed five-staff system
+  whose middle staff does not read alto is therefore not known to be the
+  strings, and staff COUNT alone never names a system (ROADMAP 2.541; the
+  case that exposed it, Tchaikovsky 4 scherzo pdf 141, is evidence, not the
+  rule).
 - **The condensed count cannot come from the page** (`Viola` = 1 part in one
   edition, 2 in another); it is an encoding property. **Identity loss on the
   staged path is PLACEMENT, never naming**: every part on both shared

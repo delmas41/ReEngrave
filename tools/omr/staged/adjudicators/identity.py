@@ -1495,6 +1495,128 @@ def _short_slots_rest_on_evidence(slots, counts) -> bool:
     return bool(short) and all(getattr(v, "reason", None) in _SLOT_EVIDENCE_REASONS for v in short)
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.527 -- THE PART JOIN SURVIVES ONE SHORT SYSTEM (flag `OMR_JOIN_BY_FIRST_LINEUP`, default OFF; read by EXPORT
+# `export._first_lineup_join`). CONVENTION ASSUMED (the manager's, put to Sean; NOT CONFIRMED): where a score names its staves only at
+# the start, every later system prints the same staves in the same order; a publisher that drops resting staves prints the names again
+# where it does. WHAT WOULD FALSIFY IT: a system with no margin names printing fewer staves than the first.
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: A system whose own names were read on at least this share of its staves PRINTS A LINEUP; if it differs from the first one, the
+#: lineup has changed and nothing from that system on is joined to the first (we build no second lineup).
+LINEUP_PRINTED_SHARE = 0.5
+
+
+def first_lineup_plan(systems: Sequence[Tuple[Tuple[int, int], Sequence[Dict]]]) -> Optional[Dict]:
+    """THE RULE, as a musician says it: a system that prints the full number of staves takes the first page's lineup, top to bottom,
+    staff by staff, where its clef does not contradict that lineup. A system that prints a staff fewer is joined only where its clefs,
+    its bracket groups and any names it prints fit the lineup with exactly one staff left out, and only ONE way (the staff left out is
+    named); otherwise the whole system is held out and its bars are unread in every part. A system with any other count is held out.
+
+    NEVER from position alone where the count differs; never across a printed change of lineup (a system that prints names that are
+    not the lineup's ends the join there: it and every later system are held out); never a name: this assigns SLOTS, and a part's name
+    is still only what its own staves read. A staff whose decided `Q.SLOT_INDEX` is not its position on a full system is held out rather
+    than overridden (the slot is the one reader of a staff's part; 2.521's lesson).
+
+    `systems`: `[((page, system), [staff, ...])]` in DOCUMENT ORDER, each staff `{"slot": decided slot or None, "slot_reason": str or
+    None, "name": own decided instrument or None, "clef": clef READ off its own mark or None, "group": bracket block or None}`.
+    Returns None where there is no lineup to join to (no system, or two equally full and equally named systems that disagree), else
+    `{"lineup": {...}, "slot_of": {(sys, staff): slot}, "held": {(sys, staff): why}, "systems": {sys: {...}}}`. Pure."""
+    if not systems:
+        return None
+    sizes = {k: len(st) for k, st in systems}
+    widest = max(sizes.values())
+    names = {k: [s.get("name") for s in st] for k, st in systems}
+    ref = _pick_reference(sizes, widest, names)
+    if ref is None:
+        return None
+    ref_key, ref_names = ref
+    ref_staves = dict(systems)[ref_key]
+    ref_clefs = [s.get("clef") for s in ref_staves]
+    ref_groups = [s.get("group") for s in ref_staves]
+    out: Dict = {"lineup": {"system": "%d/%d" % ref_key, "size": widest, "names": list(ref_names), "clefs": ref_clefs,
+                            "groups": ref_groups},
+                 "slot_of": {}, "held": {}, "systems": {}}
+
+    def contradicts(own, slot, ref_row):
+        return own is not None and ref_row[slot] is not None and own != ref_row[slot]
+
+    def hold_system(key, staves, why, **detail):
+        out["systems"][key] = {"how": "held_out", "why": why, **detail}
+        for i in range(len(staves)):
+            out["held"][(key, i)] = why
+
+    changed_at = None
+    for key, staves in systems:
+        n = len(staves)
+        own = [s.get("name") for s in staves]
+        if changed_at is not None:
+            hold_system(key, staves, "after_a_printed_change_of_lineup", changed_at="%d/%d" % changed_at)
+            continue
+        n_named = sum(1 for x in own if x is not None)
+        if key != ref_key and n_named and n_named >= LINEUP_PRINTED_SHARE * n:
+            # a printed lineup: it must be the first one, slot for slot, or the lineup has changed here
+            prints_other = n != widest or any(contradicts(own[i], i, ref_names) for i in range(n))
+            if prints_other:
+                changed_at = key
+                hold_system(key, staves, "prints_a_different_lineup")
+                continue
+        if n == widest:
+            sysrow = {"how": "full", "held_staves": {}}
+            if any(contradicts(own[i], i, ref_names) for i in range(n)):
+                hold_system(key, staves, "a_name_it_prints_is_not_the_lineups")
+                continue
+            for i, s in enumerate(staves):
+                if s.get("slot") != i:
+                    why = "slot_not_its_position"
+                elif contradicts(s.get("clef"), i, ref_clefs):
+                    why = "clef_contradicts_the_lineup"
+                else:
+                    out["slot_of"][(key, i)] = i
+                    continue
+                out["held"][(key, i)] = why
+                sysrow["held_staves"][i] = why
+            out["systems"][key] = sysrow
+            continue
+        if n != widest - 1:
+            hold_system(key, staves, "not_one_staff_short", n_staves=n, lineup=widest)
+            continue
+        fits = [d for d in range(widest) if _fits_with_one_left_out(staves, d, ref_names, ref_clefs, ref_groups)]
+        if len(fits) != 1:
+            hold_system(key, staves, "no_fit" if not fits else "fits_more_than_one_way", fits=fits)
+            continue
+        d = fits[0]
+        for i in range(n):
+            out["slot_of"][(key, i)] = i if i < d else i + 1
+        out["systems"][key] = {"how": "one_staff_left_out", "missing_slot": d, "missing_name": ref_names[d]}
+    return out
+
+
+def _fits_with_one_left_out(staves: Sequence[Dict], d: int, ref_names, ref_clefs, ref_groups) -> bool:
+    """Does the short system read as the lineup with slot `d` left out? Every staff's bracket group, read clef and own name must agree
+    with the slot it would continue, and the groups must split the same way (the lineup's groups with `d` removed). A group not read on
+    either side is no evidence and the fit fails: the bracket groups are the witness that a staff fewer is THIS staff fewer."""
+    slots = [i if i < d else i + 1 for i in range(len(staves))]
+    g_short = [s.get("group") for s in staves]
+    g_ref = [ref_groups[j] for j in slots]
+    if any(g is None for g in g_short) or any(g is None for g in ref_groups):
+        return False
+    for i in range(len(staves) - 1):
+        if (g_short[i] == g_short[i + 1]) != (g_ref[i] == g_ref[i + 1]):
+            return False
+    # the left-out staff's group must not vanish unseen: a group of one left out would leave the lineup's split unseen
+    if all(ref_groups[j] != ref_groups[d] for j in range(len(ref_groups)) if j != d):
+        return False
+    for i, s in enumerate(staves):
+        j = slots[i]
+        for own, row in ((s.get("clef"), ref_clefs), (s.get("name"), ref_names)):
+            if own is not None and row[j] is not None and own != row[j]:
+                return False
+        if s.get("slot_reason") in _SLOT_EVIDENCE_REASONS and s.get("slot") is not None and s.get("slot") != j:
+            return False
+    return True
+
+
 #: The two join shapes `adjudicate_part_partition` can return. A part key is
 #: whatever the chosen join says a `<part>` IS, so the check has to be asked
 #: in the join's own terms or it measures a different partition than the one

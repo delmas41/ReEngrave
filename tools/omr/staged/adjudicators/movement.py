@@ -142,18 +142,18 @@ def _meter_statement_fires(meter_glyph_rows: Sequence[Observation],
     return (len(staves_with_a_statement) / n_staves) >= majority
 
 
-#: ROADMAP 2.477 flag, default OFF.
+#: ROADMAP 2.477 flag, default ON since ROADMAP 2.538 (2026-12-15).
 MOVEMENT_NEEDS_NAMES_ENV = "OMR_MOVEMENT_NEEDS_NAMES"
 
 
 def movement_needs_names_enabled() -> bool:
-    """ROADMAP 2.477: ON only where `OMR_MOVEMENT_NEEDS_NAMES` is 1/true/yes/on (default OFF)."""
+    """ROADMAP 2.477/2.538: ON unless `OMR_MOVEMENT_NEEDS_NAMES` is 0/false/no/off/empty (default ON)."""
     import os
-    return os.environ.get(MOVEMENT_NEEDS_NAMES_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(MOVEMENT_NEEDS_NAMES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _labels_that_name_an_instrument(rows: Sequence[Observation]) -> List[Observation]:
-    """ROADMAP 2.477 (flag `OMR_MOVEMENT_NEEDS_NAMES`, default OFF; STAGED ADJUDICATE). A new movement reprints the
+    """ROADMAP 2.477 (flag `OMR_MOVEMENT_NEEDS_NAMES`, default ON since 2.538; STAGED ADJUDICATE). A new movement reprints the
     instruments' NAMES; margin text that names no instrument is not a name and is no label reset (never a movement cut
     where the margin names no instrument). "Names an instrument" is the label reader's own lexicon hit (`reader_alias`
     filed by GATHER), never re-read here. The case: Dvorak 9 / Simrock p7 system 0, whose staff extent starts ~1250 px

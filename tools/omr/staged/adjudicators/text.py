@@ -1559,7 +1559,8 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     checkable=Checkable.UNCHECKABLE,
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
-    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS),
+    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
+           Q.SLOT_INDEX, Q.CLEF),       # ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
@@ -1738,6 +1739,26 @@ def _staff_family(ev: Evidence, subject) -> Optional[str]:
     return None
 
 
+#: `staff_family` kind -> the `instruments.Instrument.family` word `musical_terms.FAMILY_OF` speaks in.
+_PART_KIND_TO_FAMILY = {"strings": "string", "woodwind": "woodwind", "brass": "brass"}
+
+
+def _staff_family_by_part(ev: Evidence, subject) -> Optional[str]:
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, off -> None, the old answer). A staff with no name of its own takes the KIND of the part it
+    continues (`staff_family.part_of`: its DECIDED slot's named staves, all one of strings / woodwind / brass). NEVER from position alone,
+    never where the part's named staves disagree, never percussion or an unknown kind; a staff's own name always wins (asked first, above)."""
+    from .. import staff_family as SF
+    if not SF.one_reader_enabled() or subject is None:
+        return None
+    part = SF.part_of(*SF.part_mates_from(
+        lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+        lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+        lambda s: ev.verdict(Q.CLEF, subject=s), subject))
+    if part.get("source") != SF.SOURCE_SAME_PART:
+        return None
+    return _PART_KIND_TO_FAMILY.get(part.get("family"))
+
+
 def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """Why this word is not where its kind is printed, or None to keep it.
 
@@ -1753,7 +1774,7 @@ def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not groups:
         return None
     staff = ev.subject.at(Kind.STAFF)
-    family = _staff_family(ev, staff)
+    family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)      # ROADMAP 2.530: else its part
 
     allowed = None
     for group in groups:
@@ -1783,7 +1804,7 @@ def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     below = Subject(Kind.STAFF, page=staff.page, system=staff.system,
                     staff=staff.staff + 1)
-    below_family = _staff_family(ev, below)
+    below_family = _staff_family(ev, below) or _staff_family_by_part(ev, below)
     if family is None or below_family is None:
         return None
     if below_family == "string" and family != "string":
