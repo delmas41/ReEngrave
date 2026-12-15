@@ -518,6 +518,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                   counters: Dict[str, int],
                   divisions: int,
                   drops: Optional[Any] = None,
+                  held_systems: Optional[set] = None,
                   ) -> Tuple[List[_Bar], List[Dict[str, Any]], List[Dict[str, Any]]]:
     """This part's bars in DOCUMENT order, plus the two LilyPond "lanes" a
     hairpin plan is built over.
@@ -564,6 +565,20 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
     lane1: List[Dict[str, Any]] = []
     in_force: Optional[Dict[str, Any]] = None
     for sys_key, maybe_run, sys_bars in SX._tacet_walk(part, offsets, spans):
+        if maybe_run is None and held_systems and sys_key in held_systems:
+            # ROADMAP 2.527: the twin of `staged.export._held_out_span` -- the join held this part's staff out here, so every bar is
+            # UNREAD (red), never a tacet rest; clef and key are the part's last ones (it states none of its own).
+            sys_meter = meters.get(sys_key)
+            last = bars[-1] if bars else None
+            clef = last.clef if last is not None else (part[0].clef if part else None)
+            key = last.key if last is not None else (SX._key_dict(part[0].fifths) if part else None)
+            for i in range(sys_bars):
+                meter = SX._meter_dict(meter_at(sys_meter, i)) or in_force
+                bars.append(_Bar("empty", meter, clef, key, reason=SX.UNREAD_BAR_MARK_REASON_UNREAD))
+                counters["bars_unread_held_out_system"] += 1
+                if meter is not None:
+                    in_force = meter
+            continue
         if maybe_run is None:
             sys_meter = meters.get(sys_key)
             for i in range(sys_bars):
@@ -1191,9 +1206,10 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                  spans: Optional[Sequence[Tuple[Tuple[int, int], int]]],
                  meters: Dict[Tuple[int, int], Any],
                  counters: Dict[str, int], divisions: int,
-                 indent: str = "    ", drops: Optional[Any] = None) -> str:
+                 indent: str = "    ", drops: Optional[Any] = None,
+                 held_systems: Optional[set] = None) -> str:
     bars, lane0, lane1 = _collect_bars(rec, part, offsets, spans, meters,
-                                       counters, divisions, drops=drops)
+                                       counters, divisions, drops=drops, held_systems=held_systems)
     wedges: Dict[int, str] = {}
     wedges.update(_legacy._lily_wedge_plan(lane0))
     wedges.update(_legacy._lily_wedge_plan(lane1))
@@ -1283,8 +1299,11 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
 
-    offsets, numbering = SX._document_bar_offsets(parts)
+    offsets, numbering = SX._document_bar_offsets(parts, rec.__dict__.get("_first_lineup_held_runs") or ())
     spans = None if offsets is None else SX._spans_from_numbering(numbering)
+    held_by_part: Dict[int, set] = {           # ROADMAP 2.527 (empty with the flag off)
+        int(i): {tuple(int(x) for x in k.split("/")) for k in ks}
+        for i, ks in ((provenance.get("first_lineup") or {}).get("held_places") or {}).items()}
     meters: Dict[Tuple[int, int], Any] = {}
     for p in parts:
         for r in p:
@@ -1298,11 +1317,11 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
     divisions = SX._divisions(parts)
 
     part_blocks: List[str] = []
-    for part in parts:
+    for pi, part in enumerate(parts):
         name = next((r.name for r in part if r.name), None) or SX._default_name(part)
         part_blocks.append(
             _staff_block(rec, part, name, offsets, spans, meters, counters,
-                        divisions, drops=_drop_at_render))
+                        divisions, drops=_drop_at_render, held_systems=held_by_part.get(pi)))
 
     version = _lilypond_version()
     # ⚠️ THE SAME FALLBACK `_legacy._score_partwise` USES, over the SAME
@@ -1414,7 +1433,9 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
-    _ubm_expected = _ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"]
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag off)
+        _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
+    _ubm_expected = _ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"] + _ubm.get("held_out_system", 0)
     if _ubm["written"] != _ubm_expected:
         raise SX.Unbalanced(
             "lilypond unread-bar marks written (%d) do not equal unread "
