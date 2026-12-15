@@ -14249,6 +14249,8 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
                         frame=FRAME_HEADER_WINDOW,
                         reason=ABSTAIN.READER_UNAVAILABLE)
             continue
+        # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF): what the ink through this staff's best `C` shows, read or not.
+        _gather_meter_cut_sign(log, sub, crop, found, trace, x_min)
         if found is None:
             # ⚠️ A page that prints no meter at all is the COMMON case -- a
             # meter is printed at the start of a movement and nowhere else --
@@ -14267,6 +14269,40 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
                     score_margin=found.score_margin)
 
         _gather_meter_ocr_header(log, sub, crop)
+
+
+def _gather_meter_cut_sign(log: Log, sub: Subject, crop: Any, found: Any, trace: Dict[str, Any], x_min: Optional[float]) -> None:
+    """`Q.METER_CUT_SIGN` per staff -- ROADMAP 2.528, flag `OMR_METER_CUT_SIGN`, default OFF (nothing is filed with it off).
+
+    PATH: STAGED GATHER, the header window `gather_meter` already cut. A cut-time sign is a `C` with a stroke down through it; this
+    files, for the staff's best plain-`C` match in the meter slot, its score, where it stands on the PAGE, and how much of its height is
+    inked down its centre -- whether or not the match cleared the template reader's floor (a thin print's sign can sit just under it,
+    which is how Mozart 40 / Baerenreiter lost seven of nine staves). It decides nothing: whether a system prints one sign at one
+    place is `adjudicate_meter`'s question. A staff whose best reading is a digit meter, or whose `C` scores under
+    `time_signature_locator.CUT_SIGN_NEAR_SCORE`, files an abstention.
+    """
+    if not _TSL.meter_cut_sign_enabled():
+        return
+    try:
+        from ..header_ink import staff_metrics
+        best_is_c = bool(found is not None and found.raw in ("C", "C|")) or bool(
+            found is None and (trace.get("scores") or [{}])[0].get("raw") == "C")
+        got = _TSL.measure_cut_sign(crop, x_min_canonical=x_min) if best_is_c else None
+        metrics = staff_metrics(crop)
+        up = float(getattr(crop, "upscale_factor", 0) or 0)
+        box = getattr(crop, "bbox_page_px", None)
+    except Exception:                                         # noqa: BLE001
+        log.abstain(sub, Q.METER_CUT_SIGN, reader=READERS.TEMPLATE, frame=FRAME_HEADER_WINDOW, reason=ABSTAIN.READER_UNAVAILABLE)
+        return
+    if got is None or metrics is None or up <= 0 or not box:
+        log.abstain(sub, Q.METER_CUT_SIGN, reader=READERS.TEMPLATE, frame=FRAME_HEADER_WINDOW, reason=ABSTAIN.BELOW_THRESHOLD,
+                    best_is_c=best_is_c)
+        return
+    log.observe(sub, Q.METER_CUT_SIGN,
+                "cut" if got["fill"] >= _TSL.DEFAULT_LOCATOR_CONFIG.cut_stroke_min_fill else "plain",
+                reader=READERS.TEMPLATE, frame=FRAME_HEADER_WINDOW, score=float(got["score"]),
+                fill=round(got["fill"], 3), x_page=round(float(box[0]) + got["x_canonical"] / up, 1),
+                space_page_px=round(float(metrics[0]) / up, 3), cleared=bool(found is not None), best_is_c=True)
 
 
 def _gather_meter_ocr_header(log: Log, sub: Subject, crop: Any) -> None:

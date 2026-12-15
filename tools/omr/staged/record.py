@@ -1469,6 +1469,14 @@ class Q(_Vocab):
     #: `detail["cell"]`, filed on the CELL subject (the window is a
     #: per-bar fact, unlike the header window which is per-staff).
     METER_OCR_AT_BAR = "meter_ocr_at_bar"
+    #: ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF). What the INK shows through the `C` a staff's header window holds: the
+    #: plain-`C` match's score and place and the share of its height inked down its centre (a cut-time sign is a `C` with a stroke
+    #: through it), filed on the STAFF subject whether or not the match cleared `Q.METER_TEMPLATE`'s floor. ⚠️ A SEPARATE QUANTITY,
+    #: NOT A ROW OF `Q.METER_TEMPLATE`: `adjudicate_meter` takes every template row as a vote on the system's reading, and a staff
+    #: whose match missed the floor must not vote there -- it is read only by the one rule that asks whether the system's staves
+    #: show ONE sign at ONE place. Value `"cut"` (stroke through it) or `"plain"` (no stroke); detail `score`, `fill`, `x_page`,
+    #: `space_page_px`, `cleared` (the template reader read it), `best_is_c` (a `C` beats every digit meter here).
+    METER_CUT_SIGN = "meter_cut_sign"
 
     # ── text (measurements) ─────────────────────────────────────────────────
     MARGIN_LABEL = "margin_label"            # the STRING, before the lexicon
@@ -2411,6 +2419,8 @@ CLAIMS: "dict[str, str]" = {
     #: pair is how sure that reading is, not a second claim.
     "METER_OCR": CLAIM.IDENTIFICATION,
     "METER_OCR_AT_BAR": CLAIM.IDENTIFICATION,
+    #: ROADMAP 2.528: the VALUE is what the ink through a `C` shows (a stroke or none), the score and fill are how clearly.
+    "METER_CUT_SIGN": CLAIM.IDENTIFICATION,
     #: ⚠️ A JUDGEMENT CALL, NAMED. A CV stem is scoreless and is a pair of
     #: endpoints, which reads like a ruler -- but the rung has already decided
     #: the run of ink IS a stem, and `_stem_joined` consumes it as one. It is
