@@ -28,34 +28,25 @@ def main(rec_path, batch_path, key, arm, dst):
     rec = whole.get("record", whole)
     prov = rec.get("provenance") or whole.get("provenance")
     obs = rec["observations"]
-    new = []
-    dropped = 0
+    # rows are EDITED IN PLACE (other rows name them: owner_row, replaces); a dropped row dangles (DanglingRowId)
+    edited = 0
     for o in obs:
         d = o.get("detail") or {}
         if o["subject"] in ch and o["quantity"] == "claimed_area" and d.get("owner") == "clef" and d.get("source") in ("clef_pagewide", "header_ink") and d.get("standing") == "READ":
-            dropped += 1
-            continue
-        new.append(o)
+            on = ch[o["subject"]]["on"]
+            if arm == "ON" and on.get("passed") and on.get("family") == "C":
+                d["kind"], d["family"], d["line"] = on["kind"], "C", on["line"]
+                d["residual"] = on.get("residual")
+                if d.get("unit") == "area":
+                    d["witnesses"] = ["c_uprights_and_bowls"]; d["shape"] = None; d["detector_box"] = None
+            else:                       # the 2.539 refusal: the claim stands narrowed with no kind (C is the family, alto or tenor the candidates)
+                d["standing"] = "NARROWED"; d["kind"] = None; d["family"] = "C"; d["line"] = None
+                if d.get("unit") == "area":
+                    d["witnesses"] = []
+            edited += 1
     added = 0
-    if arm == "ON":
-        n_ = 0
-        for sub, v in ch.items():
-            on = v["on"]
-            if not (on.get("passed") and on.get("family") == "C"):
-                continue
-            sp, ll, x0 = v["sp"], v["lines"], v["pin"][0]["x0"]
-            for o in obs:                     # the cell and the frame of the staff's own header rows
-                if o["subject"] == sub and o["quantity"] == "claimed_area" and (o.get("detail") or {}).get("owner") == "clef":
-                    cell = (o.get("detail") or {}).get("cell", 0); frame = o.get("frame", "cell:0"); break
-            else:
-                cell, frame = 0, "cell:0"
-            n_ += 1
-            new.append({"id": "obs:c2554_%04d" % n_, "subject": sub, "quantity": "claimed_area", "value": [float(x0), ll[0] - 0.5 * sp, float(x0) + 2.6 * sp, ll[4] + 0.5 * sp],
-                        "reader": "cv_claimed_register", "frame": frame, "score": None,
-                        "detail": {"cell": cell, "owner": "clef", "owner_row": None, "owner_glyph": None, "unit": "area", "standing": "READ", "source": "clef_pagewide",
-                                   "change": False, "kind": on["kind"], "family": "C", "line": on["line"], "residual": on.get("residual"),
-                                   "witnesses": ["c_uprights_and_bowls"], "detector_box": None, "shape": None, "space_page_px": sp}, "basis": []})
-            added += 1
+    new = obs
+    dropped = edited
     rec["observations"] = new
     rec["verdicts"] = []
     print(arm, "staves changed", len(ch), "rows dropped", dropped, "rows added", added, flush=True)
