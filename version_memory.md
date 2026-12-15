@@ -7388,3 +7388,6 @@ STAGED GATHER (`hairpin_reach.staff_above_enabled`, `gather.py`; `stroke_owner.p
 
 ## 2026-12-07 -- ROADMAP 2.378 stage 6n: `OMR_HAIRPIN_STAFF_ABOVE` default ON
 STAGED GATHER (`hairpin_reach.staff_above_enabled`). Sean said "On" 2026-12-07. Unset now means ON (still needs `OMR_HAIRPIN_REACH`); 0/false/no/off/empty disables. Proof in hand: Brahms p8 real read OFF vs ON byte-identical, 79 rows -> 42 for 42 hairpins, judged right->wrong 0; the 65-vs-58 strokes count was the comparer not following `also`, no loss. NOT read: Litolff, any page but Brahms p8, the whole sample, a wedge between two systems or met by three staves. Test: the default control in `test_hairpin_staff_above_2_378_s6n.py` asserts ON unset, OFF for "0", "", "off", "no", "false". Landing measured nothing new.
+
+## 2026-12-14 -- ROADMAP 2.526: `judged score-file` (Sean's judged answers against the exported file)
+STAGED EXPORT measure, tooling only (`tools/omr/staged/judged_file.py`, wired as a `judged` subcommand). Places each judged answer in the traced export by cell + box (or `cell/..` stamp) and scores right / wrong / not written / marked / no place by kind; two files print the right->wrong list by place; `--plant` is the control that can fail. About half the answers have no place (tile windows, no box). FINDINGS `benchmarks/judged-file-2526-2026-12/`.
