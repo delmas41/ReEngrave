@@ -543,11 +543,20 @@ def part_mark_flags(part: ET.Element) -> List[Dict[str, str]]:
 
 
 _RG = re.compile(r"glyph/(-?\d+)/(\d+)/(\d+)/(\d+)/")
+#: ROADMAP 2.522 (2). A whole-bar rest EXPORT wrote from a cell's verdict (no glyph of its own) carries the stamp of its CELL: the bar's own place.
+_CELL_RG = re.compile(r"cell/(-?\d+)/(\d+)/(\d+)/(\d+)$")
 
 
 def cell_of_rg(rg: Optional[str]) -> Optional[Tuple[int, int, int, int]]:
     """`glyph/<page>/<system>/<staff>/<cell>/<n>` -> (page, system, staff, cell): the written note's own place on the page."""
     m = _RG.match(rg or "")
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def cell_of_cell_rg(rg: Optional[str]) -> Optional[Tuple[int, int, int, int]]:
+    """ROADMAP 2.522 (2). `cell/<page>/<system>/<staff>/<cell>` -> (page, system, staff, cell): the place of a bar that is a whole-bar rest
+    with no glyph stamp. The stamp is the staff's OWN cell (never a neighbouring staff's, as a padded part's rest has none)."""
+    m = _CELL_RG.match(rg or "")
     return tuple(int(x) for x in m.groups()) if m else None
 
 
@@ -562,6 +571,7 @@ class Written:
         self.pages: set = set()
         self.unplaced = 0
         self.filled = 0
+        self.cell_stamped = 0     # ROADMAP 2.522 (2): measures placed by their cell stamp (a whole-bar rest with no glyph)
         self.measures = 0
         self.multi_cell = 0
 
@@ -650,6 +660,7 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
         mflags = part_mark_flags(part)
         ms = part.findall("measure")
         seq: List[Optional[Tuple[int, int, int, int]]] = []
+        cseq: List[Optional[Tuple[int, int, int, int]]] = []
         for m in ms:
             w.measures += 1
             cells: Counter = Counter()
@@ -665,9 +676,13 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
                 ncells[cell[:2]] = max(ncells.get(cell[:2], 0), cell[3] + 1)
                 nsys[cell[0]] = max(nsys.get(cell[0], 0), cell[1] + 1)
             seq.append(cell)
-        parts.append((part, ms, marks, seq, mflags))
-    for part, ms, marks, seq, mflags in parts:
-        full = _fill_gaps(seq, ncells, nsys, w.pages)
+            # ROADMAP 2.522 (2): a bar with no glyph of its own whose notes carry the CELL's stamp (a whole-bar rest from a cell verdict) is
+            # placed by it, exactly -- before, only a guess from its neighbours (`_fill_gaps`) could place it, and none could at a run's end.
+            cc: Counter = Counter(c for c in (cell_of_cell_rg(el.get("rg")) for el in m.iter("note")) if c)
+            cseq.append(cc.most_common(1)[0][0] if (cc and not cells) else None)
+        parts.append((part, ms, marks, seq, mflags, cseq))
+    for part, ms, marks, seq, mflags, cseq in parts:
+        full = _fill_gaps([g if g is not None else c for g, c in zip(seq, cseq)], ncells, nsys, w.pages)
         div_now: Optional[int] = None
         for mi, m in enumerate(ms):
             d_ = m.find("attributes/divisions")
@@ -677,12 +692,14 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             if cell is None:
                 w.unplaced += 1
                 continue
-            if seq[mi] is None:
+            if seq[mi] is None and cseq[mi] is not None:
+                w.cell_stamped += 1
+            elif seq[mi] is None:
                 w.filled += 1
             voices = written_events(m, legacy_chord_tie, div_now)
             # two parts' measures can carry one cell (a part the system does not hold is padded with a rest stamped from a neighbouring
             # staff): the bar is the one with the most stamped PITCHED notes of this cell, then the most stamped marks of it, then events
-            stamped = [e for e in m.iter("note") if cell_of_rg(e.get("rg")) is not None and cell_of_rg(e.get("rg")) == cell]
+            stamped = [e for e in m.iter("note") if cell in (cell_of_rg(e.get("rg")), cell_of_cell_rg(e.get("rg")))]
             rank = (sum(1 for e in stamped if e.find("pitch") is not None), len(stamped), sum(len(v) for v in voices))
             keep = w.bars.get(cell)
             if keep is None or rank > keep["rank"]:
@@ -1199,6 +1216,25 @@ def _match_slurs(tslurs: List[dict], wslurs: List[dict]) -> List[Tuple[int, int,
     return out
 
 
+def _written_pitch(ws: dict, end: str) -> Optional[str]:
+    e = ws["start"] if end == "start" else ws["stop"]
+    return e[2] if e else None
+
+
+def _end_on_another_note(chain: List[dict], end: dict, wend: Optional[tuple]) -> bool:
+    """ROADMAP 2.522 (1). Does a written slur end that sits at the truth's bar and beat stand on a note of a pitch he did NOT print there?
+    Only when his bar prints a pitched note at that beat and the file's end is on a pitch (a rest, or a beat where his bar has no note,
+    says nothing). A chord's end counts as on a note of his if it is on ANY of his chord's pitches."""
+    if wend is None or wend[2] is None:
+        return False
+    b = next((c for c in chain if _cellkey(c) == end["cell"]), None)
+    if b is None:
+        return False
+    notes, _rests = _items_of(parse_bar(b["events"]))
+    here = {n[1] for n in notes if abs(n[0] - end["t"]) < SLUR_TOL}
+    return bool(here) and wend[2] not in here
+
+
 def _names_an_arc(red_mark: str) -> bool:
     """A red mark that NAMES an arc (an unread arc's bracket, `arc: tie or slur unread`, `slur to unread note`, `tie from unread note`), as
     against one that marks the bar (`unread`, `unread note`, `does not add up`). Kept beside `seen` (any red mark in the bar) as `named_seen`."""
@@ -1274,8 +1310,18 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             ws = wslurs[j]
             red_bars = [b0, b1] + [chain[e[0]] for e in (ws["start"], ws["stop"]) if e]
             if sc == (2, 2):
-                make(b0, sub, "right", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=None, ends=[], ambiguous=s["ambiguous"])
-                cnt["right"] += 1
+                # ROADMAP 2.522 (1): right only when BOTH ends sit on his notes. An end at his beat on a note of another pitch than any he
+                # printed there is that end's own fault (`on_note`), never right; it hangs on the pitch error where every note there is wrong.
+                off = [e for e, wend in zip(ends, (ws["start"], ws["stop"])) if _end_on_another_note(chain, e, wend)]
+                if not off:
+                    make(b0, sub, "right", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=None, ends=[], ambiguous=s["ambiguous"])
+                    cnt["right"] += 1
+                    continue
+                lost = "both" if len(off) == 2 else off[0]["end"]
+                make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]) + " (on another note: %s)" % ", ".join(
+                    "%s %s" % (e["end"], _written_pitch(ws, e["end"])) for e in off), red_bars, s["start"][1], lost=lost, ends=off,
+                    ambiguous=s["ambiguous"], on_note=True)
+                cnt["wrong end: %s (on another note)" % lost] += 1
                 continue
             lost = "start" if sc[0] != 2 and sc[1] == 2 else "stop" if sc[1] != 2 and sc[0] == 2 else "both"
             make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=lost,
@@ -1480,7 +1526,7 @@ def name_first_losses(items: List[dict]) -> None:
 
 
 def first_losses(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
-    """{category: {hidden, marked, hangs}}: every first loss counted ONCE (a root item), split HIDDEN / MARKED (a note in a bar the file marks
+    """{category: {hidden, marked, hangs, bar, blue, red}} (marked = bar + blue + red): every first loss counted ONCE (a root item), split HIDDEN / MARKED (a note in a bar the file marks
     red, a blue guess and a red unread all count as marked: Sean sees them); `hangs` = the other items that hang on those roots."""
     roots: Dict[tuple, dict] = {}
     hangs: Counter = Counter()
@@ -1494,8 +1540,11 @@ def first_losses(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
             hangs[r] += 1
     out: Dict[str, Dict[str, int]] = {}
     for r, it in roots.items():
-        c = out.setdefault(it["loss"], dict(hidden=0, marked=0, hangs=0))
-        c["hidden" if (it.get("seen") or "hidden") == "hidden" else "marked"] += 1
+        c = out.setdefault(it["loss"], dict(hidden=0, marked=0, hangs=0, bar=0, blue=0, red=0))
+        seen = it.get("seen") or "hidden"
+        c["hidden" if seen == "hidden" else "marked"] += 1
+        if seen != "hidden":      # ROADMAP 2.522: what the `marked` ones are -- the bar's red mark, the note's own blue, the note's own red
+            c["bar" if seen == "marked" else seen] += 1
         c["hangs"] += hangs.get(r, 0)
     return out
 
@@ -1509,8 +1558,9 @@ def ranking_lines(items: Sequence[dict], title: str = "") -> List[str]:
     L = ["  FIRST LOSSES%s: %d errors counted once (HIDDEN %d, marked %d) out of %d wrong or unwritten items"
          % (" " + title if title else "", tot_h + tot_m, tot_h, tot_m, bad)]
     for name, v in sorted(fl.items(), key=lambda kv: (-(kv[1]["hidden"] + kv[1]["marked"]), kv[0])):
-        L.append("    %-32s %4d  (HIDDEN %3d, marked %3d)%s" % (name, v["hidden"] + v["marked"], v["hidden"], v["marked"],
-                                                                 "  + %d more items hang on these" % v["hangs"] if v["hangs"] else ""))
+        L.append("    %-32s %4d  (HIDDEN %3d, marked %3d = bar %d + blue %d + red %d)%s" % (
+            name, v["hidden"] + v["marked"], v["hidden"], v["marked"], v["bar"], v["blue"], v["red"],
+            "  + %d more items hang on these" % v["hangs"] if v["hangs"] else ""))
     return L
 
 
@@ -1910,7 +1960,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
                     KIND_LABEL.get(k, k), v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
         print("  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end "
-              "or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: %d, never an error.)"
+              "(or an end at his beat on a pitch he did not print there: it hangs on that note) or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: %d, never an error.)"
               % len(res["unpaired_slurs"]))
         for u in res["unpaired_slurs"]:
             print("    UNPAIRED IN THE TRUTH p%d %s bar %s beat %s: %s%s" % (

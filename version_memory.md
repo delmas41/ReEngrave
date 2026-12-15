@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.522 landed: the bar-truth scorer counts what is printed (lane tip d85803716)
+Tooling only, `tools/omr/staged/bar_truth.py` + its tests; no flag, no pipeline byte change. A slur end at his bar and beat on a pitch he did not print now scores wrong (it hangs on the pitch error); a whole-bar rest with no glyph stamp is placed by its `cell/..` stamp instead of borrowing a neighbour's rest. The two real bars: Litolff Violin I 39 (slur end, now wrong) and Litolff Clarinets 82 (whole-bar rest, now right and blue). Scores before and after differ by those two lines only (none on Brahms). Faults 1 and 3 of the brief were already fixed on main by 2.507. Duplicate `yardstick-three-faults-2026-12/FINDINGS.md` removed (kept `bar-truth-first-loss-2026-12/FINDINGS_2522.md`). Fast tier: 13312 passed, 15 skipped, 6 xfailed; check TOTAL open=250. Landing measured nothing new.
+
 ## 2026-12-14 -- ROADMAP 2.473 + 2.474 + 2.487 landed together ON: `OMR_SIGN_COLUMN`, `OMR_ARC_CHORD_NOTE_OWN_TIE`, `OMR_DYNAMIC_LETTER_SPELLING` (Sean "Land all 3"; lane tips b203eb7db, aaefee992, 0782b63b8)
 Real merges of the three lane branches (no code conflict; ROADMAP/flags-doc conflicts only); the three `..._enabled()` predicates moved to the deny-list form (unset = ON, 0/false/no/off/empty disables); the three default tests renamed `..._on_by_default` and assert the five disabling values; flags-doc rows read ON (plus the missing `OMR_DYNAMIC_LETTER_SPELLING` row); `docs/data-flow.md` regenerated. 2.500 (`OMR_NEIGHBOUR_FRAGMENT_NOT_UNPLACED`) not merged, stays held. Fast tier: 13304 passed, 1 bookkeeping failure (default-column wording the flag-doc test reads as contradictory) fixed and re-run; check TOTAL open=250.
 
