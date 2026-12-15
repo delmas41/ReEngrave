@@ -102,4 +102,4 @@ the event kinds.
 - No tiles to Sean: no question his bars do not settle. The open question for the manager is whether a whole second read per page (2.535's
   form, about double the page time) is worth putting to Sean; the cheap box-level form is measured and does not carry the signal.
 
-Branch sha: see `git log origin/lane-2.543 -1`.
+Branch sha: e3336138a (lane-2.543; this line added in the follow-up commit).
