@@ -51,3 +51,82 @@ The rule is right and safe on Sean's bars (right -> wrong 0, judged 0, nothing u
 ## Not run
 
 No tiles to Sean; no whole-movement read; no re-gather of Litolff beyond p2 + p3; Brahms only p1; no hole-reader window function (step 0.4 did not support it); not landed; no LEGACY change.
+
+---
+
+# Round 2 -- the pair read as one printed shape (Sean: "a combination issue between the lower box taking the ink from the upper box and it offsetting where it is")
+
+Branch `lane-2.516`, tip recorded at the end. Same flag `OMR_STACKED_UPPER_SHARES_INK`, OFF. Round 1's rule is contained in the new reading (its whole-head middle is one of the two measures). Not landed, no default flipped, Sean not contacted.
+
+## Cause and lesson
+
+CAUSE (STAGED GATHER, measured on Sean's p2 + p3 stacks): the manager's reading is right that the two faults are one, with one correction to the picture. The detector boxes of a hollow pair are both smaller than the printed heads (a head's ink is about 1.5 staff spaces tall; the lower box ends about a step above the ink bottom), and the UPPER box is cut short at the top by the lower head's box. So the box centre sits high on every hollow stack (hollow only: black pairs are boxed true). Where the box centre rounds just across a step, the head is written a step high. All nine of Sean's wrong stacks are wrong in ONE direction: the truth is one step LOWER on the page than the box says. In none of 39 right-today stacks does the ink say "lower".
+
+LESSON: (1) the pair's total ink height does not separate a third from a fourth (clean thirds 5.0-5.5 half-steps, fourths 5.8-6.3, but ties, slurs and the stem foot push thirds up to 7.0): reading the pair's size to get an interval fails, reading where the pair's TOP is does not. (2) A ledger or staff line a head touches takes the head's rim with it when bare lines are removed; the first version of the ink top put three right heads at the first space above the staff one step wrong until the pair's ink was taken as every piece the two heads sit in. (3) A constant tuned on two pages (the head's half height) must sit on a plateau: here 1.3-1.68 half-spaces give the same table, and 1.8 breaks one right stack; I use 1.5, the middle.
+
+## Step 0 table (replay on the saved 2-page read; ink = connected ink under the union of the two boxes, bare staff and ledger lines removed, stem columns removed, grown to its own edges; steps measured against the head's box, staff lines local)
+
+Population n = 48 stacks on Sean's p2 + p3 where both heads are boxed and the lower is hollow (his 20 joined + the touching-box ones + the "gap too long" one): 9 written wrong today (his 8 plus Clarinets p3 50), 39 written right.
+
+| candidate (upper head's step) | wrong today (9): right / wrong / refused | right today (39): right / wrong / refused |
+|---|---|---|
+| (a) today: box centre / hole reader | 0 / 9 / 0 | 39 / 0 / 0 |
+| (b) round 1: upper box carried down over joined ink | 5 / 1 / 3 | 14 / 0 / 25 |
+| (c) from the pair's ends, ink top + head half height (both directions) | 5 / 4 / 0 | 34 / 5 / 0 |
+| (d) lower head's place minus the interval the ink height says | 7 / 2 / 0 | 25 / 14 / 0 |
+| (e) from the waist (narrowest row splits the pair) | 3 / 6 / 0 | 11 / 28 / 0 |
+| (f1) the upper hole inside the pair's own ink (two holes found on 13 of 48) | 1 / 2 / 6 | 10 / 3 / 26 |
+| CHOSEN: (c) ink top and (b) middle, downward by one step only | 6 / 3 / 0 (3 left, 0 refused as wrong) | 39 / 0 / 0 |
+
+The chosen row is the replay with the final code (`read_pair` + `downward_step`, hole-placed or cut rows left alone): 6 of the 9 fixed (Oboes p3 53, 55; Clarinets p2 45; Clarinets p3 50; Bassoons p3 50; Bassoons p3 53), 0 of the 39 moved wrong; 3 plain, 3 blue; the 3 not reached: Clarinets p2 48 and Bassoons p3 49 (the ink says no step lower: ink top step 5 and 2 against truth 6 and 4) and Bassoons p3 52 (the heads are not one piece of ink, refused). Bassoons p3 69 (the fifth) is refused 'not_joined'.
+
+How well height separates a third from a fourth (d): thirds n=44 median 5.5 half-steps, 25th-75th 5.2-6.1; fourths n=4, 5.8-6.3: the ranges overlap; with the heads' own height removed, (d) gets 25 of 39 right stacks and 7 of 9 wrong; it cannot be used alone.
+
+What touches the pair's ink, per candidate (2.502: "box tops are also high under a line or slur"):
+- A slur or tie touching the pair raises the ink top. (c) and the middle only ever move the head DOWN, so a raised top moves nothing: the safe direction. A slur on the lower head (bottom) matters only to (d) and (e), which is why they fail.
+- A ledger line a head touches: bare line removed took the head's rim with it (three right heads at -1 went wrong) until the pair's ink is every piece the two heads' centres sit in and the top walks up through line rows the head is joined to.
+- An accidental or dot touching: the pair's window is the boxes' x range plus 0.4 space, so a dot or accidental at the edge raises the ink and is harmless (down-only).
+- The stem is left out by its run (a column of ink longer than 3.2 spaces), so a stem foot at the lower head's bottom does not reach the top reading.
+- (b) refuses where the boxes touch or a row between is only a stem or paper; (c) does not need a gap, which is why Clarinets p2 45 now comes right.
+
+INDEPENDENCE, honestly: (b) and (c) measure the same ink; the hole is read from the same box. They are not independent witnesses. So "both say it" means one witness measured twice, and I write it plain only where both measures put the head on that step; where one does and the other does not it is blue with both steps.
+
+## The reading chosen, as a musician says it, and its never
+
+"Two heads stacked on one stem, printed touching, are one shape. The upper head's box is cut short and sits high; the shape's ink says where the head is, and it can only say LOWER, by one step."
+NEVER: never across white paper (a pair that is not one piece of ink is refused: a fifth, Bassoons p3 69); never higher than the box; never more than one step; never as low as the head below; never for a black head below; never for a head not stacked above a boxed head in its column; never over a row 2.73, the hole reader or 2.248 placed; never outside the staff (a far head is placed by its ledger lines only); the lower head is never moved.
+Plain where the ink top and the whole head's middle both put the head one step lower (or the one refused hole stands there); BLUE with both steps carried where one does and the other does not.
+The round-1 lever (hole read on another step: write blue) is now what the rule does: Bassoons p3 50 comes right, blue [4, 3].
+
+## Build
+
+`tools/omr/staged/stacked_upper.py`: `pair_ink_top`, `read_pair`, `downward_step` (round 1's `whole_head_middle` kept, it is one measure); `HEAD_HALF_HEIGHT` 1.5. `gather._stacked_upper_position` (one new argument, `top_y`, for the lower head's step). Row written is the new step exactly (a carried residual of -0.5 rounded back, found when Oboes p3 55 read F5 on the first read). Blue path unchanged. Controls from real pixels (`fixtures/stacked_upper_2_516/`, 17 cases): must come right Bassoons 50 (blue), Oboes 53 and 55 (plain), Clarinets p3 50 (blue), Bassoons p3 53 (plain), Clarinets p2 45 (blue); must not move three right stacks; Clarinets p2 48 and Bassoons p3 49 left, not made worse; Bassoons 69, Bassoons 52, a second apart refused; a single head, a black lower head. 18 tests pass; the come-right cases each have a box step that is not the truth.
+
+## Measure, Litolff p2 + p3, OFF `r2off` vs ON `r2on_b` (current merged main, 0 "worker silent for" in both)
+
+- Stacked upper heads wrong -> right, at least 6: **NOT MET as the comparator counts it: 5 stacked heads** (Clarinets p2 45 A4; Oboes p3 53 Gb5, 55 Gb5; Clarinets p3 50 G4; Bassoons p3 50 D3), plus Oboes bar 54 Gb5 (a downstream accidental carry, hidden). By STEP, 6 of Sean's 9 are right: Bassoons p3 53 now reads the right step (A, was B) but is written Ab3 against his A3: the flat is not this lane's (key/accidental), so it stays wrong -> wrong. Pitch rows wrong -> right on the shared command: 6 (HIDDEN 1, in a marked bar 3, blue 2).
+- Tie: wrong -> right 2, unwritten -> right 5 (the pairs the moved heads now complete). Value, rest, extra, slur, marks: 0 and 0.
+- right -> wrong on every kind: **0**. unwritten -> wrong: **0** (BAR TRUTH CHECK litolff: right->wrong 0, unwritten->wrong 0). The first ON read (before the row-rounding fix) had one tie unwritten -> wrong (Oboes 54, from Oboes 55 reading F5); fixed, re-read.
+- judged right -> wrong (`judged score --doc litolff`): **0** (OFF and ON TOTAL rows identical: 77 4 1 1 240 157).
+- Red bars: 48 -> 45 red marks, not above OFF. Blue 131 -> 131.
+- Brahms p1 OFF (`r2boff2`, re-run alone: the first OFF arm had one "worker silent for") vs ON (`r2bon`): 3 rows fired; pitch/tie right -> wrong 0, wrong -> right 0, unwritten -> wrong 0. BAR TRUTH CHECK brahms 0 and 0.
+
+Every moved stacked upper head on Sean's bars: Clarinets p2 45 (4 -> 5, plain: only the ink top says it, but the one refused hole (4.91) stands on step 5, so two witnesses agree; the middle does not exist where the boxes touch); Oboes p3 53 and 55 (-2 -> -1, plain, both measures); Clarinets p3 50 (5 -> 6, blue [6, 5]); Bassoons p3 50 (3 -> 4, blue [4, 3]; before, a hole on step 3 vetoed it); Bassoons p3 53 (-1 -> 0, plain; the letter is right, the flat is not). One more moved head off his bars: glyph/3/1/7/17/3 (Litolff p3, staff 7, 0 from -1, blue [0, -1]), not in an answered bar. Not moved: Clarinets p2 48, Bassoons p3 49 (ink says no), Bassoons p3 52 (not one piece of ink).
+
+## Whole-movement size with the new population (night records, replay, no truth)
+
+Litolff 12 movers (10 blue, 2 plain; by page p2 1, p3 3, p5 1, p6 1, p8 1, p9 1, p10 2, p11 1, p14 1); Brahms 2 (p1 2). 14 together, the same order as round 1's 14; the blue it adds is 12 of 14. Of the 7 Litolff movers whose upper head also has a one-hole read refused, 6 have the hole on another step (as the manager's count found: the hole is the high reader here).
+
+## Sheet
+
+`/Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/2516-sheets/round2_for_sean.png`: 8 stacks, a tight crop of the pair with one staff's lines at 3x, only a short red tick (today's row, left edge) and a short blue tick (the new reading's row, right edge), numbered above the crops, the list under it (1 p2 Clarinets 45; 2 p2 Clarinets 48; 3 p3 Bassoons 49; 4 p3 Bassoons 50; 5 p3 Oboes 53; 6 p3 Oboes 55; 7 p3 Clarinets 50; 8 p3 Bassoons 53). Nos. 2 and 3 show no change (the ticks sit on the same row). The ticks are on each staff's local lines.
+
+## Not run
+
+No tiles to Sean; no whole-movement read; no hole-reader window function; Litolff only p2 + p3, Brahms p1; no re-run of the other eight plates; Bassoons p3 52 (a fourth, the heads not one piece of ink) and Clarinets p2 48 / Bassoons p3 49 are not reached by this reading.
+
+## Fast tier and outside-the-fence files
+
+`python3 -m pytest -m "not slow" tools/omr/tests -q -n 2` on the final tree: 13280 passed, 15 skipped, 6 xfailed, 0 failed (23m37s), run once, end to end.
+Files touched outside the stated fence (all inert with the flag OFF): `consequences.py` (`_stacked_upper_verdict`), `export.py` (`stacked_upper_guess_of`), `reach.py`, `docs/flags-2026-09.md`, regenerated `docs/ink-rules.md` and `docs/data-flow.md`, `test_every_guess_shown_2_410.py` (all round 1).
+Round-2 module docstring in `stacked_upper.py` still describes round 1 in its opening lines (not rewritten).
