@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.507 round 3 landed: the score against Sean's bars reads trills; the OFF -> ON table prints unwritten -> right (lane-2.507-r3, tip 277a369a9; tooling only)
+`bar_truth.py` and its tests (`test_bar_truth_2_507_r3.py`, real cases under `benchmarks/bar-truth-first-loss-2026-12/real_cases/`); no flag, no default, no exported byte. A written `<trill-mark/>` now counts as the truth's `tr` (it scored as unread before), and the moves table prints all six moves `compare_items` counts. It shows two trills written where Sean's truth has none, Brahms p1 Oboe 13 and Flute 17, to be looked at on the print. Landing measured nothing new. `test_flow_map_2_331.py::test_the_committed_page_is_a_fresh_build` fails on plain main too: `docs/data-flow.md` is machine-dependent (see the landing report), so it was not regenerated here.
+
 ## 2026-12-14 -- ROADMAP 2.480 landed: `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE` ON (lane-2.480, tip 6e361043b)
 STAGED GATHER, `far_head_reader.clean_head_by_page_enabled()`, now default ON in the deny-list form (0, false, no, off or empty disables). A clean head's size ceiling comes from the page's own heads where the constant leaves a page under 8; a page the constant serves is unchanged. On Sean's Litolff bars right -> wrong 0, judged 0 of 277. Bookkeeping only at landing: flag table row, the default-pin test. Fast tier 13257 passed.
 
