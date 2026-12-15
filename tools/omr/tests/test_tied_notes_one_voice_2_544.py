@@ -137,3 +137,28 @@ def test_flag_is_off_by_default(monkeypatch):
     assert not E.tied_notes_one_voice_enabled()
     monkeypatch.setenv(E.TIED_NOTES_ONE_VOICE_ENV, "1")
     assert E.tied_notes_one_voice_enabled()
+
+
+def _bar_409_tied_within(read_first="down"):
+    """The same bar with its eighth rest replaced by the dyad struck first and tied over (the Brahms p1 Contrabassoon bar 447 shape: a note
+    tied within its bar AND across the barline). Moving the tied-over dyad alone would part the tie inside the bar."""
+    return [_rest(300, "glyph/22/0/0/3/90", 1.0, "quarter"),
+            _head(420, 300, "glyph/22/0/0/3/10", "D6", 0.5, "eighth", 0, read=read_first, sid="s409a"),
+            _head(420, 324, "glyph/22/0/0/3/11", "Ab5", 0.5, "eighth", 0, read=read_first, sid="s409a"),
+            _head(520, 300, D6_409, "D6", 1.5, "quarter", 1, sid="s409"), _head(520, 324, AB5_409, "Ab5", 1.5, "quarter", 1, sid="s409")]
+
+
+WITHIN = [("glyph/22/0/0/3/10", D6_409), ("glyph/22/0/0/3/11", AB5_409), (D6_409, D6_410), (AB5_409, AB5_410)]
+
+
+def test_a_note_tied_within_its_bar_is_taken_along(monkeypatch):
+    run = _setup(monkeypatch, _bar_409_tied_within(), WITHIN)
+    E._tied_notes_take_their_voice(REC, {"k": run}, collections.Counter())
+    assert _moved(run) == sorted([D6_409, AB5_409, "glyph/22/0/0/3/10", "glyph/22/0/0/3/11"])
+
+
+def test_never_parts_a_tie_inside_the_bar(monkeypatch):
+    """The first dyad's stem was read UP: it may not move, so the tied-over dyad may not move either."""
+    run = _setup(monkeypatch, _bar_409_tied_within(read_first="up"), WITHIN)
+    E._tied_notes_take_their_voice(REC, {"k": run}, collections.Counter())
+    assert _moved(run) == []

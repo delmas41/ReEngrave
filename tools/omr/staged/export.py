@@ -3052,6 +3052,20 @@ def _tied_notes_take_their_voice(rec: Record, runs: Dict[str, "StaffRun"], stats
                 hs = ev.get("noteheads") or ()
                 if ev.get("kind") == "chord" and any(h is d for h in hs for d in dets) and not any(e is ev for e in chosen):
                     chosen.append(ev)
+            grew = True
+            while grew:               # a note tied to another IN ITS OWN BAR takes it along: a tie is never parted by this rule
+                grew = False
+                for ev in list(chosen):
+                    for h in ev.get("noteheads") or ():
+                        for o in partners.get(str(h.get("glyph")), ()):
+                            orun, oidx, odet = where[o]
+                            if orun is not run or oidx != idx or odet.get("pitch") != h.get("pitch"):
+                                continue
+                            for e2 in events:
+                                if (e2.get("kind") == "chord" and any(x is odet for x in (e2.get("noteheads") or ()))
+                                        and not any(e is e2 for e in chosen)):
+                                    chosen.append(e2)
+                                    grew = True
             ok = []
             for ev in chosen:
                 hs = list(ev.get("noteheads") or ())
@@ -3062,8 +3076,10 @@ def _tied_notes_take_their_voice(rec: Record, runs: Dict[str, "StaffRun"], stats
                 for h in hs:          # every tie of every head of the event leads into the lower voice, or stays in this bar
                     for o in partners.get(str(h.get("glyph")), ()):
                         orun, oidx, odet = where[o]
-                        if (orun is run and oidx == idx) or odet.get("pitch") != h.get("pitch"):
+                        if odet.get("pitch") != h.get("pitch"):
                             continue
+                        if orun is run and oidx == idx:
+                            continue                      # in its own bar: taken along above
                         if (vm.get(id(odet), 0) or 1) != 2 and not any(odet is x for e in chosen for x in (e.get("noteheads") or ())):
                             if not (orun is run and abs(oidx - idx) == 1 and not any(vm.get(id(d), 0) for d in orun.cells[oidx].detections)):
                                 bad = True
@@ -3071,8 +3087,8 @@ def _tied_notes_take_their_voice(rec: Record, runs: Dict[str, "StaffRun"], stats
                     count("left_a_tie_leads_elsewhere")
                     continue
                 ok.append(ev)
-            if not ok:
-                continue
+            if len(ok) != len(chosen):
+                continue                                  # all or nothing: moving part of a tied chain would part a tie
             key = (rkey, idx, len(ok))
             if key in refused:
                 continue
