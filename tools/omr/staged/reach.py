@@ -531,6 +531,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.475. Sean's answered bars (pitch, value, rest, ties, slurs) scored against a written file BY PLACE, OFF -> ON: reads MusicXML and the
     # truth copies under data/hand-truth/bars; files no row, names no quantity, decides nothing, changes no exported byte.
     "bar_truth.py",
+    # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
+    # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
+    "judged_file.py",
     # ROADMAP 2.241. The claim-order check beside the capture readout: reads the same claims and asks whether the earliest READ layer
     # owns each piece of ink; files no row, names no quantity, decides nothing.
     "claim_order.py",
