@@ -1,0 +1,268 @@
+[
+ {
+  "answer": "4 rest",
+  "answer_kind": "rest",
+  "control": false,
+  "date": "2026-10-16",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.145-review",
+  "page_box": [
+   1180.0,
+   748.0,
+   1399.0,
+   952.0
+  ],
+  "question_kind": "unknown",
+  "subject": "glyph/5/0/2/5/2",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "11",
+  "value": 1.0
+ },
+ {
+  "answer": "Tie",
+  "answer_kind": "not_a_note",
+  "control": false,
+  "date": "2026-10-17",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.164-review",
+  "later_answers": [
+   {
+    "date": "2026-11-24",
+    "words": "That is definitely just a part of a slur. The box only covers from the bar line to the second note. So hopefully there's actually a box that covers the whole arc, in which case this one would be unnecessary because the size is wrong. But the actual arc from one half note to the other is a slur."
+   }
+  ],
+  "page_box": [
+   2249.83,
+   3203.8525,
+   2290.8525,
+   3231.455
+  ],
+  "question_kind": "unknown",
+  "subject": "glyph/3/1/5/15/2",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "10",
+  "value": "arc"
+ },
+ {
+  "answer": "eighth rest",
+  "answer_kind": "rest",
+  "control": false,
+  "date": "2026-10-20",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.181-review",
+  "page_box": [
+   1458.325,
+   2320.01,
+   1483.6825,
+   2352.6125
+  ],
+  "question_kind": "unknown",
+  "subject": "glyph/13/1/1/8/2",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "8",
+  "value": 0.5
+ },
+ {
+  "answer": "tie",
+  "answer_kind": "arc",
+  "control": false,
+  "date": "2026-11-01",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.250-tiles",
+  "mark_kind": "slur",
+  "page_box": null,
+  "position": {
+   "cell": 11,
+   "page": 2,
+   "page_box": [
+    2097.84,
+    2253.12,
+    2122.48,
+    2272.48
+   ],
+   "staff": 1,
+   "system": 1
+  },
+  "question_kind": "unknown",
+  "subject": "glyph/2/1/1/11/3",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "1",
+  "value": "tie"
+ },
+ {
+  "answer": "tie",
+  "answer_kind": "arc",
+  "control": false,
+  "date": "2026-11-01",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.250-tiles",
+  "mark_kind": "slur",
+  "page_box": null,
+  "position": {
+   "cell": 7,
+   "page": 10,
+   "page_box": [
+    1559.435,
+    1594.3275,
+    1582.745,
+    1615.905
+   ],
+   "staff": 8,
+   "system": 0
+  },
+  "question_kind": "unknown",
+  "subject": "glyph/10/0/8/7/3",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "4",
+  "value": "tie"
+ },
+ {
+  "answer": "tie",
+  "answer_kind": "arc",
+  "control": false,
+  "date": "2026-11-01",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.250-tiles",
+  "mark_kind": "slur",
+  "page_box": null,
+  "position": {
+   "cell": 12,
+   "page": 2,
+   "page_box": [
+    2201.0,
+    2436.8,
+    2247.88,
+    2475.04
+   ],
+   "staff": 2,
+   "system": 1
+  },
+  "question_kind": "unknown",
+  "subject": "glyph/2/1/2/12/2",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "5",
+  "value": "tie"
+ },
+ {
+  "answer": "That is a notehead but the stem ink is broken",
+  "answer_kind": "is_a_note",
+  "control": false,
+  "date": "2026-11-25",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.347-leaves",
+  "mark_kind": "note",
+  "page_box": [
+   619.39,
+   3468.3225,
+   641.5975,
+   3489.9
+  ],
+  "position": {
+   "cell": 0,
+   "page": 10,
+   "page_box": [
+    619.39,
+    3468.3225,
+    641.5975,
+    3489.9
+   ],
+   "staff": 9,
+   "system": 1
+  },
+  "question_kind": "identity",
+  "subject": "glyph/10/1/9/0/5",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "1",
+  "value": true
+ },
+ {
+  "answer": "Half note",
+  "answer_kind": "duration",
+  "control": false,
+  "date": "2026-10-09",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.70-review",
+  "page_box": [
+   2297.2,
+   508.1,
+   2322.85,
+   530.3
+  ],
+  "question_kind": "duration",
+  "subject": "glyph/6/0/1/11/3",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "1",
+  "value": 2.0
+ },
+ {
+  "answer": "whole rest",
+  "answer_kind": "rest",
+  "control": false,
+  "date": "2026-10-12",
+  "doc": "litolff",
+  "followup": false,
+  "item": "2.98-review",
+  "page_box": [
+   2240.0,
+   1229.0,
+   2460.0,
+   1433.0
+  ],
+  "question_kind": "meter",
+  "subject": "cell/3/0/6/13",
+  "subject_kind": "cell",
+  "subjects": null,
+  "tile": "1",
+  "value": 4.0
+ },
+ {
+  "answer": "Yes",
+  "answer_kind": "arc",
+  "control": false,
+  "date": "2026-12-10",
+  "doc": "litolff",
+  "followup": false,
+  "item": "p7-tie-question",
+  "mark_kind": "tie",
+  "page_box": [
+   1834.9425,
+   1640.19,
+   1902.825,
+   1657.0425
+  ],
+  "position": {
+   "cell": 11,
+   "page": 7,
+   "page_box": [
+    1834.9425,
+    1640.19,
+    1902.825,
+    1657.0425
+   ],
+   "staff": 9,
+   "system": 0
+  },
+  "question_kind": "arc",
+  "subject": "glyph/7/0/9/11/3",
+  "subject_kind": "glyph",
+  "subjects": null,
+  "tile": "1",
+  "value": "tie"
+ }
+]
