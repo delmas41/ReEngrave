@@ -41,3 +41,34 @@ Scratch tools: cut.py, trace.py, xm.py, vtrace.py (voice-split reasons per bar),
 
 ## Not run
 No new page gather (all from r2513's current-main records; the clean read was before the trill scorer, scorer here is current main); no judged replay; no fast tier; no tiles; no pixel controls; Litolff Clarinets 68/70 and Flutes 18 "never boxed" were read from the record's boxes, not re-looked on the print beyond the sheet; the hidden-forward cause of Horn 8 is read from the XML, not traced to the placer.
+
+# Round 2 (after 0d5946f6b)
+
+## Cause / lesson
+The draft's losses were my own tolerance: "same column" used a whole head width (about 140 px in export units), so any rest standing one head left of the bar's first note counted. Real same-column rests (Brahms Flute 9 843/846, Clarinet 10 265/267) are 2-3 px apart. Lesson: a column test must be measured on the real cases (a few px), not borrowed from the divisi pair tolerance. Second lesson: with the rule made safe it fires on almost nothing, because the 20 Brahms roots are mostly one DIFFERENT cause: the first column's two heads on two stems are fused into one chord, so voice 2 can never fill its bar. That is chord grouping / stem decision (GATHER side, a different function from `_voice_split`), left alone.
+
+## Step 1 loss table (my look at the bars; 11 + 2 Brahms, 6 + 2 Litolff)
+(a) rule acted where the print has ONE voice: 13. (b) right about two voices, a second step misplaces: 8. (c) scorer pairing: 0.
+- Brahms Oboe 11 (3 items: rests 6, 7 extra, whole-bar rest 0 unwritten): a chord and rests in one voice, the whole rest below is voice 2's; the rests stood a head-width+ from the chord (a). 
+- Brahms Bassoon 11 (1 extra rest): the rest box over a mark, truth has no rest there (a, misread). Bassoon 13 (1): rests 118 px from the chord (a).
+- Brahms Clarinet 10 (4: two G4 extras, slur extra, tie unwritten->wrong): two voices TRUE (rest 265 under the dotted half 267); the down-stem notes after it stayed in voice 1 (b). Fixed in round 2 by moving single down-stem heads to voice 2.
+- Brahms Flute 9 (4: 3 extras, a value): two voices true; first chord fused (B4+G5 one chord on one stem) and Ab6 values 0.5 for 1 (b, the fusing).
+- Litolff p2 + p3 (8): Clarinets 18 (2), Clarinets 32 (2), Cello&Bass 34, 32, 77, Trumpets 18: a rest FIRST in the bar, a head-width before the note, one voice (all a). Clarinets 32's quarter-wide whole rest is the second voice's R, but the leading eighth rest is voice 1's.
+Never that separates them (a musician's words): a rest sits in the other voice only when it stands straight under or over a note, not merely beside it.
+
+## The rule (flag `OMR_REST_BESIDE_NOTE_IS_VOICE_TWO`, OFF; `_voice_split` + `_rest_beside_note_streams`; call-site bar-sum check)
+Rule: a rest printed straight under or over a note (centres within a third of a head's width) is the other voice's rest; the notes stay in voice 1, a single head on a down stem goes with the rest, a rest standing apart is shared (unison, page-facts 2026-11-19) and written once.
+Never: never split a chord of two or more heads; never act on a string staff or where the meter is unknown; never invent a rest or change a note's value; never keep the split unless each voice, placed in time, fills the bar exactly (else the bar is split as before and stays red as before, counted `rest_beside_note_voice_two_refused_bar_does_not_fill`).
+Owning rules checked: page-facts 2026-11-14 (upper up / lower down; one voice may be rests), 2026-11-19 (a single rest not in a note's column is unison), 2026-11-17 (one whole rest), DECISIONS 2026-11-26 (a rest can run into another note: not touched, the whole-rest R case is left), 2.439 (`OMR_VOICES_PLACED_BY_X` untouched; placement done by the existing `_two_stems_streams`), READ vs WRITE 2026-12-12 (string staff refused at the call site).
+First-column fusing: a DIFFERENT function (chord grouping / stem decision at GATHER, `one_chord`), not fixed here.
+Controls (real bars' event x / stem / head count): `tools/omr/tests/test_rest_beside_note_voice_two_2_518.py`, 6 pass: Clarinet 10 and Flute 9 must split (Flute 9's two-head chord untouched); Oboe 11 and Litolff rest-first must not; no-note bar; the string-staff refusal is at the call site and has NO control (not built).
+
+## Test line by line (re-exported OFF vs ON, same record, saved 12-13 night)
+- Sean's bars, Brahms p1: wrong/unwritten -> right: pitch 2 + 1, value 1 + 1, rest 0 + 1, extra 2, tie 0 + 2, slur 1 = 11. Needed >= 20: FAILS.
+- right -> wrong: Brahms 1 (slur extra at Clarinet 10, hidden); unwritten -> wrong plain: 1 (Clarinet 10 Bb4 tie "not tied": the bar now fills so its red mark is gone while a tie stays unread). Needed 0: FAILS. Litolff p2 + p3: 0 and 0.
+- Judged right -> wrong: NOT RUN (no changed bar is on a judged tile as far as the 3 changed bars go; not checked).
+- Whole movement red bars: Brahms 492 -> 491 (7154 bars, 3 changed: Brahms P3 bar 10 red -> not red, P2 130 and P3 97 plain both); Litolff 464 -> 464 (6024 bars, 1 changed, plain both). Not above OFF: passes.
+- Seeded 12 of changed bars: only 3 + 1 changed; the one on Sean's pages (Clarinet 10) looked at above; the other 3 not looked on the print.
+- Fast tier: NOT RUN (the landing test fails first).
+Verdict: the rule can be made safe (0 right -> wrong on Litolff, 1 hidden tie/slur pair on Brahms) but it then covers 3 bars of 7154, 11 gains, not 20. The bigger part of the 21 is the fused first column; that needs the stem/chord decision (GATHER side) and is a separate lane. Clarinet 10's hidden tie loss is the bar sum closing over a missing tie (needs the tie reader, 2.4xx), so it cannot be separated by this rule.
+Branch lane-2.518 pushed; sha in the message.
