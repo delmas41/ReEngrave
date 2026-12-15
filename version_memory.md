@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.530 LANDED, `OMR_ONE_READER_OF_THE_PART` default ON (real merge d2dbcb293)
+STAGED ADJUDICATE + EXPORT, `staff_family.part_of`. Cause: every rule that asks which instrument or kind of staff read only the staff's own printed name, so a staff continuing a named part was unknown to each rule separately; one reader now answers all of them (own name wins; kind across a differing clef; name and transposition only in the part's clef). The branch also carries lane-2.521 and lane-2.527 code with `OMR_STAFF_KIND_FROM_ITS_PART` and `OMR_JOIN_BY_FIRST_LINEUP` still OFF. Landing: three 2.521 tests pinned to 2.530 OFF (they test 2.521 alone); `test_staged_key_by_part` now has an OFF arm and an ON twin (ON refuses as `disagrees_with_system`, same -1 after INFER). Owed in existing code: the system tier of the key check writes no `expected_fifths`. Not measured at landing: no gather (the lane's own reports stand).
+
 ## 2026-12-15 -- ROADMAP 2.529 round 1 landed: `OMR_STAFF_COURSE` ON (a staff on a warped page is still found)
 SHARED GATHER `staff_detector._course_match_staves`, real merge of commit 02f580acd (round 1 only; round 2, `OMR_STAFF_END_COURSE`, not landed). Cause: the staff finder wanted one straight pixel row as long as a staff line, and on a bent page no single row is; the pass follows each line's ink strip by strip along its own course. Staff finder alone on all 65 pages of the three scores: 1417 staves OFF, 1418 ON, all at the same place, the one new staff (Mozart 40 pdf page 5) printed, so the two tuned plates cannot move. Default flipped to deny-list ON; flags row and the pinning test updated. Fast tier 13344 passed; `staged.check` 251. Not measured at landing: no gather, no re-adjudication.
 
