@@ -1,0 +1,55 @@
+1  litolff  Flutes bar 18  beat 0 rest
+2  litolff  Oboes bar 18  beat 1.5 F5
+3  litolff  Oboes bar 18  beat 0 rest
+4  litolff  Oboes bar 21  beat 0 G5
+5  litolff  Oboes bar 22  beat 1.5 Ab5
+6  litolff  Oboes bar 22  beat 0 rest
+7  litolff  Oboes bar 32  p #0
+8  litolff  Clarinets bar 18  beat 1 C#4
+9  litolff  Clarinets bar 32  p #0
+10  litolff  Bassoons bar 24  beat 0 F2
+11  litolff  Horns bar 32  beat 0.5 E5
+12  litolff  Violin I bar 27  beat 0 F4
+13  litolff  Cello & Bass bar 18  beat 0 rest
+14  litolff  Flutes bar 44  beat 0 C6
+15  litolff  Flutes bar 44  beat 0 Eb6
+16  litolff  Bassoons bar 37  beat 1 rest
+17  litolff  Trumpets bar 46  beat 0 rest
+18  litolff  Violin I bar 34  cresc. #0
+19  litolff  Violin II bar 34  cresc. #0
+20  litolff  Violin II bar 35  beat 1.5 F4
+21  litolff  Viola bar 47  beat 0 C3
+22  litolff  Viola bar 47  beat 0 Eb3
+23  litolff  Cello & Bass bar 34  cresc. #0
+24  litolff  Clarinets bar 55  beat 0 Ab4
+25  litolff  Horns bar 62  hairpin-dim #0
+26  litolff  Timpani bar 52  beat 0 C3
+27  litolff  Viola bar 54  beat 0 Eb3
+28  litolff  Viola bar 55  beat 0 Eb3
+29  litolff  Clarinets bar 68  beat 0 rest
+30  litolff  Clarinets bar 70  beat 0 rest
+31  litolff  Bassoons bar 82  beat 0 Ab3
+32  litolff  Cello & Bass bar 82  beat 1 rest
+33  litolff  Cello & Bass bar 82  clef-tenor #0
+34  litolff  Flutes bar 71  slur beat 0 -> bar 73 beat 1
+35  brahms  Flute bar 8  hairpin-cresc #0
+36  brahms  Flute bar 9  beat 2 B5
+37  brahms  Clarinet bar 9  beat 2.5 rest
+38  brahms  Horn bar 8  beat 0 rest
+39  brahms  Violin bar 8  grace-en5 #0
+40  brahms  Violin bar 8  grace-f5 #0
+41  brahms  Violin bar 8  hairpin-cresc #0
+42  brahms  Violin bar 8  grace-en4 #0
+43  brahms  Violin bar 8  grace-f4 #0
+44  brahms  Viola bar 8  hairpin-cresc #0
+45  brahms  Viola bar 11  beat 2.5 Ab3
+46  brahms  Cello bar 8  grace-en3 #0
+47  brahms  Cello bar 8  grace-f3 #0
+48  brahms  Cello bar 8  tr #0
+49  brahms  Flute bar 19  hairpin-dim #0
+50  brahms  Flute bar 21  rehearsal-A #0
+51  brahms  Oboe bar 15  1 #0
+52  brahms  Violin bar 16  hairpin-dim #0
+53  brahms  Violin bar 16  hairpin-dim #1
+54  brahms  Violin bar 15  arco #0
+55  brahms  Viola bar 15  arco #0
