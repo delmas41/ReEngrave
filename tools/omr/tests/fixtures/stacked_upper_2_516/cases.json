@@ -312,11 +312,12 @@
    136.385,
    164.01499999999987
   ],
-  "top_line": 100.0,
+  "top_line": 104.0,
   "space": 15.5,
-  "truth_upper_step": -9,
-  "truth_lower_step": -9,
-  "note": "a fifth with a staff line across the gap; must stay refused"
+  "truth_upper_step": 2,
+  "truth_lower_step": 6,
+  "note": "a fifth Bb2/F3 (Sean bar truth), both heads on lines, separate heads (a bare staff line across the gap): the box is right; must not move",
+  "box_position": 2.26
  },
  "second_apart": {
   "upper": [

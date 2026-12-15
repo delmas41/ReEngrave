@@ -2251,7 +2251,10 @@ def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_b
     # a half step and round back (-0.5 rounds to 0)
     new_pos = float(new_step)
     holes = extra.get("hole_steps") if extra.get("hole_refused") else None
-    if dn["plain"] or (holes and len(holes) == 1 and int(round(float(holes[0]))) == new_step):
+    hole_says = None if not holes else {int(round(float(h))) for h in holes}
+    # a refused hole read on ANOTHER step is a reading that disagrees (it shares the box's cause, so it is not a second witness, but it is not
+    # silent either): the head is then written blue with both steps, however the ink measures agree
+    if (dn["plain"] and not (hole_says and new_step not in hole_says)) or (not dn["plain"] and hole_says == {new_step}):
         return new_pos, dict(extra, **detail)
     return new_pos, dict(extra, **detail, stacked_upper_candidates=[new_step, box_step])
 

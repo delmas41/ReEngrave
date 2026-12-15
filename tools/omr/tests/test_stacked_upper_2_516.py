@@ -40,8 +40,9 @@ def test_off_by_default(monkeypatch):
 
 
 # Sean's step-high stacks the pair's ink carries right: (case, written plain?)  -- blue where the two measures of the one ink disagree
-@pytest.mark.parametrize("name,plain", [("bassoons_p3_bar50", False), ("oboes_p3_bar53", True), ("oboes_p3_bar55", True),
-                                        ("clarinets_p3_bar50", False), ("bassoons_p3_bar53", True), ("clarinets_p2_bar45", False)])
+@pytest.mark.parametrize("name,plain", [("bassoons_p3_bar50", True), ("oboes_p3_bar53", True), ("oboes_p3_bar55", True),
+                                        ("clarinets_p3_bar50", True), ("bassoons_p3_bar53", True), ("clarinets_p2_bar45", False),
+                                        ("clarinets_p2_bar48", False), ("bassoons_p3_bar52", False)])
 def test_step_high_stacks_come_right(name, plain):
     pr, dn, m = _read(name)
     assert int(round(m["box_position"])) != m["truth_upper_step"], "control cannot fail: the box centre already reads the truth step"
@@ -56,19 +57,28 @@ def test_right_stack_does_not_move(name):
     assert dn["step"] is None, (name, dn)
 
 
-@pytest.mark.parametrize("name", ["clarinets_p2_bar48", "bassoons_p3_bar49"])
-def test_the_chords_the_pair_cannot_right_are_not_made_worse(name):
-    # Sean's step-high touching-box chords whose ink says no step lower (Clarinets p2 48, Bassoons p3 49): left where they are, never moved wrong
+@pytest.mark.parametrize("name", ["bassoons_p3_bar49"])
+def test_the_chord_the_ink_cannot_right_is_not_made_worse(name):
+    # Sean's step-high chord whose pair ink top is a tie's end (Bassoons p3 49, ROUND 3): left where it is, never moved wrong
     pr, dn, m = _read(name)
     assert pr["why"] is None and dn["step"] is None, (name, pr, dn)
     assert int(round(m["box_position"])) != m["truth_upper_step"]
 
 
-@pytest.mark.parametrize("name,why", [("bassoons_p3_69_fifth", "not_joined"), ("bassoons_p3_bar52", "not_joined"), ("second_apart", "not_stacked")])
-def test_never_across_white_paper_and_never_a_second(name, why):
-    # Bassoons p3 69: a fifth, a bare staff line across the gap, paper between the two heads: not one piece of ink
-    pr, dn, m = _read(name)
-    assert pr["why"] == why, pr
+def test_never_a_second():
+    pr, dn, m = _read("second_apart")
+    assert pr["why"] == "not_stacked", pr
+
+
+def test_separate_heads_are_read_one_by_one_never_across_the_paper():
+    # Bassoons p3 69: a fifth (Bb2/F3, both heads on lines), a bare staff line across the gap, paper between: not one piece of ink. The pair's
+    # middle is never asked (own_only); the upper head's OWN ink top says where it is, and it says the box is right: not moved.
+    pr, dn, m = _read("bassoons_p3_69_fifth")
+    assert pr["why"] is None and pr.get("own_only") and pr["middle"] is None, pr
+    assert dn["step"] is None and dn["ink_top_step"] == m["truth_upper_step"], dn
+    # Bassoons p3 52: a fourth with paper between; the head's own ink top puts it one step lower, ONE measure, so blue
+    pr, dn, m = _read("bassoons_p3_bar52")
+    assert pr.get("own_only") and dn["step"] == m["truth_upper_step"] and dn["plain"] is False, (pr, dn)
 
 
 def test_single_head_has_no_lower_to_stack_on():
