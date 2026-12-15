@@ -77,3 +77,64 @@ THE LANDING TEST AS YOU FIXED IT: "every Litolff and Brahms staff end identical"
 TWO-PAGE GATHER, Mozart 5-6, round 1 ON -> round 1 + round 2 ON (same tree, same pages): parts 9 / 9; measures 234 / 234; notes 855 -> 876; rests 174 -> 180; red bars 4 -> 0; blue marks 113 -> 37; "names" invented from clefs and flats on the lower system ('Viola', 'Bassoon', 'Oboe', instrument verdicts decided 3) -> 0 (36 abstained; the print names its staves only on page 0); margin-label observations 10 -> 1; clef verdicts decided 36 / 36 (abstained 5 -> 1, narrowed 1 -> 0); key signature decided 36 / 36 (abstained 11 -> 3). Written clef/key elements 15/15 -> 9/9 (the extra six were clef and key changes inside the system that are no longer written; not compared to the print). The first bar's notes not read against the print.
 Raw: out/2529/{on,r2}/ ; probes and JSONs (r1.json, r2.json, trace_off.json) in the scratchpad p/.
 FAST TIER once on the round-2 tree: 13345 passed, 15 skipped, 6 xfailed, 0 failed (29 min; no other run beside it).
+
+## Round 2 measure (2026-12-15)
+
+THE 27 TUNED-PLATE ENDS (Litolff 12, Brahms 15; staff finder alone, round 1 ON vs round 1 + 2 ON; "whole bars cut" = barline strokes seen in the cut part of the staff, so APPROXIMATE (a stem crossing the whole staff can add one; Litolff p13 reads 0 on a 500 px cut and I do not trust it); names are from the print crops, p13's "1.Viol" assumed). TRUTH = Sean's bar-truth page, FROZEN = frozen-sample page.
+| plate | page | system | staff (part) | end | before -> after x | system stroke x | whole bars cut (approx, from barline strokes) | marks |
+|---|---|---|---|---|---|---|---|---|
+| brahms | 1 | 1 | 4 of 13 Fag | end | 5041 -> 5512 | 5514 | 0 | TRUTH |
+| brahms | 1 | 1 | 6 of 13 Hr(C) | end | 4575 -> 5513 | 5514 | 0 | TRUTH |
+| brahms | 1 | 1 | 7 of 13 Hr(Es) | end | 4888 -> 5513 | 5514 | 1 | TRUTH |
+| brahms | 1 | 1 | 9 of 13 1.Viol | end | 5302 -> 5514 | 5514 | 0 | TRUTH |
+| brahms | 1 | 1 | 11 of 13 Br | end | 4290 -> 5514 | 5514 | 2 | TRUTH |
+| brahms | 1 | 1 | 12 of 13 Vcl | end | 4335 -> 5514 | 5514 | 2 | TRUTH |
+| brahms | 1 | 1 | 13 of 13 K.-B. | end | 4050 -> 5514 | 5514 | 0 | TRUTH |
+| brahms | 2 | 1 | 14 of 14 K.-B. | end | 4782 -> 5502 | 5502 | 0 |  |
+| brahms | 4 | 1 | 14 of 14 K.-B. | start | 956 -> 650 | 650 | 0 | FROZEN |
+| brahms | 7 | 0 | 1 of 11 Fl | start | 1057 -> 637 | 637 | 1 |  |
+| brahms | 7 | 0 | 2 of 11 Ob | start | 1012 -> 637 | 637 | 2 |  |
+| brahms | 7 | 0 | 3 of 11 Klar | start | 1016 -> 637 | 637 | 1 |  |
+| brahms | 7 | 0 | 6 of 11 Hr(Es) | end | 5177 -> 5488 | 5489 | 0 |  |
+| brahms | 20 | 1 | 3 of 11 Klar | end | 5204 -> 5486 | 5486 | 0 |  |
+| brahms | 20 | 1 | 6 of 11 Hr(Es) | start | 925 -> 653 | 650 | 1 |  |
+| litolff | 3 | 1 | 3 of 8 Fag | start | 854 -> 341 | 341 | 4 | TRUTH |
+| litolff | 3 | 1 | 5 of 8 1.Viol | start | 652 -> 342 | 341 | 1 | TRUTH |
+| litolff | 3 | 1 | 6 of 8 2.Viol | start | 1084 -> 342 | 341 | 9 | TRUTH |
+| litolff | 4 | 0 | 1 of 11 Fl | start | 1133 -> 344 | 344 | 1 | FROZEN |
+| litolff | 4 | 0 | 4 of 11 Fag | start | 1103 -> 344 | 344 | 7 | FROZEN |
+| litolff | 6 | 0 | 2 of 10 Ob | start | 1160 -> 331 | 331 | 6 | FROZEN |
+| litolff | 9 | 0 | 2 of 12 Ob | end | 2253 -> 2625 | 2625 | 2 | FROZEN |
+| litolff | 9 | 0 | 5 of 12 Cor | end | 2481 -> 2625 | 2625 | 0 | FROZEN |
+| litolff | 12 | 0 | 2 of 12 Ob | start | 1235 -> 339 | 339 | 7 |  |
+| litolff | 13 | 0 | 8 of 11 1.Viol(assumed) | start | 845 -> 348 | 339 | 0 |  |
+| litolff | 14 | 0 | 1 of 12 Fl | start | 1417 -> 337 | 337 | 1 |  |
+| litolff | 15 | 1 | 5 of 11 Cor | start | 622 -> 352 | 352 | 1 |  |
+
+Total whole bars newly inside a staff (barline strokes in the cut parts, so approximate): Litolff 39 over 12 ends, Brahms 10 over 15 ends.
+Per plate, bars newly inside a staff: Litolff about 39 over 12 ends, Brahms about 10 over 15 ends (strokes). What the FILE then wrote there is much smaller: the old end did not stop the cells being read (cells come from the system, not the staff's extent), so the bars were mostly written already OFF. From the arms' exports (cells with a written note or rest, per staff): Litolff p3 +1 bar (a rest; on the Flute, which did not move), Brahms p1 none (-1 rest), Litolff p4 +1 bar (Flute, moved: a rest) and one bar of the Trumpet (not moved) lost, p6 none.
+Every moved end sits inside its system's own stroke (46 moved ends over all three plates, the new x never left of the left stroke or right of the right stroke, from the finder's own values: yes, 46 of 46). The lines run to the stroke in the print by pixels (ink on 3 of 5 lines, each followed along its course): 98-100% of the columns in the cut part on every one; key with the musician's-words entries: ~/Desktop/ReEngrave-manager-briefs/2026-12-14/2529-sheets/round2/key.txt.
+
+THE MEASURE: lane_report (shared), round 1 ON in both arms (OMR_STAFF_COURSE=1 in the environment), round 2 OFF vs ON, --from gather, fresh gathers, one at a time (a development sample file, NOT the frozen sample; the opening page of each plate is loaded as context). Raw: out/2529/lr1 (Litolff p3 + context p1; Brahms p1 + context p0) and out/2529/lr2 (Litolff p4, p6 + context p1) in the worktree; the reports are report.txt there.
+SEAN'S PAGES FIRST.
+- Brahms p1 (bar truth, 105 bars): right->wrong 0, unwritten->wrong 0; wrong->right 2 (a value, a dynamic); red bars 12 -> 11 (one bar of rest_box_refused:rest_outside_its_staff gone); notes+rests 846 -> 845 (rests -1, dots +1, one note value, dynamics +1 -1, words -1). Judged replay (the lane report's own, 248 tiles): right->wrong 0, unwritten->wrong 0.
+- Litolff p3 (bar truth, 320 bars): right->wrong 2, unwritten->wrong 1 (all three "hidden": plain, not blue or red):
+  * RIGHT->WRONG Horns (Cor) bar 68, beat 0 G4, tie: Sean "tied", OFF tied, ON not tied. THE HORN STAFF DID NOT MOVE.
+  * RIGHT->WRONG Violin II bar 69, an extra staccato where Sean has none; OFF wrote none, ON writes one plain. The 2.Viol staff moved (start 1084 -> 342; bar 69 is inside the cut part).
+  * UNWRITTEN->WRONG Bassoons (Fag) bar 67, beat 0, Sean G3: OFF wrote nothing, ON writes Ab3 plain (its value, a half, is right: unwritten->right on the value). The Fag staff moved (start 854 -> 341; bar 67 is in the cut part). A newly read note with a wrong pitch.
+  Litolff p3 judged replay (207 tiles): right->wrong 0, unwritten->wrong 0. Litolff p2 holds no moved staff: not run (bar truth "NOT SEEN: 2").
+  Net on p3: red bars 8 -> 8; notes+rests 537 -> 538; ties +2 -2, rests +1 -1, articulations +1, pitches ~1, words -1.
+- The bar-truth CHECK FAILS on Litolff p3 as the lane report states it (must be 0 to land). By the print I have not looked at these three bars; I cannot say the pitch Ab3 or the staccato is wrong against the page, only against Sean's answer (his answer is the truth).
+WHERE THE THREE CAME FROM (cause, partly open). The gathered records differ far beyond the moved staves: 532 (subject, quantity, reader) keys differ OFF vs ON on Litolff p3, mostly in cells 2-4 of EVERY staff in that system (detector glyph boxes, arcs, beam ink, page marks), including the Horns, whose staff did not move. So changing x_start does not change only the staves that moved: the system's early bars are cut and detected differently with a different staff extent (the staff extent is an input of the cell cutting and the page-wide readers, which I have not traced). THE CONTROL I DID NOT GET: whether any of this is run-to-run noise. I tried a second OFF gather (the `arm` worker) and it refused to start (needs a pre-gathered record); the identity run (OFF twice) was not done: 16 minutes of the budget. So the Horns tie is NOT shown to be caused by the round-2 change; it is not shown to be noise either. Margin text moved from surya to tesseract on Litolff p1 (context page) in the ON arm: OCR noise, unrelated.
+LITOLFF p4 + p6 (frozen sample; judged only, no bar truth): judged right->wrong 0, unwritten->wrong 0, wrong->right 0; red bars 35 -> 35 (the by-kind total 61 -> 60); notes +1, rests +2 -2, beams +1 ~1, ties -2, slurs +4 -2, blue marks +12 -17, dynamics -1, words +3 -2; 43 changed places no tile of Sean's covers (blue 24, slur 6, words 5, tie 2, rest 2, beam 2, dynamic 1, note 1). Moved staves: p4 Fl (+1 bar written: a rest), Fag (none new); p6 Ob (none new). A Trumpet bar on p4 (staff did not move) lost (rests 13 -> 12).
+NEVER-CHECK: moved ends never outside the stroke, 46 of 46. MARGIN WORDS: margin_label observations per touched page OFF = ON on the plates (Litolff p3 11 = 11, Brahms p1 26+1 = 26+1); the rightmost margin word edge is x=336 on Litolff p3 against new starts 341-342, and Brahms p1 moved only right ends: no word falls inside a staff's extent that did not before.
+
+THE LANDING TEST restated against "every moved end right by the print; on his pages nothing right -> wrong and nothing unwritten -> wrong plain; judged right -> wrong 0; more written right than before in the bars the old end cut off; fast tier green":
+1. Every moved end right by the print: yes by pixels on all 46 (the lines run to the stroke: 98-100%); I looked at 4 crops of 20 in person (Brahms p1 s1, Litolff p3 s1, p4 s0, p6 s0, p9 s0, p12 s0, Brahms p7 s0, p20 s1, Litolff p15 s1: 9 in all) and saw lines to the stroke.
+2. On his pages nothing right -> wrong and nothing unwritten -> wrong plain: Brahms p1 YES (0 and 0). Litolff p3 NO: 2 right->wrong and 1 unwritten->wrong, all plain (see above; the Horns one on a staff that did not move). Litolff p2: not run (no moved staff there).
+3. Judged right -> wrong 0: yes on all three runs (Litolff p3, p4+p6; Brahms p1), unwritten->wrong 0.
+4. More written right than before in the bars the old end cut off: NOT SHOWN. The bars were nearly all written already OFF; the cut-off bars gained +1 rest (p3 Fl is not a moved staff), +1 rest (p4 Fl), and on Litolff p3 a note newly read with a wrong pitch (Fag bar 67) and an extra staccato (V2 bar 69), each against Sean's answer; the one right gain is Fag bar 67's value. Brahms p1: two wrong->right (value, dynamic; not in the cut bars of a moved staff by my check).
+5. Fast tier: green on the round-2 tree (13345 passed). Nothing in tools/ has changed since except nothing (only out/ and benchmarks/ files).
+BOTTOM LINE for the manager: the build does what it says on the staff finder (every moved end right by the print, none outside its stroke, 319/676 staves untouched) but the measure on Sean's Litolff p3 shows 3 hidden losses on a system that includes the moved staves, so as built round 2 does not pass the landing test you restated. Whether the three are the extent change or noise needs the identity control (OFF twice on Litolff p1+p3, about 16 minutes), which I did not run. I would not land round 2 on this evidence.
+
+NOT RUN: Brahms p2, p4, p7, p20 and Litolff p9, p12-p15 gathers (the pairs; Brahms pages cost about 16 minutes each OFF and ON with the context page, so one Brahms pair used the whole 90 minutes: the 4300 s first run plus 1800 s for Litolff p4+p6); `bar_truth compare` on Litolff p2; `judged score-file` as its own command (the lane report's judged replay was used, same scorer); the identity control; any tile to Sean; a print look at the Litolff p3 bars 67-69.
