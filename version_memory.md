@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-14 -- ROADMAP 2.473 + 2.474 + 2.487 landed together ON: `OMR_SIGN_COLUMN`, `OMR_ARC_CHORD_NOTE_OWN_TIE`, `OMR_DYNAMIC_LETTER_SPELLING` (Sean "Land all 3"; lane tips b203eb7db, aaefee992, 0782b63b8)
+Real merges of the three lane branches (no code conflict; ROADMAP/flags-doc conflicts only); the three `..._enabled()` predicates moved to the deny-list form (unset = ON, 0/false/no/off/empty disables); the three default tests renamed `..._on_by_default` and assert the five disabling values; flags-doc rows read ON (plus the missing `OMR_DYNAMIC_LETTER_SPELLING` row); `docs/data-flow.md` regenerated. 2.500 (`OMR_NEIGHBOUR_FRAGMENT_NOT_UNPLACED`) not merged, stays held. Fast tier: 13304 passed, 1 bookkeeping failure (default-column wording the flag-doc test reads as contradictory) fixed and re-run; check TOTAL open=250.
+
 ## 2026-12-14 -- ROADMAP 2.507 round 3 landed: the score against Sean's bars reads trills; the OFF -> ON table prints unwritten -> right (lane-2.507-r3, tip 277a369a9; tooling only)
 `bar_truth.py` and its tests (`test_bar_truth_2_507_r3.py`, real cases under `benchmarks/bar-truth-first-loss-2026-12/real_cases/`); no flag, no default, no exported byte. A written `<trill-mark/>` now counts as the truth's `tr` (it scored as unread before), and the moves table prints all six moves `compare_items` counts. It shows two trills written where Sean's truth has none, Brahms p1 Oboe 13 and Flute 17, to be looked at on the print. Landing measured nothing new. `test_flow_map_2_331.py::test_the_committed_page_is_a_fresh_build` fails on plain main too: `docs/data-flow.md` is machine-dependent (see the landing report), so it was not regenerated here.
 
