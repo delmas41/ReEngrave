@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 309 flag predicates; 29 record calls this map cannot resolve.
+Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 313 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -620,6 +620,7 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_is_not_an_accidental` decided by: ADJUDICATE `adjudicators/family_precision.py:adjudicate_accidental_is_not_an_accidental`
 - `accidental_is_not_an_accidental` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_unboxed_ink_is_a_rest`
 - `accidental_is_not_an_accidental` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/unboxed_rest.py:_cover_left`
+- `accidental_is_not_an_accidental` read only OFF by default: `adjudicators/ownership.py:_column_signs`
 - `accidental_is_not_an_accidental` belongs to: `--mark accidental`
 
 ### `accidental_owner` (Q.ACCIDENTAL_OWNER) -- LIVE
@@ -638,6 +639,7 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_staff_position` read by GATHER: `not_a_note_first.py:box_shapes`
 - `accidental_staff_position` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`
 - `accidental_staff_position` read by EXPORT: `export.py:_accidental_census`
+- `accidental_staff_position` read only OFF by default: `adjudicators/ownership.py:_column_signs`
 - `accidental_staff_position` belongs to: `--mark accidental`
 
 ### `arc_box` (Q.ARC_BOX) -- LIVE
@@ -1109,7 +1111,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`
 - `glyph_box` read by tools: `ink_owner.py:_mark_claims`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `export_unison.py:arc_side`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `export.py:_fragment_of_another_staff`, `export.py:_written_marks_by_staff`, `export_unison.py:arc_side`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1135,7 +1137,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_owner` read by EVALUATE: `consequences.py:_bar_heads_are_clean`, `consequences.py:_left_the_bar`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:apply_printed_accidental`, `rule move_glyph`
 - `glyph_owner` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`
 - `glyph_owner` read by EXPORT: `export.py:_place_notes`, `export.py:_stream_is_another_staffs`, `export.py:claim_guess_of`
-- `glyph_owner` read only OFF by default: `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:owned_by_another_staff`
+- `glyph_owner` read only OFF by default: `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:owned_by_another_staff`, `export.py:_fragment_of_another_staff`, `export.py:_written_marks_by_staff`
 - `glyph_owner` belongs to: `--mark notehead`
 
 ### `glyph_strokes` (Q.GLYPH_STROKES) -- LIVE
@@ -1334,6 +1336,7 @@ Which edition and movement this is; scanned or engraved.
 - `ledger_rung_ink` abstained by (not a producer): `gather.py:_observe_ledger_rung_ink`
 - `ledger_rung_ink` declared in `wants` (not a read): `adjudicate_glyph_owner`, `adjudicate_notehead_is_not_a_notehead`
 - `ledger_rung_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_belongs_to_a_nearer_staff`, `adjudicators/ownership.py:_ink_clean_negative_ys`, `adjudicators/ownership.py:_ink_refutes_side`, `adjudicators/ownership.py:cv_rungs`
+- `ledger_rung_ink` read only OFF by default: `export.py:_fragment_of_another_staff`
 - `ledger_rung_ink` belongs to: `--mark ledger`
 
 ### `left_edge_ink` (Q.LEFT_EDGE_INK) -- NOT-IN-USE
@@ -1815,6 +1818,7 @@ Which edition and movement this is; scanned or engraved.
 - `staff_lines` read by ADJUDICATE: `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_staff_geometry`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding.lines`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:staff_geometry`, `adjudicators/rhythm.py:_rest_hangs_from_own_line`, `adjudicators/rhythm.py:_rest_slot`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/unread_mark.py:_staff_lines_page`
 - `staff_lines` read by EVALUATE: `consequences.py:_bar_heads_are_clean`
 - `staff_lines` read by EXPORT: `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`
+- `staff_lines` read only OFF by default: `export.py:_fragment_of_another_staff`, `export.py:_fragment_of_another_staff._span`
 - `staff_lines` belongs to: `--mark staff`
 
 ### `staff_ordinal` (Q.STAFF_ORDINAL) -- LIVE
