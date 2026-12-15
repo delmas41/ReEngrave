@@ -97,7 +97,7 @@ frozen sample's p2 -- it proves the wiring and the time, not the numbers above.
 - TIME: 1,464 s in all: the first read 776 s (gather 726 s on a loaded machine), the SECOND read 613 s, the comparison (two traced
   exports) 15 s, then export and LilyPond. The second read costs about as much as the first: about double the page time, as Sean was told.
 - The nudge reached the grid: 60 interior edges moved. 781 written notes / rests in each read, 764 paired by place.
-- Marked: 65 notes and 11 rests (`second_read_differs` 72, 15 of the 76 already blue, so 58 newly blue); by what differed: pitch 18, tie 19,
+- Marked: 65 notes and 11 rests (`second_read_differs` 72 + 1 bar mark in the export's count; 15 of the marked were already blue; the file's blue notes / rests rise by 58, below); by what differed: pitch 18, tie 19,
   articulation 12, written only by the first read 16, value 6, note-or-rest 7, accidental 4, tuplet 2; 1 bar not lined up (part
   P5, written bar 21: the second read wrote nothing there), marked once. Counted, not coloured: slur 4, dynamic 8, words 12, fermata 6, beam 19, flag 2;
   17 notes / rests only the second read wrote (never added).
@@ -134,5 +134,8 @@ frozen sample's p2 -- it proves the wiring and the time, not the numbers above.
 - The CLI's `run_meter` provenance after a second read is the second read's (the first read's stage times are not kept); the second read's
   seconds are in `result["second_read"]`. Memory: two whole records are held at once while the second is exported; on a whole movement
   that doubles the peak (not measured).
+- `export.py` was edited (the `_guess_fields` refactor, same behaviour) while the page run was in its first gather; export is imported
+  after both reads, so the run's export used the committed code (2d9c78832). Commits carry the Opus 5.5 trailer (the model that ran),
+  not the Fable 5.2 line in the shared rules.
 - Scratch: the lane's scratch folder `/private/tmp/claude-501/s/939606582134/scratchpad/2553/` holds 0.11 GB (114 MB: the measure's exports,
   the page run's record and PDFs, an origin/main tools copy). 2.535's saved reads (1.6 GB) were read in place, not copied.
