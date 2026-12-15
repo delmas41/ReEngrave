@@ -1,0 +1,422 @@
+{
+ "brahms_p45_s0_plain_C": [
+  {
+   "staff": 0,
+   "score": 0.64,
+   "fill": 0.13,
+   "x_page": 1551.9,
+   "space_page_px": 31.5,
+   "cleared": true,
+   "read": [
+    "C",
+    0.64
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 1,
+   "score": 0.655,
+   "fill": 0.15,
+   "x_page": 1550.9,
+   "space_page_px": 31.5,
+   "cleared": true,
+   "read": [
+    "C",
+    0.655
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 2,
+   "score": 0.638,
+   "fill": 0.42,
+   "x_page": 1545.2,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C",
+    0.638
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 3,
+   "score": 0.657,
+   "fill": 0.25,
+   "x_page": 1547.3,
+   "space_page_px": 31.75,
+   "cleared": true,
+   "read": [
+    "C",
+    0.657
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 4,
+   "score": 0.631,
+   "fill": 0.27,
+   "x_page": 1544.1,
+   "space_page_px": 31.75,
+   "cleared": true,
+   "read": [
+    "C",
+    0.631
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 5,
+   "score": 0.629,
+   "fill": 0.23,
+   "x_page": 1543.2,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C",
+    0.629
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 6,
+   "score": 0.647,
+   "fill": 0.05,
+   "x_page": 1542.8,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C",
+    0.647
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 7,
+   "score": 0.645,
+   "fill": 0.38,
+   "x_page": 1538.0,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C",
+    0.645
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 8,
+   "score": 0.627,
+   "fill": 0.12,
+   "x_page": 1539.0,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C",
+    0.627
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 9,
+   "score": 0.656,
+   "fill": 0.0,
+   "x_page": 1540.8,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C",
+    0.656
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 10,
+   "score": 0.639,
+   "fill": 0.88,
+   "x_page": 1537.0,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.639
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 11,
+   "score": 0.661,
+   "fill": 0.2,
+   "x_page": 1538.8,
+   "space_page_px": 31.75,
+   "cleared": true,
+   "read": [
+    "C",
+    0.661
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 12,
+   "score": 0.658,
+   "fill": 0.13,
+   "x_page": 1537.8,
+   "space_page_px": 31.75,
+   "cleared": true,
+   "read": [
+    "C",
+    0.658
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 13,
+   "score": 0.667,
+   "fill": 0.28,
+   "x_page": 1537.2,
+   "space_page_px": 31.5,
+   "cleared": true,
+   "read": [
+    "C",
+    0.667
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 14,
+   "score": 0.662,
+   "fill": 0.38,
+   "x_page": 1534.5,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C",
+    0.662
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 15,
+   "score": 0.612,
+   "fill": 0.28,
+   "x_page": 1533.9,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C",
+    0.612
+   ],
+   "best_is_c": true
+  }
+ ],
+ "brahms_p79_s0_cut_C": [
+  {
+   "staff": 0,
+   "score": 0.574,
+   "fill": 1.0,
+   "x_page": 951.1,
+   "space_page_px": 31.5,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.574
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 1,
+   "score": 0.564,
+   "fill": 1.0,
+   "x_page": 950.0,
+   "space_page_px": 31.5,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.564
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 2,
+   "score": 0.545,
+   "fill": 1.0,
+   "x_page": 949.6,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.545
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 3,
+   "score": 0.563,
+   "fill": 1.0,
+   "x_page": 939.5,
+   "space_page_px": 31.5,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.563
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 4,
+   "score": 0.548,
+   "fill": 1.0,
+   "x_page": 940.9,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.548
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 5,
+   "score": 0.556,
+   "fill": 1.0,
+   "x_page": 941.3,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.556
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 6,
+   "score": 0.55,
+   "fill": 1.0,
+   "x_page": 937.8,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.55
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 7,
+   "score": 0.566,
+   "fill": 1.0,
+   "x_page": 938.2,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.566
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 8,
+   "score": 0.54,
+   "fill": 1.0,
+   "x_page": 938.2,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.54
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 9,
+   "score": 0.571,
+   "fill": 1.0,
+   "x_page": 939.9,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.571
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 10,
+   "score": 0.545,
+   "fill": 1.0,
+   "x_page": 934.9,
+   "space_page_px": 30.5,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.545
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 11,
+   "score": 0.538,
+   "fill": 1.0,
+   "x_page": 933.7,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.538
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 12,
+   "score": 0.562,
+   "fill": 1.0,
+   "x_page": 935.7,
+   "space_page_px": 31.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.562
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 13,
+   "score": 0.538,
+   "fill": 0.95,
+   "x_page": 934.9,
+   "space_page_px": 30.5,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.538
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 14,
+   "score": 0.579,
+   "fill": 1.0,
+   "x_page": 934.8,
+   "space_page_px": 32.0,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.579
+   ],
+   "best_is_c": true
+  },
+  {
+   "staff": 15,
+   "score": 0.534,
+   "fill": 1.0,
+   "x_page": 934.0,
+   "space_page_px": 31.25,
+   "cleared": true,
+   "read": [
+    "C|",
+    0.534
+   ],
+   "best_is_c": true
+  }
+ ]
+}
