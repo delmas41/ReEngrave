@@ -1,0 +1,99 @@
+{
+ "lane": "2.531 r3 (lane-2.531, flag OMR_REST_LINE_AND_SIDE OFF; the lane's own sheet 2531-sheets/half_rests_on_other_lines.png)",
+ "date": "2026-12-15",
+ "question": "For each of the seven boxed rests: is it a whole-bar rest or a half rest?",
+ "verbatim": "For the rest tiles, the first tile is a part of a tie where it coincides with a staff line. Tile 2 is a half note rest. It's above the line. Tile 3 is a half note rest. Tile 4 is a half note rest. And 3 and 4 are that way. Actually, and tile 5 is a half note rest. And tile 6 is a half note rest. All of those are because there's multiple voices in those measures, and the lower voice adds up and the top voice adds up separately. Tile 7 is a half rest. Why are these hard to tell apart? If the rectangle is above a line, it's a half. If it's below a line, then it's a whole.",
+ "answers": {
+  "1": {
+   "sean": "a part of a tie where it coincides with a staff line",
+   "plate": "litolff",
+   "page": 11,
+   "cls": "restWhole",
+   "box": [
+    1007,
+    725,
+    1035,
+    732
+   ],
+   "glyph": "glyph/11/0/2/4/5"
+  },
+  "2": {
+   "sean": "a half note rest",
+   "plate": "mozart",
+   "page": 6,
+   "cls": "restHalf",
+   "box": [
+    421,
+    694,
+    452,
+    708
+   ],
+   "glyph": "glyph/6/0/1/0/20"
+  },
+  "3": {
+   "sean": "a half note rest",
+   "plate": "mozart",
+   "page": 17,
+   "cls": "restHalf",
+   "box": [
+    2088,
+    3159,
+    2120,
+    3172
+   ],
+   "glyph": "glyph/17/1/1/4/4"
+  },
+  "4": {
+   "sean": "a half note rest",
+   "plate": "mozart",
+   "page": 3,
+   "cls": "restHalf",
+   "box": [
+    3374,
+    3154,
+    3407,
+    3167
+   ],
+   "glyph": "glyph/3/1/1/7/6"
+  },
+  "5": {
+   "sean": "a half note rest",
+   "plate": "mozart",
+   "page": 10,
+   "cls": "restHalf",
+   "box": [
+    1343,
+    3167,
+    1375,
+    3181
+   ],
+   "glyph": "glyph/10/1/1/2/8"
+  },
+  "6": {
+   "sean": "a half note rest",
+   "plate": "mozart",
+   "page": 21,
+   "cls": "restHalf",
+   "box": [
+    3335,
+    922,
+    3365,
+    935
+   ],
+   "glyph": "glyph/21/0/2/7/7"
+  },
+  "7": {
+   "sean": "a half note rest",
+   "plate": "mozart",
+   "page": 7,
+   "cls": "restWhole",
+   "box": [
+    3173,
+    981,
+    3204,
+    995
+   ],
+   "glyph": "glyph/7/0/2/5/6"
+  }
+ }
+}

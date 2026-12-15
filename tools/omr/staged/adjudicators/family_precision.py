@@ -963,6 +963,25 @@ def _rest_has_a_stem_refusal(ev: Evidence, this_row, detail: Dict[str, Any]
 REST_SLASHED_MIN_HEIGHT_SPACES = 3.8
 
 
+def _rest_is_arc_ink_margin(m: Dict[str, Any]) -> float:
+    return min(m.get("margin_gap", 0.0), m.get("margin_level", 0.0), m.get("margin_leaves", 0.0))
+
+
+def _rest_is_arc_ink(ev: Evidence, this_row, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.531 r3 (`OMR_REST_LINE_AND_SIDE`, OFF). STAGED ADJUDICATE. Refused `rest_is_arc_ink` where `rhythm.rest_is_arc_ink` finds the block's
+    ink running on into a tie's or slur's own ink; else None, with what the ink said kept in `detail["rest_is_arc_ink"]` (rule 8: never refused on a guess)."""
+    from .rhythm import rest_is_arc_ink
+    m = rest_is_arc_ink(ev, this_row)
+    if m is None:
+        return None
+    detail["rest_is_arc_ink"] = m
+    if not m.get("continues"):
+        return None
+    return _margins.attach(Ruling(value=True, reason="rest_is_arc_ink", used=(this_row.id,), detail=detail),
+                           margin=_rest_is_arc_ink_margin(m), axis="arc_piece_gap_level_leaves", unit="staff spaces inside the tightest cut",
+                           band=None, would_choose=("rest",))
+
+
 def _rest_on_a_slashed_stem_refusal(ev: Evidence, this_row,
                                     detail: Dict[str, Any]
                                     ) -> Optional[Ruling]:
@@ -2111,6 +2130,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_touches_two_staff_lines",
                                      "rest_off_center",
                                      "whole_rest_hangs", "whole_rest_ink_not_a_block", "claim_narrowed:arc",
+                                     "rest_is_arc_ink",       # ROADMAP 2.531 r3 (OMR_REST_LINE_AND_SIDE, OFF)
                                      "rest_outside_its_staff",
                                      "rest_overlaps_a_notehead",
                                      "rest_is_a_barline",
@@ -2282,6 +2302,12 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         slashed = _rest_on_a_slashed_stem_refusal(ev, box_row, detail)
         if slashed is not None:
             return slashed
+        # ROADMAP 2.531 r3 (flag OMR_REST_LINE_AND_SIDE, default OFF; Sean 2026-12-15, Litolff p11: "a part of a tie where it coincides with a staff
+        # line"): a rest is never a tie's or slur's ink. Where the block's ink runs on into the arc box's own ink, it is the place the arc crosses the
+        # line. A rest standing under or over an arc, with no arc ink leaving its ends at its height, is untouched.
+        arc_ink = _rest_is_arc_ink(ev, box_row, detail)
+        if arc_ink is not None:
+            return arc_ink
         two_lines = _rest_touches_two_staff_lines_refusal(ev, box_row, detail)
         if two_lines is not None:
             hangs = _whole_rest_hangs_narrowing(ev, box_row, two_lines, used, detail)
