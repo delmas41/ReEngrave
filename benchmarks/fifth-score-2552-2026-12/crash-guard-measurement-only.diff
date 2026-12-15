@@ -1,0 +1,16 @@
+diff --git a/tools/omr/staged/page_strokes.py b/tools/omr/staged/page_strokes.py
+index 25a7b9a90..2ed409246 100644
+--- a/tools/omr/staged/page_strokes.py
++++ b/tools/omr/staged/page_strokes.py
+@@ -116,7 +116,10 @@ class PageStaff:
+ 
+     def lines_at(self, x: float, y: Optional[float] = None) -> List[float]:
+         i = self.index_at(0.0 if y is None else float(y))
+-        return [v + self._ya[i] for v in self._ls[i].lines_at(x)]
++        ln = [v + self._ya[i] for v in self._ls[i].lines_at(x)]
++        if 0 < len(ln) < 5:   # LANE 2.552 MEASUREMENT GUARD (not a fix, never committed to tools/): a one-line (percussion) staff made every caller index ln[4] and crash the run
++            ln = (ln * 5)[:5]
++        return ln
+ 
+     def staff_at(self, y_page: float) -> Any:
+         return self._staves[self.index_at(y_page * self.scale)]
