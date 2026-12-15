@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.551 LANDED: a staff we hold out is written as unread, never dropped
+
+Where we cannot say which part a staff is, the parts that have no staff of their own on that system now get those bars marked unread (red bracket, the word unread, no rest). Never a whole rest that means silence, never invented, never left off the bar count; the held staff's own notes go to no part and are counted. A tacet bar with no meter read is also written unread, so every named part has the movement's bar count. `OMR_HELD_OUT_IS_MARKED` is ON (unset = ON, set it to 0 to disable); STAGED EXPORT, with the LilyPond twin. Cause: EXPORT treated every gap in a part as tacet, a whole rest where it knew the meter and nothing where it did not. Measured by the lane (re-export off against on): notes written identical on four scores; Tchaikovsky movement 1 parts 159 x 17 (244 held + 468 meterless unread bars added; whole rests for an unnamed staff 84 -> 0), movement 2 41 x 17; Mozart, Litolff, Brahms byte-identical; bar_truth and judged right -> wrong 0; LilyPond compiles on all. NOT measured at this landing: no gather; the fast tier before this landing only (6 tests that pinned the old off behaviour were fixed); the 395-part Mozart file not engraved. check 246.
+
 ## 2026-12-15 -- ROADMAP 2.547: the range check and the part's name read the staff's PART
 
 Two of the three readers 2.547 built are now ON (`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, `OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`; set to 0 to turn off); the clef reader (`OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD`) stays OFF. STAGED, ADJUDICATE and EVALUATE. A notehead that its instrument cannot play is not written on that staff: it is held and counted, never moved to another staff. A staff with no printed name takes its part's name. Both only where the part rests on a printed name or a lineup carried from one.

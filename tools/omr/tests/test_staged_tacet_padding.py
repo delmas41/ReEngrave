@@ -23,6 +23,13 @@ import unittest
 
 from tools.omr.staged import export as SX
 from tools.omr.staged.record import Q
+import os as _os2551
+from unittest import mock as _mock2551
+
+#: ROADMAP 2.551 turned `OMR_HELD_OUT_IS_MARKED` ON: these tests pin the behaviour with the flag turned off (a tacet bar with no meter is
+#: refused, not written unread).
+_pin_2551 = _mock2551.patch.dict(_os2551.environ, {"OMR_HELD_OUT_IS_MARKED": "0"})
+
 
 
 M24 = {"numerator": 2, "denominator": 4}
@@ -191,6 +198,7 @@ class TestATacetSpanIsPadded(unittest.TestCase):
 
 
 class TestWhereTheLengthIsUnknownItIsRefused(unittest.TestCase):
+    @_pin_2551
     def test_no_meter_means_NO_padded_bar(self):
         """⚠️⚠️ THE REFUSAL. `_measure_rest_beats(None)` is 4.0 — a whole
         rest — and on a 2/4 document that is twice the bar. A tacet bar does
@@ -209,6 +217,7 @@ class TestWhereTheLengthIsUnknownItIsRefused(unittest.TestCase):
         self.assertEqual(rep_off["tacet_padding"]["bars_padded"], 0)
         self.assertEqual(rep_on["tacet_padding"]["bars_padded"], 3)
 
+    @_pin_2551
     def test_it_pads_the_bars_it_CAN_and_counts_the_rest(self):
         """A meter on one system and not another: per-bar, not all-or-none."""
         xml, rep = SX.to_musicxml(_page(
@@ -219,6 +228,7 @@ class TestWhereTheLengthIsUnknownItIsRefused(unittest.TestCase):
             rep["tacet_padding"]["bars_not_padded_without_meter"], 2)
         self.assertEqual(_numbers(xml)["P2"], [1, 2, 3, 6, 7])
 
+    @_pin_2551
     def test_the_refusal_INVENTS_NO_BAR_and_the_4_0_fallback_is_not_ours(self):
         """⚠️ THE DISTINCTION THIS WHOLE JOB TURNS ON, asserted rather than
         argued. With no meter, P2's OWN eventless bars 4 and 5 still come out
