@@ -1166,6 +1166,56 @@ def _insert_transpose(attrs_xml: str, indent: str) -> str:
     return attrs_xml + "\n" + block.rstrip("\n")
 
 
+#: ROADMAP 2.527: the part join survives one short system (default OFF; 1/true/yes/on turns it on).
+JOIN_BY_FIRST_LINEUP_ENV = "OMR_JOIN_BY_FIRST_LINEUP"
+
+
+def join_by_first_lineup_enabled() -> bool:
+    """`OMR_JOIN_BY_FIRST_LINEUP` -- default OFF (allow-list: 1, true, yes, on)."""
+    return os.environ.get(JOIN_BY_FIRST_LINEUP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _first_lineup_join(rec: Record, runs: Dict[str, "StaffRun"]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.527. STAGED EXPORT. Where the record's join is the ORDINAL one (`adjudicate_part_partition`: `ordinal`, or
+    `deduced_anchor` because the slots are the positions) and the systems print DIFFERENT numbers of staves, the file used to fall
+    to one part per staff per system (Mozart 40, Baerenreiter: names printed on page 0 only, one system with a staff not found, 395
+    parts for 9). With the flag on, the join is made system by system by `identity.first_lineup_plan` from what the record already
+    decided per staff -- the decided `Q.SLOT_INDEX`, the own `Q.INSTRUMENT`, the clef READ off its mark (`scored`, never an inferred
+    or prior-only clef) and the `Q.STAFF_GROUP` bracket block. None (today's behaviour) with the flag off, where the record's join is
+    the slot join, where the counts agree, or where there is no lineup. Reads; decides nothing the plan does not."""
+    if not join_by_first_lineup_enabled():
+        return None
+    part = rec.value(Q.PART_PARTITION, "document") or {}
+    if part.get("join") == "slot":
+        return None
+    by_system: Dict[Tuple[int, int], List[StaffRun]] = collections.defaultdict(list)
+    for r in runs.values():
+        by_system[(r.page, r.system)].append(r)
+    if len({len(v) for v in by_system.values()}) < 2:
+        return None
+    from .adjudicators.identity import first_lineup_plan
+
+    def staff_row(r: StaffRun) -> Dict[str, Any]:
+        sv = rec.verdict(Q.SLOT_INDEX, r.key)
+        slot = sv["value"] if sv and sv["outcome"] == "decided" and isinstance(sv["value"], int) else None
+        iv = rec.value(Q.INSTRUMENT, r.key)
+        cv = rec.verdict(Q.CLEF, r.key)
+        clef = (cv["value"] if cv and cv["outcome"] == "decided" and cv.get("reason") == "scored"
+                and not (cv.get("detail") or {}).get("inferred") else None)
+        g = rec.value(Q.STAFF_GROUP, r.key)
+        return {"slot": slot, "slot_reason": sv.get("reason") if sv else None,
+                "name": iv.get("name") if isinstance(iv, dict) else None,
+                "clef": clef if isinstance(clef, str) else None, "group": g if isinstance(g, int) else None}
+
+    systems = []
+    for key in sorted(by_system):
+        staves = sorted(by_system[key], key=lambda r: r.staff)
+        if [r.staff for r in staves] != list(range(len(staves))):
+            return None             # a gap in the staff numbering: the record's own subjects disagree; nothing to join on
+        systems.append((key, [staff_row(r) for r in staves]))
+    return first_lineup_plan(systems)
+
+
 def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
                                Dict[str, int], Dict[str, int]]:
     """The staged record -> parts, each a list of staff-runs in reading order.
@@ -1250,6 +1300,12 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         for _k in runs:
             if not isinstance(rec.value(Q.SLOT_INDEX, _k), int):
                 held_out_runs.add(_k)
+    # ROADMAP 2.527 (flag OFF: None, nothing below changes): the join the record refused for want of equal counts, made system by system.
+    lineup_plan = _first_lineup_join(rec, runs)
+    if lineup_plan is not None:
+        held_out_runs.update(_staff_key(p, s, i) for (p, s), i in lineup_plan["held"])
+        # the held staves still say how many bars their system prints: the number line keeps a wholly held-out system
+        rec.__dict__["_first_lineup_held_runs"] = [runs[k] for k in sorted(held_out_runs) if k in runs]
     relocated_out: Dict[str, int] = {}
     divisi_out: Dict[str, int] = {}
     reinstated_out: Dict[str, Dict[str, int]] = {"seen": {},
@@ -1402,6 +1458,32 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
             parts.append(by_slot[slot])
         provenance_extra = {"slots": sorted(by_slot), "stranded": stranded,
                             "condensed_doubling": condensed_doubling}
+    elif lineup_plan is not None:
+        # ROADMAP 2.527: one part per slot of the first page's lineup, each system joined by `identity.first_lineup_plan`; a staff it
+        # held out is in `held_out_runs` (its notes counted `staff_not_identified`), and its part writes that system's bars UNREAD.
+        used = "first_lineup"
+        slot_runs: Dict[int, List[StaffRun]] = collections.defaultdict(list)
+        for s in systems:
+            for run in by_system[s]:
+                slot = lineup_plan["slot_of"].get((s, run.staff))
+                if slot is not None:
+                    slot_runs[slot].append(run)
+        held_places: Dict[int, List[str]] = {}
+        for slot in range(lineup_plan["lineup"]["size"]):
+            if not slot_runs.get(slot):
+                continue
+            here = {(r.page, r.system) for r in slot_runs[slot]}
+            held_places[len(parts)] = ["%d/%d" % k for k in systems if k not in here]
+            parts.append(slot_runs[slot])
+        sysrows = lineup_plan["systems"]
+        provenance_extra = {"first_lineup": {
+            "lineup": lineup_plan["lineup"],
+            "systems_joined_full": sum(1 for v in sysrows.values() if v["how"] == "full"),
+            "systems_joined_one_staff_left_out": {"%d/%d" % k: v for k, v in sysrows.items() if v["how"] == "one_staff_left_out"},
+            "systems_held_out": {"%d/%d" % k: v for k, v in sysrows.items() if v["how"] == "held_out"},
+            "staves_held_out_on_full_systems": {"%d/%d/%d" % (k[0], k[1], i): why for k, v in sysrows.items()
+                                                if v["how"] == "full" for i, why in v["held_staves"].items()},
+            "held_places": {str(i): v for i, v in held_places.items() if v}}}
     else:
         # ⚠️ THE FRAGMENT FALLBACK IS THE LEGACY BEHAVIOUR AND IS KEPT.
         # One part per system-staff. It pairs with nothing in a reference and
@@ -6238,7 +6320,8 @@ def _events_flag_on(cell: Optional[Cell]) -> List[Dict[str, Any]]:
 
 
 def _document_bar_offsets(
-        parts: Sequence[Sequence[StaffRun]]
+        parts: Sequence[Sequence[StaffRun]],
+        held_runs: Sequence[StaffRun] = ()
 ) -> Tuple[Optional[Dict[Tuple[int, int], int]], Dict[str, Any]]:
     """Where in the DOCUMENT's bar sequence each printed system begins.
 
@@ -6312,6 +6395,16 @@ def _document_bar_offsets(
         for key, n in sorted(seen.items()):
             if n > 1:
                 collisions.append(f"{key[0]}/{key[1]}")
+    # ROADMAP 2.527: a system the join held out WHOLE is still in the file (its bars unread in every part), so its held staves vote
+    # its length -- only where no part holds a run there (empty with the flag off).
+    covered = set(votes)
+    for run in held_runs:
+        key = (run.page, run.system)
+        if key in covered:
+            continue
+        tally = votes.setdefault(key, collections.Counter())
+        if run.n_measures_decided:
+            tally[int(run.n_measures)] += 1
 
     rows: List[Dict[str, Any]] = []
     undetermined: List[Dict[str, Any]] = []
@@ -6619,7 +6712,8 @@ def _tacet_walk(
 def _tacet_report(parts: Sequence[Sequence[StaffRun]],
                   offsets: Optional[Dict[Tuple[int, int], int]],
                   spans: Optional[Sequence[Tuple[Tuple[int, int], int]]],
-                  counters: Dict[str, int]) -> Dict[str, Any]:
+                  counters: Dict[str, int],
+                  held_by_part: Optional[Dict[int, set]] = None) -> Dict[str, Any]:
     """What the padding reached, what it wrote, and what it refused.
 
     ⚠️ IT IS A PARTITION AND IT IS ASSERTED, not three numbers side by side:
@@ -6633,6 +6727,7 @@ def _tacet_report(parts: Sequence[Sequence[StaffRun]],
     if spans is not None:
         for pi, part in enumerate(parts):
             here = {(r.page, r.system) for r in part}
+            here |= (held_by_part or {}).get(pi, set())        # ROADMAP 2.527: a held-out system is unread, not tacet
             missing = [(k, n) for k, n in spans if k not in here]
             total += sum(n for _k, n in missing)
             if missing:
@@ -6746,6 +6841,43 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
     return first, declared
 
 
+def _held_out_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
+                   offsets: Dict[Tuple[int, int], int],
+                   meters: Dict[Tuple[int, int], Any],
+                   in_force: Optional[Dict[str, Any]],
+                   divisions: int, counters: Dict[str, int], first: bool,
+                   plan: Optional["_EndingPlan"] = None
+                   ) -> Tuple[bool, Optional[Dict[str, Any]]]:
+    """ROADMAP 2.527: the bars of a system where the first-lineup join HELD this part's staff out. The page prints them for this part
+    and we could not say which printed staff is this part's, so each is written as an UNREAD bar (red, `_marked_empty_measure`, as an
+    eventless bar we read nothing in is) -- never as a tacet rest, which would assert silence. Sized as the eventless branch sizes an
+    unread bar: the system's own meter, else the meter in force in the file (`in_force`), else no `measure="yes"`. Counted
+    `bars_unread_held_out_system`. Returns `(the new first, the meter this span DECLARED)`, as `_pad_tacet_span` does."""
+    base = offsets.get(sys_key)
+    sys_meter = meters.get(sys_key)
+    plan = plan or _EndingPlan()
+    declared: Optional[Dict[str, Any]] = None
+    if base is None:
+        counters["bars_unread_held_out_system_without_a_number"] += sys_bars
+        return first, None
+    for i in range(sys_bars):
+        meter = _meter_dict(meter_at(sys_meter, i))
+        lines.append(f'    <measure number="{plan.number(sys_key, i, base)}">')
+        if first:
+            lines.append(_legacy._mxl_attributes_block(
+                None, None, meter, divisions, "      ", include_divisions=True))
+            first = False
+            declared = meter
+        _left, _right = plan.barlines(sys_key, i)
+        lines.extend(_left)
+        lines.extend(_marked_empty_measure(UNREAD_BAR_MARK_REASON_UNREAD, meter or in_force or declared, divisions, None,
+                                           "      ", counters=counters))
+        lines.extend(_right)
+        lines.append("    </measure>")
+        counters["bars_unread_held_out_system"] += 1
+    return first, declared
+
+
 def _reinstated_ledger(reinstated: Dict[str, Dict[str, int]]
                        ) -> Dict[str, Any]:
     """ROADMAP 2.122. Refused boxes that were READ AS A REST anyway.
@@ -6792,7 +6924,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
               unread_bars: Optional[List[Dict[str, Any]]] = None,
               doubled_held_bars: Optional[List[Dict[str, Any]]] = None,
               red_bars: Optional[List[Dict[str, Any]]] = None,
-              dropped_head_bars: Optional[List[Dict[str, Any]]] = None
+              dropped_head_bars: Optional[List[Dict[str, Any]]] = None,
+              held_systems: Optional[set] = None
               ) -> str:
     """One `<part>`: every measure of every system this part appears on.
 
@@ -6894,6 +7027,16 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
     in_force: Optional[Dict[str, Any]] = None
     emitted = 0                      # `<measure>` elements so far (2.123)
     for sys_key, maybe_run, sys_bars in _tacet_walk(part, offsets, spans):
+        if maybe_run is None and held_systems and sys_key in held_systems:
+            # ROADMAP 2.527: the join HELD this part's staff out here -- the page prints it and we could not say which staff it is,
+            # so its bars are written UNREAD (red), never padded as a tacet (silence would be a guess).
+            _n0 = len(lines)
+            first, _declared = _held_out_span(lines, sys_key, sys_bars, offsets or {}, meters or {}, in_force,
+                                              divisions, counters, first, plan)
+            emitted += sum(1 for _l in lines[_n0:] if _l.startswith("    <measure number="))
+            if _declared is not None:
+                in_force = _declared
+            continue
         if maybe_run is None:
             _n0 = len(lines)
             first, _declared = _pad_tacet_span(
@@ -10418,7 +10561,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it
     # is a fact about a PART — and only the join says which runs are one part.
-    offsets, numbering = _document_bar_offsets(parts)
+    offsets, numbering = _document_bar_offsets(parts, rec.__dict__.get("_first_lineup_held_runs") or ())
     # ⚠️ ROADMAP 2.13, RIGHT BESIDE THE NUMBERING IT CHECKS -- see that
     # function's own docstring for why this stays a report and never feeds
     # back into `offsets`/`numbering` itself.
@@ -10454,6 +10597,10 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # runs had no `Q.SLOT_INDEX` and a second derivation here would be a
     # fifth copy of a rule this session spent the day deleting copies of.
     unnamed_parts = set(provenance.get("unidentified_parts") or ())
+    # ROADMAP 2.527: per part, the systems the first-lineup join held its staff out of (absent with the flag off)
+    held_by_part: Dict[int, set] = {
+        int(i): {tuple(int(x) for x in k.split("/")) for k in ks}
+        for i, ks in ((provenance.get("first_lineup") or {}).get("held_places") or {}).items()}
     counters["tacet_bars_padded"] += 0
     counters["tacet_bars_not_padded_without_meter"] += 0
     # ⚠️ WRITTEN EVEN WHEN ZERO, same reason as the two above: a document
@@ -10494,7 +10641,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
                                    unread_bars=unread_bars,
                                    doubled_held_bars=doubled_held_bars,
                                    red_bars=red_bars,
-                                   dropped_head_bars=dropped_head_bars))
+                                   dropped_head_bars=dropped_head_bars,
+                                   held_systems=held_by_part.get(i)))
 
     # ⚠️ WRITTEN EVEN WHEN ZERO, the `empty_bars_padded_without_meter` lesson
     # again: on a document where every bar adds up, *"we held out none"* must
@@ -10538,7 +10686,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # is bars this file still does not hold — which is a METER shortfall, not
     # a padding one, and the report must say so or the next reader will come
     # back to this function.
-    report["tacet_padding"] = _tacet_report(parts, offsets, spans, counters)
+    report["tacet_padding"] = _tacet_report(parts, offsets, spans, counters, held_by_part)
     # ⚠️ A NOTE THE RECORD HOLDS AND THE FILE DOES NOT. Reported beside the
     # families for the same reason: a shortfall that is not counted is
     # indistinguishable from ink that was never read.
@@ -10727,8 +10875,11 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag off)
+        _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
     _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"]
-                     + _ubm["held_out_unread_mark"] + _ubm["partial"])
+                     + _ubm["held_out_unread_mark"] + _ubm["partial"]
+                     + _ubm.get("held_out_system", 0))
     if _ubm["written"] != _ubm_expected:
         raise Unbalanced(
             "unread-bar marks written (%d) do not equal unread (%d) + "
