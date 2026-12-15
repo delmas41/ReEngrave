@@ -12,5 +12,7 @@ def stats(tag,mv,lo=142,hi=145):
     print(tag,"mvt",mv,"| parts in file",len(re.findall("<score-part ",x)),"| parts on pp%d-%d"%(lo,hi),len(parts),"named",len(named),
           "| hosts",len(hosts),"notes(non-rest)",len(notes),"rests",len(hosts)-len(notes),"| notes_not_written pp: staff_not_identified",sni,"all reasons",tot,
           "| held_out_staves(file)",r["part_join"]["held_out_staves"],"| <time> in file",x.count("<time"),"| meters_not_read",str(r["meters_not_read"])[:200], "| part_names sample",[pn.get(p) for p in parts[:4]])
-stats("off",2); stats("on",1)
-stats("off",1,136,141)
+
+
+for t in ("off","on"):
+    stats(t,2); stats(t,1,136,141)
