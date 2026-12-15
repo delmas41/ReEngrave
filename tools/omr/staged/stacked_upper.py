@@ -9,20 +9,25 @@ stands about a third of a step high on every stack (written right -0.17 steps, n
 black stacks +0.02, n 36: they are not boxed this way). Sean (2026-12-14): "Is it possible that the ink in between the two heads needs to be
 shared? And because one is claiming it, the other one looks strange?"
 
-THE RULE (rounds 2-3), as a musician would say it: two hollow heads stacked on one stem are printed touching and are ONE printed shape. The upper
-head's box is cut short and sits HIGH; the head's own ink says where it is, and it can only say LOWER, by one step. Two measures of the ink: where
-the head's TOP is (a head is `HEAD_HALF_HEIGHT` half-spaces from top to centre; a line a head rests against from below is not its top, a rim
-standing out over a line is) and, where the boxes do not touch, the middle of the whole head down to the head below (round 1). Both put the head
-on that step: written plain; one does: blue, both steps. Two heads that are NOT one piece of ink (paper between them) are two heads: the upper
-head's own ink top is read alone (one measure: blue). NEVER higher than the box; never more than one step; never as low as the head below; never for
-a black head below; never over a row the line cut, the hole reader or the ink extent placed; never outside the staff; the lower head is not moved.
+THE RULE (round 2, as kept), as a musician would say it: two hollow heads stacked on one stem are printed touching and are ONE printed shape. The
+upper head's box is cut short and sits HIGH; the head's own ink says where it is, and it can only say LOWER, by one step. Two measures of the
+ink: where the head's TOP is (a head is `HEAD_HALF_HEIGHT` half-spaces from top to centre) and, where the boxes do not touch, the middle of the
+whole head down to the head below (round 1). Both put the head on that step: written plain; one does: blue, both steps. NEVER across white paper
+(two heads that are not one piece of ink are not read: a fifth with a bare staff line across the gap); never higher than the box; never more than
+one step; never as low as the head below; never for a black head below; never over a row the line cut, the hole reader or the ink extent placed;
+never outside the staff; the lower head is not moved.
+
+WITHDRAWN IN ROUND 3 (checks of 2026-12-14, a seeded look at the whole-movement movers on the print): (a) reading the head's top past a staff
+or ledger line it rests against, and (b) reading the upper head alone where the two heads are not one piece of ink. On Brahms (where the stacked
+fault was never shown) they moved 14 heads, 8 of the 8 judged by the lane's own look wrong (a head's box already right moved a step, or a stem-top
+clot read as a head); on Litolff they reached Clarinets p2 48 and Bassoons p3 52 and moved stem-top clots and right heads elsewhere. Not built.
 
 What this module does: only the ink question. The position, the hole and the blue guess are `gather_notehead_positions`' and
 `consequences.restate_pitch`'s.
 
 CONVENTION ASSUMED: a hollow head's printed height is the distance from its top to the top of the head below where the two meet; its place is
 the middle of that. WHAT WOULD FALSIFY IT: Sean's bars where a moved head was right at its box centre (measured on Litolff p2 + p3: none of 75).
-NOT CONFIRMED: measured on one plate; the ink top and the middle are two measures of ONE ink (and the hole is read from the same box): agreement is one witness, not two.
+NOT CONFIRMED: measured on one plate; a fourth or a fifth whose heads are separated by paper is refused by the white-paper test, not by an interval.
 """
 import os
 from typing import Any, Dict, Sequence
@@ -42,8 +47,6 @@ ROW_RUN_SHARE = 0.33
 HEAD_HALF_HEIGHT = 1.5
 #: the vertical run (staff spaces) that is a stem, not a head: those columns are left out of the pair's ink
 STEM_RUN_SPACES = 3.2
-RIM_MAX_SPACES = 1.2  # ours: ...and no wider than a head (a line's edge row, beside the stem columns, is wider)
-RIM_SPACES = 0.4  # ours: a head's rim standing out over a line is at least this wide (a stem's flare, beside the stem columns, is narrower)
 #: only this many half-spaces: the ink never moves a head by more than one step
 #: the stack is HOLLOW heads: the white in the middle of the head below (its box is whole, so its middle is the head's) is at least this share
 #: of that middle window. Measured on Litolff p2 + p3: 58 half-note lower heads 0.00-0.72 (98% above 0.1), 55 quarter / eighth lower heads 0.00 exactly.
@@ -139,30 +142,6 @@ def whole_head_middle(page_binary: Any, upper_box: Sequence[float], lower_box: S
     return out
 
 
-def _top_of(mask: Any, rows: Any, line: Any, sub: Any, stem_cols: Any, sp: float) -> float:
-    """The row (in the window) of the top of a head's ink. Where the topmost ink meets a staff or ledger line, the line has taken the head's rim and the
-    head's top is either at the line's TOP (the rim stands out over the line: ink above it that is not the stem) or at its LOWER edge (the head rests
-    against the line from below, nothing of it above: round 3, Clarinets p2 48). The ink above the line says which; the stem's flare is not a rim and
-    a line's own edge row is not a rim (it is as wide as the line)."""
-    import numpy as np
-    top_row = int(rows.min())
-    for r in range(top_row, min(top_row + 5, len(line))):
-        if line[r]:
-            band_top = r
-            band_end = r
-            while band_end + 1 < len(line) and line[band_end + 1]:
-                band_end += 1
-            a0 = max(0, band_top - 4)
-            above = sub[a0:band_top + 1].copy()
-            above[:, stem_cols] = False
-            wide = above.sum(axis=1)
-            rim = np.where((wide >= RIM_SPACES * sp) & (wide <= RIM_MAX_SPACES * sp))[0]
-            if len(rim):
-                return a0 + int(rim.min())
-            return band_end + 1
-    return top_row
-
-
 def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], space_px: float) -> Dict[str, Any]:
     """ROUND 2. The pair's ink: the connected ink under the two boxes, staff and ledger lines left out (bare line runs, `head_oval._kept_rows`), the
     stem left out (a column with a run of ink longer than `STEM_RUN_SPACES`, measured well past the pair), grown to its own edges; INK decides, not the
@@ -188,7 +167,6 @@ def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequen
         ys = HO._kept_rows(sub[:, c], line)
         if len(ys):
             kept[ys, c] = True
-    stem_cols: list = []
     for c in range(kept.shape[1]):
         run = best = 0
         for v in kept[:, c]:
@@ -196,7 +174,6 @@ def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequen
             best = max(best, run)
         if best > STEM_RUN_SPACES * sp:
             kept[:, c] = False
-            stem_cols.append(c)
     ya = max(0, int(min(ub[1], lb[1]) - 0.8 * sp) - y0)
     yb = max(0, int(max(ub[3], lb[3]) + 0.8 * sp) - y0)
     kept[:ya] = False
@@ -211,20 +188,17 @@ def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequen
         seeds.append(set(int(v) for v in np.unique(win)) - {0})
     both = seeds[0] & seeds[1]
     if not both:
-        # two heads that are not one piece of ink (paper between them, however the line or stem runs): the UPPER head's own ink is still a head
-        # on its own, measured the same way
-        if not seeds[0]:
-            return out
-        mask = np.isin(lab, list(seeds[0]))
-        rows = np.where(mask.any(axis=1))[0]
-        out.update(top=_top_of(mask, rows, line, sub, stem_cols, sp), bottom=float(rows.max() + y0 + 1), own_only=True)
-        out["top"] += y0
         return out
     # the pair's ink: every piece the two heads' centres sit in (taking the stem out can split a head's own rim from the rest of it), joined only
     # where ONE piece touches both heads
     mask = np.isin(lab, list(seeds[0] | seeds[1]))
     rows = np.where(mask.any(axis=1))[0]
-    top_row = _top_of(mask, rows, line, sub, stem_cols, sp)
+    top_row = int(rows.min())
+    # a head that TOUCHES a ledger or staff line lost its rim with the bare line: the head's ink begins at the top of the line it is joined to.
+    # Walk up through line rows only, while the raw ink is continuous with the head's top (never into paper, never past a line's own rows).
+    cols = np.where(mask[top_row])[0]
+    while top_row > 0 and line[top_row - 1] and sub[top_row - 1, cols].any():
+        top_row -= 1
     out.update(top=float(top_row + y0), bottom=float(rows.max() + y0 + 1), joined=True)
     return out
 
@@ -259,9 +233,5 @@ def read_pair(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[
         return {"why": r1["why"], "middle": None, "top": None}
     pi = pair_ink_top(page_binary, upper_box, lower_box, space_px)
     if not pi["joined"]:
-        # ROUND 3: two heads that are not one piece of ink are two heads: the upper head's OWN ink top is still its ink top (one measure, so
-        # never plain); the whole-head middle is the pair's, and is not asked
-        if pi.get("top") is None:
-            return {"why": "not_joined", "middle": None, "top": None}
-        return {"why": None, "middle": None, "top": pi["top"], "own_only": True}
+        return {"why": "not_joined", "middle": None, "top": None}
     return {"why": None, "middle": r1["middle"], "top": pi["top"], "middle_why": r1["why"]}
