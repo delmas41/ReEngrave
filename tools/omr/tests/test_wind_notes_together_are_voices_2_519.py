@@ -107,3 +107,32 @@ def test_off_by_default(monkeypatch):
     assert not E.wind_notes_together_are_voices_enabled()
     dets = [_head(300, 300, "glyph/1/0/0/1/0"), _head(300, 420, "glyph/1/0/0/1/1")]
     assert len(E._group_chords(dets)) == 1                  # untagged: one chord, as today
+
+
+def test_litolff_clarinets_53_head_without_a_stem_and_a_different_value_is_left_as_today(monkeypatch):
+    # Litolff p3 0/2/4: upper head 4 read black quarter G5 with no stem joined (truth F5 half, slur end merged into it); lower head 6 a half on stem 083862.
+    monkeypatch.setenv(E.WIND_VOICES_ENV, "1")
+    up = _head(1188, 713, "glyph/3/0/2/4/4", dur=1.0, stem="down")
+    up["stem_id"] = None
+    low = _head(1190, 754, "glyph/3/0/2/4/6", dur=2.0, stem="down")
+    run = _run("Clarinets", [up, low])
+    stats = {}
+    E._tag_wind_voice_cells({"a": run}, _Rec(), stats)
+    assert not _tagged(run)          # as 2.375 already holds the stemless head (or the tag step leaves the bar), it is never two voices
+
+
+def test_two_heads_of_one_stem_with_different_values_are_left_as_today(monkeypatch):
+    monkeypatch.setenv(E.WIND_VOICES_ENV, "1")
+    a = _head(300, 300, "glyph/1/0/0/1/0", dur=1.0)
+    b = _head(300, 420, "glyph/1/0/0/1/1", dur=2.0)
+    b["stem_id"] = a["stem_id"]
+    run = _run("Flute", [a, b])
+    E._tag_wind_voice_cells({"a": run}, _Rec(), {})
+    assert not _tagged(run)
+
+
+def test_two_heads_on_two_stems_with_different_values_are_still_two_voices(monkeypatch):
+    monkeypatch.setenv(E.WIND_VOICES_ENV, "1")
+    run = _run("Flute", [_head(300, 300, "glyph/1/0/0/1/0", dur=1.0), _head(300, 420, "glyph/1/0/0/1/1", dur=2.0)])
+    E._tag_wind_voice_cells({"a": run}, _Rec(), {})
+    assert _tagged(run)

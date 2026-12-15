@@ -2684,6 +2684,18 @@ def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], st
             if foreign:
                 count("bar_left_a_head_is_another_staffs")
                 continue
+            doubtful = False
+            for c in multi:
+                heads = [h for e in c for h in e["noteheads"]]
+                if len({(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in heads}) < 2:
+                    continue
+                # two heads of one column whose written values DIFFER are two players only where each stands on its OWN stem (2.314 already parts those);
+                # a head with no stem joined is not known to be a second note and one stem has one value (2.375): the bar is left as today (held)
+                if any(not h.get("stem_id") for h in heads) or len({h.get("stem_id") for h in heads}) < 2:
+                    doubtful = True
+            if doubtful:
+                count("bar_left_values_differ_without_two_stems")
+                continue
             for d in cell.detections:
                 d["wind_split"] = True
             count("bar_tagged")
@@ -2752,6 +2764,18 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 return _bar_holds_out(events, streams, divs, in_force)
 
             on = held(True)
+            # a voice is written where the page puts it or not at all: the rule keeps a bar only where `_place_voices_in_time` placed both voices by
+            # their columns (Litolff p2 Flutes 18: placement refused, the lower voice was written from the bar's first beat, two beats early)
+            _ev = _events(cell)
+            _sp = _voice_split(rec, run, idx, _ev, [])
+            if on is None:
+                _sp = [[]]                 # both voices fill the bar: written in sequence they stand where the page puts them
+            elif _sp is not None:
+                _ev, _sp = _size_rest_alone_in_its_voice(rec, run, idx, _ev, _sp, in_force, collections.Counter(), divs)      # as the writer does
+            if on is not None and (_sp is None or _place_voices_in_time(_sp, in_force, divs, cell.unplaced, collections.Counter(), family=family) is None):
+                if _untag(cell, stats, "bar_untagged_voices_not_placeable_in_time"):
+                    back.add((run.key, idx))
+                    continue
             if on is None:
                 stats["wind_voices_bar_adds_up"] = stats.get("wind_voices_bar_adds_up", 0) + 1
             else:
@@ -4423,7 +4447,7 @@ def _anchored_slur_spans(rec: Record, measures, pools, spacings, tops, breaks, v
         if first is last:
             dropped["slur_anchors_one_note"] += 1
             continue
-        if _slur_voice(voice_of, first) != _slur_voice(voice_of, last):
+        if not _slur_in_one_voice(voice_of, first, last):
             dropped["slur_anchors_in_two_voices"] += 1
             continue
         if (id(first), id(last)) in have or (a, z) in seen_pairs:
@@ -4458,12 +4482,20 @@ def _drop_unison_same_pitch_slurs(spans: List[tuple], counters: Dict[str, int]) 
     return out
 
 
-def _slur_voice(voice_of: Dict[int, int], det: Any) -> int:
-    """The voice a slur end stands in. A note `voice_of` does not map (0: its bar was not split) is written `<voice>1` -- the ties already say so
-    (`_record_tie_spans`); with `OMR_WIND_NOTES_TOGETHER_ARE_VOICES` on a slur between such a note and the FIRST voice of a split bar is one voice too
-    (ROADMAP 2.519: flag off, the old 0-against-1 refusal is kept exactly)."""
-    v = voice_of.get(id(det), 0)
-    return (v or 1) if wind_notes_together_are_voices_enabled() else v
+def _slur_in_one_voice(voice_of: Dict[int, int], first: Any, last: Any) -> bool:
+    """Whether a slur's two ends stand in one voice. A note `voice_of` does not map (0: its bar was not split) is written `<voice>1`, as the ties say
+    (`_record_tie_spans`): with `OMR_WIND_NOTES_TOGETHER_ARE_VOICES` on, a slur between such a note and the FIRST voice of a bar THIS RULE split
+    (`wind_split`) is one voice. Only that: a bar another rule split (a unison pair, Litolff p2 Bassoons 48) keeps the refusal flag OFF writes
+    (ROADMAP 2.519 round 2)."""
+    a, b = voice_of.get(id(first), 0), voice_of.get(id(last), 0)
+    if a == b:
+        return True
+    if not wind_notes_together_are_voices_enabled():
+        return False
+    for mapped, other, d in ((a, b, first), (b, a, last)):
+        if mapped == 1 and other == 0 and d.get("wind_split"):
+            return True
+    return False
 
 
 def _page_bound_slur(kind_v: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -4531,7 +4563,7 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
             continue
         written.add(curve)
         (sm, first), (tm, last) = index[start], index[stop]
-        if _slur_voice(voice_of, first) != _slur_voice(voice_of, last):
+        if not _slur_in_one_voice(voice_of, first, last):
             counters["slur_bound_ends_in_two_voices"] += 1
             written.discard(curve)                      # ROADMAP 2.389 (a): refused is NOT written -- counted not-in-file, with this reason beside it
             continue
@@ -4695,7 +4727,7 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
             counters["arc_across_systems_partner_page_not_in_record"] += 1
             return None, None
     first, last = index[a["head"]][1], index[b["head"]][1]
-    if first is last or _slur_voice(voice_of, first) != _slur_voice(voice_of, last):
+    if first is last or not _slur_in_one_voice(voice_of, first, last):
         counters["arc_across_systems_two_voices"] += 1
         return None, None
     if id(first) in taken or id(last) in taken:
