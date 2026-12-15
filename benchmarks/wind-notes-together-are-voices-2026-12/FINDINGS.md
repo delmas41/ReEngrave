@@ -28,3 +28,34 @@ OFF check: whole-movement export byte-identical to before on both plates.
 
 ## Not run / open
 Fast tier; a valid judged right->wrong control; fresh-12 separator score. To meet right->wrong 0 on Brahms p1: keep a bar red when OFF is red and the sum fits only with a value that is a known upstream misread (not built); Litolff p3 Clarinets 52-54 need the bar-53 sum failure investigated.
+
+# Round 2 (branch lane-2.519, sha fe9ec5b2d; merged b3b27177e and origin/main first)
+
+## Cause / lesson
+Of the nine round-1 losses, seven were the rule's own and are gone; two are an upstream misread that no bar rule can see and stay. The rule's two faults: (1) it wrote a column of two heads whose written values DIFFER as two voices when one head had no stem joined (a stemless head is not known to be a second note; existing 2.375 holds it) or both sat on one stem (one stem has one value); (2) where the bar was red either way it kept the tag even when `_place_voices_in_time` refused, and the writer then wrote the lower voice in sequence from beat 0, two beats early (Litolff p2 Flutes 18). Lesson: "red either way" is not a licence to write; a voice is written only where the page places it.
+
+## The nine losses
+1-2. Brahms p1 Flute 9, extra Ab6 at beat 1 and value Ab6 0.5 (Sean 1): UPSTREAM, still there. Record (heads glyph/1/0/0/1/11 and /12): head 12 (left Ab6, print stem up beside the "p") has `head_stem` abstained "no_stem" yet a DECIDED duration 0.5 (reason head_and_marks, beam_levels 1): the flag that hangs on the right Ab6's stem (head 11, stem obs:047803) was bound to the stemless left head, and head 11 got 1.0 with beam_levels 0. Both DECIDED, values swapped. In ON the bar adds up honestly: voice 1 G5 e + Ab e + Ab q + B5 q = 48, voice 2 B4 e + the printed rests = 48; no rest or unison copy is supplied (voice 1 has no rests; voice 2 holds only printed rests). Sum is the same with the values swapped, so the red mark of OFF (chord fused, 88 long) goes. Goes to Sean as is: a flag bound to the wrong head.
+3. Litolff p3 Clarinets 53 pitch F5 -> G5 (blue), 4. value 2 -> 1 (blue), 5. its unwritten-now-wrong: head glyph/3/0/2/4/4 is a noteheadBlackInSpace, pitch G5, duration 1.0, `head_stem` abstained no_stem (hollow F5 half whose ink merges with the slur end; lower head 6 on stem obs:083862). OFF held it out (2.375 "a head whose stem is not known is held"), ON wrote it. First cause: the rule bypassed that hold. Fixed (values differ and a head has no stem, or one stem: bar left as today). Bar 53 now identical to OFF.
+6. Clarinets 52-54 tie Ab4 lost / 7. Ab4 -> A4 (bar 54, tie accidental carry lost) / 8. extra slur 52-53: consequences of the same bar 53 written as two voices (tie across voices refused, upper F5/G5 pairing turned into a slur). Gone with 3-5.
+9. Litolff p2 Flutes 18 D6 (pitch and value, 2 items): placement refused (bar short, 3 columns of a 4-eighth bar), writer sequenced voice 2 from beat 0 so D6 moved two beats early. Fixed: a red-either-way bar is kept only if `_place_voices_in_time` places it (otherwise `bar_untagged_voices_not_placeable_in_time`).
+New in round 2, now fixed: two hidden slurs (Litolff p2 Bassoons 48 and p3 Bassoons 49): my round-1 `_slur_voice` read an unmapped end as voice 1, which wrote a slur OFF refuses in a unison pair bar that this rule did not split. Now only an end in a bar THIS rule split (`_slur_in_one_voice`).
+Page owner: `Q.GLYPH_OWNER` decided-to-another-staff IS filed at export time and is used (`wind_voices_bar_left_a_head_is_another_staffs`; 0 such bars on the truth pages). Litolff shows almost no gain on its truth pages because they hold few multi-head wind columns that OFF read wrong (p2/p3 bars are mostly right already or red either way); 171 unknown-instrument bars are left out.
+
+## Code
+export.py: `_tag_wind_voice_cells` (values-differ-without-two-stems skip), `_decide_wind_voice_bars` (placement required where not already adding up), `_slur_voice` replaced by `_slur_in_one_voice` (3 call sites). Three controls added from real saved bars (Litolff Clarinets 53 shape, one stem two values, two stems two values): 11 tests pass.
+
+## Test line by line
+- Brahms p1 at least 15 to right: PASS (wrong->right 12: pitch 2, rest 2, extra 7, tie 1; unwritten->right 12: pitch 2, value 2, rest 4, tie 4; total 24).
+- Right->wrong 0 and unwritten->wrong 0 on three truth pages: FAIL by the two Flute 9 items (HIDDEN, upstream above). Litolff p2: 0. Litolff p3: 0. Brahms p1 unwritten->wrong 0.
+- Red bars not above OFF: PASS. Litolff 464 -> 462 (red->plain 2, plain->red 0); Brahms 492 -> 484 (red->plain 8, plain->red 0).
+- Changed bars: Litolff 896, Brahms 1192 (round 1: 1059/1322 then fewer: these are the bars the placement and value guards give back).
+- Slurs/ties: Litolff slurs 260 -> 262, ties 577 -> 581; Brahms slurs 998 -> 1008, ties 1791 -> 1812. Why they rose: heads that were fused into chords are now one head per voice, so fewer arcs are refused as "ends in two voices" (slur 70 -> 53, tie 53 -> 37 on Brahms) and ties/slurs bind to the right note. Six new slurs on the print: ~/Desktop/ReEngrave-manager-briefs/2026-12-14/2519-sheets/slurs6/ (sheet_1.png; each crop is the start bar plus the next cell): seen sheet 1 (Brahms three), arcs sit over the heads of the voice they join; I did not review the Litolff three beyond crop framing.
+- Seeded 12 (new seed 2519 on the final build): by OFF/ON bar dumps all 12 are two voices with values and printed rests kept (Horn 28, Bassoon 41, 65, 284, 356, Flute 134; Litolff Bassoon 119, Flute 229, Clarinet 248, 267, Trumpet 456, 498): 12 better by the ruling, 0 worse, judged from the dumps, not pitch truth; crops in seeded12/ show the whole bar but Litolff crops include neighbouring staves (frame is 1.5 x the cell box).
+- `judged score` reads the record, not the export: not counted.
+- Fast tier: see the line below.
+
+## Not run
+Judged right->wrong as an export control; the Litolff three of the six slurs looked at closely.
+- Fast tier (once, end to end, -n 2, at fe9ec5b2d): 13269 passed, 3 failed, 16 skipped, 6 xfailed. The 3 failures were the new flag's own bookkeeping (no row in docs/flags-2026-09.md, twice; docs/data-flow.md stale). Fixed in the final commit (rows added, `python3 -m tools.omr.staged.flow_map` rerun); the three files re-run green (26 + 14 tests pass). The full tier was not re-run after that docs-only commit.
+- Final branch sha: see `git rev-parse --short origin/lane-2.519` (docs commit on top of fe9ec5b2d).
