@@ -227,7 +227,7 @@ class TestExportWritesTwoNotes(unittest.TestCase):
         det = _det()
         export_unison.split(_Rec(_decided()), "g", det)
         cell = SimpleNamespace(detections=[det])
-        runs = {"k": SimpleNamespace(cells={0: cell})}
+        runs = {"k": SimpleNamespace(name=None, cells={0: cell})}
         self.assertEqual(export_unison.expand(runs), 1)
         self.assertEqual(len(cell.detections), 2)
         if not directions_kept:                 # `_settle_divisi_pairs` left the bar fused
@@ -270,7 +270,7 @@ class TestARedUnisonBarKeepsBothVoices(unittest.TestCase):
                     "stem_direction": direction, **({"unison_twin": True} if twin else {})}
         dets = [det("g1", 0, "C4", 0.5, "up"), det("g1", 0, "C4", 0.25, "down", True),
                 det("g2", 100, "D4", 1.0, other_direction)]
-        return {"k": SimpleNamespace(cells={0: SimpleNamespace(detections=dets)})}
+        return {"k": SimpleNamespace(name=None, cells={0: SimpleNamespace(detections=dets)})}
 
     def test_unequal_streams_are_kept_as_two_voices_when_red_bars_are_on(self):
         from tools.omr.staged import export as E
