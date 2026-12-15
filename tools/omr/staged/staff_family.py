@@ -124,6 +124,138 @@ def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
+#: ROADMAP 2.547: the readers 2.530 left on a staff's own printed name may ask the staff's PART, each behind its OWN flag (all default OFF; each
+#: also needs `OMR_ONE_READER_OF_THE_PART`, the part itself), and only a part resting on a printed name or a lineup carried from one.
+RANGE_HELD_ENV = "OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD"
+NAME_FROM_PART_ENV = "OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME"
+CLEF_HELD_ENV = "OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD"
+#: The `Q.SLOT_INDEX` reasons of a staff whose PART rests on a printed name or on a lineup carried from one: its own name read in the margin or a
+#: crook (`named`, `paired_by_name`, `paired_by_crook`, `paired_by_bare_crook`), or its position on a system as wide as the lineup whose staves
+#: the first page named (`full_lineup`: "a system can omit a tacet part, never invent one", identity.py). NOT `family_block`,
+#: `forced_by_constraints` or a condensed-staff rule: those place a staff by the system's count and the position of its family block (2.541).
+SLOT_REASONS_A_NAME_BACKS = frozenset(("named", "full_lineup", "paired_by_name", "paired_by_crook", "paired_by_bare_crook"))
+
+
+def _flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on") and one_reader_enabled()
+
+
+def range_held_enabled() -> bool:
+    """`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a NOTEHEAD that the written range of the
+    instrument its staff's part names calls impossible makes the owner contest abstain (`ownership._part_range`)."""
+    return _flag(RANGE_HELD_ENV)
+
+
+def name_from_part_enabled() -> bool:
+    """`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a staff whose own name is unread gets
+    `<part-name>` from its part (`consequences.name_part`)."""
+    return _flag(NAME_FROM_PART_ENV)
+
+
+def clef_held_enabled() -> bool:
+    """`OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a clef read outside the clefs its instrument
+    prints at the start of a line is held out (`clef._held_by_instrument`)."""
+    return _flag(CLEF_HELD_ENV)
+
+
+def name_backed(part: Dict[str, Any], slot_reason: Optional[str]) -> Dict[str, Any]:
+    """`part` (a `part_of` answer) as the three readers may use it: the part's NAME, only where it came from the staff's part (never its own
+    name: that reader already has it), the clef agrees, and the staff's own slot rests on a printed name or a lineup carried from one
+    (`SLOT_REASONS_A_NAME_BACKS`). Otherwise the same dict with `name` None and `why` saying which never applied."""
+    if part.get("source") != SOURCE_SAME_PART or not part.get("name"):
+        return dict(part, name=None, why=part.get("why") or "no_part_name")
+    if slot_reason not in SLOT_REASONS_A_NAME_BACKS:
+        return dict(part, name=None, why="slot_decided_by_count_or_position", slot_reason=slot_reason)
+    return dict(part, slot_reason=slot_reason)
+
+
+def name_backed_part_on_evidence(ev: Any, staff: Any) -> Dict[str, Any]:
+    """The name-backed part of ONE staff, read through an `Evidence` that wants `Q.INSTRUMENT`, `Q.SLOT_INDEX` and `Q.CLEF` (ADJUDICATE). The
+    staff's own name never reaches here as an answer (`source` is `own_name`, `name` None): the caller asks its own reading first."""
+    from .record import Q
+    own, clef, slot, mates = part_mates_on_evidence(ev, staff)
+    if own:
+        return dict(family=family_of_name(own), name=None, clef_agrees=True, source=SOURCE_OWN_NAME, why="has_its_own_name", via=[own])
+    part = part_of(own, clef, slot, mates)
+    sv = ev.verdict(Q.SLOT_INDEX, subject=staff)
+    return name_backed(part, getattr(sv, "reason", None))
+
+
+def name_backed_part_on_log(log: Any, staff: Any) -> Tuple[Dict[str, Any], List[str]]:
+    """EVALUATE's reading of the same (`family_on_log`'s sibling): the name-backed part of ONE staff from the live `record.Log`, and the ids of
+    the verdicts it read (a rule records them as its `basis`)."""
+    from .record import Kind, Q, Scope
+    used: List[str] = []
+
+    def standing(q, sub):
+        v = log.verdict(q, sub)
+        if v is not None:
+            used.append(v.id)
+        return v
+    own = _name_of(standing(Q.INSTRUMENT, staff))
+    if own:
+        return dict(family=family_of_name(own), name=None, clef_agrees=True, source=SOURCE_OWN_NAME, why="has_its_own_name", via=[own]), used
+    sv = standing(Q.SLOT_INDEX, staff)
+    slot = _int_value(sv)
+    clef = _str_value(standing(Q.CLEF, staff))
+    mates = []
+    if slot is not None:
+        for v in log.verdicts(Q.SLOT_INDEX, staff.at(Kind.DOCUMENT), scope=Scope.SELF_AND_DESCENDANTS):
+            if v.subject == staff or _int_value(log.verdict(Q.SLOT_INDEX, v.subject)) != slot:
+                continue
+            iv = log.verdict(Q.INSTRUMENT, v.subject)
+            n = _name_of(iv)
+            if n:
+                used.append(v.id)
+                used.append(iv.id)
+                cv = log.verdict(Q.CLEF, v.subject)
+                mates.append((v.subject.to_key(), n, _str_value(cv)))
+    return name_backed(part_of(None, clef, slot, mates), getattr(sv, "reason", None)), used
+
+
+#: ROADMAP 2.547 / 2.548: the clefs an instrument prints at the START of a line. CONVENTION ASSUMED: this table is OURS (from `instruments.py`
+#: default_clef, the 2.548 report and Sean 2026-12-15 on the cello: bass, tenor or treble); only the cello's and the string line-start pattern were
+#: put to him. WHAT WOULD FALSIFY IT: a score printing a line start outside its row (a bass-clef trumpet, a treble timpani, a tenor horn) with the
+#: clef right on the print -- the rule would send that right clef to abstain. NOT CONFIRMED instrument by instrument. An instrument not listed has no
+#: set and is never contradicted.
+CLEFS_AT_A_LINE_START = {
+    "Piccolo": ("treble",), "Flute": ("treble",), "Oboe": ("treble",), "English horn": ("treble",), "Clarinet": ("treble",),
+    "Trumpet": ("treble",), "Violin": ("treble",), "Bass clarinet": ("treble", "bass"), "Bassoon": ("bass", "tenor"),
+    "Contrabassoon": ("bass",), "Tuba": ("bass",), "Timpani": ("bass",), "Contrabass": ("bass",), "Horn": ("treble", "bass"),
+    "Trombone": ("alto", "tenor", "bass"), "Viola": ("alto", "treble"), "Cello": ("bass", "tenor", "treble"),
+    "Harp": ("treble", "bass"), "Piano": ("treble", "bass"),
+}
+
+
+def clef_set_of(name: Optional[str]) -> Optional[Tuple[str, ...]]:
+    from tools.omr import instruments as _I
+    inst = _I.instrument_named(name) if isinstance(name, str) else None
+    return CLEFS_AT_A_LINE_START.get(inst.name) if inst is not None else None
+
+
+def instrument_for_clef(ev: Any, staff: Any) -> Dict[str, Any]:
+    """ROADMAP 2.547: the instrument a CLEF may be held against, read through an `Evidence` that wants `Q.INSTRUMENT` and `Q.SLOT_INDEX`:
+    `{"name", "source", "slot_reason", "ids"}`; `name` None where there is none to ask. Only a staff's OWN printed name (`printed`) or the one name
+    every named staff of its DECIDED slot reads where the slot rests on a printed name or a lineup carried from one (`lineup`;
+    `SLOT_REASONS_A_NAME_BACKS`). The staff's own clef is NOT asked (it is the thing being decided): a part gives its name here whatever clef
+    the staff is read in, and the caller may only let it CONTRADICT. NEVER a part decided by count or position (`family_block`,
+    `forced_by_constraints`, a condensed rule), never mates that disagree, never percussion or an unknown kind."""
+    from .record import Q
+    own, _clef, slot, mates = part_mates_on_evidence(ev, staff, with_clef=False)
+    if own:
+        iv = ev.verdict(Q.INSTRUMENT, subject=staff)
+        return {"name": own, "source": "printed", "slot_reason": None, "ids": [getattr(iv, "id", None)]}
+    none = {"name": None, "source": None, "slot_reason": None, "ids": []}
+    sv = ev.verdict(Q.SLOT_INDEX, subject=staff)
+    reason = getattr(sv, "reason", None)
+    if slot is None or not mates or reason not in SLOT_REASONS_A_NAME_BACKS:
+        return dict(none, slot_reason=reason)
+    names = {n for _k, n, _c in mates}
+    if len(names) != 1 or family_of_name(next(iter(names))) not in KINDS_A_PART_GIVES:
+        return dict(none, slot_reason=reason)
+    return {"name": next(iter(names)), "source": "lineup", "slot_reason": reason, "ids": [getattr(sv, "id", None)]}
+
+
 def part_mates_from(instrument_of: Any, slot_of: Any, slots_in: Any, clef_of: Any, staff: Any) -> Tuple[Optional[str], Optional[str], Optional[int], List[Tuple[str, Optional[str], Optional[str]]]]:
     """ADJUDICATE's reading of a staff's part: `(own name, own clef, own decided slot, [(staff key, name, clef) of every OTHER named staff
     of that slot])`, for `part_of`. The caller hands in its own `Evidence` reads (so each decision's declared reads stay in its own body):
