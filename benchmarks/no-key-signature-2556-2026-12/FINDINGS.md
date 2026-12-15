@@ -27,7 +27,7 @@ The 40 wrong split four ways, by the reader and the pixels it took:
 Corroboration is circular: in 10 of the 32 `markers` wrongs the part check "agrees_with part_majority", and in 4 the template had said 0 (the
 right answer) and was outvoted by the marker run (Brahms p11).
 
-PROCESS LESSON. The 4.4 million detector boxes are fine; the failure is that a "key signature" has no definition in the decision. The
+PROCESS LESSON. The detector's boxes are not the fault; the failure is that a "key signature" has no definition in the decision. The
 locator measured `a key signature is printed hard against its clef (<= 2.0 spaces)`; the marker reader admits anything to about 14.5 spaces. The
 control below shows that one measurement separates the two populations, but it covers M1/M1b only; M2 and M3 need different edits (and M2's
 three Mahler rows belong to the naming lanes). A count taken from one score by eye (12) was low by 3.3x once the same look was extended to
@@ -40,7 +40,7 @@ position in the brass block where unnamed; I looked at all 43: ALL print no sign
 Brahms (168 by record name; looked at the 7 decided non-zero and 3 samples). The cap of 60 was filled by taking EVERY staff the record
 decided non-zero or abstained on (45) plus 15 zero-decided ones, spread evenly (5 Mahler, 3 Tchaik, 3 Brahms, 3 Mozart, 3 Beethoven). The 17 right
 are therefore a sample and say nothing about the rate of right zeros; the non-zero decisions are complete for these three scores (Mahler 16 + 1
-abstained of 43 = 37% of its brass/timpani staves; Tchaikovsky 17 + 2 of 29; Brahms 7 of 168). Mozart (all horns, 53 of 55 decided 0, 2
+abstained of 43 = 37% of its brass/timpani staves; Tchaikovsky 17 + 2 of 29; Brahms 7 of 168). Mozart (horn staves 3 and 4 of 44 systems: 86 decided 0, 2
 abstained) and Beethoven (78 brass staves, all decided 0) have no wrong decision. Print vs record: Tchaik 7 zero-decided staves looked at and not
 in the 60; 3 Mahler wrongs (p3 s0 staves 4, 5, 6) are counted as horns/trumpets by the PRINT and as Trombone/Tuba by the RECORD.
 
