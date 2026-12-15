@@ -1,0 +1,9 @@
+verdicts changed by quantity: {'part_key': 1, 'system_key': 8, 'accidental': 32, 'clef': 8, 'key_signature': 8}
+staff/0/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/19/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/2/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/20/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/3/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/4/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/9/0/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/9/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')

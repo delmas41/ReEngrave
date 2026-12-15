@@ -18,7 +18,9 @@ control the other way.
 """
 from __future__ import annotations
 
+import os
 import unittest
+from unittest import mock
 
 from tools.omr.staged import adjudicate
 from tools.omr.staged import adjudicators  # noqa: F401
@@ -227,7 +229,9 @@ class TestTheDecision(unittest.TestCase):
         _head(log, 0, 2, 0, 400)
         _letter(log, 0, 1, 5, "f", 750, 774, sp=15.0)       # 24 px
         _letter(log, 0, 2, 5, "f", 774, 798, sp=15.0)
-        v = _decide(log)
+        # ROADMAP 2.550 is default ON and joins touching halves; this control pins the reader without it (`OMR_DYNAMIC_AT_ITS_NOTE=0`).
+        with mock.patch.dict(os.environ, {T.DYNAMIC_AT_ITS_NOTE_ENV: "0"}):
+            v = _decide(log)
         self.assertEqual(len(v.value), 2)
 
     def test_a_staff_with_no_dynamic_files_an_empty_list(self):
