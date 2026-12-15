@@ -1,0 +1,637 @@
+{
+"litolff": [
+{
+"id": "vrd:714134",
+"subject": "staff/1/0/0",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Flute",
+"family": "woodwind",
+"expected_clef": "treble",
+"written_range": [
+59,
+96
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:714141",
+"subject": "staff/1/0/7",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Violin",
+"family": "string",
+"expected_clef": "treble",
+"written_range": [
+55,
+100
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:714143",
+"subject": "staff/1/0/9",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Viola",
+"family": "string",
+"expected_clef": "alto",
+"written_range": [
+48,
+88
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:714144",
+"subject": "staff/1/0/10",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Cello",
+"family": "string",
+"expected_clef": "bass",
+"written_range": [
+36,
+81
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:714153",
+"subject": "staff/2/0/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null
+},
+{
+"id": "vrd:714154",
+"subject": "staff/2/0/8",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null
+},
+{
+"id": "vrd:714155",
+"subject": "staff/2/0/9",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null
+},
+{
+"id": "vrd:714156",
+"subject": "staff/2/0/10",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null
+},
+{
+"id": "vrd:714196",
+"subject": "staff/4/0/9",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null
+},
+{
+"id": "vrd:714242",
+"subject": "staff/6/1/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null
+},
+{
+"id": "vrd:714465",
+"subject": "staff/1/0/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:714472",
+"subject": "staff/1/0/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:714474",
+"subject": "staff/1/0/9",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 9,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:714475",
+"subject": "staff/1/0/10",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 10,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:714484",
+"subject": "staff/2/0/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "forced_by_constraints",
+"supersedes": null
+},
+{
+"id": "vrd:714485",
+"subject": "staff/2/0/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "forced_by_constraints",
+"supersedes": null
+},
+{
+"id": "vrd:714486",
+"subject": "staff/2/0/9",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 9,
+"reason": "forced_by_constraints",
+"supersedes": null
+},
+{
+"id": "vrd:714487",
+"subject": "staff/2/0/10",
+"quantity": "slot_index",
+"outcome": "narrowed",
+"value": null,
+"reason": "family_block_not_forced",
+"supersedes": null
+},
+{
+"id": "vrd:714527",
+"subject": "staff/4/0/9",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 10,
+"reason": "family_block",
+"supersedes": null
+},
+{
+"id": "vrd:714573",
+"subject": "staff/6/1/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "full_lineup",
+"supersedes": null
+},
+{
+"id": "vrd:714828",
+"subject": "staff/1/0/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714835",
+"subject": "staff/1/0/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714837",
+"subject": "staff/1/0/9",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714838",
+"subject": "staff/1/0/10",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714847",
+"subject": "staff/2/0/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714848",
+"subject": "staff/2/0/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714849",
+"subject": "staff/2/0/9",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714850",
+"subject": "staff/2/0/10",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714890",
+"subject": "staff/4/0/9",
+"quantity": "clef",
+"outcome": "decided",
+"value": "tenor",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:714936",
+"subject": "staff/6/1/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:898672",
+"subject": "staff/1/0/0",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Flute",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:898679",
+"subject": "staff/1/0/7",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Violin",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:898681",
+"subject": "staff/1/0/9",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Viola",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:898682",
+"subject": "staff/1/0/10",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Cello",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:921273",
+"subject": "staff/2/0/10",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 10,
+"reason": "a_condensed_violoncello_e_basso_staff_takes_the_cello_slot",
+"supersedes": "vrd:714487"
+}
+],
+"brahms": [
+{
+"id": "vrd:1686585",
+"subject": "staff/0/0/6",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:1686598",
+"subject": "staff/1/0/5",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:1686599",
+"subject": "staff/1/0/6",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:1686681",
+"subject": "staff/4/0/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null
+},
+{
+"id": "vrd:1686682",
+"subject": "staff/4/0/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null
+},
+{
+"id": "vrd:1686829",
+"subject": "staff/10/0/5",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:1687276",
+"subject": "staff/0/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:1687289",
+"subject": "staff/1/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:1687290",
+"subject": "staff/1/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "named",
+"supersedes": null
+},
+{
+"id": "vrd:1687372",
+"subject": "staff/4/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"supersedes": null
+},
+{
+"id": "vrd:1687373",
+"subject": "staff/4/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "full_lineup",
+"supersedes": null
+},
+{
+"id": "vrd:1687520",
+"subject": "staff/10/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "paired_by_name",
+"supersedes": null
+},
+{
+"id": "vrd:1688021",
+"subject": "staff/0/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:1688034",
+"subject": "staff/1/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:1688035",
+"subject": "staff/1/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:1688117",
+"subject": "staff/4/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:1688118",
+"subject": "staff/4/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:1688265",
+"subject": "staff/10/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:2108376",
+"subject": "staff/0/0/6",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:2108389",
+"subject": "staff/1/0/5",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:2108390",
+"subject": "staff/1/0/6",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:2108618",
+"subject": "staff/10/0/5",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null
+},
+{
+"id": "vrd:1687262",
+"subject": "staff/26/1/5",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null
+},
+{
+"id": "vrd:1687953",
+"subject": "staff/26/1/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "paired_by_name",
+"supersedes": null
+},
+{
+"id": "vrd:1688698",
+"subject": "staff/26/1/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null
+},
+{
+"id": "vrd:2109047",
+"subject": "staff/26/1/5",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null
+}
+],
+"_what": "ROADMAP 2.521: real verdict rows (instrument, slot_index, clef, part_name) cut from the saved 12-13 night records (beethoven5-litolff / brahms1-breitkopf mvt1 whole), by the lane's scratch extract; nothing edited."
+}

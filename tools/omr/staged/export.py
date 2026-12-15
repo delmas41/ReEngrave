@@ -1036,6 +1036,10 @@ class StaffRun:
     #: file writes it twice. See `docs/DECISIONS.md` 2026-09-22 and
     #: `benchmarks/omr-cello-bass-convention-2026-09/FINDINGS.md`.
     condensed_from: Optional[str] = None
+    #: ROADMAP 2.521 (flag `OMR_STAFF_KIND_FROM_ITS_PART`, default OFF): the family (`staff_family` word) of a staff that has NO name of its
+    #: own, taken from the part it continues (`_connect_unnamed_staff_kind`); None with the flag off, for a named staff, or where the part
+    #: does not settle it. Never a name: `<part-name>` and every reader of `name` are untouched.
+    kind_from_part: Optional[str] = None
 
 
 def _staff_key(page: int, system: int, staff: int) -> str:
@@ -1251,6 +1255,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     reinstated_out: Dict[str, Dict[str, int]] = {"seen": {},
                                                  "dropped_after": {}}
     fates: Dict[str, str] = {}
+    _connect_unnamed_staff_kind(rec, runs)     # ROADMAP 2.521 (flag OFF: sets nothing)
     dropped = _place_notes(rec, runs, by_system=notes_dropped_by_system,
                            held_out=held_out_runs, relocated=relocated_out,
                            fates=fates, divisi=divisi_out,
@@ -8443,6 +8448,50 @@ def staff_unison_family(name: Optional[str]) -> str:
     return FAMILY_UNKNOWN
 
 
+STAFF_KIND_FROM_ITS_PART_ENV = "OMR_STAFF_KIND_FROM_ITS_PART"
+
+
+def staff_kind_from_its_part_enabled() -> bool:
+    """ROADMAP 2.521, `OMR_STAFF_KIND_FROM_ITS_PART`, default OFF (only 1/true/yes/on enables)."""
+    return os.environ.get(STAFF_KIND_FROM_ITS_PART_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _connect_unnamed_staff_kind(rec: Optional[Record], runs: Dict[str, "StaffRun"]) -> None:
+    """ROADMAP 2.521 (`OMR_STAFF_KIND_FROM_ITS_PART`, OFF). A CONNECTION, not a reading: a staff whose own system prints no name (later Litolff
+    pages name the winds and leave the strings bare; a Brahms horn pair prints `Hr.` once between its two staves) takes its KIND -- strings,
+    woodwind, brass -- from the part it continues, exactly as `staff_family.decide` already says it (ROADMAP 2.306: the same decided slot,
+    every named staff of that slot one family, and the same clef). That part is the one the file already writes this staff into, under the
+    name `<part-name>` already prints. Sets `run.kind_from_part` only; never `run.name`, never a part name, never a transposition.
+    NEVER: a staff with a name of its own (its own name rules), a staff whose slot was not decided, a slot whose named staves disagree, a clef
+    that differs from theirs (a cello in tenor clef stays unknown), percussion or anything but strings / woodwind / brass."""
+    if rec is None or not staff_kind_from_its_part_enabled():
+        return
+    from . import staff_family as _SF
+    unnamed = [k for k, r in runs.items() if not r.name]
+    if not unnamed:
+        return
+    fams = _SF.families_of_record(rec, unnamed)
+    for k in unnamed:
+        f = fams.get(k) or {}
+        if f.get("source") == _SF.SOURCE_SAME_PART and f.get("family") in (_SF.STRINGS, _SF.WOODWIND, _SF.BRASS):
+            runs[k].kind_from_part = f["family"]
+
+
+def run_unison_family(run: Any) -> str:
+    """ROADMAP 2.521: `staff_unison_family` of the staff's own name; for a staff with no name, the kind its part gives it
+    (`_connect_unnamed_staff_kind`, flag OMR_STAFF_KIND_FROM_ITS_PART) -- strings -> stops, woodwind / brass -> one note at a time; else not known.
+    Flag OFF this is exactly `staff_unison_family(run.name)`."""
+    name = getattr(run, "name", None)
+    if name:
+        return staff_unison_family(name)
+    kind = getattr(run, "kind_from_part", None)
+    if kind == "strings":
+        return FAMILY_STRING
+    if kind in ("woodwind", "brass"):
+        return FAMILY_WIND
+    return staff_unison_family(name)
+
+
 def _place_voices_in_time(streams: List[List[Dict[str, Any]]], judged: Optional[Dict[str, Any]], divisions: int,
                           unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """ROADMAP 2.314 r3 (`OMR_TWO_STEMS_TWO_NOTES`). A bar the flag split into two voices, each voice written with the notes and rests the page
@@ -8721,7 +8770,7 @@ def _x_placed_streams(rec: Record, run: StaffRun, cell_index: int, events: List[
         items.append((e, None if r is None else (0 if _mark_y(e) < _mark_y(r) else 1)))
     cell = run.cells.get(cell_index) if getattr(run, "cells", None) else None
     placed = _place_items_in_time(items, judged, divisions, cell.unplaced if cell is not None else (), counters,
-                                  family=staff_unison_family(getattr(run, "name", None)))
+                                  family=run_unison_family(run))
     if placed is None:
         counters["voices_placed_by_x_refused"] += 1
         return None
