@@ -212,7 +212,7 @@ from tools.omr.staged.adjudicate import Candidate, Term
 def _held(doc, staff, clef, terms=None):
     ev = _Ev(Subject.from_key(staff), doc)
     terms = terms if terms is not None else [Term("clef_column", 4.5, ("obs:1",))]
-    return CL._held_by_instrument(ev, clef, {clef: terms}, [Candidate(value=clef, support=4.5)])
+    return CL._held_by_instrument(ev, clef, {clef: terms}, [Candidate(value=clef, support=4.5)], ev.verdict(Q.SLOT_INDEX))
 
 
 def test_real_mozart_viola_read_bass_is_held_out_with_its_candidates(on):

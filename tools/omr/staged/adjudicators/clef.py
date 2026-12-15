@@ -980,7 +980,9 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
     # lineup carried from one) may CONTRADICT the reading: the staff is held out with both candidates, written unread. It never SUPPLIES a clef
     # (the weak instrument term above is unchanged), never works through a part decided by count or position, and never touches a human's reading.
     # A clef that changes inside a line is a different row and is not asked here: this is the clef a line STARTS with.
-    held = _held_by_instrument(ev, top_name, candidates, cands)
+    # the staff's own part slot is read HERE, in this decision's own body (the part's mates are read by `staff_family` through `ev`)
+    own_slot = ev.verdict(Q.SLOT_INDEX) if _three_readers_on() else None
+    held = _held_by_instrument(ev, top_name, candidates, cands, own_slot)
     if held is not None:
         return held
     if clef_unseen_guess_on() and rests_on_priors_only(candidates.get(top_name, ())):
@@ -993,7 +995,12 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
                   candidates=cands, detail=detail)
 
 
-def _held_by_instrument(ev: Evidence, top_name: str, candidates: Dict[str, List[Term]], cands: Sequence[Candidate]) -> Optional[Ruling]:
+def _three_readers_on() -> bool:
+    from .. import staff_family as SF
+    return SF.three_readers_enabled()
+
+
+def _held_by_instrument(ev: Evidence, top_name: str, candidates: Dict[str, List[Term]], cands: Sequence[Candidate], own_slot: Any = None) -> Optional[Ruling]:
     """ROADMAP 2.547: see the call. None = the reading stands (flag off, no instrument to ask, a set that holds the clef, a human's reading)."""
     from .. import staff_family as SF
     if not SF.three_readers_enabled():
