@@ -93,3 +93,37 @@ whole-movement record copy written.
 
 **Landing test, line by line.** 28 of 35 read, none wrong: yes. 0 false names: yes. LEGACY unchanged on saved margin labels: yes (0 of 968).
 Right -> wrong 0: yes. Own tests (17) + lexicon/label tests (236) pass; fast tier NOT run (coordinator's order). `staged.check`: TOTAL 247 (not above 247).
+
+## Round 3: what it files where no name is printed (2026-12-15)
+
+**Question.** A GATHER reader landing ON also runs on pages with no name above the staff. What does the reader file there?
+
+**Method.** The name-above reader ALONE (`name_above.read_system`, flag ON, real Surya + Tesseract on the 600 dpi page, no gather), staff geometry
+from the saved records (Litolff and Brahms `20261213-night`, Mozart `20261214-third`: `staff_extent`/`staff_lines`/`staff_spacing`).
+`first_bar_x1` was not passed, so the reader is a little MORE permissive here than in a gather (conservative for this question).
+Pages: Litolff 1, 2, 3, 4, 6, 8, 9, 10, 11, 16 (the frozen sample 2, 4, 6, 8, 9, 10, 11, 16 plus the hand-checked 2, 3 and the opening
+page 1); Brahms 0, 1, 4, 5, 8, 12, 14, 19, 25 (the sample 0, 4, 5, 8, 12, 14, 19, 25 plus hand-checked 1); Mozart 0-9. 56 systems, 608 staves.
+One OCR job at a time, `OMR_SURYA_KEEP_ALIVE=0`; no `pkill`. An interrupted run (a Stop) finished on its own; nothing was redone.
+
+**Every row filed: 1.** Litolff p8 system 1 staff 9: text `Vc .` (Surya; Tesseract `Ve .`) -> Cello. By my own look at the page (OURS, to be
+confirmed by Sean's eye): `Vc.` really is printed above that cello staff, left end, on the print; the staff below it prints `Basso.`.
+Right on the print. Brahms: 0 rows. Mozart: 0 rows.
+
+**Candidates looked at and refused (59 word candidates in all, read by both readers):**
+- `no_reading` (neither reader gave letters): Brahms 13, Litolff 9, Mozart 19.
+- `not_in_lexicon` (letters, no instrument): Brahms 2 (`a 2`, `4lZ`), Litolff 5 (`Buss.`, `Nel.`, `HS`, `aoe`, `GOI`), Mozart 8 (noise, and
+  page-header text read as `Page 2 of 1 ...`, `54 55 56 57 58`).
+- `voice_refused` (the round-2 never): Litolff 2: p4 s0 `Bass` and p6 s0 `Bass .` -- both are the real `Basso` printed above the lowest staff; refused
+  by design, counted, not named (the lexicon needs an orchestral `Basso`).
+- `ambiguous` / `margin_and_above_disagree`: 0.
+- Not counted: words that failed the shape gates (height, width, same-baseline, nearer the staff above, start within 10 sp of the left end)
+  never reach OCR; this is the reader's first refusal and I did not count it per word.
+- The words the manager named (Solo, `a 2`, div., tempo and expression words, rehearsal letters, dynamics, `1.`/`2.`, mid-line `Fag.`): `a 2` was read
+  and refused (not_in_lexicon); no other of them reached the lexicon as a candidate on these pages, and none was filed.
+
+**Landing line for this round: 0 rows filed where no instrument name is printed: MET (1 row filed on all of Litolff, Brahms, Mozart, and it is right on
+the print).** No false row, so no new never and no new control was needed (the real-crop controls from rounds 1-2 stand).
+
+**Limits, plainly.** (1) The reader alone does not run the gather's own guards (a name already read in the margin is never overridden): those only
+remove rows. (2) Pages with no staff in the saved record are not covered. (3) `first_bar_x1` omitted, as said. (4) Whether Mozart's pages hold any name above
+a staff was not checked by crop for the 0-filed pages beyond the refused candidates' texts. Scratch folder now 235 MB.
