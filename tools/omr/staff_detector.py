@@ -1244,7 +1244,124 @@ def detect_staves(page: PageImage) -> PageWithStaves:
     staves, used_bridging = assign_systems_by_bridging(page.binary, staves)
     if not used_bridging:
         staves = _assign_systems(staves)
+    if _staff_end_course_on():
+        _follow_staff_ends(page.binary, staves, counts=counts)
     return PageWithStaves(page=page, staves=staves, deletion_counts=counts)
+
+
+# ─── Step 5: a staff's ends follow its lines' own course (OMR_STAFF_END_COURSE, OFF) ───
+# `_staff_x_extent` asks for ink in a straight band around the staff's nominal
+# rows. On a page that bends, a line that has drifted past the band is "not
+# there", and the staff starts hundreds of pixels late (Mozart 40, pdf page 5,
+# lower system: six staves start at x=567-960 on a system whose barline is at
+# 280). A staff's end is where ITS LINES' ink ends, followed along each line's
+# own course. Never: an end past the system's own left or right edge (the
+# leftmost / rightmost long vertical stroke of the system); never an end moved
+# where the straight-band end already sits within a staff space of that edge;
+# an end is only ever EXTENDED, never cut back; never into the margin (the
+# edge clamp stops short of the bracket and the instrument names).
+STAFF_END_MIN_SHIFT_SPACES = 1.0    # a straight-band end this far inside the system's edge is a candidate
+STAFF_END_EDGE_MIN_FRAC = 0.4       # an edge stroke inks at least this share of the system's height
+
+
+def _staff_end_course_on() -> bool:
+    return os.environ.get("OMR_STAFF_END_COURSE", "").strip().lower() not in (
+        "", "0", "false", "no", "off")
+
+
+def _vertical_stroke_clusters(binary: np.ndarray, y_top: int, y_bot: int,
+                              x_lo: int, x_hi: int) -> list[tuple[int, int]]:
+    """Runs of columns whose ink covers a large share of the rows y_top..y_bot."""
+    h, w = binary.shape
+    x_lo, x_hi = max(0, x_lo), min(w, x_hi)
+    y_top, y_bot = max(0, y_top), min(h, y_bot + 1)
+    if x_hi - x_lo < 2 or y_bot - y_top < 2:
+        return []
+    frac = (binary[y_top:y_bot, x_lo:x_hi] == 0).mean(axis=0)
+    xs = np.flatnonzero(frac >= STAFF_END_EDGE_MIN_FRAC)
+    if xs.size == 0:
+        return []
+    runs = np.split(xs, np.flatnonzero(np.diff(xs) > 2) + 1)
+    return [(int(r[0]) + x_lo, int(r[-1]) + x_lo) for r in runs]
+
+
+def _followed_line_extent(
+    binary: np.ndarray, line_ys: list[int], spacing: float, x_seed: int,
+    x_lo: int, x_hi: int,
+) -> tuple[int, int]:
+    """The run of columns, containing `x_seed`, where >= 3 of the staff's lines
+    carry ink, each line followed along its own course from the seed."""
+    h, w = binary.shape
+    x_lo, x_hi = max(0, x_lo), min(w - 1, x_hi)
+    tol = max(2, int(round(0.12 * spacing)))      # how far a line may move between columns
+    votes = np.zeros(w, dtype=np.int16)
+    for y0 in line_ys:
+        flag = np.zeros(w, dtype=bool)
+        for step, rng in ((1, range(x_seed, x_hi + 1)), (-1, range(x_seed - 1, x_lo - 1, -1))):
+            y = float(y0)
+            hist: list[tuple[int, float]] = []
+            for x in rng:
+                yi = int(round(y))
+                a, b = max(0, yi - tol), min(h, yi + tol + 1)
+                rows = np.flatnonzero(binary[a:b, x] == 0)
+                if rows.size:
+                    y = a + float(rows.mean())
+                    flag[x] = True
+                    hist.append((x, y))
+                    if len(hist) > 60:
+                        hist.pop(0)
+                elif len(hist) >= 20:
+                    (xa, ya), (xb, yb) = hist[0], hist[-1]
+                    if xb != xa:
+                        y = yb + (yb - ya) / (xb - xa) * (x - xb)
+        votes += flag
+    need = min(STAFF_EXTENT_MIN_LINES, len(line_ys))
+    ink_x = np.flatnonzero(votes >= need)
+    if ink_x.size == 0:
+        return x_seed, x_seed
+    max_gap = max(1, int(round(STAFF_LINE_MAX_GAP_SPACES * spacing)))
+    breaks = np.flatnonzero(np.diff(ink_x) > max_gap + 1)
+    starts = np.concatenate(([0], breaks + 1))
+    ends = np.concatenate((breaks, [ink_x.size - 1]))
+    for a, b in zip(starts, ends):
+        if ink_x[a] <= x_seed <= ink_x[b]:
+            return int(ink_x[a]), int(ink_x[b])
+    return x_seed, x_seed
+
+
+def _follow_staff_ends(binary: np.ndarray, staves: list[Staff], *,
+                       counts: dict[str, int] | None = None) -> None:
+    """Extend a staff's ends along its own lines' course, per system, in place."""
+    by_system: dict[int, list[Staff]] = {}
+    for st in staves:
+        if len(st.line_ys) >= 5:
+            by_system.setdefault(st.system_index, []).append(st)
+    for sts in by_system.values():
+        y_top = min(s.line_ys[0] for s in sts)
+        y_bot = max(s.line_ys[-1] for s in sts)
+        mx0 = min(s.x_start for s in sts)
+        mx1 = max(s.x_end for s in sts)
+        spacing = float(np.median([(s.line_ys[-1] - s.line_ys[0]) / 4.0 for s in sts]))
+        left = _vertical_stroke_clusters(binary, y_top, y_bot, max(40, mx0 - 700), mx0 + 400)
+        right = _vertical_stroke_clusters(binary, y_top, y_bot, mx1 - 400, mx1 + 400)
+        edge_l = left[0][0] if left else None
+        edge_r = right[-1][1] if right else None
+        for st in sts:
+            sp = (st.line_ys[-1] - st.line_ys[0]) / 4.0
+            late = edge_l is not None and st.x_start > edge_l + STAFF_END_MIN_SHIFT_SPACES * sp
+            short = edge_r is not None and st.x_end < edge_r - STAFF_END_MIN_SHIFT_SPACES * sp
+            if not (late or short):
+                continue
+            seed = (st.x_start + st.x_end) // 2
+            lo = edge_l if edge_l is not None else st.x_start
+            hi = edge_r if edge_r is not None else st.x_end
+            a, b = _followed_line_extent(binary, st.line_ys, sp, seed, lo, hi)
+            if late and a < st.x_start:
+                st.x_start = max(a, lo)
+                _bump(counts, "n_staff_starts_followed")
+            if short and b > st.x_end:
+                st.x_end = min(b, hi)
+                _bump(counts, "n_staff_ends_followed")
 
 
 # ─── CLI / smoke test ────────────────────────────────────────────────────────

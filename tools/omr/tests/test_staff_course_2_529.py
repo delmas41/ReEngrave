@@ -79,18 +79,21 @@ from tools.omr.types import PageImage
 _FIXTURE = Path(__file__).parent / "fixtures" / "mozart40_p5_binary_page_2_529.png"
 
 
-def _detect(flag: str):
+def _detect(flag: str, ends: str = ""):
     binary = np.array(Image.open(_FIXTURE).convert("L"))
     rgb = np.stack([binary] * 3, -1)
     old = os.environ.get("OMR_STAFF_COURSE")
+    old_e = os.environ.get("OMR_STAFF_END_COURSE")
     os.environ["OMR_STAFF_COURSE"] = flag
+    os.environ["OMR_STAFF_END_COURSE"] = ends
     try:
         return detect_staves(PageImage(Path("page.pdf"), 5, 600, rgb, binary)).staves
     finally:
-        if old is None:
-            os.environ.pop("OMR_STAFF_COURSE", None)
-        else:
-            os.environ["OMR_STAFF_COURSE"] = old
+        for name, val in (("OMR_STAFF_COURSE", old), ("OMR_STAFF_END_COURSE", old_e)):
+            if val is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = val
 
 
 def test_real_page_off_eight_on_nine_the_eight_unchanged():
@@ -108,3 +111,35 @@ def test_real_page_off_eight_on_nine_the_eight_unchanged():
     # page's own ink peaks (4713 4735 4756 4778 4799)
     ninth = max(lower_on, key=lambda s: s.line_ys[0])
     assert all(abs(a - b) <= 2 for a, b in zip(ninth.line_ys, [4713, 4735, 4756, 4778, 4799]))
+
+
+def test_real_page_ends_follow_the_lines_to_the_barline():
+    """Round 2 (OMR_STAFF_END_COURSE): the lower system's seven late staves start
+    at the system's left stroke (x about 279-283 like the two that were right),
+    the ninth ends at the right edge, and no staff that was right moves."""
+    r1 = _detect("1")
+    r2 = _detect("1", "1")
+    assert len(r1) == len(r2) == 18
+    moved = 0
+    for a, b in zip(r1, r2):
+        assert a.line_ys == b.line_ys and a.system_index == b.system_index
+        if (a.x_start, a.x_end) != (b.x_start, b.x_end):
+            moved += 1
+            assert b.system_index == 1
+        # an end already at the system's edge never moves
+        if a.x_start <= 290:
+            assert b.x_start == a.x_start
+        if a.x_end >= 3640:
+            assert b.x_end == a.x_end
+    assert moved == 7
+    lower = [s for s in r2 if s.system_index == 1]
+    assert all(275 <= s.x_start <= 285 for s in lower)
+    assert all(s.x_end >= 3640 for s in lower)
+
+
+def test_end_flag_is_off_unless_set(monkeypatch):
+    from tools.omr.staff_detector import _staff_end_course_on
+    monkeypatch.delenv("OMR_STAFF_END_COURSE", raising=False)
+    assert not _staff_end_course_on()
+    monkeypatch.setenv("OMR_STAFF_END_COURSE", "1")
+    assert _staff_end_course_on()
