@@ -701,13 +701,6 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     return out
 
 
-def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
-    out = _own_guess_fields(rec, sub)
-    from . import second_read as _SR      # ROADMAP 2.553 (`OMR_SECOND_READ`, default OFF): the second read's doubt, under its OWN key
-    doubt = _SR.doubt_of(rec.result, sub)
-    return dict(out, second_read=doubt) if doubt else out
-
-
 def shown_guess(det: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.553: the guess a written note or rest is SHOWN with -- its own guess, and the second read's doubt beside it.
 
@@ -726,18 +719,29 @@ def shown_guess(det: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return dict(g, also=[dict(x) for x in (g.get("also") or ())] + [dict(sr)])
 
 
-def _own_guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
+def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
     if every_guess_shown_enabled():
         gs = _all_guesses_of(rec, sub)
-        if not gs:
-            return {}
-        first = dict(gs[0])
-        if len(gs) > 1:
-            first["also"] = [dict(x) for x in gs[1:]]
-        return {"guess": first}
+        out: Dict[str, Any] = {}
+        if gs:
+            first = dict(gs[0])
+            if len(gs) > 1:
+                first["also"] = [dict(x) for x in gs[1:]]
+            out = {"guess": first}
+        return _with_second_read(rec, sub, out)
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
-    return {"guess": g} if g else {}
+    return _with_second_read(rec, sub, {"guess": g} if g else {})
+
+
+def _with_second_read(rec: "Record", sub: str, out: Dict[str, Any]) -> Dict[str, Any]:
+    """ROADMAP 2.553 (`OMR_SECOND_READ`, default OFF): the second read's doubt on this note, under its OWN key (see `shown_guess`)."""
+    result = getattr(rec, "result", None)
+    if not result or "second_read" not in result:
+        return out
+    from . import second_read as _SR
+    doubt = _SR.doubt_of(result, sub)
+    return dict(out, second_read=doubt) if doubt else out
 
 
 #: ROADMAP 2.412 (flag `OMR_GUESSES_KEPT_AT_EVERY_WRITE`, default ON, Sean 2026-12-09 "On for 2.412"; deny-list: unset = ON, 0/false/no/off/empty disables): every later step that writes a guess onto a note keeps the guesses already on it.
