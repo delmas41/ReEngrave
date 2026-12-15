@@ -78,7 +78,7 @@ Other three records, OFF against ON: identical verdict (abstain `no_boundary_det
 - Fast tier green: see the line below.
 - `python3 -m tools.omr.staged.check`: TOTAL open = 251 (main 251; not above).
 
-FAST_TIER_LINE_PLACEHOLDER
+- Fast tier (`pytest -m "not slow" tools/omr/tests -q -n 2`, run alone after the other lane's pytest ended, on the branch with the new 3-test file): 13383 passed, 16 skipped, 6 xfailed, 0 failed, 1437 s.
 
 ## Not run
 
