@@ -3769,6 +3769,9 @@ def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, fi
     role = _BS.roles(near, face_join=True, trough=True, one_count=True)
     sd = side if side in ("up", "down") else None
     pg = _BS.beam_count(near, role, hb, sd, finder_stem=True)
+    refused: List[Dict[str, Any]] = []
+    if pg["stems"] and beam_is_a_beam_enabled():
+        pg, refused = _page_strokes_that_are_no_beam(ev, cell, frame, near, role, hb, sd, pg)
     if not pg["stems"]:
         return {**got, "page_ink": {"why": pg.get("why") or "no_stem_on_the_page"}}
     ox, oy, up = frame
@@ -3797,8 +3800,106 @@ def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, fi
         rows.extend(row_of[c] for c in touches + beam_ink if c in row_of)
     beam_rows = sorted({row_of[c] for st in stems for c in st["beam_ink"] if c in row_of}
                        | {by_p[p].row_id for st in pg["stems"] for p in st.get("beam_ink") or () if p in by_p and not link.get(int(p))})
+    if refused:                       # 2.520: the stroke the count looked at and refused is cited, so the verdict says what it saw
+        rows.extend(by_p[r["stroke"]].row_id for r in refused if r["stroke"] in by_p)
     return {**pg, "stems": stems, "rows": [r for r in dict.fromkeys(rows) if r], "beam_rows": beam_rows, "cell_beams": got.get("cell_beams", 0),
-            "page_ink": {"cell_why": got.get("why") or ("stemless" if got.get("stemless") else ""), "stems": [st["page"] for st in stems]}}
+            "page_ink": {"cell_why": got.get("why") or ("stemless" if got.get("stemless") else ""), "stems": [st["page"] for st in stems]},
+            **({"beam_refused": refused} if refused else {})}
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.520 (flag `OMR_BEAM_IS_A_BEAM`, default OFF): A STROKE AT THE TIP OF A STEM IS A BEAM ONLY IF IT IS A BEAM.
+#
+# THE RULE, as a musician says it: a beam joins the stems of the notes it groups -- it runs from this note's stem to the stem of another note, and
+# that stem stands on a notehead of its own. A stroke that touches this stem's tip and some other upright that carries no note (the stem of a
+# printed `p`, the leg of a letter) is not a beam. NEVER: a stroke that reaches a second stem standing on a head is never refused (every real
+# beam of the sample); a stem that is joined to its head (the finder's) is never touched; nothing is supplied -- where the stroke is refused the
+# stem reads what is left at its tip, as an unbeamed stem always did (the flag reader still speaks, a black head on a stem with nothing on it is a
+# quarter).
+#
+# WHY (benchmarks/wind-notes-together-are-voices-2026-12/FINDINGS.md, 2.519's trace; step 0 of 2.520): Brahms p1 Flute 9, the left Ab6 (a printed
+# quarter) was DECIDED an eighth on a horizontal page stroke 2.2 sp long and 0.92 thick: the bowl of a printed `p` the detector never boxed and
+# no page-wide pass claimed, joined by the ink of its own descender to the stem's tip. `role_of` counts every vertical under or at a horizontal
+# stroke as one of its stems, so the descender of the letter was "a second stem". The ownership test cannot refuse it (no reader owns the ink);
+# what refuses it is what a beam IS: its other stem stands on a head.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+BEAM_IS_A_BEAM_ENV = "OMR_BEAM_IS_A_BEAM"
+
+
+def beam_is_a_beam_enabled() -> bool:
+    """`OMR_BEAM_IS_A_BEAM` (ROADMAP 2.520), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only: the page-ink beam count of a head with no stem
+    joined (`_with_page_stem`)."""
+    return os.environ.get(BEAM_IS_A_BEAM_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _stem_stands_on_a_head(near: Sequence[Any], by: Dict[int, Any], v: Any, head_boxes: Sequence[Tuple[float, float, float, float]],
+                           reach_memo: Dict[Any, set]) -> bool:
+    """A vertical stands on a notehead when its ink touches a stroke a head reader has claimed (a stroke whose settled owner is a head: the page-wide
+    pass's heads and the cell's), or holds or touches the ink of a head the bar kept (`beam_strokes._head_reach`: the head's strokes and the blobs
+    that run into them; the box only says which ink to look at). Pure."""
+    if any(by[j].family == "head" for j, _c in v.touches if j in by):
+        return True
+    sp = v.space_px if v.space_px > 0 else 1.0
+    vx = v.box[0] + v.box[2] / 2.0
+    for hb in head_boxes:
+        if hb[0] > vx + 3.0 * sp or hb[0] + hb[2] < vx - 3.0 * sp:
+            continue
+        reach = reach_memo.get(hb)
+        if reach is None:
+            reach = reach_memo[hb] = _BS._head_reach(near, hb)
+        if _BS._covers_head(v, hb) or any(j in reach for j, _c in v.touches):
+            return True
+    return False
+
+
+def _beams_with_no_second_stem_on_a_head(near: Sequence[Any], role: Dict[int, Dict[str, Any]], stem: int, side: str, beams: Sequence[int],
+                                         head_boxes: Sequence[Tuple[float, float, float, float]]) -> List[Dict[str, Any]]:
+    """2.520, PURE: of `beams` (strokes the count read as beams at the stem `stem`), those that reach no second stem standing on a head of
+    `head_boxes` (page px x, y, w, h: the bar's other kept heads, which say whose ink to look at). A stem the beam reaches is any upright of its role
+    (`role[b]["stem_ordinals"]`) that is not this head's own stem or a piece of it."""
+    by = {v.ordinal: v for v in near}
+    own = {int(stem)}
+    first = by.get(int(stem))
+    if first is not None:
+        try:
+            own |= {m.ordinal for m in _BS._chain_members(near, first, side)}
+        except (KeyError, ValueError, IndexError):          # a chain that cannot be walked leaves the stem alone
+            pass
+    memo: Dict[Any, set] = {}
+    refused: List[Dict[str, Any]] = []
+    for b in beams:
+        r = role.get(b) or {}
+        others = [int(o) for o in r.get("stem_ordinals") or () if int(o) not in own and o in by]
+        if any(_stem_stands_on_a_head(near, by, by[o], head_boxes, memo) for o in others):
+            continue
+        refused.append({"stroke": int(b), "why": "no_second_stem_on_a_head", "stems": [int(o) for o in r.get("stem_ordinals") or ()],
+                        "other_stems": others, "length_spaces": by[b].length if b in by else None, "thickness_spaces": by[b].thickness if b in by else None})
+    return refused
+
+
+def _page_strokes_that_are_no_beam(ev: Evidence, cell, frame, near: Sequence[Any], role: Dict[int, Dict[str, Any]], hb, sd, pg: Dict[str, Any]):
+    """2.520: of the strokes the page count read as BEAMS at this head's one stem, those that reach no second stem standing on a head of the bar are
+    refused (`role` "other") and the count is taken again. Returns `(count, [refusals])`; the count is `pg` itself, unchanged, where nothing is
+    refused. A head with two stems (a unison) is left as it is."""
+    if len(pg["stems"]) != 1 or not pg["stems"][0].get("beams"):
+        return pg, []
+    st = pg["stems"][0]
+    ox, oy, up = frame
+    boxes = []
+    for r in _heads_in(ev, cell):
+        if r.subject == ev.subject:
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        hbx = _xywh_head(r.value)
+        if hbx is not None and nv is not None and nv.outcome is Outcome.DECIDED and nv.value is False:
+            boxes.append((ox + float(hbx[0]) / up, oy + float(hbx[1]) / up, float(hbx[2]) / up, float(hbx[3]) / up))
+    refused = _beams_with_no_second_stem_on_a_head(near, role, st["stem"], sd or st.get("side") or "up", st["beams"], boxes)
+    if not refused:
+        return pg, []
+    role2 = dict(role)
+    for x in refused:
+        role2[x["stroke"]] = {**role[x["stroke"]], "role": "other", "why": "beam_without_a_second_stem_on_a_head"}
+    return _BS.beam_count(near, role2, hb, sd, finder_stem=True), refused
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
