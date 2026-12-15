@@ -1,0 +1,1524 @@
+{
+  "families": [
+    {
+      "family": "accidental",
+      "quantity": "accidental_owner",
+      "detector_glyphs": 20,
+      "cv_glyphs": 62,
+      "ink_rows": 82,
+      "written": 12,
+      "decided": 12,
+      "abstained": {
+        "is_a_key_signature_marker": 42,
+        "no_candidate": 6,
+        "refused_not_an_accidental": 2
+      },
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "articulation",
+      "quantity": "articulation_owner",
+      "detector_glyphs": 4,
+      "cv_glyphs": 0,
+      "ink_rows": 4,
+      "written": 0,
+      "decided": 3,
+      "abstained": {
+        "no_notehead": 1
+      },
+      "produced_by": "adjudicate",
+      "status": "decided_but_unwritten",
+      "why": "`articulation_owner` decided 3 times and the exporter wrote none of this family \u2014 the record carries it and the FILE does not, which is an exporter gap, not a reading one"
+    },
+    {
+      "family": "clef",
+      "quantity": "clef",
+      "detector_glyphs": 34,
+      "cv_glyphs": 0,
+      "ink_rows": 34,
+      "written": 0,
+      "decided": 36,
+      "abstained": {
+        "no_candidates": 5,
+        "margin_below_floor": 1
+      },
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "direction",
+      "quantity": "direction",
+      "detector_glyphs": 0,
+      "cv_glyphs": 1,
+      "ink_rows": 1,
+      "written": 1,
+      "decided": 234,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "dot",
+      "quantity": "dot_role",
+      "detector_glyphs": 108,
+      "cv_glyphs": 0,
+      "ink_rows": 108,
+      "written": 54,
+      "decided": 85,
+      "abstained": {
+        "dot_role_ambiguous": 23
+      },
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "dynamic",
+      "quantity": "dynamic",
+      "detector_glyphs": 27,
+      "cv_glyphs": 0,
+      "ink_rows": 27,
+      "written": 20,
+      "decided": 234,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "fermata",
+      "quantity": "fermata_owner",
+      "detector_glyphs": 0,
+      "cv_glyphs": 0,
+      "ink_rows": 0,
+      "written": 0,
+      "decided": 0,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "abstained"
+    },
+    {
+      "family": "key",
+      "quantity": "key_signature",
+      "detector_glyphs": 42,
+      "cv_glyphs": 0,
+      "ink_rows": 42,
+      "written": 0,
+      "decided": 36,
+      "abstained": {
+        "needs_clef": 6,
+        "disagrees_with_part": 3,
+        "no_evidence": 2
+      },
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "note",
+      "quantity": "pitch",
+      "detector_glyphs": 758,
+      "cv_glyphs": 0,
+      "ink_rows": 758,
+      "written": 681,
+      "decided": 947,
+      "abstained": {},
+      "produced_by": "evaluate",
+      "status": "emitted"
+    },
+    {
+      "family": "ornament",
+      "quantity": "ornament_owner",
+      "detector_glyphs": 0,
+      "cv_glyphs": 0,
+      "ink_rows": 0,
+      "written": 0,
+      "decided": 0,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "abstained"
+    },
+    {
+      "family": "rest",
+      "quantity": "rest",
+      "detector_glyphs": 200,
+      "cv_glyphs": 0,
+      "ink_rows": 200,
+      "written": 174,
+      "decided": 0,
+      "abstained": {},
+      "produced_by": "evaluate",
+      "status": "abstained"
+    },
+    {
+      "family": "slur",
+      "quantity": "arc_kind",
+      "detector_glyphs": 143,
+      "cv_glyphs": 0,
+      "ink_rows": 143,
+      "written": 48,
+      "abstentions_name_no_family": true,
+      "decided": 126,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "tie",
+      "quantity": "arc_kind",
+      "detector_glyphs": 214,
+      "cv_glyphs": 0,
+      "ink_rows": 214,
+      "written": 14,
+      "abstentions_name_no_family": true,
+      "decided": 231,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "emitted"
+    },
+    {
+      "family": "time",
+      "quantity": "meter",
+      "detector_glyphs": 20,
+      "cv_glyphs": 0,
+      "ink_rows": 20,
+      "written": 0,
+      "decided": 0,
+      "abstained": {
+        "bars_name_a_length_without_a_form": 4
+      },
+      "produced_by": "adjudicate",
+      "status": "abstained"
+    },
+    {
+      "family": "tuplet",
+      "quantity": "tuplet_ratio",
+      "detector_glyphs": 0,
+      "cv_glyphs": 0,
+      "ink_rows": 0,
+      "written": 0,
+      "decided": 0,
+      "abstained": {},
+      "produced_by": "adjudicate",
+      "status": "abstained"
+    },
+    {
+      "family": "wedge",
+      "quantity": "wedge_anchor",
+      "detector_glyphs": 0,
+      "cv_glyphs": 2,
+      "ink_rows": 2,
+      "written": 0,
+      "decided": 0,
+      "abstained": {
+        "tip_unbound": 2
+      },
+      "produced_by": "adjudicate",
+      "status": "abstained"
+    }
+  ],
+  "accidental_reading": {
+    "printed_glyphs_detected": 20,
+    "key_signature_glyphs_detected_and_owned_elsewhere": 42,
+    "gathered": 62,
+    "owner_decided": 12,
+    "applied": 12,
+    "abstained_ambiguous": 0,
+    "no_candidate": 6,
+    "no_unit": 0,
+    "no_evidence": 0,
+    "refused_not_an_accidental": 2,
+    "is_a_key_signature_marker": 42,
+    "head_belongs_to_a_nearer_staff": 0,
+    "owned_by_another_staff": 0,
+    "ownership_undecided": 0,
+    "one_ink_absorbed": 0,
+    "on_a_rest": 0,
+    "owner_refused": 0,
+    "heads_owned": 12,
+    "heads_contradicted": 0,
+    "owners_sharing_a_head": 0,
+    "applied_on_a_doubled_copy": 0,
+    "unowned": 0,
+    "carried_in_bar": 6,
+    "pitches_altered_by_the_key": 202,
+    "printed_glyphs_read_into_a_verdict": 18,
+    "heads_balanced": true,
+    "unaccounted": 0
+  },
+  "detector_views": {
+    "kept_by_view_family": {
+      "small": {
+        "dot": 5,
+        "flag": 1,
+        "rest": 6
+      }
+    },
+    "phases_found_by_view": {
+      "small": {
+        "[0, 1, 2]": 12
+      }
+    },
+    "refused_near_miss_by_view_class": {
+      "small": {
+        "restQuarter": 15,
+        "augmentationDot": 22,
+        "restWhole": 1,
+        "restHalf": 8,
+        "flag16thDown": 3,
+        "rest8th": 3,
+        "flag8thDown": 12
+      }
+    },
+    "refused_with_canonical_box": 64
+  },
+  "stroke_ownership": {
+    "unclaimed": 1203,
+    "decided": 3528,
+    "merged": 90,
+    "refused_claims": 237,
+    "contested": 34,
+    "strokes": 5092,
+    "unaccounted": 0,
+    "owned_by_family": {
+      "accidental": 43,
+      "accidental_ink": 7,
+      "arc": 32,
+      "arc_trace": 415,
+      "barline": 511,
+      "bracket": 30,
+      "clef": 50,
+      "dot": 34,
+      "dynamic": 28,
+      "hairpin_trace": 2,
+      "head": 1058,
+      "key_signature": 96,
+      "leading_column": 13,
+      "ledger": 393,
+      "mark": 87,
+      "meter": 2,
+      "rest": 541,
+      "text": 7,
+      "tremolo": 104,
+      "whole_rest": 60,
+      "word": 105
+    },
+    "boxes_owning_none_of_their_ink": {
+      "contested": 12,
+      "refused": 61
+    },
+    "cells": 234
+  },
+  "unclaimed_classes": {
+    "arpeggiato": 27
+  },
+  "detected_and_unrepresented": {},
+  "detected_and_unrepresented_total": 0,
+  "decided_and_unwritten": {
+    "articulation": 4
+  },
+  "decided_and_unwritten_total": 4,
+  "decided_uncounted": [],
+  "abstained_without_a_family": {},
+  "status_census": {
+    "emitted": [
+      "accidental",
+      "clef",
+      "direction",
+      "dot",
+      "dynamic",
+      "key",
+      "note",
+      "slur",
+      "tie"
+    ],
+    "decided_but_unwritten": [
+      "articulation"
+    ],
+    "decided_uncounted": [],
+    "abstained": [
+      "fermata",
+      "ornament",
+      "rest",
+      "time",
+      "tuplet",
+      "wedge"
+    ],
+    "stub": [],
+    "starved": [],
+    "NO_QUANTITY": [],
+    "unaccounted": [],
+    "n_families": 16,
+    "n_filed": 16,
+    "balanced": true
+  },
+  "family_refusals": {
+    "ledger_is_not_a_ledger": {
+      "refused": {
+        "inside_the_staff": 18,
+        "claimed_by:barline": 3,
+        "on_a_staff_line": 6
+      },
+      "refused_total": 27,
+      "kept": 370,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 397,
+      "balanced": true
+    },
+    "accidental_is_not_an_accidental": {
+      "refused": {
+        "claimed_by:barline": 1,
+        "claimed_by:page_claim": 2
+      },
+      "refused_total": 3,
+      "kept": 17,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 20,
+      "balanced": true
+    },
+    "rest_is_not_a_rest": {
+      "refused": {
+        "rest_outside_its_staff": 7,
+        "rest_is_a_duplicate_box": 5,
+        "rest_touches_two_staff_lines": 5,
+        "rest_clipped_by_crop": 5,
+        "claimed_by:page_claim": 1
+      },
+      "refused_total": 23,
+      "kept": 175,
+      "abstained": 2,
+      "abstained_reasons": {
+        "one_ink_merged": 2
+      },
+      "verdicts": 200,
+      "balanced": true
+    },
+    "arpeggiato_is_not_an_arpeggiato": {
+      "refused": {
+        "claimed_by:barline": 7,
+        "claimed_by:page_claim": 1
+      },
+      "refused_total": 8,
+      "kept": 19,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 27,
+      "balanced": true
+    },
+    "arc_is_not_an_arc": {
+      "refused": {
+        "ink_is_a_staff_line": 189
+      },
+      "refused_total": 189,
+      "kept": 168,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 357,
+      "balanced": true
+    },
+    "dynamic_is_not_a_dynamic": {
+      "refused": {},
+      "refused_total": 0,
+      "kept": 27,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 27,
+      "balanced": true
+    },
+    "articulation_is_not_an_articulation": {
+      "refused": {
+        "ledger_between_staff_and_note": 3
+      },
+      "refused_total": 3,
+      "kept": 1,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 4,
+      "balanced": true
+    },
+    "flag_is_not_a_flag": {
+      "refused": {},
+      "refused_total": 0,
+      "kept": 35,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 35,
+      "balanced": true
+    },
+    "keysig_marker_is_not_a_marker": {
+      "refused": {},
+      "refused_total": 0,
+      "kept": 42,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 42,
+      "balanced": true
+    },
+    "tuplet_marker_is_not_a_marker": {
+      "refused": {},
+      "refused_total": 0,
+      "kept": 0,
+      "abstained": 0,
+      "abstained_reasons": {},
+      "verdicts": 0,
+      "balanced": true
+    }
+  },
+  "grand_staff_families": {
+    "pedal_owner": {
+      "decided": 0,
+      "abstained": 0,
+      "written": 0
+    },
+    "ottava_owner": {
+      "decided": 0,
+      "abstained": 0,
+      "written": 0
+    }
+  },
+  "inferred_clefs": [
+    {
+      "staff": "staff/5/1/1",
+      "clef": "treble",
+      "reason": "clef_from_other_systems",
+      "instrument": null,
+      "slot": 1,
+      "tally": {
+        "treble": 3
+      },
+      "n_independent_witnesses": 3,
+      "pitches_derived": 30
+    },
+    {
+      "staff": "staff/5/1/3",
+      "clef": "treble",
+      "reason": "clef_from_other_systems",
+      "instrument": null,
+      "slot": 3,
+      "tally": {
+        "treble": 3
+      },
+      "n_independent_witnesses": 3,
+      "pitches_derived": 7
+    },
+    {
+      "staff": "staff/5/1/5",
+      "clef": "treble",
+      "reason": "clef_from_other_systems",
+      "instrument": null,
+      "slot": 5,
+      "tally": {
+        "treble": 3
+      },
+      "n_independent_witnesses": 3,
+      "pitches_derived": 33
+    },
+    {
+      "staff": "staff/5/1/7",
+      "clef": "alto",
+      "reason": "clef_from_other_systems",
+      "instrument": null,
+      "slot": 7,
+      "tally": {
+        "alto": 2
+      },
+      "n_independent_witnesses": 2,
+      "pitches_derived": 21
+    },
+    {
+      "staff": "staff/5/1/8",
+      "clef": "bass",
+      "reason": "clef_from_other_systems",
+      "instrument": null,
+      "slot": 8,
+      "tally": {
+        "bass": 3
+      },
+      "n_independent_witnesses": 3,
+      "pitches_derived": 13
+    },
+    {
+      "staff": "staff/6/1/7",
+      "clef": "alto",
+      "reason": "clef_from_other_systems",
+      "instrument": null,
+      "slot": 7,
+      "tally": {
+        "alto": 2
+      },
+      "n_independent_witnesses": 2,
+      "pitches_derived": 45
+    }
+  ],
+  "written": {
+    "page_arc_runs": 90,
+    "page_arc_runs_not_witnessed": 0,
+    "page_arc_runs_abstained": 36,
+    "page_arc_runs_kind_unread_nothing_written": 2,
+    "page_arc_boxes_replaced": 103,
+    "page_arc_boxes_shared_with_an_unwritten_run_kept": 0,
+    "page_arc_tie_pairs_replaced": 13,
+    "old_tie_pairing_retired": 0,
+    "arc_notes_reachable_at_a_stem": 674,
+    "arc_across_systems_edge_pieces_in_a_part": 5,
+    "slur_spans_from_page_binding": 48,
+    "slur_spans_marked": 48,
+    "tie_links_marked": 14,
+    "tie_chains_marked": 14,
+    "tie_spans_marked": 14,
+    "slur_bound_ends_in_two_voices": 1,
+    "slur_bound_same_two_notes_as_another_reading": 1,
+    "tie_links_crossing_a_barline": 8,
+    "arc_across_systems_no_pickup": 3,
+    "tie_spans_across_systems": 1,
+    "arc_across_systems_other_kind_span_replaced": 0,
+    "tie_links_crossing_a_system_break": 1,
+    "arc_across_systems_edge_pieces": 5,
+    "page_arc_slurs_in_file": 39,
+    "page_arc_slurs_not_in_file": 2,
+    "page_arc_ties_in_file": 13,
+    "page_arc_ties_not_in_file": 0,
+    "tie_arcs_naming_an_already_named_pair": 18,
+    "slur_from_unread_note_marked": 2,
+    "arc_kind_unread_marked": 2,
+    "slur_both_ends_unwritten": 1,
+    "tacet_bars_padded": 0,
+    "tacet_bars_not_padded_without_meter": 0,
+    "tacet_spans_declined_unidentified_part": 0,
+    "meters_not_read": 4,
+    "bars_with_events": 230,
+    "bars_with_events_without_a_meter": 230,
+    "bars_judged_by_a_carried_meter": 0,
+    "rests": 174,
+    "notes": 681,
+    "articulations": 0,
+    "dot_role_articulations": 54,
+    "ornaments": 0,
+    "beams": 363,
+    "beam_groups_from_the_one_count": 103,
+    "ties": 14,
+    "beamed_events": 363,
+    "pitches_altered_by_the_key": 202,
+    "clefs_guessed_written": 3,
+    "clef_guess_marks": 4,
+    "empty_bars_padded": 4,
+    "empty_bars_padded_without_meter": 4,
+    "empty_bars_sized_by_a_carried_meter": 0,
+    "unread_bar_marks_written": 4,
+    "accidentals_printed": 12,
+    "two_voice_bars_refused_a_stream_is_another_staffs_heads": 2,
+    "slurs": 48,
+    "dropped_head_spots_marked": 5,
+    "arcs_marked_for_an_unread_note": 4,
+    "dynamics": 20,
+    "two_voice_bars": 11,
+    "rests_duplicated_across_voices": 7,
+    "fermatas_duplicated_across_voices": 0,
+    "two_voice_bars_refused_event_straddles_two_streams": 3,
+    "two_voice_bars_from_exporter_stems": 6,
+    "guessed_notes": 105,
+    "guessed_by_rule:fill_clef_gap": 93,
+    "notes_unison_second_voice": 23,
+    "guessed_by_rule:voice_guessed": 1,
+    "direction_words": 1,
+    "slash_tremolos": 40,
+    "guessed_by_rule:fill_part_key": 10,
+    "guessed_by_rule:flag_ink_in_beamless_cell": 1,
+    "guessed_rests": 1,
+    "guessed_by_rule:one_ink_merged": 1,
+    "bars_held_out_sum": 0,
+    "notes_held_out_sum": 0,
+    "measure_rests_sized_by_the_file_meter": 0,
+    "measure_rests_sized_by_a_carried_meter": 0,
+    "bars_held_out_sum_on_a_doubled_staff": 0,
+    "bars_held_out_unread_mark": 0,
+    "notes_held_out_unread_mark": 0,
+    "bars_held_out_unread_mark_on_a_doubled_staff": 0,
+    "two_voice_bars_held_out_by_unread_mark": 0,
+    "bars_with_a_possible_unread_mark": 0,
+    "bars_partial": 0,
+    "notes_in_partial_gaps": 0,
+    "notes_written_in_partial_bars": 0,
+    "unread_gaps_written": 0,
+    "parts": 9,
+    "divisions": 4
+  },
+  "guessed": {
+    "notes": 105,
+    "rests": 1,
+    "dynamics": 0,
+    "total": 106,
+    "by_rule": {
+      "fill_clef_gap": 93,
+      "fill_part_key": 10,
+      "flag_ink_in_beamless_cell": 1,
+      "one_ink_merged": 1,
+      "voice_guessed": 1
+    }
+  },
+  "guess_guard_hits": {
+    "hits": {},
+    "log": []
+  },
+  "part_join": {
+    "unidentified_parts": [],
+    "held_out_staves": 0,
+    "relocated_at_export": 0,
+    "unboxed_rests_placed": 0,
+    "divisi_at_export": {
+      "wind_voices_bar_tagged": 2,
+      "bars_left_fused_an_undecided_direction_in_the_bar": 2,
+      "bars_left_fused_streams_carry_unequal_time": 1,
+      "bars_kept_as_two_voices": 9,
+      "stems_with_two_directions_taken_off": 2,
+      "unison_bars_kept_two_voices_streams_carry_unequal_time": 1,
+      "unison_bars_kept_two_voices_an_undecided_direction_in_the_bar": 1,
+      "unison_twins_kept": 23,
+      "unison_voice_guessed_notes": 1,
+      "stem_chord_held_stem_not_known": 1,
+      "stem_chord_held_guess_beside_an_unknown_stem": 1,
+      "wind_voices_bar_untagged_no_meter": 2
+    },
+    "refusals_reinstated": {
+      "refused_then_read_as_rest": {},
+      "placed_as_rest": {},
+      "dropped_after": {},
+      "total": 0
+    },
+    "marks_census": {
+      "accidental": {
+        "marks": 62,
+        "detected_more_than_once": 0,
+        "written_once": 0,
+        "counted_under_a_reason": 0,
+        "written_more_than_once": 0,
+        "unaccounted": 0,
+        "reasons": {},
+        "export_fate_tracked": false
+      },
+      "notehead": {
+        "marks": 686,
+        "detected_more_than_once": 69,
+        "written_once": 658,
+        "counted_under_a_reason": 28,
+        "written_more_than_once": 0,
+        "unaccounted": 0,
+        "reasons": {
+          "not_a_notehead:tremolo_slash_crosses_stem": 2,
+          "duration_narrowed": 3,
+          "not_a_notehead:claimed_by:rest": 2,
+          "not_a_notehead:claimed_by:barline": 13,
+          "not_a_notehead:claimed_by:articulation": 1,
+          "not_a_notehead:clipped_fragment": 5,
+          "chord_value_undecided": 1,
+          "not_a_notehead:stem_end_ink_unladdered": 1
+        },
+        "export_fate_tracked": true
+      },
+      "rest": {
+        "marks": 195,
+        "detected_more_than_once": 4,
+        "written_once": 167,
+        "counted_under_a_reason": 28,
+        "written_more_than_once": 0,
+        "unaccounted": 0,
+        "reasons": {
+          "rest_duration_narrowed": 7,
+          "rest_duration_abstained": 3,
+          "not_a_rest:rest_touches_two_staff_lines": 5,
+          "not_a_rest:rest_outside_its_staff": 7,
+          "not_a_rest:rest_clipped_by_crop": 5,
+          "not_a_rest:claimed_by:page_claim": 1
+        },
+        "export_fate_tracked": true
+      }
+    },
+    "join_decided": "ordinal",
+    "join_used": "ordinal",
+    "join_reason": "ordinal",
+    "systems": [
+      "5/0",
+      "5/1",
+      "6/0",
+      "6/1"
+    ],
+    "staves_per_system": [
+      9
+    ],
+    "parts": 9,
+    "fragmented": false,
+    "slash_tremolos": {
+      "bound": 40,
+      "attached": 40
+    }
+  },
+  "marks_census": {
+    "accidental": {
+      "marks": 62,
+      "detected_more_than_once": 0,
+      "written_once": 0,
+      "counted_under_a_reason": 0,
+      "written_more_than_once": 0,
+      "unaccounted": 0,
+      "reasons": {},
+      "export_fate_tracked": false
+    },
+    "notehead": {
+      "marks": 686,
+      "detected_more_than_once": 69,
+      "written_once": 658,
+      "counted_under_a_reason": 28,
+      "written_more_than_once": 0,
+      "unaccounted": 0,
+      "reasons": {
+        "not_a_notehead:tremolo_slash_crosses_stem": 2,
+        "duration_narrowed": 3,
+        "not_a_notehead:claimed_by:rest": 2,
+        "not_a_notehead:claimed_by:barline": 13,
+        "not_a_notehead:claimed_by:articulation": 1,
+        "not_a_notehead:clipped_fragment": 5,
+        "chord_value_undecided": 1,
+        "not_a_notehead:stem_end_ink_unladdered": 1
+      },
+      "export_fate_tracked": true
+    },
+    "rest": {
+      "marks": 195,
+      "detected_more_than_once": 4,
+      "written_once": 167,
+      "counted_under_a_reason": 28,
+      "written_more_than_once": 0,
+      "unaccounted": 0,
+      "reasons": {
+        "rest_duration_narrowed": 7,
+        "rest_duration_abstained": 3,
+        "not_a_rest:rest_touches_two_staff_lines": 5,
+        "not_a_rest:rest_outside_its_staff": 7,
+        "not_a_rest:rest_clipped_by_crop": 5,
+        "not_a_rest:claimed_by:page_claim": 1
+      },
+      "export_fate_tracked": true
+    }
+  },
+  "measure_numbering": {
+    "systems": [
+      {
+        "system": "5/0",
+        "page": 5,
+        "system_index": 0,
+        "bars": 6,
+        "staves_deciding": 9,
+        "readings": [
+          6
+        ],
+        "offset": 0
+      },
+      {
+        "system": "5/1",
+        "page": 5,
+        "system_index": 1,
+        "bars": 7,
+        "staves_deciding": 9,
+        "readings": [
+          7
+        ],
+        "offset": 6
+      },
+      {
+        "system": "6/0",
+        "page": 6,
+        "system_index": 0,
+        "bars": 7,
+        "staves_deciding": 9,
+        "readings": [
+          7
+        ],
+        "offset": 13
+      },
+      {
+        "system": "6/1",
+        "page": 6,
+        "system_index": 1,
+        "bars": 6,
+        "staves_deciding": 9,
+        "readings": [
+          6
+        ],
+        "offset": 20
+      }
+    ],
+    "document_bars": 26,
+    "scheme": "document",
+    "endings": {
+      "endings": [],
+      "repeats": [],
+      "rewound_bars": 0,
+      "renumbered": true
+    },
+    "printed_bar_check": {
+      "systems": [
+        {
+          "system": "5/0",
+          "printed": null,
+          "file_number": null,
+          "state": "abstained",
+          "reason": "no_reading"
+        },
+        {
+          "system": "5/1",
+          "printed": 74,
+          "file_number": 7,
+          "state": "disagree",
+          "delta": 67
+        },
+        {
+          "system": "6/0",
+          "printed": 81,
+          "file_number": 14,
+          "state": "disagree",
+          "delta": 67
+        },
+        {
+          "system": "6/1",
+          "printed": 88,
+          "file_number": 21,
+          "state": "disagree",
+          "delta": 67
+        }
+      ],
+      "agree": 0,
+      "disagree": 3,
+      "abstained": 1
+    }
+  },
+  "tacet_padding": {
+    "tacet_bar_total": 0,
+    "parts_tacet_somewhere": 0,
+    "bars_padded": 0,
+    "bars_not_padded_without_meter": 0,
+    "bars_not_padded_without_a_number": 0,
+    "balanced": true,
+    "spans": []
+  },
+  "notes_not_written": {
+    "not_a_notehead:claimed_by:rest": 2,
+    "not_a_rest:rest_outside_its_staff": 7,
+    "not_a_notehead:tremolo_slash_crosses_stem": 2,
+    "duration_narrowed": 3,
+    "rest_duration_narrowed": 7,
+    "owned_by_another_staff": 51,
+    "rest_duration_abstained": 3,
+    "not_a_rest:rest_is_a_duplicate_box": 5,
+    "not_a_notehead:claimed_by:articulation": 1,
+    "not_a_notehead:clipped_fragment": 21,
+    "not_a_notehead:claimed_by:barline": 13,
+    "not_a_rest:rest_touches_two_staff_lines": 5,
+    "not_a_rest:rest_clipped_by_crop": 5,
+    "not_a_rest:claimed_by:page_claim": 1,
+    "not_a_notehead:stem_end_ink_unladdered": 1,
+    "mark_group_duplicate": 4,
+    "chord_value_undecided": 2
+  },
+  "notes_not_written_total": 133,
+  "bars_held_out_sum": {
+    "bars": 0,
+    "bars_on_a_doubled_staff": 0,
+    "of_bars_with_events": 230,
+    "bars_with_events_without_a_meter": 230,
+    "bars_judged_by_a_carried_meter": 0,
+    "fraction": 0.0,
+    "noteheads_and_rests": 0,
+    "held": [],
+    "held_doubled_staff_copies": []
+  },
+  "partial_bars": {
+    "mode": "on",
+    "written": 0,
+    "written_on_a_carried_meter": 0,
+    "rows_written_in_partial_bars": 0,
+    "rows_in_gaps": 0,
+    "unread_gaps": 0,
+    "planned_bars": 0,
+    "planned_rows_written": 0,
+    "planned_rows_in_gap": 0,
+    "planned_on_a_carried_meter": 0,
+    "stay_held_by_reason": {},
+    "bars": []
+  },
+  "dropped_head_marks": {
+    "flag": "OMR_DROPPED_HEAD_MARKS",
+    "mode": "spot",
+    "filed": {
+      "filed": 5,
+      "a_written_note_on_its_ink": 51
+    },
+    "bars": 4,
+    "bars_marked": 0,
+    "spots_marked": 5,
+    "list": [
+      {
+        "bar_key": "5/1/5",
+        "ordinal": 12,
+        "page": 5,
+        "system": 1,
+        "staff": 0,
+        "cell": 5,
+        "measure": 12,
+        "part": "P1",
+        "mode": "spot",
+        "noteheads_and_rests": 1,
+        "words": "a note not written: value not read",
+        "dropped": [
+          {
+            "sub": "glyph/5/1/0/5/4",
+            "reason": "duration_narrowed",
+            "x": 344.5,
+            "w": 149.0
+          }
+        ]
+      },
+      {
+        "bar_key": "5/0/1",
+        "ordinal": 2,
+        "page": 5,
+        "system": 0,
+        "staff": 1,
+        "cell": 1,
+        "measure": 2,
+        "part": "P2",
+        "mode": "spot",
+        "noteheads_and_rests": 5,
+        "words": "a note not written: value not read",
+        "dropped": [
+          {
+            "sub": "glyph/5/0/1/1/3",
+            "reason": "duration_narrowed",
+            "x": 208.5,
+            "w": 117.0
+          }
+        ]
+      },
+      {
+        "bar_key": "5/1/4",
+        "ordinal": 11,
+        "page": 5,
+        "system": 1,
+        "staff": 1,
+        "cell": 4,
+        "measure": 11,
+        "part": "P2",
+        "mode": "spot",
+        "noteheads_and_rests": 1,
+        "words": "a note not written: chord value not read",
+        "dropped": [
+          {
+            "sub": "glyph/5/1/1/4/1",
+            "reason": "chord_value_undecided",
+            "x": 267.0,
+            "w": 142.0
+          },
+          {
+            "sub": "glyph/5/1/1/4/2",
+            "reason": "chord_value_undecided",
+            "x": 291.0,
+            "w": 184.0
+          }
+        ]
+      },
+      {
+        "bar_key": "6/1/2",
+        "ordinal": 23,
+        "page": 6,
+        "system": 1,
+        "staff": 6,
+        "cell": 2,
+        "measure": 23,
+        "part": "P7",
+        "mode": "spot",
+        "noteheads_and_rests": 4,
+        "words": "a note not written: value not read",
+        "dropped": [
+          {
+            "sub": "glyph/6/1/6/2/4",
+            "reason": "duration_narrowed",
+            "x": 1672.5,
+            "w": 141.0
+          }
+        ]
+      }
+    ]
+  },
+  "bars_written_red": {
+    "flag": "OMR_RED_BARS",
+    "bars": 0,
+    "color": "#D00000",
+    "noteheads_and_rests": 0,
+    "read": 0,
+    "guessed": 0,
+    "two_voice": 0,
+    "bars_list": []
+  },
+  "possibly_unread_mark": {
+    "bars": 0,
+    "holds_out": false,
+    "of_bars_with_events": 230,
+    "marked": []
+  },
+  "bars_held_out_unread_mark": {
+    "bars": 0,
+    "bars_on_a_doubled_staff": 0,
+    "of_bars_with_events": 230,
+    "fraction": 0.0,
+    "noteheads_and_rests": 0,
+    "held": []
+  },
+  "unread_empty_bars": {
+    "bars": 4,
+    "list": [
+      {
+        "bar_key": "5/1/0",
+        "ordinal": 7,
+        "page": 5,
+        "system": 1,
+        "staff": 0,
+        "cell": 0,
+        "measure": 7,
+        "part": "P1",
+        "meter_carried_in_file": true,
+        "doubled_staff_copy": false
+      },
+      {
+        "bar_key": "5/1/0",
+        "ordinal": 7,
+        "page": 5,
+        "system": 1,
+        "staff": 3,
+        "cell": 0,
+        "measure": 7,
+        "part": "P4",
+        "meter_carried_in_file": true,
+        "doubled_staff_copy": false
+      },
+      {
+        "bar_key": "5/1/0",
+        "ordinal": 7,
+        "page": 5,
+        "system": 1,
+        "staff": 4,
+        "cell": 0,
+        "measure": 7,
+        "part": "P5",
+        "meter_carried_in_file": true,
+        "doubled_staff_copy": false
+      },
+      {
+        "bar_key": "5/1/0",
+        "ordinal": 7,
+        "page": 5,
+        "system": 1,
+        "staff": 5,
+        "cell": 0,
+        "measure": 7,
+        "part": "P6",
+        "meter_carried_in_file": true,
+        "doubled_staff_copy": false
+      }
+    ]
+  },
+  "unread_bar_marks": {
+    "words": {
+      "unread": "unread",
+      "bar_does_not_add_up": "unread",
+      "possibly_unread_mark": "unread",
+      "meter_return_not_read": "meter?",
+      "unread_gap_in_partial_bar": "unread"
+    },
+    "color": "#D00000",
+    "unread": 4,
+    "held_out_sum": 0,
+    "held_out_unread_mark": 0,
+    "partial": 0,
+    "written": 4
+  },
+  "meter_returns_not_read": 0,
+  "meters_not_read": 4,
+  "notes_not_written_by_system": {
+    "5/0": {
+      "not_a_notehead:claimed_by:rest": 2,
+      "not_a_rest:rest_outside_its_staff": 2,
+      "not_a_notehead:tremolo_slash_crosses_stem": 1,
+      "duration_narrowed": 1,
+      "rest_duration_narrowed": 2,
+      "owned_by_another_staff": 8,
+      "rest_duration_abstained": 1,
+      "not_a_rest:rest_is_a_duplicate_box": 1,
+      "not_a_notehead:claimed_by:articulation": 1,
+      "not_a_notehead:clipped_fragment": 3,
+      "mark_group_duplicate": 1
+    },
+    "5/1": {
+      "owned_by_another_staff": 6,
+      "not_a_notehead:clipped_fragment": 6,
+      "duration_narrowed": 1,
+      "not_a_notehead:claimed_by:barline": 8,
+      "not_a_rest:rest_touches_two_staff_lines": 2,
+      "not_a_rest:rest_is_a_duplicate_box": 4,
+      "rest_duration_narrowed": 3,
+      "rest_duration_abstained": 1,
+      "not_a_rest:rest_clipped_by_crop": 2,
+      "not_a_rest:rest_outside_its_staff": 1,
+      "mark_group_duplicate": 1,
+      "chord_value_undecided": 2
+    },
+    "6/0": {
+      "not_a_rest:rest_outside_its_staff": 4,
+      "not_a_notehead:clipped_fragment": 3,
+      "owned_by_another_staff": 13,
+      "rest_duration_narrowed": 2,
+      "rest_duration_abstained": 1,
+      "not_a_rest:rest_touches_two_staff_lines": 2,
+      "not_a_rest:claimed_by:page_claim": 1,
+      "not_a_notehead:claimed_by:barline": 3,
+      "not_a_rest:rest_clipped_by_crop": 2
+    },
+    "6/1": {
+      "owned_by_another_staff": 24,
+      "not_a_notehead:clipped_fragment": 9,
+      "not_a_notehead:claimed_by:barline": 2,
+      "not_a_notehead:tremolo_slash_crosses_stem": 1,
+      "not_a_rest:rest_touches_two_staff_lines": 1,
+      "not_a_rest:rest_clipped_by_crop": 1,
+      "duration_narrowed": 1,
+      "not_a_notehead:stem_end_ink_unladdered": 1,
+      "mark_group_duplicate": 2
+    }
+  },
+  "arcs_not_written": {
+    "not_an_arc:ink_is_a_staff_line": 189,
+    "replaced_by_page_arc": 103,
+    "old_box_path_retired": 51,
+    "slur_bound_end_not_in_file": 6,
+    "tie_pair_no_start_head": 2,
+    "tie_pair_runs_off_the_system": 1,
+    "tie_pair_no_stop_head": 3,
+    "tie_pair_enters_from_previous_system": 1,
+    "tie_pair_no_head_near_the_arc": 3,
+    "tie_pair_not_adjacent": 1,
+    "tie_pair_no_pair_at_one_position": 1
+  },
+  "tie_pairing": "record",
+  "tie_contradictions": [],
+  "tie_links": [
+    {
+      "start": "glyph/5/0/0/2/6",
+      "stop": "glyph/5/0/0/2/0",
+      "pitch": "G6",
+      "arcs": [
+        "glyph/5/0/0/2/1"
+      ]
+    },
+    {
+      "start": "glyph/5/1/0/4/5",
+      "stop": "glyph/5/1/0/4/3",
+      "pitch": "A5",
+      "arcs": [
+        "glyph/5/1/0/4/1"
+      ]
+    },
+    {
+      "start": "glyph/6/0/0/5/9",
+      "stop": "glyph/6/0/0/5/3",
+      "pitch": "G6",
+      "arcs": [
+        "glyph/6/0/0/5/1"
+      ]
+    },
+    {
+      "start": "glyph/5/0/2/2/13",
+      "stop": "glyph/5/0/2/2/6",
+      "pitch": "G4",
+      "arcs": [
+        "glyph/5/0/1/2/0",
+        "glyph/5/0/2/2/0"
+      ]
+    },
+    {
+      "start": "glyph/5/0/5/2/7",
+      "stop": "glyph/5/0/5/2/2",
+      "pitch": "G5",
+      "arcs": [
+        "glyph/5/0/4/2/0",
+        "glyph/5/0/5/2/0"
+      ]
+    },
+    {
+      "start": "glyph/5/0/5/4/3",
+      "stop": "glyph/5/0/5/5/2",
+      "pitch": "Bb5",
+      "arcs": [
+        "glyph/5/0/4/4/0",
+        "glyph/5/0/5/4/2",
+        "glyph/5/0/4/5/5",
+        "glyph/5/0/5/5/6"
+      ]
+    },
+    {
+      "start": "glyph/6/0/5/0/4",
+      "stop": "glyph/6/0/5/1/3",
+      "pitch": "Eb6",
+      "arcs": [
+        "glyph/6/0/4/0/1",
+        "glyph/6/0/5/0/1",
+        "glyph/6/0/4/1/8",
+        "glyph/6/0/5/1/12"
+      ]
+    },
+    {
+      "start": "glyph/6/0/5/2/1",
+      "stop": "glyph/6/0/5/3/8",
+      "pitch": "Eb5",
+      "arcs": [
+        "glyph/6/0/5/2/0",
+        "glyph/6/0/5/3/17"
+      ]
+    },
+    {
+      "start": "glyph/5/0/6/2/7",
+      "stop": "glyph/5/0/6/2/1",
+      "pitch": "G5",
+      "arcs": [
+        "glyph/5/0/5/2/1",
+        "glyph/5/0/6/2/0"
+      ]
+    },
+    {
+      "start": "glyph/5/1/7/1/4",
+      "stop": "glyph/5/1/7/2/5",
+      "pitch": "Eb3",
+      "arcs": [
+        "glyph/5/1/7/1/0",
+        "glyph/5/1/8/1/0",
+        "glyph/5/1/7/2/10",
+        "glyph/5/1/8/2/15"
+      ]
+    },
+    {
+      "start": "glyph/6/0/7/1/3",
+      "stop": "glyph/6/0/7/2/7",
+      "pitch": "Bb3",
+      "arcs": [
+        "glyph/6/0/7/1/4",
+        "glyph/6/0/8/1/0",
+        "glyph/6/0/7/2/9"
+      ]
+    },
+    {
+      "start": "glyph/5/1/8/1/3",
+      "stop": "glyph/5/1/8/2/6",
+      "pitch": "Eb3",
+      "arcs": [
+        "glyph/5/1/8/1/1",
+        "glyph/5/1/8/2/16"
+      ]
+    },
+    {
+      "start": "glyph/6/0/8/1/1",
+      "stop": "glyph/6/0/8/2/3",
+      "pitch": "Bb2",
+      "arcs": [
+        "glyph/6/0/8/1/2",
+        "glyph/6/0/8/1/3",
+        "glyph/6/0/8/2/10"
+      ]
+    }
+  ],
+  "arcs_not_written_total": 361,
+  "articulations_not_written": {
+    "not_an_articulation:ledger_between_staff_and_note": 3,
+    "artic_no_notehead": 1
+  },
+  "articulations_not_written_total": 4,
+  "articulation_balance": {
+    "marks_in_log": 4,
+    "written": 0,
+    "not_written": 4,
+    "balanced": true
+  },
+  "dot_role_not_placed": {
+    "abstained_dot_role_ambiguous": 23,
+    "augmentation_head_not_written": 1,
+    "staccato_owning_notehead_not_written": 1
+  },
+  "dot_role_not_placed_total": 25,
+  "dot_role_balance": {
+    "population": 108,
+    "attached_augmentation": 29,
+    "written_staccato": 54,
+    "written_staccato_on_a_doubled_copy": 0,
+    "attached_staccato_before_hold_out": 54,
+    "attached_staccatissimo_before_hold_out": 0,
+    "not_placed": 25,
+    "balanced": true
+  },
+  "ornaments_not_written": {},
+  "ornaments_not_written_total": 0,
+  "ornament_balance": {
+    "marks_in_log": 0,
+    "written": 0,
+    "not_written": 0,
+    "balanced": true
+  },
+  "slash_tremolo_balance": {
+    "bound": 40,
+    "attached": 40,
+    "written": 40,
+    "held_in_a_bar": 0,
+    "balanced": true
+  },
+  "wedges_not_written": {},
+  "wedges_not_written_total": 0,
+  "wedges_unbound": {
+    "tip_unbound": 2
+  },
+  "wedge_balance": {
+    "rows_in_log": 2,
+    "decided": 0,
+    "abstained": 2,
+    "written": 0,
+    "not_written": 0,
+    "balanced": true
+  },
+  "direction_words_not_written": {
+    "cell_not_in_any_part": 0,
+    "placed_but_not_rendered": 0
+  },
+  "direction_words_not_written_total": 0,
+  "direction_words_held_back": {
+    "total": 0,
+    "by_reason": {}
+  },
+  "direction_balance": {
+    "words_decided": 1,
+    "placed": 1,
+    "written": 1,
+    "not_written": 0,
+    "balanced": true
+  },
+  "fermatas_not_written": {},
+  "fermatas_not_written_total": 0,
+  "fermata_balance": {
+    "marks_in_log": 0,
+    "written": 0,
+    "duplicated_across_voices": 0,
+    "not_written": 0,
+    "absorbed_by_a_shared_event": 0,
+    "balanced": true
+  },
+  "balance": {
+    "events_in_log": 958,
+    "unboxed_rests_placed": 0,
+    "noteheads_in_log": 758,
+    "rests_in_log": 200,
+    "events_written": 825,
+    "rests_duplicated_across_voices": 7,
+    "notes_doubled_to_condensed_slot": 0,
+    "notes_unison_second_voice": 23,
+    "events_not_written": 133,
+    "relocated_heads_written": 0,
+    "balanced": true
+  },
+  "conservation": {
+    "read_by_adjudicate": 958,
+    "written": 825,
+    "written_guessed": 106,
+    "in_red_bars": {
+      "rows": 0,
+      "counted_as": "written",
+      "guessed": 0,
+      "places": []
+    },
+    "in_partial_gaps": {
+      "rows": 0,
+      "counted_as": "not written",
+      "places": []
+    },
+    "in_held_bars": {
+      "rows": 0,
+      "counted_as": "not written",
+      "places": []
+    },
+    "located": true,
+    "not_written": {
+      "not_a_notehead:claimed_by:rest": 2,
+      "not_a_rest:rest_outside_its_staff": 7,
+      "not_a_notehead:tremolo_slash_crosses_stem": 2,
+      "duration_narrowed": 3,
+      "rest_duration_narrowed": 7,
+      "owned_by_another_staff": 51,
+      "rest_duration_abstained": 3,
+      "not_a_rest:rest_is_a_duplicate_box": 5,
+      "not_a_notehead:claimed_by:articulation": 1,
+      "not_a_notehead:clipped_fragment": 21,
+      "not_a_notehead:claimed_by:barline": 13,
+      "not_a_rest:rest_touches_two_staff_lines": 5,
+      "not_a_rest:rest_clipped_by_crop": 5,
+      "not_a_rest:claimed_by:page_claim": 1,
+      "not_a_notehead:stem_end_ink_unladdered": 1,
+      "mark_group_duplicate": 4,
+      "chord_value_undecided": 2
+    },
+    "not_written_total": 133
+  },
+  "red_bar_reasons": {
+    "unread": {
+      "bars": 4,
+      "by_reason": {
+        "no_box_drawn": 4
+      },
+      "list": [
+        {
+          "page": 5,
+          "system": 1,
+          "staff": 0,
+          "cell": 0,
+          "measure": 7,
+          "reason": "no_box_drawn"
+        },
+        {
+          "page": 5,
+          "system": 1,
+          "staff": 3,
+          "cell": 0,
+          "measure": 7,
+          "reason": "no_box_drawn"
+        },
+        {
+          "page": 5,
+          "system": 1,
+          "staff": 4,
+          "cell": 0,
+          "measure": 7,
+          "reason": "no_box_drawn"
+        },
+        {
+          "page": 5,
+          "system": 1,
+          "staff": 5,
+          "cell": 0,
+          "measure": 7,
+          "reason": "no_box_drawn"
+        }
+      ]
+    },
+    "red": {
+      "bars": 0,
+      "by_reason": {},
+      "list": []
+    },
+    "partial": {
+      "bars": 0,
+      "by_reason": {},
+      "list": []
+    }
+  }
+}
