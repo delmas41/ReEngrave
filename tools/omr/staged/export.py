@@ -6755,6 +6755,20 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             # and what sizes a held-out bar's rest; this is only what the bar
             # is JUDGED against.
             judged = meter if meter is not None else in_force
+            if split is not None and REST_BESIDE_NOTE_VOICE_TWO in split[1]:
+                # ROADMAP 2.518: the bar sum CONFIRMS, never supplies. Each voice, placed in time as it would be written, must fill the bar;
+                # else the bar is split as it was without this rule and stays as red as it was.
+                _fam = staff_unison_family(next((r.name for r in part if r.name), None))
+                _want_q = _bar_quarters(judged)
+                _ok = False
+                if _fam != FAMILY_STRING and _want_q is not None:
+                    _trial = _two_stems_streams(split[0], judged, divisions, cell_here.unplaced if cell_here else (),
+                                                collections.defaultdict(int), family=_fam)
+                    _ok = all(sum(_event_units(e, divisions) for e in st) == int(round(_want_q * divisions)) for st in _trial)
+                if not _ok:
+                    counters["rest_beside_note_voice_two_refused_bar_does_not_fill"] += 1
+                    _why = []
+                    split = ((_voice_split(rec, run, i, events, _why, rest_beside=False), _why) if events else None)
             if split is not None:
                 events, _own_streams = _size_rest_alone_in_its_voice(
                     rec, run, i, events, split[0], judged, counters, divisions)
@@ -7307,7 +7321,8 @@ def _parted(streams: Sequence[Sequence[Dict[str, Any]]],
 
 def _voice_split(rec: Record, run: StaffRun, cell_index: int,
                  events: List[Dict[str, Any]],
-                 why: Optional[List[str]] = None
+                 why: Optional[List[str]] = None,
+                 rest_beside: bool = True
                  ) -> Optional[List[List[Dict[str, Any]]]]:
     """This bar's events partitioned into voices, or None for one stream.
 
@@ -7332,7 +7347,7 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     recorded = _recorded_voice_split(rec, run, cell_index, events, why)
     pairs = _divisi_pairs(events)
     if not pairs:
-        if recorded is None and rest_beside_note_is_voice_two_enabled():
+        if recorded is None and rest_beside and rest_beside_note_is_voice_two_enabled():
             by_rest = _rest_beside_note_streams(events)
             if by_rest is not None:
                 del why[:]
@@ -7364,14 +7379,25 @@ def rest_beside_note_is_voice_two_enabled() -> bool:
 
 
 def _rest_beside_note_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
+    """ROADMAP 2.518 round 2. A rest printed in the SAME COLUMN as a note (its centre within a third of a head's width of the note's) is
+    the other voice's: the bar is two voices. Voice 1 keeps the notes; voice 2 takes every rest of the bar and every single head whose
+    stem was read DOWN (page-facts 2026-11-14: the down stem is the lower voice). A chord of two or more heads is never split. None where
+    no rest stands in a note's column (a rest at the bar's start beside the first note, one head-width away, is one voice)."""
     chords = [e for e in events if e.get("kind") == "chord" and e.get("noteheads")]
     rests = [e for e in events if e.get("kind") == "rest"]
     if not chords or not rests:
         return None
-    if not any(abs(float(r["x_position"]) - float(c["x_position"])) <= _head_tol(c, c) for r in rests for c in chords):
+    if not any(abs(float(r["x_position"]) - float(c["x_position"])) <= _head_tol(c, c) / 3.0 for r in rests for c in chords):
         return None
-    v1 = [e for e in events if e.get("kind") != "rest"]
-    return [v1, sorted(rests, key=lambda e: e["x_position"])]
+    lower = [e for e in chords if len(e["noteheads"]) == 1 and {h.get("stem_direction_read") for h in e["noteheads"]} == {"down"}
+             and e.get("stem_direction") == "down"]
+    column = [r for r in rests if any(abs(float(r["x_position"]) - float(c["x_position"])) <= _head_tol(c, c) / 3.0 for c in chords)]
+    # a rest standing in a note's column is voice 2's alone; a rest standing apart is in both streams (page-facts 2026-11-19: a single rest
+    # in a bar with more than one voice is unison) and is written once by `_two_stems_streams`
+    v1 = [e for e in events if not any(e is x for x in lower) and not any(e is x for x in column)]
+    if not any(e.get("kind") == "chord" for e in v1):
+        return None
+    return [v1, sorted(lower + rests, key=lambda e: e["x_position"])]
 
 
 def _stem_pair_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
