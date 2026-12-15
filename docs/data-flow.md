@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 31 gaps; 314 flag predicates; 29 record calls this map cannot resolve.
+Today: 152 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 32 gaps; 315 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -103,9 +103,9 @@ The sharps or flats after the clef, in their fixed order.
 The two numbers (or C) that say how long a bar is.
 
 - **found from**: box, ink, text
-- **readers** (GATHER): `gather.py:gather_meter` [ink] runs; `gather.py:gather_meter_at_bars` [ink] runs; `gather.py:_gather_meter_glyphs` [box] runs; `gather.py:_gather_meter_ocr_header` [text] runs; `gather.py:gather_meter_ocr_at_bars` [text] OFF by default; `gather.py:gather_meter_object` [ink] runs; `positions.py:gather_meter_positions` [box] OFF by default
+- **readers** (GATHER): `gather.py:gather_meter` [ink] runs; `gather.py:gather_meter_at_bars` [ink] runs; `gather.py:_gather_meter_glyphs` [box] runs; `gather.py:_gather_meter_cut_sign` [ink] OFF by default; `gather.py:_gather_meter_ocr_header` [text] runs; `gather.py:gather_meter_ocr_at_bars` [text] OFF by default; `gather.py:gather_meter_object` [ink] runs; `positions.py:gather_meter_positions` [box] OFF by default
 - **claims**: `meter` (stroke-owner tier 1 of 8, claim order 3 of 13 (clef_key_meter)) OWNS its ink (a later box on it is refused); filed by `gather.py:gather_meter_object`
-- **hands on** (facts): `meter`, `meter_glyph`, `meter_glyph_position` (ONLY-BEHIND-AN-OFF-FLAG), `meter_ocr`, `meter_ocr_at_bar` (ONLY-BEHIND-AN-OFF-FLAG), `meter_template`, `meter_template_at_bar`
+- **hands on** (facts): `meter`, `meter_cut_sign` (ONLY-BEHIND-AN-OFF-FLAG), `meter_glyph`, `meter_glyph_position` (ONLY-BEHIND-AN-OFF-FLAG), `meter_ocr`, `meter_ocr_at_bar` (ONLY-BEHIND-AN-OFF-FLAG), `meter_template`, `meter_template_at_bar`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_meter` -> `meter`
 - **read by ADJUDICATE** (10): `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_meter_read_at_this_cell`, `adjudicators/rhythm.py:_adjacent_corroborated_cautionary`, `adjudicators/rhythm.py:_carry_meter`, `adjudicators/rhythm.py:_form_for_length`, `adjudicators/rhythm.py:_meter_changes`, `adjudicators/rhythm.py:_meter_in_force`, `adjudicators/rhythm.py:_ocr_at_bar_candidates` +2 more
@@ -113,9 +113,10 @@ The two numbers (or C) that say how long a bar is.
 - **read by INFER** (6): `infer rule collapse_narrowed_by_bar`, `inferences.py:_missed_dot_basis`, `inferences.py:_missed_dot_guesses`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`
 - **read by EXPORT** (3): `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
 - **written** (declared): `<time>`; a change holds until the printed return.
-- **flags on its readers' paths** (as the code resolves them today): `gather._meter_ocr_at_bar_enabled()=OFF`, `header_ink.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`
-- **open gaps** (2):
+- **flags on its readers' paths** (as the code resolves them today): `gather._meter_ocr_at_bar_enabled()=OFF`, `header_ink.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`, `time_signature_locator.meter_cut_sign_enabled()=OFF`
+- **open gaps** (3):
   - STARVED: `meter_ocr_at_bar` is read and every row that would file it is behind an off flag: gather.py:gather_meter_ocr_at_bars (after `if not _meter_ocr_at_bar_enabled(): return` (True by default))
+  - OFF_FLAG: `meter_cut_sign` is filed only by code off by default, and nothing reads it
   - OFF_FLAG: `meter_glyph_position` is filed only by code off by default, and nothing reads it
 
 ### Header column -- `--mark header`
@@ -604,7 +605,7 @@ Which edition and movement this is; scanned or engraved.
 ## PART 2 -- by fact
 
 - **LIVE** (152): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_stem`, `head_stem_reach`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_stem_cross_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
-- **ONLY-BEHIND-AN-OFF-FLAG** (8): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
+- **ONLY-BEHIND-AN-OFF-FLAG** (9): `dynamic_band_position`, `meter_cut_sign`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
 - **FILED-BUT-NEVER-READ** (8): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `dynamic_anchor`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
 - **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
@@ -1397,6 +1398,14 @@ Which edition and movement this is; scanned or engraved.
 - `meter` read by EXPORT: `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
 - `meter` belongs to: `--mark meter`
 
+### `meter_cut_sign` (Q.METER_CUT_SIGN) -- ONLY-BEHIND-AN-OFF-FLAG
+
+- `meter_cut_sign` filed OFF by default: `gather.py:_gather_meter_cut_sign` (after `if not _TSL.meter_cut_sign_enabled(): return` (True by default))
+- `meter_cut_sign` abstained by (not a producer): `gather.py:_gather_meter_cut_sign`
+- `meter_cut_sign` declared in `wants` (not a read): `adjudicate_meter`
+- `meter_cut_sign` read only OFF by default: `adjudicators/rhythm.py:_cut_sign_at_one_place`
+- `meter_cut_sign` belongs to: `--mark meter`
+
 ### `meter_glyph` (Q.METER_GLYPH) -- LIVE
 
 - `meter_glyph` filed by: GATHER `gather.py:_gather_meter_glyphs`
@@ -2134,8 +2143,9 @@ none
 - `system_membership` is filed and read by no stage -- at `ADJUDICATE adjudicators/structure.py:adjudicate_system_membership`
 - `vertical_run` is filed and read by no stage -- at `gather.py:_emit_vertical_runs`
 
-### PRODUCER ONLY BEHIND AN OFF FLAG: a fact filed only by code that does not run by default (5)
+### PRODUCER ONLY BEHIND AN OFF FLAG: a fact filed only by code that does not run by default (6)
 
+- `meter_cut_sign` is filed only by code off by default, and nothing reads it -- at `gather.py:_gather_meter_cut_sign (after `if not _TSL.meter_cut_sign_enabled(): return` (True by default))`
 - `meter_glyph_position` is filed only by code off by default, and nothing reads it -- at `positions.py:gather_meter_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default))`
 - `page_beam` is filed only by code off by default, and nothing reads it -- at `page_beams.py:gather_page_beam_views (called only from page_beams.py:gather_page_beams where after `if not enabled(): return` (True by default))`, `page_beams.py:gather_page_beams (after `if not enabled(): return` (True by default))`
 - `page_beam_tip` is filed only by code off by default, and nothing reads it -- at `page_beams.py:gather_page_beams (after `if not enabled(): return` (True by default))`
