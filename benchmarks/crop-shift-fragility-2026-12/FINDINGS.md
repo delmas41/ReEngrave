@@ -148,7 +148,7 @@ Where the own box did not change, the first differing verdict on the matched box
 
 READING OF THE 30 (ours): all 30 have a detector box change in the window; none is a pure after-the-detector change. 12 change the item's own
 box (a head, rest, tie, dynamic appears, vanishes or changes class); 16 keep the own box but lose or gain a supporting box of the same note -- an
-accidental (5), ledger lines (4), a beam or flag (3), a tie (2), another head (2) -- and the adjudicator that reads it decides differently
+accidental (6), ledger lines (5), a beam (2), a tie (2), a head changing class (1); by our reading of the box lists -- and the adjudicator that reads it decides differently
 (tie_pair, glyph_owner, accidental, duration, notehead_position ...); 2 (Violin bar 15 hairpin, Violin bar 16 tie, Brahms) show only an
 unrelated low-confidence box and no differing verdict on the matched boxes: where those enter was not traced. Of the 30, 7 were wrong in BASE.
 
