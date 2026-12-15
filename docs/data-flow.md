@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 31 gaps; 314 flag predicates; 29 record calls this map cannot resolve.
+Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 31 gaps; 315 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -843,6 +843,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
 - `clef` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`
+- `clef` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1242,6 +1243,7 @@ Which edition and movement this is; scanned or engraved.
 - `instrument` read by EVALUATE: `rule name_part`
 - `instrument` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names`
 - `instrument` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`
+- `instrument` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `instrument` belongs to: `--mark instrument`
 
 ### `key_change` (Q.KEY_CHANGE) -- LIVE
@@ -1686,6 +1688,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `part_partition` decided by: ADJUDICATE `adjudicators/identity.py:adjudicate_part_partition`
 - `part_partition` read by EXPORT: `export.py:build`
+- `part_partition` read only OFF by default: `export.py:_first_lineup_join`
 - `part_partition` belongs to: `--mark instrument`
 
 ### `pedal_owner` (Q.PEDAL_OWNER) -- LIVE
@@ -1785,6 +1788,7 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:build`
 - `slot_index` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`
+- `slot_index` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE
@@ -1807,6 +1811,7 @@ Which edition and movement this is; scanned or engraved.
 - `staff_group` decided by: ADJUDICATE `adjudicators/structure.py:adjudicate_staff_group`
 - `staff_group` declared in `wants` (not a read): `adjudicate_dynamic`, `adjudicate_group_symbol`, `adjudicate_instrument`, `adjudicate_pedal_owner`, `adjudicate_slot_index`
 - `staff_group` read by ADJUDICATE: `adjudicators/identity.py:_constrained_slots`, `adjudicators/ownership.py:adjudicate_pedal_owner`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/structure.py:grand_staff_partner_staff`, `adjudicators/text.py:_canonical_grand_staff_owner`
+- `staff_group` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `staff_group` belongs to: `--mark bracket`
 
 ### `staff_lines` (Q.STAFF_LINES) -- LIVE
