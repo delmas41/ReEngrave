@@ -3769,6 +3769,9 @@ def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, fi
     role = _BS.roles(near, face_join=True, trough=True, one_count=True)
     sd = side if side in ("up", "down") else None
     pg = _BS.beam_count(near, role, hb, sd, finder_stem=True)
+    refused: List[Dict[str, Any]] = []
+    if pg["stems"] and beam_is_a_beam_enabled():
+        pg, refused = _page_strokes_that_are_no_beam(ev, cell, frame, near, role, hb, sd, pg)
     if not pg["stems"]:
         return {**got, "page_ink": {"why": pg.get("why") or "no_stem_on_the_page"}}
     ox, oy, up = frame
@@ -3797,8 +3800,106 @@ def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, fi
         rows.extend(row_of[c] for c in touches + beam_ink if c in row_of)
     beam_rows = sorted({row_of[c] for st in stems for c in st["beam_ink"] if c in row_of}
                        | {by_p[p].row_id for st in pg["stems"] for p in st.get("beam_ink") or () if p in by_p and not link.get(int(p))})
+    if refused:                       # 2.520: the stroke the count looked at and refused is cited, so the verdict says what it saw
+        rows.extend(by_p[r["stroke"]].row_id for r in refused if r["stroke"] in by_p)
     return {**pg, "stems": stems, "rows": [r for r in dict.fromkeys(rows) if r], "beam_rows": beam_rows, "cell_beams": got.get("cell_beams", 0),
-            "page_ink": {"cell_why": got.get("why") or ("stemless" if got.get("stemless") else ""), "stems": [st["page"] for st in stems]}}
+            "page_ink": {"cell_why": got.get("why") or ("stemless" if got.get("stemless") else ""), "stems": [st["page"] for st in stems]},
+            **({"beam_refused": refused} if refused else {})}
+
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.520 (flag `OMR_BEAM_IS_A_BEAM`, default OFF): A STROKE AT THE TIP OF A STEM IS A BEAM ONLY IF IT IS A BEAM.
+#
+# THE RULE, as a musician says it: a beam joins the stems of the notes it groups -- it runs from this note's stem to the stem of another note, and
+# that stem stands on a notehead of its own. A stroke that touches this stem's tip and some other upright that carries no note (the stem of a
+# printed `p`, the leg of a letter) is not a beam. NEVER: a stroke that reaches a second stem standing on a head is never refused (every real
+# beam of the sample); a stem that is joined to its head (the finder's) is never touched; nothing is supplied -- where the stroke is refused the
+# stem reads what is left at its tip, as an unbeamed stem always did (the flag reader still speaks, a black head on a stem with nothing on it is a
+# quarter).
+#
+# WHY (benchmarks/wind-notes-together-are-voices-2026-12/FINDINGS.md, 2.519's trace; step 0 of 2.520): Brahms p1 Flute 9, the left Ab6 (a printed
+# quarter) was DECIDED an eighth on a horizontal page stroke 2.2 sp long and 0.92 thick: the bowl of a printed `p` the detector never boxed and
+# no page-wide pass claimed, joined by the ink of its own descender to the stem's tip. `role_of` counts every vertical under or at a horizontal
+# stroke as one of its stems, so the descender of the letter was "a second stem". The ownership test cannot refuse it (no reader owns the ink);
+# what refuses it is what a beam IS: its other stem stands on a head.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+BEAM_IS_A_BEAM_ENV = "OMR_BEAM_IS_A_BEAM"
+
+
+def beam_is_a_beam_enabled() -> bool:
+    """`OMR_BEAM_IS_A_BEAM` (ROADMAP 2.520), default ON since 2026-12-14 (deny-list: unset = ON; 0/false/no/off/empty disables). ADJUDICATE only: the page-ink beam count of a head with no stem
+    joined (`_with_page_stem`)."""
+    return os.environ.get(BEAM_IS_A_BEAM_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _stem_stands_on_a_head(near: Sequence[Any], by: Dict[int, Any], v: Any, head_boxes: Sequence[Tuple[float, float, float, float]],
+                           reach_memo: Dict[Any, set]) -> bool:
+    """A vertical stands on a notehead when its ink touches a stroke a head reader has claimed (a stroke whose settled owner is a head: the page-wide
+    pass's heads and the cell's), or holds or touches the ink of a head the bar kept (`beam_strokes._head_reach`: the head's strokes and the blobs
+    that run into them; the box only says which ink to look at). Pure."""
+    if any(by[j].family == "head" for j, _c in v.touches if j in by):
+        return True
+    sp = v.space_px if v.space_px > 0 else 1.0
+    vx = v.box[0] + v.box[2] / 2.0
+    for hb in head_boxes:
+        if hb[0] > vx + 3.0 * sp or hb[0] + hb[2] < vx - 3.0 * sp:
+            continue
+        reach = reach_memo.get(hb)
+        if reach is None:
+            reach = reach_memo[hb] = _BS._head_reach(near, hb)
+        if _BS._covers_head(v, hb) or any(j in reach for j, _c in v.touches):
+            return True
+    return False
+
+
+def _beams_with_no_second_stem_on_a_head(near: Sequence[Any], role: Dict[int, Dict[str, Any]], stem: int, side: str, beams: Sequence[int],
+                                         head_boxes: Sequence[Tuple[float, float, float, float]]) -> List[Dict[str, Any]]:
+    """2.520, PURE: of `beams` (strokes the count read as beams at the stem `stem`), those that reach no second stem standing on a head of
+    `head_boxes` (page px x, y, w, h: the bar's other kept heads, which say whose ink to look at). A stem the beam reaches is any upright of its role
+    (`role[b]["stem_ordinals"]`) that is not this head's own stem or a piece of it."""
+    by = {v.ordinal: v for v in near}
+    own = {int(stem)}
+    first = by.get(int(stem))
+    if first is not None:
+        try:
+            own |= {m.ordinal for m in _BS._chain_members(near, first, side)}
+        except (KeyError, ValueError, IndexError):          # a chain that cannot be walked leaves the stem alone
+            pass
+    memo: Dict[Any, set] = {}
+    refused: List[Dict[str, Any]] = []
+    for b in beams:
+        r = role.get(b) or {}
+        others = [int(o) for o in r.get("stem_ordinals") or () if int(o) not in own and o in by]
+        if any(_stem_stands_on_a_head(near, by, by[o], head_boxes, memo) for o in others):
+            continue
+        refused.append({"stroke": int(b), "why": "no_second_stem_on_a_head", "stems": [int(o) for o in r.get("stem_ordinals") or ()],
+                        "other_stems": others, "length_spaces": by[b].length if b in by else None, "thickness_spaces": by[b].thickness if b in by else None})
+    return refused
+
+
+def _page_strokes_that_are_no_beam(ev: Evidence, cell, frame, near: Sequence[Any], role: Dict[int, Dict[str, Any]], hb, sd, pg: Dict[str, Any]):
+    """2.520: of the strokes the page count read as BEAMS at this head's one stem, those that reach no second stem standing on a head of the bar are
+    refused (`role` "other") and the count is taken again. Returns `(count, [refusals])`; the count is `pg` itself, unchanged, where nothing is
+    refused. A head with two stems (a unison) is left as it is."""
+    if len(pg["stems"]) != 1 or not pg["stems"][0].get("beams"):
+        return pg, []
+    st = pg["stems"][0]
+    ox, oy, up = frame
+    boxes = []
+    for r in _heads_in(ev, cell):
+        if r.subject == ev.subject:
+            continue
+        nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        hbx = _xywh_head(r.value)
+        if hbx is not None and nv is not None and nv.outcome is Outcome.DECIDED and nv.value is False:
+            boxes.append((ox + float(hbx[0]) / up, oy + float(hbx[1]) / up, float(hbx[2]) / up, float(hbx[3]) / up))
+    refused = _beams_with_no_second_stem_on_a_head(near, role, st["stem"], sd or st.get("side") or "up", st["beams"], boxes)
+    if not refused:
+        return pg, []
+    role2 = dict(role)
+    for x in refused:
+        role2[x["stroke"]] = {**role[x["stroke"]], "role": "other", "why": "beam_without_a_second_stem_on_a_head"}
+    return _BS.beam_count(near, role2, hb, sd, finder_stem=True), refused
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -8581,6 +8682,68 @@ def _bar_corroboration_margin(ev: Evidence, candidate: dict) -> Optional[float]:
     return sum(t.weight for t in terms)
 
 
+#: ROADMAP 2.528. How far apart, in staff spaces, the cut-time signs of one system's staves may stand and still be ONE sign at ONE place:
+#: one staff space. Mozart 40 / Baerenreiter's nine stand within 0.2 spaces of each other (4.3 px of 21.75; the template match steps in
+#: 0.15-space strides). Read off ONE plate, so it only NARROWS where the staves are asked to agree and never decides a meter (the rule
+#: also needs a majority of the staves and a staff that cleared the template reader's own floor).
+CUT_SIGN_PLACE_SPACES = 1.0
+
+
+def _cut_sign_at_one_place(ev: Evidence, template_rows, total) -> Optional[Ruling]:
+    """ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON). A movement OPENS with its meter, printed on every staff at one place; where
+    the staves show the same cut-time sign at that place the system reads cut time, though the template reader's floor lost most of them.
+
+    Said as a musician would: *a cut-time sign is a C with a stroke through it; if more than half the staves of the movement's first
+    system show that stroke at one place, and none shows a plain C or a different meter there, and the bars do not argue, the
+    movement is in cut time -- 2/2, from the sign, never from the bars.*
+
+    THE NEVERS. Never a meter from one staff (a majority of the system's staves, `METER_COVERAGE_FLOOR`); never from the staves'
+    near-misses alone (at least one staff must have CLEARED the template reader's floor and read `C|` itself); never where the page
+    disagrees with itself (one staff's ink shows a plain C at that place, or one staff reads a digit meter -- ABSTAIN naming it);
+    never past the movement's opening (later systems CARRY the read meter, `_carry_meter`; a later system's stray `C`s are not this
+    rule's to read); never the 2/2 against the 4/4 from the bar sums (`_bar_corroboration_margin` may only REFUSE it).
+
+    Returns the DECIDED ruling, an abstention that says what disagreed, or None where this rule has nothing to say (not the movement's
+    first system, no cut sign measured, too few staves, or the signs do not stand at one place) and the strict reading carries on
+    exactly as with the flag off.
+    """
+    here = ev.subject
+    spans = _movement_spans(ev)
+    if any(_movements.same_movement(spans, here, s) for s in ev.subjects(Kind.SYSTEM) if s < here):
+        return None
+    signs = ev.rows(Q.METER_CUT_SIGN, scope=Scope.SELF_AND_DESCENDANTS)
+    cut = [r for r in signs if r.value == "cut" and (r.detail or {}).get("best_is_c")]
+    if not cut or not total:
+        return None
+    if len(cut) / float(total) <= METER_COVERAGE_FLOOR:
+        return None                         # "more than half": a minority's stroke is not this rule's to read, whatever else is on the system
+    xs = sorted(float(r.detail["x_page"]) for r in cut)
+    space = sorted(float(r.detail["space_page_px"]) for r in cut)[len(cut) // 2]
+    spread = (xs[-1] - xs[0]) / space if space else None
+    if spread is None or spread > CUT_SIGN_PLACE_SPACES:
+        return None
+    centre = xs[len(xs) // 2]
+    here_detail = {"n_staves_cut": len(cut), "n_staves_on_system": total, "place_spread_spaces": round(spread, 3)}
+    # THE PAGE DISAGREES WITH ITSELF: a plain C (no stroke) at that place on any staff, or a staff that read some other meter.
+    plain = [r for r in signs if r.value == "plain" and abs(float(r.detail["x_page"]) - centre) <= CUT_SIGN_PLACE_SPACES * space]
+    others = [r for r in template_rows if (r.detail or {}).get("raw") != "C|"]
+    if plain or others:
+        return _meter_fallbacks(ev, "staves_disagree_about_the_stroke", **here_detail,
+                                plain_c_staves=[r.subject.to_key() for r in plain],
+                                other_meter_staves=[r.subject.to_key() for r in others])
+    anchors = [r for r in template_rows if (r.detail or {}).get("raw") == "C|"]
+    if not anchors:
+        return _meter_fallbacks(ev, "cut_sign_without_an_anchor", **here_detail)
+    opening = {"numerator": 2, "denominator": 2, "raw": "C|"}
+    margin = _bar_corroboration_margin(ev, {"numerator": 2, "denominator": 2})
+    if margin is not None and margin < 0:
+        return _meter_fallbacks(ev, "bars_outweigh_the_cut_sign", **here_detail, bar_margin=margin)
+    return Ruling(value=_with_segments(ev, opening), reason="voted", margin=len(cut) / float(total),
+                  used=tuple(r.id for r in cut) + tuple(r.id for r in anchors),
+                  detail=dict(here_detail, read_by="cut_sign_at_one_place", n_cleared_the_floor=len(anchors),
+                              form="from the sign: a C with a stroke is 2/2", bar_margin=margin))
+
+
 @decision(
     quantity=Q.METER,
     checkable=Checkable.MIXED,
@@ -8607,9 +8770,11 @@ def _bar_corroboration_margin(ev: Evidence, candidate: dict) -> Optional[float]:
                    # ROADMAP 2.346: the bar sum leaves out a glyph with a DECIDED refusal (`_glyph_left_the_bar`).
                    Q.REST_IS_NOT_A_REST, Q.NOTEHEAD_IS_AN_EIGHTH_REST,
                    # ROADMAP 2.356: a rest contested with another staff takes its bar out of the sum (`_rest_contested_between_staves`).
-                   Q.GLYPH_BAND_DISTANCE),
+                   Q.GLYPH_BAND_DISTANCE,
+                   # ROADMAP 2.528: the ink through each staff's best `C` (`_cut_sign_at_one_place`).
+                   Q.METER_CUT_SIGN),
     scope=Kind.SYSTEM,
-    wants=(Q.METER_GLYPH, Q.METER_TEMPLATE, Q.METER_TEMPLATE_AT_BAR,
+    wants=(Q.METER_GLYPH, Q.METER_TEMPLATE, Q.METER_TEMPLATE_AT_BAR, Q.METER_CUT_SIGN,
            Q.METER_OCR, Q.METER_OCR_AT_BAR,
            Q.DURATION, Q.DOSSIER_FACT,
            Q.SYSTEM_STAFF_COUNT, Q.METER, Q.EVENT, Q.REST,
@@ -8642,7 +8807,10 @@ def _bar_corroboration_margin(ev: Evidence, candidate: dict) -> Optional[float]:
              # this system's opening and this system's own bars did not
              # settle it either -- NARROWED, never an argmax on either
              # reader's share.
-             "template_ocr_disagree"),
+             "template_ocr_disagree",
+             # ⚠️ ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a movement's opening printed a cut-time sign and the
+             # staves do not agree about it -- ABSTENTIONS naming the disagreement (see `_cut_sign_at_one_place`).
+             "staves_disagree_about_the_stroke", "cut_sign_without_an_anchor", "bars_outweigh_the_cut_sign"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_meter(ev: Evidence) -> Ruling:
@@ -8663,6 +8831,12 @@ def adjudicate_meter(ev: Evidence) -> Ruling:
     """
     rows = ev.rows(Q.METER_TEMPLATE, scope=Scope.SELF_AND_DESCENDANTS)
     ocr = _ocr_opening_reading(ev)
+    # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a movement's opening that prints one cut-time sign on its staves.
+    n_staves_ = ev.verdict(Q.SYSTEM_STAFF_COUNT)
+    cut_sign = (_cut_sign_at_one_place(ev, rows, n_staves_.value if n_staves_ is not None and n_staves_.value else None)
+                if _tsl.meter_cut_sign_enabled() else None)
+    if cut_sign is not None:
+        return cut_sign
     if not rows:
         # ⚠️ THE CARRY IS TRIED ONLY WHERE THIS SYSTEM'S OWN EVIDENCE FAILED,
         # so it can never overturn a reading. Off by default -- see

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import unittest
+from unittest import mock
 
 from tools.omr import time_signature_locator as T
 from tools.omr.staged import adjudicate
@@ -67,9 +68,10 @@ class TestMovementNeedsNames(_Env):
         _system(log, 7, 1, [])
         _system(log, 8, 0, [])
 
-    def test_off_by_default(self):
-        os.environ.pop(MOV.MOVEMENT_NEEDS_NAMES_ENV, None)
-        self.assertFalse(MOV.movement_needs_names_enabled())
+    def test_off_when_the_flag_is_set_off(self):
+        """Pinned OFF explicitly (the default became ON in ROADMAP 2.538)."""
+        with mock.patch.dict(os.environ, {MOV.MOVEMENT_NEEDS_NAMES_ENV: "0"}):
+            self.assertFalse(MOV.movement_needs_names_enabled())
 
     def test_simrock_p7_false_cut_off_then_gone_on(self):
         self._arm(MOV.MOVEMENT_NEEDS_NAMES_ENV, "0")

@@ -1,0 +1,864 @@
+{
+"_what": "ROADMAP 2.530: real rows cut from library/_shared-records/mozart40-barenreiter-mvt1-whole-20261214-third.record.json -- the standing instrument / slot_index / clef verdicts of the staves of systems p0/0 (names printed), p0/1 and p3/0 (no names printed), and the margin_label rows of p0/0",
+"verdicts": [
+{
+"id": "vrd:529247",
+"subject": "staff/0/0/0",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Flute",
+"family": "woodwind",
+"expected_clef": "treble",
+"written_range": [
+59,
+96
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529248",
+"subject": "staff/0/0/1",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Oboe",
+"family": "woodwind",
+"expected_clef": "treble",
+"written_range": [
+58,
+91
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529249",
+"subject": "staff/0/0/2",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Bassoon",
+"family": "woodwind",
+"expected_clef": "bass",
+"written_range": [
+34,
+72
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529250",
+"subject": "staff/0/0/3",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529251",
+"subject": "staff/0/0/4",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529252",
+"subject": "staff/0/0/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529253",
+"subject": "staff/0/0/6",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Violin",
+"family": "string",
+"expected_clef": "treble",
+"written_range": [
+55,
+100
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529254",
+"subject": "staff/0/0/7",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Viola",
+"family": "string",
+"expected_clef": "alto",
+"written_range": [
+48,
+88
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529255",
+"subject": "staff/0/0/8",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Cello",
+"family": "string",
+"expected_clef": "bass",
+"written_range": [
+36,
+81
+],
+"unpitched": false
+},
+"reason": "label",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529256",
+"subject": "staff/0/1/0",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529257",
+"subject": "staff/0/1/1",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529258",
+"subject": "staff/0/1/2",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529259",
+"subject": "staff/0/1/3",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529260",
+"subject": "staff/0/1/4",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529261",
+"subject": "staff/0/1/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529262",
+"subject": "staff/0/1/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529263",
+"subject": "staff/0/1/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529264",
+"subject": "staff/0/1/8",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529301",
+"subject": "staff/3/0/0",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529302",
+"subject": "staff/3/0/1",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529303",
+"subject": "staff/3/0/2",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529304",
+"subject": "staff/3/0/3",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529305",
+"subject": "staff/3/0/4",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529306",
+"subject": "staff/3/0/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529307",
+"subject": "staff/3/0/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529308",
+"subject": "staff/3/0/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529309",
+"subject": "staff/3/0/8",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"decider": "adjudicate_instrument"
+},
+{
+"id": "vrd:529642",
+"subject": "staff/0/0/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529643",
+"subject": "staff/0/0/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529644",
+"subject": "staff/0/0/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529645",
+"subject": "staff/0/0/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529646",
+"subject": "staff/0/0/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529647",
+"subject": "staff/0/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529648",
+"subject": "staff/0/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529649",
+"subject": "staff/0/0/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529650",
+"subject": "staff/0/0/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "named",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529651",
+"subject": "staff/0/1/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529652",
+"subject": "staff/0/1/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529653",
+"subject": "staff/0/1/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529654",
+"subject": "staff/0/1/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529655",
+"subject": "staff/0/1/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529656",
+"subject": "staff/0/1/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529657",
+"subject": "staff/0/1/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529658",
+"subject": "staff/0/1/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529659",
+"subject": "staff/0/1/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529696",
+"subject": "staff/3/0/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529697",
+"subject": "staff/3/0/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529698",
+"subject": "staff/3/0/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529699",
+"subject": "staff/3/0/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529700",
+"subject": "staff/3/0/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529701",
+"subject": "staff/3/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529702",
+"subject": "staff/3/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529703",
+"subject": "staff/3/0/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:529704",
+"subject": "staff/3/0/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "full_lineup",
+"decider": "adjudicate_slot_index"
+},
+{
+"id": "vrd:530082",
+"subject": "staff/0/0/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530083",
+"subject": "staff/0/0/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530084",
+"subject": "staff/0/0/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530085",
+"subject": "staff/0/0/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530086",
+"subject": "staff/0/0/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530087",
+"subject": "staff/0/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530088",
+"subject": "staff/0/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530089",
+"subject": "staff/0/0/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530090",
+"subject": "staff/0/0/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530091",
+"subject": "staff/0/1/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530092",
+"subject": "staff/0/1/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530093",
+"subject": "staff/0/1/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530094",
+"subject": "staff/0/1/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530095",
+"subject": "staff/0/1/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530096",
+"subject": "staff/0/1/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530097",
+"subject": "staff/0/1/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530098",
+"subject": "staff/0/1/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530099",
+"subject": "staff/0/1/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530136",
+"subject": "staff/3/0/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530137",
+"subject": "staff/3/0/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530138",
+"subject": "staff/3/0/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530139",
+"subject": "staff/3/0/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530140",
+"subject": "staff/3/0/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530141",
+"subject": "staff/3/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530142",
+"subject": "staff/3/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530143",
+"subject": "staff/3/0/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"decider": "adjudicate_clef"
+},
+{
+"id": "vrd:530144",
+"subject": "staff/3/0/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"decider": "adjudicate_clef"
+}
+],
+"margin_labels": [
+{
+"id": "obs:017494",
+"subject": "staff/0/0/0",
+"quantity": "margin_label",
+"value": "Flauto",
+"reader": "tesseract"
+},
+{
+"id": "obs:017495",
+"subject": "staff/0/0/1",
+"quantity": "margin_label",
+"value": "Obo1",
+"reader": "tesseract"
+},
+{
+"id": "obs:017496",
+"subject": "staff/0/0/2",
+"quantity": "margin_label",
+"value": "Fagotti",
+"reader": "tesseract"
+},
+{
+"id": "obs:017497",
+"subject": "staff/0/0/3",
+"quantity": "margin_label",
+"value": "Corno Sib/B tn alto",
+"reader": "tesseract"
+},
+{
+"id": "obs:017498",
+"subject": "staff/0/0/4",
+"quantity": "margin_label",
+"value": "Corno in Sol/G",
+"reader": "tesseract"
+},
+{
+"id": "obs:017500",
+"subject": "staff/0/0/6",
+"quantity": "margin_label",
+"value": "Violino II",
+"reader": "tesseract"
+},
+{
+"id": "obs:017501",
+"subject": "staff/0/0/7",
+"quantity": "margin_label",
+"value": "Viola",
+"reader": "tesseract"
+},
+{
+"id": "obs:017502",
+"subject": "staff/0/0/8",
+"quantity": "margin_label",
+"value": "Violoncello Basso e",
+"reader": "tesseract"
+}
+]
+}

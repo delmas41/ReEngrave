@@ -62,8 +62,10 @@ def _meter_statement(log, page, sysnum, n_staves, *, glyph="timeSig3"):
 
 def _margin_labels(log, page, sysnum, texts):
     for st, text in enumerate(texts):
+        # `reader_alias` is the label reader's own lexicon hit, filed by GATHER for a text that names an instrument;
+        # since 2.538 (`OMR_MOVEMENT_NEEDS_NAMES` ON) only such a label counts toward a label reset.
         log.observe(R.staff(page, sysnum, st), Q.MARGIN_LABEL, text,
-                    reader=READERS.TEXT_LAYER, frame="system_margin")
+                    reader=READERS.TEXT_LAYER, frame="system_margin", reader_alias=text)
 
 
 def _human_spans(log, spans):
