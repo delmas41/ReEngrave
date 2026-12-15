@@ -9,6 +9,16 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.542 LANDED: an instrument's name printed above its staff is read
+
+What is read: a name printed above a staff at the start of a line (Jurgenson prints later-system names so, "Fl. I.", "Cor. 1. 2.") now names that staff, filed as one more margin label with its place marked `above_staff_left`. `OMR_NAME_ABOVE_STAFF` is ON (deny-list: set it to 0 to disable). The lexicon gained `Pic.`, `Cel.`, `V. I.`, `V. II.` (no flag).
+
+The nevers: never a voice such as Basso; never a word that is not an instrument (a tempo word, a letter, a dynamic, a playing instruction, a bar number); never right of the first bar; and where two readers disagree on the numeral the staff stays two parts, not one.
+
+What the lane measured: 28 of 35 names read, none wrong; 0 false rows on 29 pages of three scores; Litolff p4 identical (and p8 byte-identical on the manager's last check); Tchaikovsky p141 parts named 4 -> 5.
+
+NOT measured: a whole movement with it on; the ADJUDICATE guard for a name that conflicts with a carried slot is not built. Landing: real merge 939d67ef9 of lane-2.542; fast tier on the merged tree 3 failed (generated `docs/ink-rules.md` page, regenerated), 13483 passed; staged.check 246 ok.
+
 ## 2026-12-15 -- ROADMAP 2.554 round 1 + 2.539 LANDED: a C clef is read from its own ink, and a C clef's uprights are never a bass clef
 
 The cause: a C clef's two thick strokes are solid on the page, but the reader asked for ink with no white speck for three whole spaces and a thin twin a tenth of a space wide, so a stroke with a pinhole or ragged edge counted as too thin; and the bass test asked only for ink in two places, not two separate dots, so the C clef's bowls passed it. What is now read: where the strict read fails, the C clef is read again from its own ink with pinholes closed, the thin twin measured on the thick bar's own rows, alto or tenor by the line the bowls meet at. Nevers: never a C clef without both uprights and both bowls, never over a barline, never from the part or a copy; a refused C read is left undecided as C (alto, tenor), never called bass; an F clef is never read where the ink has a C clef's uprights. Both flags are ON by default (`OMR_C_CLEF_BY_ITS_INK`, `OMR_F_CLEF_NEVER_ON_C_UPRIGHTS`; set 0 to disable). The lane measured: of the 20 printed C clefs (18 alto, 2 tenor) 18 decided right from their own ink, 0 anything else, 2 abstain as C; 1,551 header clef reads off against on on four scores: Litolff 0 and Brahms 0 changed, real F reads 0 changed, real G reads 1 changed (Tchaikovsky 136/0/9 treble to tenor, right on the print); injection into saved rows, not a gather. NOT measured: a fresh page read with it on; judged and bar truth were not run because no clef on the tuned plates changes at reader level. Still wrong, other causes: the piccolo 142/0/0 (treble read bass) and Brahms 22/1/9 (bass read treble). Round 2 is not landed. Fast tier on the merged tree: 13468 passed, 16 skipped, 6 xfailed; check 246.
