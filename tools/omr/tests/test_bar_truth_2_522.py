@@ -79,3 +79,14 @@ def test_a_slur_end_on_a_pitch_he_printed_at_that_beat_is_right_and_a_rest_says_
     assert BT._end_on_another_note(chain, dict(cell=cell, t=0.0), (0, 0.0, "D5"))
     assert not BT._end_on_another_note(chain, dict(cell=cell, t=0.0), (0, 0.0, None))     # a rest (or no pitch): nothing to say
     assert not BT._end_on_another_note(chain, dict(cell=cell, t=0.5), (0, 0.5, "D5"))     # a beat where his bar has no note: nothing to say
+
+
+def test_the_first_loss_table_splits_marked_into_bar_blue_red():
+    """The brief's table: hidden / marked / blue. `marked` stays every case Sean can see; `bar`, `blue`, `red` say how."""
+    items = [dict(kind="pitch", verdict="wrong", page=1, system=0, staff=0, cell=i, sub="beat 0 C5", seen=seen, root=["pitch", 1, 0, 0, i, "beat 0 C5"],
+                  loss="note one step off") for i, seen in enumerate(("hidden", "marked", "blue", "blue", "red"))]
+    for i in items:
+        i["root"] = list(BT._ikey(i))
+    c = BT.first_losses(items)["note one step off"]
+    assert (c["hidden"], c["marked"], c["bar"], c["blue"], c["red"]) == (1, 4, 1, 2, 1)
+    assert "bar 1 + blue 2 + red 1" in BT.ranking_lines(items)[1]

@@ -1526,7 +1526,7 @@ def name_first_losses(items: List[dict]) -> None:
 
 
 def first_losses(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
-    """{category: {hidden, marked, hangs}}: every first loss counted ONCE (a root item), split HIDDEN / MARKED (a note in a bar the file marks
+    """{category: {hidden, marked, hangs, bar, blue, red}} (marked = bar + blue + red): every first loss counted ONCE (a root item), split HIDDEN / MARKED (a note in a bar the file marks
     red, a blue guess and a red unread all count as marked: Sean sees them); `hangs` = the other items that hang on those roots."""
     roots: Dict[tuple, dict] = {}
     hangs: Counter = Counter()
@@ -1540,8 +1540,11 @@ def first_losses(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
             hangs[r] += 1
     out: Dict[str, Dict[str, int]] = {}
     for r, it in roots.items():
-        c = out.setdefault(it["loss"], dict(hidden=0, marked=0, hangs=0))
-        c["hidden" if (it.get("seen") or "hidden") == "hidden" else "marked"] += 1
+        c = out.setdefault(it["loss"], dict(hidden=0, marked=0, hangs=0, bar=0, blue=0, red=0))
+        seen = it.get("seen") or "hidden"
+        c["hidden" if seen == "hidden" else "marked"] += 1
+        if seen != "hidden":      # ROADMAP 2.522: what the `marked` ones are -- the bar's red mark, the note's own blue, the note's own red
+            c["bar" if seen == "marked" else seen] += 1
         c["hangs"] += hangs.get(r, 0)
     return out
 
@@ -1555,8 +1558,9 @@ def ranking_lines(items: Sequence[dict], title: str = "") -> List[str]:
     L = ["  FIRST LOSSES%s: %d errors counted once (HIDDEN %d, marked %d) out of %d wrong or unwritten items"
          % (" " + title if title else "", tot_h + tot_m, tot_h, tot_m, bad)]
     for name, v in sorted(fl.items(), key=lambda kv: (-(kv[1]["hidden"] + kv[1]["marked"]), kv[0])):
-        L.append("    %-32s %4d  (HIDDEN %3d, marked %3d)%s" % (name, v["hidden"] + v["marked"], v["hidden"], v["marked"],
-                                                                 "  + %d more items hang on these" % v["hangs"] if v["hangs"] else ""))
+        L.append("    %-32s %4d  (HIDDEN %3d, marked %3d = bar %d + blue %d + red %d)%s" % (
+            name, v["hidden"] + v["marked"], v["hidden"], v["marked"], v["bar"], v["blue"], v["red"],
+            "  + %d more items hang on these" % v["hangs"] if v["hangs"] else ""))
     return L
 
 
