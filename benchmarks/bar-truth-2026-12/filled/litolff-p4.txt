@@ -64,13 +64,13 @@
 87: Bb2+Bb3/2
 88: Cb3+Cb4/2~
 89: C3+D4/2
-90: C3+D4/2~
-91: C3+C4/2~
+90: Cn3~+Dn4/2  {slur-start@0}
+91: C3+C4/2~  {slur-stop@0}
 92: C3+C4/4 C3+C4/4
 93: C3+C4/4 C3+C4/4
 94: D3+D4/2~  {ff@0}
 95: D3+D4/4 D3+F3/4
-96: Eb3+G3/4. r/8
+96: Eb3+G3/4 r/4
 97: F3+Ab3/4 r/4
 
 [4 Horns]   # system 0, staff 4
@@ -85,8 +85,8 @@
 91: C4+C5/2~
 92: C4+C5/4 C4+C5/4
 93: C4+C5/4 C4+C5/4
-94: G4+E5/2~  {ff@0}
-95: G4+D5/4 G3+G4/4
+94: G4~+E5/2  {ff@0 slur-start@0}
+95: G4+D5/4 G3+G4/4  {slur-stop@0}
 96: G3+G4/4 r/4
 97: G3+G4/4 r/4
 
@@ -103,7 +103,7 @@
 92: R
 93: R
 94: F5/2~ || F5/2~  {ff@0}
-95: F5/4 r/4
+95: F5/4 r/4 || F5/4 s/4
 96: R
 97: R
 
@@ -116,8 +116,8 @@
 88: Gb5/4 F5/4  {slur-start@0}
 89: Eb5/4 F5/4  {slur-stop@1}
 90: Gb5/4 F5/4  {slur-start@0}
-91: Eb5/4 F5/4  {slur-stop@1}
-92: Gb5/4 F5/4  {slur-start@0}
+91: Eb5/4 F5/4  {slur-through@0}
+92: Gb5/4 F5/4  {slur-through@0}
 93: Gb5/4 An5/4  {slur-stop@1}
 94: Bb4+Bb5/2~  {ff@0}
 95: Bb4+Bb5/8 C6/8 Bb5/8 Ab5/8  {staccato@0.5}
