@@ -2743,7 +2743,7 @@ def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], st
         stats["wind_voices_" + word] = stats.get("wind_voices_" + word, 0) + 1
 
     for run in runs.values():
-        if staff_unison_family(run.name) != FAMILY_WIND:
+        if run_unison_family(run) != FAMILY_WIND:      # ROADMAP 2.530: the staff's part where it prints no name (flag OFF: its own name)
             continue
         for cell_index, cell in run.cells.items():
             if not cell.detections:
@@ -2833,7 +2833,7 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 if _untag(cell, stats, "bar_untagged_no_meter"):
                     back.add((run.key, idx))
                 continue
-            family = staff_unison_family(run.name)
+            family = run_unison_family(run)        # ROADMAP 2.530
 
             def held(tagged: bool) -> Any:
                 for d in cell.detections:
@@ -8606,14 +8606,18 @@ def _connect_unnamed_staff_kind(rec: Optional[Record], runs: Dict[str, "StaffRun
     every named staff of that slot one family, and the same clef). That part is the one the file already writes this staff into, under the
     name `<part-name>` already prints. Sets `run.kind_from_part` only; never `run.name`, never a part name, never a transposition.
     NEVER: a staff with a name of its own (its own name rules), a staff whose slot was not decided, a slot whose named staves disagree, a clef
-    that differs from theirs (a cello in tenor clef stays unknown), percussion or anything but strings / woodwind / brass."""
-    if rec is None or not staff_kind_from_its_part_enabled():
-        return
+    that differs from theirs (a cello in tenor clef stays unknown), percussion or anything but strings / woodwind / brass.
+    ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF): the kind follows `staff_family.part_of`, the one reader every consumer of a staff's part
+    asks -- the same rule except that a part's kind is given across a clef that differs (a cello in tenor clef is still strings; a horn read in
+    bass clef still brass); its name and transposition never are."""
     from . import staff_family as _SF
+    one_reader = _SF.one_reader_enabled()       # ROADMAP 2.530: the one reader of a staff's part (`staff_family.part_of`)
+    if rec is None or not (staff_kind_from_its_part_enabled() or one_reader):
+        return
     unnamed = [k for k, r in runs.items() if not r.name]
     if not unnamed:
         return
-    fams = _SF.families_of_record(rec, unnamed)
+    fams = _SF.families_of_record(rec, unnamed, rule=(_SF.part_of if one_reader else None))
     for k in unnamed:
         f = fams.get(k) or {}
         if f.get("source") == _SF.SOURCE_SAME_PART and f.get("family") in (_SF.STRINGS, _SF.WOODWIND, _SF.BRASS):

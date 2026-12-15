@@ -327,8 +327,10 @@ def adjudicate_staff_group(ev: Evidence) -> Ruling:
     quantity=Q.GROUP_SYMBOL,
     composed_from=(Q.STAFF_GROUP, Q.INSTRUMENT),
     scope=Kind.SYSTEM,
-    wants=(Q.STAFF_GROUP, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT),
-    reasons=("brace_family", "bracket", "no_identity", "no_group"),
+    wants=(Q.STAFF_GROUP, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT,
+           Q.SLOT_INDEX),           # ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staves' PART, where no staff prints a name
+    reasons=("brace_family", "bracket", "no_identity", "no_group",
+             "bracket_by_part", "part_not_a_kind_we_give"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_group_symbol(ev: Evidence) -> Ruling:
@@ -355,6 +357,9 @@ def adjudicate_group_symbol(ev: Evidence) -> Ruling:
     instruments = ev.verdicts(Q.INSTRUMENT, scope=Scope.SELF_AND_DESCENDANTS)
     named = [v for v in instruments if v.value is not None]
     if not named:
+        by_part = _group_symbol_by_part(ev)
+        if by_part is not None:
+            return by_part
         # ⚠️ Not a failure. The honest answer with no identity is "I do not
         # know what symbol this is", and saying so lets the incumbent rule
         # stand rather than replacing it with a guess.
@@ -367,6 +372,30 @@ def adjudicate_group_symbol(ev: Evidence) -> Ruling:
                       used=tuple(v.id for v in named))
     return Ruling(value="bracket", reason="bracket",
                   used=tuple(v.id for v in named))
+
+
+def _group_symbol_by_part(ev: Evidence) -> Optional[Ruling]:
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> None, the old abstention). A system that prints no name of its own (Mozart 40,
+    Baerenreiter: the names stand on the first page only) is the parts it continues: each staff with a DECIDED slot takes the KIND its part's
+    named staves give (`staff_family.part_of`, read with no clef -- this decision runs before `Q.CLEF`). Strings, woodwind and brass are never
+    played on a brace, so a system whose staves' parts are all of those kinds is bracketed; a staff whose part is a keyboard, harp, voice or
+    percussion (a kind a part never gives) leaves the system undecided, as does a system where no staff has a part.
+    NEVER: from position alone (a staff with no decided slot says nothing); a staff's own printed name is never overruled (this runs only where
+    the system prints none)."""
+    from .. import staff_family as SF
+    if not SF.one_reader_enabled():
+        return None
+    staves = [s for s in ev.subjects(Kind.STAFF) if ev.subject.contains(s)]
+    kinds = []
+    for st in staves:
+        part = SF.part_of(*SF.part_mates_on_evidence(ev, st, with_clef=False))
+        if part.get("why") == "part_kind_gives_nothing":
+            return Ruling.abstain("part_not_a_kind_we_give", staff=st.to_key(), part=part.get("via"))
+        if part.get("source") == SF.SOURCE_SAME_PART:
+            kinds.append((st.to_key(), part["family"], part.get("via")))
+    if not kinds:
+        return None
+    return Ruling(value="bracket", reason="bracket_by_part", detail={"kinds_by_part": kinds, "staves": len(staves)})
 
 
 # ─────────────────────────────────────────────────────────────────────────────

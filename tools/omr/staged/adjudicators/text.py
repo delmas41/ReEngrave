@@ -1559,7 +1559,8 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     checkable=Checkable.UNCHECKABLE,
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
-    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS),
+    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
+           Q.SLOT_INDEX, Q.CLEF),       # ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
@@ -1735,7 +1736,24 @@ def _staff_family(ev: Evidence, subject) -> Optional[str]:
     value = getattr(v, "value", None) if v is not None else None
     if isinstance(value, dict):
         return value.get("family")
-    return None
+    return _staff_family_by_part(ev, subject)
+
+
+#: `staff_family` kind -> the `instruments.Instrument.family` word `musical_terms.FAMILY_OF` speaks in.
+_PART_KIND_TO_FAMILY = {"strings": "string", "woodwind": "woodwind", "brass": "brass"}
+
+
+def _staff_family_by_part(ev: Evidence, subject) -> Optional[str]:
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> None, the old answer). A staff with no name of its own takes the KIND of the part it
+    continues (`staff_family.part_of`: its DECIDED slot's named staves, all one of strings / woodwind / brass). NEVER from position alone,
+    never where the part's named staves disagree, never percussion or an unknown kind; a staff's own name always wins (asked first, above)."""
+    from .. import staff_family as SF
+    if not SF.one_reader_enabled() or subject is None:
+        return None
+    part = SF.part_of(*SF.part_mates_on_evidence(ev, subject))
+    if part.get("source") != SF.SOURCE_SAME_PART:
+        return None
+    return _PART_KIND_TO_FAMILY.get(part.get("family"))
 
 
 def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:

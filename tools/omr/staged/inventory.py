@@ -140,6 +140,16 @@ KNOWN_GAPS: Dict[str, str] = {
     # a notehead width past the stroke's end for the outer note of every
     # beamed group. `_stem_joined` reads the stems the declaration always
     # named. See `benchmarks/omr-staged-duration-beams-2026-09/FINDINGS.md`.
+    "group_symbol declares 'slot_index'":
+        "read only with OMR_ONE_READER_OF_THE_PART (ROADMAP 2.530), and through `staff_family.part_mates_on_evidence` -- the one reader of a staff's part, in another module, which this derivation does not follow. Live on the flag, never read off it.",
+    "system_key declares 'slot_index'":
+        "read only with OMR_ONE_READER_OF_THE_PART (ROADMAP 2.530), and through `staff_family.part_mates_on_evidence` -- the one reader of a staff's part, in another module, which this derivation does not follow. Live on the flag, never read off it.",
+    "system_key declares 'instrument'":
+        "read only with OMR_ONE_READER_OF_THE_PART (ROADMAP 2.530), and through `staff_family.part_mates_on_evidence` -- the one reader of a staff's part, in another module, which this derivation does not follow. Live on the flag, never read off it.",
+    "direction declares 'slot_index'":
+        "read only with OMR_ONE_READER_OF_THE_PART (ROADMAP 2.530), and through `staff_family.part_mates_on_evidence` -- the one reader of a staff's part, in another module, which this derivation does not follow. Live on the flag, never read off it.",
+    "direction declares 'clef'":
+        "read only with OMR_ONE_READER_OF_THE_PART (ROADMAP 2.530), and through `staff_family.part_mates_on_evidence` -- the one reader of a staff's part, in another module, which this derivation does not follow. Live on the flag, never read off it.",
     "meter declares 'dossier_fact'":
         "inert declaration; no dossier is supplied on the scan path by "
         "protocol.",

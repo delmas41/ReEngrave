@@ -612,9 +612,37 @@ def _concert(ev: Evidence, subject, written: Optional[int]):
     disagreeing with the whole page.
     """
     name, offset = _transposition(ev, subject)
+    if name is None and offset is None:
+        name, offset = _transposition_of_part(ev, ev.subject if subject is None else subject)
     if offset is None or written is None:
         return None, name
     return written - offset, name
+
+
+def _transposition_of_part(ev: Evidence, staff):
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> `(None, None)`, the old answer). `(instrument name, fifths offset)` a staff whose own
+    margin prints no name takes from its PART (`staff_family.part_of`): the transposition every named staff of its DECIDED slot reads off its
+    own margin label, where they all read one and this staff is printed in the clef they read. The offset is None (a part that may not speak
+    about the key: horns, trumpets, timpani, harp) exactly as `_transposition` says it of those staves.
+    NEVER: a staff with a name of its own (its own label rules, read or not); a slot that is not decided; named staves of the part that read
+    different transpositions; a clef that differs from theirs or was not read (a cello in tenor clef gives no transposition); percussion and
+    unknown kinds."""
+    from .. import staff_family as SF
+    if not SF.one_reader_enabled() or staff is None or staff.kind is not Kind.STAFF:
+        return None, None
+    own, clef, slot, mates = SF.part_mates_on_evidence(ev, staff)
+    part = SF.part_of(own, clef, slot, mates)
+    if part.get("source") != SF.SOURCE_SAME_PART or not part.get("clef_agrees") or not part.get("name"):
+        return None, None
+    from ..record import Subject
+    read = set()
+    for key, _n, _c in mates:
+        n, off = _transposition(ev, Subject.from_key(key))
+        if n is not None:
+            read.add((n, None if off is None else int(off)))
+    if len(read) != 1:
+        return None, None
+    return next(iter(read))
 
 
 def _transposition(ev: Evidence, subject):
@@ -1448,7 +1476,7 @@ def adjudicate_part_key(ev: Evidence) -> Ruling:
                    Q.CLEF, Q.MARGIN_LABEL, Q.GLYPH_BOX,
                    Q.KEYSIG_MARKER_IS_NOT_A_MARKER),
     scope=Kind.SYSTEM,
-    wants=_KEY_WANTS,
+    wants=_KEY_WANTS + (Q.SLOT_INDEX, Q.INSTRUMENT),     # ROADMAP 2.530: a staff's transposition from its part (`_transposition_of_part`)
     reasons=("read", "one_staff_only", "no_staff_read_a_key"),
     mode=Mode.ADDITIVE,
 )
