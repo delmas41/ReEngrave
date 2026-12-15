@@ -468,40 +468,36 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
     widest = max(sizes.values())
 
     if lineup_from_names_enabled():
-        return _slot_from_named_lineup(ev, ordinal, count, instrument, document, sizes)
+        # ROADMAP 2.555: the lineup from the names; a SHORTER system comes back here and is paired by the rules below, unchanged
+        named = _slot_from_named_lineup(ev, ordinal, count, instrument, document, sizes)
+        if isinstance(named, Ruling):
+            return named
+        names, ref_system, ref_names, n_staves = named
+    else:
+        n_staves = int(count.value)
+        # ── the full lineup: position IS the answer, and this branch is unchanged
+        if int(count.value) >= widest:
+            if instrument is not None and instrument.value is not None:
+                return Ruling(value=int(ordinal.value), reason="named",
+                              used=(ordinal.id, instrument.id),
+                              detail={"instrument": instrument.value.get("name")
+                                      if isinstance(instrument.value, dict) else None,
+                                      "n_staves": count.value})
+            return Ruling(value=int(ordinal.value), reason="full_lineup",
+                          used=(ordinal.id, count.id),
+                          detail={"n_staves": count.value,
+                                  "note": "positional: no identity was read here"})
 
-    # ── the full lineup: position IS the answer, and this branch is unchanged
-    if int(count.value) >= widest:
-        if instrument is not None and instrument.value is not None:
-            return Ruling(value=int(ordinal.value), reason="named",
-                          used=(ordinal.id, instrument.id),
-                          detail={"instrument": instrument.value.get("name")
-                                  if isinstance(instrument.value, dict) else None,
-                                  "n_staves": count.value})
-        return Ruling(value=int(ordinal.value), reason="full_lineup",
-                      used=(ordinal.id, count.id),
-                      detail={"n_staves": count.value,
-                              "note": "positional: no identity was read here"})
+        # ── a SHORT system: staves are suppressed and position is what goes wrong
+        names = _names_by_system(ev, document)
+        reference = _pick_reference(sizes, widest, names)
+        if reference is None:
+            return Ruling.abstain("no_reference", n_staves=count.value)
+        ref_system, ref_names = reference
+        if not any(n is not None for n in ref_names):
+            return Ruling.abstain("reference_names_nothing",
+                                  reference=ref_system.to_key())
 
-    # ── a SHORT system: staves are suppressed and position is what goes wrong
-    names = _names_by_system(ev, document)
-    reference = _pick_reference(sizes, widest, names)
-    if reference is None:
-        return Ruling.abstain("no_reference", n_staves=count.value)
-    ref_system, ref_names = reference
-    if not any(n is not None for n in ref_names):
-        return Ruling.abstain("reference_names_nothing",
-                              reference=ref_system.to_key())
-
-    return _short_system_slot(ev, ordinal, count, instrument, document, names, ref_system, ref_names,
-                              n_staves=int(count.value))
-
-
-def _short_system_slot(ev: Evidence, ordinal, count, instrument, document, names, ref_system, ref_names: List[Optional[str]], *,
-                       n_staves: int) -> Ruling:
-    """The body of `adjudicate_slot_index` for a system that is NOT the lineup: its staves paired with the reference lineup by name,
-    crook and block. Moved out unchanged by ROADMAP 2.555 so the named-lineup arm (`_slot_from_named_lineup`) runs the same rules;
-    `n_staves` is the system's staff count (2.555 ON with one-line staves counted: every staff it prints)."""
     mine = names.get(ev.subject.at(Kind.SYSTEM), [])
     here = int(ordinal.value)
     pairing = _forced_pairing(mine, ref_names)
@@ -619,11 +615,11 @@ def _short_system_slot(ev: Evidence, ordinal, count, instrument, document, names
                           "reference_size": len(ref_names)})
 
 
-def _slot_from_named_lineup(ev: Evidence, ordinal, count, instrument, document, sizes) -> Ruling:
+def _slot_from_named_lineup(ev: Evidence, ordinal, count, instrument, document, sizes):
     """ROADMAP 2.555 (`OMR_LINEUP_FROM_NAMES`): `adjudicate_slot_index` with the reference lineup taken from the NAMES (the rule above
     `LINEUP_FROM_NAMES_ENV`). The lineup system itself, and a system printing exactly as many staves (five-line by count and every
-    staff found, one-line ones included), take their staff's position; a SHORTER system runs `_short_system_slot` against the named
-    lineup unchanged; a WIDER one pairs its named staves by name and narrows the rest (`_narrow_beyond_the_lineup`)."""
+    staff found, one-line ones included), take their staff's position; a SHORTER system is handed back to `adjudicate_slot_index`
+    (returns `(names, reference system, reference names, staves printed)`) and paired with the named lineup by its rules unchanged; a WIDER one pairs its named staves by name and narrows the rest (`_narrow_beyond_the_lineup`)."""
     names = _names_by_system(ev, document)
     reference = _pick_named_reference(names)
     if reference is None:
@@ -654,7 +650,7 @@ def _slot_from_named_lineup(ev: Evidence, ordinal, count, instrument, document, 
 
     wider = span_here > span_ref or int(count.value) > int(ref_count or 0)
     if not wider:
-        return _short_system_slot(ev, ordinal, count, instrument, document, names, ref_system, ref_names, n_staves=n_here)
+        return names, ref_system, ref_names, n_here
 
     # ── a system WIDER than the lineup (divided strings, an added instrument): named staves by their names, the rest narrowed
     mine = names.get(here_sys, [])
