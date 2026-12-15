@@ -4,6 +4,7 @@
     python3 -m tools.omr.staged.judged build --check    # exit 1 if the committed index is stale
     python3 -m tools.omr.staged.judged score REC.json --doc litolff [--json OUT]
     python3 -m tools.omr.staged.judged stats
+    python3 -m tools.omr.staged.judged score-file EXPORT.musicxml [OFF_THEN_ON.musicxml] --doc litolff   # ROADMAP 2.526: the file, not the record
 
 Every `out/print/**/answers.json` is Sean's word on a gallery of tiles; the
 tile's `manifest.json` says which subject each one was. 28 galleries carry a
@@ -1218,7 +1219,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                    help="ANALYSIS: give every old glyph row with a page box the position its key and box name, then score "
                         "by place and by key and list every tile the two disagree on (ROADMAP 2.244 control)")
     sub.add_parser("stats")
+    from . import judged_file        # ROADMAP 2.526: the same answers, scored on the EXPORTED FILE (a lane that only changes how the file is written)
+    judged_file.add_arguments(sub.add_parser("score-file", help="Sean's judged answers against an exported MusicXML (2.526)"))
     a = ap.parse_args(argv)
+    if a.cmd == "score-file":
+        return judged_file.run(a)
     if a.cmd == "build":
         if a.check:
             fresh = build_index()
