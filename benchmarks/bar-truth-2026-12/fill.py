@@ -323,7 +323,10 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
                 # once a sign has stood at that place in the bar it holds, as on the page (Brahms p19 tiles 196-200)
                 if not stop and (p["alter"] != cur or p["natural"] and where not in local):
                     ET.SubElement(n, "accidental").text = {-2: "flat-flat", -1: "flat", 0: "natural", 1: "sharp", 2: "double-sharp"}[p["alter"]]
-                local[where] = p["alter"]
+                # a tie carries its accidental to the tied note only: a later note at that place prints its own
+                # (Sean, Litolff p4 tile 16: "a natural sign before the second A")
+                if not stop:
+                    local[where] = p["alter"]
                 if len(voices) > 1:
                     ET.SubElement(n, "stem").text = "up" if vi == 0 else "down"
                 if bm and pi == 0:
