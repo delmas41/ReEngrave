@@ -85,10 +85,17 @@ def clef_on(monkeypatch):
 PREDICATES = (SF.range_held_enabled, SF.name_from_part_enabled, SF.clef_held_enabled)
 
 
-def test_every_flag_defaults_off(monkeypatch):
+def test_the_range_check_and_the_part_name_default_on_the_clef_one_off(monkeypatch):
+    """Landed 2026-12-15: the first two are deny-list (unset = ON); the clef reader stays default OFF."""
     for f in ALL:
         monkeypatch.delenv(f, raising=False)
-    assert [p() for p in PREDICATES] == [False, False, False]
+    monkeypatch.setenv(SF.ONE_READER_ENV, "1")
+    assert [p() for p in PREDICATES] == [True, True, False]
+    for f in (SF.RANGE_HELD_ENV, SF.NAME_FROM_PART_ENV):
+        for off in ("0", "", "false", "no", "off"):
+            monkeypatch.setenv(f, off)
+            assert [p() for p in PREDICATES][ALL.index(f)] is False
+        monkeypatch.delenv(f)
 
 
 def test_each_needs_the_one_reader_too(monkeypatch):

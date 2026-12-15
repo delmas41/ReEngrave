@@ -124,7 +124,7 @@ def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
-#: ROADMAP 2.547: the readers 2.530 left on a staff's own printed name may ask the staff's PART, each behind its OWN flag (all default OFF; each
+#: ROADMAP 2.547: the readers 2.530 left on a staff's own printed name may ask the staff's PART, each behind its OWN flag (the range check and the part's name default ON since 2026-12-15, the clef one default OFF; each
 #: also needs `OMR_ONE_READER_OF_THE_PART`, the part itself), and only a part resting on a printed name or a lineup carried from one.
 RANGE_HELD_ENV = "OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD"
 NAME_FROM_PART_ENV = "OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME"
@@ -140,16 +140,20 @@ def _flag(name: str) -> bool:
     return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on") and one_reader_enabled()
 
 
+def _flag_on(name: str) -> bool:
+    return os.environ.get(name, "1").strip().lower() not in ("0", "", "false", "no", "off") and one_reader_enabled()
+
+
 def range_held_enabled() -> bool:
-    """`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a NOTEHEAD that the written range of the
+    """`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, default ON since 2026-12-15 (0/false/no/off/empty turns it off; also needs `OMR_ONE_READER_OF_THE_PART`): a NOTEHEAD that the written range of the
     instrument its staff's part names calls impossible makes the owner contest abstain (`ownership._part_range`)."""
-    return _flag(RANGE_HELD_ENV)
+    return _flag_on(RANGE_HELD_ENV)
 
 
 def name_from_part_enabled() -> bool:
-    """`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a staff whose own name is unread gets
+    """`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, default ON since 2026-12-15 (0/false/no/off/empty turns it off; also needs `OMR_ONE_READER_OF_THE_PART`): a staff whose own name is unread gets
     `<part-name>` from its part (`consequences.name_part`)."""
-    return _flag(NAME_FROM_PART_ENV)
+    return _flag_on(NAME_FROM_PART_ENV)
 
 
 def clef_held_enabled() -> bool:
