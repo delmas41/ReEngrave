@@ -32,3 +32,55 @@ Fast tier (`pytest -m "not slow" tools/omr/tests -q -n 2`, once): 13,328 passed,
 
 ## Not run
 Blind tiles (no question arose: the convention is page-facts; no truth for the 178 new bars); lane_report on the frozen sample (a plate change cannot arise: verdicts identical); a gather of Mozart pages 2-21 (the whole movement is the patched replay of the real reader's rows, not a re-gather); a second publisher's cut-time system through the whole rule (Brahms p79 only by rows).
+
+## Checks before landing (manager's two checks, 2026-12-15; my look is labelled mine)
+
+Merged origin/main first (conflicts only in the generated ink-rules page and ROADMAP rows: regenerated / resolved). Branch tip is in the final line below.
+
+### Check 1 -- the nine "lost" rests on Mozart p1 (page 1, flag ON vs OFF, same record, bars cut from the print: `/Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/2528-sheets/ten_rests_bars.png`, rows 1-10, key beside it)
+No rest is dropped. What the lane report counts as "lost" is the second voice's copy of a shared rest, written `print-object="no"`.
+
+| bar (p/s/staff/cell, part, measure) | OFF wrote | ON writes | the print | word |
+|---|---|---|---|---|
+| 1/0/2/5 bassoon m17 | rest in both voices, both printed | v1 rest printed, v2 copy not printed | one rest | REPAIR |
+| 1/0/2/6 bassoon m18 | same | same | one rest | REPAIR |
+| 1/0/5/5 violin m17 | two identical voices, rest printed twice | one printed, copy not printed | one rest | REPAIR |
+| 1/0/5/6 violin m18 | same | same | one rest | REPAIR |
+| 1/1/5/1 violin m20 | v1 short (12 of 16: its eighth pair missing), v2 full | both voices 16 of 16, copies not printed | half, quarter rest, eighth pair, one voice | REPAIR |
+| 1/0/6/4 violin II m16 | v2 short (8 of 16) | both voices 16 of 16 | half, quarter rest, 2 eighths | REPAIR |
+| 1/0/6/5 violin II m17 | rest printed twice | once | one rest | REPAIR |
+| 1/0/6/6 violin II m18 | rest printed twice | once | one rest | REPAIR |
+| 1/1/6/1 violin II m20 | v2 short (12 of 16) | 16 of 16 | half, quarter rest, eighth pair | REPAIR |
+(the tenth, P6 m16 = 1/0/5/4, was the earlier traced one: REPAIR.) The other two "lost" rests, 1/0/0/6 and 1/0/1/5, sit in bars that are marked red.
+VERDICT: all nine are REPAIRS; there is no LOSS and no hidden loss. The function is EXPORT `export.py:_place_items_in_time` (`_place_columns(keep_unison=True)`, the copy written by `_unison_copy_event` / `_unison_copy_lines`, ROADMAP 2.323, Sean 2026-11-19: print one, keep track of both): with no meter `_bar_quarters(judged)` is None and it refuses, so OFF wrote the voices unplaced; with a meter it places them in the bar and writes the shared rest once. The `voices` verdicts of these bars are identical OFF and ON (the voices rule did not change them). Caveat: the copies are hidden `print-object="no"` notes (Sean's 2.323 convention), and the lane report counts them as "lost".
+
+### Check 2 -- the 178 "does not add up" bars (whole-record replay, flag ON, the pre-2.527 record; the replay IS trustworthy past page 1: same stages as the 0-1 arm; but the bars' meaning is my look)
+By staff kind (by staff ordinal: 0-2 Fl/Ob/Fg wind, 3-4 horns brass, 5-8 strings; the 9 bars of page 5 system 1, the one 8-staff system, are separate because the ordinals shift there):
+
+| kind | bars |
+|---|---|
+| wind | 97 (oboe alone 55) |
+| brass | 10 |
+| strings | 62 |
+| short system 5/1 | 9 |
+
+By page: 0:4, 1:13, 2:7, 3:9, 4:12, 5:14, 6:9, 7:9, 8:7, 9:6, 10:14, 11:7, 12:4, 13:5, 14:2, 15:2, 16:10, 17:4, 18:4, 19:13, 20:8, 21:15.
+The 395-part fragmenting does not matter for this count (bars are keyed by page/system/staff/cell): 9 of the 178 sit in the short system.
+The voices rule: replayed the whole record with `OMR_WIND_NOTES_TOGETHER_ARE_VOICES=0`: the same 178 bars with the same words, so the wind voices rule is not the cause of any of the 178 being marked.
+Of the 178, 151 are one-voice bars and 27 two-voice bars. The commonest words: "counted 2" and "counted 6" of 4.
+
+The twelve (seed 2528; sheet `.../2528-sheets/twelve_do_not_add_up.png`, key `twelve_do_not_add_up.key.txt`; causes are MY LOOK):
+- a half rest read as 4.0 (a restWhole box in the bar, the half rest outvoted): 3 (nos. 5, 6, 11, on oboe and bassoon)
+- a half rest with no box at all, missed: 2 (nos. 4, 9)
+- a value read wrong: 3 (no. 2 whole-note chord read as two halves; no. 8 quarter read as half; no. 12 a dotted-eighth rest read as an eighth rest)
+- two voices fused on a STRING staff (viola; the voices rule is wind/brass only, so it cannot act): 2 (nos. 1, 10)
+- missed note heads: 1 (no. 3, viola)
+- a tuplet-valued reading with no marking seen: 1 (no. 7, not settled by my look)
+- genuinely not 4 quarters (pickup, ending): 0; sitting in the short system: 0.
+So 10 of the 12 are bars whose read is wrong or missing (rests above all), marked now that the meter says what a bar holds; none is the meter's doing. No wrong right-way bar was made wrong by the rule; the bars name existing misreads that a known meter lets the file count.
+
+### score-file
+`judged score-file OFF ON --doc litolff --record lit23_on.record.json` (and brahms): OFF -> ON by answer: RIGHT -> WRONG 0 | right -> marked 0 | right -> not written 0 | wrong -> right 0 | other changes 0 (both plates; "marked: blue, would be right" 7 and 5 are the same in both arms).
+
+### Does anything change my view of the rule?
+No. The rule decides one thing (2/2 on the opening); what it exposes is existing misreads (half rests above all, a rest-value reader that gives 4.0 for a half rest). One possible lane from this, not mine: a half rest read as a whole rest (nos. 5, 6, 11) and a half rest with no box (nos. 4, 9) are 5 of 12.
