@@ -2881,7 +2881,9 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
     one_chord.bar_declines(False)
     # a tie or slur whose two ends would stand in two different voices is refused by `voice_of` (Litolff p2 Clarinets 46, p3 Trumpets 52: a tied note lost its
     # tie): a tagged bar holding such an end is given back, repeated until none is stranded (giving one back can strand its neighbour)
-    pairs = (_record_tie_pairs(rec) or {}).get("pairs") or {}
+    # ROADMAP 2.536: the ties and slurs as the one reader gives them (`_arc_reading`)
+    reading = _arc_reading(rec)
+    pairs = (reading["record_ties"] or {}).get("pairs") or {}
     kept_anyway: Set[Tuple[str, int]] = set()
     partner: Dict[str, List[str]] = {}
     for (a_, b_) in pairs:
@@ -2894,14 +2896,14 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
         from . import page_heads as _PH_
         if _PH_.one_enabled():
             alias = _export_unison.written_member(rec, index)
-    _pa = _page_arc_plan(rec)
-    for r_ in (_pa["written"] if _pa is not None else ()):       # the page pass's own slurs and ties (2.274), as `to_musicxml` adds them below
+    _pa = reading["plan"]
+    for r_ in (_pa["written"] if _pa is not None else ()):       # the page pass's own slurs and ties (2.274), as `_pair_arcs` adds them
         a_, b_ = str(r_["start"]), str(r_["stop"])
         if alias:
             a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
         partner.setdefault(a_, []).append(b_)
         partner.setdefault(b_, []).append(a_)
-    for curve, sl in _page_bound_slurs(rec).items():      # a slur is paired within one voice too (`_page_bound_slur_spans`), ends as the pairing moves them
+    for curve, sl in reading["slurs"].items():      # a slur is paired within one voice too (`_page_bound_slur_spans`), ends as the pairing moves them
         a_, b_ = sl["start"], sl["stop"]
         if alias and str(curve).startswith("page_arc/"):
             a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
@@ -3638,16 +3640,58 @@ def _corners_to_wh(box: Optional[Sequence[float]]) -> Optional[List[float]]:
 
 def _page_arc_plan(rec: Record) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`, default ON): the witnessed page-ink runs the record's `Q.PAGE_ARC_BINDING` verdicts bound (`page_arc_bind.plan_of`), or
-    None with the flag OFF or a record that holds none. Reads the record only."""
-    if not _page_arc_bind.write_enabled():
-        return None
-    standing = [v for v in rec.verdicts_of(Q.PAGE_ARC_BINDING) if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is v]
-    if not standing:
-        return None
-    details = [v.get("detail") or {} for v in standing]
-    if _arc_claim.tie_same_sounding_enabled():
-        details = [_kind_unread_same_pitch_runs(rec, d) for d in details]
-    return _page_arc_bind.plan_of(details)
+    None with the flag OFF or a record that holds none. Reads the record only, through the one reader (`_arc_reading`, ROADMAP 2.536)."""
+    return _arc_reading(rec)["plan"]
+
+
+def _arc_reading(rec: Record) -> Dict[str, Any]:
+    """ROADMAP 2.536: THE ONE EXPORT READER OF 'TIE OR SLUR, AND BETWEEN WHICH HEADS'. The old path (`Q.TIE_PAIR`, `Q.ARC_KIND`'s page binding) and the new one
+    (`Q.PAGE_ARC_BINDING`'s page-ink runs) meet HERE and nowhere else; `_place_arcs`, `_page_bound_slurs`, `_pair_arcs` and `_decide_wind_voice_bars` read the
+    answer through this function, so no two of them can combine the two paths differently (2.530's lesson: a value decided once is asked for through one function).
+
+    Returns, read fresh on every call (the caller may change what it is given):
+    - `plan`: the page-ink runs (`page_arc_bind.plan_of`), or None with `OMR_PAGE_ARC_WRITE` off or no `Q.PAGE_ARC_BINDING` verdict;
+    - `record_ties`: the tie links the RECORD names (`Q.TIE_PAIR`, as `_record_tie_pairs`), or None where it names none;
+    - `ties`: the links the FILE is to write -- `record_ties` less a pair whose box a written run replaced and an old box pairing (2.305 r9), plus each
+      written page-ink tie -- or None where the record names none (the caller pairs the old way);
+    - `pa_ties`: `{(start, stop): run row}` of the page-ink ties added to `ties`;
+    - `slurs`: every slur curve bound at both ends -- the detector curves' (`_page_bound_slurs`) then the written page-ink runs' (`page_arc/<row>`);
+    - `counts`: `(counter, n)` in the order `_pair_arcs` files them."""
+    plan = None
+    if _page_arc_bind.write_enabled():
+        standing_runs = [v for v in rec.verdicts_of(Q.PAGE_ARC_BINDING) if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is v]
+        if standing_runs:
+            details = [v.get("detail") or {} for v in standing_runs]
+            if _arc_claim.tie_same_sounding_enabled():
+                details = [_kind_unread_same_pitch_runs(rec, d) for d in details]
+            plan = _page_arc_bind.plan_of(details)
+    standing_pairs = [v for v in rec.verdicts_of(Q.TIE_PAIR) if rec.verdict(Q.TIE_PAIR, v["subject"]) is v]
+    record_ties = _tie_pairs_from(standing_pairs)
+    ties = _tie_pairs_from(standing_pairs)
+    slurs = _page_bound_slurs(rec, plan)
+    pa_ties: Dict[Tuple[str, str], str] = {}
+    counts: List[Tuple[str, int]] = []
+    if plan is not None:
+        if ties is not None:
+            n = 0
+            for key in list(ties["pairs"]):
+                if any(a in plan["replaced"] for a in ties["pairs"][key]):
+                    del ties["pairs"][key]
+                    n += 1
+            counts.append(("page_arc_tie_pairs_replaced", n))
+            counts.append(("old_tie_pairing_retired", _retire_old_tie_pairs(ties)))
+        n = 0
+        for r_ in plan["written"]:
+            if r_["kind"] == "slur":
+                slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
+            elif ties is None:
+                n += 1                    # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
+            else:
+                key = (str(r_["start"]), str(r_["stop"]))
+                ties["pairs"].setdefault(key, []).extend(r_["witnesses"])
+                pa_ties[key] = str(r_["row"])
+        counts.append(("page_arc_tie_no_record_pairing", n))
+    return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
 def _kind_unread_same_pitch_runs(rec: Record, detail: Dict[str, Any]) -> Dict[str, Any]:
@@ -3692,7 +3736,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     nothing read it, inside the architecture built to stop exactly that.
     """
     dropped: Dict[str, int] = collections.Counter()
-    pa_plan = _page_arc_plan(rec)
+    pa_plan = _arc_reading(rec)["plan"]          # ROADMAP 2.536: through the one reader
     for o in rec.obs_of(Q.ARC_BOX):
         sub = o["subject"]
         s = _parse_subject(sub)
@@ -4179,8 +4223,12 @@ def _record_tie_pairs(rec: Record) -> Optional[Dict[str, Any]]:
     pairing and the report NAMES which one ran (`tie_pairing`). One record is
     never paired both ways.
     """
-    standing = [v for v in rec.verdicts_of(Q.TIE_PAIR)
-                if rec.verdict(Q.TIE_PAIR, v["subject"]) is v]
+    return _tie_pairs_from([v for v in rec.verdicts_of(Q.TIE_PAIR)
+                            if rec.verdict(Q.TIE_PAIR, v["subject"]) is v])
+
+
+def _tie_pairs_from(standing: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """`_record_tie_pairs` over the standing `Q.TIE_PAIR` verdicts given (ROADMAP 2.536: `_arc_reading` reads them once)."""
     if not standing:
         return None
     pairs: Dict[Tuple[str, str], List[str]] = {}
@@ -4595,12 +4643,12 @@ def _page_bound_slur(kind_v: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any
     return pb
 
 
-def _page_bound_slurs(rec: Record) -> Dict[str, Dict[str, Any]]:
-    """`{curve key: {start, stop, pieces}}` -- every slur CURVE bound at both ends (one entry per printed curve, however many boxes)."""
+def _page_bound_slurs(rec: Record, pa_plan: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """`{curve key: {start, stop, pieces}}` -- every slur CURVE bound at both ends (one entry per printed curve, however many boxes), less the boxes a written
+    page-ink run of `pa_plan` replaced. Called by `_arc_reading` (ROADMAP 2.536); every other reader takes its `slurs`."""
     out: Dict[str, Dict[str, Any]] = {}
     if not _arc_claim.bind_enabled():
         return out
-    pa_plan = _page_arc_plan(rec)
     for o in rec.obs_of(Q.ARC_BOX):
         sub = o["subject"]
         if pa_plan is not None and sub in pa_plan["replaced"]:
@@ -4955,15 +5003,17 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     """
     dropped: Dict[str, int] = collections.Counter()
     stems = _stem_boxes_by_cell(rec)
-    record_ties = _record_tie_pairs(rec)
-    bound_slurs = _page_bound_slurs(rec)          # ROADMAP 2.223; {} with the flag off
+    # ROADMAP 2.536: 'tie or slur, and between which heads' is read through the one reader. With the page pass on (2.274 step 2, `OMR_PAGE_ARC_WRITE`) a written
+    # page-ink run is ONE arc on its two heads and REPLACES the detector arcs of the boxes that witness it (there: the tie pairs and the bound slurs); a run off a
+    # system's edge is offered to 2.271's join across systems below.
+    reading = _arc_reading(rec)
+    record_ties = reading["ties"]
+    bound_slurs = reading["slurs"]          # ROADMAP 2.223; {} with the flag off
     bound_written: set = set()
     # ROADMAP 2.271 step 3 (`OMR_ARC_ACROSS_SYSTEMS`, default OFF): the arcs that run off one system and pick up on the next
     across_edges = _edge_curves(rec) if _arc_claim.across_systems_enabled() else []
-    # ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`, default OFF): the witnessed page-ink runs the record bound. A written run is ONE arc on its two heads and REPLACES the detector
-    # arcs of the boxes that witness it (`_place_arcs`, `_page_bound_slurs` and here the tie pairs); a run off a system's edge is offered to 2.271's join across systems.
-    pa_plan = _page_arc_plan(rec)
-    pa_ties: Dict[Tuple[str, str], str] = {}
+    pa_plan = reading["plan"]
+    pa_ties: Dict[Tuple[str, str], str] = reading["pa_ties"]
     if pa_plan is not None:
         counters["page_arc_runs"] += len(pa_plan["runs"])
         counters["page_arc_runs_not_witnessed"] += pa_plan["counts"].get(_page_arc_bind.NOT_WITNESSED, 0)
@@ -4971,21 +5021,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         counters["page_arc_runs_kind_unread_nothing_written"] += pa_plan["counts"].get("kind_unread", 0)          # ROADMAP 2.305 r2
         counters["page_arc_boxes_replaced"] += len(pa_plan["replaced"])
         counters["page_arc_boxes_shared_with_an_unwritten_run_kept"] += len(pa_plan["shared_kept"])
-        if record_ties is not None:
-            for key in list(record_ties["pairs"]):
-                if any(a in pa_plan["replaced"] for a in record_ties["pairs"][key]):
-                    del record_ties["pairs"][key]
-                    counters["page_arc_tie_pairs_replaced"] += 1
-            counters["old_tie_pairing_retired"] += _retire_old_tie_pairs(record_ties)
-        for r_ in pa_plan["written"]:
-            if r_["kind"] == "slur":
-                bound_slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
-            elif record_ties is None:
-                counters["page_arc_tie_no_record_pairing"] += 1          # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
-            else:
-                key = (str(r_["start"]), str(r_["stop"]))
-                record_ties["pairs"].setdefault(key, []).extend(r_["witnesses"])
-                pa_ties[key] = str(r_["row"])
+        for name, n in reading["counts"]:
+            if n or name == "old_tie_pairing_retired":
+                counters[name] += n
         for r_ in pa_plan["edges"]:
             across_edges.append({"curve": "page_arc/%s" % r_["row"], "side": r_["edge"], "head": r_["edge_head"], "x_end": r_["x_end"], "sp": r_["sp"],
                                  "home": r_.get("staff_key"), "shape": r_.get("shape"), "y_end_spaces": r_.get("y_end_spaces")})
