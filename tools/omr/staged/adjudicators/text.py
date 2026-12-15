@@ -38,6 +38,61 @@ DYNAMIC_OWN_BAND_MIN_SPACES = -0.52
 DYNAMIC_ABOVE_BAND_MAX_SPACES = -3.04
 
 
+#: ROADMAP 2.487 (flag `OMR_DYNAMIC_LETTER_SPELLING`, default ON since 2026-12-14). A printed dynamic is spelled from its letters, left to right as they stand, one letter per printed letter.
+#: Written out on its own line so the AST scan in `test_flag_default_direction.py` sees this flag's own `os.environ.get`.
+DYNAMIC_LETTER_SPELLING_ENV = "OMR_DYNAMIC_LETTER_SPELLING"
+
+
+def dynamic_letter_spelling_enabled() -> bool:
+    """Default ON (2.487, landed 2026-12-14): off only for 0/false/no/off/empty."""
+    return os.environ.get(DYNAMIC_LETTER_SPELLING_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
+
+
+#: a box that two other, separate letter boxes both stand inside (by this share of their own width) is drawn over those two letters, not a third letter
+UNION_INSIDE_SHARE = 0.7
+#: the two boxes it covers are separate letters where they overlap each other by no more than this share of the narrower (a printed `ff` overlaps by about half)
+UNION_PAIR_MAX_OVERLAP = 0.6
+#: after the drop, two boxes of one letter overlapping by more than this share of the narrower are still one letter boxed twice (Litolff p13 s1 staff 4: five boxes over a printed `ff`)
+UNION_LEFT_TWIN_OVERLAP = 0.85
+
+
+def _letter_order_key(e: Tuple[float, float, float, str, Any]) -> Tuple[float, float, float, str]:
+    """Order by the box CENTRE, not its left edge. The ink's own x is not in the record (GATHER files height and width of the ink, not where it stands), so the box centre is the
+    nearest measure of where the letter is: the s of a printed `sf` is tucked into the foot of the f, so the two boxes start at the same x and the left edge cannot tell which comes first."""
+    return ((e[0] + e[1]) / 2.0, e[0], e[1], e[3])
+
+
+def _spelling_order(run):
+    """The letters of ONE assembled run, in the order they stand (box centre). The runs themselves are formed exactly as before, so a letter at another height is never pulled in between."""
+    return sorted(run, key=_letter_order_key) if dynamic_letter_spelling_enabled() else run
+
+
+def _drop_union_boxes(kept: List[Tuple[float, float, float, str, Any]]) -> Tuple[List[Tuple[float, float, float, str, Any]], int]:
+    """ROADMAP 2.487. A box wider than one printed letter, with two other letter boxes standing side by side inside it, is drawn over those two letters (the detector boxes the left `f`,
+    the right `f` and the pair): it is those two, never a third letter. NEVER: a wide box with fewer than two separate letters in it is a lone wide letter and stays; a letter that is
+    the only reading of its ink is never dropped. Pure over the kept letters, in page pixels."""
+    out = list(kept)
+    dropped = 0
+    for e in sorted(kept, key=lambda t: -(t[1] - t[0])):
+        sp = (e[4].detail or {}).get("staff_spacing_px")
+        if not sp:
+            continue
+        one = SINGLE_LETTER_MAX_WIDTH_SPACES * float(sp)
+        if (e[1] - e[0]) <= one:
+            continue
+        inside = [o for o in out if o is not e and (o[1] - o[0]) <= one
+                  and (min(o[1], e[1]) - max(o[0], e[0])) >= UNION_INSIDE_SHARE * (o[1] - o[0])]
+        pair = any(min(a[1], b[1]) - max(a[0], b[0]) <= UNION_PAIR_MAX_OVERLAP * min(a[1] - a[0], b[1] - b[0])
+                   for i, a in enumerate(inside) for b in inside[i + 1:])
+        if pair:
+            out = [o for o in out if o is not e]
+            dropped += 1
+    if dropped and any(a[3] == b[3] and min(a[1], b[1]) - max(a[0], b[0]) > UNION_LEFT_TWIN_OVERLAP * min(a[1] - a[0], b[1] - b[0])
+                       for i, a in enumerate(out) for b in out[i + 1:]):
+        return list(kept), 0        # what is left still holds boxes that are one letter boxed twice: cannot tell, so nothing is dropped (rule 8)
+    return out, dropped
+
+
 def _staff_above(subject: Subject) -> Optional[str]:
     """The key of the staff immediately above `subject`'s own staff, in the
     SAME system, or None where there is no staff above (the top staff of a
@@ -894,6 +949,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             empty_detail["letters_of_the_word_ink"] = letters_of_the_word
         return Ruling(value=[], reason="no_letters", detail=empty_detail)
 
+    if dynamic_letter_spelling_enabled():
+        kept, union_dropped = _drop_union_boxes(kept)
+    else:
+        union_dropped = 0
     kept.sort()
     width = max(x1 - x0 for x0, x1, _y, _l, _r in kept) or 1.0
 
@@ -906,10 +965,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         if x0 - prev_right <= width and abs(y - run[0][2]) <= width:
             run.append(entry)
         else:
-            words.append(_close(run, alts_of, alt_scores))
+            words.append(_close(_spelling_order(run), alts_of, alt_scores))
             run = [entry]
         prev_right = x1
-    words.append(_close(run, alts_of, alt_scores))
+    words.append(_close(_spelling_order(run), alts_of, alt_scores))
     for w in words:
         # ⚠️ KEPT PER RUN AS `letters` (ROADMAP 2.68): `used` flattens every
         # run's letters into one list, and the pairing of a word with ITS
@@ -922,6 +981,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     unspellable = [w for w in words if not w["spelled"]]
     detail: Dict[str, Any] = {
         "words": words, "letters": len(kept),
+        **({"letters_union_box_dropped": union_dropped} if union_dropped else {}),
         "letters_dropped_as_duplicate": dup_dropped,
         "letters_moved_out": moved_out,
         "letters_without_page_box": no_frame,
