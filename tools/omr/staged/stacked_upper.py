@@ -17,10 +17,13 @@ whole head down to the head below (round 1). Both put the head on that step: wri
 one step; never as low as the head below; never for a black head below; never over a row the line cut, the hole reader or the ink extent placed;
 never outside the staff; the lower head is not moved.
 
-WITHDRAWN IN ROUND 3 (checks of 2026-12-14, a seeded look at the whole-movement movers on the print): (a) reading the head's top past a staff
-or ledger line it rests against, and (b) reading the upper head alone where the two heads are not one piece of ink. On Brahms (where the stacked
-fault was never shown) they moved 14 heads, 8 of the 8 judged by the lane's own look wrong (a head's box already right moved a step, or a stem-top
-clot read as a head); on Litolff they reached Clarinets p2 48 and Bassoons p3 52 and moved stem-top clots and right heads elsewhere. Not built.
+ROUND 4 (Sean 2026-12-14, his seven chords): the line-rim reading is back (a line a head rests against from below is not its top; a rim standing
+out over it is), under three nevers. (1) Never a head at the stem's tip: the stem's clot is not a head (`stem_tip`, `TIP_SPACES`). (2) On one side of
+the stem two heads are never a second: where the new step would be a second with the head below, the chord is a step high AS A WHOLE and both heads
+move down one step together (written blue, both steps carried) only if the lower head's own ink also says a step lower (`lower_ink_step`); else
+nothing moves and the row says so. Never the lower alone. (3) Never a box the record has decided is not a notehead (a clef's bulb, a digit):
+GATHER names the move on the row (`stacked_move_step`) and `consequences._stacked_move_undone` pitches the box at its own step where that verdict
+exists. STILL WITHDRAWN: reading the upper head alone where the two are not one piece of ink (separate heads).
 
 What this module does: only the ink question. The position, the hole and the blue guess are `gather_notehead_positions`' and
 `consequences.restate_pitch`'s.
@@ -47,6 +50,19 @@ ROW_RUN_SHARE = 0.33
 HEAD_HALF_HEIGHT = 1.5
 #: the vertical run (staff spaces) that is a stem, not a head: those columns are left out of the pair's ink
 STEM_RUN_SPACES = 3.2
+RIM_MAX_SPACES = 1.2  # ours: ...and no wider than a head (a line's edge row, beside the stem columns, is wider)
+RIM_SPACES = 0.4  # ours: a head's rim standing out over a line is at least this wide (a stem's flare, beside the stem columns, is narrower)
+#: ROUND 4, NEVER 1 (Sean 2026-12-14: a head at the stem's tip is the stem's clot, not a head): the upper box's centre is at most this far (staff
+#: spaces) from the end of its stem that is farther from the head below. Ours, measured on Sean's 48 stacks and the whole-movement movers: real
+#: movers stand 2.8 or more from the tip, stem-top clots 1.34 or less, the nearest right stack 1.4.
+TIP_SPACES = 1.5
+#: the stem is one run of ink with gaps of at most this many staff spaces (a worn stem is broken)
+STEM_GAP_SPACES = 0.7
+#: ROUND 4: a hollow head's ink reaches this many half-spaces from its centre to its bottom edge (the top's 1.5 plus the edge row; ours: measured
+#: on Sean's 48 stacks, mean 0.00, sd 0.39 against his steps)
+LOWER_HALF_HEIGHT = 1.75
+#: the lower head's ink says "a step lower" from this many half-spaces below its box
+LOWER_STEP_SHARE = 0.5
 #: only this many half-spaces: the ink never moves a head by more than one step
 #: the stack is HOLLOW heads: the white in the middle of the head below (its box is whole, so its middle is the head's) is at least this share
 #: of that middle window. Measured on Litolff p2 + p3: 58 half-note lower heads 0.00-0.72 (98% above 0.1), 55 quarter / eighth lower heads 0.00 exactly.
@@ -142,6 +158,30 @@ def whole_head_middle(page_binary: Any, upper_box: Sequence[float], lower_box: S
     return out
 
 
+def _top_of(mask: Any, rows: Any, line: Any, sub: Any, stem_cols: Any, sp: float) -> float:
+    """The row (in the window) of the top of a head's ink. Where the topmost ink meets a staff or ledger line, the line has taken the head's rim and the
+    head's top is either at the line's TOP (the rim stands out over the line: ink above it that is not the stem) or at its LOWER edge (the head rests
+    against the line from below, nothing of it above). The ink above the line says which; the stem's flare is not a rim and a line's own edge row is
+    not a rim (it is as wide as the line). ROUND 4: put back, under the three nevers."""
+    import numpy as np
+    top_row = int(rows.min())
+    for r in range(top_row, min(top_row + 5, len(line))):
+        if line[r]:
+            band_top = r
+            band_end = r
+            while band_end + 1 < len(line) and line[band_end + 1]:
+                band_end += 1
+            a0 = max(0, band_top - 4)
+            above = sub[a0:band_top + 1].copy()
+            above[:, stem_cols] = False
+            wide = above.sum(axis=1)
+            rim = np.where((wide >= RIM_SPACES * sp) & (wide <= RIM_MAX_SPACES * sp))[0]
+            if len(rim):
+                return a0 + int(rim.min())
+            return band_end + 1
+    return top_row
+
+
 def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], space_px: float) -> Dict[str, Any]:
     """ROUND 2. The pair's ink: the connected ink under the two boxes, staff and ledger lines left out (bare line runs, `head_oval._kept_rows`), the
     stem left out (a column with a run of ink longer than `STEM_RUN_SPACES`, measured well past the pair), grown to its own edges; INK decides, not the
@@ -167,6 +207,7 @@ def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequen
         ys = HO._kept_rows(sub[:, c], line)
         if len(ys):
             kept[ys, c] = True
+    stem_cols: list = []
     for c in range(kept.shape[1]):
         run = best = 0
         for v in kept[:, c]:
@@ -174,6 +215,7 @@ def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequen
             best = max(best, run)
         if best > STEM_RUN_SPACES * sp:
             kept[:, c] = False
+            stem_cols.append(c)
     ya = max(0, int(min(ub[1], lb[1]) - 0.8 * sp) - y0)
     yb = max(0, int(max(ub[3], lb[3]) + 0.8 * sp) - y0)
     kept[:ya] = False
@@ -193,12 +235,7 @@ def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequen
     # where ONE piece touches both heads
     mask = np.isin(lab, list(seeds[0] | seeds[1]))
     rows = np.where(mask.any(axis=1))[0]
-    top_row = int(rows.min())
-    # a head that TOUCHES a ledger or staff line lost its rim with the bare line: the head's ink begins at the top of the line it is joined to.
-    # Walk up through line rows only, while the raw ink is continuous with the head's top (never into paper, never past a line's own rows).
-    cols = np.where(mask[top_row])[0]
-    while top_row > 0 and line[top_row - 1] and sub[top_row - 1, cols].any():
-        top_row -= 1
+    top_row = _top_of(mask, rows, line, sub, stem_cols, sp)
     out.update(top=float(top_row + y0), bottom=float(rows.max() + y0 + 1), joined=True)
     return out
 
@@ -235,3 +272,95 @@ def read_pair(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[
     if not pi["joined"]:
         return {"why": "not_joined", "middle": None, "top": None}
     return {"why": None, "middle": r1["middle"], "top": pi["top"], "middle_why": r1["why"]}
+
+
+def stem_tip(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], space_px: float) -> Any:
+    """ROUND 4, NEVER 1 (a head at the stem's tip is the stem's clot): the stem of the pair, measured on INK -- the longest vertical run of ink, gaps of
+    at most `STEM_GAP_SPACES` allowed (a worn stem), through the lower head's row beside the two boxes -- and how far the UPPER box's centre stands from
+    the end of it that is farther from the head below. `{"d_tip": staff spaces, "tip_y": .., "len": stem length in spaces}` or None where no stem is
+    found (then nothing is refused by this never: a missing stem is not a tip)."""
+    import numpy as np
+    sp = float(space_px)
+    ub = [float(v) for v in upper_box]
+    lb = [float(v) for v in lower_box]
+    B = None
+    H, W = page_binary.shape
+    x0 = max(0, int(min(ub[0], lb[0]) - 0.45 * sp)); x1 = min(W - 1, int(max(ub[2], lb[2]) + 0.45 * sp))
+    ly = (lb[1] + lb[3]) / 2.0
+    uy = (ub[1] + ub[3]) / 2.0
+    ya = max(0, int(min(ub[1], lb[1]) - 6 * sp)); yb = min(H, int(max(ub[3], lb[3]) + 6 * sp))
+    if x1 - x0 < 2 or yb - ya < 4:
+        return None
+    sub = np.asarray(page_binary[ya:yb, x0:x1 + 1]) == 0
+    gap_max = int(STEM_GAP_SPACES * sp)
+    best = None
+    r0 = int(ly - ya)
+    for c in range(sub.shape[1]):
+        col = sub[:, c]
+        cand = [r for r in range(max(0, r0 - int(0.6 * sp)), min(len(col), r0 + int(0.6 * sp) + 1)) if col[r]]
+        if not cand:
+            continue
+        r = cand[len(cand) // 2]
+
+        def walk(r, dr):
+            e = r; gap = 0; k = r
+            while 0 <= k + dr < len(col):
+                k += dr
+                if col[k]:
+                    e = k; gap = 0
+                else:
+                    gap += 1
+                    if gap > gap_max:
+                        break
+            return e
+        a = walk(r, -1); b = walk(r, 1)
+        L = (b - a + 1) / sp
+        if 2.2 <= L <= 9 and (best is None or L > best[0]):
+            best = (L, a, b)
+    if best is None:
+        return None
+    L, a, b = best
+    top = ya + a; bot = ya + b
+    tip = top if abs(top - ly) > abs(bot - ly) else bot
+    return {"d_tip": abs(tip - uy) / sp, "tip_y": float(tip), "len": float(L)}
+
+
+def lower_ink_step(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], space_px: float, top_y: float, half_step_px: float) -> Any:
+    """ROUND 4 (the pair rule): where the LOWER head's own ink says it stands, in steps (float): the bottom edge of the pair's ink is
+    `LOWER_HALF_HEIGHT` half-spaces under the lower head's centre. None where the pair is not one piece of ink."""
+    pi = pair_ink_top(page_binary, upper_box, lower_box, space_px)
+    if not pi.get("joined"):
+        return None
+    return (float(pi["bottom"]) - float(top_y)) / float(half_step_px) - LOWER_HALF_HEIGHT
+
+
+def lower_says_lower(lower_c: Any, lower_step: int) -> bool:
+    """The lower head's own ink puts it at least `LOWER_STEP_SHARE` of a step under the step it is recorded at (and not a whole step and more past
+    that: one step only)."""
+    return lower_c is not None and (float(lower_c) - int(lower_step)) >= LOWER_STEP_SHARE
+
+
+def decide(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], hs_page: float, box_pos: float, lower_step: int,
+           lo: int = -1, hi: int = 9) -> Dict[str, Any]:
+    """The whole reading of one stack, pure (boxes in PAGE px, `hs_page` the half step in page px, `box_pos` the upper box's own step, `lower_step` the
+    step the head below is recorded at), as `gather._stacked_upper_position` uses it and the controls test it. `{"kind": ...}`:
+    `none` (nothing to read, or the reading leaves the head where it is: `why` says which), `upper` (the upper head one step lower, alone: `step`, `plain`,
+    `ink_top_step`, `middle_step`), `pair` (the new step would be a second with the head below: `step`, `lower_c`, `says` -- the pair moves together only
+    where the lower head's own ink says a step lower, `box_step`), `refused` (`why`: at_stem_tip)."""
+    r = read_pair(page_binary, upper_box, lower_box, 2.0 * hs_page)
+    if r["why"] is not None:
+        return {"kind": "none", "why": r["why"]}
+    cy = (float(upper_box[1]) + float(upper_box[3])) / 2.0
+    dn = downward_step(box_pos, cy, hs_page, int(lower_step), r["middle"], r["top"])
+    new_step, box_step = dn["step"], int(round(box_pos))
+    if new_step is None or not (lo <= new_step <= hi):
+        return {"kind": "none", "why": "ink_does_not_say_lower"}
+    tip = stem_tip(page_binary, upper_box, lower_box, 2.0 * hs_page)
+    if tip is not None and tip["d_tip"] <= TIP_SPACES:
+        return {"kind": "refused", "why": "at_stem_tip", "step": new_step, "tip_spaces": tip["d_tip"]}
+    out = {"step": new_step, "box_step": box_step, "plain": dn["plain"], "ink_top_step": dn["ink_top_step"], "middle_step": dn["middle_step"]}
+    if new_step == int(lower_step) - 1:
+        top_page = cy - float(box_pos) * hs_page
+        lc = lower_ink_step(page_binary, upper_box, lower_box, 2.0 * hs_page, top_page, hs_page)
+        return dict(out, kind="pair", lower_c=lc, says=lower_says_lower(lc, lower_step), lower_step=int(lower_step))
+    return dict(out, kind="upper")

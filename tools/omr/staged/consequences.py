@@ -108,7 +108,8 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     header = str(clef.value) if settled else None
     if not settled and not changes:
         return out
-    for row in rows:
+    for row_in in rows:
+        row = row_in
         if log.verdict(Q.PITCH, row.subject) is not None:
             # ⚠️⚠️ IT NEVER OVERTURNS A PITCH THAT ALREADY STANDS, and the
             # guard is a PROVABLE NO-OP ON THE FIRST PASS: this rule is the
@@ -130,6 +131,12 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             continue
         pos = int(round(float(row.value)))
         pos_basis = row.id
+        # ROADMAP 2.516 round 4, NEVER 3 (Sean 2026-12-14: "3 is a tenor clef"): a stacked-head move is never made on a box the record has
+        # decided is not a notehead (a clef's bulb, a time-signature digit), nor on a pair one of whose boxes is. GATHER filed the move before that
+        # verdict existed (the clef and meter claims are read after the heads); here, where the verdict exists, the box's own step stands.
+        row = _stacked_move_undone(log, row)
+        if row is not row_in:
+            pos = int(round(float(row.value)))   # the move, made (or undone) here
         # ⚠️ ROADMAP 2.56. A far head's position DECIDED from its printed
         # ledgers (`adjudicate_notehead_position`) replaces the geometry
         # extrapolation above for that head only; where the decision
@@ -209,6 +216,34 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _stacked_move_undone(log: Log, row: Any) -> Any:
+    """ROADMAP 2.516 round 4, NEVER 3: the row as it is to be pitched. GATHER moved the row (and names the move, `stacked_move_step`, with
+    the box's own step as `detector_position_float`); HERE, where the record's verdict exists, the move is undone if the record has decided the box (or the other box of its pair) is not a notehead (a clef's bulb, a time-signature
+    digit): then the box's own step stands, plain as before. A row with no named move is returned as it is."""
+    from . import head_extent as _HE
+    import copy
+    d = row.detail or {}
+    mv = d.get("stacked_move_step")
+    if mv is None:
+        return row
+    refused = _HE.refused_as_head(log, row.subject)
+    partner = d.get("stacked_pair_with")
+    if not refused and partner:
+        try:
+            refused = _HE.refused_as_head(log, Subject.from_key(str(partner)))
+        except Exception:
+            refused = False
+    r2 = copy.copy(row)
+    if refused:
+        d2 = {k: v for k, v in d.items() if k not in ("stacked_upper_candidates", "from_stacked_upper", "stacked_pair_with", "from_stacked_pair", "stacked_move_step")}
+        d2["stacked_move_undone"] = "box_not_a_notehead"
+        object.__setattr__(r2, "detail", d2)
+        if d.get("detector_position_float") is not None:
+            object.__setattr__(r2, "value", float(d["detector_position_float"]))
+        return r2
+    return row
 
 
 def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis: tuple) -> Optional[Verdict]:

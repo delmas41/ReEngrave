@@ -2115,6 +2115,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                     reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                     half_step=float(half_step), lines=len(
                         list(getattr(c, "staff_line_ys_canonical", None) or [])))
+        held: Dict[int, Tuple[Any, float, Dict[str, Any]]] = {}
         for gi, d in enumerate(dets):
             if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
                 continue
@@ -2193,10 +2194,54 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                                          ink_centre_extent=[round(v, 1) for v in gotf["extent"]])
                     else:
                         extra = dict(extra, ink_centre_why=gotf["why"])
+            if stacked_on:
+                # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
+                held[gi] = (g, pos_float, extra)
+                continue
             log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         residual=abs(pos_float - round(pos_float)),
                         rounded=int(round(pos_float)), **extra)
+        if stacked_on:
+            for _gi, (g, pos_float, extra) in sorted(_stacked_pair_resolve(held).items()):
+                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
+                            reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=abs(pos_float - round(pos_float)),
+                            rounded=int(round(pos_float)), **extra)
+
+
+def _stacked_pair_resolve(held: Dict[int, Tuple[Any, float, Dict[str, Any]]]) -> Dict[int, Tuple[Any, float, Dict[str, Any]]]:
+    """ROADMAP 2.516 round 4 (flag `OMR_STACKED_UPPER_SHARES_INK`), the PAIR RULE, as a musician says it (Sean 2026-12-14, his seven chords): on one
+    side of a stem two heads are never a second. Where the upper head's ink says a step lower and that would make a second with the head below, the
+    chord is a step high AS A WHOLE, and only if the lower head's own ink also says a step lower: then both move down one step together, both
+    written blue carrying both steps. Where the lower head's ink does not say so (or it was placed by the line cut, the hole reader or its own ink,
+    or it is itself the upper of another stack, or a head stands below it), NOTHING moves: the upper keeps the row it had before this reading and
+    the row says why (`stacked_upper_refused`: counted). NEVER the lower alone, never more than one step, never across the stem."""
+    out = dict(held)
+    for gi, (g, pos, extra) in held.items():
+        plan = extra.get("stacked_pair")
+        if not plan:
+            continue
+        lg = plan["lower_gi"]
+        ent = out.get(lg)
+        lex = ent[2] if ent else {}
+        new_low = int(plan["lower_step"]) + 1
+        ok = bool(plan["says"]) and ent is not None and not any(k in lex for k in ("from_head_cut", "from_head_hole", "from_head_ink", "stacked_pair")) \
+            and 0 <= new_low <= 9 and not plan["head_below"] and int(round(float(ent[1]))) == int(plan["lower_step"])
+        if ok:
+            lg_id = ent[0]
+            low_extra = dict(lex, detector_position_float=round(float(ent[1]), 3), stacked_upper_candidates=[new_low, int(plan["lower_step"])],
+                             stacked_pair_with=str(g), from_stacked_pair="lower", stacked_pair_lower_ink_step=round(float(plan["lower_c"]), 2))
+            low_extra["stacked_move_step"] = new_low
+            out[lg] = (lg_id, float(new_low), low_extra)
+            up_extra = {k: v for k, v in extra.items() if k != "stacked_pair"}
+            up_extra.update(stacked_pair_with=str(lg_id), from_stacked_pair="upper", stacked_upper_candidates=[int(extra["stacked_move_step"]), int(plan["box_step"])],
+                            stacked_pair_lower_ink_step=round(float(plan["lower_c"]), 2))
+            out[gi] = (g, float(pos), up_extra)
+        else:
+            fpos, fextra = plan["fallback"]
+            out[gi] = (g, fpos, dict(fextra, stacked_upper_refused="second_with_lower_not_moved", stacked_upper_step=int(extra["stacked_move_step"])))
+    return out
 
 
 def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_binary: Any, half_step: float, top_y: float,
@@ -2216,7 +2261,7 @@ def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_b
     pbu = _page_box(c, d)
     if pbu is None or not up or not half_step:
         return None
-    lower, lower_det, best = None, None, None
+    lower, lower_det, best, best_gi = None, None, None, None
     for oj, od in enumerate(dets):
         if oj == gi or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
             continue
@@ -2229,27 +2274,46 @@ def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_b
             continue
         dy = (pbl[1] + pbl[3]) / 2.0 - (pbu[1] + pbu[3]) / 2.0
         if best is None or dy < best:
-            best, lower, lower_det = dy, pbl, od
+            best, lower, lower_det, best_gi = dy, pbl, od, oj
     if lower is None:
         return None
     hs_page = float(half_step) / float(up)
-    r = SU.read_pair(page_binary, pbu, lower, 2.0 * hs_page)
-    if r["why"] is not None:
-        return None
     lower_step = int(round((lower_det.y_center - top_y) / half_step))
-    dn = SU.downward_step(box_pos, (pbu[1] + pbu[3]) / 2.0, hs_page, lower_step, r["middle"], r["top"])
-    new_step, cur_step, box_step = dn["step"], int(round(pos_float)), int(round(box_pos))
     lo, hi = STAFF_POSITIONS
-    if new_step is None or new_step == cur_step or not (lo <= new_step <= hi):
+    dec = SU.decide(page_binary, pbu, lower, hs_page, box_pos, lower_step, lo, hi)
+    cur_step, box_step = int(round(pos_float)), int(round(box_pos))
+    if dec["kind"] == "refused":
+        return pos_float, dict(extra, stacked_upper_refused=dec["why"], stacked_upper_step=dec["step"], stacked_upper_tip_spaces=round(dec["tip_spaces"], 2))
+    if dec["kind"] == "none" or dec["step"] == cur_step:
         return None
+    new_step = dec["step"]
     if "from_head_hole" in extra:
         return pos_float, dict(extra, stacked_upper_kept="hole_placed", stacked_upper_step=new_step)
+    dn = dec
     detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
               "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3)),
               "stacked_upper_ink_top_step": dn["ink_top_step"], "stacked_upper_middle_step": dn["middle_step"]}
     # the row is the new STEP, exactly (the box's own centre stays on the row as `detector_position_float`): a residual carried over could sit on
     # a half step and round back (-0.5 rounds to 0)
+    # ROUND 4: the row is the new step (the tie reader and the other readers of the position need it, as in round 2) and NAMES the move
+    # (`stacked_move_step`); where the record later decides the box is not a notehead (NEVER 3), `restate_pitch` pitches it at its own box's step.
     new_pos = float(new_step)
+    detail["stacked_move_step"] = new_step
+    # ROUND 4, NEVER 2 (Sean 2026-12-14): on one side of the stem two heads are never a second. The new step one above the head below, the two heads
+    # standing in one column (one side of the stem), is the pair rule: the chord is a step high as a whole or nothing moves (`_stacked_pair_resolve`)
+    if dec["kind"] == "pair":
+        lower_c = dec["lower_c"]
+        head_below = False
+        for oj, od in enumerate(dets):
+            if oj in (gi, best_gi) or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
+                continue
+            pbo = _page_box(c, od)
+            if pbo is not None and (pbo[1] + pbo[3]) / 2.0 > (lower[1] + lower[3]) / 2.0 \
+                    and min(lower[2], pbo[2]) - max(lower[0], pbo[0]) >= SU.MIN_X_OVERLAP_SHARE * min(lower[2] - lower[0], pbo[2] - pbo[0]):
+                head_below = True
+        plan = {"lower_gi": best_gi, "lower_step": lower_step, "says": dec["says"], "lower_c": lower_c if lower_c is not None else float("nan"),
+                "head_below": head_below, "box_step": box_step, "fallback": (pos_float, extra)}
+        return new_pos, dict(extra, **detail, stacked_pair=plan, stacked_upper_candidates=[new_step, box_step])
     holes = extra.get("hole_steps") if extra.get("hole_refused") else None
     hole_says = None if not holes else {int(round(float(h))) for h in holes}
     # a refused hole read on ANOTHER step is a reading that disagrees (it shares the box's cause, so it is not a second witness, but it is not
