@@ -1,0 +1,12 @@
+litolff base1 dx=0 gather_rc=0 export_rc=0 gather_s=719 export_s=52 | detector (no cache): 2805 calls, 145.6 s | cropshift: DX=0 {'x_calls': 0, 'x_moved': 0}
+litolff base2 dx=0 gather_rc=0 export_rc=0 gather_s=866 export_s=11 | detector (no cache): 2805 calls, 150.4 s | cropshift: DX=0 {'x_calls': 0, 'x_moved': 0}
+DONE
+litolff xp1 dx=1 gather_rc=0 export_rc=0 gather_s=813 export_s=10 | detector (no cache): 2831 calls, 162.3 s | cropshift: DX=1 {'x_calls': 5, 'x_moved': 154}
+brahms base1 dx=0 gather_rc=0 export_rc=0 gather_s=1641 export_s=25 | detector (no cache): 1460 calls, 115.4 s | cropshift: DX=0 {'x_calls': 0, 'x_moved': 0}
+brahms xp2 dx=2 gather_rc=0 export_rc=0 gather_s=1705 export_s=13 | detector (no cache): 1457 calls, 144.2 s | cropshift: DX=2 {'x_calls': 3, 'x_moved': 40}
+brahms xp1 dx=1 gather_rc=0 export_rc=0 gather_s=1751 export_s=0 | detector (no cache): 1447 calls, 145.6 s | cropshift: DX=1 {'x_calls': 3, 'x_moved': 40}
+litolff xp2 dx=2 gather_rc=0 export_rc=0 gather_s=851 export_s=10 | detector (no cache): 2829 calls, 191.4 s | cropshift: DX=2 {'x_calls': 5, 'x_moved': 154}
+DONE
+litolff xm1 dx=-1 gather_rc=0 export_rc=0 gather_s=850 export_s=10 | detector (no cache): 2798 calls, 193.9 s | cropshift: DX=-1 {'x_calls': 5, 'x_moved': 154}
+brahms xm1 dx=-1 gather_rc=0 export_rc=0 gather_s=1615 export_s=10 | detector (no cache): 1463 calls, 117.4 s | cropshift: DX=-1 {'x_calls': 3, 'x_moved': 40}
+DONE

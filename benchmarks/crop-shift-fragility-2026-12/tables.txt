@@ -1,0 +1,714 @@
+
+### 2x2, ALL ARMS (x+1, x-1, x+2), any change incl. colour: written things in Sean's answered bars (Litolff p2+p3, Brahms p1)
+
+| kind | stable right | stable wrong | fragile right | fragile wrong | P(wrong given fragile) | P(wrong given stable) | ratio |
+|---|---|---|---|---|---|---|---|
+| extra | 0 | 10 | 0 | 31 | 1.0 | 1.0 | 1.0 |
+| mark:clef | 1 | 0 | 1 | 0 | 0.0 | 0.0 | None |
+| mark:dynamic | 118 | 12 | 21 | 11 | 0.3438 | 0.0923 | 3.72 |
+| mark:fermata | 12 | 1 | 3 | 0 | 0.0 | 0.0769 | 0.0 |
+| mark:hairpin | 49 | 0 | 7 | 0 | 0.0 | 0.0 | None |
+| mark:staccato | 22 | 3 | 1 | 4 | 0.8 | 0.12 | 6.67 |
+| mark:trill | 2 | 2 | 0 | 0 | None | 0.5 | None |
+| mark:word | 22 | 0 | 5 | 3 | 0.375 | 0.0 | None |
+| pitch | 954 | 19 | 389 | 55 | 0.1239 | 0.0195 | 6.35 |
+| rest | 477 | 4 | 27 | 6 | 0.1818 | 0.0083 | 21.9 |
+| slash | 10 | 0 | 9 | 0 | 0.0 | 0.0 | None |
+| slur | 59 | 13 | 25 | 9 | 0.2647 | 0.1806 | 1.47 |
+| tie | 100 | 14 | 78 | 26 | 0.25 | 0.1228 | 2.04 |
+| value | 988 | 1 | 407 | 11 | 0.0263 | 0.001 | 26.3 |
+| **all kinds, litolff** | 1806 | 39 | 574 | 90 | 0.1355 | 0.0211 | 6.42 |
+| **all kinds, brahms** | 1008 | 40 | 399 | 66 | 0.1419 | 0.0382 | 3.71 |
+| **ALL** | 2814 | 79 | 973 | 156 | 0.1382 | 0.0273 | 5.06 |
+
+Of all 235 WRONG written things, 156 are fragile (66%); of the 100 HIDDEN wrong (plain, in a bar not marked), 58 are fragile (58%).
+Shuffle control (the fragile label shuffled among the 4022 written things, 1000 times, seed 2535): real P(wrong given fragile) 0.1382; shuffled mean 0.0585, 5%-95% [0.0487, 0.0682], max 0.0806; share of shuffles at or above the real value 0.0.
+
+### 2x2, x+1 ALONE, any change incl. colour: written things in Sean's answered bars (Litolff p2+p3, Brahms p1)
+
+| kind | stable right | stable wrong | fragile right | fragile wrong | P(wrong given fragile) | P(wrong given stable) | ratio |
+|---|---|---|---|---|---|---|---|
+| extra | 0 | 20 | 0 | 21 | 1.0 | 1.0 | 1.0 |
+| mark:clef | 2 | 0 | 0 | 0 | None | 0.0 | None |
+| mark:dynamic | 129 | 16 | 10 | 7 | 0.4118 | 0.1103 | 3.73 |
+| mark:fermata | 14 | 1 | 1 | 0 | 0.0 | 0.0667 | 0.0 |
+| mark:hairpin | 53 | 0 | 3 | 0 | 0.0 | 0.0 | None |
+| mark:staccato | 22 | 4 | 1 | 3 | 0.75 | 0.1538 | 4.88 |
+| mark:trill | 2 | 2 | 0 | 0 | None | 0.5 | None |
+| mark:word | 25 | 0 | 2 | 3 | 0.6 | 0.0 | None |
+| pitch | 1098 | 40 | 245 | 34 | 0.1219 | 0.0351 | 3.47 |
+| rest | 493 | 7 | 11 | 3 | 0.2143 | 0.014 | 15.31 |
+| slash | 14 | 0 | 5 | 0 | 0.0 | 0.0 | None |
+| slur | 68 | 16 | 16 | 6 | 0.2727 | 0.1905 | 1.43 |
+| tie | 132 | 21 | 46 | 19 | 0.2923 | 0.1373 | 2.13 |
+| value | 1147 | 2 | 248 | 10 | 0.0388 | 0.0017 | 22.82 |
+| **all kinds, litolff** | 2079 | 69 | 301 | 60 | 0.1662 | 0.0321 | 5.18 |
+| **all kinds, brahms** | 1120 | 60 | 287 | 46 | 0.1381 | 0.0508 | 2.72 |
+| **ALL** | 3199 | 129 | 588 | 106 | 0.1527 | 0.0388 | 3.94 |
+
+Of all 235 WRONG written things, 106 are fragile (45%); of the 100 HIDDEN wrong (plain, in a bar not marked), 34 are fragile (34%).
+Shuffle control (the fragile label shuffled among the 4022 written things, 1000 times, seed 2535): real P(wrong given fragile) 0.1527; shuffled mean 0.0584, 5%-95% [0.0461, 0.0706], max 0.0865; share of shuffles at or above the real value 0.0.
+
+### 2x2, ALL ARMS, CONTENT change only (verdict or what is written; a blue/plain flip alone counts stable): written things in Sean's answered bars (Litolff p2+p3, Brahms p1)
+
+| kind | stable right | stable wrong | fragile right | fragile wrong | P(wrong given fragile) | P(wrong given stable) | ratio |
+|---|---|---|---|---|---|---|---|
+| extra | 0 | 12 | 0 | 29 | 1.0 | 1.0 | 1.0 |
+| mark:clef | 1 | 0 | 1 | 0 | 0.0 | 0.0 | None |
+| mark:dynamic | 118 | 12 | 21 | 11 | 0.3438 | 0.0923 | 3.72 |
+| mark:fermata | 12 | 1 | 3 | 0 | 0.0 | 0.0769 | 0.0 |
+| mark:hairpin | 49 | 0 | 7 | 0 | 0.0 | 0.0 | None |
+| mark:staccato | 22 | 3 | 1 | 4 | 0.8 | 0.12 | 6.67 |
+| mark:trill | 2 | 2 | 0 | 0 | None | 0.5 | None |
+| mark:word | 22 | 0 | 5 | 3 | 0.375 | 0.0 | None |
+| pitch | 1205 | 29 | 138 | 45 | 0.2459 | 0.0235 | 10.46 |
+| rest | 489 | 4 | 15 | 6 | 0.2857 | 0.0081 | 35.27 |
+| slash | 15 | 0 | 4 | 0 | 0.0 | 0.0 | None |
+| slur | 59 | 13 | 25 | 9 | 0.2647 | 0.1806 | 1.47 |
+| tie | 137 | 19 | 41 | 21 | 0.3387 | 0.1218 | 2.78 |
+| value | 1279 | 4 | 116 | 8 | 0.0645 | 0.0031 | 20.81 |
+| **all kinds, litolff** | 2103 | 49 | 277 | 80 | 0.2241 | 0.0228 | 9.83 |
+| **all kinds, brahms** | 1307 | 50 | 100 | 56 | 0.359 | 0.0368 | 9.76 |
+| **ALL** | 3410 | 99 | 377 | 136 | 0.2651 | 0.0282 | 9.4 |
+
+Of all 235 WRONG written things, 136 are fragile (58%); of the 100 HIDDEN wrong (plain, in a bar not marked), 51 are fragile (51%).
+Shuffle control (the fragile label shuffled among the 4022 written things, 1000 times, seed 2535): real P(wrong given fragile) 0.2651; shuffled mean 0.0585, 5%-95% [0.0429, 0.0741], max 0.0877; share of shuffles at or above the real value 0.0.
+
+### 2x2, x+1 ALONE, CONTENT change only: written things in Sean's answered bars (Litolff p2+p3, Brahms p1)
+
+| kind | stable right | stable wrong | fragile right | fragile wrong | P(wrong given fragile) | P(wrong given stable) | ratio |
+|---|---|---|---|---|---|---|---|
+| extra | 0 | 23 | 0 | 18 | 1.0 | 1.0 | 1.0 |
+| mark:clef | 2 | 0 | 0 | 0 | None | 0.0 | None |
+| mark:dynamic | 129 | 16 | 10 | 7 | 0.4118 | 0.1103 | 3.73 |
+| mark:fermata | 14 | 1 | 1 | 0 | 0.0 | 0.0667 | 0.0 |
+| mark:hairpin | 53 | 0 | 3 | 0 | 0.0 | 0.0 | None |
+| mark:staccato | 22 | 4 | 1 | 3 | 0.75 | 0.1538 | 4.88 |
+| mark:trill | 2 | 2 | 0 | 0 | None | 0.5 | None |
+| mark:word | 25 | 0 | 2 | 3 | 0.6 | 0.0 | None |
+| pitch | 1273 | 46 | 70 | 28 | 0.2857 | 0.0349 | 8.19 |
+| rest | 497 | 7 | 7 | 3 | 0.3 | 0.0139 | 21.58 |
+| slash | 18 | 0 | 1 | 0 | 0.0 | 0.0 | None |
+| slur | 68 | 16 | 16 | 6 | 0.2727 | 0.1905 | 1.43 |
+| tie | 157 | 28 | 21 | 12 | 0.3636 | 0.1514 | 2.4 |
+| value | 1341 | 5 | 54 | 7 | 0.1148 | 0.0037 | 31.03 |
+| **all kinds, litolff** | 2255 | 79 | 125 | 50 | 0.2857 | 0.0338 | 8.45 |
+| **all kinds, brahms** | 1346 | 69 | 61 | 37 | 0.3776 | 0.0488 | 7.74 |
+| **ALL** | 3601 | 148 | 186 | 87 | 0.3187 | 0.0395 | 8.07 |
+
+Of all 235 WRONG written things, 87 are fragile (37%); of the 100 HIDDEN wrong (plain, in a bar not marked), 30 are fragile (30%).
+Shuffle control (the fragile label shuffled among the 4022 written things, 1000 times, seed 2535): real P(wrong given fragile) 0.3187; shuffled mean 0.0583, 5%-95% [0.0366, 0.0806], max 0.1062; share of shuffles at or above the real value 0.0.
+
+### The same by BAR (items in one bar are not independent: a chord's pitch and value, a bar's colour)
+
+A bar is fragile when any written item in it is content-fragile; wrong when any written item in it is wrong.
+
+| arms | stable bar right | stable bar wrong | fragile bar right | fragile bar wrong | P(wrong given fragile) | P(wrong given stable) | ratio |
+|---|---|---|---|---|---|---|---|
+| all arms | 534 | 36 | 108 | 96 | 0.4706 | 0.0632 | 7.45 |
+
+all arms, bar-level shuffle control (1000): real 0.4706, shuffled mean 0.1716, 5%-95% [0.1373, 0.2059], share at or above real 0.0
+
+| x+1 alone | 587 | 65 | 55 | 67 | 0.5492 | 0.0997 | 5.51 |
+
+x+1 alone, bar-level shuffle control (1000): real 0.5492, shuffled mean 0.1719, 5%-95% [0.123, 0.2295], share at or above real 0.0
+
+
+### APPEARS (not written in BASE, written in a shifted arm)
+
+Unwritten printed things in BASE (truth items unread): 300. Of them 213 are written in some arm, 148 of those RIGHT in at least one arm (113 written in x+1, 80 right in x+1). Extras (written where Sean's bar has nothing) that appear only in a shifted arm: 76 (x+1: 25).
+By kind (appear / right in some arm): mark:clef 1/0, mark:dynamic 16/3, mark:fermata 7/5, mark:hairpin 8/8, mark:staccato 13/1, mark:trill 3/1, mark:word 4/3, pitch 43/36, rest 13/13, slash 3/3, slur 27/8, tie 26/18, value 49/49
+
+### Census of ALL written notes and rests on the counted pages (no truth; what option A would colour)
+
+| plate | page | written hosts | fragile hosts (any arm, any change) | content-fragile (a change other than colour) | |
+|---|---|---|---|---|---|
+| litolff | 2 | 773 | 246 | 199 | |
+| litolff | 3 | 537 | 204 | 147 | |
+| litolff | all | 1310 | 450 | 346 | blue in BASE 143; content-fragile and plain in BASE 280 |
+
+litolff per arm: xp1 fragile 252, gained hosts 30, by what {'lost': 39, 'value': 15, 'beam': 35, 'flag': 17, 'blue': 98, 'tie': 38, 'slur': 38, 'accidental': 13, 'dot': 4, 'fermata': 4, 'articulation': 6, 'pitch': 35, 'kind': 2}; xm1 fragile 246, gained hosts 28, by what {'lost': 32, 'value': 8, 'blue': 87, 'beam': 29, 'flag': 7, 'tie': 42, 'slur': 35, 'dot': 1, 'fermata': 5, 'articulation': 12, 'tuplet': 2, 'accidental': 11, 'ornament': 1, 'pitch': 39, 'kind': 6}; xp2 fragile 280, gained hosts 38, by what {'lost': 46, 'value': 18, 'blue': 122, 'beam': 28, 'flag': 13, 'fermata': 5, 'slur': 32, 'tie': 51, 'accidental': 15, 'articulation': 11, 'dot': 2, 'ornament': 1, 'pitch': 45}
+
+litolff by kind (stable / fragile): accidental 43/21, articulation 11/10, beam 284/70, dot 1/2, fermata 14/3, flag 38/12, note 532/410, ornament 12/2, rest 328/40, slur 42/48, tie 114/71
+
+| brahms | 1 | 846 | 238 | 112 | |
+| brahms | all | 846 | 238 | 112 | blue in BASE 88; content-fragile and plain in BASE 92 |
+
+brahms per arm: xp1 fragile 170, gained hosts 16, by what {'lost': 13, 'blue': 119, 'articulation': 5, 'tie': 16, 'slur': 15, 'value': 5, 'beam': 10, 'accidental': 6, 'flag': 10, 'ornament': 2, 'dot': 1, 'pitch': 10}; xm1 fragile 98, gained hosts 18, by what {'lost': 14, 'blue': 44, 'slur': 14, 'tie': 19, 'value': 11, 'articulation': 4, 'dot': 4, 'beam': 9, 'accidental': 5, 'flag': 5, 'ornament': 1, 'pitch': 8}; xp2 fragile 175, gained hosts 15, by what {'lost': 14, 'blue': 117, 'beam': 15, 'flag': 14, 'slur': 21, 'articulation': 6, 'tie': 21, 'value': 6, 'accidental': 7, 'dot': 1, 'ornament': 1, 'pitch': 13}
+
+brahms by kind (stable / fragile): accidental 110/9, articulation 13/5, beam 355/24, dot 23/4, flag 143/9, note 401/215, ornament 5/0, rest 207/23, slur 122/18, tie 194/21
+
+
+### Where it enters (the seeded 30 CONTENT-fragile truth items, seed 2535)
+
+Where the change enters, by the item's OWN box (the written note's head / rest box in either arm, IoU >= 0.3; for an arc or mark the boxes of its class in the window): detector: a neighbouring box only 18, detector: own box 12.
+(A looser test -- ANY box in the window +-1.5 sp of the beat differs -- calls 30 of 30 'detector': low-confidence boxes (ledger lines, arpeggiato, ties) come and go in almost every window, so it does not localise.)
+Confidence of the own boxes that come and go: median 0.28, 7 of 8 below 0.5.
+Where the own box did not change, the first differing verdict on the matched boxes: tie_pair by adjudicate_tie_pair 3, glyph_owner by adjudicate_glyph_owner 3, accidental by apply_printed_accidental 2, duration by adjudicate_duration 2, arpeggiato_is_not_an_arpeggiato by adjudicate_arpeggiato_is_not_an_arpeggiato 1, notehead_is_not_a_notehead by adjudicate_notehead_is_not_a_notehead 1, notehead_position by adjudicate_notehead_position 1, arc_is_not_an_arc by adjudicate_arc_is_not_an_arc 1, accidental_owner by adjudicate_accidental_owner 1, accidental by respell_accidental 1
+
+| # | item | kind | truth | BASE wrote | arm | arm wrote | wrong in BASE | enters | edge sp | what changed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Bassoons bar 18 | mark:word | cresc. | cresc. | xm1 | ['unread', '', None] | no | detector: a neighbouring box only | 2.12 | -accidentalNatural 0.54; -beam 0.48; -beam 0.31; +accidentalSharp 0.53; noteheadBlackInSpace->noteheadBlackOnLine; arpeggiato_is_not_an_arpeggiato (adjudicate_arpeggiato_is_not_an_arpeggiato) ['decided', True] -> [['decided', False, 'arpeggiato']]; stem_direction (adjudicate_stem_direction) ['decide |
+| 2 | Bassoons bar 79 | pitch | Db4 | Db4 | xm1 | ['unread', '', None] | no | detector: own box | 2.47 | -slur 0.28; noteheadHalfInSpace->noteheadHalfOnLine |
+| 3 | Violin II bar 31 | pitch | B3 | B3 | xp1 | ['wrong', 'Bb3', 'plain'] | no | detector: a neighbouring box only | 2.53 | -accidentalNatural 0.48; -staff 0.27; accidental (apply_printed_accidental) ['decided', 'natural'] -> [['decided', 'b', 'from_key_signature']] |
+| 4 | Timpani bar 44 | value | 1 | 1 | xp1 | None | no | detector: a neighbouring box only | 2.59 | -ledgerLine 0.31; -ledgerLine 0.28; +ledgerLine 0.42; +ledgerLine 0.40; +ledgerLine 0.27; +ledgerLine 0.26; +ledgerLine 0.25; notehead_is_not_a_notehead (adjudicate_notehead_is_not_a_notehead) ['decided', False] -> [['decided', True, 'claimed_by:page_claim']]; duration (adjudicate_duration) ['decide |
+| 5 | Bassoons bar 81 | slur | slur bar 81 beat 0 -> bar 82 beat 0 | slur bar 81 beat 0 -> bar 82 beat 0 | xm1 | ['wrong', 'slur bar 81 beat 0 -> bar 82 beat 0 (on another note: start Ebb3)', 'plain'] | no | detector: own box | 2.61 | +tie 0.32; +staff 0.30; accidentalFlat->accidentalDoubleFlat |
+| 6 | Timpani bar 18 | pitch | G2 | G2 | xm1 | ['unread', '', None] | no | detector: a neighbouring box only | 1.36 | -ledgerLine 0.29; +arpeggiato 0.28; notehead_position (adjudicate_notehead_position) ['abstained', None] -> [['decided', -5, 'ledger_position']]; head_stem (adjudicate_head_stem) ['decided', 'obs:030205'] -> [['abstained', None, 'no_stem']] |
+| 7 | Bassoons bar 46 | pitch | Eb3 | Eb3 | xm1 | ['wrong', 'F3', 'plain'] | no | detector: own box | 1.78 | -tie 0.59; -noteheadHalfInSpace 0.29; -ledgerLine 0.25; -slur 0.83; +ledgerLine 0.50; slur->tie; noteheadHalfInSpace->noteheadHalfOnLine |
+| 8 | Viola bar 66 | pitch | F4 | F4 | xp1 | ['wrong', 'Eb4', 'plain'] | no | detector: own box | 2.63 | -ledgerLine 0.31; +slur 0.82; noteheadHalfInSpace->noteheadHalfOnLine |
+| 9 | Clarinets bar 44 | tie | tied | tied | xp2 | ['wrong', 'not tied', 'plain'] | no | detector: own box | 2.49 | -ledgerLine 0.27; -tie 0.25; +noteheadHalfInSpace 0.31 |
+| 10 | Viola bar 52 | pitch | Gb3 | G3 | xp1 | ['wrong', 'G3', 'plain'] | yes | detector: own box | 5.28 | -ledgerLine 0.35; -ledgerLine 0.33; -noteheadBlackInSpace 0.21; +ledgerLine 0.33; +noteheadBlackInSpace 0.27; +ledgerLine 0.26; +ledgerLine 0.26 |
+| 11 | Violin II bar 47 | pitch | C5 | C5 | xp1 | ['right', 'C5', 'plain'] | no | detector: own box | 1.93 | -noteheadBlackInSpace 0.25; +ledgerLine 0.37; noteheadHalfInSpace->noteheadBlackInSpace |
+| 12 | Violin I bar 26 | tie | tied | not tied | xp1 | ['right', 'tied', 'plain'] | yes | detector: a neighbouring box only | 2.25 | +staff 0.34; noteheadHalfInSpace->noteheadBlackInSpace; tie_pair (adjudicate_tie_pair) ['decided', {'start': 'glyph/2/0/7/9/1', 'stop': 'glyph/2/0/7/10/3'}] -> [['decided', {'start': 'glyph/2/0/7/9/2', 'stop': 'glyph/2/0/7/10/2'}, 'paired']]; notehead_is_not_a_notehead (adjudicate_notehead_is_not_a_ |
+| 13 | Violin II bar 22 | mark:dynamic | ff | ff | xm1 | ['wrong', 'fff', 'plain'] | no | detector: own box | 3.71 | -augmentationDot 0.38; -ledgerLine 0.36; -articStaccatoBelow 0.30; +dynamicF 0.82; +beam 0.40; +accidentalDoubleSharp 0.26; +arpeggiato 0.25 |
+| 14 | Violin II bar 49 | pitch | F4 | F4 | xp2 | ['unread', '', None] | no | detector: a neighbouring box only | 0.84 | +accidentalNatural 0.46; duration (adjudicate_duration) ['decided', {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}] -> [['narrowed', None, 'beams_ambiguous']] |
+| 15 | Violin II bar 53 | pitch | C5 | C5 | xm1 | ['wrong', 'A4', 'blue'] | no | detector: own box | 2.37 | -ledgerLine 0.65; -flag16thDown 0.64; -noteheadBlackInSpace 0.20; +clefF 0.70; +ledgerLine 0.26; +ledgerLine 0.25 |
+| 16 | Bassoons bar 49 | value | 2 | 2 | xp1 | ['unread', '', None] | no | detector: own box | 6.95 | -accidentalFlat 0.76; slur->beam; beam->slur; tie->noteheadWholeOnLine |
+| 17 | Trumpets bar 53 | value | 2 | 2 | xp1 | ['wrong', '3', 'plain'] | no | detector: a neighbouring box only | 2.26 | +ledgerLine 0.29; tie->augmentationDot; tie_pair (adjudicate_tie_pair) ['decided', {'start': 'glyph/3/0/5/4/4', 'stop': 'glyph/3/0/5/5/6'}] -> [['decided', {'start': 'glyph/3/0/5/4/6', 'stop': 'glyph/3/0/5/5/8'}, 'paired']]; stem_value (adjudicate_stem_value) ['decided', {'beats': 2.0, 'written': 2. |
+| 18 | Flutes bar 46 | tie | tied | not tied | xp1 | ['wrong', 'not tied', 'blue'] | yes | detector: own box | 2.19 | -ledgerLine 0.39; -ledgerLine 0.37; -ledgerLine 0.32; +tie 0.41; +ledgerLine 0.34; +noteheadBlackInSpace 0.28; tie->slur; noteheadBlackInSpace->noteheadHalfInSpace |
+| 19 | Violin II bar 21 | mark:fermata | fermata | fermata | xp1 | ['unread', '', None] | no | detector: a neighbouring box only | 1.61 | -ledgerLine 0.41; -ledgerLine 0.38; -ledgerLine 0.38; +slur 0.53; +tie 0.50; +tie 0.47; tie->noteheadBlackOnLine; arc_is_not_an_arc (adjudicate_arc_is_not_an_arc) ['decided', False] -> []; arc_owner (adjudicate_arc_owner) ['decided', 'staff/2/0/8'] -> [] |
+| 20 | Bassoons bar 81 | pitch | Eb3 | Eb3 | xp1 | ['right', 'Eb3', 'plain'] | no | detector: a neighbouring box only | 2.61 | -accidentalFlat 0.47; accidental (apply_printed_accidental) ['decided', 'b'] -> [['decided', 'b', 'from_key_signature']] |
+| 21 | Violin II bar 44 | pitch | C5 | C5 | xp2 | ['unread', '', None] | no | detector: own box | 2.82 | -ledgerLine 0.26; noteheadBlackOnLine->noteheadBlackInSpace; noteheadBlackOnLine->noteheadBlackInSpace |
+| 22 | Timpani bar 21 | value | 3 | 3 | xp1 | None | no | detector: a neighbouring box only | 2.25 | -dynamicF 0.54; -timeSig4 0.35; -tie 0.29; -tie 0.28; +noteheadHalfOnLine 0.31; tie_pair (adjudicate_tie_pair) ['decided', {'start': 'glyph/1/1/6/6/6', 'stop': 'glyph/1/1/6/7/2'}] -> [['decided', {'start': 'glyph/1/1/6/6/5', 'stop': 'glyph/1/1/6/7/2'}, 'paired']]; stem_value (adjudicate_stem_value)  |
+| 23 | Flute bar 8 | value | 0.5 | 0.5 | xp2 | ['unread', '', None] | no | detector: a neighbouring box only | 11.79 | -ledgerLine 0.33; glyph_owner (adjudicate_glyph_owner) ['decided', 'staff/1/0/1'] -> []; pitch (move_glyph) ['decided', 'E6'] -> [] |
+| 24 | Violin bar 15 | mark:hairpin | hairpin-cresc | hairpin-cresc | xp1 | ['unread', '', None] | no | detector: a neighbouring box only | 12.31 | -arpeggiato 0.32; no verdict on the matched boxes differs (max conf change 0.420) |
+| 25 | Violin bar 16 | tie | tied | not tied | xm1 | ['right', 'tied', 'plain'] | yes | detector: a neighbouring box only | 2.34 | +staff 0.25; no verdict on the matched boxes differs (max conf change 0.054) |
+| 26 | Bassoon bar 11 | tie | not tied | tied | xp1 | None | yes | detector: a neighbouring box only | 5.08 | -beam 0.44; -flag16thUp 0.40; +accidentalFlat 0.58; +ledgerLine 0.28; glyph_owner (adjudicate_glyph_owner) ['decided', 'staff/1/0/4'] -> []; pitch (move_glyph) ['decided', 'A3'] -> [] |
+| 27 | Bassoon bar 12 | value | 0.5 | 0.5 | xm1 | ['wrong', '1', 'plain'] | no | detector: a neighbouring box only | 8.74 | -tie 0.32; accidental_owner (adjudicate_accidental_owner) ['decided', 'glyph/1/0/3/4/15'] -> [['abstained', None, 'one_ink_absorbed']]; accidental_owner (adjudicate_accidental_owner) ['abstained', None] -> [['decided', 'glyph/1/0/3/4/23', 'immediately_right_same_position']] |
+| 28 | Cello bar 9 | pitch | B3 | Bb3 | xp1 | ['right', 'B3', 'plain'] | yes | detector: a neighbouring box only | 4.35 | -dynamicM 0.38; -dynamicM 0.27; -tie 0.27; +accidentalFlat 0.36; +staff 0.26; arpeggiato->accidentalNatural; accidental (respell_accidental) ['decided', 'b'] -> [['decided', 'natural', 'carried_in_bar']]; accidental (apply_printed_accidental) ['decided', 'b'] -> [['decided', 'natural', 'carried_in_b |
+| 29 | Horn bar 8 | extra | none | C3 | xm1 | None | yes | detector: a neighbouring box only | 7.59 | -beam 0.43; -tie 0.27; +beam 0.34; +slur 0.29; +ledgerLine 0.27; +beam 0.25; +augmentationDot 0.69; slur->tie; augmentationDot->noteheadBlackOnLine; tie->beam; glyph_owner (adjudicate_glyph_owner) ['decided', 'staff/1/0/5'] -> [['decided', 'staff/1/0/5', 'distance']]; dot_role (adjudicate_dot_role)  |
+| 30 | Flute bar 12 | pitch | Ab5 | Ab5 | xp1 | ['unread', '', None] | no | detector: a neighbouring box only | 9.66 | -beam 0.40; -beam 0.32; +beam 0.63; +tie 0.27; accidentalSharp->accidentalFlat; duration (adjudicate_duration) ['narrowed', None] -> [['decided', {'beats': 0.5, 'written': 0.5, 'dots': 0, 'beam_levels': 1}, 'head_and_marks']]; accidental (respell_accidental) ['decided', 'b'] -> [['decided', 'natural |
+
+### Is fragility near the crop edge? (distance of the written note at the item's beat from its BASE cell's nearest x edge, staff spaces)
+
+content-fragile: n 513 (with a host 498), median 2.46; under 1 sp 3 (1%), 1-3 sp 320, over 3 sp 175
+content-stable: n 3509 (with a host 3462), median 2.89; under 1 sp 9 (0%), 1-3 sp 1775, over 3 sp 1678
+Fragile share by distance band: 0-1 sp 3/12, 1-2 sp 123/645, 2-3 sp 197/1450, 3-5 sp 64/808, 5- sp 111/1045
+
+### Content-fragile truth items, every one
+
+- litolff Oboes bar 21 `extra` beat 0 Eb5: truth none, BASE Eb5 (WRONG) -> xp1 None; xm1 None; xp2 None
+- litolff Oboes bar 21 `extra` beat 0 F4: truth none, BASE F4 (WRONG) -> xp1 None; xm1 None; xp2 None
+- litolff Oboes bar 21 `extra` beat 2 rest: truth none, BASE rest (WRONG) -> xp1 None; xm1 None; xp2 None
+- litolff Clarinets bar 32 `extra` beat 5 E5: truth none, BASE E5 (WRONG) -> xp1 None; xm1 None; xp2 None
+- litolff Oboes bar 48 `extra` beat 2 G5: truth none, BASE G5 (WRONG) -> xp2 None
+- litolff Flutes bar 50 `extra` beat 0 Eb6: truth none, BASE Eb6 (WRONG) -> xp1 None; xm1 None; xp2 None
+- litolff Flutes bar 53 `extra` beat 0 D6: truth none, BASE D6 (WRONG, hidden) -> xp1 None; xp2 None
+- litolff Cello & Bass bar 54 `extra` beat 2 Bb3: truth none, BASE Bb3 (WRONG) -> xp1 None; xm1 None; xp2 None
+- litolff Bassoons bar 73 `extra` beat 0 C3: truth none, BASE C3 (WRONG, hidden) -> xp1 None; xm1 None; xp2 None
+- litolff Oboes bar 22 `mark:dynamic` ff #0: truth ff, BASE fff (WRONG) -> xm1 ['right', 'ff', 'plain']; xp2 ['wrong', 'f', 'plain']
+- litolff Clarinets bar 22 `mark:dynamic` ff #0: truth ff, BASE fff (WRONG, hidden) -> xp1 ['right', 'ff', 'plain']; xm1 ['unread', '', None]; xp2 ['right', 'ff', 'plain']
+- litolff Bassoons bar 19 `mark:dynamic` f #0: truth f, BASE f -> xp2 ['unread', '', None]
+- litolff Bassoons bar 22 `mark:dynamic` ff #0: truth ff, BASE ff -> xp1 ['wrong', 'f', 'plain']; xp2 ['wrong', 'f', 'plain']
+- litolff Violin II bar 22 `mark:dynamic` ff #0: truth ff, BASE ff -> xm1 ['wrong', 'fff', 'plain']
+- litolff Viola bar 19 `mark:dynamic` f #0: truth f, BASE f -> xp1 ['unread', '', None]
+- litolff Flutes bar 41 `mark:dynamic` sf #0: truth sf, BASE f (WRONG, hidden) -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 43 `mark:dynamic` sf #0: truth sf, BASE sf -> xp1 ['wrong', 'f', 'plain']
+- litolff Oboes bar 43 `mark:dynamic` sf #0: truth sf, BASE sf -> xm1 ['wrong', 'f', 'plain']
+- litolff Cello & Bass bar 43 `mark:dynamic` sf #0: truth sf, BASE sf -> xp1 ['unread', '', None]; xp2 ['wrong', 'mf', 'plain']
+- litolff Clarinets bar 42 `mark:dynamic` sf #0: truth sf, BASE sf -> xp1 ['wrong', 'f', 'plain']
+- litolff Bassoons bar 40 `mark:dynamic` sf #0: truth sf, BASE sf -> xp2 ['wrong', 'f', 'plain']
+- litolff Bassoons bar 42 `mark:dynamic` sf #0: truth sf, BASE f (WRONG, hidden) -> xp1 ['right', 'sf', 'plain']; xm1 ['right', 'sf', 'plain']
+- litolff Trumpets bar 43 `mark:dynamic` sf #0: truth sf, BASE ff (WRONG, hidden) -> xp1 ['wrong', 'f', 'plain']; xp2 ['wrong', 'f', 'plain']
+- litolff Violin I bar 38 `mark:dynamic` sf #0: truth sf, BASE sf -> xm1 ['wrong', 'f', 'plain']
+- litolff Violin I bar 39 `mark:dynamic` sf #0: truth sf, BASE sf -> xm1 ['wrong', 'f', 'plain']
+- litolff Violin II bar 40 `mark:dynamic` sf #0: truth sf, BASE sf -> xp2 ['wrong', 'ff', 'plain']
+- litolff Flutes bar 49 `mark:dynamic` unnamed dynamic: truth none, BASE an unnamed dynamic (WRONG) -> xp2 None
+- litolff Flutes bar 52 `mark:dynamic` ff #0: truth ff, BASE ff -> xp2 ['wrong', 'fff', 'plain']
+- litolff Bassoons bar 59 `mark:dynamic` unnamed dynamic: truth none, BASE an unnamed dynamic (WRONG) -> xm1 None; xp2 None
+- litolff Horns bar 61 `mark:dynamic` sf #0: truth sf, BASE sf -> xp2 ['unread', '', None]
+- litolff Horns bar 62 `mark:dynamic` sf #0: truth sf, BASE sf -> xm1 ['unread', '', None]
+- litolff Horns bar 63 `mark:dynamic` p #0: truth p, BASE p -> xp1 ['unread', '', None]
+- litolff Flutes bar 21 `mark:fermata` fermata #0: truth fermata, BASE fermata -> xp2 ['unread', '', None]
+- litolff Violin I bar 21 `mark:fermata` fermata #0: truth fermata, BASE fermata -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin II bar 21 `mark:fermata` fermata #0: truth fermata, BASE fermata -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 18 `mark:staccato` extra staccato #0: truth none, BASE staccato (WRONG, hidden) -> xp1 None; xp2 None
+- litolff Violin I bar 29 `mark:staccato` extra staccato #0: truth none, BASE staccato (WRONG, hidden) -> xp1 None; xm1 None
+- litolff Violin II bar 22 `mark:staccato` extra staccato #0: truth none, BASE staccato (WRONG, hidden) -> xm1 None; xp2 None
+- litolff Viola bar 41 `mark:staccato` extra staccato #0: truth none, BASE staccato (WRONG, hidden) -> xp1 None; xp2 None
+- litolff Clarinets bar 18 `mark:word` cresc. #0: truth cresc., BASE cresc. -> xm1 ['unread', '', None]
+- litolff Bassoons bar 18 `mark:word` cresc. #0: truth cresc., BASE cresc. -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin II bar 18 `mark:word` cresc. #0: truth cresc., BASE cresc. -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 18 `pitch` beat 0.5 D6: truth D6, BASE D6 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 18 `pitch` beat 0.5 G6: truth G6, BASE G6 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 18 `pitch` beat 1 G6: truth G6, BASE F6 (WRONG) -> xp1 ['right', 'G6', 'plain']; xm1 ['right', 'G6', 'plain']; xp2 ['right', 'G6', 'blue']
+- litolff Flutes bar 19 `pitch` beat 0 C6: truth C6, BASE C6 -> xp2 ['wrong', 'Bb5', 'plain']
+- litolff Flutes bar 22 `pitch` beat 1.5 Ab5: truth Ab5, BASE Ab5 -> xm1 ['unread', '', None]
+- litolff Cello & Bass bar 22 `pitch` beat 1.5 Ab2: truth Ab2, BASE Ab2 -> xp1 ['unread', '', None]
+- litolff Clarinets bar 18 `pitch` beat 0.5 A3: truth A3, BASE Bb3 (WRONG, hidden) -> xp1 ['unread', '', None]; xm1 ['right', 'A3', 'plain']; xp2 ['right', 'A3', 'blue']
+- litolff Clarinets bar 32 `pitch` beat 1 E5: truth E5, BASE a rest (WRONG) -> xp1 ['right', 'E5', 'blue']; xm1 ['right', 'E5', 'blue']; xp2 ['right', 'E5', 'blue']
+- litolff Clarinets bar 19 `pitch` beat 0 A4: truth A4, BASE A4 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['wrong', 'G4', 'plain']
+- litolff Clarinets bar 19 `pitch` beat 0 F4: truth F4, BASE F4 -> xp1 ['right', 'F4', 'plain']; xm1 ['wrong', 'G4', 'plain']; xp2 ['right', 'F4', 'plain']
+- litolff Clarinets bar 21 `pitch` beat 0 C#4: truth C#4, BASE C4 (WRONG) -> xp1 ['right', 'C#4', 'plain']; xm1 ['right', 'C#4', 'blue']; xp2 ['right', 'C#4', 'blue']
+- litolff Clarinets bar 22 `pitch` beat 1.5 Bb4: truth Bb4, BASE Bb4 -> xm1 ['unread', '', None]
+- litolff Clarinets bar 24 `pitch` beat 0 G4: truth G4, BASE G4 -> xp2 ['wrong', 'A4', 'plain']
+- litolff Bassoons bar 18 `pitch` beat 1.5 B3: truth B3, BASE B3 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Horns bar 18 `pitch` beat 1.5 E5: truth E5, BASE E5 -> xm1 ['unread', '', None]
+- litolff Horns bar 32 `pitch` beat 0.5 E4: truth E4, BASE E4 -> xp1 ['right', 'E4', 'blue']; xp2 ['unread', '', None]
+- litolff Horns bar 32 `pitch` beat 1 E4: truth E4, BASE E4 -> xp1 ['right', 'E4', 'blue']; xp2 ['unread', '', None]
+- litolff Horns bar 32 `pitch` beat 1 E5: truth E5, BASE E5 -> xp2 ['unread', '', None]
+- litolff Horns bar 32 `pitch` beat 1.5 E4: truth E4, BASE E4 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Horns bar 32 `pitch` beat 1.5 E5: truth E5, BASE E5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Horns bar 33 `pitch` beat 0 E5: truth E5, BASE E5 -> xm1 ['right', 'E5', 'plain']; xp2 ['unread', '', None]
+- litolff Horns bar 21 `pitch` beat 0 E5: truth E5, BASE E5 -> xm1 ['right', 'E5', 'plain']; xp2 ['wrong', 'G5', 'plain']
+- litolff Horns bar 23 `pitch` beat 0 D5: truth D5, BASE C5 (WRONG) -> xp1 ['right', 'D5', 'blue']; xp2 ['right', 'D5', 'plain']
+- litolff Trumpets bar 18 `pitch` beat 0.5 G3: truth G3, BASE G3 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 18 `pitch` beat 0.5 G4: truth G4, BASE G4 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 18 `pitch` beat 1.5 G3: truth G3, BASE G3 -> xm1 ['unread', '', None]
+- litolff Trumpets bar 18 `pitch` beat 1.5 G4: truth G4, BASE G4 -> xp1 ['right', 'G4', 'blue']; xm1 ['unread', '', None]; xp2 ['right', 'G4', 'blue']
+- litolff Timpani bar 18 `pitch` beat 1.5 G2: truth G2, BASE G2 -> xm1 ['unread', '', None]
+- litolff Violin I bar 21 `pitch` beat 0 B4: truth B4, BASE B4 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 21 `pitch` beat 0 D4: truth D4, BASE D4 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 21 `pitch` beat 0 G3: truth G3, BASE G3 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 21 `pitch` beat 0 G5: truth G5, BASE G5 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin II bar 17 `pitch` beat 1.5 F4: truth F4, BASE F4 -> xp1 ['unread', '', None]
+- litolff Violin II bar 27 `pitch` beat 0 B3: truth B3, BASE B3 -> xp1 ['wrong', 'Bb3', 'plain']; xm1 ['wrong', 'Bb3', 'plain']; xp2 ['right', 'B3', 'plain']
+- litolff Violin II bar 28 `pitch` beat 0 B3: truth B3, BASE B3 -> xp1 ['wrong', 'Bb3', 'plain']; xm1 ['wrong', 'Bb3', 'plain']
+- litolff Violin II bar 31 `pitch` beat 0 B3: truth B3, BASE B3 -> xp1 ['wrong', 'Bb3', 'plain']; xp2 ['wrong', 'Bb3', 'plain']
+- litolff Violin II bar 32 `pitch` beat 0 B3: truth B3, BASE C4 (WRONG) -> xp1 ['unread', '', None]; xm1 ['right', 'B3', 'plain']; xp2 ['wrong', 'Bb3', 'plain']
+- litolff Violin II bar 19 `pitch` beat 0 Eb5: truth Eb5, BASE F5 (WRONG, hidden) -> xp1 ['right', 'Eb5', 'plain']; xm1 ['right', 'Eb5', 'blue']
+- litolff Violin II bar 20 `pitch` beat 0 F#4: truth F#4, BASE E#4 (WRONG) -> xp1 ['right', 'F#4', 'blue']; xm1 ['unread', '', None]; xp2 ['wrong', 'F4', 'plain']
+- litolff Violin II bar 21 `pitch` beat 0 D4: truth D4, BASE D4 -> xm1 ['wrong', 'C4', 'blue']
+- litolff Viola bar 23 `pitch` beat 0 F3: truth F3, BASE F3 -> xp1 ['wrong', 'G3', 'plain']
+- litolff Flutes bar 45 `pitch` beat 0 C6: truth C6, BASE Bb5 (WRONG) -> xp1 ['wrong', 'Bb5', 'plain']; xp2 ['unread', '', None]
+- litolff Flutes bar 47 `pitch` beat 0 C6: truth C6, BASE C6 -> xp1 ['unread', '', None]; xm1 ['right', 'C6', 'blue']
+- litolff Oboes bar 44 `pitch` beat 0 G5: truth G5, BASE G5 -> xp2 ['wrong', 'Ab5', 'blue']
+- litolff Oboes bar 45 `pitch` beat 0 G5: truth G5, BASE G5 -> xp1 ['unread', '', None]
+- litolff Cello & Bass bar 34 `pitch` beat 0.5 C3: truth C3, BASE C3 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Cello & Bass bar 34 `pitch` beat 1 C3: truth C3, BASE C3 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Cello & Bass bar 34 `pitch` beat 1.5 C3: truth C3, BASE C3 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Clarinets bar 45 `pitch` beat 0 A4: truth A4, BASE Bb4 (WRONG) -> xp1 ['right', 'A4', 'plain']
+- litolff Clarinets bar 45 `pitch` beat 0 F4: truth F4, BASE F4 -> xp2 ['wrong', 'G4', 'plain']
+- litolff Clarinets bar 46 `pitch` beat 0 A4: truth A4, BASE A4 -> xm1 ['wrong', 'Bb4', 'plain']; xp2 ['right', 'A4', 'blue']
+- litolff Clarinets bar 47 `pitch` beat 0 A4: truth A4, BASE A4 -> xp1 ['unread', '', None]; xp2 ['right', 'A4', 'plain']
+- litolff Bassoons bar 46 `pitch` beat 0 Eb3: truth Eb3, BASE Eb3 -> xm1 ['wrong', 'F3', 'plain']
+- litolff Bassoons bar 48 `pitch` beat 0 B2: truth B2, BASE C3 (WRONG) -> xp1 ['wrong', 'C3', 'plain']; xp2 ['unread', '', None]
+- litolff Bassoons bar 41 `pitch` beat 0 C3: truth C3, BASE C3 -> xp1 ['wrong', 'D3', 'plain']
+- litolff Bassoons bar 41 `pitch` beat 0 E3: truth E3, BASE E3 -> xp1 ['unread', '', None]; xp2 ['right', 'E3', 'plain']
+- litolff Horns bar 34 `pitch` beat 0 D5: truth D5, BASE D5 -> xp2 ['unread', '', None]
+- litolff Timpani bar 44 `pitch` beat 0 C3: truth C3, BASE C3 -> xp1 ['wrong', 'a rest', 'blue']; xp2 ['wrong', 'a rest', 'blue']
+- litolff Violin I bar 35 `pitch` beat 0.5 Bb4: truth Bb4, BASE Bb4 -> xm1 ['unread', '', None]
+- litolff Violin I bar 35 `pitch` beat 1.5 D5: truth D5, BASE D5 -> xm1 ['wrong', 'Bb4', 'plain']; xp2 ['unread', '', None]
+- litolff Violin I bar 44 `pitch` beat 1.5 Eb6: truth Eb6, BASE Eb6 -> xp1 ['wrong', 'D6', 'plain']; xp2 ['wrong', 'D6', 'plain']
+- litolff Violin I bar 45 `pitch` beat 0.5 G5: truth G5, BASE G5 -> xm1 ['wrong', 'Ab5', 'blue']
+- litolff Violin I bar 47 `pitch` beat 0.5 C4: truth C4, BASE C4 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 47 `pitch` beat 1.5 C4: truth C4, BASE C4 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 36 `pitch` beat 0 D5: truth D5, BASE Eb5 (WRONG, hidden) -> xp2 ['right', 'D5', 'plain']
+- litolff Violin II bar 44 `pitch` beat 1 C5: truth C5, BASE C5 -> xp2 ['unread', '', None]
+- litolff Violin II bar 44 `pitch` beat 1 Eb4: truth Eb4, BASE Eb4 -> xp2 ['unread', '', None]
+- litolff Violin II bar 44 `pitch` beat 1.5 C5: truth C5, BASE C5 -> xp1 ['right', 'C5', 'blue']; xp2 ['unread', '', None]
+- litolff Violin II bar 44 `pitch` beat 1.5 Eb4: truth Eb4, BASE Eb4 -> xp2 ['unread', '', None]
+- litolff Violin II bar 47 `pitch` beat 0 C5: truth C5, BASE C5 -> xp1 ['right', 'C5', 'plain']; xm1 ['wrong', 'D5', 'plain']; xp2 ['right', 'C5', 'plain']
+- litolff Violin II bar 41 `pitch` beat 0 E4: truth E4, BASE E4 -> xp1 ['wrong', 'Eb4', 'plain']; xm1 ['wrong', 'Eb4', 'plain']; xp2 ['wrong', 'Eb4', 'plain']
+- litolff Violin II bar 41 `pitch` beat 0.5 E4: truth E4, BASE E4 -> xp1 ['wrong', 'Eb4', 'plain']; xm1 ['wrong', 'Eb4', 'plain']; xp2 ['wrong', 'Eb4', 'plain']
+- litolff Violin II bar 41 `pitch` beat 1 E4: truth E4, BASE E4 -> xp1 ['wrong', 'Eb4', 'plain']; xm1 ['wrong', 'Eb4', 'plain']; xp2 ['wrong', 'Eb4', 'plain']
+- litolff Viola bar 44 `pitch` beat 1.5 Eb3: truth Eb3, BASE Eb3 -> xp1 ['right', 'Eb3', 'blue']; xp2 ['unread', '', None]
+- litolff Viola bar 45 `pitch` beat 0 C3: truth C3, BASE a rest (WRONG, hidden) -> xm1 ['right', 'C3', 'plain']; xp2 ['wrong', 'a rest', 'blue']
+- litolff Viola bar 45 `pitch` beat 0 Eb3: truth Eb3, BASE D3 (WRONG, hidden) -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Viola bar 46 `pitch` beat 0 Eb3: truth Eb3, BASE Eb3 -> xp2 ['unread', '', None]
+- litolff Viola bar 47 `pitch` beat 0 C3: truth C3, BASE C3 -> xp2 ['wrong', 'Bb3', 'blue']
+- litolff Viola bar 47 `pitch` beat 0 Eb3: truth Eb3, BASE Eb3 -> xp1 ['wrong', 'D4', 'plain']
+- litolff Flutes bar 50 `pitch` beat 0 D6: truth D6, BASE D6 -> xm1 ['wrong', 'Eb6', 'blue']
+- litolff Flutes bar 50 `pitch` beat 0 F6: truth F6, BASE F6 -> xp2 ['wrong', 'G6', 'blue']
+- litolff Flutes bar 51 `pitch` beat 0 F6: truth F6, BASE Eb6 (WRONG, hidden) -> xm1 ['right', 'F6', 'blue']
+- litolff Flutes bar 51 `pitch` beat 1 C6: truth C6, BASE C6 -> xm1 ['unread', '', None]
+- litolff Flutes bar 51 `pitch` beat 1 Eb6: truth Eb6, BASE Eb6 -> xm1 ['unread', '', None]
+- litolff Flutes bar 52 `pitch` beat 0 Eb6: truth Eb6, BASE Eb6 -> xp1 ['unread', '', None]
+- litolff Flutes bar 53 `pitch` beat 0 C6: truth C6, BASE Bb5 (WRONG, hidden) -> xp1 ['right', 'C6', 'plain']; xm1 ['right', 'C6', 'plain']; xp2 ['right', 'C6', 'plain']
+- litolff Flutes bar 53 `pitch` beat 0 Eb6: truth Eb6, BASE Eb6 -> xp1 ['wrong', 'D6', 'plain']
+- litolff Flutes bar 54 `pitch` beat 0 Eb6: truth Eb6, BASE D6 (WRONG) -> xp1 ['wrong', 'D6', 'plain']; xm1 ['right', 'Eb6', 'blue']; xp2 ['wrong', 'D6', 'plain']
+- litolff Flutes bar 56 `pitch` beat 0 A5: truth A5, BASE A5 -> xp1 ['wrong', 'Ab5', 'plain']; xm1 ['wrong', 'Ab5', 'plain']; xp2 ['wrong', 'Ab5', 'plain']
+- litolff Oboes bar 49 `pitch` beat 0 F5: truth F5, BASE Eb5 (WRONG) -> xp1 ['right', 'F5', 'plain']; xm1 ['unread', '', None]; xp2 ['wrong', 'Eb5', 'plain']
+- litolff Oboes bar 53 `pitch` beat 0 Gb5: truth Gb5, BASE Ab5 (WRONG) -> xm1 ['wrong', 'G5', 'blue']; xp2 ['right', 'Gb5', 'plain']
+- litolff Oboes bar 54 `pitch` beat 0 Gb5: truth Gb5, BASE G5 (WRONG, hidden) -> xp2 ['right', 'Gb5', 'plain']
+- litolff Oboes bar 55 `pitch` beat 0 Gb5: truth Gb5, BASE Ab5 (WRONG) -> xp1 ['wrong', 'G5', 'plain']; xm1 ['wrong', 'G5', 'plain']; xp2 ['right', 'Gb5', 'plain']
+- litolff Clarinets bar 49 `pitch` beat 0 E4: truth E4, BASE F4 (WRONG, hidden) -> xp1 ['right', 'E4', 'plain']; xm1 ['right', 'E4', 'plain']
+- litolff Clarinets bar 49 `pitch` beat 0 G4: truth G4, BASE A4 (WRONG, hidden) -> xp1 ['wrong', 'F4', 'plain']
+- litolff Clarinets bar 52 `pitch` beat 0 Ab4: truth Ab4, BASE Ab4 -> xp1 ['wrong', 'A#4', 'blue']; xm1 ['wrong', 'A4', 'plain']; xp2 ['right', 'Ab4', 'plain']
+- litolff Clarinets bar 53 `pitch` beat 0 Ab4: truth Ab4, BASE Ab4 -> xp1 ['wrong', 'A#4', 'plain']; xm1 ['wrong', 'A4', 'blue']
+- litolff Clarinets bar 54 `pitch` beat 0 Ab4: truth Ab4, BASE Ab4 -> xp1 ['wrong', 'A#4', 'blue']; xm1 ['wrong', 'A4', 'blue']
+- litolff Clarinets bar 54 `pitch` beat 0 F5: truth F5, BASE G5 (WRONG) -> xm1 ['right', 'F5', 'plain']; xp2 ['right', 'F5', 'plain']
+- litolff Clarinets bar 56 `pitch` beat 0 Ab4: truth Ab4, BASE A4 (WRONG, hidden) -> xp1 ['right', 'Ab4', 'blue']; xm1 ['right', 'Ab4', 'blue']; xp2 ['right', 'Ab4', 'blue']
+- litolff Bassoons bar 49 `pitch` beat 0 B2: truth B2, BASE B2 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 49 `pitch` beat 0 D3: truth D3, BASE Eb3 (WRONG, hidden) -> xp1 ['wrong', 'G3', 'plain']; xm1 ['wrong', 'G3', 'plain']; xp2 ['wrong', 'G3', 'plain']
+- litolff Bassoons bar 50 `pitch` beat 0 B2: truth B2, BASE B2 -> xp2 ['wrong', 'Bb2', 'blue']
+- litolff Bassoons bar 51 `pitch` beat 0 B2: truth B2, BASE B2 -> xp2 ['wrong', 'Bb2', 'blue']
+- litolff Bassoons bar 52 `pitch` beat 0 A3: truth A3, BASE B#3 (WRONG) -> xp1 ['wrong', 'A#3', 'blue']; xp2 ['wrong', 'A#3', 'blue']
+- litolff Bassoons bar 53 `pitch` beat 0 A3: truth A3, BASE B#3 (WRONG) -> xp1 ['wrong', 'Bb3', 'plain']; xm1 ['wrong', 'Ab3', 'plain']; xp2 ['wrong', 'Bb3', 'blue']
+- litolff Horns bar 49 `pitch` beat 0 E5: truth E5, BASE E5 -> xm1 ['unread', '', None]
+- litolff Horns bar 54 `pitch` beat 0 C5: truth C5, BASE C5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 51 `pitch` beat 1 C5: truth C5, BASE D5 (WRONG, hidden) -> xp1 ['right', 'C5', 'plain']; xm1 ['right', 'C5', 'plain']; xp2 ['right', 'C5', 'plain']
+- litolff Trumpets bar 52 `pitch` beat 0 C5: truth C5, BASE C5 -> xp1 ['unread', '', None]; xm1 ['right', 'C5', 'plain']; xp2 ['unread', '', None]
+- litolff Violin I bar 53 `pitch` beat 0.5 A5: truth A5, BASE A5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 54 `pitch` beat 1.5 Eb5: truth Eb5, BASE Eb5 -> xm1 ['wrong', 'F4', 'plain']
+- litolff Violin II bar 49 `pitch` beat 1.5 F4: truth F4, BASE F4 -> xp2 ['unread', '', None]
+- litolff Violin II bar 50 `pitch` beat 0.5 B3: truth B3, BASE B3 -> xp2 ['wrong', 'G3', 'blue']
+- litolff Violin II bar 50 `pitch` beat 1 G3: truth G3, BASE G3 -> xp2 ['wrong', 'F4', 'blue']
+- litolff Violin II bar 50 `pitch` beat 1.5 F4: truth F4, BASE F4 -> xp2 ['unread', '', None]
+- litolff Violin II bar 53 `pitch` beat 0 C5: truth C5, BASE C5 -> xm1 ['wrong', 'A4', 'blue']
+- litolff Violin II bar 53 `pitch` beat 1.5 A4: truth A4, BASE A4 -> xm1 ['unread', '', None]
+- litolff Viola bar 50 `pitch` beat 0 D3: truth D3, BASE D3 -> xp1 ['wrong', 'Eb3', 'plain']
+- litolff Viola bar 52 `pitch` beat 0.5 Gb3: truth Gb3, BASE G3 (WRONG) -> xp1 ['wrong', 'G3', 'plain']; xp2 ['unread', '', None]
+- litolff Viola bar 52 `pitch` beat 1.5 Gb3: truth Gb3, BASE G3 (WRONG, hidden) -> xp2 ['unread', '', None]
+- litolff Viola bar 53 `pitch` beat 0 Gb3: truth Gb3, BASE Gb3 -> xm1 ['wrong', 'Fb3', 'blue']
+- litolff Viola bar 55 `pitch` beat 0 Gb3: truth Gb3, BASE G3 (WRONG) -> xp1 ['unread', '', None]; xm1 ['wrong', 'G3', 'plain']
+- litolff Viola bar 56 `pitch` beat 0 Gb3: truth Gb3, BASE G3 (WRONG, hidden) -> xp2 ['right', 'Gb3', 'plain']
+- litolff Flutes bar 72 `pitch` beat 0 D6: truth D6, BASE D6 -> xp2 ['wrong', 'Eb6', 'blue']
+- litolff Bassoons bar 75 `pitch` beat 0 G3: truth G3, BASE G3 -> xm1 ['unread', '', None]
+- litolff Bassoons bar 77 `pitch` beat 0 E3: truth E3, BASE Eb3 (WRONG, hidden) -> xp1 ['right', 'E3', 'plain']; xp2 ['right', 'E3', 'plain']
+- litolff Bassoons bar 79 `pitch` beat 0 Db4: truth Db4, BASE Db4 -> xm1 ['unread', '', None]
+- litolff Bassoons bar 81 `pitch` beat 0 Eb3: truth Eb3, BASE Eb3 -> xp1 ['right', 'Eb3', 'plain']; xm1 ['wrong', 'Ebb3', 'blue']; xp2 ['right', 'Eb3', 'plain']
+- litolff Bassoons bar 67 `pitch` beat 0 Bb3: truth Bb3, BASE Bb3 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 68 `pitch` beat 0 F3: truth F3, BASE F3 -> xm1 ['unread', '', None]; xp2 ['right', 'F3', 'plain']
+- litolff Bassoons bar 71 `pitch` beat 0 Bb3: truth Bb3, BASE Bb3 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 71 `pitch` beat 0 G3: truth G3, BASE G3 -> xp1 ['wrong', 'Ab3', 'plain']; xp2 ['wrong', 'Ab3', 'plain']
+- litolff Bassoons bar 72 `pitch` beat 0 Ab3: truth Ab3, BASE Ab3 -> xp2 ['wrong', 'G3', 'plain']
+- litolff Bassoons bar 72 `pitch` beat 0 F3: truth F3, BASE F3 -> xp2 ['unread', '', None]
+- litolff Bassoons bar 73 `pitch` beat 0 Bb2: truth Bb2, BASE Bb2 -> xp1 ['wrong', 'C3', 'plain']; xm1 ['wrong', 'C3', 'plain']; xp2 ['wrong', 'C3', 'plain']
+- litolff Bassoons bar 73 `pitch` beat 0 F3: truth F3, BASE F3 -> xm1 ['wrong', 'G3', 'plain']
+- litolff Violin II bar 76 `pitch` beat 0 G4: truth G4, BASE G4 -> xp2 ['wrong', 'Ab4', 'plain']
+- litolff Viola bar 66 `pitch` beat 0 F4: truth F4, BASE F4 -> xp1 ['wrong', 'Eb4', 'plain']; xm1 ['wrong', 'Eb4', 'plain']
+- litolff Viola bar 77 `pitch` beat 0 E4: truth E4, BASE Eb4 (WRONG) -> xm1 ['right', 'E4', 'plain']; xp2 ['right', 'E4', 'plain']
+- litolff Flutes bar 18 `rest` beat 0 rest: truth a rest, BASE D6+G6 (WRONG) -> xp1 ['wrong', 'G6+D6', 'plain']; xm1 ['wrong', 'G6+D6', 'blue']; xp2 ['wrong', 'G6+D6', 'blue']
+- litolff Flutes bar 22 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xm1 ['wrong', 'Ab5', 'plain']
+- litolff Clarinets bar 22 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xm1 ['wrong', 'Bb4', 'plain']
+- litolff Clarinets bar 25 `rest` beat 0 rest: truth bar, BASE bar -> xp1 ['wrong', 'C5', 'blue']
+- litolff Bassoons bar 19 `rest` beat 1 rest: truth 1.0, BASE 1.0 -> xp2 ['unread', '', None]
+- litolff Horns bar 18 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xm1 ['wrong', 'E5+A4', 'blue']
+- litolff Horns bar 32 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xp1 ['wrong', 'E4', 'blue']; xp2 ['wrong', '4.0', 'blue']
+- litolff Trumpets bar 18 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xp1 ['wrong', 'G3+G4', 'blue']; xm1 ['wrong', 'G3+G4', 'plain']; xp2 ['wrong', 'G3+G4', 'blue']
+- litolff Timpani bar 18 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xm1 ['wrong', 'G2', 'plain']
+- litolff Flutes bar 39 `rest` beat 0 rest: truth bar, BASE bar -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Cello & Bass bar 34 `rest` beat 0 rest: truth 0.5, BASE 0.5 -> xp1 ['wrong', 'Bb2', 'blue']; xp2 ['wrong', 'Bb2', 'blue']
+- litolff Timpani bar 44 `rest` beat 1 rest: truth 1.0, BASE 1.0 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 64 `rest` beat 0 rest: truth bar, BASE bar -> xm1 ['wrong', '6.0', 'plain']
+- litolff Oboes bar 58 `rest` beat 1 rest: truth 1.0, BASE 1.0 -> xp1 ['unread', '', None]
+- litolff Cello & Bass bar 82 `rest` beat 1 rest: truth a rest, BASE Ab3 (WRONG) -> xp1 ['right', '1.0', 'plain']; xp2 ['wrong', 'G3+Bb3', 'plain']
+- litolff Violin II bar 47 `slash` beat 0 C5: truth 1 stroke, BASE 1 stroke -> xp1 ['right', '1 stroke', 'plain']; xm1 ['unread', '', None]; xp2 ['right', '1 stroke', 'plain']
+- litolff Viola bar 46 `slash` beat 0 Eb3: truth 1 stroke, BASE 1 stroke -> xp2 ['unread', '', None]
+- litolff Viola bar 50 `slash` beat 0 D3: truth 1 stroke, BASE 1 stroke -> xp1 ['unread', '', None]
+- litolff Viola bar 53 `slash` beat 0 Gb3: truth 1 stroke, BASE 1 stroke -> xm1 ['unread', '', None]
+- litolff Violin I bar 17 `slur` slur beat 0 -> bar 18 beat 0: truth slur bar 17 beat 0 -> bar 18 beat 0, BASE slur bar 17 beat 0 -> bar 18 beat 0 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]
+- litolff Flutes bar 48 `slur` extra slur beat 0 -> bar 49 beat 0: truth none, BASE slur bar 48 beat 0 -> bar 49 beat 0 (WRONG, hidden) -> xp1 None; xm1 None; xp2 None
+- litolff Violin I bar 38 `slur` slur beat 0 -> bar 38 beat 0.5: truth slur bar 38 beat 0 -> bar 38 beat 0.5, BASE slur bar 38 beat 0 -> bar 38 beat 1 (WRONG, hidden) -> xm1 ['unread', '', None]
+- litolff Violin I bar 41 `slur` slur beat 0 -> bar 41 beat 0.5: truth slur bar 41 beat 0 -> bar 41 beat 0.5, BASE slur bar 41 beat 0 -> bar 41 beat 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 43 `slur` slur beat 0 -> bar 43 beat 0.5: truth slur bar 43 beat 0 -> bar 43 beat 0.5, BASE slur bar 43 beat 0 -> bar 43 beat 0.5 -> xp2 ['unread', '', None]
+- litolff Oboes bar 49 `slur` extra slur beat 0 -> bar 50 beat 0: truth none, BASE slur bar 49 beat 0 -> bar 50 beat 0 (WRONG, hidden) -> xm1 None
+- litolff Horns bar 62 `slur` extra slur beat 0 -> bar 64 beat 0: truth none, BASE slur bar 62 beat 0 -> bar 64 beat 0 (WRONG, hidden) -> xm1 None
+- litolff Bassoons bar 77 `slur` slur beat 0 -> bar 78 beat 0: truth slur bar 77 beat 0 -> bar 78 beat 0, BASE slur bar 77 beat 0 -> bar 78 beat 0 (on another note: start Eb3) (WRONG, hidden) -> xp1 ['right', 'slur bar 77 beat 0 -> bar 78 beat 0', 'plain']; xm1 ['right', 'slur bar 77 beat 0 -> bar 78 beat 0', 'plain']; xp2 ['right', 'slur bar 77 beat 0 -> bar 78 beat 0', 'plain']
+- litolff Bassoons bar 77 `slur` slur beat 0 -> bar 78 beat 0 #2: truth slur bar 77 beat 0 -> bar 78 beat 0, BASE slur bar 77 beat 0 -> bar 78 beat 0 -> xm1 ['unread', '', None]
+- litolff Bassoons bar 81 `slur` slur beat 0 -> bar 82 beat 0: truth slur bar 81 beat 0 -> bar 82 beat 0, BASE slur bar 81 beat 0 -> bar 82 beat 0 -> xm1 ['wrong', 'slur bar 81 beat 0 -> bar 82 beat 0 (on another note: start Ebb3)', 'plain']
+- litolff Bassoons bar 81 `slur` slur beat 0 -> bar 82 beat 0 #2: truth slur bar 81 beat 0 -> bar 82 beat 0, BASE slur bar 81 beat 0 -> bar 82 beat 0 -> xm1 ['wrong', 'slur bar 81 beat 0 -> bar 82 beat 0 (on another note: start Ebb3)', 'plain']
+- litolff Bassoons bar 71 `slur` slur beat 0 -> bar 72 beat 0: truth slur bar 71 beat 0 -> bar 72 beat 0, BASE slur bar 71 beat 0 -> bar 72 beat 0 -> xp1 ['wrong', 'slur bar 71 beat 0 -> bar 72 beat 0 (on another note: start Ab3)', 'plain']; xp2 ['unread', '', None]
+- litolff Bassoons bar 71 `slur` slur beat 0 -> bar 72 beat 0 #2: truth slur bar 71 beat 0 -> bar 72 beat 0, BASE slur bar 71 beat 0 -> bar 72 beat 0 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 73 `slur` slur beat 0 -> bar 74 beat 0: truth slur bar 73 beat 0 -> bar 74 beat 0, BASE slur bar 73 beat 0 -> bar 74 beat 0 -> xm1 ['wrong', 'slur bar 73 beat 0 -> bar 74 beat 0 (on another note: start C3)', 'plain']
+- litolff Bassoons bar 73 `slur` slur beat 0 -> bar 74 beat 0 #2: truth slur bar 73 beat 0 -> bar 74 beat 0, BASE slur bar 73 beat 0 -> bar 74 beat 0 -> xp1 ['wrong', 'slur bar 73 beat 0 -> bar 74 beat 0 (on another note: start C3)', 'plain']; xm1 ['unread', '', None]; xp2 ['wrong', 'slur bar 73 beat 0 -> bar 74 beat 0 (on another note: start C3)', 'plain']
+- litolff Violin II bar 67 `slur` slur beat 0 -> bar 68 beat 0: truth slur bar 67 beat 0 -> bar 68 beat 0, BASE slur bar 67 beat 0 -> bar 68 beat 0 -> xp1 ['unread', '', None]
+- litolff Violin II bar 69 `slur` slur beat 0 -> bar 70 beat 0: truth slur bar 69 beat 0 -> bar 70 beat 0, BASE slur bar 69 beat 0 -> bar 70 beat 0 -> xm1 ['unread', '', None]
+- litolff Viola bar 65 `slur` slur beat 0 -> bar 66 beat 0: truth slur bar 65 beat 0 -> bar 66 beat 0, BASE slur bar 65 beat 0 -> bar 66 beat 0 -> xp1 ['wrong', 'slur bar 65 beat 0 -> bar 66 beat 0 (on another note: stop Eb4)', 'plain']; xm1 ['wrong', 'slur bar 65 beat 0 -> bar 66 beat 0 (on another note: stop Eb4)', 'plain']
+- litolff Viola bar 79 `slur` slur beat 0 -> bar 80 beat 0: truth slur bar 79 beat 0 -> bar 80 beat 0, BASE slur bar 79 beat 0 -> bar 80 beat 0 -> xm1 ['unread', '', None]
+- litolff Viola bar 67 `slur` slur beat 0 -> bar 68 beat 0: truth slur bar 67 beat 0 -> bar 68 beat 0, BASE slur bar 67 beat 0 -> bar 68 beat 0 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Viola bar 73 `slur` slur beat 0 -> bar 74 beat 0: truth slur bar 73 beat 0 -> bar 74 beat 0, BASE slur bar 73 beat 0 -> bar 74 beat 0 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Clarinets bar 23 `tie` beat 0 G4: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Violin I bar 26 `tie` beat 0 F4: truth tied, BASE not tied (WRONG) -> xp1 ['right', 'tied', 'plain']; xm1 ['right', 'tied', 'plain']; xp2 ['right', 'tied', 'plain']
+- litolff Violin II bar 27 `tie` beat 0 B3: truth tied, BASE tied -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', 'tied', 'plain']
+- litolff Violin II bar 31 `tie` beat 0 B3: truth tied, BASE not tied (WRONG, hidden) -> xp1 ['unread', '', None]; xm1 ['right', 'tied', 'plain']; xp2 ['unread', '', None]
+- litolff Viola bar 23 `tie` beat 0 F3: truth tied, BASE tied -> xp1 ['unread', '', None]
+- litolff Flutes bar 46 `tie` beat 0 C6: truth tied, BASE not tied (WRONG, hidden) -> xp1 ['wrong', 'not tied', 'blue']; xm1 ['right', 'tied', 'plain']
+- litolff Oboes bar 44 `tie` beat 0 Eb5: truth tied, BASE not tied (WRONG, hidden) -> xm1 ['right', 'tied', 'plain']
+- litolff Oboes bar 44 `tie` beat 0 G5: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xp2 ['unread', '', None]
+- litolff Oboes bar 45 `tie` beat 0 Eb5: truth tied, BASE tied -> xp1 ['right', 'tied', 'plain']; xm1 ['wrong', 'not tied', 'plain']
+- litolff Oboes bar 45 `tie` beat 0 G5: truth tied, BASE tied -> xp1 ['unread', '', None]
+- litolff Clarinets bar 44 `tie` beat 0 A4: truth tied, BASE not tied (WRONG) -> xp1 ['right', 'tied', 'blue']; xp2 ['wrong', 'not tied', 'plain']
+- litolff Clarinets bar 44 `tie` beat 0 F4: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Clarinets bar 45 `tie` beat 0 F4: truth tied, BASE tied -> xp2 ['unread', '', None]
+- litolff Clarinets bar 46 `tie` beat 0 A4: truth tied, BASE not tied (WRONG, hidden) -> xm1 ['unread', '', None]; xp2 ['right', 'tied', 'blue']
+- litolff Clarinets bar 46 `tie` beat 0 F4: truth tied, BASE tied -> xp1 ['right', 'tied', 'blue']; xm1 ['right', 'tied', 'blue']; xp2 ['wrong', 'not tied', 'plain']
+- litolff Bassoons bar 45 `tie` beat 0 C3: truth tied, BASE tied -> xm1 ['wrong', 'not tied', 'plain']
+- litolff Bassoons bar 45 `tie` beat 0 Eb3: truth tied, BASE tied -> xm1 ['wrong', 'not tied', 'plain']
+- litolff Bassoons bar 46 `tie` beat 0 C3: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Bassoons bar 46 `tie` beat 0 Eb3: truth tied, BASE not tied (WRONG, hidden) -> xp1 ['right', 'tied', 'plain']; xm1 ['unread', '', None]; xp2 ['right', 'tied', 'plain']
+- litolff Bassoons bar 36 `tie` beat 0 Eb4: truth tied, BASE tied -> xp1 ['right', 'tied', 'blue']; xm1 ['wrong', 'not tied', 'blue']; xp2 ['right', 'tied', 'blue']
+- litolff Horns bar 34 `tie` beat 0 D5: truth tied, BASE tied -> xp2 ['unread', '', None]
+- litolff Horns bar 44 `tie` beat 0 C5: truth tied, BASE not tied (WRONG, hidden) -> xm1 ['right', 'tied', 'plain']
+- litolff Viola bar 36 `tie` beat 0 Eb4: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Flutes bar 49 `tie` beat 0 F6: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Flutes bar 50 `tie` beat 0 D6: truth tied, BASE not tied (WRONG, hidden) -> xm1 ['unread', '', None]
+- litolff Flutes bar 50 `tie` beat 0 F6: truth tied, BASE not tied (WRONG, hidden) -> xp2 ['unread', '', None]
+- litolff Flutes bar 52 `tie` beat 0 C6: truth tied, BASE not tied (WRONG, hidden) -> xp1 ['wrong', 'not tied', 'blue']; xm1 ['right', 'tied', 'plain']; xp2 ['right', 'tied', 'plain']
+- litolff Flutes bar 52 `tie` beat 0 Eb6: truth tied, BASE tied -> xp1 ['unread', '', None]
+- litolff Flutes bar 53 `tie` beat 0 Eb6: truth tied, BASE not tied (WRONG, hidden) -> xp1 ['unread', '', None]
+- litolff Oboes bar 50 `tie` beat 0 G5: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- litolff Oboes bar 52 `tie` beat 0 Gb5: truth tied, BASE not tied (WRONG, hidden) -> xp2 ['right', 'tied', 'plain']
+- litolff Clarinets bar 52 `tie` beat 0 Ab4: truth tied, BASE tied -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', 'tied', 'plain']
+- litolff Clarinets bar 53 `tie` beat 0 Ab4: truth tied, BASE tied -> xp1 ['unread', '', None]; xm1 ['unread', '', None]
+- litolff Clarinets bar 54 `tie` beat 0 Ab4: truth tied, BASE not tied (WRONG) -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', 'tied', 'blue']
+- litolff Bassoons bar 49 `tie` beat 0 B2: truth tied, BASE tied -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 50 `tie` beat 0 B2: truth tied, BASE tied -> xp2 ['unread', '', None]
+- litolff Horns bar 49 `tie` beat 0 E5: truth tied, BASE tied -> xm1 ['unread', '', None]
+- litolff Horns bar 53 `tie` beat 0 C5: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- litolff Horns bar 54 `tie` beat 0 C5: truth tied, BASE tied -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 52 `tie` beat 0 C5: truth tied, BASE tied -> xp1 ['unread', '', None]; xm1 ['wrong', 'not tied', 'plain']; xp2 ['unread', '', None]
+- litolff Horns bar 68 `tie` beat 0 G4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xm1 ['wrong', 'not tied', 'plain']
+- litolff Horns bar 70 `tie` beat 0 G4: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Horns bar 71 `tie` beat 0 G4: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Horns bar 72 `tie` beat 0 G4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- litolff Horns bar 73 `tie` beat 0 G4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'blue']; xp2 ['wrong', 'not tied', 'plain']
+- litolff Violin II bar 75 `tie` beat 0 G4: truth tied, BASE tied -> xp2 ['wrong', 'not tied', 'plain']
+- litolff Flutes bar 18 `value` beat 0.5 D6: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 18 `value` beat 0.5 G6: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Flutes bar 22 `value` beat 1.5 Ab5: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Oboes bar 21 `value` beat 0 B4: truth 1, BASE 2 (WRONG) -> xp1 ['right', '1', 'plain']; xm1 ['right', '1', 'plain']; xp2 ['right', '1', 'plain']
+- litolff Oboes bar 21 `value` beat 0 G5: truth 1, BASE 2 (WRONG) -> xp1 ['right', '1', 'plain']; xm1 ['right', '1', 'plain']; xp2 ['right', '1', 'plain']
+- litolff Cello & Bass bar 22 `value` beat 1 Ab2: truth 0.5, BASE 0.5 -> xp1 ['wrong', '2', 'blue']
+- litolff Cello & Bass bar 22 `value` beat 1.5 Ab2: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]
+- litolff Clarinets bar 18 `value` beat 0.5 A3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['right', '0.5', 'blue']
+- litolff Clarinets bar 18 `value` beat 1.5 A4: truth 0.5, BASE 0.5 -> xp1 ['wrong', '1', 'plain']
+- litolff Clarinets bar 18 `value` beat 1.5 E4: truth 0.5, BASE 0.5 -> xp1 ['wrong', '1', 'plain']
+- litolff Clarinets bar 19 `value` beat 0 A4: truth 1, BASE 1 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', '1', 'plain']
+- litolff Clarinets bar 22 `value` beat 1.5 Bb4: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Bassoons bar 18 `value` beat 1.5 B3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 19 `value` beat 0 C4: truth 1, BASE 1 -> xp2 ['wrong', '0.5', 'blue']
+- litolff Horns bar 18 `value` beat 1.5 E5: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Horns bar 32 `value` beat 0.5 E4: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xp2 ['unread', '', None]
+- litolff Horns bar 32 `value` beat 1 E4: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xp2 ['unread', '', None]
+- litolff Horns bar 32 `value` beat 1 E5: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- litolff Horns bar 32 `value` beat 1.5 E4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Horns bar 32 `value` beat 1.5 E5: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Horns bar 33 `value` beat 0 E5: truth 1, BASE 1 -> xm1 ['right', '1', 'plain']; xp2 ['unread', '', None]
+- litolff Trumpets bar 18 `value` beat 0.5 G3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 18 `value` beat 0.5 G4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 18 `value` beat 1.5 G3: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Trumpets bar 18 `value` beat 1.5 G4: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xm1 ['unread', '', None]; xp2 ['right', '0.5', 'blue']
+- litolff Timpani bar 18 `value` beat 1.5 G2: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Violin I bar 21 `value` beat 0 B4: truth 1, BASE 2 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 21 `value` beat 0 D4: truth 1, BASE 2 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 21 `value` beat 0 G3: truth 1, BASE 2 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 21 `value` beat 0 G5: truth 2, BASE 2 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin II bar 17 `value` beat 1.5 F4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]
+- litolff Violin II bar 32 `value` beat 0 B3: truth 2, BASE 2 -> xp1 ['unread', '', None]; xm1 ['right', '2', 'plain']; xp2 ['wrong', '1', 'plain']
+- litolff Violin II bar 20 `value` beat 0 F#4: truth 1, BASE 1 -> xm1 ['unread', '', None]; xp2 ['right', '1', 'plain']
+- litolff Flutes bar 45 `value` beat 0 C6: truth 2, BASE 2 -> xp1 ['right', '2', 'plain']; xp2 ['unread', '', None]
+- litolff Flutes bar 47 `value` beat 0 C6: truth 2, BASE 2 -> xp1 ['unread', '', None]; xm1 ['right', '2', 'blue']
+- litolff Oboes bar 45 `value` beat 0 G5: truth 2, BASE 2 -> xp1 ['unread', '', None]
+- litolff Cello & Bass bar 34 `value` beat 0.5 C3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Cello & Bass bar 34 `value` beat 1 C3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Cello & Bass bar 34 `value` beat 1.5 C3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Clarinets bar 47 `value` beat 0 A4: truth 2, BASE 2 -> xp1 ['unread', '', None]; xp2 ['right', '2', 'plain']
+- litolff Bassoons bar 48 `value` beat 0 B2: truth 2, BASE 2 -> xp1 ['right', '2', 'plain']; xp2 ['unread', '', None]
+- litolff Bassoons bar 41 `value` beat 0 E3: truth 1, BASE 1 -> xp1 ['unread', '', None]; xp2 ['right', '1', 'plain']
+- litolff Horns bar 34 `value` beat 0 D5: truth 2, BASE 2 -> xp2 ['unread', '', None]
+- litolff Timpani bar 44 `value` beat 0 C3: truth 1, BASE 1 -> xp1 None; xp2 None
+- litolff Violin I bar 35 `value` beat 0.5 Bb4: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Violin I bar 35 `value` beat 1.5 D5: truth 0.5, BASE 0.5 -> xm1 ['right', '0.5', 'plain']; xp2 ['unread', '', None]
+- litolff Violin I bar 47 `value` beat 0 Eb4: truth 0.5, BASE 0.5 -> xp1 ['wrong', '1', 'plain']; xp2 ['wrong', '1', 'plain']
+- litolff Violin I bar 47 `value` beat 0.5 C4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin I bar 47 `value` beat 1 C4: truth 0.5, BASE 0.5 -> xp1 ['wrong', '1', 'plain']; xp2 ['wrong', '1', 'blue']
+- litolff Violin I bar 47 `value` beat 1.5 C4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin II bar 44 `value` beat 0.5 C5: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'plain']; xp2 ['wrong', '2', 'plain']
+- litolff Violin II bar 44 `value` beat 0.5 Eb4: truth 0.5, BASE 0.5 -> xp2 ['wrong', '2', 'plain']
+- litolff Violin II bar 44 `value` beat 1 C5: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- litolff Violin II bar 44 `value` beat 1 Eb4: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- litolff Violin II bar 44 `value` beat 1.5 C5: truth 0.5, BASE 0.5 -> xp1 ['wrong', '2', 'blue']; xp2 ['unread', '', None]
+- litolff Violin II bar 44 `value` beat 1.5 Eb4: truth 0.5, BASE 0.5 -> xp1 ['wrong', '2', 'plain']; xp2 ['unread', '', None]
+- litolff Viola bar 44 `value` beat 1.5 Eb3: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xp2 ['unread', '', None]
+- litolff Viola bar 45 `value` beat 0 Eb3: truth 2, BASE 2 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Viola bar 46 `value` beat 0 Eb3: truth 2, BASE 2 -> xp2 ['unread', '', None]
+- litolff Flutes bar 51 `value` beat 0 D6: truth 1, BASE 1 -> xm1 ['wrong', '2', 'blue']
+- litolff Flutes bar 51 `value` beat 0 F6: truth 1, BASE 1 -> xm1 ['wrong', '2', 'blue']
+- litolff Flutes bar 51 `value` beat 1 C6: truth 1, BASE 1 -> xm1 ['unread', '', None]
+- litolff Flutes bar 51 `value` beat 1 Eb6: truth 1, BASE 1 -> xm1 ['unread', '', None]
+- litolff Flutes bar 52 `value` beat 0 Eb6: truth 2, BASE 2 -> xp1 ['unread', '', None]
+- litolff Oboes bar 49 `value` beat 0 F5: truth 2, BASE 2 -> xp1 ['right', '2', 'plain']; xm1 ['unread', '', None]; xp2 ['right', '2', 'plain']
+- litolff Bassoons bar 49 `value` beat 0 B2: truth 2, BASE 2 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 49 `value` beat 0 D3: truth 2, BASE 2 -> xp1 ['wrong', '4', 'plain']; xm1 ['wrong', '4', 'plain']; xp2 ['wrong', '4', 'plain']
+- litolff Bassoons bar 50 `value` beat 0 B2: truth 2, BASE 3 (WRONG) -> xp1 ['right', '2', 'plain']; xp2 ['right', '2', 'blue']
+- litolff Bassoons bar 50 `value` beat 0 D3: truth 2, BASE 3 (WRONG) -> xp1 ['right', '2', 'plain']; xm1 ['wrong', '3', 'blue']; xp2 ['right', '2', 'blue']
+- litolff Horns bar 49 `value` beat 0 E5: truth 2, BASE 2 -> xm1 ['unread', '', None]
+- litolff Horns bar 54 `value` beat 0 C5: truth 2, BASE 2 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Trumpets bar 52 `value` beat 0 C5: truth 2, BASE 2 -> xp1 ['unread', '', None]; xm1 ['right', '2', 'plain']; xp2 ['unread', '', None]
+- litolff Trumpets bar 53 `value` beat 0 C4: truth 2, BASE 2 -> xp1 ['wrong', '3', 'plain']
+- litolff Trumpets bar 53 `value` beat 0 C5: truth 2, BASE 2 -> xp1 ['wrong', '3', 'plain']
+- litolff Violin I bar 53 `value` beat 0 C6: truth 0.5, BASE 0.5 -> xp1 ['wrong', '1', 'blue']; xp2 ['wrong', '1', 'blue']
+- litolff Violin I bar 53 `value` beat 0.5 A5: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Violin II bar 49 `value` beat 1.5 F4: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- litolff Violin II bar 50 `value` beat 1.5 F4: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- litolff Violin II bar 53 `value` beat 1.5 A4: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- litolff Viola bar 52 `value` beat 0.5 Gb3: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'plain']; xp2 ['unread', '', None]
+- litolff Viola bar 52 `value` beat 1.5 Gb3: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- litolff Viola bar 55 `value` beat 0 Gb3: truth 2, BASE 2 -> xp1 ['unread', '', None]; xm1 ['right', '2', 'plain']
+- litolff Bassoons bar 75 `value` beat 0 G3: truth 2, BASE 2 -> xm1 ['unread', '', None]
+- litolff Bassoons bar 79 `value` beat 0 Db4: truth 2, BASE 2 -> xm1 ['unread', '', None]
+- litolff Bassoons bar 67 `value` beat 0 Bb3: truth 2, BASE 2 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 68 `value` beat 0 F3: truth 2, BASE 2 -> xm1 ['unread', '', None]; xp2 ['right', '2', 'plain']
+- litolff Bassoons bar 71 `value` beat 0 Bb3: truth 2, BASE 2 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- litolff Bassoons bar 72 `value` beat 0 F3: truth 2, BASE 2 -> xp2 ['unread', '', None]
+- litolff Viola bar 82 `value` beat 0 Eb4: truth 2, BASE 2 -> xp2 ['wrong', '1', 'plain']
+- brahms Oboe bar 9 `extra` beat 3 Ab5: truth none, BASE Ab5 (WRONG) -> xp1 ['wrong', 'Ab5', 'blue']; xm1 None; xp2 None
+- brahms Oboe bar 9 `extra` beat 3.5 B4: truth none, BASE B4 (WRONG) -> xm1 None; xp2 None
+- brahms Oboe bar 9 `extra` beat 4.5 rest: truth none, BASE rest (WRONG) -> xm1 None; xp2 None
+- brahms Oboe bar 11 `extra` beat 2 rest: truth none, BASE rest (WRONG) -> xm1 None
+- brahms Oboe bar 11 `extra` beat 6.5 rest: truth none, BASE rest (WRONG) -> xm1 None; xp2 None
+- brahms Oboe bar 11 `extra` beat 7.5 rest: truth none, BASE rest (WRONG) -> xm1 None; xp2 None
+- brahms Violin bar 8 `extra` beat 4.5 Ab4: truth none, BASE Ab4 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `extra` beat 1 Ab2: truth none, BASE Ab2 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `extra` beat 1 B3: truth none, BASE B3 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `extra` beat 3 Bb3: truth none, BASE Bb3 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `extra` beat 3 Gb3: truth none, BASE Gb3 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `extra` beat 3.5 Cb4: truth none, BASE Cb4 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `extra` beat 3.5 F3: truth none, BASE F3 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 12 `extra` beat 2 F3: truth none, BASE F3 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 12 `extra` beat 2.5 C4: truth none, BASE C4 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Horn bar 8 `extra` beat 2 C3: truth none, BASE C3 (WRONG) -> xm1 None
+- brahms Horn bar 8 `extra` beat 2 C4: truth none, BASE C4 (WRONG) -> xm1 None
+- brahms Horn bar 8 `extra` beat 5 C3: truth none, BASE C3 (WRONG) -> xm1 None
+- brahms Horn bar 8 `extra` beat 5 C4: truth none, BASE C4 (WRONG) -> xm1 None
+- brahms Violin bar 8 `extra` beat 4.5 F5: truth none, BASE F5 (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 19 `mark:clef` clef-bass #0: truth clef-bass, BASE clef-bass -> xp2 ['unread', '', None]
+- brahms Flute bar 9 `mark:dynamic` f #0: truth f, BASE f -> xp1 ['wrong', 'fp', 'plain']; xm1 ['wrong', 'fp', 'plain']; xp2 ['wrong', 'fp', 'plain']
+- brahms Oboe bar 9 `mark:dynamic` f #0: truth f, BASE f -> xp1 ['wrong', 'fp', 'plain']; xm1 ['unread', '', None]; xp2 ['wrong', 'fp', 'plain']
+- brahms Viola bar 8 `mark:dynamic` extra ff #0: truth none, BASE ff (WRONG, hidden) -> xp1 None; xm1 None; xp2 None
+- brahms Viola bar 11 `mark:dynamic` extra fp #0: truth none, BASE fp (WRONG) -> xp1 None; xp2 None
+- brahms Clarinet bar 10 `mark:dynamic` p #0: truth p, BASE p -> xm1 ['wrong', 'fp', 'plain']
+- brahms Flute bar 17 `mark:dynamic` mf #0: truth mf, BASE mf -> xp1 ['wrong', 'ff', 'plain']
+- brahms Flute bar 19 `mark:dynamic` extra f #0: truth none, BASE f (WRONG, hidden) -> xm1 None
+- brahms Timpani bar 21 `mark:dynamic` pp #0: truth pp, BASE pp -> xp1 ['unread', '', None]
+- brahms Violin bar 21 `mark:dynamic` pp #0: truth pp, BASE ppp (WRONG, hidden) -> xp1 ['wrong', 'p', 'plain']; xm1 ['right', 'pp', 'plain']; xp2 ['right', 'pp', 'plain']
+- brahms Flute bar 11 `mark:hairpin` hairpin-cresc #1: truth hairpin-cresc, BASE hairpin-cresc -> xm1 ['unread', '', None]
+- brahms Violin bar 11 `mark:hairpin` hairpin-cresc #1: truth hairpin-cresc, BASE hairpin-cresc -> xp2 ['unread', '', None]
+- brahms Flute bar 17 `mark:hairpin` hairpin-cresc #0: truth hairpin-cresc, BASE hairpin-cresc -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Bassoon bar 18 `mark:hairpin` hairpin-dim #0: truth hairpin-dim, BASE hairpin-dim -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Violin bar 15 `mark:hairpin` hairpin-cresc #0: truth hairpin-cresc, BASE hairpin-cresc -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Violin bar 15 `mark:hairpin` hairpin-cresc #0: truth hairpin-cresc, BASE hairpin-cresc -> xp2 ['unread', '', None]
+- brahms Violin bar 15 `mark:hairpin` hairpin-cresc #1: truth hairpin-cresc, BASE hairpin-cresc -> xp2 ['unread', '', None]
+- brahms Timpani bar 21 `mark:staccato` staccato #0: truth staccato, BASE staccato -> xp1 ['unread', '', None]
+- brahms Flute bar 9 `mark:word` extra a pizz #0: truth none, BASE a pizz (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Oboe bar 9 `mark:word` extra a pizz #0: truth none, BASE a pizz (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Violin bar 9 `mark:word` pizz #0: truth pizz, BASE a pizz (WRONG, hidden) -> xp1 ['right', 'pizz', 'plain']; xm1 ['right', 'pizz', 'plain']; xp2 ['right', 'pizz', 'plain']
+- brahms Bassoon bar 16 `mark:word` cresc. #0: truth cresc., BASE cresc. -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['wrong', "'cresc", 'plain']
+- brahms Violin bar 16 `mark:word` cresc. #0: truth cresc., BASE cresc. -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Flute bar 8 `pitch` beat 0 E5: truth E5, BASE E5 -> xp2 ['unread', '', None]
+- brahms Flute bar 8 `pitch` beat 0 G5: truth G5, BASE G5 -> xp2 ['unread', '', None]
+- brahms Flute bar 9 `pitch` beat 0 B4: truth B4, BASE B4 -> xm1 ['wrong', 'B#4', 'blue']
+- brahms Flute bar 9 `pitch` beat 0.5 Ab6: truth Ab6, BASE a rest (WRONG) -> xp1 ['right', 'Ab6', 'blue']
+- brahms Flute bar 12 `pitch` beat 0 Ab5: truth Ab5, BASE Ab5 -> xp1 ['wrong', 'F5', 'plain']; xm1 ['wrong', 'Ab4', 'plain']; xp2 ['right', 'Ab5', 'blue']
+- brahms Flute bar 12 `pitch` beat 0 Cb6: truth Cb6, BASE Cb6 -> xp1 ['wrong', 'Bb5', 'blue']; xm1 ['unread', '', None]; xp2 ['wrong', 'C6', 'plain']
+- brahms Flute bar 12 `pitch` beat 0.5 Bb5: truth Bb5, BASE Bb5 -> xp1 ['wrong', 'B5', 'plain']; xm1 ['unread', '', None]; xp2 ['right', 'Bb5', 'blue']
+- brahms Flute bar 12 `pitch` beat 0.5 F5: truth F5, BASE F5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]
+- brahms Flute bar 12 `pitch` beat 1 B5: truth B5, BASE B5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]
+- brahms Flute bar 12 `pitch` beat 1.5 Ab5: truth Ab5, BASE Ab5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', 'Ab5', 'blue']
+- brahms Flute bar 12 `pitch` beat 2 G5: truth G5, BASE G5 -> xp1 ['wrong', 'A5', 'blue']; xm1 ['wrong', 'F5', 'plain']; xp2 ['unread', '', None]
+- brahms Flute bar 12 `pitch` beat 2.5 C5: truth C5, BASE C5 -> xp1 ['wrong', 'C6', 'plain']; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Oboe bar 9 `pitch` beat 0 G5: truth G5, BASE a rest (WRONG) -> xm1 ['right', 'G5', 'plain']; xp2 ['right', 'G5', 'plain']
+- brahms Oboe bar 9 `pitch` beat 1.5 Ab5: truth Ab5, BASE a rest (WRONG) -> xm1 ['right', 'Ab5', 'plain']; xp2 ['right', 'Ab5', 'blue']
+- brahms Oboe bar 9 `pitch` beat 2 B4: truth B4, BASE a rest (WRONG) -> xm1 ['right', 'B4', 'plain']; xp2 ['right', 'B4', 'plain']
+- brahms Violin bar 9 `pitch` beat 0 B3: truth B3, BASE Bb3 (WRONG, hidden) -> xp1 ['right', 'B3', 'plain']; xm1 ['right', 'B3', 'plain']; xp2 ['right', 'B3', 'plain']
+- brahms Violin bar 12 `pitch` beat 1.5 F4: truth F4, BASE F4 -> xp1 ['right', 'F4', 'plain']; xm1 ['unread', '', None]; xp2 ['right', 'F4', 'plain']
+- brahms Violin bar 12 `pitch` beat 2 Eb4: truth Eb4, BASE Eb4 -> xm1 ['unread', '', None]
+- brahms Violin bar 12 `pitch` beat 2.5 C4: truth C4, BASE C4 -> xp1 ['right', 'C4', 'plain']; xm1 ['unread', '', None]; xp2 ['right', 'C4', 'plain']
+- brahms Viola bar 13 `pitch` beat 0.5 Db4: truth Db4, BASE Db4 -> xp1 ['wrong', 'D4', 'plain']; xp2 ['wrong', 'D4', 'plain']
+- brahms Viola bar 13 `pitch` beat 1 Db4: truth Db4, BASE Db4 -> xp1 ['wrong', 'D4', 'plain']; xp2 ['wrong', 'D4', 'plain']
+- brahms Viola bar 13 `pitch` beat 1.5 Db4: truth Db4, BASE Db4 -> xp1 ['wrong', 'D4', 'plain']; xp2 ['wrong', 'D4', 'plain']
+- brahms Cello bar 8 `pitch` beat 0.75 F3: truth F3, BASE F3 -> xp1 ['wrong', 'Ab3', 'blue']
+- brahms Cello bar 8 `pitch` beat 1 Ab3: truth Ab3, BASE Ab3 -> xp1 ['wrong', 'C4', 'plain']; xp2 ['right', 'Ab3', 'blue']
+- brahms Cello bar 8 `pitch` beat 1.25 C4: truth C4, BASE C4 -> xp1 ['wrong', 'F3', 'plain']
+- brahms Cello bar 8 `pitch` beat 1.5 F3: truth F3, BASE F3 -> xp1 ['unread', '', None]
+- brahms Cello bar 8 `pitch` beat 3 F#3: truth F#3, BASE F#3 -> xp1 ['unread', '', None]
+- brahms Cello bar 9 `pitch` beat 2 B3: truth B3, BASE Bb3 (WRONG) -> xp1 ['right', 'B3', 'plain']; xm1 ['right', 'B3', 'plain']; xp2 ['right', 'B3', 'plain']
+- brahms Cello bar 9 `pitch` beat 2.5 B3: truth B3, BASE Bb3 (WRONG) -> xp1 ['right', 'B3', 'plain']; xm1 ['right', 'B3', 'plain']; xp2 ['right', 'B3', 'plain']
+- brahms Contrabass bar 8 `pitch` beat 3 C3: truth C3, BASE C3 -> xm1 ['unread', '', None]
+- brahms Clarinet bar 8 `pitch` beat 0 F#4: truth F#4, BASE F#4 -> xp1 ['wrong', 'F4', 'plain']; xp2 ['wrong', 'F4', 'plain']
+- brahms Clarinet bar 14 `pitch` beat 0 Eb4: truth Eb4, BASE Eb4 -> xp1 ['unread', '', None]; xm1 ['wrong', 'E4', 'plain']; xp2 ['wrong', 'E4', 'plain']
+- brahms Clarinet bar 14 `pitch` beat 0.5 C5: truth C5, BASE C5 -> xm1 ['unread', '', None]
+- brahms Clarinet bar 14 `pitch` beat 1.5 C5: truth C5, BASE C5 -> xm1 ['unread', '', None]
+- brahms Bassoon bar 11 `pitch` beat 0 B3: truth B3, BASE a rest (WRONG) -> xp1 ['right', 'B3', 'blue']; xm1 ['right', 'B3', 'plain']; xp2 ['right', 'B3', 'blue']
+- brahms Bassoon bar 12 `pitch` beat 2 C4: truth C4, BASE B3 (WRONG) -> xp1 ['wrong', 'C3', 'blue']; xm1 ['right', 'C4', 'plain']; xp2 ['wrong', 'C3', 'blue']
+- brahms Bassoon bar 12 `pitch` beat 2.5 C3: truth C3, BASE C3 -> xp1 ['unread', '', None]; xm1 ['right', 'C3', 'plain']; xp2 ['unread', '', None]
+- brahms Bassoon bar 12 `pitch` beat 2.5 Eb3: truth Eb3, BASE Eb3 -> xp1 ['unread', '', None]; xm1 ['right', 'Eb3', 'plain']; xp2 ['unread', '', None]
+- brahms Horn bar 8 `pitch` beat 0 C4: truth C4, BASE D5 (WRONG) -> xp1 ['wrong', 'E5', 'plain']; xm1 ['right', 'C4', 'plain']; xp2 ['wrong', 'E5', 'plain']
+- brahms Timpani bar 21 `pitch` beat 0 G2: truth G2, BASE G2 -> xp1 ['wrong', 'a rest', 'plain']
+- brahms Violin bar 16 `pitch` beat 1.5 Db4: truth Db4, BASE Db4 -> xp1 ['unread', '', None]
+- brahms Violin bar 16 `pitch` beat 2 C4: truth C4, BASE C4 -> xp1 ['wrong', 'Db4', 'plain']
+- brahms Violin bar 17 `pitch` beat 1.5 Eb4: truth Eb4, BASE Eb4 -> xp1 ['unread', '', None]; xm1 ['right', 'Eb4', 'blue']
+- brahms Flute bar 9 `rest` beat 1 rest: truth a rest, BASE Ab6 (WRONG) -> xp1 ['unread', '', None]
+- brahms Oboe bar 10 `rest` beat 0 rest: truth bar, BASE bar -> xp2 ['unread', '', None]
+- brahms Oboe bar 11 `rest` beat 0.5 rest: truth 0.5, BASE 1.0 (WRONG) -> xm1 ['right', '0.5', 'plain']; xp2 ['unread', '', None]
+- brahms Oboe bar 11 `rest` beat 1.5 rest: truth 1.0, BASE 0.5 (WRONG) -> xm1 ['right', '1.0', 'plain']; xp2 ['unread', '', None]
+- brahms Oboe bar 11 `rest` beat 2.5 rest: truth 0.5, BASE 4.0 (WRONG) -> xm1 ['right', '0.5', 'plain']; xp2 ['right', '0.5', 'plain']
+- brahms Horn bar 21 `rest` beat 0 rest: truth bar, BASE bar -> xm1 ['unread', '', None]
+- brahms Flute bar 8 `slur` slur beat 0 -> bar 8 beat 4: truth slur bar 8 beat 0 -> bar 8 beat 4, BASE slur bar 8 beat 0 -> bar 8 beat 4 -> xp2 ['unread', '', None]
+- brahms Flute bar 11 `slur` slur beat 2.5 -> bar 12 beat 0.5: truth slur bar 11 beat 2.5 -> bar 12 beat 0.5, BASE slur bar 11 beat 2.5 -> bar 12 beat 0.5 -> xp1 ['wrong', 'slur bar 11 beat 2.5 -> bar 12 beat 0', 'plain']; xm1 ['wrong', 'slur bar 11 beat 2.5 -> bar 12 beat 0', 'plain']
+- brahms Viola bar 8 `slur` extra slur beat 0 -> bar 8 beat 4: truth none, BASE slur bar 8 beat 0 -> bar 8 beat 4 (WRONG, hidden) -> xp1 None; xp2 None
+- brahms Viola bar 8 `slur` slur beat 0 -> bar 8 beat 4: truth slur bar 8 beat 0 -> bar 8 beat 4, BASE slur bar 8 beat 0 -> bar 8 beat 4 -> xp1 ['unread', '', None]
+- brahms Cello bar 8 `slur` slur beat 0 -> bar 8 beat 1.25: truth slur bar 8 beat 0 -> bar 8 beat 1.25, BASE slur bar 8 beat 0 -> bar 8 beat 1.25 -> xp1 ['wrong', 'slur bar 8 beat 0 -> bar 8 beat 1', 'plain']
+- brahms Clarinet bar 8 `slur` slur beat 0 -> bar 8 beat 4: truth slur bar 8 beat 0 -> bar 8 beat 4, BASE slur bar 8 beat 0 -> bar 8 beat 4 -> xp1 ['wrong', 'slur bar 8 beat 0 -> bar 8 beat 4 (on another note: start F4)', 'plain']; xp2 ['wrong', 'slur bar 8 beat 0 -> bar 8 beat 4 (on another note: start F4)', 'plain']
+- brahms Bassoon bar 8 `slur` slur beat 0 -> bar 8 beat 4: truth slur bar 8 beat 0 -> bar 8 beat 4, BASE slur bar 8 beat 0 -> bar 8 beat 4 -> xp1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Bassoon bar 11 `slur` slur beat 0.5 -> bar 11 beat 2: truth slur bar 11 beat 0.5 -> bar 11 beat 2, BASE slur bar 11 beat 1.5 -> bar 11 beat 3 (WRONG) -> xp1 ['right', 'slur bar 11 beat 0.5 -> bar 11 beat 2', 'plain']; xm1 ['right', 'slur bar 11 beat 0.5 -> bar 11 beat 2', 'plain']; xp2 ['wrong', 'slur bar 11 beat 0.5 -> bar 11 beat 2 (on another note: stop G3)', 'plain']
+- brahms Bassoon bar 12 `slur` slur beat 1 -> bar 12 beat 2.5: truth slur bar 12 beat 1 -> bar 12 beat 2.5, BASE slur bar 12 beat 0.5 -> bar 12 beat 2.5 (WRONG) -> xp1 ['wrong', 'slur bar 12 beat 0.5 -> bar 12 beat 2', 'plain']; xp2 ['wrong', 'slur bar 12 beat 0.5 -> bar 12 beat 2', 'plain']
+- brahms Horn bar 8 `slur` slur beat 2.5 -> bar 8 beat 4: truth slur bar 8 beat 2.5 -> bar 8 beat 4, BASE slur bar 8 beat 3 -> bar 8 beat 4 (WRONG) -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Violin bar 16 `slur` slur beat 1 -> bar 16 beat 2: truth slur bar 16 beat 1 -> bar 16 beat 2, BASE slur bar 16 beat 1 -> bar 16 beat 2 -> xp1 ['unread', '', None]; xm1 ['wrong', 'slur bar 16 beat 1.5 -> bar 16 beat 2', 'plain']
+- brahms Violin bar 16 `slur` slur beat 1 -> bar 16 beat 2: truth slur bar 16 beat 1 -> bar 16 beat 2, BASE slur bar 16 beat 1 -> bar 16 beat 2 -> xp1 ['wrong', 'slur bar 16 beat 1 -> bar 16 beat 2.5', 'plain']
+- brahms Violin bar 16 `slur` slur beat 2.5 -> bar 17 beat 0.5: truth slur bar 16 beat 2.5 -> bar 17 beat 0.5, BASE slur bar 16 beat 2.5 -> bar 17 beat 0.5 -> xp1 ['wrong', 'slur bar 16 beat 3 -> bar 17 beat 0.5', 'plain']
+- brahms Flute bar 11 `tie` beat 2.5 Ab5: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'blue']; xm1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'blue']
+- brahms Flute bar 11 `tie` beat 2.5 Cb6: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xm1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- brahms Flute bar 12 `tie` beat 1 B5: truth tied, BASE not tied (WRONG) -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', 'tied', 'plain']
+- brahms Clarinet bar 8 `tie` beat 1 F4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- brahms Clarinet bar 13 `tie` beat 0.5 Eb4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- brahms Clarinet bar 13 `tie` beat 1.5 Eb4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'plain']; xm1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- brahms Clarinet bar 14 `tie` beat 0 Eb4: truth tied, BASE not tied (WRONG, hidden) -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Clarinet bar 14 `tie` beat 0.5 C5: truth tied, BASE tied -> xm1 ['unread', '', None]
+- brahms Clarinet bar 14 `tie` beat 1.5 C5: truth tied, BASE tied -> xm1 ['unread', '', None]
+- brahms Bassoon bar 11 `tie` beat 1.5 Cb4: truth not tied, BASE tied (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `tie` beat 1.5 F3: truth not tied, BASE tied (WRONG) -> xp1 None; xm1 None; xp2 None
+- brahms Bassoon bar 11 `tie` beat 2.5 Cb4: truth tied, BASE not tied (WRONG) -> xp1 ['right', 'tied', 'plain']; xm1 ['right', 'tied', 'plain']; xp2 ['right', 'tied', 'plain']
+- brahms Bassoon bar 11 `tie` beat 2.5 F3: truth tied, BASE not tied (WRONG) -> xp1 ['right', 'tied', 'plain']; xm1 ['right', 'tied', 'plain']; xp2 ['right', 'tied', 'plain']
+- brahms Horn bar 21 `tie` beat 0 E4: truth tied, BASE tied -> xm1 ['wrong', 'not tied', 'plain']; xp2 ['wrong', 'not tied', 'plain']
+- brahms Violin bar 16 `tie` beat 2.5 C4: truth tied, BASE not tied (WRONG, hidden) -> xm1 ['right', 'tied', 'plain']; xp2 ['right', 'tied', 'plain']
+- brahms Violin bar 17 `tie` beat 1 Eb4: truth tied, BASE tied -> xp1 ['wrong', 'not tied', 'blue']; xm1 ['right', 'tied', 'blue']
+- brahms Flute bar 8 `value` beat 0 E5: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- brahms Flute bar 8 `value` beat 0 G5: truth 0.5, BASE 0.5 -> xp2 ['unread', '', None]
+- brahms Flute bar 12 `value` beat 0 Ab5: truth 0.5, BASE 0.5 -> xm1 ['wrong', '2', 'plain']; xp2 ['right', '0.5', 'blue']
+- brahms Flute bar 12 `value` beat 0 Cb6: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xm1 ['unread', '', None]
+- brahms Flute bar 12 `value` beat 0.5 Bb5: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]; xp2 ['right', '0.5', 'blue']
+- brahms Flute bar 12 `value` beat 0.5 F5: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]
+- brahms Flute bar 12 `value` beat 1 B5: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]
+- brahms Flute bar 12 `value` beat 1.5 Ab5: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['unread', '', None]; xp2 ['right', '0.5', 'blue']
+- brahms Flute bar 12 `value` beat 2 G5: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xp2 ['unread', '', None]
+- brahms Flute bar 12 `value` beat 2.5 C5: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]; xp2 ['unread', '', None]
+- brahms Oboe bar 11 `value` beat 0 Ab4: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'blue']; xp2 ['wrong', '1', 'blue']
+- brahms Violin bar 12 `value` beat 1.5 F4: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'plain']; xm1 ['unread', '', None]; xp2 ['right', '0.5', 'plain']
+- brahms Violin bar 12 `value` beat 2 Eb4: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- brahms Violin bar 12 `value` beat 2.5 C4: truth 0.5, BASE 0.5 -> xp1 ['right', '0.5', 'plain']; xm1 ['unread', '', None]; xp2 ['right', '0.5', 'plain']
+- brahms Cello bar 8 `value` beat 1.25 C4: truth 0.25, BASE 0.25 -> xp1 ['wrong', '1.5', 'plain']
+- brahms Cello bar 8 `value` beat 1.5 F3: truth 1.5, BASE 1.5 -> xp1 ['unread', '', None]
+- brahms Cello bar 8 `value` beat 3 F#3: truth 1.5, BASE 1.5 -> xp1 ['unread', '', None]
+- brahms Contrabass bar 8 `value` beat 3 C3: truth 0.5, BASE 0.5 -> xm1 ['unread', '', None]
+- brahms Clarinet bar 14 `value` beat 0 Eb4: truth 3, BASE 3 -> xp1 ['unread', '', None]; xm1 ['wrong', '2', 'plain']
+- brahms Clarinet bar 14 `value` beat 0 Eb5: truth 0.5, BASE 0.5 -> xm1 ['wrong', '2', 'plain']
+- brahms Clarinet bar 14 `value` beat 0.5 C5: truth 1, BASE 1 -> xm1 ['unread', '', None]
+- brahms Clarinet bar 14 `value` beat 1.5 C5: truth 1.5, BASE 1.5 -> xm1 ['unread', '', None]
+- brahms Bassoon bar 11 `value` beat 1.5 Cb4: truth 0.5, BASE 1 (WRONG) -> xp1 ['right', '0.5', 'plain']; xm1 ['right', '0.5', 'plain']; xp2 ['right', '0.5', 'plain']
+- brahms Bassoon bar 11 `value` beat 1.5 F3: truth 0.5, BASE 1 (WRONG) -> xp1 ['right', '0.5', 'plain']; xm1 ['right', '0.5', 'plain']; xp2 ['right', '0.5', 'plain']
+- brahms Bassoon bar 12 `value` beat 0.5 Ab3: truth 0.5, BASE 0.5 -> xm1 ['wrong', '1', 'plain']
+- brahms Bassoon bar 12 `value` beat 0.5 Bb3: truth 0.5, BASE 0.5 -> xm1 ['wrong', '1', 'plain']
+- brahms Bassoon bar 12 `value` beat 2.5 C3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['right', '0.5', 'plain']; xp2 ['unread', '', None]
+- brahms Bassoon bar 12 `value` beat 2.5 Eb3: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['right', '0.5', 'plain']; xp2 ['unread', '', None]
+- brahms Horn bar 8 `value` beat 0 C4: truth 3, BASE 2 (WRONG) -> xm1 ['right', '3', 'plain']
+- brahms Horn bar 21 `value` beat 0 E4: truth 3, BASE 3 -> xm1 ['wrong', '2', 'plain']
+- brahms Horn bar 22 `value` beat 0 E4: truth 3, BASE 2 (WRONG, hidden) -> xp1 ['right', '3', 'plain']; xm1 ['right', '3', 'plain']; xp2 ['right', '3', 'plain']
+- brahms Timpani bar 21 `value` beat 0 G2: truth 3, BASE 3 -> xp1 None
+- brahms Violin bar 16 `value` beat 1 Db4: truth 0.5, BASE 0.5 -> xp1 ['wrong', '1', 'blue']
+- brahms Violin bar 16 `value` beat 1.5 Db4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]
+- brahms Violin bar 17 `value` beat 1.5 Eb4: truth 0.5, BASE 0.5 -> xp1 ['unread', '', None]; xm1 ['right', '0.5', 'blue']
+
+### The cost (per arm, from the run summary)
+
+- litolff base1 (dx 0): gather 719 s for 3 pages (240 s/page), detector 2805 calls 146 s (49 s/page, 20% of the gather); export 52 s
+- litolff base2 (dx 0): gather 866 s for 3 pages (289 s/page), detector 2805 calls 150 s (50 s/page, 17% of the gather); export 11 s
+- litolff xp1 (dx 1): gather 813 s for 3 pages (271 s/page), detector 2831 calls 162 s (54 s/page, 20% of the gather); export 10 s
+- brahms base1 (dx 0): gather 1641 s for 2 pages (820 s/page), detector 1460 calls 115 s (58 s/page, 7% of the gather); export 25 s
+- brahms xp2 (dx 2): gather 1705 s for 2 pages (852 s/page), detector 1457 calls 144 s (72 s/page, 8% of the gather); export 13 s
+- brahms xp1 (dx 1): gather 1751 s for 2 pages (876 s/page), detector 1447 calls 146 s (73 s/page, 8% of the gather); export 0 s
+- litolff xp2 (dx 2): gather 851 s for 3 pages (284 s/page), detector 2829 calls 191 s (64 s/page, 22% of the gather); export 10 s
+- litolff xm1 (dx -1): gather 850 s for 3 pages (283 s/page), detector 2798 calls 194 s (65 s/page, 23% of the gather); export 10 s
+- brahms xm1 (dx -1): gather 1615 s for 2 pages (808 s/page), detector 1463 calls 117 s (59 s/page, 7% of the gather); export 10 s

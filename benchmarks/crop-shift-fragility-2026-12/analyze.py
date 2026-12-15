@@ -59,6 +59,11 @@ def sig(i):
     return None if i is None else (i["verdict"], i.get("got"), i.get("flag"))
 
 
+def sigc(i):
+    """What is written, colour left out."""
+    return None if i is None else (i["verdict"], i.get("got"))
+
+
 def written(i):
     return i is not None and i["verdict"] in ("right", "wrong")
 
@@ -130,6 +135,8 @@ def census(work, plate, base_arm, arms):
     hosts = base["hosts"]
     by_page = collections.Counter(h["page"] for h in hosts)
     fr_page = collections.Counter(hosts[i]["page"] for i in frag)
+    frag_c = {i for i, v in frag.items() if v - {"blue"}}
+    frc_page = collections.Counter(hosts[i]["page"] for i in frag_c)
     # per kind of written thing: the host itself (note / rest) and each attached kind it carries in BASE
     kinds = collections.defaultdict(lambda: [0, 0])     # kind -> [stable, fragile]
     for i, h in enumerate(hosts):
@@ -139,6 +146,8 @@ def census(work, plate, base_arm, arms):
             for _v in vals:
                 kinds[k][1 if (k in what or "lost" in what or "kind" in what) else 0] += 1
     return dict(hosts=len(hosts), fragile=len(frag), hosts_by_page=dict(by_page), fragile_by_page=dict(fr_page), per_arm=per_arm,
+                fragile_content=len(frag_c), fragile_content_by_page=dict(frc_page),
+                fragile_content_plain_in_base=sum(1 for i in frag_c if not hosts[i].get("blue")),
                 by_kind={k: dict(stable=v[0], fragile=v[1]) for k, v in sorted(kinds.items())},
                 blue_in_base=sum(1 for h in hosts if h.get("blue")),
                 fragile_already_blue=sum(1 for i in frag if hosts[i].get("blue")))
@@ -170,10 +179,12 @@ def truth_rows(work, plate, base_arm, arms):
         others = {a: arm_items[a].get(k) for a in arms}
         if written(b):
             diff_arms = [a for a in arms if sig(others[a]) != sig(b)]
+            diff_c = [a for a in arms if sigc(others[a]) != sigc(b)]
             rows.append(dict(plate=plate, key=list(map(str, k)), kind=k[0], page=k[1], system=k[2], staff=k[3], cell=k[4], sub=k[5],
                              t=b.get("t"), where=b.get("where"), truth=b.get("truth"), got=b.get("got"), flag=b.get("flag"),
                              wrong=b["verdict"] == "wrong", hidden=b["verdict"] == "wrong" and b.get("seen") == "hidden",
                              fragile=bool(diff_arms), fragile_xp1="xp1" in diff_arms, diff_arms=diff_arms,
+                             fragile_c=bool(diff_c), fragile_c_xp1="xp1" in diff_c,
                              arm_got={a: sig(others[a]) for a in diff_arms}))
         else:
             wa = [a for a in arms if written(others[a])]
@@ -269,8 +280,12 @@ def verdicts_by_subject(rec, subjects):
     return d
 
 
+_IDS = re.compile(r"(obs|vrd):\d+|glyph/\d+/\d+/\d+/\d+/\d+")
+
+
 def vsig(v):
-    return (v["quantity"], v.get("outcome"), json.dumps(v.get("value"), sort_keys=True, default=str), v.get("reason"))
+    """A verdict's content; record ids (obs:N, glyph/../n) renumber between arms and are not content."""
+    return (v["quantity"], v.get("outcome"), _IDS.sub("ID", json.dumps(v.get("value"), sort_keys=True, default=str)), v.get("reason"))
 
 
 def where_enters(work, plate, base_arm, pick):
@@ -306,6 +321,25 @@ def where_enters(work, plate, base_arm, pick):
         cls_change = [(B[i]["cls"], A[j]["cls"]) for i, j, _ in pairs if B[i]["cls"] != A[j]["cls"]]
         dconf = max([abs(B[i]["conf"] - A[j]["conf"]) for i, j, _ in pairs] or [0])
         at_detector = bool(onlyB or onlyA or cls_change)
+        # the item's OWN box: the written note / rest box (either arm), or for an arc / mark the boxes of its family in the window
+        fam = {"tie": ("tie", "slur"), "slur": ("tie", "slur"), "mark:dynamic": ("dynamic",), "mark:staccato": ("artic", "augmentationDot"),
+               "mark:fermata": ("fermata",), "mark:hairpin": ("gradual",), "slash": ("tremolo",)}.get(r["kind"])
+        hostboxes = [h["box"] for h in hb + ha if h.get("box")]
+
+        def own(x):
+            if fam:
+                return any(x["cls"].startswith(f) for f in fam)
+            return any(iou(x["box"], hbx) >= 0.3 for hbx in hostboxes)
+        own_change = ([B[i] for i in onlyB if own(B[i])] + [A[j] for j in onlyA if own(A[j])]
+                      + [(B[i]["cls"], A[j]["cls"]) for i, j, _ in pairs if B[i]["cls"] != A[j]["cls"] and (own(B[i]) or own(A[j]))])
+        if not fam and not hostboxes:
+            stage = "detector, no written box to tie it to" if at_detector else "after"
+        elif own_change:
+            stage = "detector: own box"
+        elif at_detector:
+            stage = "detector: a neighbouring box only"
+        else:
+            stage = "after"
         # distance from the nearest crop edge (BASE cell), of the written note(s) at the beat, else of the changed boxes
         ref = [h["box"] for h in hb] or [h["box"] for h in ha] or [B[i]["box"] for i in onlyB] + [A[j]["box"] for j in onlyA]
         edge = None
@@ -313,7 +347,7 @@ def where_enters(work, plate, base_arm, pick):
             cx = [(b[0] + b[2]) / 2 for b in ref]
             edge = round(min(min(x - cb0[0], cb0[2] - x) for x in cx) / unit, 2)
         changed_v = []
-        if not at_detector:
+        if stage in ("after", "detector: a neighbouring box only"):
             vb = verdicts_by_subject(rec(base_arm), {B[i]["subject"] for i, _, _ in pairs})
             va = verdicts_by_subject(rec(a), {A[j]["subject"] for _, j, _ in pairs})
             for i, j, _ in pairs:
@@ -329,7 +363,7 @@ def where_enters(work, plate, base_arm, pick):
                         arm_got=r["arm_got"][a], window=window, cell_base=cb0, cell_arm=cb1, edge_sp=edge,
                         boxes_base=len(B), boxes_arm=len(A), only_base=[B[i] for i in onlyB], only_arm=[A[j] for j in onlyA],
                         class_change=cls_change, max_dconf_matched=round(dconf, 3),
-                        enters="detector" if at_detector else "after", changed_verdicts=changed_v[:6]))
+                        enters=stage, own_change=own_change, changed_verdicts=changed_v[:6]))
     return out
 
 
@@ -373,7 +407,7 @@ def main():
         res["plates"][p] = dict(census=census(work, p, base, arms), unwritten_base=unw, n_written=len(rows))
         all_rows += rows
         all_app += app
-    frag = [r for r in all_rows if r["fragile"]]
+    frag = [r for r in all_rows if r["fragile_c"]]      # content changes: a colour-only flip is the bar arithmetic, not the reading
     pick = random.Random(2535).sample(frag, min(30, len(frag)))      # the seeded 30, over both plates
     res["where"] = [w for p in plates for w in where_enters(work, p, base, [r for r in pick if r["plate"] == p])]
     res["rows"] = all_rows

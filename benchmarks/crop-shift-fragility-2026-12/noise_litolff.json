@@ -1,0 +1,15 @@
+{
+ "observations": [
+  88609,
+  88609
+ ],
+ "obs_keys_differ": 0,
+ "verdicts": [
+  28225,
+  28225
+ ],
+ "verdict_keys_differ": 0,
+ "musicxml_identical": true,
+ "truth_items_differ": 0,
+ "export_changes": 0
+}
