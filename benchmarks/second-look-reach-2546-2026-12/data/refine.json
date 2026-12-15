@@ -1,0 +1,51 @@
+{
+ "litolff.xp1": {
+  "6_no_refusal_found_on_the_box_dropped_after_gather_or_by_export": 5,
+  "2_BASE_wrote_a_host_at_that_beat_but_not_this_one": 15,
+  "1_no_head_or_rest_box_in_BASE": 2,
+  "4_box_kept_but_duration_abstained(wide_box_unread)": 2,
+  "3_box_refused_as_not_a_notehead(stem_end_ink_unladdered)": 2,
+  "4_box_kept_but_duration_narrowed(flags_disagree)": 2
+ },
+ "litolff.xm1": {
+  "6_no_refusal_found_on_the_box_dropped_after_gather_or_by_export": 5,
+  "2_BASE_wrote_a_host_at_that_beat_but_not_this_one": 15,
+  "1_no_head_or_rest_box_in_BASE": 10,
+  "4_box_kept_but_duration_abstained(wide_box_unread)": 2,
+  "3_box_refused_as_not_a_notehead(stem_end_ink_disagrees)": 2,
+  "not_located": 1
+ },
+ "litolff.xp2": {
+  "6_no_refusal_found_on_the_box_dropped_after_gather_or_by_export": 5,
+  "2_BASE_wrote_a_host_at_that_beat_but_not_this_one": 20,
+  "1_no_head_or_rest_box_in_BASE": 6,
+  "4_box_kept_but_duration_abstained(wide_box_unread)": 2,
+  "4_box_kept_but_duration_narrowed(beams_ambiguous)": 2,
+  "4_box_kept_but_duration_narrowed(flags_disagree)": 2
+ },
+ "brahms.xp1": {
+  "6_no_refusal_found_on_the_box_dropped_after_gather_or_by_export": 6,
+  "2_BASE_wrote_a_host_at_that_beat_but_not_this_one": 10,
+  "4_box_kept_but_duration_narrowed(flags_disagree)": 2,
+  "4_box_kept_but_stem_value_abstained(lone_head)": 9,
+  "4_box_kept_but_head_stem_abstained(stem_ink_two_stems)": 3,
+  "3_box_refused_as_not_a_notehead(claimed_by)": 3,
+  "4_box_kept_but_duration_narrowed(beams_ambiguous)": 2
+ },
+ "brahms.xm1": {
+  "2_BASE_wrote_a_host_at_that_beat_but_not_this_one": 17,
+  "4_box_kept_but_duration_narrowed(flags_disagree)": 2,
+  "4_box_kept_but_stem_value_abstained(lone_head)": 5,
+  "6_no_refusal_found_on_the_box_dropped_after_gather_or_by_export": 10,
+  "4_box_kept_but_head_stem_abstained(stem_ink_two_stems)": 3,
+  "4_box_kept_but_notehead_position_abstained(ledger_not_read)": 1,
+  "4_box_kept_but_duration_narrowed(beams_ambiguous)": 2
+ },
+ "brahms.xp2": {
+  "2_BASE_wrote_a_host_at_that_beat_but_not_this_one": 14,
+  "4_box_kept_but_duration_narrowed(flags_disagree)": 2,
+  "4_box_kept_but_stem_value_abstained(lone_head)": 9,
+  "6_no_refusal_found_on_the_box_dropped_after_gather_or_by_export": 7,
+  "4_box_kept_but_head_stem_abstained(stem_ink_two_stems)": 3
+ }
+}

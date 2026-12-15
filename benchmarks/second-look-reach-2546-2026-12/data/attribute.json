@@ -1,0 +1,977 @@
+{
+ "litolff.xp1": {
+  "extra": {
+   "ONLY_LOST": 1,
+   "SUPPORT": 1,
+   "NEITHER": 15,
+   "SUPPORT_LA": 1,
+   "OTHER_BOX": 5,
+   "HOST_BOX": 2,
+   "CELL_BOX": 4,
+   "NO_DETECTOR_CLASS": 1
+  },
+  "extra|note_or_rest": {
+   "ONLY_LOST": 1,
+   "SUPPORT": 1,
+   "NEITHER": 6,
+   "SUPPORT_LA": 1,
+   "OTHER_BOX": 5,
+   "HOST_BOX": 2
+  },
+  "gain_right": {
+   "CELL_BOX": 1,
+   "NEITHER": 16,
+   "NO_DETECTOR_CLASS": 2,
+   "SUPPORT": 2,
+   "HOST_BOX": 11,
+   "SUPPORT_LA": 4,
+   "OTHER_BOX": 3
+  },
+  "gain_right|mark:dynamic": {
+   "CELL_BOX": 1,
+   "NEITHER": 1
+  },
+  "right_to_wrong": {
+   "NEITHER": 10,
+   "ONLY_LOST": 8,
+   "SUPPORT_LA": 12,
+   "OTHER_BOX": 9,
+   "HOST_BOX": 6,
+   "CELL_BOX": 1,
+   "SUPPORT": 1
+  },
+  "right_to_wrong|mark:dynamic": {
+   "NEITHER": 2,
+   "ONLY_LOST": 1
+  },
+  "right_lost": {
+   "NEITHER": 27,
+   "CELL_BOX": 1,
+   "ONLY_LOST": 14,
+   "SUPPORT_LA": 19,
+   "OTHER_BOX": 6,
+   "HOST_BOX": 7,
+   "SUPPORT": 3,
+   "NO_DETECTOR_CLASS": 1
+  },
+  "right_lost|mark:dynamic": {
+   "NEITHER": 2,
+   "CELL_BOX": 1
+  },
+  "extra|mark_or_arc": {
+   "NEITHER": 9,
+   "CELL_BOX": 4,
+   "NO_DETECTOR_CLASS": 1
+  },
+  "gain_right|mark:fermata": {
+   "NEITHER": 3
+  },
+  "right_lost|mark:fermata": {
+   "NEITHER": 1
+  },
+  "gain_right|mark:word": {
+   "NO_DETECTOR_CLASS": 1
+  },
+  "right_lost|pitch": {
+   "NEITHER": 9,
+   "ONLY_LOST": 5,
+   "SUPPORT_LA": 8,
+   "OTHER_BOX": 2,
+   "HOST_BOX": 2
+  },
+  "gain_right|pitch": {
+   "NEITHER": 4,
+   "SUPPORT": 1,
+   "HOST_BOX": 3,
+   "SUPPORT_LA": 1
+  },
+  "gain_wrong": {
+   "SUPPORT_LA": 2,
+   "HOST_BOX": 1,
+   "OTHER_BOX": 2
+  },
+  "gain_wrong|pitch": {
+   "SUPPORT_LA": 2,
+   "HOST_BOX": 1,
+   "OTHER_BOX": 1
+  },
+  "right_to_wrong|pitch": {
+   "SUPPORT_LA": 6,
+   "ONLY_LOST": 4,
+   "NEITHER": 4,
+   "OTHER_BOX": 5,
+   "HOST_BOX": 1
+  },
+  "gain_right|rest": {
+   "NEITHER": 1
+  },
+  "right_to_wrong|rest": {
+   "HOST_BOX": 2,
+   "SUPPORT_LA": 1,
+   "NEITHER": 1
+  },
+  "right_lost|rest": {
+   "ONLY_LOST": 1,
+   "NEITHER": 1,
+   "SUPPORT": 1
+  },
+  "gain_right|slash": {
+   "NO_DETECTOR_CLASS": 1
+  },
+  "right_lost|slash": {
+   "NO_DETECTOR_CLASS": 1
+  },
+  "right_lost|slur": {
+   "NEITHER": 5
+  },
+  "right_to_wrong|slur": {
+   "NEITHER": 2,
+   "CELL_BOX": 1
+  },
+  "gain_right|slur": {
+   "NEITHER": 2
+  },
+  "gain_right|tie": {
+   "HOST_BOX": 4,
+   "NEITHER": 1,
+   "OTHER_BOX": 1
+  },
+  "right_lost|tie": {
+   "SUPPORT_LA": 2,
+   "OTHER_BOX": 2,
+   "HOST_BOX": 1,
+   "SUPPORT": 2,
+   "ONLY_LOST": 2
+  },
+  "right_to_wrong|tie": {
+   "SUPPORT_LA": 3,
+   "OTHER_BOX": 1,
+   "HOST_BOX": 2
+  },
+  "gain_wrong|tie": {
+   "OTHER_BOX": 1
+  },
+  "right_lost|value": {
+   "NEITHER": 9,
+   "ONLY_LOST": 6,
+   "SUPPORT_LA": 9,
+   "HOST_BOX": 4,
+   "OTHER_BOX": 2
+  },
+  "gain_right|value": {
+   "NEITHER": 4,
+   "SUPPORT": 1,
+   "SUPPORT_LA": 3,
+   "OTHER_BOX": 2,
+   "HOST_BOX": 4
+  },
+  "right_to_wrong|value": {
+   "OTHER_BOX": 3,
+   "ONLY_LOST": 3,
+   "NEITHER": 1,
+   "HOST_BOX": 1,
+   "SUPPORT_LA": 2,
+   "SUPPORT": 1
+  }
+ },
+ "litolff.xm1": {
+  "extra": {
+   "NEITHER": 8,
+   "OTHER_BOX": 5,
+   "ONLY_LOST": 2,
+   "CELL_BOX": 2
+  },
+  "extra|note_or_rest": {
+   "NEITHER": 3,
+   "OTHER_BOX": 5,
+   "ONLY_LOST": 2
+  },
+  "gain_right": {
+   "CELL_BOX": 2,
+   "NEITHER": 15,
+   "HOST_BOX": 14,
+   "SUPPORT_LA": 6,
+   "ONLY_LOST": 2,
+   "NOT_LOCATED": 1,
+   "NO_DETECTOR_CLASS": 3,
+   "SUPPORT": 1,
+   "OTHER_BOX": 2
+  },
+  "gain_right|mark:dynamic": {
+   "CELL_BOX": 1,
+   "NEITHER": 1
+  },
+  "right_to_wrong": {
+   "NEITHER": 11,
+   "ONLY_LOST": 6,
+   "SUPPORT_LA": 9,
+   "HOST_BOX": 8,
+   "SUPPORT": 4,
+   "OTHER_BOX": 8,
+   "CELL_BOX": 1
+  },
+  "right_to_wrong|mark:dynamic": {
+   "NEITHER": 3,
+   "ONLY_LOST": 1
+  },
+  "extra|mark_or_arc": {
+   "CELL_BOX": 2,
+   "NEITHER": 5
+  },
+  "right_lost": {
+   "NEITHER": 23,
+   "NO_DETECTOR_CLASS": 5,
+   "OTHER_BOX": 13,
+   "HOST_BOX": 4,
+   "SUPPORT": 4,
+   "SUPPORT_LA": 14,
+   "ONLY_LOST": 8
+  },
+  "right_lost|mark:dynamic": {
+   "NEITHER": 1
+  },
+  "gain_right|mark:fermata": {
+   "NEITHER": 4
+  },
+  "right_lost|mark:fermata": {
+   "NEITHER": 2
+  },
+  "right_lost|mark:word": {
+   "NO_DETECTOR_CLASS": 3
+  },
+  "right_lost|pitch": {
+   "OTHER_BOX": 5,
+   "HOST_BOX": 2,
+   "NEITHER": 5,
+   "SUPPORT": 2,
+   "SUPPORT_LA": 6,
+   "ONLY_LOST": 3
+  },
+  "gain_right|pitch": {
+   "NEITHER": 3,
+   "HOST_BOX": 5,
+   "SUPPORT_LA": 1,
+   "ONLY_LOST": 1
+  },
+  "gain_wrong": {
+   "SUPPORT_LA": 1,
+   "NEITHER": 1,
+   "HOST_BOX": 4,
+   "OTHER_BOX": 2
+  },
+  "gain_wrong|pitch": {
+   "SUPPORT_LA": 1,
+   "NEITHER": 1,
+   "HOST_BOX": 1,
+   "OTHER_BOX": 1
+  },
+  "right_to_wrong|pitch": {
+   "NEITHER": 4,
+   "SUPPORT_LA": 6,
+   "ONLY_LOST": 3,
+   "HOST_BOX": 5,
+   "SUPPORT": 1,
+   "OTHER_BOX": 5
+  },
+  "right_to_wrong|rest": {
+   "SUPPORT_LA": 2,
+   "OTHER_BOX": 1,
+   "HOST_BOX": 1,
+   "ONLY_LOST": 1,
+   "SUPPORT": 1
+  },
+  "gain_right|rest": {
+   "NEITHER": 1,
+   "SUPPORT_LA": 1,
+   "NOT_LOCATED": 1,
+   "HOST_BOX": 2
+  },
+  "right_lost|rest": {
+   "ONLY_LOST": 1
+  },
+  "right_lost|slash": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "gain_right|slash": {
+   "NO_DETECTOR_CLASS": 3
+  },
+  "right_lost|slur": {
+   "NEITHER": 8
+  },
+  "gain_right|slur": {
+   "NEITHER": 1,
+   "CELL_BOX": 1
+  },
+  "right_to_wrong|slur": {
+   "NEITHER": 3,
+   "CELL_BOX": 1
+  },
+  "gain_right|tie": {
+   "SUPPORT_LA": 1,
+   "NEITHER": 1,
+   "HOST_BOX": 2,
+   "SUPPORT": 1
+  },
+  "right_lost|tie": {
+   "SUPPORT_LA": 1,
+   "ONLY_LOST": 1,
+   "OTHER_BOX": 2,
+   "NEITHER": 1
+  },
+  "gain_wrong|tie": {
+   "HOST_BOX": 2,
+   "OTHER_BOX": 1
+  },
+  "right_to_wrong|tie": {
+   "ONLY_LOST": 1,
+   "HOST_BOX": 1,
+   "SUPPORT": 2,
+   "SUPPORT_LA": 1,
+   "NEITHER": 1
+  },
+  "right_lost|value": {
+   "OTHER_BOX": 6,
+   "HOST_BOX": 2,
+   "NEITHER": 6,
+   "SUPPORT": 2,
+   "SUPPORT_LA": 7,
+   "ONLY_LOST": 3
+  },
+  "gain_right|value": {
+   "NEITHER": 4,
+   "SUPPORT_LA": 3,
+   "HOST_BOX": 5,
+   "ONLY_LOST": 1,
+   "OTHER_BOX": 2
+  },
+  "gain_wrong|value": {
+   "HOST_BOX": 1
+  },
+  "right_to_wrong|value": {
+   "HOST_BOX": 1,
+   "OTHER_BOX": 2
+  }
+ },
+ "litolff.xp2": {
+  "extra": {
+   "HOST_BOX": 7,
+   "SUPPORT": 1,
+   "NEITHER": 18,
+   "SUPPORT_LA": 3,
+   "ONLY_LOST": 8,
+   "OTHER_BOX": 2,
+   "CELL_BOX": 2
+  },
+  "extra|note_or_rest": {
+   "HOST_BOX": 7,
+   "SUPPORT": 1,
+   "NEITHER": 6,
+   "SUPPORT_LA": 3,
+   "ONLY_LOST": 7,
+   "OTHER_BOX": 2
+  },
+  "right_lost": {
+   "ONLY_LOST": 28,
+   "NEITHER": 23,
+   "NO_DETECTOR_CLASS": 3,
+   "SUPPORT_LA": 11,
+   "OTHER_BOX": 23,
+   "HOST_BOX": 9,
+   "SUPPORT": 5,
+   "CELL_BOX": 2
+  },
+  "right_lost|mark:dynamic": {
+   "ONLY_LOST": 1,
+   "NEITHER": 1
+  },
+  "right_to_wrong": {
+   "NEITHER": 7,
+   "CELL_BOX": 1,
+   "ONLY_LOST": 14,
+   "SUPPORT_LA": 11,
+   "HOST_BOX": 12,
+   "OTHER_BOX": 6,
+   "SUPPORT": 4
+  },
+  "right_to_wrong|mark:dynamic": {
+   "NEITHER": 2,
+   "CELL_BOX": 1,
+   "ONLY_LOST": 2
+  },
+  "extra|mark_or_arc": {
+   "NEITHER": 12,
+   "CELL_BOX": 2,
+   "ONLY_LOST": 1
+  },
+  "gain_right": {
+   "ONLY_LOST": 9,
+   "NEITHER": 9,
+   "NO_DETECTOR_CLASS": 4,
+   "HOST_BOX": 15,
+   "OTHER_BOX": 6,
+   "SUPPORT_LA": 5,
+   "SUPPORT": 2
+  },
+  "gain_right|mark:dynamic": {
+   "ONLY_LOST": 1
+  },
+  "gain_wrong": {
+   "NEITHER": 2,
+   "SUPPORT_LA": 2,
+   "SUPPORT": 1
+  },
+  "gain_wrong|mark:dynamic": {
+   "NEITHER": 1
+  },
+  "right_lost|mark:fermata": {
+   "NEITHER": 3
+  },
+  "gain_right|mark:fermata": {
+   "NEITHER": 3
+  },
+  "right_lost|mark:word": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "gain_right|mark:word": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "right_lost|pitch": {
+   "NEITHER": 6,
+   "SUPPORT_LA": 3,
+   "ONLY_LOST": 12,
+   "OTHER_BOX": 11,
+   "HOST_BOX": 4,
+   "SUPPORT": 1
+  },
+  "gain_right|pitch": {
+   "ONLY_LOST": 3,
+   "HOST_BOX": 5,
+   "NEITHER": 1,
+   "OTHER_BOX": 2,
+   "SUPPORT_LA": 1,
+   "SUPPORT": 1
+  },
+  "right_to_wrong|pitch": {
+   "SUPPORT_LA": 7,
+   "HOST_BOX": 4,
+   "ONLY_LOST": 7,
+   "OTHER_BOX": 2,
+   "NEITHER": 3,
+   "SUPPORT": 1
+  },
+  "gain_wrong|pitch": {
+   "SUPPORT_LA": 2,
+   "NEITHER": 1
+  },
+  "gain_right|rest": {
+   "SUPPORT_LA": 1,
+   "ONLY_LOST": 1,
+   "HOST_BOX": 2
+  },
+  "right_lost|rest": {
+   "NEITHER": 2,
+   "ONLY_LOST": 1
+  },
+  "right_to_wrong|rest": {
+   "HOST_BOX": 1,
+   "ONLY_LOST": 1,
+   "NEITHER": 1
+  },
+  "right_lost|slash": {
+   "NO_DETECTOR_CLASS": 1
+  },
+  "gain_right|slash": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "right_lost|slur": {
+   "NEITHER": 4,
+   "CELL_BOX": 2
+  },
+  "gain_right|slur": {
+   "NEITHER": 2
+  },
+  "right_to_wrong|slur": {
+   "NEITHER": 1
+  },
+  "right_to_wrong|tie": {
+   "OTHER_BOX": 1,
+   "ONLY_LOST": 2,
+   "HOST_BOX": 5,
+   "SUPPORT": 3,
+   "SUPPORT_LA": 2
+  },
+  "gain_right|tie": {
+   "HOST_BOX": 3,
+   "NEITHER": 1,
+   "OTHER_BOX": 1,
+   "ONLY_LOST": 1
+  },
+  "right_lost|tie": {
+   "SUPPORT_LA": 1,
+   "HOST_BOX": 1,
+   "SUPPORT": 3,
+   "OTHER_BOX": 1,
+   "ONLY_LOST": 1
+  },
+  "gain_wrong|tie": {
+   "SUPPORT": 1
+  },
+  "right_lost|value": {
+   "NEITHER": 7,
+   "SUPPORT_LA": 7,
+   "ONLY_LOST": 13,
+   "OTHER_BOX": 11,
+   "HOST_BOX": 4,
+   "SUPPORT": 1
+  },
+  "gain_right|value": {
+   "ONLY_LOST": 3,
+   "SUPPORT_LA": 3,
+   "OTHER_BOX": 3,
+   "HOST_BOX": 5,
+   "NEITHER": 2,
+   "SUPPORT": 1
+  },
+  "right_to_wrong|value": {
+   "HOST_BOX": 2,
+   "SUPPORT_LA": 2,
+   "ONLY_LOST": 2,
+   "OTHER_BOX": 3
+  }
+ },
+ "brahms.xp1": {
+  "extra": {
+   "NEITHER": 4,
+   "HOST_BOX": 1,
+   "SUPPORT_LA": 3,
+   "ONLY_LOST": 2,
+   "CELL_BOX": 4
+  },
+  "extra|note_or_rest": {
+   "NEITHER": 3,
+   "HOST_BOX": 1,
+   "SUPPORT_LA": 3,
+   "ONLY_LOST": 2
+  },
+  "right_to_wrong": {
+   "NEITHER": 13,
+   "ONLY_LOST": 3,
+   "SUPPORT_LA": 7,
+   "OTHER_BOX": 3,
+   "CELL_BOX": 3,
+   "SUPPORT": 1
+  },
+  "right_to_wrong|mark:dynamic": {
+   "NEITHER": 2,
+   "ONLY_LOST": 1
+  },
+  "extra|mark_or_arc": {
+   "NEITHER": 1,
+   "CELL_BOX": 4
+  },
+  "gain_wrong": {
+   "NEITHER": 3,
+   "ONLY_LOST": 1,
+   "SUPPORT_LA": 5
+  },
+  "gain_wrong|mark:dynamic": {
+   "NEITHER": 1
+  },
+  "right_lost": {
+   "NEITHER": 11,
+   "NO_DETECTOR_CLASS": 5,
+   "OTHER_BOX": 5,
+   "SUPPORT_LA": 6,
+   "SUPPORT": 2,
+   "CELL_BOX": 2
+  },
+  "right_lost|mark:dynamic": {
+   "NEITHER": 1
+  },
+  "gain_right": {
+   "NO_DETECTOR_CLASS": 4,
+   "NEITHER": 10,
+   "ONLY_LOST": 13,
+   "OTHER_BOX": 5,
+   "SUPPORT": 4,
+   "CELL_BOX": 1,
+   "SUPPORT_LA": 4
+  },
+  "gain_right|mark:hairpin": {
+   "NO_DETECTOR_CLASS": 4
+  },
+  "right_lost|mark:hairpin": {
+   "NO_DETECTOR_CLASS": 3
+  },
+  "right_lost|mark:staccato": {
+   "NEITHER": 1
+  },
+  "right_lost|mark:word": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "gain_wrong|pitch": {
+   "NEITHER": 1,
+   "ONLY_LOST": 1,
+   "SUPPORT_LA": 2
+  },
+  "right_to_wrong|pitch": {
+   "SUPPORT_LA": 3,
+   "NEITHER": 7,
+   "ONLY_LOST": 2,
+   "OTHER_BOX": 2
+  },
+  "right_lost|pitch": {
+   "NEITHER": 4,
+   "OTHER_BOX": 2,
+   "SUPPORT_LA": 3,
+   "SUPPORT": 1
+  },
+  "gain_right|pitch": {
+   "NEITHER": 4,
+   "ONLY_LOST": 5,
+   "OTHER_BOX": 2,
+   "SUPPORT": 1
+  },
+  "gain_right|rest": {
+   "NEITHER": 1,
+   "ONLY_LOST": 1
+  },
+  "right_to_wrong|slur": {
+   "CELL_BOX": 3,
+   "NEITHER": 2
+  },
+  "gain_wrong|slur": {
+   "NEITHER": 1
+  },
+  "gain_right|slur": {
+   "CELL_BOX": 1
+  },
+  "right_lost|slur": {
+   "CELL_BOX": 2,
+   "NEITHER": 1
+  },
+  "gain_right|tie": {
+   "OTHER_BOX": 1,
+   "SUPPORT": 2,
+   "SUPPORT_LA": 2
+  },
+  "right_to_wrong|tie": {
+   "SUPPORT_LA": 4,
+   "NEITHER": 1,
+   "SUPPORT": 1
+  },
+  "gain_wrong|tie": {
+   "SUPPORT_LA": 3
+  },
+  "gain_right|value": {
+   "NEITHER": 5,
+   "ONLY_LOST": 7,
+   "OTHER_BOX": 2,
+   "SUPPORT_LA": 2,
+   "SUPPORT": 1
+  },
+  "right_lost|value": {
+   "NEITHER": 4,
+   "OTHER_BOX": 3,
+   "SUPPORT_LA": 3,
+   "SUPPORT": 1
+  },
+  "right_to_wrong|value": {
+   "NEITHER": 1,
+   "OTHER_BOX": 1
+  }
+ },
+ "brahms.xm1": {
+  "extra": {
+   "NEITHER": 12,
+   "SUPPORT_LA": 3,
+   "HOST_BOX": 1,
+   "ONLY_LOST": 2,
+   "SUPPORT": 3
+  },
+  "extra|note_or_rest": {
+   "NEITHER": 10,
+   "SUPPORT_LA": 3,
+   "HOST_BOX": 1,
+   "ONLY_LOST": 2,
+   "SUPPORT": 3
+  },
+  "right_to_wrong": {
+   "NEITHER": 1,
+   "CELL_BOX": 3,
+   "SUPPORT_LA": 6,
+   "OTHER_BOX": 3,
+   "SUPPORT": 1,
+   "HOST_BOX": 2,
+   "ONLY_LOST": 2
+  },
+  "right_to_wrong|mark:dynamic": {
+   "NEITHER": 1,
+   "CELL_BOX": 1
+  },
+  "right_lost": {
+   "ONLY_LOST": 5,
+   "NO_DETECTOR_CLASS": 4,
+   "SUPPORT_LA": 2,
+   "NEITHER": 20,
+   "SUPPORT": 1
+  },
+  "right_lost|mark:dynamic": {
+   "ONLY_LOST": 1
+  },
+  "gain_wrong": {
+   "ONLY_LOST": 2,
+   "NEITHER": 3,
+   "CELL_BOX": 3,
+   "SUPPORT": 1
+  },
+  "gain_wrong|mark:dynamic": {
+   "ONLY_LOST": 1
+  },
+  "extra|mark_or_arc": {
+   "NEITHER": 2
+  },
+  "right_lost|mark:hairpin": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "gain_right": {
+   "NO_DETECTOR_CLASS": 6,
+   "NEITHER": 10,
+   "CELL_BOX": 1,
+   "OTHER_BOX": 9,
+   "ONLY_LOST": 13,
+   "SUPPORT": 5,
+   "HOST_BOX": 3,
+   "SUPPORT_LA": 4
+  },
+  "gain_right|mark:hairpin": {
+   "NO_DETECTOR_CLASS": 6
+  },
+  "gain_right|mark:staccato": {
+   "NEITHER": 1
+  },
+  "gain_right|mark:trill": {
+   "CELL_BOX": 1
+  },
+  "right_lost|mark:word": {
+   "NO_DETECTOR_CLASS": 2
+  },
+  "right_to_wrong|pitch": {
+   "SUPPORT_LA": 3,
+   "OTHER_BOX": 1
+  },
+  "right_lost|pitch": {
+   "SUPPORT_LA": 1,
+   "NEITHER": 10,
+   "ONLY_LOST": 1
+  },
+  "gain_wrong|pitch": {
+   "NEITHER": 2
+  },
+  "gain_right|pitch": {
+   "OTHER_BOX": 3,
+   "ONLY_LOST": 5,
+   "SUPPORT": 2,
+   "HOST_BOX": 1,
+   "SUPPORT_LA": 2
+  },
+  "gain_right|rest": {
+   "ONLY_LOST": 1,
+   "NEITHER": 5
+  },
+  "right_lost|rest": {
+   "SUPPORT": 1
+  },
+  "right_to_wrong|slur": {
+   "CELL_BOX": 2
+  },
+  "gain_wrong|slur": {
+   "CELL_BOX": 3,
+   "NEITHER": 1
+  },
+  "gain_right|slur": {
+   "ONLY_LOST": 1
+  },
+  "right_to_wrong|tie": {
+   "SUPPORT_LA": 2,
+   "SUPPORT": 1,
+   "HOST_BOX": 1
+  },
+  "gain_right|tie": {
+   "OTHER_BOX": 2,
+   "ONLY_LOST": 1,
+   "SUPPORT": 1,
+   "HOST_BOX": 1
+  },
+  "right_lost|tie": {
+   "ONLY_LOST": 2
+  },
+  "gain_wrong|tie": {
+   "SUPPORT": 1
+  },
+  "right_to_wrong|value": {
+   "SUPPORT_LA": 1,
+   "OTHER_BOX": 2,
+   "ONLY_LOST": 2,
+   "HOST_BOX": 1
+  },
+  "right_lost|value": {
+   "SUPPORT_LA": 1,
+   "NEITHER": 10,
+   "ONLY_LOST": 1
+  },
+  "gain_right|value": {
+   "NEITHER": 4,
+   "OTHER_BOX": 4,
+   "ONLY_LOST": 5,
+   "SUPPORT": 2,
+   "HOST_BOX": 1,
+   "SUPPORT_LA": 2
+  },
+  "gain_wrong|value": {
+   "ONLY_LOST": 1
+  }
+ },
+ "brahms.xp2": {
+  "extra": {
+   "SUPPORT_LA": 2,
+   "ONLY_LOST": 4,
+   "NEITHER": 5,
+   "OTHER_BOX": 2,
+   "HOST_BOX": 1,
+   "CELL_BOX": 5
+  },
+  "extra|note_or_rest": {
+   "SUPPORT_LA": 2,
+   "ONLY_LOST": 3,
+   "NEITHER": 3,
+   "OTHER_BOX": 2,
+   "HOST_BOX": 1
+  },
+  "right_lost": {
+   "NEITHER": 12,
+   "NO_DETECTOR_CLASS": 7,
+   "ONLY_LOST": 2,
+   "SUPPORT_LA": 2
+  },
+  "right_lost|mark:clef": {
+   "NEITHER": 1
+  },
+  "extra|mark_or_arc": {
+   "NEITHER": 2,
+   "CELL_BOX": 5,
+   "ONLY_LOST": 1
+  },
+  "right_to_wrong": {
+   "NEITHER": 8,
+   "NO_DETECTOR_CLASS": 1,
+   "SUPPORT_LA": 4,
+   "OTHER_BOX": 3,
+   "CELL_BOX": 1
+  },
+  "right_to_wrong|mark:dynamic": {
+   "NEITHER": 2
+  },
+  "gain_wrong": {
+   "CELL_BOX": 2,
+   "NEITHER": 4,
+   "SUPPORT_LA": 5,
+   "OTHER_BOX": 2
+  },
+  "gain_wrong|mark:dynamic": {
+   "CELL_BOX": 2
+  },
+  "gain_right": {
+   "NO_DETECTOR_CLASS": 5,
+   "NEITHER": 12,
+   "ONLY_LOST": 8,
+   "OTHER_BOX": 5,
+   "SUPPORT": 5,
+   "SUPPORT_LA": 5
+  },
+  "gain_right|mark:hairpin": {
+   "NO_DETECTOR_CLASS": 5
+  },
+  "right_lost|mark:hairpin": {
+   "NO_DETECTOR_CLASS": 6
+  },
+  "gain_right|mark:staccato": {
+   "NEITHER": 1
+  },
+  "right_to_wrong|mark:word": {
+   "NO_DETECTOR_CLASS": 1
+  },
+  "right_lost|mark:word": {
+   "NO_DETECTOR_CLASS": 1
+  },
+  "right_lost|pitch": {
+   "NEITHER": 4,
+   "ONLY_LOST": 1,
+   "SUPPORT_LA": 1
+  },
+  "right_to_wrong|pitch": {
+   "SUPPORT_LA": 1,
+   "OTHER_BOX": 2,
+   "NEITHER": 3
+  },
+  "gain_wrong|pitch": {
+   "NEITHER": 2,
+   "SUPPORT_LA": 3
+  },
+  "gain_right|pitch": {
+   "ONLY_LOST": 3,
+   "OTHER_BOX": 2,
+   "NEITHER": 1,
+   "SUPPORT": 2
+  },
+  "gain_right|rest": {
+   "NEITHER": 4
+  },
+  "right_lost|rest": {
+   "NEITHER": 1
+  },
+  "gain_wrong|rest": {
+   "OTHER_BOX": 1
+  },
+  "right_lost|slur": {
+   "NEITHER": 2
+  },
+  "gain_wrong|slur": {
+   "NEITHER": 2
+  },
+  "gain_right|slur": {
+   "NEITHER": 2
+  },
+  "right_to_wrong|slur": {
+   "CELL_BOX": 1
+  },
+  "right_to_wrong|tie": {
+   "SUPPORT_LA": 3,
+   "NEITHER": 3
+  },
+  "gain_right|tie": {
+   "SUPPORT_LA": 1,
+   "ONLY_LOST": 1,
+   "OTHER_BOX": 1
+  },
+  "gain_wrong|tie": {
+   "OTHER_BOX": 1,
+   "SUPPORT_LA": 2
+  },
+  "right_lost|value": {
+   "NEITHER": 4,
+   "ONLY_LOST": 1,
+   "SUPPORT_LA": 1
+  },
+  "gain_right|value": {
+   "NEITHER": 4,
+   "SUPPORT_LA": 4,
+   "ONLY_LOST": 4,
+   "SUPPORT": 3,
+   "OTHER_BOX": 2
+  },
+  "right_to_wrong|value": {
+   "OTHER_BOX": 1
+  }
+ }
+}

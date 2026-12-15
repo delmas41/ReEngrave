@@ -1,0 +1,968 @@
+{
+ "litolff.xp1": {
+  "cells": {
+   "SAME": 170,
+   "SUPERSET": 134,
+   "SUBSET": 123,
+   "MIXED": 244
+  },
+  "unread": {
+   "un_printed": 154,
+   "written": 44,
+   "right": 39,
+   "wrong": 5
+  },
+  "by_kind": {
+   "mark:clef": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:dynamic": {
+    "n": 5,
+    "unread": 5,
+    "w": 2,
+    "r": 2
+   },
+   "mark:fermata": {
+    "n": 6,
+    "unread": 6,
+    "w": 3,
+    "r": 3
+   },
+   "mark:hairpin": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:word": {
+    "n": 10,
+    "unread": 10,
+    "w": 1,
+    "r": 1
+   },
+   "pitch": {
+    "n": 32,
+    "unread": 32,
+    "w": 13,
+    "r": 9,
+    "w_blue": 3
+   },
+   "rest": {
+    "n": 8,
+    "unread": 8,
+    "w": 1,
+    "r": 1
+   },
+   "slash": {
+    "n": 14,
+    "unread": 14,
+    "w": 1,
+    "r": 1
+   },
+   "slur": {
+    "n": 14,
+    "unread": 14,
+    "w": 2,
+    "r": 2
+   },
+   "tie": {
+    "n": 29,
+    "unread": 29,
+    "w": 7,
+    "r": 6,
+    "w_blue": 2
+   },
+   "value": {
+    "n": 34,
+    "unread": 32,
+    "w": 14,
+    "r": 14,
+    "absent": 2,
+    "w_blue": 4
+   }
+  },
+  "by_cell_class": {
+   "MIXED": {
+    "unwritten": 96,
+    "w": 34,
+    "r": 29,
+    "wrong": 5
+   },
+   "SUPERSET": {
+    "unwritten": 24,
+    "w": 5,
+    "r": 5
+   },
+   "SUBSET": {
+    "unwritten": 19,
+    "w": 4,
+    "r": 4
+   },
+   "SAME": {
+    "unwritten": 15,
+    "w": 1,
+    "r": 1
+   }
+  },
+  "cost": {
+   "extra_gained": 30,
+   "extra_gained_MIXED": 23,
+   "extra_gained_blue": 4,
+   "extra_gained_SUPERSET": 3,
+   "base_right": 2380,
+   "wrong_to_right": 24,
+   "right_to_wrong": 47,
+   "right_to_wrong_MIXED": 29,
+   "right_lost_unread": 78,
+   "right_lost_unread_SAME": 1,
+   "wrong_lost": 7,
+   "right_lost_unread_MIXED": 55,
+   "right_to_wrong_SUPERSET": 6,
+   "right_lost_unread_SUBSET": 13,
+   "extra_gained_SUBSET": 3,
+   "right_flag_flip": 176,
+   "printed_gained_wrong": 5,
+   "printed_gained_wrong_MIXED": 5,
+   "right_to_wrong_SUBSET": 11,
+   "right_to_wrong_SAME": 1,
+   "right_lost_unread_SUPERSET": 9,
+   "extra_gained_SAME": 1
+  },
+  "first_loss": {
+   "BASE_box_there_no_host_written_at_that_beat": 11,
+   "BASE_box_there_and_a_host_at_that_beat_written_differently": 15,
+   "BASE_no_head_or_rest_box_there": 2
+  },
+  "ctrl": {
+   "pitch": {
+    "n": 13,
+    "real": 0.692,
+    "shuffled_mean": 0.084,
+    "p95": 0.231,
+    "max": 0.538,
+    "n_ge_real": 0
+   },
+   "value": {
+    "n": 14,
+    "real": 1.0,
+    "shuffled_mean": 0.391,
+    "p95": 0.571,
+    "max": 0.857,
+    "n_ge_real": 0
+   },
+   "tie": {
+    "n": 7,
+    "real": 0.857,
+    "shuffled_mean": 0.857,
+    "p95": 0.857,
+    "max": 0.857,
+    "n_ge_real": 1000
+   }
+  }
+ },
+ "litolff.xm1": {
+  "cells": {
+   "SAME": 180,
+   "MIXED": 246,
+   "SUPERSET": 130,
+   "SUBSET": 115
+  },
+  "unread": {
+   "un_printed": 154,
+   "written": 54,
+   "right": 46,
+   "wrong": 8
+  },
+  "by_kind": {
+   "mark:clef": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:dynamic": {
+    "n": 5,
+    "unread": 5,
+    "w": 2,
+    "r": 2
+   },
+   "mark:fermata": {
+    "n": 6,
+    "unread": 6,
+    "w": 4,
+    "r": 4
+   },
+   "mark:hairpin": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:word": {
+    "n": 10,
+    "unread": 10
+   },
+   "pitch": {
+    "n": 32,
+    "unread": 32,
+    "w": 14,
+    "r": 10,
+    "w_blue": 5
+   },
+   "rest": {
+    "n": 8,
+    "unread": 8,
+    "w": 5,
+    "r": 5
+   },
+   "slash": {
+    "n": 14,
+    "unread": 14,
+    "w": 3,
+    "r": 3
+   },
+   "slur": {
+    "n": 14,
+    "unread": 14,
+    "w": 2,
+    "r": 2
+   },
+   "tie": {
+    "n": 29,
+    "unread": 29,
+    "w": 8,
+    "r": 5,
+    "w_blue": 3
+   },
+   "value": {
+    "n": 34,
+    "unread": 32,
+    "w": 16,
+    "r": 15,
+    "w_blue": 6,
+    "absent": 2
+   }
+  },
+  "by_cell_class": {
+   "SAME": {
+    "unwritten": 21
+   },
+   "MIXED": {
+    "unwritten": 92,
+    "w": 41,
+    "r": 34,
+    "wrong": 7
+   },
+   "SUPERSET": {
+    "unwritten": 18,
+    "w": 4,
+    "r": 4
+   },
+   "SUBSET": {
+    "unwritten": 23,
+    "w": 9,
+    "r": 8,
+    "wrong": 1
+   }
+  },
+  "cost": {
+   "extra_gained": 17,
+   "extra_gained_MIXED": 14,
+   "extra_gained_blue": 4,
+   "extra_gained_SUPERSET": 1,
+   "extra_gained_SUBSET": 2,
+   "wrong_to_right": 26,
+   "base_right": 2380,
+   "wrong_lost": 11,
+   "right_to_wrong": 47,
+   "right_to_wrong_MIXED": 36,
+   "right_to_wrong_SUPERSET": 5,
+   "right_lost_unread": 71,
+   "right_lost_unread_SUPERSET": 11,
+   "right_lost_unread_MIXED": 51,
+   "right_flag_flip": 140,
+   "printed_gained_wrong": 8,
+   "printed_gained_wrong_MIXED": 7,
+   "right_lost_unread_SUBSET": 5,
+   "right_to_wrong_SUBSET": 4,
+   "printed_gained_wrong_SUBSET": 1,
+   "right_to_wrong_SAME": 2,
+   "right_lost_unread_SAME": 4
+  },
+  "first_loss": {
+   "BASE_box_there_no_host_written_at_that_beat": 9,
+   "BASE_box_there_and_a_host_at_that_beat_written_differently": 17,
+   "BASE_no_head_or_rest_box_there": 8,
+   "no_host_located": 1
+  },
+  "ctrl": {
+   "pitch": {
+    "n": 14,
+    "real": 0.714,
+    "shuffled_mean": 0.061,
+    "p95": 0.143,
+    "max": 0.429,
+    "n_ge_real": 0
+   },
+   "value": {
+    "n": 16,
+    "real": 0.938,
+    "shuffled_mean": 0.44,
+    "p95": 0.625,
+    "max": 0.812,
+    "n_ge_real": 0
+   },
+   "rest": {
+    "n": 5,
+    "real": 1.0,
+    "shuffled_mean": 0.676,
+    "p95": 1.0,
+    "max": 1.0,
+    "n_ge_real": 189
+   },
+   "tie": {
+    "n": 8,
+    "real": 0.625,
+    "shuffled_mean": 0.625,
+    "p95": 0.625,
+    "max": 0.625,
+    "n_ge_real": 1000
+   }
+  }
+ },
+ "litolff.xp2": {
+  "cells": {
+   "MIXED": 296,
+   "SUBSET": 122,
+   "SAME": 104,
+   "SUPERSET": 149
+  },
+  "unread": {
+   "un_printed": 154,
+   "written": 55,
+   "right": 50,
+   "wrong": 5
+  },
+  "by_kind": {
+   "mark:clef": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:dynamic": {
+    "n": 5,
+    "unread": 5,
+    "w": 2,
+    "r": 1
+   },
+   "mark:fermata": {
+    "n": 6,
+    "unread": 6,
+    "w": 3,
+    "r": 3
+   },
+   "mark:hairpin": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:word": {
+    "n": 10,
+    "unread": 10,
+    "w": 2,
+    "r": 2
+   },
+   "pitch": {
+    "n": 32,
+    "unread": 32,
+    "w": 16,
+    "r": 13,
+    "w_blue": 5
+   },
+   "rest": {
+    "n": 8,
+    "unread": 8,
+    "w": 4,
+    "r": 4
+   },
+   "slash": {
+    "n": 14,
+    "unread": 14,
+    "w": 2,
+    "r": 2
+   },
+   "slur": {
+    "n": 14,
+    "unread": 14,
+    "w": 2,
+    "r": 2
+   },
+   "tie": {
+    "n": 29,
+    "unread": 29,
+    "w": 7,
+    "r": 6,
+    "w_blue": 1
+   },
+   "value": {
+    "n": 34,
+    "unread": 32,
+    "w": 17,
+    "r": 17,
+    "w_blue": 6,
+    "absent": 2
+   }
+  },
+  "by_cell_class": {
+   "MIXED": {
+    "unwritten": 108,
+    "w": 45,
+    "wrong": 3,
+    "r": 42
+   },
+   "SUPERSET": {
+    "unwritten": 30,
+    "w": 9,
+    "r": 7,
+    "wrong": 2
+   },
+   "SUBSET": {
+    "unwritten": 13,
+    "w": 1,
+    "r": 1
+   },
+   "SAME": {
+    "unwritten": 3
+   }
+  },
+  "cost": {
+   "extra_gained": 41,
+   "extra_gained_MIXED": 32,
+   "extra_gained_blue": 7,
+   "extra_gained_SUBSET": 7,
+   "extra_gained_SUPERSET": 2,
+   "base_right": 2380,
+   "wrong_to_right": 28,
+   "right_lost_unread": 104,
+   "right_lost_unread_MIXED": 83,
+   "right_to_wrong": 55,
+   "right_to_wrong_SUBSET": 10,
+   "wrong_lost": 10,
+   "right_to_wrong_MIXED": 32,
+   "right_to_wrong_SUPERSET": 12,
+   "printed_gained_wrong": 5,
+   "printed_gained_wrong_MIXED": 3,
+   "right_flag_flip": 192,
+   "printed_gained_wrong_SUPERSET": 2,
+   "right_lost_unread_SUPERSET": 14,
+   "right_lost_unread_SUBSET": 6,
+   "right_lost_unread_SAME": 1,
+   "right_to_wrong_SAME": 1
+  },
+  "first_loss": {
+   "BASE_box_there_no_host_written_at_that_beat": 11,
+   "BASE_box_there_and_a_host_at_that_beat_written_differently": 22,
+   "BASE_no_head_or_rest_box_there": 4
+  },
+  "ctrl": {
+   "pitch": {
+    "n": 16,
+    "real": 0.812,
+    "shuffled_mean": 0.075,
+    "p95": 0.188,
+    "max": 0.375,
+    "n_ge_real": 0
+   },
+   "value": {
+    "n": 17,
+    "real": 1.0,
+    "shuffled_mean": 0.448,
+    "p95": 0.647,
+    "max": 0.824,
+    "n_ge_real": 0
+   },
+   "tie": {
+    "n": 7,
+    "real": 0.857,
+    "shuffled_mean": 0.857,
+    "p95": 0.857,
+    "max": 0.857,
+    "n_ge_real": 1000
+   }
+  }
+ },
+ "brahms.xp1": {
+  "cells": {
+   "MIXED": 135,
+   "SUBSET": 29,
+   "SUPERSET": 23,
+   "SAME": 15
+  },
+  "unread": {
+   "un_printed": 157,
+   "written": 50,
+   "right": 41,
+   "wrong": 9
+  },
+  "by_kind": {
+   "mark:dynamic": {
+    "n": 9,
+    "unread": 5,
+    "absent": 4,
+    "w": 1,
+    "w_blue": 1
+   },
+   "mark:grace": {
+    "n": 6,
+    "unread": 6
+   },
+   "mark:hairpin": {
+    "n": 23,
+    "unread": 23,
+    "w": 4,
+    "r": 4
+   },
+   "mark:rehearsal": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:staccato": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:trill": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:word": {
+    "n": 11,
+    "unread": 11
+   },
+   "pitch": {
+    "n": 25,
+    "unread": 25,
+    "w": 16,
+    "r": 12,
+    "w_blue": 9
+   },
+   "rest": {
+    "n": 14,
+    "unread": 14,
+    "w": 2,
+    "r": 2,
+    "w_blue": 2
+   },
+   "slash": {
+    "n": 1,
+    "unread": 1
+   },
+   "slur": {
+    "n": 16,
+    "unread": 16,
+    "w": 2,
+    "r": 1
+   },
+   "tie": {
+    "n": 19,
+    "unread": 19,
+    "w": 8,
+    "r": 5,
+    "w_blue": 5
+   },
+   "value": {
+    "n": 30,
+    "absent": 5,
+    "w": 17,
+    "r": 17,
+    "w_blue": 11,
+    "unread": 25
+   }
+  },
+  "by_cell_class": {
+   "MIXED": {
+    "unwritten": 150,
+    "w": 50,
+    "wrong": 9,
+    "r": 41
+   },
+   "SUPERSET": {
+    "unwritten": 4
+   },
+   "SAME": {
+    "unwritten": 2
+   },
+   "SUBSET": {
+    "unwritten": 1
+   }
+  },
+  "cost": {
+   "extra_gained": 14,
+   "extra_gained_MIXED": 14,
+   "extra_gained_blue": 4,
+   "base_right": 1407,
+   "right_to_wrong": 30,
+   "right_to_wrong_MIXED": 28,
+   "printed_gained_wrong": 9,
+   "printed_gained_wrong_MIXED": 9,
+   "right_lost_unread": 31,
+   "right_lost_unread_MIXED": 31,
+   "wrong_to_right": 12,
+   "right_flag_flip": 226,
+   "wrong_lost": 6,
+   "right_to_wrong_SUBSET": 2
+  },
+  "first_loss": {
+   "BASE_box_there_no_host_written_at_that_beat": 25,
+   "BASE_box_there_and_a_host_at_that_beat_written_differently": 10
+  },
+  "ctrl": {
+   "pitch": {
+    "n": 16,
+    "real": 0.75,
+    "shuffled_mean": 0.071,
+    "p95": 0.188,
+    "max": 0.312,
+    "n_ge_real": 0
+   },
+   "value": {
+    "n": 17,
+    "real": 1.0,
+    "shuffled_mean": 0.707,
+    "p95": 0.882,
+    "max": 1.0,
+    "n_ge_real": 3
+   },
+   "tie": {
+    "n": 8,
+    "real": 0.625,
+    "shuffled_mean": 0.625,
+    "p95": 0.625,
+    "max": 0.625,
+    "n_ge_real": 1000
+   }
+  }
+ },
+ "brahms.xm1": {
+  "cells": {
+   "SUPERSET": 30,
+   "SUBSET": 41,
+   "MIXED": 118,
+   "SAME": 13
+  },
+  "unread": {
+   "un_printed": 157,
+   "written": 60,
+   "right": 51,
+   "wrong": 9
+  },
+  "by_kind": {
+   "mark:dynamic": {
+    "n": 9,
+    "unread": 5,
+    "absent": 4,
+    "w": 1,
+    "w_blue": 1
+   },
+   "mark:grace": {
+    "n": 6,
+    "unread": 6
+   },
+   "mark:hairpin": {
+    "n": 23,
+    "unread": 23,
+    "w": 6,
+    "r": 6
+   },
+   "mark:rehearsal": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:staccato": {
+    "n": 1,
+    "unread": 1,
+    "w": 1,
+    "r": 1
+   },
+   "mark:trill": {
+    "n": 1,
+    "unread": 1,
+    "w": 1,
+    "r": 1
+   },
+   "mark:word": {
+    "n": 11,
+    "unread": 11
+   },
+   "pitch": {
+    "n": 25,
+    "unread": 25,
+    "w": 15,
+    "r": 13,
+    "w_blue": 2
+   },
+   "rest": {
+    "n": 14,
+    "unread": 14,
+    "w": 6,
+    "r": 6
+   },
+   "slash": {
+    "n": 1,
+    "unread": 1
+   },
+   "slur": {
+    "n": 16,
+    "unread": 16,
+    "w": 5,
+    "r": 1
+   },
+   "tie": {
+    "n": 19,
+    "unread": 19,
+    "w": 6,
+    "r": 5,
+    "w_blue": 2
+   },
+   "value": {
+    "n": 30,
+    "absent": 5,
+    "unread": 25,
+    "w": 19,
+    "r": 18,
+    "w_blue": 2
+   }
+  },
+  "by_cell_class": {
+   "MIXED": {
+    "unwritten": 140,
+    "w": 55,
+    "wrong": 7,
+    "r": 48
+   },
+   "SUPERSET": {
+    "unwritten": 12,
+    "w": 5,
+    "r": 3,
+    "wrong": 2
+   },
+   "SUBSET": {
+    "unwritten": 4
+   },
+   "SAME": {
+    "unwritten": 1
+   }
+  },
+  "cost": {
+   "extra_gained": 21,
+   "extra_gained_MIXED": 16,
+   "extra_gained_blue": 7,
+   "extra_gained_SUPERSET": 3,
+   "extra_gained_SUBSET": 2,
+   "base_right": 1407,
+   "right_to_wrong": 18,
+   "right_to_wrong_MIXED": 15,
+   "right_lost_unread": 32,
+   "right_lost_unread_MIXED": 20,
+   "printed_gained_wrong": 9,
+   "printed_gained_wrong_MIXED": 7,
+   "wrong_to_right": 22,
+   "right_flag_flip": 72,
+   "right_lost_unread_SUPERSET": 6,
+   "right_to_wrong_SUBSET": 3,
+   "right_lost_unread_SUBSET": 6,
+   "printed_gained_wrong_SUPERSET": 2,
+   "wrong_lost": 5
+  },
+  "first_loss": {
+   "BASE_box_there_and_a_host_at_that_beat_written_differently": 17,
+   "BASE_box_there_no_host_written_at_that_beat": 23
+  },
+  "ctrl": {
+   "pitch": {
+    "n": 15,
+    "real": 0.867,
+    "shuffled_mean": 0.087,
+    "p95": 0.2,
+    "max": 0.4,
+    "n_ge_real": 0
+   },
+   "value": {
+    "n": 19,
+    "real": 0.947,
+    "shuffled_mean": 0.47,
+    "p95": 0.579,
+    "max": 0.737,
+    "n_ge_real": 0
+   },
+   "rest": {
+    "n": 6,
+    "real": 1.0,
+    "shuffled_mean": 0.504,
+    "p95": 0.667,
+    "max": 1.0,
+    "n_ge_real": 38
+   },
+   "tie": {
+    "n": 6,
+    "real": 0.833,
+    "shuffled_mean": 0.833,
+    "p95": 0.833,
+    "max": 0.833,
+    "n_ge_real": 1000
+   }
+  }
+ },
+ "brahms.xp2": {
+  "cells": {
+   "SUBSET": 24,
+   "MIXED": 148,
+   "SUPERSET": 21,
+   "SAME": 9
+  },
+  "unread": {
+   "un_printed": 157,
+   "written": 53,
+   "right": 40,
+   "wrong": 13
+  },
+  "by_kind": {
+   "mark:dynamic": {
+    "n": 9,
+    "unread": 5,
+    "absent": 4,
+    "w": 2,
+    "w_blue": 2
+   },
+   "mark:grace": {
+    "n": 6,
+    "unread": 6
+   },
+   "mark:hairpin": {
+    "n": 23,
+    "unread": 23,
+    "w": 5,
+    "r": 5
+   },
+   "mark:rehearsal": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:staccato": {
+    "n": 1,
+    "unread": 1,
+    "w": 1,
+    "r": 1
+   },
+   "mark:trill": {
+    "n": 1,
+    "unread": 1
+   },
+   "mark:word": {
+    "n": 11,
+    "unread": 11
+   },
+   "pitch": {
+    "n": 25,
+    "unread": 25,
+    "w": 13,
+    "w_blue": 9,
+    "r": 8
+   },
+   "rest": {
+    "n": 14,
+    "unread": 14,
+    "w": 5,
+    "r": 4
+   },
+   "slash": {
+    "n": 1,
+    "unread": 1
+   },
+   "slur": {
+    "n": 16,
+    "unread": 16,
+    "w": 4,
+    "r": 2
+   },
+   "tie": {
+    "n": 19,
+    "unread": 19,
+    "w": 6,
+    "r": 3,
+    "w_blue": 3
+   },
+   "value": {
+    "n": 30,
+    "absent": 5,
+    "unread": 25,
+    "w": 17,
+    "r": 17,
+    "w_blue": 11
+   }
+  },
+  "by_cell_class": {
+   "MIXED": {
+    "unwritten": 149,
+    "w": 48,
+    "wrong": 13,
+    "r": 35
+   },
+   "SUPERSET": {
+    "unwritten": 7,
+    "w": 5,
+    "r": 5
+   },
+   "SUBSET": {
+    "unwritten": 1
+   }
+  },
+  "cost": {
+   "extra_gained": 19,
+   "extra_gained_MIXED": 18,
+   "extra_gained_blue": 4,
+   "base_right": 1407,
+   "right_lost_unread": 23,
+   "right_lost_unread_MIXED": 23,
+   "right_to_wrong": 17,
+   "right_to_wrong_MIXED": 16,
+   "printed_gained_wrong": 13,
+   "printed_gained_wrong_MIXED": 13,
+   "wrong_to_right": 17,
+   "right_flag_flip": 231,
+   "wrong_lost": 6,
+   "extra_gained_SUPERSET": 1,
+   "right_to_wrong_SUPERSET": 1
+  },
+  "first_loss": {
+   "BASE_box_there_and_a_host_at_that_beat_written_differently": 14,
+   "BASE_box_there_no_host_written_at_that_beat": 21
+  },
+  "ctrl": {
+   "pitch": {
+    "n": 13,
+    "real": 0.615,
+    "shuffled_mean": 0.078,
+    "p95": 0.231,
+    "max": 0.385,
+    "n_ge_real": 0
+   },
+   "value": {
+    "n": 17,
+    "real": 1.0,
+    "shuffled_mean": 0.708,
+    "p95": 0.882,
+    "max": 0.882,
+    "n_ge_real": 0
+   },
+   "rest": {
+    "n": 5,
+    "real": 0.8,
+    "shuffled_mean": 0.548,
+    "p95": 0.8,
+    "max": 0.8,
+    "n_ge_real": 370
+   },
+   "tie": {
+    "n": 6,
+    "real": 0.5,
+    "shuffled_mean": 0.5,
+    "p95": 0.5,
+    "max": 0.5,
+    "n_ge_real": 1000
+   }
+  }
+ }
+}

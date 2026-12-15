@@ -1,0 +1,468 @@
+{
+ "litolff.xp1": {
+  "new": {
+   "accidental": {
+    "no_ink_under": 13,
+    "all_claimed": 4,
+    "all_unclaimed": 4
+   },
+   "arc": {
+    "no_ink_under": 39,
+    "all_unclaimed": 5,
+    "all_claimed": 2
+   },
+   "arpeggiato": {
+    "all_claimed": 5,
+    "all_unclaimed": 31,
+    "no_ink_under": 4
+   },
+   "articulation": {
+    "no_ink_under": 3,
+    "all_claimed": 1
+   },
+   "beam": {
+    "all_unclaimed": 6,
+    "no_ink_under": 12
+   },
+   "clef": {
+    "no_ink_under": 2
+   },
+   "dot": {
+    "all_claimed": 1,
+    "no_ink_under": 1
+   },
+   "dynamic": {
+    "no_ink_under": 1
+   },
+   "ledger": {
+    "all_unclaimed": 16,
+    "no_ink_under": 159,
+    "all_claimed": 15,
+    "mixed": 2
+   },
+   "notehead": {
+    "all_claimed": 9,
+    "all_unclaimed": 8,
+    "no_ink_under": 4,
+    "mixed": 1
+   },
+   "rest": {
+    "all_claimed": 9,
+    "all_unclaimed": 3,
+    "no_ink_under": 1
+   },
+   "stem/flag": {
+    "all_claimed": 2,
+    "all_unclaimed": 5
+   },
+   "time_sig_digit": {
+    "all_claimed": 2
+   },
+   "ALL": {
+    "all_unclaimed": 78,
+    "no_ink_under": 239,
+    "all_claimed": 50,
+    "mixed": 3
+   }
+  },
+  "relabel": {
+   "accidental": {
+    "all_claimed": 15,
+    "no_ink_under": 12,
+    "mixed": 2
+   },
+   "arc": {
+    "all_unclaimed": 4,
+    "no_ink_under": 12,
+    "all_claimed": 5
+   },
+   "arpeggiato": {
+    "all_claimed": 6
+   },
+   "articulation": {
+    "all_claimed": 1
+   },
+   "beam": {
+    "all_claimed": 6,
+    "no_ink_under": 6
+   },
+   "clef": {
+    "no_ink_under": 2,
+    "all_claimed": 1
+   },
+   "dot": {
+    "all_claimed": 1,
+    "no_ink_under": 1
+   },
+   "dynamic": {
+    "all_claimed": 1
+   },
+   "ledger": {
+    "mixed": 2,
+    "all_claimed": 7,
+    "no_ink_under": 1
+   },
+   "notehead": {
+    "all_claimed": 48,
+    "no_ink_under": 30,
+    "all_unclaimed": 12,
+    "mixed": 7
+   },
+   "rest": {
+    "all_claimed": 5,
+    "all_unclaimed": 2,
+    "no_ink_under": 1,
+    "mixed": 1
+   },
+   "stem/flag": {
+    "no_ink_under": 4,
+    "all_claimed": 2
+   },
+   "structural": {
+    "all_unclaimed": 1
+   },
+   "time_sig_digit": {
+    "all_claimed": 1,
+    "no_ink_under": 2
+   },
+   "ALL": {
+    "all_claimed": 99,
+    "no_ink_under": 71,
+    "all_unclaimed": 19,
+    "mixed": 12
+   }
+  },
+  "inside": {
+   "accidental": {
+    "all_claimed": 1,
+    "no_ink_under": 1
+   },
+   "dot": {
+    "all_claimed": 6,
+    "mixed": 2
+   },
+   "dynamic": {
+    "all_unclaimed": 1
+   },
+   "ledger": {
+    "no_ink_under": 11,
+    "all_claimed": 29,
+    "mixed": 3,
+    "all_unclaimed": 3
+   },
+   "notehead": {
+    "all_claimed": 5,
+    "all_unclaimed": 3,
+    "no_ink_under": 1,
+    "mixed": 1
+   },
+   "ALL": {
+    "no_ink_under": 13,
+    "all_claimed": 41,
+    "all_unclaimed": 7,
+    "mixed": 6
+   }
+  },
+  "CONTROL_boxes_BASE_also_holds": {
+   "all_claimed": 1732,
+   "no_ink_under": 1486,
+   "all_unclaimed": 398,
+   "mixed": 155
+  },
+  "CONTROL_by_family": {
+   "notehead": {
+    "all_claimed": 686,
+    "all_unclaimed": 91,
+    "mixed": 109,
+    "no_ink_under": 206
+   },
+   "rest": {
+    "no_ink_under": 49,
+    "all_claimed": 299,
+    "mixed": 6,
+    "all_unclaimed": 5
+   },
+   "accidental": {
+    "no_ink_under": 74,
+    "all_claimed": 64,
+    "all_unclaimed": 10,
+    "mixed": 2
+   },
+   "dot": {
+    "mixed": 6,
+    "all_claimed": 7,
+    "all_unclaimed": 1
+   },
+   "articulation": {
+    "all_claimed": 15,
+    "mixed": 2,
+    "no_ink_under": 3,
+    "all_unclaimed": 2
+   },
+   "arc": {
+    "no_ink_under": 267,
+    "all_claimed": 219,
+    "all_unclaimed": 10,
+    "mixed": 2
+   },
+   "beam": {
+    "all_unclaimed": 134,
+    "all_claimed": 63,
+    "no_ink_under": 35
+   },
+   "ledger": {
+    "all_claimed": 197,
+    "all_unclaimed": 56,
+    "no_ink_under": 548,
+    "mixed": 22
+   }
+  },
+  "CONTROL_same_boxes_displaced_40px": {
+   "all_claimed": 433,
+   "no_ink_under": 3033,
+   "all_unclaimed": 278,
+   "mixed": 27
+  }
+ },
+ "brahms.xp1": {
+  "new": {
+   "accidental": {
+    "no_ink_under": 8,
+    "all_unclaimed": 4,
+    "mixed": 1
+   },
+   "arc": {
+    "no_ink_under": 28,
+    "all_unclaimed": 10
+   },
+   "arpeggiato": {
+    "all_unclaimed": 16,
+    "all_claimed": 5
+   },
+   "articulation": {
+    "all_unclaimed": 2,
+    "all_claimed": 1,
+    "mixed": 1
+   },
+   "beam": {
+    "all_unclaimed": 11,
+    "no_ink_under": 10,
+    "all_claimed": 1
+   },
+   "clef": {
+    "all_claimed": 2
+   },
+   "dot": {
+    "all_unclaimed": 2
+   },
+   "dynamic": {
+    "all_claimed": 1,
+    "no_ink_under": 2,
+    "all_unclaimed": 2
+   },
+   "ledger": {
+    "no_ink_under": 20,
+    "all_claimed": 6,
+    "all_unclaimed": 6
+   },
+   "notehead": {
+    "all_claimed": 109,
+    "mixed": 9,
+    "all_unclaimed": 3,
+    "no_ink_under": 1
+   },
+   "ornament": {
+    "all_claimed": 2
+   },
+   "rest": {
+    "all_unclaimed": 10,
+    "all_claimed": 11,
+    "mixed": 1
+   },
+   "time_sig_digit": {
+    "all_claimed": 8
+   },
+   "ALL": {
+    "no_ink_under": 69,
+    "all_unclaimed": 66,
+    "all_claimed": 146,
+    "mixed": 12
+   }
+  },
+  "relabel": {
+   "accidental": {
+    "all_claimed": 19,
+    "no_ink_under": 8,
+    "mixed": 1
+   },
+   "arc": {
+    "no_ink_under": 8,
+    "all_unclaimed": 9,
+    "all_claimed": 4,
+    "mixed": 1
+   },
+   "arpeggiato": {
+    "all_claimed": 12,
+    "no_ink_under": 5,
+    "all_unclaimed": 2
+   },
+   "articulation": {
+    "all_claimed": 2
+   },
+   "beam": {
+    "no_ink_under": 4,
+    "all_unclaimed": 3,
+    "all_claimed": 9
+   },
+   "dot": {
+    "mixed": 1,
+    "all_claimed": 2
+   },
+   "dynamic": {
+    "no_ink_under": 3,
+    "all_claimed": 9,
+    "mixed": 1,
+    "all_unclaimed": 2
+   },
+   "ledger": {
+    "all_claimed": 8,
+    "no_ink_under": 1
+   },
+   "notehead": {
+    "all_claimed": 24,
+    "no_ink_under": 5,
+    "mixed": 2,
+    "all_unclaimed": 1
+   },
+   "ornament": {
+    "all_unclaimed": 1
+   },
+   "rest": {
+    "no_ink_under": 4,
+    "mixed": 1,
+    "all_unclaimed": 2,
+    "all_claimed": 1
+   },
+   "stem/flag": {
+    "all_unclaimed": 2,
+    "no_ink_under": 4
+   },
+   "time_sig_digit": {
+    "all_claimed": 1
+   },
+   "ALL": {
+    "all_claimed": 91,
+    "mixed": 7,
+    "all_unclaimed": 22,
+    "no_ink_under": 42
+   }
+  },
+  "inside": {
+   "accidental": {
+    "all_unclaimed": 1,
+    "all_claimed": 1
+   },
+   "arc": {
+    "all_claimed": 1
+   },
+   "arpeggiato": {
+    "all_unclaimed": 4
+   },
+   "beam": {
+    "mixed": 1,
+    "no_ink_under": 1,
+    "all_claimed": 1
+   },
+   "ledger": {
+    "all_claimed": 12,
+    "no_ink_under": 5
+   },
+   "notehead": {
+    "all_claimed": 37,
+    "no_ink_under": 1,
+    "mixed": 5,
+    "all_unclaimed": 1
+   },
+   "rest": {
+    "all_unclaimed": 4,
+    "all_claimed": 1,
+    "mixed": 1
+   },
+   "stem/flag": {
+    "all_unclaimed": 1
+   },
+   "structural": {
+    "no_ink_under": 1
+   },
+   "time_sig_digit": {
+    "all_claimed": 7
+   },
+   "ALL": {
+    "all_claimed": 60,
+    "all_unclaimed": 11,
+    "no_ink_under": 8,
+    "mixed": 7
+   }
+  },
+  "CONTROL_boxes_BASE_also_holds": {
+   "all_claimed": 1938,
+   "no_ink_under": 904,
+   "all_unclaimed": 450,
+   "mixed": 128
+  },
+  "CONTROL_by_family": {
+   "notehead": {
+    "all_claimed": 756,
+    "all_unclaimed": 18,
+    "no_ink_under": 27,
+    "mixed": 51
+   },
+   "rest": {
+    "no_ink_under": 109,
+    "all_unclaimed": 28,
+    "all_claimed": 167,
+    "mixed": 15
+   },
+   "accidental": {
+    "no_ink_under": 46,
+    "all_claimed": 159,
+    "mixed": 8,
+    "all_unclaimed": 2
+   },
+   "dot": {
+    "all_claimed": 36,
+    "no_ink_under": 4,
+    "mixed": 2,
+    "all_unclaimed": 3
+   },
+   "articulation": {
+    "all_claimed": 20,
+    "mixed": 1
+   },
+   "arc": {
+    "all_unclaimed": 67,
+    "all_claimed": 206,
+    "no_ink_under": 382,
+    "mixed": 6
+   },
+   "beam": {
+    "no_ink_under": 96,
+    "all_claimed": 311,
+    "all_unclaimed": 235,
+    "mixed": 25
+   },
+   "ledger": {
+    "all_claimed": 150,
+    "no_ink_under": 28,
+    "mixed": 9,
+    "all_unclaimed": 1
+   }
+  },
+  "CONTROL_same_boxes_displaced_40px": {
+   "all_claimed": 802,
+   "no_ink_under": 2163,
+   "all_unclaimed": 412,
+   "mixed": 43
+  }
+ }
+}

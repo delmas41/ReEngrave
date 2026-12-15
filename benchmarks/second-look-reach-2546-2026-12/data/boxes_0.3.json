@@ -1,0 +1,2469 @@
+{
+ "litolff.xp1": {
+  "n_base": 4831,
+  "n_arm": 4771,
+  "arm_vs_base": {
+   "same": 4106,
+   "relabel": 201,
+   "new": 397,
+   "inside": 67
+  },
+  "base_vs_arm": {
+   "same": 4141,
+   "new": 432,
+   "relabel": 202,
+   "inside": 56
+  },
+  "control_displaced": {
+   "new": 3111,
+   "same": 1271,
+   "relabel": 182,
+   "inside": 207
+  },
+  "gained_new": {
+   "n": 370,
+   "by_family": {
+    "ledger": 192,
+    "beam": 18,
+    "accidental": 21,
+    "arpeggiato": 40,
+    "dot": 2,
+    "arc": 46,
+    "rest": 13,
+    "notehead": 22,
+    "stem/flag": 7,
+    "clef": 2,
+    "dynamic": 1,
+    "articulation": 4,
+    "time_sig_digit": 2
+   },
+   "by_conf": {
+    "0.30-0.40": 151,
+    "0.25-0.30": 165,
+    "0.50-0.70": 17,
+    "0.40-0.50": 30,
+    "<0.25": 2,
+    "0.70+": 5
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 5,
+     "0.40-0.50": 2,
+     "0.30-0.40": 11,
+     "0.25-0.30": 3
+    },
+    "arc": {
+     "0.25-0.30": 23,
+     "0.30-0.40": 14,
+     "0.40-0.50": 5,
+     "0.70+": 4
+    },
+    "arpeggiato": {
+     "0.40-0.50": 9,
+     "0.25-0.30": 11,
+     "0.30-0.40": 17,
+     "0.50-0.70": 3
+    },
+    "articulation": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 3
+    },
+    "beam": {
+     "0.25-0.30": 6,
+     "0.40-0.50": 2,
+     "0.50-0.70": 3,
+     "0.30-0.40": 7
+    },
+    "clef": {
+     "0.30-0.40": 1,
+     "0.25-0.30": 1
+    },
+    "dot": {
+     "0.30-0.40": 1,
+     "<0.25": 1
+    },
+    "dynamic": {
+     "0.70+": 1
+    },
+    "ledger": {
+     "0.30-0.40": 79,
+     "0.25-0.30": 104,
+     "0.40-0.50": 7,
+     "0.50-0.70": 2
+    },
+    "notehead": {
+     "0.30-0.40": 11,
+     "0.25-0.30": 7,
+     "0.40-0.50": 1,
+     "0.50-0.70": 2,
+     "<0.25": 1
+    },
+    "rest": {
+     "0.50-0.70": 2,
+     "0.25-0.30": 5,
+     "0.30-0.40": 2,
+     "0.40-0.50": 4
+    },
+    "stem/flag": {
+     "0.30-0.40": 4,
+     "0.25-0.30": 3
+    },
+    "time_sig_digit": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1
+    }
+   },
+   "by_reader": {
+    "detector": 365,
+    "yolo_rescue_wedge": 1,
+    "yolo_detector_view": 2,
+    "yolo_letter_look": 1,
+    "yolo_rescue_stem_head": 1
+   },
+   "median_conf": 0.306
+  },
+  "gained_relabel": {
+   "n": 201,
+   "by_family": {
+    "accidental": 29,
+    "notehead": 97,
+    "arpeggiato": 6,
+    "ledger": 10,
+    "rest": 9,
+    "beam": 12,
+    "arc": 21,
+    "stem/flag": 6,
+    "time_sig_digit": 3,
+    "structural": 1,
+    "clef": 3,
+    "articulation": 1,
+    "dynamic": 1,
+    "dot": 2
+   },
+   "by_conf": {
+    "0.50-0.70": 29,
+    "0.30-0.40": 60,
+    "0.40-0.50": 35,
+    "0.25-0.30": 44,
+    "0.70+": 5,
+    "<0.25": 28
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 9,
+     "0.25-0.30": 8,
+     "0.30-0.40": 4,
+     "0.40-0.50": 8
+    },
+    "arc": {
+     "0.30-0.40": 9,
+     "0.50-0.70": 5,
+     "0.25-0.30": 2,
+     "0.70+": 4,
+     "0.40-0.50": 1
+    },
+    "arpeggiato": {
+     "0.40-0.50": 1,
+     "0.25-0.30": 3,
+     "0.50-0.70": 2
+    },
+    "articulation": {
+     "0.50-0.70": 1
+    },
+    "beam": {
+     "0.25-0.30": 6,
+     "0.50-0.70": 1,
+     "0.30-0.40": 4,
+     "0.40-0.50": 1
+    },
+    "clef": {
+     "0.30-0.40": 2,
+     "0.40-0.50": 1
+    },
+    "dot": {
+     "0.40-0.50": 1,
+     "0.30-0.40": 1
+    },
+    "dynamic": {
+     "0.30-0.40": 1
+    },
+    "ledger": {
+     "0.25-0.30": 4,
+     "0.30-0.40": 4,
+     "0.40-0.50": 2
+    },
+    "notehead": {
+     "0.30-0.40": 29,
+     "0.50-0.70": 9,
+     "0.40-0.50": 15,
+     "0.25-0.30": 15,
+     "0.70+": 1,
+     "<0.25": 28
+    },
+    "rest": {
+     "0.25-0.30": 3,
+     "0.30-0.40": 2,
+     "0.40-0.50": 3,
+     "0.50-0.70": 1
+    },
+    "stem/flag": {
+     "0.25-0.30": 2,
+     "0.30-0.40": 3,
+     "0.40-0.50": 1
+    },
+    "structural": {
+     "0.40-0.50": 1
+    },
+    "time_sig_digit": {
+     "0.30-0.40": 1,
+     "0.25-0.30": 1,
+     "0.50-0.70": 1
+    }
+   },
+   "by_reader": {
+    "detector": 169,
+    "yolo_rescue_lowconf": 5,
+    "yolo_detector_view": 4,
+    "yolo_rescue_stem_head": 23
+   },
+   "median_conf": 0.334
+  },
+  "gained_inside": {
+   "n": 67,
+   "by_family": {
+    "ledger": 46,
+    "dot": 8,
+    "notehead": 10,
+    "accidental": 2,
+    "dynamic": 1
+   },
+   "by_conf": {
+    "0.30-0.40": 26,
+    "0.25-0.30": 27,
+    "0.40-0.50": 11,
+    "0.50-0.70": 1,
+    "<0.25": 2
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.25-0.30": 1,
+     "0.40-0.50": 1
+    },
+    "dot": {
+     "0.30-0.40": 3,
+     "0.25-0.30": 1,
+     "0.40-0.50": 4
+    },
+    "dynamic": {
+     "0.30-0.40": 1
+    },
+    "ledger": {
+     "0.30-0.40": 19,
+     "0.25-0.30": 22,
+     "0.40-0.50": 4,
+     "0.50-0.70": 1
+    },
+    "notehead": {
+     "0.25-0.30": 3,
+     "0.30-0.40": 3,
+     "0.40-0.50": 2,
+     "<0.25": 2
+    }
+   },
+   "by_reader": {
+    "detector": 65,
+    "yolo_rescue_stem_head": 2
+   },
+   "median_conf": 0.309
+  },
+  "gained_new_ink": {
+   "all_unowned": 82,
+   "mixed": 29,
+   "no_stroke": 203,
+   "all_owned": 56
+  },
+  "gained_new_ink_by_family": {
+   "accidental": {
+    "all_owned": 9,
+    "all_unowned": 7,
+    "mixed": 5
+   },
+   "arc": {
+    "no_stroke": 23,
+    "all_owned": 6,
+    "all_unowned": 14,
+    "mixed": 3
+   },
+   "arpeggiato": {
+    "all_owned": 6,
+    "all_unowned": 28,
+    "mixed": 6
+   },
+   "articulation": {
+    "all_owned": 2,
+    "no_stroke": 2
+   },
+   "beam": {
+    "mixed": 4,
+    "no_stroke": 11,
+    "all_unowned": 3
+   },
+   "clef": {
+    "mixed": 2
+   },
+   "dot": {
+    "all_owned": 1,
+    "all_unowned": 1
+   },
+   "dynamic": {
+    "mixed": 1
+   },
+   "ledger": {
+    "all_unowned": 14,
+    "no_stroke": 159,
+    "mixed": 3,
+    "all_owned": 16
+   },
+   "notehead": {
+    "all_owned": 5,
+    "all_unowned": 7,
+    "no_stroke": 6,
+    "mixed": 4
+   },
+   "rest": {
+    "all_owned": 9,
+    "all_unowned": 3,
+    "mixed": 1
+   },
+   "stem/flag": {
+    "all_owned": 2,
+    "all_unowned": 5
+   },
+   "time_sig_digit": {
+    "no_stroke": 2
+   }
+  },
+  "lost_new": {
+   "n": 416,
+   "by_family": {
+    "rest": 9,
+    "accidental": 12,
+    "ledger": 254,
+    "dynamic": 3,
+    "notehead": 26,
+    "stem/flag": 4,
+    "arc": 33,
+    "arpeggiato": 44,
+    "beam": 18,
+    "dot": 3,
+    "clef": 5,
+    "time_sig_digit": 4,
+    "articulation": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 21,
+    "0.25-0.30": 188,
+    "0.30-0.40": 156,
+    "0.40-0.50": 46,
+    "<0.25": 3,
+    "0.70+": 2
+   },
+   "median_conf": 0.309
+  },
+  "arm_all_conf_median": 0.5,
+  "gained_new_share_below_0.40": 0.859,
+  "shuffle_share_below_0.40": {
+   "mean": 0.526,
+   "p5": 0.486,
+   "p95": 0.565,
+   "max": 0.603,
+   "real": 0.859,
+   "n_ge_real": 0
+  },
+  "pair_dconf": {
+   "n": 3771,
+   "mean": -0.0053,
+   "sd": 0.0958,
+   "p5": -0.16,
+   "p95": 0.138,
+   "share_abs_lt_005": 0.62
+  }
+ },
+ "litolff.xm1": {
+  "n_base": 4831,
+  "n_arm": 4769,
+  "arm_vs_base": {
+   "same": 4131,
+   "new": 415,
+   "relabel": 167,
+   "inside": 56
+  },
+  "base_vs_arm": {
+   "same": 4154,
+   "relabel": 192,
+   "new": 428,
+   "inside": 57
+  },
+  "control_displaced": {
+   "same": 1280,
+   "new": 3078,
+   "relabel": 181,
+   "inside": 230
+  },
+  "gained_new": {
+   "n": 388,
+   "by_family": {
+    "accidental": 19,
+    "beam": 14,
+    "ledger": 235,
+    "arpeggiato": 36,
+    "rest": 18,
+    "dot": 4,
+    "stem/flag": 5,
+    "notehead": 20,
+    "arc": 29,
+    "clef": 1,
+    "structural": 1,
+    "dynamic": 2,
+    "articulation": 2,
+    "time_sig_digit": 2
+   },
+   "by_conf": {
+    "0.25-0.30": 187,
+    "0.30-0.40": 144,
+    "0.70+": 6,
+    "0.40-0.50": 42,
+    "0.50-0.70": 7,
+    "<0.25": 2
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.25-0.30": 6,
+     "0.70+": 1,
+     "0.30-0.40": 6,
+     "0.40-0.50": 3,
+     "0.50-0.70": 3
+    },
+    "arc": {
+     "0.40-0.50": 3,
+     "0.30-0.40": 10,
+     "0.25-0.30": 12,
+     "0.50-0.70": 1,
+     "0.70+": 3
+    },
+    "arpeggiato": {
+     "0.25-0.30": 15,
+     "0.40-0.50": 5,
+     "0.30-0.40": 16
+    },
+    "articulation": {
+     "0.25-0.30": 2
+    },
+    "beam": {
+     "0.25-0.30": 6,
+     "0.40-0.50": 2,
+     "0.30-0.40": 6
+    },
+    "clef": {
+     "0.40-0.50": 1
+    },
+    "dot": {
+     "0.30-0.40": 2,
+     "0.40-0.50": 2
+    },
+    "dynamic": {
+     "0.40-0.50": 1,
+     "0.70+": 1
+    },
+    "ledger": {
+     "0.30-0.40": 88,
+     "0.25-0.30": 128,
+     "0.40-0.50": 18,
+     "0.50-0.70": 1
+    },
+    "notehead": {
+     "0.25-0.30": 8,
+     "0.30-0.40": 9,
+     "0.40-0.50": 1,
+     "0.50-0.70": 1,
+     "<0.25": 1
+    },
+    "rest": {
+     "0.40-0.50": 5,
+     "0.30-0.40": 6,
+     "0.25-0.30": 4,
+     "0.70+": 1,
+     "0.50-0.70": 1,
+     "<0.25": 1
+    },
+    "stem/flag": {
+     "0.25-0.30": 4,
+     "0.30-0.40": 1
+    },
+    "structural": {
+     "0.25-0.30": 1
+    },
+    "time_sig_digit": {
+     "0.25-0.30": 1,
+     "0.40-0.50": 1
+    }
+   },
+   "by_reader": {
+    "detector": 383,
+    "yolo_rescue_lowconf": 1,
+    "yolo_detector_view": 2,
+    "yolo_letter_look": 1,
+    "yolo_rescue_stem_head": 1
+   },
+   "median_conf": 0.304
+  },
+  "gained_relabel": {
+   "n": 167,
+   "by_family": {
+    "notehead": 85,
+    "accidental": 12,
+    "rest": 10,
+    "ledger": 13,
+    "stem/flag": 5,
+    "arpeggiato": 2,
+    "arc": 13,
+    "clef": 4,
+    "time_sig_digit": 8,
+    "fermata": 1,
+    "dot": 2,
+    "beam": 10,
+    "structural": 1,
+    "articulation": 1
+   },
+   "by_conf": {
+    "0.40-0.50": 35,
+    "0.30-0.40": 57,
+    "0.25-0.30": 28,
+    "0.50-0.70": 15,
+    "0.70+": 4,
+    "<0.25": 28
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.40-0.50": 3,
+     "0.50-0.70": 2,
+     "0.25-0.30": 4,
+     "0.30-0.40": 3
+    },
+    "arc": {
+     "0.30-0.40": 5,
+     "0.40-0.50": 5,
+     "0.25-0.30": 1,
+     "0.70+": 2
+    },
+    "arpeggiato": {
+     "0.30-0.40": 1,
+     "0.25-0.30": 1
+    },
+    "articulation": {
+     "0.50-0.70": 1
+    },
+    "beam": {
+     "0.50-0.70": 3,
+     "0.25-0.30": 2,
+     "0.40-0.50": 1,
+     "0.30-0.40": 4
+    },
+    "clef": {
+     "0.30-0.40": 1,
+     "0.40-0.50": 1,
+     "0.50-0.70": 1,
+     "0.70+": 1
+    },
+    "dot": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1
+    },
+    "fermata": {
+     "0.30-0.40": 1
+    },
+    "ledger": {
+     "0.25-0.30": 5,
+     "0.30-0.40": 4,
+     "0.40-0.50": 3,
+     "0.50-0.70": 1
+    },
+    "notehead": {
+     "0.40-0.50": 16,
+     "0.30-0.40": 26,
+     "0.25-0.30": 10,
+     "0.70+": 1,
+     "0.50-0.70": 4,
+     "<0.25": 28
+    },
+    "rest": {
+     "0.25-0.30": 2,
+     "0.30-0.40": 7,
+     "0.40-0.50": 1
+    },
+    "stem/flag": {
+     "0.30-0.40": 2,
+     "0.40-0.50": 2,
+     "0.25-0.30": 1
+    },
+    "structural": {
+     "0.30-0.40": 1
+    },
+    "time_sig_digit": {
+     "0.40-0.50": 3,
+     "0.50-0.70": 3,
+     "0.30-0.40": 1,
+     "0.25-0.30": 1
+    }
+   },
+   "by_reader": {
+    "detector": 138,
+    "yolo_rescue_lowconf": 9,
+    "yolo_detector_view": 1,
+    "yolo_rescue_stem_head": 19
+   },
+   "median_conf": 0.342
+  },
+  "gained_inside": {
+   "n": 56,
+   "by_family": {
+    "notehead": 2,
+    "ledger": 36,
+    "arc": 3,
+    "arpeggiato": 1,
+    "dot": 7,
+    "rest": 1,
+    "accidental": 1,
+    "dynamic": 1,
+    "beam": 2,
+    "ornament": 1,
+    "time_sig_digit": 1
+   },
+   "by_conf": {
+    "0.25-0.30": 25,
+    "0.30-0.40": 21,
+    "0.40-0.50": 8,
+    "0.50-0.70": 2
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 1
+    },
+    "arc": {
+     "0.25-0.30": 3
+    },
+    "arpeggiato": {
+     "0.25-0.30": 1
+    },
+    "beam": {
+     "0.30-0.40": 2
+    },
+    "dot": {
+     "0.25-0.30": 3,
+     "0.40-0.50": 2,
+     "0.30-0.40": 1,
+     "0.50-0.70": 1
+    },
+    "dynamic": {
+     "0.25-0.30": 1
+    },
+    "ledger": {
+     "0.25-0.30": 14,
+     "0.30-0.40": 16,
+     "0.40-0.50": 6
+    },
+    "notehead": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1
+    },
+    "ornament": {
+     "0.25-0.30": 1
+    },
+    "rest": {
+     "0.30-0.40": 1
+    },
+    "time_sig_digit": {
+     "0.25-0.30": 1
+    }
+   },
+   "by_reader": {
+    "detector": 56
+   },
+   "median_conf": 0.307
+  },
+  "gained_new_ink": {
+   "all_owned": 53,
+   "mixed": 29,
+   "no_stroke": 230,
+   "all_unowned": 76
+  },
+  "gained_new_ink_by_family": {
+   "accidental": {
+    "all_owned": 8,
+    "mixed": 6,
+    "no_stroke": 1,
+    "all_unowned": 4
+   },
+   "arc": {
+    "no_stroke": 10,
+    "all_owned": 9,
+    "all_unowned": 7,
+    "mixed": 3
+   },
+   "arpeggiato": {
+    "all_unowned": 26,
+    "all_owned": 2,
+    "mixed": 7,
+    "no_stroke": 1
+   },
+   "articulation": {
+    "no_stroke": 2
+   },
+   "beam": {
+    "mixed": 1,
+    "all_unowned": 8,
+    "no_stroke": 5
+   },
+   "clef": {
+    "mixed": 1
+   },
+   "dot": {
+    "all_owned": 2,
+    "no_stroke": 1,
+    "all_unowned": 1
+   },
+   "dynamic": {
+    "all_unowned": 1,
+    "mixed": 1
+   },
+   "ledger": {
+    "no_stroke": 207,
+    "all_unowned": 9,
+    "all_owned": 17,
+    "mixed": 2
+   },
+   "notehead": {
+    "all_unowned": 11,
+    "no_stroke": 2,
+    "mixed": 6,
+    "all_owned": 1
+   },
+   "rest": {
+    "all_owned": 12,
+    "all_unowned": 4,
+    "mixed": 2
+   },
+   "stem/flag": {
+    "all_owned": 1,
+    "all_unowned": 4
+   },
+   "structural": {
+    "all_unowned": 1
+   },
+   "time_sig_digit": {
+    "all_owned": 1,
+    "no_stroke": 1
+   }
+  },
+  "lost_new": {
+   "n": 395,
+   "by_family": {
+    "arpeggiato": 55,
+    "accidental": 11,
+    "ledger": 215,
+    "arc": 46,
+    "beam": 23,
+    "rest": 11,
+    "notehead": 21,
+    "stem/flag": 3,
+    "dot": 2,
+    "ornament": 1,
+    "time_sig_digit": 2,
+    "dynamic": 4,
+    "articulation": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 20,
+    "0.25-0.30": 171,
+    "0.30-0.40": 149,
+    "0.40-0.50": 50,
+    "0.70+": 3,
+    "<0.25": 2
+   },
+   "median_conf": 0.311
+  },
+  "arm_all_conf_median": 0.493,
+  "gained_new_share_below_0.40": 0.858,
+  "shuffle_share_below_0.40": {
+   "mean": 0.548,
+   "p5": 0.508,
+   "p95": 0.585,
+   "max": 0.626,
+   "real": 0.858,
+   "n_ge_real": 0
+  },
+  "pair_dconf": {
+   "n": 3814,
+   "mean": -0.0055,
+   "sd": 0.0951,
+   "p5": -0.167,
+   "p95": 0.142,
+   "share_abs_lt_005": 0.618
+  }
+ },
+ "litolff.xp2": {
+  "n_base": 4831,
+  "n_arm": 4751,
+  "arm_vs_base": {
+   "same": 3857,
+   "new": 569,
+   "relabel": 246,
+   "inside": 79
+  },
+  "base_vs_arm": {
+   "same": 3884,
+   "new": 593,
+   "relabel": 266,
+   "inside": 88
+  },
+  "control_displaced": {
+   "new": 3130,
+   "same": 1241,
+   "inside": 209,
+   "relabel": 171
+  },
+  "gained_new": {
+   "n": 529,
+   "by_family": {
+    "notehead": 25,
+    "ledger": 267,
+    "beam": 35,
+    "arpeggiato": 70,
+    "accidental": 26,
+    "arc": 69,
+    "rest": 16,
+    "clef": 6,
+    "dot": 3,
+    "structural": 2,
+    "stem/flag": 4,
+    "articulation": 4,
+    "time_sig_digit": 1,
+    "ornament": 1
+   },
+   "by_conf": {
+    "0.40-0.50": 67,
+    "0.25-0.30": 205,
+    "0.30-0.40": 204,
+    "0.50-0.70": 39,
+    "0.70+": 9,
+    "<0.25": 5
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 8,
+     "0.25-0.30": 4,
+     "0.40-0.50": 7,
+     "0.30-0.40": 6,
+     "0.70+": 1
+    },
+    "arc": {
+     "0.25-0.30": 31,
+     "0.30-0.40": 20,
+     "0.50-0.70": 5,
+     "0.40-0.50": 9,
+     "0.70+": 4
+    },
+    "arpeggiato": {
+     "0.30-0.40": 26,
+     "0.50-0.70": 10,
+     "0.25-0.30": 20,
+     "0.40-0.50": 13,
+     "0.70+": 1
+    },
+    "articulation": {
+     "0.30-0.40": 1,
+     "0.25-0.30": 1,
+     "0.40-0.50": 2
+    },
+    "beam": {
+     "0.25-0.30": 6,
+     "0.30-0.40": 19,
+     "0.40-0.50": 7,
+     "0.50-0.70": 3
+    },
+    "clef": {
+     "0.70+": 3,
+     "0.40-0.50": 1,
+     "0.50-0.70": 1,
+     "0.30-0.40": 1
+    },
+    "dot": {
+     "0.30-0.40": 3
+    },
+    "ledger": {
+     "0.40-0.50": 20,
+     "0.25-0.30": 128,
+     "0.30-0.40": 113,
+     "0.50-0.70": 6
+    },
+    "notehead": {
+     "0.40-0.50": 5,
+     "0.25-0.30": 6,
+     "0.30-0.40": 7,
+     "0.50-0.70": 2,
+     "<0.25": 5
+    },
+    "ornament": {
+     "0.25-0.30": 1
+    },
+    "rest": {
+     "0.25-0.30": 3,
+     "0.50-0.70": 4,
+     "0.30-0.40": 6,
+     "0.40-0.50": 3
+    },
+    "stem/flag": {
+     "0.25-0.30": 3,
+     "0.30-0.40": 1
+    },
+    "structural": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1
+    },
+    "time_sig_digit": {
+     "0.25-0.30": 1
+    }
+   },
+   "by_reader": {
+    "detector": 524,
+    "yolo_rescue_lowconf": 1,
+    "yolo_rescue_stem_head": 4
+   },
+   "median_conf": 0.317
+  },
+  "gained_relabel": {
+   "n": 246,
+   "by_family": {
+    "accidental": 21,
+    "notehead": 126,
+    "rest": 15,
+    "arc": 31,
+    "clef": 6,
+    "time_sig_digit": 3,
+    "stem/flag": 4,
+    "ledger": 12,
+    "arpeggiato": 5,
+    "dot": 5,
+    "dynamic": 2,
+    "beam": 11,
+    "ornament": 1,
+    "structural": 1,
+    "articulation": 2,
+    "fermata": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 37,
+    "0.25-0.30": 49,
+    "0.30-0.40": 74,
+    "0.40-0.50": 43,
+    "0.70+": 11,
+    "<0.25": 32
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 6,
+     "0.30-0.40": 5,
+     "0.25-0.30": 4,
+     "0.40-0.50": 6
+    },
+    "arc": {
+     "0.30-0.40": 10,
+     "0.25-0.30": 7,
+     "0.40-0.50": 2,
+     "0.50-0.70": 5,
+     "0.70+": 7
+    },
+    "arpeggiato": {
+     "0.40-0.50": 2,
+     "0.30-0.40": 2,
+     "0.70+": 1
+    },
+    "articulation": {
+     "0.40-0.50": 1,
+     "0.70+": 1
+    },
+    "beam": {
+     "0.70+": 1,
+     "0.50-0.70": 3,
+     "0.40-0.50": 2,
+     "0.30-0.40": 3,
+     "0.25-0.30": 2
+    },
+    "clef": {
+     "0.30-0.40": 1,
+     "0.40-0.50": 3,
+     "0.25-0.30": 1,
+     "0.50-0.70": 1
+    },
+    "dot": {
+     "0.30-0.40": 1,
+     "0.25-0.30": 2,
+     "0.50-0.70": 1,
+     "0.40-0.50": 1
+    },
+    "dynamic": {
+     "0.25-0.30": 1,
+     "0.40-0.50": 1
+    },
+    "fermata": {
+     "0.25-0.30": 1
+    },
+    "ledger": {
+     "0.25-0.30": 5,
+     "0.30-0.40": 5,
+     "0.40-0.50": 2
+    },
+    "notehead": {
+     "0.25-0.30": 21,
+     "0.30-0.40": 35,
+     "0.40-0.50": 20,
+     "0.70+": 1,
+     "0.50-0.70": 17,
+     "<0.25": 32
+    },
+    "ornament": {
+     "0.25-0.30": 1
+    },
+    "rest": {
+     "0.30-0.40": 8,
+     "0.25-0.30": 3,
+     "0.40-0.50": 3,
+     "0.50-0.70": 1
+    },
+    "stem/flag": {
+     "0.30-0.40": 2,
+     "0.25-0.30": 1,
+     "0.50-0.70": 1
+    },
+    "structural": {
+     "0.30-0.40": 1
+    },
+    "time_sig_digit": {
+     "0.50-0.70": 2,
+     "0.30-0.40": 1
+    }
+   },
+   "by_reader": {
+    "detector": 210,
+    "yolo_rescue_lowconf": 8,
+    "yolo_detector_view": 4,
+    "yolo_rescue_stem_head": 24
+   },
+   "median_conf": 0.351
+  },
+  "gained_inside": {
+   "n": 79,
+   "by_family": {
+    "dot": 5,
+    "accidental": 3,
+    "ledger": 65,
+    "notehead": 4,
+    "stem/flag": 1,
+    "beam": 1
+   },
+   "by_conf": {
+    "0.25-0.30": 32,
+    "0.30-0.40": 29,
+    "0.50-0.70": 6,
+    "0.40-0.50": 12
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.30-0.40": 2,
+     "0.40-0.50": 1
+    },
+    "beam": {
+     "0.25-0.30": 1
+    },
+    "dot": {
+     "0.25-0.30": 1,
+     "0.40-0.50": 3,
+     "0.30-0.40": 1
+    },
+    "ledger": {
+     "0.25-0.30": 28,
+     "0.30-0.40": 25,
+     "0.50-0.70": 4,
+     "0.40-0.50": 8
+    },
+    "notehead": {
+     "0.30-0.40": 1,
+     "0.50-0.70": 2,
+     "0.25-0.30": 1
+    },
+    "stem/flag": {
+     "0.25-0.30": 1
+    }
+   },
+   "by_reader": {
+    "detector": 79
+   },
+   "median_conf": 0.328
+  },
+  "gained_new_ink": {
+   "all_owned": 82,
+   "all_unowned": 137,
+   "mixed": 30,
+   "no_stroke": 280
+  },
+  "gained_new_ink_by_family": {
+   "accidental": {
+    "all_owned": 11,
+    "all_unowned": 10,
+    "no_stroke": 1,
+    "mixed": 4
+   },
+   "arc": {
+    "no_stroke": 39,
+    "all_unowned": 14,
+    "all_owned": 12,
+    "mixed": 4
+   },
+   "arpeggiato": {
+    "all_unowned": 51,
+    "all_owned": 13,
+    "mixed": 5,
+    "no_stroke": 1
+   },
+   "articulation": {
+    "no_stroke": 4
+   },
+   "beam": {
+    "mixed": 2,
+    "no_stroke": 17,
+    "all_unowned": 15,
+    "all_owned": 1
+   },
+   "clef": {
+    "mixed": 5,
+    "all_unowned": 1
+   },
+   "dot": {
+    "all_owned": 2,
+    "no_stroke": 1
+   },
+   "ledger": {
+    "all_unowned": 24,
+    "no_stroke": 212,
+    "all_owned": 26,
+    "mixed": 5
+   },
+   "notehead": {
+    "all_owned": 7,
+    "all_unowned": 11,
+    "no_stroke": 3,
+    "mixed": 4
+   },
+   "ornament": {
+    "all_unowned": 1
+   },
+   "rest": {
+    "all_owned": 10,
+    "mixed": 1,
+    "all_unowned": 5
+   },
+   "stem/flag": {
+    "all_unowned": 4
+   },
+   "structural": {
+    "no_stroke": 1,
+    "all_unowned": 1
+   },
+   "time_sig_digit": {
+    "no_stroke": 1
+   }
+  },
+  "lost_new": {
+   "n": 575,
+   "by_family": {
+    "rest": 17,
+    "arpeggiato": 68,
+    "ledger": 358,
+    "dynamic": 6,
+    "arc": 46,
+    "notehead": 25,
+    "accidental": 18,
+    "stem/flag": 6,
+    "beam": 19,
+    "clef": 5,
+    "dot": 2,
+    "time_sig_digit": 4,
+    "articulation": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 35,
+    "0.30-0.40": 213,
+    "0.25-0.30": 225,
+    "0.40-0.50": 93,
+    "<0.25": 3,
+    "0.70+": 6
+   },
+   "median_conf": 0.322
+  },
+  "arm_all_conf_median": 0.502,
+  "gained_new_share_below_0.40": 0.783,
+  "shuffle_share_below_0.40": {
+   "mean": 0.527,
+   "p5": 0.497,
+   "p95": 0.56,
+   "max": 0.586,
+   "real": 0.783,
+   "n_ge_real": 0
+  },
+  "pair_dconf": {
+   "n": 3522,
+   "mean": -0.0068,
+   "sd": 0.111,
+   "p5": -0.186,
+   "p95": 0.17,
+   "share_abs_lt_005": 0.544
+  }
+ },
+ "brahms.xp1": {
+  "n_base": 4031,
+  "n_arm": 4060,
+  "arm_vs_base": {
+   "same": 3507,
+   "relabel": 163,
+   "new": 304,
+   "inside": 86
+  },
+  "base_vs_arm": {
+   "same": 3544,
+   "new": 286,
+   "inside": 68,
+   "relabel": 133
+  },
+  "control_displaced": {
+   "same": 1391,
+   "new": 1965,
+   "inside": 411,
+   "relabel": 293
+  },
+  "gained_new": {
+   "n": 293,
+   "by_family": {
+    "ledger": 32,
+    "rest": 22,
+    "notehead": 122,
+    "clef": 2,
+    "accidental": 13,
+    "arc": 38,
+    "articulation": 4,
+    "beam": 22,
+    "arpeggiato": 21,
+    "time_sig_digit": 8,
+    "dynamic": 5,
+    "ornament": 2,
+    "dot": 2
+   },
+   "by_conf": {
+    "0.25-0.30": 102,
+    "0.50-0.70": 30,
+    "0.40-0.50": 47,
+    "0.30-0.40": 110,
+    "0.70+": 4
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.40-0.50": 5,
+     "0.30-0.40": 3,
+     "0.25-0.30": 4,
+     "0.70+": 1
+    },
+    "arc": {
+     "0.30-0.40": 21,
+     "0.25-0.30": 15,
+     "0.50-0.70": 1,
+     "0.40-0.50": 1
+    },
+    "arpeggiato": {
+     "0.30-0.40": 9,
+     "0.25-0.30": 8,
+     "0.40-0.50": 4
+    },
+    "articulation": {
+     "0.30-0.40": 2,
+     "0.25-0.30": 2
+    },
+    "beam": {
+     "0.25-0.30": 10,
+     "0.30-0.40": 11,
+     "0.40-0.50": 1
+    },
+    "clef": {
+     "0.70+": 2
+    },
+    "dot": {
+     "0.40-0.50": 1,
+     "0.30-0.40": 1
+    },
+    "dynamic": {
+     "0.40-0.50": 1,
+     "0.25-0.30": 2,
+     "0.30-0.40": 2
+    },
+    "ledger": {
+     "0.25-0.30": 21,
+     "0.30-0.40": 11
+    },
+    "notehead": {
+     "0.50-0.70": 25,
+     "0.40-0.50": 28,
+     "0.30-0.40": 39,
+     "0.25-0.30": 29,
+     "0.70+": 1
+    },
+    "ornament": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1
+    },
+    "rest": {
+     "0.50-0.70": 4,
+     "0.30-0.40": 6,
+     "0.25-0.30": 8,
+     "0.40-0.50": 4
+    },
+    "time_sig_digit": {
+     "0.25-0.30": 2,
+     "0.30-0.40": 4,
+     "0.40-0.50": 2
+    }
+   },
+   "by_reader": {
+    "detector": 293
+   },
+   "median_conf": 0.323
+  },
+  "gained_relabel": {
+   "n": 162,
+   "by_family": {
+    "accidental": 28,
+    "dot": 3,
+    "notehead": 32,
+    "stem/flag": 6,
+    "beam": 16,
+    "ledger": 9,
+    "arc": 22,
+    "arpeggiato": 19,
+    "dynamic": 15,
+    "articulation": 2,
+    "ornament": 1,
+    "rest": 8,
+    "time_sig_digit": 1
+   },
+   "by_conf": {
+    "0.40-0.50": 24,
+    "0.25-0.30": 52,
+    "0.30-0.40": 64,
+    "0.50-0.70": 16,
+    "0.70+": 4,
+    "<0.25": 2
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.40-0.50": 5,
+     "0.25-0.30": 9,
+     "0.30-0.40": 10,
+     "0.50-0.70": 3,
+     "0.70+": 1
+    },
+    "arc": {
+     "0.30-0.40": 8,
+     "0.25-0.30": 7,
+     "0.40-0.50": 3,
+     "0.50-0.70": 3,
+     "0.70+": 1
+    },
+    "arpeggiato": {
+     "0.25-0.30": 8,
+     "0.30-0.40": 7,
+     "0.40-0.50": 4
+    },
+    "articulation": {
+     "0.30-0.40": 2
+    },
+    "beam": {
+     "0.50-0.70": 1,
+     "0.30-0.40": 9,
+     "0.70+": 1,
+     "0.25-0.30": 5
+    },
+    "dot": {
+     "0.25-0.30": 1,
+     "0.50-0.70": 1,
+     "0.40-0.50": 1
+    },
+    "dynamic": {
+     "0.30-0.40": 6,
+     "0.25-0.30": 3,
+     "0.40-0.50": 4,
+     "0.50-0.70": 1,
+     "0.70+": 1
+    },
+    "ledger": {
+     "0.30-0.40": 4,
+     "0.25-0.30": 5
+    },
+    "notehead": {
+     "0.30-0.40": 11,
+     "0.25-0.30": 10,
+     "0.50-0.70": 5,
+     "0.40-0.50": 4,
+     "<0.25": 2
+    },
+    "ornament": {
+     "0.25-0.30": 1
+    },
+    "rest": {
+     "0.30-0.40": 4,
+     "0.25-0.30": 2,
+     "0.40-0.50": 1,
+     "0.50-0.70": 1
+    },
+    "stem/flag": {
+     "0.30-0.40": 2,
+     "0.25-0.30": 1,
+     "0.40-0.50": 2,
+     "0.50-0.70": 1
+    },
+    "time_sig_digit": {
+     "0.30-0.40": 1
+    }
+   },
+   "by_reader": {
+    "detector": 159,
+    "yolo_detector_view": 1,
+    "yolo_rescue_stem_head": 2
+   },
+   "median_conf": 0.332
+  },
+  "gained_inside": {
+   "n": 86,
+   "by_family": {
+    "ledger": 17,
+    "notehead": 44,
+    "accidental": 2,
+    "rest": 6,
+    "stem/flag": 1,
+    "structural": 1,
+    "time_sig_digit": 7,
+    "arpeggiato": 4,
+    "beam": 3,
+    "arc": 1
+   },
+   "by_conf": {
+    "0.25-0.30": 39,
+    "0.30-0.40": 22,
+    "0.50-0.70": 13,
+    "0.40-0.50": 10,
+    "0.70+": 1,
+    "<0.25": 1
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.25-0.30": 1,
+     "0.40-0.50": 1
+    },
+    "arc": {
+     "0.25-0.30": 1
+    },
+    "arpeggiato": {
+     "0.25-0.30": 2,
+     "0.30-0.40": 1,
+     "0.40-0.50": 1
+    },
+    "beam": {
+     "0.50-0.70": 1,
+     "0.25-0.30": 1,
+     "0.40-0.50": 1
+    },
+    "ledger": {
+     "0.25-0.30": 12,
+     "0.30-0.40": 5
+    },
+    "notehead": {
+     "0.30-0.40": 12,
+     "0.50-0.70": 12,
+     "0.25-0.30": 13,
+     "0.40-0.50": 6,
+     "<0.25": 1
+    },
+    "rest": {
+     "0.25-0.30": 3,
+     "0.30-0.40": 3
+    },
+    "stem/flag": {
+     "0.25-0.30": 1
+    },
+    "structural": {
+     "0.25-0.30": 1
+    },
+    "time_sig_digit": {
+     "0.70+": 1,
+     "0.30-0.40": 1,
+     "0.25-0.30": 4,
+     "0.40-0.50": 1
+    }
+   },
+   "by_reader": {
+    "detector": 85,
+    "yolo_rescue_stem_head": 1
+   },
+   "median_conf": 0.308
+  },
+  "gained_new_ink": {
+   "no_stroke": 177,
+   "all_unowned": 64,
+   "all_owned": 30,
+   "mixed": 22
+  },
+  "gained_new_ink_by_family": {
+   "accidental": {
+    "mixed": 8,
+    "all_unowned": 4,
+    "all_owned": 1
+   },
+   "arc": {
+    "all_unowned": 11,
+    "mixed": 7,
+    "no_stroke": 12,
+    "all_owned": 8
+   },
+   "arpeggiato": {
+    "all_unowned": 16,
+    "all_owned": 5
+   },
+   "articulation": {
+    "all_unowned": 1,
+    "no_stroke": 1,
+    "all_owned": 1,
+    "mixed": 1
+   },
+   "beam": {
+    "all_unowned": 10,
+    "mixed": 3,
+    "no_stroke": 8,
+    "all_owned": 1
+   },
+   "clef": {
+    "mixed": 2
+   },
+   "dot": {
+    "all_unowned": 2
+   },
+   "dynamic": {
+    "all_owned": 2,
+    "all_unowned": 3
+   },
+   "ledger": {
+    "no_stroke": 26,
+    "all_owned": 2,
+    "all_unowned": 4
+   },
+   "notehead": {
+    "no_stroke": 112,
+    "all_owned": 6,
+    "mixed": 1,
+    "all_unowned": 3
+   },
+   "ornament": {
+    "all_owned": 2
+   },
+   "rest": {
+    "all_unowned": 10,
+    "no_stroke": 10,
+    "all_owned": 2
+   },
+   "time_sig_digit": {
+    "no_stroke": 8
+   }
+  },
+  "lost_new": {
+   "n": 273,
+   "by_family": {
+    "arpeggiato": 27,
+    "ledger": 19,
+    "notehead": 104,
+    "accidental": 6,
+    "arc": 46,
+    "beam": 19,
+    "rest": 18,
+    "time_sig_digit": 22,
+    "dynamic": 4,
+    "clef": 4,
+    "dot": 2,
+    "ornament": 1,
+    "stem/flag": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 27,
+    "0.30-0.40": 88,
+    "0.25-0.30": 104,
+    "0.40-0.50": 51,
+    "0.70+": 3
+   },
+   "median_conf": 0.331
+  },
+  "arm_all_conf_median": 0.564,
+  "gained_new_share_below_0.40": 0.724,
+  "shuffle_share_below_0.40": {
+   "mean": 0.32,
+   "p5": 0.28,
+   "p95": 0.362,
+   "max": 0.389,
+   "real": 0.724,
+   "n_ge_real": 0
+  },
+  "pair_dconf": {
+   "n": 3420,
+   "mean": -0.0046,
+   "sd": 0.0992,
+   "p5": -0.17,
+   "p95": 0.145,
+   "share_abs_lt_005": 0.637
+  }
+ },
+ "brahms.xm1": {
+  "n_base": 4031,
+  "n_arm": 4053,
+  "arm_vs_base": {
+   "same": 3596,
+   "inside": 65,
+   "relabel": 144,
+   "new": 248
+  },
+  "base_vs_arm": {
+   "same": 3603,
+   "relabel": 132,
+   "inside": 51,
+   "new": 245
+  },
+  "control_displaced": {
+   "same": 1425,
+   "new": 1940,
+   "inside": 397,
+   "relabel": 291
+  },
+  "gained_new": {
+   "n": 237,
+   "by_family": {
+    "arpeggiato": 19,
+    "ledger": 28,
+    "time_sig_digit": 27,
+    "notehead": 75,
+    "accidental": 12,
+    "arc": 28,
+    "rest": 20,
+    "articulation": 2,
+    "beam": 14,
+    "stem/flag": 3,
+    "dynamic": 6,
+    "ornament": 1,
+    "dot": 2
+   },
+   "by_conf": {
+    "0.30-0.40": 101,
+    "0.25-0.30": 77,
+    "0.50-0.70": 20,
+    "0.40-0.50": 37,
+    "0.70+": 1,
+    "<0.25": 1
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.30-0.40": 4,
+     "0.40-0.50": 4,
+     "0.25-0.30": 3,
+     "0.50-0.70": 1
+    },
+    "arc": {
+     "0.25-0.30": 12,
+     "0.30-0.40": 13,
+     "0.40-0.50": 3
+    },
+    "arpeggiato": {
+     "0.30-0.40": 13,
+     "0.25-0.30": 3,
+     "0.40-0.50": 3
+    },
+    "articulation": {
+     "0.30-0.40": 1,
+     "0.25-0.30": 1
+    },
+    "beam": {
+     "0.30-0.40": 9,
+     "0.25-0.30": 5
+    },
+    "dot": {
+     "0.30-0.40": 2
+    },
+    "dynamic": {
+     "0.25-0.30": 4,
+     "0.30-0.40": 2
+    },
+    "ledger": {
+     "0.30-0.40": 9,
+     "0.25-0.30": 19
+    },
+    "notehead": {
+     "0.30-0.40": 29,
+     "0.50-0.70": 9,
+     "0.40-0.50": 16,
+     "0.25-0.30": 19,
+     "0.70+": 1,
+     "<0.25": 1
+    },
+    "ornament": {
+     "0.25-0.30": 1
+    },
+    "rest": {
+     "0.25-0.30": 4,
+     "0.40-0.50": 6,
+     "0.50-0.70": 4,
+     "0.30-0.40": 6
+    },
+    "stem/flag": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1,
+     "0.40-0.50": 1
+    },
+    "time_sig_digit": {
+     "0.30-0.40": 12,
+     "0.50-0.70": 6,
+     "0.25-0.30": 5,
+     "0.40-0.50": 4
+    }
+   },
+   "by_reader": {
+    "detector": 236,
+    "yolo_rescue_stem_head": 1
+   },
+   "median_conf": 0.329
+  },
+  "gained_relabel": {
+   "n": 142,
+   "by_family": {
+    "ledger": 9,
+    "accidental": 22,
+    "beam": 19,
+    "notehead": 26,
+    "arc": 22,
+    "arpeggiato": 10,
+    "dynamic": 11,
+    "rest": 11,
+    "stem/flag": 3,
+    "articulation": 2,
+    "clef": 1,
+    "dot": 2,
+    "ornament": 2,
+    "time_sig_digit": 1,
+    "structural": 1
+   },
+   "by_conf": {
+    "0.40-0.50": 25,
+    "0.25-0.30": 43,
+    "0.30-0.40": 49,
+    "0.50-0.70": 18,
+    "0.70+": 6,
+    "<0.25": 1
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.25-0.30": 6,
+     "0.30-0.40": 7,
+     "0.50-0.70": 3,
+     "0.70+": 1,
+     "0.40-0.50": 5
+    },
+    "arc": {
+     "0.50-0.70": 3,
+     "0.30-0.40": 8,
+     "0.25-0.30": 5,
+     "0.40-0.50": 4,
+     "0.70+": 2
+    },
+    "arpeggiato": {
+     "0.40-0.50": 2,
+     "0.30-0.40": 4,
+     "0.25-0.30": 2,
+     "0.50-0.70": 2
+    },
+    "articulation": {
+     "0.30-0.40": 2
+    },
+    "beam": {
+     "0.25-0.30": 7,
+     "0.30-0.40": 8,
+     "0.40-0.50": 3,
+     "0.50-0.70": 1
+    },
+    "clef": {
+     "0.25-0.30": 1
+    },
+    "dot": {
+     "0.50-0.70": 2
+    },
+    "dynamic": {
+     "0.50-0.70": 2,
+     "0.25-0.30": 4,
+     "0.30-0.40": 3,
+     "0.40-0.50": 2
+    },
+    "ledger": {
+     "0.40-0.50": 1,
+     "0.25-0.30": 4,
+     "0.30-0.40": 4
+    },
+    "notehead": {
+     "0.40-0.50": 2,
+     "0.25-0.30": 6,
+     "0.30-0.40": 10,
+     "0.50-0.70": 4,
+     "0.70+": 3,
+     "<0.25": 1
+    },
+    "ornament": {
+     "0.40-0.50": 1,
+     "0.25-0.30": 1
+    },
+    "rest": {
+     "0.25-0.30": 5,
+     "0.40-0.50": 3,
+     "0.30-0.40": 3
+    },
+    "stem/flag": {
+     "0.25-0.30": 1,
+     "0.50-0.70": 1,
+     "0.40-0.50": 1
+    },
+    "structural": {
+     "0.40-0.50": 1
+    },
+    "time_sig_digit": {
+     "0.25-0.30": 1
+    }
+   },
+   "by_reader": {
+    "detector": 139,
+    "yolo_detector_view": 2,
+    "yolo_rescue_stem_head": 1
+   },
+   "median_conf": 0.354
+  },
+  "gained_inside": {
+   "n": 65,
+   "by_family": {
+    "ledger": 20,
+    "notehead": 21,
+    "accidental": 1,
+    "arc": 2,
+    "rest": 4,
+    "beam": 4,
+    "time_sig_digit": 9,
+    "arpeggiato": 3,
+    "articulation": 1
+   },
+   "by_conf": {
+    "0.40-0.50": 4,
+    "0.25-0.30": 22,
+    "0.50-0.70": 8,
+    "0.30-0.40": 28,
+    "0.70+": 1,
+    "<0.25": 2
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.25-0.30": 1
+    },
+    "arc": {
+     "0.25-0.30": 1,
+     "0.30-0.40": 1
+    },
+    "arpeggiato": {
+     "0.30-0.40": 2,
+     "0.50-0.70": 1
+    },
+    "articulation": {
+     "0.25-0.30": 1
+    },
+    "beam": {
+     "0.25-0.30": 2,
+     "0.40-0.50": 1,
+     "0.30-0.40": 1
+    },
+    "ledger": {
+     "0.40-0.50": 1,
+     "0.25-0.30": 8,
+     "0.30-0.40": 11
+    },
+    "notehead": {
+     "0.50-0.70": 5,
+     "0.30-0.40": 8,
+     "0.25-0.30": 5,
+     "0.40-0.50": 1,
+     "<0.25": 2
+    },
+    "rest": {
+     "0.30-0.40": 2,
+     "0.25-0.30": 2
+    },
+    "time_sig_digit": {
+     "0.40-0.50": 1,
+     "0.30-0.40": 3,
+     "0.70+": 1,
+     "0.50-0.70": 2,
+     "0.25-0.30": 2
+    }
+   },
+   "by_reader": {
+    "detector": 62,
+    "yolo_detector_view": 1,
+    "yolo_rescue_stem_head": 2
+   },
+   "median_conf": 0.314
+  },
+  "gained_new_ink": {
+   "all_unowned": 46,
+   "all_owned": 30,
+   "mixed": 17,
+   "no_stroke": 144
+  },
+  "gained_new_ink_by_family": {
+   "accidental": {
+    "all_owned": 3,
+    "mixed": 5,
+    "no_stroke": 4
+   },
+   "arc": {
+    "all_owned": 3,
+    "all_unowned": 9,
+    "mixed": 6,
+    "no_stroke": 10
+   },
+   "arpeggiato": {
+    "all_unowned": 11,
+    "all_owned": 5,
+    "no_stroke": 3
+   },
+   "articulation": {
+    "all_unowned": 1,
+    "all_owned": 1
+   },
+   "beam": {
+    "all_unowned": 6,
+    "mixed": 1,
+    "no_stroke": 5,
+    "all_owned": 2
+   },
+   "dot": {
+    "all_owned": 1,
+    "all_unowned": 1
+   },
+   "dynamic": {
+    "all_owned": 5,
+    "all_unowned": 1
+   },
+   "ledger": {
+    "all_owned": 4,
+    "no_stroke": 20,
+    "all_unowned": 4
+   },
+   "notehead": {
+    "mixed": 3,
+    "no_stroke": 67,
+    "all_owned": 3,
+    "all_unowned": 2
+   },
+   "ornament": {
+    "all_owned": 1
+   },
+   "rest": {
+    "no_stroke": 9,
+    "all_unowned": 9,
+    "mixed": 1,
+    "all_owned": 1
+   },
+   "stem/flag": {
+    "all_unowned": 1,
+    "all_owned": 1,
+    "mixed": 1
+   },
+   "time_sig_digit": {
+    "all_unowned": 1,
+    "no_stroke": 26
+   }
+  },
+  "lost_new": {
+   "n": 240,
+   "by_family": {
+    "ledger": 19,
+    "notehead": 94,
+    "arc": 38,
+    "arpeggiato": 26,
+    "accidental": 6,
+    "stem/flag": 2,
+    "beam": 14,
+    "rest": 20,
+    "time_sig_digit": 13,
+    "dynamic": 3,
+    "articulation": 1,
+    "clef": 1,
+    "dot": 2,
+    "ornament": 1
+   },
+   "by_conf": {
+    "0.25-0.30": 95,
+    "0.40-0.50": 47,
+    "0.30-0.40": 73,
+    "0.50-0.70": 24,
+    "0.70+": 1
+   },
+   "median_conf": 0.326
+  },
+  "arm_all_conf_median": 0.564,
+  "gained_new_share_below_0.40": 0.755,
+  "shuffle_share_below_0.40": {
+   "mean": 0.356,
+   "p5": 0.308,
+   "p95": 0.401,
+   "max": 0.46,
+   "real": 0.755,
+   "n_ge_real": 0
+  },
+  "pair_dconf": {
+   "n": 3504,
+   "mean": -0.0075,
+   "sd": 0.0981,
+   "p5": -0.172,
+   "p95": 0.137,
+   "share_abs_lt_005": 0.628
+  }
+ },
+ "brahms.xp2": {
+  "n_base": 4031,
+  "n_arm": 4020,
+  "arm_vs_base": {
+   "same": 3409,
+   "relabel": 160,
+   "new": 363,
+   "inside": 88
+  },
+  "base_vs_arm": {
+   "same": 3440,
+   "relabel": 156,
+   "new": 337,
+   "inside": 98
+  },
+  "control_displaced": {
+   "same": 1346,
+   "new": 1988,
+   "inside": 404,
+   "relabel": 282
+  },
+  "gained_new": {
+   "n": 353,
+   "by_family": {
+    "notehead": 141,
+    "rest": 25,
+    "arc": 52,
+    "stem/flag": 2,
+    "ledger": 26,
+    "time_sig_digit": 16,
+    "clef": 3,
+    "accidental": 12,
+    "arpeggiato": 35,
+    "articulation": 5,
+    "beam": 21,
+    "ornament": 4,
+    "dynamic": 9,
+    "dot": 2
+   },
+   "by_conf": {
+    "0.25-0.30": 115,
+    "0.50-0.70": 41,
+    "0.40-0.50": 55,
+    "0.30-0.40": 138,
+    "0.70+": 3,
+    "<0.25": 1
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 3,
+     "0.25-0.30": 3,
+     "0.30-0.40": 4,
+     "0.40-0.50": 2
+    },
+    "arc": {
+     "0.30-0.40": 23,
+     "0.25-0.30": 24,
+     "0.40-0.50": 5
+    },
+    "arpeggiato": {
+     "0.50-0.70": 4,
+     "0.30-0.40": 18,
+     "0.25-0.30": 9,
+     "0.40-0.50": 4
+    },
+    "articulation": {
+     "0.40-0.50": 1,
+     "0.30-0.40": 3,
+     "0.25-0.30": 1
+    },
+    "beam": {
+     "0.25-0.30": 11,
+     "0.30-0.40": 10
+    },
+    "clef": {
+     "0.70+": 2,
+     "0.25-0.30": 1
+    },
+    "dot": {
+     "0.30-0.40": 2
+    },
+    "dynamic": {
+     "0.40-0.50": 4,
+     "0.25-0.30": 2,
+     "0.30-0.40": 3
+    },
+    "ledger": {
+     "0.25-0.30": 17,
+     "0.30-0.40": 7,
+     "0.40-0.50": 2
+    },
+    "notehead": {
+     "0.25-0.30": 38,
+     "0.50-0.70": 21,
+     "0.40-0.50": 30,
+     "0.30-0.40": 51,
+     "<0.25": 1
+    },
+    "ornament": {
+     "0.30-0.40": 2,
+     "0.50-0.70": 1,
+     "0.40-0.50": 1
+    },
+    "rest": {
+     "0.50-0.70": 7,
+     "0.25-0.30": 7,
+     "0.40-0.50": 6,
+     "0.30-0.40": 5
+    },
+    "stem/flag": {
+     "0.30-0.40": 2
+    },
+    "time_sig_digit": {
+     "0.30-0.40": 8,
+     "0.50-0.70": 5,
+     "0.25-0.30": 2,
+     "0.70+": 1
+    }
+   },
+   "by_reader": {
+    "detector": 352,
+    "yolo_rescue_stem_head": 1
+   },
+   "median_conf": 0.333
+  },
+  "gained_relabel": {
+   "n": 157,
+   "by_family": {
+    "accidental": 31,
+    "notehead": 25,
+    "arpeggiato": 15,
+    "dot": 5,
+    "arc": 20,
+    "beam": 18,
+    "ledger": 8,
+    "rest": 15,
+    "dynamic": 14,
+    "articulation": 2,
+    "stem/flag": 3,
+    "ornament": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 18,
+    "0.30-0.40": 50,
+    "0.25-0.30": 49,
+    "0.40-0.50": 31,
+    "0.70+": 6,
+    "<0.25": 3
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.50-0.70": 7,
+     "0.70+": 3,
+     "0.30-0.40": 4,
+     "0.40-0.50": 9,
+     "0.25-0.30": 8
+    },
+    "arc": {
+     "0.30-0.40": 9,
+     "0.40-0.50": 3,
+     "0.25-0.30": 5,
+     "0.50-0.70": 2,
+     "0.70+": 1
+    },
+    "arpeggiato": {
+     "0.25-0.30": 7,
+     "0.50-0.70": 1,
+     "0.30-0.40": 6,
+     "0.40-0.50": 1
+    },
+    "articulation": {
+     "0.25-0.30": 2
+    },
+    "beam": {
+     "0.40-0.50": 5,
+     "0.30-0.40": 6,
+     "0.25-0.30": 6,
+     "0.50-0.70": 1
+    },
+    "dot": {
+     "0.30-0.40": 5
+    },
+    "dynamic": {
+     "0.40-0.50": 2,
+     "0.25-0.30": 3,
+     "0.70+": 1,
+     "0.30-0.40": 5,
+     "0.50-0.70": 3
+    },
+    "ledger": {
+     "0.30-0.40": 4,
+     "0.25-0.30": 4
+    },
+    "notehead": {
+     "0.30-0.40": 4,
+     "0.25-0.30": 8,
+     "0.50-0.70": 4,
+     "0.40-0.50": 6,
+     "<0.25": 3
+    },
+    "ornament": {
+     "0.30-0.40": 1
+    },
+    "rest": {
+     "0.25-0.30": 6,
+     "0.30-0.40": 6,
+     "0.70+": 1,
+     "0.40-0.50": 2
+    },
+    "stem/flag": {
+     "0.40-0.50": 3
+    }
+   },
+   "by_reader": {
+    "detector": 153,
+    "yolo_detector_view": 1,
+    "yolo_rescue_stem_head": 3
+   },
+   "median_conf": 0.346
+  },
+  "gained_inside": {
+   "n": 88,
+   "by_family": {
+    "ledger": 20,
+    "accidental": 2,
+    "notehead": 49,
+    "ornament": 1,
+    "rest": 5,
+    "stem/flag": 1,
+    "time_sig_digit": 2,
+    "arpeggiato": 2,
+    "beam": 4,
+    "dot": 1,
+    "arc": 1
+   },
+   "by_conf": {
+    "0.30-0.40": 23,
+    "0.40-0.50": 18,
+    "0.50-0.70": 16,
+    "0.25-0.30": 30,
+    "0.70+": 1
+   },
+   "by_family_conf": {
+    "accidental": {
+     "0.30-0.40": 1,
+     "0.50-0.70": 1
+    },
+    "arc": {
+     "0.25-0.30": 1
+    },
+    "arpeggiato": {
+     "0.50-0.70": 1,
+     "0.25-0.30": 1
+    },
+    "beam": {
+     "0.50-0.70": 1,
+     "0.25-0.30": 2,
+     "0.30-0.40": 1
+    },
+    "dot": {
+     "0.40-0.50": 1
+    },
+    "ledger": {
+     "0.30-0.40": 7,
+     "0.25-0.30": 12,
+     "0.40-0.50": 1
+    },
+    "notehead": {
+     "0.40-0.50": 14,
+     "0.30-0.40": 11,
+     "0.50-0.70": 12,
+     "0.25-0.30": 12
+    },
+    "ornament": {
+     "0.30-0.40": 1
+    },
+    "rest": {
+     "0.25-0.30": 2,
+     "0.30-0.40": 2,
+     "0.50-0.70": 1
+    },
+    "stem/flag": {
+     "0.40-0.50": 1
+    },
+    "time_sig_digit": {
+     "0.70+": 1,
+     "0.40-0.50": 1
+    }
+   },
+   "by_reader": {
+    "detector": 88
+   },
+   "median_conf": 0.348
+  },
+  "gained_new_ink": {
+   "mixed": 36,
+   "no_stroke": 195,
+   "all_unowned": 71,
+   "all_owned": 51
+  },
+  "gained_new_ink_by_family": {
+   "accidental": {
+    "mixed": 6,
+    "all_unowned": 1,
+    "all_owned": 5
+   },
+   "arc": {
+    "all_owned": 10,
+    "all_unowned": 8,
+    "no_stroke": 20,
+    "mixed": 14
+   },
+   "arpeggiato": {
+    "all_owned": 10,
+    "all_unowned": 23,
+    "no_stroke": 1,
+    "mixed": 1
+   },
+   "articulation": {
+    "all_unowned": 2,
+    "all_owned": 2,
+    "mixed": 1
+   },
+   "beam": {
+    "all_unowned": 14,
+    "mixed": 2,
+    "no_stroke": 4,
+    "all_owned": 1
+   },
+   "clef": {
+    "mixed": 2,
+    "no_stroke": 1
+   },
+   "dot": {
+    "all_unowned": 2
+   },
+   "dynamic": {
+    "all_owned": 5,
+    "all_unowned": 4
+   },
+   "ledger": {
+    "no_stroke": 22,
+    "all_unowned": 2,
+    "all_owned": 2
+   },
+   "notehead": {
+    "mixed": 7,
+    "no_stroke": 126,
+    "all_owned": 7,
+    "all_unowned": 1
+   },
+   "ornament": {
+    "all_unowned": 1,
+    "mixed": 1,
+    "all_owned": 2
+   },
+   "rest": {
+    "no_stroke": 11,
+    "all_unowned": 10,
+    "mixed": 2,
+    "all_owned": 2
+   },
+   "stem/flag": {
+    "all_unowned": 2
+   },
+   "time_sig_digit": {
+    "no_stroke": 10,
+    "all_unowned": 1,
+    "all_owned": 5
+   }
+  },
+  "lost_new": {
+   "n": 325,
+   "by_family": {
+    "arpeggiato": 29,
+    "ledger": 35,
+    "notehead": 102,
+    "arc": 52,
+    "accidental": 14,
+    "beam": 31,
+    "rest": 22,
+    "time_sig_digit": 29,
+    "stem/flag": 2,
+    "clef": 4,
+    "dynamic": 2,
+    "dot": 2,
+    "ornament": 1
+   },
+   "by_conf": {
+    "0.50-0.70": 34,
+    "0.30-0.40": 107,
+    "0.25-0.30": 115,
+    "0.40-0.50": 66,
+    "0.70+": 3
+   },
+   "median_conf": 0.333
+  },
+  "arm_all_conf_median": 0.568,
+  "gained_new_share_below_0.40": 0.72,
+  "shuffle_share_below_0.40": {
+   "mean": 0.325,
+   "p5": 0.286,
+   "p95": 0.363,
+   "max": 0.397,
+   "real": 0.72,
+   "n_ge_real": 0
+  },
+  "pair_dconf": {
+   "n": 3324,
+   "mean": -0.0044,
+   "sd": 0.1104,
+   "p5": -0.195,
+   "p95": 0.169,
+   "share_abs_lt_005": 0.578
+  }
+ }
+}
