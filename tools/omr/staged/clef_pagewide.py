@@ -648,7 +648,7 @@ C_UPRIGHT_MIN_WIDTH_SPACES = 0.30
 
 
 def f_never_on_c_uprights_enabled() -> bool:
-    """`OMR_F_CLEF_NEVER_ON_C_UPRIGHTS` (ROADMAP 2.539), default OFF (opt-in: unset / 0 / false / no / off / empty = OFF). WHERE THE INK HAS A
+    """`OMR_F_CLEF_NEVER_ON_C_UPRIGHTS` (ROADMAP 2.539), default ON (landed 2026-12-15; unset = ON, disabled by 0 / false / no / off / empty). WHERE THE INK HAS A
     C CLEF'S UPRIGHTS IT IS NEVER AN F CLEF, WHATEVER THE DOTS SAY: an F clef is one bowl with two dots to its right and no upright; a C
     clef is two bowls joined at a bar, two thick uprights to their left, and the bowls' cusps stand where an F clef's dots would
     (`f_dot_places`). Read from its own ink in the header (`read_header_ink`), a clef with uprights is neither shape plainly: it is
@@ -656,7 +656,7 @@ def f_never_on_c_uprights_enabled() -> bool:
     NEVER a clef supplied from the part, the key or another system. CONVENTION ASSUMED (the brief's, ours): the printed shapes above.
     WHAT WOULD FALSIFY IT: a printed F clef with a full-height stroke beside it that is not a barline (a repeat sign, a heavy double bar)
     inside the header window. NOT CONFIRMED by Sean. STAGED GATHER."""
-    return os.environ.get(ENV_F_NEVER_ON_C_UPRIGHTS, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_F_NEVER_ON_C_UPRIGHTS, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def c_uprights(ink: np.ndarray, lines: Sequence[float], sp: float, x0: float, x1: float) -> Dict[str, Any]:

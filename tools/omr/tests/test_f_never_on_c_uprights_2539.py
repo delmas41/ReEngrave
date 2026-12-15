@@ -1,17 +1,18 @@
-"""ROADMAP 2.539: an F clef is never read where the ink has a C clef's uprights (flag OMR_F_CLEF_NEVER_ON_C_UPRIGHTS, default OFF).
+"""ROADMAP 2.539: an F clef is never read where the ink has a C clef's uprights (flag OMR_F_CLEF_NEVER_ON_C_UPRIGHTS, default ON).
 The real-pixel controls (14 alto clefs read as F, 19 real F clefs unchanged) are in benchmarks/alto-decided-bass-2539-2026-12/."""
 import numpy as np
 
 from tools.omr.staged import clef_pagewide as CP
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, raising=False)
-    assert CP.f_never_on_c_uprights_enabled() is False
+    assert CP.f_never_on_c_uprights_enabled() is True
     monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "1")
     assert CP.f_never_on_c_uprights_enabled() is True
-    monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")
-    assert CP.f_never_on_c_uprights_enabled() is False
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, off)
+        assert CP.f_never_on_c_uprights_enabled() is False
 
 
 def _staff(sp=20):
