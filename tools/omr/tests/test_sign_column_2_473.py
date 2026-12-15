@@ -89,9 +89,12 @@ NEVER = [
 ]
 
 
-def test_the_flag_is_off_unless_turned_on(monkeypatch):
+def test_the_flag_is_on_by_default(monkeypatch):
     monkeypatch.delenv(OW.SIGN_COLUMN_ENV, raising=False)
-    assert not OW.sign_column_enabled()
+    assert OW.sign_column_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(OW.SIGN_COLUMN_ENV, off)
+        assert not OW.sign_column_enabled()
 
 
 @pytest.mark.parametrize("tile,cell,glyph,note", JUDGED, ids=[str(j[0]) for j in JUDGED])

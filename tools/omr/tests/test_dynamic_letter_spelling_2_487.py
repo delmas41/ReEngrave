@@ -46,11 +46,12 @@ def test_never_cases():
     assert _spell([_e(990, 1005, "s"), _e(1000, 1040, "f"), _e(1042, 1070, "p")]) == "sfp"
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_on_by_default(monkeypatch):
     monkeypatch.delenv(T.DYNAMIC_LETTER_SPELLING_ENV, raising=False)
-    assert not T.dynamic_letter_spelling_enabled()
-    monkeypatch.setenv(T.DYNAMIC_LETTER_SPELLING_ENV, "1")
     assert T.dynamic_letter_spelling_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(T.DYNAMIC_LETTER_SPELLING_ENV, off)
+        assert not T.dynamic_letter_spelling_enabled()
 
 
 def test_never_when_twins_remain():

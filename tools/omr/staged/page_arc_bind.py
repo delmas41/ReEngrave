@@ -130,8 +130,8 @@ CHORD_DX_WIDTHS = 1.5
 
 
 def chord_note_own_tie_enabled() -> bool:
-    """`OMR_ARC_CHORD_NOTE_OWN_TIE` (ROADMAP 2.474), default OFF (built OFF; allow-list: 1/true/yes/on)."""
-    return _on(ENV_CHORD_NOTE_OWN_TIE)
+    """`OMR_ARC_CHORD_NOTE_OWN_TIE` (ROADMAP 2.474), default ON (landed 2026-12-14): off only for 0/false/no/off/empty."""
+    return os.environ.get(ENV_CHORD_NOTE_OWN_TIE, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def chord_at(ex: float, heads: Sequence[Dict[str, Any]], usable: Any) -> List[Dict[str, Any]]:

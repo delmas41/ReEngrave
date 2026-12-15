@@ -20,11 +20,12 @@ CAP = {"side": "above", "ends": [(2220.0, 2088.0), (2371.0, 2087.5)], "start": "
 CUP = {"side": "below", "ends": [(2224.0, 2143.0), (2332.0, 2141.5)], "start": None, "stop": None, "heads": FL, "usable": None}
 
 
-def test_flag_off_by_default(monkeypatch):
+def test_flag_on_by_default(monkeypatch):
     monkeypatch.delenv(PB.ENV_CHORD_NOTE_OWN_TIE, raising=False)
-    assert not PB.chord_note_own_tie_enabled()
-    monkeypatch.setenv(PB.ENV_CHORD_NOTE_OWN_TIE, "1")
     assert PB.chord_note_own_tie_enabled()
+    for off in ("0", "false", "no", "off", ""):
+        monkeypatch.setenv(PB.ENV_CHORD_NOTE_OWN_TIE, off)
+        assert not PB.chord_note_own_tie_enabled()
 
 
 def test_the_lower_arc_is_the_lower_notes():          # Flutes bar 46: refused OFF, bound to the lower notes ON

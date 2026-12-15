@@ -38,14 +38,14 @@ DYNAMIC_OWN_BAND_MIN_SPACES = -0.52
 DYNAMIC_ABOVE_BAND_MAX_SPACES = -3.04
 
 
-#: ROADMAP 2.487 (flag `OMR_DYNAMIC_LETTER_SPELLING`, default OFF). A printed dynamic is spelled from its letters, left to right as they stand, one letter per printed letter.
+#: ROADMAP 2.487 (flag `OMR_DYNAMIC_LETTER_SPELLING`, default ON since 2026-12-14). A printed dynamic is spelled from its letters, left to right as they stand, one letter per printed letter.
 #: Written out on its own line so the AST scan in `test_flag_default_direction.py` sees this flag's own `os.environ.get`.
 DYNAMIC_LETTER_SPELLING_ENV = "OMR_DYNAMIC_LETTER_SPELLING"
 
 
 def dynamic_letter_spelling_enabled() -> bool:
-    """Default OFF (2.487, built, not landed); only an explicit on-word enables."""
-    return os.environ.get(DYNAMIC_LETTER_SPELLING_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """Default ON (2.487, landed 2026-12-14): off only for 0/false/no/off/empty."""
+    return os.environ.get(DYNAMIC_LETTER_SPELLING_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 #: a box that two other, separate letter boxes both stand inside (by this share of their own width) is drawn over those two letters, not a third letter

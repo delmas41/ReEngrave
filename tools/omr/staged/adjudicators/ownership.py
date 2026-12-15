@@ -5128,7 +5128,7 @@ def reconcile_articulation_twins(log: R.Log) -> Dict[str, int]:
     return dict(census)
 
 
-#: ── ROADMAP 2.473, the signs of one column (flag `OMR_SIGN_COLUMN`, default OFF) ──────────────────────────
+#: ── ROADMAP 2.473, the signs of one column (flag `OMR_SIGN_COLUMN`, default ON since 2026-12-14) ──────────────────────────
 #:
 #: THE RULE, as a musician says it: before a chord or a second, signs that would collide are set side by side; every
 #: sign still belongs to the note at ITS OWN height, and reaches it across the signs set between them. One note takes one
@@ -5154,8 +5154,8 @@ COLUMN_BOX_MAX_FRAC = 1.5
 
 
 def sign_column_enabled() -> bool:
-    """`OMR_SIGN_COLUMN` (ROADMAP 2.473), default OFF; only 1/true/yes/on enables."""
-    return os.environ.get(SIGN_COLUMN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SIGN_COLUMN` (ROADMAP 2.473), default ON (landed 2026-12-14): off only for 0/false/no/off/empty."""
+    return os.environ.get(SIGN_COLUMN_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def _column_signs(ev: Evidence, cell: Any, me: str) -> List[Dict[str, Any]]:
@@ -7059,7 +7059,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     peers =[dict(ends=dt.get("core_ends") or dt.get("ends"), staff=dt.get("staff") or [0, 0]) for dt in details]          # the ink's own ends, as the binder uses
     out: List[Dict[str, Any]] = []
     used: List[str] = []
-    twin_on = PB.chord_note_own_tie_enabled()          # ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`, default OFF)
+    twin_on = PB.chord_note_own_tie_enabled()          # ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`, default ON since 2026-12-14)
     twin_ctx: Dict[int, Dict[str, Any]] = {}
     for r, dt0 in no_ink:
         out.append({"ordinal": dt0.get("ordinal"), "row": r.id, "status": PB.ABSTAINED, "witnesses": [], "why": "no_stretch_of_ink"})
