@@ -8682,6 +8682,68 @@ def _bar_corroboration_margin(ev: Evidence, candidate: dict) -> Optional[float]:
     return sum(t.weight for t in terms)
 
 
+#: ROADMAP 2.528. How far apart, in staff spaces, the cut-time signs of one system's staves may stand and still be ONE sign at ONE place:
+#: one staff space. Mozart 40 / Baerenreiter's nine stand within 0.2 spaces of each other (4.3 px of 21.75; the template match steps in
+#: 0.15-space strides). Read off ONE plate, so it only NARROWS where the staves are asked to agree and never decides a meter (the rule
+#: also needs a majority of the staves and a staff that cleared the template reader's own floor).
+CUT_SIGN_PLACE_SPACES = 1.0
+
+
+def _cut_sign_at_one_place(ev: Evidence, template_rows, total) -> Optional[Ruling]:
+    """ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON). A movement OPENS with its meter, printed on every staff at one place; where
+    the staves show the same cut-time sign at that place the system reads cut time, though the template reader's floor lost most of them.
+
+    Said as a musician would: *a cut-time sign is a C with a stroke through it; if more than half the staves of the movement's first
+    system show that stroke at one place, and none shows a plain C or a different meter there, and the bars do not argue, the
+    movement is in cut time -- 2/2, from the sign, never from the bars.*
+
+    THE NEVERS. Never a meter from one staff (a majority of the system's staves, `METER_COVERAGE_FLOOR`); never from the staves'
+    near-misses alone (at least one staff must have CLEARED the template reader's floor and read `C|` itself); never where the page
+    disagrees with itself (one staff's ink shows a plain C at that place, or one staff reads a digit meter -- ABSTAIN naming it);
+    never past the movement's opening (later systems CARRY the read meter, `_carry_meter`; a later system's stray `C`s are not this
+    rule's to read); never the 2/2 against the 4/4 from the bar sums (`_bar_corroboration_margin` may only REFUSE it).
+
+    Returns the DECIDED ruling, an abstention that says what disagreed, or None where this rule has nothing to say (not the movement's
+    first system, no cut sign measured, too few staves, or the signs do not stand at one place) and the strict reading carries on
+    exactly as with the flag off.
+    """
+    here = ev.subject
+    spans = _movement_spans(ev)
+    if any(_movements.same_movement(spans, here, s) for s in ev.subjects(Kind.SYSTEM) if s < here):
+        return None
+    signs = ev.rows(Q.METER_CUT_SIGN, scope=Scope.SELF_AND_DESCENDANTS)
+    cut = [r for r in signs if r.value == "cut" and (r.detail or {}).get("best_is_c")]
+    if not cut or not total:
+        return None
+    if len(cut) / float(total) <= METER_COVERAGE_FLOOR:
+        return None                         # "more than half": a minority's stroke is not this rule's to read, whatever else is on the system
+    xs = sorted(float(r.detail["x_page"]) for r in cut)
+    space = sorted(float(r.detail["space_page_px"]) for r in cut)[len(cut) // 2]
+    spread = (xs[-1] - xs[0]) / space if space else None
+    if spread is None or spread > CUT_SIGN_PLACE_SPACES:
+        return None
+    centre = xs[len(xs) // 2]
+    here_detail = {"n_staves_cut": len(cut), "n_staves_on_system": total, "place_spread_spaces": round(spread, 3)}
+    # THE PAGE DISAGREES WITH ITSELF: a plain C (no stroke) at that place on any staff, or a staff that read some other meter.
+    plain = [r for r in signs if r.value == "plain" and abs(float(r.detail["x_page"]) - centre) <= CUT_SIGN_PLACE_SPACES * space]
+    others = [r for r in template_rows if (r.detail or {}).get("raw") != "C|"]
+    if plain or others:
+        return _meter_fallbacks(ev, "staves_disagree_about_the_stroke", **here_detail,
+                                plain_c_staves=[r.subject.to_key() for r in plain],
+                                other_meter_staves=[r.subject.to_key() for r in others])
+    anchors = [r for r in template_rows if (r.detail or {}).get("raw") == "C|"]
+    if not anchors:
+        return _meter_fallbacks(ev, "cut_sign_without_an_anchor", **here_detail)
+    opening = {"numerator": 2, "denominator": 2, "raw": "C|"}
+    margin = _bar_corroboration_margin(ev, {"numerator": 2, "denominator": 2})
+    if margin is not None and margin < 0:
+        return _meter_fallbacks(ev, "bars_outweigh_the_cut_sign", **here_detail, bar_margin=margin)
+    return Ruling(value=_with_segments(ev, opening), reason="voted", margin=len(cut) / float(total),
+                  used=tuple(r.id for r in cut) + tuple(r.id for r in anchors),
+                  detail=dict(here_detail, read_by="cut_sign_at_one_place", n_cleared_the_floor=len(anchors),
+                              form="from the sign: a C with a stroke is 2/2", bar_margin=margin))
+
+
 @decision(
     quantity=Q.METER,
     checkable=Checkable.MIXED,
@@ -8708,9 +8770,11 @@ def _bar_corroboration_margin(ev: Evidence, candidate: dict) -> Optional[float]:
                    # ROADMAP 2.346: the bar sum leaves out a glyph with a DECIDED refusal (`_glyph_left_the_bar`).
                    Q.REST_IS_NOT_A_REST, Q.NOTEHEAD_IS_AN_EIGHTH_REST,
                    # ROADMAP 2.356: a rest contested with another staff takes its bar out of the sum (`_rest_contested_between_staves`).
-                   Q.GLYPH_BAND_DISTANCE),
+                   Q.GLYPH_BAND_DISTANCE,
+                   # ROADMAP 2.528: the ink through each staff's best `C` (`_cut_sign_at_one_place`).
+                   Q.METER_CUT_SIGN),
     scope=Kind.SYSTEM,
-    wants=(Q.METER_GLYPH, Q.METER_TEMPLATE, Q.METER_TEMPLATE_AT_BAR,
+    wants=(Q.METER_GLYPH, Q.METER_TEMPLATE, Q.METER_TEMPLATE_AT_BAR, Q.METER_CUT_SIGN,
            Q.METER_OCR, Q.METER_OCR_AT_BAR,
            Q.DURATION, Q.DOSSIER_FACT,
            Q.SYSTEM_STAFF_COUNT, Q.METER, Q.EVENT, Q.REST,
@@ -8743,7 +8807,10 @@ def _bar_corroboration_margin(ev: Evidence, candidate: dict) -> Optional[float]:
              # this system's opening and this system's own bars did not
              # settle it either -- NARROWED, never an argmax on either
              # reader's share.
-             "template_ocr_disagree"),
+             "template_ocr_disagree",
+             # ⚠️ ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a movement's opening printed a cut-time sign and the
+             # staves do not agree about it -- ABSTENTIONS naming the disagreement (see `_cut_sign_at_one_place`).
+             "staves_disagree_about_the_stroke", "cut_sign_without_an_anchor", "bars_outweigh_the_cut_sign"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_meter(ev: Evidence) -> Ruling:
@@ -8764,6 +8831,12 @@ def adjudicate_meter(ev: Evidence) -> Ruling:
     """
     rows = ev.rows(Q.METER_TEMPLATE, scope=Scope.SELF_AND_DESCENDANTS)
     ocr = _ocr_opening_reading(ev)
+    # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a movement's opening that prints one cut-time sign on its staves.
+    n_staves_ = ev.verdict(Q.SYSTEM_STAFF_COUNT)
+    cut_sign = (_cut_sign_at_one_place(ev, rows, n_staves_.value if n_staves_ is not None and n_staves_.value else None)
+                if _tsl.meter_cut_sign_enabled() else None)
+    if cut_sign is not None:
+        return cut_sign
     if not rows:
         # ⚠️ THE CARRY IS TRIED ONLY WHERE THIS SYSTEM'S OWN EVIDENCE FAILED,
         # so it can never overturn a reading. Off by default -- see

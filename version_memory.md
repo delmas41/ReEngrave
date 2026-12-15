@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.528 LANDED, `OMR_METER_CUT_SIGN` default ON (real merge d4de050f9)
+
+Cause, in one sentence: the thin cut-time sign on Mozart 40 matches the template `C` at 0.447-0.512, so the per-staff floor of 0.50 cut through all nine staves and nothing was read. Now ON unless set to 0/false/no/off/empty; the carry gives all 44 Mozart systems `C|`. Gates: fast tier 13355 passed, 15 skipped, 6 xfailed; `staged.check` 251; `docs/data-flow.md` regenerated; one stale docstring in `gather.py` (said default OFF) corrected. NOT measured at landing: Mozart pages 2-21 are by replay only; no gather, no A/B.
+
+## 2026-12-15 -- ROADMAP 2.528 built OFF: a cut-time sign printed once is read on the movement's opening and carried (lane-2.528)
+
+`OMR_METER_CUT_SIGN` (default OFF): GATHER files `Q.METER_CUT_SIGN` per staff (plain-C match score, page place, stroke fill, read or not); ADJUDICATE `_cut_sign_at_one_place` reads 2/2 `C|` on a movement's first system where more than half the staves show the stroke at one place, one cleared the template floor, none dissents and the bars do not argue. Mozart 40 / Baerenreiter: 44 'meter?' -> 0 (1 voted + 43 carried); plates unchanged. See `benchmarks/meter-cut-sign-2528-2026-12/FINDINGS.md`.
+
 ## 2026-12-14 -- ROADMAP 2.522 landed: the bar-truth scorer counts what is printed (lane tip d85803716)
 Tooling only, `tools/omr/staged/bar_truth.py` + its tests; no flag, no pipeline byte change. A slur end at his bar and beat on a pitch he did not print now scores wrong (it hangs on the pitch error); a whole-bar rest with no glyph stamp is placed by its `cell/..` stamp instead of borrowing a neighbour's rest. The two real bars: Litolff Violin I 39 (slur end, now wrong) and Litolff Clarinets 82 (whole-bar rest, now right and blue). Scores before and after differ by those two lines only (none on Brahms). Faults 1 and 3 of the brief were already fixed on main by 2.507. Duplicate `yardstick-three-faults-2026-12/FINDINGS.md` removed (kept `bar-truth-first-loss-2026-12/FINDINGS_2522.md`). Fast tier: 13312 passed, 15 skipped, 6 xfailed; check TOTAL open=250. Landing measured nothing new.
 
