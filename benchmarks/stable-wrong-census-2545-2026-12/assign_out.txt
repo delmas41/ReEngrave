@@ -1,0 +1,102 @@
+Counter({'P': 47, 'U': 41, 'M': 10, 'S': 1}) Counter({'P': 32, 'U': 10, 'M': 6, 'S': 1})
+Counter({'G1 two players': 19, 'G2 other mark as dynamic/trill': 6, 'G4 accidental not applied': 6, 'G3 dynamic at the barline': 4, 'other tie': 3, 'slur end': 3, 'slip': 1})
+Counter({'G3 dynamic at the barline': 4, 'G2 other mark as dynamic/trill': 3, 'G4 accidental not applied': 1, 'slip': 1, 'other tie': 1, 'slur end': 1, 'G1 two players': 0})
+| 1 | bra p1 | Flute bar 9 | pitch | B5 | a rest | plain/red bar | P | 2.519/2.520 |
+| 2 | bra p1 | Flute bar 9 | rest | 0.5 | 1.0 | plain/red bar | P | 2.519/2.520 |
+| 3 | bra p1 | Flute bar 9 | extra | none | Ab6 | plain/red bar | P | 2.519/2.520 |
+| 4 | bra p1 | Flute bar 9 | extra | none | B5 | plain/red bar | P | 2.519/2.520 |
+| 5 | bra p1 | Flute bar 9 | extra | none | rest | plain/red bar | P | 2.519/2.520 |
+| 6 | bra p1 | Flute bar 11 | tie | tied | not tied | plain/red bar | P | 2.536 |
+| 7 | bra p1 | Flute bar 11 | value | 1 | 0.5 | plain/red bar | U | G1 two players |
+| 8 | bra p1 | Flute bar 13 | mark:dynamic | none | p | plain/hidden | S | slip |
+| 9 | bra p1 | Flute bar 14 | tie | tied | not tied | plain/hidden | P | 2.493 |
+| 10 | bra p1 | Oboe bar 8 | slur | none | slur bar 8 beat 0 -> bar 8 beat 2.5 | plain/hidden | P | 2.512 |
+| 11 | bra p1 | Oboe bar 8 | slur | slur bar 8 beat 0 -> bar 8 beat 4 | slur bar 8 beat 0 -> bar 8 beat 1.5 | plain/hidden | P | 2.512 |
+| 12 | bra p1 | Oboe bar 8 | slur | none | slur bar 8 beat 2.5 -> bar 8 beat 4 | plain/hidden | P | 2.512 |
+| 13 | bra p1 | Oboe bar 13 | mark:trill | none | tr | plain/hidden | U | G2 other mark as dynamic/trill |
+| 14 | bra p1 | Clarinet bar 10 | pitch | Bb4 | a rest | plain/red bar | U | G1 two players |
+| 15 | bra p1 | Clarinet bar 10 | pitch | G4 | Bb4 | plain/red bar | U | G1 two players |
+| 16 | bra p1 | Clarinet bar 10 | value | 1 | 3 | plain/red bar | U | G1 two players |
+| 17 | bra p1 | Clarinet bar 10 | extra | none | G4 | plain/red bar | U | G1 two players |
+| 18 | bra p1 | Clarinet bar 10 | slur | none | slur bar 10 beat 3.5 -> bar 11 beat 0 | plain/red bar | P | 2.512 |
+| 19 | bra p1 | Clarinet bar 10 | extra | none | G4 | plain/red bar | U | G1 two players |
+| 20 | bra p1 | Bassoon bar 12 | pitch | Ab3 | F3 | blue | U | G1 two players |
+| 21 | bra p1 | Bassoon bar 12 | pitch | Bb3 | B3 | blue | U | G1 two players |
+| 22 | bra p1 | Bassoon bar 13 | pitch | Db4 | a rest | plain/red bar | U | G1 two players |
+| 23 | bra p1 | Bassoon bar 13 | tie | not tied | tied | plain/red bar | U | G1 two players |
+| 24 | bra p1 | Bassoon bar 13 | value | 0.5 | 1 | plain/red bar | U | G1 two players |
+| 25 | bra p1 | Bassoon bar 13 | extra | none | Db4 | plain/red bar | U | G1 two players |
+| 26 | bra p1 | Bassoon bar 13 | extra | none | E3 | plain/red bar | U | G1 two players |
+| 27 | bra p1 | Bassoon bar 13 | extra | none | E4 | plain/red bar | U | G1 two players |
+| 28 | bra p1 | Bassoon bar 14 | tie | tied | not tied | plain/hidden | P | 2.493 |
+| 29 | bra p1 | Horn bar 8 | mark:dynamic | none | f | plain/red bar | U | G2 other mark as dynamic/trill |
+| 30 | bra p1 | Horn bar 8 | extra | none | rest | blue | U | G1 two players |
+| 31 | bra p1 | Horn bar 8 | rest | 1.0 | 0.5 | blue | U | G1 two players |
+| 32 | bra p1 | Horn bar 8 | extra | none | rest | blue | U | G1 two players |
+| 33 | bra p1 | Horn bar 8 | tie | not tied | tied | blue | U | G1 two players |
+| 34 | bra p1 | Horn bar 8 | extra | none | C5 | blue | U | G1 two players |
+| 35 | bra p1 | Violin bar 8 | slur | slur bar 8 beat 0.25 -> bar 8 beat 1.25 | slur bar 8 beat 0 -> bar 8 beat 1.25 | plain/red bar | U | slur end |
+| 36 | bra p1 | Violin bar 11 | mark:dynamic | none | an unnamed dynamic | blue | U | G2 other mark as dynamic/trill |
+| 37 | bra p1 | Viola bar 11 | tie | tied | not tied | plain/red bar | U | other tie |
+| 38 | bra p1 | Viola bar 11 | value | 0.5 | 1 | plain/red bar | U | other tie |
+| 39 | bra p1 | Flute bar 17 | mark:trill | none | tr | plain/hidden | U | G2 other mark as dynamic/trill |
+| 40 | bra p1 | Flute bar 18 | slur | none | slur bar 18 beat 1.5 -> bar 18 beat 2 | plain/hidden | P | 2.512 |
+| 41 | bra p1 | Flute bar 20 | mark:dynamic | none | f | plain/hidden | U | G2 other mark as dynamic/trill |
+| 42 | bra p1 | Clarinet bar 15 | mark:dynamic | none | an unnamed dynamic | blue | U | G2 other mark as dynamic/trill |
+| 43 | bra p1 | Bassoon bar 18 | slur | slur bar 18 beat 2.5 -> bar 20 beat 2.5 | slur bar 18 beat 2.5 -> bar 21 beat 0 | plain/hidden | P | 2.512 slip |
+| 44 | bra p1 | Horn bar 22 | tie | tied | not tied | plain/hidden | P | 2.493 |
+| 45 | bra p1 | Horn bar 22 | tie | tied | not tied | plain/hidden | P | 2.493 |
+| 46 | bra p1 | Violin bar 18 | slur | slur bar 18 beat 2.5 -> bar 20 beat 2.5 | slur bar 18 beat 2.5 -> bar 20 beat 2 | plain/red bar | U | slur end |
+| 47 | bra p1 | Violin bar 20 | mark:dynamic | none | p | plain/hidden | U | G3 dynamic at the barline |
+| 48 | bra p1 | Violin bar 21 | mark:dynamic | pp | p | plain/hidden | U | G3 dynamic at the barline |
+| 49 | bra p1 | Violin bar 18 | slur | none | slur bar 18 beat 1 -> bar 18 beat 1.5 | plain/hidden | P | 2.512 |
+| 50 | bra p1 | Viola bar 18 | slur | slur bar 18 beat 1 -> bar 18 beat 2 | slur bar 18 beat 1 -> bar 18 beat 1.5 | plain/hidden | P | 2.512 |
+| 51 | lit p2 | Oboes bar 18 | rest | a rest | D5+G5 | plain/red bar | P | 2.524 |
+| 52 | lit p2 | Oboes bar 18 | pitch | G5 | F5 | plain/red bar | P | 2.532 c5 slip |
+| 53 | lit p2 | Oboes bar 21 | pitch | B4 | Bb4 | plain/red bar | U | G4 accidental not applied |
+| 54 | lit p2 | Oboes bar 22 | rest | a rest | Ab5 | plain/red bar | P | 2.524 |
+| 55 | lit p2 | Oboes bar 32 | pitch | G5 | F5 | plain/hidden | P | 2.532 c5 slip |
+| 56 | lit p2 | Oboes bar 32 | pitch | G5 | F5 | plain/hidden | P | 2.532 c5 slip |
+| 57 | lit p2 | Oboes bar 32 | pitch | G5 | F5 | plain/hidden | P | 2.532 c5 slip |
+| 58 | lit p2 | Clarinets bar 18 | pitch | A3 | E4 | plain/hidden | P | 2.532 2b |
+| 59 | lit p2 | Clarinets bar 18 | pitch | C#4 | C4 | plain/hidden | U | G4 accidental not applied |
+| 60 | lit p2 | Bassoons bar 18 | mark:dynamic | p | f | plain/hidden | U | G3 dynamic at the barline |
+| 61 | lit p2 | Bassoons bar 23 | tie | tied | not tied | plain/hidden | U | other tie |
+| 62 | lit p2 | Horns bar 19 | mark:staccato | none | staccato | plain/hidden | M | 2.513 |
+| 63 | lit p2 | Timpani bar 18 | mark:dynamic | none | f | plain/hidden | U | G3 dynamic at the barline |
+| 64 | lit p2 | Timpani bar 21 | mark:fermata | none | fermata | plain/hidden | P | 2.513 |
+| 65 | lit p2 | Violin II bar 21 | pitch | B4 | Bb4 | plain/hidden | P | 2.495 |
+| 66 | lit p2 | Cello & Bass bar 18 | pitch | B2 | Bb2 | blue | U | G4 accidental not applied |
+| 67 | lit p2 | Cello & Bass bar 18 | pitch | B2 | Bb2 | blue | U | G4 accidental not applied |
+| 68 | lit p2 | Cello & Bass bar 18 | pitch | B2 | Bb2 | blue | U | G4 accidental not applied |
+| 69 | lit p2 | Flutes bar 39 | mark:dynamic | sf | f | plain/hidden | M | 2.496 (held) |
+| 70 | lit p2 | Flutes bar 42 | mark:dynamic | sf | f | plain/hidden | M | 2.496 (held) |
+| 71 | lit p2 | Flutes bar 48 | pitch | D6 | C6 | blue | M | 2.532 2b |
+| 72 | lit p2 | Flutes bar 48 | tie | tied | not tied | plain/hidden | P | 2.493 |
+| 73 | lit p2 | Oboes bar 48 | tie | tied | not tied | blue | P | 2.493 |
+| 74 | lit p2 | Clarinets bar 48 | pitch | G4 | A4 | plain/hidden | P | 2.532/2.516 |
+| 75 | lit p2 | Clarinets bar 48 | tie | tied | not tied | plain/hidden | P | 2.516 |
+| 76 | lit p2 | Bassoons bar 39 | mark:dynamic | sf | f | plain/hidden | M | 2.496 (held) |
+| 77 | lit p2 | Horns bar 48 | tie | tied | not tied | plain/red bar | P | 2.493 |
+| 78 | lit p2 | Violin I bar 42 | slur | slur bar 42 beat 0 -> bar 42 beat 0.5 | slur bar 42 beat 0 -> bar 42 beat 1 | plain/hidden | U | slur end |
+| 79 | lit p2 | Viola bar 48 | pitch | F3 | G3 | plain/hidden | P | 2.532/2.516 |
+| 80 | lit p3 | Flutes bar 49 | tie | tied | not tied | blue | M | 2.512 |
+| 81 | lit p3 | Flutes bar 54 | mark:staccato | none | staccato | plain/hidden | M | 2.513 |
+| 82 | lit p3 | Flutes bar 55 | extra | none | D6 | blue | P | 2.532 2b |
+| 83 | lit p3 | Oboes bar 50 | tie | tied | not tied | blue | M | 2.512 |
+| 84 | lit p3 | Clarinets bar 50 | pitch | G4 | A4 | plain/red bar | P | 2.532/2.516 |
+| 85 | lit p3 | Clarinets bar 52 | tie | tied | not tied | plain/red bar | M | 2.512 |
+| 86 | lit p3 | Bassoons bar 50 | pitch | D3 | Eb3 | plain/red bar | P | 2.532/2.516 |
+| 87 | lit p3 | Bassoons bar 54 | pitch | A3 | Ab3 | plain/hidden | P | 2.495 |
+| 88 | lit p3 | Bassoons bar 55 | pitch | A3 | Ab3 | plain/hidden | P | 2.495 |
+| 89 | lit p3 | Bassoons bar 56 | pitch | A3 | Ab3 | blue | U | G4 accidental not applied |
+| 90 | lit p3 | Horns bar 49 | slur | none | slur bar 49 beat 0 -> bar 50 beat 0 | plain/hidden | P | 2.512 |
+| 91 | lit p3 | Horns bar 49 | tie | tied | not tied | plain/hidden | P | 2.512 |
+| 92 | lit p3 | Horns bar 50 | slur | none | slur bar 50 beat 0 -> bar 51 beat 0 | plain/hidden | P | 2.512 |
+| 93 | lit p3 | Horns bar 62 | tie | tied | not tied | plain/hidden | P | 2.512 |
+| 94 | lit p3 | Horns bar 64 | tie | tied | not tied | plain/hidden | P | 2.512 |
+| 95 | lit p3 | Violin I bar 50 | pitch | B4 | Bb4 | plain/hidden | P | 2.495 |
+| 96 | lit p3 | Violin II bar 49 | pitch | B4 | Bb4 | plain/hidden | P | 2.495 |
+| 97 | lit p3 | Viola bar 52 | pitch | Gb3 | G3 | plain/hidden | P | 2.495 |
+| 98 | lit p3 | Viola bar 54 | pitch | Gb3 | G3 | plain/hidden | P | 2.495 |
+| 99 | lit p3 | Violin I bar 75 | mark:staccato | none | staccato | plain/hidden | M | 2.513 |
