@@ -19,13 +19,16 @@ for arm in ("off", "on"):
     res = _to_result(log, doc, None)
     xml, report = EXPORT.to_musicxml(res)
     open("%s.%s.musicxml" % (OUT, arm), "w").write(xml)
-    own, pn = {}, {}
+    own, pn, clf = {}, {}, {}
     for v in res["record"]["verdicts"]:
         if v["quantity"] == "glyph_owner" and v["subject"].startswith("glyph/"):
             own[v["subject"]] = (v.get("outcome"), v.get("value"), v.get("reason"))
         elif v["quantity"] == "part_name" and v["subject"].startswith("staff/"):
             pn[v["subject"]] = (v.get("outcome"), v.get("value"), v.get("reason"))
-    arms[arm] = dict(own=own, pn=pn)
+    for v in res["record"]["verdicts"]:
+        if v["quantity"] == "clef" and v["subject"].startswith("staff/"):
+            clf[v["subject"]] = (v.get("outcome"), v.get("value"), v.get("reason"), v.get("decider"))   # last row of a subject = its standing one
+    arms[arm] = dict(own=own, pn=pn, clef=clf)
     summ[arm] = dict(notes=xml.count("<note"), owner=dict(collections.Counter("%s/%s" % (o[0], o[2]) for o in own.values())),
                      part_name=len(pn), part_name_reasons=dict(collections.Counter(p[2] for p in pn.values())),
                      notes_not_written=report.get("notes_not_written"), held_out=report.get("held_out"), parts=len(report.get("parts") or []))
@@ -34,5 +37,6 @@ for arm in ("off", "on"):
 a, b = arms["off"], arms["on"]
 summ["owner_changed"] = {g: [a["own"].get(g), b["own"].get(g)] for g in set(a["own"]) | set(b["own"]) if a["own"].get(g) != b["own"].get(g)}
 summ["part_name_changed"] = {g: [a["pn"].get(g), b["pn"].get(g)] for g in set(a["pn"]) | set(b["pn"]) if a["pn"].get(g) != b["pn"].get(g)}
+summ["clef_changed"] = {g: [a["clef"].get(g), b["clef"].get(g)] for g in set(a["clef"]) | set(b["clef"]) if a["clef"].get(g) != b["clef"].get(g)}
 json.dump(summ, open(OUT + ".summary.json", "w"), default=str, indent=1)
 print("n owner changed", len(summ["owner_changed"]), "n part_name changed", len(summ["part_name_changed"]), file=sys.stderr)
