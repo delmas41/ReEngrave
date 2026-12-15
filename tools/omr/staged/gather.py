@@ -2247,8 +2247,9 @@ def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_b
     detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
               "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3)),
               "stacked_upper_ink_top_step": dn["ink_top_step"], "stacked_upper_middle_step": dn["middle_step"]}
-    # one step lower than the box's centre read: keep the box's own residual so the row stays a position, not a rounded step
-    new_pos = float(box_pos) + (new_step - box_step)
+    # the row is the new STEP, exactly (the box's own centre stays on the row as `detector_position_float`): a residual carried over could sit on
+    # a half step and round back (-0.5 rounds to 0)
+    new_pos = float(new_step)
     holes = extra.get("hole_steps") if extra.get("hole_refused") else None
     if dn["plain"] or (holes and len(holes) == 1 and int(round(float(holes[0]))) == new_step):
         return new_pos, dict(extra, **detail)
