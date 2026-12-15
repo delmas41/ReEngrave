@@ -55,3 +55,41 @@ Parts in the file 17 and 17 in both. The notes gained were not checked right or 
 ## Not run
 Any whole-page gather or whole-page OCR; the new GATHER wrapper `gather_name_above_staff` on a live `pws` (the core `read_system` ran on page crops with the geometry read from the saved rows; the wrapper reads `pws.staves`, `cells`, `local` and was imported and checked by `check`, not executed); `bar_truth`; `judged score-file`; the fast tier; the full lexicon extension; tiles to Sean. Brahms system starts read 3 refusals of `no_reading` (not filed). Surya server: started in a `worker_session` with keep-alive 0 and stopped by the session (the shared llama-server processes of other lanes were left alone). Two heavy re-adjudicates (OFF, ON) ran in sequence while two other lanes' `lane_report` arms were also running (I waited for my tests, not for theirs).
 Branch: lane-2.542.
+
+## Round 2 (2026-12-15)
+
+**Cause and process lesson.** Six of the ten Round-1 misses were not an OCR fault: the shared lexicon had no entry for the spellings this
+Jurgenson print uses (`Pic.`, `Cel.`, `V. I.`, `V. II.`). A reader that finds the word and a lexicon that cannot spell it fail together and
+look like a bad read. Lesson: when a new reader reaches words no margin ever carried, read its misses against the lexicon before
+tuning the reader. A second lesson from the fix itself: adding `v i` / `v ii` made two readers that disagree on the numeral (`V. II.` vs
+`V. I.`) both resolve to Violin, silently removing the numeral control; the control had to be rebuilt on the alias, not the instrument.
+
+**(1) Spellings, as data** (`tools/omr/instruments.py`: Piccolo `pic`; Cello `cel`; Violin `v i`, `v ii`).
+- LEGACY unchanged: all 118 distinct margin-label texts (968 labels) in the four saved records looked up before and after: 0 answers changed.
+- Never-cases hold: `V.` alone, `Picture`, `Pickup` resolve to nothing; `Celesta` stays Piano; `Cello`/`Celli` stay Cello.
+- Numeral control: `V. II.` against `V. I.` stays ambiguous (two parts). A numeral only Tesseract reads is refused unless Surya carries it
+  (Tesseract read II as I at 137/0).
+- The 35, re-decided on the saved readings (not re-read from the pages): **28 read, 0 wrong, 7 not read**; 0 false names on systems printing none.
+  Not read: `V. II.` 137/0 (readers disagree), `V. II.` 140/2, `Viole` 140/2, `2. Tr. ten.` 142/1, `Timp. Des As` 142/1,
+  `Pic.` 143/0 (OCR gives `, I ic.`), `Cor. 3.4.` 143/0.
+
+**(2) `Basso` on Litolff p4 system 0 (staff 10).** In the saved record the staff already has: margin `no_ink`; instrument abstained
+(`no_evidence`); slot 11 (family block); clef bass. So it has no name, only a place. The lexicon answers `Basso`/`Bass` as `Bass voice`
+(family voice). Rule built: a name above a staff is never a voice on an orchestral score; refused, filed as an ambiguous abstention
+(`why=voice_refused`, candidate `Bass voice`), counted. What the lexicon needs: an orchestral reading of `Basso` (the strings' bass) that
+depends on the work; voice handling was not touched. Re-adjudicate of the saved Litolff record with the row injected anyway (as if filed):
+exported file byte-identical to OFF (the voice is vetoed downstream); `judged score-file OFF ON --doc litolff`: **right -> wrong 0**, all
+other change columns 0. Not built: a guard where a name above the staff conflicts with a lineup-carried slot (the lineup is known only at
+ADJUDICATE; GATHER guards only against a margin name).
+
+**(3) One real page, through export, flag OFF and ON** (staged CLI, `OMR_SURYA_KEEP_ALIVE=0`, one gather at a time).
+- Litolff p4: exported files IDENTICAL (11 parts, 848 notes, 141 rests); ON filed 0 names, refused `Basso` (voice_refused) and counted one
+  `not_in_lexicon` on system 1 staff 10.
+- Tchaikovsky pdf 141 (one system, five staves): ON filed 1 name, `FI.I.` on staff 141/0/0 (Surya), resolves to Flute; parts named 4 -> 5
+  of 5; staves held out 0 -> 0; notes 298 -> 298, rests 55 -> 55. The file differs only in that part's name.
+
+**Disk.** My scratch folder holds 218 MB, `out/` in the worktree 1.1 GB (the whole shared scratchpad is 72 GB, not mine). Nothing deleted; no
+whole-movement record copy written.
+
+**Landing test, line by line.** 28 of 35 read, none wrong: yes. 0 false names: yes. LEGACY unchanged on saved margin labels: yes (0 of 968).
+Right -> wrong 0: yes. Own tests (17) + lexicon/label tests (236) pass; fast tier NOT run (coordinator's order). `staged.check`: TOTAL 247 (not above 247).
