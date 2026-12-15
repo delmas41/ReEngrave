@@ -17788,8 +17788,7 @@ def gather_name_above_staff(log: Log, pws: Any, cells, local, by_staff: Dict[int
             if margin_hit is not None:
                 if margin_hit.instrument.name != d["instrument"]:
                     log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA, reason=ABSTAIN.AMBIGUOUS,
-                                candidates=[margin_hit.instrument.name, d["instrument"]], why="margin_and_above_disagree",
-                                margin_text=lab.text, above_text=d["name"], **common)
+                                candidates=[margin_hit.instrument.name, d["instrument"]], why="margin_and_above_disagree", **common)
                 continue
             hit = lookup(d["name"])
             log.observe(sub, Q.MARGIN_LABEL, d["name"],

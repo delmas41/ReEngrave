@@ -739,6 +739,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.181. `claims.py` is PURE (a raster and boxes in, numbers out; no log, no cell, no quantity named) --
     # `gather.gather_claimed_register` is its stage; `adjudicators/claimed_by.py` is the consult.
     "claims.py",
+    # ROADMAP 2.542. `name_above.py` is PURE (a page raster, staff geometry and two crop readers in; a name or a refusal per staff out; the
+    # flag): it files no row -- `gather.gather_name_above_staff` is its stage.
+    "name_above.py",
     # ROADMAP 2.251. `clef_pagewide.py` is PURE (a page raster, a staff's five lines and a staff space in; candidates, names and the clef
     # in force out; no log, no quantity named) -- `gather.gather_clef_pagewide` is its stage, `consequences.restate_pitch` and the
     # exporter read its step-2 helpers.
