@@ -930,8 +930,8 @@ def _pick_reference(sizes, widest, names):
 # ROADMAP 2.555 -- THE LINEUP COMES FROM THE NAMES, NOT FROM THE WIDEST PAGE (flag `OMR_LINEUP_FROM_NAMES`, default OFF), and A STAFF
 # PRINTED ON ONE LINE IS COUNTED IN ITS SYSTEM (flag `OMR_ONE_LINE_STAFF_COUNTED`, default OFF).
 #
-# THE RULE, as a musician says it: the lineup is the list of instruments the score NAMES, read off the system that names the most of its
-# staves -- a movement's first page, which prints every instrument's name in full. A later system with MORE staves than that one (cellos and
+# THE RULE, as a musician says it: the lineup is the list of instruments the score NAMES, read off the system that names the most
+# instruments (then the most of its staves) -- a movement's first page, which prints every instrument's name in full. A later system with MORE staves than that one (cellos and
 # basses divided onto two staves each, an added instrument) does not replace it: its staves are matched to the lineup by their own printed
 # names, and a staff it prints beyond the lineup with no name of its own is narrowed to the lineup slots between its named neighbours, never
 # decided. A system is the lineup itself, staff for staff, only where it prints exactly as many staves as the reference (one-line staves
@@ -950,7 +950,7 @@ def _pick_reference(sizes, widest, names):
 # ⚠️ THE BRIEF ASKED FOR "a system that names EVERY staff". Our READING names every staff of the first page on 1 of 5 scores (Litolff):
 # Brahms p0 misses one horn crook line ("in C 1 2"), Mozart p0 one Violino I with no margin text read, Tchaikovsky p136 "Piccelo." (OCR),
 # Mahler p0 the lower horn staff of the brace ("|") and its one-line staff. Requiring every staff named would take the reference away from
-# four scores whose reference is right today; "names the most staves" is the reading of the same convention that keeps them. Reported.
+# four scores whose reference is right today; "names the most instruments" is the reading of the same convention that keeps them.
 # ─────────────────────────────────────────────────────────────────────────────
 
 LINEUP_FROM_NAMES_ENV = "OMR_LINEUP_FROM_NAMES"
@@ -973,15 +973,19 @@ def one_line_staff_counted_enabled() -> bool:
 
 
 def _pick_named_reference(names: Dict[object, List[Optional[str]]]):
-    """ROADMAP 2.555: the system that NAMES THE MOST of its staves, and the names it reads (by staff position).
+    """ROADMAP 2.555: the system that NAMES THE MOST INSTRUMENTS (then the most of its staves), and the names it reads (by position).
 
-    Returns `(system subject, [name or None])`, or None where no system names anything, or where two systems name equally many staves and
-    read different names (a genuine "cannot tell": never resolved by taking the first). Where several systems name equally many staves
-    and read the SAME names, the first in document order. The number of staves a system prints plays no part. Pure."""
+    Returns `(system subject, [name or None])`, or None where no system names anything, or where two systems name equally many
+    instruments and staves and read different names (a genuine "cannot tell": never resolved by taking the first). Where several read
+    the SAME names, the first in document order. The number of staves a system prints plays no part.
+    ⚠️ INSTRUMENTS FIRST, MEASURED: by staves named alone, Mahler p7 and p8 (16 staves named each: every five-line staff, the flutes
+    tacet) outrank the first page (15: its lower horn staff reads "|"), tie with each other on different rows, and the rule abstained
+    on the whole movement; the first page names 14 instruments, p7 13. Pure."""
     def named(row):
-        return sum(1 for n in row if n is not None)
+        # the INSTRUMENTS it names first (the lineup is the list of instruments), then how many of its staves it names
+        return (len({n for n in row if n is not None}), sum(1 for n in row if n is not None))
 
-    rows = {s: list(r) for s, r in names.items() if named(r)}
+    rows = {s: list(r) for s, r in names.items() if named(r)[1]}
     if not rows:
         return None
     most = max(named(r) for r in rows.values())

@@ -39,7 +39,17 @@ P9 = [("1 Hoboen. 2 3", 5), ("A-Klar.  1   2", 5), ("Fag.  1   2", 5), ("Contraf
       ("F-Hörner.  1   2   3   4", 5), ("1   2   3   4", 5), ("B-Tromp.  1   2   3   4", 5), ("Posaunen.  1   2", 5), ("Tuba.  1", 5),
       ("Pauken.", 5), (None, 1), ("Erste Viol.", 5), ("Zweite Viol.", 5), ("Violen.", 5), ("Voelle. get.", 5), ("get.", 5),
       ("Bässe. get.", 5), ("get.", 5)]
-PAGES = {0: P0, 1: P1, 2: P2, 9: P9}
+P7 = [("Hoboen. 3", 5), ("A-Klar. 3", 5), ("Fag. 1 2", 5), ("Contraf.", 5), ("1 3 5 F- Horner. |", 5), ("1 3 5 F-Hörner. 2 4 6", 5),
+      ("4 2 B-Tromp.", 5), ("1 2 B-Tromp. 3 4", 5), ("Posaunen. 2 3", 5), ("Tuba.", 5), ("Pauken.", 5), (None, 1), ("Erste Viol.", 5),
+      ("Zweite Viol.", 5), ("Violen.", 5), ("Vcelle.", 5), ("Bässe.", 5)]
+P8 = [("4 Hoboen. 2 3", 5), ("1 A-Klar. 2 3", 5), ("Fag.  2   2   2", 5), ("Contraf.", 5), ("F-Hörner.  2   2   2", 5),
+      ("B-Tromp.  2   2   2", 5), ("B-Tromp.  2   2   2", 5), ("Posaunen.  2   2   2", 5), ("Posaunen.  2   2   2", 5),
+      ("Tuba.  2   2   2", 5), ("Pauken.", 5), (None, 1), ("Erste Viol.", 5), ("Zweite Viol.", 5), ("Violen.", 5), ("Voelle.", 5),
+      ("Basse.", 5)]
+#: pages 7 and 8 name EVERY five-line staff (16 each, the flutes tacet) -- more staves named than the first page's 15 -- and read
+#: different rows: by staves named alone the rule abstained on the whole movement (measured on the record, 2.555); the first page
+#: names the most INSTRUMENTS (14 to their 13)
+PAGES = {0: P0, 1: P1, 2: P2, 7: P7, 8: P8, 9: P9}
 
 
 def _document(pages):
