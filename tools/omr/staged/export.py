@@ -8607,7 +8607,7 @@ def _connect_unnamed_staff_kind(rec: Optional[Record], runs: Dict[str, "StaffRun
     name `<part-name>` already prints. Sets `run.kind_from_part` only; never `run.name`, never a part name, never a transposition.
     NEVER: a staff with a name of its own (its own name rules), a staff whose slot was not decided, a slot whose named staves disagree, a clef
     that differs from theirs (a cello in tenor clef stays unknown), percussion or anything but strings / woodwind / brass.
-    ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF): the kind follows `staff_family.part_of`, the one reader every consumer of a staff's part
+    ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, ON): the kind follows `staff_family.part_of`, the one reader every consumer of a staff's part
     asks -- the same rule except that a part's kind is given across a clef that differs (a cello in tenor clef is still strings; a horn read in
     bass clef still brass); its name and transposition never are."""
     from . import staff_family as _SF

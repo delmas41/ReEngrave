@@ -1,4 +1,4 @@
-"""ROADMAP 2.530 -- ONE READER OF A STAFF'S PART (flag `OMR_ONE_READER_OF_THE_PART`, default OFF). STAGED ADJUDICATE + EXPORT:
+"""ROADMAP 2.530 -- ONE READER OF A STAFF'S PART (flag `OMR_ONE_READER_OF_THE_PART`, default ON). STAGED ADJUDICATE + EXPORT:
 `staff_family.part_of` / `part_mates_on_evidence`, read by `structure.adjudicate_group_symbol` (`_group_symbol_by_part`), `header._concert`
 (`_transposition_of_part`: `adjudicate_system_key`'s witness and `_system_checked`), `text._staff_family`, and EXPORT
 `_connect_unnamed_staff_kind` -> `run_unison_family` (`_x_placed_streams`, `_tag_wind_voice_cells`).
@@ -69,11 +69,16 @@ def on(monkeypatch):
 
 @pytest.fixture
 def off(monkeypatch):
-    monkeypatch.delenv(SF.ONE_READER_ENV, raising=False)
+    monkeypatch.setenv(SF.ONE_READER_ENV, "0")
 
 
 def _staff(key):
     return Subject.from_key(key)
+
+
+def test_default_is_on(monkeypatch):
+    monkeypatch.delenv(SF.ONE_READER_ENV, raising=False)
+    assert SF.one_reader_enabled() is True
 
 
 def test_part_of_own_name_wins_and_never_from_position_alone():

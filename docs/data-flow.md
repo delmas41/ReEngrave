@@ -71,7 +71,7 @@ The sign at a staff's start (and where it changes) that says which line is which
 - **hands on** (facts): `clef`, `clef_seed`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_clef` -> `clef`
-- **read by ADJUDICATE** (8): `adjudicators/clef.py:_carry_terms`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`
+- **read by ADJUDICATE** (10): `adjudicators/clef.py:_carry_terms`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto` +2 more
 - **read by EVALUATE** (4): `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - **read by INFER** (4): `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - **read by EXPORT** (4): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
@@ -501,7 +501,7 @@ The name in the left margin that says which part a staff is.
 - **hands on** (facts): `dossier_fact` (READ-ONLY-INSIDE-GATHER), `instrument`, `margin_label`, `part_partition`, `roster_entry`, `slot_index`
 - **decided by** (ADJUDICATE): `adjudicate_instrument` -> `instrument`; `adjudicate_part_partition` -> `part_partition`; `adjudicate_slot_index` -> `slot_index`
 - **read by GATHER** (3): `gather.py:_direction_lexicon_scope`, `gather.py:gather_key_object`, `gather.py:gather_page_claims`
-- **read by ADJUDICATE** (22): `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_apply_constraints`, `adjudicators/identity.py:_document_crook_owners` +14 more
+- **read by ADJUDICATE** (25): `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_apply_constraints` +17 more
 - **read by EVALUATE** (2): `consequences.py:name_part`, `rule name_part`
 - **read by INFER** (11): `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of` +3 more
 - **read by EXPORT** (1): `export.py:build`
@@ -838,12 +838,12 @@ Which edition and movement this is; scanned or engraved.
 - `clef` decided by: ADJUDICATE `adjudicators/clef.py:adjudicate_clef`
 - `clef` collapsed by: INFER `fill_clef_gap`
 - `clef` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`
-- `clef` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`
+- `clef` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/text.py:_staff_family_by_part`
 - `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
 - `clef` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:part_mates_on_evidence`
-- `clef` read only OFF by default: `adjudicators/header.py:_transposition_of_part`, `adjudicators/text.py:_staff_family_by_part`, `export.py:_first_lineup_join.staff_row`
+- `clef` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1239,11 +1239,11 @@ Which edition and movement this is; scanned or engraved.
 
 - `instrument` decided by: ADJUDICATE `adjudicators/identity.py:adjudicate_instrument`
 - `instrument` declared in `wants` (not a read): `adjudicate_clef`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_group_symbol`, `adjudicate_key_signature`, `adjudicate_part_key`, `adjudicate_part_partition`, `adjudicate_slot_index`, `adjudicate_stem_value`, `adjudicate_system_key`
-- `instrument` read by ADJUDICATE: `adjudicators/clef.py:adjudicate_clef`, `adjudicators/header.py:_slot_of`, `adjudicators/identity.py:_apply_constraints`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:_names_by_system`, `adjudicators/identity.py:_reference_instruments`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/text.py:_staff_family`
+- `instrument` read by ADJUDICATE: `adjudicators/clef.py:adjudicate_clef`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/identity.py:_apply_constraints`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:_names_by_system`, `adjudicators/identity.py:_reference_instruments`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/ownership.py:_range_veto`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/text.py:_staff_family`, `adjudicators/text.py:_staff_family_by_part`
 - `instrument` read by EVALUATE: `rule name_part`
 - `instrument` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names`
 - `instrument` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:part_mates_on_evidence`
-- `instrument` read only OFF by default: `adjudicators/header.py:_transposition_of_part`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/text.py:_staff_family_by_part`, `export.py:_first_lineup_join.staff_row`
+- `instrument` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `instrument` belongs to: `--mark instrument`
 
 ### `key_change` (Q.KEY_CHANGE) -- LIVE
@@ -1791,12 +1791,12 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` decided by: ADJUDICATE `adjudicators/identity.py:adjudicate_slot_index`
 - `slot_index` collapsed by: INFER `collapse_slot_index_to_family_block`
 - `slot_index` declared in `wants` (not a read): `adjudicate_direction`, `adjudicate_group_symbol`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_part_partition`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`
-- `slot_index` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/stem_value.py:_staff_family`, `groups.py:_slot_fact`
+- `slot_index` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/text.py:_staff_family_by_part`, `groups.py:_slot_fact`
 - `slot_index` read by EVALUATE: `consequences.py:name_part`
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:build`
 - `slot_index` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:part_mates_on_evidence`
-- `slot_index` read only OFF by default: `adjudicators/header.py:_transposition_of_part`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/text.py:_staff_family_by_part`, `export.py:_first_lineup_join.staff_row`
+- `slot_index` read only OFF by default: `export.py:_first_lineup_join.staff_row`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE

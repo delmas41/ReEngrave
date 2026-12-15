@@ -78,15 +78,15 @@ def decide(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional[
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
-#: ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, default OFF): every rule that asks "which instrument, which kind of staff" asks the staff's PART.
+#: ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, default ON): every rule that asks "which instrument, which kind of staff" asks the staff's PART.
 ONE_READER_ENV = "OMR_ONE_READER_OF_THE_PART"
 #: the kinds a part may give a staff with no name of its own; percussion, keyboard / harp / voice ("other") and unknown give nothing.
 KINDS_A_PART_GIVES = (STRINGS, WOODWIND, BRASS)
 
 
 def one_reader_enabled() -> bool:
-    """`OMR_ONE_READER_OF_THE_PART`, default OFF (1/true/yes/on turns it on)."""
-    return os.environ.get(ONE_READER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ONE_READER_OF_THE_PART`, default ON (0/false/no/off/empty turns it off)."""
+    return os.environ.get(ONE_READER_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional[int],

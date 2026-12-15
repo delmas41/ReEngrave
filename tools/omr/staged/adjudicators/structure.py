@@ -383,7 +383,7 @@ def _part_of_staff(ev: Evidence, staff):
 
 
 def _group_symbol_by_part(ev: Evidence) -> Optional[Ruling]:
-    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> None, the old abstention). A system that prints no name of its own (Mozart 40,
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, off -> None, the old abstention). A system that prints no name of its own (Mozart 40,
     Baerenreiter: the names stand on the first page only) is the parts it continues: each staff with a DECIDED slot takes the KIND its part's
     named staves give (`staff_family.part_of`, read with no clef -- this decision runs before `Q.CLEF`). Strings, woodwind and brass are never
     played on a brace, so a system whose staves' parts are all of those kinds is bracketed; a staff whose part is a keyboard, harp, voice or

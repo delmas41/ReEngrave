@@ -620,7 +620,7 @@ def _concert(ev: Evidence, subject, written: Optional[int]):
 
 
 def _transposition_of_part(ev: Evidence, staff):
-    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> `(None, None)`, the old answer). `(instrument name, fifths offset)` a staff whose own
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, off -> `(None, None)`, the old answer). `(instrument name, fifths offset)` a staff whose own
     margin prints no name takes from its PART (`staff_family.part_of`): the transposition every named staff of its DECIDED slot reads off its
     own margin label, where they all read one and this staff is printed in the clef they read. The offset is None (a part that may not speak
     about the key: horns, trumpets, timpani, harp) exactly as `_transposition` says it of those staves.

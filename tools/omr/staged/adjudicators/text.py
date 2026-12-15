@@ -1744,7 +1744,7 @@ _PART_KIND_TO_FAMILY = {"strings": "string", "woodwind": "woodwind", "brass": "b
 
 
 def _staff_family_by_part(ev: Evidence, subject) -> Optional[str]:
-    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> None, the old answer). A staff with no name of its own takes the KIND of the part it
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, off -> None, the old answer). A staff with no name of its own takes the KIND of the part it
     continues (`staff_family.part_of`: its DECIDED slot's named staves, all one of strings / woodwind / brass). NEVER from position alone,
     never where the part's named staves disagree, never percussion or an unknown kind; a staff's own name always wins (asked first, above)."""
     from .. import staff_family as SF

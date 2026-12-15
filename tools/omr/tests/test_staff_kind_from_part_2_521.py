@@ -37,6 +37,7 @@ def _runs(rec):
 
 def test_off_by_default_sets_nothing_and_family_is_the_own_name(monkeypatch):
     monkeypatch.delenv(E.STAFF_KIND_FROM_ITS_PART_ENV, raising=False)
+    monkeypatch.setenv("OMR_ONE_READER_OF_THE_PART", "0")      # 2.530 (default ON) also connects a kind; this test pins 2.521 alone
     rec = _record("litolff")
     runs = _runs(rec)
     E._connect_unnamed_staff_kind(rec, runs)
@@ -47,6 +48,7 @@ def test_off_by_default_sets_nothing_and_family_is_the_own_name(monkeypatch):
 
 def test_litolff_bare_string_staves_are_strings_from_their_part(monkeypatch):
     monkeypatch.setenv(E.STAFF_KIND_FROM_ITS_PART_ENV, "1")
+    monkeypatch.setenv("OMR_ONE_READER_OF_THE_PART", "0")      # 2.530 (default ON) also connects a kind; this test pins 2.521 alone
     rec = _record("litolff")
     runs = _runs(rec)
     E._connect_unnamed_staff_kind(rec, runs)
@@ -63,6 +65,7 @@ def test_litolff_bare_string_staves_are_strings_from_their_part(monkeypatch):
 
 def test_brahms_horn_with_only_a_crook_is_brass_unless_its_part_reads_another_clef(monkeypatch):
     monkeypatch.setenv(E.STAFF_KIND_FROM_ITS_PART_ENV, "1")
+    monkeypatch.setenv("OMR_ONE_READER_OF_THE_PART", "0")      # 2.530 (default ON) also connects a kind; this test pins 2.521 alone
     rec = _record("brahms")
     runs = _runs(rec)
     E._connect_unnamed_staff_kind(rec, runs)
@@ -74,6 +77,7 @@ def test_brahms_horn_with_only_a_crook_is_brass_unless_its_part_reads_another_cl
 
 def test_the_control_can_fail_without_the_slot_rows_nothing_connects(monkeypatch):
     monkeypatch.setenv(E.STAFF_KIND_FROM_ITS_PART_ENV, "1")
+    monkeypatch.setenv("OMR_ONE_READER_OF_THE_PART", "0")      # 2.530 (default ON) also connects a kind; this test pins 2.521 alone
     with open(FX) as f:
         rows = [r for r in json.load(f)["litolff"] if r["quantity"] != "slot_index"]
     rec = E.Record({"record": {"observations": [], "verdicts": rows, "abstentions": []}})
