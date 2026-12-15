@@ -19,6 +19,13 @@ import xml.etree.ElementTree as ET
 
 from tools.omr.staged import export as SX
 from tools.omr.staged.record import Q
+import os as _os2551
+from unittest import mock as _mock2551
+
+#: ROADMAP 2.551 turned `OMR_HELD_OUT_IS_MARKED` ON: these tests pin the behaviour with the flag turned off (a tacet bar with no meter is
+#: refused, not written unread).
+_pin_2551 = _mock2551.patch.dict(_os2551.environ, {"OMR_HELD_OUT_IS_MARKED": "0"})
+
 
 
 def _log_json(observations, verdicts):
@@ -87,6 +94,7 @@ TACET_FIRST = _page([[(0, 0, 3)],
 
 
 class TestTheDocumentNumbersTheBars(unittest.TestCase):
+    @_pin_2551
     def test_a_part_tacet_on_an_EARLIER_system_still_starts_where_it_stands(self):
         """⚠️ THE WHOLE DEFECT, in four numbers. Under the incumbent the
         second part opened at 1 — naming system 0's first bar, which it does
@@ -98,6 +106,7 @@ class TestTheDocumentNumbersTheBars(unittest.TestCase):
         self.assertEqual(nums["P1"], [1, 2, 3, 4, 5])
         self.assertEqual(nums["P2"], [4, 5])
 
+    @_pin_2551
     def test_a_number_names_one_instant_and_an_instant_has_one_number(self):
         xml, _ = SX.to_musicxml(TACET_FIRST)
         nums = _numbers(xml)
