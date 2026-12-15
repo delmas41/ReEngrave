@@ -7417,3 +7417,6 @@ STAGED ADJUDICATE (`rhythm._with_page_stem`, `_page_strokes_that_are_no_beam`, `
 
 ## 2026-12-14 -- ROADMAP 2.526: `judged score-file` (Sean's judged answers against the exported file)
 STAGED EXPORT measure, tooling only (`tools/omr/staged/judged_file.py`, wired as a `judged` subcommand). Places each judged answer in the traced export by cell + box (or `cell/..` stamp) and scores right / wrong / not written / marked / no place by kind; two files print the right->wrong list by place; `--plant` is the control that can fail. About half the answers have no place (tile windows, no box). FINDINGS `benchmarks/judged-file-2526-2026-12/`.
+
+## 2026-12-15 -- ROADMAP 2.550 r1: a dynamic at the note it stands at (built OFF)
+STAGED ADJUDICATE `adjudicate_dynamic_anchor` + EXPORT `_relocate_dynamics_to_their_notes`, flag `OMR_DYNAMIC_AT_ITS_NOTE` (default OFF). A dynamic the barline cuts (`pp`, `ff`) is one mark written once at the note right of the cut; a marking's duplicate copy dropped. Plain one-piece moves are off (`MOVE_ONE_PIECE_DYNAMICS`). Measured on Sean's Litolff p2-3 and Brahms p1: bar_truth dynamic wrong->right 1 and 2, right->wrong 0. See `benchmarks/dynamic-at-its-note-2550-2026-12/FINDINGS.md`.

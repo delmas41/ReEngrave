@@ -41,6 +41,14 @@ DYNAMIC_ABOVE_BAND_MAX_SPACES = -3.04
 #: ROADMAP 2.487 (flag `OMR_DYNAMIC_LETTER_SPELLING`, default ON since 2026-12-14). A printed dynamic is spelled from its letters, left to right as they stand, one letter per printed letter.
 #: Written out on its own line so the AST scan in `test_flag_default_direction.py` sees this flag's own `os.environ.get`.
 DYNAMIC_LETTER_SPELLING_ENV = "OMR_DYNAMIC_LETTER_SPELLING"
+#: ROADMAP 2.550 (built OFF): a dynamic is one mark on the page -- assembled from its letters' ink whichever barline crosses it -- and is written at the note it
+#: stands at (STAGED ADJUDICATE `adjudicate_dynamic_anchor` + the EXPORT placement that reads it, `export._relocate_dynamics_to_their_notes`).
+DYNAMIC_AT_ITS_NOTE_ENV = "OMR_DYNAMIC_AT_ITS_NOTE"
+
+
+def dynamic_at_its_note_enabled() -> bool:
+    """Default OFF (2.550): on only for 1/true/yes/on."""
+    return os.environ.get(DYNAMIC_AT_ITS_NOTE_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
 def dynamic_letter_spelling_enabled() -> bool:
@@ -1160,7 +1168,7 @@ def _onset_columns(heads: Sequence[Tuple[str, int, str, Tuple[float, float]]]
 HALVES_TOUCH_SPACES = 0.25
 
 
-def _join_letter_halves(marks: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], int]:
+def _join_letter_halves(marks: List[Dict[str, Any]], two_letters: bool = False) -> Tuple[List[Dict[str, Any]], int]:
     """A letter printed ON a barline is cut by it: the left piece is detected
     by the bar before, the right piece by the bar after, and each cell spells
     its own `f` (Litolff p2, staff 3: `f` [762, 774] + `f` [774, 801], one
@@ -1179,9 +1187,29 @@ def _join_letter_halves(marks: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
                 and m["x0"] - prev["x1"] <= HALVES_TOUCH_SPACES * sp
                 and (max(m["x1"], prev["x1"]) - min(m["x0"], prev["x0"]))
                 <= SINGLE_LETTER_MAX_WIDTH_SPACES * sp):
+            prev["_cut"] = prev["x1"]
             prev["x0"], prev["x1"] = min(prev["x0"], m["x0"]), max(prev["x1"], m["x1"])
             prev["letters"] = list(prev["letters"]) + list(m["letters"])
             prev["also_detected_in_cell"] = m["detected_in_cell"]
+            prev["_sources"] = list(prev.get("_sources") or ()) + list(m.get("_sources") or ())
+            joined += 1
+            continue
+        if (two_letters and prev is not None and sp and prev["text"] and m["text"]
+                and abs(int(prev["detected_in_cell"]) - int(m["detected_in_cell"])) == 1
+                and prev["detected_in_cell"] != m["detected_in_cell"]
+                and len(prev["text"]) == 1 and len(m["text"]) == 1
+                and prev["text"] + m["text"] in DYNAMIC_WORDS
+                and m["x0"] - prev["x1"] <= HALVES_TOUCH_SPACES * sp
+                and (max(m["x1"], prev["x1"]) - min(m["x0"], prev["x0"]))
+                <= 2 * SINGLE_LETTER_MAX_WIDTH_SPACES * sp):
+            # ROADMAP 2.550 (flag OMR_DYNAMIC_AT_ITS_NOTE): a printed `ff` / `pp` across a barline is two letters touching, one in each bar's crop;
+            # they are ONE dynamic (never `f` in one bar and `f` in the next). Two letters that stand apart, or whose union is no known dynamic, stay two.
+            prev["text"] = prev["text"] + m["text"]
+            prev["_cut"] = prev["x1"]
+            prev["x0"], prev["x1"] = min(prev["x0"], m["x0"]), max(prev["x1"], m["x1"])
+            prev["letters"] = list(prev["letters"]) + list(m["letters"])
+            prev["also_detected_in_cell"] = m["detected_in_cell"]
+            prev["_sources"] = list(prev.get("_sources") or ()) + list(m.get("_sources") or ())
             joined += 1
             continue
         out.append(dict(m))
@@ -1267,10 +1295,12 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
                           "spelled": bool(w.get("spelled")),
                           "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes),
                           "detected_in_cell": c, "letters": list(w.get("letters") or ()),
-                          "_sp": spacings[0] if spacings else None})
+                          "_sp": spacings[0] if spacings else None,
+                          "_sources": [{"cell": c, "text": w.get("text"), "x_page": w.get("x_page")}]})
     if not marks:
         return Ruling(value=[], reason="no_marks", detail={"marks": 0})
-    marks, halves_joined = _join_letter_halves(marks)
+    at_its_note = dynamic_at_its_note_enabled()
+    marks, halves_joined = _join_letter_halves(marks, two_letters=at_its_note)
 
     heads: List[Tuple[str, int, str, Tuple[float, float]]] = []
     for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
@@ -1294,12 +1324,24 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
         heads.append((row.subject.to_key(), int(row.subject.cell), category,
                       (float(box[0]), float(box[2]))))
     columns = _onset_columns(heads)
+    cells_with_notes = {int(h[1]) for h in heads}
 
     out: List[Dict[str, Any]] = []
     at_note = next_onset = equal = no_next = 0
     for m in sorted(marks, key=lambda m: (m["x0"], m["x1"])):
         choice = anchor_for_extent(m["x0"], m["x1"], columns)
-        entry = {k: v for k, v in m.items() if k != "_sp"}
+        if at_its_note and m.get("_cut") is not None:
+            # a mark whose letters the BARLINE cut stands across it: it is the note right of the barline's (the engraver sets a dynamic from the note it announces,
+            # its foot hanging back over the line -- a head of the bar before that the left half touches is not its note). `_cut` is where the two crops' pieces meet.
+            nxt = next((c for c in sorted(columns, key=lambda c: (c.x0 + c.x1, c.keys)) if (c.x0 + c.x1) / 2.0 >= m["_cut"]), None)
+            choice = (AnchorChoice(nxt, "next_onset", None) if nxt is not None
+                      else AnchorChoice(None, None, "no_following_note_in_system"))
+        entry = {k: v for k, v in m.items() if k not in ("_sp", "_sources", "_cut")}
+        if at_its_note:
+            # the cells the letters were read in and the words each cell spelled: what the exporter takes back out of those bars
+            entry["sources"] = list(m["_sources"])
+            # a bar with no note or rest read in it cannot say the mark is after its last note: the exporter leaves such a mark where it was read
+            entry["own_bar_has_notes"] = int(m["detected_in_cell"]) in cells_with_notes
         if choice.column is None:
             entry.update(anchor=None, anchor_cell=None, relation=None, why=choice.why)
             equal += choice.why == "equally_plausible"
