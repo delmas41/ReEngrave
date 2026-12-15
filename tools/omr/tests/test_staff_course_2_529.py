@@ -1,4 +1,4 @@
-"""2.529: a staff on a page that bends is still found (OMR_STAFF_COURSE, OFF).
+"""2.529: a staff on a page that bends is still found (OMR_STAFF_COURSE, ON).
 
 Synthetic bent staves pin the BEHAVIOUR and the nevers. They are mechanism
 tests, not the control: the control is Mozart 40 pdf page 5 (a real scan, run by
@@ -23,9 +23,9 @@ def _page(w=2000, h=700, staves=((100, 0), (300, 30), (500, 0)), sp=16, thick=3)
     return b
 
 
-def test_flag_is_off_unless_set(monkeypatch):
+def test_flag_is_on_unless_disabled(monkeypatch):
     monkeypatch.delenv("OMR_STAFF_COURSE", raising=False)
-    assert not _staff_course_on()
+    assert _staff_course_on()
     monkeypatch.setenv("OMR_STAFF_COURSE", "1")
     assert _staff_course_on()
     monkeypatch.setenv("OMR_STAFF_COURSE", "0")

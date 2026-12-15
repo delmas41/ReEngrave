@@ -417,7 +417,7 @@ def _merge_staff_groups(
     return out
 
 
-# ─── Step 3b': recover a staff on a page that bends (OMR_STAFF_COURSE, OFF) ───
+# ─── Step 3b': recover a staff on a page that bends (OMR_STAFF_COURSE, ON) ───
 # A staff line is a line even when the page bends. The row passes above add up
 # ink along ONE pixel row across the whole page, so a line that drifts 27 px
 # over the page's width puts its ink on many rows and none of them is long
@@ -436,8 +436,8 @@ STAFF_COURSE_MAX_GAP_STRIPS = 1        # a strip a note or a stem spoils does no
 
 
 def _staff_course_on() -> bool:
-    return os.environ.get("OMR_STAFF_COURSE", "").strip().lower() not in (
-        "", "0", "false", "no", "off")
+    return os.environ.get("OMR_STAFF_COURSE", "1").strip().lower() not in (
+        "0", "", "false", "no", "off")
 
 
 def _course_match_staves(
