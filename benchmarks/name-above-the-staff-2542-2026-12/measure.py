@@ -23,6 +23,10 @@ if len(sys.argv) > 4:
     print("injected", len(names))
 log, _ = RR.rebuild_gather(rec)
 RR.run_stages(log)
+if os.environ.get("MEASURE_DUMP_STAFF"):          # r3: the verdicts of one system's staves, for the before/after of a single injected row
+    pre = os.environ["MEASURE_DUMP_STAFF"]
+    rows = [v for v in log.to_json()["verdicts"] if str(v.get("subject", "")).startswith(pre)]
+    (out / f"{tag}.verdicts.json").write_text(json.dumps(rows, default=str))
 result = {"record": log.to_json(), "summary": log.summary()}
 del log
 spans = MV.spans_from_result(result)
