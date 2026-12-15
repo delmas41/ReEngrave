@@ -498,6 +498,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
     # its own, files no row, decides nothing.
     "lane_report.py",
+    # ROADMAP 2.553 (`OMR_SECOND_READ`, default OFF): the second read -- runs the pipeline again inside a nudged cell grid and lists, by
+    # place, what the two written files write differently; files no row, names no quantity (EXPORT shows the list through `shown_guess`).
+    "second_read.py",
     # ROADMAP 2.244. The combined lane run: base / each flag alone / all through `lane_report`'s arm worker; files no row,
     # names no quantity, decides nothing.
     "one_test.py",

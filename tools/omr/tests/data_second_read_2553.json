@@ -1,0 +1,274 @@
+{
+ "source": "2.535 saved reads: litolff.base1 (first) and litolff.xp1 (second) symbols.json, every written host of cells glyph/2/0/8/13 and /14 (Violin II bars 30-31, Litolff p2). Bar 31: first B3 natural, second Bb3 (Sean's truth B3, 2.535 seeded item 3). Bar 30: the same four things written, the rest from a box with another id in each read (a real twin).",
+ "first": [
+  {
+   "kind": "rest",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/5",
+   "page": 2,
+   "cx": 2102.92,
+   "cy": 1618.1999999999998,
+   "box": [
+    2092.6,
+    1602.28,
+    2113.24,
+    1634.12
+   ],
+   "type": "eighth",
+   "pitch": null,
+   "blue": false,
+   "sub": {
+    "dot": []
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/2",
+   "page": 2,
+   "cx": 2127.7200000000003,
+   "cy": 1656.12,
+   "box": [
+    2116.6,
+    1645.8,
+    2138.84,
+    1666.44
+   ],
+   "type": "eighth",
+   "pitch": "D4",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "beam": [
+     "begin"
+    ]
+   },
+   "chord": false,
+   "onset": "1/2",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/1",
+   "page": 2,
+   "cx": 2155.24,
+   "cy": 1656.2,
+   "box": [
+    2143.8,
+    1645.96,
+    2166.68,
+    1666.44
+   ],
+   "type": "eighth",
+   "pitch": "D4",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "beam": [
+     "continue"
+    ]
+   },
+   "chord": false,
+   "onset": "1",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/0",
+   "page": 2,
+   "cx": 2182.76,
+   "cy": 1656.36,
+   "box": [
+    2171.64,
+    1646.12,
+    2193.88,
+    1666.6
+   ],
+   "type": "eighth",
+   "pitch": "D4",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "beam": [
+     "end"
+    ]
+   },
+   "chord": false,
+   "onset": "3/2",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "31",
+   "rg": "glyph/2/0/8/14/3",
+   "page": 2,
+   "cx": 2247.92,
+   "cy": 1673.08,
+   "box": [
+    2234.88,
+    1663.24,
+    2260.96,
+    1682.92
+   ],
+   "type": "half",
+   "pitch": "B3",
+   "blue": false,
+   "sub": {
+    "accidental": [
+     "natural"
+    ],
+    "dot": []
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  }
+ ],
+ "second": [
+  {
+   "kind": "rest",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/10",
+   "page": 2,
+   "cx": 2102.88,
+   "cy": 1618.04,
+   "box": [
+    2092.32,
+    1601.48,
+    2113.44,
+    1634.6
+   ],
+   "type": "eighth",
+   "pitch": null,
+   "blue": false,
+   "sub": {
+    "dot": []
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/2",
+   "page": 2,
+   "cx": 2127.68,
+   "cy": 1655.72,
+   "box": [
+    2116.64,
+    1645.0,
+    2138.72,
+    1666.44
+   ],
+   "type": "eighth",
+   "pitch": "D4",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "beam": [
+     "begin"
+    ]
+   },
+   "chord": false,
+   "onset": "1/2",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/1",
+   "page": 2,
+   "cx": 2155.04,
+   "cy": 1656.44,
+   "box": [
+    2143.68,
+    1646.28,
+    2166.4,
+    1666.6
+   ],
+   "type": "eighth",
+   "pitch": "D4",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "beam": [
+     "continue"
+    ]
+   },
+   "chord": false,
+   "onset": "1",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "30",
+   "rg": "glyph/2/0/8/13/0",
+   "page": 2,
+   "cx": 2182.56,
+   "cy": 1656.2,
+   "box": [
+    2171.52,
+    1645.96,
+    2193.6,
+    1666.44
+   ],
+   "type": "eighth",
+   "pitch": "D4",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "beam": [
+     "end"
+    ]
+   },
+   "chord": false,
+   "onset": "3/2",
+   "voice": "1"
+  },
+  {
+   "kind": "note",
+   "part": "P9",
+   "measure": "31",
+   "rg": "glyph/2/0/8/14/3",
+   "page": 2,
+   "cx": 2247.7200000000003,
+   "cy": 1673.08,
+   "box": [
+    2234.76,
+    1663.4,
+    2260.68,
+    1682.76
+   ],
+   "type": "half",
+   "pitch": "B-13",
+   "blue": false,
+   "sub": {
+    "dot": [],
+    "slur": [
+     "start"
+    ]
+   },
+   "chord": false,
+   "onset": "0",
+   "voice": "1"
+  }
+ ],
+ "expect_marked": [
+  "glyph/2/0/8/14/3"
+ ]
+}

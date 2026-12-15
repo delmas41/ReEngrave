@@ -702,6 +702,31 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
 
 
 def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
+    out = _own_guess_fields(rec, sub)
+    from . import second_read as _SR      # ROADMAP 2.553 (`OMR_SECOND_READ`, default OFF): the second read's doubt, under its OWN key
+    doubt = _SR.doubt_of(rec.result, sub)
+    return dict(out, second_read=doubt) if doubt else out
+
+
+def shown_guess(det: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.553: the guess a written note or rest is SHOWN with -- its own guess, and the second read's doubt beside it.
+
+    The second read's doubt is carried under its own key (`second_read`), which no decision of EXPORT reads: what a note is, where
+    it is held or written, its value and its voice all go on `guess` alone, so the doubt can colour the note and never change it.
+    Only the colour, the `reengrave:guessed` carrier and the guess counters ask this. With `OMR_SECOND_READ` off the key is never
+    set and this is `det.get("guess")`."""
+    g = det.get("guess")
+    sr = det.get("second_read")
+    if not sr:
+        return g
+    if not g:
+        return sr
+    if sr.get("rule") in _rules_on(g):
+        return g
+    return dict(g, also=[dict(x) for x in (g.get("also") or ())] + [dict(sr)])
+
+
+def _own_guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
     if every_guess_shown_enabled():
         gs = _all_guesses_of(rec, sub)
         if not gs:
@@ -10363,12 +10388,12 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), head.get("guess"))))
+                ), shown_guess(head))))
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance
                 counters["notes_unison_second_voice"] += 1
-            _count_guess(counters, head.get("guess"), False)
+            _count_guess(counters, shown_guess(head), False)
             if doubled:
                 # ⚠️ ROADMAP 2.1b. Subtracted back out of `written` in
                 # `to_musicxml`'s balance, the same shape as `rests_
@@ -10545,12 +10570,12 @@ def _rest_xml(ev: Dict[str, Any], divisions: int,
     fermata = bool(det.get("fermata"))
     if fermata:
         counters["fermatas"] += 1
-    _count_guess(counters, det.get("guess"), True)
+    _count_guess(counters, shown_guess(det), True)
     return [mark_guessed_note_xml(_legacy._mxl_note(
         None, "", xml_type, dots, beats, divisions, is_chord=False,
         is_rest=True, indent="      ", voice=voice,
         measure_rest=measure_rest,
-        fermata=fermata), det.get("guess"))]
+        fermata=fermata), shown_guess(det))]
 
 
 def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:

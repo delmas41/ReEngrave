@@ -437,7 +437,7 @@ def _tally(events: Sequence[Dict[str, Any]], counters: Dict[str, int],
         if ev.get("kind") in SX._NOT_A_PRINTED_MARK:      # a forward, or (ROADMAP 2.323) a unison's not-printed copy: this file draws one
             continue
         if ev.get("kind") == "rest":
-            SX._count_guess(counters, (ev.get("rest") or {}).get("guess"), True)
+            SX._count_guess(counters, SX.shown_guess(ev.get("rest") or {}), True)
             if (ev.get("rest") or {}).get("measure_rest"):
                 counters["measure_rests_read"] += 1
             else:
@@ -455,7 +455,7 @@ def _tally(events: Sequence[Dict[str, Any]], counters: Dict[str, int],
             counters["notes"] += 1
             if head.get("unison_twin") and not condensed:
                 counters["notes_unison_second_voice"] += 1     # ROADMAP 2.175, as export.py
-            SX._count_guess(counters, head.get("guess"), False)
+            SX._count_guess(counters, SX.shown_guess(head), False)
             if condensed:
                 counters["notes_doubled_to_condensed_slot"] += 1
             if head.get("tied_to_next"):
@@ -860,7 +860,7 @@ def _retouch_marks(ev: Dict[str, Any], dyn: str,
     wsuf = wedges.get(id(ev), "")
     marks = [k for k in (ev.get("articulations") or ())
              if k in _legacy._LILY_ARTICULATION]
-    guessed = any(h.get("guess") for h in (ev.get("noteheads") or ())
+    guessed = any(SX.shown_guess(h) for h in (ev.get("noteheads") or ())
                   if SX._merged_articulations(h))
     if not marks or not guessed or ev.get("kind") == "rest":
         if not dyn:
@@ -952,12 +952,12 @@ def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
         # blue is not applied (its status stays in the data / coverage).
         return text
     if ev.get("kind") == "rest":
-        if (ev.get("rest") or {}).get("guess"):
+        if SX.shown_guess(ev.get("rest") or {}):
             return "\\once \\override Rest.color = #guessedColor " + text
         return text
     heads = [h for h in (ev.get("noteheads") or ())
              if _legacy._pitch_to_lily(h["pitch"]) is not None]
-    if not any(h.get("guess") for h in heads) or text.startswith("r"):
+    if not any(SX.shown_guess(h) for h in heads) or text.startswith("r"):
         return text
     if len(heads) == 1:
         return _TWEAK + text
@@ -965,7 +965,7 @@ def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
     toks = text[1:close].split(" ")
     if len(toks) != len(heads):
         return text
-    toks = [(_TWEAK + t) if h.get("guess") else t for t, h in zip(toks, heads)]
+    toks = [(_TWEAK + t) if SX.shown_guess(h) else t for t, h in zip(toks, heads)]
     return "<" + " ".join(toks) + text[close:]
 
 

@@ -438,18 +438,25 @@ def main(argv=None) -> int:
     # re-ran prepare/gather/adjudicate a second time, which doubled the work
     # and compared against a different pass of a detector with documented
     # run-to-run jitter.
-    result = pipeline.run_staged(
-        args.pdf, pages, detector=detector, dpi=args.dpi,
-        conf_threshold=args.conf, imgsz=args.imgsz, roster=roster,
-        work_id=args.work_id,
-        dossier=dossier,
-        surya_fallback=args.surya, ocr_fallback=args.ocr,
-        ink_component_rows=args.ink_rows,
-        input_domain_classification=input_domain_classification,
-        movements=movement_spans,
-        legacy=legacy.load(args.against) if args.against else None,
-        progress=args.progress, through=args.through,
-        cell_map=args.cell_map, lazy_basis=True)
+    def _read():
+        return pipeline.run_staged(
+            args.pdf, pages, detector=detector, dpi=args.dpi,
+            conf_threshold=args.conf, imgsz=args.imgsz, roster=roster,
+            work_id=args.work_id,
+            dossier=dossier,
+            surya_fallback=args.surya, ocr_fallback=args.ocr,
+            ink_component_rows=args.ink_rows,
+            input_domain_classification=input_domain_classification,
+            movements=movement_spans,
+            legacy=legacy.load(args.against) if args.against else None,
+            progress=args.progress, through=args.through,
+            cell_map=args.cell_map, lazy_basis=True)
+    result = _read()
+    # ROADMAP 2.553 (`OMR_SECOND_READ`, default OFF): the page read a second time, the cell grid nudged a pixel; what the two reads
+    # write differently is written as this (the first) read has it, blue. Only a whole read through INFER is exported, so only there.
+    from . import second_read as _second_read
+    if _second_read.enabled() and args.through == "infer" and not args.cell_map:
+        _second_read.read_again(result, _read)
     result["weight_routing"] = weight_routing
 
     # ⚠️⚠️ WHICH TREE BUILT THIS RECORD. Without it, comparing two records is
