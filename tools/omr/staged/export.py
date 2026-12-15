@@ -54,7 +54,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from fractions import Fraction
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from .. import export as _legacy
 from . import export_unison as _export_unison
@@ -1257,6 +1257,8 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
                            reinstated=reinstated_out)
     if partial_bars_mode() != "off":
         _attach_unplaced(rec, runs, fates)
+    if wind_notes_together_are_voices_enabled():
+        _decide_wind_voice_bars(rec, runs, divisi_out)       # ROADMAP 2.519: AFTER `_attach_unplaced` (a refused glyph stops the voices being placed in time)
     rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates)     # ROADMAP 2.333: files nothing while the flag is off
     rec.__dict__["_place_refused"] = _RBR.refused_fates(fates)     # ROADMAP 2.464: the boxes placement did not write, for the red-bar reasons (read only)
     # ⚠️ AN EQUALITY, and it is not decoration: it is the only thing that
@@ -2529,7 +2531,8 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
 
 def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
                          divisi: Optional[Dict[str, int]] = None,
-                         rec: Optional[Record] = None) -> None:
+                         rec: Optional[Record] = None,
+                         only_cells: Optional[Set[Tuple[str, int]]] = None) -> None:
     """ROADMAP 2.90. Per bar: keep the heads' decided stem directions (so two
     voices at one onset stay two events) only where the bar can then be
     written as two voices; otherwise take them off, and the bar is exactly
@@ -2551,8 +2554,14 @@ def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
     as cannot-tell; the split uses only what ADJUDICATE decided.
     """
     stats = divisi if divisi is not None else {}
+    if only_cells is None and wind_notes_together_are_voices_enabled():
+        _tag_wind_voice_cells(runs, rec, stats)           # ROADMAP 2.519: a tagged bar is two voices by its heads, never settled by stems
     for run in runs.values():
         for cell_index, cell in run.cells.items():
+            if only_cells is not None and (run.key, cell_index) not in only_cells:
+                continue            # ROADMAP 2.519: the second call settles only the bars `_decide_wind_voice_bars` gave back
+            if any(d.get("wind_split") for d in cell.detections):
+                continue
             if not any(d.get("stem_direction") for d in cell.detections):
                 continue
             # ⚠️ ONE STEM IS ONE DIRECTION (2.78: heads on one stem are one
@@ -2604,6 +2613,251 @@ def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
             for d in cell.detections:
                 d["stem_direction"] = None
             stats["bars_left_fused_" + reason] = stats.get("bars_left_fused_" + reason, 0) + 1
+
+
+WIND_VOICES_ENV = "OMR_WIND_NOTES_TOGETHER_ARE_VOICES"
+WIND_VOICES_WHY = "wind_notes_together_are_voices"
+
+
+def wind_notes_together_are_voices_enabled() -> bool:
+    """ROADMAP 2.519, `OMR_WIND_NOTES_TOGETHER_ARE_VOICES`, default OFF (only 1/true/yes/on enables).
+
+    CONVENTION (Sean 2026-12-14, page-facts / DECISIONS): *"Woodwinds and brass can only play one note at a time. So whenever there are
+    multiple notes, it has to be a different voice."* On a staff KNOWN to be woodwind or brass, heads sounding at one beat are never one chord,
+    one stem or two: the upper head is the first voice, the lower the second (OURS, from his 2026-11-14 stem rule). A string staff's chord stays
+    one chord (2026-12-12). FALSIFIED IF a wind staff's printed chord is one player (a multiphonic) -- not met on the plates. NEVER: on a staff
+    whose instrument is not known, on a string / timpani / harp / piano staff, where a column holds three heads or more (no design for it:
+    the bar is written as before), where a head's page owner is another staff, where the meter is unknown, where the bar with its voices does not
+    add up but the bar as written today does (it is written as today); never invents a rest, never moves a decided value."""
+    return os.environ.get(WIND_VOICES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _wind_columns(events: Sequence[Dict[str, Any]]) -> List[List[Dict[str, Any]]]:
+    """The chord events of a bar grouped into columns -- events standing within one head's width of the column's first (`_divisi_pairs`' own
+    tolerance), left to right."""
+    chords = sorted((e for e in events if e.get("kind") == "chord" and e.get("noteheads")), key=lambda e: float(e["x_position"]))
+    widths = [h["bbox"][2] for e in chords for h in e["noteheads"] if h.get("bbox")]
+    tol = (sum(widths) / len(widths)) if widths else 30.0
+    cols: List[List[Dict[str, Any]]] = []
+    for e in chords:
+        if cols and float(e["x_position"]) - float(cols[-1][0]["x_position"]) <= tol:
+            cols[-1].append(e)
+        else:
+            cols.append([e])
+    return cols
+
+
+def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], stats: Dict[str, int]) -> None:
+    """ROADMAP 2.519. Mark (`wind_split` on each head's detection) every bar of a KNOWN woodwind / brass staff where two heads stand at one
+    beat, so `_group_chords` keeps each head its own event and `_voice_split` parts them (`_wind_column_streams`). Never a bar with a column of
+    three heads or more, never where a head of the column is another staff's by `Q.GLYPH_OWNER` (decided to another staff), never a unison
+    bar (2.175's own handling). Counted under `wind_voices_*`. Whether the bar may be written so is `_decide_wind_voice_bars`'."""
+    def count(word: str) -> None:
+        stats["wind_voices_" + word] = stats.get("wind_voices_" + word, 0) + 1
+
+    for run in runs.values():
+        if staff_unison_family(run.name) != FAMILY_WIND:
+            continue
+        for cell_index, cell in run.cells.items():
+            if not cell.detections:
+                continue
+            for d in cell.detections:
+                d.pop("wind_split", None)
+            if any(d.get("unison_head") or d.get("unison_twin") for d in cell.detections):
+                continue
+            cols = _wind_columns(_group_chords(cell.detections))
+            multi = [c for c in cols if sum(len(e["noteheads"]) for e in c) >= 2]
+            if not multi:
+                continue
+            if any(sum(len(e["noteheads"]) for e in c) >= 3 for c in multi):
+                count("bar_left_three_heads_in_a_column")
+                continue
+            foreign = False
+            if rec is not None:
+                here = f"staff/{run.page}/{run.system}/{run.staff}"
+                for c in multi:
+                    for e in c:
+                        for h in e["noteheads"]:
+                            v = rec.verdict(Q.GLYPH_OWNER, h.get("glyph") or "")
+                            if v and v.get("outcome") == "decided" and v.get("value") and v.get("value") != here:
+                                foreign = True
+            if foreign:
+                count("bar_left_a_head_is_another_staffs")
+                continue
+            for d in cell.detections:
+                d["wind_split"] = True
+            count("bar_tagged")
+
+
+def _wind_voice_bar_tagged(events: Sequence[Dict[str, Any]]) -> bool:
+    return any(h.get("wind_split") for e in events for h in (e.get("noteheads") or ()))
+
+
+def _wind_column_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
+    """ROADMAP 2.519. A tagged bar's two voices: where two heads stand at one column the UPPER stays in voice 1 and the LOWER goes to voice 2
+    (Sean 2026-11-14: upper head first); every other note stays in voice 1 and a rest stands in both, as `_stem_pair_streams` returns them --
+    `_place_voices_in_time` then gives each rest to the one voice free at its place and carries a lone mark for the other. None where no column
+    holds two heads, or one holds three or more (no design: the caller falls through to what it did before). Never invents."""
+    lower: List[Dict[str, Any]] = []
+    found = False
+    for col in _wind_columns(events):
+        if len(col) >= 3:
+            return None
+        if len(col) == 2:
+            found = True
+            a, b = col
+            lower.append(a if _head_y(a["noteheads"][0]) > _head_y(b["noteheads"][0]) else b)
+    if not found:
+        return None
+    rests = [e for e in events if e.get("kind") == "rest"]
+    v1 = [e for e in events if not any(e is x for x in lower)]
+    v2 = sorted(lower + rests, key=lambda e: float(e["x_position"]))
+    return [v1, v2]
+
+
+def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dict[str, int]) -> None:
+    """ROADMAP 2.519, once per tagged bar and BEFORE 2.89: keep the tag only where the bar written as two voices comes to the meter, or where the
+    bar as written today is held out too (red either way; the voices are then the better red). A bar that adds up today and would not with its
+    voices, or one no meter judges, is written as today (the tag is taken off). Counted under `wind_voices_*`."""
+    divs = _divisions([list(runs.values())])
+    back: Set[Tuple[str, int]] = set()
+    for run in runs.values():
+        in_force = None
+        for idx in range(run.n_measures):
+            meter = _meter_dict(meter_at(run.meter, idx))
+            if meter is not None:
+                in_force = meter
+            cell = run.cells.get(idx)
+            if cell is None or not any(d.get("wind_split") for d in cell.detections):
+                continue
+            if in_force is None:
+                if _untag(cell, stats, "bar_untagged_no_meter"):
+                    back.add((run.key, idx))
+                continue
+            family = staff_unison_family(run.name)
+
+            def held(tagged: bool) -> Any:
+                for d in cell.detections:
+                    if tagged:
+                        d["wind_split"] = True
+                    else:
+                        d.pop("wind_split", None)
+                one_chord.bar_declines(False)
+                one_chord.bar_declines(not _two_stems_bar_adds_up(rec, run, idx, cell, in_force, divs))
+                events = _events(cell)
+                streams = _voice_split(rec, run, idx, events, [])
+                if streams is not None and (tagged or one_chord.stems_apart_enabled()):
+                    streams = _two_stems_streams(streams, in_force, divs, cell.unplaced, collections.Counter(), family=family)
+                one_chord.bar_declines(False)
+                return _bar_holds_out(events, streams, divs, in_force)
+
+            on = held(True)
+            if on is None:
+                stats["wind_voices_bar_adds_up"] = stats.get("wind_voices_bar_adds_up", 0) + 1
+            else:
+                off = held(False)
+                if off is None:
+                    if _untag(cell, stats, "bar_untagged_adds_up_today_not_with_voices"):
+                        back.add((run.key, idx))
+                        continue
+                    stats["wind_voices_bar_red_either_way"] = stats.get("wind_voices_bar_red_either_way", 0) + 1
+                    cell.two_stems_declined = not _two_stems_bar_adds_up(rec, run, idx, cell, in_force, divs)
+                    continue
+                for d in cell.detections:
+                    d["wind_split"] = True
+                stats["wind_voices_bar_red_either_way"] = stats.get("wind_voices_bar_red_either_way", 0) + 1
+            cell.two_stems_declined = not _two_stems_bar_adds_up(rec, run, idx, cell, in_force, divs)
+    one_chord.bar_declines(False)
+    # a tie or slur whose two ends would stand in two different voices is refused by `voice_of` (Litolff p2 Clarinets 46, p3 Trumpets 52: a tied note lost its
+    # tie): a tagged bar holding such an end is given back, repeated until none is stranded (giving one back can strand its neighbour)
+    pairs = (_record_tie_pairs(rec) or {}).get("pairs") or {}
+    kept_anyway: Set[Tuple[str, int]] = set()
+    partner: Dict[str, List[str]] = {}
+    for (a_, b_) in pairs:
+        partner.setdefault(a_, []).append(b_)
+        partner.setdefault(b_, []).append(a_)
+    index = {str(d["glyph"]): (0, d) for run in runs.values() for c in run.cells.values() for d in c.detections
+             if d.get("glyph") and d.get("category") == "notehead"}
+    alias: Dict[str, str] = {}
+    if _page_arc_bind.write_enabled():
+        from . import page_heads as _PH_
+        if _PH_.one_enabled():
+            alias = _export_unison.written_member(rec, index)
+    _pa = _page_arc_plan(rec)
+    for r_ in (_pa["written"] if _pa is not None else ()):       # the page pass's own slurs and ties (2.274), as `to_musicxml` adds them below
+        a_, b_ = str(r_["start"]), str(r_["stop"])
+        if alias:
+            a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
+        partner.setdefault(a_, []).append(b_)
+        partner.setdefault(b_, []).append(a_)
+    for curve, sl in _page_bound_slurs(rec).items():      # a slur is paired within one voice too (`_page_bound_slur_spans`), ends as the pairing moves them
+        a_, b_ = sl["start"], sl["stop"]
+        if alias and str(curve).startswith("page_arc/"):
+            a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
+        partner.setdefault(a_, []).append(b_)
+        partner.setdefault(b_, []).append(a_)
+
+    def voice_map() -> Dict[str, int]:
+        vm: Dict[str, int] = {}
+        for run in runs.values():
+            for idx, cell in run.cells.items():
+                if not any(d.get("wind_split") for d in cell.detections):
+                    continue
+                low = set()
+                for col in _wind_columns(_group_chords(cell.detections)):
+                    if len(col) >= 2:
+                        top = min(col, key=lambda e: _head_y(e["noteheads"][0]))
+                        low |= {id(h) for e in col if e is not top for h in e["noteheads"]}
+                for d in cell.detections:
+                    if d.get("glyph"):
+                        vm[str(d["glyph"])] = 2 if id(d) in low else 1
+        return vm
+    changed = bool(partner)
+    while changed:
+        changed = False
+        vm = voice_map()
+        for g, v in vm.items():
+            if any(vm.get(o, 1) != v for o in partner.get(g, ())):
+                sp = _parse_subject(g)
+                run = runs.get(_staff_key(sp["page"] or 0, sp["system"] or 0, sp["staff"] or 0))
+                cell = run.cells.get(sp["cell"] or 0) if run is not None else None
+                ck = (run.key, sp["cell"] or 0) if run is not None else None
+                if cell is not None and ck not in kept_anyway and any(d.get("wind_split") for d in cell.detections):
+                    if _untag(cell, stats, "bar_untagged_a_tie_or_slur_would_join_two_voices"):
+                        back.add(ck)
+                        changed = True
+                        break
+                    kept_anyway.add(ck)
+    if back:
+        # the bars given back were never settled by 2.90 (a tagged bar is skipped there): settle them now, as flag OFF does
+        _settle_divisi_pairs(runs, stats, rec, only_cells=back)
+        for run in runs.values():
+            in_force = None
+            for idx in range(run.n_measures):
+                meter = _meter_dict(meter_at(run.meter, idx))
+                if meter is not None:
+                    in_force = meter
+                cell = run.cells.get(idx)
+                if cell is not None and (run.key, idx) in back:
+                    one_chord.bar_declines(False)
+                    cell.two_stems_declined = not _two_stems_bar_adds_up(rec, run, idx, cell, in_force, divs)
+        one_chord.bar_declines(False)
+
+
+def _untag(cell: Cell, stats: Dict[str, int], word: str) -> bool:
+    """Give the bar back to flag OFF's writing -- unless its heads would then group into a chord of differing values, which 2.89's refusal
+    (already run, on the tagged bar) never saw: such a bar stays two voices (counted), never a vote. True where it was given back."""
+    for d in cell.detections:
+        d.pop("wind_split", None)
+    for e in _group_chords(cell.detections):
+        hs = e.get("noteheads") or []
+        if len(hs) >= 2 and len({(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in hs}) > 1:
+            for d in cell.detections:
+                d["wind_split"] = True
+            stats["wind_voices_bar_kept_not_to_vote_a_chord"] = stats.get("wind_voices_bar_kept_not_to_vote_a_chord", 0) + 1
+            return False
+    stats["wind_voices_" + word] = stats.get("wind_voices_" + word, 0) + 1
+    return True
 
 
 DECIDED_VOICES_STAND_ENV = "OMR_DECIDED_VOICES_STAND"
@@ -3419,6 +3673,15 @@ def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
             # one onset, opposite decided stems) is numbered by the SAME split
             # `_voice_split` writes, or a slur would be paired across streams
             # the file keeps apart.
+            if wind_notes_together_are_voices_enabled() and any(d.get("wind_split") for d in cell.detections):
+                evs = _events(cell)
+                streams = _voice_split(rec, run, cell_index, evs)
+                if streams is not None:
+                    for number, st in enumerate(streams, start=1):
+                        for ev in st:
+                            for det in ev.get("noteheads") or ():
+                                out[id(det)] = number
+                    continue
             if one_chord.stems_apart_enabled() and not _two_stems_declined(
                     rec, run, cell_index, cell, _meter_dict(meter_at(run.meter, cell_index)), _divisions([part])):
                 evs = _events(cell)
@@ -4160,7 +4423,7 @@ def _anchored_slur_spans(rec: Record, measures, pools, spacings, tops, breaks, v
         if first is last:
             dropped["slur_anchors_one_note"] += 1
             continue
-        if voice_of.get(id(first), 0) != voice_of.get(id(last), 0):
+        if _slur_voice(voice_of, first) != _slur_voice(voice_of, last):
             dropped["slur_anchors_in_two_voices"] += 1
             continue
         if (id(first), id(last)) in have or (a, z) in seen_pairs:
@@ -4193,6 +4456,14 @@ def _drop_unison_same_pitch_slurs(spans: List[tuple], counters: Dict[str, int]) 
             continue
         out.append(sp)
     return out
+
+
+def _slur_voice(voice_of: Dict[int, int], det: Any) -> int:
+    """The voice a slur end stands in. A note `voice_of` does not map (0: its bar was not split) is written `<voice>1` -- the ties already say so
+    (`_record_tie_spans`); with `OMR_WIND_NOTES_TOGETHER_ARE_VOICES` on a slur between such a note and the FIRST voice of a split bar is one voice too
+    (ROADMAP 2.519: flag off, the old 0-against-1 refusal is kept exactly)."""
+    v = voice_of.get(id(det), 0)
+    return (v or 1) if wind_notes_together_are_voices_enabled() else v
 
 
 def _page_bound_slur(kind_v: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
@@ -4260,7 +4531,7 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
             continue
         written.add(curve)
         (sm, first), (tm, last) = index[start], index[stop]
-        if voice_of.get(id(first), 0) != voice_of.get(id(last), 0):
+        if _slur_voice(voice_of, first) != _slur_voice(voice_of, last):
             counters["slur_bound_ends_in_two_voices"] += 1
             written.discard(curve)                      # ROADMAP 2.389 (a): refused is NOT written -- counted not-in-file, with this reason beside it
             continue
@@ -4424,7 +4695,7 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
             counters["arc_across_systems_partner_page_not_in_record"] += 1
             return None, None
     first, last = index[a["head"]][1], index[b["head"]][1]
-    if first is last or voice_of.get(id(first), 0) != voice_of.get(id(last), 0):
+    if first is last or _slur_voice(voice_of, first) != _slur_voice(voice_of, last):
         counters["arc_across_systems_two_voices"] += 1
         return None, None
     if id(first) in taken or id(last) in taken:
@@ -5854,6 +6125,10 @@ def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     two heads of a second on one stem are one chord. ONE place, so `_events`, the 2.89 value refusal and the 2.90 divisi
     settle see the same events."""
     from . import one_chord
+    if any(d.get("wind_split") for d in detections):
+        # ROADMAP 2.519 (`OMR_WIND_NOTES_TOGETHER_ARE_VOICES`, a wind / brass bar `_tag_wind_voice_cells` marked): one head, one event; a negative
+        # tolerance joins nothing, so heads at one beat are never one chord (`_wind_column_streams` parts them)
+        return group_chords_in_measure(detections, chord_x_tolerance=-1.0, merge_seconds_on_one_stem=False, keep_stems_apart=False)
     return _order_string_stops(group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(),
                                                        keep_stems_apart=one_chord.stems_apart_enabled()))
 
@@ -6760,7 +7035,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     rec, run, i, events, split[0], judged, counters, divisions)
                 if _own_streams is not split[0]:
                     split = (_own_streams, [] if split[0] is None else split[1])
-                if one_chord.stems_apart_enabled() and split[0] is not None:
+                if (one_chord.stems_apart_enabled() or (wind_notes_together_are_voices_enabled() and _wind_voice_bar_tagged(events))) and split[0] is not None:
                     _placed = _two_stems_streams(split[0], judged, divisions, cell_here.unplaced if cell_here else (), counters,
                                                family=staff_unison_family(
                                                    next((r.name for r in part if r.name), None)))     # the part's name, as `<part-name>` takes it
@@ -7323,6 +7598,12 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     each head or the pair does not exist.
     """
     why = [] if why is None else why
+    if wind_notes_together_are_voices_enabled() and _wind_voice_bar_tagged(events):
+        by_wind = _wind_column_streams(events)           # ROADMAP 2.519
+        if by_wind is not None:
+            del why[:]
+            why.append(WIND_VOICES_WHY)
+            return by_wind
     if one_chord.stems_apart_enabled():
         by_stems = _stem_pair_streams(events)
         if by_stems is not None:
