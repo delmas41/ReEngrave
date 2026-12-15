@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 309 flag predicates; 29 record calls this map cannot resolve.
+Today: 152 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 30 gaps; 312 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -274,7 +274,7 @@ A sharp, flat or natural in front of a head.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_accidental_is_not_an_accidental` -> `accidental_is_not_an_accidental`; `adjudicate_accidental_owner` -> `accidental_owner`
 - **read by GATHER** (1): `not_a_note_first.py:box_shapes`
-- **read by ADJUDICATE** (4): `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`, `adjudicators/unboxed_rest.py:_cover_left`
+- **read by ADJUDICATE** (5): `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`, `adjudicators/unboxed_rest.py:_cover_left`
 - **read by EVALUATE** (3): `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `rule apply_printed_accidental`
 - **read by EXPORT** (2): `export.py:_accidental_census`, `export.py:_has_printed_accidental`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
@@ -619,7 +619,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `accidental_is_not_an_accidental` decided by: ADJUDICATE `adjudicators/family_precision.py:adjudicate_accidental_is_not_an_accidental`
 - `accidental_is_not_an_accidental` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_unboxed_ink_is_a_rest`
-- `accidental_is_not_an_accidental` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/unboxed_rest.py:_cover_left`
+- `accidental_is_not_an_accidental` read by ADJUDICATE: `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/unboxed_rest.py:_cover_left`
 - `accidental_is_not_an_accidental` belongs to: `--mark accidental`
 
 ### `accidental_owner` (Q.ACCIDENTAL_OWNER) -- LIVE
@@ -636,7 +636,7 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_staff_position` filed by: GATHER `gather.py:file_accidental_position`
 - `accidental_staff_position` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_arc_kind`, `adjudicate_page_arc_binding`, `adjudicate_stroke_owner`
 - `accidental_staff_position` read by GATHER: `not_a_note_first.py:box_shapes`
-- `accidental_staff_position` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`
+- `accidental_staff_position` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`
 - `accidental_staff_position` read by EXPORT: `export.py:_accidental_census`
 - `accidental_staff_position` belongs to: `--mark accidental`
 
