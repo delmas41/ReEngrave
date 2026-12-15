@@ -636,6 +636,61 @@ def read_g(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: 
                 witness="g_curl" if curl >= G_CURL_MIN_REGIONS else "detector_box")
 
 
+ENV_F_NEVER_ON_C_UPRIGHTS = "OMR_F_CLEF_NEVER_ON_C_UPRIGHTS"
+#: ROADMAP 2.539: a column is a C clef's UPRIGHT where its ink fills this share of the staff's height (top line to bottom line) -- a
+#: thick bar the scan has pinholed (Jurgenson 140/1/2: columns 0.9-1.0 inked yet no unbroken run of 3 spaces) is still a column of ink
+C_UPRIGHT_FILL = 0.85
+#: ... and the uprights are at least this wide together (staff spaces). MEASURED (page binaries, the four saved whole-movement records,
+#: header clefs read from their own ink as F, witness `clef_column`): the real F clefs (Litolff 8, Brahms 7, Tchaik 5: cello / bass
+#: staves) 0.00-0.06; the 14 alto clefs read as F (Mozart 4: 0.78-1.10; Tchaik 10: 0.47-1.03) 0.47 and more. The cut
+#: sits in that gap; it is a number from four plates (CLAUDE sec 4: a cut-off is a measurement), the shape is the rule.
+C_UPRIGHT_MIN_WIDTH_SPACES = 0.30
+
+
+def f_never_on_c_uprights_enabled() -> bool:
+    """`OMR_F_CLEF_NEVER_ON_C_UPRIGHTS` (ROADMAP 2.539), default OFF (opt-in: unset / 0 / false / no / off / empty = OFF). WHERE THE INK HAS A
+    C CLEF'S UPRIGHTS IT IS NEVER AN F CLEF, WHATEVER THE DOTS SAY: an F clef is one bowl with two dots to its right and no upright; a C
+    clef is two bowls joined at a bar, two thick uprights to their left, and the bowls' cusps stand where an F clef's dots would
+    (`f_dot_places`). Read from its own ink in the header (`read_header_ink`), a clef with uprights is neither shape plainly: it is
+    refused as an F clef and the staff abstains with both candidates (the clef is then carried or guessed, labelled), never a bass clef.
+    NEVER a clef supplied from the part, the key or another system. CONVENTION ASSUMED (the brief's, ours): the printed shapes above.
+    WHAT WOULD FALSIFY IT: a printed F clef with a full-height stroke beside it that is not a barline (a repeat sign, a heavy double bar)
+    inside the header window. NOT CONFIRMED by Sean. STAGED GATHER."""
+    return os.environ.get(ENV_F_NEVER_ON_C_UPRIGHTS, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def c_uprights(ink: np.ndarray, lines: Sequence[float], sp: float, x0: float, x1: float) -> Dict[str, Any]:
+    """ROADMAP 2.539: the C clef's uprights between page columns x0..x1 of one staff, measured on the INK: the columns whose ink fills
+    `C_UPRIGHT_FILL` of the staff's height and does NOT run on past the staff both above and below (a barline or a bracket's line, never
+    a clef's ink). {width_spaces, n_strokes, x0, x1}. Measures; decides nothing."""
+    H, W = ink.shape
+    top, bot = int(round(float(lines[0]))), int(round(float(lines[4])))
+    xa, xb = max(0, int(x0)), min(W, int(x1))
+    out: Dict[str, Any] = {"width_spaces": 0.0, "n_strokes": 0, "x0": None, "x1": None}
+    if xb - xa < 2 or bot <= top or top < 0 or bot >= H:
+        return out
+    inside = ink[top:bot + 1, xa:xb].mean(axis=0)
+    a, b = int(round(1.5 * sp)), int(round(0.5 * sp))
+    above = ink[max(0, top - a):max(0, top - b), xa:xb].mean(axis=0) if top - b > 0 else np.zeros(xb - xa)
+    below = ink[min(H, bot + b):min(H, bot + a), xa:xb].mean(axis=0) if bot + b < H else np.zeros(xb - xa)
+    cols = (inside >= C_UPRIGHT_FILL) & ~((above >= 0.5) & (below >= 0.5))
+    strokes: List[Tuple[int, int]] = []
+    j = 0
+    while j < len(cols):
+        if not cols[j]:
+            j += 1
+            continue
+        k = j
+        while k < len(cols) and cols[k]:
+            k += 1
+        strokes.append((xa + j, xa + k))
+        j = k
+    if strokes:
+        out.update(width_spaces=round(sum(e - s0 for s0, e in strokes) / sp, 3), n_strokes=len(strokes),
+                   x0=int(strokes[0][0]), x1=int(strokes[-1][1]))
+    return out
+
+
 def read_header_ink(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: float) -> Dict[str, Any]:
     """ROADMAP 2.324 r5 (Sean 2026-11-20: "every note on the page is dependent on the clefs being correct"): the clef at the start of a
     staff the detector drew NO box on, read from its own ink in its place -- the system's clef column (only a clef stands before the
@@ -659,6 +714,12 @@ def read_header_ink(ink: np.ndarray, place: Sequence[float], lines: Sequence[flo
     pc = glyph_piece(ink, place, lines, sp)
     if pc is None:
         return {"passed": False, "why": "no_ink_in_the_clef_place", "family": None}
+    if f_never_on_c_uprights_enabled():
+        up = c_uprights(ink, lines, sp, float(place[0]), float(pc["box"][2]))
+        if up["width_spaces"] >= C_UPRIGHT_MIN_WIDTH_SPACES:
+            # ROADMAP 2.539: the ink has the uprights of a C clef: never an F clef whatever the dots say. Neither shape is plain (the C
+            # test above refused it): abstain with BOTH candidates, never a bass clef
+            return {"passed": False, "why": "f_never_on_c_uprights", "family": "C", "candidates": ["C", "F"], "uprights": up}
     f = read_mid_f("clefF", pc["box"], ink, lines, sp, dots_beside_core=True)
     if f["passed"]:
         box = within_reach(pc["box"], "F", lines, sp)

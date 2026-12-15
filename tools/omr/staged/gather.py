@@ -16862,7 +16862,8 @@ def _gather_clef_header_by_ink(log: Log, pws: Any, cells_of: Dict[int, Dict[int,
             if not got["passed"] or not got.get("plain") or not got.get("kind"):
                 log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(0), reason=ABSTAIN.NO_CLUSTERS,
                             owner=CL.OWNER_CLEF, source=CP.SOURCE, why=got.get("why") or "read_near_its_cuts", family=got.get("family"),
-                            x_page=round(xa, 1), detector_box=None, header=True, candidate=False)
+                            x_page=round(xa, 1), detector_box=None, header=True, candidate=False,
+                            **({"candidates": list(got["candidates"]), "uprights": got.get("uprights")} if got.get("candidates") else {}))
                 continue
             area = CP.f_claim_area(got, got["box"], sp) if got["family"] == "F" else list(got["box"])
             area = [round(float(v), 1) for v in area]
