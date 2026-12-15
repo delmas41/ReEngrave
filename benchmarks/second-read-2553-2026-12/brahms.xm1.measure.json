@@ -1,0 +1,212 @@
+{
+ "plate": "brahms",
+ "arm": "xm1",
+ "seconds_load_export": 18.0,
+ "seconds_mark_export": 9.2,
+ "diff_counts": {
+  "bars_not_aligned": 2,
+  "counted_only:beam": 9,
+  "counted_only:dynamic": 6,
+  "counted_only:flag": 5,
+  "counted_only:ornament": 1,
+  "counted_only:slur": 18,
+  "counted_only:wedge": 3,
+  "counted_only:words": 40,
+  "marked:accidental": 5,
+  "marked:articulation": 6,
+  "marked:dot": 4,
+  "marked:pitch": 9,
+  "marked:tie": 27,
+  "marked:value": 11,
+  "marked:written_only_in_first_read": 12,
+  "marked_already_blue": 8,
+  "notes_marked": 48,
+  "rests_marked": 12,
+  "second_read_only_hosts": 18
+ },
+ "bars_not_aligned": [
+  {
+   "bar": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "part": "P2",
+   "measure": "19",
+   "reason": "nothing_written_there_in_second_read",
+   "rg": "glyph/1/1/1/4/1"
+  },
+  {
+   "bar": [
+    1,
+    1,
+    4,
+    6
+   ],
+   "part": "P5",
+   "measure": "21",
+   "reason": "nothing_written_there_in_second_read",
+   "rg": "glyph/1/1/4/6/4"
+  }
+ ],
+ "paired": 1261,
+ "first_hosts": 1275,
+ "second_hosts": 1279,
+ "tolerance_px": 16.77,
+ "control": {
+  "hosts_off": 1275,
+  "hosts_on": 1275,
+  "host_content_differs": 0,
+  "loose_differs": 0,
+  "blue_lost": 0,
+  "off_with_marks_attached_byte_identical": true,
+  "musicxml_identical_once_colour_and_carriers_removed": true
+ },
+ "per_page": {
+  "0": {
+   "hosts": 429,
+   "blue_off": 19,
+   "blue_on": 30,
+   "newly_blue": 11
+  },
+  "1": {
+   "hosts": 846,
+   "blue_off": 88,
+   "blue_on": 131,
+   "newly_blue": 43
+  }
+ },
+ "truth_by_kind": {
+  "extra": {
+   "written": 31,
+   "wrong": 31,
+   "wrong_plain_to_blue": 7
+  },
+  "mark:clef": {
+   "written": 2,
+   "right": 2
+  },
+  "mark:dynamic": {
+   "written": 47,
+   "right": 36,
+   "unwritten": 5,
+   "wrong": 11,
+   "hidden_wrong": 7
+  },
+  "mark:grace": {
+   "unwritten": 6
+  },
+  "mark:hairpin": {
+   "unwritten": 23,
+   "written": 56,
+   "right": 56
+  },
+  "mark:rehearsal": {
+   "unwritten": 1
+  },
+  "mark:staccato": {
+   "written": 13,
+   "right": 13,
+   "unwritten": 1
+  },
+  "mark:trill": {
+   "written": 4,
+   "wrong": 2,
+   "hidden_wrong": 2,
+   "right": 2,
+   "unwritten": 1
+  },
+  "mark:word": {
+   "written": 22,
+   "wrong": 3,
+   "unwritten": 11,
+   "right": 19,
+   "hidden_wrong": 1
+  },
+  "pitch": {
+   "written": 528,
+   "right": 512,
+   "right_plain_to_blue": 22,
+   "wrong": 16,
+   "unwritten": 25,
+   "wrong_plain_to_blue": 5,
+   "hidden_wrong": 1,
+   "hidden_wrong_now_blue": 1
+  },
+  "rest": {
+   "unwritten": 14,
+   "written": 123,
+   "wrong": 6,
+   "right": 117,
+   "wrong_plain_to_blue": 3,
+   "right_plain_to_blue": 1
+  },
+  "slash": {
+   "unwritten": 1,
+   "written": 1,
+   "right": 1
+  },
+  "slur": {
+   "written": 61,
+   "right": 47,
+   "unwritten": 16,
+   "wrong": 14,
+   "hidden_wrong": 8
+  },
+  "tie": {
+   "written": 105,
+   "right": 90,
+   "unwritten": 19,
+   "wrong": 15,
+   "right_plain_to_blue": 5,
+   "wrong_plain_to_blue": 8,
+   "hidden_wrong": 6,
+   "hidden_wrong_now_blue": 3
+  },
+  "value": {
+   "written": 520,
+   "right": 512,
+   "right_plain_to_blue": 20,
+   "unwritten": 25,
+   "wrong": 8,
+   "wrong_plain_to_blue": 4,
+   "hidden_wrong": 1,
+   "hidden_wrong_now_blue": 1
+  }
+ },
+ "truth_total": {
+  "written": 1513,
+  "wrong": 106,
+  "wrong_plain_to_blue": 27,
+  "right": 1407,
+  "unwritten": 148,
+  "hidden_wrong": 26,
+  "right_plain_to_blue": 48,
+  "hidden_wrong_now_blue": 5
+ },
+ "truth_moved": [],
+ "guessed_report": {
+  "notes": 142,
+  "rests": 19,
+  "dynamics": 2,
+  "total": 163,
+  "by_rule": {
+   "accidental_family": 34,
+   "bar_corrects_one_note": 1,
+   "collapse_narrowed_by_bar": 1,
+   "dynamic_with_an_unread_letter": 2,
+   "far_head_ledger_unread": 2,
+   "fill_part_key": 25,
+   "length_of_a_black_head_with_no_stem_found": 5,
+   "onset_from_partial_bar_prefix": 12,
+   "onset_from_partial_bar_suffix": 21,
+   "rest_value_from_ink_height": 2,
+   "second_read_bar_not_aligned": 2,
+   "second_read_differs": 60,
+   "stem_end_ink_only": 4,
+   "unread_word_sibling": 2,
+   "voice_guessed": 1
+  }
+ }
+}
