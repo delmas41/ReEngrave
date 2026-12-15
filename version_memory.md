@@ -9,6 +9,9 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.529 round 1 landed: `OMR_STAFF_COURSE` ON (a staff on a warped page is still found)
+SHARED GATHER `staff_detector._course_match_staves`, real merge of commit 02f580acd (round 1 only; round 2, `OMR_STAFF_END_COURSE`, not landed). Cause: the staff finder wanted one straight pixel row as long as a staff line, and on a bent page no single row is; the pass follows each line's ink strip by strip along its own course. Staff finder alone on all 65 pages of the three scores: 1417 staves OFF, 1418 ON, all at the same place, the one new staff (Mozart 40 pdf page 5) printed, so the two tuned plates cannot move. Default flipped to deny-list ON; flags row and the pinning test updated. Fast tier 13344 passed; `staged.check` 251. Not measured at landing: no gather, no re-adjudication.
+
 ## 2026-12-15 -- ROADMAP 2.528 LANDED, `OMR_METER_CUT_SIGN` default ON (real merge d4de050f9)
 
 Cause, in one sentence: the thin cut-time sign on Mozart 40 matches the template `C` at 0.447-0.512, so the per-staff floor of 0.50 cut through all nine staves and nothing was read. Now ON unless set to 0/false/no/off/empty; the carry gives all 44 Mozart systems `C|`. Gates: fast tier 13355 passed, 15 skipped, 6 xfailed; `staged.check` 251; `docs/data-flow.md` regenerated; one stale docstring in `gather.py` (said default OFF) corrected. NOT measured at landing: Mozart pages 2-21 are by replay only; no gather, no A/B.
