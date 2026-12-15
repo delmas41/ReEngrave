@@ -1,0 +1,204 @@
+"""ROADMAP 2.547 -- THE READERS 2.530 LEFT: the range check (`ownership._range_veto` -> `adjudicate_glyph_owner`) and EVALUATE `name_part` ask the
+staff's PART (`staff_family.name_backed_part_*`), flag `OMR_THREE_READERS_OF_THE_PART` (default OFF). The clef reader's instrument term is NOT
+connected (Step 0: no verdict's outcome changes; benchmarks/three-readers-of-the-part-2547-2026-12/FINDINGS.md).
+
+Controls are REAL rows (CLAUDE rule 7): `fixtures/three_readers_of_the_part_2547.json`, cut by `make_fixture.py` from the Mozart 40 (Baerenreiter)
+and Tchaikovsky 4 (Jurgenson) whole-movement records. Mozart p1/0/0 is the Flute slot (printed on p0 only; every later staff `full_lineup`); the head
+`glyph/1/0/0/6/13` is the lower staff's head the Flute cell was cut around (print: a half note on a ledger line two staves down). Each control can
+fail both ways: an in-range head on the same staff, a non-head, and a part decided by `family_block` all stand."""
+import json
+import os
+from types import SimpleNamespace
+
+import pytest
+
+from tools.omr.staged import consequences as C
+from tools.omr.staged import staff_family as SF
+from tools.omr.staged.adjudicators import ownership as OW
+from tools.omr.staged.record import Kind, Outcome, Q, Scope, Subject
+
+FX = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures", "three_readers_of_the_part_2547.json")))
+G = FX["glyphs"]
+
+
+class _Ev:
+    """The `Evidence` queries `_range_veto` makes, over real rows."""
+
+    def __init__(self, subject, doc):
+        self.subject = subject
+        self._v = {}
+        for r in doc["verdicts"]:
+            self._v[(r["quantity"], r["subject"])] = SimpleNamespace(
+                id=r["id"], subject=Subject.from_key(r["subject"]), outcome=SimpleNamespace(value=r["outcome"]), value=r["value"], reason=r.get("reason"))
+        self._obs = [o for o in doc["obs"]]
+
+    def verdict(self, q, *, subject=None):
+        return self._v.get((q, (subject or self.subject).to_key()))
+
+    def verdicts(self, q, *, scope=None, subject=None):
+        return tuple(v for (qq, _k), v in sorted(self._v.items()) if qq == q)
+
+    def rows(self, q, *, subject=None, scope=None):
+        return tuple(SimpleNamespace(id=o["id"], value=o["value"], detail=o["detail"]) for o in self._obs
+                     if o["quantity"] == q and o["subject"] == self.subject.to_key())
+
+
+def _band(ev, cand):
+    return next(r for r in ev.rows(Q.GLYPH_BAND_DISTANCE) if r.detail.get("candidate") == cand)
+
+
+def _veto(doc, glyph, cand):
+    ev = _Ev(Subject.from_key(glyph), doc)
+    return OW._range_veto(ev, cand, _band(ev, cand))
+
+
+@pytest.fixture
+def on(monkeypatch):
+    monkeypatch.setenv(SF.ONE_READER_ENV, "1")
+    monkeypatch.setenv(SF.THREE_READERS_ENV, "1")
+
+
+def test_default_is_off(monkeypatch):
+    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    assert SF.three_readers_enabled() is False
+
+
+def test_needs_the_one_reader_too(monkeypatch):
+    monkeypatch.setenv(SF.THREE_READERS_ENV, "1")
+    monkeypatch.setenv(SF.ONE_READER_ENV, "0")
+    assert SF.three_readers_enabled() is False
+
+
+# ---------------- the gate: a part counts only where its slot rests on a name or a lineup carried from one ----------------
+@pytest.mark.parametrize("reason,gives", [("full_lineup", True), ("named", True), ("paired_by_name", True), ("paired_by_crook", True),
+                                          ("family_block", False), ("forced_by_constraints", False), (None, False),
+                                          ("a_condensed_violoncello_e_basso_staff_takes_the_cello_slot", False)])
+def test_slot_reason_gate(reason, gives):
+    part = SF.part_of(None, "treble", 0, [("staff/0/0/0", "Flute", "treble")])
+    assert part["name"] == "Flute"
+    assert bool(SF.name_backed(part, reason)["name"]) is gives
+
+
+def test_a_clef_that_differs_gives_no_name_even_on_a_lineup():
+    part = SF.part_of(None, "bass", 0, [("staff/0/0/0", "Flute", "treble")])
+    assert SF.name_backed(part, "full_lineup")["name"] is None
+
+
+def test_own_name_is_never_overruled():
+    assert SF.name_backed(SF.part_of("Oboe", "treble", 0, [("staff/0/0/0", "Flute", "treble")]), "full_lineup")["name"] is None
+
+
+# ---------------- the range reader, REAL Mozart rows ----------------
+def test_real_head_far_below_its_flute_gets_the_parts_term(on):
+    t = _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0")
+    assert t is not None and t.name == OW.RANGE_IMPOSSIBLE_BY_PART and t.weight == 0.0
+
+
+def test_flag_off_the_staff_has_no_instrument(monkeypatch):
+    monkeypatch.setenv(SF.ONE_READER_ENV, "1")
+    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    assert _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0") is None
+
+
+def test_control_a_real_head_in_range_is_left_alone(on):
+    assert _veto(FX["mozart"], G["mozart_head_in_flute_range"], "staff/1/0/0") is None
+
+
+def test_control_a_real_non_head_is_left_alone(on):
+    assert _veto(FX["mozart"], G["mozart_nonhead_out_of_range"], "staff/1/0/0") is None
+
+
+def test_control_a_part_decided_by_family_block_is_not_asked(on):
+    """Tchaikovsky 137/0/1: the head is out of its part's range (Step 0 'all' arm) but the staff's slot is `family_block`: no veto."""
+    g = G["tch_head_part_by_family_block"]
+    ev = _Ev(Subject.from_key(g), FX["tchaikovsky"])
+    cand = next(r.detail["candidate"] for r in ev.rows(Q.GLYPH_BAND_DISTANCE))
+    assert ev.verdict(Q.SLOT_INDEX, subject=Subject.from_key(cand)).reason == "family_block"
+    assert OW._range_veto(ev, cand, _band(ev, cand)) is None
+
+
+def test_a_staff_with_its_own_instrument_keeps_the_old_veto(on):
+    doc = FX["mozart"]
+    named = next(r for r in doc["verdicts"] if r["quantity"] == "instrument" and r["outcome"] == "decided" and isinstance(r["value"], dict))
+    ev = _Ev(Subject.from_key(G["mozart_head_far_below_its_flute"]), doc)
+    row = _band(ev, "staff/1/0/0")
+    # the same staff, handed an instrument of its own: the old term (weight -6), never the part's
+    ev._v[(Q.INSTRUMENT, "staff/1/0/0")] = SimpleNamespace(id="vrd:x", subject=Subject.from_key("staff/1/0/0"), outcome=SimpleNamespace(value="decided"),
+                                                           value=dict(named["value"], written_range=[59, 96], unpitched=False), reason="label")
+    t = OW._range_veto(ev, "staff/1/0/0", row)
+    assert t.name == "range_impossible" and t.weight == OW.W_RANGE_IMPOSSIBLE
+
+
+def test_the_new_reason_is_held_out_and_declared():
+    assert "range_impossible_by_part" in OW.OWNER_NOT_READ_REASONS
+    from tools.omr.staged.adjudicate import REGISTRY
+    assert "range_impossible_by_part" in REGISTRY[Q.GLYPH_OWNER].reasons
+
+
+# ---------------- EVALUATE name_part, REAL Mozart rows ----------------
+class _Log:
+    def __init__(self, doc):
+        self._v = {}
+        for r in doc["verdicts"]:
+            self._v[(r["quantity"], r["subject"])] = SimpleNamespace(
+                id=r["id"], subject=Subject.from_key(r["subject"]), outcome=Outcome(r["outcome"]), value=r["value"], reason=r.get("reason"))
+        self.recorded = []
+        self._n = 0
+
+    def verdict(self, q, subject):
+        return self._v.get((q, subject.to_key()))
+
+    def verdicts(self, q, subject, scope=None):
+        return tuple(v for (qq, _k), v in sorted(self._v.items()) if qq == q)
+
+    def _next_id(self, p):
+        self._n += 1
+        return "%s:t%d" % (p, self._n)
+
+    def record(self, v):
+        self.recorded.append(v)
+        return v
+
+
+def _nameless_staff(log):
+    for (q, k), v in sorted(log._v.items()):
+        if q == Q.INSTRUMENT and v.outcome is not Outcome.DECIDED and k.startswith("staff/1/0/"):
+            sv = log.verdict(Q.SLOT_INDEX, v.subject)
+            if sv is not None and sv.outcome is Outcome.DECIDED and sv.reason == "full_lineup":
+                return v
+    raise AssertionError("no real nameless full_lineup staff on Mozart p1")
+
+
+def test_name_part_gives_a_nameless_staff_its_parts_name(on):
+    log = _Log(FX["mozart"])
+    inst = _nameless_staff(log)
+    out = C.name_part(log, inst.subject, inst)
+    assert len(out) == 1 and out[0].quantity == Q.PART_NAME and out[0].reason == "from_part" and out[0].value
+    # the name is the one every named staff of that slot carries
+    slot = log.verdict(Q.SLOT_INDEX, inst.subject).value
+    names = {v.value["name"] for (q, _k), v in log._v.items() if q == Q.INSTRUMENT and isinstance(v.value, dict)
+             and getattr(log.verdict(Q.SLOT_INDEX, v.subject), "value", None) == slot}
+    assert {out[0].value} == names
+
+
+def test_name_part_flag_off_writes_nothing_for_a_nameless_staff(monkeypatch):
+    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    log = _Log(FX["mozart"])
+    inst = _nameless_staff(log)
+    assert C.name_part(log, inst.subject, inst) == []
+
+
+def test_name_part_a_named_staff_is_unchanged_either_way(monkeypatch):
+    log = _Log(FX["mozart"])
+    named = next(v for (q, _k), v in sorted(log._v.items()) if q == Q.INSTRUMENT and v.outcome is Outcome.DECIDED and isinstance(v.value, dict))
+    for flag in ("0", "1"):
+        monkeypatch.setenv(SF.THREE_READERS_ENV, flag)
+        out = C.name_part(log, named.subject, named)
+        assert len(out) == 1 and out[0].value == named.value["name"] and out[0].reason == "from_instrument"
+
+
+def test_name_part_control_a_part_by_family_block_gets_no_name(on):
+    log = _Log(FX["tchaikovsky"])
+    fb = next(v for (q, _k), v in sorted(log._v.items()) if q == Q.INSTRUMENT and v.outcome is not Outcome.DECIDED
+              and getattr(log.verdict(Q.SLOT_INDEX, v.subject), "reason", None) == "family_block")
+    assert C.name_part(log, fb.subject, fb) == []

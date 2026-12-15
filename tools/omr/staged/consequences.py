@@ -2348,7 +2348,8 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
 @rule(consequence=Consequence.NAME_PART,
       cause=Q.INSTRUMENT, effect=Q.PART_NAME, scope=Kind.STAFF,
       bound="Writes a name onto a staff. Changes no note, no clef and no "
-            "structure.")
+            "structure.",
+      fires_unsettled=True)     # ROADMAP 2.547: a staff whose own name is unread asks its part (flag OFF: returns [] exactly as the skip did)
 def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     """The instrument settles, so the part gets its name.
 
@@ -2364,11 +2365,19 @@ def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     run. That is why the name's `basis` carries the slot: the blast radius is
     traceable rather than merely large.
     """
-    if not isinstance(instrument.value, dict):
-        return []
+    if instrument.outcome is not Outcome.DECIDED or not isinstance(instrument.value, dict) or not instrument.value.get("name"):
+        # ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, OFF -> []): the staff prints no name of its own; it is the part it continues. The
+        # name the part's named staves read, only where this staff is in their clef and its slot rests on a printed name or a lineup carried
+        # from one (`staff_family.name_backed`). NEVER over a name of its own, never from the staff's count or position, never a clef.
+        from . import staff_family as _SF
+        if not _SF.three_readers_enabled() or log.verdict(Q.PART_NAME, subject) is not None:
+            return []
+        part, used = _SF.name_backed_part_on_log(log, subject)
+        if not part.get("name"):
+            return []
+        return [_verdict(log, subject, Q.PART_NAME, part["name"], decider="name_part", reason="from_part",
+                         basis=tuple(dict.fromkeys(used)))]
     name = instrument.value.get("name")
-    if not name:
-        return []
     slot = log.verdict(Q.SLOT_INDEX, subject)
     basis = (instrument.id,) + ((slot.id,) if slot is not None else ())
     return [_verdict(log, subject, Q.PART_NAME, name,

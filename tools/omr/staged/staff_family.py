@@ -124,6 +124,77 @@ def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
+#: ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, default OFF): the three readers 2.530 left on a staff's own printed name -- the range check
+#: that refuses a far notehead as another staff's (`ownership._range_veto`), the clef reader's instrument term, EVALUATE's `name_part` -- may ask
+#: the staff's PART, and only a part resting on a printed name.
+THREE_READERS_ENV = "OMR_THREE_READERS_OF_THE_PART"
+#: The `Q.SLOT_INDEX` reasons of a staff whose PART rests on a printed name or on a lineup carried from one: its own name read in the margin or a
+#: crook (`named`, `paired_by_name`, `paired_by_crook`, `paired_by_bare_crook`), or its position on a system as wide as the lineup whose staves
+#: the first page named (`full_lineup`: "a system can omit a tacet part, never invent one", identity.py). NOT `family_block`,
+#: `forced_by_constraints` or a condensed-staff rule: those place a staff by the system's count and the position of its family block (2.541).
+SLOT_REASONS_A_NAME_BACKS = frozenset(("named", "full_lineup", "paired_by_name", "paired_by_crook", "paired_by_bare_crook"))
+
+
+def three_readers_enabled() -> bool:
+    """`OMR_THREE_READERS_OF_THE_PART`, default OFF (1/true/yes/on turns it on); it also needs `OMR_ONE_READER_OF_THE_PART` (the part itself)."""
+    return os.environ.get(THREE_READERS_ENV, "").strip().lower() in ("1", "true", "yes", "on") and one_reader_enabled()
+
+
+def name_backed(part: Dict[str, Any], slot_reason: Optional[str]) -> Dict[str, Any]:
+    """`part` (a `part_of` answer) as the three readers may use it: the part's NAME, only where it came from the staff's part (never its own
+    name: that reader already has it), the clef agrees, and the staff's own slot rests on a printed name or a lineup carried from one
+    (`SLOT_REASONS_A_NAME_BACKS`). Otherwise the same dict with `name` None and `why` saying which never applied."""
+    if part.get("source") != SOURCE_SAME_PART or not part.get("name"):
+        return dict(part, name=None, why=part.get("why") or "no_part_name")
+    if slot_reason not in SLOT_REASONS_A_NAME_BACKS:
+        return dict(part, name=None, why="slot_decided_by_count_or_position", slot_reason=slot_reason)
+    return dict(part, slot_reason=slot_reason)
+
+
+def name_backed_part_on_evidence(ev: Any, staff: Any) -> Dict[str, Any]:
+    """The name-backed part of ONE staff, read through an `Evidence` that wants `Q.INSTRUMENT`, `Q.SLOT_INDEX` and `Q.CLEF` (ADJUDICATE). The
+    staff's own name never reaches here as an answer (`source` is `own_name`, `name` None): the caller asks its own reading first."""
+    from .record import Q
+    own, clef, slot, mates = part_mates_on_evidence(ev, staff)
+    if own:
+        return dict(family=family_of_name(own), name=None, clef_agrees=True, source=SOURCE_OWN_NAME, why="has_its_own_name", via=[own])
+    part = part_of(own, clef, slot, mates)
+    sv = ev.verdict(Q.SLOT_INDEX, subject=staff)
+    return name_backed(part, getattr(sv, "reason", None))
+
+
+def name_backed_part_on_log(log: Any, staff: Any) -> Tuple[Dict[str, Any], List[str]]:
+    """EVALUATE's reading of the same (`family_on_log`'s sibling): the name-backed part of ONE staff from the live `record.Log`, and the ids of
+    the verdicts it read (a rule records them as its `basis`)."""
+    from .record import Kind, Q, Scope
+    used: List[str] = []
+
+    def standing(q, sub):
+        v = log.verdict(q, sub)
+        if v is not None:
+            used.append(v.id)
+        return v
+    own = _name_of(standing(Q.INSTRUMENT, staff))
+    if own:
+        return dict(family=family_of_name(own), name=None, clef_agrees=True, source=SOURCE_OWN_NAME, why="has_its_own_name", via=[own]), used
+    sv = standing(Q.SLOT_INDEX, staff)
+    slot = _int_value(sv)
+    clef = _str_value(standing(Q.CLEF, staff))
+    mates = []
+    if slot is not None:
+        for v in log.verdicts(Q.SLOT_INDEX, staff.at(Kind.DOCUMENT), scope=Scope.SELF_AND_DESCENDANTS):
+            if v.subject == staff or _int_value(log.verdict(Q.SLOT_INDEX, v.subject)) != slot:
+                continue
+            iv = log.verdict(Q.INSTRUMENT, v.subject)
+            n = _name_of(iv)
+            if n:
+                used.append(v.id)
+                used.append(iv.id)
+                cv = log.verdict(Q.CLEF, v.subject)
+                mates.append((v.subject.to_key(), n, _str_value(cv)))
+    return name_backed(part_of(None, clef, slot, mates), getattr(sv, "reason", None)), used
+
+
 def part_mates_from(instrument_of: Any, slot_of: Any, slots_in: Any, clef_of: Any, staff: Any) -> Tuple[Optional[str], Optional[str], Optional[int], List[Tuple[str, Optional[str], Optional[str]]]]:
     """ADJUDICATE's reading of a staff's part: `(own name, own clef, own decided slot, [(staff key, name, clef) of every OTHER named staff
     of that slot])`, for `part_of`. The caller hands in its own `Evidence` reads (so each decision's declared reads stay in its own body):

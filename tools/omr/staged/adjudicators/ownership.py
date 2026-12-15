@@ -186,9 +186,11 @@ OWN_STRUCTURE_TOLERANCE_SPACES = 0.2
 #: like a reading gap.
 #: ROADMAP 2.58d adds `stem_disagrees`: the stem witness and a ledger
 #: witness name DIFFERENT staves -- held out like `ledger_witnesses_disagree`.
+#: ROADMAP 2.547 adds `range_impossible_by_part` (flag `OMR_THREE_READERS_OF_THE_PART`, OFF): the winner is a notehead the written range of
+#: its staff's PART calls impossible -- held out like a reading gap, never written at a guess and never given to the other staff.
 OWNER_NOT_READ_REASONS = ("far_no_rungs", "tied", "no_evidence",
                           "ledger_all_refuted", "ledger_witnesses_disagree",
-                          "stem_disagrees")
+                          "stem_disagrees", "range_impossible_by_part")
 
 #: A candidate's `Q.LEDGER_OWNER_DENSITY` reading must beat the OTHER
 #: candidate's own reading by at least this ratio to decide ownership --
@@ -664,7 +666,7 @@ def _owner_from_staves(ev: Evidence):
     # RELATIVE ownership witness (`_ledger_owner_comparison`), read BEFORE
     # the completeness-based `ledger_direction` -- see that function's own
     # note on how the two combine.
-    composed_from=(Q.GLYPH_BAND_DISTANCE, Q.GLYPH_LADDER, Q.INSTRUMENT, Q.CLEF,
+    composed_from=(Q.GLYPH_BAND_DISTANCE, Q.GLYPH_LADDER, Q.INSTRUMENT, Q.CLEF, Q.SLOT_INDEX,
                    Q.HUMAN_BOX_VERDICT, Q.LEDGER_IS_NOT_A_LEDGER, Q.GLYPH_BOX,
                    Q.WEDGE_BOX, Q.STAFF_LINES, Q.STAFF_SPACING,
                    Q.LEDGER_RUNG_INK, Q.LEDGER_OWNER_DENSITY,
@@ -676,7 +678,7 @@ def _owner_from_staves(ev: Evidence):
     # look toward each candidate staff, read AHEAD of distance and of the older
     # ladder tiers (`_note_first_ledger_owner`).
     wants=(Q.GLYPH_LADDER, Q.GLYPH_BAND_DISTANCE, Q.GLYPH_CONF,
-           Q.NOTEHEAD_STAFF_POSITION, Q.INSTRUMENT, Q.CLEF,
+           Q.NOTEHEAD_STAFF_POSITION, Q.INSTRUMENT, Q.CLEF, Q.SLOT_INDEX,     # ROADMAP 2.547: a candidate's part (`_range_veto`)
            Q.HUMAN_BOX_VERDICT, Q.LEDGER_IS_NOT_A_LEDGER, Q.GLYPH_BOX,
            Q.WEDGE_BOX, Q.STAFF_LINES, Q.STAFF_SPACING, Q.LEDGER_RUNG_INK,
            Q.LEDGER_OWNER_DENSITY, Q.FAR_HEAD_OWNER_LEDGER, Q.STAFF_EXTENT,
@@ -686,7 +688,7 @@ def _owner_from_staves(ev: Evidence):
              "ledger_note_first", "ledger_owner_density", "ledger_witnesses_disagree",
              "stem_toward_staff", "stem_disagrees", "ledger_over_stem",
              "ledger_direction", "ledger_refuted", "hairpin_separates",
-             "far_no_rungs", "ledger_all_refuted", "ladder", "range_veto",
+             "far_no_rungs", "ledger_all_refuted", "ladder", "range_veto", "range_impossible_by_part",
              "distance", "no_contest", "no_evidence", "tied", "page_owner", "page_owner_guessed"),
     mode=Mode.ADDITIVE,
     # ⚠️ The domain is the CONTESTED population. A glyph nobody disputes has
@@ -973,6 +975,12 @@ def adjudicate_glyph_owner(ev: Evidence) -> Ruling:
         if stem is not None and _stem_ruling() is not None:
             return _stem_ruling()
         return Ruling.abstain("tied")
+
+    # ⚠️ ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, OFF): the winner is a notehead the written range of its staff's PART calls impossible.
+    # The part CONTRADICTS the reading and the head abstains; it never names the other staff (the veto above weighs nothing, rule 6).
+    if any(t.name == RANGE_IMPOSSIBLE_BY_PART for t in top_terms):
+        return Ruling.abstain("range_impossible_by_part", candidate=top_key,
+                              scores={k: sc for sc, k, _t, _d2 in scored})
 
     # ⚠️ ROADMAP 2.6c: checked FIRST because it can carry a contest a
     # genuinely complete ladder's own +4.0 cannot (`W_LADDER_COMPLETE` alone
@@ -1810,11 +1818,20 @@ def _range_veto(ev: Evidence, cand_key: str, band_row):
 
     cand = Subject.from_key(cand_key)
     instrument = ev.verdict(Q.INSTRUMENT, subject=cand)
+    by_part = None
     if instrument is None or not isinstance(instrument.value, dict):
-        return None                     # no identity: the tier cannot speak
-    lo_hi = instrument.value.get("written_range")
-    if not lo_hi or instrument.value.get("unpitched"):
-        return None
+        # ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, OFF -> None, the old answer): a staff that prints no name of its own is the part it
+        # continues. Its range speaks ONLY about a notehead and ONLY through a part resting on a printed name (or a lineup carried from one);
+        # the term carries no weight -- it makes the winner a head the part calls impossible ABSTAIN (`adjudicate_glyph_owner`), it never
+        # picks the other staff. NEVER: a staff with a name of its own, a part decided by count or position, a clef that differs from the part's.
+        by_part = _part_range(ev, cand, band_row)
+        if by_part is None:
+            return None                 # no identity: the tier cannot speak
+        lo_hi, part_ids = by_part
+    else:
+        lo_hi = instrument.value.get("written_range")
+        if not lo_hi or instrument.value.get("unpitched"):
+            return None
 
     clef = ev.verdict(Q.CLEF, subject=cand)
     if clef is None or clef.value is None:
@@ -1835,8 +1852,39 @@ def _range_veto(ev: Evidence, cand_key: str, band_row):
     lo, hi = int(lo_hi[0]), int(lo_hi[1])
     if lo <= midi <= hi:
         return None                     # possible: the veto says nothing
+    if by_part is not None:
+        return Term(RANGE_IMPOSSIBLE_BY_PART, 0.0, tuple(part_ids) + (clef.id, band_row.id))
     return Term("range_impossible", W_RANGE_IMPOSSIBLE,
                 (instrument.id, clef.id, band_row.id))
+
+
+#: ROADMAP 2.547: the term name a part's range gives (weight 0: it sums to nothing, it only makes the head abstain).
+RANGE_IMPOSSIBLE_BY_PART = "range_impossible_by_part"
+
+
+def _own_is_a_notehead(ev: Evidence) -> bool:
+    """True where this contested glyph is a NOTEHEAD (its detector box's category): a pitch range says nothing about a beam, a flag, an
+    accidental, a dynamic or a speck."""
+    rows = ev.rows(Q.GLYPH_BOX)
+    return bool(rows) and (rows[0].detail or {}).get("category") == "notehead"
+
+
+def _part_range(ev: Evidence, cand: Any, band_row):
+    """ROADMAP 2.547: `(written_range, ids of the verdicts it read)` of the instrument a candidate staff's PART names, or None. Flag off, a glyph
+    that is not a notehead, a staff with its own name, a name the part's decided slot does not back, a clef that differs from the part's, or an
+    instrument with no pitched range: None. `staff_family.name_backed_part_on_evidence`'s answer; read here, in this decision's own body."""
+    from .. import staff_family as SF
+    if not SF.three_readers_enabled() or not _own_is_a_notehead(ev):
+        return None
+    part = SF.name_backed_part_on_evidence(ev, cand)
+    if not part.get("name"):
+        return None
+    from ... import instruments as _I
+    inst = _I.instrument_named(part["name"])
+    if inst is None or inst.unpitched or not inst.written_range:
+        return None
+    sv = ev.verdict(Q.SLOT_INDEX, subject=cand)
+    return list(inst.written_range), tuple(i for i in (getattr(sv, "id", None),) if i)
 @decision(
     quantity=Q.ARC_OWNER,
     composed_from=(Q.ARC_BOX, Q.GLYPH_BOX, Q.STAFF_SPACING, Q.PAGE_SPAN),
