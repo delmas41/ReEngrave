@@ -374,6 +374,14 @@ def adjudicate_group_symbol(ev: Evidence) -> Ruling:
                   used=tuple(v.id for v in named))
 
 
+def _part_of_staff(ev: Evidence, staff):
+    """ROADMAP 2.530: `staff_family.part_of` for `staff`, through this decision's own declared reads (no clef: this decision runs before it)."""
+    from .. import staff_family as SF
+    return SF.part_of(*SF.part_mates_from(
+        lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+        lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d), None, staff))
+
+
 def _group_symbol_by_part(ev: Evidence) -> Optional[Ruling]:
     """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, OFF -> None, the old abstention). A system that prints no name of its own (Mozart 40,
     Baerenreiter: the names stand on the first page only) is the parts it continues: each staff with a DECIDED slot takes the KIND its part's
@@ -388,7 +396,7 @@ def _group_symbol_by_part(ev: Evidence) -> Optional[Ruling]:
     staves = [s for s in ev.subjects(Kind.STAFF) if ev.subject.contains(s)]
     kinds = []
     for st in staves:
-        part = SF.part_of(*SF.part_mates_on_evidence(ev, st, with_clef=False))
+        part = _part_of_staff(ev, st)
         if part.get("why") == "part_kind_gives_nothing":
             return Ruling.abstain("part_not_a_kind_we_give", staff=st.to_key(), part=part.get("via"))
         if part.get("source") == SF.SOURCE_SAME_PART:

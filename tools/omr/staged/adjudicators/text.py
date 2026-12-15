@@ -1736,7 +1736,7 @@ def _staff_family(ev: Evidence, subject) -> Optional[str]:
     value = getattr(v, "value", None) if v is not None else None
     if isinstance(value, dict):
         return value.get("family")
-    return _staff_family_by_part(ev, subject)
+    return None
 
 
 #: `staff_family` kind -> the `instruments.Instrument.family` word `musical_terms.FAMILY_OF` speaks in.
@@ -1750,7 +1750,10 @@ def _staff_family_by_part(ev: Evidence, subject) -> Optional[str]:
     from .. import staff_family as SF
     if not SF.one_reader_enabled() or subject is None:
         return None
-    part = SF.part_of(*SF.part_mates_on_evidence(ev, subject))
+    part = SF.part_of(*SF.part_mates_from(
+        lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+        lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+        lambda s: ev.verdict(Q.CLEF, subject=s), subject))
     if part.get("source") != SF.SOURCE_SAME_PART:
         return None
     return _PART_KIND_TO_FAMILY.get(part.get("family"))
@@ -1771,7 +1774,7 @@ def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not groups:
         return None
     staff = ev.subject.at(Kind.STAFF)
-    family = _staff_family(ev, staff)
+    family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)      # ROADMAP 2.530: else its part
 
     allowed = None
     for group in groups:
@@ -1801,7 +1804,7 @@ def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     below = Subject(Kind.STAFF, page=staff.page, system=staff.system,
                     staff=staff.staff + 1)
-    below_family = _staff_family(ev, below)
+    below_family = _staff_family(ev, below) or _staff_family_by_part(ev, below)
     if family is None or below_family is None:
         return None
     if below_family == "string" and family != "string":

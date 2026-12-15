@@ -144,9 +144,9 @@ def test_the_control_can_fail_without_the_slot_rows_no_staff_reads_a_part(on):
 def test_direction_family_reads_the_part(on):
     verdicts, labels = _moz()
     ev = _Ev(_staff("cell/3/0/7/4"), verdicts, labels)
-    assert TX._staff_family(ev, _staff("staff/3/0/7")) == "string"
-    assert TX._staff_family(ev, _staff("staff/3/0/1")) == "woodwind"
-    assert TX._staff_family(ev, _staff("staff/3/0/5")) is None
+    assert TX._staff_family_by_part(ev, _staff("staff/3/0/7")) == "string"
+    assert TX._staff_family_by_part(ev, _staff("staff/3/0/1")) == "woodwind"
+    assert TX._staff_family_by_part(ev, _staff("staff/3/0/5")) is None
 
 
 def _record(plate):

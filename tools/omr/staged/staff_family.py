@@ -124,27 +124,36 @@ def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
-def part_mates_on_evidence(ev: Any, staff: Any, *, with_clef: bool = True) -> Tuple[Optional[str], Optional[str], Optional[int], List[Tuple[str, Optional[str], Optional[str]]]]:
-    """ADJUDICATE's reading of a staff's part, through the decision's own `Evidence` (it must want `Q.INSTRUMENT`, `Q.SLOT_INDEX` and, with
-    `with_clef`, `Q.CLEF`): `(own name, own clef, own decided slot, [(staff key, name, clef) of every OTHER named staff of that slot])`. The
-    document-wide rows are read only for a staff with no name of its own. `with_clef=False` for a decision that runs before `Q.CLEF` is decided
-    (`adjudicate_group_symbol`): every clef is then None, so only the KIND can follow."""
-    from .record import Kind, Q, Scope
-    name = _name_of(ev.verdict(Q.INSTRUMENT, subject=staff))
+def part_mates_from(instrument_of: Any, slot_of: Any, slots_in: Any, clef_of: Any, staff: Any) -> Tuple[Optional[str], Optional[str], Optional[int], List[Tuple[str, Optional[str], Optional[str]]]]:
+    """ADJUDICATE's reading of a staff's part: `(own name, own clef, own decided slot, [(staff key, name, clef) of every OTHER named staff
+    of that slot])`, for `part_of`. The caller hands in its own `Evidence` reads (so each decision's declared reads stay in its own body):
+    `instrument_of(staff)`, `slot_of(staff)` -> the standing verdict; `slots_in(document)` -> every `Q.SLOT_INDEX` verdict of the document;
+    `clef_of(staff)` -> the standing `Q.CLEF`, or None for a decision that runs before `Q.CLEF` is decided (`adjudicate_group_symbol`: only the
+    KIND can then follow). The document-wide rows are read only for a staff with no name of its own."""
+    from .record import Kind
+    name = _name_of(instrument_of(staff))
     if name:
         return name, None, None, []
-    clef = _str_value(ev.verdict(Q.CLEF, subject=staff)) if with_clef else None
-    slot = _int_value(ev.verdict(Q.SLOT_INDEX, subject=staff))
+    clef = _str_value(clef_of(staff)) if clef_of is not None else None
+    slot = _int_value(slot_of(staff))
     if slot is None:
         return None, clef, None, []
     mates = []
-    for sv in ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=staff.at(Kind.DOCUMENT)):
+    for sv in slots_in(staff.at(Kind.DOCUMENT)):
         if sv.subject == staff or _int_value(sv) != slot:
             continue
-        n = _name_of(ev.verdict(Q.INSTRUMENT, subject=sv.subject))
+        n = _name_of(instrument_of(sv.subject))
         if n:
-            mates.append((sv.subject.to_key(), n, _str_value(ev.verdict(Q.CLEF, subject=sv.subject)) if with_clef else None))
+            mates.append((sv.subject.to_key(), n, _str_value(clef_of(sv.subject)) if clef_of is not None else None))
     return None, clef, slot, mates
+
+
+def part_mates_on_evidence(ev: Any, staff: Any, *, with_clef: bool = True):
+    """`part_mates_from` over an `Evidence` that wants `Q.INSTRUMENT`, `Q.SLOT_INDEX` (and `Q.CLEF` with `with_clef`)."""
+    from .record import Q, Scope
+    return part_mates_from(lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+                           lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+                           (lambda s: ev.verdict(Q.CLEF, subject=s)) if with_clef else None, staff)
 
 
 def _decided(v: Any) -> Tuple[bool, Any]:

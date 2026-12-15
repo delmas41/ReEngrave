@@ -630,7 +630,11 @@ def _transposition_of_part(ev: Evidence, staff):
     from .. import staff_family as SF
     if not SF.one_reader_enabled() or staff is None or staff.kind is not Kind.STAFF:
         return None, None
-    own, clef, slot, mates = SF.part_mates_on_evidence(ev, staff)
+    from .. import staff_family as _SF2
+    own, clef, slot, mates = _SF2.part_mates_from(
+        lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+        lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+        lambda s: ev.verdict(Q.CLEF, subject=s), staff)
     part = SF.part_of(own, clef, slot, mates)
     if part.get("source") != SF.SOURCE_SAME_PART or not part.get("clef_agrees") or not part.get("name"):
         return None, None
