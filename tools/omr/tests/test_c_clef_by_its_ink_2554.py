@@ -79,3 +79,38 @@ def test_strict_reader_unchanged_by_the_flag(monkeypatch):
     off = [c["passed"] for c in CP.c_bars(ink, LINES, SP, 30, 120)]
     monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
     assert [c["passed"] for c in CP.c_bars(ink, LINES, SP, 30, 120)] == off
+
+
+# ---- REAL pixels (header crops cut from the Bärenreiter Mozart 40 and Jurgenson Tchaikovsky 4 page binaries; no drawing) ----
+import os
+
+_NPZ = os.path.join(os.path.dirname(__file__), "data_c_clef_real_2554.npz")
+
+
+def _real(name):
+    z = np.load(_NPZ)
+    shape = tuple(int(v) for v in z[name + "_shape"])
+    ink = np.unpackbits(z[name + "_ink"])[:shape[0] * shape[1]].reshape(shape).astype(bool)
+    m = z[name + "_meta"]
+    return ink, [float(v) for v in m[3:8]], float(m[0]), float(m[1]), float(m[2])
+
+
+def test_real_mozart_alto_clefs_with_a_ragged_bar_read_alto_by_the_convention(monkeypatch):
+    """Mozart 3/0/7, 10/0/7, 17/1/7 (viola alto clefs: bar 0.37-0.42 sp, twin 0.28-0.33 sp): the ratio test refused them; the convention
+    (thick stroke left, thin line right, both bowls) reads them alto. Round 1's strict reader abstains on all three."""
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
+    for name in ("moz_3_0_7", "moz_10_0_7", "moz_17_1_7"):
+        ink, ll, sp, xa, xb = _real(name)
+        got = CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp)
+        assert got["passed"] and got["kind"] == "alto", (name, got)
+    monkeypatch.delenv(CP.ENV_C_BY_INK, raising=False)           # the control can fail: flag OFF, the same pixels are not read as alto
+    ink, ll, sp, xa, xb = _real("moz_3_0_7")
+    assert CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp).get("kind") != "alto"
+
+
+def test_real_blotchy_jurgenson_alto_clef_abstains_as_c_never_f(monkeypatch):
+    """Tchaikovsky 139/0/2: the print's bar is broken into flecks; no thick stroke is read, so the staff abstains as C (candidates alto/tenor)."""
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
+    ink, ll, sp, xa, xb = _real("tch_139_0_2")
+    got = CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp)
+    assert not got["passed"] and got.get("family") == "C" and got.get("candidates") == ["C"]
