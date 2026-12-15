@@ -1,4 +1,4 @@
-"""ROADMAP 2.554: a C clef is read from its own ink where its bars are pinholed or narrow (flag OMR_C_CLEF_BY_ITS_INK, default OFF).
+"""ROADMAP 2.554: a C clef is read from its own ink where its bars are pinholed or narrow (flag OMR_C_CLEF_BY_ITS_INK, default ON).
 The real-pixel controls (22 wrong clefs, 1551 header clef reads on four scores) are in benchmarks/c-clef-by-its-ink-2554-2026-12/."""
 import numpy as np
 
@@ -28,18 +28,21 @@ def _alto(ink, with_twin=True, with_bowls=True, pinhole=True, bowls_x=72):
     return ink
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on(monkeypatch):
     monkeypatch.delenv(CP.ENV_C_BY_INK, raising=False)
-    assert CP.c_by_its_ink_enabled() is False
+    assert CP.c_by_its_ink_enabled() is True
     for on in ("1", "true", "yes"):
         monkeypatch.setenv(CP.ENV_C_BY_INK, on)
         assert CP.c_by_its_ink_enabled() is True
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(CP.ENV_C_BY_INK, off)
+        assert CP.c_by_its_ink_enabled() is False
 
 
 def test_pinholed_alto_clef_read_by_its_ink_only_with_the_flag(monkeypatch):
     ink = _alto(_staff())
     monkeypatch.setattr(CP, "f_never_on_c_uprights_enabled", lambda: True)
-    monkeypatch.delenv(CP.ENV_C_BY_INK, raising=False)
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "0")
     assert not [c for c in CP.c_bars(ink, LINES, SP, 30, 120) if c["passed"]]
     on = [c for c in CP.c_bars(ink, LINES, SP, 30, 120, pinholed=True) if c["passed"]]
     assert on and on[0]["why"] is None
@@ -75,7 +78,7 @@ def test_strict_reader_unchanged_by_the_flag(monkeypatch):
     ink[100:181, 50:70] = True                 # a solid 1 sp bar: the strict test reads it
     ink[104:136, 72:96] = True
     ink[144:177, 72:96] = True
-    monkeypatch.delenv(CP.ENV_C_BY_INK, raising=False)
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "0")
     off = [c["passed"] for c in CP.c_bars(ink, LINES, SP, 30, 120)]
     monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
     assert [c["passed"] for c in CP.c_bars(ink, LINES, SP, 30, 120)] == off

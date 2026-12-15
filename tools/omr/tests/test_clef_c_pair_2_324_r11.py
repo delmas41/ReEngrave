@@ -103,6 +103,7 @@ def test_never_a_thick_bar_as_thin_as_a_barline(monkeypatch):
     """The width never can fail: raise it past the thick bar Sean named (0.396 space) and the clef is lost."""
     monkeypatch.setattr(CP, "C_PAIR_MIN_WIDTH_SPACES", 0.40)
     monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON would abstain here naming the C family; this checks the width alone
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "0")                  # 2.554 now ON would read the clef from its own ink; this control is the old reading
     assert _read("alto_brahms_p3_s1_st11").get("family") != "C"
 
 

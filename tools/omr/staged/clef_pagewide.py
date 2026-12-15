@@ -712,14 +712,14 @@ C_BOWL_MIN_FILL_BY_INK = 0.2
 
 
 def c_by_its_ink_enabled() -> bool:
-    """`OMR_C_CLEF_BY_ITS_INK` (ROADMAP 2.554), default OFF (enabled by 1, true or yes). A C CLEF IS READ FROM ITS OWN INK WHERE ITS BARS
+    """`OMR_C_CLEF_BY_ITS_INK` (ROADMAP 2.554), default ON (landed 2026-12-15; unset = ON, disabled by 0 / false / no / off / empty). A C CLEF IS READ FROM ITS OWN INK WHERE ITS BARS
     ARE PINHOLED OR NARROW: two uprights the height of the staff side by side (the left thick, the right thin), counted by how much of each
     column is ink -- a pinhole in a solid bar is still a bar -- and to their right two bowls, one above the other, meeting at the line that
     names it (alto: middle line; tenor: fourth). Consulted only where the strict test (`c_bars`, an unbroken run in every column) read no C
     clef. NEVER a C clef without both uprights and both bowls read; never over a barline (a column that runs on past the staff is not an
     upright); never a clef supplied from the part or another system. CONVENTION ASSUMED (ours): the shape above. WHAT WOULD FALSIFY IT: a
     printed bass clef whose body ink stands beside a full-height stroke that is not a barline. NOT CONFIRMED by Sean. STAGED GATHER."""
-    return os.environ.get(ENV_C_BY_INK, "").strip().lower() in ("1", "true", "yes")
+    return os.environ.get(ENV_C_BY_INK, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _closed_longest_run(col: np.ndarray, gap: int) -> Tuple[int, int]:
