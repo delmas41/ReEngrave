@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 153 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 319 flag predicates; 29 record calls this map cannot resolve.
+Today: 153 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 320 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -492,7 +492,7 @@ The small number printed above a system.
 The name in the left margin that says which part a staff is.
 
 - **found from**: catalog, record, text
-- **readers** (GATHER): `gather.py:gather_margin_labels` [text] runs; `gather.py:_labels_abstain_per_staff` [record] runs; `gather.py:gather_external` [catalog] runs
+- **readers** (GATHER): `gather.py:gather_margin_labels` [text] runs; `gather.py:gather_name_above_staff` [text] runs; `gather.py:_labels_abstain_per_staff` [record] runs; `gather.py:gather_external` [catalog] runs
 - **claims**: nothing
 - **hands on** (facts): `dossier_fact` (READ-ONLY-INSIDE-GATHER), `instrument`, `margin_label`, `part_partition`, `roster_entry`, `slot_index`
 - **decided by** (ADJUDICATE): `adjudicate_instrument` -> `instrument`; `adjudicate_part_partition` -> `part_partition`; `adjudicate_slot_index` -> `slot_index`
@@ -503,7 +503,7 @@ The name in the left margin that says which part a staff is.
 - **read by EXPORT** (1): `export.py:build`
 - **read by tools** (3): `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:part_mates_on_evidence`
 - **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted.
-- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `name_above.enabled()=ON`, `page_pass.ledger_enabled()=ON`
 - **open gaps**: none derived
 
 ### Staff and system -- `--mark staff`
@@ -1347,8 +1347,8 @@ Which edition and movement this is; scanned or engraved.
 
 ### `margin_label` (Q.MARGIN_LABEL) -- LIVE
 
-- `margin_label` filed by: GATHER `gather.py:gather_margin_labels`
-- `margin_label` abstained by (not a producer): `gather.py:_labels_abstain_per_staff`, `gather.py:gather_margin_labels`
+- `margin_label` filed by: GATHER `gather.py:gather_margin_labels`, GATHER `gather.py:gather_name_above_staff`
+- `margin_label` abstained by (not a producer): `gather.py:_labels_abstain_per_staff`, `gather.py:gather_margin_labels`, `gather.py:gather_name_above_staff`
 - `margin_label` declared in `wants` (not a read): `adjudicate_instrument`, `adjudicate_key_signature`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_system_key`
 - `margin_label` read by GATHER: `gather.py:_direction_lexicon_scope`, `gather.py:gather_page_claims`
 - `margin_label` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_is_the_orchestral_bass`, `adjudicators/identity.py:_margin_texts_by_system`, `adjudicators/identity.py:_names_in_system`, `adjudicators/identity.py:adjudicate_instrument`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_key_tail_reads`

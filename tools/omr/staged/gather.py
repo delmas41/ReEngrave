@@ -17735,6 +17735,70 @@ def gather_margin_labels(log: Log, pws: Any, cells, local, *,
                     **({"bbox_page_px": [round(v, 1) for v in label_boxes[int(lab.staff_index)]]}
                        if int(lab.staff_index) in label_boxes else {}))
 
+    from . import name_above as _NA
+    if _NA.enabled():
+        gather_name_above_staff(log, pws, cells, local, by_staff)
+
+
+def gather_name_above_staff(log: Log, pws: Any, cells, local, by_staff: Dict[int, Any], *, readers: Any = None) -> int:
+    """ROADMAP 2.542 (flag `OMR_NAME_ABOVE_STAFF`, default ON; STAGED GATHER). A short instrument name printed just above the left end of a
+    staff names that staff (`name_above`: the rule and its nevers). Filed as one more `Q.MARGIN_LABEL` row on the staff (the margin read, if
+    any, stays beside it), `detail.placement == "above_staff_left"`. Where the left margin already names the staff by the lexicon, nothing is
+    filed from above if they agree and an abstention naming both if they disagree: a name read in the margin outranks one above the staff.
+    A word the lexicon does not resolve to one instrument is filed as a refusal with what was read. Small crops only (a handful per system);
+    no whole-page read. Returns the number of names filed."""
+    from . import name_above as NA
+    from ..instruments import lookup
+    import cv2
+    page = getattr(pws, "page", None)
+    rgb = getattr(page, "rgb", None)
+    if rgb is None:
+        return 0
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    first_bar: Dict[int, float] = {}
+    page_of: Dict[int, int] = {}
+    for c in cells:
+        page_of[c.staff_index] = c.page_index
+        box = getattr(c, "bbox_page_px", None)
+        if box and len(box) == 4 and int(getattr(c, "measure_index", -1)) == 0:
+            first_bar[c.staff_index] = float(box[2])
+    by_sys: Dict[int, List[Any]] = {}
+    for st in pws.staves:
+        key = local.get(st.staff_index)
+        if key is not None and st.staff_index in page_of:
+            by_sys.setdefault(key[0], []).append(st)
+    filed = 0
+    for sys_idx, sts in sorted(by_sys.items()):
+        sts = sorted(sts, key=lambda s: s.top_y)
+        geo = [dict(index=s.staff_index, top=float(s.top_y), bot=float(s.bottom_y), sp=float(s.line_spacing_px),
+                    x_start=float(s.x_start), first_bar_x1=first_bar.get(s.staff_index)) for s in sts if s.line_spacing_px]
+        for idx, d in NA.read_system(gray, geo, readers=readers).items():
+            key = local.get(idx)
+            sub = R.staff(page_of[idx], key[0], key[1])
+            lab = by_staff.get(idx)
+            margin_hit = lookup(lab.text) if (lab is not None and (lab.text or "").strip()) else None
+            common = dict(frame=FRAME_MARGIN, placement="above_staff_left", bbox_page_px=d["box"], dx_spaces=d["dx"], dy_spaces=d["dy"],
+                          surya_text=d["surya"], tesseract_text=d["tesseract"])
+            if not d["name"]:
+                if d["why"] in ("ambiguous", "not_in_lexicon", "voice_refused"):
+                    log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA,
+                                reason=ABSTAIN.NOT_IN_LEXICON if d["why"] == "not_in_lexicon" else ABSTAIN.AMBIGUOUS,
+                                candidates=list(d.get("candidates") or []),
+                                **(dict(why="voice_refused") if d["why"] == "voice_refused" else {}), **common)
+                continue
+            if margin_hit is not None:
+                if margin_hit.instrument.name != d["instrument"]:
+                    log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA, reason=ABSTAIN.AMBIGUOUS,
+                                candidates=[margin_hit.instrument.name, d["instrument"]], why="margin_and_above_disagree", **common)
+                continue
+            hit = lookup(d["name"])
+            log.observe(sub, Q.MARGIN_LABEL, d["name"],
+                        reader=READERS.SURYA if d["why"] in ("both_read", "surya") else READERS.TESSERACT,
+                        reader_confidence=d.get("confidence", ""), reader_alias=hit.alias if hit else "",
+                        rung="surya" if d["why"] in ("both_read", "surya") else "tesseract", read_by=d["why"], **common)
+            filed += 1
+    return filed
+
 
 def _labels_abstain_per_staff(log: Log, cells: Sequence[Any],
                               local: Dict[int, Tuple[int, int]],
