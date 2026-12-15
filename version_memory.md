@@ -9,6 +9,13 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.538 LANDED: a movement is cut only where the margin NAMES instruments (`OMR_MOVEMENT_NEEDS_NAMES` default ON; real merge 9dc6da4a9)
+
+- STAGED ADJUDICATE `adjudicate_movement_start`: a label reset counts only margin labels the label reader's own lexicon resolved to an instrument (`reader_alias`, filed by GATHER). The flag was built by 2.477 (Dvorak 9 / Simrock p7: OCR of music in a wrong margin) and is now ON by 2.538 (Tchaikovsky 4 / Jurgenson pdf 142 system 0: six margin texts naming no instrument plus `Tempo I.` cut the scherzo in two at its Trio).
+- Measured by the lane on the saved records (re-adjudicate, no gather): Tchaikovsky movements 2 -> 1, parts named on pdf 142-145 0 -> 16 of 17, meter carried, staves held out 43 -> 43, notes 109 -> 104 (5 not traced); Litolff, Brahms, Mozart movement verdicts identical OFF / ON. No saved record spans a TRUE movement boundary: that side is covered only by the tests.
+- Tests: `test_staged_movement_trio_2538.py` (real fixture); `test_staged_movement_start.py`'s made-up labels now carry the lexicon hit as GATHER files it; 2.477's default test pinned to the flag set off. Fast tier on the merged tree 13385 passed, 5 failed (all test / doc wording, fixed, files re-run 44 passed). check 247.
+- Owed: the 5 untraced notes; there is no "full lineup" threshold; a true boundary whose names the reader misses would now go unseen (abstain, never a guess).
+
 ## 2026-12-15 -- ROADMAP 2.536 STEP 1 LANDED, no flag (real merge e264fe3b8)
 STAGED EXPORT, `export._arc_reading`. Cause: five EXPORT consumers each combined the old tie path (`tie_pair` / `arc_kind`) and the page-arc path (`page_arc_binding`) for themselves, inline. One function is now the one place the two paths meet; MusicXML, LilyPond and coverage are byte-identical on the Litolff, Brahms and Mozart whole-movement records; `staged.check` 251 -> 247 (double-fed consumers 5 -> 1). The count that came with it: a tie the record decides is never written at one end alone; it is written at both heads (2461) or dropped whole with no mark (two voices 51, a neighbouring run's witness 34, two pitches 31, an end note not in the file 32, retired old pairings 104 by ruling). Step 2's flag `OMR_TIE_FOLLOWS_ITS_HEAD` is on main default OFF and held (it failed its own landing test: 1 tie gained on Sean's pages, not 4). Fast tier on the merged tree: 13387 passed, 16 skipped, 6 xfailed. Findings: `benchmarks/tie-the-record-holds-2536-2026-12/FINDINGS.md`.
 
