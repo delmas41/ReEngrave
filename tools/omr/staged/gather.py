@@ -2174,7 +2174,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default OFF): the UPPER of two heads stacked on one stem is measured as a whole head
             # -- the ink between the two heads is shared -- see `stacked_upper`. `box_pos` is the detector's own position, kept on the row.
             if stacked_on and page_binary is not None and not cut_rows and "from_head_ink" not in extra:
-                su = _stacked_upper_position(c, dets, gi, d, page_binary, half_step, box_pos, pos_float, extra)
+                su = _stacked_upper_position(c, dets, gi, d, page_binary, half_step, top_y, box_pos, pos_float, extra)
                 if su is not None:
                     pos_float, extra = su
             if far_guess_on and page_binary is not None and not cut_rows and (int(round(pos_float)) < -1 or int(round(pos_float)) > 9):
@@ -2199,59 +2199,59 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                         rounded=int(round(pos_float)), **extra)
 
 
-def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_binary: Any, half_step: float,
+def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_binary: Any, half_step: float, top_y: float,
                             box_pos: float, pos_float: float, extra: Dict[str, Any]) -> Optional[Tuple[float, Dict[str, Any]]]:
-    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`; see `stacked_upper`): the position of the UPPER of two heads stacked on one stem,
-    from the middle of the whole head -- its box's top down over the ink it shares with the head below to that head's top. Returns the new
-    `(pos_float, extra)` or None where nothing changes.
+    """ROADMAP 2.516 round 2 (flag `OMR_STACKED_UPPER_SHARES_INK`; see `stacked_upper`): the UPPER of two hollow heads stacked on one stem is read
+    from the PAIR's one printed shape, not from its own cut-short box. As a musician says it: the box of the upper head sits high; the pair's ink
+    says where the head is, and can only say LOWER, by one step. Returns the new `(pos_float, extra)` or None where nothing changes.
 
-    NEVER: for a head with no boxed notehead below it in its cell, across white paper, where the two boxes already touch (`stacked_upper`), over
-    a head the hole reader or 2.73's line cut already placed, to a step outside the staff (a far head is placed by its ledger lines only,
-    page-facts). The lower head is not touched (this runs for the upper head's own row only).
-    WRITTEN: PLAIN where the head's one hole (read, refused by its second witness) stands on the same step as the whole head's middle -- two
-    witnesses from two sources; GUESSED (blue, both steps carried as `stacked_upper_candidates`) where no hole was read; where a hole was read and
-    stands on another step nothing moves and the row says so (`stacked_upper_kept`)."""
+    NEVER: for a head with no boxed head in its column below it, for a pair that is not one piece of ink (paper between: a fifth), for a black
+    head below, higher than the box, more than a step, as low as the head below, outside the staff (a far head is ledger-placed), over a row
+    2.73's cut, the hole reader or 2.248's ink placed. The lower head is not touched (this runs for the upper head's own row only).
+    WRITTEN: PLAIN where the pair's ink top and the whole head's middle both say it (or the one hole read stands there); GUESSED (blue, both
+    steps carried as `stacked_upper_candidates`) where one measure says it and the other does not -- they are two measures of ONE ink."""
     from . import stacked_upper as SU
     from .head_extent import STAFF_POSITIONS
     up = getattr(c, "upscale_factor", None)
     pbu = _page_box(c, d)
     if pbu is None or not up or not half_step:
         return None
-    lower, best = None, None
+    lower, lower_det, best = None, None, None
     for oj, od in enumerate(dets):
         if oj == gi or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
             continue
         pbl = _page_box(c, od)
-        # the head BELOW stands with its centre under the upper box's bottom edge: a second box drawn over the same head (a twin, centre
-        # within the upper box) is the same head, not the one below it
+        # the head BELOW stands with its centre under the upper box's bottom edge: a second box drawn over the same head (a twin) is the same head
         if pbl is None or (pbl[1] + pbl[3]) / 2.0 <= pbu[3]:
             continue
-        # a head in the same column only (ink-sharing needs a shared column of heads); a nearer head to one side is not the one below
+        # a head in the same column only (a nearer head to one side is not the one below)
         if min(pbu[2], pbl[2]) - max(pbu[0], pbl[0]) < SU.MIN_X_OVERLAP_SHARE * min(pbu[2] - pbu[0], pbl[2] - pbl[0]):
             continue
         dy = (pbl[1] + pbl[3]) / 2.0 - (pbu[1] + pbu[3]) / 2.0
         if best is None or dy < best:
-            best, lower = dy, pbl
+            best, lower, lower_det = dy, pbl, od
     if lower is None:
         return None
     hs_page = float(half_step) / float(up)
-    r = SU.whole_head_middle(page_binary, pbu, lower, 2.0 * hs_page)
-    if r["middle"] is None:
+    r = SU.read_pair(page_binary, pbu, lower, 2.0 * hs_page)
+    if r["why"] is not None:
         return None
-    new_pos = float(box_pos) + (float(r["middle"]) - (pbu[1] + pbu[3]) / 2.0) / hs_page
-    new_step, cur_step, box_step = int(round(new_pos)), int(round(pos_float)), int(round(box_pos))
+    lower_step = int(round((lower_det.y_center - top_y) / half_step))
+    dn = SU.downward_step(box_pos, (pbu[1] + pbu[3]) / 2.0, hs_page, lower_step, r["middle"], r["top"])
+    new_step, cur_step, box_step = dn["step"], int(round(pos_float)), int(round(box_pos))
     lo, hi = STAFF_POSITIONS
-    if new_step == cur_step or not (lo <= new_step <= hi):
+    if new_step is None or new_step == cur_step or not (lo <= new_step <= hi):
         return None
-    detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
-              "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3))}
     if "from_head_hole" in extra:
         return pos_float, dict(extra, stacked_upper_kept="hole_placed", stacked_upper_step=new_step)
+    detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
+              "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3)),
+              "stacked_upper_ink_top_step": dn["ink_top_step"], "stacked_upper_middle_step": dn["middle_step"]}
+    # one step lower than the box's centre read: keep the box's own residual so the row stays a position, not a rounded step
+    new_pos = float(box_pos) + (new_step - box_step)
     holes = extra.get("hole_steps") if extra.get("hole_refused") else None
-    if holes and len(holes) == 1:
-        if int(round(float(holes[0]))) != new_step:
-            return pos_float, dict(extra, stacked_upper_kept="hole_on_another_step", stacked_upper_step=new_step)
-        return new_pos, dict(extra, **detail, stacked_upper_hole=round(float(holes[0]), 3))
+    if dn["plain"] or (holes and len(holes) == 1 and int(round(float(holes[0]))) == new_step):
+        return new_pos, dict(extra, **detail)
     return new_pos, dict(extra, **detail, stacked_upper_candidates=[new_step, box_step])
 
 

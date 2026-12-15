@@ -34,6 +34,13 @@ HEAD_BOX_SPACES = (0.6, 2.2)
 #: width of a HEAD joins them; a stem or a beam (about an eighth of a head wide) running between two heads does not. Measured on Litolff p2 + p3: the
 #: 9 stacks a step high or cut by the box 0.37-0.63, right ones 0.5-1.0; a stem 0.1-0.2.
 ROW_RUN_SHARE = 0.33
+#: ROUND 2 (the pair read as one printed shape): a hollow head's ink is this many half-staff-spaces tall from its centre to its top (a head is
+#: about 1.5 staff spaces tall). Ours, measured on Litolff p2 + p3 (stacks Sean's bars answer): 1.4-1.6 leaves every one of 39 right stacks where
+#: it is and carries 7 of 9 step-high ones; 1.68 breaks 3 right ones.
+HEAD_HALF_HEIGHT = 1.5
+#: the vertical run (staff spaces) that is a stem, not a head: those columns are left out of the pair's ink
+STEM_RUN_SPACES = 3.2
+#: only this many half-spaces: the ink never moves a head by more than one step
 #: the stack is HOLLOW heads: the white in the middle of the head below (its box is whole, so its middle is the head's) is at least this share
 #: of that middle window. Measured on Litolff p2 + p3: 58 half-note lower heads 0.00-0.72 (98% above 0.1), 55 quarter / eighth lower heads 0.00 exactly.
 #: A black stack is boxed true (upper +0.02 steps, n 36) and a stem or beam between black heads is not head ink; the rule is never for it.
@@ -42,7 +49,7 @@ LOWER_CORE_WHITE_MIN = 0.1
 CORE_WIDTH_SHARE = 0.5
 CORE_HEIGHT_SHARE = 0.4
 #: the CANDIDATE sources a guess carries
-SOURCES = ("whole_head_middle", "box_centre")
+SOURCES = ("pair_ink", "box_centre")
 #: the pitch verdict's reason where the move is a guess (blue)
 GUESS_PITCH_REASON = "position_and_clef_stacked_upper"
 GUESS_REASON = "stacked_upper_whole_head"
@@ -126,3 +133,98 @@ def whole_head_middle(page_binary: Any, upper_box: Sequence[float], lower_box: S
         return out
     out["middle"] = (ub[1] + lb[1]) / 2.0
     return out
+
+
+def pair_ink_top(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], space_px: float) -> Dict[str, Any]:
+    """ROUND 2. The pair's ink: the connected ink under the two boxes, staff and ledger lines left out (bare line runs, `head_oval._kept_rows`), the
+    stem left out (a column with a run of ink longer than `STEM_RUN_SPACES`, measured well past the pair), grown to its own edges; INK decides, not the
+    boxes. `{"top": page y of the pair's ink top, "bottom": ..., "joined": both heads in ONE piece of ink}`. A pair whose two heads are not one
+    piece of ink (paper between them) is not a stack to read: `joined` False. Boxes are (x0, y0, x1, y1) in PAGE px; `page_binary` 0 = ink."""
+    import numpy as np
+    from scipy import ndimage
+    from . import head_oval as HO
+    out: Dict[str, Any] = {"top": None, "bottom": None, "joined": False}
+    ub = [float(v) for v in upper_box]
+    lb = [float(v) for v in lower_box]
+    sp = float(space_px)
+    H, W = page_binary.shape
+    x0 = max(0, int(min(ub[0], lb[0]) - 0.4 * sp)); x1 = min(W, int(max(ub[2], lb[2]) + 0.4 * sp))
+    y0 = max(0, int(min(ub[1], lb[1]) - 4 * sp)); y1 = min(H, int(max(ub[3], lb[3]) + 4 * sp))
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return out
+    lx0 = max(0, int(x0 - 3 * sp)); lx1 = min(W, int(x1 + 3 * sp))
+    line = HO._line_rows(np.asarray(page_binary[y0:y1, lx0:lx1]) == 0)
+    sub = np.asarray(page_binary[y0:y1, x0:x1]) == 0
+    kept = np.zeros_like(sub)
+    for c in range(sub.shape[1]):
+        ys = HO._kept_rows(sub[:, c], line)
+        if len(ys):
+            kept[ys, c] = True
+    for c in range(kept.shape[1]):
+        run = best = 0
+        for v in kept[:, c]:
+            run = run + 1 if v else 0
+            best = max(best, run)
+        if best > STEM_RUN_SPACES * sp:
+            kept[:, c] = False
+    ya = max(0, int(min(ub[1], lb[1]) - 0.8 * sp) - y0)
+    yb = max(0, int(max(ub[3], lb[3]) + 0.8 * sp) - y0)
+    kept[:ya] = False
+    kept[yb:] = False
+    lab, _n = ndimage.label(kept, structure=np.ones((3, 3)))
+    seeds = []
+    for b in (ub, lb):
+        cx = int((b[0] + b[2]) / 2) - x0
+        cy = int((b[1] + b[3]) / 2) - y0
+        r = max(1, int(0.5 * sp))
+        win = lab[max(0, cy - r):cy + r + 1, max(0, cx - r):cx + r + 1]
+        seeds.append(set(int(v) for v in np.unique(win)) - {0})
+    both = seeds[0] & seeds[1]
+    if not both:
+        return out
+    # the pair's ink: every piece the two heads' centres sit in (taking the stem out can split a head's own rim from the rest of it), joined only
+    # where ONE piece touches both heads
+    mask = np.isin(lab, list(seeds[0] | seeds[1]))
+    rows = np.where(mask.any(axis=1))[0]
+    top_row = int(rows.min())
+    # a head that TOUCHES a ledger or staff line lost its rim with the bare line: the head's ink begins at the top of the line it is joined to.
+    # Walk up through line rows only, while the raw ink is continuous with the head's top (never into paper, never past a line's own rows).
+    cols = np.where(mask[top_row])[0]
+    while top_row > 0 and line[top_row - 1] and sub[top_row - 1, cols].any():
+        top_row -= 1
+    out.update(top=float(top_row + y0), bottom=float(rows.max() + y0 + 1), joined=True)
+    return out
+
+
+def downward_step(box_pos: float, box_centre_y: float, half_step_px: float, lower_step: int, middle_y: Any, ink_top_y: Any) -> Dict[str, Any]:
+    """ROUND 2: the head's step from the pair, as a musician would say it: the box of the upper head of two stacked hollow heads is cut short at
+    the top and sits HIGH; the pair's ink says where the head really is, and it can only say LOWER. Two measures of the ONE ink -- the pair's ink top
+    (a head is `HEAD_HALF_HEIGHT` half-spaces from its top to its centre) and the middle of the whole head (round 1) -- and where either puts the
+    head ONE step lower than the box did, the head is written there: PLAIN where both say it, BLUE (both steps carried) where one says it and
+    the other does not. NEVER higher than the box, never more than one step, never as low as the head below. `{"step": new, "plain": bool,
+    "ink_top_step": .., "middle_step": ..}` or `{"step": None}`."""
+    a = int(round(box_pos))
+    cs = None if ink_top_y is None else int(round(box_pos + (ink_top_y + HEAD_HALF_HEIGHT * half_step_px - box_centre_y) / half_step_px))
+    ms = None if middle_y is None else int(round(box_pos + (middle_y - box_centre_y) / half_step_px))
+    out: Dict[str, Any] = {"step": None, "ink_top_step": cs, "middle_step": ms}
+    if a + 1 not in (cs, ms) or a + 1 >= int(lower_step):
+        return out
+    out.update(step=a + 1, plain=(cs == a + 1 and ms == a + 1))
+    return out
+
+
+#: refusals that end the read before any ink is measured (not a stack of two heads, the head below is black, a box that is no head)
+_NO_STACK = ("no_raster", "not_stacked", "not_below", "not_head_sized", "lower_not_hollow")
+
+
+def read_pair(page_binary: Any, upper_box: Sequence[float], lower_box: Sequence[float], space_px: float) -> Dict[str, Any]:
+    """ROUND 2: both measures of the pair's one ink, or why not. `{"why": None|refusal, "middle": y|None (round 1), "top": y|None (the pair's ink
+    top)}`. Refused: not a column of heads, the head below is not hollow, a box that is no head, and a pair that is not ONE piece of ink ('not_joined':
+    paper between the heads -- a fifth, Bassoons p3 69). Boxes that touch are NOT refused here: the ink top reads them."""
+    r1 = whole_head_middle(page_binary, upper_box, lower_box, space_px)
+    if r1["why"] in _NO_STACK:
+        return {"why": r1["why"], "middle": None, "top": None}
+    pi = pair_ink_top(page_binary, upper_box, lower_box, space_px)
+    if not pi["joined"]:
+        return {"why": "not_joined", "middle": None, "top": None}
+    return {"why": None, "middle": r1["middle"], "top": pi["top"], "middle_why": r1["why"]}
