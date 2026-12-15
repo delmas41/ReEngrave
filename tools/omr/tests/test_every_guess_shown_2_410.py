@@ -11,7 +11,7 @@ import pytest
 from tools.omr.staged import export
 
 FLAG = export.EVERY_GUESS_ENV
-_NAMES = ("guess_of", "claim_guess_of", "one_ink_guess_of", "head_ink_guess_of", "far_unread_guess_of", "unread_carry_guess_of", "no_stem_guess_of")
+_NAMES = ("guess_of", "claim_guess_of", "one_ink_guess_of", "head_ink_guess_of", "far_unread_guess_of", "stacked_upper_guess_of", "unread_carry_guess_of", "no_stem_guess_of")
 
 
 def _g(rule, quantity="duration"):

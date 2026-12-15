@@ -730,6 +730,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.252 r4. `head_hole_position.py` is PURE (a cell raster, a box and the grid in, a hole-read position out; no log, no
     # quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_HEAD_HOLE_POSITION.
     "head_hole_position.py",
+    # ROADMAP 2.516. `stacked_upper.py` is PURE (a page raster and two boxes in, the middle of the whole upper head or a refusal out; no log,
+    # no cell, no quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_STACKED_UPPER_SHARES_INK.
+    "stacked_upper.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
     "meter_object.py",
