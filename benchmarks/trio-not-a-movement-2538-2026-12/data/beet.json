@@ -1,0 +1,1036 @@
+{
+ "on": {
+  "reason": "no_boundary_detected",
+  "value": null,
+  "boundaries": null,
+  "cues_by_system": {
+   "system/4/0": [
+    "wider_indent"
+   ],
+   "system/14/0": [
+    "wider_indent"
+   ]
+  }
+ },
+ "outcome": "Outcome.ABSTAINED",
+ "reason": "no_boundary_detected",
+ "value": null,
+ "boundaries": null,
+ "saved": "[{'id': 'vrd:713078', 'subject': 'document', 'quantity': 'movement_spans', 'outcome': 'abstained', 'value': None, 'decider': 'adjudicate_movement_start', 'reason': 'no_boundary_detected', 'considered': ['obs:013667', 'obs:013670', 'obs:013673', 'obs:057661', 'obs:057662', 'obs:057664', 'obs:057665', 'obs:057667', 'obs:057675', 'obs:057676', 'obs:057683', 'obs:057691', 'obs:090268', 'obs:142845', 'obs:142846', 'obs:142850', 'obs:142851', 'obs:142853', 'obs:142854', 'obs:142855', 'obs:142856', 'ob",
+ "systems": [
+  {
+   "system": "system/1/0",
+   "n_staves": 12,
+   "direction_words_cell0": [
+    [
+     "Allegro con brio",
+     "tempo"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Allegro con brio",
+     "tempo",
+     0
+    ],
+    [
+     "brio.",
+     "expression",
+     2
+    ],
+    [
+     "brio.",
+     "expression",
+     2
+    ]
+   ],
+   "meter_glyph_cell0_staves": 5,
+   "n_labels": 12,
+   "label_avg_len": 10.0,
+   "labels_sample": [
+    "Flauti.",
+    "Obol.",
+    "Clarinetti in B.",
+    "Fagotti."
+   ],
+   "n_labels_named": 12,
+   "indent_x": 649.0,
+   "cues": []
+  },
+  {
+   "system": "system/10/0",
+   "n_staves": 11,
+   "direction_words_cell0": [
+    [
+     "P cresc.",
+     "dynamic"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "P cresc.",
+     "dynamic",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 337.0,
+   "cues": []
+  },
+  {
+   "system": "system/10/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 2,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 334.0,
+   "cues": []
+  },
+  {
+   "system": "system/11/0",
+   "n_staves": 9,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "dol",
+     "expression",
+     4
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 5,
+   "label_avg_len": 3.4,
+   "labels_sample": [
+    "Fl.",
+    "Oh.",
+    "Fag.",
+    "Cor."
+   ],
+   "n_labels_named": 4,
+   "indent_x": 340.0,
+   "cues": []
+  },
+  {
+   "system": "system/11/1",
+   "n_staves": 11,
+   "direction_words_cell0": [
+    [
+     "Basso.",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "cresc",
+     "dynamic",
+     15
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     11
+    ],
+    [
+     "CRESC.",
+     "dynamic",
+     15
+    ],
+    [
+     "CRESC.",
+     "dynamic",
+     11
+    ],
+    [
+     "Cres",
+     "dynamic",
+     11
+    ],
+    [
+     "Basso.",
+     "part",
+     0
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     11
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 6,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 6,
+   "indent_x": 340.0,
+   "cues": []
+  },
+  {
+   "system": "system/12/0",
+   "n_staves": 12,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "cresc.",
+     "dynamic",
+     4
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 334.0,
+   "cues": []
+  },
+  {
+   "system": "system/12/1",
+   "n_staves": 11,
+   "direction_words_cell0": [
+    [
+     "Bassi.",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Bassi.",
+     "part",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 344.0,
+   "cues": []
+  },
+  {
+   "system": "system/13/0",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 330.0,
+   "cues": []
+  },
+  {
+   "system": "system/13/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 351.0,
+   "cues": []
+  },
+  {
+   "system": "system/14/0",
+   "n_staves": 12,
+   "direction_words_cell0": [
+    [
+     "Vcl.",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Vcl.",
+     "part",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 1417.0,
+   "cues": [
+    "wider_indent"
+   ]
+  },
+  {
+   "system": "system/14/1",
+   "n_staves": 11,
+   "direction_words_cell0": [
+    [
+     "Bassi.",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Bassi.",
+     "part",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 345.0,
+   "cues": []
+  },
+  {
+   "system": "system/15/0",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 350.0,
+   "cues": []
+  },
+  {
+   "system": "system/15/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 2,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 353.0,
+   "cues": []
+  },
+  {
+   "system": "system/16/0",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fug."
+   ],
+   "n_labels_named": 6,
+   "indent_x": 339.0,
+   "cues": []
+  },
+  {
+   "system": "system/16/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 347.0,
+   "cues": []
+  },
+  {
+   "system": "system/2/0",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "cr\u00e9sc.",
+     "dynamic",
+     1
+    ],
+    [
+     "cr\u00e9sc.",
+     "dynamic",
+     1
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "p cresc. f",
+     "dynamic",
+     1
+    ],
+    [
+     "cresc",
+     "dynamic",
+     1
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 327.0,
+   "cues": []
+  },
+  {
+   "system": "system/2/1",
+   "n_staves": 11,
+   "direction_words_cell0": [
+    [
+     "cresc.",
+     "dynamic"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Cr\u00e9sc.",
+     "dynamic",
+     2
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     2
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 2,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 332.0,
+   "cues": []
+  },
+  {
+   "system": "system/3/0",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "P dolce",
+     "expression",
+     14
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 339.0,
+   "cues": []
+  },
+  {
+   "system": "system/3/1",
+   "n_staves": 8,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 4,
+   "label_avg_len": 3.5,
+   "labels_sample": [
+    "Fl.",
+    "Cl.",
+    "Fag.",
+    "Cor."
+   ],
+   "n_labels_named": 4,
+   "indent_x": 340.0,
+   "cues": []
+  },
+  {
+   "system": "system/4/0",
+   "n_staves": 11,
+   "direction_words_cell0": [
+    [
+     "Vcl",
+     "part"
+    ],
+    [
+     "Basso",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "cresc.",
+     "dynamic",
+     8
+    ],
+    [
+     "p cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "Cr\u00e9sc.",
+     "dynamic",
+     1
+    ],
+    [
+     "CRESC.",
+     "dynamic",
+     1
+    ],
+    [
+     "Vcl",
+     "part",
+     0
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     1
+    ],
+    [
+     "Basso",
+     "part",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 6,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 6,
+   "indent_x": 1133.0,
+   "cues": [
+    "wider_indent"
+   ]
+  },
+  {
+   "system": "system/4/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 348.0,
+   "cues": []
+  },
+  {
+   "system": "system/5/0",
+   "n_staves": 9,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "Lh",
+     "expression",
+     2
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 5,
+   "label_avg_len": 3.4,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 5,
+   "indent_x": 347.0,
+   "cues": []
+  },
+  {
+   "system": "system/5/1",
+   "n_staves": 7,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "Cr\u00e9SC.",
+     "dynamic",
+     13
+    ],
+    [
+     "Cresc.",
+     "dynamic",
+     12
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     12
+    ],
+    [
+     "CRESC.",
+     "dynamic",
+     12
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 3,
+   "label_avg_len": 3.7,
+   "labels_sample": [
+    "Cl.",
+    "Fag.",
+    "Cor."
+   ],
+   "n_labels_named": 3,
+   "indent_x": 353.0,
+   "cues": []
+  },
+  {
+   "system": "system/6/0",
+   "n_staves": 10,
+   "direction_words_cell0": [
+    [
+     "Basso",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "cr\u00e9sc.",
+     "dynamic",
+     6
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     5
+    ],
+    [
+     "Cresc.",
+     "dynamic",
+     5
+    ],
+    [
+     "Basso",
+     "part",
+     0
+    ],
+    [
+     "Cresc.",
+     "dynamic",
+     5
+    ],
+    [
+     "cr\u00e9sc.",
+     "dynamic",
+     5
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 5,
+   "label_avg_len": 3.4,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 5,
+   "indent_x": 326.0,
+   "cues": []
+  },
+  {
+   "system": "system/6/1",
+   "n_staves": 12,
+   "direction_words_cell0": [
+    [
+     "Basso.",
+     "part"
+    ],
+    [
+     "arco.",
+     "expression"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Cresc.",
+     "dynamic",
+     9
+    ],
+    [
+     "Cresc.",
+     "dynamic",
+     9
+    ],
+    [
+     "Cr\u00e9sc.",
+     "dynamic",
+     8
+    ],
+    [
+     "CRESC.",
+     "dynamic",
+     8
+    ],
+    [
+     "faster",
+     "tempo",
+     10
+    ],
+    [
+     "Basso.",
+     "part",
+     0
+    ],
+    [
+     "arco.",
+     "expression",
+     0
+    ],
+    [
+     "Cr\u00e9sc",
+     "dynamic",
+     8
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 8,
+   "label_avg_len": 3.0,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 337.0,
+   "cues": []
+  },
+  {
+   "system": "system/7/0",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "piuf",
+     "dynamic",
+     4
+    ],
+    [
+     "piu",
+     "expression",
+     4
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 332.0,
+   "cues": []
+  },
+  {
+   "system": "system/7/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 3,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 7,
+   "indent_x": 343.0,
+   "cues": []
+  },
+  {
+   "system": "system/8/0",
+   "n_staves": 9,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "dimin.",
+     "dynamic",
+     5
+    ],
+    [
+     "dimin.",
+     "dynamic",
+     5
+    ],
+    [
+     "dimin.",
+     "dynamic",
+     5
+    ],
+    [
+     "dimin",
+     "dynamic",
+     4
+    ],
+    [
+     "dimin",
+     "dynamic",
+     4
+    ],
+    [
+     "dimin",
+     "dynamic",
+     4
+    ],
+    [
+     "sempre pi\u00f9 p",
+     "expression",
+     12
+    ],
+    [
+     "sempre pi\u00f9 p",
+     "expression",
+     12
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 5,
+   "label_avg_len": 3.4,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 5,
+   "indent_x": 345.0,
+   "cues": []
+  },
+  {
+   "system": "system/8/1",
+   "n_staves": 11,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 6,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 6,
+   "indent_x": 341.0,
+   "cues": []
+  },
+  {
+   "system": "system/9/0",
+   "n_staves": 12,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "Pizz",
+     "expression",
+     7
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 7,
+   "label_avg_len": 3.3,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fig."
+   ],
+   "n_labels_named": 6,
+   "indent_x": 345.0,
+   "cues": []
+  },
+  {
+   "system": "system/9/1",
+   "n_staves": 10,
+   "direction_words_cell0": [
+    [
+     "Bassi.",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Cresc.",
+     "dynamic",
+     5
+    ],
+    [
+     "Adagio.",
+     "tempo",
+     6
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     4
+    ],
+    [
+     "Cres",
+     "dynamic",
+     5
+    ],
+    [
+     "CrESC",
+     "dynamic",
+     4
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     4
+    ],
+    [
+     "Cresc.",
+     "dynamic",
+     11
+    ],
+    [
+     "arco",
+     "expression",
+     2
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 6,
+   "label_avg_len": 3.2,
+   "labels_sample": [
+    "Fl.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 6,
+   "indent_x": 349.0,
+   "cues": []
+  }
+ ]
+}
