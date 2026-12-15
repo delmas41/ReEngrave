@@ -78,6 +78,84 @@ def decide(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional[
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
+#: ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, default OFF): every rule that asks "which instrument, which kind of staff" asks the staff's PART.
+ONE_READER_ENV = "OMR_ONE_READER_OF_THE_PART"
+#: the kinds a part may give a staff with no name of its own; percussion, keyboard / harp / voice ("other") and unknown give nothing.
+KINDS_A_PART_GIVES = (STRINGS, WOODWIND, BRASS)
+
+
+def one_reader_enabled() -> bool:
+    """`OMR_ONE_READER_OF_THE_PART`, default OFF (1/true/yes/on turns it on)."""
+    return os.environ.get(ONE_READER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional[int],
+            named_in_slot: Sequence[Tuple[str, Optional[str], Optional[str]]]) -> Dict[str, Any]:
+    """ROADMAP 2.530: what the staff's PART says about it -- `{"family", "name", "clef_agrees", "source", "why", "via"}`. The same inputs as
+    `decide`, one answer for every consumer that asks which instrument or which kind of staff this is.
+
+    As a musician says it: a staff's own printed name always wins. A staff with no name of its own is the part it continues -- the staves the
+    record filed under the same DECIDED slot -- so it takes that part's KIND where every named staff of the part is one kind (strings, woodwind
+    or brass), whatever clef it is printed in (a cello in tenor clef is still a cello). It takes the part's NAME (and so a reader may take its
+    transposition) only where it is also printed in the clef the part's named staves read.
+    NEVER: from position alone (no decided slot, nothing); where the named staves of the part disagree; a name or transposition where the
+    clef differs or was not read; percussion, keyboard, harp, voice or an unknown kind (nothing at all).
+
+    `decide` (2.306) keeps its stricter same-clef rule for the KIND, for its own readers; this differs from it only there."""
+    if own_name:
+        return {"family": family_of_name(own_name), "name": own_name, "clef_agrees": True, "source": SOURCE_OWN_NAME, "why": None,
+                "via": [own_name]}
+    none = {"family": UNKNOWN, "name": None, "clef_agrees": False, "source": None}
+    if own_slot is None:
+        return dict(none, why="no_name_and_no_decided_slot", via=[])
+    if not named_in_slot:
+        return dict(none, why="no_named_staff_in_its_part", via=[])
+    fams = {family_of_name(n) for _k, n, _c in named_in_slot}
+    if len(fams) != 1:
+        return dict(none, why="named_staves_of_its_part_disagree", via=sorted(fams))
+    fam = next(iter(fams))
+    if fam not in KINDS_A_PART_GIVES:
+        return dict(none, why="part_kind_gives_nothing", via=[fam])
+    clefs = {c for _k, _n, c in named_in_slot if c}
+    agrees = bool(own_clef) and clefs == {own_clef}
+    names = {n for _k, n, _c in named_in_slot}
+    return {"family": fam, "name": (next(iter(names)) if agrees and len(names) == 1 else None), "clef_agrees": agrees,
+            "source": SOURCE_SAME_PART, "why": None if agrees else ("own_clef_not_read" if not own_clef else "clef_differs_from_its_part"),
+            "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
+
+
+def part_mates_from(instrument_of: Any, slot_of: Any, slots_in: Any, clef_of: Any, staff: Any) -> Tuple[Optional[str], Optional[str], Optional[int], List[Tuple[str, Optional[str], Optional[str]]]]:
+    """ADJUDICATE's reading of a staff's part: `(own name, own clef, own decided slot, [(staff key, name, clef) of every OTHER named staff
+    of that slot])`, for `part_of`. The caller hands in its own `Evidence` reads (so each decision's declared reads stay in its own body):
+    `instrument_of(staff)`, `slot_of(staff)` -> the standing verdict; `slots_in(document)` -> every `Q.SLOT_INDEX` verdict of the document;
+    `clef_of(staff)` -> the standing `Q.CLEF`, or None for a decision that runs before `Q.CLEF` is decided (`adjudicate_group_symbol`: only the
+    KIND can then follow). The document-wide rows are read only for a staff with no name of its own."""
+    from .record import Kind
+    name = _name_of(instrument_of(staff))
+    if name:
+        return name, None, None, []
+    clef = _str_value(clef_of(staff)) if clef_of is not None else None
+    slot = _int_value(slot_of(staff))
+    if slot is None:
+        return None, clef, None, []
+    mates = []
+    for sv in slots_in(staff.at(Kind.DOCUMENT)):
+        if sv.subject == staff or _int_value(sv) != slot:
+            continue
+        n = _name_of(instrument_of(sv.subject))
+        if n:
+            mates.append((sv.subject.to_key(), n, _str_value(clef_of(sv.subject)) if clef_of is not None else None))
+    return None, clef, slot, mates
+
+
+def part_mates_on_evidence(ev: Any, staff: Any, *, with_clef: bool = True):
+    """`part_mates_from` over an `Evidence` that wants `Q.INSTRUMENT`, `Q.SLOT_INDEX` (and `Q.CLEF` with `with_clef`)."""
+    from .record import Q, Scope
+    return part_mates_from(lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+                           lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+                           (lambda s: ev.verdict(Q.CLEF, subject=s)) if with_clef else None, staff)
+
+
 def _decided(v: Any) -> Tuple[bool, Any]:
     """`(decided?, value)` of a verdict given as a record dict or a `Verdict`."""
     if v is None:
@@ -109,8 +187,10 @@ def _int_value(v: Any) -> Optional[int]:
 
 
 def families_from_rows(instrument: Dict[str, Any], slot: Dict[str, Any], clef: Dict[str, Any],
-                       staves: Iterable[str]) -> Dict[str, Dict[str, Any]]:
-    """Every staff key in `staves` -> its `decide` answer. `instrument`/`slot`/`clef`: staff key -> the standing verdict (dict or Verdict)."""
+                       staves: Iterable[str], *, rule: Any = None) -> Dict[str, Dict[str, Any]]:
+    """Every staff key in `staves` -> its `decide` answer (or `rule`'s: `part_of`, 2.530). `instrument`/`slot`/`clef`: staff key -> the standing
+    verdict (dict or Verdict)."""
+    rule = rule or decide
     by_slot: Dict[int, List[Tuple[str, Optional[str], Optional[str]]]] = {}
     for k, v in slot.items():
         s = _int_value(v)
@@ -121,7 +201,7 @@ def families_from_rows(instrument: Dict[str, Any], slot: Dict[str, Any], clef: D
     for k in staves:
         s = _int_value(slot.get(k))
         mates = [m for m in by_slot.get(s, ()) if m[0] != k] if s is not None else []
-        out[k] = decide(_name_of(instrument.get(k)), _str_value(clef.get(k)), s, mates)
+        out[k] = rule(_name_of(instrument.get(k)), _str_value(clef.get(k)), s, mates)
     return out
 
 
@@ -155,10 +235,10 @@ def family_on_log(log: Any, staff: Any) -> Tuple[Dict[str, Any], List[str]]:
     return decide(None, clef, slot, mates), used
 
 
-def families_of_record(rec: Any, staves: Iterable[str]) -> Dict[str, Dict[str, Any]]:
-    """EXPORT's reading, from the finished record (`export.Record`)."""
+def families_of_record(rec: Any, staves: Iterable[str], *, rule: Any = None) -> Dict[str, Dict[str, Any]]:
+    """EXPORT's reading, from the finished record (`export.Record`). `rule=part_of` for 2.530's reading."""
     from .record import Q
 
     def standing(q):            # the standing verdict per staff (`Record.verdict` resolves supersession)
         return {s: rec.verdict(q, s) for s in {v["subject"] for v in rec.verdicts_of(q)}}
-    return families_from_rows(standing(Q.INSTRUMENT), standing(Q.SLOT_INDEX), standing(Q.CLEF), staves)
+    return families_from_rows(standing(Q.INSTRUMENT), standing(Q.SLOT_INDEX), standing(Q.CLEF), staves, rule=rule)

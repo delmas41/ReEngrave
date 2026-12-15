@@ -1,0 +1,3059 @@
+{
+"source": "library/_shared-records/mozart40-barenreiter-mvt1-whole-20261214-third.record.json (lane 2.525 run, main 517962e08)",
+"systems": [
+"0/0",
+"0/1",
+"5/1",
+"9/0",
+"9/1"
+],
+"verdicts": [
+{
+"id": "vrd:528018",
+"subject": "staff/0/0/0",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528019",
+"subject": "staff/0/0/1",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528020",
+"subject": "staff/0/0/2",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528021",
+"subject": "staff/0/0/3",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528022",
+"subject": "staff/0/0/4",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528023",
+"subject": "staff/0/0/5",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528024",
+"subject": "staff/0/0/6",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528025",
+"subject": "staff/0/0/7",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528026",
+"subject": "staff/0/0/8",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528027",
+"subject": "staff/0/1/0",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528028",
+"subject": "staff/0/1/1",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528029",
+"subject": "staff/0/1/2",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528030",
+"subject": "staff/0/1/3",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528031",
+"subject": "staff/0/1/4",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528032",
+"subject": "staff/0/1/5",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528033",
+"subject": "staff/0/1/6",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528034",
+"subject": "staff/0/1/7",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528035",
+"subject": "staff/0/1/8",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528117",
+"subject": "staff/5/1/0",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528118",
+"subject": "staff/5/1/1",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528119",
+"subject": "staff/5/1/2",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528120",
+"subject": "staff/5/1/3",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528121",
+"subject": "staff/5/1/4",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528122",
+"subject": "staff/5/1/5",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528123",
+"subject": "staff/5/1/6",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528124",
+"subject": "staff/5/1/7",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528179",
+"subject": "staff/9/0/0",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528180",
+"subject": "staff/9/0/1",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528181",
+"subject": "staff/9/0/2",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528182",
+"subject": "staff/9/0/3",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528183",
+"subject": "staff/9/0/4",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528184",
+"subject": "staff/9/0/5",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528185",
+"subject": "staff/9/0/6",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528186",
+"subject": "staff/9/0/7",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528187",
+"subject": "staff/9/0/8",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528188",
+"subject": "staff/9/1/0",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528189",
+"subject": "staff/9/1/1",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528190",
+"subject": "staff/9/1/2",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 0,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528191",
+"subject": "staff/9/1/3",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528192",
+"subject": "staff/9/1/4",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 1,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528193",
+"subject": "staff/9/1/5",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528194",
+"subject": "staff/9/1/6",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528195",
+"subject": "staff/9/1/7",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528196",
+"subject": "staff/9/1/8",
+"quantity": "staff_group",
+"outcome": "decided",
+"value": 2,
+"reason": "bracket_block",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528413",
+"subject": "staff/0/0/0",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528414",
+"subject": "staff/0/0/1",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528415",
+"subject": "staff/0/0/2",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528416",
+"subject": "staff/0/0/3",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528417",
+"subject": "staff/0/0/4",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528418",
+"subject": "staff/0/0/5",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528419",
+"subject": "staff/0/0/6",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528420",
+"subject": "staff/0/0/7",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528421",
+"subject": "staff/0/0/8",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528422",
+"subject": "staff/0/1/0",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528423",
+"subject": "staff/0/1/1",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528424",
+"subject": "staff/0/1/2",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528425",
+"subject": "staff/0/1/3",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528426",
+"subject": "staff/0/1/4",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528427",
+"subject": "staff/0/1/5",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528428",
+"subject": "staff/0/1/6",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528429",
+"subject": "staff/0/1/7",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528430",
+"subject": "staff/0/1/8",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528512",
+"subject": "staff/5/1/0",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528513",
+"subject": "staff/5/1/1",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528514",
+"subject": "staff/5/1/2",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528515",
+"subject": "staff/5/1/3",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528516",
+"subject": "staff/5/1/4",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528517",
+"subject": "staff/5/1/5",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528518",
+"subject": "staff/5/1/6",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528519",
+"subject": "staff/5/1/7",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528574",
+"subject": "staff/9/0/0",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528575",
+"subject": "staff/9/0/1",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528576",
+"subject": "staff/9/0/2",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528577",
+"subject": "staff/9/0/3",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528578",
+"subject": "staff/9/0/4",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528579",
+"subject": "staff/9/0/5",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528580",
+"subject": "staff/9/0/6",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528581",
+"subject": "staff/9/0/7",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528582",
+"subject": "staff/9/0/8",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528583",
+"subject": "staff/9/1/0",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528584",
+"subject": "staff/9/1/1",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528585",
+"subject": "staff/9/1/2",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528586",
+"subject": "staff/9/1/3",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528587",
+"subject": "staff/9/1/4",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528588",
+"subject": "staff/9/1/5",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528589",
+"subject": "staff/9/1/6",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528590",
+"subject": "staff/9/1/7",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528591",
+"subject": "staff/9/1/8",
+"quantity": "measure_partition",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528808",
+"subject": "staff/0/0/0",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 0,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528809",
+"subject": "staff/0/0/1",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 1,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528810",
+"subject": "staff/0/0/2",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 2,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528811",
+"subject": "staff/0/0/3",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 3,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528812",
+"subject": "staff/0/0/4",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 4,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528813",
+"subject": "staff/0/0/5",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528814",
+"subject": "staff/0/0/6",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528815",
+"subject": "staff/0/0/7",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528816",
+"subject": "staff/0/0/8",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 8,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528817",
+"subject": "staff/0/1/0",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 0,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528818",
+"subject": "staff/0/1/1",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 1,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528819",
+"subject": "staff/0/1/2",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 2,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528820",
+"subject": "staff/0/1/3",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 3,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528821",
+"subject": "staff/0/1/4",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 4,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528822",
+"subject": "staff/0/1/5",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528823",
+"subject": "staff/0/1/6",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528824",
+"subject": "staff/0/1/7",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528825",
+"subject": "staff/0/1/8",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 8,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528907",
+"subject": "staff/5/1/0",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 0,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528908",
+"subject": "staff/5/1/1",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 1,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528909",
+"subject": "staff/5/1/2",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 2,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528910",
+"subject": "staff/5/1/3",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 3,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528911",
+"subject": "staff/5/1/4",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 4,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528912",
+"subject": "staff/5/1/5",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528913",
+"subject": "staff/5/1/6",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528914",
+"subject": "staff/5/1/7",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528969",
+"subject": "staff/9/0/0",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 0,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528970",
+"subject": "staff/9/0/1",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 1,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528971",
+"subject": "staff/9/0/2",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 2,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528972",
+"subject": "staff/9/0/3",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 3,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528973",
+"subject": "staff/9/0/4",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 4,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528974",
+"subject": "staff/9/0/5",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528975",
+"subject": "staff/9/0/6",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528976",
+"subject": "staff/9/0/7",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528977",
+"subject": "staff/9/0/8",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 8,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528978",
+"subject": "staff/9/1/0",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 0,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528979",
+"subject": "staff/9/1/1",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 1,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528980",
+"subject": "staff/9/1/2",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 2,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528981",
+"subject": "staff/9/1/3",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 3,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528982",
+"subject": "staff/9/1/4",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 4,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528983",
+"subject": "staff/9/1/5",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 5,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528984",
+"subject": "staff/9/1/6",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 6,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528985",
+"subject": "staff/9/1/7",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 7,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:528986",
+"subject": "staff/9/1/8",
+"quantity": "staff_ordinal",
+"outcome": "decided",
+"value": 8,
+"reason": "read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529203",
+"subject": "system/0/0",
+"quantity": "system_staff_count",
+"outcome": "decided",
+"value": 9,
+"reason": "counted",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529204",
+"subject": "system/0/1",
+"quantity": "system_staff_count",
+"outcome": "decided",
+"value": 9,
+"reason": "counted",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529214",
+"subject": "system/5/1",
+"quantity": "system_staff_count",
+"outcome": "decided",
+"value": 8,
+"reason": "counted",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529221",
+"subject": "system/9/0",
+"quantity": "system_staff_count",
+"outcome": "decided",
+"value": 9,
+"reason": "counted",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529222",
+"subject": "system/9/1",
+"quantity": "system_staff_count",
+"outcome": "decided",
+"value": 9,
+"reason": "counted",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529247",
+"subject": "staff/0/0/0",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Flute",
+"family": "woodwind",
+"expected_clef": "treble",
+"written_range": [
+59,
+96
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529248",
+"subject": "staff/0/0/1",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Oboe",
+"family": "woodwind",
+"expected_clef": "treble",
+"written_range": [
+58,
+91
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529249",
+"subject": "staff/0/0/2",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Bassoon",
+"family": "woodwind",
+"expected_clef": "bass",
+"written_range": [
+34,
+72
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529250",
+"subject": "staff/0/0/3",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529251",
+"subject": "staff/0/0/4",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Horn",
+"family": "brass",
+"expected_clef": "treble",
+"written_range": [
+41,
+77
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529252",
+"subject": "staff/0/0/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529253",
+"subject": "staff/0/0/6",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Violin",
+"family": "string",
+"expected_clef": "treble",
+"written_range": [
+55,
+100
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529254",
+"subject": "staff/0/0/7",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Viola",
+"family": "string",
+"expected_clef": "alto",
+"written_range": [
+48,
+88
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529255",
+"subject": "staff/0/0/8",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Cello",
+"family": "string",
+"expected_clef": "bass",
+"written_range": [
+36,
+81
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529256",
+"subject": "staff/0/1/0",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529257",
+"subject": "staff/0/1/1",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529258",
+"subject": "staff/0/1/2",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529259",
+"subject": "staff/0/1/3",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529260",
+"subject": "staff/0/1/4",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529261",
+"subject": "staff/0/1/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529262",
+"subject": "staff/0/1/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529263",
+"subject": "staff/0/1/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529264",
+"subject": "staff/0/1/8",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529346",
+"subject": "staff/5/1/0",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Viola",
+"family": "string",
+"expected_clef": "alto",
+"written_range": [
+48,
+88
+],
+"unpitched": false
+},
+"reason": "label",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529347",
+"subject": "staff/5/1/1",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529348",
+"subject": "staff/5/1/2",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529349",
+"subject": "staff/5/1/3",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529350",
+"subject": "staff/5/1/4",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Bassoon",
+"family": "woodwind",
+"expected_clef": "bass",
+"written_range": [
+34,
+72
+],
+"unpitched": false
+},
+"reason": "roster",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529351",
+"subject": "staff/5/1/5",
+"quantity": "instrument",
+"outcome": "decided",
+"value": {
+"name": "Bassoon",
+"family": "woodwind",
+"expected_clef": "bass",
+"written_range": [
+34,
+72
+],
+"unpitched": false
+},
+"reason": "roster",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529352",
+"subject": "staff/5/1/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529353",
+"subject": "staff/5/1/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "not_in_lexicon",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529408",
+"subject": "staff/9/0/0",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529409",
+"subject": "staff/9/0/1",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529410",
+"subject": "staff/9/0/2",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529411",
+"subject": "staff/9/0/3",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529412",
+"subject": "staff/9/0/4",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529413",
+"subject": "staff/9/0/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529414",
+"subject": "staff/9/0/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529415",
+"subject": "staff/9/0/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529416",
+"subject": "staff/9/0/8",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529417",
+"subject": "staff/9/1/0",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529418",
+"subject": "staff/9/1/1",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529419",
+"subject": "staff/9/1/2",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529420",
+"subject": "staff/9/1/3",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529421",
+"subject": "staff/9/1/4",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529422",
+"subject": "staff/9/1/5",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529423",
+"subject": "staff/9/1/6",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529424",
+"subject": "staff/9/1/7",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529425",
+"subject": "staff/9/1/8",
+"quantity": "instrument",
+"outcome": "abstained",
+"value": null,
+"reason": "no_evidence",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:529642",
+"subject": "staff/0/0/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Flute"
+}
+},
+{
+"id": "vrd:529643",
+"subject": "staff/0/0/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Oboe"
+}
+},
+{
+"id": "vrd:529644",
+"subject": "staff/0/0/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Bassoon"
+}
+},
+{
+"id": "vrd:529645",
+"subject": "staff/0/0/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Horn"
+}
+},
+{
+"id": "vrd:529646",
+"subject": "staff/0/0/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Horn"
+}
+},
+{
+"id": "vrd:529647",
+"subject": "staff/0/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529648",
+"subject": "staff/0/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Violin"
+}
+},
+{
+"id": "vrd:529649",
+"subject": "staff/0/0/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Viola"
+}
+},
+{
+"id": "vrd:529650",
+"subject": "staff/0/0/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "named",
+"supersedes": null,
+"detail": {
+"n_staves": 9,
+"instrument": "Cello"
+}
+},
+{
+"id": "vrd:529651",
+"subject": "staff/0/1/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529652",
+"subject": "staff/0/1/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529653",
+"subject": "staff/0/1/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529654",
+"subject": "staff/0/1/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529655",
+"subject": "staff/0/1/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529656",
+"subject": "staff/0/1/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529657",
+"subject": "staff/0/1/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529658",
+"subject": "staff/0/1/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529659",
+"subject": "staff/0/1/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529741",
+"subject": "staff/5/1/0",
+"quantity": "slot_index",
+"outcome": "abstained",
+"value": null,
+"reason": "ambiguous_pairing",
+"supersedes": null,
+"detail": {
+"instrument": "Viola",
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529742",
+"subject": "staff/5/1/1",
+"quantity": "slot_index",
+"outcome": "abstained",
+"value": null,
+"reason": "unnamed_in_short_system",
+"supersedes": null,
+"detail": {
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529743",
+"subject": "staff/5/1/2",
+"quantity": "slot_index",
+"outcome": "abstained",
+"value": null,
+"reason": "unnamed_in_short_system",
+"supersedes": null,
+"detail": {
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529744",
+"subject": "staff/5/1/3",
+"quantity": "slot_index",
+"outcome": "abstained",
+"value": null,
+"reason": "unnamed_in_short_system",
+"supersedes": null,
+"detail": {
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529745",
+"subject": "staff/5/1/4",
+"quantity": "slot_index",
+"outcome": "abstained",
+"value": null,
+"reason": "ambiguous_pairing",
+"supersedes": null,
+"detail": {
+"instrument": "Bassoon",
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529746",
+"subject": "staff/5/1/5",
+"quantity": "slot_index",
+"outcome": "abstained",
+"value": null,
+"reason": "ambiguous_pairing",
+"supersedes": null,
+"detail": {
+"instrument": "Bassoon",
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529747",
+"subject": "staff/5/1/6",
+"quantity": "slot_index",
+"outcome": "narrowed",
+"value": null,
+"reason": "family_block_not_forced",
+"supersedes": null,
+"detail": {
+"instrument": "Violin",
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529748",
+"subject": "staff/5/1/7",
+"quantity": "slot_index",
+"outcome": "narrowed",
+"value": null,
+"reason": "family_block_not_forced",
+"supersedes": null,
+"detail": {
+"instrument": "Viola",
+"reference": "system/0/0"
+}
+},
+{
+"id": "vrd:529803",
+"subject": "staff/9/0/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529804",
+"subject": "staff/9/0/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529805",
+"subject": "staff/9/0/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529806",
+"subject": "staff/9/0/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529807",
+"subject": "staff/9/0/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529808",
+"subject": "staff/9/0/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529809",
+"subject": "staff/9/0/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529810",
+"subject": "staff/9/0/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529811",
+"subject": "staff/9/0/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529812",
+"subject": "staff/9/1/0",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 0,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529813",
+"subject": "staff/9/1/1",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 1,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529814",
+"subject": "staff/9/1/2",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 2,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529815",
+"subject": "staff/9/1/3",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 3,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529816",
+"subject": "staff/9/1/4",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 4,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529817",
+"subject": "staff/9/1/5",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 5,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529818",
+"subject": "staff/9/1/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529819",
+"subject": "staff/9/1/7",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 7,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:529820",
+"subject": "staff/9/1/8",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 8,
+"reason": "full_lineup",
+"supersedes": null,
+"detail": {
+"n_staves": 9
+}
+},
+{
+"id": "vrd:530037",
+"subject": "document",
+"quantity": "part_partition",
+"outcome": "decided",
+"value": {
+"join": "ordinal",
+"reason": "slots_are_ordinals"
+},
+"reason": "deduced_anchor",
+"supersedes": null,
+"detail": {
+"slots_are_ordinals": true,
+"staves_per_system": [
+8,
+9
+]
+}
+},
+{
+"id": "vrd:530082",
+"subject": "staff/0/0/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530083",
+"subject": "staff/0/0/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530084",
+"subject": "staff/0/0/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530085",
+"subject": "staff/0/0/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530086",
+"subject": "staff/0/0/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530087",
+"subject": "staff/0/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530088",
+"subject": "staff/0/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530089",
+"subject": "staff/0/0/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530090",
+"subject": "staff/0/0/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530091",
+"subject": "staff/0/1/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530092",
+"subject": "staff/0/1/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530093",
+"subject": "staff/0/1/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530094",
+"subject": "staff/0/1/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530095",
+"subject": "staff/0/1/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530096",
+"subject": "staff/0/1/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530097",
+"subject": "staff/0/1/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530098",
+"subject": "staff/0/1/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530099",
+"subject": "staff/0/1/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530181",
+"subject": "staff/5/1/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "no_clef_mark_read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530182",
+"subject": "staff/5/1/1",
+"quantity": "clef",
+"outcome": "abstained",
+"value": null,
+"reason": "no_candidates",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530183",
+"subject": "staff/5/1/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "tenor",
+"reason": "no_clef_mark_read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530184",
+"subject": "staff/5/1/3",
+"quantity": "clef",
+"outcome": "abstained",
+"value": null,
+"reason": "no_candidates",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530185",
+"subject": "staff/5/1/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "no_clef_mark_read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530186",
+"subject": "staff/5/1/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "no_clef_mark_read",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530187",
+"subject": "staff/5/1/6",
+"quantity": "clef",
+"outcome": "abstained",
+"value": null,
+"reason": "no_candidates",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530188",
+"subject": "staff/5/1/7",
+"quantity": "clef",
+"outcome": "abstained",
+"value": null,
+"reason": "no_candidates",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530243",
+"subject": "staff/9/0/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530244",
+"subject": "staff/9/0/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530245",
+"subject": "staff/9/0/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530246",
+"subject": "staff/9/0/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530247",
+"subject": "staff/9/0/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530248",
+"subject": "staff/9/0/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530249",
+"subject": "staff/9/0/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530250",
+"subject": "staff/9/0/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530251",
+"subject": "staff/9/0/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530252",
+"subject": "staff/9/1/0",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530253",
+"subject": "staff/9/1/1",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530254",
+"subject": "staff/9/1/2",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530255",
+"subject": "staff/9/1/3",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530256",
+"subject": "staff/9/1/4",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530257",
+"subject": "staff/9/1/5",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530258",
+"subject": "staff/9/1/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530259",
+"subject": "staff/9/1/7",
+"quantity": "clef",
+"outcome": "decided",
+"value": "alto",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:530260",
+"subject": "staff/9/1/8",
+"quantity": "clef",
+"outcome": "decided",
+"value": "bass",
+"reason": "scored",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657977",
+"subject": "staff/0/0/0",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Flute",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657978",
+"subject": "staff/0/0/1",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Oboe",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657979",
+"subject": "staff/0/0/2",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Bassoon",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657980",
+"subject": "staff/0/0/3",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657981",
+"subject": "staff/0/0/4",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Horn",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657982",
+"subject": "staff/0/0/6",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Violin",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657983",
+"subject": "staff/0/0/7",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Viola",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657984",
+"subject": "staff/0/0/8",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Cello",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657985",
+"subject": "staff/5/1/0",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Viola",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657986",
+"subject": "staff/5/1/4",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Bassoon",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:657987",
+"subject": "staff/5/1/5",
+"quantity": "part_name",
+"outcome": "decided",
+"value": "Bassoon",
+"reason": "from_instrument",
+"supersedes": null,
+"detail": {}
+},
+{
+"id": "vrd:672943",
+"subject": "staff/5/1/6",
+"quantity": "slot_index",
+"outcome": "decided",
+"value": 6,
+"reason": "the_short_block_is_condensed_at_its_foot",
+"supersedes": "vrd:529747",
+"detail": {
+"inferred": true,
+"rule": "collapse_slot_index_to_family_block",
+"instrument": "Violin"
+}
+},
+{
+"id": "vrd:672945",
+"subject": "staff/5/1/6",
+"quantity": "clef",
+"outcome": "decided",
+"value": "treble",
+"reason": "clef_from_other_systems",
+"supersedes": "vrd:530187",
+"detail": {
+"inferred": true,
+"rule": "fill_clef_gap",
+"instrument": "Violin"
+}
+}
+]
+}
