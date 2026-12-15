@@ -4255,6 +4255,18 @@ def tie_carry_enabled() -> bool:
     return os.environ.get(TIE_CARRY_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+#: ROADMAP 2.536 step 2 (default OFF; "1"/"true"/"yes"/"on" turns it on): a tie the record decides follows its heads into whatever voices they are written in.
+TIE_FOLLOWS_HEAD_ENV = "OMR_TIE_FOLLOWS_ITS_HEAD"
+
+
+def tie_follows_its_head_enabled() -> bool:
+    """ROADMAP 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`, default OFF). THE RULE, as a musician would say it: a tie the record decides between two notes
+    of one pitch is written on both notes, whichever voice each note is written in -- a held note tied into a bar where the staff divides into two
+    voices keeps its tie. Never a tie between notes of two pitches (refused before this, `tie_pitch_contradiction`); never a tie the record does not
+    hold; never one end alone (both heads are in the file, or nothing is written and the half-written mark of 2.343 stands)."""
+    return os.environ.get(TIE_FOLLOWS_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _has_printed_accidental(rec: Record, head: str) -> bool:
     """True where a standing DECIDED `Q.ACCIDENTAL_OWNER` names `head`: an accidental printed on it (its pitch is its own)."""
     for v in rec.verdicts_of(Q.ACCIDENTAL_OWNER):
@@ -4503,8 +4515,15 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             # one-voice bar, was refused as two voices though both ends are written `<voice>1` -- and with it the tie's carried
             # accidental (page-facts, Sean 2026-10-30), writing F5/Ab4 under a printed tie from F#5/A4.
             if (voice_of.get(id(f_det), 0) or 1) != (voice_of.get(id(l_det), 0) or 1):
-                dropped["tie_ends_in_two_voices"] += 1
-                continue
+                if not tie_follows_its_head_enabled() or abs(tm - sm) > 1:
+                    # with the flag on, still never a tie whose notes stand more than one barline apart (page-facts: a tie joins two ADJACENT
+                    # notes of one pitch; Mozart 40 p13 bars 177 -> 179, a whole bar between, was the one such pair on the three movements)
+                    dropped["tie_ends_in_two_voices"] += 1
+                    continue
+                # ROADMAP 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`): the tie follows each head into the voice it is written in (MusicXML's `<tie>` /
+                # `<tied>` name the note, not the voice); counted
+                if counters is not None:
+                    counters["tie_written_across_two_voices"] = counters.get("tie_written_across_two_voices", 0) + 1
             if voice_on:
                 if (id(f_det), id(l_det)) in seen_spans:
                     continue                    # two pairs (a mark's two boxes) name one written link: written once
