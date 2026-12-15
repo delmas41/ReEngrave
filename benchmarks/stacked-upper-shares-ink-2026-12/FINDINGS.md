@@ -217,3 +217,109 @@ Sheets: /Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/2516-shee
 
 3. WHAT CHANGED. Both round-3 readings are taken out (wrong more than once on both plates; no page feature separating the wrong ones that I could state and measure: the wrong ones are real heads and stem-top clots alike). stacked_upper.py is back to the round-2 reading (docstring names the withdrawal); gather's round-3 rules (row = new step exactly; refused hole on another step makes the row blue) stay. Tests: Clarinets p2 48 and Bassoons p3 49 control "left alone", Bassoons p3 52 and 69 "not_joined".
 Litolff p2+p3 re-measured once (flag ON, same tree vs OFF r3off, 0 "worker silent"): pitch wrong->right 6 (Sean's stacked uppers 5: Clarinets p2 45, Oboes 53 and 55, Clarinets p3 50, Bassoons p3 50; plus Oboes 54 tied carry), right->wrong 0, unwritten->wrong 0 on every kind (the tie row is gone with Clarinets p2 48), tie wrong->right 2 and unwritten->right 5. judged score TOTAL unchanged (77 4 1 1 240 157). Count was 6 of Sean's stacks in round 3; it is 5 now. Fast tier: 13324 passed, 15 skipped, 6 xfailed, 0 failed.
+
+## Round 3: Sean's two nevers (replay on saved records, 2026-12-14; no gather, no code change)
+T1 NOT AT THE STEM'S TIP: the stem is the long vertical run of ink beside the heads (gaps up to 0.7 sp allowed: worn stems); its tip is the end farther from the lower head; d_tip = distance from the upper box centre to the tip, in staff spaces; fires at d_tip <= 1.5 (about a head). T2 NEVER A SECOND ON ONE SIDE: fires where the new step is ONE above the lower head's step and both heads sit on the same side of that stem (side = box centre left/right of the stem ink).
+
+A. SEAN'S 48 STACKS (Litolff p2+p3, truth = his bars; 9 wrong, 39 right). Lower step = truth. interval = lower - new.
+page part bar | old truth lower | reading new interval | d_tip stem sides(upper,lower) | T1 T2 | result
+p2 P2 bar 47 | -1 -1 1 | None None  | 4.9 down (1,1) | -- -- | unmoved (placed by hole/cut)
+p3 P2 bar 53 | -2 -1 1 | round2 -1 2 | 4.9 down (1,1) | -- -- | wrong->RIGHT
+p3 P2 bar 55 | -2 -1 1 | round2 -1 2 | 4.9 down (1,1) | -- -- | wrong->RIGHT
+p2 P3 bar 45 | 4 5 7 | round2 5 2 | 3.1 up (-1,-1) | -- -- | wrong->RIGHT
+p2 P3 bar 48 | 5 6 8 | rim 6 2 | 3.7 up (-1,-1) | -- -- | wrong->RIGHT
+p3 P3 bar 50 | 5 6 8 | round2 6 2 | 3.4 up (-1,-1) | -- -- | wrong->RIGHT
+p2 P4 bar 47 | 3 3 5 | None None  | 4.9 down (1,1) | -- -- | unmoved (placed by hole/cut)
+p3 P4 bar 49 | 3 4 6 | None None  | 2.8 up (-1,-1) | -- -- | unmoved (WRONG, not reached)
+p3 P4 bar 50 | 3 4 6 | round2 4 2 | 2.8 up (-1,-1) | -- -- | wrong->RIGHT
+p3 P4 bar 52 | -1 0 3 | own 0 3 | 5.3 down (1,1) | -- -- | wrong->RIGHT
+p3 P4 bar 53 | -1 0 3 | round2 0 3 | 5.8 down (1,1) | -- -- | wrong->RIGHT
+p3 P4 bar 68 | 0 0 2 | None None  | 5.0 down (1,1) | -- -- | unmoved (placed by hole/cut)
+p3 P4 bar 72 | 0 0 2 | None None  | 4.8 down (1,1) | -- -- | unmoved (placed by hole/cut)
+p3 P4 bar 76 | 1 1 3 | None None  | 4.8 down (1,1) | -- -- | unmoved (placed by hole/cut)
+p2 P5 bar 34 | 0 0 2 | None None  | 4.8 down (1,1) | -- -- | unmoved (placed by hole/cut)
+p2 P5 bar 47 | 1 1 3 | None None  | 4.8 down (1,1) | -- -- | unmoved (placed by hole/cut)
+(the other 39 right stacks and the 7 placed by hole/cut read: no reading moves any of them. d_tip over all 48: min 1.4 (Bassoons p2 45, a right stack no reading moves), median 4.8, max 7.1; every moved stack has d_tip >= 2.8 and interval 2 or more.)
+
+B. WHOLE-MOVEMENT MOVERS (night 20261213; box-placed upper heads whose step changes). Steps: 0 = top staff line, larger = lower. look = my seeded look (mine, labelled; only the seeded 12 per plate; Litolff p2/p3 are not seeded). measured = ink: upper/lower head centre from the pair ink in steps (calibration on the 48: upper reads 0.36 high, lower 0.25 low, interval 2.6 +- 0.55 for true thirds).
+plate subject reading | old new lower | interval same-side d_tip stem | T1 T2 | measured upper/lower/interval | look
+bra glyph/1/0/5/0/17 round2 | 5 -> 6 over 7 | 1 same 2.95 up | -- T2 | 5.98/6.69/0.71 | not a note
+bra glyph/1/0/7/0/18 round2 | 5 -> 6 over 7 | 1 same 2.82 up | -- T2 | 5.95/6.70/0.75 | not a note
+bra glyph/3/1/11/0/15 line-rim | 1 -> 2 over 3 | 1 same 4.12 down | -- T2 | 1.34/4.18/2.84 | not seeded
+bra glyph/6/1/9/2/4 separate | 2 -> 3 over 8 | 5 same 1.34 up | T1 -- | not one piece of ink | wrong
+bra glyph/8/0/3/2/9 separate | 1 -> 2 over 5 | 3 same 5.06 up | -- -- | not one piece of ink | wrong
+bra glyph/11/0/2/10/6 separate | 3 -> 4 over 8 | 4 same 2.9 up | -- -- | not one piece of ink | not seeded
+bra glyph/12/0/10/5/6 line-rim | 3 -> 4 over 5 | 1 same 3.75 down | -- T2 | 3.29/5.99/2.69 | cannot tell
+bra glyph/12/0/2/3/10 separate | 3 -> 4 over 8 | 4 same 2.91 up | -- -- | not one piece of ink | wrong
+bra glyph/12/0/3/12/5 line-rim | 1 -> 2 over 3 | 1 same 6.11 down | -- T2 | 1.35/3.01/1.65 | wrong
+bra glyph/12/0/9/4/2 separate | 3 -> 4 over 7 | 3 same 8.36 down | -- -- | not one piece of ink | not seeded
+bra glyph/16/0/11/5/4 line-rim | 5 -> 6 over 7 | 1 same 3.41 up | -- T2 | 5.05/6.93/1.87 | cannot tell
+bra glyph/18/1/11/6/11 line-rim | 1 -> 2 over 3 | 1 same 5.15 down | -- T2 | 1.35/3.52/2.16 | wrong
+bra glyph/21/1/2/8/17 line-rim | 3 -> 4 over 5 | 1 same 2.94 up | -- T2 | 3.06/4.78/1.71 | wrong
+bra glyph/21/1/8/10/3 separate | 1 -> 2 over 7 | 5 same 0.8 up | T1 -- | not one piece of ink | wrong
+bra glyph/22/1/0/11/6 line-rim | 1 -> 2 over 3 | 1 same 3.65 down | -- T2 | 1.14/2.97/1.83 | wrong
+bra glyph/25/1/5/9/6 line-rim | 1 -> 2 over 3 | 1 same 4.3 down | -- T2 | 1.00/4.05/3.05 | not seeded
+lit glyph/2/1/2/11/1 round2 | 4 -> 5 over 7 | 2 same 3.11 up | -- -- | 4.75/7.00/2.25 | p2/p3 (see A)
+lit glyph/2/1/2/14/13 line-rim | 5 -> 6 over 8 | 2 same 3.69 up | -- -- | 4.86/7.99/3.12 | p2/p3 (see A)
+lit glyph/3/0/1/6/4 round2 | -2 -> -1 over 1 | 2 same 4.94 down | -- -- | -1.05/1.54/2.59 | p2/p3 (see A)
+lit glyph/3/0/2/4/4 separate | -1 -> 0 over 5 | 5 same 1.01 up | T1 -- | not one piece of ink | p2/p3 (see A)
+lit glyph/3/0/2/5/4 separate | -1 -> 0 over 5 | 5 same 5.8 down | -- -- | not one piece of ink | p2/p3 (see A)
+lit glyph/3/0/3/1/11 round2 | 3 -> 4 over 6 | 2 same 2.83 up | -- -- | 3.15/5.86/2.71 | p2/p3 (see A)
+lit glyph/3/0/3/3/8 separate | -1 -> 0 over 3 | 3 same 5.34 down | -- -- | not one piece of ink | p2/p3 (see A)
+lit glyph/3/0/3/4/4 round2 | -1 -> 0 over 3 | 3 same 5.8 down | -- -- | 0.09/2.93/2.84 | p2/p3 (see A)
+lit glyph/5/1/0/8/7 round2 | 1 -> 2 over 4 | 2 same 4.61 down | -- -- | -0.19/5.07/5.26 | wrong
+lit glyph/6/0/2/1/6 round2 | -1 -> 0 over 1 | 1 same 7.08 down | -- T2 | -0.28/2.56/2.84 | right
+lit glyph/8/0/3/4/0 round2 | -1 -> 0 over 1 | 1 across 4.42 down | -- -- | -0.28/1.80/2.08 | cannot tell
+lit glyph/8/1/2/9/4 line-rim | 1 -> 2 over 4 | 2 same 4.14 down | -- -- | 1.11/5.11/4.00 | not seeded
+lit glyph/8/1/3/1/4 separate | -2 -> -1 over 5 | 6 same 0.28 up | T1 -- | not one piece of ink | wrong
+lit glyph/9/1/1/9/1 round2 | -1 -> 0 over 1 | 1 same 4.61 down | -- T2 | -0.41/2.56/2.97 | right
+lit glyph/10/1/1/0/12 round2 | -2 -> -1 over 0 | 1 same 4.87 down | -- T2 | -1.05/1.03/2.08 | right
+lit glyph/10/1/1/3/1 round2 | -2 -> -1 over 0 | 1 same 5.0 down | -- T2 | -1.18/1.15/2.33 | right
+lit glyph/10/1/3/5/7 line-rim | 3 -> 4 over 6 | 2 same 2.8 up | -- -- | 3.02/6.87/3.86 | not seeded
+lit glyph/10/1/6/10/4 separate | -1 -> 0 over 5 | 5 same 0.74 up | T1 -- | not one piece of ink | wrong
+lit glyph/10/1/8/8/10 line-rim | 3 -> 4 over 7 | 3 same 4.74 down | -- -- | 3.25/8.37/5.12 | cannot tell
+lit glyph/11/1/3/2/0 round2 | -2 -> -1 over 1 | 2 same 4.88 down | -- -- | -1.43/1.03/2.46 | wrong
+lit glyph/14/0/4/7/2 round2 | -1 -> 0 over 3 | 3 same 5.17 down | -- -- | -0.29/3.19/3.48 | not seeded
+lit glyph/14/1/1/15/0 separate | -2 -> -1 over 3 | 4 same 5.4 down | -- -- | not one piece of ink | cannot tell
+lit glyph/16/0/8/5/2 separate | 1 -> 2 over 6 | 4 across 0.94 up | T1 -- | not one piece of ink | wrong
+
+C. COUNTS with T1 and T2 applied as nevers (movers remaining / of which my seeded wrong, right):
+litolff round2   movers 12 -> T1 removes 0, T2 removes 4, remain  8; seeded wrong removed 0 of 2; seeded right lost 4 of 4; cannot-tell/not-a-note 1
+litolff line-rim movers  4 -> T1 removes 0, T2 removes 0, remain  4; seeded wrong removed 0 of 0; seeded right lost 0 of 0; cannot-tell/not-a-note 1
+litolff separate movers  7 -> T1 removes 4, T2 removes 0, remain  3; seeded wrong removed 3 of 3; seeded right lost 0 of 0; cannot-tell/not-a-note 1
+brahms round2   movers  2 -> T1 removes 0, T2 removes 2, remain  0; seeded wrong removed 0 of 0; seeded right lost 0 of 0; cannot-tell/not-a-note 2
+brahms line-rim movers  8 -> T1 removes 0, T2 removes 8, remain  0; seeded wrong removed 4 of 4; seeded right lost 0 of 0; cannot-tell/not-a-note 2
+brahms separate movers  6 -> T1 removes 2, T2 removes 0, remain  4; seeded wrong removed 2 of 4; seeded right lost 0 of 0; cannot-tell/not-a-note 0
+Totals of my seeded wrongs: Litolff 5 (T1 removes the 3 separate-heads ones; the 2 round-2 ones, p5 and p11, stay), Brahms 8 (T2 removes the 4 line-rim ones, T1 removes 2 of the 4 separate-heads ones; the other 2 stay: Brahms p8 and p12 separate heads). Seeded rights lost: Litolff 4 of 4 (all four are round-2 movers T2 removes).
+Sean's 48: with T1 + T2 as nevers, 8 of the 9 wrong still come right (round 2: Oboes p3 53, 55, Clarinets p2 45, p3 50, Bassoons p3 50, 53; line-rim: Clarinets p2 48; separate heads: Bassoons p3 52; not reached: Bassoons p3 49); none of the 39 right is moved; neither T1 nor T2 fires on any of the 8 (d_tip 2.8-5.8, interval 2 or more). The five round-2 gains survive T2 (interval 2 on every one).
+
+D. WHERE T2 FIRES ON A ROUND-2 MOVER WHOSE OLD READING WAS A THIRD (Litolff p6 bar 146 Clarinets -1->0 over 1; p9 bar 271 Oboes -1->0 over 1; p10 bar 288 and 291 Oboes -2->-1 over 0). All four are mine to read, labelled mine.
+The ink says a THIRD: measured pair interval 2.84, 2.97, 2.08, 2.33 (true thirds on Sean's pages: 1.9-3.9, mean 2.6). So at the OLD steps each pair is a third (-1/1, -1/1, -2/0, -2/0) and at the NEW steps a second (0/1, -1/0): T2 is right that the new reading cannot be a second. But the measured LOWER head sits 1.55, 1.55, 1.03, 1.15 steps below its box step (on Sean's pages 0.25 +- 0.39): the LOWER box is one step high too, in all four. Mine: the pair is a third with both boxes a step high; the new upper step (0 / 0 / -1 / -1) fits the upper ink, the lower head's recorded step is the wrong one (this lane does not move the lower head). My earlier look ("right") judged the upper head against the staff lines only. The crops are the p6, p9, p10 rows of movers_litolff.png (numbers 2, 5, 6, 7).
+So T2 as a never removes 4 moves that look right on the upper head; T2 stated as "the pair's measured interval must also not be a second" (measured lower within 0.75 steps of its recorded step AND new interval 1) would keep those 4 (lower off by 1.0-1.55) and still remove the Brahms line-rim wrongs where the lower measures on its recorded step: Brahms p12 (3.01 vs 3), p18 (3.52 vs 3), p21 (4.78 vs 5), p22 (2.97 vs 3), plus p16 (cannot tell); it keeps three Brahms line-rim movers (lower 1.0-1.2 steps below its box; truth unseen: p3, p12 staff 10, p25). Ours, one noisy measure (sd 0.39), not built.
+Remaining after T1 + T2 as stated in the brief (counts above): Litolff 8 round-2 (of my seeded: 2 wrong p5, p11; 1 cannot tell), 4 line-rim, 3 separate heads (cannot tell / unseeded); Brahms 0 round-2, 0 line-rim, 4 separate heads (my seeded: 2 wrong, Brahms p8 staff 3 and p12 staff 2).
+Open: the 2 Brahms separate-heads wrongs and Litolff round-2 wrongs p5 bar 138, p11 bar 323 are real heads a step off by 2.6-5 sp apart pairs; neither never fires on them.
+Not run: no gather, no code change; T1/T2 measured by new probe code in the scratchpad (t12.py, t12b.py, t12c.py), not in the tree.
+
+E. T3 (FROM SEAN: "3 is a tenor clef - all the others are hollow heads"): the reading never acts on a clef or a time-signature digit; a pair is two heads ON A STEM.
+Two sources, both on the whole-movement replay: (i) 2.132's own test: one stem reaches both heads and runs >= 1.5 sp past the pair (STACKED_HOLLOW_STEM_EXT_MIN_SPACES, gather.py), measured here on the page raster stem (ext_raster); the stem READER's per-head reach (`head_stem_reach`) does not exist for these pairs' lower heads in the night record, so only one source could be replayed. (ii) the record's own ADJUDICATE verdict `notehead_is_not_a_notehead` on the very box the reading moved ("claimed_by:clef", "on_a_read_meter", "claimed_by:accidental", "claimed_by:page_claim", "notehead_is_a_duplicate_box").
+Result: (ii) is the one that separates. (i) removes only the 4 stem-top clots (ext 0.5-1.0 sp; real movers 1.8-5.8, so a gap) but NOT the tenor clef (its c-bar is a 4 sp vertical run and reads as a stem running 3.2 sp past the bulbs) and NOT the 9/8 digits (ext 2.5, 2.3). (ii) removes the clef, the digits and the clots: Litolff 8/0/3/4/0 (clef_read, the c_bar + bowls claim at bar 210), 10/1/6/10/4 and 16/0/8/5/2 (page_claim); Brahms 1/0/5/0/17 (accidental), 1/0/7/0/18 (a read meter), 6/1/9/2/4 and 21/1/8/10/3 (page_claim), 16/0/11/5/4 (duplicate box).
+Cause (ordering): GATHER moves the head before ADJUDICATE decides it is not a notehead; the written file already has no note there (bar 210 is a rest). The rule should not act on a box the page-wide pass has claimed (claim order, CLAUDE.md section 3).
+T3 column (T3c = record verdict; T3r = 2.132 raster test) is in /private/tmp/claude-501/s/939606582134/scratchpad/q516/t3_rows.pkl; per mover:
+  bra glyph/1/0/5/0/17 round2 | ext_raster 2.5 | claim claimed_by:accidental | T3c Y T3r - | look not a note
+  bra glyph/1/0/7/0/18 round2 | ext_raster 2.3 | claim on_a_read_meter | T3c Y T3r - | look not a note
+  bra glyph/6/1/9/2/4 separate | ext_raster 1.0 | claim claimed_by:page_claim | T3c Y T3r Y | look wrong
+  bra glyph/16/0/11/5/4 line-rim | ext_raster 2.8 | claim notehead_is_a_duplicate_box | T3c Y T3r - | look cannot tell
+  bra glyph/21/1/8/10/3 separate | ext_raster 0.7 | claim claimed_by:page_claim | T3c Y T3r Y | look wrong
+  lit glyph/8/0/3/4/0 round2 | ext_raster 3.2 | claim claimed_by:clef | T3c Y T3r - | look cannot tell
+  lit glyph/10/1/6/10/4 separate | ext_raster 1.0 | claim claimed_by:page_claim | T3c Y T3r Y | look wrong
+  lit glyph/16/0/8/5/2 separate | ext_raster 0.5 | claim claimed_by:page_claim | T3c Y T3r Y | look wrong
+Counts after T1 + T2 + T3 (T3 = the record verdict) as nevers; remaining movers per reading per plate, with my seeded looks of the remainder:
+litolff round2   movers 12, T3 alone removes 1, T1+T2+T3 remove 5, remain  7 {'not seeded/p2-p3': 5, 'wrong': 2}
+litolff line-rim movers  4, T3 alone removes 0, T1+T2+T3 remove 0, remain  4 {'not seeded/p2-p3': 3, 'cannot tell': 1}
+litolff separate movers  7, T3 alone removes 2, T1+T2+T3 remove 4, remain  3 {'not seeded/p2-p3': 2, 'cannot tell': 1}
+brahms round2   movers  2, T3 alone removes 2, T1+T2+T3 remove 2, remain  0 {}
+brahms line-rim movers  8, T3 alone removes 1, T1+T2+T3 remove 8, remain  0 {}
+brahms separate movers  6, T3 alone removes 2, T1+T2+T3 remove 2, remain  4 {'wrong': 2, 'not seeded/p2-p3': 2}
+Sean's 48: T3 removes none of the 8 gains (they are decided noteheads); none of the 39 right moved.
+
+F. THE CLEF CHANGE AT LITOLFF p8 BASSOONS BAR 210 (night 20261213): it IS read as a clef change. Reader: the page-wide clef reader (`claimed_area`, source `clef_pagewide`, change: True, kind tenor, C line 4, residual 0.16, witnesses c_bar + c_bowls), which claims the four boxes of the clef (the "stacked hollow heads"); the written file carries <clef> C line 4 at bar 210 (key -3, 2/4), the bars after it get pitches by `position_and_clef_change` (restate_pitch), and the clef returns to F line 4 at bar 228. So this is not an unread clef: the only fault is this lane's rule moving a box the clef reader had already claimed.
