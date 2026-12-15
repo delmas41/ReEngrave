@@ -481,6 +481,17 @@ machine-readable form.
   two staves. The brace by itself names nothing -- it also groups
   Fag./K-Fag. and 1./2. Viol., which are different parts (ROADMAP 2.95;
   reading the brace is the named gap).
+- **A five-staff string system starts its line treble, treble, alto, bass,
+  bass** (Sean, 2026-12-15, asked *"At the start of a line, does a five-staff
+  string system always read treble, treble, alto, bass, bass (allowing the
+  cello an occasional tenor or treble clef)?"* -- *"Yes, at a line's start"*).
+  SCOPE: general; at a SYSTEM START only (a clef may change inside the line);
+  the cello's occasional tenor or treble clef was part of the question he
+  agreed to. OURS, one level up, not put to him: an unnamed five-staff system
+  whose middle staff does not read alto is therefore not known to be the
+  strings, and staff COUNT alone never names a system (ROADMAP 2.541; the
+  case that exposed it, Tchaikovsky 4 scherzo pdf 141, is evidence, not the
+  rule).
 - **The condensed count cannot come from the page** (`Viola` = 1 part in one
   edition, 2 in another); it is an encoding property. **Identity loss on the
   staged path is PLACEMENT, never naming**: every part on both shared
