@@ -58,3 +58,53 @@ def test_never_from_lines_that_stop_short():
     for k in range(5):
         b[100 + 16 * k:103 + 16 * k, 60:400] = 0
     assert _course_match_staves(b, 16.0, []) == []
+
+
+# ── the control: a REAL page (Mozart 40, Baerenreiter, pdf page 5) ───────────
+# The fixture is the binarised page exactly as the finder sees it (600 dpi,
+# deskewed; pixel-identical to the render: checked when it was cut). It is the
+# WHOLE page, not the lower system: the finder calibrates on the page's dense
+# staves (the comb floor is 0.30 x their median ink), and a crop of the lower
+# system alone gets a lower floor and finds the ninth staff WITHOUT the flag --
+# a different result from the page's, so it would not be a control.
+
+import os
+from pathlib import Path
+
+from PIL import Image
+
+from tools.omr.staff_detector import detect_staves
+from tools.omr.types import PageImage
+
+_FIXTURE = Path(__file__).parent / "fixtures" / "mozart40_p5_binary_page_2_529.png"
+
+
+def _detect(flag: str):
+    binary = np.array(Image.open(_FIXTURE).convert("L"))
+    rgb = np.stack([binary] * 3, -1)
+    old = os.environ.get("OMR_STAFF_COURSE")
+    os.environ["OMR_STAFF_COURSE"] = flag
+    try:
+        return detect_staves(PageImage(Path("page.pdf"), 5, 600, rgb, binary)).staves
+    finally:
+        if old is None:
+            os.environ.pop("OMR_STAFF_COURSE", None)
+        else:
+            os.environ["OMR_STAFF_COURSE"] = old
+
+
+def test_real_page_off_eight_on_nine_the_eight_unchanged():
+    off = _detect("")
+    on = _detect("1")
+    lower_off = [s for s in off if s.system_index == 1]
+    lower_on = [s for s in on if s.system_index == 1]
+    assert len(off) == 17 and len(lower_off) == 8
+    assert len(on) == 18 and len(lower_on) == 9
+    # every staff found without the flag is found with it, within a pixel
+    for s in off:
+        assert any(len(t.line_ys) == 5 and max(abs(a - b) for a, b in zip(s.line_ys, t.line_ys)) <= 1
+                   and t.system_index == s.system_index for t in on)
+    # the ninth is where the print has it: the lowest staff, rows measured on the
+    # page's own ink peaks (4713 4735 4756 4778 4799)
+    ninth = max(lower_on, key=lambda s: s.line_ys[0])
+    assert all(abs(a - b) <= 2 for a, b in zip(ninth.line_ys, [4713, 4735, 4756, 4778, 4799]))
