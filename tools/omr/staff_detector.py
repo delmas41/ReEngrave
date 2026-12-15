@@ -23,6 +23,7 @@ Public surface:
 
 from __future__ import annotations
 
+import os
 import statistics
 from typing import Sequence
 
@@ -412,6 +413,124 @@ def _merge_staff_groups(
             _bump(counts, "n_comb_staves_dropped_overlapping_strict")
             continue
         out.append(g)
+    out.sort(key=lambda g: g[0])
+    return out
+
+
+# ─── Step 3b': recover a staff on a page that bends (OMR_STAFF_COURSE, OFF) ───
+# A staff line is a line even when the page bends. The row passes above add up
+# ink along ONE pixel row across the whole page, so a line that drifts 27 px
+# over the page's width puts its ink on many rows and none of them is long
+# enough. (Mozart 40, Baerenreiter, pdf page 5: the bottom staff of the lower
+# system, whose rows hold 851-958 ink against the comb's 954 floor.) This pass
+# reads the page in narrow vertical strips, finds in each the five lines at the
+# page's own spacing, and follows them from strip to strip as they drift.
+# Never: a staff from fewer than five evenly spaced lines each really inked;
+# a staff where one is already found; a staff shorter than the strict pass's
+# own length rule; a staff over text (the text filter in `detect_staves` still
+# runs on what this adds).
+STAFF_COURSE_STRIP_FRAC = 1.0 / 40.0   # strip width, as a fraction of page width
+STAFF_COURSE_LINE_COVER = 0.5          # each of the five lines inked over this much of a strip
+STAFF_COURSE_STEP_SPACES = 0.12        # the course may move this far between neighbouring strips
+STAFF_COURSE_MAX_GAP_STRIPS = 1        # a strip a note or a stem spoils does not end the course
+
+
+def _staff_course_on() -> bool:
+    return os.environ.get("OMR_STAFF_COURSE", "").strip().lower() not in (
+        "", "0", "false", "no", "off")
+
+
+def _course_match_staves(
+    binary: np.ndarray, spacing: float, found: list[list[int]],
+    *, counts: dict[str, int] | None = None,
+) -> list[list[int]]:
+    """Five-line staves whose lines bend, followed strip by strip.
+
+    A candidate in one strip is a top row such that all five rows at the page's
+    spacing carry ink over at least half the strip (within a band that absorbs
+    the line's thickness and its drift inside the strip). Candidates in
+    neighbouring strips that sit within a small step of each other are one
+    course. A course long enough (the strict pass's own length rule) becomes a
+    staff, placed at the median of its course; it is refused where it overlaps a
+    staff already found.
+    """
+    h, w = binary.shape
+    if spacing <= 0 or w < 400:
+        return []
+    sw = max(32, int(round(w * STAFF_COURSE_STRIP_FRAC)))
+    n = w // sw
+    if n < 6:
+        return []
+    band = max(1, int(round(0.1 * spacing)))
+    ink = (binary[:, : n * sw] == 0)
+    near = ink.copy()
+    for k in range(1, band + 1):
+        near[k:] |= ink[:-k]
+        near[:-k] |= ink[k:]
+    cov = near.reshape(h, n, sw).mean(axis=2)            # (h, n) share of the strip inked at row y
+    offs = [int(round(k * spacing)) for k in range(5)]
+    top_max = h - offs[-1]
+    if top_max <= 0:
+        return []
+    stack = np.stack([cov[o:o + top_max] for o in offs])
+    minc = stack.min(axis=0)
+    meanc = stack.mean(axis=0)
+    step = max(2.0, STAFF_COURSE_STEP_SPACES * spacing)
+    cands: list[list[tuple[int, float]]] = []
+    for j in range(n):
+        ys = np.flatnonzero(minc[:, j] >= STAFF_COURSE_LINE_COVER)
+        col: list[tuple[int, float]] = []
+        if ys.size:
+            for run in np.split(ys, np.flatnonzero(np.diff(ys) > 1) + 1):
+                best = int(run[np.argmax(meanc[run, j])])
+                col.append((best, float(meanc[best, j])))
+        cands.append(col)
+    tracks: list[list[tuple[int, int]]] = []
+    live: list[list[tuple[int, int]]] = []
+    for j in range(n):
+        taken: set[int] = set()
+        nxt: list[list[tuple[int, int]]] = []
+        for t in live:
+            lj, ly = t[-1]
+            if j - lj > STAFF_COURSE_MAX_GAP_STRIPS + 1:
+                tracks.append(t)
+                continue
+            best = None
+            for ci, (cy, _sc) in enumerate(cands[j]):
+                if ci in taken:
+                    continue
+                if abs(cy - ly) <= step * (j - lj) and (
+                        best is None or abs(cy - ly) < abs(cands[j][best][0] - ly)):
+                    best = ci
+            if best is not None:
+                taken.add(best)
+                t.append((j, cands[j][best][0]))
+            nxt.append(t)
+        for ci, (cy, _sc) in enumerate(cands[j]):
+            if ci not in taken:
+                nxt.append([(j, cy)])
+        live = nxt
+    tracks.extend(live)
+    need = max(2, int(np.ceil(w * MIN_LINE_LENGTH_FRAC / sw)))
+    tracks = [t for t in tracks if len(t) >= need]
+    tracks.sort(key=lambda t: -len(t))
+    row_ink = ink.sum(axis=1)
+    out: list[list[int]] = []
+    for t in tracks:
+        top = int(round(float(np.median([y for _, y in t]))))
+        # Each line sits where the page's own ink piles up nearest the course,
+        # as the row passes place every other staff's lines.
+        lines = []
+        for o in offs:
+            y0 = top + o
+            lo, hi = max(0, y0 - 2), min(h, y0 + 3)
+            lines.append(int(lo + np.argmax(row_ink[lo:hi])) if hi > lo else y0)
+        if not all(b > a for a, b in zip(lines, lines[1:])):
+            continue
+        if any(not (lines[-1] < a[0] or lines[0] > a[-1]) for a in found + out):
+            _bump(counts, "n_course_staves_dropped_overlapping")
+            continue
+        out.append(lines)
     out.sort(key=lambda g: g[0])
     return out
 
@@ -1066,6 +1185,10 @@ def detect_staves(page: PageImage) -> PageWithStaves:
         groups = _reject_spacing_outliers(groups, spacing, counts=counts)
         comb = _comb_match_staves(profile, page.width, spacing, reference_ink)
         groups = _merge_staff_groups(groups, comb, counts=counts)
+        if _staff_course_on():
+            course = _course_match_staves(page.binary, spacing, groups, counts=counts)
+            _bump(counts, "n_staves_recovered_by_course", len(course))
+            groups = sorted(groups + course, key=lambda g: g[0])
         # A percussion part is one rule, and the five-peak grouper cannot see
         # it at all. Added last, so the page's own staves decide the spacing,
         # the x-window and the vertical extent it is judged against.
