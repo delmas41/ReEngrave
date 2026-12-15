@@ -88,3 +88,8 @@ Sean's 777 answered BARS (`bar_truth`) are the control that already reads the fi
 ## Not run
 `staged.judged score` (no change to any exported byte; the judged index is not read by this tool); tiles to Sean (none: tooling; the real bars are his own answered bars);
 whole-movement scoring beyond the saved night file; Brahms p6-p26 (no truth there).
+
+## Landing test (the brief's)
+Three real-bar tests (Violin I 39, Clarinets 82, and 2.507's Oboes 45 / Violin I 71-73 / 38 already on main) pass; `controls_2522.py` shows both new controls FAIL on c60680049 and hold now;
+every changed score line explained above; `pytest tools/omr/tests -q -k "bar_truth or lane_report"` 180 passed; fast tier once, end to end, alone on the box
+(`-m "not slow" tools/omr/tests -n 2`): 13311 passed, 16 skipped, 6 xfailed, 1232 s. Nothing was pushed to main; branch `origin/lane-2.522`.
