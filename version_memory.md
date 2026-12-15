@@ -9,8 +9,8 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
-## 2026-12-15 -- ROADMAP 2.529 round 1 landed:  ON (a staff on a warped page is still found)
-SHARED GATHER , real merge of commit 02f580acd (round 1 only; round 2, , not landed). Cause: the staff finder wanted one straight pixel row as long as a staff line, and on a bent page no single row is; the pass follows each line's ink strip by strip along its own course. Staff finder alone on all 65 pages of the three scores: 1417 staves OFF, 1418 ON, all at the same place, the one new staff (Mozart 40 pdf page 5) printed, so the two tuned plates cannot move. Default flipped to deny-list ON; flags row and the pinning test updated. Fast tier 13344 passed;  251. Not measured at landing: no gather, no re-adjudication.
+## 2026-12-15 -- ROADMAP 2.529 round 1 landed: `OMR_STAFF_COURSE` ON (a staff on a warped page is still found)
+SHARED GATHER `staff_detector._course_match_staves`, real merge of commit 02f580acd (round 1 only; round 2, `OMR_STAFF_END_COURSE`, not landed). Cause: the staff finder wanted one straight pixel row as long as a staff line, and on a bent page no single row is; the pass follows each line's ink strip by strip along its own course. Staff finder alone on all 65 pages of the three scores: 1417 staves OFF, 1418 ON, all at the same place, the one new staff (Mozart 40 pdf page 5) printed, so the two tuned plates cannot move. Default flipped to deny-list ON; flags row and the pinning test updated. Fast tier 13344 passed; `staged.check` 251. Not measured at landing: no gather, no re-adjudication.
 
 ## 2026-12-15 -- ROADMAP 2.528 LANDED, `OMR_METER_CUT_SIGN` default ON (real merge d4de050f9)
 
