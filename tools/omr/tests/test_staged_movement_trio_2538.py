@@ -1,5 +1,5 @@
 """ROADMAP 2.538 -- a trio is not a new movement. STAGED ADJUDICATE `adjudicate_movement_start`, flag
-`OMR_MOVEMENT_NEEDS_NAMES` (2.477, default OFF).
+`OMR_MOVEMENT_NEEDS_NAMES` (2.477; default ON since 2.538, the tests set it explicitly).
 
 REAL ROWS: the fixture is the GATHER rows (direction words, meter glyphs, margin labels, staff lines and extents) of three
 systems of Tchaikovsky 4, third movement, Jurgenson (imslp377460), taken from
