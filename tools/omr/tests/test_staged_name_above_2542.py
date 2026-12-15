@@ -84,3 +84,23 @@ def test_a_word_nearer_the_staff_above_is_not_this_staffs():
     assert NA.nearer_the_staff_above(g, [130, 130, 230, 170], 300.0, 103.0)
     g2 = _strip(); g2[100:103, 60:880] = 0; g2[240:280, 130:230] = 0
     assert not NA.nearer_the_staff_above(g2, [130, 240, 230, 280], 300.0, 103.0)
+
+
+def test_a_voice_is_never_a_name_above_an_orchestral_staff():
+    """REAL pair: Litolff p4 system 0 staff 10 prints `Basso` over the lowest staff (Tesseract read `Bass`, Surya nothing).
+    The lexicon answers `Bass voice`; an orchestral page never names a staff for a singer: refused, counted."""
+    from tools.omr.staged import name_above as NA
+    for surya, tess in (("", "Bass"), ("Basso", "Basso"), ("Basso", "")):
+        d = NA.decide(surya, tess)
+        assert d["name"] is None and d["why"] == "voice_refused" and "Bass voice" in d["candidates"]
+
+
+def test_the_new_spellings_resolve_and_keep_their_numerals():
+    from tools.omr.instruments import lookup
+    from tools.omr import instruments
+    assert lookup("Pic.").instrument.name == "Piccolo" and lookup("Cel.").instrument.name == "Cello"
+    assert lookup("V. II.").instrument.name == "Violin" and lookup("V. I.").instrument.name == "Violin"
+    from tools.omr.staged import name_above as NA
+    assert NA.decide("V. II.", "V. I.")["why"] == "ambiguous"          # two parts stay two parts
+    assert lookup("V.") is None and lookup("Picture") is None and lookup("Pickup") is None
+    assert lookup("Celesta").instrument.name == "Piano" and lookup("Cello").instrument.name == "Cello"

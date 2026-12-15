@@ -17780,10 +17780,11 @@ def gather_name_above_staff(log: Log, pws: Any, cells, local, by_staff: Dict[int
             common = dict(frame=FRAME_MARGIN, placement="above_staff_left", bbox_page_px=d["box"], dx_spaces=d["dx"], dy_spaces=d["dy"],
                           surya_text=d["surya"], tesseract_text=d["tesseract"])
             if not d["name"]:
-                if d["why"] in ("ambiguous", "not_in_lexicon"):
+                if d["why"] in ("ambiguous", "not_in_lexicon", "voice_refused"):
                     log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA,
-                                reason=ABSTAIN.AMBIGUOUS if d["why"] == "ambiguous" else ABSTAIN.NOT_IN_LEXICON,
-                                candidates=list(d.get("candidates") or []), **common)
+                                reason=ABSTAIN.NOT_IN_LEXICON if d["why"] == "not_in_lexicon" else ABSTAIN.AMBIGUOUS,
+                                candidates=list(d.get("candidates") or []),
+                                **(dict(why="voice_refused") if d["why"] == "voice_refused" else {}), **common)
                 continue
             if margin_hit is not None:
                 if margin_hit.instrument.name != d["instrument"]:

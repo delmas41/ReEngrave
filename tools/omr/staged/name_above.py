@@ -152,10 +152,19 @@ def decide(surya_text: str, tess_text: str) -> Dict[str, Any]:
     from ..instruments import lookup
     ms = lookup(surya_text) if _letters(surya_text) >= 2 else None
     mt = lookup(tess_text) if _letters(tess_text) >= 2 else None
+    # A name above an orchestral staff is never a VOICE (Sean's page fact: `Basso` over a score's lowest staff is the bass of the strings, not
+    # a bass singer): the lexicon answers `Bass voice` for `Basso`/`Bass` and cannot tell which it is without the work (work_roster), which a
+    # page reader does not have. So the row is refused, counted, and the lexicon is what must learn the orchestral reading (ROADMAP 2.542 r2).
+    voice = [m.instrument.name for m in (ms, mt) if m is not None and m.instrument.family == "voice"]
+    if voice:
+        return dict(name=None, instrument=None, why="voice_refused", candidates=sorted(set(voice)))
     s_i = ms.instrument.name if ms else None
     t_i = mt.instrument.name if mt else None
     if s_i and t_i:
         if s_i != t_i:
+            return dict(name=None, instrument=None, why="ambiguous", candidates=[s_i, t_i])
+        # `V. II.` against `V. I.`: one instrument, two different parts (the lexicon's alias itself carries the part numeral, `v i` / `v ii`)
+        if ms.alias != mt.alias and ms.alias.split()[-1] in ("i", "ii") and mt.alias.split()[-1] in ("i", "ii"):
             return dict(name=None, instrument=None, why="ambiguous", candidates=[s_i, t_i])
         return dict(name=surya_text.strip(), instrument=s_i, why="both_read", confidence=ms.confidence)
     # A word the lexicon only PARTLY spells (`Tr. en.` for `2. Tr. ten.`, which names a trumpet where the print names a trombone) is a half
@@ -166,7 +175,10 @@ def decide(surya_text: str, tess_text: str) -> Dict[str, Any]:
         t_i = None
     if s_i:                       # Surya alone resolves: Tesseract read it into nothing usable, or into something else that names nothing
         return dict(name=surya_text.strip(), instrument=s_i, why="surya", confidence=ms.confidence)
-    if t_i:                       # Tesseract alone resolves: Surya must not contradict it (a different numeral is a different part)
+    if t_i:                       # Tesseract alone resolves: Surya must not contradict it (a different numeral is a different part), and
+        # a part numeral Tesseract reads alone is not trusted (it reads II as I: real, Tchaikovsky 137/0 `V. II.`): Surya must carry it too
+        if _numerals(tess_text) and (_letters(surya_text) < 2 or _numerals(surya_text) != _numerals(tess_text)):
+            return dict(name=None, instrument=None, why="ambiguous", candidates=[t_i])
         if _letters(surya_text) >= 2 and _numerals(surya_text) != _numerals(tess_text):
             return dict(name=None, instrument=None, why="ambiguous", candidates=[t_i])
         return dict(name=tess_text.strip(), instrument=t_i, why="tesseract", confidence=mt.confidence)
