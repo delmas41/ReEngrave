@@ -519,6 +519,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                   divisions: int,
                   drops: Optional[Any] = None,
                   held_systems: Optional[set] = None,
+                  mark_unsized: bool = False,
                   ) -> Tuple[List[_Bar], List[Dict[str, Any]], List[Dict[str, Any]]]:
     """This part's bars in DOCUMENT order, plus the two LilyPond "lanes" a
     hairpin plan is built over.
@@ -583,7 +584,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             sys_meter = meters.get(sys_key)
             for i in range(sys_bars):
                 meter = SX._meter_dict(meter_at(sys_meter, i))
-                if meter is None and SX.held_out_is_marked_enabled():
+                if meter is None and mark_unsized:
                     # ROADMAP 2.551: the twin of `staged.export._pad_tacet_span`'s `unsized_unread` -- the bar stands, UNREAD (red),
                     # sized by the meter in force; clef and key are the part's last ones (it states none of its own).
                     last = bars[-1] if bars else None
@@ -1216,9 +1217,10 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                  meters: Dict[Tuple[int, int], Any],
                  counters: Dict[str, int], divisions: int,
                  indent: str = "    ", drops: Optional[Any] = None,
-                 held_systems: Optional[set] = None) -> str:
+                 held_systems: Optional[set] = None, mark_unsized: bool = False) -> str:
     bars, lane0, lane1 = _collect_bars(rec, part, offsets, spans, meters,
-                                       counters, divisions, drops=drops, held_systems=held_systems)
+                                       counters, divisions, drops=drops, held_systems=held_systems,
+                                       mark_unsized=mark_unsized)
     wedges: Dict[int, str] = {}
     wedges.update(_legacy._lily_wedge_plan(lane0))
     wedges.update(_legacy._lily_wedge_plan(lane1))
@@ -1310,6 +1312,7 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
 
     offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty OFF)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)
+    unnamed_parts = set(provenance.get("unidentified_parts") or ())
     held_by_part: Dict[int, set] = SX._held_places_by_part(provenance)       # ROADMAP 2.527 / 2.551 (empty with both flags off)
     meters: Dict[Tuple[int, int], Any] = {}
     for p in parts:
@@ -1331,7 +1334,9 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         name = next((r.name for r in part if r.name), None) or SX._default_name(part)
         part_blocks.append(
             _staff_block(rec, part, name, offsets, spans, meters, counters,
-                        divisions, drops=_drop_at_render, held_systems=held_by_part.get(pi)))
+                        divisions, drops=_drop_at_render, held_systems=held_by_part.get(pi),
+                        # ROADMAP 2.551: an unsized tacet bar is marked unread only in a part the join NAMED (as MusicXML pads only those)
+                        mark_unsized=SX.held_out_is_marked_enabled() and pi not in unnamed_parts))
 
     version = _lilypond_version()
     # ⚠️ THE SAME FALLBACK `_legacy._score_partwise` USES, over the SAME

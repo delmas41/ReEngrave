@@ -186,3 +186,24 @@ def test_off_is_the_old_file(monkeypatch):
     xml_b, rep_b = E.to_musicxml(_result())
     assert xml_a == xml_b
     assert "tacet_without_meter" not in rep_a["unread_bar_marks"]
+
+
+def test_on_a_part_the_join_could_not_name_is_not_padded_in_either_file(monkeypatch):
+    """The fragment path (Mozart 40, the REAL rows of 2.527's fixture, its flag off: 44 one-system parts, no meter read): ON writes
+    the same MusicXML as OFF, and LilyPond writes no unread bar for a fragment either (seen failing: before `mark_unsized` LilyPond
+    wrote 115,421 unread bars on the whole Mozart record while MusicXML wrote none)."""
+    fx = os.path.join(os.path.dirname(__file__), "fixtures", "first_lineup_join_2_527.json")
+    with open(fx) as f:
+        rows = json.load(f)["verdicts"]
+    res = {"record": {"observations": [], "verdicts": rows, "abstentions": []}, "summary": {}}
+    monkeypatch.delenv(E.JOIN_BY_FIRST_LINEUP_ENV, raising=False)
+    monkeypatch.delenv(E.HELD_OUT_IS_MARKED_ENV, raising=False)
+    xml_off, _ = E.to_musicxml(res)
+    _ly, lrep_off = L.to_lilypond(res)
+    monkeypatch.setenv(E.HELD_OUT_IS_MARKED_ENV, "1")
+    xml_on, rep_on = E.to_musicxml(res)
+    _ly, lrep_on = L.to_lilypond(res)
+    assert rep_on["part_join"]["join_used"] == "fragments"
+    assert xml_on == xml_off
+    assert "tacet_without_meter" not in lrep_on["unread_bar_marks"]
+    assert lrep_on["unread_bar_marks"]["written"] == lrep_off["unread_bar_marks"]["written"]
