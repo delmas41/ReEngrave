@@ -477,7 +477,7 @@ def _looks_cut(
     return bool(fill is not None and fill >= config.cut_stroke_min_fill)
 
 
-#: ROADMAP 2.528 flag, default OFF (STAGED `gather_meter` only; LEGACY and every other reader unchanged). With it ON the header reader
+#: ROADMAP 2.528 flag, default ON (STAGED `gather_meter` only; LEGACY and every other reader unchanged). With it ON the header reader
 #: also FILES (`Q.METER_CUT_SIGN`) where a staff's best match is a `C` and what its own ink shows through that `C`, whether or not the
 #: match cleared `min_score`; nothing else it reads or writes changes.
 ENV_METER_CUT_SIGN = "OMR_METER_CUT_SIGN"
@@ -490,9 +490,9 @@ CUT_SIGN_NEAR_SCORE = 0.40
 
 
 def meter_cut_sign_enabled() -> bool:
-    """ROADMAP 2.528: ON only where `OMR_METER_CUT_SIGN` is 1/true/yes/on (default OFF)."""
+    """ROADMAP 2.528: ON unless `OMR_METER_CUT_SIGN` is 0/false/no/off/empty (default ON, landed 2026-12-15)."""
     import os
-    return os.environ.get(ENV_METER_CUT_SIGN, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_METER_CUT_SIGN, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def measure_cut_sign(

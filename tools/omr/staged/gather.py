@@ -14249,7 +14249,7 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
                         frame=FRAME_HEADER_WINDOW,
                         reason=ABSTAIN.READER_UNAVAILABLE)
             continue
-        # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF): what the ink through this staff's best `C` shows, read or not.
+        # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): what the ink through this staff's best `C` shows, read or not.
         _gather_meter_cut_sign(log, sub, crop, found, trace, x_min)
         if found is None:
             # ⚠️ A page that prints no meter at all is the COMMON case -- a
@@ -14272,7 +14272,7 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
 
 
 def _gather_meter_cut_sign(log: Log, sub: Subject, crop: Any, found: Any, trace: Dict[str, Any], x_min: Optional[float]) -> None:
-    """`Q.METER_CUT_SIGN` per staff -- ROADMAP 2.528, flag `OMR_METER_CUT_SIGN`, default OFF (nothing is filed with it off).
+    """`Q.METER_CUT_SIGN` per staff -- ROADMAP 2.528, flag `OMR_METER_CUT_SIGN`, default ON (nothing is filed with it off).
 
     PATH: STAGED GATHER, the header window `gather_meter` already cut. A cut-time sign is a `C` with a stroke down through it; this
     files, for the staff's best plain-`C` match in the meter slot, its score, where it stands on the PAGE, and how much of its height is

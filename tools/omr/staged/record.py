@@ -1469,7 +1469,7 @@ class Q(_Vocab):
     #: `detail["cell"]`, filed on the CELL subject (the window is a
     #: per-bar fact, unlike the header window which is per-staff).
     METER_OCR_AT_BAR = "meter_ocr_at_bar"
-    #: ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF). What the INK shows through the `C` a staff's header window holds: the
+    #: ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON). What the INK shows through the `C` a staff's header window holds: the
     #: plain-`C` match's score and place and the share of its height inked down its centre (a cut-time sign is a `C` with a stroke
     #: through it), filed on the STAFF subject whether or not the match cleared `Q.METER_TEMPLATE`'s floor. ⚠️ A SEPARATE QUANTITY,
     #: NOT A ROW OF `Q.METER_TEMPLATE`: `adjudicate_meter` takes every template row as a vote on the system's reading, and a staff

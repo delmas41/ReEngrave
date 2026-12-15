@@ -1,4 +1,4 @@
-"""ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF): a cut-time sign printed once on every staff of a movement's opening.
+"""ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a cut-time sign printed once on every staff of a movement's opening.
 
 The rows are the REAL measurements of Mozart 40 / Baerenreiter p0 system 0 (`benchmarks/meter-cut-sign-2528-2026-12/
 real_rows_mozart_p0_s0.json`, from `probe.py` over the print): nine staves whose best `C` match scores 0.447-0.512, two of which

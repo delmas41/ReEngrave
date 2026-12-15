@@ -8690,7 +8690,7 @@ CUT_SIGN_PLACE_SPACES = 1.0
 
 
 def _cut_sign_at_one_place(ev: Evidence, template_rows, total) -> Optional[Ruling]:
-    """ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF). A movement OPENS with its meter, printed on every staff at one place; where
+    """ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON). A movement OPENS with its meter, printed on every staff at one place; where
     the staves show the same cut-time sign at that place the system reads cut time, though the template reader's floor lost most of them.
 
     Said as a musician would: *a cut-time sign is a C with a stroke through it; if more than half the staves of the movement's first
@@ -8808,7 +8808,7 @@ def _cut_sign_at_one_place(ev: Evidence, template_rows, total) -> Optional[Rulin
              # settle it either -- NARROWED, never an argmax on either
              # reader's share.
              "template_ocr_disagree",
-             # ⚠️ ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF): a movement's opening printed a cut-time sign and the
+             # ⚠️ ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a movement's opening printed a cut-time sign and the
              # staves do not agree about it -- ABSTENTIONS naming the disagreement (see `_cut_sign_at_one_place`).
              "staves_disagree_about_the_stroke", "cut_sign_without_an_anchor", "bars_outweigh_the_cut_sign"),
     mode=Mode.ADDITIVE,
@@ -8831,7 +8831,7 @@ def adjudicate_meter(ev: Evidence) -> Ruling:
     """
     rows = ev.rows(Q.METER_TEMPLATE, scope=Scope.SELF_AND_DESCENDANTS)
     ocr = _ocr_opening_reading(ev)
-    # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default OFF): a movement's opening that prints one cut-time sign on its staves.
+    # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): a movement's opening that prints one cut-time sign on its staves.
     n_staves_ = ev.verdict(Q.SYSTEM_STAFF_COUNT)
     cut_sign = (_cut_sign_at_one_place(ev, rows, n_staves_.value if n_staves_ is not None and n_staves_.value else None)
                 if _tsl.meter_cut_sign_enabled() else None)
