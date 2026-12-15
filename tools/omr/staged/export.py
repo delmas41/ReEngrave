@@ -7332,6 +7332,12 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     recorded = _recorded_voice_split(rec, run, cell_index, events, why)
     pairs = _divisi_pairs(events)
     if not pairs:
+        if recorded is None and rest_beside_note_is_voice_two_enabled():
+            by_rest = _rest_beside_note_streams(events)
+            if by_rest is not None:
+                del why[:]
+                why.append(REST_BESIDE_NOTE_VOICE_TWO)
+                return by_rest
         return recorded
     if recorded is not None and all(_parted(recorded, u, d) for u, d in pairs):
         return recorded
@@ -7342,6 +7348,30 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     del why[:]                      # the recorded refusal(s) are superseded
     why.append(DIVISI_FROM_EXPORTER_STEMS)
     return streams
+
+
+#: ROADMAP 2.518 (`OMR_REST_BESIDE_NOTE_IS_VOICE_TWO`, default OFF). A rest printed at the same place across the bar as a note is the other
+#: voice's rest: the notes stay in voice 1 and every rest of the bar goes to voice 2. CONVENTION ASSUMED (page-facts, Sean 2026-11-14: "One of
+#: the voices may not have stems if it has rests"): a rest standing in a note's column is a second voice. WHAT WOULD FALSIFY IT: a rest and a
+#: note at one column that are one voice (a rest printed beside a note of a different staff's ink). NOT CONFIRMED by Sean. NEVER where no rest
+#: stands in a note's column, never invents a rest, never moves a note.
+REST_BESIDE_NOTE_VOICE_TWO = "rest_beside_note_is_voice_two"
+REST_BESIDE_NOTE_ENV = "OMR_REST_BESIDE_NOTE_IS_VOICE_TWO"
+
+
+def rest_beside_note_is_voice_two_enabled() -> bool:
+    return os.environ.get(REST_BESIDE_NOTE_ENV, "0").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+def _rest_beside_note_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
+    chords = [e for e in events if e.get("kind") == "chord" and e.get("noteheads")]
+    rests = [e for e in events if e.get("kind") == "rest"]
+    if not chords or not rests:
+        return None
+    if not any(abs(float(r["x_position"]) - float(c["x_position"])) <= _head_tol(c, c) for r in rests for c in chords):
+        return None
+    v1 = [e for e in events if e.get("kind") != "rest"]
+    return [v1, sorted(rests, key=lambda e: e["x_position"])]
 
 
 def _stem_pair_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
