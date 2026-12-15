@@ -141,3 +141,47 @@ Scratch: 17 MB at /private/tmp/claude-501/s/939606582134/scratchpad/s2556 (+ she
 
 Sheets: /Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/2556-sheets/ (sheet1-4_wrong_keys_*.png, KEY.txt): the 40 wrong, print only, clef
 through the first note. Tools: `tools/` here (extract / analyse / run_all / ctl_stats / dec; paths are the scratchpad's).
+
+## Round 2 (2026-12-15): Rule A and Rule B built, both default OFF
+
+**Cause and lesson first.** STAGED, ADJUDICATE (`header._staff_reading` / `_marker_run`) and GATHER (`key_signature_template.read_key_signature`): the key reader took the signs it found anywhere in the first bar and asked only whether they could be a key in the fixed order, never whether they STAND where a key stands -- directly after the clef, on the staff's own lines, before any note. A flat before the bar's first note, a sign on a neighbour staff's ink, a sign three spaces off the clef all passed. Lesson: a reader that is told "find the signs in this window" needs the window's musical definition (clef to first note), not a width; and the by-place verdict `no_order_fits` is not that definition (15 of 85 real signatures carry it too), so it was recorded, not used alone.
+
+**Built (two flags, default OFF, both in `docs/flags-2026-09.md`)**
+- `OMR_KEY_OWN_SIGNS` (Rule A, ADJUDICATE): a marker is refused as this staff's key when (a) its centre lies more than 3 spaces (a ledger's reach) outside the staff's own five lines (another staff's ink), (b) it stands left of the own clef's right edge, or (c) the first sign of the run starts more than 2.0 spaces from the clef (`key_signature_locator`'s measured "hard against the clef"; real signatures 0.21-1.64 sp, wrong 2.9+). (c) is the narrowing, (a)(b) the convention. A refused run is read as a staff with no marker: the fitters speak; then the key is DECIDED 0 (`no_signature_read`) where the system key object read the header ink and holds no sign next to the clef (`own_slots` 0, no piece, same clef), else the staff abstains `own_signs_refused` with the refused key as candidate. The refused signs are not key-sign members for `ownership._keysig_marker_row`, so they fall to their notes.
+- `OMR_KEY_TEMPLATE_AT_CLEF` (Rule B, GATHER reader): the template reader's signs are the run standing from the clef's right edge, each within 2.0 spaces of the last; a flat or sharp printed before the bar's first note is no longer the key. Where the clef is not found the window is unchanged.
+- NEVER: a key from a sign that touches or precedes a notehead and stands away from the clef; a key taken from part, sister staff or another system by these rules; a real signature refused (first sign within 2.0 sp of the clef); where no clef box is found (b)(c) are not judged (cannot tell).
+
+**Controls (real pixels; `tools/omr/tests/test_key_own_signs_2556.py`, 17 pass).** Six must-not-decide staves (Mahler 4/0/3, 9/0/5; Tchaikovsky 144/0/3, 145/0/7; Brahms 11/0/7 the neighbour-ink case, 11/1/6) from the saved records' own marker rows and clef boxes; six real signatures (two per publisher, Beethoven 5/1/0 included: its one marker is an in-bar flat 8 sp out and is refused, the real flat is left to the fitters). The control can fail: with the two numbers loosened to 99 the must-not-decide tests fail. Also run and green: test_keysig_marker_ink, test_keysig_second_reader, test_flag_default_direction, test_key_kind_slots(+real_cases), test_key_signature, test_key_signature_template (all touched/related files).
+
+**Measure** (saved records re-adjudicated + re-exported, OFF vs ON, tools in `tools/readj.py keydiff.py pitchdiff.py tpl_reader.py`; keys are `key_signature` verdicts; the print answer is my look, labelled mine). Rule A is measured on the saved record (ADJUDICATE); Rule B is a GATHER reader and is measured at reader level on the header crops (`tpl_reader.py`), not in a record.
+
+| score | seeded wrong staves | Rule A alone, saved record | Rule B at reader level |
+|---|---|---|---|
+| Mahler (16 wrong) | 12 marker runs | 11 -> 0 (right); 8/0/6 -> -1 (template) | 8/0/6 -1 -> 0 |
+| | 4 fills | 2/0/5 fill 1 -> 0 (sister staves now 0); 3/0/4,5,6 unchanged (mis-named Trombone/Tuba, not mine) | |
+| Tchaikovsky (17 wrong + 2 abstained) | 14 marker runs | 13 -> 0 (right); 142/0/4 -> -1 (template); abstained 142/1/7 -> 0 (right) | 142/0/4 None -> 0 |
+| | 3 template | unchanged (GATHER) | 143/1/4 -1 -> 0, 144/1/2 -1 -> 0, 144/1/3 -1 -> 0 |
+| Brahms (7 wrong; pages 0 and 11 only) | 7 | all 7 -> 0 (right): 11/0/5 (the fill: sister staves now 0) 11/0/6 11/0/7 11/0/8 11/1/5 11/1/6 11/1/7 | |
+| Mozart, Beethoven | 0 wrong | 0 decided values changed | |
+
+Marker-run wrongs (32): 30 decided 0 by Rule A alone, 2 (Mahler 8/0/6, Tchaikovsky 142/0/4) fall to the template fitter and decide -1 / stay wrong until Rule B is in the gather. Template wrongs (3): 0 at reader level with Rule B; unchanged in the saved record (GATHER). One further wrong the seed did not list, Tchaikovsky 144/0/1 (print: clef, a sharp before the first note, no signature; decided +1 by the template), is 1 -> 0 under Rule B at reader level. Fills: 2 of the 5 disappear (Mahler 2/0/5, Brahms 11/0/5), 3 do not (the mis-named Mahler trombone staves).
+
+Controls at reader level (Rule B, 12 real staves): all keep their value except Beethoven p5 1/0 (-2 -> -1; print shows one flat next to the clef, so ON is right, my look). Mahler 0/2, 3/0, Tchaikovsky 136/12, Brahms 0/2, Beethoven 1/2, 5/1/2 unchanged.
+
+Decided keys changed on five scores (value): Mahler 12 (all in the table above, print answer 0); Tchaikovsky 14 (13 marker-run wrongs + 142/1/7 abstained -> 0 + 145/0/11 -1 -> 0; 142/0/4 stays wrong); Brahms 9 on the two-page slice (7 wrong staves right; 0/0/6 and 0/0/7 -1 -> 0 are an artifact of the slice -- the whole-movement OFF already holds 0 there and the print shows horns/trumpets/timpani with no signature, so 0 is right); Mozart 0, Beethoven 0. Right keys changed: 0. The reason of 15 Beethoven and 4 Mozart real-signature staves changed (read from markers -> carried from document majority or key_slots), value identical: Rule A refuses some real Litolff runs' markers ('before_the_clef', 'not_next_to_clef' on 4/1/0, 5/0/1, 9/0/1 and others). That is a loss of READ status on real keys and is NOT yet explained; look before any landing.
+
+Pitches changed (notes): Mahler 4 (3 sit on staves whose key changed: G -> G sharp, where the sharp stood against the note; 1 is the fill F sharp -> F); Tchaikovsky 4 (2 on key-changed staves, 2 on 145/0/4, G -> G sharp); Brahms slice 9 (all on staves whose key changed: 7 horn notes E -> E flat where the flat stands against the notehead in print, 2 B flat -> B on the slice artifact); Mozart 0; Beethoven 4 (E5 -> E flat 5 x3 on clarinet 5/1/0 where the print shows a flat before the beamed group; F2 -> F sharp 2 on 8/1/9 where the print shows a sharp against the note). By my look all 21 changed pitches are right; none is on a wrong staff.
+
+**Landing test, line by line**
+- >= 28 of 32 marker-run wrongs decided 0 or abstained: 30 of 32 (A alone). MET.
+- all 3 template wrongs decided 0 or abstained: 3 of 3 at reader level with Rule B; not in a saved record (GATHER reader). MET at reader level only.
+- none decided another key: NOT MET for Rule A alone (Mahler 8/0/6 -> -1, Tchaikovsky 142/0/4 -> -1, both the template fitter); met at reader level with Rule B on.
+- 0 right keys changed on five scores: MET by value (0); reason changed on 19 real-signature staves (see above).
+- bar truth: Litolff p2, p3: right->wrong 0, no change; Brahms: NOT CHECKED (no truth page held by the two-page slice's files; the p0 slice changes 2 pitches on slice-artifact staves).
+- judged right->wrong 0: Litolff 0 (wrong->right 0); Brahms 0 on the pages-0-and-11 slice (wrong->right 0).
+- `check` not above main: see below.
+
+**Not run / limits.** Brahms was run on pages 0 and 11 only (the streamed rows of those two pages, OFF and ON from one stream, no copy), not the whole movement: the slice's key reading of other pages is the record's, so its OFF differs from the full OFF in the places named. Rule B is not in any saved record (needs a re-gather of the pages it touches); no gather was run. Brahms page-1 bar truth not checkable on the slice. `Mahler p3` trombone/tuba staves untouched. The full fast tier was not run.
+Scratch: about 20 MB under the scratchpad (r2/).
+
+`python3 -m tools.omr.staged.check`: TOTAL open=247, equal to main (not above). test_flag_docs_match_predicates, test_flag_triage: green after rewording the flag rows' default cell.

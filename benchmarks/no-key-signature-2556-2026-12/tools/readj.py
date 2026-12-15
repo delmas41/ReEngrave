@@ -48,8 +48,17 @@ def main():
                 rec[kind].append(o)
     print("rows", len(rec["observations"]), len(rec["abstentions"]), "%.0fs" % (time.time() - t0), flush=True)
     boxes = LR.glyph_boxes(rec["observations"])
+    arms = [("off", "0"), ("on", "1")] if "--both" in sys.argv else [(None, None)]
+    for name, flag in arms:
+        o = pathlib.Path(str(out) + "_" + name) if name else out
+        o.mkdir(parents=True, exist_ok=True)
+        if flag is not None:
+            os.environ["OMR_KEY_OWN_SIGNS"] = flag
+        run_arm(rec, boxes, o, t0)
+
+
+def run_arm(rec, boxes, out, t0):
     log, _ = RR.rebuild_gather(rec)
-    del rec
     RR.run_stages(log)
     result = {"record": log.to_json(), "summary": log.summary()}
     print("adjudicated %.0fs" % (time.time() - t0), flush=True)
@@ -64,6 +73,7 @@ def main():
     sym = LR.parse_symbols(xml, boxes)
     hosts = [{k: h.get(k) for k in ("rg", "pitch", "kind", "page", "part", "measure", "onset", "cx", "cy")} for h in sym["hosts"]]
     (out / "hosts.json").write_text(json.dumps(hosts, default=str))
+    (out / "stem.symbols.json").write_text(json.dumps(dict(hosts=sym["hosts"], loose=sym["loose"]), default=str))
     (out / "report.json").write_text(json.dumps({"bars_red": report.get("bars_written_red"), "notes_not_written": report.get("notes_not_written_total"),
                                                   "seconds": round(time.time() - t0)}, default=str))
     print("done %.0fs" % (time.time() - t0), flush=True)
