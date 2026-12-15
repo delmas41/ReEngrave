@@ -186,7 +186,7 @@ OWN_STRUCTURE_TOLERANCE_SPACES = 0.2
 #: like a reading gap.
 #: ROADMAP 2.58d adds `stem_disagrees`: the stem witness and a ledger
 #: witness name DIFFERENT staves -- held out like `ledger_witnesses_disagree`.
-#: ROADMAP 2.547 adds `range_impossible_by_part` (flag `OMR_THREE_READERS_OF_THE_PART`, OFF): the winner is a notehead the written range of
+#: ROADMAP 2.547 adds `range_impossible_by_part` (flag `OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, OFF): the winner is a notehead the written range of
 #: its staff's PART calls impossible -- held out like a reading gap, never written at a guess and never given to the other staff.
 OWNER_NOT_READ_REASONS = ("far_no_rungs", "tied", "no_evidence",
                           "ledger_all_refuted", "ledger_witnesses_disagree",
@@ -976,7 +976,7 @@ def adjudicate_glyph_owner(ev: Evidence) -> Ruling:
             return _stem_ruling()
         return Ruling.abstain("tied")
 
-    # ⚠️ ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, OFF): the winner is a notehead the written range of its staff's PART calls impossible.
+    # ⚠️ ROADMAP 2.547 (`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, OFF): the winner is a notehead the written range of its staff's PART calls impossible.
     # The part CONTRADICTS the reading and the head abstains; it never names the other staff (the veto above weighs nothing, rule 6).
     if any(t.name == RANGE_IMPOSSIBLE_BY_PART for t in top_terms):
         return Ruling.abstain("range_impossible_by_part", candidate=top_key,
@@ -1820,7 +1820,7 @@ def _range_veto(ev: Evidence, cand_key: str, band_row):
     instrument = ev.verdict(Q.INSTRUMENT, subject=cand)
     by_part = None
     if instrument is None or not isinstance(instrument.value, dict):
-        # ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, OFF -> None, the old answer): a staff that prints no name of its own is the part it
+        # ROADMAP 2.547 (`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, OFF -> None, the old answer): a staff that prints no name of its own is the part it
         # continues. Its range speaks ONLY about a notehead and ONLY through a part resting on a printed name (or a lineup carried from one);
         # the term carries no weight -- it makes the winner a head the part calls impossible ABSTAIN (`adjudicate_glyph_owner`), it never
         # picks the other staff. NEVER: a staff with a name of its own, a part decided by count or position, a clef that differs from the part's.
@@ -1874,7 +1874,7 @@ def _part_range(ev: Evidence, cand: Any, band_row):
     that is not a notehead, a staff with its own name, a name the part's decided slot does not back, a clef that differs from the part's, or an
     instrument with no pitched range: None. `staff_family.name_backed_part_on_evidence`'s answer; read here, in this decision's own body."""
     from .. import staff_family as SF
-    if not SF.three_readers_enabled() or not _own_is_a_notehead(ev):
+    if not SF.range_held_enabled() or not _own_is_a_notehead(ev):
         return None
     part = SF.name_backed_part_on_evidence(ev, cand)
     if not part.get("name"):

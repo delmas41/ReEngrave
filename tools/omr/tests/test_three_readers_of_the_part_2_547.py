@@ -1,5 +1,5 @@
 """ROADMAP 2.547 -- THE READERS 2.530 LEFT: the range check (`ownership._range_veto` -> `adjudicate_glyph_owner`) and EVALUATE `name_part` ask the
-staff's PART (`staff_family.name_backed_part_*`), flag `OMR_THREE_READERS_OF_THE_PART` (default OFF). The clef reader's instrument term is NOT
+staff's PART (`staff_family.name_backed_part_*`), three flags, each default OFF (`SF.RANGE_HELD_ENV`, `SF.NAME_FROM_PART_ENV`, `SF.CLEF_HELD_ENV`). The clef reader's instrument term is NOT
 connected (Step 0: no verdict's outcome changes; benchmarks/three-readers-of-the-part-2547-2026-12/FINDINGS.md).
 
 Controls are REAL rows (CLAUDE rule 7): `fixtures/three_readers_of_the_part_2547.json`, cut by `make_fixture.py` from the Mozart 40 (Baerenreiter)
@@ -52,21 +52,56 @@ def _veto(doc, glyph, cand):
     return OW._range_veto(ev, cand, _band(ev, cand))
 
 
+ALL = (SF.RANGE_HELD_ENV, SF.NAME_FROM_PART_ENV, SF.CLEF_HELD_ENV)
+
+
+def _only(monkeypatch, *flags):
+    monkeypatch.setenv(SF.ONE_READER_ENV, "1")
+    for f in ALL:
+        monkeypatch.setenv(f, "1" if f in flags else "0")
+
+
 @pytest.fixture
 def on(monkeypatch):
-    monkeypatch.setenv(SF.ONE_READER_ENV, "1")
-    monkeypatch.setenv(SF.THREE_READERS_ENV, "1")
+    """All three on (today's old flag ON); the per-reader tests below pin each flag alone."""
+    _only(monkeypatch, *ALL)
 
 
-def test_default_is_off(monkeypatch):
-    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
-    assert SF.three_readers_enabled() is False
+@pytest.fixture
+def range_on(monkeypatch):
+    _only(monkeypatch, SF.RANGE_HELD_ENV)
 
 
-def test_needs_the_one_reader_too(monkeypatch):
-    monkeypatch.setenv(SF.THREE_READERS_ENV, "1")
+@pytest.fixture
+def name_on(monkeypatch):
+    _only(monkeypatch, SF.NAME_FROM_PART_ENV)
+
+
+@pytest.fixture
+def clef_on(monkeypatch):
+    _only(monkeypatch, SF.CLEF_HELD_ENV)
+
+
+PREDICATES = (SF.range_held_enabled, SF.name_from_part_enabled, SF.clef_held_enabled)
+
+
+def test_every_flag_defaults_off(monkeypatch):
+    for f in ALL:
+        monkeypatch.delenv(f, raising=False)
+    assert [p() for p in PREDICATES] == [False, False, False]
+
+
+def test_each_needs_the_one_reader_too(monkeypatch):
     monkeypatch.setenv(SF.ONE_READER_ENV, "0")
-    assert SF.three_readers_enabled() is False
+    for f in ALL:
+        monkeypatch.setenv(f, "1")
+    assert [p() for p in PREDICATES] == [False, False, False]
+
+
+def test_each_flag_turns_on_only_its_own_predicate(monkeypatch):
+    for f, p in zip(ALL, PREDICATES):
+        _only(monkeypatch, f)
+        assert [q() for q in PREDICATES] == [q is p for q in PREDICATES]
 
 
 # ---------------- the gate: a part counts only where its slot rests on a name or a lineup carried from one ----------------
@@ -89,26 +124,25 @@ def test_own_name_is_never_overruled():
 
 
 # ---------------- the range reader, REAL Mozart rows ----------------
-def test_real_head_far_below_its_flute_gets_the_parts_term(on):
+def test_real_head_far_below_its_flute_gets_the_parts_term(range_on):
     t = _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0")
     assert t is not None and t.name == OW.RANGE_IMPOSSIBLE_BY_PART and t.weight == 0.0
 
 
 def test_flag_off_the_staff_has_no_instrument(monkeypatch):
-    monkeypatch.setenv(SF.ONE_READER_ENV, "1")
-    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    _only(monkeypatch, SF.NAME_FROM_PART_ENV, SF.CLEF_HELD_ENV)       # the other two on: this reader still stands down
     assert _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0") is None
 
 
-def test_control_a_real_head_in_range_is_left_alone(on):
+def test_control_a_real_head_in_range_is_left_alone(range_on):
     assert _veto(FX["mozart"], G["mozart_head_in_flute_range"], "staff/1/0/0") is None
 
 
-def test_control_a_real_non_head_is_left_alone(on):
+def test_control_a_real_non_head_is_left_alone(range_on):
     assert _veto(FX["mozart"], G["mozart_nonhead_out_of_range"], "staff/1/0/0") is None
 
 
-def test_control_a_part_decided_by_family_block_is_not_asked(on):
+def test_control_a_part_decided_by_family_block_is_not_asked(range_on):
     """Tchaikovsky 137/0/1: the head is out of its part's range (Step 0 'all' arm) but the staff's slot is `family_block`: no veto."""
     g = G["tch_head_part_by_family_block"]
     ev = _Ev(Subject.from_key(g), FX["tchaikovsky"])
@@ -117,7 +151,7 @@ def test_control_a_part_decided_by_family_block_is_not_asked(on):
     assert OW._range_veto(ev, cand, _band(ev, cand)) is None
 
 
-def test_a_staff_with_its_own_instrument_keeps_the_old_veto(on):
+def test_a_staff_with_its_own_instrument_keeps_the_old_veto(range_on):
     doc = FX["mozart"]
     named = next(r for r in doc["verdicts"] if r["quantity"] == "instrument" and r["outcome"] == "decided" and isinstance(r["value"], dict))
     ev = _Ev(Subject.from_key(G["mozart_head_far_below_its_flute"]), doc)
@@ -169,7 +203,7 @@ def _nameless_staff(log):
     raise AssertionError("no real nameless full_lineup staff on Mozart p1")
 
 
-def test_name_part_gives_a_nameless_staff_its_parts_name(on):
+def test_name_part_gives_a_nameless_staff_its_parts_name(name_on):
     log = _Log(FX["mozart"])
     inst = _nameless_staff(log)
     out = C.name_part(log, inst.subject, inst)
@@ -182,7 +216,7 @@ def test_name_part_gives_a_nameless_staff_its_parts_name(on):
 
 
 def test_name_part_flag_off_writes_nothing_for_a_nameless_staff(monkeypatch):
-    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    _only(monkeypatch, SF.RANGE_HELD_ENV, SF.CLEF_HELD_ENV)
     log = _Log(FX["mozart"])
     inst = _nameless_staff(log)
     assert C.name_part(log, inst.subject, inst) == []
@@ -191,13 +225,13 @@ def test_name_part_flag_off_writes_nothing_for_a_nameless_staff(monkeypatch):
 def test_name_part_a_named_staff_is_unchanged_either_way(monkeypatch):
     log = _Log(FX["mozart"])
     named = next(v for (q, _k), v in sorted(log._v.items()) if q == Q.INSTRUMENT and v.outcome is Outcome.DECIDED and isinstance(v.value, dict))
-    for flag in ("0", "1"):
-        monkeypatch.setenv(SF.THREE_READERS_ENV, flag)
+    for flag in (False, True):
+        _only(monkeypatch, *((SF.NAME_FROM_PART_ENV,) if flag else ()))
         out = C.name_part(log, named.subject, named)
         assert len(out) == 1 and out[0].value == named.value["name"] and out[0].reason == "from_instrument"
 
 
-def test_name_part_control_a_part_by_family_block_gets_no_name(on):
+def test_name_part_control_a_part_by_family_block_gets_no_name(name_on):
     log = _Log(FX["tchaikovsky"])
     fb = next(v for (q, _k), v in sorted(log._v.items()) if q == Q.INSTRUMENT and v.outcome is not Outcome.DECIDED
               and getattr(log.verdict(Q.SLOT_INDEX, v.subject), "reason", None) == "family_block")
@@ -215,7 +249,7 @@ def _held(doc, staff, clef, terms=None):
     return CL._held_by_instrument(ev, clef, {clef: terms}, [Candidate(value=clef, support=4.5)], ev.verdict(Q.SLOT_INDEX))
 
 
-def test_real_mozart_viola_read_bass_is_held_out_with_its_candidates(on):
+def test_real_mozart_viola_read_bass_is_held_out_with_its_candidates(clef_on):
     """Mozart p0/1/7: the viola slot (named on p0, this system `full_lineup`), read BASS on an alto clef (2.548: wrong on the print)."""
     r = _held(FX["mozart"], "staff/0/1/7", "bass")
     assert r is not None and r.reason == "clef_outside_its_instrument" and r.value is None
@@ -224,23 +258,23 @@ def test_real_mozart_viola_read_bass_is_held_out_with_its_candidates(on):
 
 
 def test_flag_off_the_reading_stands(monkeypatch):
-    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    _only(monkeypatch, SF.RANGE_HELD_ENV, SF.NAME_FROM_PART_ENV)
     assert _held(FX["mozart"], "staff/0/1/7", "bass") is None
 
 
-def test_control_the_same_staff_read_alto_stands(on):
+def test_control_the_same_staff_read_alto_stands(clef_on):
     assert _held(FX["mozart"], "staff/0/1/7", "alto") is None
 
 
-def test_control_a_clef_in_the_set_stands_even_if_unusual(on):
+def test_control_a_clef_in_the_set_stands_even_if_unusual(clef_on):
     assert _held(FX["mozart"], "staff/0/1/7", "treble") is None      # a viola may print treble
 
 
-def test_control_a_human_reading_stands(on):
+def test_control_a_human_reading_stands(clef_on):
     assert _held(FX["mozart"], "staff/0/1/7", "bass", [Term("human_clef_position", 5.0, ("obs:h",))]) is None
 
 
-def test_control_a_part_decided_by_family_block_never_holds_a_clef(on):
+def test_control_a_part_decided_by_family_block_never_holds_a_clef(clef_on):
     """Tchaikovsky 137/0/2: a viola slot placed by `family_block`, decided bass on an alto clef (2.548: wrong, count/position part): not asked."""
     doc = FX["tchaikovsky"]
     ev = _Ev(Subject.from_key("staff/137/0/2"), doc)
@@ -251,3 +285,25 @@ def test_control_a_part_decided_by_family_block_never_holds_a_clef(on):
 def test_the_tuning_table_is_the_instruments_set():
     assert SF.clef_set_of("Cello") == ("bass", "tenor", "treble") and SF.clef_set_of("Bassoon") == ("bass", "tenor")
     assert SF.clef_set_of("Percussion") is None
+
+
+# ---------------- one flag alone moves only its own reader ----------------
+def test_only_the_range_flag_moves_the_range_reader(range_on):
+    assert _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0") is not None
+    log = _Log(FX["mozart"]); inst = _nameless_staff(log)
+    assert C.name_part(log, inst.subject, inst) == []
+    assert _held(FX["mozart"], "staff/0/1/7", "bass") is None
+
+
+def test_only_the_name_flag_moves_name_part(name_on):
+    log = _Log(FX["mozart"]); inst = _nameless_staff(log)
+    assert len(C.name_part(log, inst.subject, inst)) == 1
+    assert _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0") is None
+    assert _held(FX["mozart"], "staff/0/1/7", "bass") is None
+
+
+def test_only_the_clef_flag_moves_the_clef_reader(clef_on):
+    assert _held(FX["mozart"], "staff/0/1/7", "bass") is not None
+    log = _Log(FX["mozart"]); inst = _nameless_staff(log)
+    assert C.name_part(log, inst.subject, inst) == []
+    assert _veto(FX["mozart"], G["mozart_head_far_below_its_flute"], "staff/1/0/0") is None

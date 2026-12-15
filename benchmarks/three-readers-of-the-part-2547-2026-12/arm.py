@@ -13,7 +13,8 @@ rec = doc["record"]
 summ = {}
 arms = {}
 for arm in ("off", "on"):
-    os.environ["OMR_THREE_READERS_OF_THE_PART"] = "1" if arm == "on" else "0"
+    for _f in ("OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD", "OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME", "OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD"):
+        os.environ[_f] = "1" if arm == "on" else "0"
     log, _ = rebuild_gather(rec)
     run_stages(log)
     res = _to_result(log, doc, None)

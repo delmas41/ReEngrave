@@ -124,10 +124,11 @@ def part_of(own_name: Optional[str], own_clef: Optional[str], own_slot: Optional
             "via": sorted({k for k, _n, _c in named_in_slot})[:4]}
 
 
-#: ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, default OFF): the three readers 2.530 left on a staff's own printed name -- the range check
-#: that refuses a far notehead as another staff's (`ownership._range_veto`), the clef reader's instrument term, EVALUATE's `name_part` -- may ask
-#: the staff's PART, and only a part resting on a printed name.
-THREE_READERS_ENV = "OMR_THREE_READERS_OF_THE_PART"
+#: ROADMAP 2.547: the readers 2.530 left on a staff's own printed name may ask the staff's PART, each behind its OWN flag (all default OFF; each
+#: also needs `OMR_ONE_READER_OF_THE_PART`, the part itself), and only a part resting on a printed name or a lineup carried from one.
+RANGE_HELD_ENV = "OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD"
+NAME_FROM_PART_ENV = "OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME"
+CLEF_HELD_ENV = "OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD"
 #: The `Q.SLOT_INDEX` reasons of a staff whose PART rests on a printed name or on a lineup carried from one: its own name read in the margin or a
 #: crook (`named`, `paired_by_name`, `paired_by_crook`, `paired_by_bare_crook`), or its position on a system as wide as the lineup whose staves
 #: the first page named (`full_lineup`: "a system can omit a tacet part, never invent one", identity.py). NOT `family_block`,
@@ -135,9 +136,26 @@ THREE_READERS_ENV = "OMR_THREE_READERS_OF_THE_PART"
 SLOT_REASONS_A_NAME_BACKS = frozenset(("named", "full_lineup", "paired_by_name", "paired_by_crook", "paired_by_bare_crook"))
 
 
-def three_readers_enabled() -> bool:
-    """`OMR_THREE_READERS_OF_THE_PART`, default OFF (1/true/yes/on turns it on); it also needs `OMR_ONE_READER_OF_THE_PART` (the part itself)."""
-    return os.environ.get(THREE_READERS_ENV, "").strip().lower() in ("1", "true", "yes", "on") and one_reader_enabled()
+def _flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on") and one_reader_enabled()
+
+
+def range_held_enabled() -> bool:
+    """`OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a NOTEHEAD that the written range of the
+    instrument its staff's part names calls impossible makes the owner contest abstain (`ownership._part_range`)."""
+    return _flag(RANGE_HELD_ENV)
+
+
+def name_from_part_enabled() -> bool:
+    """`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a staff whose own name is unread gets
+    `<part-name>` from its part (`consequences.name_part`)."""
+    return _flag(NAME_FROM_PART_ENV)
+
+
+def clef_held_enabled() -> bool:
+    """`OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD`, default OFF (1/true/yes/on turns it on; also needs `OMR_ONE_READER_OF_THE_PART`): a clef read outside the clefs its instrument
+    prints at the start of a line is held out (`clef._held_by_instrument`)."""
+    return _flag(CLEF_HELD_ENV)
 
 
 def name_backed(part: Dict[str, Any], slot_reason: Optional[str]) -> Dict[str, Any]:

@@ -2366,11 +2366,11 @@ def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     traceable rather than merely large.
     """
     if instrument.outcome is not Outcome.DECIDED or not isinstance(instrument.value, dict) or not instrument.value.get("name"):
-        # ROADMAP 2.547 (`OMR_THREE_READERS_OF_THE_PART`, OFF -> []): the staff prints no name of its own; it is the part it continues. The
+        # ROADMAP 2.547 (`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, OFF -> []): the staff prints no name of its own; it is the part it continues. The
         # name the part's named staves read, only where this staff is in their clef and its slot rests on a printed name or a lineup carried
         # from one (`staff_family.name_backed`). NEVER over a name of its own, never from the staff's count or position, never a clef.
         from . import staff_family as _SF
-        if not _SF.three_readers_enabled() or log.verdict(Q.PART_NAME, subject) is not None:
+        if not _SF.name_from_part_enabled() or log.verdict(Q.PART_NAME, subject) is not None:
             return []
         part, used = _SF.name_backed_part_on_log(log, subject)
         if not part.get("name"):

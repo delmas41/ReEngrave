@@ -43,3 +43,22 @@ Print check of the range-veto heads (seeded 13: Litolff 6, Mozart 6, Tchaikovsky
 
 ## Not run
 Whole Litolff and Brahms; a gather; a page read; the full fast tier; sheets for Sean (no question needs him except the clef line-start set and the `full_lineup` reading, above). Tests run (single process): `test_three_readers_of_the_part_2_547.py` (30), plus ownership, evaluate order, 2.530, 2.521, ledger, clef files: all pass (666 clef-family + 226 owner-family earlier, 59 after the last edit).
+
+## Round 2: the flag split in three
+
+`OMR_THREE_READERS_OF_THE_PART` is gone; each reader has its own flag, default OFF, each also needing `OMR_ONE_READER_OF_THE_PART` (the part itself). No behaviour change: all three set is the old flag ON, none set is the old flag OFF (`arm.py` now sets all three together; `arm1.py` runs one arm with named flags).
+
+| flag | reader | predicate |
+|---|---|---|
+| `OMR_NOTEHEAD_OUT_OF_ITS_PARTS_RANGE_IS_HELD` | range check abstains on a notehead outside its part's range | `staff_family.range_held_enabled` |
+| `OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME` | `name_part` gives a nameless staff its part's name | `staff_family.name_from_part_enabled` |
+| `OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD` | a clef outside its instrument's line-start set is held out | `staff_family.clef_held_enabled` |
+
+Each has a row in both tables of `docs/flags-2026-09.md`; the test file points each test at its own flag and has one test per flag that the other two readers do not move when only it is set. Checks: touched test files 104 passed (single process); `staged.check` TOTAL 247, ok; `flow_map --check` was stale, regenerated, now current.
+
+**Which whole-run number belongs to which flag.**
+- Range check: the 25 abstaining heads (Mozart 24, Tchaikovsky 1) and the Mozart notes count (9672 = 9672, unchanged).
+- `name_part`: the 343 names (Mozart 330, Tchaikovsky 13).
+- Clef flag: the 7 clef staves (Mozart 4 viola staves, Tchaikovsky 3).
+
+**Tchaikovsky notes 3849 to 3835 and rests 2072 to 2066 come from the clef flag, not the range check.** One re-export of Tchaikovsky with range and name set and the clef flag off gave notes 3849 and rests 2072, identical to all OFF, with the one `range_impossible_by_part` head still abstaining. So the range check and the names move no note or rest there; the -14 notes and -6 rests are the clef holds (136/0/9, 136/0/14, 145/0/9 refilled or abstained by INFER). This corrects the round 1 wording, which read the drop as the range check's.

@@ -975,13 +975,13 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
         # staff's clef did NOT let vote, not only the ones that mattered to
         # the final margin.
         detail[OFF_STAFF_REASON] = discounted
-    # ⚠️ ROADMAP 2.547 / 2.548 (`OMR_THREE_READERS_OF_THE_PART`, OFF): a clef read OUTSIDE the clefs its instrument prints at the start of a line
+    # ⚠️ ROADMAP 2.547 / 2.548 (`OMR_CLEF_OUTSIDE_ITS_INSTRUMENT_IS_HELD`, OFF): a clef read OUTSIDE the clefs its instrument prints at the start of a line
     # does not stand. The instrument (the staff's printed name, or the name of the part it continues where that part rests on a printed name or a
     # lineup carried from one) may CONTRADICT the reading: the staff is held out with both candidates, written unread. It never SUPPLIES a clef
     # (the weak instrument term above is unchanged), never works through a part decided by count or position, and never touches a human's reading.
     # A clef that changes inside a line is a different row and is not asked here: this is the clef a line STARTS with.
     # the staff's own part slot is read HERE, in this decision's own body (the part's mates are read by `staff_family` through `ev`)
-    own_slot = ev.verdict(Q.SLOT_INDEX) if _three_readers_on() else None
+    own_slot = ev.verdict(Q.SLOT_INDEX) if _clef_held_on() else None
     held = _held_by_instrument(ev, top_name, candidates, cands, own_slot)
     if held is not None:
         return held
@@ -995,15 +995,15 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
                   candidates=cands, detail=detail)
 
 
-def _three_readers_on() -> bool:
+def _clef_held_on() -> bool:
     from .. import staff_family as SF
-    return SF.three_readers_enabled()
+    return SF.clef_held_enabled()
 
 
 def _held_by_instrument(ev: Evidence, top_name: str, candidates: Dict[str, List[Term]], cands: Sequence[Candidate], own_slot: Any = None) -> Optional[Ruling]:
     """ROADMAP 2.547: see the call. None = the reading stands (flag off, no instrument to ask, a set that holds the clef, a human's reading)."""
     from .. import staff_family as SF
-    if not SF.three_readers_enabled():
+    if not SF.clef_held_enabled():
         return None
     if any(t.name.startswith("human") or "human" in t.name for t in candidates.get(top_name, ())):
         return None
