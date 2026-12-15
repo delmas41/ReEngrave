@@ -296,7 +296,7 @@ RULES = [
     R(KEYS, "system_key", "read", "ok", "key of a system", "-", "-", "-"),
     R(KEYS, "system_key", "one_staff_only,no_staff_read_a_key", "D:honesty", "too few staves read a key", "-", RULE8, "kept"),
     R(KEYS, "meter", "voted,carried,carried_uncontested,derived_from_bars,change_only", "A", "a meter is printed on every staff and holds", "a meter change is printed at one bar on every staff and holds until the printed return", "Sean 2026-09-28 and 2026-09-30 (page-facts s1, s2)", "kept"),
-    R(KEYS, "meter", "no_agreement,no_evidence,too_few_staves_read_it,carry_not_corroborated,carry_source_uncorroborated,bars_name_a_length_without_a_form,opening_disagrees_with_prior_cautionary,meter_return_not_read,meter_change_digits_misread,template_ocr_disagree", "D:honesty", "meter not agreed", "the staves disagree or only the bars speak: never switch silently", "Sean 2026-09-28 (a missed return: label and mark)", "kept"),
+    R(KEYS, "meter", "no_agreement,no_evidence,too_few_staves_read_it,carry_not_corroborated,carry_source_uncorroborated,bars_name_a_length_without_a_form,opening_disagrees_with_prior_cautionary,meter_return_not_read,meter_change_digits_misread,template_ocr_disagree,staves_disagree_about_the_stroke,cut_sign_without_an_anchor,bars_outweigh_the_cut_sign", "D:honesty", "meter not agreed", "the staves disagree or only the bars speak: never switch silently", "Sean 2026-09-28 (a missed return: label and mark)", "kept"),
     R(KEYS, "meter", "carry_outweighed_by_the_bars", "A", "the bars overturn a carried meter", "the carry is weighed by the bars; where overturned a return was missed", "Sean 2026-09-28", "kept"),
 
     # ================================================================================== ARCS

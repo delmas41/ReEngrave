@@ -1536,7 +1536,7 @@ MARKS: Tuple[Mark, ...] = (
          "`key?` after one it could not read); the sounding `<alter>` of every note follows it."),
     Mark("meter", "Time signature", "The two numbers (or C) that say how long a bar is.",
          {G + "gather_meter": "ink", G + "gather_meter_at_bars": "ink", G + "_gather_meter_glyphs": "box",
-          G + "_gather_meter_ocr_header": "text", G + "gather_meter_ocr_at_bars": "text", G + "gather_meter_object": "ink",
+          G + "_gather_meter_cut_sign": "ink", G + "_gather_meter_ocr_header": "text", G + "gather_meter_ocr_at_bars": "text", G + "gather_meter_object": "ink",
           "positions.py:gather_meter_positions": "box"},
          ("adjudicate_meter",), ("meter",), (), "`<time>`; a change holds until the printed return."),
     Mark("header", "Header column", "The clef-key-meter block at the start of each staff, claimed as one area.",
