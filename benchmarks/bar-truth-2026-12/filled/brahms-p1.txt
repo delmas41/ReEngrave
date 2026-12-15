@@ -234,18 +234,18 @@
 [10 Viola]   # system 1, staff 10
 15: r/8 Db3/4~ Db3/8 Eb3/8 Db3/8~  {arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5}
 16: Db3/8 Bb3/8 Bb3/8~ Bb3/8 Ab3/8 Eb3/8~  {hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
-17: Eb3/8 C4/8 C4/8~ C4/8 Bb3/8 F3/8~  {hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
-18: F3/8 D4/8 C4/8 Bn3/8 B3/8 C4/8  {f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5 hairpin-cresc-cont@0 hairpin-stop@2}
-19: Ab3/8 Ab3/8 r/8 r/4 r/8
+17: Eb3/8 C4/8 C4/8~ C4/8 Bb3/8 F3/8~  {hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5 slurs-below@0}
+18: F3/8 D4/8 C4/8 Bn3/8 B3/8 C4/8  {f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slurs-below@0}
+19: Ab3/8 Ab3/8 r/8 r/4 r/8  {slur-stop@0}
 20: R
 21: G3/4 Eb4/8 G4/4.  {pp@0 slur-start@0 slur-stop@1.5}
 22: Eb4/8 G3/8 Eb4/8 G4/4 Eb4/8  {slur-start@0 slur-stop@2.5}
 
 [11 Cello]   # system 1, staff 11
-15: Db3/8 Gb2/8*5  {arco@0.5 slur-start@0.5 slur-stop@2.5}
+15: Db3/8 Gb2/8*5  {arco@0.5 slur-start@0.5 slur-stop@2.5 slurs-below@0}
 16: Gn2/8 G2/8 G2/8 Ab2/8*3  {cresc.@0}
 17: An2/8 A2/8 A2/8 Bb2/8*3  {hairpin-cresc@1.5}
-18: Bn2/8 B2/8 C3/8 Dn3/8 D3/8 Eb3/8  {f@2.5}
+18: Bn2/8 B2/8 C3/8 Dn3/8 D3/8 Eb3/8  {f@2.5 hairpin-cresc-cont@0 hairpin-stop@2}
 19: F3/8 F3/8 r/8 r/4 r/8
 20: R
 21: G2/4 Eb3/8 G3/4.  {pp@0 slur-start@0 slur-stop@1.5}

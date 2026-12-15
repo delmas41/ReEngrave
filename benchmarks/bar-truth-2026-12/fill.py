@@ -616,6 +616,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     mid = middle_line(meas.find("attributes"))
     pos = [diatonic(p.findtext("step"), int(p.findtext("octave"))) for p in meas.iter("pitch")]
     place = "below" if (mid is not None and pos and meas.find("backup") is None and max(pos) < mid) else "above"
+    if any(k == "slurs-below" for k, _ in marks):      # the print has this bar's slurs below (Sean, Brahms p1 tile 104)
+        place = "below"
     meas.set("_slur_place", place)
     meas.set("_slur_double", "1" if double else "")
     for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, not x[0][0].endswith("-stop"))):
