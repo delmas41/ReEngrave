@@ -5780,7 +5780,7 @@ def _keysig_marker_row(ev: Evidence):
     twice at x 1007/1008, once `accidentalFlat` (admitted as a marker) and
     once `accidentalNatural` (Sean's crop 12, a confirmed in-bar natural).
     """
-    from .header import marker_run_members
+    from .header import marker_run_members, own_sign_marks
     boxes = ev.rows(Q.GLYPH_BOX)
     if not boxes or not isinstance(boxes[-1].value, (list, tuple)) \
             or len(boxes[-1].value) != 5:
@@ -5799,6 +5799,8 @@ def _keysig_marker_row(ev: Evidence):
     except (TypeError, ValueError):
         space = 0.0
     clef = ev.verdict(Q.CLEF, subject=ev.subject.at(Kind.STAFF))
+    # ROADMAP 2.556 (flag `OMR_KEY_OWN_SIGNS`): a sign the key reader refused as not this staff's key is the NOTE's accidental, so it is not a member
+    marks, _own_refused = own_sign_marks(ev, ev.subject.at(Kind.STAFF), marks, space)
     for r in marker_run_members(marks, space, clef.value if clef is not None and isinstance(clef.value, str) else None):
         d = r.detail or {}
         try:

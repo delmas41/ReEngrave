@@ -126,7 +126,7 @@ COUNT_ONLY_UNITS = frozenset({"direction words", "dynamic words", "tuplet ratios
 #: three lands in "other" and is printed, never folded into READ.
 READ_REASONS = frozenset({
     "scored", "markers", "label", "roster", "voted", "from_instrument",
-    "fitted_no_markers", "printed"})
+    "fitted_no_markers", "printed", "no_signature_read"})
 CARRIED_REASONS = frozenset({
     "carried", "clef_from_other_systems", "key_from_other_systems",
     "key_from_document_majority", "key_from_part", "carry"})

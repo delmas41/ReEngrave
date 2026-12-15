@@ -256,6 +256,105 @@ def _in_fixed_order(marks, space: float, clef):
 ORDER_TOL_STEPS = 0.6
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.556 round 2 -- RULE A: a key signature is the signs next to the clef, on the staff's own lines
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Flag `OMR_KEY_OWN_SIGNS` (default OFF; "1"/"true"/"yes"/"on" enables). STAGED ADJUDICATE; reads rows already on the record.
+#
+# CAUSE (benchmarks/no-key-signature-2556-2026-12/FINDINGS.md): `_marker_run` counted any accidental-shaped box of the first bar, up to 14.5 spaces
+# in, as slot 1 of the signature, so a horn, trumpet or timpani staff that prints NO signature was decided one sharp or one flat from the accidental
+# before its first note (27 of 40 wrong keys on Mahler 5, Tchaikovsky 4 and Brahms 1), or from a NEIGHBOUR staff's ink inside the padded cell (5).
+#
+# THE RULE, as a musician reads it: a key signature stands directly after the clef, on the staff's own lines, in the fixed order, before any note.
+# A sign that stands against a notehead belongs to the note; a sign on another staff's ink belongs to that staff; nothing but the clef stands
+# before the key. So a marker is NOT this staff's key sign when it (a) lies outside the staff's own height by more than a ledger's reach, (b)
+# stands left of the clef's right edge, or (c) the first sign of the run does not start next to the clef (`key_signature_locator`'s measured
+# 2.0 spaces: *"a key signature is printed hard against its clef"*; the 85 real one-sharp / one-flat signatures on Mahler, Brahms and Litolff stand
+# 0.21-1.64 spaces from it, the wrong ones 2.9 and up). (c) is a NARROWING and carries the number; (a) and (b) are the convention. The by-place
+# reader's `no_order_fits` is recorded, NOT used alone: 15 of the 85 real signatures carry it too (a crushed Litolff run), so as the only reason it
+# would refuse real keys.
+#
+# NEVER: a marker whose step was not measured is not judged by (a); no clef box found = (b) and (c) are not judged (rule 8: cannot tell, unchanged);
+# a real signature (first sign within 2.0 spaces of the clef) is never touched; no key is taken from the part, a sister staff or another system here.
+# When the run is refused the staff is read as a staff with no marker: the fitters speak, then `_no_signature_read` decides 0 where the header ink
+# next to the clef was READ and holds no sign, else the staff abstains `own_signs_refused` with the refused key as its candidate.
+OWN_SIGNS_ENV = "OMR_KEY_OWN_SIGNS"
+#: how far outside the five lines a sign's centre may stand and still be this staff's: three ledger lines
+LEDGER_REACH_SPACES = 3.0
+#: how far right of the clef's edge the first sign of a key may start (`key_signature_locator.max_start_after_clef_spaces`)
+KEY_FIRST_SLOT_MAX_GAP_SPACES = 2.0
+#: a clef box and a sign box may overlap by this much (spaces) without the sign standing "left of the clef"
+BEFORE_CLEF_TOLERANCE_SPACES = 0.3
+
+
+def own_signs_enabled() -> bool:
+    return os.environ.get(OWN_SIGNS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def clef_right_x(boxes, marks, space: float):
+    """The canonical x of the right edge of THIS staff's system-start clef, from its `Q.GLYPH_BOX` rows of the first cell, or None.
+
+    The own staff's centre is derived from the markers' own measurements (`y_center` and `step` in the cell's frame); a clef box whose centre is not
+    within 2.5 spaces of it belongs to a neighbour staff (the padded cell reaches it) and is not this staff's."""
+    if space <= 0:
+        return None
+    centres = []
+    for m in marks:
+        d = m.detail or {}
+        if d.get("step") is not None and d.get("y_center") is not None:
+            centres.append(float(d["y_center"]) - float(d["step"]) * space / 2.0 + 2.0 * space)
+    if not centres:
+        return None
+    centre = sum(centres) / len(centres)
+    best = None
+    for row in boxes or ():
+        v = getattr(row, "value", None)
+        if str(getattr(row, "frame", "")) != "cell:0" or not isinstance(v, (list, tuple)) or len(v) != 5:
+            continue
+        name, x, y, w, h = v
+        if not str(name).startswith("clef"):
+            continue
+        if abs(float(y) + float(h) / 2.0 - centre) > 2.5 * space:
+            continue
+        if best is None or float(x) < best[0]:
+            best = (float(x), float(x) + float(w))
+    return best[1] if best else None
+
+
+def own_sign_split(marks, space: float, clef_right):
+    """`(kept, refused)`: `refused` is `[(mark, why)]`. PURE. See the block comment above for the rule and its nevers."""
+    kept, refused = [], []
+    for m in marks:
+        d = m.detail or {}
+        st = d.get("step")
+        if st is not None and max(0.0, -float(st), float(st) - 8.0) / 2.0 > LEDGER_REACH_SPACES:
+            refused.append((m, "outside_own_height"))
+            continue
+        if clef_right is not None and space > 0 \
+                and (float(d.get("x") or 0.0) - clef_right) / space < -BEFORE_CLEF_TOLERANCE_SPACES:
+            refused.append((m, "before_the_clef"))
+            continue
+        kept.append(m)
+    if clef_right is not None and space > 0 and kept:
+        first = min(float(m.detail.get("x") or 0.0) for m in kept)
+        if (first - clef_right) / space > KEY_FIRST_SLOT_MAX_GAP_SPACES:
+            refused += [(m, "not_next_to_clef") for m in kept]
+            kept = []
+    return kept, refused
+
+
+def own_sign_marks(ev: Evidence, subject, marks, space: float = 0.0):
+    """`(kept marks, refused [(mark, why)])` for one staff's markers under Rule A; flag off -> `(marks, [])`."""
+    if not own_signs_enabled() or not marks:
+        return tuple(marks), []
+    sub = subject if subject is not None else ev.subject
+    space = space if space and space > 0 else _cell0_space(ev, subject)
+    boxes = ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=sub)
+    kept, refused = own_sign_split(marks, space, clef_right_x(boxes, marks, space))
+    return tuple(kept), refused
+
+
 def marker_run_members(marks, space: float, clef=None):
     """The `Q.KEYSIG_MARKER` rows the key reader COUNTED as its signature.
 
@@ -440,7 +539,13 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     marks = tuple(m for m in ev.rows(Q.KEYSIG_MARKER, subject=subject)
                  if not _keysig_marker_glyph_refused(ev, subject, m))
     space0 = _cell0_space(ev, subject)
+    # ROADMAP 2.556 (flag `OMR_KEY_OWN_SIGNS`): the signs that are not this staff's key (another staff's ink, left of the clef, not next to it)
+    marks, own_refused = own_sign_marks(ev, subject, marks, space0)
+    own_note = {"own_signs_refused": [
+        {"x": (m.detail or {}).get("x"), "step": (m.detail or {}).get("step"), "kind": str(m.value), "why": why}
+        for m, why in own_refused]} if own_refused else {}
     fifths, reason, detail = _marker_run(marks, space0, clef.value)
+    detail = dict(detail, **own_note)
 
     # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default ON): the signs the detector boxed, read by WHERE they stand -- the first is the
     # key's first sign, a later one is the k-th where it stands k-1 slots right at the k-th sign's step, and the last one names the count
@@ -540,6 +645,7 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     if reason != "no_markers":
         # An incoherent run is a refusal with its evidence named, not a gap.
         return Ruling.abstain(reason, **detail)
+    own_slots_refused = bool(own_note) and not marks
 
     # ── no markers at all: the FITTERS speak alone, exactly as before ───────
     # ⚠️⚠️ THIS BRANCH IS WHY THE MARKER RULE IS SURVIVABLE ON A SCAN. Litolff
@@ -571,6 +677,17 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     # table is UNKNOWN. Neither branch below may speak: `no_run` and
     # `no_evidence` describe a fit that ran, and `run_fits_no_slot_table` is a
     # contradiction implicating the clef (rule 8).
+    if own_slots_refused:
+        # ROADMAP 2.556 (flag `OMR_KEY_OWN_SIGNS`): every sign the detector boxed was refused as not this staff's key. "No signature" is an answer
+        # where the header ink next to the clef was READ and holds no sign (the system key object's window, measured against this staff's clef:
+        # `own_slots` 0 and no piece read); where it could not be read the staff abstains and names the refused key as its candidate.
+        ko = _key_header_ink.key_object_of(ev.rows(Q.CLAIMED_AREA, subject=subject))
+        if ko and ko.get("own_slots") == 0 and not ko.get("read_pieces") \
+                and str(ko.get("clef_measured")) == str(clef.value):
+            return Ruling(value=0, reason="no_signature_read", used=(clef.id,),
+                          detail=dict(own_note, key_object_own_slots=0, key_object_system_count=ko.get("system_count")))
+        return Ruling.abstain("own_signs_refused", **own_note, **_marker_ink(ev, subject))
+
     unknown = _unknown_fit_candidates(ev, fits, subject=subject)
     if str(clef.value) in unknown:
         return Ruling.abstain("keysig_fit_unknown", clef=str(clef.value),
@@ -1574,7 +1691,9 @@ def adjudicate_system_key(ev: Evidence) -> Ruling:
              "mixed_marker_kinds",
              "natural_markers", "too_many_markers", "no_cell_scale",
              "disagrees_with_system", "disagrees_with_document",
-             "disagrees_with_part", "no_evidence"),
+             "disagrees_with_part", "no_evidence",
+             # ROADMAP 2.556 (flag OMR_KEY_OWN_SIGNS)
+             "no_signature_read", "own_signs_refused"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_key_signature(ev: Evidence) -> Ruling:
