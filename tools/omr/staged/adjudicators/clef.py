@@ -788,9 +788,9 @@ def _worst_case_margin(candidates: Dict[str, List[Term]],
     scope=Kind.STAFF,
     wants=(Q.CLEF_GLYPH, Q.CLEF_POSITION, Q.CLEF_SEED,
            Q.NOTEHEAD_STAFF_POSITION, Q.INSTRUMENT, Q.KEYSIG_CLEF_FIT,
-           Q.CLAIMED_AREA),       # ROADMAP 2.324: the page-wide pass's header reads
+           Q.CLAIMED_AREA, Q.SLOT_INDEX),   # ROADMAP 2.547: a part's name, to CONTRADICT a clef (flag OMR_THREE_READERS_OF_THE_PART)       # ROADMAP 2.324: the page-wide pass's header reads
     reasons=("scored", "no_candidates", "margin_below_floor",
-             "all_candidates_excluded", CLEF_UNSEEN_REASON),
+             "all_candidates_excluded", CLEF_UNSEEN_REASON, "clef_outside_its_instrument"),
     mode=Mode.COMPETITIVE,
     margin_floor=MARGIN_FLOOR,
     # ⚠️ A QUALITY hold-out, NOT a circularity one, and kept separate on
@@ -975,6 +975,14 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
         # staff's clef did NOT let vote, not only the ones that mattered to
         # the final margin.
         detail[OFF_STAFF_REASON] = discounted
+    # ⚠️ ROADMAP 2.547 / 2.548 (`OMR_THREE_READERS_OF_THE_PART`, OFF): a clef read OUTSIDE the clefs its instrument prints at the start of a line
+    # does not stand. The instrument (the staff's printed name, or the name of the part it continues where that part rests on a printed name or a
+    # lineup carried from one) may CONTRADICT the reading: the staff is held out with both candidates, written unread. It never SUPPLIES a clef
+    # (the weak instrument term above is unchanged), never works through a part decided by count or position, and never touches a human's reading.
+    # A clef that changes inside a line is a different row and is not asked here: this is the clef a line STARTS with.
+    held = _held_by_instrument(ev, top_name, candidates, cands)
+    if held is not None:
+        return held
     if clef_unseen_guess_on() and rests_on_priors_only(candidates.get(top_name, ())):
         # ROADMAP 2.481: same value, margin and candidates; only how sure it is said to be changes. The word is spelled
         # here (== CLEF_UNSEEN_REASON, pinned by its test) so `brakes`' vocabulary check can read every reason statically.
@@ -983,3 +991,21 @@ def adjudicate_clef(ev: Evidence) -> Ruling:
                       candidates=cands, detail=detail)
     return Ruling(value=top_name, reason="scored", margin=margin, used=used,
                   candidates=cands, detail=detail)
+
+
+def _held_by_instrument(ev: Evidence, top_name: str, candidates: Dict[str, List[Term]], cands: Sequence[Candidate]) -> Optional[Ruling]:
+    """ROADMAP 2.547: see the call. None = the reading stands (flag off, no instrument to ask, a set that holds the clef, a human's reading)."""
+    from .. import staff_family as SF
+    if not SF.three_readers_enabled():
+        return None
+    if any(t.name.startswith("human") or "human" in t.name for t in candidates.get(top_name, ())):
+        return None
+    got = SF.instrument_for_clef(ev, ev.subject)
+    allowed = SF.clef_set_of(got.get("name"))
+    if not allowed or top_name in allowed:
+        return None
+    keep = list(cands)
+    have = {c.value for c in keep}
+    keep += [Candidate(value=n, support=0.0) for n in allowed if n not in have]
+    return Ruling.narrow(keep, "clef_outside_its_instrument", instrument=got["name"], instrument_from=got["source"],
+                         slot_reason=got["slot_reason"], read_clef=top_name, clefs_it_prints=list(allowed))

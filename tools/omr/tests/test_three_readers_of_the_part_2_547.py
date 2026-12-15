@@ -202,3 +202,52 @@ def test_name_part_control_a_part_by_family_block_gets_no_name(on):
     fb = next(v for (q, _k), v in sorted(log._v.items()) if q == Q.INSTRUMENT and v.outcome is not Outcome.DECIDED
               and getattr(log.verdict(Q.SLOT_INDEX, v.subject), "reason", None) == "family_block")
     assert C.name_part(log, fb.subject, fb) == []
+
+
+# ---------------- the clef: an instrument may CONTRADICT a read clef, never supply one (2.547 / 2.548), REAL rows ----------------
+from tools.omr.staged.adjudicators import clef as CL
+from tools.omr.staged.adjudicate import Candidate, Term
+
+
+def _held(doc, staff, clef, terms=None):
+    ev = _Ev(Subject.from_key(staff), doc)
+    terms = terms if terms is not None else [Term("clef_column", 4.5, ("obs:1",))]
+    return CL._held_by_instrument(ev, clef, {clef: terms}, [Candidate(value=clef, support=4.5)])
+
+
+def test_real_mozart_viola_read_bass_is_held_out_with_its_candidates(on):
+    """Mozart p0/1/7: the viola slot (named on p0, this system `full_lineup`), read BASS on an alto clef (2.548: wrong on the print)."""
+    r = _held(FX["mozart"], "staff/0/1/7", "bass")
+    assert r is not None and r.reason == "clef_outside_its_instrument" and r.value is None
+    assert {c.value for c in r.candidates} == {"bass", "alto", "treble"}
+    assert r.detail["instrument"] == "Viola" and r.detail["instrument_from"] == "lineup"
+
+
+def test_flag_off_the_reading_stands(monkeypatch):
+    monkeypatch.delenv(SF.THREE_READERS_ENV, raising=False)
+    assert _held(FX["mozart"], "staff/0/1/7", "bass") is None
+
+
+def test_control_the_same_staff_read_alto_stands(on):
+    assert _held(FX["mozart"], "staff/0/1/7", "alto") is None
+
+
+def test_control_a_clef_in_the_set_stands_even_if_unusual(on):
+    assert _held(FX["mozart"], "staff/0/1/7", "treble") is None      # a viola may print treble
+
+
+def test_control_a_human_reading_stands(on):
+    assert _held(FX["mozart"], "staff/0/1/7", "bass", [Term("human_clef_position", 5.0, ("obs:h",))]) is None
+
+
+def test_control_a_part_decided_by_family_block_never_holds_a_clef(on):
+    """Tchaikovsky 137/0/2: a viola slot placed by `family_block`, decided bass on an alto clef (2.548: wrong, count/position part): not asked."""
+    doc = FX["tchaikovsky"]
+    ev = _Ev(Subject.from_key("staff/137/0/2"), doc)
+    assert ev.verdict(Q.SLOT_INDEX, subject=ev.subject).reason == "family_block"
+    assert _held(doc, "staff/137/0/2", "bass") is None
+
+
+def test_the_tuning_table_is_the_instruments_set():
+    assert SF.clef_set_of("Cello") == ("bass", "tenor", "treble") and SF.clef_set_of("Bassoon") == ("bass", "tenor")
+    assert SF.clef_set_of("Percussion") is None
