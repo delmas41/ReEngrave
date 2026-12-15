@@ -6055,8 +6055,99 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
                 cell.directions.append(
                     (float(x) if x is not None else 0.0, "dynamics", str(text)))
             cell.directions.sort()
+    _relocate_dynamics_to_their_notes(rec, runs)
     _place_direction_words(rec, runs)
     _place_markings(rec, runs)
+
+
+#: ROADMAP 2.550 (flag `OMR_DYNAMIC_AT_ITS_NOTE`): what the last relocation did, by outcome (the lane's measure reads it; nothing else does).
+DYNAMIC_RELOCATION_COUNTS: Dict[str, int] = {}
+#: ROADMAP 2.550: cell key -> the dynamic words taken out of that bar by the relocation; `_place_markings` drops them from a marking that listed them.
+DYNAMIC_MOVED_OUT: Dict[str, List[str]] = {}
+#: ROADMAP 2.550: a dynamic read in ONE piece (no barline cut it) and anchored in another bar is NOT moved -- measured on Sean's Brahms p1 (flag on, the one-piece moves included): 3 right, 2 of his answered
+#: bars went right -> wrong, each a mark that was ALREADY wrong and moved to a bar he had right (a `p` printed between two staves that is the lower staff's, read here as this staff's; the first half of a `pp`
+#: read as an `f`). The 6-of-10 right moves on the print are not told apart from those by anything the record holds. False = the mark stays in the bar that read it.
+MOVE_ONE_PIECE_DYNAMICS = False
+
+
+def _relocate_dynamics_to_their_notes(rec: Record, runs: Dict[str, StaffRun]) -> None:
+    """ROADMAP 2.550 (flag `OMR_DYNAMIC_AT_ITS_NOTE`, default ON since 2026-12-15), STAGED EXPORT reading ADJUDICATE's `dynamic_anchor`.
+
+    A dynamic is ONE mark on the page and belongs to the note it stands at (Sean 2026-10-09: *"If it is on a note, it starts on the note. If it's between notes, it
+    impacts the next one coming up."*). `_place_directions` above writes each READ word in the bar its letters were CUT in -- the crop's bar, which is wrong for a
+    dynamic printed at the barline (its letters belong to the bar before, or are halved between two crops: `pp` written `p` here and `p` there). `Q.DYNAMIC_ANCHOR`
+    (staff scope, read across the cells of the system) has already joined such letters into one mark and found its note; here the mark's words are taken out of the
+    bars that spelled them and ONE entry is put in the note's bar.
+
+    NEVER: a mark that is not spelled, or has no note after it; a guess (blue) is not touched; a word that `Q.MARKING` pairs with a word of its bar (`più f`) stays
+    with its word; a mark whose bar holds no note or rest read stays where it was read (cannot tell where it falls); an entry the bar does not hold is not invented;
+    a mark is never put on another staff (the anchor is this staff's own note)."""
+    from .adjudicators import text as _text
+    if not _text.dynamic_at_its_note_enabled():
+        return
+    counts = DYNAMIC_RELOCATION_COUNTS
+    counts.clear()
+    DYNAMIC_MOVED_OUT.clear()
+
+    def bump(k: str) -> None:
+        counts[k] = counts.get(k, 0) + 1
+
+    for key, run in runs.items():
+        marks = rec.value(Q.DYNAMIC_ANCHOR, f"staff/{run.page}/{run.system}/{run.staff}")
+        if not isinstance(marks, list):
+            continue
+        for m in marks:
+            sources = m.get("sources") or []
+            text = m.get("text")
+            if not (m.get("spelled") and text and sources):
+                continue
+            dest = m.get("anchor_cell")
+            if m.get("anchor") is None or dest is None or int(dest) >= run.n_measures:
+                bump("no_note_after_it")
+                continue
+            src_cells = {int(s["cell"]) for s in sources}
+            joined = len(sources) > 1
+            if not joined and src_cells == {int(dest)}:
+                bump("already_in_its_notes_bar")
+                continue
+            if not joined and not MOVE_ONE_PIECE_DYNAMICS:
+                bump("one_piece_left_where_read")
+                continue
+            if not joined and not m.get("own_bar_has_notes"):
+                bump("left_bar_with_no_note_read")
+                continue
+            # a dynamic the OCR read INSIDE one word (`p cresc.`, `sempre p`) is that word's reading and stays with it; a dynamic only printed beside a word (`cresc. ... f`,
+            # `più f`) moves, and the marking it leaves keeps its word (`_place_markings` reads `DYNAMIC_MOVED_OUT`)
+            paired = False
+            for c in src_cells:
+                mk = ((rec.verdict(Q.MARKING, f"cell/{run.page}/{run.system}/{run.staff}/{c}") or {}).get("detail") or {}).get("markings") or []
+                if any(x.get("reason") == "read_together" and (text in (x.get("dynamics") or ()) or text in (x.get("absorbs_dynamics") or ())) for x in mk):
+                    paired = True
+            if paired:
+                bump("left_inside_a_word_the_text_reader_read")
+                continue
+            picks = []
+            for sc in sources:
+                cell = run.cells.get(int(sc["cell"]))
+                at = None
+                if cell is not None:
+                    for i, (x, kind, t) in enumerate(cell.directions):
+                        if kind == "dynamics" and t == sc.get("text") and (sc.get("x_page") is None or abs(float(x) - float(sc["x_page"])) <= 1.0):
+                            at = i
+                            break
+                if at is None:
+                    break
+                picks.append((cell, at))
+            if len(picks) != len(sources):
+                bump("source_not_written_so_not_moved")
+                continue
+            for cell, at in sorted(picks, key=lambda ca: -ca[1]):
+                gone = cell.directions.pop(at)
+                DYNAMIC_MOVED_OUT.setdefault(f"cell/{cell.page}/{cell.system}/{cell.staff}/{cell.index}", []).append(gone[2])
+            cell = run.cells.setdefault(int(dest), Cell(run.page, run.system, run.staff, int(dest)))
+            cell.directions.append((float(m["x0"]), "dynamics", str(text)))
+            cell.directions.sort()
+            bump("joined_across_a_barline" if joined else "moved_to_its_notes_bar")
 
 
 def _dynamic_guess(rec: Record, v: Dict[str, Any], words: Any
@@ -6249,6 +6340,10 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
             if not markings or cell is None:
                 continue
             entries = list(cell.directions)
+            gone = list(DYNAMIC_MOVED_OUT.get(f"cell/{run.page}/{run.system}/{run.staff}/{cell_index}", ()))
+            # ROADMAP 2.550 (flag OMR_DYNAMIC_AT_ITS_NOTE): `p cresc. f` read as ONE word lists its trailing `f` with this bar; when the page's own mark for that `f` stands at a note
+            # of the NEXT bar and is written there, the copy in this bar's marking is a double (Litolff p2 Timpani, bar 18) and goes
+            twins = _dynamics_written_at_their_notes(rec, run, cell_index) if dynamic_at_its_note_on() else []
             for m in markings:
                 word_text = m.get("text") if m.get("reason") == "read_together" \
                     else m.get("word")
@@ -6262,11 +6357,48 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
                                  if kind == "dynamics" and text == dyn), None)
                     if d_at is not None:
                         x = min(x, entries.pop(d_at)[0])
+                dyns = list(m.get("dynamics") or ())
+                for t in list(gone):
+                    if t in dyns:       # ROADMAP 2.550: this bar's dynamic now stands at its note in another bar; the word stays here
+                        dyns.remove(t)
+                        gone.remove(t)
+                for t in twins:
+                    if t in dyns[1:] and m.get("reason") == "read_together":
+                        dyns.remove(t)
+                        DYNAMIC_RELOCATION_COUNTS["marking_copy_of_a_dynamic_written_at_its_note_dropped"] = \
+                            DYNAMIC_RELOCATION_COUNTS.get("marking_copy_of_a_dynamic_written_at_its_note_dropped", 0) + 1
+                if not dyns and m.get("dynamics"):
+                    entries.append((x, "words", str(m.get("word"))))
+                    continue
                 entries.append((x, "marking", json.dumps(
-                    {"word": m.get("word"), "dynamics": list(m.get("dynamics") or ()),
+                    {"word": m.get("word"), "dynamics": dyns,
                      "word_first": bool(m.get("word_first", True))},
                     sort_keys=True, ensure_ascii=False)))
             cell.directions[:] = sorted(entries)
+
+
+def dynamic_at_its_note_on() -> bool:
+    from .adjudicators import text as _text
+    return _text.dynamic_at_its_note_enabled()
+
+
+def _dynamics_written_at_their_notes(rec: Record, run: StaffRun, cell_index: int) -> List[str]:
+    """ROADMAP 2.550: the words of this staff's page-wide dynamic marks that stand at a note of the bar AFTER `cell_index` (read in this bar or the next) and are written
+    there -- the dynamics a marking of this bar must not carry a second time."""
+    marks = rec.value(Q.DYNAMIC_ANCHOR, f"staff/{run.page}/{run.system}/{run.staff}")
+    out: List[str] = []
+    if not isinstance(marks, list):
+        return out
+    for a in marks:
+        t, dest = a.get("text"), a.get("anchor_cell")
+        if not (a.get("spelled") and t and dest is not None and int(dest) == cell_index + 1):
+            continue
+        if int(a.get("detected_in_cell", -9)) not in (cell_index, cell_index + 1):
+            continue
+        at = run.cells.get(int(dest))
+        if at is not None and any(k == "dynamics" and tt == t for _x, k, tt in at.directions):
+            out.append(str(t))
+    return out
 
 
 def _marking_direction_xml(payload: str, indent: str) -> str:

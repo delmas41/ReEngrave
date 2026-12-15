@@ -152,6 +152,10 @@ class _Rec:
     def verdict(self, quantity, sub):
         return self._v.get((quantity, sub))
 
+    def value(self, quantity, sub):
+        # ROADMAP 2.550 (default ON): `_relocate_dynamics_to_their_notes` also reads the staff's `dynamic_anchor`; this record holds none.
+        return None
+
 
 def _run_with(directions, markings):
     from tools.omr.staged import export as SX
