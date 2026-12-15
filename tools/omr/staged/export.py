@@ -1320,6 +1320,8 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         _attach_unplaced(rec, runs, fates)
     if wind_notes_together_are_voices_enabled():
         _decide_wind_voice_bars(rec, runs, divisi_out)       # ROADMAP 2.519: AFTER `_attach_unplaced` (a refused glyph stops the voices being placed in time)
+    if tied_notes_one_voice_enabled():
+        _tied_notes_take_their_voice(rec, runs, divisi_out)      # ROADMAP 2.544: after the voices are settled, before the arcs are paired
     rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates)     # ROADMAP 2.333: files nothing while the flag is off
     rec.__dict__["_place_refused"] = _RBR.refused_fates(fates)     # ROADMAP 2.464: the boxes placement did not write, for the red-bar reasons (read only)
     # ⚠️ AN EQUALITY, and it is not decoration: it is the only thing that
@@ -2973,6 +2975,140 @@ def _untag(cell: Cell, stats: Dict[str, int], word: str) -> bool:
     return True
 
 
+#: ROADMAP 2.544 (default OFF; "1"/"true"/"yes"/"on" turns it on): two tied notes are one voice -- a note tied into (or from) the lower voice of a
+#: two-voice bar is written in that voice in its own one-voice bar too.
+TIED_NOTES_ONE_VOICE_ENV = "OMR_TIED_NOTES_ONE_VOICE"
+#: `_voice_split`'s `why` for a bar parted by 2.544
+TIED_VOICE_WHY = "tied_note_keeps_its_voice"
+
+
+def tied_notes_one_voice_enabled() -> bool:
+    """ROADMAP 2.544 (`OMR_TIED_NOTES_ONE_VOICE`, default OFF). THE RULE, as a musician would say it: a tie joins two notes of ONE voice. Where a
+    bar is written as one voice and a note (or a chord on one stem) in it is tied across the barline to the same pitch in the LOWER voice of the
+    next or previous bar, that note is written in the lower voice in its own bar too; everything else in the bar stays in the upper voice, placed
+    in time (`_place_voices_in_time`: a stretch the lower voice does not print is carried with `<forward>`). OURS (the manager's premise for the
+    general case, put to Sean): a tie never changes voice. NEVERS: never a note whose stem was READ up moved to the lower voice; never a chord split
+    (the whole event moves or nothing does); never a tie between two pitches or a tie the record does not hold (only the ties the file writes
+    are read); never a bar that adds up today made not to add up, never a bar whose voices cannot be placed in time (left as today, counted);
+    never a note one of whose ties leads into another voice than the one it is moved to."""
+    return os.environ.get(TIED_NOTES_ONE_VOICE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _tied_notes_take_their_voice(rec: Record, runs: Dict[str, "StaffRun"], stats: Dict[str, int]) -> None:
+    """ROADMAP 2.544 (`OMR_TIED_NOTES_ONE_VOICE`, default OFF; see `tied_notes_one_voice_enabled` for the rule and its nevers). Marks the heads
+    of each moved event `tie_voice = 2`; `_voice_split` and `_voice_of_notehead` then part that bar (`TIED_VOICE_WHY`). Repeated until nothing
+    moves, so a note held through several one-voice bars into a two-voice bar moves bar by bar. Counted under `tied_voice_*`."""
+    def count(word: str, n: int = 1) -> None:
+        stats["tied_voice_" + word] = stats.get("tied_voice_" + word, 0) + n
+
+    ties = (_arc_reading(rec)["ties"] or {}).get("pairs") or {}
+    if not ties:
+        return
+    divs = _divisions([list(runs.values())])
+    where: Dict[str, Tuple["StaffRun", int, Dict[str, Any]]] = {}
+    for run in runs.values():
+        for idx, cell in run.cells.items():
+            for d in cell.detections:
+                if d.get("glyph") and d.get("category") == "notehead" and not d.get("unison_twin"):
+                    where.setdefault(str(d["glyph"]), (run, idx, d))
+    partners: Dict[str, List[str]] = {}
+    for (a_, b_) in ties:
+        if a_ in where and b_ in where:
+            partners.setdefault(a_, []).append(b_)
+            partners.setdefault(b_, []).append(a_)
+    meters: Dict[Tuple[str, int], Any] = {}
+    for run in runs.values():
+        in_force = None
+        for idx in range(run.n_measures):
+            m = _meter_dict(meter_at(run.meter, idx))
+            if m is not None:
+                in_force = m
+            meters[(run.key, idx)] = in_force
+    refused: Set[Tuple[str, int, int]] = set()
+    for _round in range(8):
+        vm = _voice_of_notehead(rec, list(runs.values()))
+        moves: Dict[Tuple[str, int], List[Dict[str, Any]]] = {}
+        run_of: Dict[str, "StaffRun"] = {}
+        for g, (run, idx, det) in where.items():
+            if (vm.get(id(det), 0) or 1) != 1 or det.get("tie_voice"):
+                continue
+            cell = run.cells[idx]
+            if any(vm.get(id(d), 0) for d in cell.detections):
+                continue                                  # its bar is already two voices: not this rule's (counted by the export as before)
+            for o in partners.get(g, ()):
+                orun, oidx, odet = where[o]
+                if orun is not run or abs(oidx - idx) != 1 or odet.get("pitch") != det.get("pitch"):
+                    continue
+                if (vm.get(id(odet), 0) or 1) == 2:
+                    moves.setdefault((run.key, idx), []).append(det)
+                    run_of[run.key] = run
+        moved_any = False
+        for (rkey, idx), dets in moves.items():
+            run = run_of[rkey]
+            cell = run.cells[idx]
+            events = _events(cell)
+            chosen = []
+            for ev in events:
+                hs = ev.get("noteheads") or ()
+                if ev.get("kind") == "chord" and any(h is d for h in hs for d in dets) and not any(e is ev for e in chosen):
+                    chosen.append(ev)
+            ok = []
+            for ev in chosen:
+                hs = list(ev.get("noteheads") or ())
+                if any(h.get("stem_direction_read") == "up" for h in hs):
+                    count("left_stem_read_up")
+                    continue
+                bad = False
+                for h in hs:          # every tie of every head of the event leads into the lower voice, or stays in this bar
+                    for o in partners.get(str(h.get("glyph")), ()):
+                        orun, oidx, odet = where[o]
+                        if (orun is run and oidx == idx) or odet.get("pitch") != h.get("pitch"):
+                            continue
+                        if (vm.get(id(odet), 0) or 1) != 2 and not any(odet is x for e in chosen for x in (e.get("noteheads") or ())):
+                            if not (orun is run and abs(oidx - idx) == 1 and not any(vm.get(id(d), 0) for d in orun.cells[oidx].detections)):
+                                bad = True
+                if bad:
+                    count("left_a_tie_leads_elsewhere")
+                    continue
+                ok.append(ev)
+            if not ok:
+                continue
+            key = (rkey, idx, len(ok))
+            if key in refused:
+                continue
+            meter = meters.get((rkey, idx))
+            if meter is None:
+                count("left_no_meter")
+                refused.add(key)
+                continue
+            before = _bar_holds_out(events, _voice_split(rec, run, idx, events, []), divs, meter)
+            for ev in ok:
+                for h in ev.get("noteheads") or ():
+                    h["tie_voice"] = 2
+            ev2 = _events(cell)
+            streams = _voice_split(rec, run, idx, ev2, [])
+            family = run_unison_family(run)
+            _pc: Dict[str, int] = collections.Counter()
+            placed = (_place_voices_in_time(streams, meter, divs, cell.unplaced, _pc, family=family)
+                      if streams is not None else None)
+            if placed is None:
+                for k_ in _pc:
+                    count("not_placed_" + k_)
+            after = _bar_holds_out(ev2, placed, divs, meter) if placed is not None else {"why": "not_placed"}
+            if placed is None or (after is not None and before is None):
+                for ev in ok:
+                    for h in ev.get("noteheads") or ():
+                        h.pop("tie_voice", None)
+                count("left_voices_not_placeable_in_time" if placed is None else "left_bar_would_stop_adding_up")
+                refused.add(key)
+                continue
+            count("bar_parted")
+            count("events_moved", len(ok))
+            moved_any = True
+        if not moved_any:
+            break
+
+
 DECIDED_VOICES_STAND_ENV = "OMR_DECIDED_VOICES_STAND"
 
 
@@ -3828,6 +3964,15 @@ def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
             # one onset, opposite decided stems) is numbered by the SAME split
             # `_voice_split` writes, or a slur would be paired across streams
             # the file keeps apart.
+            if any(d.get("tie_voice") for d in cell.detections):
+                # ROADMAP 2.544: the bar `_tied_notes_take_their_voice` parted, numbered by the split the writer writes
+                streams = _voice_split(rec, run, cell_index, _events(cell))
+                if streams is not None:
+                    for number, st in enumerate(streams, start=1):
+                        for ev in st:
+                            for det in ev.get("noteheads") or ():
+                                out[id(det)] = number
+                    continue
             if wind_notes_together_are_voices_enabled() and any(d.get("wind_split") for d in cell.detections):
                 evs = _events(cell)
                 streams = _voice_split(rec, run, cell_index, evs)
@@ -7272,7 +7417,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     rec, run, i, events, split[0], judged, counters, divisions)
                 if _own_streams is not split[0]:
                     split = (_own_streams, [] if split[0] is None else split[1])
-                if (one_chord.stems_apart_enabled() or (wind_notes_together_are_voices_enabled() and _wind_voice_bar_tagged(events))) and split[0] is not None:
+                if (one_chord.stems_apart_enabled() or (wind_notes_together_are_voices_enabled() and _wind_voice_bar_tagged(events))
+                        or _tied_voice_marked(events)) and split[0] is not None:
                     _placed = _two_stems_streams(split[0], judged, divisions, cell_here.unplaced if cell_here else (), counters,
                                                family=staff_unison_family(
                                                    next((r.name for r in part if r.name), None)))     # the part's name, as `<part-name>` takes it
@@ -7835,6 +7981,13 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     each head or the pair does not exist.
     """
     why = [] if why is None else why
+    if _tied_voice_marked(events):
+        # ROADMAP 2.544 (`OMR_TIED_NOTES_ONE_VOICE`): the events whose heads `_tied_notes_take_their_voice` marked go to the lower voice
+        del why[:]
+        why.append(TIED_VOICE_WHY)
+        lower = [e for e in events if e.get("kind") == "chord" and any(h.get("tie_voice") == 2 for h in (e.get("noteheads") or ()))]
+        rests = [e for e in events if e.get("kind") == "rest"]
+        return [[e for e in events if not any(e is x for x in lower)], sorted(lower + rests, key=lambda e: float(e["x_position"]))]
     if wind_notes_together_are_voices_enabled() and _wind_voice_bar_tagged(events):
         by_wind = _wind_column_streams(events)           # ROADMAP 2.519
         if by_wind is not None:
@@ -7860,6 +8013,11 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     del why[:]                      # the recorded refusal(s) are superseded
     why.append(DIVISI_FROM_EXPORTER_STEMS)
     return streams
+
+
+def _tied_voice_marked(events: Sequence[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.544: a head of this bar was moved to the lower voice by `_tied_notes_take_their_voice` (only with its flag on)."""
+    return any(h.get("tie_voice") for e in events for h in (e.get("noteheads") or ()))
 
 
 def _stem_pair_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
