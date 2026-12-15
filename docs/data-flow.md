@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 153 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 31 gaps; 318 flag predicates; 29 record calls this map cannot resolve.
+Today: 153 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 319 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -294,21 +294,17 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by GATHER** (4): `gather.py:gather_far_head_ledger_positions`, `gather.py:gather_page_claims`, `page_arcs.py:rows_of`, `page_owner.py:_file_page_owners`
 - **read by ADJUDICATE** (10): `adjudicators/family_precision.py:_arc_ink_refusal`, `adjudicators/family_precision.py:_traced_tie`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_stack_reading` +2 more
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
-- **read by EXPORT** (5): `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_arc_plan`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`, `export.py:_record_tie_pairs`
+- **read by EXPORT** (5): `export.py:_arc_reading`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`, `export.py:_record_tie_pairs`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
 - **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.early_enabled()=ON`, `page_pass.ledger_enabled()=ON`
 - **old readers beside it** (declared; running derived): `arcs_system.py:gather_system_arcs` still runs, files only it: `system_arc`; `gather.py:gather_arc_claim` still runs; `adjudicate_arc_owner` still runs, files only it: `arc_owner`; `adjudicate_arc_kind` still runs, files only it: `arc_kind`; `adjudicate_tie_pair` still runs, files only it: `tie_pair`
-- **open gaps** (10):
+- **open gaps** (6):
   - OLD_FEEDS: old tie and slur reader `arcs_system.py:gather_system_arcs` still runs; what only the old path files (`system_arc`) is read by 3 later function(s)
   - OLD_FEEDS: old tie and slur reader `gather.py:gather_arc_claim` still runs by default (called from `page_pass.py:run_early`, `page_pass.py:run_page_pass`); what it files is only shared facts (`claimed_area`); it still claims ink as `arc`, which OWNS it (a later box mostly on it is refused)
   - OLD_FEEDS: old tie and slur reader `adjudicate_arc_owner` still runs; what only the old path files (`arc_owner`) is read by 4 later function(s)
   - OLD_FEEDS: old tie and slur reader `adjudicate_arc_kind` still runs; what only the old path files (`arc_kind`) is read by 3 later function(s)
-  - OLD_FEEDS: old tie and slur reader `adjudicate_tie_pair` still runs; what only the old path files (`tie_pair`) is read by 2 later function(s)
-  - DOUBLE_FED: `export.py:_decide_wind_voice_bars` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`) through the functions it calls
-  - DOUBLE_FED: `export.py:_page_arc_plan` meets the tie and slur from the old path (`arc_kind`) and from the new one (`page_arc_binding`) through the functions it calls
-  - DOUBLE_FED: `export.py:_page_bound_slurs` meets the tie and slur from the old path (`arc_kind`) and from the new one (`page_arc_binding`) through the functions it calls
-  - DOUBLE_FED: `export.py:_pair_arcs` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`) through the functions it calls
-  - DOUBLE_FED: `export.py:_place_arcs` meets the tie and slur from the old path (`arc_kind`, `arc_owner`) and from the new one (`page_arc_binding`) through the functions it calls
+  - OLD_FEEDS: old tie and slur reader `adjudicate_tie_pair` still runs; what only the old path files (`tie_pair`) is read by 3 later function(s)
+  - DOUBLE_FED: `export.py:_arc_reading` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`)
 
 ### Hairpin -- `--mark hairpin`
 
@@ -1614,7 +1610,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `page_arc_binding` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_page_arc_binding`
 - `page_arc_binding` read by EVALUATE: `rule settle_page_arc_by_sounding`
-- `page_arc_binding` read by EXPORT: `export.py:_page_arc_plan`
+- `page_arc_binding` read by EXPORT: `export.py:_arc_reading`
 - `page_arc_binding` belongs to: `--mark arc`
 
 ### `page_beam` (Q.PAGE_BEAM) -- ONLY-BEHIND-AN-OFF-FLAG
@@ -1971,7 +1967,7 @@ Which edition and movement this is; scanned or engraved.
 - `tie_pair` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_tie_pair`
 - `tie_pair` revised by: EVALUATE `settle_arc_by_sounding`
 - `tie_pair` read by EVALUATE: `consequences.py:settle_arc_by_sounding`
-- `tie_pair` read by EXPORT: `export.py:_record_tie_pairs`
+- `tie_pair` read by EXPORT: `export.py:_arc_reading`, `export.py:_record_tie_pairs`
 - `tie_pair` belongs to: `--mark arc`
 
 ### `tremolo_binding` (Q.TREMOLO_BINDING) -- LIVE
@@ -2117,15 +2113,11 @@ Every line is derived from the code. What the code cannot show (a rule that read
 - old tie and slur reader `gather.py:gather_arc_claim` still runs by default (called from `page_pass.py:run_early`, `page_pass.py:run_page_pass`); what it files is only shared facts (`claimed_area`); it still claims ink as `arc`, which OWNS it (a later box mostly on it is refused) -- at `gather.py:gather_arc_claim`
 - old tie and slur reader `adjudicate_arc_owner` still runs; what only the old path files (`arc_owner`) is read by 4 later function(s) -- at `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_stack_reading`, `export.py:_place_arcs`
 - old tie and slur reader `adjudicate_arc_kind` still runs; what only the old path files (`arc_kind`) is read by 3 later function(s) -- at `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`
-- old tie and slur reader `adjudicate_tie_pair` still runs; what only the old path files (`tie_pair`) is read by 2 later function(s) -- at `consequences.py:settle_arc_by_sounding`, `export.py:_record_tie_pairs`
+- old tie and slur reader `adjudicate_tie_pair` still runs; what only the old path files (`tie_pair`) is read by 3 later function(s) -- at `consequences.py:settle_arc_by_sounding`, `export.py:_arc_reading`, `export.py:_record_tie_pairs`
 
-### DOUBLE-FED CONSUMER: one function reads the same mark from the old reader and the new one (5)
+### DOUBLE-FED CONSUMER: one function reads the same mark from the old reader and the new one (1)
 
-- `export.py:_decide_wind_voice_bars` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`) through the functions it calls
-- `export.py:_page_arc_plan` meets the tie and slur from the old path (`arc_kind`) and from the new one (`page_arc_binding`) through the functions it calls
-- `export.py:_page_bound_slurs` meets the tie and slur from the old path (`arc_kind`) and from the new one (`page_arc_binding`) through the functions it calls
-- `export.py:_pair_arcs` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`) through the functions it calls
-- `export.py:_place_arcs` meets the tie and slur from the old path (`arc_kind`, `arc_owner`) and from the new one (`page_arc_binding`) through the functions it calls
+- `export.py:_arc_reading` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`)
 
 ### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (0)
 
