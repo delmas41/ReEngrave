@@ -14138,7 +14138,7 @@ def _gather_keysig_template(log: Log, sub: Subject, crop: Any) -> None:
     # ⚠️ ROADMAP 2.60: a reader that cannot import, or THROWS on a candidate,
     # abstains `READER_UNAVAILABLE` with the exception class.
     try:
-        from ..key_signature_template import read_key_signature
+        from ..key_signature_template import at_clef_enabled, read_key_signature
     except Exception as exc:                                  # noqa: BLE001
         log.abstain(sub, Q.KEYSIG_TEMPLATE_FIT, reader=READERS.TEMPLATE,
                     frame=FRAME_HEADER_WINDOW,
@@ -14147,7 +14147,8 @@ def _gather_keysig_template(log: Log, sub: Subject, crop: Any) -> None:
         return
     for candidate in _SLOT_TABLE_CLEFS:
         try:
-            read = read_key_signature(crop, candidate)
+            # ROADMAP 2.556 r5: the at-clef rule is STAGED-only; this is the one caller that may turn it on (flag read here, never in the reader).
+            read = read_key_signature(crop, candidate, at_clef=at_clef_enabled())
         except Exception as exc:                              # noqa: BLE001
             log.abstain(sub, Q.KEYSIG_TEMPLATE_FIT, reader=READERS.TEMPLATE,
                         frame=FRAME_HEADER_WINDOW,
