@@ -138,3 +138,15 @@ INK ONLY -- a sliver about a third of a space wide on the barline stroke, all fr
 twin: 0 of 12 are lost rests (stem or flag pieces 4, written noteheads carrying a rest class 4, staccato wedges 2,
 a whole rest that IS written 1, a blob 1); the funnel's "no twin" test overstates for this rule. Not looked at:
 `claimed_by:rest` 322, `too_narrow` 230, bracket 222, barline on rests 212, page claim 366.
+
+THE BARLINE SLIVERS BY SIZE (manager, from the Brahms funnel's `candidates.jsonl`, after Sean 2026-12-16: *"it makes
+me wonder how the Yolo reader is boxing them as note heads in the first place that seems like there's room to dial
+that in"*): the 2,464 detector boxes of class black notehead refused `claimed_by:barline` are 6.5-13 px wide
+(median 8) and 11-38 px tall; the 15,277 WRITTEN black-notehead detector boxes are 34-44 px wide (median 38.4). A
+width cut at 0.4 of a head removes 2,455 of 2,464 slivers and 0 of 15,277 written heads (at 0.5: 2,458 and 3). So
+they are separable at the detector's door by shape alone; today the barline claim removes the same boxes at
+ADJUDICATE, so the written file would not change. WHY THEY ARE DRAWN is not measured. OURS, a guess: a bar's
+picture is cut through the middle of its barline (2.565), leaving a few-pixel black strip at the picture's edge
+that looks like a notehead clipped by the crop; 2.565 saw false boxes on barlines fall 19 -> 6 when the cut was
+moved one space past the barline (and 4 of 181 right marks lost). Not known: why Brahms draws 25 times as many as
+Litolff; the confidence of real heads beside the slivers' (median 0.35, floor 0.25).
