@@ -2460,7 +2460,7 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
     subjects_classed=("arpeggiato",),
     reasons=_human_only_reasons(Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO)
     + ("in_a_key_signature_slot", "claimed_by:key_signature", "claimed_by:barline", "claimed_by:page_claim",
-       "quarter_rest_shaped_ink", "eighth_rest_shaped_ink"),
+       "quarter_rest_shaped_ink"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_arpeggiato_is_not_an_arpeggiato(ev: Evidence) -> Ruling:
@@ -2495,20 +2495,6 @@ def adjudicate_arpeggiato_is_not_an_arpeggiato(ev: Evidence) -> Ruling:
             if rest_row is not None:
                 rd = rest_row.detail or {}
                 return Ruling(value=True, reason="quarter_rest_shaped_ink", used=tuple(used) + (rest_row.id,),
-                              detail={**detail, "rest_ink": rest_row.subject.to_key(),
-                                      **{k: rd.get(k) for k in ("width_spaces", "height_spaces", "staff_step",
-                                                                "column_profile", "right_head")}})
-    # ROADMAP 2.585 (b) (OMR_REST_UNDER_A_WRONG_BOX, default OFF): an arpeggiato box on ink with an EIGHTH rest's shape (a bulb at the top, a
-    # stroke down to the right, 2.334's windows) is not an arpeggio either. NEVER the quarter shape's head-beside guard relaxed (a sharp
-    # beside its head passes the quarter windows).
-    if _ur.rest_under_a_wrong_box_enabled():
-        mine = ev.rows(Q.GLYPH_BOX)
-        bb = (mine[-1].detail or {}).get("bbox_page_px") if mine else None
-        if bb:
-            rest_row = _ur.eighth_rest_under_box(ev, bb)
-            if rest_row is not None:
-                rd = rest_row.detail or {}
-                return Ruling(value=True, reason=_ur.ARPEGGIO_ON_EIGHTH_REASON, used=tuple(used) + (rest_row.id,),
                               detail={**detail, "rest_ink": rest_row.subject.to_key(),
                                       **{k: rd.get(k) for k in ("width_spaces", "height_spaces", "staff_step",
                                                                 "column_profile", "right_head")}})
@@ -3012,12 +2998,10 @@ def _key_slot_refusal(ev: Evidence, detail: Dict[str, Any]
                    Q.GLYPH_BAND_DISTANCE, Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA),
     scope=Kind.GLYPH,
     wants=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.FLAG, Q.HUMAN_BOX_VERDICT, Q.GLYPH_BAND_DISTANCE,
-           Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA,
-           # ROADMAP 2.585 (b) (OMR_REST_UNDER_A_WRONG_BOX): the rest-shaped ink under the box, the box's own page strokes, the cell's decided heads
-           Q.UNBOXED_REST_SHAPE, Q.GLYPH_STROKES, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.PAGE_STROKE),
+           Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA),
     subjects_from=Q.FLAG,
     reasons=_human_only_reasons(Q.FLAG_IS_NOT_A_FLAG)
-    + ("in_a_key_signature_slot", "claimed_by:key_signature", "rest_shaped_ink_on_no_stem")
+    + ("in_a_key_signature_slot", "claimed_by:key_signature")
     + INK_CONSULT_REASONS,
     mode=Mode.ADDITIVE,
 )
@@ -3043,66 +3027,7 @@ def adjudicate_flag_is_not_a_flag(ev: Evidence) -> Ruling:
     ink = _ink_consult_refusal(ev, "flag", detail)          # ROADMAP 2.284 r5 (OMR_PAGE_LEDGER_OWNS): the ONE consult
     if ink is not None:
         return ink
-    on_no_stem = _flag_on_no_stem_over_a_rest(ev, detail)
-    if on_no_stem is not None:
-        return on_no_stem
     return Ruling(value=False, reason="flag", used=used, detail=detail)
-
-
-def _decided_head_ink(ev: Evidence, cell) -> Tuple[List[int], List[str]]:
-    """The page-stroke ordinals of every DECIDED notehead of the cell (a refused box is no head; an undecided one is no head either: rule 8), and the
-    rows read. Shared by 2.567's flag test and 2.585's."""
-    heads: List[int] = []
-    head_rows: List[str] = []
-    for subj, _row in _cell_notehead_boxes(ev, cell).items():
-        refusal = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=subj)
-        if refusal is None or (refusal.outcome == "decided" and refusal.value):
-            continue
-        got = ev.rows(Q.GLYPH_STROKES, subject=subj)
-        heads += _page_ink_ordinals(got)
-        head_rows += [r.id for r in got]
-    return heads, head_rows
-
-
-def _page_ink_ordinals(rows) -> List[int]:
-    out: List[int] = []
-    for r in rows:
-        out += [int(p[0]) for p in ((r.detail or {}).get("page_ink") or ()) if isinstance(p, (list, tuple)) and p and int(p[0]) >= 0]
-    return out
-
-
-def _flag_on_no_stem_over_a_rest(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
-    """ROADMAP 2.585 (b) (flag `OMR_REST_UNDER_A_WRONG_BOX`, default OFF). STAGED ADJUDICATE. A FLAG HANGS FROM A STEM'S TIP (Sean 2026-10-09,
-    page-facts): a flag box whose own ink (its `Q.GLYPH_STROKES` page strokes) touches no stem, no head and no beam -- `rest_flag.measure`
-    state `free`, joined by the stroke map's INK CONTACT, never by box -- and that stands on unboxed ink with an eighth or quarter rest's shape
-    (`unboxed_rest.rest_shaped`, the 2.99 windows and their refusals) is not a flag: refused `rest_shaped_ink_on_no_stem`, and the rests'
-    own reader then reads that ink (`unboxed_rest._cover_left`). NEVER a flag whose ink touches a stem (with a head or not: `cannot_tell` and
-    `flag` both keep the flag), never a flag box with no page ink filed (nothing measured is not "free"), never without the rest's shape."""
-    from . import unboxed_rest as _ur
-    from .. import rest_flag as _RF
-    if not _ur.rest_under_a_wrong_box_enabled():
-        return None
-    mine = ev.rows(Q.GLYPH_BOX)
-    bb = (mine[-1].detail or {}).get("bbox_page_px") if mine else None
-    cell = ev.subject.at(Kind.CELL)
-    page = getattr(ev.subject, "page", None)
-    if not bb or cell is None or page is None:
-        return None
-    rest_row = _ur.eighth_rest_under_box(ev, bb, shaped=lambda d: _ur.rest_shaped(d, quarter=True))
-    if rest_row is None:
-        return None
-    own = _page_ink_ordinals(ev.rows(Q.GLYPH_STROKES))
-    if not own:
-        return None
-    heads, head_rows = _decided_head_ink(ev, cell)
-    m = _RF.measure(own, _rest_flag_page_strokes(ev, int(page)), heads)
-    detail["flag_stem"] = {k: v for k, v in m.items() if k != "own"}
-    if m.get("state") != "free" or m.get("why") == "no_own_ink":
-        return None
-    rd = rest_row.detail or {}
-    detail["rest_ink"] = rest_row.subject.to_key()
-    detail.update({k: rd.get(k) for k in ("width_spaces", "height_spaces", "staff_step", "column_profile", "right_head")})
-    return Ruling(value=True, reason=_ur.FLAG_ON_NO_STEM_REASON, used=tuple((mine[-1].id, rest_row.id)) + tuple(head_rows), detail=detail)
 
 
 @decision(

@@ -9428,8 +9428,14 @@ REST_ALONE_BEFORE_JOIN_ENV = "OMR_REST_UNDER_A_WRONG_BOX"
 
 
 def rest_alone_before_join_enabled() -> bool:
-    """ROADMAP 2.585 (c): `OMR_REST_UNDER_A_WRONG_BOX` (default OFF; `1/true/yes/on`), read here at GATHER for the alone-first measure and at
-    ADJUDICATE (`unboxed_rest.rest_under_a_wrong_box_enabled`) for the boxes that give way. STAGED only."""
+    """ROADMAP 2.585 (c): `OMR_REST_UNDER_A_WRONG_BOX` (default OFF; `1/true/yes/on`), read at STAGED GATHER only, here.
+
+    A REST-SIZED PIECE OF INK IS MEASURED ALONE BEFORE THE QUARTER-SPACE JOIN PULLS A NEIGHBOUR INTO IT. Where the join made a shape too big
+    for a rest (an eighth rest touching an `ff`, a clef change, a beam's stem), each piece that is a rest's size and place on its own is
+    measured alone and filed as `Q.UNBOXED_REST_SHAPE`; the rests' reader (`unboxed_rest`) then decides it exactly as any other cluster.
+    NEVER a piece another box already reads (its cover keeps it, `already_read_as_a_glyph`), never a piece outside the rest windows, and OFF
+    nothing changes. 2.561's connects (a) a refused rest box releasing its ink and (b) a stemless flag / eighth-shaped arpeggio giving way
+    were micro-tested by 2.585 and not built (each under 3 rests)."""
     import os
     return os.environ.get(REST_ALONE_BEFORE_JOIN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
