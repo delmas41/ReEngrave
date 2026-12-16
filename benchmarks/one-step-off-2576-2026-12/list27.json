@@ -1,0 +1,3275 @@
+[
+ {
+  "page": 2,
+  "where": "Flutes bar 18",
+  "t": 1.0,
+  "truth": "G6",
+  "got": "F6",
+  "flag": "plain",
+  "seen": "marked",
+  "glyph": "glyph/2/0/0/1/1",
+  "staff": "staff/2/0/0",
+  "clef": "treble",
+  "sp": 16.0,
+  "lines": [
+   412,
+   428,
+   444,
+   460,
+   476
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   730.76,
+   348.96,
+   752.04,
+   368.64
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   730.76,
+   348.96,
+   752.04,
+   368.64
+  ],
+  "geo": [
+   -7.54,
+   {
+    "residual": 0.45999999999999996,
+    "rounded": -8,
+    "ink_centre_why": "too_tall"
+   }
+  ],
+  "far": [
+   -7,
+   "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.21 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    -7,
+    "ledger_position",
+    {
+     "geometry_position": -8,
+     "agrees_with_geometry": false,
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.21 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=15"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "F6",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108728",
+     "vrd:100066"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     -7.0,
+     0.0
+    ],
+    {
+     "side": "right",
+     "stem": "obs:048558",
+     "ink": 1.0,
+     "scores": {
+      "-9": 0.2553,
+      "-8": 0.9951,
+      "-7": 1.0,
+      "-6": 1.0,
+      "-5": 1.0,
+      "-4": 1.0,
+      "-3": 0.5732
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      730,
+      351,
+      752,
+      376
+     ],
+     "extent_sp": [
+      1.375,
+      1.562
+     ],
+     "size_margin_sp": 0.038,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.8849
+     },
+     "oval_width_sp": 1.375,
+     "line_px_out": 100,
+     "n_runs": 2,
+     "page_box": [
+      730.76,
+      348.96,
+      752.04,
+      368.64
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/2/0/0/1/3",
+    "D6"
+   ]
+  ]
+ },
+ {
+  "page": 2,
+  "where": "Oboes bar 18",
+  "t": 1.0,
+  "truth": "G5",
+  "got": "F5",
+  "flag": "plain",
+  "seen": "marked",
+  "glyph": "glyph/2/0/1/1/4",
+  "staff": "staff/2/0/1",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   549,
+   565,
+   581,
+   596,
+   612
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   729.77,
+   543.645,
+   752.9225,
+   565.5375
+  ],
+  "cls": "noteheadBlackOnLine",
+  "page_box": [
+   729.77,
+   543.645,
+   752.9225,
+   565.5375
+  ],
+  "geo": [
+   -0.06,
+   {
+    "residual": 0.06,
+    "rounded": 0
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "F5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042640",
+     "vrd:100067"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     0.0,
+     0.0
+    ],
+    {
+     "side": "right",
+     "stem": "obs:048790",
+     "ink": 1.0,
+     "scores": {
+      "-2": 0.1428,
+      "-1": 0.8709,
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 0.9878,
+      "4": 0.463
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      731,
+      545,
+      753,
+      568
+     ],
+     "extent_sp": [
+      1.397,
+      1.46
+     ],
+     "size_margin_sp": 0.14,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.894
+     },
+     "oval_width_sp": 1.397,
+     "line_px_out": 279,
+     "n_runs": 2,
+     "page_box": [
+      729.77,
+      543.64,
+      752.92,
+      565.54
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/2/0/1/1/7",
+    "D5"
+   ]
+  ]
+ },
+ {
+  "page": 2,
+  "where": "Oboes bar 32",
+  "t": 0.5,
+  "truth": "G5",
+  "got": "F5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/0/1/15/1",
+  "staff": "staff/2/0/1",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   549,
+   565,
+   581,
+   596,
+   612
+  ],
+  "n_cand": 3,
+  "chord": false,
+  "box": [
+   2392.4225,
+   537.5025,
+   2415.1025,
+   557.505
+  ],
+  "cls": "noteheadBlackOnLine",
+  "page_box": [
+   2392.4225,
+   537.5025,
+   2415.1025,
+   557.505
+  ],
+  "geo": [
+   -0.08,
+   {
+    "residual": 0.08,
+    "rounded": 0
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "F5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042678",
+     "vrd:100067"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      2393,
+      538,
+      2416,
+      557
+     ],
+     "extent_sp": [
+      1.46,
+      1.206
+     ],
+     "size_margin_sp": 0.29,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.8262
+     },
+     "oval_width_sp": 1.46,
+     "line_px_out": 210,
+     "n_runs": 2,
+     "page_box": [
+      2392.42,
+      537.5,
+      2415.1,
+      557.5
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Oboes bar 32",
+  "t": 1.0,
+  "truth": "G5",
+  "got": "F5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/0/1/15/5",
+  "staff": "staff/2/0/1",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   549,
+   565,
+   581,
+   596,
+   612
+  ],
+  "n_cand": 3,
+  "chord": false,
+  "box": [
+   2416.205,
+   537.8175,
+   2438.57,
+   558.2925
+  ],
+  "cls": "noteheadBlackOnLine",
+  "page_box": [
+   2416.205,
+   537.8175,
+   2438.57,
+   558.2925
+  ],
+  "geo": [
+   0.0,
+   {
+    "residual": 0.0,
+    "rounded": 0
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "F5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042679",
+     "vrd:100067"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      2417,
+      538,
+      2438,
+      558
+     ],
+     "extent_sp": [
+      1.333,
+      1.27
+     ],
+     "size_margin_sp": 0.33,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.819
+     },
+     "oval_width_sp": 1.333,
+     "line_px_out": 602,
+     "n_runs": 3,
+     "page_box": [
+      2416.2,
+      537.82,
+      2438.57,
+      558.29
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Oboes bar 32",
+  "t": 1.5,
+  "truth": "G5",
+  "got": "F5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/0/1/15/7",
+  "staff": "staff/2/0/1",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   549,
+   565,
+   581,
+   596,
+   612
+  ],
+  "n_cand": 3,
+  "chord": false,
+  "box": [
+   2443.7675,
+   537.1875,
+   2466.4475,
+   561.6
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   2443.7675,
+   537.1875,
+   2466.4475,
+   561.6
+  ],
+  "geo": [
+   0.16,
+   {
+    "residual": 0.16,
+    "rounded": 0,
+    "hole_refused": "ink_disagrees",
+    "hole_steps": [
+     1.28
+    ],
+    "hole_ink_position": 0.11
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "F5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042680",
+     "vrd:100067"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      2444,
+      538,
+      2466,
+      560
+     ],
+     "extent_sp": [
+      1.397,
+      1.397
+     ],
+     "size_margin_sp": 0.203,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.8071
+     },
+     "oval_width_sp": 1.46,
+     "line_px_out": 546,
+     "n_runs": 3,
+     "page_box": [
+      2443.77,
+      537.19,
+      2466.45,
+      561.6
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Clarinets bar 18",
+  "t": 0.5,
+  "truth": "A3",
+  "got": "Bb3",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/0/2/1/10",
+  "staff": "staff/2/0/2",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   668,
+   684,
+   699,
+   715,
+   731
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   653.6975,
+   753.365,
+   678.8975,
+   779.3525
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   653.6975,
+   753.365,
+   678.8975,
+   779.3525
+  ],
+  "geo": [
+   11.72,
+   {
+    "residual": 0.27999999999999936,
+    "rounded": 12,
+    "ink_centre_why": "not_one_head:too_tall"
+   }
+  ],
+  "far": [
+   11,
+   "in the space beyond ledger 1 (staff_side_edge; 0 between it and the staff, 1.22 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    11,
+    "ledger_position",
+    {
+     "geometry_position": 12,
+     "agrees_with_geometry": false,
+     "ledger_reason": "in the space beyond ledger 1 (staff_side_edge; 0 between it and the staff, 1.22 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=15"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "B3",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108751",
+     "vrd:100068"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     1,
+     12.0,
+     0.0
+    ],
+    {
+     "side": "left",
+     "stem": "obs:049014",
+     "ink": 1.0,
+     "scores": {
+      "9": 0.6725,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 0.9562
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "not_one_head",
+    {
+     "trimmed": [
+      654,
+      746,
+      678,
+      786
+     ],
+     "extent_sp": [
+      1.524,
+      2.54
+     ],
+     "not_one_head": "too_tall",
+     "size_margin_sp": -0.94,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.7525
+     },
+     "oval_width_sp": 1.841,
+     "line_px_out": 408,
+     "n_runs": 3,
+     "page_box": [
+      653.7,
+      753.37,
+      678.9,
+      779.35
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Horns bar 23",
+  "t": 0.0,
+  "truth": "D5",
+  "got": "C5",
+  "flag": "plain",
+  "seen": "marked",
+  "glyph": "glyph/2/0/4/6/6",
+  "staff": "staff/2/0/4",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   1006,
+   1022,
+   1038,
+   1054,
+   1069
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   1237.3725,
+   1022.25,
+   1262.2575,
+   1039.89
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   1237.3725,
+   1022.25,
+   1262.2575,
+   1039.89
+  ],
+  "geo": [
+   2.68,
+   {
+    "residual": 0.31999999999999984,
+    "rounded": 3,
+    "hole_refused": "off_grid",
+    "hole_steps": [
+     2.64
+    ],
+    "hole_ink_position": null
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "C5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042791",
+     "vrd:100070"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.32,
+     "trimmed": [
+      1238,
+      1021,
+      1262,
+      1041
+     ],
+     "extent_sp": [
+      1.524,
+      1.27
+     ],
+     "size_margin_sp": 0.226,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.5,
+     "window": {
+      "center": 0.6625,
+      "ring": 0.76
+     },
+     "oval_width_sp": 1.587,
+     "line_px_out": 447,
+     "n_runs": 1,
+     "page_box": [
+      1237.37,
+      1022.25,
+      1262.26,
+      1039.89
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Violin II bar 19",
+  "t": 0.0,
+  "truth": "Eb5",
+  "got": "F5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/0/8/2/15",
+  "staff": "staff/2/0/8",
+  "clef": "treble",
+  "sp": 16.0,
+  "lines": [
+   1585,
+   1601,
+   1617,
+   1633,
+   1649
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   792.88,
+   1572.84,
+   818.0,
+   1607.4
+  ],
+  "cls": "noteheadBlackOnLine",
+  "page_box": [
+   792.88,
+   1572.84,
+   818.0,
+   1607.4
+  ],
+  "geo": [
+   0.14,
+   {
+    "residual": 0.14,
+    "rounded": 0
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "F5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042957",
+     "vrd:100074"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     3,
+     0,
+     1.0,
+     0.0
+    ],
+    {
+     "side": "left",
+     "stem": "obs:050077",
+     "ink": 0.6955,
+     "scores": {
+      "-1": 0.3737,
+      "0": 0.7508,
+      "1": 1.0,
+      "2": 0.9318,
+      "3": 0.4508,
+      "4": 0.3278,
+      "5": 0.6449,
+      "6": 1.0,
+      "7": 0.8856,
+      "8": 0.4621,
+      "9": 0.7386,
+      "10": 1.0,
+      "11": 0.849
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      796,
+      1587,
+      819,
+      1604
+     ],
+     "extent_sp": [
+      1.438,
+      1.062
+     ],
+     "size_margin_sp": 0.312,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.9329
+     },
+     "oval_width_sp": 1.375,
+     "line_px_out": 400,
+     "n_runs": 1,
+     "page_box": [
+      792.88,
+      1572.84,
+      818.0,
+      1607.4
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/2/0/8/2/1",
+    "C4"
+   ],
+   [
+    "glyph/2/0/8/2/3",
+    "G4"
+   ]
+  ]
+ },
+ {
+  "page": 2,
+  "where": "Violin II bar 20",
+  "t": 0.0,
+  "truth": "F#4",
+  "got": "E#4",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/2/0/8/3/3",
+  "staff": "staff/2/0/8",
+  "clef": "treble",
+  "sp": 16.0,
+  "lines": [
+   1585,
+   1601,
+   1617,
+   1633,
+   1649
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   903.68,
+   1637.16,
+   926.24,
+   1663.24
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   903.68,
+   1637.16,
+   926.24,
+   1663.24
+  ],
+  "geo": [
+   7.76,
+   {
+    "residual": 0.2400000000000002,
+    "rounded": 8
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "E4",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:042962",
+     "vrd:100074"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     3,
+     1,
+     7.0,
+     0.0
+    ],
+    {
+     "side": "left",
+     "stem": "obs:050084",
+     "ink": 0.9709,
+     "scores": {
+      "3": 1.0,
+      "4": 0.9416,
+      "5": 0.6015,
+      "6": 0.7784,
+      "7": 1.0,
+      "8": 0.9343,
+      "9": 0.7237,
+      "10": 0.6364,
+      "11": 0.9387,
+      "12": 1.0,
+      "13": 0.804
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      905,
+      1638,
+      927,
+      1655
+     ],
+     "extent_sp": [
+      1.375,
+      1.062
+     ],
+     "size_margin_sp": 0.375,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.9874
+     },
+     "oval_width_sp": 1.375,
+     "line_px_out": 197,
+     "n_runs": 2,
+     "page_box": [
+      903.68,
+      1637.16,
+      926.24,
+      1663.24
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/2/0/8/3/0",
+    "Ab3"
+   ]
+  ]
+ },
+ {
+  "page": 2,
+  "where": "Violin II bar 32",
+  "t": 0.0,
+  "truth": "B3",
+  "got": "C4",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/2/0/8/15/0",
+  "staff": "staff/2/0/8",
+  "clef": "treble",
+  "sp": 16.0,
+  "lines": [
+   1585,
+   1601,
+   1617,
+   1633,
+   1649
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   2361.72,
+   1663.08,
+   2380.12,
+   1676.68
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   2361.72,
+   1663.08,
+   2380.12,
+   1676.68
+  ],
+  "geo": [
+   10.6,
+   {
+    "residual": 0.40000000000000036,
+    "rounded": 11,
+    "ink_centre_position_float": 11.052,
+    "ink_centre_extent": [
+     2362.0,
+     1664.0,
+     2390.0,
+     1683.0
+    ]
+   }
+  ],
+  "far": [
+   10,
+   "on ledger 1 (through_the_middle; 0 between it and the staff, 1.30 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    10,
+    "ledger_position",
+    {
+     "geometry_position": 11,
+     "agrees_with_geometry": false,
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.30 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=15"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "C4",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108803",
+     "vrd:100074"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.82,
+     "trimmed": [
+      2363,
+      1664,
+      2388,
+      1684
+     ],
+     "extent_sp": [
+      1.562,
+      1.25
+     ],
+     "size_margin_sp": 0.188,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 1.0,
+     "window": {
+      "center": 0.4444,
+      "ring": 0.7477
+     },
+     "oval_width_sp": 1.688,
+     "line_px_out": 331,
+     "n_runs": 1,
+     "page_box": [
+      2361.72,
+      1663.08,
+      2380.12,
+      1676.68
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Flutes bar 45",
+  "t": 0.0,
+  "truth": "C6",
+  "got": "Bb5",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/2/1/0/11/9",
+  "staff": "staff/2/1/0",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   2144,
+   2160,
+   2176,
+   2192,
+   2207
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   2098.4425,
+   2102.605,
+   2123.0125,
+   2118.355
+  ],
+  "cls": "noteheadHalfOnLine",
+  "page_box": [
+   2098.4425,
+   2102.605,
+   2123.0125,
+   2118.355
+  ],
+  "geo": [
+   -4.0,
+   {
+    "residual": 0.0,
+    "rounded": -4,
+    "ink_centre_why": "too_tall"
+   }
+  ],
+  "far": [
+   -3,
+   "in the space beyond ledger 1 (staff_side_edge; 0 between it and the staff, 1.30 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    -3,
+    "ledger_position",
+    {
+     "geometry_position": -4,
+     "agrees_with_geometry": false,
+     "ledger_reason": "in the space beyond ledger 1 (staff_side_edge; 0 between it and the staff, 1.30 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=15"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "B5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108839",
+     "vrd:100077"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     1,
+     -5.0,
+     -0.0475
+    ],
+    {
+     "side": "left",
+     "stem": "obs:050711",
+     "ink": 0.7816,
+     "scores": {
+      "-9": 0.1786,
+      "-8": 0.8949,
+      "-7": 0.905,
+      "-6": 0.8872,
+      "-5": 1.0,
+      "-4": 0.8088,
+      "-3": 0.8689
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.22,
+     "trimmed": [
+      2097,
+      2096,
+      2123,
+      2120
+     ],
+     "extent_sp": [
+      1.651,
+      1.524
+     ],
+     "size_margin_sp": 0.076,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.4,
+     "window": {
+      "center": 0.77,
+      "ring": 0.8187
+     },
+     "oval_width_sp": 1.968,
+     "line_px_out": 322,
+     "n_runs": 1,
+     "page_box": [
+      2098.44,
+      2102.61,
+      2123.01,
+      2118.36
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Flutes bar 48",
+  "t": 0.0,
+  "truth": "D6",
+  "got": "C6",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/2/1/0/14/7",
+  "staff": "staff/2/1/0",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   2144,
+   2160,
+   2176,
+   2192,
+   2207
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   2483.3975,
+   2096.7775,
+   2508.9125,
+   2112.5275
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   2483.3975,
+   2096.7775,
+   2508.9125,
+   2112.5275
+  ],
+  "geo": [
+   -5.0,
+   {
+    "residual": 0.0,
+    "rounded": -5,
+    "ink_centre_why": "not_one_head:too_wide"
+   }
+  ],
+  "far": [
+   -4,
+   "on ledger 2 (through_the_middle; 1 between it and the staff, 2.32 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    -4,
+    "ledger_position",
+    {
+     "geometry_position": -5,
+     "agrees_with_geometry": false,
+     "ledger_reason": "on ledger 2 (through_the_middle; 1 between it and the staff, 2.32 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=15"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "C6",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108848",
+     "vrd:100077"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     1,
+     -5.0,
+     0.0
+    ],
+    {
+     "side": "right",
+     "stem": "obs:050738",
+     "ink": 0.993,
+     "scores": {
+      "-10": 0.6161,
+      "-9": 0.7046,
+      "-8": 0.8336,
+      "-7": 0.9756,
+      "-6": 0.8677,
+      "-5": 0.9756,
+      "-4": 0.5574
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "not_one_head",
+    {
+     "trimmed": [
+      2480,
+      2090,
+      2508,
+      2107
+     ],
+     "extent_sp": [
+      1.778,
+      1.079
+     ],
+     "not_one_head": "too_wide",
+     "size_margin_sp": -0.028,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.9,
+     "window": {
+      "center": 0.4524,
+      "ring": 0.8418
+     },
+     "oval_width_sp": 2.032,
+     "line_px_out": 121,
+     "n_runs": 1,
+     "page_box": [
+      2483.4,
+      2096.78,
+      2508.91,
+      2112.53
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Clarinets bar 48",
+  "t": 0.0,
+  "truth": "G4",
+  "got": "A4",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/1/2/14/13",
+  "staff": "staff/2/1/2",
+  "clef": "treble",
+  "sp": 16.0,
+  "lines": [
+   2412,
+   2428,
+   2444,
+   2460,
+   2476
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   2478.44,
+   2448.32,
+   2505.0,
+   2467.68
+  ],
+  "cls": "noteheadHalfOnLine",
+  "page_box": [
+   2478.44,
+   2448.32,
+   2505.0,
+   2467.68
+  ],
+  "geo": [
+   5.36,
+   {
+    "residual": 0.3600000000000003,
+    "rounded": 5,
+    "hole_refused": "off_grid",
+    "hole_steps": [
+     5.36
+    ],
+    "hole_ink_position": null
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "A4",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:043244",
+     "vrd:100079"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     5.0,
+     -0.0022
+    ],
+    {
+     "side": "left",
+     "stem": "obs:050911",
+     "ink": 0.8868,
+     "scores": {
+      "4": 0.6822,
+      "5": 0.9278,
+      "6": 0.9038,
+      "7": 0.9322,
+      "8": 0.8622,
+      "9": 0.9164,
+      "10": 0.2058
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.2367,
+     "trimmed": [
+      2480,
+      2449,
+      2506,
+      2470
+     ],
+     "extent_sp": [
+      1.625,
+      1.312
+     ],
+     "size_margin_sp": 0.125,
+     "foreign_share": 0.0,
+     "stack_clipped": true,
+     "slit": 0.4167,
+     "window": {
+      "center": 0.8333,
+      "ring": 0.8004
+     },
+     "oval_width_sp": 1.688,
+     "line_px_out": 521,
+     "n_runs": 1,
+     "page_box": [
+      2478.44,
+      2448.32,
+      2505.0,
+      2467.68
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Bassoons bar 48",
+  "t": 0.0,
+  "truth": "B2",
+  "got": "C3",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/2/1/3/14/6",
+  "staff": "staff/2/1/3",
+  "clef": "bass",
+  "sp": 15.75,
+  "lines": [
+   2559,
+   2575,
+   2591,
+   2606,
+   2622
+  ],
+  "n_cand": 2,
+  "chord": false,
+  "box": [
+   2475.8375,
+   2579.475,
+   2507.0225,
+   2626.725
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   2475.8375,
+   2579.475,
+   2507.0225,
+   2626.725
+  ],
+  "geo": [
+   5.1,
+   {
+    "residual": 0.09999999999999964,
+    "rounded": 5
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "C3",
+    "restate_pitch",
+    "position_and_clef_change",
+    [
+     "obs:043293",
+     "obs:061267"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     1,
+     6.0,
+     -0.0196
+    ],
+    {
+     "side": "left",
+     "stem": "obs:051024",
+     "ink": 0.86,
+     "scores": {
+      "3": 0.9679,
+      "4": 0.9067,
+      "5": 0.8019,
+      "6": 0.9286,
+      "7": 0.739
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "not_one_head",
+    {
+     "trimmed": [
+      2479,
+      2581,
+      2507,
+      2621
+     ],
+     "extent_sp": [
+      1.778,
+      2.54
+     ],
+     "not_one_head": "too_wide",
+     "size_margin_sp": -0.94,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.4167,
+     "window": {
+      "center": 0.8385,
+      "ring": 0.7403
+     },
+     "oval_width_sp": 1.778,
+     "line_px_out": 605,
+     "n_runs": 3,
+     "page_box": [
+      2475.84,
+      2579.47,
+      2507.02,
+      2626.72
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Violin I bar 36",
+  "t": 0.0,
+  "truth": "D5",
+  "got": "Eb5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/1/7/2/0",
+  "staff": "staff/2/1/7",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   3116,
+   3132,
+   3147,
+   3162,
+   3179
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   780.365,
+   3114.295,
+   805.4075,
+   3138.3925
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   780.365,
+   3114.295,
+   805.4075,
+   3138.3925
+  ],
+  "geo": [
+   1.44,
+   {
+    "residual": 0.43999999999999995,
+    "rounded": 1
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "E5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:043413",
+     "vrd:100084"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.5533,
+     "trimmed": [
+      780,
+      3117,
+      806,
+      3141
+     ],
+     "extent_sp": [
+      1.651,
+      1.524
+     ],
+     "size_margin_sp": 0.076,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.7333,
+     "window": {
+      "center": 0.77,
+      "ring": 0.7385
+     },
+     "oval_width_sp": 1.714,
+     "line_px_out": 478,
+     "n_runs": 1,
+     "page_box": [
+      780.37,
+      3114.3,
+      805.41,
+      3138.39
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Viola bar 45",
+  "t": 0.0,
+  "truth": "Eb3",
+  "got": "D3",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/1/9/11/3",
+  "staff": "staff/2/1/9",
+  "clef": "alto",
+  "sp": 16.0,
+  "lines": [
+   3401,
+   3417,
+   3433,
+   3449,
+   3465
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   2100.24,
+   3479.08,
+   2128.4,
+   3511.72
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   2100.24,
+   3479.08,
+   2128.4,
+   3511.72
+  ],
+  "geo": [
+   10.56,
+   {
+    "residual": 0.4399999999999995,
+    "rounded": 11,
+    "hole_refused": "ink_not_one_head",
+    "hole_steps": [
+     9.14
+    ],
+    "hole_ink_position": null,
+    "ink_centre_why": "not_one_head:too_tall"
+   }
+  ],
+  "far": [
+   10,
+   "on ledger 1 (through_the_middle; 0 between it and the staff, 1.10 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    10,
+    "ledger_position",
+    {
+     "geometry_position": 11,
+     "agrees_with_geometry": false,
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.10 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=15"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "D3",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108942",
+     "vrd:100086"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     3,
+     1,
+     10.0,
+     -0.0344
+    ],
+    {
+     "side": "left",
+     "stem": "obs:052265",
+     "ink": 0.6794,
+     "scores": {
+      "2": 0.405,
+      "3": 0.8157,
+      "4": 0.9209,
+      "5": 0.4572,
+      "6": 0.2358,
+      "7": 0.3656,
+      "8": 0.5426,
+      "9": 0.8091,
+      "10": 0.9562,
+      "11": 0.7828,
+      "12": 0.8352
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "not_one_head",
+    {
+     "trimmed": [
+      2101,
+      3472,
+      2127,
+      3507
+     ],
+     "extent_sp": [
+      1.625,
+      2.188
+     ],
+     "not_one_head": "too_tall",
+     "size_margin_sp": -0.587,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.619,
+     "window": {
+      "center": 0.68,
+      "ring": 0.7461
+     },
+     "oval_width_sp": 1.625,
+     "line_px_out": 483,
+     "n_runs": 1,
+     "page_box": [
+      2100.24,
+      3479.08,
+      2128.4,
+      3511.72
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 2,
+  "where": "Viola bar 48",
+  "t": 0.0,
+  "truth": "F3",
+  "got": "G3",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/2/1/9/14/8",
+  "staff": "staff/2/1/9",
+  "clef": "alto",
+  "sp": 16.0,
+  "lines": [
+   3401,
+   3417,
+   3433,
+   3449,
+   3465
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   2474.76,
+   3464.52,
+   2503.88,
+   3484.68
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   2474.76,
+   3464.52,
+   2503.88,
+   3484.68
+  ],
+  "geo": [
+   7.32,
+   {
+    "residual": 0.3200000000000003,
+    "rounded": 7,
+    "hole_refused": "off_grid",
+    "hole_steps": [
+     7.37
+    ],
+    "hole_ink_position": null
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "G3",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:043629",
+     "vrd:100086"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     3,
+     1,
+     9.0,
+     -0.0251
+    ],
+    {
+     "side": "left",
+     "stem": "obs:052288",
+     "ink": 0.8164,
+     "scores": {
+      "1": 0.4181,
+      "2": 0.9318,
+      "3": 1.0,
+      "4": 0.849,
+      "5": 0.4913,
+      "6": 0.7727,
+      "7": 0.8758,
+      "8": 0.9209,
+      "9": 0.9476,
+      "10": 0.8904,
+      "11": 0.8985,
+      "12": 0.245
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.22,
+     "trimmed": [
+      2477,
+      3463,
+      2503,
+      3487
+     ],
+     "extent_sp": [
+      1.625,
+      1.5
+     ],
+     "size_margin_sp": 0.1,
+     "foreign_share": 0.0,
+     "stack_clipped": true,
+     "slit": 0.4,
+     "window": {
+      "center": 0.83,
+      "ring": 0.7653
+     },
+     "oval_width_sp": 1.625,
+     "line_px_out": 412,
+     "n_runs": 1,
+     "page_box": [
+      2474.76,
+      3464.52,
+      2503.88,
+      3484.68
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 3,
+  "where": "Flutes bar 51",
+  "t": 0.0,
+  "truth": "F6",
+  "got": "Eb6",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/3/0/0/2/4",
+  "staff": "staff/3/0/0",
+  "clef": "treble",
+  "sp": 15.5,
+  "lines": [
+   450,
+   465,
+   481,
+   497,
+   512
+  ],
+  "n_cand": 2,
+  "chord": false,
+  "box": [
+   830.01,
+   382.73,
+   853.88,
+   404.585
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   830.01,
+   382.73,
+   853.88,
+   404.585
+  ],
+  "geo": [
+   -7.4,
+   {
+    "residual": 0.40000000000000036,
+    "rounded": -7,
+    "ink_centre_why": "too_tall"
+   }
+  ],
+  "far": [
+   -6,
+   "on ledger 3 (through_the_head; 2 between it and the staff, 3.37 sp out) (chord_split_rung)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    -6,
+    "ledger_position",
+    {
+     "geometry_position": -7,
+     "agrees_with_geometry": false,
+     "ledger_reason": "on ledger 3 (through_the_head; 2 between it and the staff, 3.37 sp out) (chord_split_rung)",
+     "box_source": "chord_split",
+     "shape_source": "page n=13"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "E6",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108965",
+     "vrd:100088"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     -7.0,
+     0.0
+    ],
+    {
+     "side": "right",
+     "stem": "obs:087686",
+     "ink": 1.0,
+     "scores": {
+      "-9": 0.2631,
+      "-8": 1.0,
+      "-7": 1.0,
+      "-6": 1.0,
+      "-5": 1.0,
+      "-4": 0.8182
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      830,
+      385,
+      855,
+      407
+     ],
+     "extent_sp": [
+      1.613,
+      1.419
+     ],
+     "size_margin_sp": 0.137,
+     "foreign_share": 0.0,
+     "stack_clipped": true,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.8347
+     },
+     "oval_width_sp": 1.613,
+     "line_px_out": 148,
+     "n_runs": 1,
+     "page_box": [
+      830.01,
+      382.73,
+      853.88,
+      404.58
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 3,
+  "where": "Flutes bar 53",
+  "t": 0.0,
+  "truth": "C6",
+  "got": "Bb5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/3/0/0/4/8",
+  "staff": "staff/3/0/0",
+  "clef": "treble",
+  "sp": 15.5,
+  "lines": [
+   450,
+   465,
+   481,
+   497,
+   512
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   1186.995,
+   412.49,
+   1208.695,
+   426.595
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   1186.995,
+   412.49,
+   1208.695,
+   426.595
+  ],
+  "geo": [
+   -3.94,
+   {
+    "residual": 0.06000000000000005,
+    "rounded": -4,
+    "ink_centre_why": "too_tall"
+   }
+  ],
+  "far": [
+   -3,
+   "in the space beyond ledger 1 (hidden_ledger_jut_looked_for; 0 between it and the staff, 1.03 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    -3,
+    "ledger_position",
+    {
+     "geometry_position": -4,
+     "agrees_with_geometry": false,
+     "ledger_reason": "in the space beyond ledger 1 (hidden_ledger_jut_looked_for; 0 between it and the staff, 1.03 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=13"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "B5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108970",
+     "vrd:100088"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     1,
+     -5.0,
+     -0.0227
+    ],
+    {
+     "side": "right",
+     "stem": "obs:087714",
+     "ink": 0.8785,
+     "scores": {
+      "-9": 0.1449,
+      "-8": 0.8186,
+      "-7": 0.9708,
+      "-6": 0.7894,
+      "-5": 0.9253,
+      "-4": 0.8403,
+      "-3": 0.7024,
+      "-2": 0.7273
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.32,
+     "trimmed": [
+      1185,
+      406,
+      1210,
+      427
+     ],
+     "extent_sp": [
+      1.613,
+      1.355
+     ],
+     "size_margin_sp": 0.137,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.5,
+     "window": {
+      "center": 0.7531,
+      "ring": 0.759
+     },
+     "oval_width_sp": 1.613,
+     "line_px_out": 280,
+     "n_runs": 1,
+     "page_box": [
+      1186.99,
+      412.49,
+      1208.69,
+      426.6
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/3/0/0/4/7",
+    "D6"
+   ],
+   [
+    "glyph/3/0/0/4/9",
+    "Eb6"
+   ]
+  ]
+ },
+ {
+  "page": 3,
+  "where": "Flutes bar 54",
+  "t": 0.0,
+  "truth": "Eb6",
+  "got": "D6",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/3/0/0/5/6",
+  "staff": "staff/3/0/0",
+  "clef": "treble",
+  "sp": 15.5,
+  "lines": [
+   450,
+   465,
+   481,
+   497,
+   512
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   1359.165,
+   385.52,
+   1378.695,
+   402.725
+  ],
+  "cls": "noteheadBlackOnLine",
+  "page_box": [
+   1359.165,
+   385.52,
+   1378.695,
+   402.725
+  ],
+  "geo": [
+   -7.1,
+   {
+    "residual": 0.09999999999999964,
+    "rounded": -7,
+    "ink_centre_why": "too_tall"
+   }
+  ],
+  "far": [
+   -5,
+   "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 2.18 sp out)"
+  ],
+  "far_abs": null,
+  "npos": [
+   [
+    "decided",
+    -5,
+    "ledger_position",
+    {
+     "geometry_position": -7,
+     "agrees_with_geometry": false,
+     "ledger_reason": "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 2.18 sp out)",
+     "box_source": "detector",
+     "shape_source": "page n=13"
+    }
+   ]
+  ],
+  "pitch_v": [
+   [
+    "decided",
+    "D6",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "vrd:108972",
+     "vrd:100088"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     -7.0,
+     -0.0223
+    ],
+    {
+     "side": "left",
+     "stem": "obs:087719",
+     "ink": 1.0,
+     "scores": {
+      "-9": 0.1021,
+      "-8": 0.6299,
+      "-7": 0.9448,
+      "-6": 0.8726,
+      "-5": 0.9894,
+      "-4": 0.8265,
+      "-3": 0.6534
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.4564,
+     "trimmed": [
+      1360,
+      392,
+      1385,
+      410
+     ],
+     "extent_sp": [
+      1.613,
+      1.161
+     ],
+     "size_margin_sp": 0.137,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.6364,
+     "window": {
+      "center": 0.8472,
+      "ring": 0.7751
+     },
+     "oval_width_sp": 2.0,
+     "line_px_out": 113,
+     "n_runs": 1,
+     "page_box": [
+      1359.16,
+      385.52,
+      1378.69,
+      402.73
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/3/0/0/5/12",
+    "C6"
+   ]
+  ]
+ },
+ {
+  "page": 3,
+  "where": "Oboes bar 49",
+  "t": 0.0,
+  "truth": "F5",
+  "got": "Eb5",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/3/0/1/0/10",
+  "staff": "staff/3/0/1",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   596,
+   612,
+   628,
+   644,
+   659
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   485.8525,
+   592.22,
+   509.005,
+   613.4825
+  ],
+  "cls": "noteheadHalfOnLine",
+  "page_box": [
+   485.8525,
+   592.22,
+   509.005,
+   613.4825
+  ],
+  "geo": [
+   0.86,
+   {
+    "residual": 0.14,
+    "rounded": 1,
+    "hole_refused": "ink_not_one_head",
+    "hole_steps": [
+     1.66
+    ],
+    "hole_ink_position": null
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "E5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084312",
+     "vrd:100089"
+    ]
+   ]
+  ],
+  "stack": [],
+  "head_ink": [
+   [
+    "not_one_head",
+    {
+     "trimmed": [
+      485,
+      587,
+      513,
+      611
+     ],
+     "extent_sp": [
+      1.778,
+      1.524
+     ],
+     "not_one_head": "too_wide",
+     "size_margin_sp": -0.028,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.8667,
+     "window": {
+      "center": 0.65,
+      "ring": 0.6304
+     },
+     "oval_width_sp": 1.778,
+     "line_px_out": 369,
+     "n_runs": 1,
+     "page_box": [
+      485.85,
+      592.22,
+      509.0,
+      613.48
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 3,
+  "where": "Clarinets bar 49",
+  "t": 0.0,
+  "truth": "E4",
+  "got": "F4",
+  "flag": "plain",
+  "seen": "marked",
+  "glyph": "glyph/3/0/2/0/9",
+  "staff": "staff/3/0/2",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   726,
+   742,
+   758,
+   773,
+   789
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   512.155,
+   772.62,
+   536.2525,
+   793.8824999999999
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   512.155,
+   772.62,
+   536.2525,
+   793.8824999999999
+  ],
+  "geo": [
+   7.14,
+   {
+    "residual": 0.13999999999999968,
+    "rounded": 7
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "F4",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084356",
+     "vrd:100090"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     1,
+     7.0,
+     -0.0162
+    ],
+    {
+     "side": "left",
+     "stem": "obs:087862",
+     "ink": 0.8197,
+     "scores": {
+      "4": 0.5284,
+      "5": 0.8742,
+      "6": 0.8153,
+      "7": 0.9067,
+      "8": 0.7638,
+      "9": 0.8097
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.62,
+     "trimmed": [
+      512,
+      771,
+      537,
+      796
+     ],
+     "extent_sp": [
+      1.587,
+      1.587
+     ],
+     "size_margin_sp": 0.013,
+     "foreign_share": 0.0,
+     "stack_clipped": true,
+     "slit": 0.8,
+     "window": {
+      "center": 0.7407,
+      "ring": 0.8088
+     },
+     "oval_width_sp": 1.651,
+     "line_px_out": 335,
+     "n_runs": 1,
+     "page_box": [
+      512.15,
+      772.62,
+      536.25,
+      793.88
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 3,
+  "where": "Clarinets bar 49",
+  "t": 0.0,
+  "truth": "G4",
+  "got": "A4",
+  "flag": "plain",
+  "seen": "marked",
+  "glyph": "glyph/3/0/2/0/7",
+  "staff": "staff/3/0/2",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   726,
+   742,
+   758,
+   773,
+   789
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   509.95000000000005,
+   759.2325,
+   534.52,
+   777.8175
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   509.95000000000005,
+   759.2325,
+   534.52,
+   777.8175
+  ],
+  "geo": [
+   5.28,
+   {
+    "residual": 0.28000000000000025,
+    "rounded": 5
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "A4",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084355",
+     "vrd:100090"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     5.0,
+     -0.0162
+    ],
+    {
+     "side": "left",
+     "stem": "obs:087862",
+     "ink": 0.7631,
+     "scores": {
+      "4": 0.5284,
+      "5": 0.8742,
+      "6": 0.8153,
+      "7": 0.9067,
+      "8": 0.7638,
+      "9": 0.8097
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.3914,
+     "trimmed": [
+      512,
+      762,
+      538,
+      785
+     ],
+     "extent_sp": [
+      1.651,
+      1.46
+     ],
+     "size_margin_sp": 0.099,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.5714,
+     "window": {
+      "center": 0.7556,
+      "ring": 0.7559
+     },
+     "oval_width_sp": 1.714,
+     "line_px_out": 400,
+     "n_runs": 2,
+     "page_box": [
+      509.95,
+      759.23,
+      534.52,
+      777.82
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 3,
+  "where": "Clarinets bar 54",
+  "t": 0.0,
+  "truth": "F5",
+  "got": "G5",
+  "flag": "plain",
+  "seen": "marked",
+  "glyph": "glyph/3/0/2/5/4",
+  "staff": "staff/3/0/2",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   726,
+   742,
+   758,
+   773,
+   789
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   1365.8225,
+   713.715,
+   1388.345,
+   729.6225
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   1365.8225,
+   713.715,
+   1388.345,
+   729.6225
+  ],
+  "geo": [
+   -0.56,
+   {
+    "residual": 0.43999999999999995,
+    "rounded": -1,
+    "hole_refused": "off_grid",
+    "hole_steps": [
+     0.6
+    ],
+    "hole_ink_position": null
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "G5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084372",
+     "vrd:100090"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     1,
+     0,
+     -1.0,
+     null
+    ],
+    {
+     "side": "right",
+     "stem": "obs:087902",
+     "ink": 0.8609,
+     "scores": {
+      "-2": 0.2132,
+      "-1": 0.9241,
+      "0": 0.8218,
+      "1": 0.8214,
+      "2": 0.3612,
+      "3": 0.3737,
+      "4": 0.5893,
+      "5": 0.7703,
+      "6": 0.5284
+     },
+     "near_miss": {
+      "not_tested": "hollow-class group: the blob test is for filled heads",
+      "boxes": 2
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.32,
+     "trimmed": [
+      1366,
+      714,
+      1390,
+      737
+     ],
+     "extent_sp": [
+      1.524,
+      1.46
+     ],
+     "size_margin_sp": 0.14,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.5,
+     "window": {
+      "center": 0.7778,
+      "ring": 0.7056
+     },
+     "oval_width_sp": 1.524,
+     "line_px_out": 291,
+     "n_runs": 1,
+     "page_box": [
+      1365.82,
+      713.72,
+      1388.35,
+      729.62
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/3/0/2/5/7",
+    "Ab4"
+   ]
+  ]
+ },
+ {
+  "page": 3,
+  "where": "Bassoons bar 49",
+  "t": 0.0,
+  "truth": "D3",
+  "got": "Eb3",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/3/0/3/0/17",
+  "staff": "staff/3/0/3",
+  "clef": "bass",
+  "sp": 15.75,
+  "lines": [
+   866,
+   882,
+   898,
+   913,
+   929
+  ],
+  "n_cand": 1,
+  "chord": true,
+  "box": [
+   514.0450000000001,
+   881.12,
+   537.5125,
+   901.595
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   514.0450000000001,
+   881.12,
+   537.5125,
+   901.595
+  ],
+  "geo": [
+   3.1,
+   {
+    "residual": 0.10000000000000009,
+    "rounded": 3,
+    "hole_refused": "off_grid",
+    "hole_steps": [
+     3.44
+    ],
+    "hole_ink_position": null
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "E3",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084391",
+     "vrd:100091"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     3.0,
+     -0.0124
+    ],
+    {
+     "side": "left",
+     "stem": "obs:087942",
+     "ink": 0.8673,
+     "scores": {
+      "2": 0.6571,
+      "3": 0.9282,
+      "4": 0.8405,
+      "5": 0.9034,
+      "6": 0.8316,
+      "7": 0.8413
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.2867,
+     "trimmed": [
+      514,
+      879,
+      540,
+      904
+     ],
+     "extent_sp": [
+      1.651,
+      1.587
+     ],
+     "size_margin_sp": 0.013,
+     "foreign_share": 0.0,
+     "stack_clipped": true,
+     "slit": 0.4667,
+     "window": {
+      "center": 0.7889,
+      "ring": 0.7589
+     },
+     "oval_width_sp": 1.651,
+     "line_px_out": 481,
+     "n_runs": 2,
+     "page_box": [
+      514.05,
+      881.12,
+      537.51,
+      901.6
+     ]
+    }
+   ]
+  ],
+  "mates": [
+   [
+    "glyph/3/0/3/0/11",
+    "B2"
+   ]
+  ]
+ },
+ {
+  "page": 3,
+  "where": "Bassoons bar 52",
+  "t": 0.0,
+  "truth": "A3",
+  "got": "B#3",
+  "flag": "blue",
+  "seen": "blue",
+  "glyph": "glyph/3/0/3/3/8",
+  "staff": "staff/3/0/3",
+  "clef": "bass",
+  "sp": 15.75,
+  "lines": [
+   866,
+   882,
+   898,
+   913,
+   929
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   1023.8775,
+   854.66,
+   1042.935,
+   869.15
+  ],
+  "cls": "noteheadHalfInSpace",
+  "page_box": [
+   1023.8775,
+   854.66,
+   1042.935,
+   869.15
+  ],
+  "geo": [
+   -0.52,
+   {
+    "residual": 0.48,
+    "rounded": -1
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "B3",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084403",
+     "vrd:100091"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     1,
+     0,
+     0.0,
+     null
+    ],
+    {
+     "side": "right",
+     "stem": "obs:087971",
+     "ink": 0.8855,
+     "scores": {
+      "-2": 0.1388,
+      "-1": 0.7873,
+      "0": 0.8385,
+      "1": 0.6242,
+      "2": 0.5675,
+      "3": 0.6646,
+      "4": 0.6357,
+      "5": 0.4378
+     },
+     "near_miss": {
+      "not_tested": "hollow-class group: the blob test is for filled heads",
+      "boxes": 2
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "hollow",
+    {
+     "margin": 0.3914,
+     "trimmed": [
+      1023,
+      864,
+      1046,
+      876
+     ],
+     "extent_sp": [
+      1.46,
+      0.762
+     ],
+     "size_margin_sp": 0.162,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.5714,
+     "window": {
+      "center": 0.5833,
+      "ring": 0.8167
+     },
+     "oval_width_sp": 1.46,
+     "line_px_out": 182,
+     "n_runs": 1,
+     "page_box": [
+      1023.88,
+      854.66,
+      1042.93,
+      869.15
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ },
+ {
+  "page": 3,
+  "where": "Trumpets bar 51",
+  "t": 1.0,
+  "truth": "C5",
+  "got": "D5",
+  "flag": "plain",
+  "seen": "hidden",
+  "glyph": "glyph/3/0/5/2/7",
+  "staff": "staff/3/0/5",
+  "clef": "treble",
+  "sp": 15.75,
+  "lines": [
+   1154,
+   1170,
+   1186,
+   1201,
+   1217
+  ],
+  "n_cand": 1,
+  "chord": false,
+  "box": [
+   921.715,
+   1159.67,
+   943.765,
+   1190.225
+  ],
+  "cls": "noteheadBlackInSpace",
+  "page_box": [
+   921.715,
+   1159.67,
+   943.765,
+   1190.225
+  ],
+  "geo": [
+   2.4,
+   {
+    "residual": 0.3999999999999999,
+    "rounded": 2
+   }
+  ],
+  "far": null,
+  "far_abs": null,
+  "npos": [],
+  "pitch_v": [
+   [
+    "decided",
+    "D5",
+    "restate_pitch",
+    "position_and_clef",
+    [
+     "obs:084482",
+     "vrd:100093"
+    ]
+   ]
+  ],
+  "stack": [
+   [
+    [
+     2,
+     0,
+     3.0,
+     0.0
+    ],
+    {
+     "side": "left",
+     "stem": "obs:088145",
+     "ink": 0.9597,
+     "scores": {
+      "1": 0.3765,
+      "2": 0.8523,
+      "3": 1.0,
+      "4": 0.8612,
+      "5": 0.3666,
+      "6": 0.2126,
+      "7": 0.2126,
+      "8": 0.3213,
+      "9": 0.7918,
+      "10": 1.0,
+      "11": 0.8243,
+      "12": 0.1345
+     }
+    }
+   ]
+  ],
+  "head_ink": [
+   [
+    "filled",
+    {
+     "margin": 0.06,
+     "trimmed": [
+      923,
+      1173,
+      943,
+      1186
+     ],
+     "extent_sp": [
+      1.27,
+      0.825
+     ],
+     "size_margin_sp": 0.225,
+     "foreign_share": 0.0,
+     "stack_clipped": false,
+     "slit": 0.0,
+     "window": {
+      "center": 1.0,
+      "ring": 0.9818
+     },
+     "oval_width_sp": 1.27,
+     "line_px_out": 549,
+     "n_runs": 2,
+     "page_box": [
+      921.72,
+      1159.67,
+      943.76,
+      1190.22
+     ]
+    }
+   ]
+  ],
+  "mates": []
+ }
+]

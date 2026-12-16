@@ -1,0 +1,32 @@
+2576 -- notes the file writes one step off his bar-by-bar answers (Litolff pp 2-3, 20261216-night file). Print only.
+The thin orange box on each tile is the DETECTOR's box for the head asked about (ours, not the page's). Left panel: the same
+staff's opening clef and key; right panel: the bar. Question for each tile: which line or space is the boxed head on?
+
+== sheet B_far_heads.png (far heads beyond the staff)
+  1. p2 Clarinets bar 18, beat 0.5 (glyph glyph/2/0/2/1/10): his bar truth A3; the file writes Bb3 (plain)
+  2. p2 Violin II bar 32, beat 0 (glyph glyph/2/0/8/15/0): his bar truth B3; the file writes C4 (blue)
+  3. p2 Flutes bar 45, beat 0 (glyph glyph/2/1/0/11/9): his bar truth C6; the file writes Bb5 (blue)
+  4. p2 Flutes bar 48, beat 0 (glyph glyph/2/1/0/14/7): his bar truth D6; the file writes C6 (blue)
+  5. p3 Flutes bar 51, beat 0 (glyph glyph/3/0/0/2/4): his bar truth F6; the file writes Eb6 (plain)
+  6. p3 Flutes bar 53, beat 0 (glyph glyph/3/0/0/4/8): his bar truth C6; the file writes Bb5 (plain)
+  7. p3 Flutes bar 54, beat 0 (glyph glyph/3/0/0/5/6): his bar truth Eb6; the file writes D6 (blue)
+
+== sheet C_stacked_heads.png (heads stacked on one stem)
+  1. p2 Viola bar 45, beat 0 (glyph glyph/2/1/9/11/3): his bar truth Eb3; the file writes D3 (plain)
+  2. p2 Bassoons bar 48, beat 0 (glyph glyph/2/1/3/14/6): his bar truth B2; the file writes C3 (blue)
+  3. p2 Clarinets bar 48, beat 0 (glyph glyph/2/1/2/14/13): his bar truth G4; the file writes A4 (plain)
+  4. p2 Viola bar 48, beat 0 (glyph glyph/2/1/9/14/8): his bar truth F3; the file writes G3 (plain)
+  5. p3 Oboes bar 49, beat 0 (glyph glyph/3/0/1/0/10): his bar truth F5; the file writes Eb5 (blue)
+  6. p3 Clarinets bar 49, beat 0 (glyph glyph/3/0/2/0/9): his bar truth E4; the file writes F4 (plain)
+  7. p3 Clarinets bar 49, beat 0 (glyph glyph/3/0/2/0/7): his bar truth G4; the file writes A4 (plain)
+  8. p3 Bassoons bar 49, beat 0 (glyph glyph/3/0/3/0/17): his bar truth D3; the file writes Eb3 (plain)
+  9. p3 Bassoons bar 52, beat 0 (glyph glyph/3/0/3/3/8): his bar truth A3; the file writes B#3 (blue)
+
+== sheet D_box_off_the_head.png (single heads and chord members)
+  1. p2 Horns bar 23, beat 0 (glyph glyph/2/0/4/6/6): his bar truth D5; the file writes C5 (plain)
+  2. p2 Violin I bar 36, beat 0 (glyph glyph/2/1/7/2/0): his bar truth D5; the file writes Eb5 (plain)
+  3. p3 Trumpets bar 51, beat 1 (glyph glyph/3/0/5/2/7): his bar truth C5; the file writes D5 (plain)
+  4. p2 Violin II bar 19, beat 0 (glyph glyph/2/0/8/2/15): his bar truth Eb5; the file writes F5 (plain)
+  5. p2 Violin II bar 20, beat 0 (glyph glyph/2/0/8/3/3): his bar truth F#4; the file writes E#4 (blue)
+  6. p3 Clarinets bar 54, beat 0 (glyph glyph/3/0/2/5/4): his bar truth F5; the file writes G5 (plain)
+
