@@ -2063,7 +2063,10 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     # elsewhere (`head_hole_position`).
     from . import head_hole_position as _hole_pos
     hole_on = _hole_pos.enabled()
-    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on) else None
+    # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the upper of two stacked heads, measured as a whole head
+    from . import stacked_upper as _stacked_upper
+    stacked_on = _stacked_upper.enabled()
+    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on) else None
 
     def foreign_by_cell(c: Any, dets: Sequence[Any]) -> List[Any]:
         return [pb for pb in (_page_box(c, od) for od in dets if head_ink.is_foreign_class(od.smufl_name)) if pb is not None]
@@ -2112,10 +2115,12 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                     reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                     half_step=float(half_step), lines=len(
                         list(getattr(c, "staff_line_ys_canonical", None) or [])))
+        held: Dict[int, Tuple[Any, float, Dict[str, Any]]] = {}
         for gi, d in enumerate(dets):
             if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
                 continue
             pos_float = (d.y_center - top_y) / half_step
+            box_pos = pos_float
             g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
@@ -2167,6 +2172,12 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                             extra = {"from_head_ink": [round(v, 1) for v in got["extent"]],
                                      "detector_position_float": round(pos_float, 3)}
                             pos_float = moved
+            # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the UPPER of two heads stacked on one stem is measured as a whole head
+            # -- the ink between the two heads is shared -- see `stacked_upper`. `box_pos` is the detector's own position, kept on the row.
+            if stacked_on and page_binary is not None and not cut_rows and "from_head_ink" not in extra:
+                su = _stacked_upper_position(c, dets, gi, d, page_binary, half_step, top_y, box_pos, pos_float, extra)
+                if su is not None:
+                    pos_float, extra = su
             if far_guess_on and page_binary is not None and not cut_rows and (int(round(pos_float)) < -1 or int(round(pos_float)) > 9):
                 # r3: the ink centre of a FAR head, as a candidate only (the row's value stays the box centre's)
                 pbf = _page_box(c, d)
@@ -2183,10 +2194,131 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                                          ink_centre_extent=[round(v, 1) for v in gotf["extent"]])
                     else:
                         extra = dict(extra, ink_centre_why=gotf["why"])
+            if stacked_on:
+                # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
+                held[gi] = (g, pos_float, extra)
+                continue
             log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         residual=abs(pos_float - round(pos_float)),
                         rounded=int(round(pos_float)), **extra)
+        if stacked_on:
+            for _gi, (g, pos_float, extra) in sorted(_stacked_pair_resolve(held).items()):
+                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
+                            reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=abs(pos_float - round(pos_float)),
+                            rounded=int(round(pos_float)), **extra)
+
+
+def _stacked_pair_resolve(held: Dict[int, Tuple[Any, float, Dict[str, Any]]]) -> Dict[int, Tuple[Any, float, Dict[str, Any]]]:
+    """ROADMAP 2.516 round 4 (flag `OMR_STACKED_UPPER_SHARES_INK`), the PAIR RULE, as a musician says it (Sean 2026-12-14, his seven chords): on one
+    side of a stem two heads are never a second. Where the upper head's ink says a step lower and that would make a second with the head below, the
+    chord is a step high AS A WHOLE, and only if the lower head's own ink also says a step lower: then both move down one step together, both
+    written blue carrying both steps. Where the lower head's ink does not say so (or it was placed by the line cut, the hole reader or its own ink,
+    or it is itself the upper of another stack, or a head stands below it), NOTHING moves: the upper keeps the row it had before this reading and
+    the row says why (`stacked_upper_refused`: counted). NEVER the lower alone, never more than one step, never across the stem."""
+    out = dict(held)
+    for gi, (g, pos, extra) in held.items():
+        plan = extra.get("stacked_pair")
+        if not plan:
+            continue
+        lg = plan["lower_gi"]
+        ent = out.get(lg)
+        lex = ent[2] if ent else {}
+        new_low = int(plan["lower_step"]) + 1
+        ok = bool(plan["says"]) and ent is not None and not any(k in lex for k in ("from_head_cut", "from_head_hole", "from_head_ink", "stacked_pair")) \
+            and 0 <= new_low <= 9 and not plan["head_below"] and int(round(float(ent[1]))) == int(plan["lower_step"])
+        if ok:
+            lg_id = ent[0]
+            low_extra = dict(lex, detector_position_float=round(float(ent[1]), 3), stacked_upper_candidates=[new_low, int(plan["lower_step"])],
+                             stacked_pair_with=str(g), from_stacked_pair="lower", stacked_pair_lower_ink_step=round(float(plan["lower_c"]), 2))
+            low_extra["stacked_move_step"] = new_low
+            out[lg] = (lg_id, float(new_low), low_extra)
+            up_extra = {k: v for k, v in extra.items() if k != "stacked_pair"}
+            up_extra.update(stacked_pair_with=str(lg_id), from_stacked_pair="upper", stacked_upper_candidates=[int(extra["stacked_move_step"]), int(plan["box_step"])],
+                            stacked_pair_lower_ink_step=round(float(plan["lower_c"]), 2))
+            out[gi] = (g, float(pos), up_extra)
+        else:
+            fpos, fextra = plan["fallback"]
+            out[gi] = (g, fpos, dict(fextra, stacked_upper_refused="second_with_lower_not_moved", stacked_upper_step=int(extra["stacked_move_step"])))
+    return out
+
+
+def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_binary: Any, half_step: float, top_y: float,
+                            box_pos: float, pos_float: float, extra: Dict[str, Any]) -> Optional[Tuple[float, Dict[str, Any]]]:
+    """ROADMAP 2.516 round 2 (flag `OMR_STACKED_UPPER_SHARES_INK`; see `stacked_upper`): the UPPER of two hollow heads stacked on one stem is read
+    from the PAIR's one printed shape, not from its own cut-short box. As a musician says it: the box of the upper head sits high; the pair's ink
+    says where the head is, and can only say LOWER, by one step. Returns the new `(pos_float, extra)` or None where nothing changes.
+
+    NEVER: for a head with no boxed head in its column below it, for a pair that is not one piece of ink (paper between: a fifth), for a black
+    head below, higher than the box, more than a step, as low as the head below, outside the staff (a far head is ledger-placed), over a row
+    2.73's cut, the hole reader or 2.248's ink placed. The lower head is not touched (this runs for the upper head's own row only).
+    WRITTEN: PLAIN where the pair's ink top and the whole head's middle both say it (or the one hole read stands there); GUESSED (blue, both
+    steps carried as `stacked_upper_candidates`) where one measure says it and the other does not -- they are two measures of ONE ink."""
+    from . import stacked_upper as SU
+    from .head_extent import STAFF_POSITIONS
+    up = getattr(c, "upscale_factor", None)
+    pbu = _page_box(c, d)
+    if pbu is None or not up or not half_step:
+        return None
+    lower, lower_det, best, best_gi = None, None, None, None
+    for oj, od in enumerate(dets):
+        if oj == gi or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
+            continue
+        pbl = _page_box(c, od)
+        # the head BELOW stands with its centre under the upper box's bottom edge: a second box drawn over the same head (a twin) is the same head
+        if pbl is None or (pbl[1] + pbl[3]) / 2.0 <= pbu[3]:
+            continue
+        # a head in the same column only (a nearer head to one side is not the one below)
+        if min(pbu[2], pbl[2]) - max(pbu[0], pbl[0]) < SU.MIN_X_OVERLAP_SHARE * min(pbu[2] - pbu[0], pbl[2] - pbl[0]):
+            continue
+        dy = (pbl[1] + pbl[3]) / 2.0 - (pbu[1] + pbu[3]) / 2.0
+        if best is None or dy < best:
+            best, lower, lower_det, best_gi = dy, pbl, od, oj
+    if lower is None:
+        return None
+    hs_page = float(half_step) / float(up)
+    lower_step = int(round((lower_det.y_center - top_y) / half_step))
+    lo, hi = STAFF_POSITIONS
+    dec = SU.decide(page_binary, pbu, lower, hs_page, box_pos, lower_step, lo, hi)
+    cur_step, box_step = int(round(pos_float)), int(round(box_pos))
+    if dec["kind"] == "none" or dec["step"] == cur_step:
+        return None
+    new_step = dec["step"]
+    if "from_head_hole" in extra:
+        return pos_float, dict(extra, stacked_upper_kept="hole_placed", stacked_upper_step=new_step)
+    dn = dec
+    detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
+              "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3)),
+              "stacked_upper_ink_top_step": dn["ink_top_step"], "stacked_upper_middle_step": dn["middle_step"]}
+    # the row is the new STEP, exactly (the box's own centre stays on the row as `detector_position_float`): a residual carried over could sit on
+    # a half step and round back (-0.5 rounds to 0)
+    # ROUND 4: the row is the new step (the tie reader and the other readers of the position need it, as in round 2) and NAMES the move
+    # (`stacked_move_step`); where the record later decides the box is not a notehead (NEVER 3), `restate_pitch` pitches it at its own box's step.
+    new_pos = float(new_step)
+    detail["stacked_move_step"] = new_step
+    # ROUND 4, NEVER 2 (Sean 2026-12-14): on one side of the stem two heads are never a second. The new step one above the head below, the two heads
+    # standing in one column (one side of the stem), is the pair rule: the chord is a step high as a whole or nothing moves (`_stacked_pair_resolve`)
+    if dec["kind"] == "pair":
+        lower_c = dec["lower_c"]
+        head_below = False
+        for oj, od in enumerate(dets):
+            if oj in (gi, best_gi) or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
+                continue
+            pbo = _page_box(c, od)
+            if pbo is not None and (pbo[1] + pbo[3]) / 2.0 > (lower[1] + lower[3]) / 2.0 \
+                    and min(lower[2], pbo[2]) - max(lower[0], pbo[0]) >= SU.MIN_X_OVERLAP_SHARE * min(lower[2] - lower[0], pbo[2] - pbo[0]):
+                head_below = True
+        plan = {"lower_gi": best_gi, "lower_step": lower_step, "says": dec["says"], "lower_c": lower_c if lower_c is not None else float("nan"),
+                "head_below": head_below, "box_step": box_step, "fallback": (pos_float, extra)}
+        return new_pos, dict(extra, **detail, stacked_pair=plan, stacked_upper_candidates=[new_step, box_step])
+    holes = extra.get("hole_steps") if extra.get("hole_refused") else None
+    hole_says = None if not holes else {int(round(float(h))) for h in holes}
+    # a refused hole read on ANOTHER step is a reading that disagrees (it shares the box's cause, so it is not a second witness, but it is not
+    # silent either): the head is then written blue with both steps, however the ink measures agree
+    if (dn["plain"] and not (hole_says and new_step not in hole_says)) or (not dn["plain"] and hole_says == {new_step}):
+        return new_pos, dict(extra, **detail)
+    return new_pos, dict(extra, **detail, stacked_upper_candidates=[new_step, box_step])
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -16862,7 +16994,8 @@ def _gather_clef_header_by_ink(log: Log, pws: Any, cells_of: Dict[int, Dict[int,
             if not got["passed"] or not got.get("plain") or not got.get("kind"):
                 log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(0), reason=ABSTAIN.NO_CLUSTERS,
                             owner=CL.OWNER_CLEF, source=CP.SOURCE, why=got.get("why") or "read_near_its_cuts", family=got.get("family"),
-                            x_page=round(xa, 1), detector_box=None, header=True, candidate=False)
+                            x_page=round(xa, 1), detector_box=None, header=True, candidate=False,
+                            **({"candidates": list(got["candidates"]), "uprights": got.get("uprights")} if got.get("candidates") else {}))
                 continue
             area = CP.f_claim_area(got, got["box"], sp) if got["family"] == "F" else list(got["box"])
             area = [round(float(v), 1) for v in area]
@@ -17734,6 +17867,70 @@ def gather_margin_labels(log: Log, pws: Any, cells, local, *,
                        if getattr(lab, "shared_word", "") else {}),
                     **({"bbox_page_px": [round(v, 1) for v in label_boxes[int(lab.staff_index)]]}
                        if int(lab.staff_index) in label_boxes else {}))
+
+    from . import name_above as _NA
+    if _NA.enabled():
+        gather_name_above_staff(log, pws, cells, local, by_staff)
+
+
+def gather_name_above_staff(log: Log, pws: Any, cells, local, by_staff: Dict[int, Any], *, readers: Any = None) -> int:
+    """ROADMAP 2.542 (flag `OMR_NAME_ABOVE_STAFF`, default ON; STAGED GATHER). A short instrument name printed just above the left end of a
+    staff names that staff (`name_above`: the rule and its nevers). Filed as one more `Q.MARGIN_LABEL` row on the staff (the margin read, if
+    any, stays beside it), `detail.placement == "above_staff_left"`. Where the left margin already names the staff by the lexicon, nothing is
+    filed from above if they agree and an abstention naming both if they disagree: a name read in the margin outranks one above the staff.
+    A word the lexicon does not resolve to one instrument is filed as a refusal with what was read. Small crops only (a handful per system);
+    no whole-page read. Returns the number of names filed."""
+    from . import name_above as NA
+    from ..instruments import lookup
+    import cv2
+    page = getattr(pws, "page", None)
+    rgb = getattr(page, "rgb", None)
+    if rgb is None:
+        return 0
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    first_bar: Dict[int, float] = {}
+    page_of: Dict[int, int] = {}
+    for c in cells:
+        page_of[c.staff_index] = c.page_index
+        box = getattr(c, "bbox_page_px", None)
+        if box and len(box) == 4 and int(getattr(c, "measure_index", -1)) == 0:
+            first_bar[c.staff_index] = float(box[2])
+    by_sys: Dict[int, List[Any]] = {}
+    for st in pws.staves:
+        key = local.get(st.staff_index)
+        if key is not None and st.staff_index in page_of:
+            by_sys.setdefault(key[0], []).append(st)
+    filed = 0
+    for sys_idx, sts in sorted(by_sys.items()):
+        sts = sorted(sts, key=lambda s: s.top_y)
+        geo = [dict(index=s.staff_index, top=float(s.top_y), bot=float(s.bottom_y), sp=float(s.line_spacing_px),
+                    x_start=float(s.x_start), first_bar_x1=first_bar.get(s.staff_index)) for s in sts if s.line_spacing_px]
+        for idx, d in NA.read_system(gray, geo, readers=readers).items():
+            key = local.get(idx)
+            sub = R.staff(page_of[idx], key[0], key[1])
+            lab = by_staff.get(idx)
+            margin_hit = lookup(lab.text) if (lab is not None and (lab.text or "").strip()) else None
+            common = dict(frame=FRAME_MARGIN, placement="above_staff_left", bbox_page_px=d["box"], dx_spaces=d["dx"], dy_spaces=d["dy"],
+                          surya_text=d["surya"], tesseract_text=d["tesseract"])
+            if not d["name"]:
+                if d["why"] in ("ambiguous", "not_in_lexicon", "voice_refused"):
+                    log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA,
+                                reason=ABSTAIN.NOT_IN_LEXICON if d["why"] == "not_in_lexicon" else ABSTAIN.AMBIGUOUS,
+                                candidates=list(d.get("candidates") or []),
+                                **(dict(why="voice_refused") if d["why"] == "voice_refused" else {}), **common)
+                continue
+            if margin_hit is not None:
+                if margin_hit.instrument.name != d["instrument"]:
+                    log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA, reason=ABSTAIN.AMBIGUOUS,
+                                candidates=[margin_hit.instrument.name, d["instrument"]], why="margin_and_above_disagree", **common)
+                continue
+            hit = lookup(d["name"])
+            log.observe(sub, Q.MARGIN_LABEL, d["name"],
+                        reader=READERS.SURYA if d["why"] in ("both_read", "surya") else READERS.TESSERACT,
+                        reader_confidence=d.get("confidence", ""), reader_alias=hit.alias if hit else "",
+                        rung="surya" if d["why"] in ("both_read", "surya") else "tesseract", read_by=d["why"], **common)
+            filed += 1
+    return filed
 
 
 def _labels_abstain_per_staff(log: Log, cells: Sequence[Any],

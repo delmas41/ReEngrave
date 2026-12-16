@@ -25,6 +25,13 @@ from pathlib import Path
 from tools.omr.staged import export as SX
 from tools.omr.staged import lilypond as LY
 from tools.omr.staged.record import Q
+import os as _os2551
+from unittest import mock as _mock2551
+
+#: ROADMAP 2.551 turned `OMR_HELD_OUT_IS_MARKED` ON: these tests pin the behaviour with the flag turned off (a tacet bar with no meter is
+#: refused, not written unread).
+_pin_2551 = _mock2551.patch.dict(_os2551.environ, {"OMR_HELD_OUT_IS_MARKED": "0"})
+
 from tools.omr.tests.test_staged_export import (
     QUARTER,
     _add_fermata,
@@ -265,6 +272,7 @@ class TestAnUnreadBarIsAMeasureRestNeverInventedNotes(unittest.TestCase):
         # refuse. A bar with no decided events must not contain a pitch.
         self.assertEqual(re.findall(r"[a-g](?:is|es)*[',]*\d", text), [])
 
+    @_pin_2551
     def test_the_bar_count_matches_musicxml_for_a_tacet_span(self):
         """The two exporters share `_document_bar_offsets`/`_tacet_walk`, so
         a part missing a system's meter must come out the SAME length in

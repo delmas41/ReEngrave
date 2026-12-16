@@ -21,7 +21,9 @@ that returns None unconditionally from reading green.
 
 from __future__ import annotations
 
+import os
 import unittest
+from unittest import mock
 
 from tools.omr.staged import adjudicate, evaluate, infer
 from tools.omr.staged import adjudicators          # noqa: F401 -- registers
@@ -179,9 +181,13 @@ class TestTheAdjudicatorPlacesOnlyWhatIsForced(unittest.TestCase):
         every glyph in the block must therefore change NOTHING here -- the
         clef is INFER's term, not this decision's.
         """
-        plain = _document([FULL, WINDS + [None] * 4])
-        lying = _document([FULL, WINDS + [None] * 4],
-                          clefs={(1, i): "clefF" for i in range(3, 7)})
+        # ROADMAP 2.541 (landed ON 2026-12-15): with `OMR_FAMILY_BLOCK_NEEDS_CLEFS` on, the
+        # adjudicator DOES read the system-start clefs, by Sean's ruling; this test pins the
+        # flag-off path, where it still reads none.
+        with mock.patch.dict(os.environ, {"OMR_FAMILY_BLOCK_NEEDS_CLEFS": "0"}):
+            plain = _document([FULL, WINDS + [None] * 4])
+            lying = _document([FULL, WINDS + [None] * 4],
+                              clefs={(1, i): "clefF" for i in range(3, 7)})
         for i in range(3, 7):
             self.assertEqual(_v(plain, 1, i).value, _v(lying, 1, i).value)
 
