@@ -30,9 +30,9 @@
 150: R
 151: R
 152: R
-153: r/8 F#5/8*2 Ab5/8 || R  {p@0}
+153: r/8 F#5/8*2 An5/8 || R  {p@0}
 154: G5/2 || R
-155: F#5/8*3 Ab5/8 || R
+155: F#5/8*3 An5/8 || R
 156: G5/2 || R
 157: F#5/2 || R
 
@@ -45,11 +45,11 @@
 150: D5+F5/4 r/4  {slur2-stop@0}
 151: R
 152: R
-153: r/8 G#4+E5/8*2 Bb4+D5/8  {p@0}
-154: C5+E5/2
-155: G#4+Bb4/8 G#4+E5/8*2 Bb4+D5/8
-156: C5+E5/2
-157: G#4+Bb4/2   ? Too dense to read: I wrote G-sharp and B-flat. What notes are written?
+153: r/8 G#4+E5/8*2 Bn4+D5/8  {p@0}
+154: A4+C5/2
+155: G#4+Bn4/8 G#4+E5/8*2 Bn4+D5/8
+156: A4+C5/2
+157: G#4+Bn4/2
 
 [3 Bassoons]   # system 0, staff 3
 145: R  {clef-tenor@2}
@@ -58,7 +58,7 @@
 148: C4+Eb4/2  {slur2-through@0}
 149: Bn3+D4/2  {slur2-through@0}
 150: C4+Eb4/4 r/4  {slur2-stop@0}
-151: r/8 Eb4/8*2 D4/8 || Eb4/8*3 D4/8  {cresc.@0}
+151: r/8 Eb4/8*2 D4/8 || s/8 Eb4/8*2 D4/8  {cresc.@0}
 152: C4/8*3 Bb3/8 || C4/8*3 Bb3/8
 153: Ab3/8 F3+D4/8*2 Ab3+C4/8  {p@0}
 154: G3+Bb3/2
