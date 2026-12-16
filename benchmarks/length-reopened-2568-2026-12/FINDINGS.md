@@ -52,3 +52,21 @@ NOT RUN: mozart ON on the final code; check ON; lane_report; judged_claims; Moza
 (2 truth controls only, both unchanged).
 NEXT: the stem pair belongs upstream (a refused box releases its claim; an accidental's claim stops at its own ink). Rule 1 cannot
 land until Brahms Flute b12's chord grouping writes the newly read heads as chord mates.
+
+## Round 2 (2026-12-17, Opus, `origin/lane-2.568-r2` bebef23b8 = main a8e6daaec + lane-2.572 1886856c1 + lane-2.568 3c40ceaf7, clean merges)
+CAUSE. The two switches never act on the same bar. On both plates, two-lines -> all on changes the file exactly as
+off -> cannot-tell does. Brahms Flute 12 is one line in every arm. Cannot-tell writes a blue B5 and an Ab5 one after
+the B5 and Ab5 already written at beats 1 and 1.5 (ours: the two players in unison), which pushes G5/C6 and C5/Eb5 to
+beats 3 and 3.5. LESSON (manager's slip: the brief assumed Flute 12 was a two-lines bar): before re-measuring one lane
+on top of another, check that the second lane touches the failing bar (2.572 touches Flute 9, Bassoon 9/11-13 and
+Horn 8, not Flute 12).
+CONTROL: all-off differs from 2.572 r7 OFF on Brahms (red 9 vs 12) because main switched on OMR_REST_NEVER_ON_A_FLAG,
+OMR_KEY_OWN_SIGNS and OMR_KEY_TEMPLATE_AT_CLEF after it; with those three set to 0 it is byte-identical on both plates.
+ARMS red/blue/notes/not-written: Brahms off 9/111/1039/611, two 9/113/1039/611, cant 10/112/1043/607, all 10/114/1043/607;
+Litolff off 17/186/1174/418, two same, cant 17/182/1177/415, all same.
+BAR TRUTH two -> all: Brahms right->wrong 5, unwritten->wrong 2, all Flute 12, all marked or blue (unchanged from
+round 1); Litolff right->wrong 0, unwritten->wrong 1 (Horns 48 D5 tie, blue). JUDGED right->wrong 0 on both plates.
+2.580's seven: Viola 38 B3 now right, plain; Flute 12 Eb5 right value, wrong pitch (Ab5); Viola 18, Horns 59, Oboe 9,
+Timpani 8 and Violin 12 still unread in marked bars. CHECK 249 ok. TESTS 20/20 OFF and ON.
+VERDICT: still not landable. Flute 12 needs one player's head written beside the other's at the same beat (one line,
+not two), a rule neither lane has.
