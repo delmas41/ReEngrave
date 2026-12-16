@@ -329,14 +329,14 @@
 112: Eb5/2~
 
 [8 Violin II]   # system 1, staff 8
-98: F5/8 Eb5/8 Bb4/8 G4/8   ? Violin II bars 98-109: the eighth figures are blurred on the plate; I wrote the repeating descending pattern (F Eb Bb G / D C Ab F / C Bb G Eb); please correct where the print differs.
-99: D5/8 C5/8 Ab4/8 F4/8
-100: C5/8 Bb4/8 G4/8 Eb4/8
-101: Bb3/8 An4/8 Bb4/8 A4/8
-102: Bb4/8*2 An4/8 Bb4/8  {ff@0}
-103: Bb5/8 C6/8 Bb5/8 Ab5/8
-104: Ab5/8 G5/8 F5/8 Eb5/8
-105: Eb5/8 D5/8 C5/8 D5/8
+98: F5/8 Eb5/8 Bb4/8 G4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+99: D5/8 C5/8 Ab4/8 F4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+100: C5/8 Bb4/8 G4/8 Eb4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+101: Bb3/8 An4/8 Bb4/8 A4/8  {slur-start@0.5}
+102: Bb4/8 An4/8 Bb4/8 A4/8  {ff@0 slur-stop@1.5}
+103: Bb4/8 C6/8 Bb5/8 Ab5!/8  {staccato@0 staccato@0.5 staccato@1 staccato@1.5}
+104: Ab5/8 G5/8 F5/8 Eb5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+105: Eb5/8 D5/8 C5/8 D5/8   ? Violin II bars 105-109: the eighth figures are blurred on the plate; I wrote the repeating descending pattern (F Eb Bb G / D C Ab F / C Bb G Eb); please correct where the print differs.
 106: F5/8 D5/8 Bb4/8 G4/8
 107: D5/8 C5/8 Ab4/8 F4/8
 108: C5/8 Bb4/8 G4/8 Eb4/8
