@@ -106,7 +106,7 @@ def test_real_mozart_alto_clefs_with_a_ragged_bar_read_alto_by_the_convention(mo
         ink, ll, sp, xa, xb = _real(name)
         got = CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp)
         assert got["passed"] and got["kind"] == "alto", (name, got)
-    monkeypatch.delenv(CP.ENV_C_BY_INK, raising=False)           # the control can fail: flag OFF, the same pixels are not read as alto
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "0")           # the control can fail: flag OFF (unset is ON since 2026-12-15), the same pixels are not read as alto
     ink, ll, sp, xa, xb = _real("moz_3_0_7")
     assert CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp).get("kind") != "alto"
 
