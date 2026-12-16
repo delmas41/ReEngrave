@@ -1,0 +1,647 @@
+{
+ "on": {
+  "reason": "no_boundary_detected",
+  "value": null,
+  "boundaries": null,
+  "cues_by_system": {
+   "system/140/0": [
+    "wider_indent"
+   ],
+   "system/140/1": [
+    "tempo_word",
+    "wider_indent"
+   ],
+   "system/140/2": [
+    "tempo_word",
+    "wider_indent"
+   ],
+   "system/141/0": [
+    "label_reset"
+   ],
+   "system/142/0": [
+    "tempo_word"
+   ],
+   "system/142/1": [
+    "wider_indent"
+   ]
+  }
+ },
+ "outcome": "Outcome.DECIDED",
+ "reason": "detected",
+ "value": [
+  {
+   "number": 1,
+   "first_page": 136,
+   "first_system": 0,
+   "last_page": 141,
+   "last_system": 2
+  },
+  {
+   "number": 2,
+   "first_page": 142,
+   "first_system": 0,
+   "last_page": 145,
+   "last_system": 0
+  }
+ ],
+ "boundaries": [
+  {
+   "system": "system/142/0",
+   "cues": [
+    "label_reset",
+    "tempo_word"
+   ]
+  }
+ ],
+ "saved": "[{'id': 'vrd:255150', 'subject': 'document', 'quantity': 'movement_spans', 'outcome': 'decided', 'value': [{'number': 1, 'first_page': 136, 'first_system': 0, 'last_page': 141, 'last_system': 2}, {'number': 2, 'first_page': 142, 'first_system': 0, 'last_page': 145, 'last_system': 0}], 'decider': 'adjudicate_movement_start', 'reason': 'detected', 'considered': ['obs:016285', 'obs:016286', 'obs:016295', 'obs:016299', 'obs:016300', 'obs:073672', 'obs:073675', 'obs:073677', 'obs:073679', 'obs:073680",
+ "systems": [
+  {
+   "system": "system/136/0",
+   "n_staves": 17,
+   "direction_words_cell0": [
+    [
+     "Allegro.",
+     "tempo"
+    ],
+    [
+     "Pizzicato sempre",
+     "expression"
+    ],
+    [
+     "Pizzicato sempre",
+     "expression"
+    ],
+    [
+     "Pizzicato sempre",
+     "expression"
+    ],
+    [
+     "Allegro.",
+     "tempo"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Allegro.",
+     "tempo",
+     0
+    ],
+    [
+     "Pizzicato sempre",
+     "expression",
+     0
+    ],
+    [
+     "Pizzicato sempre",
+     "expression",
+     0
+    ],
+    [
+     "Pizzicato sempre",
+     "expression",
+     0
+    ],
+    [
+     "Allegro.",
+     "tempo",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 16,
+   "n_labels": 17,
+   "label_avg_len": 11.8,
+   "labels_sample": [
+    "Piccelo.",
+    "Flauto I.",
+    "Flauto II.",
+    "Oboi."
+   ],
+   "n_labels_named": 16,
+   "indent_x": 1008.0,
+   "cues": []
+  },
+  {
+   "system": "system/137/0",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 390.0,
+   "cues": []
+  },
+  {
+   "system": "system/137/1",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 386.0,
+   "cues": []
+  },
+  {
+   "system": "system/137/2",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 2,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|",
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 389.0,
+   "cues": []
+  },
+  {
+   "system": "system/138/0",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 360.0,
+   "cues": []
+  },
+  {
+   "system": "system/138/1",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 370.0,
+   "cues": []
+  },
+  {
+   "system": "system/138/2",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "dim.",
+     "dynamic",
+     4
+    ],
+    [
+     "dim.",
+     "dynamic",
+     4
+    ],
+    [
+     "dim.",
+     "dynamic",
+     4
+    ],
+    [
+     "dim.",
+     "dynamic",
+     4
+    ],
+    [
+     "dim.",
+     "dynamic",
+     4
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 371.0,
+   "cues": []
+  },
+  {
+   "system": "system/139/0",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 397.0,
+   "cues": []
+  },
+  {
+   "system": "system/139/1",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 406.0,
+   "cues": []
+  },
+  {
+   "system": "system/139/2",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 411.0,
+   "cues": []
+  },
+  {
+   "system": "system/140/0",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "dim.",
+     "dynamic",
+     1
+    ],
+    [
+     "dim.",
+     "dynamic",
+     1
+    ],
+    [
+     "dim.",
+     "dynamic",
+     1
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "4"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 1244.0,
+   "cues": [
+    "wider_indent"
+   ]
+  },
+  {
+   "system": "system/140/1",
+   "n_staves": 5,
+   "direction_words_cell0": [
+    [
+     "dim.",
+     "dynamic"
+    ],
+    [
+     "dim.",
+     "dynamic"
+    ],
+    [
+     "Meno mosso",
+     "tempo"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "dim.",
+     "dynamic",
+     0
+    ],
+    [
+     "dim.",
+     "dynamic",
+     1
+    ],
+    [
+     "dim.",
+     "dynamic",
+     0
+    ],
+    [
+     "Meno mosso",
+     "tempo",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 1,
+   "label_avg_len": 3.0,
+   "labels_sample": [
+    "7 |"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 518.0,
+   "cues": [
+    "tempo_word",
+    "wider_indent"
+   ]
+  },
+  {
+   "system": "system/140/2",
+   "n_staves": 7,
+   "direction_words_cell0": [
+    [
+     "Meno mosso.",
+     "tempo"
+    ],
+    [
+     "Meno mosso.",
+     "tempo"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Meno mosso.",
+     "tempo",
+     0
+    ],
+    [
+     "Meno mosso.",
+     "tempo",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 2,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 523.0,
+   "cues": [
+    "tempo_word",
+    "wider_indent"
+   ]
+  },
+  {
+   "system": "system/141/0",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "gp",
+     "expression",
+     5
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 4,
+   "label_avg_len": 4.2,
+   "labels_sample": [
+    "Fl. II.",
+    "Ob.",
+    "Cl.",
+    "Fag."
+   ],
+   "n_labels_named": 4,
+   "indent_x": 399.0,
+   "cues": [
+    "label_reset"
+   ]
+  },
+  {
+   "system": "system/141/1",
+   "n_staves": 5,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "4"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 409.0,
+   "cues": []
+  },
+  {
+   "system": "system/141/2",
+   "n_staves": 5,
+   "direction_words_cell0": [
+    [
+     "cresc.",
+     "dynamic"
+    ],
+    [
+     "cresc.",
+     "dynamic"
+    ],
+    [
+     "cresc.",
+     "dynamic"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "cresc.",
+     "dynamic",
+     0
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     0
+    ],
+    [
+     "cresc.",
+     "dynamic",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 0,
+   "label_avg_len": 0,
+   "labels_sample": [],
+   "n_labels_named": 0,
+   "indent_x": 411.0,
+   "cues": []
+  },
+  {
+   "system": "system/142/0",
+   "n_staves": 6,
+   "direction_words_cell0": [
+    [
+     "Tempo f.",
+     "tempo"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Tempo f.",
+     "tempo",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 6,
+   "label_avg_len": 2.5,
+   "labels_sample": [
+    "|",
+    "A",
+    "\u2019 PB",
+    "chy"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 456.0,
+   "cues": [
+    "tempo_word",
+    "label_reset"
+   ]
+  },
+  {
+   "system": "system/142/1",
+   "n_staves": 12,
+   "direction_words_cell0": [
+    [
+     "ten",
+     "expression"
+    ],
+    [
+     "Tr. basso.",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "ten",
+     "expression",
+     0
+    ],
+    [
+     "Tr. basso.",
+     "part",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 2,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|",
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 459.0,
+   "cues": [
+    "wider_indent"
+   ]
+  },
+  {
+   "system": "system/143/0",
+   "n_staves": 8,
+   "direction_words_cell0": [
+    [
+     "Tr basso",
+     "part"
+    ]
+   ],
+   "direction_words_all": [
+    [
+     "Tr basso",
+     "part",
+     0
+    ]
+   ],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 2,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|",
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 368.0,
+   "cues": []
+  },
+  {
+   "system": "system/143/1",
+   "n_staves": 8,
+   "direction_words_cell0": [],
+   "direction_words_all": [
+    [
+     "SOLO",
+     "expression",
+     3
+    ]
+   ],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 5,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|",
+    "|",
+    "|",
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 384.0,
+   "cues": []
+  },
+  {
+   "system": "system/144/0",
+   "n_staves": 8,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 373.0,
+   "cues": []
+  },
+  {
+   "system": "system/144/1",
+   "n_staves": 8,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 0,
+   "n_labels": 1,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "|"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 386.0,
+   "cues": []
+  },
+  {
+   "system": "system/145/0",
+   "n_staves": 17,
+   "direction_words_cell0": [],
+   "direction_words_all": [],
+   "meter_glyph_cell0_staves": 1,
+   "n_labels": 2,
+   "label_avg_len": 1.0,
+   "labels_sample": [
+    "t",
+    "]"
+   ],
+   "n_labels_named": 0,
+   "indent_x": 394.0,
+   "cues": []
+  }
+ ]
+}

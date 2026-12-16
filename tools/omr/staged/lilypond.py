@@ -519,6 +519,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                   divisions: int,
                   drops: Optional[Any] = None,
                   held_systems: Optional[set] = None,
+                  mark_unsized: bool = False,
                   ) -> Tuple[List[_Bar], List[Dict[str, Any]], List[Dict[str, Any]]]:
     """This part's bars in DOCUMENT order, plus the two LilyPond "lanes" a
     hairpin plan is built over.
@@ -583,6 +584,15 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             sys_meter = meters.get(sys_key)
             for i in range(sys_bars):
                 meter = SX._meter_dict(meter_at(sys_meter, i))
+                if meter is None and mark_unsized:
+                    # ROADMAP 2.551: the twin of `staged.export._pad_tacet_span`'s `unsized_unread` -- the bar stands, UNREAD (red),
+                    # sized by the meter in force; clef and key are the part's last ones (it states none of its own).
+                    last = bars[-1] if bars else None
+                    clef = last.clef if last is not None else (part[0].clef if part else None)
+                    key = last.key if last is not None else (SX._key_dict(part[0].fifths) if part else None)
+                    bars.append(_Bar("empty", in_force, clef, key, reason=SX.UNREAD_BAR_MARK_REASON_UNREAD))
+                    counters["tacet_bars_unread_without_meter"] += 1
+                    continue
                 if meter is None:
                     # ⚠️ NOT WRITTEN, exactly as `staged.export._pad_tacet_
                     # span` refuses: a MusicXML rest -- and a LilyPond one --
@@ -1207,9 +1217,10 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                  meters: Dict[Tuple[int, int], Any],
                  counters: Dict[str, int], divisions: int,
                  indent: str = "    ", drops: Optional[Any] = None,
-                 held_systems: Optional[set] = None) -> str:
+                 held_systems: Optional[set] = None, mark_unsized: bool = False) -> str:
     bars, lane0, lane1 = _collect_bars(rec, part, offsets, spans, meters,
-                                       counters, divisions, drops=drops, held_systems=held_systems)
+                                       counters, divisions, drops=drops, held_systems=held_systems,
+                                       mark_unsized=mark_unsized)
     wedges: Dict[int, str] = {}
     wedges.update(_legacy._lily_wedge_plan(lane0))
     wedges.update(_legacy._lily_wedge_plan(lane1))
@@ -1299,15 +1310,17 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
 
-    offsets, numbering = SX._document_bar_offsets(parts, rec.__dict__.get("_first_lineup_held_runs") or ())
+    offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)
-    held_by_part: Dict[int, set] = {           # ROADMAP 2.527 (empty with the flag off)
-        int(i): {tuple(int(x) for x in k.split("/")) for k in ks}
-        for i, ks in ((provenance.get("first_lineup") or {}).get("held_places") or {}).items()}
+    unnamed_parts = set(provenance.get("unidentified_parts") or ())
+    held_by_part: Dict[int, set] = SX._held_places_by_part(provenance)       # ROADMAP 2.527 / 2.551 (empty with both flags turned off)
     meters: Dict[Tuple[int, int], Any] = {}
     for p in parts:
         for r in p:
             meters[(r.page, r.system)] = r.meter
+    if SX.held_out_is_marked_enabled():         # ROADMAP 2.551: the twin of `staged.export.to_musicxml`'s own lines
+        for r in rec.__dict__.get("_held_out_marked_runs") or ():
+            meters.setdefault((r.page, r.system), r.meter)
     # ⚠️⚠️ ROADMAP 2.8/3.5: THE SAME RULER THE MUSICXML EXPORTER USES, over
     # the SAME `parts` -- `_divisions` is a pure function of the document's
     # own tuplet ratios, so calling it a second time here can never disagree
@@ -1321,7 +1334,9 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         name = next((r.name for r in part if r.name), None) or SX._default_name(part)
         part_blocks.append(
             _staff_block(rec, part, name, offsets, spans, meters, counters,
-                        divisions, drops=_drop_at_render, held_systems=held_by_part.get(pi)))
+                        divisions, drops=_drop_at_render, held_systems=held_by_part.get(pi),
+                        # ROADMAP 2.551: an unsized tacet bar is marked unread only in a part the join NAMED (as MusicXML pads only those)
+                        mark_unsized=SX.held_out_is_marked_enabled() and pi not in unnamed_parts))
 
     version = _lilypond_version()
     # ⚠️ THE SAME FALLBACK `_legacy._score_partwise` USES, over the SAME
@@ -1433,9 +1448,12 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
-    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag off)
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag turned off)
         _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
-    _ubm_expected = _ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"] + _ubm.get("held_out_system", 0)
+    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag turned off)
+        _ubm["tacet_without_meter"] = int(counters["tacet_bars_unread_without_meter"])
+    _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"] + _ubm.get("held_out_system", 0)
+                     + _ubm.get("tacet_without_meter", 0))
     if _ubm["written"] != _ubm_expected:
         raise SX.Unbalanced(
             "lilypond unread-bar marks written (%d) do not equal unread "

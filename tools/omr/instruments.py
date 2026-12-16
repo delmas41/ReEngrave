@@ -267,7 +267,7 @@ INSTRUMENTS: tuple[Instrument, ...] = (
     # benchmarks/omr-part-staff-join-2026-08/ground-truth-beet5-p48.json shows
     # the merge count only closes under that reading.
     Instrument("Piccolo", "woodwind", "treble", (74, 108), 12, 0,
-               aliases=("piccolo", "picc", "ottavino", "kleine flote", "petite flute",
+               aliases=("piccolo", "picc", "pic", "ottavino", "kleine flote", "petite flute",
                         "fl picc", "fl pic")),
     Instrument("Flute", "woodwind", "treble", (59, 96), 0, 0,
                aliases=("flute", "flutes", "flauto", "flauti", "flote", "floten", "fl", "fla", "fl gr")),
@@ -494,7 +494,10 @@ INSTRUMENTS: tuple[Instrument, ...] = (
                         # A bare "viol" — "Erste Viol.", "Zweite Viol." The
                         # alias index matches on word boundaries, so it cannot
                         # fire inside "violen", "viola" or "violoncelle".
-                        "violon", "violons", "vl", "vln", "vni", "viol")),
+                        "violon", "violons", "vl", "vln", "vni", "viol",
+                        # ROADMAP 2.542: Jurgenson prints "V. I." / "V. II." (the numeral stays in the label text: part I and part II
+                        # are two parts, `V.` alone is no alias)
+                        "v i", "v ii")),
     # `Altos` is what a FRENCH score calls its violas, and it is the largest
     # single string in the margin corpus that resolved to nothing: 23 of
     # Ravel's Boléro labels, plus two more in the reference part names. Listed
@@ -509,7 +512,7 @@ INSTRUMENTS: tuple[Instrument, ...] = (
     Instrument("Cello", "string", "bass", (36, 81), 0, 0,
                aliases=("cello", "violoncello", "violoncelli", "violoncellos",
                         "violoncelle", "violoncelles", "violoncell",
-                        "celli", "vc", "vcl", "vlc",
+                        "celli", "cel", "vc", "vcl", "vlc",   # "cel": Jurgenson's "Cel." (ROADMAP 2.542)
                         "vcelle")),                  # Mahler: "Vcelle. get."
     Instrument("Contrabass", "string", "bass", (28, 67), -12, 0,
                aliases=("contrabass", "double bass", "contrabasso", "contrabassi",
