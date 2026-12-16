@@ -126,7 +126,7 @@ def measure(own: Iterable[int], strokes: Mapping[int, Mapping[str, Any]], heads:
                 continue
             tip = min(_dist(p, se["free_end"]) for p in ends) / se["space_px"]
             hgap = min(_dist(p, se["head_end"]) for p in ends) / se["space_px"]
-            cand = {"stroke": s, "stroke_kind": S.get("kind"), "stem": j, "stem_len_sp": round(se["length_sp"], 2), "tip_gap_sp": round(tip, 3),
+            cand = {"stroke": s, "ink_kind": S.get("kind"), "stem": j, "stem_len_sp": round(se["length_sp"], 2), "tip_gap_sp": round(tip, 3),
                     "head_gap_sp": round(hgap, 3), "margin_sp": round(FLAG_TIP_MAX_SP - tip, 3), "heads": se["heads"]}
             if tip <= FLAG_TIP_MAX_SP and tip < hgap:
                 if best is None or tip < best["tip_gap_sp"]:
