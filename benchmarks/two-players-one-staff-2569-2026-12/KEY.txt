@@ -1,0 +1,294 @@
+== sheet1.png -- two players on their own stems moving at different beats (or own stems, same beats): a line lost (10 bars shown)
+   1  brahms p1 Flute bar 9 (system 0 staff 0 cell 1) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   G5/8 Ab6/4~ Ab6/8 Bn5/4~ || Bn4/8 r/8 r/8 r/4 r/8
+        written: 0:B4+G5/0.5 0.5:r/0.5 1:Ab6/1~[blue] 2:r/0.5 2.5:r/1 3.5:Ab6/1 4.5:B5/1~ 5.5:r/0.5
+        record:  record: voices abstained (no_voice_convention_fits) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; writer: - (one line)
+        lost: player 1 beat 0.5 Ab6 (1 q) -> wrong beat at beat 1 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 1 beat 1.5 Ab6 (0.5 q) -> wrong beat at beat 3.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 1 beat 2 B5 (1 q) -> wrong beat at beat 4.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 1 rest (0.5 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 1.5 rest (1 q) -> wrong beat at beat 5.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 2.5 rest (0.5 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+   2  brahms p1 Flute bar 11 (system 0 staff 0 cell 3) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~
+        written: 0:Ab5/0.5 0.5:Cb6/1~ 1.5:Ab5+Cb6/0.5 2:Gb5+Bb5/0.5 2.5:Ab5+Cb6/0.5~ || 0:r/0.5 0.5:Ab5/0.5 (hold 0.5) (hold 0.5) (hold 0.5) (hold 0.5)
+        record:  record: two voices, players mixed (two_voices_same_beat) | export: 2.519 tagged; 2.519 untagged: a_tie_or_slur_would_join_two_voices; 2.90 fused: an_undecided_direction_in_the_bar; writer: divisi_from_exporter_stems (2 lines)
+        lost: player 2 beat 0.5 Ab5 (1 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+   3  brahms p1 Flute bar 12 (system 0 staff 0 cell 4) group G2 two lines, same rhythm, own stems
+        truth:   Cb6/8 Bb5/8 Bn5/8~ B5/8 Cn6/8 Eb5/8 || Ab5/8 F5/8 Ab5/8~ Ab5/8 Gn5/8 C5/8
+        written: 0:Ab5+Cb6/0.5 0.5:F5+Bb5/0.5 1:B5/0.5 1.5:Ab5/0.5 2:G5/0.5 2.5:C5/0.5
+        record:  record: two voices, players mixed (two_voices_same_beat) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: an_undecided_direction_in_the_bar; writer: event_straddles_two_streams (one line)
+        lost: player 1 beat 1.5 B5 (0.5 q) -> not written | first stage: GATHER: adjudicate_glyph_owner gave it to 'staff/1/0/0' (page_owner)
+        lost: player 1 beat 2 C6 (0.5 q) -> not written | first stage: GATHER: adjudicate_glyph_owner gave it to 'staff/1/0/0' (page_owner)
+        lost: player 1 beat 2.5 Eb5 (0.5 q) -> not written | first stage: LATER: EXPORT: dropped head: duration_narrowed
+        lost: player 2 beat 1 Ab5 (0.5 q) -> not written | first stage: GATHER: one box for two marks: noteheadBlackInSpace(written:B5)
+   4  brahms p1 Oboe bar 9 (system 0 staff 1 cell 1) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   G5/8 Ab5/4~ Ab5/8 Bn4/4~ || Bn4/8 r/8 r/8 r/4 r/8
+        written: 0:r/0.5 0.5:Ab5/1~ 1.5:r/0.5 2:r/1 3:Ab5/0.5 3.5:B4/1~ 4.5:r/0.5
+        record:  record: voices abstained (no_voice_convention_fits) | export: writer: - (one line)
+        lost: player 1 beat 0 G5 (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 1 beat 1.5 Ab5 (0.5 q) -> wrong beat at beat 3 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 1 beat 2 B4 (1 q) -> wrong beat at beat 3.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 0 B4 (0.5 q) -> not written | first stage: LATER: EXPORT: bar red: rest_box_refused:rest_clipped_by_crop; part
+        lost: player 2 beat 0.5 rest (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 1 rest (0.5 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 1.5 rest (1 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 2.5 rest (0.5 q) -> wrong beat at beat 4.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+   5  brahms p1 Clarinet bar 10 (system 0 staff 2 cell 2) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   Bb4/2.~ || r/8 G4/4~ G4/4.~
+        written: 0:r/0.5 0.5:Bb4/3 3.5:G4/1~ 4.5:G4/1.5~
+        record:  record: voices abstained (no_voice_convention_fits) | export: writer: - (one line)
+        lost: player 1 beat 0 Bb4 (3 q) -> wrong beat at beat 0.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 0.5 G4 (1 q) -> wrong beat at beat 3.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+        lost: player 2 beat 1.5 G4 (1.5 q) -> wrong beat at beat 4.5 | first stage: ADJUDICATE: Q.VOICES voices abstained (no_voice_convention_fits)
+   6  brahms p1 Bassoon bar 11 (system 0 staff 3 cell 3) group G2 two lines, same rhythm, own stems
+        truth:   B3/8 Cb4/4~ Cb4/8 Bb3/8 Cb4/8~ || Ab2/8 F3/4~ F3/8 Gb3/8 F3/8~
+        written: 0:r/1 1:Ab2+B3/0.5 1.5:F3+Cb4/1~ 2.5:F3+Cb4/0.5 3:Gb3+Bb3/0.5 3.5:F3+Cb4/0.5~
+        record:  record: two voices, players mixed (two_voices_same_beat) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+        lost: player 1 beat 0 B3 (0.5 q) -> wrong beat at beat 1 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 0.5 Cb4 (1 q) -> wrong beat at beat 3.5 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 1.5 Cb4 (0.5 q) -> folded | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 2 Bb3 (0.5 q) -> wrong beat at beat 3 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 0 Ab2 (0.5 q) -> wrong beat at beat 1 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 0.5 F3 (1 q) -> wrong beat at beat 3.5 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 1.5 F3 (0.5 q) -> folded | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 2 Gb3 (0.5 q) -> wrong beat at beat 3 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+   7  brahms p1 Bassoon bar 12 (system 0 staff 3 cell 4) group G2 two lines, same rhythm, own stems
+        truth:   Cb4/8 Bb3/8 Bn3/8~ B3/8 Cn4/8 Eb3/8 || F3/8 Ab3/8 F3/8~ F3/8 Eb3/8 C3/8
+        written: 0:Cb4/0.5[blue] 0.5:B3/0.5~[blue] (hold 1) 2:F3+B3/0.5[blue] 2.5:C4/0.5[blue] || 0:F3/0.5[blue] 0.5:F3/0.5[blue] (hold 1) 2:Eb3/0.5[blue] 2.5:C3+Eb3/0.5[blue]
+        record:  record: two voices, players mixed (two_voices_same_beat) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 kept two voices; writer: - (2 lines)
+        lost: player 1 beat 0.5 Bb3 (0.5 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 1 B3 (0.5 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 1.5 B3 (0.5 q) -> not written | first stage: EXPORT: an earlier event of the bar moved it
+        lost: player 1 beat 2 C4 (0.5 q) -> wrong beat at beat 2.5 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 0.5 Ab3 (0.5 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 1 F3 (0.5 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 1.5 F3 (0.5 q) -> not written | first stage: EXPORT: an earlier event of the bar moved it
+   8  brahms p1 Bassoon bar 13 (system 0 staff 3 cell 5) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   G3/8 r/8 r/8 r/8 En4/4~ || G2/8 Db4/4~ Db4/8 En3/4~
+        written: 0:G2+G3/0.5 0.5:r/1 1.5:Db4/1~ 2.5:Db4/0.5 3:E3+E4/1~
+        record:  record: two voices, players apart (two_voices_same_beat) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+        lost: player 1 beat 0.5 rest (0.5 q) -> wrong length | first stage: EXPORT: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+        lost: player 1 beat 1 rest (0.5 q) -> not written | first stage: GATHER: direction_word:None:no_reading
+        lost: player 1 beat 1.5 rest (0.5 q) -> not written | first stage: GATHER: detector drew no box; under flag8thDown
+        lost: player 1 beat 2 E4 (1 q) -> wrong beat at beat 3 | first stage: EXPORT: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+        lost: player 2 beat 0.5 Db4 (1 q) -> wrong beat at beat 2.5 | first stage: EXPORT: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+        lost: player 2 beat 1.5 Db4 (0.5 q) -> wrong length | first stage: EXPORT: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+        lost: player 2 beat 2 E3 (1 q) -> wrong beat at beat 3 | first stage: EXPORT: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; 2.90 fused: streams_carry_unequal_time; writer: event_straddles_two_streams (one line)
+   9  brahms p1 Horn bar 8 (system 0 staff 6 cell 0) group G2 two lines, same rhythm, own stems
+        truth:   r/4 r/8 r/4 C5/8~ C5/8 B4/8 A4/8 || r/4 r/8 r/4 C4/8~ C4/8 G4/8 A4/8
+        written: (hold 0.5) 0.5:r/1[blue] 1.5:r/0.5[blue] 2:r/1[blue] 3:C5/0.5~[blue] 3.5:C5/0.5[blue] 4:A4/0.5[blue] || (hold 3) 3:C4/0.5[blue] 3.5:G4+B4/0.5[blue] 4:A4/0.5[blue]
+        record:  record: two voices, players mixed (two_voices_same_beat) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+        lost: player 1 beat 0 rest (1 q) -> wrong beat at beat 0.5 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 1 rest (0.5 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 1.5 rest (1 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 1 beat 2.5 C5 (0.5 q) -> wrong beat at beat 3.5 | first stage: ADJUDICATE: Q.VOICES two voices, players mixed (two_voices_same_beat)
+        lost: player 2 beat 0 rest (1 q) -> not written | first stage: GATHER: page_span:None:span_untraced
+        lost: player 2 beat 1 rest (0.5 q) -> not written | first stage: GATHER: adjudicate_rest_is_not_a_rest refused it: rest_is_a_duplicat
+        lost: player 2 beat 1.5 rest (1 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 2 beat 2.5 C4 (0.5 q) -> not written | first stage: GATHER: adjudicate_notehead_is_not_a_notehead refused it: claimed_by
+  10  brahms p1 Horn bar 22 (system 1 staff 6 cell 7) group G2 two lines, same rhythm, own stems
+        truth:   C5/2.~ || E4/2.~
+        written: 0:C5/3 || 0:E4/2 (hold 1)
+        record:  record: two voices, players apart (two_voices_same_beat) | export: 2.519 tagged; 2.519 untagged: a_tie_or_slur_would_join_two_voices; 2.90 fused: streams_carry_unequal_time; writer: divisi_from_exporter_stems (2 lines)
+        lost: player 2 beat 0 E4 (3 q) -> wrong length | first stage: EXPORT: 2.519 tagged; 2.519 untagged: a_tie_or_slur_would_join_two_voices; 2.90 fused: streams_carry_unequal_time; writer: divisi_from_exporter_stems (2 lines)
+== sheet2.png -- both players on one stem in the same rhythm (chords), or a unison: a line lost (9 bars shown)
+   1  brahms p1 Horn bar 8 (system 0 staff 5 cell 0) group G4 both players on one stem, same rhythm (chords)
+        truth:   C3+C4/2.~ C3+C4/4.
+        written: 0:D5/2 2:C3+C4/3~ 5:C3+C4/1.5
+        record:  record: one voice (one_voice) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; writer: - (one line)
+        lost: player 1 beat 0 C4 (3 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 3 C4 (1.5 q) -> wrong beat at beat 5 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 C3 (3 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 3 C3 (1.5 q) -> wrong beat at beat 5 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   2  litolff p2 Flutes bar 18 (system 0 staff 0 cell 1) group G4 both players on one stem, same rhythm (chords)
+        truth:   r/8 D6+G6/8 D6+G6/8 D6+F6/8
+        written: 0:D6+G6/0.5[blue] 0.5:D6+G6/0.5[blue] 1:D6+F6/0.5
+        record:  record: one voice (one_voice) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; writer: - (one line)
+        lost: player 1 beat 0 rest (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 1 beat 1 G6 (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1.5 F6 (0.5 q) -> wrong beat at beat 1 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 rest (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 2 beat 1.5 D6 (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   3  litolff p2 Oboes bar 18 (system 0 staff 1 cell 1) group G4 both players on one stem, same rhythm (chords)
+        truth:   r/8 D5+G5/8 D5+G5/8 D5+F5/8
+        written: 0:D5+G5/0.5 0.5:D5+G5/0.5 1:D5+F5/0.5
+        record:  record: one voice (one_voice) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; writer: - (one line)
+        lost: player 1 beat 0 rest (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 1 beat 1 G5 (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1.5 F5 (0.5 q) -> wrong beat at beat 1 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 rest (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 2 beat 1.5 D5 (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   4  litolff p2 Oboes bar 21 (system 0 staff 1 cell 4) group G4 both players on one stem, same rhythm (chords)
+        truth:   Bn4+G5/4 r/4
+        written: 0:F4+Bb4+Eb5+G5/2 2:r/1
+        record:  record: one voice (one_voice) | export: 2.519 not tagged: three_heads_in_a_column; writer: - (one line)
+        lost: player 1 beat 0 G5 (1 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1 rest (1 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 B4 (1 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 1 rest (1 q) -> not written | first stage: EXPORT: its own box is written, at another beat of the bar: restQuar
+   5  litolff p2 Oboes bar 22 (system 0 staff 1 cell 5) group G3 unison, both players on one pitch (a 2)
+        truth:   r/8 Ab5/8*3 || r/8 Ab5/8*3
+        written: 0:Ab5/0.5 0.5:Ab5/0.5[blue] 1:Ab5/0.5 || 0:Ab5/0.5 0.5:Ab5/0.5
+        record:  record: one voice (one_voice) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+        lost: player 1 beat 0 rest (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 1 beat 1.5 Ab5 (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 rest (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 2 beat 1.5 Ab5 (0.5 q) -> wrong beat at beat 0 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   6  litolff p2 Horns bar 32 (system 0 staff 4 cell 15) group G4 both players on one stem, same rhythm (chords)
+        truth:   r/8 E4+E5/8*3
+        written: 0:r/0.5 0.5:E4/0.5 1:E5/0.5[blue] 1.5:E5/0.5[blue] || (hold 0.5) (hold 0.5) 1:E4/0.5 1.5:E4/0.5
+        record:  record: one voice (one_voice) | export: 2.519 tagged; writer: wind_notes_together_are_voices (2 lines)
+        lost: player 1 beat 0.5 E5 (0.5 q) -> not written | first stage: GATHER: detector drew no box; under restWhole(refused:rest_has_a_ste
+        lost: player 2 beat 0.5 E4 (0.5 q) -> other line | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   7  litolff p2 Oboes bar 48 (system 1 staff 1 cell 14) group G4 both players on one stem, same rhythm (chords)
+        truth:   F5+G5/2~
+        written: 0:G5/2[blue] 2:G5/2
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 F5 (2 q) -> not written | first stage: LATER: EXPORT: bar red: bar_sum_long_with_guessed_value; partial ba
+   8  litolff p2 Horns bar 48 (system 1 staff 4 cell 14) group G4 both players on one stem, same rhythm (chords)
+        truth:   D5+E5/2~
+        written: 0:E5/2
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 D5 (2 q) -> not written | first stage: LATER: EXPORT: dropped head: duration_narrowed
+   9  litolff p3 Bassoons bar 50 (system 0 staff 3 cell 1) group G4 both players on one stem, same rhythm (chords)
+        truth:   B2+D3/2~
+        written: 0:B2+D3/3~
+        record:  record: one voice (one_voice) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; writer: - (one line)
+        lost: player 1 beat 0 D3 (2 q) -> folded | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 B2 (2 q) -> folded | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+== sheet3.png -- one player rests the whole bar while the other plays: a line lost (2 bars shown)
+   1  brahms p1 Oboe bar 11 (system 0 staff 1 cell 3) group G1a one player rests the whole bar, the other plays
+        truth:   Ab4/8 r/8 r/8 r/4 r/8 || R
+        written: 0:Ab4/0.5 0.5:r/1 1.5:r/0.5 2:r/0.5 2.5:r/4 6.5:r/1 7.5:r/0.5
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 1 beat 0.5 rest (0.5 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1 rest (0.5 q) -> wrong beat at beat 2 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1.5 rest (1 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 2.5 rest (0.5 q) -> wrong length | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 rest (bar) -> wrong beat at beat 6.5 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   2  litolff p2 Clarinets bar 32 (system 0 staff 2 cell 15) group G1a one player rests the whole bar, the other plays
+        truth:   r/8 E5/8*3 || R
+        written: 0:r/0.5 0.5:E5/0.5 1:r/4 5:E5/0.5[blue]
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 1 beat 1 E5 (0.5 q) -> wrong beat at beat 5 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1.5 E5 (0.5 q) -> not written | first stage: EXPORT: an earlier event of the bar moved it
+        lost: player 2 beat 0 rest (bar) -> wrong beat at beat 1 | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+== sheet4.png -- the second player's head or rest never boxed, or its box refused, where two players share the staff (12 bars shown)
+   1  litolff p2 Clarinets bar 18 (system 0 staff 2 cell 1) group G4 both players on one stem, same rhythm (chords)
+        truth:   r/8 A3+C#4/8 A3+C#4/8 E4+A4/8
+        written: 0:r/0.5 0.5:Bb3/0.5 1:E4/0.5 1.5:A4/0.5 || (hold 0.5) (hold 0.5) 1:C4/0.5 1.5:E4/0.5
+        record:  record: one voice (one_voice) | export: 2.519 tagged; writer: wind_notes_together_are_voices (2 lines)
+        lost: player 1 beat 0.5 C#4 (0.5 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 1 beat 1 C#4 (0.5 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0.5 A3 (0.5 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+        lost: player 2 beat 1 A3 (0.5 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+   2  litolff p2 Bassoons bar 24 (system 0 staff 3 cell 7) group G3 unison, both players on one pitch (a 2)
+        truth:   F2/2 || F2/2
+        written: (hold 2)
+        record:  record: voices abstained (nothing_to_split) | export: no layout decision logged
+        lost: player 1 beat 0 F2 (2 q) -> not written | first stage: GATHER: detector drew no box; under flag16thDown,noteheadHalfInSpace
+        lost: player 2 beat 0 F2 (2 q) -> not written | first stage: GATHER: detector drew no box; under flag16thDown,noteheadHalfInSpace
+   3  litolff p2 Horns bar 23 (system 0 staff 4 cell 6) group G3 unison, both players on one pitch (a 2)
+        truth:   D5/2~ || D5/2~
+        written: 0:C5/2
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 1 beat 0 D5 (2 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 D5 (2 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+   4  litolff p2 Flutes bar 44 (system 1 staff 0 cell 10) group G4 both players on one stem, same rhythm (chords)
+        truth:   C6+Eb6/2~
+        written: (hold 2)
+        record:  record: one voice (one_voice) | export: no layout decision logged
+        lost: player 1 beat 0 Eb6 (2 q) -> not written | first stage: GATHER: detector drew no box; under noteheadHalfOnLine(refused:stem_
+        lost: player 2 beat 0 C6 (2 q) -> not written | first stage: GATHER: adjudicate_notehead_is_not_a_notehead refused it: stem_end_i
+   5  litolff p2 Oboes bar 41 (system 1 staff 1 cell 7) group G4 both players on one stem, same rhythm (chords)
+        truth:   G5+Bb5/4 r/4
+        written: 0:Bb5/1 1:r/1
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 G5 (1 q) -> not written | first stage: GATHER: detector drew no box; under noteheadBlackInSpace(refused:bel
+   6  litolff p2 Bassoons bar 37 (system 1 staff 3 cell 3) group G4 both players on one stem, same rhythm (chords)
+        truth:   Eb4+G4/4 r/4
+        written: 0:Eb4+G4/1[blue]
+        record:  record: one voice (one_voice) | export: 2.519 tagged; 2.519 untagged: voices_not_placeable_in_time; writer: - (one line)
+        lost: player 1 beat 1 rest (1 q) -> not written | first stage: GATHER: detector drew no box; ink held by clef; under noteheadBlackO
+        lost: player 2 beat 1 rest (1 q) -> not written | first stage: GATHER: detector drew no box; ink held by clef; under noteheadBlackO
+   7  litolff p3 Oboes bar 49 (system 0 staff 1 cell 0) group G4 both players on one stem, same rhythm (chords)
+        truth:   F5+G5/2~
+        written: 0:Eb5/2[blue]
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 1 beat 0 G5 (2 q) -> wrong pitch | first stage: ADJUDICATE: Q.VOICES one voice (one_voice)
+        lost: player 2 beat 0 F5 (2 q) -> not written | first stage: GATHER: no box found for it (not in the ledger)  [no tick: no ink located]
+   8  litolff p3 Clarinets bar 55 (system 0 staff 2 cell 6) group G4 both players on one stem, same rhythm (chords)
+        truth:   Ab4+F5/2
+        written: 0:F5/2
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 Ab4 (2 q) -> not written | first stage: GATHER: detector drew no box
+   9  litolff p3 Horns bar 50 (system 0 staff 4 cell 1) group G4 both players on one stem, same rhythm (chords)
+        truth:   D5+E5/2~
+        written: 0:E5/2~
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 D5 (2 q) -> not written | first stage: GATHER: detector drew no box
+  10  litolff p3 Clarinets bar 70 (system 1 staff 1 cell 5) group G1a one player rests the whole bar, the other plays
+        truth:   D5/4 C5/4 || R
+        written: 0:D5/1[blue] 1:C5/1
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 rest (bar) -> not written | first stage: GATHER: detector drew no box
+  11  litolff p3 Bassoons bar 67 (system 1 staff 2 cell 2) group G4 both players on one stem, same rhythm (chords)
+        truth:   G3+Bb3/2
+        written: 0:Bb3/2
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 G3 (2 q) -> not written | first stage: GATHER: adjudicate_notehead_is_not_a_notehead refused it: stacked_he
+  12  litolff p3 Bassoons bar 82 (system 1 staff 2 cell 17) group G4 both players on one stem, same rhythm (chords)
+        truth:   Ab3+C4/2
+        written: 0:C4/2[blue]
+        record:  record: one voice (one_voice) | export: writer: - (one line)
+        lost: player 2 beat 0 Ab3 (2 q) -> not written | first stage: GATHER: detector drew no box
+== sheet5_right.png -- FOR CONTRAST: two players on one staff, every note and rest written right (12 bars shown)
+   1  brahms p1 Flute bar 10 (system 0 staff 0 cell 2) group G1a one player rests the whole bar, the other plays
+        truth:   B5/8 F6/4~ F6/8 Ab5/4~ || R
+        written: 0:B5/0.5 0.5:F6/1~ 1.5:F6/0.5 2:Ab5/1~ || 0:r/bar
+        record:  record: two voices, players apart (one_voice_plus_displaced_whole_rest) | export: writer: - (2 lines)
+   2  brahms p1 Clarinet bar 9 (system 0 staff 2 cell 1) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   A4/8 Bb4/4~ Bb4/4.~ || C#4/8 r/8 r/8 r/4 r/8
+        written: 0:A4/0.5 0.5:Bb4/1~ 1.5:Bb4/1.5~ || 0:C#4/0.5 0.5:r/0.5 1:r/0.5 1.5:r/1 2.5:r/0.5
+        record:  record: two voices, players mixed (two_voices_same_beat) | export: 2.519 tagged; writer: wind_notes_together_are_voices (2 lines)
+   3  brahms p1 Clarinet bar 14 (system 0 staff 2 cell 6) group G1b two lines in different rhythms inside the bar (one moves while the other holds or rests)
+        truth:   Eb5/8 C5/4~ C5/4.~ || Eb4/2.~
+        written: 0:Eb5/0.5 0.5:C5/1~ 1.5:C5/1.5~ || 0:Eb4/3
+        record:  record: voices abstained (no_voice_convention_fits) | export: 2.519 tagged; 2.519 untagged: a_tie_or_slur_would_join_two_voices; 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+   4  brahms p1 Clarinet bar 15 (system 1 staff 2 cell 0) group G2 two lines, same rhythm, own stems
+        truth:   C5/8 r/8 r/8 r/4 r/8 || Eb4/8 r/8 r/8 r/4 r/8
+        written: 0:C5/0.5 0.5:r/0.5 1:r/0.5 1.5:r/1 2.5:r/0.5 || 0:Eb4/0.5 (hold 0.5) (hold 0.5) (hold 1) (hold 0.5)
+        record:  record: two voices, players apart (two_voices_same_beat) | export: 2.519 tagged; writer: wind_notes_together_are_voices (2 lines)
+   5  litolff p2 Bassoons bar 18 (system 0 staff 3 cell 1) group G3 unison, both players on one pitch (a 2)
+        truth:   Bn3/8*4 || Bn3/8*4
+        written: 0:B3/0.5 0.5:B3/0.5 1:B3/0.5 1.5:B3/0.5 || 0:B3/0.5 0.5:B3/0.5 1:B3/0.5 1.5:B3/0.5
+        record:  record: one voice (one_voice) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+   6  litolff p2 Bassoons bar 19 (system 0 staff 3 cell 2) group G3 unison, both players on one pitch (a 2)
+        truth:   C4/4 r/4 || C4/4 r/4
+        written: 0:C4/1 1:r/1 || 0:C4/1 (hold 1)
+        record:  record: two voices, a player has no glyph (two_voices_same_beat) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+   7  litolff p2 Bassoons bar 22 (system 0 staff 3 cell 5) group G3 unison, both players on one pitch (a 2)
+        truth:   r/8 Ab2/8*3 || r/8 Ab2/8*3
+        written: 0:r/0.5 0.5:Ab2/0.5 1:Ab2/0.5 1.5:Ab2/0.5 || (hold 0.5) 0.5:Ab2/0.5 1:Ab2/0.5 1.5:Ab2/0.5
+        record:  record: two voices, a player has no glyph (two_voices_same_beat) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+   8  litolff p2 Horns bar 22 (system 0 staff 4 cell 5) group G3 unison, both players on one pitch (a 2)
+        truth:   r/8 F5/8*3 || r/8 F5/8*3
+        written: 0:r/0.5 0.5:F5/0.5 1:F5/0.5 1.5:F5/0.5 || (hold 0.5) 0.5:F5/0.5 1:F5/0.5 1.5:F5/0.5
+        record:  record: two voices, a player has no glyph (two_voices_same_beat) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+   9  litolff p2 Flutes bar 42 (system 1 staff 0 cell 8) group G1a one player rests the whole bar, the other plays
+        truth:   C6/4 r/4 || R
+        written: 0:C6/1 1:r/1 || 0:r/bar
+        record:  record: two voices, players apart (one_voice_plus_displaced_whole_rest) | export: writer: - (2 lines)
+  10  litolff p2 Bassoons bar 38 (system 1 staff 3 cell 4) group G3 unison, both players on one pitch (a 2)
+        truth:   Bn3/4 r/4 || Bn3/4 r/4
+        written: 0:B3/1 1:r/1 || 0:B3/1 1:r/1
+        record:  record: two voices, a player has no glyph (two_voices_same_beat) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+  11  litolff p3 Flutes bar 58 (system 0 staff 0 cell 9) group G3 unison, both players on one pitch (a 2)
+        truth:   Bb5/4 r/4 || Bb5/4 r/4
+        written: 0:Bb5/1 1:r/1 || 0:Bb5/1 (hold 1)
+        record:  record: two voices, a player has no glyph (two_voices_same_beat) | export: 2.90 kept two voices; writer: divisi_from_exporter_stems (2 lines)
+  12  litolff p3 Clarinets bar 69 (system 1 staff 1 cell 4) group G1a one player rests the whole bar, the other plays
+        truth:   G5/4 D5/4 || R
+        written: 0:G5/1 1:D5/1 || 0:r/bar
+        record:  record: two voices, players apart (one_voice_plus_displaced_whole_rest) | export: writer: - (2 lines)
