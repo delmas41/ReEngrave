@@ -252,6 +252,20 @@ machine-readable form.
   A dynamic on a note anchors to it; between notes, to the NEXT one. Any other
   mark between two staves with nothing more specific to decide it belongs to
   the staff BELOW (2026-10-11, *"Yes, it's a convention"*).
+  **A dynamic is under its staff, unless the bar holds more than one voice**
+  (Sean, 2026-12-15, shown Brahms p1 Flutes bar 13 in print -- two flutes on
+  one staff, a `p` above the upper flute's high D-flat -- and asked *"Is that
+  `p` the flutes' dynamic in this bar?"*: *"That is a p. Dynamics always are
+  under the staff unless there are multiple voices in the measure - then
+  there is more freedom around that rule"*; SCOPE: general, instrumental
+  staves). This narrows "dynamic words keep the upper staff" above: it holds
+  wherever the bar has ONE voice. OURS, one level up, not put to him: where a
+  staff's bar holds two voices, a dynamic printed ABOVE that staff may be its
+  upper voice's; in the gap between two staves, a dynamic is the upper
+  staff's when the lower staff's bar has one voice, and where the lower
+  staff's bar has two voices BOTH readings fit -- that is a boundary, to be
+  narrowed and marked, never decided by distance (not built; ROADMAP 2.545,
+  2.550).
   **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter
