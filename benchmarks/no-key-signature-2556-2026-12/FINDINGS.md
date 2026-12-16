@@ -274,7 +274,7 @@ Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/l2556pp/` (scripts `
 
 **Tests.** The two lane files plus the key / header / ownership / keysig files (39 files, listed in the scratchpad `2556r4/files.txt`) plus `test_staged_check`, `test_staged_out_of_pipeline_producer`, `test_staged_wiring`, `test_staged_inventory`; one process, no `-n`.
 - Flags unset (OFF): 870 passed, 0 failed (37 min on the loaded box).
-- Both flags ON: see the line added below the commit, or NOT RUN if it is missing.
+- Both flags ON (`OMR_KEY_OWN_SIGNS=1 OMR_KEY_TEMPLATE_AT_CLEF=1`): 870 passed, 0 failed (36 min), so no test fails ON; the two round-3 failures (`test_none_of_the_eleven_derived_checks_is_broken`, `test_the_gap_list_is_still_consistent`) pass ON.
 
 **The proof still owed (after the re-gather has finished; the manager releases it).** From a worktree on this branch (`OMR_SURYA_KEEP_ALIVE=0`, `OMRNED_PYTHON=/Users/seanjohnson/Desktop/ReEngrave/.venv-omrned/bin/python`, four root assets symlinked):
 1. Gather + export Brahms pages 0,1 with both flags ON: `python3 -u /private/tmp/claude-501/s/939606582134/scratchpad/l2556pp/chain1_brahms.py <this worktree> <new scratch dir>` (it runs `lane_report.gather_one` with `OMR_KEY_OWN_SIGNS=1 OMR_KEY_TEMPLATE_AT_CLEF=1` on pages 0,1, then `lane_report arm --plate brahms --arm on --pages 1 --from gather`). Read noise: `grep -cE "worker silent for|surya failed|crop abandoned" <scratch>/on/brahms.on.gather.log` must be 0 (the last two runs had 3 each; a run with any is NOT A RESULT).
