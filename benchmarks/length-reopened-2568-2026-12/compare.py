@@ -37,3 +37,12 @@ for n in sys.argv[1:]:
     print('   duration verdicts moved:', dict(moved), '| rule fired (ON, any outcome): rule1 %d, rule2 %d' % (
         sum(1 for d in Dn.values() if d['cannot_tell']), sum(1 for d in Dn.values() if d['stem_from_join'])))
     for r in lst: print('     ', *r)
+    # every written-note change by place (glyph key): gained, lost, plain<->blue
+    ch = []
+    for g in sorted(set(No) | set(Nn)):
+        a, b = No.get(g), Nn.get(g)
+        sa = ('blue' if a['blue'] else 'plain') if a and not a['rest'] else ('rest' if a else '-')
+        sb = ('blue' if b['blue'] else 'plain') if b and not b['rest'] else ('rest' if b else '-')
+        if sa != sb or (a and b and a['n'] != b['n']): ch.append((g, sa, '->', sb, Fo.get(g), '->', Fn.get(g)))
+    print('   written changes by place: %d' % len(ch))
+    for r in ch: print('     ', *r)

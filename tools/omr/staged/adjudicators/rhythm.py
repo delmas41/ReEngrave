@@ -3629,6 +3629,18 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     if not views or head_box is None:
         return {"state": "silent", "certain": None, "possible": None, "why": "no_strokes_in_cell", "stems": [], "rows": [], "cell_beams": 0}
     role = _BS.roles(views, face_join=True, trough=True, one_count=True)
+    got = _one_beam_count_on(ev, cell, views, role, head_box, side, finder_stem, ())
+    if stem_from_page_ink_enabled():
+        got = _with_page_stem(ev, cell, views, head_box, side, finder_stem, got)
+    if joined_stems and got.get("state") == "silent" and got.get("why") == "no_vertical_touches_the_head":
+        # 2.568 rule 2 (`OMR_CANNOT_TELL_NEVER_OVERTURNS`; `joined_stems` is empty with the flag off): only where neither the cell's search nor the
+        # page's (2.386) found a stem at the head, the count reads the stem the stem reader joined -- never in place of a stem either search found
+        got = _one_beam_count_on(ev, cell, views, role, head_box, side, finder_stem, joined_stems)
+    return got
+
+
+def _one_beam_count_on(ev: Evidence, cell, views, role, head_box, side, finder_stem: bool, joined_stems) -> Dict[str, Any]:
+    """`_one_beam_count`'s count on the cell's strokes (2.568: split out so the joined stem is tried only after both searches)."""
     if _BS.chord_stem_count_enabled():
         # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default ON): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
         got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
@@ -3653,8 +3665,6 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     # 2.319: how many strokes of the cell's map are beams (join two stems, thick as a beam): "beam ink seen in the cell" for the bar's one-note
     # correction (2.165), which read the bar-crop reader's stroke counts before
     got["cell_beams"] = sum(1 for r in role.values() if r.get("role") == "beam")
-    if stem_from_page_ink_enabled():
-        got = _with_page_stem(ev, cell, views, head_box, side, finder_stem, got)
     return got
 
 
