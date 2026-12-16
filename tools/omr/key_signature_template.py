@@ -90,7 +90,9 @@ class KeySignatureTemplateConfig:
 
 DEFAULT_TEMPLATE_CONFIG = KeySignatureTemplateConfig()
 
-#: ROADMAP 2.556 r2, RULE B: flag `OMR_KEY_TEMPLATE_AT_CLEF` (default OFF; "1"/"true"/"yes"/"on" enables). A GATHER-side reader flag.
+#: ROADMAP 2.556 r2, RULE B: flag `OMR_KEY_TEMPLATE_AT_CLEF` (default OFF; "1"/"true"/"yes"/"on" enables). A GATHER-side reader flag. STAGED ONLY
+#: (r5): `read_key_signature` never reads it; only a STAGED caller (`staged/gather.py`) reads `at_clef_enabled()` and passes it as `at_clef=`.
+#: The frozen LEGACY reader (`transcribe.py`) calls `read_key_signature` with no keyword and so never gets the rule, whatever the environment.
 AT_CLEF_ENV = "OMR_KEY_TEMPLATE_AT_CLEF"
 #: a key's first sign starts, and each next sign starts, within this of the last edge (`claimed_header_edge`'s `max_run_gap_spaces`, the locator's 2.0)
 KEY_RUN_GAP_SPACES = 2.0
@@ -129,8 +131,13 @@ def read_key_signature(
     clef: str | None,
     *,
     config: KeySignatureTemplateConfig = DEFAULT_TEMPLATE_CONFIG,
+    at_clef: bool = False,
 ) -> KeySignatureRead | None:
     """Read this staff's key signature from its header cell, or return None.
+
+    `at_clef` (ROADMAP 2.556 round 5; default False) alone enables RULE B, the signs standing next to the clef. ONLY A STAGED CALLER may pass
+    it True (`staged/gather.py` passes `at_clef_enabled()`); the frozen LEGACY reader never passes it, so its output does not depend on the
+    environment. This function does not read the environment.
 
     `clef` chooses both the slot table the accidentals are fitted to and the
     template that bounds the search on the left, so without one there is no
@@ -209,7 +216,7 @@ def read_key_signature(
     # takes a match only if it starts within `max_run_gap_spaces` of the last sign's right edge (`claimed_header_edge`'s run ladder, and
     # `key_signature_locator`'s "a key signature is printed hard against its clef"): a note or a rest ends it, because nothing but a clef stands
     # before the key and the key's signs stand a space apart. NEVER where the clef was not found (the window is unchanged then: cannot tell).
-    if at_clef_enabled() and x_lo > 0 and kept:
+    if at_clef and x_lo > 0 and kept:
         gap = KEY_RUN_GAP_SPACES * space
         edge = float(x_lo)
         chain = []
