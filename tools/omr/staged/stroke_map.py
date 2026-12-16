@@ -1762,11 +1762,20 @@ def map_strokes(erased: np.ndarray, sp_canonical: float, nominal_lines_canonical
         ang = -math.degrees(mm["theta"])
         ang = ang + 180.0 if ang <= -90.0 else (ang - 180.0 if ang > 90.0 else ang)
         mid = staff.lines_at(x0 + w / 2.0, y0 + h / 2.0)
-        steps = []
+        # ROADMAP 2.555 (bug fix, no flag): a staff printed on ONE line (percussion) has no five lines to count steps on. Its strokes are
+        # measured (box, length, angle, ink) like any other, but they get NO step and no local space: a one-line staff has no pitch, and a
+        # step or a space taken from one line would be a number with nothing under it. NEVER an index past the lines the staff has (until
+        # 2.555 `ln[4]` raised IndexError on the first page of any score that prints a percussion line: Mahler 5 / Peters p0).
+        steps: List[Optional[float]] = []
         for (ex, ey) in (mm["end0"], mm["end1"]):
             ln = staff.lines_at(ex, ey)
+            if len(ln) < 5:
+                steps.append(None)
+                continue
             half = (ln[4] - ln[0]) / 8.0
             steps.append(round((ey - ln[0]) / half, 2) if half > 0 else 0.0)
+        end_steps = (steps[0], steps[1]) if None not in steps else ()
+        space_local = round((mid[4] - mid[0]) / 4.0 * inv, 2) if len(mid) >= 5 else None
         ys_, xs_ = np.nonzero(m)
         box = (int(round(x0 * inv)), int(round(y0 * inv)), int(round(w * inv)), int(round(h * inv)))
         e0, e1 = mm["end0"], mm["end1"]
@@ -1780,7 +1789,7 @@ def map_strokes(erased: np.ndarray, sp_canonical: float, nominal_lines_canonical
             profile=mm["profile"], component=int(ink_lab[y0 + int(ys_[0]), x0 + int(xs_[0])]),
             lines_left=[int(round(v * inv)) for v in staff.lines_at(x0, y0 + h / 2.0)],
             lines_right=[int(round(v * inv)) for v in staff.lines_at(x0 + w, y0 + h / 2.0)],
-            staff_space_local=round((mid[4] - mid[0]) / 4.0 * inv, 2), end_steps=(steps[0], steps[1]),
+            staff_space_local=space_local, end_steps=end_steps,
             cut=box_cut_edges(x0, y0, x0 + w, y0 + h, ink.shape[0], ink.shape[1]))
         if pidx >= n_pieces:
             parts_by_parent.setdefault(part_of[pidx - n_pieces], []).append(st)
