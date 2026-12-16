@@ -196,6 +196,36 @@ def quarter_rest_boxed_as_other_enabled() -> bool:
         "0", "false", "no", "off")
 
 
+# ── ROADMAP 2.585: a printed rest under a box of the wrong kind ─────────────
+#
+# Flag `OMR_REST_UNDER_A_WRONG_BOX`, default OFF; STAGED ADJUDICATE only (no LEGACY read). Two of 2.561's connects:
+# (a) A REST BOX REFUSED FOR WHAT ITS BOX GOT WRONG LEAVES THE INK UNREAD, AND THE RESTS' OWN READER READS IT. A whole-rest box
+#     refused because an upright stroke stands in it (`rest_has_a_stem`: the upright of a quarter rest), or a rest box refused because
+#     its stroke seemed to run into a head (`rest_stroke_into_a_head`), says the BOX was wrong, not that the ink is another mark's; the
+#     unboxed-rest cluster on that ink, standing alone and rest-shaped, is then read. NEVER where the refusal names the ink as another
+#     mark's: a stem's flag (2.567), an accidental, an arc, a dynamic letter, a slashed stem, a page claim, a barline (`RELEASED_REST_REFUSALS`
+#     lists the only two that release).
+# (b) A FLAG BOX THAT TOUCHES NO STEM, OR AN ARPEGGIO BOX ON AN EIGHTH REST'S SHAPE, GIVES WAY TO THE REST. A flag hangs from a stem's tip
+#     (Sean 2026-10-09); a flag box whose own ink touches no stem, no head and no beam (by the stroke map's ink contact, `rest_flag.measure`
+#     state `free`) over ink with a rest's shape is not a flag: `adjudicate_flag_is_not_a_flag` refuses it `rest_shaped_ink_on_no_stem`.
+#     An arpeggio is a wavy upright line; the eighth rest's shape (a bulb at the top, a stroke down to the right, 2.334's windows, which
+#     no flat, sharp or natural on our plates passes) is not one: `adjudicate_arpeggiato_is_not_an_arpeggiato` refuses it
+#     `eighth_rest_shaped_ink` (the quarter shape was already 2.339's). NEVER a flag whose ink touches a stem (even a stem with no head
+#     read: that is cannot-tell, kept), and the arpeggio's quarter-shape guard (a head immediately right) is left as 2.339 has it: a sharp
+#     beside its head passes the quarter windows (Litolff p6 6/1/8/8, measured 2.585).
+# Every rest read this way is written GUESSED (blue), like 2.339's: the windows are measured on our two plates.
+REST_UNDER_A_WRONG_BOX_ENV = "OMR_REST_UNDER_A_WRONG_BOX"
+RELEASED_REST_REFUSALS = ("rest_has_a_stem", "rest_stroke_into_a_head")
+FLAG_ON_NO_STEM_REASON = "rest_shaped_ink_on_no_stem"
+ARPEGGIO_ON_EIGHTH_REASON = "eighth_rest_shaped_ink"
+
+
+def rest_under_a_wrong_box_enabled() -> bool:
+    """`OMR_REST_UNDER_A_WRONG_BOX` (ROADMAP 2.585), default OFF; `1/true/yes/on` turns it on. Read at ADJUDICATE only."""
+    import os
+    return os.environ.get(REST_UNDER_A_WRONG_BOX_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def quarter_rest_shaped(d: Dict[str, Any]) -> bool:
     """Does this `Q.UNBOXED_REST_SHAPE` row (coverage aside) read as a quarter rest on its own shape and place? The 2.99 decision's
     refusals in its order, its quarter windows, and its arpeggio guard (no head immediately right at its height)."""
@@ -336,7 +366,7 @@ def _head_box_is_the_rest(ev: Evidence, subject) -> bool:
     return bool(v is not None and v.outcome is Outcome.DECIDED and v.value is True)
 
 
-def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
+def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False, wrong_box_gave: Any = None):
     """ROADMAP 2.334: the cluster's cover once every wrong-kind box on it has
     given way -- an accidental box refused as `eighth_rest_shaped_ink`, a
     clef-class detector box (no clef reader), a ledger box refused as not a
@@ -351,6 +381,7 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
     if not bb or not names:
         return None
     cell = ev.subject.at(Kind.CELL)
+    wrong_box = rest_under_a_wrong_box_enabled()           # ROADMAP 2.585 (OFF: nothing below changes)
     stand, gave = [], []
     for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         if r.subject == ev.subject or not isinstance(r.value, (list, tuple)) or not r.value:
@@ -363,17 +394,34 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False):
         if low.startswith("rest"):
             # a rest box on this ink already reads the rest (or was refused by its own family): never a second rest here --
             # except (2.339) twins of two classes refused against each other: the boxes could not tell the value, the ink can
-            v = ev.verdict(Q.REST_IS_NOT_A_REST, subject=r.subject) if quarter else None
-            if (v is not None and v.outcome is Outcome.DECIDED and v.value is True
+            v = ev.verdict(Q.REST_IS_NOT_A_REST, subject=r.subject) if (quarter or wrong_box) else None
+            if (quarter and v is not None and v.outcome is Outcome.DECIDED and v.value is True
                     and v.reason == "rest_is_a_duplicate_box" and (v.detail or {}).get("duplicate_disagrees_with")):
                 gave.append(r.subject.to_key())
                 continue
+            # ROADMAP 2.585 (a): a rest box refused for what its BOX got wrong leaves its ink to the rest's own reader
+            if (wrong_box and v is not None and v.outcome is Outcome.DECIDED and v.value is True
+                    and v.reason in RELEASED_REST_REFUSALS):
+                gave.append(r.subject.to_key())
+                if wrong_box_gave is not None:
+                    wrong_box_gave.append(r.subject.to_key())
+                continue
             return None
-        if quarter and low.startswith("arpeggi"):
+        if (quarter or wrong_box) and low.startswith("arpeggi"):
             v = ev.verdict(Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO, subject=r.subject)
             if (v is not None and v.outcome is Outcome.DECIDED and v.value is True
-                    and (v.reason == "quarter_rest_shaped_ink" or _gate_refused(v))):          # ROADMAP 2.383 r6: an arpeggiato box the ink gate refused as another mark's ink has given way too
+                    and ((quarter and (v.reason == "quarter_rest_shaped_ink" or _gate_refused(v)))           # ROADMAP 2.383 r6: an arpeggiato box the ink gate refused as another mark's ink has given way too
+                         or (wrong_box and v.reason == ARPEGGIO_ON_EIGHTH_REASON))):                       # ROADMAP 2.585 (b)
                 gave.append(r.subject.to_key())
+                if wrong_box_gave is not None and v.reason == ARPEGGIO_ON_EIGHTH_REASON:
+                    wrong_box_gave.append(r.subject.to_key())
+                continue
+        if wrong_box and low.startswith("flag"):
+            v = ev.verdict(Q.FLAG_IS_NOT_A_FLAG, subject=r.subject)
+            if v is not None and v.outcome is Outcome.DECIDED and v.value is True and v.reason == FLAG_ON_NO_STEM_REASON:
+                gave.append(r.subject.to_key())          # ROADMAP 2.585 (b): a flag box on no stem, over a rest's shape, gave way
+                if wrong_box_gave is not None:
+                    wrong_box_gave.append(r.subject.to_key())
                 continue
         if low.startswith("clef"):
             gave.append(r.subject.to_key())
@@ -454,7 +502,8 @@ def _shape_refusal(ruling: Ruling, w, h, step, mass_y, col, prof,
     # boxes on the ink and the refusals that say a box was the wrong kind.
     wants=(Q.UNBOXED_REST_SHAPE, Q.GLYPH_BOX, Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
            Q.LEDGER_IS_NOT_A_LEDGER, Q.REST_IS_NOT_A_REST, Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.NOTEHEAD_IS_AN_EIGHTH_REST),     # ROADMAP 2.383 r3 / r6 (OMR_INK_GATE_MORE_DECIDERS): a notehead box refused as a piece of this rest gives way
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.NOTEHEAD_IS_AN_EIGHTH_REST,      # ROADMAP 2.383 r3 / r6 (OMR_INK_GATE_MORE_DECIDERS): a notehead box refused as a piece of this rest gives way
+           Q.FLAG_IS_NOT_A_FLAG),                                            # ROADMAP 2.585 (OMR_REST_UNDER_A_WRONG_BOX): a flag box refused as on no stem gives way
     subjects_from=Q.UNBOXED_REST_SHAPE,
     reasons=("rest8th_shape", "restQuarter_shape", "already_read_as_a_glyph",
              "stem_stroke_not_a_rest", "thin_stroke_not_a_rest",
@@ -490,13 +539,16 @@ def adjudicate_unboxed_ink_is_a_rest(ev: Evidence) -> Ruling:
         # ROADMAP 2.339: the quarter shape too, behind its own switch. Written GUESSED (blue): on our plates one real
         # sharp's ink passes the quarter windows (Brahms p19, boxed as a flag), so the shape alone does not settle it.
         quarter = (not eighth) and quarter_rest_boxed_as_other_enabled() and quarter_rest_shaped(d2)
-        left = _cover_left(ev, d2, quarter=quarter) if (eighth or quarter) else None
+        wrong_box_gave: list = []
+        left = _cover_left(ev, d2, quarter=quarter, wrong_box_gave=wrong_box_gave) if (eighth or quarter) else None
         if left is not None:
             detail = {**detail, "boxed_as_other": {"gave_way": left[1],
                                                    "coverage_was": cover,
                                                    "coverage_left": round(left[0], 3),
                                                    "header_was_this_ink": d2 is not d,
-                                                   "guessed": bool(quarter)}}
+                                                   "guessed": bool(quarter) or bool(wrong_box_gave)}}
+            if wrong_box_gave:                       # ROADMAP 2.585: which boxes gave way under OMR_REST_UNDER_A_WRONG_BOX
+                detail["boxed_as_other"]["wrong_box_2585"] = list(wrong_box_gave)
             cover, d = left[0], d2
     if cover >= COVERED_SHARE:
         return _margin(

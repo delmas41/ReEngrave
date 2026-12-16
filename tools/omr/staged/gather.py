@@ -9424,6 +9424,16 @@ UNBOXED_REST_HEADER_PREFIXES = ("gclef", "fclef", "cclef", "clef", "keysig",
                                 "timesig")
 
 
+REST_ALONE_BEFORE_JOIN_ENV = "OMR_REST_UNDER_A_WRONG_BOX"
+
+
+def rest_alone_before_join_enabled() -> bool:
+    """ROADMAP 2.585 (c): `OMR_REST_UNDER_A_WRONG_BOX` (default OFF; `1/true/yes/on`), read here at GATHER for the alone-first measure and at
+    ADJUDICATE (`unboxed_rest.rest_under_a_wrong_box_enabled`) for the boxes that give way. STAGED only."""
+    import os
+    return os.environ.get(REST_ALONE_BEFORE_JOIN_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def gather_unboxed_rest_ink(log: Log, cells: Sequence[Any],
                             local: Dict[int, Tuple[int, int]],
                             detections: Dict[str, List[Any]], *,
@@ -9498,6 +9508,7 @@ def gather_unboxed_rest_ink(log: Log, cells: Sequence[Any],
                                    + float(d.width_canonical))
         seen = [False] * len(usable)
         ordinal = 0
+        groups = []
         for i0 in range(len(usable)):
             if seen[i0]:
                 continue
@@ -9519,21 +9530,36 @@ def gather_unboxed_rest_ink(log: Log, cells: Sequence[Any],
                         seen[j] = True
                         joined.append(cm)
                         grew = True
+            groups.append(joined)
+
+        def _in_window(pieces):
+            x0 = min(q[0] for q in pieces)
+            y0 = min(q[1] for q in pieces)
+            x1 = max(q[0] + q[2] for q in pieces)
+            y1 = max(q[1] + q[3] for q in pieces)
+            ws, hs = (x1 - x0) / space, (y1 - y0) / space
+            st = (lines[-1] - (y0 + y1) / 2.0) / (space / 2.0)
+            return (UNBOXED_REST_WIDTH_SPACES[0] <= ws <= UNBOXED_REST_WIDTH_SPACES[1]
+                    and UNBOXED_REST_HEIGHT_SPACES[0] <= hs <= UNBOXED_REST_HEIGHT_SPACES[1]
+                    and UNBOXED_REST_STEP_RANGE[0] <= st <= UNBOXED_REST_STEP_RANGE[1])
+        # ROADMAP 2.585 (c) (OMR_REST_UNDER_A_WRONG_BOX, default OFF): a rest-sized piece of ink is measured ALONE where the
+        # quarter-space join pulled a neighbour into it (an `ff`, a clef change, a stem) and the joined shape left the rest's
+        # size window, so nothing was filed. OFF: exactly the joined clusters, in the same order (same ordinals).
+        alone_first = rest_alone_before_join_enabled()
+        candidates = []
+        for joined in groups:
+            if _in_window(joined):
+                candidates.append((joined, 0))
+            elif alone_first and len(joined) > 1:
+                candidates += [([q], len(joined)) for q in joined if _in_window([q])]
+        for joined, joined_from in candidates:
             ux0 = min(q[0] for q in joined)
             uy0 = min(q[1] for q in joined)
             ux1 = max(q[0] + q[2] for q in joined)
             uy1 = max(q[1] + q[3] for q in joined)
             w_sp, h_sp = (ux1 - ux0) / space, (uy1 - uy0) / space
-            if not (UNBOXED_REST_WIDTH_SPACES[0] <= w_sp
-                    <= UNBOXED_REST_WIDTH_SPACES[1]
-                    and UNBOXED_REST_HEIGHT_SPACES[0] <= h_sp
-                    <= UNBOXED_REST_HEIGHT_SPACES[1]):
-                continue
             cy = (uy0 + uy1) / 2.0
             step = (lines[-1] - cy) / (space / 2.0)
-            if not (UNBOXED_REST_STEP_RANGE[0] <= step
-                    <= UNBOXED_REST_STEP_RANGE[1]):
-                continue
             box = (int(ux0), int(uy0), int(ux1 - ux0), int(uy1 - uy0))
             cover, who = _coverage(box, explainers)
             crop = (img[int(uy0):int(uy1), int(ux0):int(ux1)] == 0) \
@@ -9579,6 +9605,7 @@ def gather_unboxed_rest_ink(log: Log, cells: Sequence[Any],
                 header_known=bool(header_right),
                 touches_cell_edge=bool(
                     ux0 <= 2 or (width_px and ux1 >= width_px - 2)),
+                **({"alone_before_join": joined_from} if joined_from else {}),
                 bbox_canonical=[int(ux0), int(uy0), int(ux1), int(uy1)],
                 bbox_page_px=[round(cell_box[0] + ux0 / up, 1),
                               round(cell_box[1] + uy0 / up, 1),
