@@ -702,3 +702,373 @@ def one_head_per_place(reads: Sequence[Dict[str, Any]], refused: List[Dict[str, 
             continue
         kept.append(r)
     return kept, refused
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.573 (flag `OMR_CHORDS_OTHER_HOLLOW_HEAD`, default OFF, allow-list) -- THE CHORD'S OTHER HOLLOW HEAD. STAGED GATHER; decides
+# nothing.
+#
+# CAUSE (2.571, `benchmarks/never-boxed-2571-2026-12/FINDINGS.md`): on Sean's three pages 9 of the 20 notes no reader boxed are one thing,
+# a HOLLOW head that is one of two or more notes on one stem. The detector scores each under its line (0.09-0.23); the chord rescue above
+# has the candidate and refuses it, because the two hollow rings TOUCH and their joined ink fails its one-head tests (ink centred on the
+# other step, an upright through it, across the stem, the stem not at the ink edge): every test above measures the joined OUTLINE.
+#
+# THE RULE, as a musician says it: where a hollow head is read on a stem, a second hollow ring touching it one or two steps away --
+# above, below, or across the stem for a second -- is the chord's other note. A reader counts the rings by the WHITE INSIDE each: two
+# separate insides one or two steps apart in one joined piece of ink are two heads, whatever the outline's width or centre. So the measure
+# here is the hole, never the outline: the white a half note's ring encloses (it leans as a half note's inside does, 2.444's
+# `leaning_whites`), or the two halves a staff line cuts it into (one head ON that line).
+# NEVER: where the ink holds one white (one ring is never split; the read head's own white is never a second head); over blank paper (no
+# white enclosed); a white another head box already holds (any reader: the box whose own white it is -- the white nearest the box's middle,
+# by ink, never by box overlap); on a black head's stem (the read head must enclose its own white); the gap a head leaves against a staff
+# line (a white closed by the line alone, 2.444's `closed_by_a_line_alone`); where no one stroke of ink joins the two rings as a stem
+# (`stem_end_heads.stem_through`); over another mark's confident box; a far head past its ledger lines (the ledger lines name it).
+# The detector's own sub-cut candidate is the second witness and says where to look (nothing is read where it scored no head).
+# Written GUESSED (blue): `source` `dyad_head_rescue`, `read_as` `chord_other_hollow_head`, so ADJUDICATE treats it as the rescue's own.
+#
+# CONVENTION ASSUMED: a chord's heads share one stem and stand at staff steps; seconds stand on both sides of the stem (Sean 2026-10-26);
+# a half note's inside leans. WHAT WOULD FALSIFY IT: a head this reads that the print shows is a flat's bowl, a slur end or the white
+# between a stem, a line and a head. NOT CONFIRMED: the hole sizes and step distances below are ours, measured on Litolff pp 2-3 and Brahms
+# p1 (2.573's micro test); they may only NARROW until another publisher confirms them. A worn head whose ring is an OPEN stroke (page-facts
+# 2026-12-14, Litolff's worn stacked hollow heads) encloses no white: this rule leaves it to 2.516.
+
+OTHER_ENV = "OMR_CHORDS_OTHER_HOLLOW_HEAD"
+OTHER_SOURCE_READ = "chord_other_hollow_head"
+#: a half note's white inside: no wider / taller than this (staff spaces; 2.444's `CHORD_WHITE_MAX_*`) and no smaller than this area
+OTHER_WHITE_MAX_W_SP = 0.95
+OTHER_WHITE_MAX_H_SP = 0.75
+OTHER_WHITE_MIN_AREA_SP2 = 0.02
+#: two halves a staff line cuts one white into: each middle within this of the line (staff spaces)
+OTHER_HALF_FROM_LINE_SP = 0.5
+#: ... the two together no taller than a head's inside with the line through it (staff spaces), the upper half never left of the lower
+OTHER_HALF_UNION_MAX_W_SP = 1.15
+OTHER_HALF_UNION_MAX_H_SP = 1.2
+#: ... and between them no more ink than the line itself (staff spaces): two heads a third apart have two rims and the line between
+OTHER_HALF_LINE_INK_MAX_SP = 0.35
+#: ... and no further apart across than this (staff spaces): a leaning inside cut by a line leaves its upper half to the right of its lower
+OTHER_HALF_GAP_SP = 0.4
+#: the two whites one or two steps apart, middle to middle along the stem (staff spaces: a step is half a space, two a space)
+OTHER_STEP_MIN_SP = 0.3
+OTHER_STEP_MAX_SP = 1.3
+#: same column: middles this close across (staff spaces); a second across the stem: this far across, and only one step along
+OTHER_COLUMN_SP = 0.6
+OTHER_ACROSS_MIN_SP = 0.7
+OTHER_ACROSS_MAX_SP = 1.8
+OTHER_ACROSS_MAX_ALONG_SP = 0.8
+#: the white's middle is nearer its step than this (staff spaces); farther is a step the ladder does not hold (a far head past its ledgers)
+OTHER_STEP_TOL_SP = 0.35
+#: a ring's rim is no thicker than this (staff spaces), measured outward from its white
+OTHER_RIM_MAX_SP = 0.45
+#: ... and the ring no wider / taller than a head about its white (staff spaces; a staff line or the mate's rim running on is not its ink)
+OTHER_RING_MAX_W_SP = 1.5
+OTHER_RING_MAX_H_SP = 1.15
+#: a head box holds a white whose middle is inside it or this close outside it (staff spaces: a box drawn a quarter space off its head)
+OTHER_HELD_PAD_SP = 0.25
+
+
+def other_enabled() -> bool:
+    """`OMR_CHORDS_OTHER_HOLLOW_HEAD` (ROADMAP 2.573), default OFF (allow-list): only "1"/"true"/"yes"/"on" turns it on."""
+    return os.environ.get(OTHER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def is_other_hollow(detail: Optional[Dict[str, Any]]) -> bool:
+    """A `Q.GLYPH_BOX` detail of a head 2.573 read by its white inside."""
+    return is_dyad(detail) and (detail or {}).get("read_as") == OTHER_SOURCE_READ
+
+
+def _moments(xs: Any, ys: Any) -> Tuple[float, float]:
+    import math
+    mx, my = xs.mean(), ys.mean()
+    mu20, mu02, mu11 = ((xs - mx) ** 2).mean(), ((ys - my) ** 2).mean(), ((xs - mx) * (ys - my)).mean()
+    ang = -0.5 * math.degrees(math.atan2(2 * mu11, mu20 - mu02))
+    d = math.sqrt(4 * mu11 ** 2 + (mu20 - mu02) ** 2)
+    l1, l2 = (mu20 + mu02) / 2 + d / 2, max((mu20 + mu02) / 2 - d / 2, 1e-6)
+    return ang, math.sqrt(l1 / l2)
+
+
+def head_whites(page_binary: Any, win: Sequence[float], sp: float, rungs: Sequence[float]) -> List[Dict[str, Any]]:
+    """Pure: the whites a hollow head can enclose inside `win` (page px), each `cx`, `cy` (page px), `box`, `w_sp`, `h_sp`, `angle_deg`,
+    `elongation`, `leans`, `on_line` (the rung y where two halves a staff line cuts were joined, else None), `pix` (page (ys, xs)). A
+    white touching the window's edge is open paper; one larger than a head's inside is the paper between marks."""
+    import numpy as np
+    from scipy import ndimage
+    from . import stem_end_heads as SEH
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    x0, y0 = max(0, int(round(float(win[0])))), max(0, int(round(float(win[1]))))
+    x1, y1 = min(W, int(round(float(win[2])))), min(H, int(round(float(win[3]))))
+    sub = b[y0:y1, x0:x1] != 0
+    if sub.size == 0:
+        return []
+    lab, _n = ndimage.label(sub)
+    raw: List[Dict[str, Any]] = []
+    for i, sl in enumerate(ndimage.find_objects(lab), start=1):
+        if sl is None or sl[0].start == 0 or sl[1].start == 0 or sl[0].stop >= sub.shape[0] or sl[1].stop >= sub.shape[1]:
+            continue
+        ys, xs = np.nonzero(lab[sl] == i)
+        if len(ys) < max(3, OTHER_WHITE_MIN_AREA_SP2 * sp * sp):
+            continue
+        w_sp, h_sp = (sl[1].stop - sl[1].start) / sp, (sl[0].stop - sl[0].start) / sp
+        if w_sp > OTHER_WHITE_MAX_W_SP or h_sp > OTHER_WHITE_MAX_H_SP:
+            continue
+        ys = ys + y0 + sl[0].start
+        xs = xs + x0 + sl[1].start
+        raw.append(dict(ys=ys, xs=xs))
+    # two halves a line cuts one head's white into: middles either side of one rung, near it, overlapping across
+    used = set()
+    out: List[Dict[str, Any]] = []
+    for i, a in enumerate(raw):
+        if i in used:
+            continue
+        ay = float(a["ys"].mean())
+        mate = None
+        for j, c in enumerate(raw):
+            if j <= i or j in used:
+                continue
+            cy = float(c["ys"].mean())
+            for r in rungs:
+                up, lo_ = (a, c) if ay < cy else (c, a)
+                ux0, ux1 = min(a["xs"].min(), c["xs"].min()), max(a["xs"].max(), c["xs"].max()) + 1
+                uy0, uy1 = min(a["ys"].min(), c["ys"].min()), max(a["ys"].max(), c["ys"].max()) + 1
+                if (ay - r) * (cy - r) < 0 and abs(ay - r) <= OTHER_HALF_FROM_LINE_SP * sp and abs(cy - r) <= OTHER_HALF_FROM_LINE_SP * sp \
+                        and min(a["xs"].max(), c["xs"].max()) >= max(a["xs"].min(), c["xs"].min()) - OTHER_HALF_GAP_SP * sp \
+                        and (ux1 - ux0) <= OTHER_HALF_UNION_MAX_W_SP * sp and (uy1 - uy0) <= OTHER_HALF_UNION_MAX_H_SP * sp \
+                        and float(up["xs"].mean()) >= float(lo_["xs"].mean()) - 0.1 * sp \
+                        and int(lo_["ys"].min()) - int(up["ys"].max()) - 1 <= OTHER_HALF_LINE_INK_MAX_SP * sp:
+                    mate = (j, float(r))
+                    break
+            if mate is not None:
+                break
+        if mate is not None:
+            used.add(mate[0])
+            c = raw[mate[0]]
+            ys, xs = np.concatenate([a["ys"], c["ys"]]), np.concatenate([a["xs"], c["xs"]])
+            on_line = mate[1]
+        else:
+            ys, xs = a["ys"], a["xs"]
+            on_line = None
+        ang, el = _moments(xs.astype(float), ys.astype(float))
+        bx = [float(xs.min()), float(ys.min()), float(xs.max()) + 1.0, float(ys.max()) + 1.0]
+        w_sp, h_sp = (bx[2] - bx[0]) / sp, (bx[3] - bx[1]) / sp
+        lo, hi = SEH.HOLE_LEAN_DEG
+        leans = bool(lo <= ang <= hi and el >= SEH.HOLE_ELONGATION and w_sp >= SEH.HOLE_MIN_WIDTH_SP)
+        out.append(dict(cx=float(xs.mean()), cy=(on_line if on_line is not None else float(ys.mean())), box=bx, w_sp=round(w_sp, 3),
+                        h_sp=round(h_sp, 3), angle_deg=round(ang, 1), elongation=round(el, 2), leans=leans, on_line=on_line,
+                        pix=(ys, xs)))
+    return out
+
+
+def local_lines(page_binary: Any, line_ys: Sequence[float], x: float, sp: float) -> List[float]:
+    """The staff's lines measured HERE (page px): for each given line, the middle of the rows within a third of a space of it that are
+    ink across most of the four spaces around `x` (CLAUDE s5: a scanned staff tilts, and a quarter space decides whether a white is a
+    head's whole inside or half of one a line cuts). A line not found keeps its given y."""
+    import numpy as np
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    x0, x1 = max(0, int(x - 2.0 * sp)), min(W, int(x + 2.0 * sp))
+    out: List[float] = []
+    for y in line_ys:
+        rows = []
+        for yy in range(int(round(float(y) - sp / 3.0)), int(round(float(y) + sp / 3.0)) + 1):
+            if 0 <= yy < H and x1 > x0 and float((b[yy, x0:x1] == 0).mean()) >= 0.6:
+                rows.append(yy)
+        out.append((min(rows) + max(rows)) / 2.0 if rows and max(rows) - min(rows) <= sp / 3.0 else float(y))
+    return out
+
+
+def _white_holders(whites: Sequence[Dict[str, Any]], boxes: Sequence[Sequence[float]], pad: float = 0.0) -> Dict[int, int]:
+    """`{box index: white index}` -- the white each head box holds, ONE white per head and one head per white: boxes over the same ink
+    (IoU 0.5 or more, chained) are one head, standing where their boxes together stand; then, nearest first (that head's middle to a
+    white's middle), each head takes the nearest white inside its boxes (padded by `pad`) that no head has taken. A box drawn half a
+    step off its head still holds its own white where the neighbour's box holds the other (by ink: the box only says where to look)."""
+    from . import stem_end_heads as SEH
+    n = len(boxes)
+    group = list(range(n))
+
+    def root(i: int) -> int:
+        while group[i] != i:
+            group[i] = group[group[i]]
+            i = group[i]
+        return i
+    for i in range(n):
+        for j in range(i):
+            if SEH._iou(boxes[i], boxes[j]) >= 0.5:
+                group[root(i)] = root(j)
+    members: Dict[int, List[int]] = {}
+    for i in range(n):
+        members.setdefault(root(i), []).append(i)
+    pairs = []
+    for g, idx in members.items():
+        u = [min(float(boxes[i][0]) for i in idx), min(float(boxes[i][1]) for i in idx),
+             max(float(boxes[i][2]) for i in idx), max(float(boxes[i][3]) for i in idx)]
+        bx, by = (u[0] + u[2]) / 2.0, (u[1] + u[3]) / 2.0
+        for wi, w in enumerate(whites):
+            if u[0] - pad <= w["cx"] <= u[2] + pad and u[1] - pad <= w["cy"] <= u[3] + pad:
+                pairs.append((abs(w["cx"] - bx) + abs(w["cy"] - by), wi, g))
+    group_white: Dict[int, int] = {}
+    taken = set()
+    for _d, wi, g in sorted(pairs):
+        if wi in taken or g in group_white:
+            continue
+        group_white[g] = wi
+        taken.add(wi)
+    return {i: group_white[root(i)] for i in range(n) if root(i) in group_white}
+
+
+def _one_piece(page_binary: Any, a: Dict[str, Any], c: Dict[str, Any], win: Sequence[float]) -> bool:
+    """The ink around white `a` and the ink around white `c` are one joined piece inside `win` (8-connected): the two rings touch."""
+    import numpy as np
+    from scipy import ndimage
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    x0, y0 = max(0, int(win[0])), max(0, int(win[1]))
+    x1, y1 = min(W, int(win[2]) + 1), min(H, int(win[3]) + 1)
+    ink = b[y0:y1, x0:x1] == 0
+    lab, _n = ndimage.label(ink, structure=np.ones((3, 3), dtype=int))
+
+    def labels_round(w: Dict[str, Any]) -> set:
+        ys, xs = w["pix"]
+        got = set()
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1), (-2, 0), (2, 0), (0, -2), (0, 2)):
+            yy, xx = ys - y0 + dy, xs - x0 + dx
+            ok = (yy >= 0) & (yy < lab.shape[0]) & (xx >= 0) & (xx < lab.shape[1])
+            got.update(int(v) for v in np.unique(lab[yy[ok], xx[ok]]) if v)
+        return got
+    return bool(labels_round(a) & labels_round(c))
+
+
+def _ring_box(page_binary: Any, w: Dict[str, Any], sp: float) -> List[float]:
+    """The ring's own ink round its white: from the white's edges outward across ink, each way, to the first paper (no thicker than
+    `OTHER_RIM_MAX_SP`), no larger than a head about its white (`OTHER_RING_MAX_*`: a staff line or the mate's rim running on is not
+    its ink)."""
+    import numpy as np
+    b = np.asarray(page_binary)
+    H, W = b.shape[:2]
+    x0, y0, x1, y1 = (int(round(v)) for v in w["box"])
+    cx, cy = int(round(w["cx"])), int(round(w["cy"]))
+    cap = max(1, int(round(OTHER_RIM_MAX_SP * sp)))
+
+    def run(x: int, y: int, dx: int, dy: int) -> int:
+        n = 0
+        while n < cap and 0 <= x < W and 0 <= y < H and b[y, x] == 0:
+            n += 1
+            x += dx
+            y += dy
+        return n
+    left = run(x0 - 1, cy, -1, 0)
+    right = run(x1, cy, 1, 0)
+    top = run(cx, y0 - 1, 0, -1)
+    bottom = run(cx, y1, 0, 1)
+    hw, hh = OTHER_RING_MAX_W_SP * sp / 2.0, OTHER_RING_MAX_H_SP * sp / 2.0
+    return [max(float(x0 - left), w["cx"] - hw), max(float(y0 - top), w["cy"] - hh),
+            min(float(x1 + right), w["cx"] + hw), min(float(y1 + bottom), w["cy"] + hh)]
+
+
+def other_hollow_heads(page_binary: Any, cand: Sequence[float], heads: Sequence[Sequence[float]], seen: Sequence[Sequence[float]],
+                       foreign: Sequence[Sequence[float]], space_px: float, line_ys: Sequence[float],
+                       bar_span: Optional[Sequence[float]] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Pure (ROADMAP 2.573): the chord's other hollow heads a sub-cut head candidate `cand` (page px) stands for -- `(reads, refusals)`.
+
+    `heads` = the cell's head boxes (page px, any reader: the read heads), `seen` = every head box on the page (any reader), `foreign` =
+    other marks' confident boxes, `line_ys` = the staff's five lines at this bar (page px). Each read: `step`, `box` (the ring's own ink),
+    `white` (its middle and size), `partner` (index in `heads`), `stem`, `how` ('same_column' / 'across_the_stem'), `off_centre_sp`.
+    Each refusal: `why`, the measured values, and the signed margin of the boundary it failed where it has one."""
+    from . import stem_end_heads as SEH
+    b = page_binary
+    sp = float(space_px)
+    reads: List[Dict[str, Any]] = []
+    refused: List[Dict[str, Any]] = []
+    cx = (float(cand[0]) + float(cand[2])) / 2.0
+    ladder = step_ladder(b, local_lines(b, line_ys, cx, sp), cx - 0.5 * sp, cx + 0.5 * sp, sp)
+    rungs = [ladder[k] for k in ladder if k % 2 == 0]
+    pad = 2.0 * sp
+    win = [float(cand[0]) - pad, float(cand[1]) - pad, float(cand[2]) + pad, float(cand[3]) + pad]
+    whites = head_whites(b, win, sp, rungs)
+    if not whites:
+        return [], [{"why": "no_white_inside"}]
+    # each read head's own white (by ink: the white nearest its box's middle); a head that holds none is black (or unreadable)
+    seen_all = [list(map(float, h)) for h in seen] + [list(map(float, h)) for h in heads]
+    box_white = _white_holders(whites, seen_all, OTHER_HELD_PAD_SP * sp)
+    held = set(box_white.values())
+    anchors = []
+    for pi in range(len(heads)):
+        wi = box_white.get(len(seen) + pi)
+        if wi is not None:
+            anchors.append((pi, wi))
+    pc = 0.15 * sp
+    targets = [i for i, w in enumerate(whites)
+               if float(cand[0]) - pc <= w["cx"] <= float(cand[2]) + pc and float(cand[1]) - pc <= w["cy"] <= float(cand[3]) + pc]
+    if not targets:
+        return [], [{"why": "no_white_in_the_candidate", "whites": len(whites)}]
+    for ti in targets:
+        w = whites[ti]
+        base = {"white": [round(w["cx"], 1), round(w["cy"], 1)], "w_sp": w["w_sp"], "h_sp": w["h_sp"], "angle": w["angle_deg"],
+                "elong": w["elongation"]}
+        if ti in held:
+            refused.append(dict(base, why="a_read_head_holds_it"))
+            continue
+        if not w["leans"]:
+            refused.append(dict(base, why="the_white_does_not_lean"))
+            continue
+        if w["on_line"] is None and SEH.closed_by_a_line_alone(b, dict(w, box=[int(v) for v in w["box"]]), sp) is not None:
+            refused.append(dict(base, why="closed_by_a_line_alone"))
+            continue
+        if any(f[0] <= w["cx"] <= f[2] and f[1] <= w["cy"] <= f[3] for f in foreign):
+            refused.append(dict(base, why="another_mark"))
+            continue
+        if bar_span is not None and not (float(bar_span[0]) <= w["cx"] <= float(bar_span[1])):
+            refused.append(dict(base, why="outside_its_bar"))
+            continue
+        best = None
+        near_miss: Dict[str, Any] = {"why": "no_hollow_head_read_beside_it"}
+        for pi, ai in anchors:
+            if ai == ti:
+                continue
+            a = whites[ai]
+            dx, dy = abs(w["cx"] - a["cx"]) / sp, abs(w["cy"] - a["cy"]) / sp
+            if not a["leans"]:
+                near_miss = {"why": "the_read_head_is_not_hollow"}
+                continue
+            if dy < OTHER_STEP_MIN_SP or dy > OTHER_STEP_MAX_SP:
+                m = (dy - OTHER_STEP_MIN_SP) if dy < OTHER_STEP_MIN_SP else (OTHER_STEP_MAX_SP - dy)
+                near_miss = {"why": "not_one_or_two_steps_from_it", "dy_sp": round(dy, 3), "margin_sp": round(m, 3)}
+                continue
+            if dx <= OTHER_COLUMN_SP:
+                how = "same_column"
+            elif OTHER_ACROSS_MIN_SP <= dx <= OTHER_ACROSS_MAX_SP and dy <= OTHER_ACROSS_MAX_ALONG_SP:
+                how = "across_the_stem"
+            else:
+                near_miss = {"why": "not_beside_it_on_the_stem", "dx_sp": round(dx, 3), "dy_sp": round(dy, 3)}
+                continue
+            if not _one_piece(b, w, a, win):
+                near_miss = {"why": "the_rings_do_not_touch", "dx_sp": round(dx, 3), "dy_sp": round(dy, 3)}
+                continue
+            ring = (w["cx"] - 0.5 * SEH.HEAD_WIDTH_SPACES * sp, w["cy"] - 0.5 * SEH.HEAD_HEIGHT_SPACES * sp,
+                    w["cx"] + 0.5 * SEH.HEAD_WIDTH_SPACES * sp, w["cy"] + 0.5 * SEH.HEAD_HEIGHT_SPACES * sp)
+            st = SEH.stem_through(b, ring, w["cy"], a["cy"], sp)
+            if st is None:
+                near_miss = {"why": "no_stem_joins_them", "dx_sp": round(dx, 3), "dy_sp": round(dy, 3)}
+                continue
+            if bar_span is not None and min(abs(float(st["x"]) - float(bar_span[0])), abs(float(st["x"]) - float(bar_span[1]))) \
+                    < STEP_BARLINE_SPACES * sp:
+                near_miss = {"why": "a_barline_not_a_stem"}
+                continue
+            best = (pi, ai, how, st, dx, dy)
+            break
+        if best is None:
+            refused.append(dict(base, **near_miss))
+            continue
+        pi, ai, how, st, dx, dy = best
+        k = min(ladder, key=lambda kk: abs(ladder[kk] - w["cy"]))
+        off = abs(ladder[k] - w["cy"]) / sp
+        if off > OTHER_STEP_TOL_SP:
+            refused.append(dict(base, why="no_step_holds_it", off_sp=round(off, 3), margin_sp=round(OTHER_STEP_TOL_SP - off, 3)))
+            continue
+        ka = min(ladder, key=lambda kk: abs(ladder[kk] - whites[ai]["cy"]))
+        if ka == k:
+            refused.append(dict(base, why="the_read_heads_own_step"))
+            continue
+        reads.append(dict(base, step=k, box=_ring_box(b, w, sp), partner=pi, stem=st, how=how, dx_sp=round(dx, 3), dy_sp=round(dy, 3),
+                          off_centre_sp=round(off, 3), place=list(w["box"]), partner_step=ka))
+    return reads, refused
+

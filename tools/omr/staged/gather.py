@@ -1922,6 +1922,126 @@ def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tup
                 print(f"  gather chord head rings {cell_key}: {n_filed} box(es)")
 
 
+def gather_chord_other_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
+                                    detector: Any = None, imgsz: Optional[int] = None, progress: bool = False, pws: Any = None) -> None:
+    """ROADMAP 2.573 (flag `OMR_CHORDS_OTHER_HOLLOW_HEAD`, default OFF; the caller gates). STAGED GATHER; decides nothing.
+
+    The chord's other hollow head, by its WHITE INSIDE: every head-class candidate the detector scored below the production cut (the dyad
+    rescue's own shared re-run, `dyad_head_rescue.FLOOR`) in a cell with a head already read is looked at for a second white inside --
+    a half note's leaning white, or the two halves a line cuts one into -- one or two steps from a read hollow head's own white, in one
+    joined piece of ink with it, on one stem by ink, that no head box on the page holds (`dyad_head_rescue.other_hollow_heads` holds the
+    rule). Each read is APPENDED to the cell's `detections` under `READERS.RESCUE_STEM_HEAD` (`source` `dyad_head_rescue`, `read_as`
+    `chord_other_hollow_head`, so ADJUDICATE treats it as the rescue's own: GUESSED, refused where a later claim holds its ink), the box
+    the ring's own ink, the class the hollow head of its step; every refusal is filed as an abstention with why and its measures
+    (`other_hollow:...`). AFTER 2.444's rings (every reader's head box counts as seen). Production boxes and every glyph index already
+    filed are unchanged."""
+    from . import dyad_head_rescue as DHR
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    if detector is None:
+        return
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None:
+        return
+    for p in sorted({c.page_index for c in cells or ()}):
+        home_of = _staff_home_finder(pws, cells, local, p)
+        seen: List[Sequence[float]] = []
+        for c2 in cells:
+            k2 = local.get(c2.staff_index)
+            if c2.page_index != p or k2 is None:
+                continue
+            for d2 in detections.get(R.cell(p, k2[0], k2[1], c2.measure_index).to_key()) or ():
+                if SEH.is_head(d2.smufl_name):
+                    pb = _page_box(c2, d2)
+                    if pb is not None:
+                        seen.append(pb)
+        for c in cells:
+            key = local.get(c.staff_index)
+            bbox = getattr(c, "bbox_page_px", None)
+            up = getattr(c, "upscale_factor", None)
+            grid = _cell_grid(c)
+            lines_c = list(getattr(c, "staff_line_ys_canonical", None) or ())
+            if c.page_index != p or key is None or grid is None or not bbox or not up or len(lines_c) < 2:
+                continue
+            sys_idx, st_idx = key
+            cell_sub = R.cell(p, sys_idx, st_idx, c.measure_index)
+            cell_key = cell_sub.to_key()
+            frame = frame_cell(c.measure_index)
+            existing = list(detections.get(cell_key) or [])
+            heads_c = [pb for pb in (_page_box(c, d) for d in existing if SEH.is_head(d.smufl_name)) if pb is not None]
+            if not heads_c:
+                continue
+            up = float(up)
+            sp_page = 2.0 * grid[1] / up
+            line_ys = [bbox[1] + y / up for y in lines_c]
+            foreign = [pb for pb in (_page_box(c, d) for d in existing
+                                     if str(d.smufl_name).startswith(SEH._OTHER_FAMILY_PREFIXES)
+                                     and not str(d.smufl_name).startswith(SEH.BLOCK_RESTS) and float(d.confidence) >= SEH.CLAIM_FLOOR)
+                       if pb is not None]
+            rerun = _rescue_detect(detector, c, DHR.FLOOR, imgsz)
+            sub_cut = sorted((d for d in rerun if SEH.is_head(d.smufl_name) and not str(d.smufl_name).startswith("noteheadWhole")
+                              and float(d.confidence) < DHR.CUT), key=lambda d: -float(d.confidence))
+            lst = detections.get(cell_key)
+            if lst is None:
+                lst = []
+                detections[cell_key] = lst
+            n_filed = 0
+            for d in sub_cut:
+                cb = _page_box(c, d)
+                if cb is None:
+                    continue
+                reads, refused = DHR.other_hollow_heads(page_binary, cb, heads_c, seen, foreign, sp_page, line_ys,
+                                                        bar_span=(bbox[0], bbox[2]))
+                for rf in refused:
+                    log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                why="other_hollow:" + str(rf["why"]), candidate_class=d.smufl_name, score=float(d.confidence),
+                                box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                                **{k: v for k, v in rf.items() if k != "why"})
+                for rd in reads:
+                    bx0, by0, bx1, by1 = rd["box"]
+                    if home_of((bx0 + bx1) / 2.0, (by0 + by1) / 2.0, c) is not None:
+                        log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                    why="other_hollow:on_another_staff", step=rd["step"], candidate_class=d.smufl_name,
+                                    score=float(d.confidence))
+                        continue
+                    cx0, cy0, cx1, cy1 = (bx0 - bbox[0]) * up, (by0 - bbox[1]) * up, (bx1 - bbox[0]) * up, (by1 - bbox[1]) * up
+                    # the step was counted off the staff and ledger lines AT the head (a far head by its ledger lines only): the box is
+                    # written centred on that step in the cell's own grid, its ring's own size kept (2.469's practice)
+                    shift = float(grid[0]) + float(rd["step"]) * float(grid[1]) - (cy0 + cy1) / 2.0
+                    cy0, cy1 = cy0 + shift, cy1 + shift
+                    name = SEH.ink_head_class("hollow", (cy0 + cy1) / 2.0, grid[0], grid[1])
+                    nd = SymbolDetection(cell=c, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
+                                         y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
+                                         height_canonical=int(round(cy1 - cy0)), confidence=float(d.confidence))
+                    g = R.glyph(p, sys_idx, st_idx, c.measure_index, len(lst))
+                    box_detail: Dict[str, Any] = {
+                        "category": "notehead", "source": "dyad_head_rescue", "read_as": DHR.OTHER_SOURCE_READ,
+                        "read_from": str(d.smufl_name), "detector_score": float(d.confidence),
+                        "detector_box_canonical": [d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                        "partner_bbox_page_px": [float(v) for v in heads_c[rd["partner"]]], "step": rd["step"],
+                        "partner_step": rd["partner_step"], "stem_page": rd["stem"], "ink_fill": "hollow", "how": rd["how"],
+                        "white": rd["white"], "white_sp": [rd["w_sp"], rd["h_sp"]], "dy_sp": rd["dy_sp"], "dx_sp": rd["dx_sp"],
+                        "off_centre_sp": rd["off_centre_sp"], "ink_box_page_px": [float(v) for v in rd["box"]]}
+                    page_box = _page_box(c, nd)
+                    if page_box is not None:
+                        px0, py0, px1, py1 = page_box
+                        box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0,
+                                          y_center_page=(py0 + py1) / 2.0)
+                    log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                                reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+                    log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                                score=float(nd.confidence))
+                    log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                                score=float(nd.confidence))
+                    lst.append(nd)
+                    # it is a head now: no later candidate reads its white again
+                    seen.append([float(v) for v in rd["box"]])
+                    heads_c.append([float(v) for v in rd["box"]])
+                    n_filed += 1
+            if progress and n_filed:
+                print(f"  gather chord's other hollow heads {cell_key}: {n_filed} box(es)")
+
+
 def _staff_home_finder(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], p: int) -> Any:
     """Round 2 (lane-stem-end-head): `home_of(x, y, c)` -> the cell of page `p` whose STAFF LINES stand around the page point (its top
     line to its bottom line, half a space of slack: a head in the top or bottom space) and whose x span holds it, when that is NOT the
@@ -18974,6 +19094,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # both rescues (their boxes count as seen), BEFORE every `detections` walker, for the rescue's reason: a kept box is appended in place.
         if _SEH.chord_rings_enabled():
             gather_chord_head_rings(log, cells, local, detections, progress=progress, pws=pws)
+
+        # ROADMAP 2.573 (flag `OMR_CHORDS_OTHER_HOLLOW_HEAD`, default OFF): the chord's other hollow head, by its white inside, touching a read
+        # hollow head on its stem. AFTER 2.444's rings (every reader's head box counts as seen), BEFORE every `detections` walker.
+        if detector is not None and _DHR.other_enabled():
+            gather_chord_other_hollow_heads(log, cells, local, detections, detector=detector, imgsz=imgsz, progress=progress, pws=pws)
 
         # ⚠️ ROADMAP 2.114 (flag `OMR_SECOND_HOLLOW_DETECTOR`, default OFF, allow-list; landed OFF 2026-10-14). After the rescue, BEFORE every reader that walks `detections`.
         # No parameter: the flag alone builds the detector (`second_hollow.default_detector`), so the CLI, the web app and the tests
