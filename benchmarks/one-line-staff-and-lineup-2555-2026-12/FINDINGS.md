@@ -161,3 +161,107 @@ NOT RUN:
 - Whether a percussion line's heads land in a neighbour staff's cells: not traced.
 - The silent-wrong five-line readers (`page_arcs.line_model`, the page-claims heading prior, `page_owner` frames, volta brackets, word bands, `gather._spacing`) are listed, not fixed.
 - No tiles: no question arose that Sean's answers and the print could not settle. The open one is the manager's ruling on reading the brief's "names every staff" as "names the most instruments".
+
+ROUND 2 MEASURES (2026-12-15 evening, manager's round-2 list; tree 3f7b26d32 unless said)
+
+STOP: THE MERGE OF origin/main (610a3667a) CONFLICTS INSIDE A FUNCTION BODY. Per the manager's rule, I aborted it and the branch is unmerged. The conflict is in `identity.py`, both times between 2.541's clef gate (main) and this lane:
+(a) In the `adjudicate_slot_index` decorator's `reasons`:
+   - HEAD: `"forced_by_constraints", "one_line_staff", "beyond_the_lineup", "beyond_the_lineup_no_room"),   # ROADMAP 2.555`
+   - main: `"family_block_clefs_disagree", "forced_by_constraints"),`
+(b) In the `adjudicate_slot_index` body, at the `_place_in_family_block(...)` call:
+   - HEAD: `n_staves=n_staves, used=(ordinal.id, count.id))`
+   - main: `n_staves=int(count.value), used=(ordinal.id, count.id))`, then a new block: `if placed is not None and placed.reason == "family_block_clefs_disagree": return placed` (ROADMAP 2.541's comment).
+My proposed resolution, NOT applied: keep both reason lists, and take main's call with `n_staves=n_staves` (equal to `int(count.value)` when the flag is OFF). Keep main's `family_block_clefs_disagree` early return unchanged.
+Because the merge stopped, steps (2)-(4) of the page-level proof did NOT run: the ON arm against `read3/on/`, the `bar_truth compare` on Litolff p2/p3 and Brahms p1, and `judged score-file` on both plates. Comparing my unmerged tree to an origin/main OFF arm would not be like with like.
+
+THE BRAHMS WHOLE-MOVEMENT ARMS: NOT RUN TO THE END.
+- The OFF arm (traced export of the 2.4 GB record) grew to 46 GB of memory in 4 hours. The manager stopped it at 23:10.
+- The ON arm had just started; I stopped it on the manager's order.
+- No whole-movement Brahms, Mozart or Tchaikovsky run exists. The second Litolff arm pair (traced, for score-file) never started.
+- Process lesson: the traced export (`lane_report.traced_export` + `parse_symbols` over the whole record) is not page-sized. A whole-movement arm with symbols needs a page filter first.
+
+MAHLER ON, ONCE ON THE FINAL TREE (3f7b26d32, both flags).
+- Slot verdicts and slot reasons are identical to the earlier ON arm (which ran before 29dcfbe12). Every export counter is equal, and the MusicXML is identical apart from the rg trace stamps.
+- So the headline numbers stand, measured on what would land: 11 of 11 systems with a reference, and notes not written 3,546 -> 1,624.
+
+THE FINDER FLAG ON REAL PAGE GATHERS (`OMR_ONE_LINE_STAFF_COUNTED`; small gathers, one at a time, 600 dpi). Read-noise count per arm (`worker silent for|surya failed|crop abandoned`):
+
+| arm | noise lines |
+|---|---|
+| mp0.off | 0 |
+| mp0.on | 0 |
+| mp0.on2 | 0 |
+| mp3.off | 0 |
+| mp3.on | 0 |
+| lp2.off | 0 |
+| lp2.on | 3 |
+| lp2.on2 | 3 (re-run alone, still degraded) |
+
+| page | one-line printed | found OFF | found ON | five-line OFF / ON | systems OFF / ON |
+|---|---|---|---|---|---|
+| Mahler p0 | 5 (my look at the page, the real-pixel test's fixture) | 1 | 5 | 17 / 17, same y | 1 / 1 |
+| Mahler p3 | 4 (Becken, Gr.Tr., Kl.Tr., Tamtam; my crop look) | 4 | 4 | 17 / 17, same y | 1 / 1 |
+| Litolff p2 (tuned) | 0 | 0 | 0 | 22 / 22, same y | 2 / 2 |
+
+- Litolff p2: the exported page is BYTE-IDENTICAL OFF vs ON and OFF vs the re-run ON2.
+   - The degraded ON arm's record differs from OFF only in five margin readings ("Fl."/"Fi.", "Ob."/"Od.", "Tp."/"Tr."), and with them one instrument verdict (Timpani -> Trumpet on 2/1/6).
+   - The re-run ON2 reads every margin label the same as OFF, so that was OCR noise, not the flag.
+   - The re-run still logs 3 noise lines, so a fully clean ON arm was not obtained.
+- Mahler p3: the exported page is byte-identical OFF vs ON. The flag finds no new line here, since all 4 were already found.
+- Mahler p0: the exported page DIFFERS. The ON file writes 22 parts to OFF's 18 (178 notes in both):
+   - The four newly found percussion lines are written as four empty parts ("Staff p0-s0-13..16", 0 measures), beside the existing empty part for the line found OFF. That empty-part writing is export's existing behaviour for a one-line staff, not built here.
+   - A RIGHT NAME BECOMES UNREAD under the flag: staff 7, the first trumpet staff, "Vier Trompeten in B.". OFF reads it by Surya twice (two clean gathers). ON reads "| Vier" by Tesseract twice (two clean gathers, files identical), so the instrument goes from Trumpet (decided) to abstained, and its part loses its name.
+   - The crop box is the same in both arms. What differs is the Surya batch: 19 crops ON vs 16 OFF, the new lines' crops added. My unproven reading is that the batch composition changes Surya's answer on that crop.
+   - It is right -> unread, not right -> wrong. But it is a loss caused by the flag, through a reader outside this lane's fence (margin reader, 2.542).
+- Percussion heads in a neighbour's cells: NONE on p0 or p3, OFF or ON.
+   - The detector draws no box at all on the percussion lines (p3: 0 note heads in the band, though the print has heads on Gr.Tr., Kl.Tr. and Tamtam). The percussion notes are unread and uncounted, not misplaced.
+   - Two other percussion marks ARE filed in the first violins' cell below, the same OFF and ON:
+     - The Tamtam's whole rest is refused, `rest_clipped_by_crop`.
+     - The Tamtam's "pp" (3 boxes) is decided a dynamic.
+   - Whether export writes that "pp" on the violins: not traced.
+
+MOZART / TCHAIKOVSKY: NOT RUN. Their re-exports are whole-movement and not page-sized; the manager's order was no whole-movement run tonight. The trace (same reference, span == count, 0 systems differ) remains the only evidence.
+
+THE OWNER'S RULING, quoted beside the rule.
+- Asked "does a score's first page name every instrument that plays in the movement?", Sean said: "Usually it does have all instruments". He gave two exceptions: doubling instruments (the primary is listed, or "Flute 2 / Piccolo") and very large scores (30+ staves, with an instrumentation page at the front).
+- OURS (manager's reading): the rule as built stays, the system naming the most instruments, then the most staves; a tie with different names abstains.
+- NEVER: an instrument named later that the lineup's system did not name is never forced into an existing slot.
+   - Named staff, wider system: abstains `not_in_reference`. Code: `_slot_from_named_lineup`, `reason = "not_in_reference" if mine[here] not in ref_names`.
+   - Named staff, shorter system: `_forced_pairing` matches equal names only, so it abstains `not_in_reference`.
+   - Measured on Mahler ON: p5's "Gr.Tr." staff, named nowhere on the first page, abstains `not_in_reference`.
+   - Edge: a staff whose name was NOT read can still be placed by the family-block / constraint rules (2.26 / 2.541, unchanged). This never is stated for NAMED instruments only.
+   - MET for named instruments. There is no unit test of its own: the Mahler instance is the control.
+
+LANDING TEST, LINE BY LINE, PER PART (they may land separately)
+
+A. The crash fix (`stroke_map.map_strokes`, no flag):
+1. No crash on a one-line staff (real pixels): MET. The real-pixel test passes; Mahler p0 / p3 gathers exit 0 with 0 tracebacks.
+2. At least 9 of 11 Mahler systems with a reference: not this part's.
+3. No right name becomes wrong: MET. It changes only strokes on one-line staves; Litolff p2's exported page is identical with the fix in both arms.
+4. The tuned plates' files unchanged: MET for Litolff (whole movement byte-identical, round 1; p2 page identical, round 2). Brahms NOT RUN.
+5. `check` not above main: MET on 3f7b26d32 (247 = merge-base). Not re-run after a merge, because the merge stopped.
+
+B. `OMR_LINEUP_FROM_NAMES`:
+1. No crash on a one-line staff: not this part's.
+2. At least 9 of 11 systems with a reference: MET, 11 of 11, measured again on the final tree.
+3. No right name becomes wrong: MET by construction (instrument verdicts untouched, tested) and on Litolff (byte-identical whole movement). The Brahms, Mozart and Tchaikovsky files are NOT RUN; trace only.
+4. The tuned plates' files unchanged: Litolff MET; Brahms NOT RUN.
+5. `check`: MET (247).
+
+C. `OMR_ONE_LINE_STAFF_COUNTED`:
+1. No crash: MET (p0 and p3 gathers ON exit 0).
+2. A reference on 9 of 11: not this part's. Its slot half (abstain `one_line_staff`) is inside the 11/11 run.
+3. No right name becomes wrong: NOT MET in spirit, MET in letter.
+   - Mahler p0's first trumpet staff goes from right (Trumpet) to UNREAD under the flag, reproduced on two clean gathers.
+   - No name becomes wrong.
+   - The cause lies in the margin reader's batch (outside this fence); it is not fixed.
+4. The tuned plates' files unchanged: MET for Litolff p2 (page byte-identical; ON arm noise-degraded, re-run degraded too, but labels equal OFF). Brahms NOT RUN.
+5. `check`: MET (247).
+Found against printed: p0 5 of 5 (OFF 1), p3 4 of 4 (OFF 4). Five-line staves equal OFF/ON on all three pages.
+
+NOT RUN in round 2:
+- The merge (STOP) and everything after it: page proof ON arm, bar_truth compare, judged score-file.
+- Brahms, Mozart and Tchaikovsky re-exports.
+- Whether the p3 Tamtam "pp" is written on the violins.
+- Why Surya's batch changes staff 7's read.
+Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/l2555` (the round-2 records and files are in `r2/`). Size at the end of the round: 0.3 GB (304 MB).
