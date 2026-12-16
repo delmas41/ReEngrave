@@ -1,0 +1,318 @@
+{
+ "B_01_p1_glyph-1-0-11-3-21.png": {
+  "key": "glyph/1/0/11/3/21",
+  "page": 1,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.4191347062587738,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.33,
+  "h_sp": 0.8,
+  "overlap": null
+ },
+ "B_02_p1_glyph-1-0-13-2-5.png": {
+  "key": "glyph/1/0/13/2/5",
+  "page": 1,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.4578412175178528,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.34,
+  "h_sp": 0.65,
+  "overlap": null
+ },
+ "B_03_p1_glyph-1-0-4-2-15.png": {
+  "key": "glyph/1/0/4/2/15",
+  "page": 1,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.28123411536216736,
+  "staff_kind": "wind",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.3,
+  "h_sp": 0.62,
+  "overlap": null
+ },
+ "B_04_p2_glyph-2-0-4-3-0.png": {
+  "key": "glyph/2/0/4/3/0",
+  "page": 2,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.7518873810768127,
+  "staff_kind": "wind",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.29,
+  "h_sp": 0.42,
+  "overlap": null
+ },
+ "B_05_p2_glyph-2-1-4-3-1.png": {
+  "key": "glyph/2/1/4/3/1",
+  "page": 2,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.6790358424186707,
+  "staff_kind": "wind",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.26,
+  "h_sp": 0.44,
+  "overlap": null
+ },
+ "B_06_p2_glyph-2-1-9-6-6.png": {
+  "key": "glyph/2/1/9/6/6",
+  "page": 2,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.33515825867652893,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.29,
+  "h_sp": 0.72,
+  "overlap": {
+   "cls": "noteheadBlackInSpace",
+   "frac": 1.0,
+   "other_written": false
+  }
+ },
+ "B_07_p3_glyph-3-1-13-2-15.png": {
+  "key": "glyph/3/1/13/2/15",
+  "page": 3,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.27170681953430176,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.28,
+  "h_sp": 0.85,
+  "overlap": null
+ },
+ "B_08_p3_glyph-3-1-7-2-5.png": {
+  "key": "glyph/3/1/7/2/5",
+  "page": 3,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.346321165561676,
+  "staff_kind": "brass",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.28,
+  "h_sp": 0.57,
+  "overlap": null
+ },
+ "B_09_p3_glyph-3-1-9-7-13.png": {
+  "key": "glyph/3/1/9/7/13",
+  "page": 3,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.46708232164382935,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.26,
+  "h_sp": 1.02,
+  "overlap": null
+ },
+ "B_10_p6_glyph-6-0-5-1-5.png": {
+  "key": "glyph/6/0/5/1/5",
+  "page": 6,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.3510659337043762,
+  "staff_kind": "brass",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.3,
+  "h_sp": 0.84,
+  "overlap": null
+ },
+ "B_11_p6_glyph-6-1-1-8-13.png": {
+  "key": "glyph/6/1/1/8/13",
+  "page": 6,
+  "cls": "noteheadBlackOnLine",
+  "conf": 0.3109320402145386,
+  "staff_kind": "wind",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.37,
+  "h_sp": 0.91,
+  "overlap": {
+   "cls": "noteheadBlackOnLine",
+   "frac": 0.67,
+   "other_written": false
+  }
+ },
+ "B_12_p6_glyph-6-1-6-4-6.png": {
+  "key": "glyph/6/1/6/4/6",
+  "page": 6,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.348603755235672,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.01,
+  "w_sp": 0.33,
+  "h_sp": 0.69,
+  "overlap": {
+   "cls": "tie",
+   "frac": 0.57,
+   "other_written": null
+  }
+ },
+ "B_13_p13_glyph-13-0-4-10-2.png": {
+  "key": "glyph/13/0/4/10/2",
+  "page": 13,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.4387461245059967,
+  "staff_kind": "wind",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.24,
+  "h_sp": 0.43,
+  "overlap": null
+ },
+ "B_14_p13_glyph-13-1-10-1-8.png": {
+  "key": "glyph/13/1/10/1/8",
+  "page": 13,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.48600536584854126,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.01,
+  "w_sp": 0.31,
+  "h_sp": 1.11,
+  "overlap": null
+ },
+ "B_15_p13_glyph-13-1-12-5-13.png": {
+  "key": "glyph/13/1/12/5/13",
+  "page": 13,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.26784443855285645,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.01,
+  "w_sp": 0.32,
+  "h_sp": 0.85,
+  "overlap": {
+   "cls": "tie",
+   "frac": 0.44,
+   "other_written": null
+  }
+ },
+ "B_16_p17_glyph-17-0-11-1-21.png": {
+  "key": "glyph/17/0/11/1/21",
+  "page": 17,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.29277417063713074,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.28,
+  "h_sp": 0.51,
+  "overlap": null
+ },
+ "B_17_p17_glyph-17-0-13-4-10.png": {
+  "key": "glyph/17/0/13/4/10",
+  "page": 17,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.29229843616485596,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.01,
+  "w_sp": 0.31,
+  "h_sp": 0.74,
+  "overlap": null
+ },
+ "B_18_p17_glyph-17-1-11-0-53.png": {
+  "key": "glyph/17/1/11/0/53",
+  "page": 17,
+  "cls": "noteheadBlackOnLine",
+  "conf": 0.3681386411190033,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.28,
+  "h_sp": 0.8,
+  "overlap": {
+   "cls": "noteheadBlackInSpace",
+   "frac": 0.38,
+   "other_written": false
+  }
+ },
+ "B_19_p25_glyph-25-0-8-7-7.png": {
+  "key": "glyph/25/0/8/7/7",
+  "page": 25,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.2792416214942932,
+  "staff_kind": "timpani",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.25,
+  "h_sp": 0.61,
+  "overlap": {
+   "cls": "beam",
+   "frac": 0.89,
+   "other_written": null
+  }
+ },
+ "B_20_p25_glyph-25-1-0-1-25.png": {
+  "key": "glyph/25/1/0/1/25",
+  "page": 25,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.2651840150356293,
+  "staff_kind": "wind",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.29,
+  "h_sp": 1.06,
+  "overlap": {
+   "cls": "tie",
+   "frac": 0.33,
+   "other_written": null
+  }
+ },
+ "B_21_p25_glyph-25-1-8-0-14.png": {
+  "key": "glyph/25/1/8/0/14",
+  "page": 25,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.4761609733104706,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.25,
+  "h_sp": 0.81,
+  "overlap": null
+ },
+ "B_22_p26_glyph-26-0-8-3-8.png": {
+  "key": "glyph/26/0/8/3/8",
+  "page": 26,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.3175063133239746,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.0,
+  "w_sp": 0.29,
+  "h_sp": 0.88,
+  "overlap": null
+ },
+ "B_23_p26_glyph-26-1-8-2-20.png": {
+  "key": "glyph/26/1/8/2/20",
+  "page": 26,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.2894960045814514,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.01,
+  "w_sp": 0.27,
+  "h_sp": 0.81,
+  "overlap": null
+ },
+ "B_24_p26_glyph-26-1-8-5-16.png": {
+  "key": "glyph/26/1/8/5/16",
+  "page": 26,
+  "cls": "noteheadBlackInSpace",
+  "conf": 0.2900714874267578,
+  "staff_kind": "strings",
+  "kind": "head",
+  "gap_sp": 0.01,
+  "w_sp": 0.33,
+  "h_sp": 1.0,
+  "overlap": null
+ }
+}

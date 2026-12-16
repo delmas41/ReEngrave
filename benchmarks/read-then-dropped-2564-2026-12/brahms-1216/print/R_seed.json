@@ -1,0 +1,190 @@
+{
+ "R_01_p1_glyph-1-1-4-2-3.png": {
+  "key": "glyph/1/1/4/2/3",
+  "page": 1,
+  "cls": "restQuarter",
+  "conf": 0.5748018622398376,
+  "staff_kind": "wind",
+  "kind": "rest",
+  "gap_sp": 9.78,
+  "w_sp": 0.47,
+  "h_sp": 0.91,
+  "overlap": {
+   "cls": "flag8thDown",
+   "frac": 0.58,
+   "other_written": null
+  }
+ },
+ "R_02_p1_glyph-1-1-5-3-2.png": {
+  "key": "glyph/1/1/5/3/2",
+  "page": 1,
+  "cls": "restWhole",
+  "conf": 0.532346248626709,
+  "staff_kind": "brass",
+  "kind": "rest",
+  "gap_sp": 10.64,
+  "w_sp": 1.42,
+  "h_sp": 0.41,
+  "overlap": {
+   "cls": "tie",
+   "frac": 0.86,
+   "other_written": null
+  }
+ },
+ "R_03_p5_glyph-5-0-4-4-3.png": {
+  "key": "glyph/5/0/4/4/3",
+  "page": 5,
+  "cls": "restQuarter",
+  "conf": 0.6774373650550842,
+  "staff_kind": "wind",
+  "kind": "rest",
+  "gap_sp": 5.98,
+  "w_sp": 0.38,
+  "h_sp": 1.91,
+  "overlap": {
+   "cls": "tie",
+   "frac": 0.6,
+   "other_written": null
+  }
+ },
+ "R_04_p6_glyph-6-0-7-0-30.png": {
+  "key": "glyph/6/0/7/0/30",
+  "page": 6,
+  "cls": "rest8th",
+  "conf": 0.38235920667648315,
+  "staff_kind": "strings",
+  "kind": "rest",
+  "gap_sp": 2.06,
+  "w_sp": 0.72,
+  "h_sp": 0.89,
+  "overlap": {
+   "cls": "articStaccatissimoAbove",
+   "frac": 0.97,
+   "other_written": null
+  }
+ },
+ "R_05_p10_glyph-10-0-3-8-2.png": {
+  "key": "glyph/10/0/3/8/2",
+  "page": 10,
+  "cls": "rest8th",
+  "conf": 0.4020666182041168,
+  "staff_kind": "wind",
+  "kind": "rest",
+  "gap_sp": 9.1,
+  "w_sp": 0.46,
+  "h_sp": 0.8,
+  "overlap": null
+ },
+ "R_06_p11_glyph-11-0-3-0-12.png": {
+  "key": "glyph/11/0/3/0/12",
+  "page": 11,
+  "cls": "restQuarter",
+  "conf": 0.42044833302497864,
+  "staff_kind": "wind",
+  "kind": "rest",
+  "gap_sp": 0.71,
+  "w_sp": 1.09,
+  "h_sp": 2.63,
+  "overlap": {
+   "cls": "flag8thUp",
+   "frac": 1.0,
+   "other_written": null
+  }
+ },
+ "R_07_p12_glyph-12-0-4-0-8.png": {
+  "key": "glyph/12/0/4/0/8",
+  "page": 12,
+  "cls": "restWhole",
+  "conf": 0.6572504043579102,
+  "staff_kind": "wind",
+  "kind": "rest",
+  "gap_sp": 3.66,
+  "w_sp": 1.54,
+  "h_sp": 0.58,
+  "overlap": {
+   "cls": "noteheadBlackOnLine",
+   "frac": 1.0,
+   "other_written": false
+  }
+ },
+ "R_08_p13_glyph-13-0-5-9-5.png": {
+  "key": "glyph/13/0/5/9/5",
+  "page": 13,
+  "cls": "restWhole",
+  "conf": 0.324312686920166,
+  "staff_kind": "brass",
+  "kind": "rest",
+  "gap_sp": 5.22,
+  "w_sp": 1.38,
+  "h_sp": 0.76,
+  "overlap": {
+   "cls": "noteheadBlackOnLine",
+   "frac": 0.99,
+   "other_written": true
+  }
+ },
+ "R_09_p16_glyph-16-0-6-9-4.png": {
+  "key": "glyph/16/0/6/9/4",
+  "page": 16,
+  "cls": "restHalf",
+  "conf": 0.3656120002269745,
+  "staff_kind": "brass",
+  "kind": "rest",
+  "gap_sp": 1.69,
+  "w_sp": 1.28,
+  "h_sp": 0.46,
+  "overlap": {
+   "cls": "noteheadBlackOnLine",
+   "frac": 1.0,
+   "other_written": true
+  }
+ },
+ "R_10_p16_glyph-16-1-1-4-14.png": {
+  "key": "glyph/16/1/1/4/14",
+  "page": 16,
+  "cls": "restWhole",
+  "conf": 0.3564068377017975,
+  "staff_kind": "wind",
+  "kind": "rest",
+  "gap_sp": 7.34,
+  "w_sp": 1.29,
+  "h_sp": 0.48,
+  "overlap": {
+   "cls": "tie",
+   "frac": 1.0,
+   "other_written": null
+  }
+ },
+ "R_11_p16_glyph-16-1-11-5-4.png": {
+  "key": "glyph/16/1/11/5/4",
+  "page": 16,
+  "cls": "rest32nd",
+  "conf": 0.547685444355011,
+  "staff_kind": "strings",
+  "kind": "rest",
+  "gap_sp": 0.0,
+  "w_sp": 0.45,
+  "h_sp": 1.7,
+  "overlap": {
+   "cls": "rest16th",
+   "frac": 1.0,
+   "other_written": false
+  }
+ },
+ "R_12_p25_glyph-25-1-11-5-6.png": {
+  "key": "glyph/25/1/11/5/6",
+  "page": 25,
+  "cls": "rest16th",
+  "conf": 0.3801051080226898,
+  "staff_kind": "strings",
+  "kind": "rest",
+  "gap_sp": 7.18,
+  "w_sp": 0.56,
+  "h_sp": 0.78,
+  "overlap": {
+   "cls": "flag8thDown",
+   "frac": 0.58,
+   "other_written": null
+  }
+ }
+}

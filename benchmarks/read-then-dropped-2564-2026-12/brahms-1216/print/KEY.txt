@@ -1,0 +1,14 @@
+Brahms 20261216-night, print look at 600 dpi (OURS, not Sean's; no real/not-real call for him). Crops: one staff, 12 spaces either side,
+orange thin box = the dropped box, green thin boxes = every WRITTEN (step 7) box in the crop. Seeds: 1216 (B: 24 over 8 pages, 3 each, no-twin drops;
+R: 12 across the movement, no-twin). Script: scratchpad bcrops.py (copy of 2.564 crops.py, wider, with written boxes drawn). *_seed.json = class, detector conf, size in spaces.
+
+B_01..B_24  claimed_by:barline on HEADS (pp 1,2,3,6,13,17,25,26). ALL 24: barline ink only (a thin sliver ~0.35 sp wide on the barline stroke;
+  detector conf 0.25-0.77, median 0.35). 0 real noteheads, 0 repeat dots, 0 brackets. No second 24 seeded (rule: more than 3 real).
+R_01..R_12  rest clipped_by_crop, no written twin:
+  R01 stem end below a beamed group's flag (not a rest)     R02 a REAL whole rest; a written green box sits on the same ink (twin not counted by the funnel's 50% rule)
+  R03 stem piece under a beam (not a rest)                  R04 staccato wedge above a written head (not a rest)
+  R05 staccato wedge above a written head (not a rest)      R06 flag of a written eighth (not a rest)
+  R07 a notehead, written by a green box (not a rest)       R08 a notehead with natural, written (not a rest)
+  R09 a head in a beamed pair, written (not a rest)         R10 upper head of a chord, written (not a rest)
+  R11 blob beside a dynamic (ff) at a barline (not a rest)  R12 flag tail of a written eighth (not a rest)
+Count: real rest 1 (written by another box), flag/stem pieces 4, staccato wedges 2, written heads 4, dynamic piece 1: 0 real rests lost.
