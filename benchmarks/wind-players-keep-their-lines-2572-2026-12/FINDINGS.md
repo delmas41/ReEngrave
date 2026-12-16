@@ -69,3 +69,19 @@ Bars (right / wrong / unwritten), OFF -> both ON: Flute 9 6/8/7 -> 14/3/4; Basso
 No truth: Mozart 8 bars change, red 17 -> 20, blue 47 -> 57; Tchaikovsky 7 bars change, red 168 -> 168.
 Check 249 (three declared scope rows; main 246), status ok. Tests 217 passed OFF and ON.
 PUT TO SEAN 2026-12-17 with the print of Flute bar 9 (`out/print/questions-1216/two_lines_brahms_p1_flute_bar9.png`).
+
+## RE-SCORED ON TODAY'S MAIN 2026-12-17 (manager; the round-2 numbers above were against a main WITHOUT 2.567 / 2.556)
+The lane branch was cut before `OMR_REST_NEVER_ON_A_FLAG` and the two key defaults went ON, and 2.567 had already put
+right part of what the table above counts (Bassoon 13). On a merge of main a8e6daaec + lane-2.572 (2.568 r2's tree,
+its cannot-tell switch OFF; files `scratchpad/l2568r2/out/brahms.{off,two}.musicxml`), the shared command, Brahms p1:
+  pitch  wrong->right 2 | unwritten->right 5
+  value  unwritten->right 4 | unwritten->wrong 1 | right->gone 1
+  rest   wrong->right 2 | unwritten->right 2
+  extra  right->wrong 1 | wrong->right 7
+  tie    unwritten->right 2
+  slur   unwritten->wrong 1
+= 24 PUT RIGHT (11 wrong->right, 13 unwritten->right), NOT 50; losses: Flute 9 extra B5 at 2.5 (right->wrong), Flute 9
+Ab6 at 1.5 a quarter for an eighth, Bassoon 12 slur from 0.5 for 1 (both unwritten->wrong), Flute 9 B5 at beat 2 value
+gone (the one the lane left unnamed). All in marked bars. The Bassoon 13 blue-rest loss is gone. Red bars 9 -> 9, blue
+111 -> 113. Litolff: no bar-truth change. MANAGER'S SLIP: the 50 was given to Sean against a baseline that no longer
+reproduced (CLAUDE.md section 6); corrected to him 2026-12-17.
