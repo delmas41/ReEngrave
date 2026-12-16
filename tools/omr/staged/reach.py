@@ -110,14 +110,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260c M4a: the beam levels at each stem tip on the page map; read by NOTHING until M4c (levels and join retire the "
         "cell reads). Byte-identical export with `OMR_PAGE_BEAMS` on is the proof. A reader that appears removes this entry."),
     # ROADMAP 2.240 step 3: Q.PAGE_MARK / Q.PAGE_MARK_OWNER / Q.PAGE_SPAN are read by `glyph_owner` / `arc_owner` (OMR_PAGE_OWNER_READ).
-    Q.DYNAMIC_ANCHOR: (
-        "⚠️ PRODUCER ONLY, SCOPED TO THIS LANE DELIBERATELY -- ROADMAP 2.68 "
-        "(Sean 2026-10-09: a dynamic is anchored to ONE note) is GATHER+"
-        "ADJUDICATE only. What EXPORT needs to read it: the anchored note's "
-        "MEASURE and the mark's offset from that note's onset (so a dynamic "
-        "printed on a barline is written in the bar it announces, not the one "
-        "that detected it), and for a hairpin a start and a stop in different "
-        "measures. The entry LEAVES this list the day `export.py` reads it."),
     Q.HUMAN_VERDICT_STANCE: (
         "⚠️ PRODUCER ONLY BY DESIGN, NOT AN UNCLOSED GAP — roadmap 3.4. A "
         "human's `agree`/`disagree` is filed AGAINST a verdict and must never "
@@ -739,6 +731,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.181. `claims.py` is PURE (a raster and boxes in, numbers out; no log, no cell, no quantity named) --
     # `gather.gather_claimed_register` is its stage; `adjudicators/claimed_by.py` is the consult.
     "claims.py",
+    # ROADMAP 2.542. `name_above.py` is PURE (a page raster, staff geometry and two crop readers in; a name or a refusal per staff out; the
+    # flag): it files no row -- `gather.gather_name_above_staff` is its stage.
+    "name_above.py",
     # ROADMAP 2.251. `clef_pagewide.py` is PURE (a page raster, a staff's five lines and a staff space in; candidates, names and the clef
     # in force out; no log, no quantity named) -- `gather.gather_clef_pagewide` is its stage, `consequences.restate_pitch` and the
     # exporter read its step-2 helpers.
