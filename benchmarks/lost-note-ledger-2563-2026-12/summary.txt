@@ -1,0 +1,121 @@
+POPULATION (bar_truth: pitch or rest with nothing written at its place)
+  litolff p2: 28 (notes 23, rests 5); of them written at another beat of the bar 7 -> LOST 21
+  litolff p3: 11 (notes 9, rests 2); of them written at another beat of the bar 0 -> LOST 11
+  brahms p1: 39 (notes 25, rests 14); of them written at another beat of the bar 24 -> LOST 15
+  READ RIGHT on the same pages (every one, the comparison side): 1844 (litolff 1215, brahms 629)
+
+(i) WHERE IT DIED: LAST ALIVE x KILLER (the 47 lost; the written-at-another-beat apart)
+  never      no box drawn (ink there)                                        8  (L 8, B 0)
+  GATHER     box given to another staff (page_owner)                         6  (L 4, B 2)
+  INFER      kept, value not decided, dropped at export                      6  (L 5, B 1)
+  GATHER     its ink inside a box written as another mark                    4  (L 4, B 0)
+  INFER      kept, not written (no reason filed)                             3  (L 3, B 0)
+  GATHER     box refused: rest_outside_its_staff                             2  (L 1, B 1)
+  GATHER     box refused: stem_end_ink_unladdered                            2  (L 2, B 0)
+  GATHER     only an unboxed / page reader touched it                        2  (L 1, B 1)
+  GATHER     box refused: rest_clipped_by_crop                               2  (L 0, B 2)
+  INFER      kept, bar not written: rest_box_refused:rest_clipped_by_crop;   2  (L 0, B 2)
+  GATHER     box refused: rest_is_a_duplicate_box                            2  (L 0, B 2)
+  GATHER     box refused: rest_stroke_into_a_head                            2  (L 0, B 2)
+  INFER      kept, bar not written: box_refused:unread:wide_box_unread       1  (L 1, B 0)
+  INFER      kept, bar not written: bar_sum_long_with_guessed_value; partia  1  (L 1, B 0)
+  GATHER     box refused: notehead_is_a_duplicate_box                        1  (L 1, B 0)
+  GATHER     box refused: stacked_head_duplicate                             1  (L 1, B 0)
+  GATHER     box refused: claimed_by:page_claim                              1  (L 0, B 1)
+  INFER      kept, bar not written: rest_box_refused:rest_stroke_into_a_hea  1  (L 0, B 1)
+  had a box of its own kind at GATHER: 33 of 47 (70%); ink inside a box written as another mark: 4; no box with ink: 8
+  kept as a note or rest through ADJUDICATE..INFER and lost at EXPORT: 14
+
+(ii) LIKENESS: share of LOST that have it against share of READ RIGHT that have it, per plate (lost n/N vs read n/N)
+  H1 crowded (ink touches, or within 1/4 space of, other  | lit 28/32= 88% vs  923/1215= 76% | bra 13/15= 87% vs  467/629 = 74% | bot 41/47= 87% vs 1390/1844= 75%
+  H1a touches other ink (joined)                          | lit 28/32= 88% vs  914/1215= 75% | bra 12/15= 80% vs  411/629 = 65% | bot 40/47= 85% vs 1325/1844= 72%
+  H1b another mark within 1/4 space                       | lit  0/32=  0% vs   51/1215=  4% | bra  4/15= 27% vs  183/629 = 29% | bot  4/47=  9% vs  234/1844= 13%
+  H2 a refused box lies over its ink                      | lit 11/32= 34% vs  133/1215= 11% | bra  9/15= 60% vs   55/629 =  9% | bot 20/47= 43% vs  188/1844= 10%
+  H3 a box of another kind over its ink                   | lit  7/32= 22% vs   66/1215=  5% | bra  5/15= 33% vs   52/629 =  8% | bot 12/47= 26% vs  118/1844=  6%
+  H3b a second box of its own kind over its ink           | lit 16/32= 50% vs  217/1215= 18% | bra 10/15= 67% vs   62/629 = 10% | bot 26/47= 55% vs  279/1844= 15%
+  H123 ANY other box (any kind, any status) over its ink  | lit 22/32= 69% vs  273/1215= 22% | bra 11/15= 73% vs  110/629 = 17% | bot 33/47= 70% vs  383/1844= 21%
+  H4 within 1 space of a barline                          | lit  7/32= 22% vs  171/1215= 14% | bra  0/15=  0% vs   12/629 =  2% | bot  7/47= 15% vs  183/1844= 10%
+  H4b clef/key/meter sign in the bar before it or near    | lit  3/32=  9% vs   79/1215=  7% | bra  4/15= 27% vs  218/629 = 35% | bot  7/47= 15% vs  297/1844= 16%
+  H4c its ink crosses a bar-crop edge                     | lit  0/32=  0% vs    0/1215=  0% | bra  0/15=  0% vs    0/629 =  0% | bot  0/47=  0% vs    0/1844=  0%
+  H4d a neighbouring bar has an extra mark                | lit  0/32=  0% vs   28/1215=  2% | bra  3/15= 20% vs  109/629 = 17% | bot  3/47=  6% vs  137/1844=  7%
+  H5 its own ink in 2+ pieces (broken)                    | lit 13/32= 41% vs   92/1215=  8% | bra  0/15=  0% vs   35/629 =  6% | bot 13/47= 28% vs  127/1844=  7%
+  H5b stroke 2 px or thinner                              | lit  0/32=  0% vs    0/1215=  0% | bra  0/15=  0% vs    0/629 =  0% | bot  0/47=  0% vs    0/1844=  0%
+  H6 two voices in the bar                                | lit  6/32= 19% vs  101/1215=  8% | bra 13/15= 87% vs  126/629 = 20% | bot 19/47= 40% vs  227/1844= 12%
+  H6b a wind/brass staff (two players)                    | lit 16/32= 50% vs  478/1215= 39% | bra 10/15= 67% vs  195/629 = 31% | bot 26/47= 55% vs  673/1844= 36%
+  first in its bar                                        | lit 25/32= 78% vs  780/1215= 64% | bra  2/15= 13% vs  131/629 = 21% | bot 27/47= 57% vs  911/1844= 49%
+  last in its bar                                         | lit  4/32= 12% vs  236/1215= 19% | bra  1/15=  7% vs  106/629 = 17% | bot  5/47= 11% vs  342/1844= 19%
+  short value (eighth or less)                            | lit  9/32= 28% vs  379/1215= 31% | bra 12/15= 80% vs  547/629 = 87% | bot 21/47= 45% vs  926/1844= 50%
+  note on ledger lines                                    | lit  6/26= 23% vs  158/837 = 19% | bra  3/7 = 43% vs  104/512 = 20% | bot  9/33= 27% vs  262/1349= 19%
+  note in a chord                                         | lit 18/26= 69% vs  348/837 = 42% | bra  5/7 = 71% vs  164/512 = 32% | bot 23/33= 70% vs  512/1349= 38%
+  note with a second beside it                            | lit  4/26= 15% vs   11/837 =  1% | bra  1/7 = 14% vs    2/512 =  0% | bot  5/33= 15% vs   13/1349=  1%
+  note in unison with a mate                              | lit  1/26=  4% vs   34/837 =  4% | bra  0/7 =  0% vs    1/512 =  0% | bot  1/33=  3% vs   35/1349=  3%
+
+same, by kind (both plates): notes and rests apart
+  note H1 crowded (ink touches, or within 1/4 space of, other  30/33= 91%  vs 1103/1349= 82%  ratio 1.1
+  note H1a touches other ink (joined)                          30/33= 91%  vs 1047/1349= 78%  ratio 1.2
+  note H1b another mark within 1/4 space                        2/33=  6%  vs  222/1349= 16%  ratio 0.4
+  note H2 a refused box lies over its ink                      11/33= 33%  vs  132/1349= 10%  ratio 3.4
+  note H3 a box of another kind over its ink                    5/33= 15%  vs   89/1349=  7%  ratio 2.3
+  note H3b a second box of its own kind over its ink           17/33= 52%  vs  252/1349= 19%  ratio 2.8
+  note H123 ANY other box (any kind, any status) over its ink  20/33= 61%  vs  330/1349= 24%  ratio 2.5
+  note H4 within 1 space of a barline                           7/33= 21%  vs  161/1349= 12%  ratio 1.8
+  note H4b clef/key/meter sign in the bar before it or near     5/33= 15%  vs  244/1349= 18%  ratio 0.8
+  note H4c its ink crosses a bar-crop edge                      0/33=  0%  vs    0/1349=  0%  ratio inf
+  note H4d a neighbouring bar has an extra mark                 0/33=  0%  vs  109/1349=  8%  ratio 0.0
+  note H5 its own ink in 2+ pieces (broken)                     9/33= 27%  vs   94/1349=  7%  ratio 3.9
+  note H5b stroke 2 px or thinner                               0/33=  0%  vs    0/1349=  0%  ratio inf
+  note H6 two voices in the bar                                 7/33= 21%  vs  166/1349= 12%  ratio 1.7
+  note H6b a wind/brass staff (two players)                    17/33= 52%  vs  414/1349= 31%  ratio 1.7
+  note first in its bar                                        21/33= 64%  vs  617/1349= 46%  ratio 1.4
+  note last in its bar                                          4/33= 12%  vs  217/1349= 16%  ratio 0.8
+  note short value (eighth or less)                            15/33= 45%  vs  811/1349= 60%  ratio 0.8
+  note note on ledger lines                                     9/33= 27%  vs  262/1349= 19%  ratio 1.4
+  note note in a chord                                         23/33= 70%  vs  512/1349= 38%  ratio 1.8
+  note note with a second beside it                             5/33= 15%  vs   13/1349=  1%  ratio 15.7
+  note note in unison with a mate                               1/33=  3%  vs   35/1349=  3%  ratio 1.2
+  rest H1 crowded (ink touches, or within 1/4 space of, other  11/14= 79%  vs  287/495 = 58%  ratio 1.4
+  rest H1a touches other ink (joined)                          10/14= 71%  vs  278/495 = 56%  ratio 1.3
+  rest H1b another mark within 1/4 space                        2/14= 14%  vs   12/495 =  2%  ratio 5.9
+  rest H2 a refused box lies over its ink                       9/14= 64%  vs   56/495 = 11%  ratio 5.7
+  rest H3 a box of another kind over its ink                    7/14= 50%  vs   29/495 =  6%  ratio 8.5
+  rest H3b a second box of its own kind over its ink            9/14= 64%  vs   27/495 =  5%  ratio 11.8
+  rest H123 ANY other box (any kind, any status) over its ink  13/14= 93%  vs   53/495 = 11%  ratio 8.7
+  rest H4 within 1 space of a barline                           0/14=  0%  vs   22/495 =  4%  ratio 0.0
+  rest H4b clef/key/meter sign in the bar before it or near     2/14= 14%  vs   53/495 = 11%  ratio 1.3
+  rest H4c its ink crosses a bar-crop edge                      0/14=  0%  vs    0/495 =  0%  ratio inf
+  rest H4d a neighbouring bar has an extra mark                 3/14= 21%  vs   28/495 =  6%  ratio 3.8
+  rest H5 its own ink in 2+ pieces (broken)                     4/14= 29%  vs   33/495 =  7%  ratio 4.3
+  rest H5b stroke 2 px or thinner                               0/14=  0%  vs    0/495 =  0%  ratio inf
+  rest H6 two voices in the bar                                12/14= 86%  vs   61/495 = 12%  ratio 7.0
+  rest H6b a wind/brass staff (two players)                     9/14= 64%  vs  259/495 = 52%  ratio 1.2
+  rest first in its bar                                         6/14= 43%  vs  294/495 = 59%  ratio 0.7
+  rest last in its bar                                          1/14=  7%  vs  125/495 = 25%  ratio 0.3
+  rest short value (eighth or less)                             6/14= 43%  vs  115/495 = 23%  ratio 1.8
+
+same, LOST WITH THEIR OWN BOX ONLY (their ink box is the box's ink, as on the read side) against all read
+  H1 crowded (ink touches, or within 1/4 space of, other  31/33= 94%  vs 1390/1844= 75%
+  H1a touches other ink (joined)                          30/33= 91%  vs 1325/1844= 72%
+  H1b another mark within 1/4 space                        4/33= 12%  vs  234/1844= 13%
+  H2 a refused box lies over its ink                      13/33= 39%  vs  188/1844= 10%
+  H3 a box of another kind over its ink                    6/33= 18%  vs  118/1844=  6%
+  H3b a second box of its own kind over its ink           21/33= 64%  vs  279/1844= 15%
+  H123 ANY other box (any kind, any status) over its ink  23/33= 70%  vs  383/1844= 21%
+  H4 within 1 space of a barline                           6/33= 18%  vs  183/1844= 10%
+  H4b clef/key/meter sign in the bar before it or near     6/33= 18%  vs  297/1844= 16%
+  H4c its ink crosses a bar-crop edge                      0/33=  0%  vs    0/1844=  0%
+  H4d a neighbouring bar has an extra mark                 3/33=  9%  vs  137/1844=  7%
+  H5 its own ink in 2+ pieces (broken)                     5/33= 15%  vs  127/1844=  7%
+  H5b stroke 2 px or thinner                               0/33=  0%  vs    0/1844=  0%
+  H6 two voices in the bar                                14/33= 42%  vs  227/1844= 12%
+  H6b a wind/brass staff (two players)                    17/33= 52%  vs  673/1844= 36%
+  first in its bar                                        16/33= 48%  vs  911/1844= 49%
+  last in its bar                                          3/33=  9%  vs  342/1844= 19%
+  short value (eighth or less)                            18/33= 55%  vs  926/1844= 50%
+  note on ledger lines                                     8/25= 32%  vs  262/1349= 19%
+  note in a chord                                         17/25= 68%  vs  512/1349= 38%
+  note with a second beside it                             4/25= 16%  vs   13/1349=  1%
+  note in unison with a mate                               0/25=  0%  vs   35/1349=  3%
+  stroke (median shorter run, px) litolff note: lost 13.0 (n 26) vs read 17.0 (n 837); print size 15.8 px a space
+  stroke (median shorter run, px) litolff rest: lost 10.5 (n 6) vs read 11.0 (n 378); print size 15.8 px a space
+  stroke (median shorter run, px) brahms note: lost 30.0 (n 7) vs read 29.0 (n 512); print size 27.2 px a space
+  stroke (median shorter run, px) brahms rest: lost 11.0 (n 8) vs read 12.0 (n 117); print size 27.2 px a space
