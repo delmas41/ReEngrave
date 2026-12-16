@@ -1,0 +1,377 @@
+[
+ {
+  "plate": "litolff",
+  "kind": "lost note",
+  "key": "glyph/4/0/2/12/5",
+  "K": "accidental",
+  "sub": "refused",
+  "claimers": {
+   "glyph/4/0/2/12/15": [
+    "refused",
+    "double_sharp_has_no_head_beside"
+   ]
+  },
+  "fate": "duration_narrowed",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "lost note",
+  "key": "glyph/15/0/0/9/7",
+  "K": "head",
+  "sub": "refused",
+  "claimers": {
+   "glyph/15/0/0/9/5": [
+    "refused",
+    "taller_than_a_head"
+   ],
+   "glyph/15/0/0/9/6": [
+    "standing",
+    "notehead"
+   ]
+  },
+  "fate": "chord_value_undecided",
+  "grp": "A"
+ },
+ {
+  "plate": "brahms",
+  "kind": "lost note",
+  "key": "glyph/1/0/8/0/13",
+  "K": "rest",
+  "sub": "refused",
+  "claimers": {
+   "glyph/1/0/7/0/10": [
+    "refused",
+    "rest_clipped_by_crop"
+   ]
+  },
+  "fate": "duration_narrowed",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/2/0/2/1/16",
+  "K": "rest",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/2/0/2/1/350000": [
+    "refused",
+    "no_head_refused_on_the_ink"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/4/0/2/12/3",
+  "K": "accidental",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/4/0/2/12/15": [
+    "refused",
+    "double_sharp_has_no_head_beside",
+    "cand"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:accidental",
+  "grp": "A"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/20/0/3/1/11",
+  "K": "rest",
+  "sub": "some refused",
+  "claimers": {
+   "glyph/20/0/3/1/18": [
+    "copy",
+    "rest_is_a_duplicate_box",
+    "cand"
+   ],
+   "glyph/20/0/3/1/9": [
+    "standing",
+    "rest",
+    "cand"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/6/0/1/5/9",
+  "K": "rest",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/6/0/1/5/13": [
+    "copy",
+    "rest_is_a_duplicate_box",
+    "cand"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/7/0/5/5/2",
+  "K": "rest",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/7/0/5/5/350000": [
+    "refused",
+    "no_head_refused_on_the_ink"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/9/0/7/3/6",
+  "K": "rest",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/9/0/7/3/350000": [
+    "refused",
+    "no_head_refused_on_the_ink"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/18/1/1/2/13",
+  "K": "rest",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/18/1/2/2/22": [
+    "refused",
+    "rest_outside_its_staff"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/11/1/10/4/4",
+  "K": "rest",
+  "sub": "all refused",
+  "claimers": {
+   "glyph/11/1/10/4/350000": [
+    "refused",
+    "no_head_refused_on_the_ink",
+    "rest"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/5/1/11/1/9",
+  "K": "rest",
+  "sub": "some refused",
+  "claimers": {
+   "glyph/5/1/11/1/11": [
+    "copy",
+    "rest_is_a_duplicate_box",
+    "cand"
+   ],
+   "glyph/5/1/11/1/7": [
+    "standing",
+    "rest",
+    "cand"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "A"
+ },
+ {
+  "plate": "litolff",
+  "kind": "lost note",
+  "key": "glyph/10/0/1/10/3",
+  "K": "word",
+  "sub": "stands",
+  "claimers": {
+   "obs:418513": [
+    "area",
+    "word"
+   ]
+  },
+  "fate": "duration_narrowed",
+  "grp": "B"
+ },
+ {
+  "plate": "brahms",
+  "kind": "lost note",
+  "key": "glyph/2/0/9/1/11",
+  "K": "accidental",
+  "sub": "stands",
+  "claimers": {
+   "glyph/2/0/9/1/15": [
+    "standing",
+    "accidental"
+   ]
+  },
+  "fate": "duration_narrowed",
+  "grp": "B"
+ },
+ {
+  "plate": "litolff",
+  "kind": "lost note",
+  "key": "glyph/7/0/8/8/2",
+  "K": "accidental",
+  "sub": "stands",
+  "claimers": {
+   "glyph/7/0/8/8/9": [
+    "standing",
+    "accidental"
+   ]
+  },
+  "fate": "duration_narrowed",
+  "grp": "B"
+ },
+ {
+  "plate": "litolff",
+  "kind": "lost note",
+  "key": "glyph/15/0/2/18/0",
+  "K": "accidental_ink",
+  "sub": "stands",
+  "claimers": {
+   "obs:670448": [
+    "area",
+    "accidental_ink"
+   ]
+  },
+  "fate": "duration_narrowed",
+  "grp": "B"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/2/0/5/2/18",
+  "K": "dot",
+  "sub": "claimer stands",
+  "claimers": {
+   "glyph/2/0/4/2/11": [
+    "unknown",
+    null
+   ],
+   "glyph/2/0/5/2/19": [
+    "unknown",
+    null
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:dot",
+  "grp": "B"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/5/1/9/2/17",
+  "K": "rest",
+  "sub": "claimer stands",
+  "claimers": {
+   "glyph/5/1/9/2/18": [
+    "standing",
+    "rest"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "B"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/20/0/4/1/10",
+  "K": "rest",
+  "sub": "claimer stands",
+  "claimers": {
+   "glyph/20/0/4/1/11": [
+    "standing",
+    "rest",
+    "cand"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "B"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/3/0/5/3/10",
+  "K": "rest",
+  "sub": "claimer stands",
+  "claimers": {
+   "glyph/3/0/5/3/5": [
+    "standing",
+    "rest",
+    "cand"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:rest",
+  "grp": "B"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/7/1/7/14/4",
+  "K": "accidental",
+  "sub": "claimer stands",
+  "claimers": {
+   "glyph/7/1/7/14/2": [
+    "standing",
+    "accidental"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:accidental",
+  "grp": "B"
+ },
+ {
+  "plate": "brahms",
+  "kind": "head",
+  "key": "glyph/10/1/7/3/8",
+  "K": "accidental",
+  "sub": "claimer stands",
+  "claimers": {
+   "glyph/10/1/6/3/8": [
+    "standing",
+    "accidental"
+   ]
+  },
+  "fate": "not_a_notehead:claimed_by:accidental",
+  "grp": "B"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/10/1/8/6/9",
+  "K": "beam",
+  "sub": "claimer unfound",
+  "claimers": {},
+  "fate": "not_a_notehead:claimed_by:beam",
+  "grp": "B"
+ },
+ {
+  "plate": "litolff",
+  "kind": "head",
+  "key": "glyph/4/1/9/5/12",
+  "K": "beam",
+  "sub": "claimer unfound",
+  "claimers": {},
+  "fate": "not_a_notehead:claimed_by:beam",
+  "grp": "B"
+ }
+]
