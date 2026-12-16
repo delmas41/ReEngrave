@@ -104,3 +104,29 @@ Brahms: NOT RUN (the whole record is 2.4 GB; the throttle held my jobs until 17:
 
 **Landing test, line by line.** Tiles 2-7 read half: met. Tile 1 not written as a rest: met. No real rest refused by the new never on the cases looked at (the 11 arc-box rests of Step 0, the 32 gained Litolff rests, 12 control rests): met. Litolff changed rests right on the print by my look, 0 wrong: met; Brahms: not run. Judged right -> wrong 0: met on Litolff; Brahms not run. Bar truth right -> wrong 0 and unwritten -> wrong 0: met on Litolff p2, p3; Brahms p1 not run. Mozart bars that do not add up do not go up: NOT MEASURABLE on this record (no meter); check not above main: met (247).
 **NOT RUN:** Brahms OFF/ON and everything scored on it; Mozart bar-sum comparison; Tchaikovsky/Mahler measure; page gathers; full fast tier (own, 2.531 round 1, margins, brakes and flag-doc test files only).
+
+## Round 3, page proof (2026-12-15 night; replaces the whole-movement Brahms measure)
+
+**Brahms whole movement: NOT RUN TO COMPLETION.** The saved-record OFF job grew to 45 GB after 5 hours and the manager stopped it; the page proof below stands as the Brahms measure.
+**Arms.** OFF = the manager's clean main-tree read `read3/on` (`origin/main` 9138a50c2, no flags; Litolff pages 1-3, Brahms 0-1, 600 dpi). Main has since moved by ADJUDICATE-only landing 2.541, which does not touch these pages' files (manager: byte-identical on them; not re-checked by me).
+ON = the same calls (gather through export, `lane_report.gather_one` then `arm`) on my merged tree (`912ffab6e`, merge of `origin/main`) with `OMR_REST_LINE_AND_SIDE=1` from gather to export, one gather at a time, `OMR_SURYA_KEEP_ALIVE=0`.
+Read noise (`worker silent for | surya failed | crop abandoned`): 0 lines in both ON gather logs; both arms clean.
+
+**Rests, per page, OFF -> ON (counted pages).** Litolff p2: no change (rests 221, notes 552). Litolff p3: rests 147 -> 148 (+1 whole rest, `glyph/3/1/1/2/9`), 2 slur ends gained (`glyph/3/1/1/2/3` start, `3/1/1/4/2` stop), notes 390 -> 390.
+Brahms p1: NOTHING CHANGED; the exported MusicXML is byte-identical (rests 230, notes 616).
+Looked at on the print (mine): the Litolff p3 rest is a real whole rest hanging from its line, and the slur is a real slur over notes (both seen in the whole-movement sheet too); 0 wrong. No real rest refused by the new never on either plate; tile 1 (p11) is outside these pages.
+Red bars, unread, blue, notes not written: Litolff 17 -> 17 red bars (bars red 14, unread 4, partial 6, all unchanged), blue 186 -> 186, notes not written 419 -> 418. Brahms 12 -> 12 red bars (unread 0, partial 4), blue 111 -> 111, notes not written 608 -> 608.
+**Scoring.** `bar_truth compare`: Litolff p2 right -> wrong 0, unwritten -> wrong 0; Litolff p3 right -> wrong 0, unwritten -> wrong 0 (rest unwritten -> right 1, slur unwritten -> right 1); Brahms p1 right -> wrong 0, unwritten -> wrong 0, no change.
+`judged score-file` (each arm's symbols): Litolff and Brahms both RIGHT -> WRONG 0, no other change.
+**Check.** `python3 -m tools.omr.staged.check` on the merged tree: 246, equal to main's 246.
+
+**Landing test, line by line (round 3 as a whole).**
+1. Tiles 2-7 read half: MET (real-pixel controls, 27 tests; and in the Mozart whole movement).
+2. Tile 1 not written as a rest: MET (Litolff p11 slice and whole movement; the page proof does not cover p11).
+3. No real rest refused by the new never on the cases looked at: MET (Step 0's 11, Litolff's 32 gained, the control rests, the page-proof pages).
+4. Every changed rest on Litolff and Brahms right by my look: MET on Litolff (32 whole movement + p3 page proof, 0 wrong); Brahms has no changed rest on p1 (whole-movement Brahms NOT RUN).
+5. Judged right -> wrong 0: MET on Litolff (whole movement and pages) and on Brahms (page).
+6. Bar truth right -> wrong 0 and unwritten -> wrong 0: MET on Litolff p2, p3 and Brahms p1.
+7. Mozart bars that do not add up do not go up: NOT RUN (saved record predates 2.528, no meter, so no bar is checked; round 1's 178 -> 143 not reproduced).
+8. Check not above main: MET (246 = 246).
+**NOT RUN:** Brahms whole movement and its rest counts; the Mozart bar-sum comparison; Brahms pages beyond 0-1; Litolff p11 on a fresh gather; full fast tier.
