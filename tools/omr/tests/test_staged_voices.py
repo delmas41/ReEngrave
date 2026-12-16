@@ -549,8 +549,11 @@ class TestDisplacedRestsJoinOneVoice(unittest.TestCase):
         cross-staff ownership contest) is not in `Q.VOICES`'s `wants`, so
         `Evidence._check` would raise `UndeclaredEvidence` before the
         decision could ever read it, whatever the function body does."""
+        # ROADMAP 2.562 (`OMR_NEIGHBOUR_HEAD_NOT_A_VOICE`, default OFF): the declaration now carries `Q.GLYPH_OWNER`, read ONLY for noteheads, to leave
+        # another staff's head out of the bar's events; a REST is never moved or dropped by it (`test_neighbour_head_not_a_voice_2_562`,
+        # `TestARestIsNeverLeftOut`), and nothing here ever builds a subject naming a different staff. The behavioural half is the test below.
         spec = adjudicate.REGISTRY[Q.VOICES]
-        self.assertNotIn(Q.GLYPH_OWNER, spec.wants)
+        self.assertIn(Q.GLYPH_OWNER, spec.wants)
 
     def test_a_displaced_rest_stays_on_the_SAME_staff_it_was_gathered_on(self):
         """The behavioural half of the control above: the rest's own glyph

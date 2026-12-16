@@ -168,5 +168,15 @@ class TestABarOfOnlyNeighboursHeadsIsLeftAlone(unittest.TestCase):
         self.assertNotIn("neighbour_heads_left_out", on.detail)
 
 
+class TestARestIsNeverLeftOut(unittest.TestCase):
+    """A rest's owner is 2.356's contest, not this flag's: even a rest whose owner names another staff stays in the bar's events."""
+
+    def test_a_rest_owned_elsewhere_stays(self):
+        d = _fx("timpani_43_litolff_p2_s1_st6_c9")
+        on, _ = _voices(d, True, owner_override={7: "staff/0/0/9"})
+        self.assertIn(7, {g for vs in on.value["voices"] for g in vs})
+        self.assertNotIn(7, on.detail["neighbour_heads_left_out"])
+
+
 if __name__ == "__main__":
     unittest.main()
