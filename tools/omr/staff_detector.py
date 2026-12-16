@@ -123,6 +123,28 @@ SINGLE_LINE_NEIGHBOUR_RUN_FRAC = 0.5
 # and 0.05 of them — the gap is enormous and the constant is nowhere near it.
 SINGLE_LINE_CLUSTER_WIDTH_FRAC = 0.9
 
+# ROADMAP 2.555 -- A STAFF PRINTED ON ONE LINE IS FOUND (flag `OMR_ONE_LINE_STAFF_COUNTED`, default OFF). The rule, as a musician says it:
+# a percussion line is as long as the staves around it, measured along the line itself where the scan tilts it; and it may stand closer
+# to a complete five-line staff than a staff's height -- it cannot be a lost line of a staff whose five lines were all found. NEVER a
+# row admitted that the rest-of-a-staff test, the width rules or the two-lone-rows rule refuse.
+# CAUSE (Mahler 5 / Peters p0, 4 of 5 percussion lines lost): (1) the length of a candidate rule was read on THREE pixel rows; a
+# 1-2 px line on a tilted scan drifts out of them, so three full-length lines measured 1904-2337 px against 2672 and were dropped as
+# "interlopers" (`SINGLE_LINE_CLUSTER_WIDTH_FRAC`); FOLLOWED along their own ink (`_traced_row_run`) all five measure 3579-3581 px.
+# (2) the "Becken." line stands 3.0 spaces below the Pauken staff's bottom line and the clearance of a staff's height (4 spaces) is
+# asked of every accepted line, five-line staves included; (3) the "Kleine Trommel." and "Tamtam." lines stand 111 px apart, 3.98
+# spaces, half a pixel inside the two-lone-rows clearance. A lone row the rest-of-a-staff test passes (no line printed one or two
+# spaces above or below it) cannot be a line of a five-line staff, so under the flag both clearances are two spaces.
+#: how far (rows) the followed line may step up or down from one column to the next
+ONE_LINE_STAFF_COUNTED_TRACE_STEP_PX = 2
+#: how close (spaces) a lone rule may stand to a line of a complete five-line staff, or to another lone rule
+ONE_LINE_STAFF_COUNTED_FIVE_CLEARANCE_SPACES = 2.0
+ONE_LINE_STAFF_COUNTED_ENV = "OMR_ONE_LINE_STAFF_COUNTED"
+
+
+def one_line_staff_counted_enabled() -> bool:
+    """`OMR_ONE_LINE_STAFF_COUNTED` (ROADMAP 2.555), default OFF -- the same switch `identity.one_line_staff_counted_enabled` reads."""
+    return os.environ.get(ONE_LINE_STAFF_COUNTED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
 # ─── Misaligned five-line windows (step 3d) ─────────────────────────────────
 # A group whose FIRST or LAST line is far thicker than the rest is not a staff
 # with one fat line — it is a window that locked onto something else and slid
@@ -570,6 +592,42 @@ def _longest_row_run(
     return x0, x1, x1 - x0
 
 
+def _traced_row_run(binary: np.ndarray, y: int, spacing: float, x_lo: int, x_hi: int) -> tuple[int, int, int]:
+    """ROADMAP 2.555: the length of the printed rule through row `y`, FOLLOWED along its own ink column by column (it may step
+    `ONE_LINE_STAFF_COUNTED_TRACE_STEP_PX` rows from one column to the next, as a tilted scan's line does) from the middle of its longest
+    row run, bridging dropouts of up to `STAFF_LINE_MAX_GAP_SPACES`, and never past `x_lo`/`x_hi` (the page's staves' own x-window, so
+    the walk cannot run into the margin's words). Returns (x_start, x_end, length) like `_longest_row_run`."""
+    h, w = binary.shape
+    x_lo, x_hi = max(0, x_lo), min(w, x_hi)
+    x0, x1, run = _longest_row_run(binary, y, spacing, x_lo, x_hi)
+    if run <= 0:
+        return 0, 0, 0
+    max_gap = max(1, int(round(STAFF_LINE_MAX_GAP_SPACES * spacing)))
+    step = ONE_LINE_STAFF_COUNTED_TRACE_STEP_PX
+    ink = binary == 0
+
+    def walk(xs, yc):
+        last, gap = None, 0
+        for x in xs:
+            lo, hi = max(0, yc - step), min(h, yc + step + 1)
+            col = np.flatnonzero(ink[lo:hi, x])
+            if col.size:
+                yc = lo + int(col[np.argmin(np.abs(col + lo - yc))])
+                last, gap = x, 0
+            else:
+                gap += 1
+                if gap > max_gap:
+                    break
+        return last
+
+    xm = (x0 + x1) // 2
+    a = walk(range(xm, x_lo - 1, -1), y)
+    c = walk(range(xm, x_hi), y)
+    a = xm if a is None else a
+    c = xm if c is None else c
+    return a, c, c - a
+
+
 def _has_the_rest_of_a_staff(
     binary: np.ndarray, y: int, spacing: float, x0: int, x1: int,
     ignore_rows: Sequence[int] = (),
@@ -658,6 +716,10 @@ def _single_line_staff_rows(
     accepted_lines = sorted(y for g in groups for y in g)
     top, bottom = accepted_lines[0], accepted_lines[-1]
     clearance = SINGLE_LINE_CLEARANCE_SPACES * spacing
+    # ROADMAP 2.555 (`OMR_ONE_LINE_STAFF_COUNTED`, default OFF): see `ONE_LINE_STAFF_COUNTED_*`.
+    counted = one_line_staff_counted_enabled()
+    five_clear = (ONE_LINE_STAFF_COUNTED_FIVE_CLEARANCE_SPACES if counted else SINGLE_LINE_CLEARANCE_SPACES) * spacing
+    five_lines = sorted(y for g in groups if len(g) >= 5 for y in g)
 
     # Only rows BETWEEN the first and last staff line on the page. A percussion
     # staff sits inside the system with the rest of the parts; a page border, a
@@ -666,14 +728,20 @@ def _single_line_staff_rows(
     candidates = [
         int(y) for y in peaks
         if top < int(y) < bottom
-        and min(abs(int(y) - a) for a in accepted_lines) >= clearance
+        and (min(abs(int(y) - a) for a in accepted_lines) >= clearance if not counted
+             else min((abs(int(y) - a) for a in five_lines), default=clearance) >= five_clear)
     ]
 
     # Drop the interlopers FIRST. A row much shorter than the longest candidate
     # is not a printed rule — it is a trill line, a hairpin, a fragment of text
     # — and leaving it in the list makes the clearance rule below reject the
     # genuine rules on either side of it along with it.
-    runs = {y: _longest_row_run(binary, y, spacing)[2] for y in candidates}
+    lo_x, hi_x = int(med_start - spacing), int(med_end + spacing)
+
+    def rule_run(y):
+        return _traced_row_run(binary, y, spacing, lo_x, hi_x) if counted else _longest_row_run(binary, y, spacing)
+
+    runs = {y: rule_run(y)[2] for y in candidates}
     longest = max(runs.values(), default=0)
     interlopers: list[int] = []
     if longest > 0:
@@ -688,13 +756,13 @@ def _single_line_staff_rows(
         # Two lone rows within a staff's height of each other are more likely
         # two lines of one five-line staff than two percussion parts, so
         # neither is admitted.
-        if any(other != y and abs(other - y) < clearance for other in candidates):
+        if any(other != y and abs(other - y) < (five_clear if counted else clearance) for other in candidates):
             # Two lone rows too close: more likely one broken five-line staff.
             # ⚠️ The interesting count on this page, because it is the rule
             # whose over-firing HIDES a real percussion part (Mahler 5 p10).
             _bump(counts, "n_one_line_candidates_dropped_neighbour_too_close")
             continue
-        x0, x1, width = _longest_row_run(binary, y, spacing)
+        x0, x1, width = rule_run(y)
         if width < SINGLE_LINE_MIN_WIDTH_FRAC * med_width:
             _bump(counts, "n_one_line_candidates_dropped_too_narrow")
             continue

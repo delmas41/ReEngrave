@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-16 -- ROADMAP 2.555: the one-line-staff crash fix landed; the lineup rule is on main, switched off
+
+Two things came in with one merge (real merge 95727bb66, lane head 87ef1f68a). STAGED GATHER: a staff printed on one line (Mahler 5 page 0, the percussion lines) no longer crashes the gather; that fix has no flag. STAGED ADJUDICATE: `OMR_LINEUP_FROM_NAMES` is on main but OFF (opt-in), and so is `OMR_ONE_LINE_STAFF_COUNTED` (it loses the first trumpet staff's name on Mahler p0).
+
+In a musician's words: a movement's lineup is the list of instruments its first page names, so it should be read off the system that names the most instruments, not off the widest page (Sean, 2026-12-15: *"Usually it does have all instruments"*; doubling instruments and very large scores are the exceptions). The lane measured it (benchmarks/one-line-staff-and-lineup-2555-2026-12/FINDINGS.md): Mahler 11 of 11 systems have a lineup (2 of 11 before), notes not written 3,546 -> 1,624, measured before the merge; on freshly read Litolff pp 1-3 and Brahms pp 0-1 the files are byte-identical; Tchaikovsky pp 136-138, 141 and Mozart pp 0, 6, 7 re-adjudicated: 0 staves differ.
+
+Why it did not flip: with the default ON, four existing tests fail. `test_staged_bare_crook.py` (3): a roster that contradicts the document no longer abstains (it decides), and bare-crook horn lines (Brahms-shaped) are placed by the family block instead of by the bare crook; the new path runs ahead of an older rule it was not meant to replace. `test_staged_duration.py::TestSlotIndex` (1): a lone unnamed system loses `full_lineup` for `no_reference`. The manager ruled not to pin them: the lineup path must first stand behind the bare-crook pairing and the roster check. Not run: Mahler whole movement on the merged tree; whole-movement Brahms, Mozart, Tchaikovsky.
+
 ## 2026-12-15 -- ROADMAP 2.531 LANDED: a rest rectangle is read by its line and its side
 
 `OMR_REST_LINE_AND_SIDE` is now ON (deny-list: set it to 0 to turn it off). STAGED ADJUDICATE. In a musician's words (Sean, 2026-12-15): a rest rectangle sitting above a line is a half rest, hanging below a line is a whole rest; and a rest is never the ink of a tie or slur. Cause: the rest was read by its slot or the staff-wide position, not by the line its own ink touches at its own x, and a rest rectangle could be claimed as an arc's ink.

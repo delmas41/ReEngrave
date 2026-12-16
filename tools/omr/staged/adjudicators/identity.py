@@ -377,14 +377,16 @@ def _forced_pairing(system: List[Optional[str]],
     wants=(Q.INSTRUMENT, Q.STAFF_ORDINAL, Q.SYSTEM_STAFF_COUNT,
            Q.STAFF_GROUP, Q.MARGIN_LABEL,
            Q.ROSTER_ENTRY,
-           Q.CLAIMED_AREA),       # ROADMAP 2.324: the page-wide clef read
+           Q.CLAIMED_AREA,        # ROADMAP 2.324: the page-wide clef read
+           Q.STAFF_LINES),        # ROADMAP 2.555: every staff a system prints, one-line staves included
     reasons=("full_lineup", "named", "paired_by_name", "paired_by_crook",
              "paired_by_bare_crook",
              "no_reference", "no_ordinal", "reference_names_nothing",
              "unnamed_in_short_system", "not_in_reference", "ambiguous_pairing",
              "family_block", "family_block_not_forced",
              "family_block_clefs_disagree",
-             "forced_by_constraints"),
+             "forced_by_constraints",
+             "one_line_staff", "beyond_the_lineup", "beyond_the_lineup_no_room"),   # ROADMAP 2.555
     mode=Mode.ADDITIVE,
 )
 def adjudicate_slot_index(ev: Evidence) -> Ruling:
@@ -440,7 +442,14 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
     only what is forced.
     """
     ordinal = ev.verdict(Q.STAFF_ORDINAL)
+    one_line = one_line_staff_counted_enabled()
     if ordinal is None or ordinal.value is None:
+        if one_line:
+            # ROADMAP 2.555: a staff printed on ONE line (percussion) has no bar cells and so no ordinal; it is a staff of its system
+            # and is held out BY NAME of what it is, never folded into "no ordinal" (writing percussion is not this rule).
+            lines = [r for r in ev.rows(Q.STAFF_LINES) if isinstance(r.value, (list, tuple))]
+            if lines and len(lines[-1].value) == 1:
+                return Ruling.abstain("one_line_staff", lines=1)
         return Ruling.abstain("no_ordinal")
 
     count = ev.verdict(Q.SYSTEM_STAFF_COUNT,
@@ -459,28 +468,36 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
         return Ruling.abstain("no_reference")
     widest = max(sizes.values())
 
-    # ── the full lineup: position IS the answer, and this branch is unchanged
-    if int(count.value) >= widest:
-        if instrument is not None and instrument.value is not None:
-            return Ruling(value=int(ordinal.value), reason="named",
-                          used=(ordinal.id, instrument.id),
-                          detail={"instrument": instrument.value.get("name")
-                                  if isinstance(instrument.value, dict) else None,
-                                  "n_staves": count.value})
-        return Ruling(value=int(ordinal.value), reason="full_lineup",
-                      used=(ordinal.id, count.id),
-                      detail={"n_staves": count.value,
-                              "note": "positional: no identity was read here"})
+    if lineup_from_names_enabled():
+        # ROADMAP 2.555: the lineup from the names; a SHORTER system comes back here and is paired by the rules below, unchanged
+        named = _slot_from_named_lineup(ev, ordinal, count, instrument, document, sizes)
+        if isinstance(named, Ruling):
+            return named
+        names, ref_system, ref_names, n_staves = named
+    else:
+        n_staves = int(count.value)
+        # ── the full lineup: position IS the answer, and this branch is unchanged
+        if int(count.value) >= widest:
+            if instrument is not None and instrument.value is not None:
+                return Ruling(value=int(ordinal.value), reason="named",
+                              used=(ordinal.id, instrument.id),
+                              detail={"instrument": instrument.value.get("name")
+                                      if isinstance(instrument.value, dict) else None,
+                                      "n_staves": count.value})
+            return Ruling(value=int(ordinal.value), reason="full_lineup",
+                          used=(ordinal.id, count.id),
+                          detail={"n_staves": count.value,
+                                  "note": "positional: no identity was read here"})
 
-    # ── a SHORT system: staves are suppressed and position is what goes wrong
-    names = _names_by_system(ev, document)
-    reference = _pick_reference(sizes, widest, names)
-    if reference is None:
-        return Ruling.abstain("no_reference", n_staves=count.value)
-    ref_system, ref_names = reference
-    if not any(n is not None for n in ref_names):
-        return Ruling.abstain("reference_names_nothing",
-                              reference=ref_system.to_key())
+        # ── a SHORT system: staves are suppressed and position is what goes wrong
+        names = _names_by_system(ev, document)
+        reference = _pick_reference(sizes, widest, names)
+        if reference is None:
+            return Ruling.abstain("no_reference", n_staves=count.value)
+        ref_system, ref_names = reference
+        if not any(n is not None for n in ref_names):
+            return Ruling.abstain("reference_names_nothing",
+                                  reference=ref_system.to_key())
 
     mine = names.get(ev.subject.at(Kind.SYSTEM), [])
     here = int(ordinal.value)
@@ -506,7 +523,7 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
         # much does the page force"*. See `_place_in_family_block`.
         placed = _place_in_family_block(
             ev, here, mine, pairing, ref_system, ref_names,
-            n_staves=int(count.value), used=(ordinal.id, count.id))
+            n_staves=n_staves, used=(ordinal.id, count.id))
         if placed is not None and placed.reason == "family_block_clefs_disagree":
             # ROADMAP 2.541: the clef gate's narrowing is NOT filtered into a decision by the order/clef solver. Its control
             # (Tchaikovsky 137/0's real reads, the viola's alto misread as bass) shows why: the solver trusts that one
@@ -515,7 +532,7 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
             return placed
         narrowed = _apply_constraints(
             ev, placed, here, mine, ref_system, ref_names,
-            n_staves=int(count.value), used=(ordinal.id, count.id))
+            n_staves=n_staves, used=(ordinal.id, count.id))
         if narrowed is not None:
             return narrowed
         if placed is not None:
@@ -603,6 +620,59 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
                           "n_staves": count.value,
                           "reference": ref_system.to_key(),
                           "reference_size": len(ref_names)})
+
+
+def _slot_from_named_lineup(ev: Evidence, ordinal, count, instrument, document, sizes):
+    """ROADMAP 2.555 (`OMR_LINEUP_FROM_NAMES`): `adjudicate_slot_index` with the reference lineup taken from the NAMES (the rule above
+    `LINEUP_FROM_NAMES_ENV`). The lineup system itself, and a system printing exactly as many staves (five-line by count and every
+    staff found, one-line ones included), take their staff's position; a SHORTER system is handed back to `adjudicate_slot_index`
+    (returns `(names, reference system, reference names, staves printed)`) and paired with the named lineup by its rules unchanged; a WIDER one pairs its named staves by name and narrows the rest (`_narrow_beyond_the_lineup`)."""
+    names = _names_by_system(ev, document)
+    reference = _pick_named_reference(names)
+    if reference is None:
+        return Ruling.abstain("no_reference", n_staves=count.value, how="names")
+    ref_system, ref_names = reference
+    here_sys = ev.subject.at(Kind.SYSTEM)
+    printed = _staves_printed(ev, document)
+    span_here = len(printed.get(here_sys, {})) or int(count.value)
+    span_ref = len(printed.get(ref_system, {})) or int(sizes.get(ref_system, 0))
+    ref_count = sizes.get(ref_system)
+    n_ref = max(span_ref, len(ref_names))
+    # ⚠️ A STAFF'S POSITION COUNTS EVERY STAFF THE SYSTEM PRINTS (its ordinal is its index among all of them, one-line staves included),
+    # so the system's length here is that span, never the five-line count: Mahler p3 prints 17 five-line staves like the first page and
+    # four one-line staves to the first page's one, and taking it as "the lineup by count" put its Contrabass on the first page's Cello.
+    n_here, n_lineup = span_here, n_ref
+
+    if here_sys == ref_system or (ref_count is not None and int(count.value) == int(ref_count) and span_here == span_ref):
+        if instrument is not None and instrument.value is not None:
+            return Ruling(value=int(ordinal.value), reason="named", used=(ordinal.id, instrument.id),
+                          detail={"instrument": instrument.value.get("name") if isinstance(instrument.value, dict) else None,
+                                  "n_staves": count.value, "reference": ref_system.to_key(), "how": "names"})
+        return Ruling(value=int(ordinal.value), reason="full_lineup", used=(ordinal.id, count.id),
+                      detail={"n_staves": count.value, "reference": ref_system.to_key(), "how": "names",
+                              "note": "positional: the system prints the lineup's staves, no identity was read here"})
+
+    if not any(n is not None for n in ref_names):
+        return Ruling.abstain("reference_names_nothing", reference=ref_system.to_key())
+
+    wider = span_here > span_ref or int(count.value) > int(ref_count or 0)
+    if not wider:
+        return names, ref_system, ref_names, n_here
+
+    # ── a system WIDER than the lineup (divided strings, an added instrument): named staves by their names, the rest narrowed
+    mine = names.get(here_sys, [])
+    here = int(ordinal.value)
+    pairing = _forced_pairing(mine, ref_names)
+    detail = {"reference": ref_system.to_key(), "n_staves": n_here, "lineup_size": n_lineup, "how": "names"}
+    if here < len(mine) and mine[here] is not None:
+        slot = pairing[here]
+        if slot is not None:
+            return Ruling(value=int(slot), reason="paired_by_name",
+                          used=(ordinal.id,) + ((instrument.id,) if instrument else ()),
+                          detail={"instrument": mine[here], "ordinal": here, **detail})
+        reason = "not_in_reference" if mine[here] not in ref_names else "ambiguous_pairing"
+        return Ruling.abstain(reason, instrument=mine[here], **detail)
+    return _narrow_beyond_the_lineup(here, pairing, n_ref, used=(ordinal.id, count.id), ordinal=here, **detail)
 
 
 def _names_by_system(ev: Evidence, document) -> Dict[object, List[Optional[str]]]:
@@ -857,6 +927,111 @@ def _pick_reference(sizes, widest, names):
     if any(padded(s) != first for s in best[1:]):
         return None
     return best[0], first
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.555 -- THE LINEUP COMES FROM THE NAMES, NOT FROM THE WIDEST PAGE (flag `OMR_LINEUP_FROM_NAMES`, default OFF), and A STAFF
+# PRINTED ON ONE LINE IS COUNTED IN ITS SYSTEM (flag `OMR_ONE_LINE_STAFF_COUNTED`, default OFF).
+#
+# THE RULE, as a musician says it: the lineup is the list of instruments the score NAMES, read off the system that names the most
+# instruments (then the most of its staves) -- a movement's first page, which prints every instrument's name in full. A later system with MORE staves than that one (cellos and
+# basses divided onto two staves each, an added instrument) does not replace it: its staves are matched to the lineup by their own printed
+# names, and a staff it prints beyond the lineup with no name of its own is narrowed to the lineup slots between its named neighbours, never
+# decided. A system is the lineup itself, staff for staff, only where it prints exactly as many staves as the reference (one-line staves
+# counted); NEVER a reference taken by the number of staves, never one chosen from two systems that name equally many staves differently
+# (it abstains `no_reference`), never a named staff renamed (this assigns SLOTS; a staff's name is only what its own margin read).
+#
+# CAUSE (2.552, Mahler 5 / Peters 1904): the reference was the WIDEST system by five-line count; pages 2 and 9 print 18 five-line staves
+# because the cellos and basses divide ("get."), the first page prints 17 with every name in full; the two tied pages read different name
+# rows (one prints three one-line percussion staves, the other one), `_pick_reference` abstained, and 9 of 11 systems (144 staves) were held
+# out `no_reference`. On the four earlier scores the reference was already the first system naming the most staves (Litolff p1, Brahms
+# p1 -- its p0 reads 13 of 14 names --, Mozart p0, Tchaikovsky p136): this rule picks the same system there.
+#
+# CONVENTION ASSUMED (ours, NOT CONFIRMED): the first page of a movement names every staff; a page that divides a section prints the
+# division's staves under the section's name ("Vcelle. get."). WHAT WOULD FALSIFY IT: a later system naming more staves than the first
+# page and naming them differently (the rule then abstains, it never picks).
+# ⚠️ THE BRIEF ASKED FOR "a system that names EVERY staff". Our READING names every staff of the first page on 1 of 5 scores (Litolff):
+# Brahms p0 misses one horn crook line ("in C 1 2"), Mozart p0 one Violino I with no margin text read, Tchaikovsky p136 "Piccelo." (OCR),
+# Mahler p0 the lower horn staff of the brace ("|") and its one-line staff. Requiring every staff named would take the reference away from
+# four scores whose reference is right today; "names the most instruments" is the reading of the same convention that keeps them.
+# ─────────────────────────────────────────────────────────────────────────────
+
+LINEUP_FROM_NAMES_ENV = "OMR_LINEUP_FROM_NAMES"
+ONE_LINE_STAFF_COUNTED_ENV = "OMR_ONE_LINE_STAFF_COUNTED"
+
+
+def _flag_on(env: str) -> bool:
+    import os
+    return os.environ.get(env, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def lineup_from_names_enabled() -> bool:
+    """`OMR_LINEUP_FROM_NAMES` (ROADMAP 2.555), default OFF."""
+    return _flag_on(LINEUP_FROM_NAMES_ENV)
+
+
+def one_line_staff_counted_enabled() -> bool:
+    """`OMR_ONE_LINE_STAFF_COUNTED` (ROADMAP 2.555), default OFF."""
+    return _flag_on(ONE_LINE_STAFF_COUNTED_ENV)
+
+
+def _pick_named_reference(names: Dict[object, List[Optional[str]]]):
+    """ROADMAP 2.555: the system that NAMES THE MOST INSTRUMENTS (then the most of its staves), and the names it reads (by position).
+
+    Returns `(system subject, [name or None])`, or None where no system names anything, or where two systems name equally many
+    instruments and staves and read different names (a genuine "cannot tell": never resolved by taking the first). Where several read
+    the SAME names, the first in document order. The number of staves a system prints plays no part.
+    ⚠️ INSTRUMENTS FIRST, MEASURED: by staves named alone, Mahler p7 and p8 (16 staves named each: every five-line staff, the flutes
+    tacet) outrank the first page (15: its lower horn staff reads "|"), tie with each other on different rows, and the rule abstained
+    on the whole movement; the first page names 14 instruments, p7 13. Pure."""
+    def named(row):
+        # the INSTRUMENTS it names first (the lineup is the list of instruments), then how many of its staves it names
+        return (len({n for n in row if n is not None}), sum(1 for n in row if n is not None))
+
+    rows = {s: list(r) for s, r in names.items() if named(r)[1]}
+    if not rows:
+        return None
+    most = max(named(r) for r in rows.values())
+    best = sorted(s for s, r in rows.items() if named(r) == most)
+    width = max(len(rows[s]) for s in best)
+
+    def padded(sub):
+        return rows[sub] + [None] * (width - len(rows[sub]))
+
+    first = padded(best[0])
+    if any(padded(s) != first for s in best[1:]):
+        return None
+    return best[0], first
+
+
+def _staves_printed(ev: Evidence, document) -> Dict[object, Dict[int, int]]:
+    """ROADMAP 2.555: `{system subject: {staff index: number of lines found}}` -- every staff the staff finder found, five-line and
+    one-line, from the `Q.STAFF_LINES` rows (a one-line percussion staff has one; it has no `Q.STAFF_ORDINAL`, because it has no bar
+    cells)."""
+    out: Dict[object, Dict[int, int]] = {}
+    for r in ev.rows(Q.STAFF_LINES, scope=Scope.SELF_AND_DESCENDANTS, subject=document):
+        sub = r.subject
+        if sub.kind is not Kind.STAFF:
+            continue
+        n = len(r.value) if isinstance(r.value, (list, tuple)) else None
+        if n:
+            out.setdefault(sub.at(Kind.SYSTEM), {})[int(sub.staff)] = n
+    return out
+
+
+def _narrow_beyond_the_lineup(here: int, pairing: List[Optional[int]], n_ref: int,
+                              used: Tuple[str, ...], **detail) -> Ruling:
+    """ROADMAP 2.555: a staff of a system WIDER than the lineup that reads no name of its own (the second staff of divided cellos, a
+    "get." line): one of the lineup slots strictly between the slots its nearest NAMED neighbours above and below were matched to --
+    narrowed, never decided (two staves of a divided section can stand where the lineup prints one, and which slot a staff without a name
+    continues is exactly what the page does not say). Abstains `beyond_the_lineup_no_room` where no slot lies between them."""
+    lo = next((pairing[i] for i in range(here - 1, -1, -1) if i < len(pairing) and pairing[i] is not None), -1)
+    hi = next((pairing[i] for i in range(here + 1, len(pairing)) if pairing[i] is not None), n_ref)
+    cands = [j for j in range(lo + 1, hi) if 0 <= j < n_ref]
+    if not cands:
+        return Ruling.abstain("beyond_the_lineup_no_room", between=[lo, hi], **detail)
+    return Ruling.narrow([Candidate(value=int(j), support=1.0) for j in cands], "beyond_the_lineup",
+                         used=used, between=[lo, hi], **detail)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
