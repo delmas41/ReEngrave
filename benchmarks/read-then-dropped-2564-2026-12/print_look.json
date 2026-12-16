@@ -1,0 +1,89 @@
+{
+ "who": "the lane's own look at the 600 dpi print (Opus, 2026-12-16), NOT Sean. First look on narrow crops (8 spaces either side) was WRONG for rule R04 (tremolo slashes on half-note stems read as heads); every 'real' call was re-looked on a wider crop with the written boxes shown; the wide look is the one recorded.",
+ "lost_means": "a real note or rest of some staff, with no written box of any kind on its ink",
+ "rules": {
+  "R01 owned_by_another_staff": {
+   "n": 1351,
+   "no_written_twin": 29,
+   "sample": "8 no-twin + 4 twin",
+   "real": "12/12 real heads (of the neighbouring staff)",
+   "lost_in_no_twin_sample": "4 of 8 (one other is a tremolo slash)",
+   "est_real_lost": 15
+  },
+  "R02 mark_group_duplicate": {
+   "n": 352,
+   "no_written_twin": 26,
+   "real": "11/12 (one is the f of ff)",
+   "lost_in_no_twin_sample": "0 of 8, 2 cannot tell (two heads a step apart)",
+   "est_real_lost": "0-7"
+  },
+  "R03 not_a_notehead:clipped_fragment": {
+   "n": 341,
+   "no_written_twin": 50,
+   "real": "9/12 are pieces of real heads (beam edge, fermata arc, letter f are not)",
+   "lost_in_no_twin_sample": "2 of 8 (3 are pieces of heads written by another box)",
+   "est_real_lost": 12
+  },
+  "R04 not_a_notehead:claimed_by:page_claim": {
+   "n": 226,
+   "no_written_twin": 226,
+   "real": "0/12 (7 tremolo slashes on half-note stems, 3 dynamic letters, 2 accidental ink); first narrow look said 9/12 -- wrong; Sean's bar truth agrees with the wide look (p2-p3: 20 of 24 in bars missing nothing)",
+   "claimer": {
+    "tremolo": 124,
+    "dynamic": 57,
+    "accidental_ink": 38,
+    "clef": 7
+   },
+   "est_real_lost": 0
+  },
+  "R05 not_a_notehead:notehead_is_a_duplicate_box": {
+   "n": 222,
+   "no_written_twin": 12,
+   "real": "10/12, 1 not, 1 cannot tell",
+   "lost_in_no_twin_sample": "3 of 8 (chord heads, one hollow head); 2 are tremolo slashes",
+   "est_real_lost": 5
+  },
+  "R06 not_a_notehead:stacked_head_duplicate": {
+   "n": 170,
+   "no_written_twin": 4,
+   "real": "12/12",
+   "lost_in_no_twin_sample": "2 of 4, 1 cannot tell",
+   "est_real_lost": 2
+  },
+  "R07 unboxed_ink:shape_cannot_tell": {
+   "n": 132,
+   "real": "0/12 (slur and tie pieces, a sharp, a clef piece, a stem, a barline)",
+   "est_real_lost": 0
+  },
+  "R08 not_a_rest:rest_has_a_stem": {
+   "n": 128,
+   "real": "0/12 rests (10 black heads, all written as notes; 2 beam pieces)",
+   "est_real_lost": 0
+  },
+  "R09 not_a_notehead:claimed_by:barline": {
+   "n": 100,
+   "real": "0/12 (barline pieces)",
+   "est_real_lost": 0
+  },
+  "R10 not_a_rest:claimed_by:barline": {
+   "n": 100,
+   "real": "0/12 (barline pieces, one staff line)",
+   "est_real_lost": 0
+  },
+  "R11 not_a_notehead:claimed_by:clef": {
+   "n": 93,
+   "real": "0/12 (C clef pieces)",
+   "est_real_lost": 0
+  },
+  "R12 not_a_notehead:claimed_by:rest": {
+   "n": 86,
+   "real": "1/12 real head, written by another box; 11 quarter and eighth rests",
+   "est_real_lost": 0
+  },
+  "R13 not_a_rest:claimed_by:page_claim": {
+   "n": 63,
+   "real": "0/12 (key flats, a sharp, stems)",
+   "est_real_lost": 0
+  }
+ }
+}

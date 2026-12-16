@@ -1,0 +1,2482 @@
+{
+ "seed": 2564,
+ "method": "Rules: the ten exporter fates that drop the most candidates (`funnel.json`). Per rule a seeded 12: up to 8 drawn from the\ndrops with NO written box of their own family on the same ink, the rest from the drops that have one (so a rule whose drops\nare mostly second boxes is still looked at where it could lose a note). Each crop is the dropped box's staff, the staff\nlines +/- 4 spaces (widened to hold the box), 8 spaces either side, scaled x3. PRINTDIR/<rule nn>_<k>.png + seed.json.\nWith --look, a scratch sheet per rule with a thin box around each dropped mark (ours, for our own look; never committed).",
+ "crops": {
+  "R02_01": {
+   "file": "R02_01_glyph-1-0-8-8-4.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/1/0/8/8/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.48,
+   "bar_sum": "adds up"
+  },
+  "R10_01": {
+   "file": "R10_01_glyph-1-0-11-10-3.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/1/0/11/10/3",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R10_02": {
+   "file": "R10_02_glyph-1-0-3-0-5.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/1/0/3/0/5",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R13_01": {
+   "file": "R13_01_glyph-1-0-7-0-12.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/1/0/7/0/12",
+   "kind": "rest",
+   "cls": "rest8th",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "keyFlat",
+    "frac": 0.99,
+    "other_written": null
+   },
+   "barline_gap_sp": 8.23,
+   "bar_sum": "adds up"
+  },
+  "R01_08": {
+   "file": "R01_08_glyph-2-0-0-5-0.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/2/0/0/5/0",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.93,
+    "other_written": true
+   },
+   "barline_gap_sp": 3.04,
+   "bar_sum": "adds up"
+  },
+  "R02_08": {
+   "file": "R02_08_glyph-2-0-9-6-1.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/2/0/9/6/1",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "ledgerLine",
+    "frac": 0.46,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.36,
+   "bar_sum": "adds up"
+  },
+  "R03_06": {
+   "file": "R03_06_glyph-2-0-7-4-13.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/2/0/7/4/13",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "tie",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.53,
+   "bar_sum": "adds up"
+  },
+  "R03_07": {
+   "file": "R03_07_glyph-2-0-9-0-6.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/2/0/9/0/6",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.91,
+    "other_written": false
+   },
+   "barline_gap_sp": 5.4,
+   "bar_sum": "adds up"
+  },
+  "R04_09": {
+   "file": "R04_09_glyph-2-1-8-11-1.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/2/1/8/11/1",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "accidentalSharp",
+    "frac": 0.8,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.35,
+   "bar_sum": "adds up"
+  },
+  "R06_08": {
+   "file": "R06_08_glyph-2-0-9-1-7.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/2/0/9/1/7",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.87,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.03,
+   "bar_sum": "adds up"
+  },
+  "R07_04": {
+   "file": "R07_04_glyph-2-1-2-11-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/2/1/2/11/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.88,
+   "bar_sum": "adds up"
+  },
+  "R07_05": {
+   "file": "R07_05_glyph-2-1-4-14-350001.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/2/1/4/14/350001",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.84,
+   "bar_sum": "adds up"
+  },
+  "R08_06": {
+   "file": "R08_06_glyph-2-1-8-4-13.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/2/1/8/4/13",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 3.4,
+   "bar_sum": "adds up"
+  },
+  "R02_09": {
+   "file": "R02_09_glyph-3-0-9-0-9.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/3/0/9/0/9",
+   "kind": "head",
+   "cls": "noteheadHalfOnLine",
+   "source": "dyad_head_rescue",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.47,
+    "other_written": true
+   },
+   "barline_gap_sp": 5.49,
+   "bar_sum": "adds up"
+  },
+  "R02_10": {
+   "file": "R02_10_glyph-3-1-5-5-4.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/3/1/5/5/4",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "ledgerLine",
+    "frac": 0.55,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.24,
+   "bar_sum": "adds up"
+  },
+  "R03_08": {
+   "file": "R03_08_glyph-3-0-1-4-6.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/3/0/1/4/6",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.98,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.37,
+   "bar_sum": "adds up"
+  },
+  "R05_08": {
+   "file": "R05_08_glyph-3-1-3-8-3.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/3/1/3/8/3",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.28,
+   "bar_sum": "adds up"
+  },
+  "R06_09": {
+   "file": "R06_09_glyph-3-0-4-6-7.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/3/0/4/6/7",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.73,
+   "bar_sum": "adds up"
+  },
+  "R07_06": {
+   "file": "R07_06_glyph-3-0-3-0-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/3/0/3/0/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "slur",
+    "frac": 0.88,
+    "other_written": null
+   },
+   "barline_gap_sp": 4.76,
+   "bar_sum": "adds up"
+  },
+  "R07_07": {
+   "file": "R07_07_glyph-3-0-9-5-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/3/0/9/5/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.08,
+   "bar_sum": "adds up"
+  },
+  "R07_08": {
+   "file": "R07_08_glyph-3-1-7-17-350001.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/3/1/7/17/350001",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.69,
+   "bar_sum": "over"
+  },
+  "R08_07": {
+   "file": "R08_07_glyph-3-1-4-0-11.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/3/1/4/0/11",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.38,
+   "bar_sum": "adds up"
+  },
+  "R11_06": {
+   "file": "R11_06_glyph-3-0-9-0-4.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/3/0/9/0/4",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.97,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.88,
+   "bar_sum": "adds up"
+  },
+  "R01_09": {
+   "file": "R01_09_glyph-4-1-2-3-11.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/4/1/2/3/11",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "clefF",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.46,
+   "bar_sum": "adds up"
+  },
+  "R01_10": {
+   "file": "R01_10_glyph-4-1-8-11-5.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/4/1/8/11/5",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.48,
+   "bar_sum": "short"
+  },
+  "R02_11": {
+   "file": "R02_11_glyph-4-0-1-8-10.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/4/0/1/8/10",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfOnLine",
+    "frac": 0.97,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.12,
+   "bar_sum": "adds up"
+  },
+  "R03_09": {
+   "file": "R03_09_glyph-4-1-0-1-5.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/4/1/0/1/5",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.53,
+   "bar_sum": "adds up"
+  },
+  "R03_10": {
+   "file": "R03_10_glyph-4-1-9-12-2.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/4/1/9/12/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.51,
+   "bar_sum": "adds up"
+  },
+  "R04_10": {
+   "file": "R04_10_glyph-4-0-0-11-7.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/4/0/0/11/7",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "dynamicF",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 2.74,
+   "bar_sum": "adds up"
+  },
+  "R06_10": {
+   "file": "R06_10_glyph-4-1-2-14-9.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/4/1/2/14/9",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.03,
+   "bar_sum": "adds up"
+  },
+  "R07_09": {
+   "file": "R07_09_glyph-4-1-0-4-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/4/1/0/4/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "tie",
+    "frac": 0.87,
+    "other_written": null
+   },
+   "barline_gap_sp": 2.29,
+   "bar_sum": "adds up"
+  },
+  "R11_07": {
+   "file": "R11_07_glyph-4-1-3-12-0.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/4/1/3/12/0",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.44,
+   "bar_sum": "short"
+  },
+  "R12_06": {
+   "file": "R12_06_glyph-4-0-10-1-5.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/4/0/10/1/5",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.76,
+   "bar_sum": "adds up"
+  },
+  "R12_07": {
+   "file": "R12_07_glyph-4-1-4-1-12.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/4/1/4/1/12",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 0.96,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.17,
+   "bar_sum": "adds up"
+  },
+  "R13_09": {
+   "file": "R13_09_glyph-4-1-0-12-16.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/4/1/0/12/16",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector_view",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.46,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.5,
+   "bar_sum": "mixed"
+  },
+  "R13_10": {
+   "file": "R13_10_glyph-4-1-8-0-7.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/4/1/8/0/7",
+   "kind": "rest",
+   "cls": "rest8th",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 6.67,
+   "bar_sum": "adds up"
+  },
+  "R02_12": {
+   "file": "R02_12_glyph-5-0-3-14-5.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/5/0/3/14/5",
+   "kind": "head",
+   "cls": "noteheadHalfOnLine",
+   "source": "yolo_rescue_lowconf",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfOnLine",
+    "frac": 0.67,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.99,
+   "bar_sum": "adds up"
+  },
+  "R07_10": {
+   "file": "R07_10_glyph-5-0-2-11-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/5/0/2/11/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.39,
+   "bar_sum": "adds up"
+  },
+  "R07_11": {
+   "file": "R07_11_glyph-5-0-3-4-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/5/0/3/4/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "beam",
+    "frac": 0.84,
+    "other_written": null
+   },
+   "barline_gap_sp": 2.84,
+   "bar_sum": "adds up"
+  },
+  "R09_04": {
+   "file": "R09_04_glyph-5-0-0-0-7.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/5/0/0/0/7",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R09_05": {
+   "file": "R09_05_glyph-5-0-0-12-2.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/5/0/0/12/2",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R09_06": {
+   "file": "R09_06_glyph-5-0-1-12-2.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/5/0/1/12/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.05,
+   "bar_sum": "adds up"
+  },
+  "R09_07": {
+   "file": "R09_07_glyph-5-0-6-5-3.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/5/0/6/5/3",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R11_08": {
+   "file": "R11_08_glyph-5-0-3-12-6.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/5/0/3/12/6",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.18,
+   "bar_sum": "adds up"
+  },
+  "R11_09": {
+   "file": "R11_09_glyph-5-0-7-0-7.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/5/0/7/0/7",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 3.46,
+   "bar_sum": "adds up"
+  },
+  "R12_08": {
+   "file": "R12_08_glyph-5-0-0-5-4.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/5/0/0/5/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "stem_end_head",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restWhole",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.14,
+   "bar_sum": "short"
+  },
+  "R12_09": {
+   "file": "R12_09_glyph-5-0-2-5-2.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/5/0/2/5/2",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.99,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.01,
+   "bar_sum": "adds up"
+  },
+  "R12_10": {
+   "file": "R12_10_glyph-5-0-8-6-5.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/5/0/8/6/5",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "accidentalDoubleSharp",
+    "frac": 0.98,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.73,
+   "bar_sum": "adds up"
+  },
+  "R13_11": {
+   "file": "R13_11_glyph-5-1-3-0-8.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/5/1/3/0/8",
+   "kind": "rest",
+   "cls": "rest8th",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 8.3,
+   "bar_sum": "adds up"
+  },
+  "R04_11": {
+   "file": "R04_11_glyph-6-1-2-4-4.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/6/1/2/4/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.08,
+   "bar_sum": "adds up"
+  },
+  "R05_09": {
+   "file": "R05_09_glyph-6-0-7-9-7.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/6/0/7/9/7",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.3,
+   "bar_sum": "adds up"
+  },
+  "R05_10": {
+   "file": "R05_10_glyph-6-1-11-1-2.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/6/1/11/1/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 3.72,
+   "bar_sum": "over"
+  },
+  "R08_08": {
+   "file": "R08_08_glyph-6-0-7-9-5.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/6/0/7/9/5",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 3.98,
+   "bar_sum": "adds up"
+  },
+  "R09_08": {
+   "file": "R09_08_glyph-6-0-8-8-3.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/6/0/8/8/3",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "short"
+  },
+  "R10_09": {
+   "file": "R10_09_glyph-6-0-1-8-7.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/6/0/1/8/7",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R11_10": {
+   "file": "R11_10_glyph-6-1-9-0-20.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/6/1/9/0/20",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.83,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.87,
+   "bar_sum": "adds up"
+  },
+  "R12_11": {
+   "file": "R12_11_glyph-6-1-2-9-12.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/6/1/2/9/12",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "accidentalDoubleSharp",
+    "frac": 0.99,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.84,
+   "bar_sum": "adds up"
+  },
+  "R01_11": {
+   "file": "R01_11_glyph-7-0-0-6-13.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/7/0/0/6/13",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.44,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.72,
+   "bar_sum": "adds up"
+  },
+  "R03_11": {
+   "file": "R03_11_glyph-7-0-7-5-5.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/7/0/7/5/5",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.15,
+   "bar_sum": "over"
+  },
+  "R04_12": {
+   "file": "R04_12_glyph-7-0-7-9-2.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/7/0/7/9/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.47,
+   "bar_sum": "adds up"
+  },
+  "R05_11": {
+   "file": "R05_11_glyph-7-0-2-12-7.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/7/0/2/12/7",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.86,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.53,
+   "bar_sum": "adds up"
+  },
+  "R08_09": {
+   "file": "R08_09_glyph-7-0-2-15-11.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/7/0/2/15/11",
+   "kind": "rest",
+   "cls": "restHalf",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.23,
+   "bar_sum": "adds up"
+  },
+  "R08_10": {
+   "file": "R08_10_glyph-7-1-10-4-6.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/7/1/10/4/6",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 3.25,
+   "bar_sum": "adds up"
+  },
+  "R08_11": {
+   "file": "R08_11_glyph-7-1-8-5-6.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/7/1/8/5/6",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.35,
+   "bar_sum": "adds up"
+  },
+  "R09_09": {
+   "file": "R09_09_glyph-7-0-3-14-0.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/7/0/3/14/0",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R09_10": {
+   "file": "R09_10_glyph-7-1-5-16-4.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/7/1/5/16/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.46,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R10_10": {
+   "file": "R10_10_glyph-7-1-4-8-1.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/7/1/4/8/1",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R10_11": {
+   "file": "R10_11_glyph-7-1-6-15-1.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/7/1/6/15/1",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "timpani",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R12_12": {
+   "file": "R12_12_glyph-7-0-9-0-10.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/7/0/9/0/10",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "rest16th",
+    "frac": 0.99,
+    "other_written": true
+   },
+   "barline_gap_sp": 6.38,
+   "bar_sum": "short"
+  },
+  "R03_12": {
+   "file": "R03_12_glyph-8-1-0-11-6.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/8/1/0/11/6",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfOnLine",
+    "frac": 0.95,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.34,
+   "bar_sum": "adds up"
+  },
+  "R05_12": {
+   "file": "R05_12_glyph-8-1-1-0-17.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/8/1/1/0/17",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.8,
+   "bar_sum": "adds up"
+  },
+  "R06_11": {
+   "file": "R06_11_glyph-8-1-0-18-17.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/8/1/0/18/17",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 4.11,
+   "bar_sum": "adds up"
+  },
+  "R07_12": {
+   "file": "R07_12_glyph-8-1-0-14-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/8/1/0/14/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "slur",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 2.42,
+   "bar_sum": "adds up"
+  },
+  "R11_11": {
+   "file": "R11_11_glyph-8-0-3-4-4.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/8/0/3/4/4",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.77,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.33,
+   "bar_sum": "adds up"
+  },
+  "R01_12": {
+   "file": "R01_12_glyph-9-0-10-4-1.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/9/0/10/4/1",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.93,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.68,
+   "bar_sum": "adds up"
+  },
+  "R06_12": {
+   "file": "R06_12_glyph-9-0-3-2-4.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/9/0/3/2/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.74,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.61,
+   "bar_sum": "adds up"
+  },
+  "R08_12": {
+   "file": "R08_12_glyph-9-1-8-6-8.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/9/1/8/6/8",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.29,
+   "bar_sum": "adds up"
+  },
+  "R09_11": {
+   "file": "R09_11_glyph-9-0-5-10-2.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/9/0/5/10/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R09_12": {
+   "file": "R09_12_glyph-9-1-2-3-3.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/9/1/2/3/3",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "tie",
+    "frac": 0.32,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.01,
+   "bar_sum": "adds up"
+  },
+  "R10_12": {
+   "file": "R10_12_glyph-9-1-9-6-8.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/9/1/9/6/8",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R11_12": {
+   "file": "R11_12_glyph-9-1-3-11-2.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/9/1/3/11/2",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.08,
+   "bar_sum": "adds up"
+  },
+  "R13_12": {
+   "file": "R13_12_glyph-9-0-8-0-10.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/9/0/8/0/10",
+   "kind": "rest",
+   "cls": "rest8th",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 8.29,
+   "bar_sum": "adds up"
+  },
+  "R04_01": {
+   "file": "R04_01_glyph-10-0-9-2-4.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/10/0/9/2/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "stem_end_head",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.79,
+   "bar_sum": "adds up"
+  },
+  "R07_01": {
+   "file": "R07_01_glyph-10-1-2-5-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/10/1/2/5/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "slur",
+    "frac": 0.91,
+    "other_written": null
+   },
+   "barline_gap_sp": 4.26,
+   "bar_sum": "adds up"
+  },
+  "R08_01": {
+   "file": "R08_01_glyph-10-0-10-11-5.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/10/0/10/11/5",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.47,
+   "bar_sum": "adds up"
+  },
+  "R12_01": {
+   "file": "R12_01_glyph-10-1-8-12-2.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/10/1/8/12/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 0.77,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.59,
+   "bar_sum": "adds up"
+  },
+  "R05_01": {
+   "file": "R05_01_glyph-11-0-0-10-8.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/11/0/0/10/8",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.85,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.01,
+   "bar_sum": "adds up"
+  },
+  "R07_02": {
+   "file": "R07_02_glyph-11-0-2-5-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/11/0/2/5/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.96,
+   "bar_sum": "adds up"
+  },
+  "R10_03": {
+   "file": "R10_03_glyph-11-1-0-5-8.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/11/1/0/5/8",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 0.99,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R11_01": {
+   "file": "R11_01_glyph-11-0-7-0-2.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/11/0/7/0/2",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 3.07,
+   "bar_sum": "adds up"
+  },
+  "R13_02": {
+   "file": "R13_02_glyph-11-1-3-0-13.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/11/1/3/0/13",
+   "kind": "rest",
+   "cls": "rest8th",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "accidentalFlat",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 5.95,
+   "bar_sum": "adds up"
+  },
+  "R01_01": {
+   "file": "R01_01_glyph-12-1-2-11-5.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/12/1/2/11/5",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.98,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.01,
+   "bar_sum": "adds up"
+  },
+  "R02_02": {
+   "file": "R02_02_glyph-12-0-10-8-16.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/12/0/10/8/16",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.88,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.07,
+   "bar_sum": "over"
+  },
+  "R02_03": {
+   "file": "R02_03_glyph-12-1-0-9-12.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/12/1/0/9/12",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.88,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.75,
+   "bar_sum": "adds up"
+  },
+  "R06_01": {
+   "file": "R06_01_glyph-12-1-2-10-10.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/12/1/2/10/10",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.39,
+   "bar_sum": "adds up"
+  },
+  "R07_03": {
+   "file": "R07_03_glyph-12-0-8-1-350000.png",
+   "rule": "unboxed_ink:shape_cannot_tell",
+   "key": "glyph/12/0/8/1/350000",
+   "kind": "rest ink",
+   "cls": "unboxed",
+   "source": "unboxed_rest_reader",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.5,
+   "bar_sum": "adds up"
+  },
+  "R08_02": {
+   "file": "R08_02_glyph-12-1-2-6-5.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/12/1/2/6/5",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.5,
+   "bar_sum": "adds up"
+  },
+  "R08_03": {
+   "file": "R08_03_glyph-12-1-3-9-14.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/12/1/3/9/14",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.97,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.03,
+   "bar_sum": "over"
+  },
+  "R11_02": {
+   "file": "R11_02_glyph-12-0-3-7-4.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/12/0/3/7/4",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "timeSig2",
+    "frac": 0.86,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.69,
+   "bar_sum": "adds up"
+  },
+  "R13_03": {
+   "file": "R13_03_glyph-12-0-0-6-2.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/12/0/0/6/2",
+   "kind": "rest",
+   "cls": "rest16th",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "accidentalSharp",
+    "frac": 0.96,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.1,
+   "bar_sum": "adds up"
+  },
+  "R01_02": {
+   "file": "R01_02_glyph-13-0-4-14-4.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/13/0/4/14/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.97,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.36,
+   "bar_sum": "adds up"
+  },
+  "R01_03": {
+   "file": "R01_03_glyph-13-0-6-11-8.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/13/0/6/11/8",
+   "kind": "head",
+   "cls": "noteheadHalfOnLine",
+   "source": "detector",
+   "staff_kind": "timpani",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.98,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.2,
+   "bar_sum": "adds up"
+  },
+  "R01_04": {
+   "file": "R01_04_glyph-13-1-0-10-2.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/13/1/0/10/2",
+   "kind": "head",
+   "cls": "noteheadHalfOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.82,
+   "bar_sum": "adds up"
+  },
+  "R01_05": {
+   "file": "R01_05_glyph-13-1-1-0-7.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/13/1/1/0/7",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": true
+   },
+   "barline_gap_sp": 7.25,
+   "bar_sum": "over"
+  },
+  "R02_04": {
+   "file": "R02_04_glyph-13-0-2-3-9.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/13/0/2/3/9",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.83,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.71,
+   "bar_sum": "adds up"
+  },
+  "R04_02": {
+   "file": "R04_02_glyph-13-0-1-14-0.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/13/0/1/14/0",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.28,
+   "bar_sum": "adds up"
+  },
+  "R04_03": {
+   "file": "R04_03_glyph-13-0-2-0-19.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/13/0/2/0/19",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "ledgerLine",
+    "frac": 0.58,
+    "other_written": null
+   },
+   "barline_gap_sp": 5.58,
+   "bar_sum": "over"
+  },
+  "R04_04": {
+   "file": "R04_04_glyph-13-1-7-12-1.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/13/1/7/12/1",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.95,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.99,
+   "bar_sum": "adds up"
+  },
+  "R04_05": {
+   "file": "R04_05_glyph-13-1-9-1-1.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/13/1/9/1/1",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "ledgerLine",
+    "frac": 0.39,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.47,
+   "bar_sum": "adds up"
+  },
+  "R05_02": {
+   "file": "R05_02_glyph-13-1-2-11-6.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/13/1/2/11/6",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.82,
+   "bar_sum": "adds up"
+  },
+  "R05_03": {
+   "file": "R05_03_glyph-13-1-9-12-3.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/13/1/9/12/3",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.23,
+   "bar_sum": "adds up"
+  },
+  "R06_02": {
+   "file": "R06_02_glyph-13-0-1-1-5.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/13/0/1/1/5",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.41,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.97,
+   "bar_sum": "mixed"
+  },
+  "R06_03": {
+   "file": "R06_03_glyph-13-0-4-5-11.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/13/0/4/5/11",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 3.99,
+   "bar_sum": "adds up"
+  },
+  "R10_04": {
+   "file": "R10_04_glyph-13-1-10-14-2.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/13/1/10/14/2",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R12_02": {
+   "file": "R12_02_glyph-13-0-9-0-4.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/13/0/9/0/4",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.96,
+    "other_written": true
+   },
+   "barline_gap_sp": 7.49,
+   "bar_sum": "adds up"
+  },
+  "R12_03": {
+   "file": "R12_03_glyph-13-0-9-6-5.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/13/0/9/6/5",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 0.97,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.24,
+   "bar_sum": "adds up"
+  },
+  "R13_04": {
+   "file": "R13_04_glyph-13-1-6-9-10.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/13/1/6/9/10",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "timpani",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.42,
+    "other_written": false
+   },
+   "barline_gap_sp": 4.78,
+   "bar_sum": "adds up"
+  },
+  "R02_05": {
+   "file": "R02_05_glyph-14-1-4-16-4.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/14/1/4/16/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.4,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.37,
+   "bar_sum": "adds up"
+  },
+  "R03_01": {
+   "file": "R03_01_glyph-14-0-8-2-7.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/14/0/8/2/7",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 1.54,
+   "bar_sum": "adds up"
+  },
+  "R03_02": {
+   "file": "R03_02_glyph-14-0-9-12-4.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/14/0/9/12/4",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "beam",
+    "frac": 0.95,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.83,
+   "bar_sum": "adds up"
+  },
+  "R03_03": {
+   "file": "R03_03_glyph-14-1-0-5-3.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/14/1/0/5/3",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "stem_end_head",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.66,
+   "bar_sum": "adds up"
+  },
+  "R05_04": {
+   "file": "R05_04_glyph-14-1-3-16-5.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/14/1/3/16/5",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.95,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.21,
+   "bar_sum": "adds up"
+  },
+  "R09_01": {
+   "file": "R09_01_glyph-14-0-9-10-9.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/14/0/9/10/9",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R09_02": {
+   "file": "R09_02_glyph-14-1-0-14-4.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/14/1/0/14/4",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.09,
+   "bar_sum": "adds up"
+  },
+  "R09_03": {
+   "file": "R09_03_glyph-14-1-3-11-0.png",
+   "rule": "not_a_notehead:claimed_by:barline",
+   "key": "glyph/14/1/3/11/0",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R11_03": {
+   "file": "R11_03_glyph-14-0-10-0-6.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/14/0/10/0/6",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.7,
+   "bar_sum": "short"
+  },
+  "R11_04": {
+   "file": "R11_04_glyph-14-1-9-0-8.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/14/1/9/0/8",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.35,
+   "bar_sum": "adds up"
+  },
+  "R13_05": {
+   "file": "R13_05_glyph-14-0-3-0-12.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/14/0/3/0/12",
+   "kind": "rest",
+   "cls": "rest8th",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "arpeggiato",
+    "frac": 0.79,
+    "other_written": null
+   },
+   "barline_gap_sp": 5.64,
+   "bar_sum": "short"
+  },
+  "R13_06": {
+   "file": "R13_06_glyph-14-0-8-14-8.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/14/0/8/14/8",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.81,
+   "bar_sum": "adds up"
+  },
+  "R13_07": {
+   "file": "R13_07_glyph-14-1-9-0-20.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/14/1/9/0/20",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "accidentalFlat",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 7.13,
+   "bar_sum": "adds up"
+  },
+  "R01_06": {
+   "file": "R01_06_glyph-15-0-6-20-3.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/15/0/6/20/3",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "timpani",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.57,
+   "bar_sum": "adds up"
+  },
+  "R02_06": {
+   "file": "R02_06_glyph-15-1-3-3-6.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/15/1/3/3/6",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.07,
+   "bar_sum": "adds up"
+  },
+  "R03_04": {
+   "file": "R03_04_glyph-15-0-9-20-17.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/15/0/9/20/17",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.97,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.96,
+   "bar_sum": "adds up"
+  },
+  "R04_06": {
+   "file": "R04_06_glyph-15-0-1-9-3.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/15/0/1/9/3",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "dynamicF",
+    "frac": 0.95,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.35,
+   "bar_sum": "adds up"
+  },
+  "R05_05": {
+   "file": "R05_05_glyph-15-0-2-18-11.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/15/0/2/18/11",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.81,
+   "bar_sum": "adds up"
+  },
+  "R05_06": {
+   "file": "R05_06_glyph-15-1-7-8-6.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/15/1/7/8/6",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.78,
+   "bar_sum": "adds up"
+  },
+  "R06_04": {
+   "file": "R06_04_glyph-15-0-7-20-3.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/15/0/7/20/3",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.97,
+   "bar_sum": "adds up"
+  },
+  "R06_05": {
+   "file": "R06_05_glyph-15-1-1-0-13.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/15/1/1/0/13",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.3,
+   "bar_sum": "adds up"
+  },
+  "R08_04": {
+   "file": "R08_04_glyph-15-0-10-13-11.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/15/0/10/13/11",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.99,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.43,
+   "bar_sum": "adds up"
+  },
+  "R10_05": {
+   "file": "R10_05_glyph-15-1-6-18-3.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/15/1/6/18/3",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "timpani",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  },
+  "R10_06": {
+   "file": "R10_06_glyph-15-1-6-18-4.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/15/1/6/18/4",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "timpani",
+   "twin_written": false,
+   "overlap": {
+    "cls": "arpeggiato",
+    "frac": 0.97,
+    "other_written": null
+   },
+   "barline_gap_sp": 0.01,
+   "bar_sum": "adds up"
+  },
+  "R11_05": {
+   "file": "R11_05_glyph-15-0-9-0-9.png",
+   "rule": "not_a_notehead:claimed_by:clef",
+   "key": "glyph/15/0/9/0/9",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": null,
+   "barline_gap_sp": 2.22,
+   "bar_sum": "adds up"
+  },
+  "R12_04": {
+   "file": "R12_04_glyph-15-0-0-4-12.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/15/0/0/4/12",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.68,
+   "bar_sum": "adds up"
+  },
+  "R12_05": {
+   "file": "R12_05_glyph-15-0-5-8-8.png",
+   "rule": "not_a_notehead:claimed_by:rest",
+   "key": "glyph/15/0/5/8/8",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "brass",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.33,
+   "bar_sum": "adds up"
+  },
+  "R13_08": {
+   "file": "R13_08_glyph-15-1-1-18-10.png",
+   "rule": "not_a_rest:claimed_by:page_claim",
+   "key": "glyph/15/1/1/18/10",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "arpeggiato",
+    "frac": 0.98,
+    "other_written": null
+   },
+   "barline_gap_sp": 5.12,
+   "bar_sum": "adds up"
+  },
+  "R01_07": {
+   "file": "R01_07_glyph-16-0-9-16-1.png",
+   "rule": "owned_by_another_staff",
+   "key": "glyph/16/0/9/16/1",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.67,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.22,
+   "bar_sum": "adds up"
+  },
+  "R02_07": {
+   "file": "R02_07_glyph-16-1-3-8-6.png",
+   "rule": "mark_group_duplicate",
+   "key": "glyph/16/1/3/8/6",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.48,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.9,
+   "bar_sum": "adds up"
+  },
+  "R03_05": {
+   "file": "R03_05_glyph-16-1-2-1-7.png",
+   "rule": "not_a_notehead:clipped_fragment",
+   "key": "glyph/16/1/2/1/7",
+   "kind": "head",
+   "cls": "noteheadHalfOnLine",
+   "source": "stem_end_head",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "slur",
+    "frac": 1.0,
+    "other_written": null
+   },
+   "barline_gap_sp": 1.44,
+   "bar_sum": "adds up"
+  },
+  "R04_07": {
+   "file": "R04_07_glyph-16-0-8-2-4.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/16/0/8/2/4",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "stem_end_head",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 0.48,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.14,
+   "bar_sum": "adds up"
+  },
+  "R04_08": {
+   "file": "R04_08_glyph-16-0-8-4-1.png",
+   "rule": "not_a_notehead:claimed_by:page_claim",
+   "key": "glyph/16/0/8/4/1",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": false
+   },
+   "barline_gap_sp": 2.79,
+   "bar_sum": "adds up"
+  },
+  "R05_07": {
+   "file": "R05_07_glyph-16-0-1-8-10.png",
+   "rule": "not_a_notehead:notehead_is_a_duplicate_box",
+   "key": "glyph/16/0/1/8/10",
+   "kind": "head",
+   "cls": "noteheadBlackOnLine",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadBlackOnLine",
+    "frac": 0.78,
+    "other_written": true
+   },
+   "barline_gap_sp": 2.36,
+   "bar_sum": "adds up"
+  },
+  "R06_06": {
+   "file": "R06_06_glyph-16-0-8-1-2.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/16/0/8/1/2",
+   "kind": "head",
+   "cls": "noteheadHalfInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadHalfOnLine",
+    "frac": 0.46,
+    "other_written": true
+   },
+   "barline_gap_sp": 1.77,
+   "bar_sum": "adds up"
+  },
+  "R06_07": {
+   "file": "R06_07_glyph-16-0-9-9-2.png",
+   "rule": "not_a_notehead:stacked_head_duplicate",
+   "key": "glyph/16/0/9/9/2",
+   "kind": "head",
+   "cls": "noteheadBlackInSpace",
+   "source": "detector",
+   "staff_kind": "strings",
+   "twin_written": true,
+   "overlap": {
+    "cls": "noteheadHalfInSpace",
+    "frac": 0.99,
+    "other_written": false
+   },
+   "barline_gap_sp": 1.82,
+   "bar_sum": "adds up"
+  },
+  "R08_05": {
+   "file": "R08_05_glyph-16-0-2-13-4.png",
+   "rule": "not_a_rest:rest_has_a_stem",
+   "key": "glyph/16/0/2/13/4",
+   "kind": "rest",
+   "cls": "restWhole",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "noteheadBlackInSpace",
+    "frac": 1.0,
+    "other_written": true
+   },
+   "barline_gap_sp": 0.94,
+   "bar_sum": "adds up"
+  },
+  "R10_07": {
+   "file": "R10_07_glyph-16-0-2-0-12.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/16/0/2/0/12",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 0.95,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.01,
+   "bar_sum": "adds up"
+  },
+  "R10_08": {
+   "file": "R10_08_glyph-16-0-3-0-14.png",
+   "rule": "not_a_rest:claimed_by:barline",
+   "key": "glyph/16/0/3/0/14",
+   "kind": "rest",
+   "cls": "restQuarter",
+   "source": "detector",
+   "staff_kind": "wind",
+   "twin_written": false,
+   "overlap": {
+    "cls": "restQuarter",
+    "frac": 0.95,
+    "other_written": false
+   },
+   "barline_gap_sp": 0.0,
+   "bar_sum": "adds up"
+  }
+ }
+}
