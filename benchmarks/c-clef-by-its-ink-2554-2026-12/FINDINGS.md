@@ -105,7 +105,7 @@ In the 12-13 night record the header holds ONE read: `clef_pagewide` READ G treb
 - 0 changed on Litolff and Brahms: MET (reader 1551-read control; page proof above, 0 of 94 clef verdicts, files byte-identical).
 - 0 real F changed: MET; real G: 1 change, the correct trombone treble->tenor.
 - Alto vs tenor right on every C clef decided: MET.
-- `check` not above main: see the check line below.
+- `check` not above main (246): MET, TOTAL open=246 on the merged tree.
 - Piccolo 142/0/0 F-dot never: NOT BUILT (the piece measure lost a real F, Tchaikovsky 142/1/5); wording and measure kept in this file and `fcomp.py`.
 - `fill_clef_gap` never "a copy never answers where own clef ink was read and refused": NOT MET, in `inferences.py`, outside this lane's fence, noted for its own lane.
 - Whole-movement Brahms injection: NOT RUN to completion (replaced by this page proof).
