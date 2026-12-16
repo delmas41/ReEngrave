@@ -1,0 +1,29 @@
+standard window 1.40 x 1.10 spaces; re-centre gate 0.70 of it
+lost (n 24): step from box centre right 15; from snapped centre right 16; box right->snap wrong 0; box wrong->snap right 1; size gate refuses box 0, refuses snapped 0; re-centre reader would look 0
+read right, all (n 1342): step from box centre right 1137; from snapped centre right 1150; box right->snap wrong 12; box wrong->snap right 25; size gate refuses box 0, refuses snapped 0; re-centre reader would look 0
+read right, seeded 150 (n 150): step from box centre right 130; from snapped centre right 134; box right->snap wrong 2; box wrong->snap right 6; size gate refuses box 0, refuses snapped 0; re-centre reader would look 0
+lost one by one: id, class, truth step, reader step, box-centre step right?, snapped right?, size gate box/snap
+  L-bra-p1-0-0-4-1.5-B5        noteheadBlackInSpace t -3 reader -3.1446540880503147 box True snap True gate False/False
+  L-bra-p1-0-0-4-2-C6          noteheadBlackOnLine  t -4 reader -4.050314465408805 box True snap True gate False/False
+  L-bra-p1-0-0-4-2.5-Eb5       noteheadBlackInSpace t +1 reader 1.0062893081761006 box True snap True gate False/False
+  L-bra-p1-0-1-1-0-B4          noteheadBlackOnLine  t +4 reader 3.9529411764705884 box True snap True gate False/False
+  L-bra-p1-0-10-4-1-F4         noteheadBlackInSpace t +7 reader 7.127725856697819 box True snap True gate False/False
+  L-bra-p1-0-6-0-2.5-C4        noteheadBlackOnLine  t +10 reader 9.945945945945946 box True snap True gate False/False
+  L-bra-p1-0-8-0-3-C3          noteheadBlackInSpace t +5 reader 5.048128342245989 box True snap True gate False/False
+  L-lit-p2-0-10-2-0-C4         noteheadBlackOnLine  t -2 reader -2.22 box True snap True gate False/False
+  L-lit-p2-0-2-1-0.5-C#4       noteheadBlackOnLine  t +10 reader 10.68 box False snap False gate False/False
+  L-lit-p2-0-8-3-0-C5          noteheadBlackInSpace t +3 reader 4.32 box False snap False gate False/False
+  L-lit-p2-0-9-1-1.5-D4        noteheadBlackInSpace t +3 reader 3.3 box False snap False gate False/False
+  L-lit-p2-1-0-10-0-C6         noteheadHalfOnLine   t -5 reader -6.04 box False snap False gate False/False
+  L-lit-p2-1-1-14-0-F5         noteheadHalfOnLine   t +0 reader 0.14 box True snap True gate False/False
+  L-lit-p2-1-3-14-0-D3         noteheadHalfInSpace  t +4 reader 4.9 box False snap False gate False/False
+  L-lit-p2-1-4-14-0-D5         noteheadBlackInSpace t +2 reader 2.029 box True snap True gate False/False
+  L-lit-p2-1-7-1-0-Bb4         noteheadBlackOnLine  t +4 reader 3.9 box True snap True gate False/False
+  L-lit-p2-1-9-14-0-D3         noteheadHalfOnLine   t +10 reader 10.18 box False snap False gate False/False
+  L-lit-p2-1-9-4-1.5-B3        noteheadBlackInSpace t +5 reader 4.98 box True snap True gate False/False
+  L-lit-p3-0-1-0-0-G5          noteheadHalfInSpace  t -1 reader 0.3 box False snap False gate False/False
+  L-lit-p3-0-2-4-0-F5          noteheadBlackInSpace t +0 reader -0.9 box False snap True gate False/False
+  L-lit-p3-0-4-10-1-G5         noteheadBlackInSpace t -1 reader -1.08 box True snap True gate False/False
+  L-lit-p3-0-7-3-0-C4          noteheadBlackOnLine  t +10 reader 10.04 box True snap True gate False/False
+  L-lit-p3-0-9-0-0-F3          noteheadHalfOnLine   t +8 reader 8.0 box False snap False gate False/False
+  L-lit-p3-1-2-2-0-G3          noteheadHalfInSpace  t +1 reader 0.16 box True snap True gate False/False

@@ -1,0 +1,106 @@
+r2_sheetA.png = his sheet 3, the same twelve marks, same numbers; r2_sheetB.png = sheet 3's group, the three he was not shown (13-15), and his sheet 1 tiles 1, 2, 9 (S1-1, S1-2, S1-9).
+Colours: green = the reader's box the file wrote; orange = a detector box refused or dropped; blue = a rescue reader's box not written (stem-end head, low-confidence look, empty-bar rest search); red tick above the staff = the lost mark. Every box is drawn at its recorded size and place.
+
+1     brahms p1 Timpani bar 8 beat 3: truth C3 value 0.5 | ledger L-bra-p1-0-8-0-3-C3
+        green   glyph/1/0/8/0/11         noteheadBlackInSpace    987..1026 x 2544..2577  written
+        green   glyph/1/0/8/0/3          noteheadBlackInSpace   1114..1153 x 2546..2576  written
+        orange  glyph/1/0/8/0/22         restQuarter            1146..1159 x 2480..2556  refused: rest_stroke_into_a_head
+        green   glyph/1/0/8/0/6          noteheadBlackInSpace   1217..1258 x 2545..2576  written
+        green   glyph/1/0/8/0/17         noteheadBlackInSpace   1315..1353 x 2544..2577  written
+        green   glyph/1/0/8/0/14         noteheadBlackInSpace   1409..1449 x 2546..2577  written
+        green   glyph/1/0/8/0/9          noteheadBlackInSpace   1476..1513 x 2547..2578  written
+        orange  glyph/1/0/8/0/13         noteheadBlackInSpace   1570..1608 x 2546..2578  not written
+        green   glyph/1/0/8/0/32         noteheadBlackInSpace   1659..1699 x 2546..2579  written
+        green   glyph/1/0/8/0/15         noteheadBlackInSpace   1733..1774 x 2545..2577  written
+2     brahms p1 Violin bar 12 beat 1: truth F4 value 0.5 | ledger L-bra-p1-0-10-4-1-F4
+        orange  glyph/1/0/10/4/29        noteheadBlackInSpace   3582..3589 x 2906..2924  refused: claimed_by:barline
+        orange  glyph/1/0/10/4/39        noteheadBlackOnLine    3582..3590 x 2877..2893  refused: claimed_by:barline
+        green   glyph/1/0/10/4/10        noteheadBlackInSpace   3639..3678 x 3042..3072  written
+        green   glyph/1/0/10/4/8         noteheadBlackInSpace   3715..3752 x 3015..3045  written
+        orange  glyph/1/0/10/4/21        rest8th                3845..3867 x 2851..2881  refused: rest_clipped_by_crop
+        orange  glyph/1/0/10/4/11        noteheadBlackInSpace   3846..3884 x 3044..3074  not written
+        orange  glyph/1/0/10/4/34        restQuarter            3878..3899 x 2963..3055  refused: rest_stroke_into_a_head
+        orange  glyph/1/0/10/4/35        restQuarter            3878..3891 x 2963..3062  refused: rest_is_a_duplicate_box
+        orange  glyph/1/0/10/4/38        restQuarter            3878..3910 x 2963..3051  refused: rest_is_a_duplicate_box
+        green   glyph/1/0/10/4/18        noteheadBlackInSpace   3965..4007 x 3044..3073  written
+        green   glyph/1/0/10/4/6         noteheadBlackOnLine    4116..4153 x 3055..3088  written
+        green   glyph/1/0/10/4/12        noteheadBlackOnLine    4186..4223 x 3083..3115  written
+3     litolff p2 Violin I bar 27 beat 0: truth F4 value 2 | ledger L-lit-p2-0-7-10-0-F4
+        orange  glyph/2/0/7/10/3         noteheadBlackOnLine    1654..1703 x 1476..1521  not written
+4     litolff p2 Violin II bar 20 beat 0: truth C5 value 1 | ledger L-lit-p2-0-8-3-0-C5
+        green   glyph/2/0/8/3/0          noteheadBlackOnLine     901.. 928 x 1673..1695  written
+        green   glyph/2/0/8/3/3          noteheadBlackInSpace    904.. 926 x 1637..1663  written
+        orange  glyph/2/0/8/3/4          noteheadBlackInSpace    904.. 927 x 1567..1678  not written
+        green   glyph/2/0/8/3/6          restQuarter             939.. 957 x 1589..1639  written
+5     litolff p2 Horns bar 48 beat 0: truth D5 value 2 | ledger L-lit-p2-1-4-14-0-D5
+        orange  glyph/2/1/4/14/6         noteheadBlackInSpace   2458..2480 x 2717..2731  not written
+        green   glyph/2/1/4/14/8         noteheadHalfInSpace    2481..2507 x 2706..2727  written
+        orange  glyph/2/1/4/14/9         noteheadBlackInSpace   2486..2507 x 2710..2728  not written
+6     litolff p2 Trumpets bar 46 beat 0: truth rest (whole bar) | ledger L-lit-p2-1-5-12-0-rest
+        blue    cell/2/1/5/12            empty_bar_rest_search  2256..2278 x 2841..2853  empty_bar_rest_search, not written
+        orange  glyph/2/1/5/12/2         noteheadBlackOnLine    2260..2324 x 2763..2773  given to staff/2/1/4, but left unread (wide_box_unread)
+7     litolff p2 Violin II bar 35 beat 1.5: truth F4 value 0.5 | ledger L-lit-p2-1-8-1-1.5-F4
+        green   glyph/2/1/8/1/1          noteheadBlackInSpace    649.. 671 x 3300..3320  written
+        orange  glyph/2/1/8/1/4          noteheadBlackInSpace    649.. 735 x 3193..3199  refused: claimed_by:beam
+        green   glyph/2/1/8/1/2          noteheadBlackInSpace    675.. 695 x 3285..3305  written
+        green   glyph/2/1/8/1/0          noteheadBlackInSpace    703.. 725 x 3286..3303  written
+8     litolff p2 Viola bar 38 beat 1.5: truth B3 value 0.5 | ledger L-lit-p2-1-9-4-1.5-B3
+        green   glyph/2/1/9/4/4          noteheadBlackInSpace   1046..1070 x 3401..3421  written
+        green   glyph/2/1/9/4/1          noteheadBlackInSpace   1074..1096 x 3401..3420  written
+        green   glyph/2/1/9/4/5          noteheadBlackInSpace   1103..1125 x 3403..3421  written
+        orange  glyph/2/1/9/4/8          noteheadBlackInSpace   1146..1169 x 3433..3453  not written
+9     litolff p3 Horns bar 50 beat 0: truth D5 value 2 | ledger L-lit-p3-0-4-1-0-D5
+        green   glyph/3/0/4/1/4          noteheadHalfInSpace     669.. 692 x 1020..1038  written
+10    litolff p3 Horns bar 59 beat 1: truth G5 value 0.5 | ledger L-lit-p3-0-4-10-1-G5
+        green   glyph/3/0/4/10/2         noteheadBlackInSpace   2037..2058 x 1004..1023  written
+        orange  glyph/3/0/4/10/4         noteheadBlackInSpace   2065..2085 x 1002..1022  not written
+        green   glyph/3/0/4/10/1         noteheadBlackInSpace   2097..2119 x 1003..1022  written
+11    litolff p3 Viola bar 49 beat 0: truth F3 value 2 | ledger L-lit-p3-0-9-0-0-F3
+        orange  glyph/3/0/9/0/5          noteheadBlackOnLine     386.. 415 x 1829..1863  refused: claimed_by:clef
+        orange  glyph/3/0/9/0/4          noteheadBlackOnLine     388.. 415 x 1828..1851  refused: claimed_by:clef
+        green   glyph/3/0/9/0/8          noteheadHalfInSpace     526.. 552 x 1870..1896  written
+        blue    glyph/3/0/9/0/9          noteheadHalfOnLine      527.. 549 x 1862..1878  rescue reader yolo_rescue_stem_head, not written
+        orange  glyph/3/0/9/0/3          noteheadBlackOnLine     538.. 565 x 1819..1832  refused: claimed_by:page_claim
+12    litolff p3 Bassoons bar 82 beat 0: truth Ab3 value 2 | ledger L-lit-p3-1-2-17-0-Ab3
+        green   glyph/3/1/2/17/6         noteheadWholeInSpace   2495..2524 x 2605..2621  written
+        blue    glyph/3/1/2/17/5         noteheadHalfInSpace    2497..2523 x 2605..2631  rescue reader yolo_rescue_lowconf, not written
+13    litolff p2 Flutes bar 44 beat 0: truth C6 value 2 | ledger L-lit-p2-1-0-10-0-C6
+        blue    glyph/2/1/0/10/8         noteheadHalfOnLine     1954..1980 x 2100..2126  rescue reader yolo_rescue_stem_head, not written
+        blue    glyph/2/1/0/10/9         noteheadHalfOnLine     1955..1980 x 2080..2109  rescue reader yolo_rescue_stem_head, not written
+14    litolff p2 Violin I bar 35 beat 0: truth Bb4 value 0.5 | ledger L-lit-p2-1-7-1-0-Bb4
+        orange  glyph/2/1/7/1/3          noteheadBlackOnLine     649.. 670 x 3134..3155  not written
+        green   glyph/2/1/7/1/2          noteheadBlackOnLine     671.. 694 x 3134..3156  written
+        green   glyph/2/1/7/1/1          noteheadBlackOnLine     697.. 719 x 3135..3158  written
+        green   glyph/2/1/7/1/0          noteheadBlackOnLine     726.. 750 x 3120..3141  written
+15    litolff p3 Clarinets bar 55 beat 0: truth Ab4 value 2 | ledger L-lit-p3-0-2-6-0-Ab4
+        green   glyph/3/0/2/6/2          noteheadHalfInSpace    1538..1562 x  716.. 736  written
+        orange  glyph/3/0/2/6/3          noteheadHalfInSpace    1538..1560 x  713.. 732  refused: notehead_is_a_duplicate_box
+S1-1  litolff p2 Clarinets bar 18 beat 0.5: truth C#4 value 0.5 | ledger L-lit-p2-0-2-1-0.5-C#4
+        orange  glyph/2/0/2/1/16         noteheadBlackOnLine     634.. 657 x  693.. 725  refused: claimed_by:rest
+        orange  glyph/2/0/2/1/13         noteheadBlackInSpace    650.. 669 x  756.. 796  refused: on_a_dynamic_letter
+        orange  glyph/2/0/2/1/12         noteheadBlackInSpace    650.. 669 x  768.. 795  refused: on_a_dynamic_letter
+        orange  glyph/2/0/2/1/11         noteheadBlackOnLine     652.. 678 x  743.. 774  not written
+        green   glyph/2/0/2/1/10         noteheadBlackInSpace    654.. 679 x  753.. 779  written
+        orange  glyph/2/0/2/1/14         rest8th                 683.. 717 x  771.. 792  refused: claimed_by:page_claim
+        green   glyph/2/0/2/1/3          noteheadBlackInSpace    705.. 731 x  742.. 763  written
+        green   glyph/2/0/2/1/7          noteheadBlackOnLine     705.. 730 x  726.. 746  written
+        orange  glyph/2/0/2/1/5          noteheadBlackInSpace    733.. 773 x  702.. 723  refused: notehead_is_a_duplicate_box
+        green   glyph/2/0/2/1/1          noteheadBlackOnLine     733.. 756 x  726.. 748  written
+        green   glyph/2/0/2/1/15         noteheadBlackInSpace    733.. 761 x  703.. 723  written
+        blue    glyph/2/0/2/1/17         noteheadBlackOnLine     740.. 755 x  670.. 681  rescue reader yolo_rescue_stem_head, not written
+S1-2  litolff p2 Horns bar 32 beat 0.5: truth E5 value 0.5 | ledger L-lit-p2-0-4-15-0.5-E5
+        green   glyph/2/0/4/15/4         rest8th                2355..2386 x 1025..1055  written
+        orange  glyph/2/0/4/15/6         restWhole              2393..2417 x 1005..1023  refused: rest_is_a_duplicate_box
+        orange  glyph/2/0/4/15/5         restWhole              2393..2430 x 1005..1023  refused: rest_has_a_stem
+        green   glyph/2/0/4/15/0         noteheadBlackOnLine    2394..2416 x 1059..1080  written
+        green   glyph/2/0/4/15/3         noteheadBlackOnLine    2419..2440 x 1059..1081  written
+        green   glyph/2/0/4/15/9         noteheadBlackInSpace   2420..2437 x 1005..1021  written
+        green   glyph/2/0/4/15/2         noteheadBlackOnLine    2445..2467 x 1058..1081  written
+        green   glyph/2/0/4/15/8         noteheadBlackInSpace   2448..2465 x 1005..1021  written
+S1-9  litolff p2 Viola bar 48 beat 0: truth D3 value 2 | ledger L-lit-p2-1-9-14-0-D3
+        green   glyph/2/1/9/14/8         noteheadHalfInSpace    2475..2504 x 3465..3485  written
+        orange  glyph/2/1/9/14/9         noteheadBlackInSpace   2475..2503 x 3465..3485  not written
+        orange  glyph/2/1/9/14/2         noteheadBlackInSpace   2476..2504 x 3481..3500  refused: tremolo_slash_crosses_stem
+        blue    glyph/2/1/9/14/11        noteheadHalfOnLine     2477..2502 x 3487..3508  rescue reader yolo_rescue_stem_head, not written
+        orange  glyph/2/1/9/14/3         noteheadBlackInSpace   2481..2503 x 3429..3451  refused: claimed_by:page_claim
+        orange  glyph/2/1/9/14/5         noteheadBlackOnLine    2496..2510 x 3423..3444  refused: claimed_by:page_claim

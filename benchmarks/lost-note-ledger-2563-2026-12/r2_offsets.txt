@@ -1,0 +1,37 @@
+notes with a box: lost 25, read right 1342
+  box centre off the ink > 0.25 sp across      | lit lost 3/18=17% read 116/834=14% | bra lost 0/7=0% read 3/508=1% | bot lost 3/25=12% read 119/1342=9%
+  box centre off the ink > 0.25 sp up/down     | lit lost 0/18=0% read 0/834=0% | bra lost 0/7=0% read 0/508=0% | bot lost 0/25=0% read 0/1342=0%
+  box centre off the ink > 0.5 sp either way   | lit lost 1/18=6% read 29/834=3% | bra lost 0/7=0% read 2/508=0% | bot lost 1/25=4% read 31/1342=2%
+  box taller than 1.5 sp (one head = 1)        | lit lost 6/18=33% read 63/834=8% | bra lost 0/7=0% read 0/508=0% | bot lost 6/25=24% read 63/1342=5%
+  box wider than 1.8 sp                        | lit lost 2/18=11% read 19/834=2% | bra lost 0/7=0% read 0/508=0% | bot lost 2/25=8% read 19/1342=1%
+  box shorter than 0.8 sp                      | lit lost 1/18=6% read 0/834=0% | bra lost 0/7=0% read 0/508=0% | bot lost 1/25=4% read 0/1342=0%
+  any of the above                             | lit lost 9/18=50% read 182/834=22% | bra lost 0/7=0% read 3/508=1% | bot lost 9/25=36% read 185/1342=14%
+  detector confidence < 0.5                    | lit lost 11/18=61% read 278/834=33% | bra lost 1/7=14% read 21/508=4% | bot lost 12/25=48% read 299/1342=22%
+  lost: median |dx| 0.04 |dy| 0.03 sp; box h 1.31 w 1.44 sp; ink h 1.29 w 1.39 sp
+  read: median |dx| 0.03 |dy| 0.03 sp; box h 1.24 w 1.45 sp; ink h 1.27 w 1.39 sp
+  lost, one by one (id, class, conf, dx, dy, box h x w):
+    L-bra-p1-0-0-4-1.5-B5        noteheadBlackInSpace   0.47  dx -0.05 dy -0.05  1.31 x 1.39
+    L-bra-p1-0-0-4-2-C6          noteheadBlackOnLine    0.78  dx -0.05 dy +0.03  1.19 x 1.38
+    L-bra-p1-0-0-4-2.5-Eb5       noteheadBlackInSpace   0.78  dx -0.01 dy -0.01  1.10 x 1.45
+    L-bra-p1-0-1-1-0-B4          noteheadBlackOnLine    0.65  dx +0.01 dy -0.00  1.24 x 1.51
+    L-bra-p1-0-10-4-1-F4         noteheadBlackInSpace   0.81  dx -0.04 dy +0.02  1.09 x 1.38
+    L-bra-p1-0-6-0-2.5-C4        noteheadBlackOnLine    0.63  dx +0.01 dy -0.12  1.15 x 1.64
+    L-bra-p1-0-8-0-3-C3          noteheadBlackInSpace   0.72  dx -0.01 dy -0.01  1.17 x 1.39
+    L-lit-p2-0-10-2-0-C4         noteheadBlackOnLine    0.84  dx -0.01 dy +0.02  1.36 x 1.75
+    L-lit-p2-0-2-1-0.5-C#4       noteheadBlackOnLine    0.37  dx -0.11 dy +0.01  1.95 x 1.61
+    L-lit-p2-0-7-10-0-F4         noteheadBlackOnLine    0.26  dx +0.01 dy +0.16  2.81 x 3.03
+    L-lit-p2-0-8-3-0-C5          noteheadBlackInSpace   0.29  dx -0.04 dy +0.21  6.96 x 1.43
+    L-lit-p2-0-9-1-1.5-D4        noteheadBlackInSpace   0.59  dx +0.07 dy +0.00  1.20 x 1.77
+    L-lit-p2-1-0-10-0-C6         noteheadHalfOnLine     0.05  dx +0.19 dy -0.01  1.84 x 1.58
+    L-lit-p2-1-1-14-0-F5         noteheadHalfOnLine     0.05  dx +0.18 dy +0.00  1.38 x 1.56
+    L-lit-p2-1-3-14-0-D3         noteheadHalfInSpace    0.16  dx -0.46 dy +0.03  3.03 x 2.72
+    L-lit-p2-1-4-14-0-D5         noteheadBlackInSpace   0.47  dx +0.55 dy -0.10  0.91 x 1.37
+    L-lit-p2-1-7-1-0-Bb4         noteheadBlackOnLine    0.74  dx +0.10 dy -0.04  1.32 x 1.33
+    L-lit-p2-1-9-14-0-D3         noteheadHalfOnLine     0.05  dx +0.02 dy +0.03  1.31 x 1.56
+    L-lit-p2-1-9-4-1.5-B3        noteheadBlackInSpace   0.62  dx -0.01 dy -0.02  1.26 x 1.44
+    L-lit-p3-0-1-0-0-G5          noteheadHalfInSpace    0.11  dx -0.37 dy +0.00  1.46 x 1.40
+    L-lit-p3-0-2-4-0-F5          noteheadBlackInSpace   0.52  dx -0.04 dy -0.20  0.78 x 1.18
+    L-lit-p3-0-4-10-1-G5         noteheadBlackInSpace   0.84  dx +0.02 dy -0.06  1.25 x 1.25
+    L-lit-p3-0-7-3-0-C4          noteheadBlackOnLine    0.81  dx +0.04 dy +0.02  1.35 x 1.54
+    L-lit-p3-0-9-0-0-F3          noteheadHalfOnLine     0.19  dx -0.19 dy -0.04  0.99 x 1.42
+    L-lit-p3-1-2-2-0-G3          noteheadHalfInSpace    0.40  dx +0.13 dy +0.03  2.04 x 1.41
