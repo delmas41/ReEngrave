@@ -1,0 +1,2257 @@
+[
+{
+"plate": "litolff",
+"subject": "glyph/11/0/2/4/5",
+"cls": "restWhole",
+"role": "tie_ink",
+"note": "SEAN 2026-12-15 tile 1: 'a part of a tie where it coincides with a staff line'",
+"glyph_strokes": {
+"value": [
+21
+],
+"shares": [
+0.778
+],
+"page_ink": [
+[
+858,
+174,
+0,
+1012.0,
+724.0,
+1034.0,
+732.0
+],
+[
+-1,
+24,
+1
+]
+]
+},
+"block": {
+"ordinal": 858,
+"bbox_page_px": [
+1012.0,
+724.0,
+1034.0,
+732.0
+],
+"ends": [
+1012,
+724,
+1033,
+731
+],
+"end_steps_from_top": [
+-0.6,
+0.22
+],
+"staff_space_local_px": 15.88,
+"staff": [
+0,
+2
+],
+"thickness_spaces": 0.508,
+"angle_deg": -0.7,
+"fill": 0.989,
+"touches": [],
+"kind": "horizontal"
+},
+"arc_boxes": [
+"glyph/11/0/2/4/4"
+],
+"arc_pieces": [
+{
+"ordinal": 803,
+"bbox_page_px": [
+976.0,
+728.0,
+991.0,
+748.0
+],
+"ends": [
+976,
+747,
+990,
+728
+],
+"end_steps_from_top": [
+2.21,
+-0.15
+],
+"staff_space_local_px": 15.84,
+"staff": [
+0,
+2
+],
+"thickness_spaces": 0.292,
+"angle_deg": 50.2,
+"fill": 0.397,
+"touches": [],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "litolff",
+"subject": "glyph/5/0/4/13/3",
+"cls": "restWhole",
+"role": "tie_ink",
+"note": "OURS (my look at the print): the lowest curve of a tie resting on the bottom line",
+"glyph_strokes": {
+"value": [],
+"shares": [],
+"page_ink": [
+[
+2703,
+128,
+0,
+2174.0,
+1250.0,
+2242.0,
+1269.0
+]
+]
+},
+"block": {
+"ordinal": 2703,
+"bbox_page_px": [
+2174.0,
+1250.0,
+2242.0,
+1269.0
+],
+"ends": [
+2174,
+1250,
+2241,
+1257
+],
+"end_steps_from_top": [
+3.79,
+4.7
+],
+"staff_space_local_px": 15.65,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.762,
+"angle_deg": -0.4,
+"fill": 0.562,
+"touches": [],
+"kind": "horizontal"
+},
+"arc_boxes": [
+"glyph/5/0/4/13/4"
+],
+"arc_pieces": [
+{
+"ordinal": 2554,
+"bbox_page_px": [
+2124.0,
+1219.0,
+2130.0,
+1287.0
+],
+"ends": [
+2124,
+1219,
+2129,
+1286
+],
+"end_steps_from_top": [
+-0.16,
+8.36
+],
+"staff_space_local_px": 15.74,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.317,
+"angle_deg": -89.4,
+"fill": 0.88,
+"touches": [
+[
+2563,
+2.29
+],
+[
+2585,
+0.32
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 2628,
+"bbox_page_px": [
+2143.0,
+1179.0,
+2149.0,
+1245.0
+],
+"ends": [
+2146,
+1244,
+2147,
+1179
+],
+"end_steps_from_top": [
+3.03,
+-5.25
+],
+"staff_space_local_px": 15.71,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.254,
+"angle_deg": 88.2,
+"fill": 0.705,
+"touches": [
+[
+2563,
+4.0
+],
+[
+2598,
+0.89
+],
+[
+2635,
+0.25
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 2808,
+"bbox_page_px": [
+2254.0,
+1233.0,
+2264.0,
+1255.0
+],
+"ends": [
+2254,
+1254,
+2263,
+1233
+],
+"end_steps_from_top": [
+4.31,
+1.63
+],
+"staff_space_local_px": 15.68,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.255,
+"angle_deg": 63.0,
+"fill": 0.368,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 2598,
+"bbox_page_px": [
+2135.0,
+1226.0,
+2142.0,
+1240.0
+],
+"ends": [
+2135,
+1238,
+2141,
+1226
+],
+"end_steps_from_top": [
+2.27,
+0.74
+],
+"staff_space_local_px": 15.73,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.437,
+"angle_deg": 79.7,
+"fill": 0.786,
+"touches": [
+[
+2628,
+0.89
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 2635,
+"bbox_page_px": [
+2148.0,
+1241.0,
+2159.0,
+1255.0
+],
+"ends": [
+2148,
+1241,
+2158,
+1254
+],
+"end_steps_from_top": [
+2.65,
+4.3
+],
+"staff_space_local_px": 15.69,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.298,
+"angle_deg": -51.4,
+"fill": 0.468,
+"touches": [
+[
+2628,
+0.25
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 2585,
+"bbox_page_px": [
+2131.0,
+1224.0,
+2137.0,
+1229.0
+],
+"ends": [
+2131,
+1228,
+2136,
+1224
+],
+"end_steps_from_top": [
+0.99,
+0.49
+],
+"staff_space_local_px": 15.73,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.188,
+"angle_deg": 32.3,
+"fill": 0.633,
+"touches": [
+[
+2554,
+0.32
+],
+[
+2563,
+0.38
+]
+],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "litolff",
+"subject": "glyph/5/1/0/6/6",
+"cls": "restWhole",
+"role": "tie_ink",
+"note": "OURS (my look at the print): the lowest curve of a tie resting on the bottom line",
+"glyph_strokes": {
+"value": [
+24
+],
+"shares": [
+0.682
+],
+"page_ink": [
+[
+1771,
+447,
+0,
+1470.0,
+2379.0,
+1549.0,
+2393.0
+]
+]
+},
+"block": {
+"ordinal": 1771,
+"bbox_page_px": [
+1470.0,
+2379.0,
+1549.0,
+2393.0
+],
+"ends": [
+1470,
+2380,
+1548,
+2379
+],
+"end_steps_from_top": [
+6.75,
+6.66
+],
+"staff_space_local_px": 15.37,
+"staff": [
+1,
+0
+],
+"thickness_spaces": 0.698,
+"angle_deg": 1.0,
+"fill": 0.588,
+"touches": [
+[
+1768,
+0.51
+],
+[
+1879,
+0.7
+]
+],
+"kind": "horizontal"
+},
+"arc_boxes": [
+"glyph/5/1/0/6/3"
+],
+"arc_pieces": [
+{
+"ordinal": 1750,
+"bbox_page_px": [
+1443.0,
+2357.0,
+1457.0,
+2377.0
+],
+"ends": [
+1443,
+2357,
+1456,
+2376
+],
+"end_steps_from_top": [
+3.74,
+6.2
+],
+"staff_space_local_px": 15.62,
+"staff": [
+1,
+0
+],
+"thickness_spaces": 0.258,
+"angle_deg": -54.3,
+"fill": 0.361,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 1879,
+"bbox_page_px": [
+1537.0,
+2373.0,
+1548.0,
+2378.0
+],
+"ends": [
+1537,
+2373,
+1547,
+2373
+],
+"end_steps_from_top": [
+5.93,
+5.89
+],
+"staff_space_local_px": 15.42,
+"staff": [
+1,
+0
+],
+"thickness_spaces": 0.317,
+"angle_deg": -0.0,
+"fill": 1.0,
+"touches": [
+[
+1771,
+0.7
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 1768,
+"bbox_page_px": [
+1469.0,
+2373.0,
+1477.0,
+2379.0
+],
+"ends": [
+1469,
+2373,
+1476,
+2373
+],
+"end_steps_from_top": [
+5.84,
+5.86
+],
+"staff_space_local_px": 15.54,
+"staff": [
+1,
+0
+],
+"thickness_spaces": 0.381,
+"angle_deg": -0.0,
+"fill": 1.0,
+"touches": [
+[
+1771,
+0.51
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 1885,
+"bbox_page_px": [
+1558.0,
+2369.0,
+1561.0,
+2378.0
+],
+"ends": [
+1559,
+2377,
+1560,
+2369
+],
+"end_steps_from_top": [
+6.35,
+5.32
+],
+"staff_space_local_px": 15.59,
+"staff": [
+1,
+0
+],
+"thickness_spaces": 0.19,
+"angle_deg": 89.8,
+"fill": 0.889,
+"touches": [],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "litolff",
+"subject": "glyph/15/1/7/0/8",
+"cls": "restWhole",
+"role": "rest_stays",
+"note": "OURS (my look): a whole rest hanging from the second line; an arc box covers its block",
+"glyph_strokes": {
+"value": [
+12
+],
+"shares": [
+0.876
+],
+"page_ink": [
+[
+477,
+260,
+0,
+564.0,
+3170.0,
+587.0,
+3182.0
+]
+]
+},
+"block": {
+"ordinal": 477,
+"bbox_page_px": [
+564.0,
+3170.0,
+587.0,
+3182.0
+],
+"ends": [
+564,
+3170,
+586,
+3177
+],
+"end_steps_from_top": [
+1.71,
+2.6
+],
+"staff_space_local_px": 15.75,
+"staff": [
+1,
+7
+],
+"thickness_spaces": 0.762,
+"angle_deg": -0.1,
+"fill": 0.942,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [
+"glyph/15/1/7/0/6"
+],
+"arc_pieces": [
+{
+"ordinal": 162,
+"bbox_page_px": [
+387.0,
+3135.0,
+434.0,
+3246.0
+],
+"ends": [
+397,
+3245,
+420,
+3135
+],
+"end_steps_from_top": [
+11.24,
+-2.75
+],
+"staff_space_local_px": 15.73,
+"staff": [
+1,
+7
+],
+"thickness_spaces": 0.907,
+"angle_deg": 80.1,
+"fill": 0.334,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 285,
+"bbox_page_px": [
+458.0,
+3138.0,
+474.0,
+3178.0
+],
+"ends": [
+458,
+3138,
+471,
+3174
+],
+"end_steps_from_top": [
+-2.39,
+2.21
+],
+"staff_space_local_px": 15.7,
+"staff": [
+1,
+7
+],
+"thickness_spaces": 0.366,
+"angle_deg": -74.1,
+"fill": 0.436,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 241,
+"bbox_page_px": [
+442.0,
+3156.0,
+445.0,
+3180.0
+],
+"ends": [
+442,
+3156,
+442,
+3179
+],
+"end_steps_from_top": [
+-0.1,
+2.83
+],
+"staff_space_local_px": 15.68,
+"staff": [
+1,
+7
+],
+"thickness_spaces": 0.19,
+"angle_deg": 90.0,
+"fill": 1.0,
+"touches": [
+[
+249,
+0.19
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 315,
+"bbox_page_px": [
+478.0,
+3169.0,
+483.0,
+3210.0
+],
+"ends": [
+478,
+3169,
+482,
+3209
+],
+"end_steps_from_top": [
+1.58,
+6.66
+],
+"staff_space_local_px": 15.73,
+"staff": [
+1,
+7
+],
+"thickness_spaces": 0.254,
+"angle_deg": -87.8,
+"fill": 0.829,
+"touches": [
+[
+336,
+0.51
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 249,
+"bbox_page_px": [
+443.0,
+3179.0,
+457.0,
+3183.0
+],
+"ends": [
+443,
+3182,
+456,
+3181
+],
+"end_steps_from_top": [
+3.22,
+3.09
+],
+"staff_space_local_px": 15.68,
+"staff": [
+1,
+7
+],
+"thickness_spaces": 0.19,
+"angle_deg": 3.7,
+"fill": 0.768,
+"touches": [
+[
+241,
+0.19
+],
+[
+250,
+0.89
+]
+],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "litolff",
+"subject": "glyph/14/0/6/0/3",
+"cls": "restWhole",
+"role": "rest_stays",
+"note": "OURS (my look): a whole rest hanging from a line; an arc box covers its block",
+"glyph_strokes": {
+"value": [
+8
+],
+"shares": [
+0.761
+],
+"page_ink": [
+[
+436,
+205,
+0,
+567.0,
+1255.0,
+588.0,
+1266.0
+]
+]
+},
+"block": {
+"ordinal": 436,
+"bbox_page_px": [
+567.0,
+1255.0,
+588.0,
+1266.0
+],
+"ends": [
+567,
+1255,
+587,
+1264
+],
+"end_steps_from_top": [
+1.74,
+2.9
+],
+"staff_space_local_px": 15.72,
+"staff": [
+0,
+6
+],
+"thickness_spaces": 0.698,
+"angle_deg": -0.4,
+"fill": 0.978,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [
+"glyph/14/0/6/0/7"
+],
+"arc_pieces": [
+{
+"ordinal": 158,
+"bbox_page_px": [
+376.0,
+1242.0,
+416.0,
+1298.0
+],
+"ends": [
+376,
+1297,
+413,
+1242
+],
+"end_steps_from_top": [
+6.87,
+-0.26
+],
+"staff_space_local_px": 15.28,
+"staff": [
+0,
+6
+],
+"thickness_spaces": 1.12,
+"angle_deg": 78.6,
+"fill": 0.449,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 225,
+"bbox_page_px": [
+419.0,
+1257.0,
+428.0,
+1277.0
+],
+"ends": [
+419,
+1257,
+425,
+1276
+],
+"end_steps_from_top": [
+1.72,
+4.2
+],
+"staff_space_local_px": 15.49,
+"staff": [
+0,
+6
+],
+"thickness_spaces": 0.441,
+"angle_deg": -83.3,
+"fill": 0.689,
+"touches": [],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "litolff",
+"subject": "glyph/4/0/5/7/2",
+"cls": "restWhole",
+"role": "rest_stays_under_slur",
+"note": "OURS (my look): a whole rest with a read slur standing over it (the slur of the staff above)",
+"glyph_strokes": {
+"value": [
+10
+],
+"shares": [
+0.919
+],
+"page_ink": [
+[
+2401,
+229,
+0,
+1499.0,
+1169.0,
+1520.0,
+1181.0
+]
+]
+},
+"block": {
+"ordinal": 2401,
+"bbox_page_px": [
+1499.0,
+1169.0,
+1520.0,
+1181.0
+],
+"ends": [
+1499,
+1170,
+1519,
+1179
+],
+"end_steps_from_top": [
+1.8,
+2.97
+],
+"staff_space_local_px": 15.77,
+"staff": [
+0,
+5
+],
+"thickness_spaces": 0.697,
+"angle_deg": -3.1,
+"fill": 0.909,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "brahms",
+"subject": "glyph/1/1/6/0/2",
+"cls": "restWhole",
+"role": "rest_stays",
+"note": "OURS (my look), Brahms p1 (his bar-truth page): a whole rest; an arc box covers its block",
+"glyph_strokes": {
+"value": [
+8
+],
+"shares": [
+0.917
+],
+"page_ink": [
+[
+1134,
+253,
+0,
+1169.0,
+5531.0,
+1210.0,
+5552.0
+]
+]
+},
+"block": {
+"ordinal": 1134,
+"bbox_page_px": [
+1169.0,
+5531.0,
+1210.0,
+5552.0
+],
+"ends": [
+1169,
+5543,
+1208,
+5533
+],
+"end_steps_from_top": [
+2.56,
+1.82
+],
+"staff_space_local_px": 27.34,
+"staff": [
+1,
+6
+],
+"thickness_spaces": 0.687,
+"angle_deg": 0.0,
+"fill": 0.899,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [
+"glyph/1/1/6/0/5"
+],
+"arc_pieces": [
+{
+"ordinal": 499,
+"bbox_page_px": [
+698.0,
+5421.0,
+765.0,
+5579.0
+],
+"ends": [
+720,
+5577,
+736,
+5421
+],
+"end_steps_from_top": [
+5.05,
+6.87
+],
+"staff_space_local_px": 27.48,
+"staff": [
+1,
+6
+],
+"thickness_spaces": 0.312,
+"angle_deg": 85.7,
+"fill": 0.206,
+"touches": [
+[
+496,
+2.44
+],
+[
+500,
+17.62
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 500,
+"bbox_page_px": [
+698.0,
+5488.0,
+765.0,
+5660.0
+],
+"ends": [
+713,
+5658,
+727,
+5488
+],
+"end_steps_from_top": [
+10.93,
+-1.45
+],
+"staff_space_local_px": 27.48,
+"staff": [
+1,
+6
+],
+"thickness_spaces": 0.656,
+"angle_deg": 89.9,
+"fill": 0.275,
+"touches": [
+[
+499,
+17.62
+]
+],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "brahms",
+"subject": "glyph/7/1/4/4/4",
+"cls": "restWhole",
+"role": "rest_stays_under_slur",
+"note": "OURS (my look): a whole rest with a read slur run standing over it",
+"glyph_strokes": {
+"value": [
+7
+],
+"shares": [
+0.728
+],
+"page_ink": [
+[
+2259,
+211,
+0,
+2764.0,
+5157.0,
+2804.0,
+5179.0
+]
+]
+},
+"block": {
+"ordinal": 2259,
+"bbox_page_px": [
+2764.0,
+5157.0,
+2804.0,
+5179.0
+],
+"ends": [
+2764,
+5159,
+2802,
+5176
+],
+"end_steps_from_top": [
+1.89,
+3.15
+],
+"staff_space_local_px": 27.47,
+"staff": [
+1,
+4
+],
+"thickness_spaces": 0.748,
+"angle_deg": -4.0,
+"fill": 0.9,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "mozart",
+"subject": "glyph/6/0/1/0/14",
+"cls": "restWhole",
+"role": "rest_stays",
+"note": "OURS (my look): a whole rest hanging from a line; an arc box covers its block",
+"glyph_strokes": {
+"value": [
+28
+],
+"shares": [
+0.839
+],
+"page_ink": [
+[
+281,
+195,
+0,
+624.0,
+747.0,
+655.0,
+762.0
+]
+]
+},
+"block": {
+"ordinal": 281,
+"bbox_page_px": [
+624.0,
+747.0,
+655.0,
+762.0
+],
+"ends": [
+624,
+747,
+653,
+759
+],
+"end_steps_from_top": [
+5.78,
+6.88
+],
+"staff_space_local_px": 21.77,
+"staff": [
+0,
+1
+],
+"thickness_spaces": 0.687,
+"angle_deg": -0.1,
+"fill": 0.945,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [
+"glyph/6/0/1/0/21",
+"glyph/6/0/1/0/23"
+],
+"arc_pieces": [
+{
+"ordinal": 81,
+"bbox_page_px": [
+254.0,
+640.0,
+320.0,
+803.0
+],
+"ends": [
+273,
+801,
+294,
+640
+],
+"end_steps_from_top": [
+10.79,
+-4.01
+],
+"staff_space_local_px": 21.7,
+"staff": [
+0,
+1
+],
+"thickness_spaces": 0.999,
+"angle_deg": 87.2,
+"fill": 0.322,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 81,
+"bbox_page_px": [
+254.0,
+640.0,
+320.0,
+803.0
+],
+"ends": [
+273,
+801,
+294,
+640
+],
+"end_steps_from_top": [
+10.79,
+-4.01
+],
+"staff_space_local_px": 21.7,
+"staff": [
+0,
+1
+],
+"thickness_spaces": 0.999,
+"angle_deg": 87.2,
+"fill": 0.322,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 122,
+"bbox_page_px": [
+333.0,
+712.0,
+350.0,
+742.0
+],
+"ends": [
+333,
+740,
+343,
+712
+],
+"end_steps_from_top": [
+5.28,
+2.68
+],
+"staff_space_local_px": 21.73,
+"staff": [
+0,
+1
+],
+"thickness_spaces": 0.487,
+"angle_deg": 76.9,
+"fill": 0.552,
+"touches": [
+[
+114,
+0.44
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 114,
+"bbox_page_px": [
+329.0,
+688.0,
+332.0,
+746.0
+],
+"ends": [
+329,
+688,
+331,
+744
+],
+"end_steps_from_top": [
+0.45,
+5.65
+],
+"staff_space_local_px": 21.73,
+"staff": [
+0,
+1
+],
+"thickness_spaces": 0.125,
+"angle_deg": -90.0,
+"fill": 0.988,
+"touches": [
+[
+122,
+0.44
+]
+],
+"kind": "vertical"
+}
+]
+},
+{
+"plate": "mozart",
+"subject": "glyph/18/0/4/0/2",
+"cls": "restWhole",
+"role": "rest_stays_under_slur",
+"note": "OURS (my look): a whole rest with a read slur run standing over it",
+"glyph_strokes": {
+"value": [
+23
+],
+"shares": [
+0.974
+],
+"page_ink": [
+[
+399,
+230,
+0,
+613.0,
+1341.0,
+645.0,
+1357.0
+]
+]
+},
+"block": {
+"ordinal": 399,
+"bbox_page_px": [
+613.0,
+1341.0,
+645.0,
+1357.0
+],
+"ends": [
+613,
+1352,
+644,
+1342
+],
+"end_steps_from_top": [
+2.66,
+1.79
+],
+"staff_space_local_px": 21.94,
+"staff": [
+0,
+4
+],
+"thickness_spaces": 0.625,
+"angle_deg": 1.8,
+"fill": 0.851,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "mozart",
+"subject": "glyph/6/0/1/0/20",
+"cls": "restHalf",
+"role": "half",
+"note": "SEAN 2026-12-15 tile 2: half rest, 'above the line'",
+"glyph_strokes": {
+"value": [
+8
+],
+"shares": [
+0.955
+],
+"page_ink": [
+[
+188,
+200,
+0,
+422.0,
+695.0,
+453.0,
+707.0
+]
+]
+},
+"block": {
+"ordinal": 188,
+"bbox_page_px": [
+422.0,
+695.0,
+453.0,
+707.0
+],
+"ends": [
+422,
+696,
+452,
+705
+],
+"end_steps_from_top": [
+1.18,
+1.99
+],
+"staff_space_local_px": 21.71,
+"staff": [
+0,
+1
+],
+"thickness_spaces": 0.562,
+"angle_deg": -0.5,
+"fill": 0.966,
+"touches": [],
+"kind": "horizontal"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "mozart",
+"subject": "glyph/17/1/1/4/4",
+"cls": "restHalf",
+"role": "half",
+"note": "SEAN 2026-12-15 tile 3: half rest",
+"glyph_strokes": {
+"value": [
+20
+],
+"shares": [
+0.887
+],
+"page_ink": [
+[
+1192,
+226,
+0,
+2089.0,
+3159.0,
+2120.0,
+3174.0
+]
+]
+},
+"block": {
+"ordinal": 1192,
+"bbox_page_px": [
+2089.0,
+3159.0,
+2120.0,
+3174.0
+],
+"ends": [
+2089,
+3161,
+2119,
+3171
+],
+"end_steps_from_top": [
+1.14,
+2.15
+],
+"staff_space_local_px": 21.56,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.625,
+"angle_deg": -1.4,
+"fill": 0.905,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "mozart",
+"subject": "glyph/3/1/1/7/6",
+"cls": "restHalf",
+"role": "half",
+"note": "SEAN 2026-12-15 tile 4: half rest",
+"glyph_strokes": {
+"value": [
+19
+],
+"shares": [
+0.876
+],
+"page_ink": [
+[
+1780,
+199,
+0,
+3376.0,
+3154.0,
+3406.0,
+3169.0
+]
+]
+},
+"block": {
+"ordinal": 1780,
+"bbox_page_px": [
+3376.0,
+3154.0,
+3406.0,
+3169.0
+],
+"ends": [
+3376,
+3166,
+3404,
+3156
+],
+"end_steps_from_top": [
+0.18,
+-0.68
+],
+"staff_space_local_px": 21.49,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.562,
+"angle_deg": 1.0,
+"fill": 0.839,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "mozart",
+"subject": "glyph/10/1/1/2/8",
+"cls": "restHalf",
+"role": "half",
+"note": "SEAN 2026-12-15 tile 5: half rest",
+"glyph_strokes": {
+"value": [
+7
+],
+"shares": [
+0.864
+],
+"page_ink": [
+[
+794,
+228,
+0,
+1345.0,
+3169.0,
+1377.0,
+3182.0
+]
+]
+},
+"block": {
+"ordinal": 794,
+"bbox_page_px": [
+1345.0,
+3169.0,
+1377.0,
+3182.0
+],
+"ends": [
+1345,
+3181,
+1376,
+3170
+],
+"end_steps_from_top": [
+0.17,
+-0.82
+],
+"staff_space_local_px": 21.67,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.625,
+"angle_deg": 0.5,
+"fill": 0.958,
+"touches": [],
+"kind": "horizontal"
+},
+"arc_boxes": [
+"glyph/10/1/1/2/11"
+],
+"arc_pieces": [
+{
+"ordinal": 968,
+"bbox_page_px": [
+1625.0,
+3187.0,
+1655.0,
+3198.0
+],
+"ends": [
+1625,
+3197,
+1653,
+3187
+],
+"end_steps_from_top": [
+1.55,
+0.67
+],
+"staff_space_local_px": 21.66,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.5,
+"angle_deg": 2.1,
+"fill": 0.955,
+"touches": [
+[
+967,
+0.88
+],
+[
+972,
+0.56
+],
+[
+982,
+0.19
+],
+[
+985,
+2.12
+]
+],
+"kind": "horizontal"
+},
+{
+"ordinal": 990,
+"bbox_page_px": [
+1661.0,
+3165.0,
+1684.0,
+3221.0
+],
+"ends": [
+1661,
+3165,
+1662,
+3220
+],
+"end_steps_from_top": [
+-1.43,
+3.65
+],
+"staff_space_local_px": 21.67,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.155,
+"angle_deg": -81.5,
+"fill": 0.332,
+"touches": [],
+"kind": "blob"
+},
+{
+"ordinal": 1006,
+"bbox_page_px": [
+1690.0,
+3190.0,
+1714.0,
+3216.0
+],
+"ends": [
+1693,
+3213,
+1712,
+3190
+],
+"end_steps_from_top": [
+3.03,
+0.92
+],
+"staff_space_local_px": 21.68,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.804,
+"angle_deg": 49.2,
+"fill": 0.868,
+"touches": [
+[
+1023,
+0.88
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 1023,
+"bbox_page_px": [
+1716.0,
+3136.0,
+1721.0,
+3209.0
+],
+"ends": [
+1716,
+3136,
+1716,
+3208
+],
+"end_steps_from_top": [
+-4.04,
+2.53
+],
+"staff_space_local_px": 21.71,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.187,
+"angle_deg": -90.0,
+"fill": 0.843,
+"touches": [
+[
+986,
+1.56
+],
+[
+1006,
+0.88
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 985,
+"bbox_page_px": [
+1649.0,
+3130.0,
+1654.0,
+3207.0
+],
+"ends": [
+1649,
+3205,
+1653,
+3130
+],
+"end_steps_from_top": [
+2.29,
+-4.66
+],
+"staff_space_local_px": 21.66,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.25,
+"angle_deg": 89.1,
+"fill": 0.868,
+"touches": [
+[
+968,
+2.12
+],
+[
+982,
+0.38
+],
+[
+986,
+2.5
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 972,
+"bbox_page_px": [
+1629.0,
+3178.0,
+1641.0,
+3186.0
+],
+"ends": [
+1629,
+3185,
+1639,
+3185
+],
+"end_steps_from_top": [
+0.43,
+0.43
+],
+"staff_space_local_px": 21.66,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.375,
+"angle_deg": -0.0,
+"fill": 0.87,
+"touches": [
+[
+968,
+0.56
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 906,
+"bbox_page_px": [
+1552.0,
+3150.0,
+1555.0,
+3206.0
+],
+"ends": [
+1552,
+3150,
+1552,
+3205
+],
+"end_steps_from_top": [
+-2.79,
+2.32
+],
+"staff_space_local_px": 21.56,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.125,
+"angle_deg": 90.0,
+"fill": 1.0,
+"touches": [
+[
+891,
+1.38
+],
+[
+892,
+0.62
+],
+[
+896,
+0.75
+],
+[
+908,
+0.62
+],
+[
+909,
+0.44
+]
+],
+"kind": "vertical"
+},
+{
+"ordinal": 909,
+"bbox_page_px": [
+1556.0,
+3175.0,
+1564.0,
+3184.0
+],
+"ends": [
+1556,
+3175,
+1563,
+3183
+],
+"end_steps_from_top": [
+-0.42,
+0.33
+],
+"staff_space_local_px": 21.59,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.264,
+"angle_deg": -32.2,
+"fill": 0.762,
+"touches": [
+[
+896,
+0.38
+],
+[
+906,
+0.44
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 896,
+"bbox_page_px": [
+1545.0,
+3186.0,
+1568.0,
+3189.0
+],
+"ends": [
+1545,
+3186,
+1567,
+3186
+],
+"end_steps_from_top": [
+0.58,
+0.57
+],
+"staff_space_local_px": 21.58,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.125,
+"angle_deg": -0.0,
+"fill": 1.0,
+"touches": [
+[
+892,
+0.38
+],
+[
+906,
+0.75
+],
+[
+909,
+0.38
+]
+],
+"kind": "horizontal"
+},
+{
+"ordinal": 892,
+"bbox_page_px": [
+1543.0,
+3189.0,
+1551.0,
+3204.0
+],
+"ends": [
+1543,
+3189,
+1549,
+3202
+],
+"end_steps_from_top": [
+0.83,
+2.07
+],
+"staff_space_local_px": 21.54,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.183,
+"angle_deg": -77.6,
+"fill": 0.591,
+"touches": [
+[
+896,
+0.38
+],
+[
+906,
+0.62
+]
+],
+"kind": "blob"
+},
+{
+"ordinal": 982,
+"bbox_page_px": [
+1643.0,
+3178.0,
+1647.0,
+3186.0
+],
+"ends": [
+1643,
+3185,
+1646,
+3178
+],
+"end_steps_from_top": [
+0.43,
+-0.19
+],
+"staff_space_local_px": 21.66,
+"staff": [
+1,
+1
+],
+"thickness_spaces": 0.187,
+"angle_deg": 84.2,
+"fill": 0.889,
+"touches": [
+[
+968,
+0.19
+],
+[
+985,
+0.38
+]
+],
+"kind": "blob"
+}
+]
+},
+{
+"plate": "mozart",
+"subject": "glyph/21/0/2/7/7",
+"cls": "restHalf",
+"role": "half",
+"note": "SEAN 2026-12-15 tile 6: half rest",
+"glyph_strokes": {
+"value": [
+1
+],
+"shares": [
+0.726
+],
+"page_ink": [
+[
+2361,
+217,
+0,
+3336.0,
+922.0,
+3366.0,
+937.0
+]
+]
+},
+"block": {
+"ordinal": 2361,
+"bbox_page_px": [
+3336.0,
+922.0,
+3366.0,
+937.0
+],
+"ends": [
+3336,
+935,
+3364,
+923
+],
+"end_steps_from_top": [
+2.15,
+1.0
+],
+"staff_space_local_px": 21.92,
+"staff": [
+0,
+2
+],
+"thickness_spaces": 0.687,
+"angle_deg": 0.4,
+"fill": 0.988,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "mozart",
+"subject": "glyph/7/0/2/5/6",
+"cls": "restWhole",
+"role": "half",
+"note": "SEAN 2026-12-15 tile 7 (detector class restWhole): a half rest; 'If the rectangle is above a line, it's a half. If it's below a line, then it's a whole.'",
+"glyph_strokes": {
+"value": [
+13
+],
+"shares": [
+0.919
+],
+"page_ink": [
+[
+2154,
+242,
+0,
+3174.0,
+980.0,
+3205.0,
+996.0
+]
+]
+},
+"block": {
+"ordinal": 2154,
+"bbox_page_px": [
+3174.0,
+980.0,
+3205.0,
+996.0
+],
+"ends": [
+3174,
+994,
+3204,
+982
+],
+"end_steps_from_top": [
+4.13,
+3.03
+],
+"staff_space_local_px": 21.81,
+"staff": [
+0,
+2
+],
+"thickness_spaces": 0.685,
+"angle_deg": 4.9,
+"fill": 0.877,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [],
+"arc_pieces": []
+},
+{
+"plate": "tchaikovsky",
+"subject": "glyph/136/0/11/7/0",
+"cls": "restWhole",
+"role": "rest_stays",
+"note": "OURS (my look): a whole rest hanging from a line; an arc box covers its block",
+"glyph_strokes": {
+"value": [
+2
+],
+"shares": [
+0.537
+],
+"page_ink": [
+[
+1689,
+124,
+0,
+3358.0,
+3982.0,
+3398.0,
+4007.0
+]
+]
+},
+"block": {
+"ordinal": 1689,
+"bbox_page_px": [
+3358.0,
+3982.0,
+3398.0,
+4007.0
+],
+"ends": [
+3358,
+4004,
+3396,
+3993
+],
+"end_steps_from_top": [
+3.08,
+2.45
+],
+"staff_space_local_px": 33.51,
+"staff": [
+0,
+11
+],
+"thickness_spaces": 0.686,
+"angle_deg": 3.1,
+"fill": 0.882,
+"touches": [],
+"kind": "blob"
+},
+"arc_boxes": [
+"glyph/136/0/11/7/3"
+],
+"arc_pieces": [
+{
+"ordinal": 1752,
+"bbox_page_px": [
+3512.0,
+3972.0,
+3514.0,
+4042.0
+],
+"ends": [
+3512,
+3972,
+3512,
+4039
+],
+"end_steps_from_top": [
+1.15,
+5.16
+],
+"staff_space_local_px": 33.61,
+"staff": [
+0,
+11
+],
+"thickness_spaces": 0.062,
+"angle_deg": 90.0,
+"fill": 1.0,
+"touches": [],
+"kind": "vertical"
+}
+]
+}
+]

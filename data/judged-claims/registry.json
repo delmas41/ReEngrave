@@ -3,7 +3,7 @@
  "counts": {
   "by_kind": {
    "accidental": 31,
-   "arc": 10,
+   "arc": 11,
    "barline": 6,
    "beam": 2,
    "clef": 12,
@@ -11,7 +11,7 @@
    "flag": 2,
    "ledger_line": 2,
    "notehead": 28,
-   "rest": 27,
+   "rest": 33,
    "staff_line": 2,
    "stem": 2,
    "tremolo": 11,
@@ -32,11 +32,12 @@
    "2.288 r3": 12,
    "2.289 r1": 12,
    "2.290 r1": 12,
-   "2.292 r1": 12
+   "2.292 r1": 12,
+   "2.531 r3": 7
   },
-  "mapped": 157,
+  "mapped": 164,
   "no_page_box": 12,
-  "tiles": 164,
+  "tiles": 171,
   "unmapped": 7
  },
  "sources": [
@@ -120,6 +121,15 @@
    "n_tiles": 12,
    "question": "Is the blue ink a rest, and only the rest? Which kind? If not, what is it?",
    "verbatim": "Tile 1, whole rest. Tile 2, whole rest. Tile 3, whole rest. Tile 4, eighth note. Tile 5, stem. Tile 6, whole note. Tile 7, whole note rest. Sorry. Tile 6 is a whole note rest. Tile 7 is a whole note rest. Tile 8 is a whole note rest in the second place. Tile 9 is a whole note rest. Tile 10 is an eighth note in its stem. Tile 11 is a whole note rest. Tile 12 is a whole note rest."
+  },
+  {
+   "box_from": "the answers file itself",
+   "date": "2026-12-15",
+   "file": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "lane": "2.531 r3",
+   "n_tiles": 7,
+   "question": "For each of the seven boxed rests: is it a whole-bar rest or a half rest?",
+   "verbatim": "For the rest tiles, the first tile is a part of a tie where it coincides with a staff line. Tile 2 is a half note rest. It's above the line. Tile 3 is a half note rest. Tile 4 is a half note rest. And 3 and 4 are that way. Actually, and tile 5 is a half note rest. And tile 6 is a half note rest. All of those are because there's multiple voices in those measures, and the lower voice adds up and the top voice adds up separately. Tile 7 is a half rest. Why are these hard to tell apart? If the rectangle is above a line, it's a half. If it's below a line, then it's a whole."
   },
   {
    "box_from": "the answers file itself",
@@ -2391,6 +2401,167 @@
    "whole": true,
    "why_unmapped": null,
    "words": "whole rest"
+  },
+  {
+   "box": [
+    1007.0,
+    725.0,
+    1035.0,
+    732.0
+   ],
+   "extra": {
+    "cls": "restWhole",
+    "glyph": "glyph/11/0/2/4/5"
+   },
+   "id": "2.531 r3 #1",
+   "kind": "arc",
+   "lane": "2.531 r3",
+   "page": 11,
+   "plate": "litolff",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 1,
+   "value": null,
+   "whole": false,
+   "why_unmapped": null,
+   "words": "a part of a tie where it coincides with a staff line"
+  },
+  {
+   "box": [
+    421.0,
+    694.0,
+    452.0,
+    708.0
+   ],
+   "extra": {
+    "cls": "restHalf",
+    "glyph": "glyph/6/0/1/0/20"
+   },
+   "id": "2.531 r3 #2",
+   "kind": "rest:half",
+   "lane": "2.531 r3",
+   "page": 6,
+   "plate": "mozart",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 2,
+   "value": "half",
+   "whole": true,
+   "why_unmapped": null,
+   "words": "a half note rest"
+  },
+  {
+   "box": [
+    2088.0,
+    3159.0,
+    2120.0,
+    3172.0
+   ],
+   "extra": {
+    "cls": "restHalf",
+    "glyph": "glyph/17/1/1/4/4"
+   },
+   "id": "2.531 r3 #3",
+   "kind": "rest:half",
+   "lane": "2.531 r3",
+   "page": 17,
+   "plate": "mozart",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 3,
+   "value": "half",
+   "whole": true,
+   "why_unmapped": null,
+   "words": "a half note rest"
+  },
+  {
+   "box": [
+    3374.0,
+    3154.0,
+    3407.0,
+    3167.0
+   ],
+   "extra": {
+    "cls": "restHalf",
+    "glyph": "glyph/3/1/1/7/6"
+   },
+   "id": "2.531 r3 #4",
+   "kind": "rest:half",
+   "lane": "2.531 r3",
+   "page": 3,
+   "plate": "mozart",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 4,
+   "value": "half",
+   "whole": true,
+   "why_unmapped": null,
+   "words": "a half note rest"
+  },
+  {
+   "box": [
+    1343.0,
+    3167.0,
+    1375.0,
+    3181.0
+   ],
+   "extra": {
+    "cls": "restHalf",
+    "glyph": "glyph/10/1/1/2/8"
+   },
+   "id": "2.531 r3 #5",
+   "kind": "rest:half",
+   "lane": "2.531 r3",
+   "page": 10,
+   "plate": "mozart",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 5,
+   "value": "half",
+   "whole": true,
+   "why_unmapped": null,
+   "words": "a half note rest"
+  },
+  {
+   "box": [
+    3335.0,
+    922.0,
+    3365.0,
+    935.0
+   ],
+   "extra": {
+    "cls": "restHalf",
+    "glyph": "glyph/21/0/2/7/7"
+   },
+   "id": "2.531 r3 #6",
+   "kind": "rest:half",
+   "lane": "2.531 r3",
+   "page": 21,
+   "plate": "mozart",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 6,
+   "value": "half",
+   "whole": true,
+   "why_unmapped": null,
+   "words": "a half note rest"
+  },
+  {
+   "box": [
+    3173.0,
+    981.0,
+    3204.0,
+    995.0
+   ],
+   "extra": {
+    "cls": "restWhole",
+    "glyph": "glyph/7/0/2/5/6"
+   },
+   "id": "2.531 r3 #7",
+   "kind": "rest:half",
+   "lane": "2.531 r3",
+   "page": 7,
+   "plate": "mozart",
+   "source": "benchmarks/rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json",
+   "tile": 7,
+   "value": "half",
+   "whole": true,
+   "why_unmapped": null,
+   "words": "a half note rest"
   },
   {
    "box": [

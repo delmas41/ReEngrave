@@ -4501,6 +4501,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "head_fill_from_ink", "hollow_head_bare_stem", "no_notehead",
              "unknown_head", "rest_class", "unreadable_rest",
              "rest_slot_contradicts_class", "rest_stands_where_no_rest_hangs", "rest_hangs_from_own_line",
+             "rest_sits_on_its_line",     # ROADMAP 2.531 (OMR_REST_LINE_AND_SIDE, ON)
              "owned_by_another_staff", "not_a_note_mark", "refused_as_a_notehead", "wide_box_unread",
              "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all ON by default)
              "stem_readers_disagree",
@@ -5834,6 +5835,14 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
                 HALF_REST_STEP + REST_SLOT_TOLERANCE_HALF, 3),
             "frame": "bottom line 0, one step per half space, up positive"}
 
+    # ROADMAP 2.531 (flag OMR_REST_LINE_AND_SIDE, default ON): the block's own ink against its own staff's lines AT ITS OWN x decides whole
+    # against half; the detector's class is a witness, never the judge. Acts only where today's reading would hold the rest out (the slot) or
+    # where the ink and the class disagree; never from the bar's arithmetic.
+    if str(row.value).lower() in ("restwhole", "resthalf") and rest_line_and_side_enabled():
+        by_side = _rest_by_line_and_side(ev, row, slot, len(dots), used, detail)
+        if by_side is not None:
+            return by_side
+
     # ROADMAP 2.257 (flag OMR_WHOLE_REST_OWN_STAFF, default ON since 2026-11-03): a whole rest HANGS from a staff line -- any of its own staff's
     # five lines, not only the fourth -- and a half rest STANDS on one. The centre-step slot above tests ONE absolute height
     # (the 4th line), so a Litolff whole rest that hangs from another line (alternate bars of one staff, a displaced voice)
@@ -5914,6 +5923,220 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
         value={"beats": total, "written": total, "dots": len(dots),
                "beam_levels": 0, "is_rest": True},
         reason="rest_class", used=tuple(used), detail=detail)
+
+
+#: ROADMAP 2.531. STAGED ADJUDICATE. A WHOLE REST HANGS FROM A LINE, A HALF REST SITS ON ONE: the same block of ink, told apart only by which
+#: line it touches and on which side (page-facts; Sean 2026-11-03 "a whole rest hanging off the bottom of the staff" is still a whole rest).
+#: THE RULE, in Sean's words (2026-12-15, SCOPE general): *"If the rectangle is above a line, it's a half. If it's below a line, then it's a whole."* The side of the
+#: line the rectangle stands on decides it -- never which line, never the detector's class. The edge measurement below is the number beside that sentence: the
+#: block's BOTTOM edge on a line (the block above it) = half, `rest_sits_on_its_line`; its TOP edge on a line (the block below it) = whole, `rest_hangs_from_own_line`.
+#: The OLD reader (`_rest_slot`, `_rest_slot_verdict`) asked instead how high the rectangle's centre stands on the staff against two fixed heights (the 4th and the middle line), staff-wide.
+#: CAUSE (Step 0, benchmarks/rest-line-and-side-2531-2026-12/FINDINGS.md): the slot test reads ONE absolute height on the staff-wide lines, so
+#: a half rest displaced to another line in a two-voice bar (Mozart: it sits on the 4th line or on the top line) is held out, a Litolff whole
+#: rest hanging off the bottom line is held out where the staff tilts, and a half rest on the middle line under a `restWhole` box is written
+#: as a whole rest (the whole band reaches down through the half rest's slot). The page stroke map files each stroke's two ends in steps from
+#: its staff's lines AT THEIR OWN x (`stroke_map.LocalStaff.lines_at`, read on the raw raster), so the block's top and bottom edges are
+#: placed against the lines where the block stands.
+#: NEVER: from the bar's arithmetic; on a block whose edges cannot be told (both on lines, or neither: it abstains here and today's reading
+#: stands, the candidates and the signed margin filed in `detail["line_and_side"]`); on ink another mark's reader owns (a head, beam, word...);
+#: on ink that is not one block of a rest's size; on any class but `restWhole` / `restHalf`.
+REST_LINE_AND_SIDE_ENV = "OMR_REST_LINE_AND_SIDE"
+#: an edge stands ON a line when it is within a quarter space of it (2.257's `WHOLE_REST_HANG_TOL_SP`), in half-space steps
+REST_EDGE_ON_LINE_STEPS = 2.0 * WHOLE_REST_HANG_TOL_SP
+#: the block's main stroke holds at least this share of the box's page ink (Sean's judged rests on the two plates and Mozart: a lone block)
+REST_BLOCK_INK_SHARE_MIN = 0.8
+
+
+def rest_line_and_side_enabled() -> bool:
+    """`OMR_REST_LINE_AND_SIDE` (ROADMAP 2.531), default ON (landed 2026-12-15; deny-list: unset = ON, 0/false/no/off/empty = OFF)."""
+    return os.environ.get(REST_LINE_AND_SIDE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def rest_line_and_side(main: Any) -> Dict[str, Any]:
+    """Which line the block touches and on which side, from ONE page stroke (a `StrokeView`: page px, `ends` with `end_steps` against the
+    staff's own lines at their own x, `space_px` the local staff space). Pure. Returns `side` "hangs" / "sits" / "cannot_tell" (or `why`)."""
+    try:
+        half = float(main.space_px) / 2.0
+        e, s = list(main.ends), list(main.end_steps)
+        x, y, w, h = (float(v) for v in main.box[:4])
+    except (TypeError, ValueError, AttributeError):
+        return {"why": "no_local_steps"}
+    if half <= 0 or len(e) < 4 or len(s) < 2:
+        return {"why": "no_local_steps"}
+    top_line = ((e[1] - s[0] * half) + (e[3] - s[1] * half)) / 2.0     # the staff's top line at the block's own x, page px
+    top, bottom = (y - top_line) / half, (y + h - top_line) / half       # edges in steps from the top line (down positive)
+    w_sp, h_sp = w / (2.0 * half), h / (2.0 * half)
+
+    def off(step: float) -> float:          # steps to the nearest line or ledger position
+        return abs(step - 2.0 * round(step / 2.0))
+    dt, db = off(top), off(bottom)
+    out = {"top_step": round(top, 2), "bottom_step": round(bottom, 2), "top_off_line": round(dt, 2), "bottom_off_line": round(db, 2),
+           "w_sp": round(w_sp, 2), "h_sp": round(h_sp, 2), "margin_steps": round(db - dt, 2),      # > 0 hangs, < 0 sits
+           "candidates": ["restWhole", "restHalf"]}
+    if not (WHOLE_REST_HANG_W_SP[0] <= w_sp <= WHOLE_REST_HANG_W_SP[1] and WHOLE_REST_HANG_H_SP[0] <= h_sp <= WHOLE_REST_HANG_H_SP[1]):
+        out["side"] = "cannot_tell"; out["why"] = "not_a_rest_sized_block"
+        return out
+    if dt <= REST_EDGE_ON_LINE_STEPS < db:
+        out["side"], out["line_step"] = "hangs", int(2 * round(top / 2.0))
+    elif db <= REST_EDGE_ON_LINE_STEPS < dt:
+        out["side"], out["line_step"] = "sits", int(2 * round(bottom / 2.0))
+    else:
+        out["side"] = "cannot_tell"
+    return out
+
+
+def _rest_by_line_and_side(ev: Evidence, row, slot: Optional[str], n_dots: int, used: List[str],
+                           detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.531: the line-and-side ruling for a `restWhole` / `restHalf` box, or None (today's reading stands)."""
+    from ...rhythm import _rest_duration
+    srows = ev.rows(Q.GLYPH_STROKES)
+    if not srows:
+        detail["line_and_side"] = {"why": "no_stroke_rows"}
+        return None
+    sd = srows[-1].detail or {}
+    ink = [p for p in (sd.get("page_ink") or ()) if isinstance(p, (list, tuple)) and len(p) >= 2 and int(p[0]) >= 0]
+    allpx = sum(float(p[1]) for p in (sd.get("page_ink") or ()) if isinstance(p, (list, tuple)) and len(p) >= 2)
+    if not ink or allpx <= 0:
+        detail["line_and_side"] = {"why": "no_page_ink"}
+        return None
+    big = max(ink, key=lambda p: float(p[1]))
+    share = float(big[1]) / allpx
+    page = ev.subject.page
+    views = {v.ordinal: v for v in _page_ink(ev, page)["views"]}
+    main = views.get(int(big[0]))
+    if main is None:
+        detail["line_and_side"] = {"why": "no_page_stroke"}
+        return None
+    m = rest_line_and_side(main)
+    m["ink_share"] = round(share, 2)
+    m["detector_class"] = str(row.value)
+    detail["line_and_side"] = m
+    if share < REST_BLOCK_INK_SHARE_MIN:
+        m["why"] = "not_one_block"
+        return None
+    fam = (main.family or "").lower()
+    if fam and "rest" not in fam:          # never a rest from ink another mark's reader owns
+        m["why"] = "ink_owned_by:" + fam
+        return None
+    if m.get("side") not in ("hangs", "sits"):
+        return None                       # cannot tell: today's reading stands; both candidates and the margin are on the record
+    measured = "restWhole" if m["side"] == "hangs" else "restHalf"
+    cls = str(row.value)
+    m["class_witness"] = "agrees" if measured.lower() == cls.lower() else "disagrees"
+    if m["class_witness"] == "agrees" and slot not in (SLOT_NEITHER, SLOT_OTHER):
+        return None                       # today's reading already writes what the ink says
+    found = _rest_duration(measured)
+    if found is None:
+        return None
+    total, add = found[0], found[0]
+    for _ in range(n_dots):
+        add /= 2.0
+        total += add
+    det = {**detail, "rest": measured, "detector_class": cls}
+    used2 = list(used) + [srows[-1].id] + ([main.row_id] if main.row_id else [])
+    val = {"beats": total, "written": total, "dots": n_dots, "beam_levels": 0, "is_rest": True}
+    if measured == "restWhole":     # the rectangle hangs below a line: a whole (Sean 2026-12-15)
+        return Ruling(value=val, reason="rest_hangs_from_own_line", used=tuple(used2), detail=det)
+    return Ruling(value=val, reason="rest_sits_on_its_line", used=tuple(used2), detail=det)
+
+
+#: ROADMAP 2.531 round 3 (same flag). Sean, 2026-12-15, on Litolff p11 `glyph/11/0/2/4/5` (a restWhole box): *"a part of a tie where it coincides
+#: with a staff line"*. NEVER: a rest is never a tie's or slur's ink. A tie or slur that crosses a staff line leaves, after the line is taken out, a
+#: block of rest size at the crossing; the arc's own thin ink runs on from the block's end, up or down away from the line. A real rest's ends stand
+#: alone: whatever arc stands over it, no piece of the arc's ink leaves the rest's end at the rest's height.
+#: OURS (not confirmed): how far from the block's end the arc's piece may stop (the staff line's own cut), how far from the block's height it may
+#: stand, and how far its far end must lie from its near end (it leaves the line).
+REST_ARC_GAP_SP = 2.0
+REST_ARC_LEVEL_SP = 0.75
+REST_ARC_LEAVES_SP = 0.4
+
+
+def rest_block_continues_into_arc(main: Any, pieces: Sequence[Any]) -> Dict[str, Any]:
+    """Pure. Does any arc-owned page stroke in `pieces` (`StrokeView`s, page px, `ends` x0 y0 x1 y1) run on from `main`'s end at the block's own
+    height, leaving the line? Returns `continues` plus the best piece's ordinal, gap and level offset (staff spaces) and the signed margins
+    (> 0 inside the cut). Measures the ink's own ends, never a box."""
+    out: Dict[str, Any] = {"continues": False, "pieces_seen": 0}
+    try:
+        sp = float(main.space_px)
+        mx, my, mw, mh = (float(v) for v in main.box[:4])
+    except (TypeError, ValueError, AttributeError):
+        out["why"] = "no_block"
+        return out
+    if sp <= 0:
+        out["why"] = "no_block"
+        return out
+    best = closest = None
+    for s in pieces:
+        e = list(getattr(s, "ends", ()) or ())
+        if len(e) < 4 or s.ordinal == main.ordinal:
+            continue
+        out["pieces_seen"] += 1
+        ends = [(float(e[0]), float(e[1])), (float(e[2]), float(e[3]))]
+        def dgap(pt):
+            return 0.0 if mx <= pt[0] <= mx + mw else min(abs(pt[0] - mx), abs(pt[0] - mx - mw))
+        def dlev(pt):
+            return 0.0 if my <= pt[1] <= my + mh else min(abs(pt[1] - my), abs(pt[1] - my - mh))
+        near, far = sorted(ends, key=lambda pt: (dgap(pt), dlev(pt)))
+        beyond = near[0] < mx or near[0] > mx + mw         # the piece leaves from outside the block's own span
+        gap, lev, leave = dgap(near) / sp, dlev(near) / sp, abs(far[1] - near[1]) / sp
+        cand = {"piece": s.ordinal, "gap_sp": round(gap, 2), "level_sp": round(lev, 2), "leaves_sp": round(leave, 2),
+                "margin_gap": round(REST_ARC_GAP_SP - gap, 2), "margin_level": round(REST_ARC_LEVEL_SP - lev, 2),
+                "margin_leaves": round(leave - REST_ARC_LEAVES_SP, 2)}
+        cand["beyond"] = beyond
+        tight = min(cand["margin_gap"], cand["margin_level"], cand["margin_leaves"]) if beyond else -9.0
+        if tight >= 0 and (best is None or cand["gap_sp"] < best["gap_sp"]):
+            best = cand
+        if closest is None or tight > closest[0]:
+            closest = (tight, cand)
+    if best is not None:
+        out.update(best)
+        out["continues"] = True
+    elif closest is not None:
+        out["closest"] = closest[1]          # a refusal says how close it came: the nearest piece and the signed margins
+    return out
+
+
+def rest_is_arc_ink(ev: Evidence, box_row) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.531 r3 (flag `OMR_REST_LINE_AND_SIDE`, default ON). STAGED ADJUDICATE. For a `restWhole` / `restHalf` box: the page stroke that is
+    the block, the detector arc boxes (tie / slur) that cover that same stroke, the other page strokes those arc boxes cover (the arc's own ink),
+    and `rest_block_continues_into_arc` over them. None = no block / no arc box over it (nothing to say); else the measure's dict (`continues`
+    True = the block is the arc's ink)."""
+    from .. import stroke_owner as _SO
+    if not rest_line_and_side_enabled() or str(box_row.value[0] if isinstance(box_row.value, (list, tuple)) and box_row.value else "").lower() not in ("restwhole", "resthalf"):
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    page = getattr(ev.subject, "page", None)
+    if cell is None or page is None:
+        return None
+    own = ev.rows(Q.GLYPH_STROKES)
+    sd = (own[-1].detail or {}) if own else {}
+    ink = [p for p in (sd.get("page_ink") or ()) if isinstance(p, (list, tuple)) and len(p) >= 2 and int(p[0]) >= 0]
+    if not ink:
+        return None
+    big = max(ink, key=lambda p: float(p[1]))
+    views = {v.ordinal: v for v in _page_ink(ev, int(page))["views"]}
+    main = views.get(int(big[0]))
+    if main is None:
+        return None
+    arc_keys = set()
+    for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        v = b.value
+        if isinstance(v, (list, tuple)) and v and _SO.family_of(str(v[0]), (b.detail or {}).get("category")) == "arc":
+            arc_keys.add(b.subject.to_key())
+    pieces, over = [], []
+    for r in ev.rows(Q.GLYPH_STROKES, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        if r.subject.to_key() not in arc_keys:
+            continue
+        ords = [int(p[0]) for p in ((r.detail or {}).get("page_ink") or ()) if isinstance(p, (list, tuple)) and int(p[0]) >= 0]
+        if main.ordinal in ords:
+            over.append(r.subject.to_key())
+            pieces += [views[o] for o in ords if o in views and o != main.ordinal]
+    if not over:
+        return None
+    m = rest_block_continues_into_arc(main, pieces)
+    m["arc_boxes"] = over
+    m["block"] = main.ordinal
+    return m
 
 
 def _rest_box_is_a_stem(ev: Evidence, row, space: Optional[float], detail: Dict[str, Any]) -> Optional[Ruling]:

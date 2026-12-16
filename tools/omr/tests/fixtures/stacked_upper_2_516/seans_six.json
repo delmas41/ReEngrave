@@ -1,0 +1,134 @@
+{
+ "six_1": {
+  "upper": [
+   160.0999999999999,
+   96.59999999999991,
+   186.79999999999995,
+   123.0
+  ],
+  "lower": [
+   161.20000000000005,
+   118.5,
+   186.5,
+   144.30000000000018
+  ],
+  "half_step": 8.0,
+  "box_position": 1.34,
+  "lower_recorded": 4.04,
+  "shape": [
+   240,
+   346
+  ],
+  "glyph": "glyph/8/1/2/9/4",
+  "clef": "treble",
+  "key": -1,
+  "note": "upper E5 (step 1) over Bb4 (step 4), clef treble key -1: he names Bb and E: today right, line-rim moved the upper to D5",
+  "today_steps": [
+   1,
+   4
+  ],
+  "truth_names": [
+   "E5",
+   "Bb4"
+  ]
+ },
+ "six_2": {
+  "upper": [
+   158.20000000000005,
+   94.90000000000009,
+   185.29999999999995,
+   117.19999999999982
+  ],
+  "lower": [
+   159.5,
+   116.30000000000018,
+   184.9000000000001,
+   141.80000000000018
+  ],
+  "half_step": 7.88,
+  "box_position": 3.3,
+  "lower_recorded": 6.22,
+  "shape": [
+   236,
+   342
+  ],
+  "glyph": "glyph/10/1/3/5/7",
+  "clef": "bass",
+  "key": -3,
+  "note": "upper step 3 (Eb3 by the key; he names D) over Bb2 (step 6), bass key -3: today the upper is wrong; the lane does NOT claim it (listed, not forced)",
+  "today_steps": [
+   3,
+   6
+  ],
+  "truth_names": [
+   "D3",
+   "Bb2"
+  ]
+ },
+ "six_4": {
+  "upper": [
+   278.20000000000005,
+   167.0,
+   320.9,
+   198.30000000000018
+  ],
+  "lower": [
+   278.6,
+   198.69999999999982,
+   321.29999999999995,
+   225.39999999999964
+  ],
+  "half_step": 13.88,
+  "box_position": 1.04,
+  "lower_recorded": 3.161512027491409,
+  "shape": [
+   391,
+   598
+  ],
+  "glyph": "glyph/3/1/11/0/15",
+  "clef": "alto",
+  "key": -3,
+  "note": "upper F4 (step 1) over D4 (step 3), alto key -3: he names D and F: today right, line-rim moved both",
+  "today_steps": [
+   1,
+   3
+  ],
+  "truth_names": [
+   "F4",
+   "D4"
+  ]
+ },
+ "six_6": {
+  "upper": [
+   279.5,
+   167.5,
+   322.1999999999998,
+   201.89999999999964
+  ],
+  "lower": [
+   277.8000000000002,
+   195.80000000000018,
+   322.1999999999998,
+   230.80000000000018
+  ],
+  "half_step": 13.88,
+  "box_position": 0.7,
+  "lower_recorded": 2.76,
+  "shape": [
+   397,
+   599
+  ],
+  "glyph": "glyph/25/1/5/9/6",
+  "clef": "treble",
+  "key": 0,
+  "note": "upper Eb5 (step 1, a printed flat) over C5 (step 3), treble: he names C and Eb (his correction 2026-12-15, \"c and Eb\"): today right on BOTH heads",
+  "today_steps": [
+   1,
+   3
+  ],
+  "truth_names": [
+   "Eb5",
+   "C5"
+  ]
+ }
+}
