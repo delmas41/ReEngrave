@@ -1,0 +1,11 @@
+('COPY', 'CANNOT') 5
+('COPY', 'COPY') 51
+('COPY', 'TWO') 10
+('DOUBT', 'COPY') 1
+('REAL', 'COPY') 3
+('REAL', 'TWO') 2
+('COPY', 'CANNOT') ['12 lit mark_gro true_copy []', '13 lit stacked_ true_copy []', '15 lit notehead true_copy []', '40 lit notehead copy_but_covers_ []', '66 lit mark_gro true_copy []']
+('COPY', 'TWO') ['0 lit mark_gro true_copy [1]', '5 lit mark_gro true_copy [-1]', '19 lit mark_gro true_copy [7]', '28 lit mark_gro both_boxes_over_ [2]', '34 lit mark_gro true_copy [5]', '37 lit notehead true_copy [-1]', '43 lit notehead true_copy [5]', '51 lit stacked_ true_copy [7]', '54 lit mark_gro true_copy [8]', '58 lit mark_gro copy_but_covers_ [6]']
+('DOUBT', 'COPY') ['Oboes 48 F5 (doubtful) []']
+('REAL', 'COPY') ['Viola 48 D3 []', 'Bassoons 48 D3 []', 'Bassoons 67 G3 []']
+('REAL', 'TWO') ['Violin II 20 C5 [3]', 'Viola 49 F3 [8]']
