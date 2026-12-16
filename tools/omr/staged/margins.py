@@ -189,6 +189,8 @@ PARTIAL: Dict[str, Dict[str, str]] = {
         "rest_narrower_than_its_class": THRESHOLD,
         # ROADMAP 2.150b: the binding one of {stroke length, head evidence} over its cut, as a ratio minus 1
         "rest_stroke_into_a_head": THRESHOLD,
+        # ROADMAP 2.531 r3: the tightest of the arc piece's gap / level / leaves cuts (staff spaces; > 0 inside the cut)
+        "rest_is_arc_ink": THRESHOLD,
     },
     "adjudicate_duration": {
         "hollow_head_bare_stem": THRESHOLD, "head_fill_from_ink": THRESHOLD,

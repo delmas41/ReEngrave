@@ -7467,3 +7467,6 @@ STAGED ADJUDICATE (`rhythm._with_page_stem`, `_page_strokes_that_are_no_beam`, `
 
 ## 2026-12-14 -- ROADMAP 2.526: `judged score-file` (Sean's judged answers against the exported file)
 STAGED EXPORT measure, tooling only (`tools/omr/staged/judged_file.py`, wired as a `judged` subcommand). Places each judged answer in the traced export by cell + box (or `cell/..` stamp) and scores right / wrong / not written / marked / no place by kind; two files print the right->wrong list by place; `--plant` is the control that can fail. About half the answers have no place (tile windows, no box). FINDINGS `benchmarks/judged-file-2526-2026-12/`.
+
+## 2026-12-15 -- ROADMAP 2.531 round 3 (OFF): a rest is never a tie's or slur's ink
+`OMR_REST_LINE_AND_SIDE` also refuses `rest_is_arc_ink` (STAGED ADJUDICATE `family_precision._rest_is_arc_ink`): the block's ink runs on into a detector arc box's ink (Sean's Litolff p11 tile 1, tie ink on a staff line). Controls from the real pixels of his tiles 1-7. Litolff whole: 32 rests gained, tile 1 lost, 0 right->wrong; Brahms not run. Check 247 (= main). See benchmarks/rest-line-and-side-2531-2026-12/FINDINGS.md Round 3.
