@@ -468,11 +468,14 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
         return Ruling.abstain("no_reference")
     widest = max(sizes.values())
 
+    named = None
     if lineup_from_names_enabled():
-        # ROADMAP 2.555: the lineup from the names; a SHORTER system comes back here and is paired by the rules below, unchanged
+        # ROADMAP 2.555: the lineup from the names; a SHORTER system comes back here and is paired by the rules below, unchanged.
+        # `None` = no system on the document names anything: there is nothing to take a lineup from, so the system is handled as before.
         named = _slot_from_named_lineup(ev, ordinal, count, instrument, document, sizes)
         if isinstance(named, Ruling):
             return named
+    if named is not None:
         names, ref_system, ref_names, n_staves = named
     else:
         n_staves = int(count.value)
@@ -628,6 +631,10 @@ def _slot_from_named_lineup(ev: Evidence, ordinal, count, instrument, document, 
     staff found, one-line ones included), take their staff's position; a SHORTER system is handed back to `adjudicate_slot_index`
     (returns `(names, reference system, reference names, staves printed)`) and paired with the named lineup by its rules unchanged; a WIDER one pairs its named staves by name and narrows the rest (`_narrow_beyond_the_lineup`)."""
     names = _names_by_system(ev, document)
+    if not any(n is not None for row in names.values() for n in row):
+        # ROADMAP 2.555 r4: a document where no system prints a name has no lineup to take from the names: the system keeps the answer
+        # the widest-system rule gave it (a lone unnamed system IS the full lineup). Never a "no_reference" taken from silence.
+        return None
     reference = _pick_named_reference(names)
     if reference is None:
         return Ruling.abstain("no_reference", n_staves=count.value, how="names")
@@ -638,6 +645,11 @@ def _slot_from_named_lineup(ev: Evidence, ordinal, count, instrument, document, 
     span_ref = len(printed.get(ref_system, {})) or int(sizes.get(ref_system, 0))
     ref_count = sizes.get(ref_system)
     n_ref = max(span_ref, len(ref_names))
+    # ⚠️ r4: THE LINEUP IS AS LONG AS THE STAVES THE REFERENCE SYSTEM PRINTS, NOT AS LONG AS ITS LAST PRINTED NAME. `_pick_named_reference`
+    # returns the row cut at the last name; the widest-system rule always padded it to the system's staff count. Left cut, the unnamed
+    # staves at the foot of the lineup vanish and `_place_in_family_block` (which runs BEFORE the bare-crook pairing and its roster veto)
+    # sees a horn pair at the END of a short lineup and places a bare-crook staff on it, stepping over both.
+    ref_names = list(ref_names) + [None] * (n_ref - len(ref_names))
     # ⚠️ A STAFF'S POSITION COUNTS EVERY STAFF THE SYSTEM PRINTS (its ordinal is its index among all of them, one-line staves included),
     # so the system's length here is that span, never the five-line count: Mahler p3 prints 17 five-line staves like the first page and
     # four one-line staves to the first page's one, and taking it as "the lineup by count" put its Contrabass on the first page's Cello.
