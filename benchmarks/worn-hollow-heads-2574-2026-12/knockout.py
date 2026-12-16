@@ -14,6 +14,19 @@ OTHER = _OTHER_FAMILY_PREFIXES + ('dynamic', 'flag')
 CLAIM_OWNERS = ('clef', 'key_signature', 'word', 'accidental_ink', 'meter', 'tremolo', 'leading_column', 'rest', 'whole_rest', 'bracket')
 S = '/private/tmp/claude-501/s/939606582134/scratchpad/'
 if len(sys.argv) > 1: W.SLIT_MIN_SP2 = float(sys.argv[1])
+#: the coordinator's micro test (2026-12-16): a second witness, the detector's own notehead box at a low floor (det_all.py, production
+#: weights at 0.05 on the pipeline's bar pictures). A slit is kept only inside a notehead box of score >= DET_FLOOR that no head box held
+#: by the record holds. Unset = the slit alone.
+DET_FLOOR = float(sys.argv[2]) if len(sys.argv) > 2 else None
+import os
+def det_ok(heads, plate, pg, held_now):
+    if DET_FLOOR is None: return heads
+    dets = [d['box'] for d in json.load(open(S + 'l2574/det_%s_%d.json' % (plate, pg))) if d['conf'] >= DET_FLOOR]
+    def held_box(b):
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        return any(h[0] <= cx <= h[2] and h[1] <= cy <= h[3] for h in held_now)
+    free = [b for b in dets if not held_box(b)]
+    return [h for h in heads if any(b[0] <= h['mid'][0] <= b[2] and b[1] <= h['mid'][1] <= b[3] for b in free)]
 pop, _ = PP.rows()
 def local_top(ink, ln, x, sp):
     """the top staff line's y measured at x (the darkest row within 0.25 sp of the record's line, over one space of columns)"""
@@ -56,7 +69,7 @@ for plate, pg in PAGES:
         h2 = [b for b in held if not mine(b)]
         near_st = [st for st in pre['stems'] if abs(st['x'] - r['cx']) <= 2.5 * sp and st['yt'] - 4 * sp <= r['cy'] <= st['yb'] + 4 * sp]
         got = W.read_page(ink, sp, held=h2, claimed=claimed, pre=dict(pre, stems=near_st))
-        cands = got['heads']
+        cands = det_ok(got['heads'], plate, pg, h2)
         hits = [c for c in cands if abs(r['cx'] - c['mid'][0]) <= 0.6 * sp and abs(r['cy'] - c['mid'][1]) <= 0.45 * sp]
         hit = min(hits, key=lambda c: abs(r['cy'] - c['mid'][1])) if hits else None
         step = None
@@ -78,7 +91,7 @@ for plate, pg in PAGES:
         elif hit:
             res['black_hit'].append(row)
     added = W.read_page(ink, sp, held=held, claimed=claimed, pre=pre)
-    for c in added['heads']:
+    for c in det_ok(added['heads'], plate, pg, held):
         m = match(c, plate, pg, sp)
         res['adds'].append(dict(plate=plate, page=pg, mid=c['mid'], slit=c['slit_sp2'], fill=c['fill'], dx=c['dx_sp'], near=c['near_sp'],
                                 to=(m[0]['id'] if m else None), to_group=(m[0]['group'] if m else None), to_hollow=(m[0]['hollow'] if m else None),

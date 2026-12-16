@@ -1,0 +1,15 @@
+litolff 2 sp 15.8 adds 2
+litolff 3 sp 15.8 adds 10
+brahms 1 sp 27.5 adds 5
+litolff read hollow found 87 missed 45 wrong step 19 Counter({0: 68, -1: 10, 1: 8, 3: 1})
+litolff lost hollow found 7 missed 8 wrong step 1 Counter({0: 6, -2: 1})
+litolff CONTROL written box step off (hollow read) Counter({0: 101, 1: 18, -1: 9, 2: 2, 4: 1, 3: 1})
+litolff black heads hit 2
+brahms read hollow found 3 missed 3 wrong step 1 Counter({0: 2, -1: 1})
+brahms lost hollow found 1 missed 0 wrong step 0 Counter({0: 1})
+brahms CONTROL written box step off (hollow read) Counter({0: 3, -1: 3})
+brahms black heads hit 1
+missed why Counter({'two_uprights_an_accidental': 25, 'not_beside_the_stem': 15, 'slit_too_small': 11, 'no_slit_beside_a_stem': 11, 'past_the_stem_end': 4, 'held_by_a_head_box': 3, 'wrong_side_no_second': 2, 'claimed_by_another_mark': 1, 'not_at_the_head_end': 1, 'stem_does_not_run_on': 1})
+adds: 5 Counter({('litolff', 'lost', True): 3, ('litolff', None, None): 2}) in a flag box 0
+lost hollow found: ['Violin I bar 27 F4', 'Oboes bar 48 F5', 'Bassoons bar 48 D3', 'Horns bar 48 D5', 'Clarinets bar 55 Ab4', 'Horns bar 50 D5', 'Bassoons bar 67 G3', 'Horn bar 8 C3']
+lost hollow missed: [('Bassoons bar 24 F2', ['not_beside_the_stem', 'two_uprights_an_accidental']), ('Flutes bar 44 C6', ['two_uprights_an_accidental']), ('Flutes bar 44 Eb6', ['two_uprights_an_accidental']), ('Viola bar 48 D3', ['not_beside_the_stem', 'two_uprights_an_accidental']), ('Oboes bar 49 G5', ['claimed_by_another_mark']), ('Clarinets bar 53 F5', ['not_beside_the_stem', 'past_the_stem_end']), ('Viola bar 49 F3', ['held_by_a_head_box']), ('Bassoons bar 82 Ab3', ['not_beside_the_stem', 'two_uprights_an_accidental'])]
