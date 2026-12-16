@@ -130,3 +130,16 @@ Red bars, unread, blue, notes not written: Litolff 17 -> 17 red bars (bars red 1
 7. Mozart bars that do not add up do not go up: NOT RUN (saved record predates 2.528, no meter, so no bar is checked; round 1's 178 -> 143 not reproduced).
 8. Check not above main: MET (246 = 246).
 **NOT RUN:** Brahms whole movement and its rest counts; the Mozart bar-sum comparison; Brahms pages beyond 0-1; Litolff p11 on a fresh gather; full fast tier.
+
+## Round 3, Mozart line (2026-12-15 night; landing line 7)
+
+**Where the flag is read.** `OMR_REST_LINE_AND_SIDE` is read at ADJUDICATE only (`rhythm.py` `_rest_line_and_side_enabled`, `rhythm.REST_LINE_AND_SIDE_ENV`, and the callers in `rhythm._rest_ruling` and `family_precision._rest_is_arc_ink`; no line in `gather.py`). So: ONE gather with the flag unset, then re-adjudicate and export that one gather OFF and ON (`lane_report.run_arm`, mode adjudicate).
+**Read.** Mozart 40 (Baerenreiter, `editions/mozart/symphony-40-in-g-minor-k550/mozart--symphony-40-in-g-minor-k550--barenreiter-neue-mozart-1957--imslp273434.pdf`), counted pages 6 and 7 (his tiles 2 and 7 stand on them), 600 dpi, merged tree `fafaf0d16`, `OMR_SURYA_KEEP_ALIVE=0`.
+Page 0 rode along as the meter/header context page, loaded and never counted (the 2.313 opening-page rule), so the gather was pages 0, 6, 7. The file now carries a meter (9 `<time>` elements, 342 measures), so bars are checked. Read-noise grep on the gather log: 0. The OFF arm reproduces the gather's own verdicts (1343 of 1343).
+**Result, counted pages 6 and 7, OFF -> ON.**
+- Bars that do not add up (red bars): 22 -> 17; five "does not add up: should hold 4, counted 6 (quarters)" bars lost, none gained. By first loss: bar_sum_long_with_guessed_value 5 -> 4, value_narrowed 5 -> 3, rest_box_refused:rest_clipped_by_crop 2 -> 0, bar_sum_short_all_read 6 -> 6. Unread 0 -> 0, partial 5 -> 5.
+- Blue 50 -> 47; notes not written 190 -> 185; notes 422/432 -> 422/432; rests p6 64 -> 67, p7 124 -> 125.
+- Rests by kind: 4 gained, 5 whole -> half (`rest_slot_contradicts_class` / `rest_stands_where_no_rest_hangs` / `rest_class` -> `rest_sits_on_its_line`, 2.0 beats): p6 `glyph/6/0/1/0/20` (his tile 2), `6/0/1/2/12`, `6/0/2/1/5`; p7 `7/1/1/4/3`, `7/0/2/5/6` (his tile 7). No rest lost.
+- The 4 gained are whole rests (`rest_hangs_from_own_line`, 4.0 beats, unchanged between arms): p6 `6/0/1/0/14`, `6/0/1/2/11`, `6/0/2/1/4`; p7 `7/1/1/4/4`; each is the second voice's rest beside one of the half rests above, written now that the bar adds up. By my look at the print (mine): the five half rests stand ON a line, the four whole rests hang below one: 9 of 9 right, 0 wrong.
+**Landing line 7 (Mozart bars that do not add up do not go up): MET** on these two pages (22 -> 17, none new). Not measured: the rest of the movement (whole-movement Mozart was not run; the saved record predates 2.528).
+**NOT RUN:** whole-movement Mozart; `bar_truth` / `judged score-file` (no Mozart truth set); Brahms whole movement.
