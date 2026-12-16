@@ -50,3 +50,8 @@ Litolff 222 + 170 + 352 refusals (9,561 notes written); Brahms 89 + 32 + 108.
 
 ## Not looked at
 Brahms beyond 3 + 8 boxes; whether Oboes 48 F5 is one head or two; items with no box.
+
+## CORRECTION 2026-12-17 (2.580)
+"Kept and not written, no reason filed: 14 boxes" is WRONG: all 14 are refused at EXPORT under a named reason
+(`duration_narrowed` 11, `chord_value_undecided` 2, `unread:wide_box_unread` 1) and their bars are marked. This lane
+did not read EXPORT's refusal record. See `benchmarks/head-kept-not-written-2580-2026-12/FINDINGS.md`.
