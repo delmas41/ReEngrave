@@ -68,3 +68,10 @@ for the detector (hollow heads in seconds and thirds, a few hundred): Sean decid
 ## Not run
 No gather, page read or OCR; no tests or `staged.check`; group 3 not sized on the movements. Unsure tiles: sheet 3
 tile 4 (Cello bar 18), sheet 2 tile 2.
+
+## CORRECTION (2026-12-16 evening, from lane 2.573's pixel look)
+The PAGE LIKENESS stands (a hollow head in a chord: 9 of the 20, 45% against 7%), and so does "the detector scores
+them under its line". The MECHANISM given above ("the two rings touch, so the chord rescue's one-head tests refuse
+them") DOES NOT HOLD: on the pixels none of the 9 is a closed second ring touching a read one -- 5 had a second-look
+box and were lost later, 1 was boxed black and dropped for value, 2 are worn open rings, 1 stands a sixth from its
+mate. See `benchmarks/chords-other-hollow-head-2573-2026-12/FINDINGS.md`. The proposal above is withdrawn.
