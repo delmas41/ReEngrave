@@ -281,3 +281,8 @@ Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/l2556pp/` (scripts `
 2. `python3 -m tools.omr.staged.bar_truth compare --plate brahms --page 1 /private/tmp/claude-501/s/939606582134/scratchpad/read3/on/brahms.on.musicxml <new>/on/brahms.on.musicxml` (OFF side: the saved clean-main file `scratchpad/read3/on/brahms.on.*`; add `--off-symbols`/`--on-symbols` the matching `.symbols.json`), right -> wrong 0.
 3. `python3 -m tools.omr.staged.judged score-file --doc brahms <read3 on musicxml> <new on musicxml>` (OFF then ON), RIGHT -> WRONG 0.
 4. Mahler page 8, both flags ON then unset, once main no longer crashes on it: `python3 -u -m tools.omr.staged <Mahler pdf> --pages 8 --dpi 600 --weights auto --route-weights --out <scratch>/mah_on.json`, then `python3 -m /private/tmp/claude-501/s/939606582134/scratchpad/l2556pp/keydiff.py <off.json> <on.json>` (script, run as `python3 keydiff.py`), reading value or outcome changes of 0 on right keys.
+
+## Sean's check of the changed keys (2026-12-16, after the landing)
+Shown the start of each of the 23 staves whose key value changed OFF -> ON in the chain-2 records (Litolff pp 2, 5:
+4; Mozart p7: 1; Tchaikovsky pp 142-144: 18), print only: *"Those all correctly read no key signature"*. Wrong ->
+right 23, right -> wrong 0, now by his word (`out/print/questions-1216/key_changed_answers.json`).
