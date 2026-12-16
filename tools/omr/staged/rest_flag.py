@@ -1,5 +1,5 @@
 """ROADMAP 2.567 -- a rest stands free: ink that hangs from the free end of a note's stem is its flag, never a rest. STAGED ADJUDICATE; flag
-`OMR_REST_NEVER_ON_A_FLAG`, default OFF (read here and nowhere else; never from LEGACY).
+`OMR_REST_NEVER_ON_A_FLAG`, default ON, landed 2026-12-16 (read here and nowhere else; never from LEGACY).
 
 THE RULE, as a musician says it: a rest stands free. A mark whose ink is joined to the FREE END of a stem that carries a notehead (the end
 away from the head) is that stem's flag and is never a rest.
@@ -38,8 +38,8 @@ FLAG_KINDS = ("blob", "curve")
 
 
 def enabled() -> bool:
-    """`OMR_REST_NEVER_ON_A_FLAG`, default OFF (an opt-in flag: only `1/true/yes/on` enables)."""
-    return os.environ.get(REST_NEVER_ON_A_FLAG_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_REST_NEVER_ON_A_FLAG`, default ON, landed 2026-12-16 (OFF only when set to `0/false/no/off/empty`)."""
+    return os.environ.get(REST_NEVER_ON_A_FLAG_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _dist(a: Tuple[float, float], b: Tuple[float, float]) -> float:

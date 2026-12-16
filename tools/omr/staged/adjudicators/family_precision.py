@@ -983,7 +983,7 @@ def _rest_flag_page_strokes(ev: Evidence, page: int) -> Dict[int, Dict[str, Any]
 
 
 def _rest_is_the_flag_of_a_stem(ev: Evidence, this_row, detail: Dict[str, Any]) -> Optional[Ruling]:
-    """ROADMAP 2.567 (flag `OMR_REST_NEVER_ON_A_FLAG`, default OFF). STAGED ADJUDICATE. A REST STANDS FREE: a rest box whose own ink (a blob or curve of
+    """ROADMAP 2.567 (flag `OMR_REST_NEVER_ON_A_FLAG`, default ON, landed 2026-12-16). STAGED ADJUDICATE. A REST STANDS FREE: a rest box whose own ink (a blob or curve of
     `Q.GLYPH_STROKES`) is joined, by the stroke map's ink contact, to the FREE END of a stem that carries a decided notehead is that stem's flag, never
     a rest. `rest_flag.measure` is the whole test (module doc: the rule, its never, the convention). Sibling of `_rest_has_a_stem_refusal` (c), which
     looks for a stem INSIDE a block rest's box and speaks for the block classes only; a flag's stem stands at the box's edge and the rest is a quarter
@@ -2202,7 +2202,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_is_a_slashed_stem",
                                      "rest_clipped_by_crop",
                                      "rest_has_a_stem",
-                                     "rest_is_the_flag_of_a_stem",     # ROADMAP 2.567 (OMR_REST_NEVER_ON_A_FLAG, default OFF)
+                                     "rest_is_the_flag_of_a_stem",     # ROADMAP 2.567 (OMR_REST_NEVER_ON_A_FLAG, default ON, landed 2026-12-16)
                                      "rest_touches_two_staff_lines",
                                      "rest_off_center",
                                      "whole_rest_hangs", "whole_rest_ink_not_a_block", "claim_narrowed:arc",
@@ -2378,7 +2378,7 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         slashed = _rest_on_a_slashed_stem_refusal(ev, box_row, detail)
         if slashed is not None:
             return slashed
-        # ROADMAP 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default OFF): a rest stands free; ink joined to the free end of a stem that carries a
+        # ROADMAP 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default ON, landed 2026-12-16): a rest stands free; ink joined to the free end of a stem that carries a
         # notehead is that stem's flag. Quarter / eighth classes (the block rests have (c) above); abstains where the ink cannot tell.
         flag_of_stem = _rest_is_the_flag_of_a_stem(ev, box_row, detail)
         if flag_of_stem is not None:

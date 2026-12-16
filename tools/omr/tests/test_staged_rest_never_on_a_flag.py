@@ -1,5 +1,5 @@
 """ROADMAP 2.567 -- a rest stands free: ink that hangs from the free end of a note's stem is its flag, never a rest (`OMR_REST_NEVER_ON_A_FLAG`,
-default OFF). STAGED ADJUDICATE.
+default ON, landed 2026-12-16). STAGED ADJUDICATE.
 
 Controls are REAL rows (`benchmarks/rest-never-on-a-flag-2567-2026-12/real_rows.json`, cut by `cut_real_rows.py` from the saved Brahms p1 and Litolff
 p2-p3 page records): the page strokes round each box, the ink of the cell's decided noteheads, and what says what the box is. Who says it is right:
@@ -133,17 +133,17 @@ def test_both_sides_of_the_boundary_over_every_written_rest_and_the_21_flag_boxe
     assert {"glyph/1/0/1/3/11", "glyph/1/0/3/3/41", "glyph/1/0/3/5/19"} <= {b["subject"] for b in flagbox if b["written"] and b["state"] == "flag"}
 
 
-def test_flag_is_off_by_default_and_reads_nothing(monkeypatch):
+def test_flag_is_on_by_default_and_off_reads_nothing(monkeypatch):
     monkeypatch.delenv(RF.REST_NEVER_ON_A_FLAG_ENV, raising=False)
-    assert not RF.enabled()
+    assert RF.enabled()                                                       # default ON, landed 2026-12-16 (deny-list form)
     from tools.omr.staged.adjudicators import family_precision as FP
-    assert FP._rest_is_the_flag_of_a_stem(None, None, {}) is None            # OFF: nothing is read, nothing said (no Evidence is even touched)
     for v in ("1", "true", "yes", "on"):
         monkeypatch.setenv(RF.REST_NEVER_ON_A_FLAG_ENV, v)
         assert RF.enabled()
-    for v in ("0", "", "off", "no"):
+    for v in ("0", "", "off", "no", "false"):
         monkeypatch.setenv(RF.REST_NEVER_ON_A_FLAG_ENV, v)
         assert not RF.enabled()
+        assert FP._rest_is_the_flag_of_a_stem(None, None, {}) is None         # OFF (set to 0 explicitly): nothing is read, nothing said
 
 
 def test_the_refusal_is_registered_and_its_reads_are_declared():
