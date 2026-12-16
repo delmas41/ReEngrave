@@ -10501,19 +10501,15 @@ def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]]
     if fam.get("family") not in (SF.WOODWIND, SF.BRASS):
         detail["why"] = "not_a_woodwind_or_brass_staff"
         return None, detail
-    here = ev.subject.at(Kind.STAFF).to_key()
-
     def real(e) -> bool:
         # a mark of THIS staff that is what it was boxed as: never a head refused as no notehead (a barline's ink, a beam piece), a rest
-        # refused as no rest, or a mark `Q.GLYPH_OWNER` gave to another staff (Q.EVENT groups every box it saw)
+        # refused as no rest (Q.EVENT groups every box it saw). Ownership is NOT read: Q.VOICES never wants Q.GLYPH_OWNER (a displaced
+        # rest stays on its own staff, `test_a_displaced_rest_never_moves_to_the_NEIGHBOUR_STAFF`)
         refusal = Q.NOTEHEAD_IS_NOT_A_NOTEHEAD if e["kind"] == "chord" else Q.REST_IS_NOT_A_REST
         for g in e["_glyphs"]:
             sub = Subject(Kind.GLYPH, page=ev.subject.page, system=ev.subject.system, staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
             r = ev.verdict(refusal, subject=sub)
             if r is not None and r.outcome is Outcome.DECIDED and r.value is True:
-                return False
-            o = ev.verdict(Q.GLYPH_OWNER, subject=sub)
-            if o is not None and o.outcome is Outcome.DECIDED and o.value and o.value != here:
                 return False
         return True
 
@@ -10792,8 +10788,7 @@ def _rest_own_voice_split(ev: Evidence, events):
            Q.STAFF_SPACING, Q.ONSET_COLUMN, Q.METER, Q.DURATION,
            Q.NOTEHEAD_STAFF_POSITION, Q.REST_IS_NOT_A_REST, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
            Q.NOTEHEAD_IS_AN_EIGHTH_REST,      # ROADMAP 2.348 (b): `_sum_beats` keeps a reinstated eighth rest in its bar
-           Q.INSTRUMENT, Q.SLOT_INDEX, Q.CLEF,    # ROADMAP 2.572: the staff's family (`stem_value._staff_family`), flag on only
-           Q.GLYPH_OWNER),                        # ROADMAP 2.572: a note or rest of THIS staff (`_players_apart_at_a_rest`), flag on only
+           Q.INSTRUMENT, Q.SLOT_INDEX, Q.CLEF),   # ROADMAP 2.572: the staff's family (`stem_value._staff_family`), flag on only
     reasons=("one_voice", "two_voices_same_beat", "one_voice_sums",
              "two_voices_separated_and_full", "no_voice_convention_fits",
              "nothing_to_split", "one_voice_plus_displaced_whole_rest",
