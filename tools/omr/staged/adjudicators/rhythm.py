@@ -10497,6 +10497,29 @@ def wind_players_keep_their_lines_enabled() -> bool:
     return os.environ.get(WIND_PLAYERS_KEEP_THEIR_LINES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+def _staff_family_of_the_bar(ev: Evidence) -> Dict[str, Any]:
+    """ROADMAP 2.572: the family of the staff this bar stands on -- the staff's own decided `Q.INSTRUMENT`, else the part it continues (the
+    same decided `Q.SLOT_INDEX` named on another staff of the document, with its `Q.CLEF`). The same reads and the same decision
+    (`staff_family.decide`) as `stem_value._staff_family`, made here so the declaration and its reads stand in the one decision that wants them."""
+    from .. import staff_family as SF
+    staff = ev.subject.at(Kind.STAFF)
+    name = SF._name_of(ev.verdict(Q.INSTRUMENT, subject=staff))
+    if name:
+        return SF.decide(name, None, None, ())
+    slot = SF._int_value(ev.verdict(Q.SLOT_INDEX, subject=staff))
+    clef = SF._str_value(ev.verdict(Q.CLEF, subject=staff))
+    if slot is None:
+        return SF.decide(None, clef, None, ())
+    mates = []
+    for sv in ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=ev.subject.at(Kind.DOCUMENT)):
+        if sv.subject == staff or SF._int_value(sv) != slot:
+            continue
+        n = SF._name_of(ev.verdict(Q.INSTRUMENT, subject=sv.subject))
+        if n:
+            mates.append((sv.subject.to_key(), n, SF._str_value(ev.verdict(Q.CLEF, subject=sv.subject))))
+    return SF.decide(None, clef, slot, mates)
+
+
 def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]], fam: Dict[str, Any]
                              ) -> Tuple[Optional[Tuple[List[List[Dict[str, Any]]], Dict[int, str]]], Dict[str, Any]]:
     """ROADMAP 2.572 (`wind_players_keep_their_lines_enabled`). On a staff KNOWN to be woodwind or brass, a beat that holds a note whose stem
@@ -10798,7 +10821,7 @@ def _rest_own_voice_split(ev: Evidence, events):
            Q.STAFF_SPACING, Q.ONSET_COLUMN, Q.METER, Q.DURATION,
            Q.NOTEHEAD_STAFF_POSITION, Q.REST_IS_NOT_A_REST, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
            Q.NOTEHEAD_IS_AN_EIGHTH_REST,      # ROADMAP 2.348 (b): `_sum_beats` keeps a reinstated eighth rest in its bar
-           Q.INSTRUMENT, Q.SLOT_INDEX, Q.CLEF),   # ROADMAP 2.572: the staff's family (`stem_value._staff_family`), flag on only
+           Q.INSTRUMENT, Q.SLOT_INDEX, Q.CLEF),   # ROADMAP 2.572: the staff's family (`_staff_family_of_the_bar`), flag on only
     reasons=("one_voice", "two_voices_same_beat", "one_voice_sums",
              "two_voices_separated_and_full", "no_voice_convention_fits",
              "nothing_to_split", "one_voice_plus_displaced_whole_rest",
@@ -10947,8 +10970,7 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
     # never a unison bar, 2.175's own).
     apart, apart_detail, at_rest = None, None, None
     if own is None and wind_players_keep_their_lines_enabled() and not any(e.get("unison") for e in raw):
-        from . import stem_value as _stem_value
-        found, apart_detail = _players_apart_at_a_rest(ev, events, _stem_value._staff_family(ev, ev.subject))
+        found, apart_detail = _players_apart_at_a_rest(ev, events, _staff_family_of_the_bar(ev))
         if found is not None:
             at_rest = found[2]
             if not (up_events and down_events and _voices_overlap_in_time(ev, up_events, down_events)[0]):

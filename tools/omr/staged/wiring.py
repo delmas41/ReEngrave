@@ -152,14 +152,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "cannot see `subject=`."),
     "SCOPE-LATENT adjudicate_voices declares Q.NOTEHEAD_IS_NOT_A_NOTEHEAD": (
         "same as `Q.REST_IS_NOT_A_REST` above: read per glyph with `subject=`."),
-    "SCOPE-LATENT adjudicate_voices declares Q.INSTRUMENT": (
-        "ROADMAP 2.572 (OMR_WIND_PLAYERS_KEEP_THEIR_LINES): the staff's family, read through `stem_value._staff_family` with "
-        "`subject=` the cell's own staff (declared at the cell it runs at, filed on the staff) -- the read is correct, the frame "
-        "check cannot see `subject=`."),
-    "SCOPE-LATENT adjudicate_voices declares Q.SLOT_INDEX": (
-        "same as `Q.INSTRUMENT` above: `_staff_family`'s part-continuation read, `subject=` the staff."),
-    "SCOPE-LATENT adjudicate_voices declares Q.CLEF": (
-        "same as `Q.INSTRUMENT` above: `_staff_family`'s clef read, `subject=` the staff."),
     "SCOPE-LATENT adjudicate_meter declares Q.REST_IS_NOT_A_REST": (
         "ROADMAP 2.346 (OMR_BAR_SUM_SKIPS_REFUSED): read per glyph with `subject=` in `_glyph_left_the_bar` from `_bar_lengths_for`; "
         "declared at the system it runs at, filed on the glyphs -- the read is correct, the frame check cannot see `subject=`."),
