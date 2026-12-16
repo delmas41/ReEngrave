@@ -955,6 +955,80 @@ def _rest_has_a_stem_refusal(ev: Evidence, this_row, detail: Dict[str, Any]
                   detail=detail)
 
 
+_REST_FLAG_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+
+
+def _rest_flag_page_strokes(ev: Evidence, page: int) -> Dict[int, Dict[str, Any]]:
+    """The page's strokes as `rest_flag.measure` reads them (kind, box, ends, length, local space, contacts), once per log and page. Read through an `Evidence`
+    of THIS decision's own spec on the page's subject (the 2.363 pattern, `rhythm._page_ink`), so `Q.PAGE_STROKE` is declared by `wants` here and the
+    thousands of rows are not entered into one verdict's basis."""
+    from ..adjudicate import Evidence as _Ev, REGISTRY
+    if _REST_FLAG_MEMO["log"] is not ev.log:
+        _REST_FLAG_MEMO["log"], _REST_FLAG_MEMO["pages"] = ev.log, {}
+    memo = _REST_FLAG_MEMO["pages"]
+    if page not in memo:
+        psub = Subject(Kind.PAGE, page=page)
+        pev = _Ev(ev.log, psub, REGISTRY[Q.REST_IS_NOT_A_REST])
+        out: Dict[int, Dict[str, Any]] = {}
+        for r in pev.rows(Q.PAGE_STROKE, subject=psub):
+            d = r.detail or {}
+            b = d.get("bbox_page_px")
+            if d.get("ordinal") is None or not b or len(b) < 4:
+                continue
+            out[int(d["ordinal"])] = {"kind": str(r.value), "box": tuple(float(v) for v in b[:4]), "ends": tuple(float(v) for v in (d.get("ends") or ())[:4]),
+                                      "length_sp": float(d.get("length_spaces") or 0.0), "space_px": float(d.get("staff_space_local_px") or 0.0),
+                                      "touches": tuple((int(a), float(c)) for a, c in (d.get("touches") or ())), "row": r.id}
+        memo[page] = out
+    return memo[page]
+
+
+def _rest_is_the_flag_of_a_stem(ev: Evidence, this_row, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.567 (flag `OMR_REST_NEVER_ON_A_FLAG`, default ON, landed 2026-12-16). STAGED ADJUDICATE. A REST STANDS FREE: a rest box whose own ink (a blob or curve of
+    `Q.GLYPH_STROKES`) is joined, by the stroke map's ink contact, to the FREE END of a stem that carries a decided notehead is that stem's flag, never
+    a rest. `rest_flag.measure` is the whole test (module doc: the rule, its never, the convention). Sibling of `_rest_has_a_stem_refusal` (c), which
+    looks for a stem INSIDE a block rest's box and speaks for the block classes only; a flag's stem stands at the box's edge and the rest is a quarter
+    or an eighth. Reads declared here: `Q.GLYPH_STROKES` (this box, and each decided notehead of the cell), `Q.NOTEHEAD_CLASS` / `Q.GLYPH_BOX` /
+    `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` (which glyphs are decided noteheads), `Q.PAGE_STROKE` (the page strokes and what touches what).
+    Refused `rest_is_the_flag_of_a_stem` only on state `flag`; `cannot_tell` is filed in `detail["rest_flag"]` and refuses nothing (rule 8)."""
+    from .. import rest_flag as _RF
+    if not _RF.enabled():
+        return None
+    val = this_row.value
+    if not isinstance(val, (list, tuple)) or len(val) != 5 or str(val[0]) in REST_LINE_SHAPE_CLASSES:
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    page = getattr(ev.subject, "page", None)
+    if cell is None or page is None:
+        return None
+
+    def _ordinals(rows) -> List[int]:
+        out: List[int] = []
+        for r in rows:
+            out += [int(p[0]) for p in ((r.detail or {}).get("page_ink") or ()) if isinstance(p, (list, tuple)) and p and int(p[0]) >= 0]
+        return out
+    own = _ordinals(ev.rows(Q.GLYPH_STROKES))
+    if not own:
+        return None
+    heads: List[int] = []
+    head_rows: List[str] = []
+    for subj, row in _cell_notehead_boxes(ev, cell).items():
+        refusal = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=subj)
+        if refusal is not None and refusal.outcome == "decided" and refusal.value:
+            continue                    # a refused notehead box is no head
+        if refusal is None:
+            continue                    # a head nobody decided is no head: rule 8, cannot tell
+        got = ev.rows(Q.GLYPH_STROKES, subject=subj)
+        heads += _ordinals(got)
+        head_rows += [r.id for r in got]
+    m = _RF.measure(own, _rest_flag_page_strokes(ev, int(page)), heads)
+    detail["rest_flag"] = {k: v for k, v in m.items() if k != "own"}
+    if m.get("state") != "flag":
+        return None
+    return _margins.attach(Ruling(value=True, reason="rest_is_the_flag_of_a_stem", used=(this_row.id,) + tuple(head_rows), detail=detail),
+                           margin=float(m["margin_sp"]), axis="flag_tip_gap", unit="staff spaces inside the tip cut",
+                           band=None, would_choose=("rest",))
+
+
 #: A rest-classed box must be at least this many staff spaces tall before a
 #: tremolo slash on its stem makes it a stem. Plain quarter rests measured at
 #: 2.8 (median, Brahms p1) to 3.1 (Litolff p3, p6); the slashed stem boxed as a
@@ -2104,14 +2178,15 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                    Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_STAFF_SPACE,
                    Q.STEM, Q.STEM_SLASH, Q.LETTER_LOOK_COVER,
                    Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
-                   Q.GLYPH_STROKES),
+                   Q.GLYPH_STROKES, Q.PAGE_STROKE),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.REST, Q.HUMAN_BOX_VERDICT,
            Q.GLYPH_BAND_DISTANCE, Q.CELL_BOX, Q.STAFF_LINES,
            Q.STAFF_SPACING, Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
            Q.CELL_STAFF_SPACE, Q.STEM, Q.STEM_SLASH, Q.STEM_HEAD_CONTACT,
            Q.LETTER_LOOK_COVER, Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
-           Q.GLYPH_STROKES),     # ROADMAP 2.373: the one gate, asked by ink
+           Q.GLYPH_STROKES,
+           Q.PAGE_STROKE),     # ROADMAP 2.373: the one gate, asked by ink; ROADMAP 2.567: `Q.PAGE_STROKE`, the page strokes `rest_flag.measure` joins by ink (OMR_REST_NEVER_ON_A_FLAG)
     subjects_from=Q.REST,
     reasons=HUMAN_REFUSAL_REASONS + (_OK[Q.REST_IS_NOT_A_REST],
                                      "rest_on_a_dynamic_letter",
@@ -2127,6 +2202,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_is_a_slashed_stem",
                                      "rest_clipped_by_crop",
                                      "rest_has_a_stem",
+                                     "rest_is_the_flag_of_a_stem",     # ROADMAP 2.567 (OMR_REST_NEVER_ON_A_FLAG, default ON, landed 2026-12-16)
                                      "rest_touches_two_staff_lines",
                                      "rest_off_center",
                                      "whole_rest_hangs", "whole_rest_ink_not_a_block", "claim_narrowed:arc",
@@ -2302,6 +2378,11 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         slashed = _rest_on_a_slashed_stem_refusal(ev, box_row, detail)
         if slashed is not None:
             return slashed
+        # ROADMAP 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default ON, landed 2026-12-16): a rest stands free; ink joined to the free end of a stem that carries a
+        # notehead is that stem's flag. Quarter / eighth classes (the block rests have (c) above); abstains where the ink cannot tell.
+        flag_of_stem = _rest_is_the_flag_of_a_stem(ev, box_row, detail)
+        if flag_of_stem is not None:
+            return flag_of_stem
         # ROADMAP 2.531 r3 (flag OMR_REST_LINE_AND_SIDE, default ON; Sean 2026-12-15, Litolff p11: "a part of a tie where it coincides with a staff
         # line"): a rest is never a tie's or slur's ink. Where the block's ink runs on into the arc box's own ink, it is the place the arc crosses the
         # line. A rest standing under or over an arc, with no arc ink leaving its ends at its height, is untouched.

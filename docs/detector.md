@@ -12,7 +12,7 @@ design here:
   false** (2026-12-14, ROADMAP 2.514, from `benchmarks/omr-labeling-hollow4-2026-10/FINDINGS.md` "The re-assembly" and 2.509's
   `damage.txt`): putting production's class rows back restores nothing; the deletion is in the trained conv weights. A full
   fine-tune of production cannot be rescued by a graft. The box-placing part (`model.22.cv2.*`) has no per-class rows, so a
-  graft cannot carry it at all; it has never been trained on its own (2.514). Production's features and box part come from
+  graft cannot carry it at all; it was trained on its own twice (2.515 on 2026-12-14, 2.579 a second seed on 2026-12-17): no class is lost, and the upper box of a stacked pair and the one-step-off heads do NOT come onto their step -- closed with the labels we have. Production's features and box part come from
   `round5-sweep/distill25/epoch0` (tensor comparison 2026-12-14), not from the 09-03 ship.
 - **Fine-tuning on the label corpus DELETES classes -- in the last layer
   only** (re-checked against the print 2026-09-29: production and its raw

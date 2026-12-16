@@ -42,6 +42,8 @@ in `key_signature_vote` is for.
 """
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -88,6 +90,17 @@ class KeySignatureTemplateConfig:
 
 DEFAULT_TEMPLATE_CONFIG = KeySignatureTemplateConfig()
 
+#: ROADMAP 2.556 r2, RULE B: flag `OMR_KEY_TEMPLATE_AT_CLEF` (default ON since 2026-12-16; "0"/"false"/"no"/"off"/empty disables). A GATHER-side reader flag. STAGED ONLY
+#: (r5): `read_key_signature` never reads it; only a STAGED caller (`staged/gather.py`) reads `at_clef_enabled()` and passes it as `at_clef=`.
+#: The frozen LEGACY reader (`transcribe.py`) calls `read_key_signature` with no keyword and so never gets the rule, whatever the environment.
+AT_CLEF_ENV = "OMR_KEY_TEMPLATE_AT_CLEF"
+#: a key's first sign starts, and each next sign starts, within this of the last edge (`claimed_header_edge`'s `max_run_gap_spaces`, the locator's 2.0)
+KEY_RUN_GAP_SPACES = 2.0
+
+
+def at_clef_enabled() -> bool:
+    return os.environ.get(AT_CLEF_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
 
 @lru_cache(maxsize=4)
 def _templates(em_px: int) -> dict[str, np.ndarray]:
@@ -118,8 +131,13 @@ def read_key_signature(
     clef: str | None,
     *,
     config: KeySignatureTemplateConfig = DEFAULT_TEMPLATE_CONFIG,
+    at_clef: bool = False,
 ) -> KeySignatureRead | None:
     """Read this staff's key signature from its header cell, or return None.
+
+    `at_clef` (ROADMAP 2.556 round 5; default False) alone enables RULE B, the signs standing next to the clef. ONLY A STAGED CALLER may pass
+    it True (`staged/gather.py` passes `at_clef_enabled()`); the frozen LEGACY reader never passes it, so its output does not depend on the
+    environment. This function does not read the environment.
 
     `clef` chooses both the slot table the accidentals are fitted to and the
     template that bounds the search on the left, so without one there is no
@@ -192,6 +210,23 @@ def read_key_signature(
     for candidate in candidates:
         if all(abs(candidate[1] - other[1]) > merge for other in kept):
             kept.append(candidate)
+    # ROADMAP 2.556 round 2, RULE B (flag `OMR_KEY_TEMPLATE_AT_CLEF`, default ON): the signature is the signs standing NEXT TO THE CLEF. The window
+    # used to run to the first barline or 16 spaces, so the accidental printed before the first NOTE of the bar was read as a flat or sharp of the
+    # key (Tchaikovsky 4, 143/1/4, 144/1/2 and 144/1/3: no signature printed, one flat decided). The chain starts at the clef's right edge and
+    # takes a match only if it starts within `max_run_gap_spaces` of the last sign's right edge (`claimed_header_edge`'s run ladder, and
+    # `key_signature_locator`'s "a key signature is printed hard against its clef"): a note or a rest ends it, because nothing but a clef stands
+    # before the key and the key's signs stand a space apart. NEVER where the clef was not found (the window is unchanged then: cannot tell).
+    if at_clef and x_lo > 0 and kept:
+        gap = KEY_RUN_GAP_SPACES * space
+        edge = float(x_lo)
+        chain = []
+        for c in sorted(kept, key=lambda c: c[1]):
+            if c[1] - edge <= gap:
+                chain.append(c)
+                edge = max(edge, float(c[1] + c[3]))
+            else:
+                break
+        kept = chain
     if not kept:
         # Nothing between clef and meter: the staff prints no signature.
         return KeySignatureRead(0, None, (), (), 0.0, 0.0)
