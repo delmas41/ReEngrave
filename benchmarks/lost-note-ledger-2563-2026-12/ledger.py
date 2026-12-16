@@ -215,6 +215,63 @@ def tight(ink2, box, pad=0):
     return [float(x0 + xs.min()), float(y0 + ys.min()), float(x0 + xs.max() + 1), float(y0 + ys.max() + 1)]
 
 
+def rest_window(ink2, xe, L, u, whole_bar, cb):
+    """A rest's own ink where no box was drawn: the separate piece of ink nearest the expected x that has a rest's size -- a whole or
+    half rest a filled block about a space wide and half a space tall (inside the staff or hung just outside it for a resting
+    player), an eighth or quarter rest a figure 1 to 3.5 spaces tall and under 1.6 spaces wide. None when no piece fits."""
+    x0 = int((cb[0] + 0.3 * u) if whole_bar else xe - 2.0 * u)
+    x1 = int((cb[2] - 0.3 * u) if whole_bar else xe + 2.0 * u)
+    y0, y1 = int(L[0] - 3 * u), int(L[-1] + 3 * u)
+    reg = ink2[max(0, y0):y1, max(0, x0):x1]
+    lab, n = ndi.label(reg, structure=np.ones((3, 3)))
+    best = None
+    for i, sl in enumerate(ndi.find_objects(lab)):
+        h = (sl[0].stop - sl[0].start) / u
+        w = (sl[1].stop - sl[1].start) / u
+        fill = (lab[sl] == i + 1).mean()
+        cx = max(0, x0) + (sl[1].start + sl[1].stop) / 2
+        if whole_bar:
+            ok = 0.7 <= w <= 1.8 and 0.25 <= h <= 0.8 and fill >= 0.6
+        else:
+            ok = 1.0 <= h <= 3.5 and 0.4 <= w <= 1.6
+        if ok:
+            d = abs(cx - xe)
+            if best is None or d < best[0]:
+                best = (d, [max(0, x0) + sl[1].start, max(0, y0) + sl[0].start, max(0, x0) + sl[1].stop - 1, max(0, y0) + sl[0].stop - 1])
+    return best[1] if best else None
+
+
+def head_core(ink2, win, yc, xc, u):
+    """ONE head's ink: the band of rows a head at that line or space fills, the run of ink columns (at least 0.4 space tall, a
+    head's width; a stem or ledger line alone is not one) nearest the expected x; two heads side by side (a second) are cut to one
+    head's width on the side nearer the expected x."""
+    y0, y1 = int(yc - 0.62 * u), int(yc + 0.62 * u) + 1
+    x0, x1 = int(win[0] - 0.5 * u), int(win[2] + 0.5 * u) + 1
+    if y0 < 0 or x0 < 0:
+        return None
+    band = ink2[y0:y1, x0:x1]
+    colh = band.sum(axis=0) >= 0.4 * u
+    segs, a = [], None
+    for i, v in enumerate(list(colh) + [False]):
+        if v and a is None:
+            a = i
+        elif not v and a is not None:
+            if i - a >= 0.6 * u:
+                segs.append((a, i))
+            a = None
+    if not segs:
+        return None
+    rx = xc - x0
+    a, b = min(segs, key=lambda sg: 0 if sg[0] <= rx <= sg[1] else min(abs(sg[0] - rx), abs(sg[1] - rx)))
+    w = 1.4 * u
+    if b - a > 1.8 * u:
+        if abs(a - rx) <= abs(b - rx):
+            b = a + int(w)
+        else:
+            a = b - int(w)
+    return tight(ink2, [x0 + a, y0, x0 + b - 1, y1 - 1])
+
+
 def ink_measures(ink, ink2, core, u, is_note):
     """What stands around the mark, from the ink (lines removed). core = the mark's own ink box (page px)."""
     H, W = ink2.shape
@@ -550,6 +607,11 @@ def run(out_dir):
                     dp = abs(P.pos.get(sj, 99) - pos_e) if (is_note and pos_e is not None and sj in P.pos) else (0 if not is_note else 3)
                     if is_note and dp > 1.6:
                         continue
+                    if not is_note:     # a rest stands in its own staff (a whole rest of a resting player may hang 2 spaces out)
+                        Lr = P.lines[st]
+                        gyc = (g["box"][1] + g["box"][3]) / 2
+                        if not (Lr[0] - 2.2 * u <= gyc <= Lr[-1] + 2.2 * u):
+                            continue
                     cand.append((dx + 1.5 * dp, sj))
                 cand.sort()
                 subj = cand[0][1] if cand else None
@@ -567,11 +629,16 @@ def run(out_dir):
                         win = [xe - 1.0 * u, y - 0.7 * u, xe + 1.0 * u, y + 0.7 * u]
                     else:
                         L = P.lines[st]
-                        win = [xe - 1.2 * u, L[0] - 0.6 * u, xe + 1.2 * u, L[-1] + 0.6 * u]
+                        ink0, ink20 = ink_of(plate, pg, P)
+                        win = rest_window(ink20, xe, L, u, q is None, cb) or [xe - 1.2 * u, L[0] - 0.6 * u, xe + 1.2 * u, L[-1] + 0.6 * u]
                     row["box"] = None
                     row["search_window"] = [round(v, 1) for v in win]
                 ink, ink2 = ink_of(plate, pg, P)
                 core = tight(ink2, win) or tight(ink, win)
+                if is_note and core:
+                    pr_ = row["box"]["pos"] if (row["box"] and row["box"].get("pos") is not None) else pos_e
+                    if pr_ is not None:
+                        core = head_core(ink2, win, y_of(P, st, pr_), (win[0] + win[2]) / 2 if subj else xe, u) or core
                 row["ink_box"] = [round(v, 1) for v in core] if core else None
                 if subj and core:
                     row["box"]["box_over_ink_area"] = round(area(win) / max(1.0, area(core)), 2)
