@@ -424,9 +424,14 @@ def test_the_staged_identity_decision_is_ungated():
         "a ROSTER flag gate appeared on the staged path")
 
     named = set(re.findall(r"\b(\w*enabled)\(\)", src))
-    # ⚠️ EMPTY SINCE 2026-10-07 (roadmap 0.2c): `slot_constraints_enabled`
-    # was the one accounted predicate and was promoted away with its flag.
-    accounted: set = set()
+    # ⚠️ Empty from 2026-10-07 (roadmap 0.2c, `slot_constraints_enabled` promoted
+    # away with its flag) until three documented flag predicates arrived; each
+    # has its row in docs/flags-2026-09.md.
+    accounted: set = {
+        "family_block_needs_clefs_enabled",  # OMR_FAMILY_BLOCK_NEEDS_CLEFS, ROADMAP 2.541
+        "lineup_from_names_enabled",         # OMR_LINEUP_FROM_NAMES, ROADMAP 2.555
+        "one_line_staff_counted_enabled",    # OMR_ONE_LINE_STAFF_COUNTED, ROADMAP 2.555
+    }
     assert named <= accounted, (
         f"undocumented flag predicate(s) in the staged identity module: "
         f"{sorted(named - accounted)} — give each a row in "
