@@ -1,0 +1,87 @@
+{
+ "n": 101,
+ "by_page": {
+  "1": 14,
+  "2": 51,
+  "3": 36
+ },
+ "by_last_why": [
+  [
+   "dyad_step:a_read_head",
+   21
+  ],
+  [
+   "dyad_step:ink_centred_on_another_step",
+   16
+  ],
+  [
+   "dyad_step:no_stem_joins_it",
+   14
+  ],
+  [
+   "dyad_step:across_the_stem",
+   9
+  ],
+  [
+   "dyad:no_stem_through_a_boxed_head",
+   9
+  ],
+  [
+   "dyad:same_ink_as_a_kept_candidate",
+   9
+  ],
+  [
+   "dyad_step:its_free_edge_unseen",
+   5
+  ],
+  [
+   "dyad_ink:stem_not_at_the_ink_edge",
+   3
+  ],
+  [
+   "dyad_step:another_mark",
+   3
+  ],
+  [
+   "dyad_step:the_read_heads_own_ink",
+   2
+  ],
+  [
+   "dyad_step:not_the_candidates_place",
+   2
+  ],
+  [
+   "dyad_ink:not_one_head:too_small",
+   2
+  ],
+  [
+   "dyad:another_mark_holds_it",
+   1
+  ],
+  [
+   "dyad_ink:no_head_ink",
+   1
+  ],
+  [
+   "dyad:not_a_step_from_the_boxed_head",
+   1
+  ],
+  [
+   "dyad_ink:not_one_head:too_tall",
+   1
+  ],
+  [
+   "dyad_step:a_barline_not_a_stem",
+   1
+  ],
+  [
+   "dyad_step:an_upright_through_it",
+   1
+  ]
+ ],
+ "score_quartiles": [
+  0.08141811192035675,
+  0.12223775684833527,
+  0.17852553725242615
+ ]
+}

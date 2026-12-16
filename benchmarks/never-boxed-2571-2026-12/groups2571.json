@@ -1,0 +1,10 @@
+[
+ {"slug": "hollow_head_in_a_chord", "name": "a hollow head beside or under the other note of its chord (a second or a third on one stem)",
+  "ids": ["L-lit-p2-1-0-10-0-C6", "L-lit-p2-1-0-10-0-Eb6", "L-lit-p2-1-3-14-0-D3", "L-lit-p2-1-4-14-0-D5", "L-lit-p3-0-1-0-0-G5",
+          "L-lit-p3-0-2-6-0-Ab4", "L-lit-p3-0-4-1-0-D5", "L-lit-p3-0-9-0-0-F3", "L-lit-p3-1-2-17-0-Ab3"]},
+ {"slug": "head_boxed_as_something_else", "name": "a head the detector boxed as something else: a whole rest, a flag, one tall box over two heads, or a head of the staff above",
+  "ids": ["L-lit-p2-0-4-15-0.5-E5", "L-lit-p2-1-8-1-1.5-F4", "L-lit-p2-0-3-7-0-F2", "L-lit-p2-0-2-15-1.5-E5", "L-lit-p2-1-1-7-0-G5"]},
+ {"slug": "rest_beside_the_other_voice", "name": "a rest of the resting player, or a rest wedged against another voice's notes or a chord",
+  "ids": ["L-lit-p3-1-1-3-0-rest", "L-lit-p3-1-1-5-0-rest", "L-lit-p2-1-5-12-0-rest", "L-lit-p2-0-10-1-0-rest", "L-lit-p2-1-3-3-1-rest",
+          "L-bra-p1-0-3-5-1.5-rest"]}
+]

@@ -1,0 +1,128 @@
+{
+ "n": 629,
+ "by_page": {
+  "1": 14,
+  "2": 51,
+  "3": 36,
+  "4": 46,
+  "5": 35,
+  "6": 39,
+  "7": 23,
+  "8": 49,
+  "9": 37,
+  "10": 69,
+  "11": 36,
+  "12": 29,
+  "13": 84,
+  "14": 23,
+  "15": 17,
+  "16": 41
+ },
+ "by_last_why": [
+  [
+   "dyad_step:a_read_head",
+   134
+  ],
+  [
+   "dyad_step:ink_centred_on_another_step",
+   107
+  ],
+  [
+   "dyad:no_stem_through_a_boxed_head",
+   87
+  ],
+  [
+   "dyad_step:its_free_edge_unseen",
+   74
+  ],
+  [
+   "dyad_step:no_stem_joins_it",
+   50
+  ],
+  [
+   "dyad:same_ink_as_a_kept_candidate",
+   34
+  ],
+  [
+   "dyad_step:an_upright_through_it",
+   32
+  ],
+  [
+   "dyad_step:across_the_stem",
+   30
+  ],
+  [
+   "dyad:another_mark_holds_it",
+   17
+  ],
+  [
+   "dyad_step:not_the_candidates_place",
+   10
+  ],
+  [
+   "dyad_step:another_mark",
+   9
+  ],
+  [
+   "dyad:not_a_step_from_the_boxed_head",
+   8
+  ],
+  [
+   "dyad_ink:stem_not_at_the_ink_edge",
+   6
+  ],
+  [
+   "dyad_ink:not_one_head:too_small",
+   6
+  ],
+  [
+   "dyad_ink:no_head_ink",
+   4
+  ],
+  [
+   "dyad_step:a_barline_not_a_stem",
+   4
+  ],
+  [
+   "dyad_step:not_a_head_wide",
+   4
+  ],
+  [
+   "dyad_ink:not_one_head:too_wide",
+   3
+  ],
+  [
+   "dyad_step:the_read_heads_own_ink",
+   2
+  ],
+  [
+   "dyad_ink:not_one_head:too_tall",
+   2
+  ],
+  [
+   "dyad_step:ink_between_two_steps",
+   2
+  ],
+  [
+   "dyad_ink:not_one_head:holds_another_marks_ink",
+   1
+  ],
+  [
+   "dyad_ink:not_oval",
+   1
+  ],
+  [
+   "dyad_step:filled_not_a_head",
+   1
+  ],
+  [
+   "dyad_ink:a_seen_head",
+   1
+  ]
+ ],
+ "score_quartiles": [
+  0.07221189141273499,
+  0.11219265311956406,
+  0.1622500717639923
+ ]
+}
