@@ -4342,7 +4342,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-04 193a539ec",
     "n": 124,
-    "said": "124. This is actually an a tenor clef. It's reading as a bass clef in our version, but it should be a tenor clef. Unless something has changed. And then the half note should be an A flat, which is the second space above the staff."
+    "said": "124. This is actually an a tenor clef. It's reading as a bass clef in our version, but it should be a tenor clef. Unless something has changed. And then the half note should be an A flat, which is the second space above the staff. Then, shown the print crop of bars 93-94: \"it looks like in the first tile that you sent me, in the middle stave, there is a mid-system bass clef.\""
    }
   },
   {
@@ -4377,7 +4377,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-04 193a539ec",
     "n": 125,
-    "said": "125 also should be a tenor clef. Notes are in the right spot, but the actual pitch will change based on the clef."
+    "said": "125 also should be a tenor clef. Notes are in the right spot, but the actual pitch will change based on the clef. Then, shown the print crop of bars 93-94: \"it looks like in the first tile that you sent me, in the middle stave, there is a mid-system bass clef.\""
    }
   },
   {
@@ -4412,7 +4412,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-04 193a539ec",
     "n": 126,
-    "said": "126, same, should be a tenor clef."
+    "said": "126, same, should be a tenor clef. Then, shown the print crop of bars 93-94: \"it looks like in the first tile that you sent me, in the middle stave, there is a mid-system bass clef.\""
    }
   },
   {
@@ -4447,7 +4447,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-04 193a539ec",
     "n": 127,
-    "said": "127 should be a tenor clef."
+    "said": "127 should be a tenor clef. Then, shown the print crop of bars 93-94: \"it looks like in the first tile that you sent me, in the middle stave, there is a mid-system bass clef.\""
    }
   },
   {
