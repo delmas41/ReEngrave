@@ -2282,8 +2282,6 @@ def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_b
     lo, hi = STAFF_POSITIONS
     dec = SU.decide(page_binary, pbu, lower, hs_page, box_pos, lower_step, lo, hi)
     cur_step, box_step = int(round(pos_float)), int(round(box_pos))
-    if dec["kind"] == "refused":
-        return pos_float, dict(extra, stacked_upper_refused=dec["why"], stacked_upper_step=dec["step"], stacked_upper_tip_spaces=round(dec["tip_spaces"], 2))
     if dec["kind"] == "none" or dec["step"] == cur_step:
         return None
     new_step = dec["step"]

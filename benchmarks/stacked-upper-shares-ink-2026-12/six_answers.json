@@ -1,14 +1,46 @@
-{"sheet": "round4_litolff_1.png (1-3) and round4_brahms_numbered_4_to_6.png (4-6); key round4_key.txt (its round4_brahms_1.png #1-#3 are numbers 4-6)",
- "asked": "For each of the six, what are the two notes, top first? (print only, nothing of ours drawn; the manager added his own look that number 5 shows tremolo slashes, not a second head)",
- "sean_2026_12_15": "1. Bb, E 2. Bb, D  3. Is a single 8th note C 4.  D and F 5. Trem slashes 6. A and Eb",
- "order_confirmed_by_sean_2026_12_15": "I did bottom first",
- "order_note": "CONFIRMED by him. Was OURS: read as LOWER note first, as he answered the eight on 12-14 (the flat of number 6 stands before the UPPER head, and he names Eb second); asked top first, so this reading is put back to him.",
- "answers": {
-  "1": {"place": "Litolff page index 8 system 1 staff 2 cell 9, glyph/8/1/2/9/4", "lower": "Bb", "upper": "E"},
-  "2": {"place": "Litolff page index 10 system 1 staff 3 cell 5, glyph/10/1/3/5/7", "lower": "Bb", "upper": "D"},
-  "3": {"place": "Litolff page index 10 system 1 staff 8 cell 8, glyph/10/1/8/8/10", "single_note": "C", "value": "eighth", "not_a_stack": true},
-  "4": {"place": "Brahms page index 3 system 1 staff 11 cell 0, glyph/3/1/11/0/15", "lower": "D", "upper": "F"},
-  "5": {"place": "Brahms page index 12 system 0 staff 10 cell 5, glyph/12/0/10/5/6", "not_notes": "tremolo slashes"},
-  "6": {"place": "Brahms page index 25 system 1 staff 5 cell 9, glyph/25/1/5/9/6", "lower": "A", "upper": "Eb"}
- }
+{
+  "sheet": "round4_litolff_1.png (1-3) and round4_brahms_numbered_4_to_6.png (4-6); key round4_key.txt (its round4_brahms_1.png #1-#3 are numbers 4-6)",
+  "asked": "For each of the six, what are the two notes, top first? (print only, nothing of ours drawn; the manager added his own look that number 5 shows tremolo slashes, not a second head)",
+  "sean_2026_12_15": "1. Bb, E 2. Bb, D  3. Is a single 8th note C 4.  D and F 5. Trem slashes 6. A and Eb",
+  "order_confirmed_by_sean_2026_12_15": "I did bottom first",
+  "order_note": "CONFIRMED by him. Was OURS: read as LOWER note first, as he answered the eight on 12-14 (the flat of number 6 stands before the UPPER head, and he names Eb second); asked top first, so this reading is put back to him.",
+  "answers": {
+    "1": {
+      "place": "Litolff page index 8 system 1 staff 2 cell 9, glyph/8/1/2/9/4",
+      "lower": "Bb",
+      "upper": "E"
+    },
+    "2": {
+      "place": "Litolff page index 10 system 1 staff 3 cell 5, glyph/10/1/3/5/7",
+      "lower": "Bb",
+      "upper": "D"
+    },
+    "3": {
+      "place": "Litolff page index 10 system 1 staff 8 cell 8, glyph/10/1/8/8/10",
+      "single_note": "C",
+      "value": "eighth",
+      "not_a_stack": true
+    },
+    "4": {
+      "place": "Brahms page index 3 system 1 staff 11 cell 0, glyph/3/1/11/0/15",
+      "lower": "D",
+      "upper": "F"
+    },
+    "5": {
+      "place": "Brahms page index 12 system 0 staff 10 cell 5, glyph/12/0/10/5/6",
+      "not_notes": "tremolo slashes"
+    },
+    "6": {
+      "place": "Brahms page index 25 system 1 staff 5 cell 9, glyph/25/1/5/9/6",
+      "lower": "A",
+      "upper": "Eb"
+    }
+  },
+  "chord_6_corrected_by_sean_2026_12_15": {
+    "asked": "Chord 6: is the lower note C or A? (the tile sent again on its own, questions/q2_chord6_horn_in_c.png)",
+    "sean_words": "c and Eb",
+    "lower": "C",
+    "upper": "Eb",
+    "supersedes": "his first answer 'A and Eb'"
+  }
 }

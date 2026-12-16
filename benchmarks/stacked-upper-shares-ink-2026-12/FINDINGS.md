@@ -418,3 +418,67 @@ Does any cut inside the line-rim reading separate number 2 (right) from numbers 
 So: the line-rim reading has no evidence off his pages (2 right of its 7 named moves, and one of those two, Clarinets p2 48, is his own page it was fitted to) and breaks judged cases (right -> wrong 5 heads), the one condition CLAUDE.md sets at 0. It should be taken out, leaving round 2 and the pair rule. Not done here (no product code touched). Numbers 3 and 5 are not stacks: they go to the stem-end rescue (a flag boxed as a head) and the tremolo reader (slashes boxed as heads), lanes of their own.
 
 NOT DETERMINED: number 6's lower A (above). Replay scripts and slices: scratch only (not in the tree). The saved night records carry the OFF position rows; every "today" step is a record row, every other step the module's own decision on the re-rendered page raster.
+
+## Round 6: line-rim removed; round 2 plus the pair rule, measured on the saved plates
+
+**Cause and process lesson.** Round 5 showed the line-rim reading was a cut tuned on the
+seven confirmed chords: on his six named chords it was 2 right and 5 wrong, and no cut separates
+number 2 (a head that does need to move) from numbers 1, 4 and 6 (right today). A reading that
+cannot tell the head it must move from the heads it must not touch is not a reading. Lesson: a
+control built from the owner's real pixels (rule 7) caught what the seven could not, because the
+seven were the cases the cut was fitted on. Removed: the line-rim reading, its stem-tip never and
+the `refused` tip branch in gather. Kept, and said plainly: the pair rule (both heads move one step
+together only when the lower's own ink also says one step lower; never the lower alone), and the
+never-3 (a move on a box the record decides is not a notehead is undone in
+`consequences._stacked_move_undone`; kept because round 2 alone moves the real-pixel tenor-clef
+tile 3). The stem-tip never went with line-rim. What stays behind `OMR_STACKED_UPPER_SHARES_INK`
+(default OFF) is round 2 plus the pair rule. Numbers 3 (flag boxed as a hollow head) and 5
+(tremolo slashes boxed as black heads) are other lanes' faults and are not touched.
+
+**Correction to the Round 5 table, row 6.** The owner corrected chord 6: lower C5, upper Eb5
+("c and Eb"). The record reads Eb5 over C5 today, so it is right on both heads. Round 5's "lower C5
+wrong / could not determine" is closed. `six_answers.json` carries the correction.
+
+**Controls (real pixels, `seans_six.json/.npz`, can fail).** Numbers 1 and 4 (upper E5, F4; lower
+Bb4, D4) and number 6 (Eb5 and C5) do not move; number 2 stays as today (Eb3, known wrong, listed,
+not forced). Swapping the round-5 module back in fails 5 tests (the three controls, number 2, and
+clarinets p2 bar 48). The seven confirmed chords' controls are kept. Test file: 38 passed.
+
+**Measure (saved night records 20261213, flag OFF against ON).** The ON arm is a patched-slice
+model of what GATHER files (gather's own stacked functions run over the saved position rows and
+page rasters), replayed through ADJUDICATE to EXPORT with `lane_report.run_arm`; it is not a
+detector gather. Litolff: all 16 pages. Brahms: pages 0, 1, 5, 6, 7, 10, 11, 12 only.
+- His 7 chords: tiles 1, 2, 4, 6, 7, 8 move to his steps (uppers, and the pair lowers); tile 5
+  (10/1/1/0/12) and the tenor-clef tile 3 are refused and stay as today. None goes right to wrong.
+- Litolff replay: 15 rows moved, 3 refused. None of his six named chords moved.
+- Brahms replay: 3 rows moved (6/1/3/2/26; the pair 11/0/10/9/18 and /24), 5 refused (including
+  all three on page 1).
+- Litolff exported file: hosts 11194 in both arms, gained 0, lost 0, 16 pitch/blue changes: 6 on his
+  checked pages 2 and 3 (p2 Clarinets 45; p3 Oboes 53, 54, 55; p3 Bassoons 50, 53), 10 elsewhere
+  (pages 5, 6, 9, 10, 11, 14). Bassoons p3 53 reads the right step; its flat stays wrong.
+- Brahms exported file: hosts 6424 in both arms, 0 pitch/blue changes; the two MusicXML files are
+  byte-identical on these pages.
+- Bar truth compare, Litolff pages 2 and 3: pitch right to wrong 0, unwritten to wrong 0,
+  wrong to right 5 (1 hidden, 2 in a marked bar, 2 blue); tie wrong to right 2, unwritten to right
+  4; every other kind 0. Brahms page 1: right to wrong 0, unwritten to wrong 0, nothing changed.
+- Judged score-file: Litolff right to wrong 0 (one other change: tie tile at 2/1/2/12, right
+  before and after, half F4 to A4); Brahms right to wrong 0, other changes 0.
+- Control line (both plates): same except one row (`glyph/14/0/9/2/2` Litolff, `glyph/1/0/0/1/12`
+  Brahms) in both arms.
+
+**Landing test, line by line.**
+- None of his 7 + 48 goes right to wrong: held (the 7 replayed above; the 48-stack set shows no
+  right-to-wrong in the exported-file diff on Litolff or Brahms).
+- At least the 5 of 9 wrong stacks round 2 fixed stay fixed: 5 stay fixed.
+- Six-chord controls hold, both heads of number 6: held.
+- Bar truth right to wrong 0 and unwritten to wrong 0 (Litolff 2, 3; Brahms 1); judged right to
+  wrong 0 on both plates: held.
+- `check`: open=247 on this branch, open=247 on main: not above main.
+- Flag OFF byte-identical to main on the exported Litolff file: see the follow-up line below
+  (the main-tree arm was started last, after the Brahms arms; its first attempt failed on a missing
+  `data/musical-terms` in my scratch copy and was restarted).
+
+**Not run.** The full fast tier; any detector gather; the whole Brahms movement (8 pages only);
+the flag-ON default path. The Brahms replay moved rows that changed nothing in the exported file;
+I did not trace why (likely boxes the record does not export as notes).
+Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/r6/`.

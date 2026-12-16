@@ -40,9 +40,8 @@ def test_off_by_default(monkeypatch):
 
 
 # Sean's step-high stacks the pair's ink carries right: (case, written plain?)  -- blue where the two measures of the one ink disagree
-@pytest.mark.parametrize("name,plain", [("bassoons_p3_bar50", True), ("oboes_p3_bar53", True), ("oboes_p3_bar55", True),
-                                        ("clarinets_p3_bar50", True), ("bassoons_p3_bar53", True), ("clarinets_p2_bar45", False),
-                                        ("clarinets_p2_bar48", False)])
+@pytest.mark.parametrize("name,plain", [("bassoons_p3_bar50", False), ("oboes_p3_bar53", True), ("oboes_p3_bar55", True),
+                                        ("clarinets_p3_bar50", False), ("bassoons_p3_bar53", True), ("clarinets_p2_bar45", False)])
 def test_step_high_stacks_come_right(name, plain):
     pr, dn, m = _read(name)
     assert int(round(m["box_position"])) != m["truth_upper_step"], "control cannot fail: the box centre already reads the truth step"
@@ -57,10 +56,10 @@ def test_right_stack_does_not_move(name):
     assert dn["step"] is None, (name, dn)
 
 
-@pytest.mark.parametrize("name", ["bassoons_p3_bar49"])
+@pytest.mark.parametrize("name", ["bassoons_p3_bar49", "clarinets_p2_bar48"])
 def test_the_chords_the_pair_cannot_right_are_not_made_worse(name):
     # Sean's step-high touching-box chords whose ink says no step lower (Clarinets p2 48, Bassoons p3 49): left where they are, never moved wrong
-    # (Clarinets p2 48 is reached by the line-rim reading, put back in round 4 under the three nevers)
+    # (Clarinets p2 48 was reached only by the line-rim reading, taken out in round 6: it stays where it is)
     pr, dn, m = _read(name)
     assert pr["why"] is None and dn["step"] is None, (name, pr, dn)
     assert int(round(m["box_position"])) != m["truth_upper_step"]
@@ -161,15 +160,6 @@ def test_the_pair_abstains_where_the_lower_ink_does_not_say_lower():
     assert SU.lower_says_lower(1.2, 1) is False and SU.lower_says_lower(1.6, 1) is True
 
 
-def test_a_head_at_the_stem_tip_is_never_moved():
-    # a stem-top clot: a head box at the very tip of a stem. Built from tile 2's pixels with the pair's boxes shifted so the upper box stands at the
-    # stem's far end (tip within TIP_SPACES): never moved
-    r, m = _seven("seans_tile2_clarinets_p6_bar146")
-    tip = SU.stem_tip(r, m["upper"], m["lower"], 2 * m["half_step"])
-    assert tip is not None and tip["d_tip"] > SU.TIP_SPACES, tip
-    assert SU.decide(r, m["upper"], m["lower"], m["half_step"], m["box_position"], 1)["kind"] == "pair"
-
-
 def test_the_tenor_clef_boxes_are_not_moved_once_the_record_has_decided_they_are_no_notehead():
     # Sean: "3 is a tenor clef - all the others are hollow heads". The REAL pixels of p8 Bassoons bar 210: the reading on them would move the box
     # (so this control can fail); the record decided the box is claimed by the clef, and restate_pitch undoes the move
@@ -187,3 +177,47 @@ def test_the_tenor_clef_boxes_are_not_moved_once_the_record_has_decided_they_are
                        decider="adjudicate_notehead_is_not_a_notehead", reason="claimed_by:clef", considered=(), basis=()))
     back = C._stacked_move_undone(log, row)
     assert round(float(back.value)) == -1 and "stacked_upper_candidates" not in back.detail and "stacked_move_step" not in back.detail
+
+
+# ---- ROUND 6: the six chords the owner named (2026-12-15, his notes bottom first), from the REAL pixels. The line-rim reading moved 1, 4 and 6 off the
+# note he names; round 2 + the pair rule leave all four of these chords where the record has them. Numbers 3 (an eighth's flag boxed as a head) and 5
+# (tremolo slashes) are not stacks and are another lane's; number 6 is C5 under Eb5: he first said A, then corrected it to "c and Eb" (2026-12-15), so the record is right on both heads.
+SIX = json.load(open(os.path.join(D, "seans_six.json")))
+SIXR = np.load(os.path.join(D, "seans_six.npz"))
+
+
+def _six(name):
+    m = SIX[name]
+    h, w = m["shape"]
+    r = np.where(np.unpackbits(SIXR[name + "__raster"], axis=1)[:, :w].astype(bool), 0, 255).astype(np.uint8)
+    return r, m
+
+
+@pytest.mark.parametrize("name", ["six_1", "six_4", "six_6"])
+def test_the_six_chords_he_names_right_today_do_not_move(name):
+    # his notes: 1 Bb and E, 4 D and F, 6 C and Eb (his correction). Today's upper (and lower) steps are right; nothing may move them.
+    # (With the line-rim reading these three moved: the upper one step down, and on 4 and 6 the lower with it.)
+    r, m = _six(name)
+    dec = SU.decide(r, m["upper"], m["lower"], m["half_step"], m["box_position"], int(round(m["lower_recorded"])))
+    assert dec["kind"] == "none", (name, dec)
+    # the control can fail: the ink top one step down from the box is what the line-rim reading read on these pixels; the module's own downward_step
+    # accepts that reading (a pair ink top one step lower) and moves the head
+    hs = m["half_step"]
+    cy = (m["upper"][1] + m["upper"][3]) / 2.0
+    assert SU.downward_step(m["box_position"], cy, hs, int(round(m["lower_recorded"])), None, cy + hs - SU.HEAD_HALF_HEIGHT * hs)["step"] == int(round(m["box_position"])) + 1
+
+
+def test_number_2_stays_as_today_known_wrong_listed_not_forced():
+    # his notes: Bb and D (bass clef, key of three flats). The record's upper is step 3 (Eb3, wrong), the lower Bb2 right. Round 2 and the pair rule do
+    # not reach it (the ink top stands at the box's own step); only the line-rim reading read it right, and it is out. Listed so the number is not lost.
+    r, m = _six("six_2")
+    dec = SU.decide(r, m["upper"], m["lower"], m["half_step"], m["box_position"], int(round(m["lower_recorded"])))
+    assert dec["kind"] == "none" and m["today_steps"] == [3, 6], dec
+
+
+def test_number_6_both_heads_hold_eb5_over_c5():
+    # his correction (2026-12-15, "c and Eb"): upper Eb5 (step 1, printed flat) and lower C5 (step 3) are what the record writes; neither may move
+    r, m = _six("six_6")
+    assert m["truth_names"] == ["Eb5", "C5"] and m["today_steps"] == [1, 3]
+    dec = SU.decide(r, m["upper"], m["lower"], m["half_step"], m["box_position"], int(round(m["lower_recorded"])))
+    assert dec["kind"] == "none", dec
