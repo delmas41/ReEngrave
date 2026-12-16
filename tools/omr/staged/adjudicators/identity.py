@@ -11,7 +11,7 @@ import re
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from ..adjudicate import Checkable, Evidence, Mode, Ruling, decision
-from ..record import Candidate, Kind, Q, Scope
+from ..record import Candidate, Kind, Q, Scope, Subject
 
 
 @decision(
@@ -383,6 +383,7 @@ def _forced_pairing(system: List[Optional[str]],
              "no_reference", "no_ordinal", "reference_names_nothing",
              "unnamed_in_short_system", "not_in_reference", "ambiguous_pairing",
              "family_block", "family_block_not_forced",
+             "family_block_clefs_disagree",
              "forced_by_constraints"),
     mode=Mode.ADDITIVE,
 )
@@ -506,6 +507,12 @@ def adjudicate_slot_index(ev: Evidence) -> Ruling:
         placed = _place_in_family_block(
             ev, here, mine, pairing, ref_system, ref_names,
             n_staves=int(count.value), used=(ordinal.id, count.id))
+        if placed is not None and placed.reason == "family_block_clefs_disagree":
+            # ROADMAP 2.541: the clef gate's narrowing is NOT filtered into a decision by the order/clef solver. Its control
+            # (Tchaikovsky 137/0's real reads, the viola's alto misread as bass) shows why: the solver trusts that one
+            # misread and DECIDES the two violin staves as Horns, plain. A clash between the read clefs and the count is a
+            # "cannot tell", and only INFER may choose, labelled.
+            return placed
         narrowed = _apply_constraints(
             ev, placed, here, mine, ref_system, ref_names,
             n_staves=int(count.value), used=(ordinal.id, count.id))
@@ -929,6 +936,131 @@ def _trailing_family_run(families: List[Optional[str]]) -> Tuple[Optional[int],
     return i, fam
 
 
+#: ROADMAP 2.541 (default OFF; 1/true/yes/on turns it on). STAGED ADJUDICATE.
+FAMILY_BLOCK_NEEDS_CLEFS_ENV = "OMR_FAMILY_BLOCK_NEEDS_CLEFS"
+
+
+def family_block_needs_clefs_enabled() -> bool:
+    """`OMR_FAMILY_BLOCK_NEEDS_CLEFS` -- default OFF (allow-list: 1, true, yes, on)."""
+    import os
+    return os.environ.get(FAMILY_BLOCK_NEEDS_CLEFS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: The clefs a STRING part prints at the START of a system. Sean, 2026-12-15 (DECISIONS; page-facts §4), asked *"At the start
+#: of a line, does a five-staff string system always read treble, treble, alto, bass, bass (allowing the cello an occasional
+#: tenor or treble clef)?"*: *"Yes, at a line's start"*. Scope: general, at a system start only. Every other instrument's set
+#: is OURS (the registry's `default_clef` plus `ALTERNATING_CLEFS`), not confirmed, and may only NARROW.
+STRING_SYSTEM_START_CLEFS: Dict[str, Tuple[str, ...]] = {
+    "Violin": ("treble",),
+    "Viola": ("alto",),
+    "Cello": ("bass", "tenor", "treble"),
+    "Contrabass": ("bass",),
+}
+
+
+def _system_start_clefs(instrument: Optional[dict]) -> Optional[Tuple[str, ...]]:
+    """The clefs this slot's instrument prints at a system start, or None for no opinion."""
+    if not isinstance(instrument, dict):
+        return None
+    name = instrument.get("name")
+    if name in STRING_SYSTEM_START_CLEFS:
+        return STRING_SYSTEM_START_CLEFS[str(name)]
+    return _admissible_clefs(instrument)
+
+
+def _clashes(reads: Sequence[Optional[str]], slots: Sequence[int],
+             ref_instruments: List[Optional[dict]]) -> int:
+    """How many READ clefs the slots' instruments never print at a system start (an unread clef clashes with nothing)."""
+    n = 0
+    for r, s in zip(reads, slots):
+        adm = _system_start_clefs(ref_instruments[s] if s < len(ref_instruments) else None)
+        if r is not None and adm is not None and r not in adm:
+            n += 1
+    return n
+
+
+def _family_block_clef_gate(ev: Evidence, b0: int, n: int, run: List[int],
+                            ref_instruments: List[Optional[dict]],
+                            families: List[Optional[str]], family: str,
+                            floor: int) -> dict:
+    """ROADMAP 2.541. DOES THE BLOCK'S OWN CLEF INK LET COUNTING NAME ITS FAMILY?
+
+    The block rule (Sean 2026-09-17, unnamed staves at the FOOT of a system) names a block by its COUNT; on a system that prints
+    no names at all the count is all there is, and five woodwind staves count the same as five strings (Tchaikovsky pdf 141/1-2).
+    The rule, in a musician's words: **the block is the family it counts as only where the clefs at the start of its staves are
+    the ones that family prints there.** Three answers:
+
+    * DECIDE (as before) where no read clef clashes with the family's slots and no OTHER family of the reference lineup fits
+      the read clefs -- for the strings, the alto clef in the viola's place is what no other family prints;
+    * DECIDE where no read clef clashes but the clef that would tell the families apart is UNREAD and another family fits too:
+      the count decides, as it always did, because on four records every such block was right by the print (Step 0: 2 of 2;
+      11 of 11 with lane 2.539's unread violas) -- and the detail says so (`basis: "count_with_clefs_unread"`);
+    * NARROW where a read clef is one the family's instrument never prints at a system start (a treble clef in the viola's
+      place). The candidates are this family's slot and the slots of every other family that fits the read clefs no worse,
+      with the clash counts and a signed margin (other family's clashes minus this family's: below zero, the other fits better).
+
+    ⚠️ NEVER a decided slot on a staff whose read clef that slot's instrument never prints at a system start. A misread clef
+    therefore narrows a right block too (2.539's alto read as bass): that cost is counted, never hidden by excusing the read.
+    ⚠️ Only the staves of the block are asked; a named staff above it is never touched (never overturning a printed name).
+    ⚠️ The other families come from the REFERENCE lineup (the document's widest system), below the slots the named staves
+    above have taken, in order, one family at a time -- not from a hand list.
+    """
+    system = ev.subject.at(Kind.SYSTEM)
+    reads: List[Optional[str]] = []
+    for o in range(b0, n):
+        sub = Subject(Kind.STAFF, page=system.page, system=system.system, staff=o)
+        reads.append(_clef_read_at(ev, sub))
+    k = n - b0
+    mine = list(run[:k])
+    c_mine = _clashes(reads, mine, ref_instruments)
+
+    import itertools
+    others: Dict[str, dict] = {}
+    for fam in sorted({f for f in families if f is not None and f != family}):
+        slots = [s for s, f in enumerate(families) if f == fam and s > floor]
+        if len(slots) < k:
+            continue
+        best, maps = None, []
+        for combo in itertools.combinations(slots, k):
+            c = _clashes(reads, combo, ref_instruments)
+            if best is None or c < best:
+                best, maps = c, [combo]
+            elif c == best:
+                maps.append(combo)
+            if len(maps) > 500:
+                break
+        others[fam] = {"clashes": best, "placements": len(maps), "maps": maps}
+    c_other = min((o["clashes"] for o in others.values()), default=None)
+    fits_other = [f for f, o in others.items() if o["clashes"] == 0]
+    summary = {"reads": reads, "clashes": c_mine,
+               "other_families": {f: {"clashes": o["clashes"], "placements": o["placements"]}
+                                  for f, o in others.items()},
+               "margin": (None if c_other is None else int(c_other - c_mine))}
+    if c_mine == 0:
+        if not fits_other:
+            summary["basis"] = "clefs_fit_this_family_only" if any(r is not None for r in reads) \
+                else "count_with_clefs_unread"
+            return {"verdict": "decide", "summary": summary}
+        summary["also_fits"] = fits_other
+        if any(r is None for r in reads):
+            summary["basis"] = "count_with_clefs_unread"
+            return {"verdict": "decide", "summary": summary}
+        summary["basis"] = "every_clef_read_fits_another_family_too"
+    else:
+        summary["basis"] = "a_read_clef_this_family_never_prints_here"
+    cands: List[List[int]] = [[mine[i]] for i in range(k)]
+    for f, o in others.items():
+        if o["clashes"] is None or o["clashes"] > c_mine:
+            continue
+        for m in o["maps"]:
+            for i in range(k):
+                if m[i] not in cands[i]:
+                    cands[i].append(int(m[i]))
+    summary["candidate_families"] = [family] + [f for f, o in others.items()
+                                                if o["clashes"] is not None and o["clashes"] <= c_mine]
+    return {"verdict": "narrow", "summary": summary, "candidates": cands}
+
+
 def _place_in_family_block(ev: Evidence, here: int,
                            mine: List[Optional[str]],
                            pairing: List[Optional[int]],
@@ -1043,6 +1175,19 @@ def _place_in_family_block(ev: Evidence, here: int,
               "instrument": ref_names[run[i]] if run[i] < len(ref_names) else None}
 
     if deficit == 0:
+        if family_block_needs_clefs_enabled():
+            gate = _family_block_clef_gate(ev, b0, n, run, ref_instruments,
+                                           families, family, floor)
+            shared["clef_gate"] = gate["summary"]
+            if gate["verdict"] == "narrow":
+                # ROADMAP 2.541: "it is one of these" -- this family's slot and
+                # every slot another family's placement gives this staff where
+                # that family fits the read clefs at least as well. Equal support:
+                # the order is not ours to claim (see the narrowing below).
+                slots = gate["candidates"][i]
+                return Ruling.narrow(
+                    [Candidate(value=int(s), support=1.0) for s in slots],
+                    "family_block_clefs_disagree", used=used, **shared)
         return Ruling(value=int(run[i]), reason="family_block",
                       used=used, detail=shared)
 
