@@ -930,7 +930,7 @@ def _pick_reference(sizes, widest, names):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.555 -- THE LINEUP COMES FROM THE NAMES, NOT FROM THE WIDEST PAGE (flag `OMR_LINEUP_FROM_NAMES`, default ON since 2026-12-16), and A STAFF
+# ROADMAP 2.555 -- THE LINEUP COMES FROM THE NAMES, NOT FROM THE WIDEST PAGE (flag `OMR_LINEUP_FROM_NAMES`, default OFF), and A STAFF
 # PRINTED ON ONE LINE IS COUNTED IN ITS SYSTEM (flag `OMR_ONE_LINE_STAFF_COUNTED`, default OFF).
 #
 # THE RULE, as a musician says it: the lineup is the list of instruments the score NAMES, read off the system that names the most
@@ -966,9 +966,8 @@ def _flag_on(env: str) -> bool:
 
 
 def lineup_from_names_enabled() -> bool:
-    """`OMR_LINEUP_FROM_NAMES` (ROADMAP 2.555), default ON (landed 2026-12-16; deny-list: unset = ON, "0"/""/false/no/off disables)."""
-    import os
-    return os.environ.get(LINEUP_FROM_NAMES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+    """`OMR_LINEUP_FROM_NAMES` (ROADMAP 2.555), default OFF."""
+    return _flag_on(LINEUP_FROM_NAMES_ENV)
 
 
 def one_line_staff_counted_enabled() -> bool:

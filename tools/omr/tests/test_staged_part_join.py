@@ -20,8 +20,6 @@ forward, and the refusal.
 from __future__ import annotations
 
 import unittest
-import os
-from unittest import mock
 
 from tools.omr.staged import adjudicate, pipeline
 from tools.omr.staged import record as R
@@ -184,7 +182,6 @@ class TestThePartJoinRefusesAGraft(unittest.TestCase):
     """⚠️ THE POSITIVE CONTROL IS IN THE SAME CLASS, deliberately: a battery
     of refusal tests can pass by refusing everything."""
 
-    @mock.patch.dict(os.environ, {"OMR_LINEUP_FROM_NAMES": "0"})  # 2.555 landed ON: these pin the by-count reference path (flag 0); with it ON a movement naming nothing is `no_reference`
     def test_disagreeing_systems_with_ordinal_slots_refuse(self):
         log = _two_systems([11, 8])
         adjudicate.run(log)
@@ -274,7 +271,6 @@ class TestThePartJoinRefusesAGraft(unittest.TestCase):
         self.assertEqual(v.reason, "deduced_anchor")
         self.assertEqual(v.value["reason"], "slots_unusable")
 
-    @mock.patch.dict(os.environ, {"OMR_LINEUP_FROM_NAMES": "0"})  # 2.555 landed ON: these pin the by-count reference path (flag 0); with it ON a movement naming nothing is `no_reference`
     def test_the_slots_really_were_the_ordinals(self):
         """⚠️ The premise, asserted rather than assumed.
 
