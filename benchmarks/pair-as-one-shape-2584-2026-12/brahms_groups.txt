@@ -1,0 +1,11 @@
+lone heads broken 19
+    15  other in-staff (slur/tie or stem ink at an end; checked on crops)
+     2  on ledger lines (a short ledger taken as head edge, or a line through a hollow head)
+     2  a neighbouring chord inside the head's columns (notes under 2 spaces apart)
+pairs not both right (file right) 8
+     3  on ledger lines (a short ledger taken as head edge, or a line through a hollow head)
+     3  two heads not one shape (white or a bare line between them)
+     2  other in-staff (slur/tie or stem ink at an end; checked on crops)
+pairs not both right (file wrong) 2
+     1  two heads not one shape (white or a bare line between them)
+     1  other in-staff (slur/tie or stem ink at an end; checked on crops)

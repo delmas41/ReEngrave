@@ -1,0 +1,75 @@
+half a head at a free edge: {'hollow': [0.7992125984251969, 0.7370476190476191, 21, 20], 'black': [0.6318897637795275, 0.7027751937984497, 74, 68]}
+measured 148 of 149; not measured: Counter({'no_head_ink_at_middle': 1})
+
+HEIGHT (local spaces): kind n | p5 p25 p50 p75 p95 | min max
+  lone   119 | 1.04 1.13 1.17 1.27 3.03 | 0.11 3.26
+  third   21 | 2.11 2.22 2.27 2.30 4.02 | 2.04 4.09
+  fourth   4 | 2.77 2.77 2.82 3.32 4.43 | 2.76 4.71
+  fifth    4 | 0.09 0.14 0.21 0.27 0.32 | 0.07 0.33
+  histogram (0.1 sp bins):
+  lone    .  .  .  .  1 14 51 30  2  1  .  .  .  .  .  .  1  .  .  .  .  .  2  4  3  2  1  4  .  .
+  third   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  1  3 11  1  .  .  .  .  1  1  .  .  .  .  .
+  fourth  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  2  1  .  .  .  .  .  .
+  fifth   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+          5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34
+
+TWO ENDS vs his bar truth (pairs; unmeasured count as not right)
+  third, file right                  n  19 | read as two  19 | upper right  17 | lower right  16 | BOTH right  14
+  third, file wrong_or_incomplete    n   2 | read as two   2 | upper right   2 | lower right   2 | BOTH right   2
+  fourth, file right                 n   1 | read as two   1 | upper right   1 | lower right   1 | BOTH right   1
+  fourth, file wrong_or_incomplete   n   3 | read as two   3 | upper right   3 | lower right   2 | BOTH right   2
+  fifth, file right                  n   3 | read as two   0 | upper right   0 | lower right   0 | BOTH right   0
+  fifth, file wrong_or_incomplete    n   1 | read as two   0 | upper right   0 | lower right   0 | BOTH right   0
+  by head kind / place (all pairs):
+  file right, black, in staff        n  12 | read as two  12 | upper right  12 | lower right  10 | BOTH right  10
+  file right, black, ledger          n  11 | read as two   8 | upper right   6 | lower right   7 | BOTH right   5
+  file wrong, black, in staff        n   4 | read as two   4 | upper right   4 | lower right   3 | BOTH right   3
+  file wrong, black, ledger          n   2 | read as two   1 | upper right   1 | lower right   1 | BOTH right   1
+
+LONE heads 120 (measured 119): read as TWO 17; centre on his step 100
+  black in staff n 98: two 15, centre right 81, height p50 1.17 max 3.26
+  black ledger n 21: two 2, centre right 19, height p50 1.24 max 2.94
+
+MARGINS (signed distance of each end to its step, pairs read with both right / with an end wrong):
+  both right   |margin| p50 0.10 p90 0.17 max 0.24; ends within 0.15 of a boundary (|m|>0.35): 0 of 38
+  an end wrong |margin| p50 0.12 p90 0.41 max 0.44; ends within 0.15 of a boundary (|m|>0.35): 4 of 20
+  edge kinds (top/bottom):  Counter({('ink', 'ink'): 25, ('ink', 'line'): 3, ('line', 'ink'): 1})
+
+FILE-WRONG PAIRS, by name: shape reading
+  p1 Bassoon bar 11     t0.5 fifth  Cb4+F3 file -/- -> no    h 0.26 up 3(+0.12) lo -3(-0.04)
+  p1 Bassoon bar 11     t2.0 third  Bb3+Gb3 file -/- -> FIXED h 2.27 up 0(+0.06) lo 0(-0.06)
+  p1 Bassoon bar 12     t1.0 fourth B3+F3 file -/- -> no    h 4.71 up 0(+0.13) lo 4(-0.13)
+  p1 Bassoon bar 12     t1.5 fourth B3+F3 file -/- -> FIXED h 2.76 up 0(+0.05) lo 0(-0.10)
+  p1 Flute bar 12       t2.0 fourth C6+G5 file -/G5 -> FIXED h 2.78 up 0(-0.11) lo 0(-0.22)
+  p1 Flute bar 12       t2.5 third  Eb5+C5 file -/C5 -> FIXED h 2.11 up 0(+0.08) lo 0(+0.04)
+
+FILE-RIGHT PAIRS the shape reading gets wrong:
+  p1 Bassoon bar 11     t1.5 fifth  Cb4+F3 black ledger -> h 0.33 up +3(+0.01) lo -3(-0.01) ink/ink
+  p1 Bassoon bar 11     t2.5 fifth  Cb4+F3 black ledger -> h 0.16 up +3(+0.00) lo -3(-0.08) line/ink
+  p1 Bassoon bar 12     t0.0 fifth  Cb4+F3 black ledger -> h 0.07 up +3(+0.12) lo -3(+0.00) ink/line
+  p1 Clarinet bar 11    t0.0 third  Bb4+G4 black staff -> h 4.09 up +0(-0.11) lo +3(+0.41) ink/ink
+  p1 Flute bar 11       t1.5 third  Cb6+Ab5 black ledger -> h 2.96 up -1(-0.39) lo +0(-0.14) ink/ink
+  p1 Flute bar 11       t2.5 third  Cb6+Ab5 black ledger -> h 4.02 up +0(+0.08) lo +3(+0.44) ink/ink
+  p1 Flute bar 12       t0.0 third  Cb6+Ab5 black ledger -> h 2.83 up -1(-0.20) lo +0(-0.21) ink/ink
+  p1 Flute bar 13       t0.0 third  D5+B4 black staff -> h 4.02 up +0(+0.07) lo +3(+0.43) ink/ink
+
+LONE heads read as two / off their step:
+  p1 Flute bar 17       t2.5 Ab5 black ledger h 2.94 centre +1.78 ink/ink
+  p1 Viola bar 13       t1.5 Db4 black staff h 3.26 centre +1.96 ink/ink
+  p1 Bassoon bar 16     t2.5 Gb3 black staff h 3.10 centre +1.90 line/ink
+  p1 Bassoon bar 10     t1.5 F3 black staff h 2.90 centre +1.78 ink/ink
+  p1 Violin bar 11      t2.5 Cb5 black staff h 3.16 centre +1.97 line/ink
+  p1 Bassoon bar 15     t2.5 Fb3 black staff h 2.92 centre +1.76 ink/ink
+  p1 Violin bar 22      t2.5 Eb4 black staff h 1.17 centre -1.84 ink/ink
+  p1 Bassoon bar 16     t1.0 E3 black staff h 3.24 centre +1.98 ink/ink
+  p1 Violin bar 12      t1.0 B4 black staff h 2.85 centre +1.74 ink/ink
+  p1 Viola bar 18       t2.5 C4 black staff h 2.75 centre +1.58 ink/ink
+  p1 Bassoon bar 17     t1.0 F#3 black staff h 3.00 centre +1.84 ink/ink
+  p1 Bassoon bar 18     t1.0 Ab3 black staff h 2.84 centre +1.64 ink/ink
+  p1 Flute bar 10       t0.0 B5 black ledger h 2.17 centre -0.89 ink/ink
+  p1 Bassoon bar 14     t1.5 Bb3 black staff h 3.23 centre +2.07 ink/ink
+  p1 Violin bar 20      t0.0 Ab4 black staff h 0.11 centre +1.06 ink/line
+  p1 Violin bar 10      t1.5 F5 black staff h 3.21 centre +2.08 ink/ink
+  p1 Violin bar 13      t1.5 Db5 black staff h 3.02 centre +1.93 ink/ink
+  p1 Cello bar 14       t0.0 E3 black staff h 2.80 centre +1.56 line/ink
+  p1 Violin bar 10      t0.0 B4 black staff h 2.79 centre +1.61 ink/ink

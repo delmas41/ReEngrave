@@ -1,0 +1,7775 @@
+{
+"half_free": {
+"hollow": [
+0.7992125984251969,
+0.7370476190476191,
+21,
+20
+],
+"black": [
+0.6318897637795275,
+0.7027751937984497,
+74,
+68
+]
+},
+"items": [
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+5
+],
+"where": "Violin bar 13",
+"t": 0.0,
+"upper": "B3",
+"pu_true": 11,
+"pl_true": 11,
+"hollow": false,
+"far": true,
+"x": 4367.5224609375,
+"y": [
+3112.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 4368.0,
+"top": 3099.125,
+"bot": 3128.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.045,
+"top0": 2961.0,
+"pu": 11.0,
+"pl": 10.685,
+"su": 11,
+"sl": 11,
+"mu": 0.0,
+"ml": -0.315,
+"steps": 0,
+"span_steps": -0.315,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"B3"
+],
+"verdicts": [
+"right"
+],
+"pc": 10.843,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+13,
+4
+],
+"where": "Contrabass bar 12",
+"t": 2.0,
+"upper": "Eb3",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 4131.123046875,
+"y": [
+3796.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 7,
+"cx": 4137.5,
+"top": 3779.0,
+"bot": 3808.5,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.083,
+"top0": 3754.5,
+"pu": 3.062,
+"pl": 2.963,
+"su": 3,
+"sl": 3,
+"mu": 0.062,
+"ml": -0.037,
+"steps": 0,
+"span_steps": -0.099,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.013,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+0
+],
+"where": "Bassoon bar 15",
+"t": 0.5,
+"upper": "Fb3",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 1084.225830078125,
+"y": [
+4955.75
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 1077.5,
+"top": 4943.0,
+"bot": 4976.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.205,
+"top0": 4931.5,
+"pu": 2.104,
+"pl": 1.846,
+"su": 2,
+"sl": 2,
+"mu": 0.104,
+"ml": -0.154,
+"steps": 0,
+"span_steps": -0.258,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Fb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 1.975,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+2
+],
+"where": "Violin bar 17",
+"t": 1.0,
+"upper": "Eb4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 2440.9775390625,
+"y": [
+6336.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 2439.5,
+"top": 6322.0,
+"bot": 6354.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.158,
+"top0": 6227.5,
+"pu": 8.105,
+"pl": 7.753,
+"su": 8,
+"sl": 8,
+"mu": 0.105,
+"ml": -0.247,
+"steps": 0,
+"span_steps": -0.353,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.929,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+4,
+0
+],
+"where": "Contrabassoon bar 8",
+"t": 2.0,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1426.666259765625,
+"y": [
+1630.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.25,
+"th": 9,
+"cx": 1427.0,
+"top": 1614.0,
+"bot": 1647.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.168,
+"top0": 1558.0,
+"pu": 5.228,
+"pl": 4.895,
+"su": 5,
+"sl": 5,
+"mu": 0.228,
+"ml": -0.105,
+"steps": 0,
+"span_steps": -0.333,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.061,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+5
+],
+"where": "Cello bar 13",
+"t": 2.5,
+"upper": "E3",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 4815.9140625,
+"y": [
+3584.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 4820.5,
+"top": 3568.0,
+"bot": 3602.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.236,
+"top0": 3543.5,
+"pu": 3.046,
+"pl": 2.849,
+"su": 3,
+"sl": 3,
+"mu": 0.046,
+"ml": -0.151,
+"steps": 0,
+"span_steps": -0.197,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"E3"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.947,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+2
+],
+"where": "Flute bar 17",
+"t": 2.5,
+"upper": "Ab5",
+"pu_true": -2,
+"pl_true": -2,
+"hollow": false,
+"far": true,
+"x": 2715.82421875,
+"y": [
+4207.5
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 2706.0,
+"top": 4192.0,
+"bot": 4273.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.945,
+"top0": 4234.5,
+"pu": -1.827,
+"pl": 1.394,
+"su": -2,
+"sl": 1,
+"mu": 0.173,
+"ml": 0.394,
+"steps": 3,
+"span_steps": 3.222,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Ab5"
+],
+"verdicts": [
+"right"
+],
+"pc": -0.217,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+6
+],
+"where": "Oboe bar 14",
+"t": 0.5,
+"upper": "Bb4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 5075.153076171875,
+"y": [
+875.5
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 6,
+"cx": 5071.5,
+"top": 863.0,
+"bot": 894.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.138,
+"top0": 823.0,
+"pu": 4.2,
+"pl": 3.805,
+"su": 4,
+"sl": 4,
+"mu": 0.2,
+"ml": -0.195,
+"steps": 0,
+"span_steps": -0.394,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Bb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.003,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+1
+],
+"where": "Violin bar 9",
+"t": 1.0,
+"upper": "Ab5",
+"pu_true": -2,
+"pl_true": -2,
+"hollow": false,
+"far": true,
+"x": 2172.65478515625,
+"y": [
+2710.75
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 9,
+"cx": 2176.0,
+"top": 2696.0,
+"bot": 2726.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.101,
+"top0": 2738.5,
+"pu": -1.855,
+"pl": -2.323,
+"su": -2,
+"sl": -2,
+"mu": 0.145,
+"ml": -0.323,
+"steps": 0,
+"span_steps": -0.467,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab5"
+],
+"verdicts": [
+"right"
+],
+"pc": -2.089,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+1
+],
+"where": "Violin bar 16",
+"t": 1.0,
+"upper": "Db4",
+"pu_true": 9,
+"pl_true": 9,
+"hollow": false,
+"far": false,
+"x": 1759.417724609375,
+"y": [
+6349.625
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 1760.0,
+"top": 6338.0,
+"bot": 6369.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 6230.5,
+"pu": 9.118,
+"pl": 8.713,
+"su": 9,
+"sl": 9,
+"mu": 0.118,
+"ml": -0.287,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db4"
+],
+"verdicts": [
+"right"
+],
+"pc": 8.915,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+11,
+5
+],
+"where": "Viola bar 13",
+"t": 1.5,
+"upper": "Db4",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 4621.974609375,
+"y": [
+3327.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 4629.5,
+"top": 3309.0,
+"bot": 3399.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 3.258,
+"top0": 3284.5,
+"pu": 3.038,
+"pl": 6.884,
+"su": 3,
+"sl": 7,
+"mu": 0.038,
+"ml": -0.116,
+"steps": 4,
+"span_steps": 3.847,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Db4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.961,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+4
+],
+"where": "Bassoon bar 19",
+"t": 1.0,
+"upper": "F4",
+"pu_true": -5,
+"pl_true": -5,
+"hollow": false,
+"far": true,
+"x": 3644.0595703125,
+"y": [
+4862.125
+],
+"u": 26.75,
+"m": {
+"ok": false,
+"why": "no_head_ink_at_middle",
+"sp": 27.5,
+"top0": 4925.5,
+"cx": 3644.0595703125
+},
+"written": "right",
+"got": [
+"F4"
+],
+"verdicts": [
+"right"
+]
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+4
+],
+"where": "Flute bar 19",
+"t": 2.0,
+"upper": "Db6",
+"pu_true": -5,
+"pl_true": -5,
+"hollow": false,
+"far": true,
+"x": 3816.00732421875,
+"y": [
+4166.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 9,
+"cx": 3812.5,
+"top": 4152.0,
+"bot": 4186.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.242,
+"top0": 4234.0,
+"pu": -4.727,
+"pl": -4.912,
+"su": -5,
+"sl": -5,
+"mu": 0.273,
+"ml": 0.088,
+"steps": 0,
+"span_steps": -0.185,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db6"
+],
+"verdicts": [
+"right"
+],
+"pc": -4.819,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+0,
+2
+],
+"where": "Flute bar 10",
+"t": 0.5,
+"upper": "F6",
+"pu_true": -7,
+"pl_true": -7,
+"hollow": false,
+"far": true,
+"x": 2648.4281250000004,
+"y": [
+466.625
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 2647.0,
+"top": 446.0,
+"bot": 485.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.418,
+"top0": 560.5,
+"pu": -7.063,
+"pl": -6.896,
+"su": -7,
+"sl": -7,
+"mu": -0.063,
+"ml": 0.104,
+"steps": 0,
+"span_steps": 0.167,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F6"
+],
+"verdicts": [
+"right"
+],
+"pc": -6.979,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+7
+],
+"where": "Violin bar 22",
+"t": 0.0,
+"upper": "Eb4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 5140.570625,
+"y": [
+6336.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 9,
+"cx": 5126.5,
+"top": 6324.0,
+"bot": 6328.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 0.147,
+"top0": 6215.0,
+"pu": 9.0,
+"pl": 6.888,
+"su": 9,
+"sl": 7,
+"mu": 0.0,
+"ml": -0.112,
+"steps": -2,
+"span_steps": -2.112,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.944,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+0
+],
+"where": "Violin bar 8",
+"t": 0.75,
+"upper": "F4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 1189.549560546875,
+"y": [
+3057.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.25,
+"th": 9,
+"cx": 1190.5,
+"top": 3043.5,
+"bot": 3072.5,
+"top_how": "line",
+"bot_how": "line",
+"height": 1.027,
+"top0": 2959.5,
+"pu": 6.947,
+"pl": 7.0,
+"su": 7,
+"sl": 7,
+"mu": -0.053,
+"ml": 0.0,
+"steps": 0,
+"span_steps": 0.053,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F4"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.973,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+0,
+6
+],
+"where": "Flute bar 14",
+"t": 2.0,
+"upper": "Db5",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 5336.797119140625,
+"y": [
+589.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 5,
+"cx": 5325.5,
+"top": 575.0,
+"bot": 606.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.138,
+"top0": 563.5,
+"pu": 2.108,
+"pl": 1.714,
+"su": 2,
+"sl": 2,
+"mu": 0.108,
+"ml": -0.286,
+"steps": 0,
+"span_steps": -0.394,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db5"
+],
+"verdicts": [
+"right"
+],
+"pc": 1.911,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+0,
+5
+],
+"where": "Flute bar 13",
+"t": 1.5,
+"upper": "Db6",
+"pu_true": -5,
+"pl_true": -5,
+"hollow": false,
+"far": true,
+"x": 4621.974609375,
+"y": [
+493.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 6,
+"cx": 4621.5,
+"top": 480.0,
+"bot": 515.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.284,
+"top0": 562.5,
+"pu": -4.791,
+"pl": -4.892,
+"su": -5,
+"sl": -5,
+"mu": 0.209,
+"ml": 0.108,
+"steps": 0,
+"span_steps": -0.101,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db6"
+],
+"verdicts": [
+"right"
+],
+"pc": -4.841,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+3
+],
+"where": "Viola bar 18",
+"t": 0.0,
+"upper": "F3",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 2881.001953125,
+"y": [
+6623.0
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 7,
+"cx": 2880.0,
+"top": 6604.0,
+"bot": 6638.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.225,
+"top0": 6508.5,
+"pu": 8.147,
+"pl": 7.928,
+"su": 8,
+"sl": 8,
+"mu": 0.147,
+"ml": -0.072,
+"steps": 0,
+"span_steps": -0.219,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F3"
+],
+"verdicts": [
+"right"
+],
+"pc": 8.037,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+0,
+6
+],
+"where": "Flute bar 14",
+"t": 0.0,
+"upper": "E5",
+"pu_true": 1,
+"pl_true": 1,
+"hollow": false,
+"far": false,
+"x": 4984.01025390625,
+"y": [
+575.625
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 4973.5,
+"top": 560.0,
+"bot": 590.0,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.096,
+"top0": 563.0,
+"pu": 1.045,
+"pl": 0.973,
+"su": 1,
+"sl": 1,
+"mu": 0.045,
+"ml": -0.027,
+"steps": 0,
+"span_steps": -0.072,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"E5"
+],
+"verdicts": [
+"right"
+],
+"pc": 1.009,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+0
+],
+"where": "Violin bar 8",
+"t": 1.5,
+"upper": "F5",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 1334.290771484375,
+"y": [
+2738.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 1338.0,
+"top": 2723.0,
+"bot": 2754.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 2738.5,
+"pu": 0.131,
+"pl": -0.273,
+"su": 0,
+"sl": 0,
+"mu": 0.131,
+"ml": -0.273,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F5"
+],
+"verdicts": [
+"right"
+],
+"pc": -0.071,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+1
+],
+"where": "Bassoon bar 16",
+"t": 2.5,
+"upper": "Gb3",
+"pu_true": 1,
+"pl_true": 1,
+"hollow": false,
+"far": false,
+"x": 2072.19482421875,
+"y": [
+4942.375
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 7,
+"cx": 2063.5,
+"top": 4928.0,
+"bot": 5014.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 3.099,
+"top0": 4928.0,
+"pu": 1.0,
+"pl": 4.793,
+"su": 1,
+"sl": 5,
+"mu": 0.0,
+"ml": -0.207,
+"steps": 4,
+"span_steps": 3.793,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Gb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.897,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+0
+],
+"where": "Violin bar 15",
+"t": 2.5,
+"upper": "Bb3",
+"pu_true": 11,
+"pl_true": 11,
+"hollow": false,
+"far": true,
+"x": 1395.648681640625,
+"y": [
+6376.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 1398.0,
+"top": 6364.0,
+"bot": 6399.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.267,
+"top0": 6231.5,
+"pu": 10.857,
+"pl": 10.721,
+"su": 11,
+"sl": 11,
+"mu": -0.143,
+"ml": -0.279,
+"steps": 0,
+"span_steps": -0.135,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Bb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 10.789,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+0
+],
+"where": "Violin bar 8",
+"t": 1.0,
+"upper": "Ab5",
+"pu_true": -2,
+"pl_true": -2,
+"hollow": false,
+"far": true,
+"x": 1235.7373046875,
+"y": [
+2710.75
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 26.875,
+"th": 9,
+"cx": 1240.0,
+"top": 2696.0,
+"bot": 2727.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.153,
+"top0": 2738.5,
+"pu": -1.899,
+"pl": -2.261,
+"su": -2,
+"sl": -2,
+"mu": 0.101,
+"ml": -0.261,
+"steps": 0,
+"span_steps": -0.362,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab5"
+],
+"verdicts": [
+"right"
+],
+"pc": -2.08,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+2
+],
+"where": "Violin bar 17",
+"t": 0.0,
+"upper": "C4",
+"pu_true": 10,
+"pl_true": 10,
+"hollow": false,
+"far": true,
+"x": 2237.074462890625,
+"y": [
+6363.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 5,
+"cx": 2236.5,
+"top": 6349.0,
+"bot": 6381.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 6228.0,
+"pu": 10.064,
+"pl": 9.722,
+"su": 10,
+"sl": 10,
+"mu": 0.064,
+"ml": -0.278,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C4"
+],
+"verdicts": [
+"right"
+],
+"pc": 9.893,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+11,
+4
+],
+"where": "Viola bar 12",
+"t": 0.0,
+"upper": "Ab3",
+"pu_true": 6,
+"pl_true": 6,
+"hollow": false,
+"far": false,
+"x": 3663.2373046875,
+"y": [
+3368.5
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 3660.5,
+"top": 3353.0,
+"bot": 3385.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 3286.0,
+"pu": 6.137,
+"pl": 5.794,
+"su": 6,
+"sl": 6,
+"mu": 0.137,
+"ml": -0.206,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.965,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+2
+],
+"where": "Oboe bar 10",
+"t": 0.5,
+"upper": "F5",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 2648.4281250000004,
+"y": [
+821.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 2642.0,
+"top": 803.0,
+"bot": 836.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.205,
+"top0": 819.5,
+"pu": 0.058,
+"pl": -0.2,
+"su": 0,
+"sl": 0,
+"mu": 0.058,
+"ml": -0.2,
+"steps": 0,
+"span_steps": -0.258,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F5"
+],
+"verdicts": [
+"right"
+],
+"pc": -0.071,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+8,
+0
+],
+"where": "Timpani bar 8",
+"t": 2.5,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1492.564697265625,
+"y": [
+2560.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 1494.0,
+"top": 2545.0,
+"bot": 2580.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.279,
+"top0": 2493.5,
+"pu": 5.026,
+"pl": 4.914,
+"su": 5,
+"sl": 5,
+"mu": 0.026,
+"ml": -0.086,
+"steps": 0,
+"span_steps": -0.112,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.97,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+3,
+2
+],
+"where": "Bassoon bar 10",
+"t": 1.5,
+"upper": "F3",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 2785.97875,
+"y": [
+1385.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 7,
+"cx": 2782.0,
+"top": 1370.0,
+"bot": 1449.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.899,
+"top0": 1357.0,
+"pu": 2.218,
+"pl": 5.347,
+"su": 2,
+"sl": 5,
+"mu": 0.218,
+"ml": 0.347,
+"steps": 3,
+"span_steps": 3.129,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"F3"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.783,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+5
+],
+"where": "Violin bar 13",
+"t": 1.0,
+"upper": "Db5",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 4556.9794921875,
+"y": [
+2765.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 26.875,
+"th": 9,
+"cx": 4559.0,
+"top": 2750.0,
+"bot": 2780.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.116,
+"top0": 2736.5,
+"pu": 2.268,
+"pl": 1.832,
+"su": 2,
+"sl": 2,
+"mu": 0.268,
+"ml": -0.168,
+"steps": 0,
+"span_steps": -0.437,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db5"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.05,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+3
+],
+"where": "Oboe bar 11",
+"t": 0.0,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 3086.0125,
+"y": [
+889.125
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3078.5,
+"top": 874.5,
+"bot": 906.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.151,
+"top0": 820.0,
+"pu": 4.982,
+"pl": 4.878,
+"su": 5,
+"sl": 5,
+"mu": -0.018,
+"ml": -0.122,
+"steps": 0,
+"span_steps": -0.104,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.93,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+1
+],
+"where": "Violin bar 16",
+"t": 2.5,
+"upper": "C4",
+"pu_true": 10,
+"pl_true": 10,
+"hollow": false,
+"far": true,
+"x": 2072.19482421875,
+"y": [
+6363.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 5,
+"cx": 2072.5,
+"top": 6349.0,
+"bot": 6381.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 6229.0,
+"pu": 9.991,
+"pl": 9.649,
+"su": 10,
+"sl": 10,
+"mu": -0.009,
+"ml": -0.351,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C4"
+],
+"verdicts": [
+"right"
+],
+"pc": 9.82,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+1
+],
+"where": "Violin bar 9",
+"t": 2.5,
+"upper": "B4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 2414.58544921875,
+"y": [
+3016.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 7,
+"cx": 2418.0,
+"top": 3001.0,
+"bot": 3033.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.153,
+"top0": 2961.0,
+"pu": 4.147,
+"pl": 3.784,
+"su": 4,
+"sl": 4,
+"mu": 0.147,
+"ml": -0.216,
+"steps": 0,
+"span_steps": -0.363,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"B4"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.966,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+1
+],
+"where": "Violin bar 9",
+"t": 2.0,
+"upper": "B4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 2339.72509765625,
+"y": [
+3016.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 5,
+"cx": 2343.0,
+"top": 3001.0,
+"bot": 3033.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.158,
+"top0": 2961.5,
+"pu": 4.124,
+"pl": 3.771,
+"su": 4,
+"sl": 4,
+"mu": 0.124,
+"ml": -0.229,
+"steps": 0,
+"span_steps": -0.353,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"B4"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.947,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+0
+],
+"where": "Violin bar 8",
+"t": 0.25,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1062.75390625,
+"y": [
+3029.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.25,
+"th": 9,
+"cx": 1065.5,
+"top": 3014.0,
+"bot": 3048.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.204,
+"top0": 2959.5,
+"pu": 5.122,
+"pl": 4.86,
+"su": 5,
+"sl": 5,
+"mu": 0.122,
+"ml": -0.14,
+"steps": 0,
+"span_steps": -0.262,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.991,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+3
+],
+"where": "Violin bar 11",
+"t": 2.5,
+"upper": "Cb5",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 3479.675,
+"y": [
+2778.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3488.5,
+"top": 2763.5,
+"bot": 2850.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 3.16,
+"top0": 2736.0,
+"pu": 3.009,
+"pl": 6.923,
+"su": 3,
+"sl": 7,
+"mu": 0.009,
+"ml": -0.077,
+"steps": 4,
+"span_steps": 3.914,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Cb5"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.966,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+0
+],
+"where": "Bassoon bar 15",
+"t": 2.5,
+"upper": "Fb3",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 1395.648681640625,
+"y": [
+4955.75
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 1392.0,
+"top": 4944.0,
+"bot": 5024.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.922,
+"top0": 4931.5,
+"pu": 2.177,
+"pl": 5.352,
+"su": 2,
+"sl": 5,
+"mu": 0.177,
+"ml": 0.352,
+"steps": 3,
+"span_steps": 3.175,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Fb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.764,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+11,
+3
+],
+"where": "Viola bar 11",
+"t": 2.5,
+"upper": "Ab3",
+"pu_true": 6,
+"pl_true": 6,
+"hollow": false,
+"far": false,
+"x": 3479.675,
+"y": [
+3368.5
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 9,
+"cx": 3490.5,
+"top": 3351.0,
+"bot": 3382.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.117,
+"top0": 3284.0,
+"pu": 6.093,
+"pl": 5.658,
+"su": 6,
+"sl": 6,
+"mu": 0.093,
+"ml": -0.342,
+"steps": 0,
+"span_steps": -0.435,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.876,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+6
+],
+"where": "Flute bar 21",
+"t": 0.0,
+"upper": "G4",
+"pu_true": 6,
+"pl_true": 6,
+"hollow": false,
+"far": false,
+"x": 4608.0975,
+"y": [
+4317.5
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 4596.0,
+"top": 4297.0,
+"bot": 4330.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.205,
+"top0": 4231.5,
+"pu": 6.049,
+"pl": 5.791,
+"su": 6,
+"sl": 6,
+"mu": 0.049,
+"ml": -0.209,
+"steps": 0,
+"span_steps": -0.258,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G4"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.92,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+7
+],
+"where": "Violin bar 22",
+"t": 2.5,
+"upper": "Eb4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 5415.2475,
+"y": [
+6336.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 26.5,
+"th": 5,
+"cx": 5413.5,
+"top": 6306.0,
+"bot": 6337.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.17,
+"top0": 6239.0,
+"pu": 6.32,
+"pl": 5.991,
+"su": 6,
+"sl": 6,
+"mu": 0.32,
+"ml": -0.009,
+"steps": 0,
+"span_steps": -0.33,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.155,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+5
+],
+"where": "Oboe bar 13",
+"t": 2.0,
+"upper": "E4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 4741.72998046875,
+"y": [
+930.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 6,
+"cx": 4737.5,
+"top": 916.0,
+"bot": 948.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.174,
+"top0": 822.5,
+"pu": 8.126,
+"pl": 7.805,
+"su": 8,
+"sl": 8,
+"mu": 0.126,
+"ml": -0.195,
+"steps": 0,
+"span_steps": -0.321,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"E4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.965,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+6
+],
+"where": "Violin bar 21",
+"t": 0.0,
+"upper": "G3",
+"pu_true": 13,
+"pl_true": 13,
+"hollow": false,
+"far": true,
+"x": 4608.0975,
+"y": [
+6404.125
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 4604.5,
+"top": 6377.0,
+"bot": 6412.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.273,
+"top0": 6217.5,
+"pu": 12.864,
+"pl": 12.74,
+"su": 13,
+"sl": 13,
+"mu": -0.136,
+"ml": -0.26,
+"steps": 0,
+"span_steps": -0.124,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G3"
+],
+"verdicts": [
+"right"
+],
+"pc": 12.802,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+4,
+0
+],
+"where": "Contrabassoon bar 8",
+"t": 0.5,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1130.123291015625,
+"y": [
+1630.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.25,
+"th": 9,
+"cx": 1132.5,
+"top": 1614.0,
+"bot": 1647.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.168,
+"top0": 1558.0,
+"pu": 5.228,
+"pl": 4.895,
+"su": 5,
+"sl": 5,
+"mu": 0.228,
+"ml": -0.105,
+"steps": 0,
+"span_steps": -0.333,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.061,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+4
+],
+"where": "Violin bar 19",
+"t": 1.0,
+"upper": "F5",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 3644.0595703125,
+"y": [
+5990.0
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 9,
+"cx": 3645.5,
+"top": 5969.0,
+"bot": 6002.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.2,
+"top0": 5984.5,
+"pu": 0.137,
+"pl": -0.133,
+"su": 0,
+"sl": 0,
+"mu": 0.137,
+"ml": -0.133,
+"steps": 0,
+"span_steps": -0.269,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F5"
+],
+"verdicts": [
+"right"
+],
+"pc": 0.002,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+3
+],
+"where": "Viola bar 18",
+"t": 1.5,
+"upper": "B3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 3129.75048828125,
+"y": [
+6581.375
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 28.25,
+"th": 9,
+"cx": 3131.0,
+"top": 6562.5,
+"bot": 6589.5,
+"top_how": "line",
+"bot_how": "line",
+"height": 0.956,
+"top0": 6506.0,
+"pu": 5.0,
+"pl": 4.912,
+"su": 5,
+"sl": 5,
+"mu": 0.0,
+"ml": -0.088,
+"steps": 0,
+"span_steps": -0.088,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"B3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.956,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+2
+],
+"where": "Cello bar 10",
+"t": 2.0,
+"upper": "Ab3",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 2875.75,
+"y": [
+3544.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 2883.5,
+"top": 3530.0,
+"bot": 3560.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.096,
+"top0": 3543.5,
+"pu": 0.277,
+"pl": -0.2,
+"su": 0,
+"sl": 0,
+"mu": 0.277,
+"ml": -0.2,
+"steps": 0,
+"span_steps": -0.478,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab3"
+],
+"verdicts": [
+"right"
+],
+"pc": 0.039,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+6
+],
+"where": "Violin bar 14",
+"t": 1.0,
+"upper": "Bb4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 5150.7076416015625,
+"y": [
+2792.5
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 9,
+"cx": 5148.5,
+"top": 2778.0,
+"bot": 2809.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 2737.0,
+"pu": 4.259,
+"pl": 3.855,
+"su": 4,
+"sl": 4,
+"mu": 0.259,
+"ml": -0.145,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Bb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.057,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+2
+],
+"where": "Violin bar 17",
+"t": 1.5,
+"upper": "F#4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 2539.342041015625,
+"y": [
+6083.625
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 8,
+"cx": 2538.5,
+"top": 6067.0,
+"bot": 6101.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.236,
+"top0": 5987.5,
+"pu": 7.046,
+"pl": 6.849,
+"su": 7,
+"sl": 7,
+"mu": 0.046,
+"ml": -0.151,
+"steps": 0,
+"span_steps": -0.197,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F#4"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.947,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+13,
+4
+],
+"where": "Contrabass bar 12",
+"t": 1.0,
+"upper": "D3",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3869.75830078125,
+"y": [
+3810.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 3873.5,
+"top": 3796.0,
+"bot": 3825.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.059,
+"top0": 3754.5,
+"pu": 4.296,
+"pl": 3.745,
+"su": 4,
+"sl": 4,
+"mu": 0.296,
+"ml": -0.255,
+"steps": 0,
+"span_steps": -0.551,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"D3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.021,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+0
+],
+"where": "Violin bar 15",
+"t": 1.5,
+"upper": "Fb4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 1225.224365234375,
+"y": [
+6083.625
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 1226.0,
+"top": 6072.0,
+"bot": 6105.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.195,
+"top0": 5991.5,
+"pu": 7.092,
+"pl": 6.812,
+"su": 7,
+"sl": 7,
+"mu": 0.092,
+"ml": -0.188,
+"steps": 0,
+"span_steps": -0.28,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Fb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.952,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+1
+],
+"where": "Bassoon bar 16",
+"t": 1.0,
+"upper": "E3",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 1759.417724609375,
+"y": [
+4969.125
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 5,
+"cx": 1751.5,
+"top": 4955.0,
+"bot": 5044.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 3.236,
+"top0": 4930.0,
+"pu": 3.082,
+"pl": 6.885,
+"su": 3,
+"sl": 7,
+"mu": 0.082,
+"ml": -0.115,
+"steps": 4,
+"span_steps": 3.803,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"E3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.983,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+4
+],
+"where": "Violin bar 19",
+"t": 2.5,
+"upper": "Bb4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3891.68115234375,
+"y": [
+6043.5
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 5,
+"cx": 3890.5,
+"top": 6023.0,
+"bot": 6055.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 5983.5,
+"pu": 4.137,
+"pl": 3.794,
+"su": 4,
+"sl": 4,
+"mu": 0.137,
+"ml": -0.206,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Bb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.965,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+4
+],
+"where": "Flute bar 19",
+"t": 0.5,
+"upper": "G6",
+"pu_true": -8,
+"pl_true": -8,
+"hollow": false,
+"far": true,
+"x": 3569.2265625,
+"y": [
+4125.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 9,
+"cx": 3559.0,
+"top": 4109.0,
+"bot": 4141.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 4234.5,
+"pu": -7.863,
+"pl": -8.206,
+"su": -8,
+"sl": -8,
+"mu": 0.137,
+"ml": -0.206,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G6"
+],
+"verdicts": [
+"right"
+],
+"pc": -8.034,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+1
+],
+"where": "Viola bar 16",
+"t": 0.0,
+"upper": "Db3",
+"pu_true": 10,
+"pl_true": 10,
+"hollow": false,
+"far": true,
+"x": 1797.963623046875,
+"y": [
+6650.75
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 27.875,
+"th": 6,
+"cx": 1812.0,
+"top": 6647.0,
+"bot": 6657.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 0.359,
+"top0": 6512.0,
+"pu": 10.95,
+"pl": 8.998,
+"su": 11,
+"sl": 9,
+"mu": -0.05,
+"ml": -0.002,
+"steps": -2,
+"span_steps": -1.952,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db3"
+],
+"verdicts": [
+"right"
+],
+"pc": 9.974,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+3
+],
+"where": "Flute bar 18",
+"t": 0.0,
+"upper": "Ab5",
+"pu_true": -2,
+"pl_true": -2,
+"hollow": false,
+"far": true,
+"x": 2881.001953125,
+"y": [
+4207.5
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 2870.5,
+"top": 4192.0,
+"bot": 4224.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 4234.5,
+"pu": -1.827,
+"pl": -2.169,
+"su": -2,
+"sl": -2,
+"mu": 0.173,
+"ml": -0.169,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab5"
+],
+"verdicts": [
+"right"
+],
+"pc": -1.998,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+4
+],
+"where": "Violin bar 12",
+"t": 1.0,
+"upper": "B4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3869.75830078125,
+"y": [
+2792.5
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 3865.5,
+"top": 2778.0,
+"bot": 2856.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.849,
+"top0": 2737.5,
+"pu": 4.223,
+"pl": 7.252,
+"su": 4,
+"sl": 7,
+"mu": 0.223,
+"ml": 0.252,
+"steps": 3,
+"span_steps": 3.029,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"B4"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.737,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+0,
+5
+],
+"where": "Flute bar 13",
+"t": 0.5,
+"upper": "Db6",
+"pu_true": -5,
+"pl_true": -5,
+"hollow": false,
+"far": true,
+"x": 4475.1005859375,
+"y": [
+493.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 4473.0,
+"top": 475.0,
+"bot": 512.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.352,
+"top0": 562.0,
+"pu": -5.092,
+"pl": -5.059,
+"su": -5,
+"sl": -5,
+"mu": -0.092,
+"ml": -0.059,
+"steps": 0,
+"span_steps": 0.034,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db6"
+],
+"verdicts": [
+"right"
+],
+"pc": -5.075,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+5
+],
+"where": "Oboe bar 13",
+"t": 0.5,
+"upper": "Db5",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 4475.1005859375,
+"y": [
+848.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 4475.5,
+"top": 835.0,
+"bot": 865.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.091,
+"top0": 821.5,
+"pu": 2.246,
+"pl": 1.758,
+"su": 2,
+"sl": 2,
+"mu": 0.246,
+"ml": -0.242,
+"steps": 0,
+"span_steps": -0.488,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db5"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.002,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+5
+],
+"where": "Violin bar 20",
+"t": 0.5,
+"upper": "G4",
+"pu_true": 6,
+"pl_true": 6,
+"hollow": false,
+"far": false,
+"x": 4120.46375,
+"y": [
+6070.25
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 9,
+"cx": 4126.0,
+"top": 6048.0,
+"bot": 6078.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.091,
+"top0": 5981.0,
+"pu": 6.137,
+"pl": 5.649,
+"su": 6,
+"sl": 6,
+"mu": 0.137,
+"ml": -0.351,
+"steps": 0,
+"span_steps": -0.488,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G4"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.893,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+1
+],
+"where": "Viola bar 16",
+"t": 1.0,
+"upper": "Bb3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1759.417724609375,
+"y": [
+6581.375
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 5,
+"cx": 1756.0,
+"top": 6564.0,
+"bot": 6599.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.261,
+"top0": 6512.0,
+"pu": 5.012,
+"pl": 4.865,
+"su": 5,
+"sl": 5,
+"mu": 0.012,
+"ml": -0.135,
+"steps": 0,
+"span_steps": -0.147,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Bb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.938,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+0
+],
+"where": "Cello bar 8",
+"t": 1.0,
+"upper": "Ab3",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 1235.7373046875,
+"y": [
+3544.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.0,
+"th": 9,
+"cx": 1243.5,
+"top": 3530.0,
+"bot": 3561.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.148,
+"top0": 3545.0,
+"pu": 0.153,
+"pl": -0.22,
+"su": 0,
+"sl": 0,
+"mu": 0.153,
+"ml": -0.22,
+"steps": 0,
+"span_steps": -0.373,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab3"
+],
+"verdicts": [
+"right"
+],
+"pc": -0.034,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+0
+],
+"where": "Violin bar 15",
+"t": 0.5,
+"upper": "Fb4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 1084.225830078125,
+"y": [
+6083.625
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 1085.0,
+"top": 6073.0,
+"bot": 6106.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.205,
+"top0": 5993.0,
+"pu": 7.109,
+"pl": 6.85,
+"su": 7,
+"sl": 7,
+"mu": 0.109,
+"ml": -0.15,
+"steps": 0,
+"span_steps": -0.258,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Fb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.979,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+2
+],
+"where": "Violin bar 17",
+"t": 2.5,
+"upper": "D4",
+"pu_true": 9,
+"pl_true": 9,
+"hollow": false,
+"far": false,
+"x": 2715.82421875,
+"y": [
+6349.625
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 2716.0,
+"top": 6334.0,
+"bot": 6367.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.195,
+"top0": 6228.0,
+"pu": 8.938,
+"pl": 8.658,
+"su": 9,
+"sl": 9,
+"mu": -0.062,
+"ml": -0.342,
+"steps": 0,
+"span_steps": -0.28,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"D4"
+],
+"verdicts": [
+"right"
+],
+"pc": 8.798,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+3
+],
+"where": "Flute bar 18",
+"t": 0.5,
+"upper": "G5",
+"pu_true": -1,
+"pl_true": -1,
+"hollow": false,
+"far": false,
+"x": 2951.576416015625,
+"y": [
+4221.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 9,
+"cx": 2942.5,
+"top": 4206.0,
+"bot": 4234.5,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.036,
+"top0": 4234.5,
+"pu": -0.809,
+"pl": -1.0,
+"su": -1,
+"sl": -1,
+"mu": 0.191,
+"ml": 0.0,
+"steps": 0,
+"span_steps": -0.191,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G5"
+],
+"verdicts": [
+"right"
+],
+"pc": -0.905,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+2
+],
+"where": "Bassoon bar 17",
+"t": 0.0,
+"upper": "Gb3",
+"pu_true": 1,
+"pl_true": 1,
+"hollow": false,
+"far": false,
+"x": 2237.074462890625,
+"y": [
+4942.375
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 8,
+"cx": 2228.0,
+"top": 4925.0,
+"bot": 4959.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.236,
+"top0": 4928.0,
+"pu": 1.046,
+"pl": 0.849,
+"su": 1,
+"sl": 1,
+"mu": 0.046,
+"ml": -0.151,
+"steps": 0,
+"span_steps": -0.197,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Gb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 0.948,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+5
+],
+"where": "Bassoon bar 20",
+"t": 2.5,
+"upper": "Ab2",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 4452.5650000000005,
+"y": [
+5022.625
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 4454.0,
+"top": 4999.0,
+"bot": 5035.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.315,
+"top0": 4921.5,
+"pu": 6.926,
+"pl": 6.887,
+"su": 7,
+"sl": 7,
+"mu": -0.074,
+"ml": -0.113,
+"steps": 0,
+"span_steps": -0.039,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab2"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.906,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+3
+],
+"where": "Viola bar 18",
+"t": 2.0,
+"upper": "B3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 3207.578857421875,
+"y": [
+6581.375
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 3208.5,
+"top": 6559.0,
+"bot": 6594.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.267,
+"top0": 6507.0,
+"pu": 5.028,
+"pl": 4.893,
+"su": 5,
+"sl": 5,
+"mu": 0.028,
+"ml": -0.107,
+"steps": 0,
+"span_steps": -0.135,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"B3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.96,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+4
+],
+"where": "Cello bar 12",
+"t": 1.0,
+"upper": "D3",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3869.75830078125,
+"y": [
+3598.5
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3872.5,
+"top": 3585.0,
+"bot": 3616.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 3544.5,
+"pu": 4.223,
+"pl": 3.818,
+"su": 4,
+"sl": 4,
+"mu": 0.223,
+"ml": -0.182,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"D3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.021,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+4,
+0
+],
+"where": "Contrabassoon bar 8",
+"t": 1.5,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1334.290771484375,
+"y": [
+1630.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 9,
+"cx": 1332.0,
+"top": 1613.0,
+"bot": 1647.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.225,
+"top0": 1560.0,
+"pu": 5.084,
+"pl": 4.865,
+"su": 5,
+"sl": 5,
+"mu": 0.084,
+"ml": -0.135,
+"steps": 0,
+"span_steps": -0.219,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.974,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+0
+],
+"where": "Violin bar 8",
+"t": 1.25,
+"upper": "C5",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 1288.69140625,
+"y": [
+3002.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 5,
+"cx": 1292.5,
+"top": 2987.0,
+"bot": 3019.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.158,
+"top0": 2961.5,
+"pu": 3.11,
+"pl": 2.757,
+"su": 3,
+"sl": 3,
+"mu": 0.11,
+"ml": -0.243,
+"steps": 0,
+"span_steps": -0.353,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C5"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.933,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+3
+],
+"where": "Viola bar 18",
+"t": 2.5,
+"upper": "C4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3340.869384765625,
+"y": [
+6567.5
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 3343.0,
+"top": 6547.0,
+"bot": 6623.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.751,
+"top0": 6507.0,
+"pu": 4.16,
+"pl": 6.993,
+"su": 4,
+"sl": 7,
+"mu": 0.16,
+"ml": -0.007,
+"steps": 3,
+"span_steps": 2.833,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"C4"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.577,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+7
+],
+"where": "Violin bar 22",
+"t": 0.5,
+"upper": "G3",
+"pu_true": 13,
+"pl_true": 13,
+"hollow": false,
+"far": true,
+"x": 5115.0443749999995,
+"y": [
+6163.875
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.0,
+"th": 9,
+"cx": 5111.0,
+"top": 6137.0,
+"bot": 6172.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.296,
+"top0": 5976.0,
+"pu": 13.19,
+"pl": 13.113,
+"su": 13,
+"sl": 13,
+"mu": 0.19,
+"ml": 0.113,
+"steps": 0,
+"span_steps": -0.077,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G3"
+],
+"verdicts": [
+"right"
+],
+"pc": 13.151,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+5
+],
+"where": "Violin bar 20",
+"t": 2.5,
+"upper": "Ab3",
+"pu_true": 12,
+"pl_true": 12,
+"hollow": false,
+"far": true,
+"x": 4452.5650000000005,
+"y": [
+6150.5
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 4462.0,
+"top": 6125.0,
+"bot": 6157.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.169,
+"top0": 5978.0,
+"pu": 12.004,
+"pl": 11.672,
+"su": 12,
+"sl": 12,
+"mu": 0.004,
+"ml": -0.328,
+"steps": 0,
+"span_steps": -0.331,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab3"
+],
+"verdicts": [
+"right"
+],
+"pc": 11.838,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+0
+],
+"where": "Violin bar 15",
+"t": 2.0,
+"upper": "Eb4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 1323.2081298828125,
+"y": [
+6097.0
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 1324.0,
+"top": 6086.0,
+"bot": 6117.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.122,
+"top0": 5991.0,
+"pu": 8.142,
+"pl": 7.717,
+"su": 8,
+"sl": 8,
+"mu": 0.142,
+"ml": -0.283,
+"steps": 0,
+"span_steps": -0.425,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.929,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+3
+],
+"where": "Flute bar 18",
+"t": 2.5,
+"upper": "Ab6",
+"pu_true": -9,
+"pl_true": -9,
+"hollow": false,
+"far": true,
+"x": 3340.869384765625,
+"y": [
+4111.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 3330.5,
+"top": 4095.0,
+"bot": 4129.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.242,
+"top0": 4235.0,
+"pu": -8.965,
+"pl": -9.15,
+"su": -9,
+"sl": -9,
+"mu": 0.035,
+"ml": -0.15,
+"steps": 0,
+"span_steps": -0.185,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab6"
+],
+"verdicts": [
+"right"
+],
+"pc": -9.058,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+2
+],
+"where": "Bassoon bar 17",
+"t": 1.0,
+"upper": "F#3",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 2440.9775390625,
+"y": [
+4955.75
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 2436.0,
+"top": 4940.0,
+"bot": 5022.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.995,
+"top0": 4927.5,
+"pu": 2.177,
+"pl": 5.499,
+"su": 2,
+"sl": 5,
+"mu": 0.177,
+"ml": 0.499,
+"steps": 3,
+"span_steps": 3.322,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"F#3"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.838,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+4
+],
+"where": "Violin bar 19",
+"t": 0.5,
+"upper": "Db4",
+"pu_true": 9,
+"pl_true": 9,
+"hollow": false,
+"far": false,
+"x": 3569.2265625,
+"y": [
+6349.625
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 3570.0,
+"top": 6334.5,
+"bot": 6364.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.078,
+"top0": 6225.0,
+"pu": 9.0,
+"pl": 8.75,
+"su": 9,
+"sl": 9,
+"mu": 0.0,
+"ml": -0.25,
+"steps": 0,
+"span_steps": -0.25,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db4"
+],
+"verdicts": [
+"right"
+],
+"pc": 8.875,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+10,
+0
+],
+"where": "Viola bar 15",
+"t": 0.5,
+"upper": "Db3",
+"pu_true": 10,
+"pl_true": 10,
+"hollow": false,
+"far": true,
+"x": 1084.225830078125,
+"y": [
+6650.75
+],
+"u": 27.75,
+"m": {
+"ok": true,
+"sp": 27.875,
+"th": 7,
+"cx": 1089.5,
+"top": 6635.0,
+"bot": 6667.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.148,
+"top0": 6513.5,
+"pu": 9.981,
+"pl": 9.608,
+"su": 10,
+"sl": 10,
+"mu": -0.019,
+"ml": -0.392,
+"steps": 0,
+"span_steps": -0.373,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db3"
+],
+"verdicts": [
+"right"
+],
+"pc": 9.794,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+1
+],
+"where": "Bassoon bar 16",
+"t": 0.5,
+"upper": "Eb3",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 1660.0313720703125,
+"y": [
+4969.125
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 1653.0,
+"top": 4956.0,
+"bot": 4988.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.164,
+"top0": 4930.5,
+"pu": 3.118,
+"pl": 2.776,
+"su": 3,
+"sl": 3,
+"mu": 0.118,
+"ml": -0.224,
+"steps": 0,
+"span_steps": -0.342,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.947,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+2
+],
+"where": "Oboe bar 10",
+"t": 2.0,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 2875.75,
+"y": [
+889.125
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 6,
+"cx": 2869.5,
+"top": 871.0,
+"bot": 906.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.284,
+"top0": 820.5,
+"pu": 4.97,
+"pl": 4.87,
+"su": 5,
+"sl": 5,
+"mu": -0.03,
+"ml": -0.13,
+"steps": 0,
+"span_steps": -0.101,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.92,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+4,
+0
+],
+"where": "Contrabassoon bar 8",
+"t": 3.0,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1588.7646484375,
+"y": [
+1630.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.0,
+"th": 9,
+"cx": 1582.0,
+"top": 1616.5,
+"bot": 1649.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.161,
+"top0": 1560.0,
+"pu": 5.036,
+"pl": 4.952,
+"su": 5,
+"sl": 5,
+"mu": 0.036,
+"ml": -0.048,
+"steps": 0,
+"span_steps": -0.084,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.994,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+4
+],
+"where": "Violin bar 12",
+"t": 0.5,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 3734.876953125,
+"y": [
+3029.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.75,
+"th": 6,
+"cx": 3734.0,
+"top": 3016.0,
+"bot": 3047.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.117,
+"top0": 2961.0,
+"pu": 4.964,
+"pl": 4.793,
+"su": 5,
+"sl": 5,
+"mu": -0.036,
+"ml": -0.207,
+"steps": 0,
+"span_steps": -0.171,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.879,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+5
+],
+"where": "Violin bar 13",
+"t": 2.5,
+"upper": "E4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 4815.9140625,
+"y": [
+3071.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 4818.0,
+"top": 3055.0,
+"bot": 3088.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.195,
+"top0": 2961.0,
+"pu": 8.069,
+"pl": 7.789,
+"su": 8,
+"sl": 8,
+"mu": 0.069,
+"ml": -0.211,
+"steps": 0,
+"span_steps": -0.28,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"E4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.929,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+3
+],
+"where": "Bassoon bar 18",
+"t": 1.0,
+"upper": "Ab3",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 3027.440185546875,
+"y": [
+4929.0
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 3023.0,
+"top": 4911.0,
+"bot": 4989.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.836,
+"top0": 4926.5,
+"pu": 0.137,
+"pl": 3.14,
+"su": 0,
+"sl": 3,
+"mu": 0.137,
+"ml": 0.14,
+"steps": 3,
+"span_steps": 3.003,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Ab3"
+],
+"verdicts": [
+"right"
+],
+"pc": 1.639,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+4,
+0
+],
+"where": "Contrabassoon bar 8",
+"t": 0.0,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1006.4166259765625,
+"y": [
+1630.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 1005.5,
+"top": 1614.0,
+"bot": 1647.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.2,
+"top0": 1561.0,
+"pu": 5.118,
+"pl": 4.849,
+"su": 5,
+"sl": 5,
+"mu": 0.118,
+"ml": -0.151,
+"steps": 0,
+"span_steps": -0.269,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.984,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+3
+],
+"where": "Violin bar 18",
+"t": 2.0,
+"upper": "G4",
+"pu_true": 6,
+"pl_true": 6,
+"hollow": false,
+"far": false,
+"x": 3207.578857421875,
+"y": [
+6070.25
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 6,
+"cx": 3209.5,
+"top": 6051.0,
+"bot": 6084.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.195,
+"top0": 5985.0,
+"pu": 6.042,
+"pl": 5.762,
+"su": 6,
+"sl": 6,
+"mu": 0.042,
+"ml": -0.238,
+"steps": 0,
+"span_steps": -0.28,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G4"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.902,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+3
+],
+"where": "Violin bar 18",
+"t": 1.5,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 3129.75048828125,
+"y": [
+6056.875
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 8,
+"cx": 3133.0,
+"top": 6038.0,
+"bot": 6072.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.248,
+"top0": 5986.5,
+"pu": 5.044,
+"pl": 4.87,
+"su": 5,
+"sl": 5,
+"mu": 0.044,
+"ml": -0.13,
+"steps": 0,
+"span_steps": -0.174,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.957,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+1
+],
+"where": "Violin bar 16",
+"t": 1.0,
+"upper": "E4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 1759.417724609375,
+"y": [
+6097.0
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 1757.5,
+"top": 6083.0,
+"bot": 6118.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.279,
+"top0": 5989.5,
+"pu": 8.095,
+"pl": 7.983,
+"su": 8,
+"sl": 8,
+"mu": 0.095,
+"ml": -0.017,
+"steps": 0,
+"span_steps": -0.112,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"E4"
+],
+"verdicts": [
+"right"
+],
+"pc": 8.039,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+13,
+0
+],
+"where": "Contrabass bar 8",
+"t": 3.0,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1588.7646484375,
+"y": [
+3823.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 9,
+"cx": 1598.5,
+"top": 3808.0,
+"bot": 3838.5,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.104,
+"top0": 3756.0,
+"pu": 5.028,
+"pl": 4.973,
+"su": 5,
+"sl": 5,
+"mu": 0.028,
+"ml": -0.027,
+"steps": 0,
+"span_steps": -0.056,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.0,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+13,
+0
+],
+"where": "Contrabass bar 8",
+"t": 2.5,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1492.564697265625,
+"y": [
+3823.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 1501.5,
+"top": 3811.0,
+"bot": 3838.5,
+"top_how": "line",
+"bot_how": "line",
+"height": 1.005,
+"top0": 3757.0,
+"pu": 4.945,
+"pl": 4.954,
+"su": 5,
+"sl": 5,
+"mu": -0.055,
+"ml": -0.046,
+"steps": 0,
+"span_steps": 0.009,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.95,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+0,
+2
+],
+"where": "Flute bar 10",
+"t": 0.0,
+"upper": "B5",
+"pu_true": -3,
+"pl_true": -3,
+"hollow": false,
+"far": true,
+"x": 2571.52125,
+"y": [
+521.125
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 7,
+"cx": 2562.0,
+"top": 479.0,
+"bot": 538.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.165,
+"top0": 560.5,
+"pu": -4.718,
+"pl": -3.057,
+"su": -5,
+"sl": -3,
+"mu": 0.282,
+"ml": -0.057,
+"steps": 2,
+"span_steps": 1.661,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"B5"
+],
+"verdicts": [
+"right"
+],
+"pc": -3.888,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+7
+],
+"where": "Violin bar 22",
+"t": 1.0,
+"upper": "Eb4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 5187.769375,
+"y": [
+6097.0
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 5183.0,
+"top": 6070.0,
+"bot": 6101.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 5975.5,
+"pu": 8.168,
+"pl": 7.763,
+"su": 8,
+"sl": 8,
+"mu": 0.168,
+"ml": -0.237,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.965,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+8,
+0
+],
+"where": "Timpani bar 8",
+"t": 3.5,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1676.727294921875,
+"y": [
+2560.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.0,
+"th": 9,
+"cx": 1678.5,
+"top": 2545.0,
+"bot": 2574.5,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.054,
+"top0": 2491.0,
+"pu": 5.121,
+"pl": 4.964,
+"su": 5,
+"sl": 5,
+"mu": 0.121,
+"ml": -0.036,
+"steps": 0,
+"span_steps": -0.157,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.043,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+4
+],
+"where": "Violin bar 12",
+"t": 0.0,
+"upper": "Cb5",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 3663.2373046875,
+"y": [
+2778.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 3657.0,
+"top": 2764.5,
+"bot": 2796.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.145,
+"top0": 2736.5,
+"pu": 3.036,
+"pl": 2.922,
+"su": 3,
+"sl": 3,
+"mu": 0.036,
+"ml": -0.078,
+"steps": 0,
+"span_steps": -0.115,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Cb5"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.979,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+3
+],
+"where": "Violin bar 11",
+"t": 1.5,
+"upper": "F4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 3321.43375,
+"y": [
+3057.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.875,
+"th": 9,
+"cx": 3330.5,
+"top": 3040.0,
+"bot": 3070.5,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.094,
+"top0": 2959.0,
+"pu": 7.075,
+"pl": 7.0,
+"su": 7,
+"sl": 7,
+"mu": 0.075,
+"ml": 0.0,
+"steps": 0,
+"span_steps": -0.075,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.037,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+9,
+6
+],
+"where": "Violin bar 21",
+"t": 1.0,
+"upper": "Eb4",
+"pu_true": 8,
+"pl_true": 8,
+"hollow": false,
+"far": false,
+"x": 4713.190625,
+"y": [
+6336.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 4713.0,
+"top": 6311.0,
+"bot": 6342.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 6217.0,
+"pu": 8.131,
+"pl": 7.727,
+"su": 8,
+"sl": 8,
+"mu": 0.131,
+"ml": -0.273,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Eb4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.929,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+3
+],
+"where": "Cello bar 11",
+"t": 1.5,
+"upper": "Db3",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3321.43375,
+"y": [
+3598.5
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 6,
+"cx": 3331.5,
+"top": 3584.0,
+"bot": 3614.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.101,
+"top0": 3544.0,
+"pu": 4.2,
+"pl": 3.732,
+"su": 4,
+"sl": 4,
+"mu": 0.2,
+"ml": -0.268,
+"steps": 0,
+"span_steps": -0.467,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db3"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.966,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+3,
+6
+],
+"where": "Bassoon bar 14",
+"t": 1.5,
+"upper": "Bb3",
+"pu_true": -1,
+"pl_true": -1,
+"hollow": false,
+"far": false,
+"x": 5216.864501953125,
+"y": [
+1344.375
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 7,
+"cx": 5212.0,
+"top": 1330.0,
+"bot": 1418.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 3.229,
+"top0": 1358.5,
+"pu": -0.828,
+"pl": 2.961,
+"su": -1,
+"sl": 3,
+"mu": 0.172,
+"ml": -0.039,
+"steps": 4,
+"span_steps": 3.789,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Bb3"
+],
+"verdicts": [
+"right"
+],
+"pc": 1.067,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+3,
+6
+],
+"where": "Bassoon bar 14",
+"t": 0.5,
+"upper": "Bb3",
+"pu_true": -1,
+"pl_true": -1,
+"hollow": false,
+"far": false,
+"x": 5075.153076171875,
+"y": [
+1344.375
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 5071.5,
+"top": 1330.0,
+"bot": 1363.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.205,
+"top0": 1358.5,
+"pu": -0.818,
+"pl": -1.077,
+"su": -1,
+"sl": -1,
+"mu": 0.182,
+"ml": -0.077,
+"steps": 0,
+"span_steps": -0.258,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Bb3"
+],
+"verdicts": [
+"right"
+],
+"pc": -0.948,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+0
+],
+"where": "Cello bar 8",
+"t": 3.0,
+"upper": "F#3",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 1588.7646484375,
+"y": [
+3571.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 1596.5,
+"top": 3557.0,
+"bot": 3589.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.169,
+"top0": 3545.5,
+"pu": 2.104,
+"pl": 1.773,
+"su": 2,
+"sl": 2,
+"mu": 0.104,
+"ml": -0.227,
+"steps": 0,
+"span_steps": -0.331,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F#3"
+],
+"verdicts": [
+"right"
+],
+"pc": 1.938,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+6
+],
+"where": "Oboe bar 14",
+"t": 2.0,
+"upper": "Db4",
+"pu_true": 9,
+"pl_true": 9,
+"hollow": false,
+"far": false,
+"x": 5336.797119140625,
+"y": [
+943.625
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 6,
+"cx": 5328.5,
+"top": 929.0,
+"bot": 961.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.174,
+"top0": 823.0,
+"pu": 9.044,
+"pl": 8.723,
+"su": 9,
+"sl": 9,
+"mu": 0.044,
+"ml": -0.277,
+"steps": 0,
+"span_steps": -0.321,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db4"
+],
+"verdicts": [
+"right"
+],
+"pc": 8.884,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+5
+],
+"where": "Violin bar 20",
+"t": 0.0,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 4258.55125,
+"y": [
+6056.875
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.0,
+"th": 9,
+"cx": 4272.0,
+"top": 6059.0,
+"bot": 6062.0,
+"top_how": "ink",
+"bot_how": "line",
+"height": 0.111,
+"top0": 5980.5,
+"pu": 7.079,
+"pl": 5.037,
+"su": 7,
+"sl": 5,
+"mu": 0.079,
+"ml": 0.037,
+"steps": -2,
+"span_steps": -2.042,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.058,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+2
+],
+"where": "Violin bar 10",
+"t": 1.5,
+"upper": "F5",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 2785.97875,
+"y": [
+2738.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 2787.0,
+"top": 2722.0,
+"bot": 2810.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 3.215,
+"top0": 2736.5,
+"pu": 0.204,
+"pl": 3.964,
+"su": 0,
+"sl": 4,
+"mu": 0.204,
+"ml": -0.036,
+"steps": 4,
+"span_steps": 3.76,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"F5"
+],
+"verdicts": [
+"right"
+],
+"pc": 2.084,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+4
+],
+"where": "Violin bar 19",
+"t": 0.5,
+"upper": "G5",
+"pu_true": -1,
+"pl_true": -1,
+"hollow": false,
+"far": false,
+"x": 3569.2265625,
+"y": [
+5976.625
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3567.5,
+"top": 5956.0,
+"bot": 5988.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.169,
+"top0": 5985.0,
+"pu": -0.855,
+"pl": -1.186,
+"su": -1,
+"sl": -1,
+"mu": 0.145,
+"ml": -0.186,
+"steps": 0,
+"span_steps": -0.331,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G5"
+],
+"verdicts": [
+"right"
+],
+"pc": -1.02,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+11,
+4
+],
+"where": "Viola bar 12",
+"t": 2.0,
+"upper": "G3",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 4131.123046875,
+"y": [
+3382.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.0,
+"th": 9,
+"cx": 4136.5,
+"top": 3367.0,
+"bot": 3398.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.107,
+"top0": 3283.0,
+"pu": 7.0,
+"pl": 6.809,
+"su": 7,
+"sl": 7,
+"mu": 0.0,
+"ml": -0.191,
+"steps": 0,
+"span_steps": -0.191,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G3"
+],
+"verdicts": [
+"right"
+],
+"pc": 6.905,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+5
+],
+"where": "Flute bar 20",
+"t": 2.5,
+"upper": "Ab4",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 4452.5650000000005,
+"y": [
+4303.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 4448.5,
+"top": 4287.0,
+"bot": 4319.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.169,
+"top0": 4232.5,
+"pu": 4.982,
+"pl": 4.914,
+"su": 5,
+"sl": 5,
+"mu": -0.018,
+"ml": -0.086,
+"steps": 0,
+"span_steps": -0.068,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Ab4"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.948,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+1,
+2
+],
+"where": "Oboe bar 10",
+"t": 1.5,
+"upper": "F5",
+"pu_true": 0,
+"pl_true": 0,
+"hollow": false,
+"far": false,
+"x": 2785.97875,
+"y": [
+821.0
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 2776.0,
+"top": 805.0,
+"bot": 836.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 819.5,
+"pu": 0.204,
+"pl": -0.2,
+"su": 0,
+"sl": 0,
+"mu": 0.204,
+"ml": -0.2,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F5"
+],
+"verdicts": [
+"right"
+],
+"pc": 0.002,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+8,
+2
+],
+"where": "Violin bar 17",
+"t": 0.5,
+"upper": "F4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 2334.0838623046875,
+"y": [
+6083.625
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 2336.5,
+"top": 6067.0,
+"bot": 6097.5,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.114,
+"top0": 5988.0,
+"pu": 7.035,
+"pl": 7.0,
+"su": 7,
+"sl": 7,
+"mu": 0.035,
+"ml": 0.0,
+"steps": 0,
+"span_steps": -0.035,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.018,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+8,
+0
+],
+"where": "Timpani bar 8",
+"t": 2.0,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 1426.666259765625,
+"y": [
+2560.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.0,
+"th": 9,
+"cx": 1428.5,
+"top": 2545.0,
+"bot": 2580.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.25,
+"top0": 2491.0,
+"pu": 5.121,
+"pl": 4.952,
+"su": 5,
+"sl": 5,
+"mu": 0.121,
+"ml": -0.048,
+"steps": 0,
+"span_steps": -0.169,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.037,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+13,
+3
+],
+"where": "Contrabass bar 11",
+"t": 0.5,
+"upper": "Db3",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3192.4049999999997,
+"y": [
+3810.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 3197.5,
+"top": 3795.0,
+"bot": 3826.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.132,
+"top0": 3754.5,
+"pu": 4.223,
+"pl": 3.818,
+"su": 4,
+"sl": 4,
+"mu": 0.223,
+"ml": -0.182,
+"steps": 0,
+"span_steps": -0.404,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.021,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+3
+],
+"where": "Cello bar 11",
+"t": 0.5,
+"upper": "Db3",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 3192.4049999999997,
+"y": [
+3598.5
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3195.0,
+"top": 3584.0,
+"bot": 3614.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.096,
+"top0": 3543.0,
+"pu": 4.259,
+"pl": 3.782,
+"su": 4,
+"sl": 4,
+"mu": 0.259,
+"ml": -0.218,
+"steps": 0,
+"span_steps": -0.478,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.021,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+9,
+5
+],
+"where": "Violin bar 13",
+"t": 1.5,
+"upper": "Db5",
+"pu_true": 2,
+"pl_true": 2,
+"hollow": false,
+"far": false,
+"x": 4621.974609375,
+"y": [
+2765.25
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 4628.5,
+"top": 2750.0,
+"bot": 2833.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 3.018,
+"top0": 2736.5,
+"pu": 2.246,
+"pl": 5.613,
+"su": 2,
+"sl": 6,
+"mu": 0.246,
+"ml": -0.387,
+"steps": 4,
+"span_steps": 3.367,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"Db5"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.929,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+12,
+6
+],
+"where": "Cello bar 14",
+"t": 0.0,
+"upper": "E3",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 4984.01025390625,
+"y": [
+3584.875
+],
+"u": 27.25,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 4990.0,
+"top": 3571.0,
+"bot": 3648.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 2.8,
+"top0": 3544.0,
+"pu": 2.964,
+"pl": 6.158,
+"su": 3,
+"sl": 6,
+"mu": -0.036,
+"ml": 0.158,
+"steps": 3,
+"span_steps": 3.194,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"E3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.561,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+0,
+4
+],
+"where": "Flute bar 19",
+"t": 1.0,
+"upper": "F6",
+"pu_true": -7,
+"pl_true": -7,
+"hollow": false,
+"far": true,
+"x": 3644.0595703125,
+"y": [
+4138.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 9,
+"cx": 3634.0,
+"top": 4123.0,
+"bot": 4158.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.279,
+"top0": 4234.5,
+"pu": -6.882,
+"pl": -6.995,
+"su": -7,
+"sl": -7,
+"mu": 0.118,
+"ml": 0.005,
+"steps": 0,
+"span_steps": -0.112,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F6"
+],
+"verdicts": [
+"right"
+],
+"pc": -6.938,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+2
+],
+"where": "Violin bar 10",
+"t": 0.0,
+"upper": "B4",
+"pu_true": 4,
+"pl_true": 4,
+"hollow": false,
+"far": false,
+"x": 2571.52125,
+"y": [
+3016.0
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 2566.5,
+"top": 3001.0,
+"bot": 3078.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.787,
+"top0": 2961.0,
+"pu": 4.16,
+"pl": 7.065,
+"su": 4,
+"sl": 7,
+"mu": 0.16,
+"ml": 0.065,
+"steps": 3,
+"span_steps": 2.905,
+"n_heads": 2
+},
+"written": "right",
+"got": [
+"B4"
+],
+"verdicts": [
+"right"
+],
+"pc": 5.613,
+"shape_pos_right": false
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+10,
+4
+],
+"where": "Violin bar 12",
+"t": 0.0,
+"upper": "F4",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 3663.2373046875,
+"y": [
+3057.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 28.125,
+"th": 9,
+"cx": 3659.5,
+"top": 3041.0,
+"bot": 3076.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.244,
+"top0": 2959.0,
+"pu": 7.095,
+"pl": 6.914,
+"su": 7,
+"sl": 7,
+"mu": 0.095,
+"ml": -0.086,
+"steps": 0,
+"span_steps": -0.18,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"F4"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.005,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+11,
+5
+],
+"where": "Viola bar 13",
+"t": 1.0,
+"upper": "Db4",
+"pu_true": 3,
+"pl_true": 3,
+"hollow": false,
+"far": false,
+"x": 4556.9794921875,
+"y": [
+3327.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 9,
+"cx": 4558.5,
+"top": 3309.0,
+"bot": 3344.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.273,
+"top0": 3284.0,
+"pu": 3.082,
+"pl": 2.958,
+"su": 3,
+"sl": 3,
+"mu": 0.082,
+"ml": -0.042,
+"steps": 0,
+"span_steps": -0.124,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"Db4"
+],
+"verdicts": [
+"right"
+],
+"pc": 3.02,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+13,
+4
+],
+"where": "Contrabass bar 12",
+"t": 2.5,
+"upper": "C3",
+"pu_true": 5,
+"pl_true": 5,
+"hollow": false,
+"far": false,
+"x": 4203.4482421875,
+"y": [
+3823.75
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 4211.5,
+"top": 3805.0,
+"bot": 3840.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 1.279,
+"top0": 3754.0,
+"pu": 4.99,
+"pl": 4.878,
+"su": 5,
+"sl": 5,
+"mu": -0.01,
+"ml": -0.122,
+"steps": 0,
+"span_steps": -0.112,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"C3"
+],
+"verdicts": [
+"right"
+],
+"pc": 4.934,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+0,
+11,
+4
+],
+"where": "Viola bar 12",
+"t": 2.5,
+"upper": "G3",
+"pu_true": 7,
+"pl_true": 7,
+"hollow": false,
+"far": false,
+"x": 4203.4482421875,
+"y": [
+3382.25
+],
+"u": 27.5,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 9,
+"cx": 4208.0,
+"top": 3364.0,
+"bot": 3395.0,
+"top_how": "ink",
+"bot_how": "line",
+"height": 1.122,
+"top0": 3284.5,
+"pu": 7.019,
+"pl": 7.0,
+"su": 7,
+"sl": 7,
+"mu": 0.019,
+"ml": 0.0,
+"steps": 0,
+"span_steps": -0.019,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G3"
+],
+"verdicts": [
+"right"
+],
+"pc": 7.01,
+"shape_pos_right": true
+},
+{
+"kind": "lone",
+"page": 1,
+"key": [
+1,
+3,
+3
+],
+"where": "Bassoon bar 18",
+"t": 2.0,
+"upper": "G3",
+"pu_true": 1,
+"pl_true": 1,
+"hollow": false,
+"far": false,
+"x": 3207.578857421875,
+"y": [
+4942.375
+],
+"u": 26.75,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 9,
+"cx": 3198.5,
+"top": 4926.0,
+"bot": 4958.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 1.158,
+"top0": 4926.0,
+"pu": 1.0,
+"pl": 0.911,
+"su": 1,
+"sl": 1,
+"mu": 0.0,
+"ml": -0.089,
+"steps": 0,
+"span_steps": -0.089,
+"n_heads": 1
+},
+"written": "right",
+"got": [
+"G3"
+],
+"verdicts": [
+"right"
+],
+"pc": 0.956,
+"shape_pos_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+0
+],
+"where": "Flute bar 8",
+"t": 0.0,
+"upper": "G5",
+"lower": "E5",
+"pu_true": -1,
+"pl_true": 1,
+"got": [
+"G5",
+"E5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1006.4166259765625,
+"y": [
+548.375,
+575.625
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 6,
+"cx": 1004.0,
+"top": 530.0,
+"bot": 590.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.192,
+"top0": 559.0,
+"pu": -0.855,
+"pl": 0.859,
+"su": -1,
+"sl": 1,
+"mu": 0.145,
+"ml": -0.141,
+"steps": 2,
+"span_steps": 1.714,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+0
+],
+"where": "Flute bar 8",
+"t": 0.5,
+"upper": "Ab5",
+"lower": "F5",
+"pu_true": -2,
+"pl_true": 0,
+"got": [
+"Ab5",
+"F5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 1130.123291015625,
+"y": [
+534.75,
+562.0
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 26.5,
+"th": 9,
+"cx": 1127.5,
+"top": 516.0,
+"bot": 576.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.264,
+"top0": 559.0,
+"pu": -1.982,
+"pl": -0.123,
+"su": -2,
+"sl": 0,
+"mu": 0.018,
+"ml": -0.123,
+"steps": 2,
+"span_steps": 1.859,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+3
+],
+"where": "Flute bar 11",
+"t": 0.5,
+"upper": "Cb6",
+"lower": "Ab5",
+"pu_true": -4,
+"pl_true": -2,
+"got": [
+"Cb6",
+"Ab5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3192.4049999999997,
+"y": [
+507.5,
+534.75
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 3189.0,
+"top": 490.0,
+"bot": 552.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.265,
+"top0": 562.0,
+"pu": -3.996,
+"pl": -2.136,
+"su": -4,
+"sl": -2,
+"mu": 0.004,
+"ml": -0.136,
+"steps": 2,
+"span_steps": 1.86,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+3
+],
+"where": "Flute bar 11",
+"t": 1.5,
+"upper": "Cb6",
+"lower": "Ab5",
+"pu_true": -4,
+"pl_true": -2,
+"got": [
+"Cb6",
+"Ab5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3321.43375,
+"y": [
+507.5,
+534.75
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3320.0,
+"top": 471.0,
+"bot": 552.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.959,
+"top0": 562.0,
+"pu": -5.385,
+"pl": -2.136,
+"su": -5,
+"sl": -2,
+"mu": -0.385,
+"ml": -0.136,
+"steps": 3,
+"span_steps": 3.248,
+"n_heads": 2
+},
+"shape_upper_right": false,
+"shape_lower_right": true,
+"shape_both_right": false
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+3
+],
+"where": "Flute bar 11",
+"t": 2.0,
+"upper": "Bb5",
+"lower": "Gb5",
+"pu_true": -3,
+"pl_true": -1,
+"got": [
+"Bb5",
+"Gb5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3416.2850000000003,
+"y": [
+521.125,
+548.375
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3410.5,
+"top": 503.0,
+"bot": 566.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.301,
+"top0": 562.0,
+"pu": -3.047,
+"pl": -1.113,
+"su": -3,
+"sl": -1,
+"mu": -0.047,
+"ml": -0.113,
+"steps": 2,
+"span_steps": 1.933,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+3
+],
+"where": "Flute bar 11",
+"t": 2.5,
+"upper": "Cb6",
+"lower": "Ab5",
+"pu_true": -4,
+"pl_true": -2,
+"got": [
+"Cb6",
+"Ab5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3479.675,
+"y": [
+507.5,
+534.75
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 3479.5,
+"top": 491.0,
+"bot": 601.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 4.018,
+"top0": 562.0,
+"pu": -3.923,
+"pl": 1.444,
+"su": -4,
+"sl": 1,
+"mu": 0.077,
+"ml": 0.444,
+"steps": 5,
+"span_steps": 5.367,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+4
+],
+"where": "Flute bar 12",
+"t": 0.0,
+"upper": "Cb6",
+"lower": "Ab5",
+"pu_true": -4,
+"pl_true": -2,
+"got": [
+"Cb6",
+"Ab5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3663.2373046875,
+"y": [
+507.5,
+534.75
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 7,
+"cx": 3652.5,
+"top": 475.0,
+"bot": 552.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.826,
+"top0": 563.0,
+"pu": -5.195,
+"pl": -2.213,
+"su": -5,
+"sl": -2,
+"mu": -0.195,
+"ml": -0.213,
+"steps": 3,
+"span_steps": 2.982,
+"n_heads": 2
+},
+"shape_upper_right": false,
+"shape_lower_right": true,
+"shape_both_right": false
+},
+{
+"kind": "fourth",
+"page": 1,
+"key": [
+0,
+0,
+4
+],
+"where": "Flute bar 12",
+"t": 0.5,
+"upper": "Bb5",
+"lower": "F5",
+"pu_true": -3,
+"pl_true": 0,
+"got": [
+"Bb5",
+"F5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3734.876953125,
+"y": [
+521.125,
+562.0
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 5,
+"cx": 3726.0,
+"top": 502.0,
+"bot": 580.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.862,
+"top0": 563.0,
+"pu": -3.213,
+"pl": -0.158,
+"su": -3,
+"sl": 0,
+"mu": -0.213,
+"ml": -0.158,
+"steps": 3,
+"span_steps": 3.055,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "fourth",
+"page": 1,
+"key": [
+0,
+0,
+4
+],
+"where": "Flute bar 12",
+"t": 2.0,
+"upper": "C6",
+"lower": "G5",
+"pu_true": -4,
+"pl_true": -1,
+"got": [
+"",
+"G5"
+],
+"verdicts": [
+"unread",
+"right"
+],
+"written": "wrong_or_incomplete",
+"hollow": false,
+"far": true,
+"x": 4131.123046875,
+"y": [
+507.5,
+548.375
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.0,
+"th": 7,
+"cx": 4122.5,
+"top": 491.0,
+"bot": 566.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.778,
+"top0": 563.5,
+"pu": -4.107,
+"pl": -1.22,
+"su": -4,
+"sl": -1,
+"mu": -0.107,
+"ml": -0.22,
+"steps": 3,
+"span_steps": 2.886,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+4
+],
+"where": "Flute bar 12",
+"t": 2.5,
+"upper": "Eb5",
+"lower": "C5",
+"pu_true": 1,
+"pl_true": 3,
+"got": [
+"",
+"C5"
+],
+"verdicts": [
+"unread",
+"right"
+],
+"written": "wrong_or_incomplete",
+"hollow": false,
+"far": false,
+"x": 4203.4482421875,
+"y": [
+575.625,
+602.875
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.0,
+"th": 9,
+"cx": 4196.5,
+"top": 560.0,
+"bot": 617.0,
+"top_how": "ink",
+"bot_how": "line",
+"height": 2.111,
+"top0": 562.5,
+"pu": 1.079,
+"pl": 3.037,
+"su": 1,
+"sl": 3,
+"mu": 0.079,
+"ml": 0.037,
+"steps": 2,
+"span_steps": 1.958,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+0,
+5
+],
+"where": "Flute bar 13",
+"t": 0.0,
+"upper": "D5",
+"lower": "B4",
+"pu_true": 2,
+"pl_true": 4,
+"got": [
+"D5",
+"B4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 4367.5224609375,
+"y": [
+589.25,
+616.5
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 5,
+"cx": 4360.5,
+"top": 573.0,
+"bot": 683.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 4.018,
+"top0": 562.0,
+"pu": 2.067,
+"pl": 7.435,
+"su": 2,
+"sl": 7,
+"mu": 0.067,
+"ml": 0.435,
+"steps": 5,
+"span_steps": 5.367,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+1,
+0
+],
+"where": "Oboe bar 8",
+"t": 0.0,
+"upper": "G5",
+"lower": "E5",
+"pu_true": -1,
+"pl_true": 1,
+"got": [
+"G5",
+"E5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1006.4166259765625,
+"y": [
+807.375,
+834.625
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 1003.5,
+"top": 789.0,
+"bot": 845.0,
+"top_how": "ink",
+"bot_how": "line",
+"height": 2.036,
+"top0": 818.0,
+"pu": -0.845,
+"pl": 0.964,
+"su": -1,
+"sl": 1,
+"mu": 0.155,
+"ml": -0.036,
+"steps": 2,
+"span_steps": 1.809,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+1,
+0
+],
+"where": "Oboe bar 8",
+"t": 0.5,
+"upper": "Ab5",
+"lower": "F5",
+"pu_true": -2,
+"pl_true": 0,
+"got": [
+"Ab5",
+"F5"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 1130.123291015625,
+"y": [
+793.75,
+821.0
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 26.875,
+"th": 9,
+"cx": 1129.5,
+"top": 775.0,
+"bot": 836.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.27,
+"top0": 817.5,
+"pu": -1.899,
+"pl": -0.029,
+"su": -2,
+"sl": 0,
+"mu": 0.101,
+"ml": -0.029,
+"steps": 2,
+"span_steps": 1.87,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+2,
+0
+],
+"where": "Clarinet bar 8",
+"t": 0.0,
+"upper": "A4",
+"lower": "F#4",
+"pu_true": 5,
+"pl_true": 7,
+"got": [
+"A4",
+"F#4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1006.4166259765625,
+"y": [
+1114.75,
+1142.25
+],
+"u": 27.5,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 6,
+"cx": 1007.0,
+"top": 1092.0,
+"bot": 1154.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.255,
+"top0": 1040.5,
+"pu": 5.009,
+"pl": 6.849,
+"su": 5,
+"sl": 7,
+"mu": 0.009,
+"ml": -0.151,
+"steps": 2,
+"span_steps": 1.84,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+2,
+0
+],
+"where": "Clarinet bar 8",
+"t": 0.5,
+"upper": "Bb4",
+"lower": "G4",
+"pu_true": 4,
+"pl_true": 6,
+"got": [
+"Bb4",
+"G4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1130.123291015625,
+"y": [
+1101.0,
+1128.5
+],
+"u": 27.5,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 1131.0,
+"top": 1079.0,
+"bot": 1139.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.182,
+"top0": 1040.5,
+"pu": 4.064,
+"pl": 5.758,
+"su": 4,
+"sl": 6,
+"mu": 0.064,
+"ml": -0.242,
+"steps": 2,
+"span_steps": 1.694,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+2,
+3
+],
+"where": "Clarinet bar 11",
+"t": 0.0,
+"upper": "Bb4",
+"lower": "G4",
+"pu_true": 4,
+"pl_true": 6,
+"got": [
+"Bb4",
+"G4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 3086.0125,
+"y": [
+1101.0,
+1128.5
+],
+"u": 27.5,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3081.0,
+"top": 1081.0,
+"bot": 1193.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 4.091,
+"top0": 1045.0,
+"pu": 3.894,
+"pl": 9.407,
+"su": 4,
+"sl": 9,
+"mu": -0.106,
+"ml": 0.407,
+"steps": 5,
+"span_steps": 5.513,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+3,
+0
+],
+"where": "Bassoon bar 8",
+"t": 0.0,
+"upper": "G3",
+"lower": "E3",
+"pu_true": 1,
+"pl_true": 3,
+"got": [
+"G3",
+"E3"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1006.4166259765625,
+"y": [
+1371.625,
+1398.875
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 1006.0,
+"top": 1353.0,
+"bot": 1415.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.265,
+"top0": 1356.0,
+"pu": 1.045,
+"pl": 2.905,
+"su": 1,
+"sl": 3,
+"mu": 0.045,
+"ml": -0.095,
+"steps": 2,
+"span_steps": 1.86,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+3,
+0
+],
+"where": "Bassoon bar 8",
+"t": 0.5,
+"upper": "Ab3",
+"lower": "F3",
+"pu_true": 0,
+"pl_true": 2,
+"got": [
+"Ab3",
+"F3"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1130.123291015625,
+"y": [
+1358.0,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 7,
+"cx": 1131.0,
+"top": 1341.0,
+"bot": 1401.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.202,
+"top0": 1356.5,
+"pu": 0.126,
+"pl": 1.861,
+"su": 0,
+"sl": 2,
+"mu": 0.126,
+"ml": -0.139,
+"steps": 2,
+"span_steps": 1.734,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "fifth",
+"page": 1,
+"key": [
+0,
+3,
+3
+],
+"where": "Bassoon bar 11",
+"t": 0.5,
+"upper": "Cb4",
+"lower": "F3",
+"pu_true": -2,
+"pl_true": 2,
+"got": [
+"",
+""
+],
+"verdicts": [
+"unread",
+"unread"
+],
+"written": "wrong_or_incomplete",
+"hollow": false,
+"far": true,
+"x": 3192.4049999999997,
+"y": [
+1330.75,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.375,
+"th": 7,
+"cx": 3190.0,
+"top": 1355.0,
+"bot": 1362.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 0.256,
+"top0": 1357.0,
+"pu": 1.118,
+"pl": -1.04,
+"su": 1,
+"sl": -1,
+"mu": 0.118,
+"ml": -0.04,
+"steps": -2,
+"span_steps": -2.158,
+"n_heads": 1
+},
+"shape_upper_right": false,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "fifth",
+"page": 1,
+"key": [
+0,
+3,
+3
+],
+"where": "Bassoon bar 11",
+"t": 1.5,
+"upper": "Cb4",
+"lower": "F3",
+"pu_true": -2,
+"pl_true": 2,
+"got": [
+"Cb4",
+"F3"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3321.43375,
+"y": [
+1330.75,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 3326.5,
+"top": 1353.0,
+"bot": 1362.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 0.327,
+"top0": 1356.5,
+"pu": 1.009,
+"pl": -1.006,
+"su": 1,
+"sl": -1,
+"mu": 0.009,
+"ml": -0.006,
+"steps": -2,
+"span_steps": -2.015,
+"n_heads": 1
+},
+"shape_upper_right": false,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+3,
+3
+],
+"where": "Bassoon bar 11",
+"t": 2.0,
+"upper": "Bb3",
+"lower": "Gb3",
+"pu_true": -1,
+"pl_true": 1,
+"got": [
+"",
+""
+],
+"verdicts": [
+"unread",
+"unread"
+],
+"written": "wrong_or_incomplete",
+"hollow": false,
+"far": false,
+"x": 3416.2850000000003,
+"y": [
+1344.375,
+1371.625
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.25,
+"th": 9,
+"cx": 3417.0,
+"top": 1327.0,
+"bot": 1389.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.275,
+"top0": 1357.0,
+"pu": -0.938,
+"pl": 0.943,
+"su": -1,
+"sl": 1,
+"mu": 0.062,
+"ml": -0.057,
+"steps": 2,
+"span_steps": 1.881,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "fifth",
+"page": 1,
+"key": [
+0,
+3,
+3
+],
+"where": "Bassoon bar 11",
+"t": 2.5,
+"upper": "Cb4",
+"lower": "F3",
+"pu_true": -2,
+"pl_true": 2,
+"got": [
+"Cb4",
+"F3"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3479.675,
+"y": [
+1330.75,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 3483.0,
+"top": 1357.5,
+"bot": 1362.0,
+"top_how": "line",
+"bot_how": "ink",
+"height": 0.164,
+"top0": 1357.5,
+"pu": 1.0,
+"pl": -1.078,
+"su": 1,
+"sl": -1,
+"mu": 0.0,
+"ml": -0.078,
+"steps": -2,
+"span_steps": -2.078,
+"n_heads": 1
+},
+"shape_upper_right": false,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "fifth",
+"page": 1,
+"key": [
+0,
+3,
+4
+],
+"where": "Bassoon bar 12",
+"t": 0.0,
+"upper": "Cb4",
+"lower": "F3",
+"pu_true": -2,
+"pl_true": 2,
+"got": [
+"Cb4",
+"F3"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": true,
+"x": 3663.2373046875,
+"y": [
+1330.75,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 3649.5,
+"top": 1356.0,
+"bot": 1358.0,
+"top_how": "ink",
+"bot_how": "line",
+"height": 0.073,
+"top0": 1358.0,
+"pu": 1.118,
+"pl": -1.0,
+"su": 1,
+"sl": -1,
+"mu": 0.118,
+"ml": 0.0,
+"steps": -2,
+"span_steps": -2.118,
+"n_heads": 1
+},
+"shape_upper_right": false,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "fourth",
+"page": 1,
+"key": [
+0,
+3,
+4
+],
+"where": "Bassoon bar 12",
+"t": 1.0,
+"upper": "B3",
+"lower": "F3",
+"pu_true": -1,
+"pl_true": 2,
+"got": [
+"",
+""
+],
+"verdicts": [
+"unread",
+"unread"
+],
+"written": "wrong_or_incomplete",
+"hollow": false,
+"far": false,
+"x": 3869.75830078125,
+"y": [
+1344.375,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 3862.0,
+"top": 1328.0,
+"bot": 1458.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 4.706,
+"top0": 1357.5,
+"pu": -0.872,
+"pl": 5.87,
+"su": -1,
+"sl": 6,
+"mu": 0.128,
+"ml": -0.13,
+"steps": 7,
+"span_steps": 6.742,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": false,
+"shape_both_right": false
+},
+{
+"kind": "fourth",
+"page": 1,
+"key": [
+0,
+3,
+4
+],
+"where": "Bassoon bar 12",
+"t": 1.5,
+"upper": "B3",
+"lower": "F3",
+"pu_true": -1,
+"pl_true": 2,
+"got": [
+"",
+""
+],
+"verdicts": [
+"unread",
+"unread"
+],
+"written": "wrong_or_incomplete",
+"hollow": false,
+"far": false,
+"x": 3986.215576171875,
+"y": [
+1344.375,
+1385.25
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 3981.0,
+"top": 1328.0,
+"bot": 1404.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.764,
+"top0": 1358.5,
+"pu": -0.954,
+"pl": 1.904,
+"su": -1,
+"sl": 2,
+"mu": 0.046,
+"ml": -0.096,
+"steps": 3,
+"span_steps": 2.858,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+3,
+4
+],
+"where": "Bassoon bar 12",
+"t": 2.5,
+"upper": "Eb3",
+"lower": "C3",
+"pu_true": 3,
+"pl_true": 5,
+"got": [
+"Eb3",
+"C3"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 4203.4482421875,
+"y": [
+1398.875,
+1426.125
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 7,
+"cx": 4199.0,
+"top": 1382.0,
+"bot": 1445.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.291,
+"top0": 1358.5,
+"pu": 2.973,
+"pl": 4.885,
+"su": 3,
+"sl": 5,
+"mu": -0.027,
+"ml": -0.115,
+"steps": 2,
+"span_steps": 1.912,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+6,
+0
+],
+"where": "Horn bar 8",
+"t": 3.5,
+"upper": "B4",
+"lower": "G4",
+"pu_true": 4,
+"pl_true": 6,
+"got": [
+"B4",
+"G4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1676.727294921875,
+"y": [
+2120.5,
+2147.75
+],
+"u": 27.25,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.625,
+"th": 7,
+"cx": 1679.5,
+"top": 2104.0,
+"bot": 2167.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.281,
+"top0": 2065.5,
+"pu": 4.051,
+"pl": 5.943,
+"su": 4,
+"sl": 6,
+"mu": 0.051,
+"ml": -0.057,
+"steps": 2,
+"span_steps": 1.892,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+11,
+0
+],
+"where": "Viola bar 8",
+"t": 0.0,
+"upper": "G4",
+"lower": "E4",
+"pu_true": 0,
+"pl_true": 2,
+"got": [
+"G4",
+"E4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1006.4166259765625,
+"y": [
+3286.0,
+3313.5
+],
+"u": 27.5,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.5,
+"th": 5,
+"cx": 1012.0,
+"top": 3270.0,
+"bot": 3331.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.218,
+"top0": 3287.0,
+"pu": 0.027,
+"pl": 1.794,
+"su": 0,
+"sl": 2,
+"mu": 0.027,
+"ml": -0.206,
+"steps": 2,
+"span_steps": 1.767,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+},
+{
+"kind": "third",
+"page": 1,
+"key": [
+0,
+11,
+0
+],
+"where": "Viola bar 8",
+"t": 0.5,
+"upper": "Ab4",
+"lower": "F4",
+"pu_true": -1,
+"pl_true": 1,
+"got": [
+"Ab4",
+"F4"
+],
+"verdicts": [
+"right",
+"right"
+],
+"written": "right",
+"hollow": false,
+"far": false,
+"x": 1130.123291015625,
+"y": [
+3272.25,
+3299.75
+],
+"u": 27.5,
+"overruled": false,
+"m": {
+"ok": true,
+"sp": 27.125,
+"th": 9,
+"cx": 1138.0,
+"top": 3256.0,
+"bot": 3317.0,
+"top_how": "ink",
+"bot_how": "ink",
+"height": 2.249,
+"top0": 3286.5,
+"pu": -0.985,
+"pl": 0.843,
+"su": -1,
+"sl": 1,
+"mu": 0.015,
+"ml": -0.157,
+"steps": 2,
+"span_steps": 1.828,
+"n_heads": 2
+},
+"shape_upper_right": true,
+"shape_lower_right": true,
+"shape_both_right": true
+}
+]
+}
