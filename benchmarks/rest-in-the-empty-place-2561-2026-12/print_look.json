@@ -1,0 +1,435 @@
+{
+ "who": "OURS: the lane's look at the print crops; Sean's bar truth confirms nos 1-7 (Litolff p2)",
+ "rows": [
+  {
+   "no": 1,
+   "cell": "cell/2/0/0/1",
+   "seeded": true,
+   "truth_page": true,
+   "crop": "out/print/2561/A_front_2-0-0-1.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a1",
+   "first_loss_means": "never filed: the rest's ink touches another mark (beam, stem, dynamic, key) -- one ink piece far larger than a rest"
+  },
+  {
+   "no": 2,
+   "cell": "cell/2/0/1/1",
+   "seeded": false,
+   "truth_page": true,
+   "crop": "out/print/2561/A_front_2-0-1-1.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a1",
+   "first_loss_means": "never filed: the rest's ink touches another mark (beam, stem, dynamic, key) -- one ink piece far larger than a rest"
+  },
+  {
+   "no": 3,
+   "cell": "cell/2/0/1/5",
+   "seeded": false,
+   "truth_page": true,
+   "crop": "out/print/2561/A_front_2-0-1-5.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a2",
+   "first_loss_means": "never filed: the rest is its own ink piece, but the reader's quarter-space join adds a neighbour (ff, f, a clef) and the cluster falls out of the size window"
+  },
+  {
+   "no": 4,
+   "cell": "cell/2/0/2/5",
+   "seeded": true,
+   "truth_page": true,
+   "crop": "out/print/2561/D_front_2-0-2-5.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "d",
+   "first_loss_means": "read as a rest at ADJUDICATE (the bar is short for another reason, or the census cannot count a two-voice rest)"
+  },
+  {
+   "no": 5,
+   "cell": "cell/2/0/4/1",
+   "seeded": false,
+   "truth_page": true,
+   "crop": "out/print/2561/D_front_2-0-4-1.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a1",
+   "first_loss_means": "never filed: the rest's ink touches another mark (beam, stem, dynamic, key) -- one ink piece far larger than a rest"
+  },
+  {
+   "no": 6,
+   "cell": "cell/2/0/4/5",
+   "seeded": true,
+   "truth_page": true,
+   "crop": "out/print/2561/D_front_2-0-4-5.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "b",
+   "first_loss_means": "filed and abstained (width window; a ledger-line box touching it)"
+  },
+  {
+   "no": 7,
+   "cell": "cell/2/1/3/3",
+   "seeded": true,
+   "truth_page": true,
+   "crop": "out/print/2561/A_back_2-1-3-3.png",
+   "printed (ours)": "quarter rest, then a clef change",
+   "first_loss": "a2",
+   "first_loss_means": "never filed: the rest is its own ink piece, but the reader's quarter-space join adds a neighbour (ff, f, a clef) and the cluster falls out of the size window"
+  },
+  {
+   "no": 8,
+   "cell": "cell/4/1/4/13",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_4-1-4-13.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a3",
+   "first_loss_means": "never filed: the staff-line eraser cut the rest into pieces below the size window"
+  },
+  {
+   "no": 9,
+   "cell": "cell/5/0/6/8",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_5-0-6-8.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "c",
+   "first_loss_means": "another box holds the ink and the reader defers to it (a flag, an arpeggio, a clef box, or a rest box that was itself refused)"
+  },
+  {
+   "no": 10,
+   "cell": "cell/5/0/7/13",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_5-0-7-13.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a2",
+   "first_loss_means": "never filed: the rest is its own ink piece, but the reader's quarter-space join adds a neighbour (ff, f, a clef) and the cluster falls out of the size window"
+  },
+  {
+   "no": 11,
+   "cell": "cell/5/0/8/13",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_5-0-8-13.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "d",
+   "first_loss_means": "read as a rest at ADJUDICATE (the bar is short for another reason, or the census cannot count a two-voice rest)"
+  },
+  {
+   "no": 12,
+   "cell": "cell/6/1/6/2",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_6-1-6-2.png",
+   "printed (ours)": "blank",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 13,
+   "cell": "cell/6/1/6/4",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_6-1-6-4.png",
+   "printed (ours)": "blank",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 14,
+   "cell": "cell/7/0/6/0",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_7-0-6-0.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a2",
+   "first_loss_means": "never filed: the rest is its own ink piece, but the reader's quarter-space join adds a neighbour (ff, f, a clef) and the cluster falls out of the size window"
+  },
+  {
+   "no": 15,
+   "cell": "cell/7/0/9/11",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_7-0-9-11.png",
+   "printed (ours)": "quarter rest",
+   "first_loss": "a1",
+   "first_loss_means": "never filed: the rest's ink touches another mark (beam, stem, dynamic, key) -- one ink piece far larger than a rest"
+  },
+  {
+   "no": 16,
+   "cell": "cell/7/0/10/6",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_7-0-10-6.png",
+   "printed (ours)": "quarter rest",
+   "first_loss": "d",
+   "first_loss_means": "read as a rest at ADJUDICATE (the bar is short for another reason, or the census cannot count a two-voice rest)"
+  },
+  {
+   "no": 17,
+   "cell": "cell/7/0/10/7",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_7-0-10-7.png",
+   "printed (ours)": "a note with accidentals",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 18,
+   "cell": "cell/7/1/1/5",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_7-1-1-5.png",
+   "printed (ours)": "quarter rest",
+   "first_loss": "c",
+   "first_loss_means": "another box holds the ink and the reader defers to it (a flag, an arpeggio, a clef box, or a rest box that was itself refused)"
+  },
+  {
+   "no": 19,
+   "cell": "cell/7/1/3/7",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_7-1-3-7.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a2",
+   "first_loss_means": "never filed: the rest is its own ink piece, but the reader's quarter-space join adds a neighbour (ff, f, a clef) and the cluster falls out of the size window"
+  },
+  {
+   "no": 20,
+   "cell": "cell/9/1/7/8",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_9-1-7-8.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "c",
+   "first_loss_means": "another box holds the ink and the reader defers to it (a flag, an arpeggio, a clef box, or a rest box that was itself refused)"
+  },
+  {
+   "no": 21,
+   "cell": "cell/10/0/1/7",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_10-0-1-7.png",
+   "printed (ours)": "quarter rest",
+   "first_loss": "a1",
+   "first_loss_means": "never filed: the rest's ink touches another mark (beam, stem, dynamic, key) -- one ink piece far larger than a rest"
+  },
+  {
+   "no": 22,
+   "cell": "cell/10/0/3/7",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_10-0-3-7.png",
+   "printed (ours)": "quarter rest, then a clef change",
+   "first_loss": "c",
+   "first_loss_means": "another box holds the ink and the reader defers to it (a flag, an arpeggio, a clef box, or a rest box that was itself refused)"
+  },
+  {
+   "no": 23,
+   "cell": "cell/10/1/7/11",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_10-1-7-11.png",
+   "printed (ours)": "a half note and a natural",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 24,
+   "cell": "cell/10/1/10/8",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_10-1-10-8.png",
+   "printed (ours)": "unsure (a flag-like mark under ff)",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 25,
+   "cell": "cell/11/0/2/0",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_11-0-2-0.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "d",
+   "first_loss_means": "read as a rest at ADJUDICATE (the bar is short for another reason, or the census cannot count a two-voice rest)"
+  },
+  {
+   "no": 26,
+   "cell": "cell/11/1/7/7",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_11-1-7-7.png",
+   "printed (ours)": "a note and a slur end",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 27,
+   "cell": "cell/12/1/7/4",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_12-1-7-4.png",
+   "printed (ours)": "blank",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 28,
+   "cell": "cell/12/1/8/4",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_12-1-8-4.png",
+   "printed (ours)": "blank",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 29,
+   "cell": "cell/12/1/9/1",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_12-1-9-1.png",
+   "printed (ours)": "blank",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 30,
+   "cell": "cell/12/1/9/2",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_12-1-9-2.png",
+   "printed (ours)": "blank",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 31,
+   "cell": "cell/12/1/9/6",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_12-1-9-6.png",
+   "printed (ours)": "an accidental before a note",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 32,
+   "cell": "cell/13/1/3/8",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_13-1-3-8.png",
+   "printed (ours)": "eighth rest, then a clef change",
+   "first_loss": "a2",
+   "first_loss_means": "never filed: the rest is its own ink piece, but the reader's quarter-space join adds a neighbour (ff, f, a clef) and the cluster falls out of the size window"
+  },
+  {
+   "no": 33,
+   "cell": "cell/13/1/4/5",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_13-1-4-5.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "b",
+   "first_loss_means": "filed and abstained (width window; a ledger-line box touching it)"
+  },
+  {
+   "no": 34,
+   "cell": "cell/14/0/3/0",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_14-0-3-0.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "a1",
+   "first_loss_means": "never filed: the rest's ink touches another mark (beam, stem, dynamic, key) -- one ink piece far larger than a rest"
+  },
+  {
+   "no": 35,
+   "cell": "cell/14/0/3/12",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_14-0-3-12.png",
+   "printed (ours)": "a quarter note, then a clef change",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 36,
+   "cell": "cell/14/0/9/2",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_14-0-9-2.png",
+   "printed (ours)": "a half note",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 37,
+   "cell": "cell/14/0/9/9",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_14-0-9-9.png",
+   "printed (ours)": "a quarter note",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 38,
+   "cell": "cell/14/0/9/11",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_14-0-9-11.png",
+   "printed (ours)": "a quarter note",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 39,
+   "cell": "cell/14/0/9/13",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_14-0-9-13.png",
+   "printed (ours)": "a quarter note",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 40,
+   "cell": "cell/14/1/10/6",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_back_14-1-10-6.png",
+   "printed (ours)": "a natural and a quarter note",
+   "first_loss": null,
+   "first_loss_means": null
+  },
+  {
+   "no": 41,
+   "cell": "cell/15/1/5/7",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_15-1-5-7.png",
+   "printed (ours)": "quarter rest",
+   "first_loss": "c",
+   "first_loss_means": "another box holds the ink and the reader defers to it (a flag, an arpeggio, a clef box, or a rest box that was itself refused)"
+  },
+  {
+   "no": 42,
+   "cell": "cell/15/1/5/15",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/A_front_15-1-5-15.png",
+   "printed (ours)": "quarter rest",
+   "first_loss": "c",
+   "first_loss_means": "another box holds the ink and the reader defers to it (a flag, an arpeggio, a clef box, or a rest box that was itself refused)"
+  },
+  {
+   "no": 43,
+   "cell": "cell/16/0/4/4",
+   "seeded": true,
+   "truth_page": false,
+   "crop": "out/print/2561/D_front_16-0-4-4.png",
+   "printed (ours)": "eighth rest",
+   "first_loss": "d",
+   "first_loss_means": "read as a rest at ADJUDICATE (the bar is short for another reason, or the census cannot count a two-voice rest)"
+  }
+ ]
+}

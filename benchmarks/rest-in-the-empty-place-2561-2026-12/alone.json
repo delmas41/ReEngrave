@@ -1,0 +1,626 @@
+[
+ {
+  "cell": "cell/2/0/1/4",
+  "bar_state": "B one line, over the bar",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.947,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1040.0,
+   552.1,
+   1058.1,
+   604.1
+  ],
+  "w": 1.15,
+  "h": 3.3,
+  "step": 4.3,
+  "look": "001_cell-2-0-1-4.png"
+ },
+ {
+  "cell": "cell/2/0/1/5",
+  "bar_state": "A one line, short of the bar",
+  "kind": "eighth",
+  "decided": false,
+  "coverage": 0.969,
+  "covered_by": [
+   "accidentalDoubleSharp",
+   "ledgerLine"
+  ],
+  "bbox_page_px": [
+   1095.0,
+   566.0,
+   1117.1,
+   602.1
+  ],
+  "w": 1.4,
+  "h": 2.29,
+  "step": 3.55,
+  "look": "002_cell-2-0-1-5.png"
+ },
+ {
+  "cell": "cell/3/0/7/0",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.985,
+  "covered_by": [
+   "keyFlat"
+  ],
+  "bbox_page_px": [
+   453.1,
+   1489.0,
+   476.1,
+   1542.0
+  ],
+  "w": 1.44,
+  "h": 3.31,
+  "step": 4.31,
+  "look": "003_cell-3-0-7-0.png"
+ },
+ {
+  "cell": "cell/4/1/2/2",
+  "bar_state": "D two voices decided, a voice does not fill",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.985,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   815.0,
+   2452.1,
+   831.0,
+   2505.0
+  ],
+  "w": 1.02,
+  "h": 3.36,
+  "step": 4.5,
+  "look": "004_cell-4-1-2-2.png"
+ },
+ {
+  "cell": "cell/4/1/5/1",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.957,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   692.1,
+   2848.1,
+   708.1,
+   2900.1
+  ],
+  "w": 1.0,
+  "h": 3.25,
+  "step": 4.49,
+  "look": "005_cell-4-1-5-1.png"
+ },
+ {
+  "cell": "cell/5/0/5/13",
+  "bar_state": "adds_up",
+  "kind": "eighth",
+  "decided": false,
+  "coverage": 0.799,
+  "covered_by": [
+   "rest8th"
+  ],
+  "bbox_page_px": [
+   2124.0,
+   1462.0,
+   2146.0,
+   1498.1
+  ],
+  "w": 1.4,
+  "h": 2.29,
+  "step": 3.81,
+  "look": "006_cell-5-0-5-13.png"
+ },
+ {
+  "cell": "cell/5/1/0/0",
+  "bar_state": "A one line, short of the bar",
+  "kind": "eighth",
+  "decided": true,
+  "coverage": 0.0,
+  "covered_by": [],
+  "bbox_page_px": [
+   541.1,
+   2341.0,
+   563.1,
+   2378.1
+  ],
+  "w": 1.42,
+  "h": 2.39,
+  "step": 3.93,
+  "look": "007_cell-5-1-0-0.png"
+ },
+ {
+  "cell": "cell/6/0/9/0",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.807,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   510.1,
+   1721.1,
+   530.1,
+   1774.1
+  ],
+  "w": 1.273,
+  "h": 3.364,
+  "step": 4.758,
+  "look": "008_cell-6-0-9-0.png"
+ },
+ {
+  "cell": "cell/6/1/7/5",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.964,
+  "covered_by": [
+   "arpeggiato",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1541.1,
+   3054.0,
+   1559.0,
+   3107.1
+  ],
+  "w": 1.14,
+  "h": 3.37,
+  "step": 4.37,
+  "look": "009_cell-6-1-7-5.png"
+ },
+ {
+  "cell": "cell/7/0/2/8",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.955,
+  "covered_by": [
+   "ledgerLine",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1583.1,
+   700.0,
+   1599.0,
+   752.0
+  ],
+  "w": 1.01,
+  "h": 3.3,
+  "step": 4.44,
+  "look": "010_cell-7-0-2-8.png"
+ },
+ {
+  "cell": "cell/7/0/3/16",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.818,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   2555.0,
+   852.0,
+   2574.1,
+   905.1
+  ],
+  "w": 1.19,
+  "h": 3.32,
+  "step": 4.18,
+  "look": "011_cell-7-0-3-16.png"
+ },
+ {
+  "cell": "cell/7/0/5/16",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.861,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   2551.0,
+   1143.1,
+   2571.0,
+   1195.0
+  ],
+  "w": 1.29,
+  "h": 3.35,
+  "step": 4.25,
+  "look": "012_cell-7-0-5-16.png"
+ },
+ {
+  "cell": "cell/7/0/9/8",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.923,
+  "covered_by": [
+   "dynamicF",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1582.0,
+   1693.1,
+   1601.1,
+   1745.1
+  ],
+  "w": 1.21,
+  "h": 3.3,
+  "step": 4.94,
+  "look": "013_cell-7-0-9-8.png"
+ },
+ {
+  "cell": "cell/7/0/10/0",
+  "bar_state": "A one line, short of the bar",
+  "kind": "eighth",
+  "decided": false,
+  "coverage": 0.233,
+  "covered_by": [
+   "noteheadBlackOnLine"
+  ],
+  "bbox_page_px": [
+   524.1,
+   1834.1,
+   546.0,
+   1870.0
+  ],
+  "w": 1.39,
+  "h": 2.28,
+  "step": 4.06,
+  "look": "014_cell-7-0-10-0.png"
+ },
+ {
+  "cell": "cell/7/1/3/7",
+  "bar_state": "A one line, short of the bar",
+  "kind": "eighth",
+  "decided": true,
+  "coverage": 0.0,
+  "covered_by": [],
+  "bbox_page_px": [
+   1528.0,
+   2571.0,
+   1550.1,
+   2601.1
+  ],
+  "w": 1.4,
+  "h": 1.91,
+  "step": 3.55,
+  "look": "015_cell-7-1-3-7.png"
+ },
+ {
+  "cell": "cell/8/1/0/0",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.878,
+  "covered_by": [
+   "keyFlat",
+   "keySharp"
+  ],
+  "bbox_page_px": [
+   460.1,
+   1933.1,
+   482.1,
+   1985.1
+  ],
+  "w": 1.396,
+  "h": 3.307,
+  "step": 4.945,
+  "look": "016_cell-8-1-0-0.png"
+ },
+ {
+  "cell": "cell/8/1/0/13",
+  "bar_state": "D two voices decided, a voice does not fill",
+  "kind": "eighth",
+  "decided": true,
+  "coverage": 0.0,
+  "covered_by": [],
+  "bbox_page_px": [
+   1710.1,
+   1949.0,
+   1732.1,
+   1986.1
+  ],
+  "w": 1.4,
+  "h": 2.35,
+  "step": 3.87,
+  "look": "017_cell-8-1-0-13.png"
+ },
+ {
+  "cell": "cell/8/1/1/13",
+  "bar_state": "A one line, short of the bar",
+  "kind": "eighth",
+  "decided": true,
+  "coverage": 0.0,
+  "covered_by": [],
+  "bbox_page_px": [
+   1711.0,
+   2099.0,
+   1734.0,
+   2136.0
+  ],
+  "w": 1.46,
+  "h": 2.35,
+  "step": 3.87,
+  "look": "018_cell-8-1-1-13.png"
+ },
+ {
+  "cell": "cell/9/0/9/7",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.962,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1458.0,
+   1656.1,
+   1477.0,
+   1707.1
+  ],
+  "w": 1.23,
+  "h": 3.29,
+  "step": 4.95,
+  "look": "019_cell-9-0-9-7.png"
+ },
+ {
+  "cell": "cell/9/0/11/7",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.805,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1462.1,
+   1944.1,
+   1482.1,
+   1995.0
+  ],
+  "w": 1.27,
+  "h": 3.23,
+  "step": 5.01,
+  "look": "020_cell-9-0-11-7.png"
+ },
+ {
+  "cell": "cell/9/1/5/6",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.835,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1633.1,
+   2929.1,
+   1653.0,
+   2981.0
+  ],
+  "w": 1.249,
+  "h": 3.244,
+  "step": 4.615,
+  "look": "021_cell-9-1-5-6.png"
+ },
+ {
+  "cell": "cell/9/1/8/6",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.876,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1638.1,
+   3403.0,
+   1657.1,
+   3454.9
+  ],
+  "w": 1.207,
+  "h": 3.294,
+  "step": 4.829,
+  "look": "022_cell-9-1-8-6.png"
+ },
+ {
+  "cell": "cell/10/1/6/14",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.871,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   2591.1,
+   2938.0,
+   2608.1,
+   2991.1
+  ],
+  "w": 1.08,
+  "h": 3.37,
+  "step": 4.25,
+  "look": "023_cell-10-1-6-14.png"
+ },
+ {
+  "cell": "cell/10/1/8/12",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.894,
+  "covered_by": [
+   "noteheadBlackOnLine",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   2417.0,
+   3260.1,
+   2439.0,
+   3312.1
+  ],
+  "w": 1.37,
+  "h": 3.25,
+  "step": 4.11,
+  "look": "024_cell-10-1-8-12.png"
+ },
+ {
+  "cell": "cell/12/1/2/5",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.912,
+  "covered_by": [
+   "arpeggiato",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1360.0,
+   2453.1,
+   1379.1,
+   2506.0
+  ],
+  "w": 1.21,
+  "h": 3.36,
+  "step": 4.88,
+  "look": "025_cell-12-1-2-5.png"
+ },
+ {
+  "cell": "cell/13/0/5/5",
+  "bar_state": "adds_up",
+  "kind": "eighth",
+  "decided": false,
+  "coverage": 0.858,
+  "covered_by": [
+   "rest8th"
+  ],
+  "bbox_page_px": [
+   1241.1,
+   1205.1,
+   1263.1,
+   1242.1
+  ],
+  "w": 1.4,
+  "h": 2.35,
+  "step": 3.23,
+  "look": "026_cell-13-0-5-5.png"
+ },
+ {
+  "cell": "cell/15/0/0/3",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.945,
+  "covered_by": [
+   "ledgerLine",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   866.0,
+   400.0,
+   883.1,
+   454.0
+  ],
+  "w": 1.08,
+  "h": 3.43,
+  "step": 4.45,
+  "look": "027_cell-15-0-0-3.png"
+ },
+ {
+  "cell": "cell/15/0/0/4",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.918,
+  "covered_by": [
+   "ledgerLine",
+   "noteheadBlackInSpace",
+   "noteheadBlackOnLine"
+  ],
+  "bbox_page_px": [
+   958.0,
+   407.1,
+   974.0,
+   453.1
+  ],
+  "w": 1.01,
+  "h": 2.92,
+  "step": 4.06,
+  "look": "028_cell-15-0-0-4.png"
+ },
+ {
+  "cell": "cell/15/0/0/5",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.982,
+  "covered_by": [
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1046.1,
+   400.0,
+   1063.1,
+   453.1
+  ],
+  "w": 1.08,
+  "h": 3.37,
+  "step": 4.51,
+  "look": "029_cell-15-0-0-5.png"
+ },
+ {
+  "cell": "cell/15/0/6/3",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.93,
+  "covered_by": [
+   "arpeggiato",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   872.0,
+   1348.0,
+   889.0,
+   1400.0
+  ],
+  "w": 1.08,
+  "h": 3.3,
+  "step": 4.44,
+  "look": "030_cell-15-0-6-3.png"
+ },
+ {
+  "cell": "cell/15/0/8/9",
+  "bar_state": "adds_up",
+  "kind": "quarter",
+  "decided": false,
+  "coverage": 0.964,
+  "covered_by": [
+   "noteheadBlackInSpace",
+   "restQuarter"
+  ],
+  "bbox_page_px": [
+   1473.1,
+   1649.1,
+   1489.0,
+   1701.1
+  ],
+  "w": 1.01,
+  "h": 3.3,
+  "step": 4.56,
+  "look": "031_cell-15-0-8-9.png"
+ }
+]
