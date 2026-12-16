@@ -198,13 +198,9 @@ def quarter_rest_boxed_as_other_enabled() -> bool:
 
 # ── ROADMAP 2.585: a printed rest under a box of the wrong kind ─────────────
 #
-# Flag `OMR_REST_UNDER_A_WRONG_BOX`, default OFF; STAGED ADJUDICATE only (no LEGACY read). Two of 2.561's connects:
-# (a) A REST BOX REFUSED FOR WHAT ITS BOX GOT WRONG LEAVES THE INK UNREAD, AND THE RESTS' OWN READER READS IT. A whole-rest box
-#     refused because an upright stroke stands in it (`rest_has_a_stem`: the upright of a quarter rest), or a rest box refused because
-#     its stroke seemed to run into a head (`rest_stroke_into_a_head`), says the BOX was wrong, not that the ink is another mark's; the
-#     unboxed-rest cluster on that ink, standing alone and rest-shaped, is then read. NEVER where the refusal names the ink as another
-#     mark's: a stem's flag (2.567), an accidental, an arc, a dynamic letter, a slashed stem, a page claim, a barline (`RELEASED_REST_REFUSALS`
-#     lists the only two that release).
+# Flag `OMR_REST_UNDER_A_WRONG_BOX`, default OFF; STAGED only (no LEGACY read). Here, connect (b) of 2.561's three; (c), a rest-sized
+# piece measured alone before the join, is in `gather.gather_unboxed_rest_ink`. Connect (a), a refused rest box releasing its ink, was
+# micro-tested (2 rests on the whole Litolff movement: p9 Violin 9/1/7/8, p10 Oboe 10/0/1/7) and NOT built (the lane's bar was 3).
 # (b) A FLAG BOX THAT TOUCHES NO STEM, OR AN ARPEGGIO BOX ON AN EIGHTH REST'S SHAPE, GIVES WAY TO THE REST. A flag hangs from a stem's tip
 #     (Sean 2026-10-09); a flag box whose own ink touches no stem, no head and no beam (by the stroke map's ink contact, `rest_flag.measure`
 #     state `free`) over ink with a rest's shape is not a flag: `adjudicate_flag_is_not_a_flag` refuses it `rest_shaped_ink_on_no_stem`.
@@ -215,7 +211,6 @@ def quarter_rest_boxed_as_other_enabled() -> bool:
 #     beside its head passes the quarter windows (Litolff p6 6/1/8/8, measured 2.585).
 # Every rest read this way is written GUESSED (blue), like 2.339's: the windows are measured on our two plates.
 REST_UNDER_A_WRONG_BOX_ENV = "OMR_REST_UNDER_A_WRONG_BOX"
-RELEASED_REST_REFUSALS = ("rest_has_a_stem", "rest_stroke_into_a_head")
 FLAG_ON_NO_STEM_REASON = "rest_shaped_ink_on_no_stem"
 ARPEGGIO_ON_EIGHTH_REASON = "eighth_rest_shaped_ink"
 
@@ -394,19 +389,12 @@ def _cover_left(ev: Evidence, d: Dict[str, Any], quarter: bool = False, wrong_bo
         if low.startswith("rest"):
             # a rest box on this ink already reads the rest (or was refused by its own family): never a second rest here --
             # except (2.339) twins of two classes refused against each other: the boxes could not tell the value, the ink can
-            v = ev.verdict(Q.REST_IS_NOT_A_REST, subject=r.subject) if (quarter or wrong_box) else None
-            if (quarter and v is not None and v.outcome is Outcome.DECIDED and v.value is True
+            v = ev.verdict(Q.REST_IS_NOT_A_REST, subject=r.subject) if quarter else None
+            if (v is not None and v.outcome is Outcome.DECIDED and v.value is True
                     and v.reason == "rest_is_a_duplicate_box" and (v.detail or {}).get("duplicate_disagrees_with")):
                 gave.append(r.subject.to_key())
                 continue
-            # ROADMAP 2.585 (a): a rest box refused for what its BOX got wrong leaves its ink to the rest's own reader
-            if (wrong_box and v is not None and v.outcome is Outcome.DECIDED and v.value is True
-                    and v.reason in RELEASED_REST_REFUSALS):
-                gave.append(r.subject.to_key())
-                if wrong_box_gave is not None:
-                    wrong_box_gave.append(r.subject.to_key())
-                continue
-            return None
+            return None            # ROADMAP 2.585 (a), a refused rest box releasing its ink, was micro-tested and NOT built (2 rests on Litolff)
         if (quarter or wrong_box) and low.startswith("arpeggi"):
             v = ev.verdict(Q.ARPEGGIATO_IS_NOT_AN_ARPEGGIATO, subject=r.subject)
             if (v is not None and v.outcome is Outcome.DECIDED and v.value is True

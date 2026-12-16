@@ -3014,7 +3014,7 @@ def _key_slot_refusal(ev: Evidence, detail: Dict[str, Any]
     wants=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.FLAG, Q.HUMAN_BOX_VERDICT, Q.GLYPH_BAND_DISTANCE,
            Q.CELL_STAFF_SPACE, Q.CLAIMED_AREA,
            # ROADMAP 2.585 (b) (OMR_REST_UNDER_A_WRONG_BOX): the rest-shaped ink under the box, the box's own page strokes, the cell's decided heads
-           Q.UNBOXED_REST_SHAPE, Q.GLYPH_STROKES, Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.PAGE_STROKE),
+           Q.UNBOXED_REST_SHAPE, Q.GLYPH_STROKES, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.PAGE_STROKE),
     subjects_from=Q.FLAG,
     reasons=_human_only_reasons(Q.FLAG_IS_NOT_A_FLAG)
     + ("in_a_key_signature_slot", "claimed_by:key_signature", "rest_shaped_ink_on_no_stem")
