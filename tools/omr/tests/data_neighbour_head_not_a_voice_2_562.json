@@ -1,0 +1,462 @@
+{
+ "timpani_43_litolff_p2_s1_st6_c9": {
+  "cell": "cell/2/1/6/9",
+  "staff": "staff/2/1/6",
+  "spacing": 15.75,
+  "events": [
+   {
+    "glyphs": [
+     2
+    ],
+    "x": "256.0",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     8,
+     10
+    ],
+    "x": "261.0",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     3
+    ],
+    "x": "560.0",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     1
+    ],
+    "x": "717.5",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     7
+    ],
+    "x": "731.5",
+    "kind": "rest",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     5
+    ],
+    "x": "893.5",
+    "kind": "chord",
+    "unison": null
+   }
+  ],
+  "glyphs": {
+   "1": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     649,
+     1249,
+     137,
+     144
+    ],
+    "bbox_page": [
+     1875.2175,
+     3082.7175,
+     1896.795,
+     3105.3975
+    ],
+    "direction": null,
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/2/1/7",
+    "owner_reason": "page_owner"
+   },
+   "2": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     177,
+     1168,
+     158,
+     133
+    ],
+    "bbox_page": [
+     1800.8775,
+     3069.96,
+     1825.7625,
+     3090.9075
+    ],
+    "direction": "down",
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/2/1/7",
+    "owner_reason": "page_owner"
+   },
+   "3": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     494,
+     1250,
+     132,
+     143
+    ],
+    "bbox_page": [
+     1850.805,
+     3082.875,
+     1871.595,
+     3105.3975
+    ],
+    "direction": null,
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/2/1/7",
+    "owner_reason": "page_owner"
+   },
+   "5": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     826,
+     1126,
+     135,
+     137
+    ],
+    "bbox_page": [
+     1903.095,
+     3063.345,
+     1924.3575,
+     3084.9225
+    ],
+    "direction": "down",
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/2/1/7",
+    "owner_reason": "page_owner"
+   },
+   "7": {
+    "cls": "restQuarter",
+    "box": [
+     677,
+     434,
+     109,
+     284
+    ],
+    "bbox_page": [
+     1879.6275,
+     2954.355,
+     1896.795,
+     2999.085
+    ],
+    "direction": null,
+    "duration": "1.0",
+    "dur_reason": "rest_class",
+    "owner": null,
+    "owner_reason": null
+   },
+   "8": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     197,
+     53,
+     142,
+     136
+    ],
+    "bbox_page": [
+     1804.0275,
+     2894.3475,
+     1826.3925,
+     2915.7675
+    ],
+    "direction": "up",
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/2/1/5",
+    "owner_reason": "page_owner"
+   },
+   "10": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     177,
+     578,
+     154,
+     131
+    ],
+    "bbox_page": [
+     1800.8775,
+     2977.035,
+     1825.1325,
+     2997.6675
+    ],
+    "direction": "up",
+    "duration": "1.0",
+    "dur_reason": "head_and_marks",
+    "owner": null,
+    "owner_reason": null
+   }
+  }
+ },
+ "flute_litolff_p12_s1_st0_c9": {
+  "cell": "cell/12/1/0/9",
+  "staff": "staff/12/1/0",
+  "spacing": 15.75,
+  "events": [
+   {
+    "glyphs": [
+     2,
+     3
+    ],
+    "x": "252.5",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     6
+    ],
+    "x": "631.5",
+    "kind": "chord",
+    "unison": {
+     "up": "0.5",
+     "down": "0.5"
+    }
+   },
+   {
+    "glyphs": [
+     8,
+     12
+    ],
+    "x": "784.25",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     5
+    ],
+    "x": "972.5",
+    "kind": "chord",
+    "unison": {
+     "up": "0.5",
+     "down": "0.5"
+    }
+   }
+  ],
+  "glyphs": {
+   "2": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     161,
+     272,
+     162,
+     138
+    ],
+    "bbox_page": [
+     1942.3575,
+     2152.84,
+     1967.8725,
+     2174.575
+    ],
+    "direction": null,
+    "duration": "0.5",
+    "dur_reason": "head_and_marks",
+    "owner": "staff/12/1/0",
+    "owner_reason": "page_owner"
+   },
+   "3": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     179,
+     1164,
+     168,
+     137
+    ],
+    "bbox_page": [
+     1945.1925,
+     2293.33,
+     1971.6525,
+     2314.9075
+    ],
+    "direction": "down",
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/12/1/1",
+    "owner_reason": "page_owner"
+   },
+   "5": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     894,
+     181,
+     157,
+     149
+    ],
+    "bbox_page": [
+     2057.805,
+     2138.5075,
+     2082.5325,
+     2161.975
+    ],
+    "direction": null,
+    "duration": "0.5",
+    "dur_reason": "head_and_marks",
+    "owner": "staff/12/1/0",
+    "owner_reason": "page_owner"
+   },
+   "6": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     557,
+     178,
+     149,
+     138
+    ],
+    "bbox_page": [
+     2004.7275,
+     2138.035,
+     2028.195,
+     2159.77
+    ],
+    "direction": null,
+    "duration": "0.5",
+    "dur_reason": "head_and_marks",
+    "owner": "staff/12/1/0",
+    "owner_reason": "distance"
+   },
+   "8": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     719,
+     235,
+     126,
+     101
+    ],
+    "bbox_page": [
+     2030.2425,
+     2147.0125,
+     2050.0875,
+     2162.92
+    ],
+    "direction": null,
+    "duration": "0.5",
+    "dur_reason": "head_and_marks",
+    "owner": "staff/12/1/0",
+    "owner_reason": "page_owner"
+   },
+   "12": {
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     718,
+     181,
+     137,
+     143
+    ],
+    "bbox_page": [
+     2030.085,
+     2138.5075,
+     2051.6625,
+     2161.03
+    ],
+    "direction": null,
+    "duration": "0.5",
+    "dur_reason": "head_and_marks",
+    "owner": "staff/12/1/0",
+    "owner_reason": "page_owner"
+   }
+  }
+ },
+ "violin_litolff_p7_s0_st8_c12": {
+  "cell": "cell/7/0/8/12",
+  "staff": "staff/7/0/8",
+  "spacing": 15.75,
+  "events": [
+   {
+    "glyphs": [
+     8
+    ],
+    "x": "168.5",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     0
+    ],
+    "x": "178.0",
+    "kind": "chord",
+    "unison": null
+   },
+   {
+    "glyphs": [
+     3
+    ],
+    "x": "494.0",
+    "kind": "chord",
+    "unison": null
+   }
+  ],
+  "glyphs": {
+   "0": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     110,
+     961,
+     136,
+     133
+    ],
+    "bbox_page": [
+     1922.325,
+     1659.3575,
+     1943.745,
+     1680.305
+    ],
+    "direction": "down",
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/7/0/9",
+    "owner_reason": "page_owner"
+   },
+   "3": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     427,
+     1072,
+     134,
+     124
+    ],
+    "bbox_page": [
+     1972.2525,
+     1676.84,
+     1993.3575,
+     1696.37
+    ],
+    "direction": null,
+    "duration": null,
+    "dur_reason": "owned_by_another_staff",
+    "owner": "staff/7/0/9",
+    "owner_reason": "page_owner"
+   },
+   "8": {
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     93,
+     791,
+     151,
+     136
+    ],
+    "bbox_page": [
+     1919.6475,
+     1632.5825,
+     1943.43,
+     1654.0025
+    ],
+    "direction": "up",
+    "duration": "2.0",
+    "dur_reason": "head_and_marks",
+    "owner": "staff/7/0/8",
+    "owner_reason": "page_owner"
+   }
+  }
+ }
+}

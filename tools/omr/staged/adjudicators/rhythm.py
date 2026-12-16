@@ -9633,6 +9633,36 @@ def _direction_from_a_beam_mate(ev, cell, head_box, stems):
              "unanimous": True})
 
 
+NEIGHBOUR_HEAD_NOT_A_VOICE_ENV = "OMR_NEIGHBOUR_HEAD_NOT_A_VOICE"
+
+
+def neighbour_head_not_a_voice_enabled() -> bool:
+    """ROADMAP 2.562, default OFF (only an explicit `1/true/yes/on` enables): `adjudicate_voices` leaves a head that ANOTHER staff owns (a DECIDED
+    `Q.GLYPH_OWNER` verdict naming a different staff -- the verdict EXPORT already honours) out of this bar's voices. It reads the owner; it never decides one."""
+    return os.environ.get(NEIGHBOUR_HEAD_NOT_A_VOICE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _heads_of_another_staff(ev: Evidence, raw) -> set:
+    """ROADMAP 2.562: the glyphs of this bar's recorded events that a DECIDED owner verdict gives to another staff. A head whose owner is undecided (no
+    verdict, abstained, narrowed) is NOT in the set, nor is one the owner names this staff's (the ledger lines name the owner: the owner reader has already
+    spoken). Only noteheads (a rest's owner is 2.356's contest). Where no event of this bar keeps a glyph of its own the set is empty: a bar of
+    nothing but other staves' heads is left exactly as it was."""
+    cell = ev.subject
+    foreign, own_left = set(), False
+    for e in raw:
+        if (e.get("kind") or "chord") != "chord":
+            own_left = own_left or bool(e.get("glyphs"))
+            continue
+        for g in e.get("glyphs") or ():
+            sub = Subject(Kind.GLYPH, page=cell.page, system=cell.system, staff=cell.staff, cell=cell.cell, glyph=g)
+            v = ev.verdict(Q.GLYPH_OWNER, subject=sub)
+            if v is not None and v.outcome == "decided" and is_relocated_copy(sub, v.value):
+                foreign.add(g)
+            else:
+                own_left = True
+    return foreign if own_left else set()
+
+
 def owned_by_another_staff(ev: Evidence, sub) -> bool:
     """ROADMAP 2.306 r3 (flag `OMR_PAGE_STEMS`, default OFF): this head is a copy whose owner is ANOTHER staff -- the `Q.GLYPH_OWNER` verdict EXPORT already
     honours (`is_relocated_copy`, the same test that drops the copy from the file). One owner per head; the ledger lines name the owner (2.216 B). Such a
@@ -10700,7 +10730,8 @@ def _rest_own_voice_split(ev: Evidence, events):
     wants=(Q.STEM_DIRECTION, Q.EVENT, Q.GLYPH_BOX, Q.STAFF_LINES,
            Q.STAFF_SPACING, Q.ONSET_COLUMN, Q.METER, Q.DURATION,
            Q.NOTEHEAD_STAFF_POSITION, Q.REST_IS_NOT_A_REST, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
-           Q.NOTEHEAD_IS_AN_EIGHTH_REST),     # ROADMAP 2.348 (b): `_sum_beats` keeps a reinstated eighth rest in its bar
+           Q.NOTEHEAD_IS_AN_EIGHTH_REST,     # ROADMAP 2.348 (b): `_sum_beats` keeps a reinstated eighth rest in its bar
+           Q.GLYPH_OWNER),                   # ROADMAP 2.562 (flag `OMR_NEIGHBOUR_HEAD_NOT_A_VOICE`): read to leave another staff's head out
     reasons=("one_voice", "two_voices_same_beat", "one_voice_sums",
              "two_voices_separated_and_full", "no_voice_convention_fits",
              "nothing_to_split", "one_voice_plus_displaced_whole_rest"),
@@ -10772,6 +10803,14 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
     owned_elsewhere = set((grouping.detail or {}).get("owned_by_another_staff") or ()) if grouping is not None else set()
     if not raw:
         return Ruling.abstain("nothing_to_split", n_events=0)
+    neighbour_heads: set = set()
+    if neighbour_head_not_a_voice_enabled():
+        # ROADMAP 2.562: a head another staff owns is that staff's note, not a voice of this bar (it stands in the record's events because
+        # `adjudicate_event` groups every box it was given). Taken out of the events here, before any voice rule counts it.
+        neighbour_heads = _heads_of_another_staff(ev, raw)
+        if neighbour_heads:
+            raw = [{**e, "glyphs": [g for g in (e.get("glyphs") or ()) if g not in neighbour_heads]} for e in raw]
+            raw = [e for e in raw if e["glyphs"]]
 
     # ⚠️ ONE SHIM PER RECORDED EVENT, carrying only what the legacy splitter
     # reads. The record has already decided which glyphs sound together;
@@ -10948,4 +10987,5 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
         detail={"n_events": len(events), "n_rests": len(rests),
                 **({"unison_two_voices_declined": unison_declined} if unison_declined else {}),
                 "directions_read": read, "n_rests_displaced": len(displaced),
+                **({"neighbour_heads_left_out": sorted(neighbour_heads)} if neighbour_heads else {}),
                 **rule_detail})
