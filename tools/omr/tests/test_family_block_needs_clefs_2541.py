@@ -1,5 +1,5 @@
 """ROADMAP 2.541 -- A SYSTEM WITH NO NAMED STAFF IS NOT THE STRINGS BY ITS STAFF COUNT ALONE (flag `OMR_FAMILY_BLOCK_NEEDS_CLEFS`,
-default OFF). STAGED ADJUDICATE `identity._place_in_family_block` / `_family_block_clef_gate`.
+default ON). STAGED ADJUDICATE `identity._place_in_family_block` / `_family_block_clef_gate`.
 
 The rule, in a musician's words: a block of unnamed staves is the family it counts as only where the clefs at the start of its
 staves are the ones that family prints there. Sean, 2026-12-15, asked *"At the start of a line, does a five-staff string system

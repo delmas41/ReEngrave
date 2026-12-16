@@ -936,14 +936,14 @@ def _trailing_family_run(families: List[Optional[str]]) -> Tuple[Optional[int],
     return i, fam
 
 
-#: ROADMAP 2.541 (default OFF; 1/true/yes/on turns it on). STAGED ADJUDICATE.
+#: ROADMAP 2.541 (default ON, landed 2026-12-15; deny-list: 0/false/no/off or empty turns it off). STAGED ADJUDICATE.
 FAMILY_BLOCK_NEEDS_CLEFS_ENV = "OMR_FAMILY_BLOCK_NEEDS_CLEFS"
 
 
 def family_block_needs_clefs_enabled() -> bool:
-    """`OMR_FAMILY_BLOCK_NEEDS_CLEFS` -- default OFF (allow-list: 1, true, yes, on)."""
+    """`OMR_FAMILY_BLOCK_NEEDS_CLEFS` -- default ON (deny-list: 0, false, no, off or empty turns it off)."""
     import os
-    return os.environ.get(FAMILY_BLOCK_NEEDS_CLEFS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(FAMILY_BLOCK_NEEDS_CLEFS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 #: The clefs a STRING part prints at the START of a system. Sean, 2026-12-15 (DECISIONS; page-facts §4), asked *"At the start
