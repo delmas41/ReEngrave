@@ -3878,6 +3878,121 @@ def find_note_line_on_ink(
     return dict(ok=False, reason="ink:no_line_at_the_head" if rungs_y else "ink:no_rungs")
 
 
+# ---------------------------------------------------------------------------
+# ROADMAP 2.557 -- A HOLLOW FAR HEAD WHOSE HOLE IS CUT BY THE NEXT LINE OUT IS ON THAT LINE (flag
+# `OMR_FAR_HEAD_ON_OR_BEYOND_ITS_LEDGER`, default OFF).
+#
+# THE RULE, as a musician says it: count the ledger lines from the staff out to the head; the last one either runs
+# through the middle of the head -- the note is on that line -- or stops at the head's edge -- the note is in the space
+# beyond it. On a hollow head the line through it is SEEN: it runs across the head's hole, and the hole is cut by it (the
+# white of the hole touches the line). So where the reader has the head in the space beyond line k, and the next printed
+# line out (k+1, a rung the walk itself found, one ledger pitch further) runs across this head's hole, the head is ON
+# line k+1. (Sean 2026-12-15, Litolff p2/p3 tiles 8, 11, 12, 13: four hollow flute heads ON a ledger line, written as
+# the space inside it; `2532-sheets/answers.json`.)
+# THE BOUNDARY: a hole cut by the line (the hole's white touches the line's ink) against a hole clear of it (the head's
+# own wall between them): touching is within `HOLE_TOUCH_PX` of the line's rows, one raster pixel of a scanned edge.
+# Where this head's box also holds a clear hole in the space beyond line k, both readings fit: the head is not placed,
+# and the refusal names both steps.
+# THE NEVER: never a line the walk did not find (the hole only says which side of a PRINTED line the head is on); never
+# a line that is another staff's line or an arc's ink (`not_ledger`, 2.240); never a hole outside this head's box (a
+# chord mate's hole: the box is where to look); never a black head (no hole, nothing read: the reading stands as
+# today); never from the head's box or ink centre; it only ever ADDS the line through the head the count missed -- it
+# never takes a counted line away (a clear hole near a line is a chord mate's as often as this head's: Litolff p2
+# `glyph/2/1/7/11/2`, p3 `glyph/3/1/2/14/6`, both right today).
+# ---------------------------------------------------------------------------
+FAR_HEAD_ON_OR_BEYOND_ENV = "OMR_FAR_HEAD_ON_OR_BEYOND_ITS_LEDGER"
+#: a hole is cut by a line when its white is within this many pixels of the line's ink rows (a scanned edge's quantum)
+HOLE_TOUCH_PX = 1
+#: where to look for the head's hole: the box widened by this much (staff spaces) left/right and above/below
+HOLE_LOOK_PAD_X_SPACES = 0.4
+HOLE_LOOK_PAD_Y_SPACES = 0.7
+#: a hole of a head: at most this tall, at least this wide (staff spaces) -- the white inside an oval, not paper between marks
+HOLE_MAX_HEIGHT_SPACES = 0.8
+HOLE_MIN_WIDTH_SPACES = 0.15
+HOLE_MIN_AREA_PX = 3
+#: this head's hole: its centre within half a space of the box's centre column, and inside the box's rows (+ this slack)
+HOLE_IN_BOX_SLACK_SPACES = 0.15
+#: the next line out is one ledger pitch beyond the reader's line (the chain's own pitch limits)
+NEXT_LINE_PITCH_SPACES = (0.7, 1.5)
+
+
+def far_head_on_or_beyond_enabled() -> bool:
+    """`OMR_FAR_HEAD_ON_OR_BEYOND_ITS_LEDGER`, default OFF (allow-list: 1/true/yes/on)."""
+    import os
+    return os.environ.get(FAR_HEAD_ON_OR_BEYOND_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _head_holes(binary: "np.ndarray", head_box, spacing: float) -> list:
+    """The white holes enclosed by ink around the head's box (4-connected white not reaching the look window's border)."""
+    import cv2
+    x0, y0, x1, y1 = (float(v) for v in head_box)
+    H, W = binary.shape
+    xa = max(0, int(np.floor(x0 - HOLE_LOOK_PAD_X_SPACES * spacing)))
+    xb = min(W, int(np.ceil(x1 + HOLE_LOOK_PAD_X_SPACES * spacing)) + 1)
+    ya = max(0, int(y0 - HOLE_LOOK_PAD_Y_SPACES * spacing))
+    yb = min(H, int(y1 + HOLE_LOOK_PAD_Y_SPACES * spacing))
+    if xb - xa < 3 or yb - ya < 3:
+        return []
+    white = (binary[ya:yb, xa:xb] != 0).astype(np.uint8)
+    n, _lab, stats, cent = cv2.connectedComponentsWithStats(white, connectivity=4)
+    out = []
+    for i in range(1, n):
+        x, y, w, h, a = (int(v) for v in stats[i])
+        if x == 0 or y == 0 or x + w >= white.shape[1] or y + h >= white.shape[0]:
+            continue
+        if a < HOLE_MIN_AREA_PX or h > HOLE_MAX_HEIGHT_SPACES * spacing or w < HOLE_MIN_WIDTH_SPACES * spacing:
+            continue
+        out.append(dict(top=ya + y, bot=ya + y + h - 1, cy=float(ya + cent[i][1]), cx=float(xa + cent[i][0]), area=a))
+    return out
+
+
+def _line_rows_at(binary: "np.ndarray", y: float, cx: float, spacing: float):
+    """(first, last) ink row of the printed line at about `y`, read across the head's centre +- half a space; None if none."""
+    H, W = binary.shape
+    yi, xi, hw = int(round(y)), int(round(cx)), max(1, int(0.5 * spacing))
+    rows = [r for r in range(yi - 3, yi + 4)
+            if 0 <= r < H and (binary[r, max(0, xi - hw):min(W, xi + hw)] == 0).mean() > 0.5]
+    return (min(rows), max(rows)) if rows else None
+
+
+def hole_cut_by_the_next_line(img_gray: "np.ndarray", head_box, line_y: float, sign: float, spacing: float,
+                              rungs_y: "list[float]", not_ledger: "Callable[[float], object] | None" = None) -> dict:
+    """ROADMAP 2.557: is this hollow head ON the next printed line out past `line_y` (the reader's "space beyond" line)?
+    `{ok, y, both, touch_px, hole, why}`: ok = a hole inside this head's box is cut by that line (and no clear hole of this
+    box sits in the space between the two lines); both = the box holds both (the two readings fit: the caller abstains)."""
+    nxt = [float(r) for r in rungs_y
+           if NEXT_LINE_PITCH_SPACES[0] <= sign * (float(r) - line_y) / spacing <= NEXT_LINE_PITCH_SPACES[1]]
+    if not nxt:
+        return dict(ok=False, both=False, why="no_printed_line_beyond")
+    ly = min(nxt, key=lambda r: abs(r - line_y))
+    if not_ledger is not None and not_ledger(ly):
+        return dict(ok=False, both=False, why="next_line_is_not_a_ledger")
+    binary = _page_binary(img_gray)
+    x0, y0, x1, y1 = (float(v) for v in head_box)
+    cx = (x0 + x1) / 2.0
+    lr = _line_rows_at(binary, ly, cx, spacing)
+    if lr is None:
+        return dict(ok=False, both=False, why="next_line_not_at_the_head")
+    slack = HOLE_IN_BOX_SLACK_SPACES * spacing
+    mine = [h for h in _head_holes(binary, head_box, spacing)
+            if abs(h["cx"] - cx) <= 0.5 * spacing and y0 - slack <= h["cy"] <= y1 + slack]
+    cut, clear = [], []
+    for h in mine:
+        # white rows between the hole and the line's ink, on whichever side of the line the hole is (<= 0: touching)
+        gap = min((d for d in (lr[0] - h["bot"], h["top"] - lr[1]) if d >= -1), default=10 ** 6)
+        if gap <= HOLE_TOUCH_PX:
+            cut.append(dict(h, gap=int(gap)))
+        elif min(line_y, ly) < h["cy"] < max(line_y, ly):
+            clear.append(dict(h, gap=int(gap)))
+    if not cut:
+        return dict(ok=False, both=False, why="no_hole_cut_by_the_next_line", clear=len(clear))
+    best = min(cut, key=lambda h: abs(h["cy"] - (y0 + y1) / 2.0))
+    if clear:
+        return dict(ok=False, both=True, y=ly, why="a_hole_cut_and_a_hole_clear", touch_px=best["gap"],
+                    clear_gap_px=min(c["gap"] for c in clear), hole=best)
+    return dict(ok=True, both=False, y=ly, why="hole_cut_by_the_next_line", touch_px=best["gap"], hole=best)
+
+
 def count_ledgers_between(
     img_gray: "np.ndarray", edge_y: float, sign: float, spacing: float,
     line_y: float, rungs_y: "list[float]", x_center: float,
@@ -4230,6 +4345,17 @@ def derive_note_first_step(
     if not ln["ok"]:
         return dict(offset=None, kind=None, reason=ln["reason"], line_y=None,
                     how=None, between=[], k=None, gaps=[], hidden_ledger_look=looked, ink=ink)
+    hole = None
+    if ln["kind"] == "space" and far_head_on_or_beyond_enabled():
+        # ROADMAP 2.557: the next printed line out runs across this hollow head's hole -> the head is ON it
+        hole = hole_cut_by_the_next_line(img_gray, head_box, float(ln["y"]), sign, spacing, rungs_y, not_ledger)
+        if hole["ok"]:
+            ln = dict(ok=True, kind="on", y=float(hole["y"]), how="the_next_line_through_its_hole")
+        elif hole["both"]:
+            return dict(offset=None, kind=None, line_y=None, how=None, between=[], k=None, gaps=[],
+                        hidden_ledger_look=looked, ink=ink, hole=hole,
+                        reason="on_or_beyond_both_fit (on the next line out, or in the space before it; a hole cut by "
+                               "the line %+d px, a hole clear of it %+d px)" % (hole["touch_px"], hole["clear_gap_px"]))
     cx = (head_box[0] + head_box[2]) / 2.0
     if str(ln.get("how") or "").startswith("ink:"):
         ln["seen_on_flanks"] = None       # read on the head's own ink rows: not re-measured on the box's flanks
@@ -4261,6 +4387,8 @@ def derive_note_first_step(
     base = dict(hidden_ledger_look=looked, refused_rungs=refused, ink=ink, kind=ln["kind"], line_y=ln["y"], how=ln["how"], seen_on_flanks=ln["seen_on_flanks"],
                 edge_vs_through=ln.get("edge_vs_through"),
                 between=ct["between"], k=ct["k"], gaps=ct["gaps"])
+    if hole is not None:
+        base["hole"] = hole
     if not ct["fits"]:
         return dict(offset=None, reason=ct["why"], **base)
     off = 2 * ct["k"] + (1 if ln["kind"] == "space" else 0)

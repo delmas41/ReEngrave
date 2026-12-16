@@ -1,0 +1,9 @@
+1 litolff glyph/5/0/8/15/5 OFF pos 11 ON pos 12
+2 litolff glyph/10/1/3/9/6 OFF pos -3 ON pos -4
+3 litolff glyph/10/1/0/11/5 OFF pos -3 ON pos -4
+4 litolff glyph/13/1/0/10/9 OFF pos -5 ON pos -6
+5 litolff glyph/14/1/0/10/12 OFF pos -3 ON pos -4
+6 litolff glyph/14/1/0/15/1 OFF pos -3 ON pos -4
+7 litolff glyph/14/1/0/15/10 OFF pos -5 ON pos None
+8 litolff glyph/15/0/0/1/3 OFF pos -5 ON pos -6
+(positions: 0 = top line, +1 per step down)

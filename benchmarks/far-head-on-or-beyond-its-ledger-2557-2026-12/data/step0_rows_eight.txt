@@ -1,0 +1,561 @@
+== glyph/2/0/0/1/1 got -7 box [730.8, 349.0, 752.0, 368.6] local lines [419.0, 434.8, 449.0, 466.0, 482.0] half-step 7.88
+  y  323 pos-12.19  -
+  y  324 pos-12.06  -
+  y  325 pos-11.94  -
+  y  326 pos-11.81  -
+  y  327 pos-11.68  -
+  y  328 pos-11.56  -
+  y  329 pos-11.43  -
+  y  330 pos-11.30  -
+  y  331 pos-11.17  -
+  y  332 pos-11.05  -
+  y  333 pos-10.92  -
+  y  334 pos-10.79  -
+  y  335 pos-10.67  -
+  y  336 pos-10.54  -
+  y  337 pos-10.41  -
+  y  338 pos-10.29  -
+  y  339 pos-10.16  -
+  y  340 pos-10.03  -
+  y  341 pos -9.90  -
+  y  342 pos -9.78  -
+  y  343 pos -9.65  -
+  y  344 pos -9.52  -
+  y  345 pos -9.40  -
+  y  346 pos -9.27  -
+  y  347 pos -9.14  -
+  y  348 pos -9.02  -
+  y  349 pos -8.89  run  741.. 745 w  5  left of box -10.2 right of box  -7.0
+  y  350 pos -8.76  run  739.. 747 w  9  left of box  -8.2 right of box  -5.0
+  y  351 pos -8.63  run  737.. 749 w 13  left of box  -6.2 right of box  -3.0
+  y  352 pos -8.51  run  736.. 750 w 15  left of box  -5.2 right of box  -2.0
+  y  353 pos -8.38  run  735.. 751 w 17  left of box  -4.2 right of box  -1.0
+  y  354 pos -8.25  run  734.. 751 w 18  left of box  -3.2 right of box  -1.0
+  y  355 pos -8.13  run  733.. 751 w 19  left of box  -2.2 right of box  -1.0
+  y  356 pos -8.00  run  732.. 751 w 20  left of box  -1.2 right of box  -1.0
+  y  357 pos -7.87  run  732.. 751 w 20  left of box  -1.2 right of box  -1.0
+  y  358 pos -7.75  run  731.. 751 w 21  left of box  -0.2 right of box  -1.0
+  y  359 pos -7.62  run  731.. 751 w 21  left of box  -0.2 right of box  -1.0
+  y  360 pos -7.49  run  731.. 751 w 21  left of box  -0.2 right of box  -1.0
+  y  361 pos -7.37  run  731.. 751 w 21  left of box  -0.2 right of box  -1.0
+  y  362 pos -7.24  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  363 pos -7.11  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  364 pos -6.98  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  365 pos -6.86  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  366 pos -6.73  run  730.. 755 w 26  left of box   0.8 right of box   3.0
+  y  367 pos -6.60  run  698.. 757 w 60  left of box  32.8 right of box   5.0
+  y  368 pos -6.48  run  698.. 757 w 60  left of box  32.8 right of box   5.0
+  y  369 pos -6.35  run  726.. 757 w 32  left of box   4.8 right of box   5.0
+  y  370 pos -6.22  run  726.. 757 w 32  left of box   4.8 right of box   5.0
+  y  371 pos -6.10  run  728.. 751 w 24  left of box   2.8 right of box  -1.0
+  y  372 pos -5.97  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  373 pos -5.84  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  374 pos -5.71  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  375 pos -5.59  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  376 pos -5.46  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  377 pos -5.33  run  731.. 750 w 20  left of box  -0.2 right of box  -2.0
+  y  378 pos -5.21  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  379 pos -5.08  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  380 pos -4.95  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  381 pos -4.83  run  730.. 750 w 21  left of box   0.8 right of box  -2.0
+  y  382 pos -4.70  run  730.. 749 w 20  left of box   0.8 right of box  -3.0
+  y  383 pos -4.57  run  730.. 749 w 20  left of box   0.8 right of box  -3.0
+  y  384 pos -4.44  run  730.. 748 w 19  left of box   0.8 right of box  -4.0
+  y  385 pos -4.32  run  730.. 747 w 18  left of box   0.8 right of box  -5.0
+  y  386 pos -4.19  run  730.. 747 w 18  left of box   0.8 right of box  -5.0
+  y  387 pos -4.06  run  730.. 747 w 18  left of box   0.8 right of box  -5.0
+  y  388 pos -3.94  run  730.. 752 w 23  left of box   0.8 right of box   0.0
+  y  389 pos -3.81  run  729.. 755 w 27  left of box   1.8 right of box   3.0
+  y  390 pos -3.68  run  727.. 755 w 29  left of box   3.8 right of box   3.0
+  y  391 pos -3.56  run  727.. 755 w 29  left of box   3.8 right of box   3.0
+  y  392 pos -3.43  run  727.. 754 w 28  left of box   3.8 right of box   2.0
+== glyph/2/0/2/1/10 got 11 box [653.7, 753.4, 678.9, 779.4] local lines [674.5, 690.0, 705.5, 721.2, 737.0] half-step 7.81
+  y  728 pos  6.85  -
+  y  729 pos  6.98  -
+  y  730 pos  7.10  -
+  y  731 pos  7.23  -
+  y  732 pos  7.36  -
+  y  733 pos  7.49  -
+  y  734 pos  7.62  run  666.. 677 w 12  left of box -12.3 right of box  -1.9
+  y  735 pos  7.74  run  638.. 833 w196  left of box  15.7 right of box 154.1
+  y  736 pos  7.87  run  411..1221 w811  left of box 242.7 right of box 542.1
+  y  737 pos  8.00  run  360..1105 w746  left of box 293.7 right of box 426.1
+  y  738 pos  8.13  run  347.. 884 w538  left of box 306.7 right of box 205.1
+  y  739 pos  8.26  -
+  y  740 pos  8.38  -
+  y  741 pos  8.51  -
+  y  742 pos  8.64  -
+  y  743 pos  8.77  run  665.. 676 w 12  left of box -11.3 right of box  -2.9
+  y  744 pos  8.90  run  663.. 676 w 14  left of box  -9.3 right of box  -2.9
+  y  745 pos  9.02  run  661.. 676 w 16  left of box  -7.3 right of box  -2.9
+  y  746 pos  9.15  run  660.. 676 w 17  left of box  -6.3 right of box  -2.9
+  y  747 pos  9.28  run  659.. 676 w 18  left of box  -5.3 right of box  -2.9
+  y  748 pos  9.41  run  658.. 677 w 20  left of box  -4.3 right of box  -1.9
+  y  749 pos  9.54  run  655.. 677 w 23  left of box  -1.3 right of box  -1.9
+  y  750 pos  9.66  run  653.. 678 w 26  left of box   0.7 right of box  -0.9
+  y  751 pos  9.79  run  651.. 678 w 28  left of box   2.7 right of box  -0.9
+  y  752 pos  9.92  run  650.. 678 w 29  left of box   3.7 right of box  -0.9
+  y  753 pos 10.05  run  647.. 678 w 32  left of box   6.7 right of box  -0.9
+  y  754 pos 10.18  run  646.. 677 w 32  left of box   7.7 right of box  -1.9
+  y  755 pos 10.30  run  639.. 676 w 38  left of box  14.7 right of box  -2.9
+  y  756 pos 10.43  run  639.. 676 w 38  left of box  14.7 right of box  -2.9
+  y  757 pos 10.56  run  638.. 676 w 39  left of box  15.7 right of box  -2.9
+  y  758 pos 10.69  run  656.. 676 w 21  left of box  -2.3 right of box  -2.9
+  y  759 pos 10.82  run  657.. 676 w 20  left of box  -3.3 right of box  -2.9
+  y  760 pos 10.94  run  657.. 676 w 20  left of box  -3.3 right of box  -2.9
+  y  761 pos 11.07  run  657.. 676 w 20  left of box  -3.3 right of box  -2.9
+  y  762 pos 11.20  run  657.. 676 w 20  left of box  -3.3 right of box  -2.9
+  y  763 pos 11.33  run  656.. 676 w 21  left of box  -2.3 right of box  -2.9
+  y  764 pos 11.46  run  655.. 677 w 23  left of box  -1.3 right of box  -1.9
+  y  765 pos 11.58  run  653.. 677 w 25  left of box   0.7 right of box  -1.9
+  y  766 pos 11.71  run  652.. 678 w 27  left of box   1.7 right of box  -0.9
+  y  767 pos 11.84  run  651.. 679 w 29  left of box   2.7 right of box   0.1
+  y  768 pos 11.97  run  651.. 679 w 29  left of box   2.7 right of box   0.1
+  y  769 pos 12.10  run  652.. 679 w 28  left of box   1.7 right of box   0.1
+  y  770 pos 12.22  run  653.. 677 w 25  left of box   0.7 right of box  -1.9
+  y  771 pos 12.35  run  654.. 675 w 22  left of box  -0.3 right of box  -3.9
+  y  772 pos 12.48  run  654.. 674 w 21  left of box  -0.3 right of box  -4.9
+  y  773 pos 12.61  run  654.. 673 w 20  left of box  -0.3 right of box  -5.9
+  y  774 pos 12.74  run  654.. 671 w 18  left of box  -0.3 right of box  -7.9
+  y  775 pos 12.86  run  655.. 670 w 16  left of box  -1.3 right of box  -8.9
+  y  776 pos 12.99  run  656.. 669 w 14  left of box  -2.3 right of box  -9.9
+  y  777 pos 13.12  run  656.. 668 w 13  left of box  -2.3 right of box -10.9
+  y  778 pos 13.25  run  657.. 668 w 12  left of box  -3.3 right of box -10.9
+  y  779 pos 13.38  run  660.. 668 w  9  left of box  -6.3 right of box -10.9
+  y  780 pos 13.50  run  660.. 668 w  9  left of box  -6.3 right of box -10.9
+  y  781 pos 13.63  run  660.. 668 w  9  left of box  -6.3 right of box -10.9
+  y  782 pos 13.76  run  660.. 668 w  9  left of box  -6.3 right of box -10.9
+  y  783 pos 13.89  run  660.. 668 w  9  left of box  -6.3 right of box -10.9
+  y  784 pos 14.02  run  660.. 668 w  9  left of box  -6.3 right of box -10.9
+  y  785 pos 14.14  run  659.. 667 w  9  left of box  -5.3 right of box -11.9
+  y  786 pos 14.27  run  659.. 667 w  9  left of box  -5.3 right of box -11.9
+  y  787 pos 14.40  run  658.. 666 w  9  left of box  -4.3 right of box -12.9
+  y  788 pos 14.53  run  657.. 666 w 10  left of box  -3.3 right of box -12.9
+  y  789 pos 14.66  run  644.. 666 w 23  left of box   9.7 right of box -12.9
+  y  790 pos 14.78  run  643.. 664 w 22  left of box  10.7 right of box -14.9
+  y  791 pos 14.91  run  643.. 663 w 21  left of box  10.7 right of box -15.9
+  y  792 pos 15.04  -
+  y  793 pos 15.17  -
+  y  794 pos 15.30  -
+  y  795 pos 15.42  -
+  y  796 pos 15.55  -
+  y  797 pos 15.68  run  660.. 752 w 93  left of box  -6.3 right of box  73.1
+  y  798 pos 15.81  run  658.. 753 w 96  left of box  -4.3 right of box  74.1
+  y  799 pos 15.94  run  657.. 753 w 97  left of box  -3.3 right of box  74.1
+  y  800 pos 16.06  run  657.. 753 w 97  left of box  -3.3 right of box  74.1
+  y  801 pos 16.19  run  657.. 754 w 98  left of box  -3.3 right of box  75.1
+  y  802 pos 16.32  run  657.. 754 w 98  left of box  -3.3 right of box  75.1
+  y  803 pos 16.45  run  657.. 754 w 98  left of box  -3.3 right of box  75.1
+== glyph/2/0/8/15/0 got 10 box [2361.7, 1663.1, 2380.1, 1676.7] local lines [1585.0, 1600.8, 1616.5, 1632.0, 1648.0] half-step 7.88
+  y 1637 pos  6.60  -
+  y 1638 pos  6.73  -
+  y 1639 pos  6.86  -
+  y 1640 pos  6.98  -
+  y 1641 pos  7.11  -
+  y 1642 pos  7.24  -
+  y 1643 pos  7.37  -
+  y 1644 pos  7.49  -
+  y 1645 pos  7.62  -
+  y 1646 pos  7.75  run 1775..2395 w621  left of box 586.7 right of box  14.9
+  y 1647 pos  7.87  run 1538..2607 w1070  left of box 823.7 right of box 226.9
+  y 1648 pos  8.00  run 1318..2615 w1298  left of box 1043.7 right of box 234.9
+  y 1649 pos  8.13  run 2047..2627 w581  left of box 314.7 right of box 246.9
+  y 1650 pos  8.25  run 2365..2627 w263  left of box  -3.3 right of box 246.9
+  y 1651 pos  8.38  -
+  y 1652 pos  8.51  -
+  y 1653 pos  8.63  -
+  y 1654 pos  8.76  -
+  y 1655 pos  8.89  -
+  y 1656 pos  9.02  -
+  y 1657 pos  9.14  -
+  y 1658 pos  9.27  -
+  y 1659 pos  9.40  run 2363..2392 w 30  left of box  -1.3 right of box  11.9
+  y 1660 pos  9.52  run 2361..2393 w 33  left of box   0.7 right of box  12.9
+  y 1661 pos  9.65  run 2360..2393 w 34  left of box   1.7 right of box  12.9
+  y 1662 pos  9.78  run 2360..2393 w 34  left of box   1.7 right of box  12.9
+  y 1663 pos  9.90  run 2361..2392 w 32  left of box   0.7 right of box  11.9
+  y 1664 pos 10.03  run 2365..2391 w 27  left of box  -3.3 right of box  10.9
+  y 1665 pos 10.16  run 2367..2390 w 24  left of box  -5.3 right of box   9.9
+  y 1666 pos 10.29  run 2367..2389 w 23  left of box  -5.3 right of box   8.9
+  y 1667 pos 10.41  run 2366..2381 w 16  left of box  -4.3 right of box   0.9
+  y 1668 pos 10.54  run 2365..2379 w 15  left of box  -3.3 right of box  -1.1
+  y 1669 pos 10.67  run 2364..2378 w 15  left of box  -2.3 right of box  -2.1
+  y 1670 pos 10.79  run 2364..2376 w 13  left of box  -2.3 right of box  -4.1
+  y 1671 pos 10.92  run 2364..2375 w 12  left of box  -2.3 right of box  -5.1
+  y 1672 pos 11.05  run 2363..2374 w 12  left of box  -1.3 right of box  -6.1
+  y 1673 pos 11.17  run 2363..2371 w  9  left of box  -1.3 right of box  -9.1
+  y 1674 pos 11.30  run 2362..2370 w  9  left of box  -0.3 right of box -10.1
+  y 1675 pos 11.43  run 2362..2368 w  7  left of box  -0.3 right of box -12.1
+  y 1676 pos 11.56  -
+  y 1677 pos 11.68  run 2374..2386 w 13  left of box -12.3 right of box   5.9
+  y 1678 pos 11.81  run 2373..2386 w 14  left of box -11.3 right of box   5.9
+  y 1679 pos 11.94  run 2372..2385 w 14  left of box -10.3 right of box   4.9
+  y 1680 pos 12.06  run 2370..2384 w 15  left of box  -8.3 right of box   3.9
+  y 1681 pos 12.19  run 2369..2383 w 15  left of box  -7.3 right of box   2.9
+  y 1682 pos 12.32  run 2368..2382 w 15  left of box  -6.3 right of box   1.9
+  y 1683 pos 12.44  run 2368..2380 w 13  left of box  -6.3 right of box  -0.1
+  y 1684 pos 12.57  run 2368..2377 w 10  left of box  -6.3 right of box  -3.1
+  y 1685 pos 12.70  run 2368..2374 w  7  left of box  -6.3 right of box  -6.1
+  y 1686 pos 12.83  run 2367..2372 w  6  left of box  -5.3 right of box  -8.1
+  y 1687 pos 12.95  run 2365..2371 w  7  left of box  -3.3 right of box  -9.1
+  y 1688 pos 13.08  run 2363..2369 w  7  left of box  -1.3 right of box -11.1
+  y 1689 pos 13.21  run 2362..2368 w  7  left of box  -0.3 right of box -12.1
+  y 1690 pos 13.33  -
+  y 1691 pos 13.46  -
+  y 1692 pos 13.59  -
+  y 1693 pos 13.71  -
+  y 1694 pos 13.84  -
+  y 1695 pos 13.97  -
+  y 1696 pos 14.10  -
+  y 1697 pos 14.22  -
+  y 1698 pos 14.35  -
+  y 1699 pos 14.48  -
+  y 1700 pos 14.60  -
+== glyph/2/1/0/11/9 got -3 box [2097.0, 2099.0, 2123.0, 2119.0] local lines [2142.2, 2158.5, 2174.0, 2189.8, 2205.8] half-step 7.95
+  y 2073 pos -8.70  -
+  y 2074 pos -8.58  -
+  y 2075 pos -8.45  -
+  y 2076 pos -8.33  run 2108..2117 w 10  left of box -11.0 right of box  -6.0
+  y 2077 pos -8.20  run 2105..2125 w 21  left of box  -8.0 right of box   2.0
+  y 2078 pos -8.08  run 2104..2124 w 21  left of box  -7.0 right of box   1.0
+  y 2079 pos -7.95  run 2103..2122 w 20  left of box  -6.0 right of box  -1.0
+  y 2080 pos -7.82  run 2102..2122 w 21  left of box  -5.0 right of box  -1.0
+  y 2081 pos -7.70  run 2101..2122 w 22  left of box  -4.0 right of box  -1.0
+  y 2082 pos -7.57  run 2099..2124 w 26  left of box  -2.0 right of box   1.0
+  y 2083 pos -7.45  run 2095..2126 w 32  left of box   2.0 right of box   3.0
+  y 2084 pos -7.32  run 2093..2128 w 36  left of box   4.0 right of box   5.0
+  y 2085 pos -7.19  run 2093..2128 w 36  left of box   4.0 right of box   5.0
+  y 2086 pos -7.07  run 2093..2128 w 36  left of box   4.0 right of box   5.0
+  y 2087 pos -6.94  run 2094..2128 w 35  left of box   3.0 right of box   5.0
+  y 2088 pos -6.82  run 2096..2125 w 30  left of box   1.0 right of box   2.0
+  y 2089 pos -6.69  run 2112..2123 w 12  left of box -15.0 right of box   0.0
+  y 2090 pos -6.57  run 2112..2122 w 11  left of box -15.0 right of box  -1.0
+  y 2091 pos -6.44  run 2112..2121 w 10  left of box -15.0 right of box  -2.0
+  y 2092 pos -6.31  run 2111..2120 w 10  left of box -14.0 right of box  -3.0
+  y 2093 pos -6.19  run 2109..2120 w 12  left of box -12.0 right of box  -3.0
+  y 2094 pos -6.06  run 2107..2120 w 14  left of box -10.0 right of box  -3.0
+  y 2095 pos -5.94  run 2106..2120 w 15  left of box  -9.0 right of box  -3.0
+  y 2096 pos -5.81  run 2105..2120 w 16  left of box  -8.0 right of box  -3.0
+  y 2097 pos -5.69  run 2097..2121 w 25  left of box   0.0 right of box  -2.0
+  y 2098 pos -5.56  run 2097..2122 w 26  left of box   0.0 right of box  -1.0
+  y 2099 pos -5.43  run 2096..2115 w 20  left of box   1.0 right of box  -8.0
+  y 2100 pos -5.31  run 2096..2124 w 29  left of box   1.0 right of box   1.0
+  y 2101 pos -5.18  run 2095..2126 w 32  left of box   2.0 right of box   3.0
+  y 2102 pos -5.06  run 2094..2128 w 35  left of box   3.0 right of box   5.0
+  y 2103 pos -4.93  run 2093..2128 w 36  left of box   4.0 right of box   5.0
+  y 2104 pos -4.81  run 2093..2128 w 36  left of box   4.0 right of box   5.0
+  y 2105 pos -4.68  run 2094..2127 w 34  left of box   3.0 right of box   4.0
+  y 2106 pos -4.55  run 2096..2124 w 29  left of box   1.0 right of box   1.0
+  y 2107 pos -4.43  run 2111..2123 w 13  left of box -14.0 right of box   0.0
+  y 2108 pos -4.30  run 2111..2121 w 11  left of box -14.0 right of box  -2.0
+  y 2109 pos -4.18  run 2110..2120 w 11  left of box -13.0 right of box  -3.0
+  y 2110 pos -4.05  run 2109..2120 w 12  left of box -12.0 right of box  -3.0
+  y 2111 pos -3.92  run 2107..2119 w 13  left of box -10.0 right of box  -4.0
+  y 2112 pos -3.80  run 2106..2118 w 13  left of box  -9.0 right of box  -5.0
+  y 2113 pos -3.67  run 2097..2117 w 21  left of box   0.0 right of box  -6.0
+  y 2114 pos -3.55  run 2097..2116 w 20  left of box   0.0 right of box  -7.0
+  y 2115 pos -3.42  run 2097..2115 w 19  left of box   0.0 right of box  -8.0
+  y 2116 pos -3.30  run 2097..2113 w 17  left of box   0.0 right of box -10.0
+  y 2117 pos -3.17  run 2097..2110 w 14  left of box   0.0 right of box -13.0
+  y 2118 pos -3.04  run 2097..2110 w 14  left of box   0.0 right of box -13.0
+  y 2119 pos -2.92  run 2095..2120 w 26  left of box   2.0 right of box  -3.0
+  y 2120 pos -2.79  run 2092..2122 w 31  left of box   5.0 right of box  -1.0
+  y 2121 pos -2.67  run 2091..2122 w 32  left of box   6.0 right of box  -1.0
+  y 2122 pos -2.54  run 2091..2122 w 32  left of box   6.0 right of box  -1.0
+  y 2123 pos -2.42  run 2091..2122 w 32  left of box   6.0 right of box  -1.0
+  y 2124 pos -2.29  run 2092..2121 w 30  left of box   5.0 right of box  -2.0
+  y 2125 pos -2.16  run 2096..2113 w 18  left of box   1.0 right of box -10.0
+  y 2126 pos -2.04  -
+  y 2127 pos -1.91  -
+  y 2128 pos -1.79  -
+  y 2129 pos -1.66  -
+  y 2130 pos -1.53  -
+  y 2131 pos -1.41  -
+  y 2132 pos -1.28  -
+  y 2133 pos -1.16  run 2111..2113 w  3  left of box -14.0 right of box -10.0
+  y 2134 pos -1.03  run 2111..2114 w  4  left of box -14.0 right of box  -9.0
+  y 2135 pos -0.91  run 2111..2116 w  6  left of box -14.0 right of box  -7.0
+  y 2136 pos -0.78  run 2112..2117 w  6  left of box -15.0 right of box  -6.0
+  y 2137 pos -0.65  -
+  y 2138 pos -0.53  -
+  y 2139 pos -0.40  -
+  y 2140 pos -0.28  run 2097..2110 w 14  left of box   0.0 right of box -13.0
+  y 2141 pos -0.15  run 1786..2364 w579  left of box 311.0 right of box 241.0
+  y 2142 pos -0.03  run 1560..2440 w881  left of box 537.0 right of box 317.0
+  y 2143 pos  0.10  run 1490..2594 w1105  left of box 607.0 right of box 471.0
+== glyph/3/0/0/2/4 got -6 box [831.0, 383.0, 853.0, 404.6] local lines [451.8, 466.8, 482.5, 498.0, 513.8] half-step 7.75
+  y  358 pos-12.10  -
+  y  359 pos-11.97  -
+  y  360 pos-11.85  -
+  y  361 pos-11.72  -
+  y  362 pos-11.59  -
+  y  363 pos-11.46  -
+  y  364 pos-11.33  -
+  y  365 pos-11.20  -
+  y  366 pos-11.07  -
+  y  367 pos-10.94  -
+  y  368 pos-10.81  -
+  y  369 pos-10.68  -
+  y  370 pos-10.55  -
+  y  371 pos-10.43  -
+  y  372 pos-10.30  -
+  y  373 pos-10.17  -
+  y  374 pos-10.04  -
+  y  375 pos -9.91  -
+  y  376 pos -9.78  -
+  y  377 pos -9.65  -
+  y  378 pos -9.52  -
+  y  379 pos -9.39  -
+  y  380 pos -9.26  -
+  y  381 pos -9.14  -
+  y  382 pos -9.01  -
+  y  383 pos -8.88  run  841.. 848 w  8  left of box -10.0 right of box  -5.0
+  y  384 pos -8.75  run  839.. 849 w 11  left of box  -8.0 right of box  -4.0
+  y  385 pos -8.62  run  837.. 850 w 14  left of box  -6.0 right of box  -3.0
+  y  386 pos -8.49  run  836.. 850 w 15  left of box  -5.0 right of box  -3.0
+  y  387 pos -8.36  run  835.. 851 w 17  left of box  -4.0 right of box  -2.0
+  y  388 pos -8.23  run  834.. 852 w 19  left of box  -3.0 right of box  -1.0
+  y  389 pos -8.10  run  834.. 852 w 19  left of box  -3.0 right of box  -1.0
+  y  390 pos -7.97  run  833.. 852 w 20  left of box  -2.0 right of box  -1.0
+  y  391 pos -7.85  run  833.. 852 w 20  left of box  -2.0 right of box  -1.0
+  y  392 pos -7.72  run  832.. 852 w 21  left of box  -1.0 right of box  -1.0
+  y  393 pos -7.59  run  832.. 852 w 21  left of box  -1.0 right of box  -1.0
+  y  394 pos -7.46  run  832.. 852 w 21  left of box  -1.0 right of box  -1.0
+  y  395 pos -7.33  run  831.. 852 w 22  left of box   0.0 right of box  -1.0
+  y  396 pos -7.20  run  831.. 853 w 23  left of box   0.0 right of box   0.0
+  y  397 pos -7.07  run  830.. 858 w 29  left of box   1.0 right of box   5.0
+  y  398 pos -6.94  run  830.. 858 w 29  left of box   1.0 right of box   5.0
+  y  399 pos -6.81  run  829.. 858 w 30  left of box   2.0 right of box   5.0
+  y  400 pos -6.68  run  828.. 858 w 31  left of box   3.0 right of box   5.0
+  y  401 pos -6.55  run  829.. 854 w 26  left of box   2.0 right of box   1.0
+  y  402 pos -6.43  run  830.. 854 w 25  left of box   1.0 right of box   1.0
+  y  403 pos -6.30  run  837.. 854 w 18  left of box  -6.0 right of box   1.0
+  y  404 pos -6.17  run  837.. 854 w 18  left of box  -6.0 right of box   1.0
+  y  405 pos -6.04  run  831.. 854 w 24  left of box   0.0 right of box   1.0
+  y  406 pos -5.91  run  831.. 854 w 24  left of box   0.0 right of box   1.0
+  y  407 pos -5.78  run  831.. 854 w 24  left of box   0.0 right of box   1.0
+  y  408 pos -5.65  run  831.. 854 w 24  left of box   0.0 right of box   1.0
+  y  409 pos -5.52  run  830.. 853 w 24  left of box   1.0 right of box   0.0
+  y  410 pos -5.39  run  830.. 853 w 24  left of box   1.0 right of box   0.0
+  y  411 pos -5.26  run  830.. 852 w 23  left of box   1.0 right of box  -1.0
+  y  412 pos -5.14  run  830.. 852 w 23  left of box   1.0 right of box  -1.0
+  y  413 pos -5.01  run  830.. 852 w 23  left of box   1.0 right of box  -1.0
+  y  414 pos -4.88  run  830.. 852 w 23  left of box   1.0 right of box  -1.0
+  y  415 pos -4.75  run  830.. 853 w 24  left of box   1.0 right of box   0.0
+  y  416 pos -4.62  run  830.. 856 w 27  left of box   1.0 right of box   3.0
+  y  417 pos -4.49  run  830.. 859 w 30  left of box   1.0 right of box   6.0
+  y  418 pos -4.36  run  830.. 859 w 30  left of box   1.0 right of box   6.0
+  y  419 pos -4.23  run  830.. 858 w 29  left of box   1.0 right of box   5.0
+  y  420 pos -4.10  run  830.. 857 w 28  left of box   1.0 right of box   4.0
+  y  421 pos -3.97  run  830.. 850 w 21  left of box   1.0 right of box  -3.0
+  y  422 pos -3.85  -
+  y  423 pos -3.72  -
+  y  424 pos -3.59  -
+  y  425 pos -3.46  -
+  y  426 pos -3.33  -
+  y  427 pos -3.20  -
+  y  428 pos -3.07  -
+== glyph/3/0/0/4/8 got -3 box [1187.0, 412.5, 1208.7, 426.6] local lines [449.2, 464.8, 480.5, 496.5, 512.5] half-step 7.91
+  y  387 pos -7.86  run 1193..1207 w 15  left of box  -6.0 right of box  -1.7
+  y  388 pos -7.73  run 1192..1208 w 17  left of box  -5.0 right of box  -0.7
+  y  389 pos -7.61  run 1191..1208 w 18  left of box  -4.0 right of box  -0.7
+  y  390 pos -7.48  run 1190..1202 w 13  left of box  -3.0 right of box  -6.7
+  y  391 pos -7.36  run 1189..1201 w 13  left of box  -2.0 right of box  -7.7
+  y  392 pos -7.23  run 1188..1200 w 13  left of box  -1.0 right of box  -8.7
+  y  393 pos -7.10  run 1187..1200 w 14  left of box   0.0 right of box  -8.7
+  y  394 pos -6.98  run 1183..1212 w 30  left of box   4.0 right of box   3.3
+  y  395 pos -6.85  run 1182..1215 w 34  left of box   5.0 right of box   6.3
+  y  396 pos -6.72  run 1182..1215 w 34  left of box   5.0 right of box   6.3
+  y  397 pos -6.60  run 1182..1215 w 34  left of box   5.0 right of box   6.3
+  y  398 pos -6.47  run 1183..1214 w 32  left of box   4.0 right of box   5.3
+  y  399 pos -6.34  run 1199..1209 w 11  left of box -12.0 right of box   0.3
+  y  400 pos -6.22  run 1199..1208 w 10  left of box -12.0 right of box  -0.7
+  y  401 pos -6.09  run 1198..1207 w 10  left of box -11.0 right of box  -1.7
+  y  402 pos -5.97  run 1196..1207 w 12  left of box  -9.0 right of box  -1.7
+  y  403 pos -5.84  run 1194..1206 w 13  left of box  -7.0 right of box  -2.7
+  y  404 pos -5.71  run 1193..1205 w 13  left of box  -6.0 right of box  -3.7
+  y  405 pos -5.59  run 1193..1205 w 13  left of box  -6.0 right of box  -3.7
+  y  406 pos -5.46  run 1192..1204 w 13  left of box  -5.0 right of box  -4.7
+  y  407 pos -5.33  run 1185..1204 w 20  left of box   2.0 right of box  -4.7
+  y  408 pos -5.21  run 1185..1202 w 18  left of box   2.0 right of box  -6.7
+  y  409 pos -5.08  run 1185..1201 w 17  left of box   2.0 right of box  -7.7
+  y  410 pos -4.95  run 1185..1200 w 16  left of box   2.0 right of box  -8.7
+  y  411 pos -4.83  run 1185..1199 w 15  left of box   2.0 right of box  -9.7
+  y  412 pos -4.70  run 1184..1211 w 28  left of box   3.0 right of box   2.3
+  y  413 pos -4.58  run 1182..1212 w 31  left of box   5.0 right of box   3.3
+  y  414 pos -4.45  run 1181..1213 w 33  left of box   6.0 right of box   4.3
+  y  415 pos -4.32  run 1181..1212 w 32  left of box   6.0 right of box   3.3
+  y  416 pos -4.20  run 1181..1211 w 31  left of box   6.0 right of box   2.3
+  y  417 pos -4.07  run 1199..1210 w 12  left of box -12.0 right of box   1.3
+  y  418 pos -3.94  run 1199..1209 w 11  left of box -12.0 right of box   0.3
+  y  419 pos -3.82  run 1198..1208 w 11  left of box -11.0 right of box  -0.7
+  y  420 pos -3.69  run 1197..1207 w 11  left of box -10.0 right of box  -1.7
+  y  421 pos -3.56  run 1196..1207 w 12  left of box  -9.0 right of box  -1.7
+  y  422 pos -3.44  run 1195..1206 w 12  left of box  -8.0 right of box  -2.7
+  y  423 pos -3.31  run 1193..1205 w 13  left of box  -6.0 right of box  -3.7
+  y  424 pos -3.18  run 1187..1204 w 18  left of box   0.0 right of box  -4.7
+  y  425 pos -3.06  run 1187..1202 w 16  left of box   0.0 right of box  -6.7
+  y  426 pos -2.93  run 1187..1200 w 14  left of box   0.0 right of box  -8.7
+  y  427 pos -2.81  -
+  y  428 pos -2.68  -
+  y  429 pos -2.55  -
+  y  430 pos -2.43  -
+  y  431 pos -2.30  run 1185..1211 w 27  left of box   2.0 right of box   2.3
+  y  432 pos -2.17  run 1182..1212 w 31  left of box   5.0 right of box   3.3
+  y  433 pos -2.05  run 1181..1212 w 32  left of box   6.0 right of box   3.3
+  y  434 pos -1.92  run 1181..1212 w 32  left of box   6.0 right of box   3.3
+  y  435 pos -1.79  run 1181..1205 w 25  left of box   6.0 right of box  -3.7
+  y  436 pos -1.67  -
+  y  437 pos -1.54  -
+  y  438 pos -1.42  -
+  y  439 pos -1.29  -
+  y  440 pos -1.16  -
+  y  441 pos -1.04  run 1194..1195 w  2  left of box  -7.0 right of box -13.7
+  y  442 pos -0.91  run 1194..1197 w  4  left of box  -7.0 right of box -11.7
+  y  443 pos -0.78  run 1194..1200 w  7  left of box  -7.0 right of box  -8.7
+  y  444 pos -0.66  run 1195..1201 w  7  left of box  -8.0 right of box  -7.7
+  y  445 pos -0.53  run 1196..1205 w 10  left of box  -9.0 right of box  -3.7
+  y  446 pos -0.40  run 1199..1206 w  8  left of box -12.0 right of box  -2.7
+  y  447 pos -0.28  run 1199..1211 w 13  left of box -12.0 right of box   2.3
+  y  448 pos -0.15  run 1021..1529 w509  left of box 166.0 right of box 320.3
+  y  449 pos -0.03  run  869..1529 w661  left of box 318.0 right of box 320.3
+  y  450 pos  0.10  run  640..1528 w889  left of box 547.0 right of box 319.3
+== glyph/3/0/0/5/6 got -5 box [1359.2, 385.5, 1378.7, 402.7] local lines [449.5, 464.8, 480.8, 496.2, 512.0] half-step 7.81
+  y  360 pos-11.46  -
+  y  361 pos-11.33  -
+  y  362 pos-11.20  -
+  y  363 pos-11.07  -
+  y  364 pos-10.94  -
+  y  365 pos-10.82  -
+  y  366 pos-10.69  -
+  y  367 pos-10.56  -
+  y  368 pos-10.43  -
+  y  369 pos-10.30  -
+  y  370 pos-10.18  -
+  y  371 pos-10.05  -
+  y  372 pos -9.92  -
+  y  373 pos -9.79  -
+  y  374 pos -9.66  -
+  y  375 pos -9.54  -
+  y  376 pos -9.41  -
+  y  377 pos -9.28  -
+  y  378 pos -9.15  -
+  y  379 pos -9.02  -
+  y  380 pos -8.90  run 1365..1366 w  2  left of box  -5.8 right of box -12.7
+  y  381 pos -8.77  run 1364..1367 w  4  left of box  -4.8 right of box -11.7
+  y  382 pos -8.64  run 1365..1367 w  3  left of box  -5.8 right of box -11.7
+  y  383 pos -8.51  -
+  y  384 pos -8.38  -
+  y  385 pos -8.26  -
+  y  386 pos -8.13  run 1370..1378 w  9  left of box -10.8 right of box  -0.7
+  y  387 pos -8.00  run 1368..1378 w 11  left of box  -8.8 right of box  -0.7
+  y  388 pos -7.87  run 1367..1378 w 12  left of box  -7.8 right of box  -0.7
+  y  389 pos -7.74  run 1366..1378 w 13  left of box  -6.8 right of box  -0.7
+  y  390 pos -7.62  run 1365..1376 w 12  left of box  -5.8 right of box  -2.7
+  y  391 pos -7.49  run 1364..1374 w 11  left of box  -4.8 right of box  -4.7
+  y  392 pos -7.36  run 1363..1373 w 11  left of box  -3.8 right of box  -5.7
+  y  393 pos -7.23  run 1362..1373 w 12  left of box  -2.8 right of box  -5.7
+  y  394 pos -7.10  run 1360..1388 w 29  left of box  -0.8 right of box   9.3
+  y  395 pos -6.98  run 1355..1389 w 35  left of box   4.2 right of box  10.3
+  y  396 pos -6.85  run 1354..1389 w 36  left of box   5.2 right of box  10.3
+  y  397 pos -6.72  run 1354..1389 w 36  left of box   5.2 right of box  10.3
+  y  398 pos -6.59  run 1354..1386 w 33  left of box   5.2 right of box   7.3
+  y  399 pos -6.46  run 1371..1384 w 14  left of box -11.8 right of box   5.3
+  y  400 pos -6.34  run 1371..1383 w 13  left of box -11.8 right of box   4.3
+  y  401 pos -6.21  run 1371..1382 w 12  left of box -11.8 right of box   3.3
+  y  402 pos -6.08  run 1371..1381 w 11  left of box -11.8 right of box   2.3
+  y  403 pos -5.95  run 1369..1380 w 12  left of box  -9.8 right of box   1.3
+  y  404 pos -5.82  run 1368..1380 w 13  left of box  -8.8 right of box   1.3
+  y  405 pos -5.70  run 1368..1380 w 13  left of box  -8.8 right of box   1.3
+  y  406 pos -5.57  run 1360..1380 w 21  left of box  -0.8 right of box   1.3
+  y  407 pos -5.44  run 1360..1378 w 19  left of box  -0.8 right of box  -0.7
+  y  408 pos -5.31  run 1360..1377 w 18  left of box  -0.8 right of box  -1.7
+  y  409 pos -5.18  run 1360..1375 w 16  left of box  -0.8 right of box  -3.7
+  y  410 pos -5.06  run 1360..1374 w 15  left of box  -0.8 right of box  -4.7
+  y  411 pos -4.93  run 1360..1374 w 15  left of box  -0.8 right of box  -4.7
+  y  412 pos -4.80  run 1360..1374 w 15  left of box  -0.8 right of box  -4.7
+  y  413 pos -4.67  run 1359..1391 w 33  left of box   0.2 right of box  12.3
+  y  414 pos -4.54  run 1357..1392 w 36  left of box   2.2 right of box  13.3
+  y  415 pos -4.42  run 1356..1392 w 37  left of box   3.2 right of box  13.3
+  y  416 pos -4.29  run 1356..1391 w 36  left of box   3.2 right of box  12.3
+  y  417 pos -4.16  run 1356..1386 w 31  left of box   3.2 right of box   7.3
+  y  418 pos -4.03  run 1371..1385 w 15  left of box -11.8 right of box   6.3
+  y  419 pos -3.90  run 1371..1384 w 14  left of box -11.8 right of box   5.3
+  y  420 pos -3.78  run 1371..1383 w 13  left of box -11.8 right of box   4.3
+  y  421 pos -3.65  run 1371..1382 w 12  left of box -11.8 right of box   3.3
+  y  422 pos -3.52  run 1369..1381 w 13  left of box  -9.8 right of box   2.3
+  y  423 pos -3.39  run 1362..1379 w 18  left of box  -2.8 right of box   0.3
+  y  424 pos -3.26  run 1362..1378 w 17  left of box  -2.8 right of box  -0.7
+  y  425 pos -3.14  run 1362..1376 w 15  left of box  -2.8 right of box  -2.7
+  y  426 pos -3.01  run 1362..1374 w 13  left of box  -2.8 right of box  -4.7
+== glyph/3/0/0/6/2 got -5 box [1535.6, 397.0, 1556.1, 416.5] local lines [448.5, 464.0, 480.0, 496.0, 511.2] half-step 7.84
+  y  371 pos -9.89  -
+  y  372 pos -9.76  -
+  y  373 pos -9.63  -
+  y  374 pos -9.51  -
+  y  375 pos -9.38  -
+  y  376 pos -9.25  -
+  y  377 pos -9.12  -
+  y  378 pos -9.00  -
+  y  379 pos -8.87  -
+  y  380 pos -8.74  -
+  y  381 pos -8.61  -
+  y  382 pos -8.48  -
+  y  383 pos -8.36  -
+  y  384 pos -8.23  -
+  y  385 pos -8.10  -
+  y  386 pos -7.97  run 1549..1554 w  6  left of box -13.4 right of box  -2.1
+  y  387 pos -7.85  run 1545..1554 w 10  left of box  -9.4 right of box  -2.1
+  y  388 pos -7.72  run 1543..1554 w 12  left of box  -7.4 right of box  -2.1
+  y  389 pos -7.59  run 1542..1554 w 13  left of box  -6.4 right of box  -2.1
+  y  390 pos -7.46  run 1541..1552 w 12  left of box  -5.4 right of box  -4.1
+  y  391 pos -7.34  run 1540..1551 w 12  left of box  -4.4 right of box  -5.1
+  y  392 pos -7.21  run 1539..1549 w 11  left of box  -3.4 right of box  -7.1
+  y  393 pos -7.08  run 1538..1548 w 11  left of box  -2.4 right of box  -8.1
+  y  394 pos -6.95  run 1537..1548 w 12  left of box  -1.4 right of box  -8.1
+  y  395 pos -6.83  run 1536..1549 w 14  left of box  -0.4 right of box  -7.1
+  y  396 pos -6.70  run 1532..1563 w 32  left of box   3.6 right of box   6.9
+  y  397 pos -6.57  run 1530..1563 w 34  left of box   5.6 right of box   6.9
+  y  398 pos -6.44  run 1530..1563 w 34  left of box   5.6 right of box   6.9
+  y  399 pos -6.32  run 1530..1563 w 34  left of box   5.6 right of box   6.9
+  y  400 pos -6.19  run 1531..1561 w 31  left of box   4.6 right of box   4.9
+  y  401 pos -6.06  run 1547..1558 w 12  left of box -11.4 right of box   1.9
+  y  402 pos -5.93  run 1547..1556 w 10  left of box -11.4 right of box  -0.1
+  y  403 pos -5.81  run 1546..1555 w 10  left of box -10.4 right of box  -1.1
+  y  404 pos -5.68  run 1545..1555 w 11  left of box  -9.4 right of box  -1.1
+  y  405 pos -5.55  run 1544..1555 w 12  left of box  -8.4 right of box  -1.1
+  y  406 pos -5.42  run 1543..1555 w 13  left of box  -7.4 right of box  -1.1
+  y  407 pos -5.30  run 1542..1555 w 14  left of box  -6.4 right of box  -1.1
+  y  408 pos -5.17  run 1535..1554 w 20  left of box   0.6 right of box  -2.1
+  y  409 pos -5.04  run 1535..1552 w 18  left of box   0.6 right of box  -4.1
+  y  410 pos -4.91  run 1535..1551 w 17  left of box   0.6 right of box  -5.1
+  y  411 pos -4.78  run 1535..1552 w 18  left of box   0.6 right of box  -4.1
+  y  412 pos -4.66  run 1534..1564 w 31  left of box   1.6 right of box   7.9
+  y  413 pos -4.53  run 1532..1565 w 34  left of box   3.6 right of box   8.9
+  y  414 pos -4.40  run 1531..1566 w 36  left of box   4.6 right of box   9.9
+  y  415 pos -4.27  run 1532..1566 w 35  left of box   3.6 right of box   9.9
+  y  416 pos -4.15  run 1533..1563 w 31  left of box   2.6 right of box   6.9
+  y  417 pos -4.02  run 1534..1545 w 12  left of box   1.6 right of box -11.1
+  y  418 pos -3.89  run 1535..1543 w  9  left of box   0.6 right of box -13.1
+  y  419 pos -3.76  -
+  y  420 pos -3.64  run 1548..1558 w 11  left of box -12.4 right of box   1.9
+  y  421 pos -3.51  run 1547..1558 w 12  left of box -11.4 right of box   1.9
+  y  422 pos -3.38  run 1545..1557 w 13  left of box  -9.4 right of box   0.9
+  y  423 pos -3.25  run 1536..1555 w 20  left of box  -0.4 right of box  -1.1
+  y  424 pos -3.13  run 1536..1554 w 19  left of box  -0.4 right of box  -2.1
+  y  425 pos -3.00  run 1536..1553 w 18  left of box  -0.4 right of box  -3.1
+  y  426 pos -2.87  run 1536..1551 w 16  left of box  -0.4 right of box  -5.1
+  y  427 pos -2.74  run 1536..1549 w 14  left of box  -0.4 right of box  -7.1
+  y  428 pos -2.62  -
+  y  429 pos -2.49  -
+  y  430 pos -2.36  -
+  y  431 pos -2.23  -
+  y  432 pos -2.11  run 1533..1559 w 27  left of box   2.6 right of box   2.9
+  y  433 pos -1.98  run 1532..1560 w 29  left of box   3.6 right of box   3.9
+  y  434 pos -1.85  run 1532..1560 w 29  left of box   3.6 right of box   3.9
+  y  435 pos -1.72  run 1532..1559 w 28  left of box   3.6 right of box   2.9
+  y  436 pos -1.59  run 1533..1554 w 22  left of box   2.6 right of box  -2.1
+  y  437 pos -1.47  -
+  y  438 pos -1.34  -
+  y  439 pos -1.21  -
+  y  440 pos -1.08  -

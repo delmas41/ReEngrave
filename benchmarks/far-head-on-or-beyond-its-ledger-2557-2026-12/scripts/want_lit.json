@@ -1,0 +1,110 @@
+{
+ "glyph/2/1/0/11/9": {
+  "name": "Sean tile 8, p2 Flutes bar 45: \"the second line above the staff\" (C6)",
+  "want_off": -3,
+  "want_on": -4,
+  "why": "judged"
+ },
+ "glyph/3/0/0/4/8": {
+  "name": "Sean tile 11, p3 Flutes bar 53: \"the second line above the staff\" (C6)",
+  "want_off": -3,
+  "want_on": -4,
+  "why": "judged"
+ },
+ "glyph/3/0/0/5/6": {
+  "name": "Sean tile 12, p3 Flutes bar 54: \"the third line above the staff\" (Eb6)",
+  "want_off": -5,
+  "want_on": -6,
+  "why": "judged"
+ },
+ "glyph/3/0/0/6/2": {
+  "name": "Sean tile 13, p3 Flutes bar 55: \"the box is around the top one, which is the third line above the staff\" (Eb6)",
+  "want_off": -5,
+  "want_on": -6,
+  "why": "judged"
+ },
+ "glyph/2/0/0/1/1": {
+  "name": "Sean tile 5, p2 Flutes bar 18: \"the fourth space above the staff\" (F6), right today, must not move",
+  "want_off": -7,
+  "want_on": -7,
+  "why": "judged_right"
+ },
+ "glyph/2/0/2/1/10": {
+  "name": "Sean tile 6 (A3, on ledger 2 below): NOT reached by this rule (black, merged), reading unchanged",
+  "want_off": 11,
+  "want_on": 11,
+  "why": "judged_not_reached"
+ },
+ "glyph/2/0/8/15/0": {
+  "name": "Sean tile 7 (Bb3, space beyond ledger 1): NOT reached (the other direction), reading unchanged",
+  "want_off": 10,
+  "want_on": 10,
+  "why": "judged_not_reached"
+ },
+ "glyph/3/0/0/2/4": {
+  "name": "Sean tile 10 (F6, space beyond ledger 3): NOT reached (black chord), reading unchanged",
+  "want_off": -6,
+  "want_on": -6,
+  "why": "judged_not_reached"
+ },
+ "glyph/2/1/0/14/5": {
+  "name": "right today (bar truth): p2 Fl F6 space beyond ledger 3, above",
+  "want_off": -7,
+  "want_on": -7,
+  "why": "right_today"
+ },
+ "glyph/3/0/0/2/9": {
+  "name": "right today (bar truth): p3 Fl D6 space beyond ledger 2, above",
+  "want_off": -5,
+  "want_on": -5,
+  "why": "right_today"
+ },
+ "glyph/3/1/2/14/6": {
+  "name": "right today (bar truth): p3 Db space beyond ledger 1; a chord mate hole touches ledger 1",
+  "want_off": -3,
+  "want_on": -3,
+  "why": "right_today"
+ },
+ "glyph/2/1/7/14/6": {
+  "name": "right today (bar truth): p2 D6 space beyond ledger 2, above",
+  "want_off": -5,
+  "want_on": -5,
+  "why": "right_today"
+ },
+ "glyph/2/1/5/14/0": {
+  "name": "right today (bar truth): p2 G3 space beyond ledger 2, below",
+  "want_off": 13,
+  "want_on": 13,
+  "why": "right_today"
+ },
+ "glyph/2/1/8/7/3": {
+  "name": "right today (bar truth): p2 Bb3 space beyond ledger 1, below",
+  "want_off": 11,
+  "want_on": 11,
+  "why": "right_today"
+ },
+ "glyph/3/0/9/3/5": {
+  "name": "right today (bar truth): p3 C3 alto space beyond ledger 1, below",
+  "want_off": 11,
+  "want_on": 11,
+  "why": "right_today"
+ },
+ "glyph/2/1/8/6/2": {
+  "name": "right today (bar truth): p2 Ab3 on ledger 2, below",
+  "want_off": 12,
+  "want_on": 12,
+  "why": "right_today"
+ },
+ "glyph/2/1/7/11/2": {
+  "name": "right today (bar truth): p2 C6 on ledger 2; a chord mate clear hole below",
+  "want_off": -4,
+  "want_on": -4,
+  "why": "right_today"
+ },
+ "glyph/2/1/0/12/10": {
+  "name": "right today (bar truth): p2 hollow C6 on ledger 2 (hole confirms)",
+  "want_off": -4,
+  "want_on": -4,
+  "why": "right_today"
+ }
+}
