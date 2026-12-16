@@ -48,6 +48,9 @@ LIB = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library")
 HERE = pathlib.Path(__file__).resolve().parent
 WEIGHTS = "/Users/seanjohnson/Desktop/ReEngrave/tools/omr/training/data/weights/deepscoresv2-yolov8l-hollow-graft-shift09-2026-09-04.pt"
 EXT_SPACES = 1.0
+#: the arms run: raw, masked (barline white), ext (white + cut a space past), extraw (cut a space past, barline KEPT: the control that
+#: tells a wider crop from the barline set aside); `--arms` picks
+ARMS = ["raw", "masked", "ext"]
 
 
 def fam(cls):
@@ -177,7 +180,7 @@ def page_mask(plate, page, binary):
 
 def build_cell(page, cell_key, cb, lines, sp, rgb, binary, mask, arm):
     x0, y0, x1, y1 = (int(round(v)) for v in cb)
-    if arm == "ext":
+    if arm in ("ext", "extraw"):
         x0, x1 = max(0, int(round(x0 - EXT_SPACES * sp))), min(binary.shape[1], int(round(x1 + EXT_SPACES * sp)))
     crop_rgb = rgb[y0:y1, x0:x1].copy()
     crop_bin = binary[y0:y1, x0:x1].copy()
@@ -236,6 +239,8 @@ def unboxed_clusters(c, plate, cell_key):
              "coverage": kw["coverage"], "covered_by": kw["covered_by"], "max_col": kw["max_column_share"]} for kw in log.obs]
 
 
+LINE_ROW_HALF_SPACES = 0.2   # a staff line's own rows, either side of its measured y (Litolff's lines are ~0.3 sp thick)
+TOUCH_SPACES = 0.2           # the mark's ink (off the zone) within this of the barline's mask: touching or inside the rule's blurred edge
 ZONE_SPACES = 0.15      # the rule's own blurred edge: ink this close beside the barline mask is the barline's, never a mark's
 
 
@@ -247,32 +252,89 @@ def zone_of(Mc, space_c):
 
 
 def pieces_in(c, region_c, space_c):
-    """The ink pieces (8-connected on `image_no_staff`, as `gather._ink_components`) that hold at least 0.03 sp^2 of ink inside
-    `region_c` OUTSIDE the barline's zone (so the barline's own piece is never a mark's), each with its box, area (sp^2), how much
-    barline-mask ink it holds; and the STUBS: pieces in the region whose ink lies wholly in the barline's zone (leftovers)."""
+    """The mark's ink pieces in `region_c` (canonical), as a reader of `image_no_staff` would meet them.
+    A mark piece: an 8-connected piece of `image_no_staff` with the barline's ZONE taken out (the mask and its blurred edge columns, so
+    the barline's own ink is never a mark's), holding >= 0.03 sp^2 of ink in the region, and not a STAFF-LINE REMNANT (a piece at most
+    0.45 sp tall centred on a staff line: the eraser keeps the lines' ink beside the barline, measured below). For each:
+      * `touch`: the piece reaches the barline mask through the zone alone (its ink runs into the rule's, never through a staff line or
+        another mark);
+      * `full_box_c`: the box of the piece a reader meets on the raster AS IT IS (zone kept) -- the mark plus whatever it is joined to.
+    Also: `remnants` (line pieces joined to the barline in the region) and `stubs` (ink left inside the zone)."""
     E = (c.image_no_staff == 0)
-    Z = zone_of(c._mask_c, space_c)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(E.astype(np.uint8), connectivity=8)
+    M = c._mask_c
+    Z = zone_of(M, space_c)
     H, W = E.shape
+    lines = list(getattr(c, "staff_line_ys_canonical", None) or [])
+    n0, lab0, st0, _ = cv2.connectedComponentsWithStats(E.astype(np.uint8), connectivity=8)
+    holds0 = np.bincount(lab0[M].ravel(), minlength=n0) if M.any() else np.zeros(n0, int)
+    # the mark's ink: off the barline's zone AND off the staff lines' own rows (the eraser keeps the lines' ink beside a barline and a
+    # stem, so on its raster every mark on a line near the barline is joined to it along the line: that is the eraser's, not contact)
+    # the lines' own rows, measured LOCALLY on the raster with the lines in (CLAUDE s5): rows near each line whose ink runs across a
+    # quarter or more of the crop; the staff-wide y alone misses a tilted Litolff line by a few px
+    LR = np.zeros_like(E)
+    rawink = (c.binary == 0)
+    rowfill = rawink.mean(axis=1)
+    reach = int(round(0.5 * space_c))
+    for ly in lines:
+        a0, a1 = max(0, int(ly) - reach), min(H, int(ly) + reach + 1)
+        rows = np.flatnonzero(rowfill[a0:a1] >= 0.25) + a0
+        LR[rows, :] = True
+    LR = cv2.dilate(LR.astype(np.uint8), np.ones((3, 1), np.uint8)) > 0
+    EZ = E & ~Z
+    n, lab, st, _ = cv2.connectedComponentsWithStats(EZ.astype(np.uint8), connectivity=8)
     rx0, ry0 = max(0, int(region_c[0])), max(0, int(region_c[1]))
     rx1, ry1 = min(W, int(np.ceil(region_c[2]))), min(H, int(np.ceil(region_c[3])))
-    out, stubs = [], []
+    out, stubs, remnants = [], [], []
     if rx1 <= rx0 or ry1 <= ry0:
-        return out, stubs, E, lab, Z
+        return out, stubs, remnants, lab
     a2 = space_c * space_c
     sub = lab[ry0:ry1, rx0:rx1]
-    zsub = Z[ry0:ry1, rx0:rx1]
-    for i in np.unique(sub[sub > 0]):
-        inr = sub == i
-        outz = int((inr & ~zsub).sum())
+    lrsub = LR[ry0:ry1, rx0:rx1]
+    ids, counts = np.unique(sub[(sub > 0) & ~lrsub], return_counts=True)     # ink in the region OFF the lines' own rows
+    for i, k in zip(ids, counts):
+        if k / a2 < 0.03:
+            continue
         x, y, w, h, a = (int(v) for v in st[i])
-        if outz / a2 >= 0.03:
-            holds = int(((lab[y:y + h, x:x + w] == i) & c._mask_c[y:y + h, x:x + w]).sum())
-            out.append({"id": int(i), "in_region_sp2": round(outz / a2, 3), "w_sp": round(w / space_c, 2), "h_sp": round(h / space_c, 2),
-                        "area_sp2": round(a / a2, 3), "holds_barline_px": holds, "box_c": [x, y, x + w, y + h]})
-        elif int(inr.sum()) / a2 >= 0.02 and outz == 0:
-            stubs.append({"w_sp": round(w / space_c, 2), "h_sp": round(h / space_c, 2), "area_sp2": round(a / a2, 3)})
-    return out, stubs, E, lab, Z
+        cy = y + h / 2.0
+        piece = lab[y:y + h, x:x + w] == i
+        # its raw piece (zone kept) and whether that raw piece holds barline ink
+        rids = np.unique(lab0[y:y + h, x:x + w][piece])
+        rids = rids[rids > 0]
+        fx0 = min(int(st0[j, 0]) for j in rids)
+        fy0 = min(int(st0[j, 1]) for j in rids)
+        fx1 = max(int(st0[j, 0] + st0[j, 2]) for j in rids)
+        fy1 = max(int(st0[j, 1] + st0[j, 3]) for j in rids)
+        if float((piece & LR[y:y + h, x:x + w]).sum()) >= 0.85 * float(piece.sum()):
+            remnants.append({"w_sp": round(w / space_c, 2), "h_sp": round(h / space_c, 2),
+                             "joined_to_barline": bool(any(holds0[j] > 0 for j in rids))})
+            continue
+        # touch: the piece's own ink comes up to the rule's blurred edge (within `TOUCH_SPACES` of the mask)
+        # measured from the piece's ink IN THE PLACE (off the lines' rows) to THIS barline's ink near the place only (a beamed group
+        # joined to the mark can reach the next barline or the staff above: that is not this mark at this barline)
+        xa, xb = max(0, rx0 - int(space_c)), min(W, rx1 + int(space_c))
+        ya, yb = max(0, ry0 - int(space_c)), min(H, ry1 + int(space_c))
+        Mw = M[ya:yb, xa:xb]
+        pm = (lab[ya:yb, xa:xb] == i) & ~LR[ya:yb, xa:xb]
+        rm = np.zeros_like(pm)
+        rm[ry0 - ya:ry1 - ya, rx0 - xa:rx1 - xa] = True
+        pm &= rm
+        if Mw.any() and pm.any():
+            dt = cv2.distanceTransform((~Mw).astype(np.uint8), cv2.DIST_L2, 3)
+            gap = float(dt[pm].min()) / space_c
+        else:
+            gap = 99.0
+        touch = gap <= TOUCH_SPACES
+        out.append({"id": int(i), "in_region_sp2": round(k / a2, 3), "w_sp": round(w / space_c, 2), "h_sp": round(h / space_c, 2),
+                    "area_sp2": round(a / a2, 3), "touch": touch, "gap_sp": round(gap, 3), "box_c": [x, y, x + w, y + h], "full_box_c": [fx0, fy0, fx1, fy1],
+                    "full_w_sp": round((fx1 - fx0) / space_c, 2), "full_h_sp": round((fy1 - fy0) / space_c, 2)})
+    zin = (E & Z)[ry0:ry1, rx0:rx1].astype(np.uint8)
+    if zin.any():
+        m, lz, sz, _ = cv2.connectedComponentsWithStats(zin, connectivity=8)
+        for j in range(1, m):
+            x, y, w, h, a = (int(v) for v in sz[j])
+            if a / a2 >= 0.02:
+                stubs.append({"w_sp": round(w / space_c, 2), "h_sp": round(h / space_c, 2), "area_sp2": round(a / a2, 3)})
+    return out, stubs, remnants, lab
 
 
 # ───────────────────────────── the marks ─────────────────────────────
@@ -454,23 +516,20 @@ def measure(m, plate, page_rgb, page_bin, mask, det, cache):
     sc = wide.upscale_factor
     space_c = S * sc
     rc = to_c(wide, reg)
-    pcs, _stubs, E, lab, Z = pieces_in(wide, rc, space_c)
+    pcs, _stubs, remnants, lab = pieces_in(wide, rc, space_c)
+    E = (wide.image_no_staff == 0)
+    Z = zone_of(wide._mask_c, space_c)
     H, W = E.shape
     rx0, ry0, rx1, ry1 = max(0, int(rc[0])), max(0, int(rc[1])), min(W, int(np.ceil(rc[2]))), min(H, int(np.ceil(rc[3])))
     M = wide._mask_c
     ids = [q["id"] for q in pcs]
     piece_px = np.isin(lab, ids) if ids else np.zeros_like(E)
-    res = {"pieces_raw": [{k: v for k, v in q.items() if k not in ("id", "box_c")} for q in pcs]}
-    res["ink_px_c"] = int((piece_px[ry0:ry1, rx0:rx1] & ~Z[ry0:ry1, rx0:rx1]).sum())
-    res["touch"] = any(q["holds_barline_px"] > 0 for q in pcs)
+    res = {"pieces_raw": [{k: v for k, v in q.items() if k not in ("id", "box_c", "full_box_c")} for q in pcs],
+           "line_remnants_joined_to_barline": sum(r["joined_to_barline"] for r in remnants)}
+    res["ink_px_c"] = int(piece_px[ry0:ry1, rx0:rx1].sum())
+    res["touch"] = any(q["touch"] for q in pcs)
     res["barline_on_page_here"] = bool(M[ry0:ry1, max(0, rx0 - int(space_c)):min(W, rx1 + int(space_c))].any())
-    if res["touch"]:
-        res["gap_sp"] = 0.0
-    elif M.any() and piece_px.any():
-        dt = cv2.distanceTransform((~M).astype(np.uint8), cv2.DIST_L2, 3)
-        res["gap_sp"] = round(float(dt[piece_px].min()) / space_c, 3)
-    else:
-        res["gap_sp"] = None
+    res["gap_sp"] = min((q["gap_sp"] for q in pcs), default=None)
     res["near"] = res["gap_sp"] is not None and res["gap_sp"] <= 0.25
     # cut: the mark's own ink (its pieces, outside the barline's zone) stands on both sides of one of this bar's cuts
     cuts = [(cb[0] - wide.bbox_page_px[0]) * sc, (cb[2] - wide.bbox_page_px[0]) * sc]
@@ -480,7 +539,7 @@ def measure(m, plate, page_rgb, page_bin, mask, det, cache):
     res["outside_cell_share"] = round(float(own[:, :max(0, int(cuts[0]))].sum() + own[:, int(cuts[1]):].sum()) / max(1, own.sum()), 3)
     # ── per arm: the cell the readers see
     arms = {}
-    for arm in ("raw", "masked", "ext"):
+    for arm in ARMS:
         ck = (cell, arm)
         if ck not in cache:
             c = build_cell(p[0], cell, cb, ln, S, page_rgb, page_bin, mask, arm)
@@ -496,14 +555,14 @@ def measure(m, plate, page_rgb, page_bin, mask, det, cache):
         e = cache[ck]
         c = e["cell"]
         rcc = to_c(c, reg)
-        pa, stubs, _E, _lab, _Z = pieces_in(c, rcc, S * c.upscale_factor)
-        a = {"n_pieces": len(pa), "pieces": [{k: v for k, v in q.items() if k not in ("id", "box_c")} for q in pa],
-             "touch": any(q["holds_barline_px"] > 0 for q in pa), "stubs": stubs}
-        # the mark's own piece is "its own" when no piece holding its ink reaches more than half a space past the region
+        pa, stubs, rem, _lab = pieces_in(c, rcc, S * c.upscale_factor)
+        a = {"n_pieces": len(pa), "pieces": [{k: v for k, v in q.items() if k not in ("id", "box_c", "full_box_c")} for q in pa],
+             "touch": any(q["touch"] for q in pa), "stubs": stubs, "remnants_joined": sum(r["joined_to_barline"] for r in rem)}
+        # the mark's piece is "its own" when the piece a reader meets (zone kept) reaches no more than half a space past the region
         if pa:
             ok = []
             for q in pa:
-                bx = q["box_c"]
+                bx = q["full_box_c"]
                 over = max(rcc[0] - bx[0], bx[2] - rcc[2], rcc[1] - bx[1], bx[3] - rcc[3]) / (S * c.upscale_factor)
                 ok.append(over <= 0.5)
             a["own_piece"] = any(ok)
@@ -561,6 +620,12 @@ def main(outdir, use_det=True):
     marks += tl + tr
     nulls, npool = marks_null(plates, items, rng)
     marks += nulls
+    if RIGHT_N:
+        r = [m for m in marks if m["set"] == "right_truth"]
+        keep = {id(m) for m in random.Random(25651).sample(r, min(RIGHT_N, len(r)))}
+        marks = [m for m in marks if m["set"] != "right_truth" or id(m) in keep]
+    if ONLY_SETS:
+        marks = [m for m in marks if m["set"] in ONLY_SETS]
     print("marks", collections.Counter(m["set"] for m in marks), "null pool", npool, flush=True)
     det = None
     if use_det:
@@ -596,6 +661,20 @@ def main(outdir, use_det=True):
     json.dump({"pages": pages_info, "marks": marks, "null_pool": npool}, open(out / "marks.json", "w"), indent=1, default=float)
 
 
+RIGHT_N = 0
+ONLY_SETS = ()
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    for flag in ("--arms", "--right-n", "--sets"):
+        if flag in a:
+            i = a.index(flag)
+            v = a[i + 1]
+            del a[i:i + 2]
+            if flag == "--arms":
+                ARMS[:] = v.split(",")
+            elif flag == "--right-n":
+                RIGHT_N = int(v)
+            else:
+                ONLY_SETS = tuple(v.split(","))
     main(a[0], "--no-detector" not in a)

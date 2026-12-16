@@ -1,0 +1,9 @@
+ROADMAP 2.565 crops. Each sheet: LEFT the print as scanned (nothing drawn); RIGHT the same place with the barline's ink set aside
+(painted white by the mask on main, barline_ink.ink_mask). Litolff (Beethoven 5), 600 dpi, 3x.
+1  Litolff p3 Viola bar 54 beat 0: the flat before G3 is printed with its stem fused into the barline. The barline IS the trouble here:
+   with the rule set aside the flat stands alone (a thin hairline of the rule's edge is left beside it).
+2  Litolff p2 Clarinets bar 21 beat 0: the sharp before C4 printed hard against the barline. The same: set aside, the sharp is whole.
+3  Litolff p2 bar 18 (2.561 no 2): the eighth rest stands a full space clear of the barline; it touches the next chord's stem.
+   The barline is NOT what crowds it.
+4  Litolff p2 bar 18, another staff (2.561 no 5): the same -- the rest is a space clear of the barline and runs into the beamed note's stem.
+5  Litolff p2 bar 22 (2.561 no 3): the rest is a space clear of the barline; the ff below and the chord beside it are its neighbours.

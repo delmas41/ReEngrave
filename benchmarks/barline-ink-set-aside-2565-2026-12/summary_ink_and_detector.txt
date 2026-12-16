@@ -1,0 +1,99 @@
+pages: {"brahms p1": {"barline_columns": 13, "staff_barlines_measured": 174}, "litolff p2": {"barline_columns": 30, "staff_barlines_measured": 330}, "litolff p3": {"barline_columns": 32, "staff_barlines_measured": 297}, "litolff p4": {"barline_columns": 28, "staff_barlines_measured": 301}, "litolff p5": {"barline_columns": 30, "staff_barlines_measured": 242}, "litolff p6": {"barline_columns": 24, "staff_barlines_measured": 250}, "litolff p7": {"barline_columns": 33, "staff_barlines_measured": 363}, "litolff p9": {"barline_columns": 25, "staff_barlines_measured": 273}, "litolff p10": {"barline_columns": 27, "staff_barlines_measured": 297}, "litolff p11": {"barline_columns": 33, "staff_barlines_measured": 327}, "litolff p12": {"barline_columns": 26, "staff_barlines_measured": 296}, "litolff p13": {"barline_columns": 30, "staff_barlines_measured": 330}, "litolff p14": {"barline_columns": 30, "staff_barlines_measured": 341}, "litolff p15": {"barline_columns": 40, "staff_barlines_measured": 440}, "litolff p16": {"barline_columns": 29, "staff_barlines_measured": 319}}
+marks measured 851, errors 0 []
+null-edge pool 197
+
+== POINT 2: the ink (touch = the mark's erased-ink piece holds barline ink; near = within a quarter space; cut = the mark's ink crosses the bar's cut)
+  box_on_barline_2560B   litolff  n= 19  touch   8  near(<=1/4 sp)   8  cut   5  >20% of ink outside its bar's crop   0  no ink found 5
+  lost_rest_2561         litolff  n= 26  touch   2  near(<=1/4 sp)   2  cut   7  >20% of ink outside its bar's crop   0  no ink found 1
+  lost_sign_2559         brahms   n=  3  touch   0  near(<=1/4 sp)   0  cut   0  >20% of ink outside its bar's crop   0  no ink found 0
+  lost_sign_2559         litolff  n= 17  touch   5  near(<=1/4 sp)   6  cut   2  >20% of ink outside its bar's crop   0  no ink found 3
+  lost_truth_edge        brahms   n= 13  touch   5  near(<=1/4 sp)   5  cut   1  >20% of ink outside its bar's crop   0  no ink found 4
+  lost_truth_edge        litolff  n= 92  touch  21  near(<=1/4 sp)  22  cut  20  >20% of ink outside its bar's crop   2  no ink found 21
+  null_edge              brahms   n= 12  touch   3  near(<=1/4 sp)   3  cut   4  >20% of ink outside its bar's crop   1  no ink found 8
+  null_edge              litolff  n= 48  touch   6  near(<=1/4 sp)   7  cut   9  >20% of ink outside its bar's crop   5  no ink found 38
+  right_truth            brahms   n= 57  touch   0  near(<=1/4 sp)   1  cut   9  >20% of ink outside its bar's crop   1  no ink found 3
+  right_truth            litolff  n=564  touch  12  near(<=1/4 sp)  19  cut  65  >20% of ink outside its bar's crop   2  no ink found 128
+
+== POINT 3a: the ink pieces every per-cell ink reader starts from (own piece = a piece holding the mark's ink stays within half a space of the mark)
+  box_on_barline_2560B   litolff  n= 19  own piece raw   3 masked   4 ext   3 | became own 1 (of them touching 0), stopped being own 0, more pieces 1, fewer 0 | leftover stubs in the place raw 11 masked 7 (a space or taller 3)
+  lost_rest_2561         litolff  n= 26  own piece raw  19 masked  21 ext  21 | became own 2 (of them touching 0), stopped being own 0, more pieces 5, fewer 0 | leftover stubs in the place raw 21 masked 8 (a space or taller 0)
+  lost_sign_2559         brahms   n=  3  own piece raw   2 masked   2 ext   2 | became own 0 (of them touching 0), stopped being own 0, more pieces 0, fewer 0 | leftover stubs in the place raw 0 masked 0 (a space or taller 0)
+  lost_sign_2559         litolff  n= 17  own piece raw   6 masked  11 ext  12 | became own 5 (of them touching 4), stopped being own 0, more pieces 1, fewer 0 | leftover stubs in the place raw 11 masked 6 (a space or taller 1)
+  lost_truth_edge        brahms   n= 13  own piece raw   1 masked   3 ext   3 | became own 2 (of them touching 2), stopped being own 0, more pieces 0, fewer 0 | leftover stubs in the place raw 12 masked 8 (a space or taller 0)
+  lost_truth_edge        litolff  n= 92  own piece raw  29 masked  36 ext  35 | became own 7 (of them touching 1), stopped being own 0, more pieces 10, fewer 0 | leftover stubs in the place raw 78 masked 43 (a space or taller 2)
+  null_edge              brahms   n= 12  own piece raw   0 masked   0 ext   0 | became own 0 (of them touching 0), stopped being own 0, more pieces 0, fewer 0 | leftover stubs in the place raw 5 masked 3 (a space or taller 1)
+  null_edge              litolff  n= 48  own piece raw   3 masked   3 ext   2 | became own 0 (of them touching 0), stopped being own 0, more pieces 2, fewer 0 | leftover stubs in the place raw 40 masked 20 (a space or taller 0)
+  right_truth            brahms   n= 57  own piece raw  18 masked  18 ext  18 | became own 0 (of them touching 0), stopped being own 0, more pieces 0, fewer 0 | leftover stubs in the place raw 2 masked 0 (a space or taller 0)
+  right_truth            litolff  n=564  own piece raw  85 masked 110 ext 134 | became own 25 (of them touching 2), stopped being own 0, more pieces 60, fewer 0 | leftover stubs in the place raw 3 masked 2 (a space or taller 2)
+
+== POINT 3b: the unboxed-rest reader (clusters it FILES in the mark's place; uncovered = no detector box over it)
+  box_on_barline_2560B   litolff  n= 19  filed raw   0 masked   1 ext   0 | uncovered raw   0 masked   1 ext   0 | new uncovered masked 1 ext 0, lost uncovered 0
+  lost_rest_2561         litolff  n= 26  filed raw  13 masked  13 ext  13 | uncovered raw   7 masked   6 ext   7 | new uncovered masked 0 ext 1, lost uncovered 1
+  lost_sign_2559         brahms   n=  3  filed raw   0 masked   0 ext   0 | uncovered raw   0 masked   0 ext   0 | new uncovered masked 0 ext 0, lost uncovered 0
+  lost_sign_2559         litolff  n= 17  filed raw   1 masked   2 ext   2 | uncovered raw   1 masked   2 ext   2 | new uncovered masked 1 ext 1, lost uncovered 0
+  lost_truth_edge        brahms   n= 13  filed raw   2 masked   2 ext   2 | uncovered raw   2 masked   2 ext   2 | new uncovered masked 0 ext 0, lost uncovered 0
+  lost_truth_edge        litolff  n= 92  filed raw   1 masked   3 ext   3 | uncovered raw   1 masked   3 ext   3 | new uncovered masked 2 ext 2, lost uncovered 0
+  null_edge              brahms   n= 12  filed raw   0 masked   0 ext   0 | uncovered raw   0 masked   0 ext   0 | new uncovered masked 0 ext 0, lost uncovered 0
+  null_edge              litolff  n= 48  filed raw   1 masked   1 ext   1 | uncovered raw   1 masked   1 ext   1 | new uncovered masked 0 ext 0, lost uncovered 0
+  right_truth            brahms   n= 57  filed raw  13 masked  13 ext  13 | uncovered raw   0 masked   0 ext   0 | new uncovered masked 0 ext 0, lost uncovered 0
+  right_truth            litolff  n=564  filed raw  47 masked  47 ext  46 | uncovered raw   1 masked   2 ext   2 | new uncovered masked 1 ext 1, lost uncovered 0
+
+== POINT 3c: THE DETECTOR (production weights, conf 0.25) on the bar's crop: raw / barline painted white / white and cut 1 space past the barline
+  box_on_barline_2560B   litolff  n= 19  own box kept: raw  19 masked  13 ext  10 | lost masked 6 ext 9 | boxes in the places raw 29; masked new 1 gone 8; ext new 6 gone 12; masked new kinds {'other': 1}
+  lost_rest_2561         litolff  n= 26  a box of the right kind: raw   6 masked   5 ext   9 | found masked 1 ext 4, lost 2 | boxes in the places raw 55; masked new 19 gone 9; ext new 18 gone 16; masked new kinds {'other': 10, 'head': 6, 'rest': 1, 'acc': 1, 'flag': 1}
+  lost_sign_2559         brahms   n=  3  a box of the right kind: raw   1 masked   1 ext   2 | found masked 0 ext 1, lost 0 | boxes in the places raw 4; masked new 0 gone 0; ext new 3 gone 1; masked new kinds {}
+  lost_sign_2559         litolff  n= 17  a box of the right kind: raw   3 masked   2 ext   6 | found masked 0 ext 4, lost 1 | boxes in the places raw 12; masked new 7 gone 3; ext new 9 gone 3; masked new kinds {'head': 3, 'other': 3, 'acc': 1}
+  lost_truth_edge        brahms   n= 13   | boxes in the places raw 22; masked new 2 gone 9; ext new 6 gone 9; masked new kinds {'other': 1, 'acc': 1}
+  lost_truth_edge        litolff  n= 92   | boxes in the places raw 173; masked new 58 gone 41; ext new 53 gone 78; masked new kinds {'other': 42, 'head': 9, 'acc': 5, 'rest': 2}
+  null_edge              brahms   n= 12   | boxes in the places raw 0; masked new 0 gone 0; ext new 0 gone 0; masked new kinds {}
+  null_edge              litolff  n= 48   | boxes in the places raw 0; masked new 5 gone 0; ext new 4 gone 0; masked new kinds {'other': 5}
+  right_truth            brahms   n= 57  own box kept: raw  57 masked  54 ext  53 | lost masked 3 ext 4 | boxes in the places raw 85; masked new 5 gone 7; ext new 2 gone 11; masked new kinds {'head': 1, 'other': 4}
+  right_truth            litolff  n=564  own box kept: raw 557 masked 537 ext 524 | lost masked 21 ext 37 | boxes in the places raw 799; masked new 86 gone 81; ext new 50 gone 156; masked new kinds {'other': 79, 'head': 4, 'clef': 2, 'rest': 1}
+
+== per lost mark (2.561 rests, 2.559 signs)
+  litolff  cell/2/0/0/1     touch True  gap 0.181  cut True  out 0.03 | own 1/1/1 | unboxed 0/0/0 | det [acc] [acc] [] | eighth rest no 1 (front, lost at a1)
+  litolff  cell/2/0/1/1     touch False gap 1.891  cut True  out 0.08 | own 0/0/0 | unboxed 0/0/0 | det [] [other] [] | eighth rest no 2 (front, lost at a1)
+  litolff  cell/2/0/1/5     touch False gap 0.926  cut False out 0.00 | own 0/1/1 | unboxed 0/0/0 | det [acc,other] [acc,other] [acc,other] | eighth rest no 3 (front, lost at a2)
+  litolff  cell/2/0/2/5     touch False gap None   cut False out 0.00 | own 0/0/0 | unboxed 1/1/1 | det [acc,other] [acc,other] [acc,other] | eighth rest no 4 (front, lost at d)
+  litolff  cell/2/0/4/1     touch False gap 1.041  cut True  out 0.05 | own 0/0/0 | unboxed 0/0/0 | det [head,other] [other] [] | eighth rest no 5 (front, lost at a1)
+  litolff  cell/2/0/4/5     touch False gap 0.984  cut False out 0.00 | own 1/1/1 | unboxed 1/1/0 | det [acc] [acc,other] [acc] | eighth rest no 6 (front, lost at b)
+  litolff  cell/2/1/3/3     touch False gap 2.617  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [head] [head] [head] | quarter rest, then a clef change no 7 (back, lost at a2)
+  litolff  cell/4/1/4/13    touch False gap 0.974  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [acc] [acc] [] | eighth rest no 8 (front, lost at a3)
+  litolff  cell/5/0/6/8     touch False gap 1.117  cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [rest] [head] [other] | eighth rest no 9 (front, lost at c)
+  litolff  cell/5/0/7/13    touch False gap 1.337  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [] [] [] | eighth rest no 10 (front, lost at a2)
+  litolff  cell/5/0/8/13    touch True  gap 0.153  cut True  out 0.00 | own 1/1/1 | unboxed 2/1/1 | det [acc,dyn] [dyn] [acc,dyn] | eighth rest no 11 (front, lost at d)
+  litolff  cell/7/0/6/0     touch False gap 99.0   cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [clef,other] [clef,other] [clef,other] | eighth rest no 14 (front, lost at a2)
+  litolff  cell/7/0/9/11    touch False gap 0.735  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [] [] [] | quarter rest no 15 (front, lost at a1)
+  litolff  cell/7/0/10/6    touch False gap 3.887  cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [other,rest] [other,rest] [acc,other,rest] | quarter rest no 16 (front, lost at d)
+  litolff  cell/7/1/1/5     touch False gap 1.92   cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [flag,other] [rest] [flag,rest] | quarter rest no 18 (front, lost at c)
+  litolff  cell/7/1/3/7     touch False gap 2.072  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [] [acc] [rest] | eighth rest no 19 (front, lost at a2)
+  litolff  cell/9/1/7/8     touch False gap 0.984  cut False out 0.00 | own 0/1/1 | unboxed 1/1/1 | det [rest] [rest] [other,rest] | eighth rest no 20 (front, lost at c)
+  litolff  cell/10/0/1/7    touch False gap 0.745  cut True  out 0.03 | own 0/0/0 | unboxed 0/0/1 | det [other,rest] [flag,other] [acc,other,rest] | quarter rest no 21 (back, lost at a1)
+  litolff  cell/10/0/3/7    touch False gap 0.678  cut False out 0.00 | own 1/1/1 | unboxed 2/1/1 | det [clef,other] [clef,head,other] [clef,other,rest] | quarter rest, then a clef change no 22 (back, lost at c)
+  litolff  cell/11/0/2/0    touch False gap 99.0   cut True  out 0.07 | own 1/1/1 | unboxed 1/1/1 | det [acc,clef,head,other] [acc,clef,head,other] [acc,clef,head,other] | eighth rest no 25 (front, lost at d)
+  litolff  cell/13/1/3/8    touch False gap 3.094  cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [acc,clef,other,rest] [acc,clef,other,rest] [acc,clef,other,rest] | eighth rest, then a clef change no 32 (front, lost at a2)
+  litolff  cell/13/1/4/5    touch False gap 1.347  cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [other] [] [] | eighth rest no 33 (front, lost at b)
+  litolff  cell/14/0/3/0    touch False gap 99.0   cut True  out 0.13 | own 1/1/1 | unboxed 0/0/0 | det [acc,head,other,rest] [acc,head,other,rest] [acc,other,rest] | eighth rest no 34 (front, lost at a1)
+  litolff  cell/15/1/5/7    touch False gap 1.156  cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [other] [other] [other] | quarter rest no 41 (front, lost at c)
+  litolff  cell/15/1/5/15   touch False gap 1.404  cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [other] [other] [other,rest] | quarter rest no 42 (front, lost at c)
+  litolff  cell/16/0/4/4    touch False gap 1.041  cut False out 0.00 | own 1/1/1 | unboxed 1/1/1 | det [] [other] [] | eighth rest no 43 (front, lost at d)
+  litolff  cell/2/0/1/4     touch False gap None   cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [] [] [] | Oboes bar 21 p2 beat 0: B4 read Bb4 (never boxed)
+  litolff  cell/2/0/2/1     touch False gap 99.0   cut True  out 0.01 | own 1/1/1 | unboxed 0/0/0 | det [] [] [] | Clarinets bar 18 p2 beat 1: C#4 read C4 (never boxed)
+  litolff  cell/2/0/2/4     touch True  gap 0.138  cut False out 0.00 | own 0/1/1 | unboxed 0/0/0 | det [acc] [] [] | Clarinets bar 21 p2 beat 0: C#4 read C4
+  litolff  cell/2/0/8/4     touch False gap None   cut False out 0.00 | own 0/1/1 | unboxed 0/0/0 | det [] [head] [head] | Violin II bar 21 p2 beat 0: B4 read Bb4 (never boxed)
+  litolff  cell/2/0/10/1    touch False gap 99.0   cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [] [head,other] [] | Cello & Bass bar 18 p2 beat 0.5: B2 read Bb2
+  litolff  cell/3/0/2/7     touch False gap 0.306  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [] [] [acc] | Clarinets bar 56 p3 beat 0: Ab4 read A4 (never boxed)
+  litolff  cell/3/0/3/4     touch True  gap 0.153  cut True  out 0.06 | own 0/1/1 | unboxed 0/0/0 | det [] [other] [other] | Bassoons bar 53 p3 beat 0: A3 read Ab3
+  litolff  cell/3/0/3/5     touch True  gap 0.153  cut False out 0.00 | own 0/1/1 | unboxed 0/0/0 | det [other] [] [] | Bassoons bar 54 p3 beat 0: A3 read Ab3
+  litolff  cell/3/0/3/6     touch True  gap 0.153  cut False out 0.00 | own 0/1/1 | unboxed 0/0/0 | det [] [other] [acc,other] | Bassoons bar 55 p3 beat 0: A3 read Ab3
+  litolff  cell/3/0/3/7     touch False gap 0.306  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [acc] [acc] [acc] | Bassoons bar 56 p3 beat 0: A3 read Ab3
+  litolff  cell/3/0/7/1     touch False gap 99.0   cut False out 0.00 | own 0/0/1 | unboxed 1/1/1 | det [head] [head] [head,other] | Violin I bar 50 p3 beat 0.5: B4 read Bb4 (never boxed)
+  litolff  cell/3/0/8/0     touch False gap None   cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [other] [other] [other] | Violin II bar 49 p3 beat 0: B4 read Bb4 (never boxed)
+  litolff  cell/3/0/9/3     touch False gap 99.0   cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [head,other] [head] [head] | Viola bar 52 p3 beat 0.5: Gb3 read G3 (never boxed)
+  litolff  cell/3/0/9/5     touch True  gap 0.153  cut False out 0.00 | own 1/1/1 | unboxed 0/1/1 | det [] [] [acc] | Viola bar 54 p3 beat 0: Gb3 read G3 (never boxed)
+  litolff  cell/3/0/9/7     touch False gap 0.372  cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [] [] [] | Viola bar 56 p3 beat 0: Gb3 read G3 (never boxed)
+  litolff  cell/3/1/2/12    touch False gap 0.248  cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [] [] [acc] | Bassoons bar 77 p3 beat 0: E3 read Eb3 (never boxed)
+  litolff  cell/3/1/6/12    touch False gap 0.43   cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [acc] [acc] [acc] | Viola bar 77 p3 beat 0: E4 read Eb4
+  brahms   cell/1/0/3/4     touch False gap 99.0   cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [acc] [acc] [acc] | Bassoon bar 12 p1 beat 0.5: Bb3 read B3
+  brahms   cell/1/0/10/1    touch False gap 99.0   cut False out 0.00 | own 0/0/0 | unboxed 0/0/0 | det [dot] [dot] [acc] | Violin bar 9 p1 beat 0: B3 read Bb3 (never boxed)
+  brahms   cell/1/0/12/1    touch False gap 99.0   cut False out 0.00 | own 1/1/1 | unboxed 0/0/0 | det [other] [other] [other] | Cello bar 9 p1 beat 2: B3 read Bb3
