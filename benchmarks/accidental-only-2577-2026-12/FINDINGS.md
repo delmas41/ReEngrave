@@ -25,3 +25,20 @@ from the previous bar, Cello & Bass 18, Brahms Bassoon 12 possibly a slip in his
 ## Not done
 Groups with both sides counted; a mechanism with file:line; reach; print sheets (2.559's 19 crops are on
 `origin/lane-2.559`, `out/print/2559/`).
+
+## The gap measure, finished 2026-12-17 (`origin/lane-2.577` aff5b8b84; `scripts/gap.py`, `run.py`, `sheet.py`)
+"A SIGN PRESSED AGAINST ITS HEAD" IS NOT THE LIKENESS: ordinary engraving. Sign-to-head gap, edge to edge in the
+note's own rows, staff and ledger lines removed, in staff spaces:
+| group | n | median | at 0.45 or less |
+|---|---|---|---|
+| the 16 lost or wrong-kind signs | 16 | 0.19 | 16 of 16 |
+| signs read and written right, the three pages | 124 | 0.19 | 116 of 124 |
+Litolff only: lost median 0.22 (14 of 14 at 0.45 or less); right median 0.29 (34 of 42). Slightly closer, few, ranges
+overlap. Joined ink does not separate them either: of the 12 never boxed, 1 runs into the head and 3 stand against the
+barline; of the right ones 9 of 155 run into the head and 18 of 124 stand against the barline. Caveats: 1-bit scan,
+one pixel is 0.06 of a space; a column measure, not a per-sign cut; several broken flats could not be resolved by eye
+(Violas 54, 55; Clarinets 56). Not measured: the under-a-word case on the right signs.
+Sheet of the 16, print only: `out/print/2577-accidental-only/sheet-16.png` + KEY.txt on the branch (saved, not sent;
+the key is cut short on a few staves).
+WHAT STANDS: 2.559's split -- 5 broken flats, 3 naturals under a wide head box, 2 signs under a word, 2 naturals
+refused by shape limits, 4 wrong kind (blue), 5 not a sign. No single likeness; no lane opened.
