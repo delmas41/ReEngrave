@@ -59,3 +59,23 @@ Gather wiring, controls in tools/omr/tests, the two page gathers, bar_truth comp
 ## Not this lane
 Flutes 44 (ledger ladder counts only detector ledger boxes); Bassoons 48, Oboes 49, Viola 49, Horns 48 (boxed, dropped
 later).
+
+## Micro test 2 (2026-12-16 night): the slit AND the detector's own sub-cut head candidate (`origin/lane-2.574` 5288e84bf)
+Production detector run at a 0.05 floor on every bar picture cut as the pipeline cuts them (Litolff p2 352 cells, p3
+320, Brahms p1 202; read only). A slit is kept only inside a notehead-class box at or above the floor that no record
+head box holds. (The read-head knock-out is generous here: the knocked-out head's own production box counts.)
+| variant | read hollow (Lit /132, Bra /6) | lost (Lit /15, Bra /1) | black tripped | silence: non-notes : lost heads added |
+|---|---|---|---|---|
+| no uprights, 0.05 | 104, 3 | 11, 1 | 3 | 4 : 3 |
+| uprights, 0.05 | 87, 3 | 7, 1 | 3 | 2 : 2 |
+| no uprights, 0.10 | 100, 3 | 10, 1 | 3 | 2 : 2 |
+| uprights, 0.10 | 84, 3 | 6, 1 | 3 | 0 : 1 |
+(The slit alone: 26 : 3 and 14 : 2.) Non-notes left at 0.05 with no uprights rule: a slur/staff-line wedge beside a
+stem (Litolff p2), a slit inside the Horns bar 48 chord 0.9 sp from the lost D5 (wrong place), an alto C clef's bowl
+no claim covers (Litolff p3), an accidental's white beside a black head (Brahms p1). The owner's two heads: Horns 50
+D5 survives only at 0.05; Bassoons 82 Ab3 only without the uprights rule; both together only in the 4 : 3 variant.
+Other publishers (kept at 0.05 / 0.10): Mozart p18 0 / 0, p20 0 / 0; Tchaikovsky p141 1 / 0, p143 9 / 5 (not looked at).
+READING (manager): two witnesses cut the flood about sixfold but no combination both reads the two heads the owner
+looked at and stays silent; every cut-off rests on 1-4 heads. And the reach is small: the reader adds 3 heads on his
+three pages, because most lost hollow heads already have a box and are lost later. NOT BUILT. Whether to retrain the
+detector on worn half notes instead is put to Sean.
