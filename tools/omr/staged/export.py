@@ -71,7 +71,7 @@ from . import page_arc_bind as _page_arc_bind
 # third blind spot).
 from .adjudicators import ownership as _ownership_rules
 _OWNER_NOT_READ_REASONS = _ownership_rules.OWNER_NOT_READ_REASONS
-from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT_A_REST,
+from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT_A_REST, wind_bars_keep_two_lines_enabled,
                                   wind_players_keep_their_lines_enabled)
 from .record import Q, meter_at
 
@@ -2985,7 +2985,8 @@ def _recorded_players(rec: Optional[Record], run: "StaffRun", cell_index: int) -
     None where the flag is off, the verdict is not a decided two-voice split, or it is the displaced whole rest's (2.257).
     Every OTHER lone note is not given a player by its stem: where the two divide it takes the line free at its place, where both are free it
     is the players' unison (Sean 2026-12-16: back to one line is implied unison unless "a1" / "1." is printed)."""
-    if not wind_players_keep_their_lines_enabled() or rec is None:
+    keep = wind_bars_keep_two_lines_enabled()
+    if not (wind_players_keep_their_lines_enabled() or keep) or rec is None:
         return None
     v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
     if not v or v.get("outcome") != "decided":
@@ -2993,7 +2994,16 @@ def _recorded_players(rec: Optional[Record], run: "StaffRun", cell_index: int) -
     value = v.get("value") or {}
     if int(value.get("n_voices") or 1) != 2 or value.get("rest_own_voice"):
         return None
-    return {int(g): int(k) for g, k in (value.get("players_at_a_rest") or {}).items()}
+    out: Dict[int, int] = {}
+    if keep:
+        # `OMR_WIND_BARS_KEEP_TWO_LINES` (2.572 r2 form): every note the record put in exactly one stream is that stream's player
+        streams = [set(int(g) for g in vs) for vs in (value.get("voices") or [])]
+        if len(streams) == 2:
+            for k, st in enumerate(streams):
+                for g in st - streams[1 - k]:
+                    out[g] = k
+    out.update({int(g): int(k) for g, k in (value.get("players_at_a_rest") or {}).items()})
+    return out
 
 
 #: ROADMAP 2.572: on an event of a bar whose players the record names, a lone note whose player the page does not name (no rest of the
@@ -3047,7 +3057,9 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
             elif _sp is not None:
                 _ev, _sp = _size_rest_alone_in_its_voice(rec, run, idx, _ev, _sp, in_force, collections.Counter(), divs)      # as the writer does
             if on is not None and (_sp is None or _place_voices_in_time(_sp, in_force, divs, cell.unplaced, collections.Counter(), family=family) is None):
-                if _sp is not None and _players_named_apart(rec, run, idx, _ev):
+                # `OMR_WIND_BARS_KEEP_TWO_LINES` (2.572 r2 form): every tagged bar the column split parts (two heads at one beat, 2.519,
+                # or the record's rest rule) is kept as two lines, whether or not a printed rest names each lone note's player
+                if _sp is not None and (wind_bars_keep_two_lines_enabled() or _players_named_apart(rec, run, idx, _ev)):
                     # ROADMAP 2.572: each player's line is laid out on its own and a bar whose two lines do not both add up is written as TWO
                     # lines and marked -- never folded into one (the one-line fallback below still stands where the bar adds up today)
                     stats["wind_voices_bar_kept_two_lines_not_placeable_in_time"] = (

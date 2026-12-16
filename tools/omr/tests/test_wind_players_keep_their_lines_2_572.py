@@ -154,3 +154,49 @@ class TestExportGivesALoneNoteOnlyThePlayerThePageNames(_Flag):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _Rec:
+    """The one `Q.VOICES` row the exporter reads, as the record holds it."""
+
+    def __init__(self, verdict):
+        self._v = verdict
+
+    def verdict(self, quantity, key):
+        return self._v if quantity == Q.VOICES and key == self._v["subject"] else None
+
+
+#: The REAL `Q.VOICES` row of Brahms p1 Clarinet bar 10 (cell 1/0/2/2), lane-2.572 re-adjudicated record, rest flag on.
+CLARINET_10_VOICES = {"subject": "cell/1/0/2/2", "outcome": "decided", "reason": "players_apart_at_a_rest",
+                      "value": {"n_voices": 2, "voices": [[9, 10, 13, 15, 19, 21, 24], [2, 3, 4, 9, 13]], "rests_in_every_voice": [9, 13],
+                                "rests_displaced_by_position": {"2": "lower"}, "players_at_a_rest": {"10": 0}}}
+
+
+class TestKeepTwoLinesGivesEveryNoteItsStreamsPlayer(unittest.TestCase):
+    """`OMR_WIND_BARS_KEEP_TWO_LINES` (2.572 r2 form): every note the record put in one stream is that stream's player -- the G4s
+    (glyphs 3, 4) go to the lower line though no rest of the upper player is printed at their beats. Without it only the Bb4 (glyph 10,
+    over the printed rest) is named. Fails when the r2 form's mapping is taken out."""
+
+    def setUp(self):
+        self._old = {k: os.environ.get(k) for k in (FLAG, rhythm.WIND_BARS_KEEP_TWO_LINES_ENV)}
+
+    def tearDown(self):
+        for k, v in self._old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def _players(self, keep):
+        os.environ[FLAG] = "1"
+        os.environ[rhythm.WIND_BARS_KEEP_TWO_LINES_ENV] = "1" if keep else "0"
+        import types
+        run = types.SimpleNamespace(page=1, system=0, staff=2)
+        return E._recorded_players(_Rec(CLARINET_10_VOICES), run, 2)
+
+    def test_on_every_lone_note_has_its_streams_player(self):
+        p = self._players(True)
+        self.assertEqual((p[10], p[3], p[4]), (0, 1, 1))
+
+    def test_off_only_the_note_at_the_printed_rest_is_named(self):
+        self.assertEqual(self._players(False), {10: 0})

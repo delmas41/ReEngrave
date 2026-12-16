@@ -1,0 +1,16 @@
+ROADMAP 2.572 -- one print sheet, SAVED NOT SENT. brahms_p1_flute_bar9.png: Brahms p1 (imslp317803), system 1, Flute staff,
+bars 8-9, print only (clef, key and the 6/8 in view), nothing drawn. The question is about bar 9 (after the double bar).
+
+His bar truth for Flute bar 9:  upper  G5/8  Ab6/4~  Ab6/8  B5/4~     lower  B4/8  r/8  r/8  r/4  r/8
+
+What the file writes, voice by voice (6/8, an eighth = 1):
+  both flags OFF, and the rest flag alone (identical): ONE line, folded --
+      B4+G5 (eighth chord), r/8, Ab6/4~, r/8, r/4, Ab6/4, B5/4~, r/8          bar marked red (bracket), does not add up (6 quarters for 3)
+  OMR_WIND_BARS_KEEP_TWO_LINES on: TWO lines --
+      voice 1: G5/8, Ab6/4~, Ab6/4, B5/4~                                    (Ab6 at beat 1.5 written a quarter: printed an eighth)
+      voice 2: B4/8, r/8, r/8, r/4, r/8                                      (exactly his lower line)
+      bar marked red (bracket), does not add up (voice 1 holds 3.5 quarters for 3)
+
+The one loss: in voice 1 the B5 starts at beat 2.5, half a beat late, because the second Ab6 is read a quarter (an upstream value
+reading, not this rule). The question for Sean: is this bar, two lines with the upper one marked and B5 late, better to clean up
+than the folded single line?

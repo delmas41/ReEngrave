@@ -10470,6 +10470,18 @@ WIND_PLAYERS_KEEP_THEIR_LINES_ENV = "OMR_WIND_PLAYERS_KEEP_THEIR_LINES"
 PLAYERS_APART_AT_A_REST = "players_apart_at_a_rest"
 
 
+WIND_BARS_KEEP_TWO_LINES_ENV = "OMR_WIND_BARS_KEEP_TWO_LINES"
+
+
+def wind_bars_keep_two_lines_enabled() -> bool:
+    """ROADMAP 2.572 r2 form, `OMR_WIND_BARS_KEEP_TWO_LINES`, default OFF (only 1/true/yes/on enables); read in STAGED EXPORT only. A wind
+    or brass bar ADJUDICATE decided is two players (`Q.VOICES` two voices) whose lines cannot be placed in time is written as TWO marked lines,
+    never folded -- each note in the stream the record put it in (its stem's player), whether or not a printed rest names it. Built so its
+    one known loss (Brahms p1 Flute 9) can be put to Sean; the unison ruling of 2026-12-16 is what it may overrule."""
+    import os
+    return os.environ.get(WIND_BARS_KEEP_TWO_LINES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def wind_players_keep_their_lines_enabled() -> bool:
     """ROADMAP 2.572, `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, default OFF (only 1/true/yes/on enables). The one reader of the flag (ADJUDICATE
     `adjudicate_voices` and EXPORT both call it).
