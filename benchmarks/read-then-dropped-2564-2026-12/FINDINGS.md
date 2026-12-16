@@ -130,3 +130,11 @@ line over 145, value undecided 99 bars (121 notes: stroke at the stem tip maybe 
 28, a dot beside a note no head took 21, stem joined by box with no stroke 7, rest box taller than one rest 7),
 two voices one not filling 110, voices abstain not filling 102, every box refused 18, wind chord two values 13,
 nothing boxed 23.
+
+PRINT LOOK AT BRAHMS'S TWO LARGEST NO-TWIN RULES (the agent's look, wide crops with the written boxes drawn; seed
+1216; `origin/brahms-funnel-1216` 0f85628ca, 36 crops and KEY.txt): `claimed_by:barline` heads 24 of 24 are BARLINE
+INK ONLY -- a sliver about a third of a space wide on the barline stroke, all from the detector at low confidence
+(median 0.35), spread over every page (6 to 209 a page); no real notehead lost. Rest `clipped_by_crop` with no
+twin: 0 of 12 are lost rests (stem or flag pieces 4, written noteheads carrying a rest class 4, staccato wedges 2,
+a whole rest that IS written 1, a blob 1); the funnel's "no twin" test overstates for this rule. Not looked at:
+`claimed_by:rest` 322, `too_narrow` 230, bracket 222, barline on rests 212, page claim 366.
