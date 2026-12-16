@@ -1,0 +1,76 @@
+groups (bars): [('B one line, over the bar', 145), ('D two voices decided, a voice does not fill', 110), ('E voices abstain and the one line does not fill', 102), ('C value undecided', 99), ('A one line, short of the bar', 75), ('H no box in the bar and no whole rest found', 23), ('F every box in the bar refused, no whole rest found', 18), ('G wind chord on one stem with two values', 13)]
+bars with a decided grouping: 6685
+  adds_up               5730   by staff kind: {'wind_two_players': 2924, 'wind_one_player': 323, 'timpani': 282, 'strings': 2201}
+  sum_open               330   by staff kind: {'strings': 129, 'wind_two_players': 156, 'timpani': 26, 'wind_one_player': 19}
+  voices_abstain_one_line_fills   160   by staff kind: {'timpani': 9, 'strings': 80, 'wind_one_player': 14, 'wind_two_players': 57}
+  empty_whole_rest_by_search   111   by staff kind: {'timpani': 7, 'wind_two_players': 71, 'strings': 26, 'wind_one_player': 7}
+  voices_abstain         102   by staff kind: {'wind_two_players': 57, 'strings': 39, 'wind_one_player': 6}
+  value_undecided         99   by staff kind: {'wind_one_player': 3, 'strings': 52, 'wind_two_players': 42, 'timpani': 2}
+  whole_rest_by_search    74   by staff kind: {'wind_two_players': 51, 'timpani': 9, 'wind_one_player': 4, 'strings': 10}
+  value_guessed           25   by staff kind: {'timpani': 1, 'strings': 21, 'wind_two_players': 3}
+  empty_nothing_found     23   by staff kind: {'wind_two_players': 13, 'timpani': 2, 'strings': 7, 'wind_one_player': 1}
+  nothing_live            18   by staff kind: {'wind_two_players': 4, 'wind_one_player': 2, 'strings': 10, 'timpani': 2}
+  chord_values_differ     13   by staff kind: {'wind_two_players': 13}
+undecided notes/rests: 121 in 99 bars
+  B1 a stroke at the stem tip that may or may not be a beam                   notes   35  bars(first)   26  {'wind_two_players': 11, 'strings': 24}
+  F1 the flag readers disagree / flag ink unread                              notes   28  bars(first)   23  {'wind_two_players': 19, 'strings': 9}
+  D1 a dot beside the note that no head took                                  notes   21  bars(first)   20  {'wind_two_players': 9, 'strings': 11, 'wind_one_player': 1}
+  S2 a stem joined by box, but no stem stroke found in the ink                notes    7  bars(first)    7  {'strings': 4, 'timpani': 1, 'wind_two_players': 2}
+  R3 a rest box taller than one rest                                          notes    7  bars(first)    6  {'strings': 6, 'wind_two_players': 1}
+  S1 no stem joined to the head (head_stem abstains)                          notes    6  bars(first)    3  {'strings': 5, 'wind_two_players': 1}
+  H2 black or open head not told (fill readers disagree / whole-note box on a stem) notes    4  bars(first)    3  {'wind_two_players': 2, 'strings': 2}
+  S1 no stem joined to the head (head_stem two stems)                         notes    3  bars(first)    1  {'wind_two_players': 3}
+  R4 a rest unreadable                                                        notes    3  bars(first)    3  {'wind_two_players': 2, 'timpani': 1}
+  Z other: taller_than_one_head                                               notes    3  bars(first)    3  {'wind_two_players': 3}
+  H1 a box wider than one head (two heads or a head and a mark)               notes    2  bars(first)    2  {'wind_one_player': 1, 'wind_two_players': 1}
+  R2 a rest whose height says another class                                   notes    1  bars(first)    1  {'wind_one_player': 1}
+  R1 a rest box where no rest of its class hangs                              notes    1  bars(first)    1  {'wind_two_players': 1}
+sum_open by kind / side / voice rule:
+     78 ('wind_two_players', 'over', 'one_voice')
+     53 ('wind_two_players', 'short', 'two_voices_same_beat')
+     53 ('strings', 'over', 'one_voice')
+     46 ('strings', 'short', 'one_voice')
+     26 ('strings', 'short', 'two_voices_same_beat')
+     21 ('wind_two_players', 'short', 'one_voice')
+     19 ('timpani', 'short', 'two_voices_same_beat')
+      7 ('wind_one_player', 'short', 'two_voices_same_beat')
+      6 ('wind_one_player', 'over', 'one_voice')
+      6 ('wind_one_player', 'short', 'one_voice')
+      5 ('timpani', 'over', 'one_voice')
+      3 ('strings', 'over', 'one_voice_sums')
+      2 ('wind_two_players', 'over', 'two_voices_same_beat')
+      2 ('wind_two_players', 'short', 'two_voices_separated_and_full')
+      2 ('timpani', 'short', 'one_voice')
+      1 ('strings', 'short', 'two_voices_separated_and_full')
+voices_abstain by kind / reason: {('wind_two_players', 'no_voice_convention_fits', True, 3.0): 6, ('strings', 'no_voice_convention_fits', False, 0.25): 4, ('strings', 'no_voice_convention_fits', True, 2.0): 1, ('wind_two_players', 'no_voice_convention_fits', True, 2.5): 1, ('wind_two_players', 'no_voice_convention_fits', True, 1.0): 3, ('wind_two_players', 'no_voice_convention_fits', False, 0.5): 3, ('strings', 'no_voice_convention_fits', False, 0.5): 4, ('strings', 'no_voice_convention_fits', True, 0.5): 5, ('strings', 'no_voice_convention_fits', False, -0.5): 4, ('strings', 'no_voice_convention_fits', False, 1.5): 3, ('wind_two_players', 'no_voice_convention_fits', False, 2.0): 11, ('wind_two_players', 'no_voice_convention_fits', True, 2.0): 4, ('strings', 'no_voice_convention_fits', True, 1.5): 1, ('wind_two_players', 'no_voice_convention_fits', True, 0.5): 2, ('wind_two_players', 'no_voice_convention_fits', False, 1.0): 9, ('wind_two_players', 'no_voice_convention_fits', False, 3.0): 7, ('strings', 'no_voice_convention_fits', True, 1.0): 4, ('wind_two_players', 'no_voice_convention_fits', True, -0.75): 1, ('wind_two_players', 'no_voice_convention_fits', True, 1.5): 4, ('wind_two_players', 'no_voice_convention_fits', True, -0.5): 1, ('wind_one_player', 'no_voice_convention_fits', False, -0.75): 5, ('strings', 'no_voice_convention_fits', False, -0.75): 4, ('strings', 'no_voice_convention_fits', True, -0.75): 4, ('strings', 'no_voice_convention_fits', True, -0.25): 1, ('strings', 'no_voice_convention_fits', True, -0.5): 1, ('wind_one_player', 'no_voice_convention_fits', True, -0.25): 1, ('wind_two_players', 'no_voice_convention_fits', False, 1.5): 2, ('wind_two_players', 'no_voice_convention_fits', False, 2.5): 1, ('wind_two_players', 'no_voice_convention_fits', False, 5.0): 1, ('wind_two_players', 'no_voice_convention_fits', False, -0.5): 1, ('strings', 'no_voice_convention_fits', False, -0.25): 1, ('strings', 'no_voice_convention_fits', False, 3.0): 1, ('strings', 'no_voice_convention_fits', True, 3.0): 1}
+  19 ('A', 'BACK:back gap >3sp, short [0.5]')
+   1 ('A', 'BACK:back gap >3sp, short [0.75]')
+   3 ('A', 'BACK:back gap >3sp, short [1.0]')
+   1 ('A', 'BACK:back gap >3sp, short [2.0]')
+  32 ('A', 'GAP:front gap >2sp')
+   2 ('A', 'GAPR:claimed_by:page_claim')
+   4 ('B', 'BAR:a live box at the barline')
+   4 ('B', 'BAR:a live box at the closing barline')
+   1 ('D', 'BACK:back gap >3sp, short [0.5, 1.5]')
+   1 ('D', 'BACK:back gap >3sp, short [0.5, 3.0]')
+   1 ('D', 'BACK:back gap >3sp, short [0.5]')
+   1 ('D', 'BACK:back gap >3sp, short [1.0, 1.5]')
+   3 ('D', 'BACK:back gap >3sp, short [1.0]')
+  11 ('D', 'BACK:back gap >3sp, short [1.5]')
+   2 ('D', 'BACK:back gap >3sp, short [2.0]')
+   4 ('D', 'BACK:back gap >3sp, short [2.5]')
+   8 ('D', 'BACK:back gap >3sp, short [3.0]')
+  24 ('D', 'D:a voice holds only boxes the bar does not own')
+  58 ('D', 'D:as one line the bar adds up')
+  50 ('D', 'GAP:front gap >2sp')
+   2 ('D', 'GAPR:claimed_by:page_claim')
+   4 ('E', 'BACK:back gap >3sp, short [0.5]')
+   8 ('E', 'BACK:back gap >3sp, short [0.75]')
+   1 ('E', 'BAR:a live box at the barline')
+   7 ('E', 'GAP:front gap >2sp')
+   1 ('E', 'GAPR:claimed_by:page_claim')
+  15 ('E', 'TWO:one line holds two full bars')
+   1 ('G', 'DUP:one head boxed twice, the copies read 1.0 and 0.5')
+   1 ('G', 'DUP:one head boxed twice, the copies read 6.0 and 3.0')
+   2 ('G', 'GAP:front gap >2sp')
+ALLDONE Wed Dec 16 10:36:23 MST 2026

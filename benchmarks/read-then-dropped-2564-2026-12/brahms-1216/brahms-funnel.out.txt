@@ -1,0 +1,254 @@
+{
+ "funnel": {
+  "all": {
+   "drawn": 33986,
+   "after step 2": 29414,
+   "after step 3": 26084,
+   "after step 4": 23597,
+   "after step 5": 23463,
+   "after step 6": 23347,
+   "after step 7": 23347,
+   "written plain": 21010,
+   "written blue": 1156,
+   "inside a red bar": 1181,
+   "by kind": {
+    "head": 24468,
+    "rest": 8877,
+    "rest ink": 469,
+    "bar rest": 172
+   },
+   "drawn by source": {
+    "detector": 32365,
+    "chord_head_ring": 15,
+    "stem_end_head": 155,
+    "dyad_head_rescue": 52,
+    "yolo_rescue_lowconf": 18,
+    "detector_view": 740,
+    "unboxed_rest_reader": 469,
+    "empty_bar_search": 172
+   }
+  },
+  "brass": {
+   "drawn": 5320,
+   "after step 2": 4607,
+   "after step 3": 4066,
+   "after step 4": 3596,
+   "after step 5": 3580,
+   "after step 6": 3563,
+   "after step 7": 3563,
+   "written plain": 3298,
+   "written blue": 123,
+   "inside a red bar": 142,
+   "by kind": {
+    "head": 3271,
+    "rest": 1948,
+    "rest ink": 56,
+    "bar rest": 45
+   },
+   "drawn by source": {
+    "detector": 5067,
+    "stem_end_head": 31,
+    "dyad_head_rescue": 13,
+    "yolo_rescue_lowconf": 1,
+    "detector_view": 107,
+    "unboxed_rest_reader": 56,
+    "empty_bar_search": 45
+   }
+  },
+  "strings": {
+   "drawn": 13962,
+   "after step 2": 11912,
+   "after step 3": 10812,
+   "after step 4": 9873,
+   "after step 5": 9805,
+   "after step 6": 9771,
+   "after step 7": 9771,
+   "written plain": 8710,
+   "written blue": 528,
+   "inside a red bar": 533,
+   "by kind": {
+    "head": 10668,
+    "rest": 3032,
+    "rest ink": 226,
+    "bar rest": 36
+   },
+   "drawn by source": {
+    "detector": 13336,
+    "stem_end_head": 40,
+    "dyad_head_rescue": 12,
+    "chord_head_ring": 11,
+    "yolo_rescue_lowconf": 12,
+    "detector_view": 289,
+    "unboxed_rest_reader": 226,
+    "empty_bar_search": 36
+   }
+  },
+  "timpani": {
+   "drawn": 1475,
+   "after step 2": 1312,
+   "after step 3": 904,
+   "after step 4": 792,
+   "after step 5": 790,
+   "after step 6": 789,
+   "after step 7": 789,
+   "written plain": 743,
+   "written blue": 31,
+   "inside a red bar": 15,
+   "by kind": {
+    "head": 922,
+    "rest": 530,
+    "rest ink": 9,
+    "bar rest": 14
+   },
+   "drawn by source": {
+    "detector": 1419,
+    "stem_end_head": 8,
+    "detector_view": 25,
+    "unboxed_rest_reader": 9,
+    "empty_bar_search": 14
+   }
+  },
+  "unnamed": {
+   "drawn": 211,
+   "after step 2": 197,
+   "after step 3": 164,
+   "after step 4": 136,
+   "after step 5": 136,
+   "after step 6": 134,
+   "after step 7": 134,
+   "written plain": 120,
+   "written blue": 2,
+   "inside a red bar": 12,
+   "by kind": {
+    "head": 132,
+    "rest": 77,
+    "rest ink": 1,
+    "bar rest": 1
+   },
+   "drawn by source": {
+    "detector": 198,
+    "stem_end_head": 9,
+    "detector_view": 2,
+    "unboxed_rest_reader": 1,
+    "empty_bar_search": 1
+   }
+  },
+  "wind": {
+   "drawn": 13018,
+   "after step 2": 11386,
+   "after step 3": 10138,
+   "after step 4": 9200,
+   "after step 5": 9152,
+   "after step 6": 9090,
+   "after step 7": 9090,
+   "written plain": 8139,
+   "written blue": 472,
+   "inside a red bar": 479,
+   "by kind": {
+    "head": 9475,
+    "rest": 3290,
+    "rest ink": 177,
+    "bar rest": 76
+   },
+   "drawn by source": {
+    "detector": 12345,
+    "chord_head_ring": 4,
+    "stem_end_head": 67,
+    "dyad_head_rescue": 27,
+    "yolo_rescue_lowconf": 5,
+    "detector_view": 317,
+    "unboxed_rest_reader": 177,
+    "empty_bar_search": 76
+   }
+  }
+ }
+}
+rules: [('owned_by_another_staff', 3097), ('not_a_notehead:claimed_by:barline', 2468), ('not_a_rest:rest_is_a_duplicate_box', 785), ('not_a_notehead:clipped_fragment', 496), ('not_a_rest:rest_clipped_by_crop', 406), ('not_a_notehead:claimed_by:page_claim', 366), ('not_a_notehead:claimed_by:rest', 324), ('not_a_notehead:too_narrow', 240), ('not_a_notehead:claimed_by:bracket', 222), ('not_a_rest:claimed_by:barline', 212), ('unboxed_ink:shape_cannot_tell', 181), ('not_a_rest:rest_outside_its_staff', 179), ('not_a_notehead:claimed_by:dot', 152), ('unboxed_ink:claimed_by_another_class', 142), ('not_a_rest:rest_stroke_into_a_head', 120), ('mark_group_duplicate', 108), ('not_a_rest:claimed_by:page_claim', 102), ('duration_narrowed', 101), ('not_a_notehead:claimed_by:clef', 99), ('not_a_notehead:claimed_by:leading_column', 90), ('not_a_notehead:notehead_is_a_duplicate_box', 89), ('not_a_notehead:tremolo_slash_crosses_stem', 77), ('not_a_notehead:claimed_by:word', 60), ('not_a_notehead:claimed_by:accidental', 55), ('not_a_rest:rest_has_a_stem', 43)]
+{
+ "another box over it": {
+  "with": [
+   0.44,
+   17999
+  ],
+  "without": [
+   0.172,
+   15815
+  ]
+ },
+ "dropped: overlapping box kind": {
+  "none": 2714,
+  "noteheadBlackInSpace": 2507,
+  "noteheadBlackOnLine": 1810,
+  "tie": 764,
+  "rest8th": 715,
+  "restWhole": 357,
+  "beam": 279,
+  "restQuarter": 224,
+  "augmentationDot": 200,
+  "slur": 138,
+  "noteheadHalfOnLine": 131,
+  "noteheadHalfInSpace": 96,
+  "flag8thDown": 89,
+  "ledgerLine": 71,
+  "dynamicF": 67
+ },
+ "dropped: overlapping head/rest box written?": {
+  "True": 4609,
+  "None": 1961,
+  "False": 1347
+ },
+ "within 1 space of a barline": {
+  "with": [
+   0.919,
+   3624
+  ],
+  "without": [
+   0.242,
+   30190
+  ]
+ },
+ "within 0.3 space of a barline (or past it)": {
+  "with": [
+   0.989,
+   2994
+  ],
+  "without": [
+   0.249,
+   30820
+  ]
+ },
+ "in a bar that is short": {
+  "with": [
+   0.393,
+   614
+  ],
+  "without": [
+   0.313,
+   33200
+  ]
+ },
+ "in a bar that is over": {
+  "with": [
+   0.356,
+   1252
+  ],
+  "without": [
+   0.313,
+   32562
+  ]
+ },
+ "in a bar that is adds up": {
+  "with": [
+   0.311,
+   31944
+  ],
+  "without": [
+   0.368,
+   1870
+  ]
+ },
+ "dropped with a written box of its own family on the same ink (>=50% of the smaller box)": 4636,
+ "dropped with no written twin": 6003
+}
+{'bars': 6685, 'short': 106, 'over': 154, 'short bars with a neighbour over by the same amount': 1, 'chance (500 shuffles of the bar sums across the movement) mean': 0.9, 'chance max': 5, 'p_at_least_observed': 0.56}
+ALLDONE Wed Dec 16 10:27:33 MST 2026

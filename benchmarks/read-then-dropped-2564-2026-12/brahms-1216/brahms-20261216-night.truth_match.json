@@ -1,0 +1,147 @@
+{
+ "per_page": {
+  "1": {
+   "counts": {
+    "truth missing head": 25,
+    "truth missing, a dropped box of its family in the bar head": 19,
+    "truth missing, nothing dropped in the bar (never drawn or lost elsewhere) head": 6,
+    "dropped (no written box on it), bar has no unread of its family (truth: not a loss) head": 306,
+    "truth missing rest": 14,
+    "truth missing, a dropped box of its family in the bar rest": 8,
+    "truth missing, nothing dropped in the bar (never drawn or lost elsewhere) rest": 6,
+    "dropped (no written box on it), bar has no unread of its family (truth: not a loss) rest": 96
+   },
+   "rules": {
+    "not_a_notehead:claimed_by:barline": {
+     "in a bar missing nothing": 191,
+     "in a bar missing a mark": 18
+    },
+    "not_a_notehead:too_narrow": {
+     "in a bar missing a mark": 1,
+     "in a bar missing nothing": 9
+    },
+    "not_a_notehead:on_a_read_meter": {
+     "in a bar missing a mark": 2,
+     "in a bar missing nothing": 4
+    },
+    "not_a_notehead:claimed_by:accidental": {
+     "in a bar missing a mark": 2,
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:claimed_by:bracket": {
+     "in a bar missing a mark": 2
+    },
+    "chord_value_undecided": {
+     "in a bar missing nothing": 2
+    },
+    "not_a_notehead:claimed_by:key_signature": {
+     "in a bar missing nothing": 20
+    },
+    "unboxed_ink:shape_cannot_tell": {
+     "in a bar missing nothing": 16,
+     "in a bar missing a mark": 1
+    },
+    "not_a_notehead:claimed_by:dynamic": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:claimed_by:meter": {
+     "in a bar missing nothing": 27,
+     "in a bar missing a mark": 7
+    },
+    "not_a_rest:claimed_by:page_claim": {
+     "in a bar missing nothing": 11,
+     "in a bar missing a mark": 1
+    },
+    "duration_narrowed": {
+     "in a bar missing a mark": 9
+    },
+    "not_a_rest:rest_clipped_by_crop": {
+     "in a bar missing a mark": 5,
+     "in a bar missing nothing": 21
+    },
+    "not_a_rest:claimed_by:barline": {
+     "in a bar missing nothing": 17
+    },
+    "not_a_rest:rest_stroke_into_a_head": {
+     "in a bar missing a mark": 5,
+     "in a bar missing nothing": 7
+    },
+    "unboxed_ink:in_the_header": {
+     "in a bar missing a mark": 2
+    },
+    "not_a_rest:rest_outside_its_staff": {
+     "in a bar missing nothing": 3,
+     "in a bar missing a mark": 1
+    },
+    "not_a_notehead:clipped_fragment": {
+     "in a bar missing a mark": 1,
+     "in a bar missing nothing": 2
+    },
+    "not_a_notehead:claimed_by:clef": {
+     "in a bar missing nothing": 2
+    },
+    "not_a_notehead:claimed_by:page_claim": {
+     "in a bar missing nothing": 5,
+     "in a bar missing a mark": 3
+    },
+    "unboxed_ink:claimed_by_another_class": {
+     "in a bar missing nothing": 4
+    },
+    "not_a_rest:rest_is_a_duplicate_box": {
+     "in a bar missing nothing": 5,
+     "in a bar missing a mark": 2
+    },
+    "not_a_notehead:is_a_beam_piece": {
+     "in a bar missing nothing": 2
+    },
+    "owned_by_another_staff": {
+     "in a bar missing nothing": 3
+    },
+    "relocation_not_a_head_by_ink": {
+     "in a bar missing nothing": 2
+    },
+    "not_a_notehead:taller_than_a_filled_head": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:notehead_is_a_duplicate_box": {
+     "in a bar missing nothing": 1,
+     "in a bar missing a mark": 1
+    },
+    "unboxed_ink:thin_stroke_not_a_rest": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:claimed_by:word": {
+     "in a bar missing nothing": 2
+    },
+    "relocation_on_another_mark": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:belongs_to_a_nearer_staff": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_rest:rest_is_an_accidentals_ink": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:claimed_by:beam": {
+     "in a bar missing nothing": 1
+    },
+    "not_a_notehead:stem_end_ink_unladdered": {
+     "in a bar missing nothing": 1
+    },
+    "unread:taller_than_one_rest": {
+     "in a bar missing nothing": 1
+    }
+   }
+  }
+ },
+ "total": {
+  "truth missing head": 25,
+  "truth missing, a dropped box of its family in the bar head": 19,
+  "truth missing, nothing dropped in the bar (never drawn or lost elsewhere) head": 6,
+  "dropped (no written box on it), bar has no unread of its family (truth: not a loss) head": 306,
+  "truth missing rest": 14,
+  "truth missing, a dropped box of its family in the bar rest": 8,
+  "truth missing, nothing dropped in the bar (never drawn or lost elsewhere) rest": 6,
+  "dropped (no written box on it), bar has no unread of its family (truth: not a loss) rest": 96
+ }
+}

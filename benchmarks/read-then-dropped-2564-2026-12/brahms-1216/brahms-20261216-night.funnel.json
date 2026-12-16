@@ -1,0 +1,1066 @@
+{
+ "record": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/brahms1-breitkopf-mvt1-whole-20261216-night.record.json",
+ "pages": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "rest_ink_same_as_a_box": 6701,
+ "bar_rest_same_as_a_rest_box": 1544,
+ "funnel": {
+  "all": {
+   "drawn": 33986,
+   "after step 2": 29414,
+   "after step 3": 26084,
+   "after step 4": 23597,
+   "after step 5": 23463,
+   "after step 6": 23347,
+   "after step 7": 23347,
+   "written plain": 21010,
+   "written blue": 1156,
+   "inside a red bar": 1181,
+   "by kind": {
+    "head": 24468,
+    "rest": 8877,
+    "rest ink": 469,
+    "bar rest": 172
+   },
+   "drawn by source": {
+    "detector": 32365,
+    "chord_head_ring": 15,
+    "stem_end_head": 155,
+    "dyad_head_rescue": 52,
+    "yolo_rescue_lowconf": 18,
+    "detector_view": 740,
+    "unboxed_rest_reader": 469,
+    "empty_bar_search": 172
+   }
+  },
+  "brass": {
+   "drawn": 5320,
+   "after step 2": 4607,
+   "after step 3": 4066,
+   "after step 4": 3596,
+   "after step 5": 3580,
+   "after step 6": 3563,
+   "after step 7": 3563,
+   "written plain": 3298,
+   "written blue": 123,
+   "inside a red bar": 142,
+   "by kind": {
+    "head": 3271,
+    "rest": 1948,
+    "rest ink": 56,
+    "bar rest": 45
+   },
+   "drawn by source": {
+    "detector": 5067,
+    "stem_end_head": 31,
+    "dyad_head_rescue": 13,
+    "yolo_rescue_lowconf": 1,
+    "detector_view": 107,
+    "unboxed_rest_reader": 56,
+    "empty_bar_search": 45
+   }
+  },
+  "strings": {
+   "drawn": 13962,
+   "after step 2": 11912,
+   "after step 3": 10812,
+   "after step 4": 9873,
+   "after step 5": 9805,
+   "after step 6": 9771,
+   "after step 7": 9771,
+   "written plain": 8710,
+   "written blue": 528,
+   "inside a red bar": 533,
+   "by kind": {
+    "head": 10668,
+    "rest": 3032,
+    "rest ink": 226,
+    "bar rest": 36
+   },
+   "drawn by source": {
+    "detector": 13336,
+    "stem_end_head": 40,
+    "dyad_head_rescue": 12,
+    "chord_head_ring": 11,
+    "yolo_rescue_lowconf": 12,
+    "detector_view": 289,
+    "unboxed_rest_reader": 226,
+    "empty_bar_search": 36
+   }
+  },
+  "timpani": {
+   "drawn": 1475,
+   "after step 2": 1312,
+   "after step 3": 904,
+   "after step 4": 792,
+   "after step 5": 790,
+   "after step 6": 789,
+   "after step 7": 789,
+   "written plain": 743,
+   "written blue": 31,
+   "inside a red bar": 15,
+   "by kind": {
+    "head": 922,
+    "rest": 530,
+    "rest ink": 9,
+    "bar rest": 14
+   },
+   "drawn by source": {
+    "detector": 1419,
+    "stem_end_head": 8,
+    "detector_view": 25,
+    "unboxed_rest_reader": 9,
+    "empty_bar_search": 14
+   }
+  },
+  "unnamed": {
+   "drawn": 211,
+   "after step 2": 197,
+   "after step 3": 164,
+   "after step 4": 136,
+   "after step 5": 136,
+   "after step 6": 134,
+   "after step 7": 134,
+   "written plain": 120,
+   "written blue": 2,
+   "inside a red bar": 12,
+   "by kind": {
+    "head": 132,
+    "rest": 77,
+    "rest ink": 1,
+    "bar rest": 1
+   },
+   "drawn by source": {
+    "detector": 198,
+    "stem_end_head": 9,
+    "detector_view": 2,
+    "unboxed_rest_reader": 1,
+    "empty_bar_search": 1
+   }
+  },
+  "wind": {
+   "drawn": 13018,
+   "after step 2": 11386,
+   "after step 3": 10138,
+   "after step 4": 9200,
+   "after step 5": 9152,
+   "after step 6": 9090,
+   "after step 7": 9090,
+   "written plain": 8139,
+   "written blue": 472,
+   "inside a red bar": 479,
+   "by kind": {
+    "head": 9475,
+    "rest": 3290,
+    "rest ink": 177,
+    "bar rest": 76
+   },
+   "drawn by source": {
+    "detector": 12345,
+    "chord_head_ring": 4,
+    "stem_end_head": 67,
+    "dyad_head_rescue": 27,
+    "yolo_rescue_lowconf": 5,
+    "detector_view": 317,
+    "unboxed_rest_reader": 177,
+    "empty_bar_search": 76
+   }
+  }
+ },
+ "left_at_step": {
+  "2 kept by the page claims": {
+   "not_a_notehead:claimed_by:barline": 2468,
+   "not_a_notehead:claimed_by:page_claim": 366,
+   "not_a_notehead:claimed_by:rest": 324,
+   "not_a_notehead:claimed_by:bracket": 222,
+   "not_a_rest:claimed_by:barline": 212,
+   "not_a_notehead:claimed_by:dot": 152,
+   "unboxed_ink:claimed_by_another_class": 142,
+   "not_a_rest:claimed_by:page_claim": 102,
+   "not_a_notehead:claimed_by:clef": 99,
+   "not_a_notehead:claimed_by:leading_column": 90,
+   "not_a_notehead:tremolo_slash_crosses_stem": 77,
+   "not_a_notehead:claimed_by:word": 60,
+   "not_a_notehead:claimed_by:accidental": 55,
+   "not_a_rest:rest_has_a_stem": 43,
+   "not_a_notehead:claimed_by:meter": 39,
+   "not_a_notehead:claimed_by:key_signature": 34,
+   "not_a_notehead:on_a_dynamic_letter": 19,
+   "not_a_rest:rest_is_an_accidentals_ink": 15,
+   "not_a_notehead:is_an_arc_tail": 14,
+   "not_a_notehead:is_a_beam_piece": 11,
+   "not_a_notehead:claimed_by:articulation": 8,
+   "not_a_notehead:claimed_by:dynamic": 6,
+   "not_a_notehead:claimed_by:whole_rest": 6,
+   "not_a_notehead:claimed_by:beam": 4,
+   "not_a_notehead:is_a_rest_shape": 2,
+   "not_a_rest:claimed_by:key_signature": 1,
+   "not_a_rest:claimed_by:bracket": 1
+  },
+  "3 owned by a staff": {
+   "owned_by_another_staff": 3097,
+   "not_a_rest:rest_outside_its_staff": 179,
+   "not_a_notehead:belongs_to_a_nearer_staff": 17,
+   "relocation_not_a_head_by_ink": 14,
+   "relocation_on_another_mark": 13,
+   "relocation_inside_owner_view": 8,
+   "owner_not_read": 1,
+   "cell_past_the_last_bar": 1
+  },
+  "4 decided a note or rest": {
+   "not_a_rest:rest_is_a_duplicate_box": 785,
+   "not_a_notehead:clipped_fragment": 496,
+   "not_a_rest:rest_clipped_by_crop": 406,
+   "not_a_notehead:too_narrow": 240,
+   "unboxed_ink:shape_cannot_tell": 181,
+   "not_a_rest:rest_stroke_into_a_head": 120,
+   "not_a_notehead:notehead_is_a_duplicate_box": 89,
+   "not_a_notehead:stacked_head_duplicate": 32,
+   "unboxed_ink:stem_stroke_not_a_rest": 29,
+   "not_a_notehead:stem_end_ink_unladdered": 16,
+   "not_a_notehead:head_cut_piece": 14,
+   "unboxed_ink:thin_stroke_not_a_rest": 12,
+   "unboxed_ink:in_the_header": 11,
+   "not_a_notehead:on_a_read_meter": 10,
+   "not_a_notehead:taller_than_a_filled_head": 7,
+   "not_a_notehead:is_a_rest_twin": 7,
+   "unread:taller_than_one_rest": 7,
+   "not_a_notehead:stem_end_ink_claimed": 6,
+   "not_a_notehead:is_a_dot": 4,
+   "not_a_notehead:stem_end_ink_disagrees": 3,
+   "unread:taller_than_one_head": 3,
+   "ink_not_head_shaped": 2,
+   "not_a_notehead:on_a_barline": 2,
+   "unread:wide_box_unread": 2,
+   "not_a_rest:rest_is_arc_ink": 2,
+   "not_a_rest:rest_overlaps_a_notehead": 1
+  },
+  "5 given a pitch and a value": {
+   "duration_narrowed": 101,
+   "chord_value_undecided": 25,
+   "rest_duration_abstained": 4,
+   "relocation_value_disagrees_with_its_chord": 2,
+   "duration_abstained": 1,
+   "rest_duration_narrowed": 1
+  },
+  "6 placed in a voice and a written bar": {
+   "mark_group_duplicate": 108,
+   "bar_rest_not_placed": 8
+  }
+ },
+ "rules": [
+  {
+   "fate": "owned_by_another_staff",
+   "n": 3097,
+   "step": "3 owned by a staff",
+   "words": "a head of the staff above or below seen again in this staff's crop",
+   "no_written_twin": 36,
+   "by_kind": {
+    "head": 3097
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:barline",
+   "n": 2468,
+   "step": "2 kept by the page claims",
+   "words": "ink of a barline",
+   "no_written_twin": 2468,
+   "by_kind": {
+    "head": 2468
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_is_a_duplicate_box",
+   "n": 785,
+   "step": "4 decided a note or rest",
+   "words": "a second box on one rest",
+   "no_written_twin": 73,
+   "by_kind": {
+    "rest": 785
+   }
+  },
+  {
+   "fate": "not_a_notehead:clipped_fragment",
+   "n": 496,
+   "step": "4 decided a note or rest",
+   "words": "a piece of a head cut by the crop edge",
+   "no_written_twin": 71,
+   "by_kind": {
+    "head": 496
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_clipped_by_crop",
+   "n": 406,
+   "step": "4 decided a note or rest",
+   "words": "a rest cut by the crop edge",
+   "no_written_twin": 310,
+   "by_kind": {
+    "rest": 406
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:page_claim",
+   "n": 366,
+   "step": "2 kept by the page claims",
+   "words": "ink the page-wide pass gave to another mark",
+   "no_written_twin": 366,
+   "by_kind": {
+    "head": 366
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:rest",
+   "n": 324,
+   "step": "2 kept by the page claims",
+   "words": "ink a rest already holds",
+   "no_written_twin": 322,
+   "by_kind": {
+    "head": 324
+   }
+  },
+  {
+   "fate": "not_a_notehead:too_narrow",
+   "n": 240,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:too_narrow",
+   "no_written_twin": 230,
+   "by_kind": {
+    "head": 240
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:bracket",
+   "n": 222,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:bracket",
+   "no_written_twin": 222,
+   "by_kind": {
+    "head": 222
+   }
+  },
+  {
+   "fate": "not_a_rest:claimed_by:barline",
+   "n": 212,
+   "step": "2 kept by the page claims",
+   "words": "not_a_rest:claimed_by:barline",
+   "no_written_twin": 212,
+   "by_kind": {
+    "rest": 212
+   }
+  },
+  {
+   "fate": "unboxed_ink:shape_cannot_tell",
+   "n": 181,
+   "step": "4 decided a note or rest",
+   "words": "unboxed_ink:shape_cannot_tell",
+   "no_written_twin": 181,
+   "by_kind": {
+    "rest ink": 181
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_outside_its_staff",
+   "n": 179,
+   "step": "3 owned by a staff",
+   "words": "a rest outside its staff's lines",
+   "no_written_twin": 107,
+   "by_kind": {
+    "rest": 179
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:dot",
+   "n": 152,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:dot",
+   "no_written_twin": 152,
+   "by_kind": {
+    "head": 152
+   }
+  },
+  {
+   "fate": "unboxed_ink:claimed_by_another_class",
+   "n": 142,
+   "step": "2 kept by the page claims",
+   "words": "unboxed_ink:claimed_by_another_class",
+   "no_written_twin": 111,
+   "by_kind": {
+    "rest ink": 142
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_stroke_into_a_head",
+   "n": 120,
+   "step": "4 decided a note or rest",
+   "words": "not_a_rest:rest_stroke_into_a_head",
+   "no_written_twin": 120,
+   "by_kind": {
+    "rest": 120
+   }
+  },
+  {
+   "fate": "mark_group_duplicate",
+   "n": 108,
+   "step": "6 placed in a voice and a written bar",
+   "words": "the same mark boxed twice, the other written",
+   "no_written_twin": 5,
+   "by_kind": {
+    "head": 106,
+    "rest": 2
+   }
+  },
+  {
+   "fate": "not_a_rest:claimed_by:page_claim",
+   "n": 102,
+   "step": "2 kept by the page claims",
+   "words": "not_a_rest:claimed_by:page_claim",
+   "no_written_twin": 102,
+   "by_kind": {
+    "rest": 102
+   }
+  },
+  {
+   "fate": "duration_narrowed",
+   "n": 101,
+   "step": "5 given a pitch and a value",
+   "words": "a note whose value is one of two and nothing chose",
+   "no_written_twin": 101,
+   "by_kind": {
+    "head": 101
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:clef",
+   "n": 99,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:clef",
+   "no_written_twin": 99,
+   "by_kind": {
+    "head": 99
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:leading_column",
+   "n": 90,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:leading_column",
+   "no_written_twin": 90,
+   "by_kind": {
+    "head": 90
+   }
+  },
+  {
+   "fate": "not_a_notehead:notehead_is_a_duplicate_box",
+   "n": 89,
+   "step": "4 decided a note or rest",
+   "words": "a second box on one head",
+   "no_written_twin": 10,
+   "by_kind": {
+    "head": 89
+   }
+  },
+  {
+   "fate": "not_a_notehead:tremolo_slash_crosses_stem",
+   "n": 77,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:tremolo_slash_crosses_stem",
+   "no_written_twin": 74,
+   "by_kind": {
+    "head": 77
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:word",
+   "n": 60,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:word",
+   "no_written_twin": 60,
+   "by_kind": {
+    "head": 60
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:accidental",
+   "n": 55,
+   "step": "2 kept by the page claims",
+   "words": "ink of an accidental",
+   "no_written_twin": 54,
+   "by_kind": {
+    "head": 55
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_has_a_stem",
+   "n": 43,
+   "step": "2 kept by the page claims",
+   "words": "a 'rest' with a stem through it is a note's stem",
+   "no_written_twin": 43,
+   "by_kind": {
+    "rest": 43
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:meter",
+   "n": 39,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:meter",
+   "no_written_twin": 39,
+   "by_kind": {
+    "head": 39
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:key_signature",
+   "n": 34,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:key_signature",
+   "no_written_twin": 34,
+   "by_kind": {
+    "head": 34
+   }
+  },
+  {
+   "fate": "not_a_notehead:stacked_head_duplicate",
+   "n": 32,
+   "step": "4 decided a note or rest",
+   "words": "a second box on a head already boxed (stacked)",
+   "no_written_twin": 3,
+   "by_kind": {
+    "head": 32
+   }
+  },
+  {
+   "fate": "unboxed_ink:stem_stroke_not_a_rest",
+   "n": 29,
+   "step": "4 decided a note or rest",
+   "words": "unboxed_ink:stem_stroke_not_a_rest",
+   "no_written_twin": 29,
+   "by_kind": {
+    "rest ink": 29
+   }
+  },
+  {
+   "fate": "chord_value_undecided",
+   "n": 25,
+   "step": "5 given a pitch and a value",
+   "words": "a chord whose notes' values disagree",
+   "no_written_twin": 25,
+   "by_kind": {
+    "head": 25
+   }
+  },
+  {
+   "fate": "not_a_notehead:on_a_dynamic_letter",
+   "n": 19,
+   "step": "2 kept by the page claims",
+   "words": "a letter of a dynamic (f, p, s)",
+   "no_written_twin": 19,
+   "by_kind": {
+    "head": 19
+   }
+  },
+  {
+   "fate": "not_a_notehead:belongs_to_a_nearer_staff",
+   "n": 17,
+   "step": "3 owned by a staff",
+   "words": "not_a_notehead:belongs_to_a_nearer_staff",
+   "no_written_twin": 17,
+   "by_kind": {
+    "head": 17
+   }
+  },
+  {
+   "fate": "not_a_notehead:stem_end_ink_unladdered",
+   "n": 16,
+   "step": "4 decided a note or rest",
+   "words": "ink at a stem end with no ledger lines to place it",
+   "no_written_twin": 16,
+   "by_kind": {
+    "head": 16
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_is_an_accidentals_ink",
+   "n": 15,
+   "step": "2 kept by the page claims",
+   "words": "not_a_rest:rest_is_an_accidentals_ink",
+   "no_written_twin": 15,
+   "by_kind": {
+    "rest": 15
+   }
+  },
+  {
+   "fate": "not_a_notehead:head_cut_piece",
+   "n": 14,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:head_cut_piece",
+   "no_written_twin": 6,
+   "by_kind": {
+    "head": 14
+   }
+  },
+  {
+   "fate": "relocation_not_a_head_by_ink",
+   "n": 14,
+   "step": "3 owned by a staff",
+   "words": "relocation_not_a_head_by_ink",
+   "no_written_twin": 14,
+   "by_kind": {
+    "head": 14
+   }
+  },
+  {
+   "fate": "not_a_notehead:is_an_arc_tail",
+   "n": 14,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:is_an_arc_tail",
+   "no_written_twin": 14,
+   "by_kind": {
+    "head": 14
+   }
+  },
+  {
+   "fate": "relocation_on_another_mark",
+   "n": 13,
+   "step": "3 owned by a staff",
+   "words": "relocation_on_another_mark",
+   "no_written_twin": 13,
+   "by_kind": {
+    "head": 13
+   }
+  },
+  {
+   "fate": "unboxed_ink:thin_stroke_not_a_rest",
+   "n": 12,
+   "step": "4 decided a note or rest",
+   "words": "unboxed_ink:thin_stroke_not_a_rest",
+   "no_written_twin": 12,
+   "by_kind": {
+    "rest ink": 12
+   }
+  },
+  {
+   "fate": "not_a_notehead:is_a_beam_piece",
+   "n": 11,
+   "step": "2 kept by the page claims",
+   "words": "a piece of a beam",
+   "no_written_twin": 11,
+   "by_kind": {
+    "head": 11
+   }
+  },
+  {
+   "fate": "unboxed_ink:in_the_header",
+   "n": 11,
+   "step": "4 decided a note or rest",
+   "words": "unboxed_ink:in_the_header",
+   "no_written_twin": 11,
+   "by_kind": {
+    "rest ink": 11
+   }
+  },
+  {
+   "fate": "not_a_notehead:on_a_read_meter",
+   "n": 10,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:on_a_read_meter",
+   "no_written_twin": 10,
+   "by_kind": {
+    "head": 10
+   }
+  },
+  {
+   "fate": "relocation_inside_owner_view",
+   "n": 8,
+   "step": "3 owned by a staff",
+   "words": "relocation_inside_owner_view",
+   "no_written_twin": 8,
+   "by_kind": {
+    "head": 8
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:articulation",
+   "n": 8,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:articulation",
+   "no_written_twin": 8,
+   "by_kind": {
+    "head": 8
+   }
+  },
+  {
+   "fate": "bar_rest_not_placed",
+   "n": 8,
+   "step": "6 placed in a voice and a written bar",
+   "words": "bar_rest_not_placed",
+   "no_written_twin": 8,
+   "by_kind": {
+    "bar rest": 8
+   }
+  },
+  {
+   "fate": "not_a_notehead:taller_than_a_filled_head",
+   "n": 7,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:taller_than_a_filled_head",
+   "no_written_twin": 7,
+   "by_kind": {
+    "head": 7
+   }
+  },
+  {
+   "fate": "not_a_notehead:is_a_rest_twin",
+   "n": 7,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:is_a_rest_twin",
+   "no_written_twin": 6,
+   "by_kind": {
+    "head": 7
+   }
+  },
+  {
+   "fate": "unread:taller_than_one_rest",
+   "n": 7,
+   "step": "4 decided a note or rest",
+   "words": "unread:taller_than_one_rest",
+   "no_written_twin": 7,
+   "by_kind": {
+    "rest": 7
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:dynamic",
+   "n": 6,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:dynamic",
+   "no_written_twin": 6,
+   "by_kind": {
+    "head": 6
+   }
+  },
+  {
+   "fate": "not_a_notehead:stem_end_ink_claimed",
+   "n": 6,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:stem_end_ink_claimed",
+   "no_written_twin": 6,
+   "by_kind": {
+    "head": 6
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:whole_rest",
+   "n": 6,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:whole_rest",
+   "no_written_twin": 5,
+   "by_kind": {
+    "head": 6
+   }
+  },
+  {
+   "fate": "not_a_notehead:claimed_by:beam",
+   "n": 4,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:claimed_by:beam",
+   "no_written_twin": 4,
+   "by_kind": {
+    "head": 4
+   }
+  },
+  {
+   "fate": "not_a_notehead:is_a_dot",
+   "n": 4,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:is_a_dot",
+   "no_written_twin": 4,
+   "by_kind": {
+    "head": 4
+   }
+  },
+  {
+   "fate": "rest_duration_abstained",
+   "n": 4,
+   "step": "5 given a pitch and a value",
+   "words": "rest_duration_abstained",
+   "no_written_twin": 4,
+   "by_kind": {
+    "rest": 4
+   }
+  },
+  {
+   "fate": "not_a_notehead:stem_end_ink_disagrees",
+   "n": 3,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:stem_end_ink_disagrees",
+   "no_written_twin": 3,
+   "by_kind": {
+    "head": 3
+   }
+  },
+  {
+   "fate": "unread:taller_than_one_head",
+   "n": 3,
+   "step": "4 decided a note or rest",
+   "words": "unread:taller_than_one_head",
+   "no_written_twin": 2,
+   "by_kind": {
+    "head": 3
+   }
+  },
+  {
+   "fate": "ink_not_head_shaped",
+   "n": 2,
+   "step": "4 decided a note or rest",
+   "words": "ink_not_head_shaped",
+   "no_written_twin": 1,
+   "by_kind": {
+    "head": 2
+   }
+  },
+  {
+   "fate": "relocation_value_disagrees_with_its_chord",
+   "n": 2,
+   "step": "5 given a pitch and a value",
+   "words": "relocation_value_disagrees_with_its_chord",
+   "no_written_twin": 2,
+   "by_kind": {
+    "head": 2
+   }
+  },
+  {
+   "fate": "not_a_notehead:on_a_barline",
+   "n": 2,
+   "step": "4 decided a note or rest",
+   "words": "not_a_notehead:on_a_barline",
+   "no_written_twin": 2,
+   "by_kind": {
+    "head": 2
+   }
+  },
+  {
+   "fate": "unread:wide_box_unread",
+   "n": 2,
+   "step": "4 decided a note or rest",
+   "words": "unread:wide_box_unread",
+   "no_written_twin": 2,
+   "by_kind": {
+    "head": 2
+   }
+  },
+  {
+   "fate": "not_a_notehead:is_a_rest_shape",
+   "n": 2,
+   "step": "2 kept by the page claims",
+   "words": "not_a_notehead:is_a_rest_shape",
+   "no_written_twin": 2,
+   "by_kind": {
+    "head": 2
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_is_arc_ink",
+   "n": 2,
+   "step": "4 decided a note or rest",
+   "words": "not_a_rest:rest_is_arc_ink",
+   "no_written_twin": 2,
+   "by_kind": {
+    "rest": 2
+   }
+  },
+  {
+   "fate": "duration_abstained",
+   "n": 1,
+   "step": "5 given a pitch and a value",
+   "words": "a note whose value nobody read",
+   "no_written_twin": 1,
+   "by_kind": {
+    "head": 1
+   }
+  },
+  {
+   "fate": "owner_not_read",
+   "n": 1,
+   "step": "3 owned by a staff",
+   "words": "owner_not_read",
+   "no_written_twin": 1,
+   "by_kind": {
+    "head": 1
+   }
+  },
+  {
+   "fate": "rest_duration_narrowed",
+   "n": 1,
+   "step": "5 given a pitch and a value",
+   "words": "rest_duration_narrowed",
+   "no_written_twin": 1,
+   "by_kind": {
+    "rest": 1
+   }
+  },
+  {
+   "fate": "not_a_rest:claimed_by:key_signature",
+   "n": 1,
+   "step": "2 kept by the page claims",
+   "words": "not_a_rest:claimed_by:key_signature",
+   "no_written_twin": 1,
+   "by_kind": {
+    "rest": 1
+   }
+  },
+  {
+   "fate": "not_a_rest:claimed_by:bracket",
+   "n": 1,
+   "step": "2 kept by the page claims",
+   "words": "not_a_rest:claimed_by:bracket",
+   "no_written_twin": 1,
+   "by_kind": {
+    "rest": 1
+   }
+  },
+  {
+   "fate": "not_a_rest:rest_overlaps_a_notehead",
+   "n": 1,
+   "step": "4 decided a note or rest",
+   "words": "not_a_rest:rest_overlaps_a_notehead",
+   "no_written_twin": 1,
+   "by_kind": {
+    "rest": 1
+   }
+  },
+  {
+   "fate": "cell_past_the_last_bar",
+   "n": 1,
+   "step": "3 owned by a staff",
+   "words": "cell_past_the_last_bar",
+   "no_written_twin": 1,
+   "by_kind": {
+    "rest": 1
+   }
+  }
+ ],
+ "facts": {
+  "another box over it": {
+   "with": [
+    0.44,
+    17999
+   ],
+   "without": [
+    0.172,
+    15815
+   ]
+  },
+  "dropped: overlapping box kind": {
+   "none": 2714,
+   "noteheadBlackInSpace": 2507,
+   "noteheadBlackOnLine": 1810,
+   "tie": 764,
+   "rest8th": 715,
+   "restWhole": 357,
+   "beam": 279,
+   "restQuarter": 224,
+   "augmentationDot": 200,
+   "slur": 138,
+   "noteheadHalfOnLine": 131,
+   "noteheadHalfInSpace": 96,
+   "flag8thDown": 89,
+   "ledgerLine": 71,
+   "dynamicF": 67
+  },
+  "dropped: overlapping head/rest box written?": {
+   "True": 4609,
+   "None": 1961,
+   "False": 1347
+  },
+  "within 1 space of a barline": {
+   "with": [
+    0.919,
+    3624
+   ],
+   "without": [
+    0.242,
+    30190
+   ]
+  },
+  "within 0.3 space of a barline (or past it)": {
+   "with": [
+    0.989,
+    2994
+   ],
+   "without": [
+    0.249,
+    30820
+   ]
+  },
+  "in a bar that is short": {
+   "with": [
+    0.393,
+    614
+   ],
+   "without": [
+    0.313,
+    33200
+   ]
+  },
+  "in a bar that is over": {
+   "with": [
+    0.356,
+    1252
+   ],
+   "without": [
+    0.313,
+    32562
+   ]
+  },
+  "in a bar that is adds up": {
+   "with": [
+    0.311,
+    31944
+   ],
+   "without": [
+    0.368,
+    1870
+   ]
+  },
+  "dropped with a written box of its own family on the same ink (>=50% of the smaller box)": 4636,
+  "dropped with no written twin": 6003
+ },
+ "short_beside_over": {
+  "bars": 6685,
+  "short": 106,
+  "over": 154,
+  "short bars with a neighbour over by the same amount": 1,
+  "chance (500 shuffles of the bar sums across the movement) mean": 0.9,
+  "chance max": 5,
+  "p_at_least_observed": 0.56
+ }
+}
