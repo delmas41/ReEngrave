@@ -87,3 +87,46 @@ fates differ 0 of 649, written notes 3 of 546).
 
 Brahms (the night record was not finished); no tiles to Sean; bar truth on pp 2-3 only; 1,061 smaller-rule drops
 and the 14,083 GATHER abstentions not judged on the print.
+
+# Brahms, 20261216-night (pp 0-26, main 04641790c) -- the same funnel, run unchanged (Sonnet, 2026-12-16)
+
+Filed by the manager from the agent's report. NOBODY LOOKED AT THE PRINT for Brahms: no real / not-real call below.
+Outputs on `origin/brahms-funnel-1216` (a16786a56), `benchmarks/read-then-dropped-2564-2026-12/brahms-1216/`.
+
+| step | survives | leaves |
+|---|---|---|
+| 1 drawn | 33,986 (24,468 head boxes, 8,877 rest boxes, 469 unboxed rest ink, 172 empty-bar rests) | |
+| 2 kept by the page-wide claims | 29,414 | 4,572 |
+| 3 owned by a staff | 26,084 | 3,330 (`owned_by_another_staff` 3,097) |
+| 4 decided a note or rest | 23,597 | 2,487 |
+| 5 given pitch and value | 23,463 | 134 |
+| 6 placed in a voice and a written bar | 23,347 | 116 (`mark_group_duplicate` 108, `bar_rest_not_placed` 8) |
+| 7 written | 23,347: plain 21,010, blue 1,156, inside a red bar 1,181 | |
+
+Rules by drops (n / no written twin): `owned_by_another_staff` 3,097 / 36; `claimed_by:barline` heads 2,468 / 2,468;
+rest duplicate box 785 / 73; `clipped_fragment` 496 / 71; rest clipped by crop 406 / 310; `claimed_by:page_claim`
+heads 366 / 366; `claimed_by:rest` heads 324 / 322; `too_narrow` 240 / 230; `claimed_by:bracket` 222 / 222;
+`claimed_by:barline` rests 212 / 212; unboxed `shape_cannot_tell` 181 / 181; rest outside its staff 179 / 107;
+`claimed_by:dot` 152 / 152; rest stroke into a head 120 / 120; `mark_group_duplicate` 108 / 5;
+`notehead_is_a_duplicate_box` 89 / 10; `stacked_head_duplicate` 32 / 3; `rest_has_a_stem` 43.
+Value hold-backs: `duration_narrowed` 101, `chord_value_undecided` 25, `bar_rest_not_placed` 8, small ones 8.
+
+Drop rate with / without: another box over it 0.44 / 0.172; within 1 space of a barline 0.919 / 0.242; within 0.3
+space 0.989 / 0.249 (n 2,994); bar written short 0.393 / 0.313; over 0.356 / 0.313. Bars in the real file: 6,685,
+106 short, 154 over; 1 short bar beside a bar over by the same amount (shuffled mean 0.9, p 0.56): chance.
+
+HIS PAGE (Brahms p1, 105 of 105 answered bars found): pitch right 512, wrong 16, unread 25; value wrong 8; rests
+right 117, wrong 6, unread 14. Missing 39 (25 heads, 14 rests): AT MOST 27 (69%) boxed then dropped (a dropped box
+of the same family in the bar), AT LEAST 12 (31%) never drawn. `duration_narrowed`: 9 of 9 drops on p1 sit in a bar
+missing a mark.
+
+WHERE BRAHMS DIFFERS FROM LITOLFF: written plain 90% / blue 5% / in a red bar 5% (Litolff 82 / 12 / 5);
+`claimed_by:barline` heads 2,468 against 100 -- the largest no-twin rule here, NOT LOOKED AT; rest drops far
+larger (duplicate 785, clipped by the crop 406, outside its staff 179); `mark_group_duplicate` 108 against 352;
+`bar_rest_not_placed` 8 against 50; more bars over (154) than short (106).
+
+Census 2.560 on the same record (its own copy of the export rules: a ceiling, not a count): one line short 75, one
+line over 145, value undecided 99 bars (121 notes: stroke at the stem tip maybe a beam 35, flag readers disagree
+28, a dot beside a note no head took 21, stem joined by box with no stroke 7, rest box taller than one rest 7),
+two voices one not filling 110, voices abstain not filling 102, every box refused 18, wind chord two values 13,
+nothing boxed 23.
