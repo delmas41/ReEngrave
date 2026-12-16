@@ -50,12 +50,14 @@ def parse_file(path) -> Dict[Tuple[int, int], dict]:
 
 
 def _pitch(tok: str) -> Tuple[str, int, int, bool]:
-    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)", tok)
+    # a trailing '!' (Ab5!) is a sign the page PRINTS though the key already gives it -- a courtesy flat or sharp
+    # (Sean, Litolff p4 tile 81: "the very last eighth note should have a flat sign in front of it")
+    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)(!?)", tok)
     if not m:
         raise ValueError("bad pitch %r" % tok)
     acc = m.group(2) or ""
     alt = STEP_ALT[acc]
-    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n"
+    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n" or m.group(4) == "!"
 
 
 def pname(step: str, octave: int, alter: int) -> str:
@@ -488,7 +490,8 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
 def ev_words(e: dict) -> str:
     if e["rest"]:
         return "whole-bar rest" if e["whole"] else "rest " + ("dotted " if e["dots"] else "") + e["type"]
-    ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + ("(natural)" if p["natural"] else "") for p in e["pitches"])
+    ps = "+".join(pname(p["step"], p["octave"], p["alter"]) + (("(natural)" if p["alter"] == 0 else "(sign printed)") if p["natural"] else "")
+                  for p in e["pitches"])
     w = "%s %s%s" % (ps, "dotted " if e["dots"] else "", e["type"])
     if e["trem"]:
         w += " with a slash on the stem" if int(e["trem"]) == 1 else " with %d slashes on the stem" % int(e["trem"])
