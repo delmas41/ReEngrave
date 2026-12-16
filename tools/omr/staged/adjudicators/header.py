@@ -441,14 +441,17 @@ def own_sign_split(marks, space: float, clef_right, pieces=(), widths=None, box_
     return kept, refused
 
 
-def own_sign_marks(ev: Evidence, subject, marks, space: float = 0.0):
-    """`(kept marks, refused [(mark, why)])` for one staff's markers under Rule A; flag off -> `(marks, [])`."""
+def own_sign_marks(ev: Evidence, subject, marks, space: float = 0.0, claims=None):
+    """`(kept marks, refused [(mark, why)])` for one staff's markers under Rule A; flag off -> `(marks, [])`.
+
+    `claims`: the staff's `Q.CLAIMED_AREA` rows where the caller has already read them (the accidental owner does, for the same staff); else read here."""
     if not own_signs_enabled() or not marks:
         return tuple(marks), []
     sub = subject if subject is not None else ev.subject
     space = space if space and space > 0 else _cell0_space(ev, subject)
     boxes = ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=sub)
-    claims = ev.rows(Q.CLAIMED_AREA, subject=sub)
+    if claims is None:
+        claims = ev.rows(Q.CLAIMED_AREA, subject=sub)
     ink = clef_own_ink_right(claims, boxes)
     clef_right = ink[0] if ink is not None else clef_right_x(boxes, marks, space)
     pieces = key_pieces_canonical(_key_header_ink.key_object_of(claims), boxes)

@@ -5829,7 +5829,7 @@ def _keysig_marker_row(ev: Evidence):
     twice at x 1007/1008, once `accidentalFlat` (admitted as a marker) and
     once `accidentalNatural` (Sean's crop 12, a confirmed in-bar natural).
     """
-    from .header import marker_run_members, own_sign_marks
+    from .header import marker_run_members, own_sign_marks, own_signs_enabled
     boxes = ev.rows(Q.GLYPH_BOX)
     if not boxes or not isinstance(boxes[-1].value, (list, tuple)) \
             or len(boxes[-1].value) != 5:
@@ -5849,7 +5849,10 @@ def _keysig_marker_row(ev: Evidence):
         space = 0.0
     clef = ev.verdict(Q.CLEF, subject=ev.subject.at(Kind.STAFF))
     # ROADMAP 2.556 (flag `OMR_KEY_OWN_SIGNS`): a sign the key reader refused as not this staff's key is the NOTE's accidental, so it is not a member
-    marks, _own_refused = own_sign_marks(ev, ev.subject.at(Kind.STAFF), marks, space)
+    # ROADMAP 2.556 r4: this decision READS the staff's `Q.CLAIMED_AREA` rows itself (the clef's own ink, the key object's pieces) and hands them to the
+    # key rule, so the `wants` entry is read here on the staff's own subject, in the open, rather than inside the helper
+    claims = ev.rows(Q.CLAIMED_AREA, subject=ev.subject.at(Kind.STAFF)) if own_signs_enabled() else None     # flag off: no new read, the record is as before
+    marks, _own_refused = own_sign_marks(ev, ev.subject.at(Kind.STAFF), marks, space, claims=claims)
     for r in marker_run_members(marks, space, clef.value if clef is not None and isinstance(clef.value, str) else None):
         d = r.detail or {}
         try:
