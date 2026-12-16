@@ -1,0 +1,4705 @@
+{
+"L-lit-p2-0-2-15-1.5-E5": {
+"prod_head_rest_in_bar": 5,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 5 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.192,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.192,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.192,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/2/0/2/15/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.05,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.18,
+"len_sp": 3.42
+}
+],
+"unboxed": []
+},
+"L-lit-p2-0-3-7-0-F2": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'witness_unmet': 4}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 4
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.64,
+"len_sp": 4.07
+},
+{
+"gap_sp": 0.0,
+"len_sp": 3.49
+}
+],
+"unboxed": []
+},
+"L-lit-p2-0-4-15-0.5-E5": {
+"prod_head_rest_in_bar": 6,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 6 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:stem_not_at_the_ink_edge",
+"score": 0.113,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.66
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.07
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.67
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.04,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.04,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.04,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.04,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.04,
+"cover": 0.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 40
+},
+"kept": [
+{
+"subj": "glyph/2/0/4/15/9",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadBlackInSpace",
+"conf": 0.167,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 6.92
+}
+],
+"unboxed": []
+},
+"L-lit-p2-0-10-1-0-rest": {
+"prod_head_rest_in_bar": 7,
+"live_head_rest_in_bar": 7,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 7 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 22
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.32,
+"len_sp": 3.05
+},
+{
+"gap_sp": 0.19,
+"len_sp": 3.05
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-0-10-0-C6": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"stem_end": [
+{
+"why": "ink:stem_inside_the_ink",
+"score": 0.0,
+"cls": null,
+"margin": 0.229,
+"gap_sp": 0.0,
+"cover": 0.38
+}
+],
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.137,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.63
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.137,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.63
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.128,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.55
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.057,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.61
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.057,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.61
+}
+]
+},
+"filed_in_cell": {
+"stem_end": 1,
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/2/1/0/10/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.05,
+"cover": 0.35,
+"refused": "stem_end_ink_disagrees"
+},
+{
+"subj": "glyph/2/1/0/10/9",
+"reader": "yolo_rescue_stem_head",
+"source": "chord_head_ring",
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.05,
+"cover": 0.92,
+"refused": "stem_end_ink_unladdered"
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.28
+},
+{
+"gap_sp": 0.06,
+"len_sp": 5.9
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-0-10-0-Eb6": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"stem_end": [
+{
+"why": "ink:stem_inside_the_ink",
+"score": 0.0,
+"cls": null,
+"margin": 0.229,
+"gap_sp": 0.0,
+"cover": 0.75
+}
+],
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.137,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.137,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.128,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.17
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.057,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.83
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.057,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.83
+}
+]
+},
+"filed_in_cell": {
+"stem_end": 1,
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/2/1/0/10/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.05,
+"cover": 0.0,
+"refused": "stem_end_ink_disagrees"
+},
+{
+"subj": "glyph/2/1/0/10/9",
+"reader": "yolo_rescue_stem_head",
+"source": "chord_head_ring",
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.05,
+"cover": 0.86,
+"refused": "stem_end_ink_unladdered"
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.28
+},
+{
+"gap_sp": 0.06,
+"len_sp": 5.9
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-1-7-0-G5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:stem_not_at_the_ink_edge",
+"score": 0.19,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.19,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 2
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 5.37
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-3-3-1-rest": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:a_read_head",
+"score": 0.23,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.23,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.23,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.23,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.23,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 5
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.73
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-3-14-0-D3": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'witness_unmet': 6}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 6
+},
+"kept": [
+{
+"subj": "glyph/2/1/3/14/5",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.164,
+"cover": 0.99,
+"refused": "notehead_is_a_duplicate_box"
+},
+{
+"subj": "glyph/2/1/3/14/6",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.115,
+"cover": 1.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.44
+},
+{
+"gap_sp": 0.0,
+"len_sp": 2.35
+},
+{
+"gap_sp": 0.31,
+"len_sp": 3.11
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-4-14-0-D5": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:not_oval",
+"score": 0.215,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.21
+},
+{
+"why": "dyad_step:a_barline_not_a_stem",
+"score": 0.215,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.21
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.215,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.21
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.089,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.5
+},
+{
+"why": "dyad_step:a_barline_not_a_stem",
+"score": 0.089,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.5
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.089,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.5
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 7
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.64,
+"len_sp": 4.69
+}
+],
+"unboxed": []
+},
+"L-lit-p2-1-5-12-0-rest": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes; whole-rest search True at 0.0 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"L-lit-p2-1-8-1-1.5-F4": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.44,
+"len_sp": 4.19
+}
+],
+"unboxed": []
+},
+"L-lit-p3-0-1-0-0-G5": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 14}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 15
+},
+"kept": [
+{
+"subj": "glyph/3/0/1/0/10",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.121,
+"cover": 0.74,
+"refused": null
+},
+{
+"subj": "glyph/3/0/1/0/11",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.113,
+"cover": 0.74,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.06
+}
+],
+"unboxed": []
+},
+"L-lit-p3-0-2-6-0-Ab4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:stem_not_at_the_ink_edge",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:not_a_head_wide",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:not_a_head_wide",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.227,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 7
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.63,
+"len_sp": 6.35
+}
+],
+"unboxed": [
+{
+"subj": "glyph/3/0/2/6/350000",
+"h_sp": "1.4",
+"cover": 1.0,
+"verdict": [
+[
+"shape_cannot_tell",
+-0.34,
+"None"
+]
+]
+}
+]
+},
+"L-lit-p3-0-4-1-0-D5": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.16,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.4
+},
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.051,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.6
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.16,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.4
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 3
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.19,
+"len_sp": 4.5
+}
+],
+"unboxed": []
+},
+"L-lit-p3-0-9-0-0-F3": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:a_seen_head",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.73
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.73
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.73
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.73
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 21
+},
+"kept": [
+{
+"subj": "glyph/3/0/9/0/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.243,
+"cover": 0.16,
+"refused": null
+},
+{
+"subj": "glyph/3/0/9/0/9",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfOnLine",
+"conf": 0.187,
+"cover": 0.54,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 5.72
+}
+],
+"unboxed": []
+},
+"L-lit-p3-1-1-3-0-rest": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"L-lit-p3-1-1-5-0-rest": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.174,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.83
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 1
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"L-lit-p3-1-2-17-0-Ab3": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 2, 'witness_unmet': 6}"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:not_one_head:too_wide",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+}
+]
+},
+"filed_in_cell": {
+"lowconf": 8,
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/3/1/2/17/5",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.19,
+"cover": 0.27,
+"refused": "stacked_head_duplicate"
+},
+{
+"subj": "glyph/3/1/2/17/6",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadWholeInSpace",
+"conf": 0.105,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.77
+},
+{
+"gap_sp": 0.0,
+"len_sp": 5.29
+}
+],
+"unboxed": []
+},
+"L-bra-p1-0-3-5-1.5-rest": {
+"prod_head_rest_in_bar": 11,
+"live_head_rest_in_bar": 7,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 11 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.15
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-0-5-0-rest": {
+"prod_head_rest_in_bar": 6,
+"live_head_rest_in_bar": 6,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 6 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 6
+},
+"kept": [
+{
+"subj": "glyph/2/0/0/5/12",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "rest8th",
+"conf": 0.372,
+"cover": 0.99,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.31,
+"len_sp": 4.12
+}
+],
+"unboxed": [
+{
+"subj": "glyph/2/0/0/5/350000",
+"h_sp": "2.19",
+"cover": 1.0,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.436,
+"False"
+]
+]
+}
+]
+},
+"R-lit-p2-0-2-2-0-F4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.162,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.99
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.09,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [
+{
+"subj": "glyph/2/0/2/2/4",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.05,
+"cover": 0.49,
+"refused": null
+},
+{
+"subj": "glyph/2/0/2/2/5",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadBlackInSpace",
+"conf": 0.162,
+"cover": 0.21,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 5.08
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-2-2-0-A4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.162,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.87
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.09,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.93
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [
+{
+"subj": "glyph/2/0/2/2/4",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.05,
+"cover": 0.0,
+"refused": null
+},
+{
+"subj": "glyph/2/0/2/2/5",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadBlackInSpace",
+"conf": 0.162,
+"cover": 0.61,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 5.08
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-4-1-1-E5": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"stem_end": 1,
+"dyad/at-step": 11
+},
+"kept": [
+{
+"subj": "glyph/2/0/4/1/12",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackOnLine",
+"conf": 0.08,
+"cover": 0.81,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.68
+},
+{
+"gap_sp": 0.0,
+"len_sp": 5.65
+},
+{
+"gap_sp": 0.38,
+"len_sp": 4.95
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-4-4-0-E5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.166,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.166,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.166,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.166,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [
+{
+"subj": "glyph/2/0/4/4/8",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.217,
+"cover": 0.89,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 6.67
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-4-7-0-D5": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'witness_unmet': 5}"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.06,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.06,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.06,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.06,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.06,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.059,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.98
+}
+]
+},
+"filed_in_cell": {
+"lowconf": 5,
+"dyad/at-step": 18
+},
+"kept": [
+{
+"subj": "glyph/2/0/4/7/5",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.199,
+"cover": 0.98,
+"refused": null
+},
+{
+"subj": "glyph/2/0/4/7/6",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.163,
+"cover": 0.98,
+"refused": "notehead_is_a_duplicate_box"
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.55
+},
+{
+"gap_sp": 0.0,
+"len_sp": 2.22
+},
+{
+"gap_sp": 0.0,
+"len_sp": 4.26
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-4-15-1-E5": {
+"prod_head_rest_in_bar": 6,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 6 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.177,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.177,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad_ink:stem_not_at_the_ink_edge",
+"score": 0.113,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.97
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.184,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.41,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.184,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.41,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.4,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 40
+},
+"kept": [
+{
+"subj": "glyph/2/0/4/15/8",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadBlackInSpace",
+"conf": 0.184,
+"cover": 0.0,
+"refused": null
+},
+{
+"subj": "glyph/2/0/4/15/9",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadBlackInSpace",
+"conf": 0.167,
+"cover": 0.61,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 7.11
+},
+{
+"gap_sp": 0.18,
+"len_sp": 6.92
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-4-15-1.5-E5": {
+"prod_head_rest_in_bar": 6,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 6 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.177,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad:no_stem_through_a_boxed_head",
+"score": 0.177,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.29
+},
+{
+"why": "dyad_ink:stem_not_at_the_ink_edge",
+"score": 0.113,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.184,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.184,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.177,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.167,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.113,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.38,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.37,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.37,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.37,
+"cover": 0.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.37,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.109,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.37,
+"cover": 0.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 40
+},
+"kept": [
+{
+"subj": "glyph/2/0/4/15/8",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadBlackInSpace",
+"conf": 0.184,
+"cover": 0.56,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.5,
+"len_sp": 7.11
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-4-16-0-E5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/0/4/16/4",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.125,
+"cover": 0.95,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 6.54
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-5-5-0-rest": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes; whole-rest search True at 5.6 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-5-6-0-rest": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); whole-rest search True at 0.0 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/0/5/6/2",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "restWhole",
+"conf": 0.363,
+"cover": 0.88,
+"refused": null
+}
+],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-5-7-0-rest": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); whole-rest search True at 3.6 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-6-4-1-rest": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-7-5-0.5-Ab4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/2/0/7/5/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.05,
+"cover": 0.68,
+"refused": null
+},
+{
+"subj": "glyph/2/0/7/5/10",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.129,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.94
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-5-1-Ab4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.34,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.34,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.34,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.34,
+"cover": 0.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.34,
+"cover": 0.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/2/0/7/5/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.195,
+"cover": 0.0,
+"refused": null
+},
+{
+"subj": "glyph/2/0/7/5/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.05,
+"cover": 0.0,
+"refused": null
+},
+{
+"subj": "glyph/2/0/7/5/10",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.129,
+"cover": 0.96,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.0
+},
+{
+"gap_sp": 0.5,
+"len_sp": 3.94
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-5-1.5-Ab4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.168,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/2/0/7/5/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.195,
+"cover": 0.97,
+"refused": null
+},
+{
+"subj": "glyph/2/0/7/5/10",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.129,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.07
+},
+{
+"gap_sp": 0.38,
+"len_sp": 4.0
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-6-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 1}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 2
+},
+"kept": [
+{
+"subj": "glyph/2/0/7/6/1",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.13,
+"cover": 0.8,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.18
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-7-0-F4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-7-8-0.5-Ab4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/0/7/8/6",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.125,
+"cover": 0.85,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.25
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-11-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'witness_unmet': 2}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 2
+},
+"kept": [
+{
+"subj": "glyph/2/0/7/11/2",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.097,
+"cover": 0.97,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.32
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-13-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 6}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 7
+},
+"kept": [
+{
+"subj": "glyph/2/0/7/13/5",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.084,
+"cover": 0.9,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.32
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-7-14-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 4}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 5
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-7-15-0-F4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-8-4-1-rest": {
+"prod_head_rest_in_bar": 5,
+"live_head_rest_in_bar": 5,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 5 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 2
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-8-6-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'witness_unmet': 3}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 3
+},
+"kept": [
+{
+"subj": "glyph/2/0/8/6/6",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.244,
+"cover": 0.69,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.25
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-8-7-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 2, 'witness_unmet': 2}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 4,
+"dyad/at-step": 5
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-0-9-0-1.5-F4": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:a_read_head",
+"score": 0.1,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.9
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.1,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.9
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.1,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.9
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 7
+},
+"kept": [
+{
+"subj": "glyph/2/0/9/0/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackOnLine",
+"conf": 0.21,
+"cover": 0.9,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.5
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-9-4-0-G3": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.166,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.166,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:across_the_stem",
+"score": 0.127,
+"cls": "noteheadBlackOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 11
+},
+"kept": [
+{
+"subj": "glyph/2/0/9/4/5",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.05,
+"cover": 0.62,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.25
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-10-2-0-C3": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/0/10/2/13",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.108,
+"cover": 0.96,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.43
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-10-5-1-Ab2": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"views": 1
+},
+"kept": [
+{
+"subj": "glyph/2/0/10/5/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.236,
+"cover": 0.91,
+"refused": null
+},
+{
+"subj": "glyph/2/0/10/5/10",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.203,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.38
+},
+{
+"gap_sp": 0.51,
+"len_sp": 4.31
+}
+],
+"unboxed": []
+},
+"R-lit-p2-0-10-5-1.5-Ab2": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"views": 1
+},
+"kept": [
+{
+"subj": "glyph/2/0/10/5/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.236,
+"cover": 0.0,
+"refused": null
+},
+{
+"subj": "glyph/2/0/10/5/10",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.203,
+"cover": 0.87,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.19,
+"len_sp": 4.38
+},
+{
+"gap_sp": 0.0,
+"len_sp": 4.31
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-1-2-0-Eb5": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad:same_ink_as_a_kept_candidate",
+"score": 0.064,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.79
+},
+{
+"why": "dyad:same_ink_as_a_kept_candidate",
+"score": 0.055,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.86
+},
+{
+"why": "dyad_ink:not_one_head:too_tall",
+"score": 0.149,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.149,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 6
+},
+"kept": [
+{
+"subj": "glyph/2/1/1/2/6",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfInSpace",
+"conf": 0.149,
+"cover": 0.62,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.38
+},
+{
+"gap_sp": 0.0,
+"len_sp": 5.19
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-1-3-0-Eb5": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-1-12-0-Eb5": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 2
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-2-10-0-A4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad:same_ink_as_a_kept_candidate",
+"score": 0.08,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.92
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 1
+},
+"kept": [
+{
+"subj": "glyph/2/1/2/10/8",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.15,
+"cover": 0.97,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.44
+},
+{
+"gap_sp": 0.0,
+"len_sp": 2.31
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-2-11-0-A4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-2-12-0-F4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 6}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 7,
+"dyad/at-step": 3
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-2-13-0-F4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 11
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-2-13-0-A4": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 11
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-3-7-0-C3": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-7-12-0.5-C5": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {
+"views": [
+{
+"why": "production_stronger",
+"score": 0.574,
+"cls": "flag8thDown",
+"margin": null,
+"gap_sp": 0.33,
+"cover": 0.0
+}
+]
+},
+"filed_in_cell": {
+"views": 1,
+"stem_end": 1
+},
+"kept": [
+{
+"subj": "glyph/2/1/7/12/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.195,
+"cover": 0.8,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.94
+},
+{
+"gap_sp": 0.31,
+"len_sp": 2.79
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-8-2-0-G4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 5}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 6
+},
+"kept": [
+{
+"subj": "glyph/2/1/8/2/6",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfOnLine",
+"conf": 0.181,
+"cover": 0.79,
+"refused": null
+},
+{
+"subj": "glyph/2/1/8/2/7",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadBlackOnLine",
+"conf": 0.103,
+"cover": 0.86,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.13
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-8-3-0-G4": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-8-10-0.5-C5": {
+"prod_head_rest_in_bar": 7,
+"live_head_rest_in_bar": 6,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 7 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/1/8/10/18",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.227,
+"cover": 0.89,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 6.35
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-9-7-0.5-Bb3": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/1/9/7/14",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.185,
+"cover": 0.88,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.18
+},
+{
+"gap_sp": 0.25,
+"len_sp": 4.12
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-9-9-1.5-D4": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"stem_end": 1
+},
+"kept": [
+{
+"subj": "glyph/2/1/9/9/9",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.09,
+"cover": 0.69,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.75
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-9-12-0-Eb3": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:a_seen_head",
+"score": 0.118,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:a_read_head",
+"score": 0.118,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.118,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 1.0
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 3
+},
+"kept": [
+{
+"subj": "glyph/2/1/9/12/9",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfInSpace",
+"conf": 0.118,
+"cover": 0.7,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.25,
+"len_sp": 5.5
+},
+{
+"gap_sp": 0.0,
+"len_sp": 2.56
+}
+],
+"unboxed": []
+},
+"R-lit-p2-1-9-13-0-Eb3": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 7
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p2-1-10-0-0.5-C3": {
+"prod_head_rest_in_bar": 5,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 5 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/2/1/10/0/19",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.295,
+"cover": 1.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.93
+}
+],
+"unboxed": [
+{
+"subj": "glyph/2/1/10/0/350000",
+"h_sp": "2.34",
+"cover": 0.0,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.359,
+"False"
+]
+]
+}
+]
+},
+"R-lit-p2-1-10-1-0-C3": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"views": 1
+},
+"kept": [
+{
+"subj": "glyph/2/1/10/1/7",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.402,
+"cover": 0.97,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.06
+}
+],
+"unboxed": []
+},
+"R-lit-p3-0-2-1-0-E4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.08,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.41
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.079,
+"cls": "noteheadBlackInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.81
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 2
+},
+"kept": [
+{
+"subj": "glyph/3/0/2/1/7",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfOnLine",
+"conf": 0.079,
+"cover": 0.69,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.07,
+"len_sp": 4.38
+},
+{
+"gap_sp": 0.0,
+"len_sp": 2.23
+}
+],
+"unboxed": []
+},
+"R-lit-p3-0-2-2-0-E4": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-2-14-0-rest": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); whole-rest search True at 0.0 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/3/0/2/14/4",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "restWhole",
+"conf": 0.362,
+"cover": 0.92,
+"refused": null
+}
+],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-2-15-0-rest": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes; whole-rest search True at 5.0 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-4-5-0-C5": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-4-5-0-Eb5": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-4-6-0-C5": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-5-3-0-C5": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:stem_not_at_the_ink_edge",
+"score": 0.105,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.89
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 1
+},
+"kept": [
+{
+"subj": "glyph/3/0/5/3/13",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfInSpace",
+"conf": 0.105,
+"cover": 0.66,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.57,
+"len_sp": 7.56
+}
+],
+"unboxed": [
+{
+"subj": "glyph/3/0/5/3/350000",
+"h_sp": "1.46",
+"cover": 0.98,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.185,
+"False"
+]
+]
+}
+]
+},
+"R-lit-p3-0-5-4-0-C5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-5-6-0-C5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-6-5-0-C3": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-6-8-0-rest": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); whole-rest search True at 0.0 sp"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/3/0/6/8/4",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "restWhole",
+"conf": 0.458,
+"cover": 0.88,
+"refused": null
+}
+],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-8-15-0-Ab4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 1, 'witness_unmet': 2}"
+},
+"near": {},
+"filed_in_cell": {
+"lowconf": 3,
+"dyad/at-step": 2
+},
+"kept": [
+{
+"subj": "glyph/3/0/8/15/4",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.05,
+"cover": 0.71,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.26
+}
+],
+"unboxed": [
+{
+"subj": "glyph/3/0/8/15/350000",
+"h_sp": "1.49",
+"cover": 0.15,
+"verdict": [
+[
+"claimed_by_another_class",
+-0.151,
+"None"
+]
+]
+}
+]
+},
+"R-lit-p3-0-9-0-0-D3": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:a_seen_head",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.4
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.4
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.4
+},
+{
+"why": "dyad_step:no_stem_joins_it",
+"score": 0.187,
+"cls": "noteheadHalfOnLine",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.4
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 21
+},
+"kept": [
+{
+"subj": "glyph/3/0/9/0/8",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.243,
+"cover": 0.72,
+"refused": null
+},
+{
+"subj": "glyph/3/0/9/0/9",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfOnLine",
+"conf": 0.187,
+"cover": 0.48,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 5.72
+}
+],
+"unboxed": []
+},
+"R-lit-p3-0-9-1-0-D3": {
+"prod_head_rest_in_bar": 4,
+"live_head_rest_in_bar": 3,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 4 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"stem_end": 1,
+"dyad/at-step": 5
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-9-2-0-D3": {
+"prod_head_rest_in_bar": 9,
+"live_head_rest_in_bar": 9,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 9 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 2
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-0-9-4-0-Gb3": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 1
+},
+"kept": [
+{
+"subj": "glyph/3/0/9/4/1",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.148,
+"cover": 0.94,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.58,
+"len_sp": 5.34
+},
+{
+"gap_sp": 0.0,
+"len_sp": 2.22
+}
+],
+"unboxed": [
+{
+"subj": "glyph/3/0/9/4/350000",
+"h_sp": "2.67",
+"cover": 0.0,
+"verdict": [
+[
+"stem_stroke_not_a_rest",
+0.1,
+"False"
+]
+]
+}
+]
+},
+"R-lit-p3-0-10-5-0-C3": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-1-2-3-0-F3": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.208,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.8
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.18,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.84
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.18,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.84
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.054,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.054,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.054,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:its_free_edge_unseen",
+"score": 0.054,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.054,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.0,
+"cover": 0.95
+}
+]
+},
+"filed_in_cell": {
+"dyad/at-step": 9
+},
+"kept": [
+{
+"subj": "glyph/3/1/2/3/3",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": "chord_head_at_its_step",
+"cls": "noteheadHalfOnLine",
+"conf": 0.18,
+"cover": 0.53,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.65
+},
+{
+"gap_sp": 0.13,
+"len_sp": 2.19
+},
+{
+"gap_sp": 0.0,
+"len_sp": 5.23
+}
+],
+"unboxed": []
+},
+"R-lit-p3-1-2-4-0-F3": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-1-2-17-0-C4": {
+"prod_head_rest_in_bar": 0,
+"live_head_rest_in_bar": 0,
+"searched": {
+"empty_bar_search+lowconf": "looked (no production head/rest box in the bar); lowconf filed {'rescue_unguided': 2, 'witness_unmet': 6}"
+},
+"near": {
+"dyad/at-step": [
+{
+"why": "dyad_ink:not_one_head:too_wide",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.21,
+"cover": 0.0
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.21,
+"cover": 0.0
+},
+{
+"why": "dyad_step:an_upright_through_it",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.21,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.21,
+"cover": 0.0
+},
+{
+"why": "dyad_step:ink_centred_on_another_step",
+"score": 0.213,
+"cls": "noteheadHalfInSpace",
+"margin": null,
+"gap_sp": 0.21,
+"cover": 0.0
+}
+]
+},
+"filed_in_cell": {
+"lowconf": 8,
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/3/1/2/17/5",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadHalfInSpace",
+"conf": 0.19,
+"cover": 0.9,
+"refused": "stacked_head_duplicate"
+},
+{
+"subj": "glyph/3/1/2/17/6",
+"reader": "yolo_rescue_lowconf",
+"source": null,
+"read_as": null,
+"cls": "noteheadWholeInSpace",
+"conf": 0.105,
+"cover": 0.86,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 2.77
+},
+{
+"gap_sp": 0.0,
+"len_sp": 5.29
+}
+],
+"unboxed": []
+},
+"R-lit-p3-1-3-5-0-G4": {
+"prod_head_rest_in_bar": 1,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 1 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 1
+},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-1-4-14-1-Eb5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 1,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/3/1/4/14/10",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.528,
+"cover": 0.91,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.32
+}
+],
+"unboxed": []
+},
+"R-lit-p3-1-4-15-1-Eb5": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [],
+"stems_near": [],
+"unboxed": []
+},
+"R-lit-p3-1-7-12-0.5-C3": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/3/1/7/12/5",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.115,
+"cover": 0.98,
+"refused": null
+},
+{
+"subj": "glyph/3/1/7/12/6",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackOnLine",
+"conf": 0.055,
+"cover": 0.0,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.31
+}
+],
+"unboxed": [
+{
+"subj": "glyph/3/1/7/12/350000",
+"h_sp": "2.28",
+"cover": 0.0,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.294,
+"False"
+]
+]
+}
+]
+},
+"R-lit-p3-1-7-12-1-C3": {
+"prod_head_rest_in_bar": 2,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 2 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/3/1/7/12/5",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.115,
+"cover": 0.0,
+"refused": null
+},
+{
+"subj": "glyph/3/1/7/12/6",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackOnLine",
+"conf": 0.055,
+"cover": 0.96,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.25,
+"len_sp": 4.31
+},
+{
+"gap_sp": 0.0,
+"len_sp": 4.31
+}
+],
+"unboxed": []
+},
+"R-lit-p3-1-7-16-1-Eb3": {
+"prod_head_rest_in_bar": 3,
+"live_head_rest_in_bar": 2,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 3 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"views": 1,
+"dyad/at-step": 4
+},
+"kept": [
+{
+"subj": "glyph/3/1/7/16/5",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.3,
+"cover": 0.67,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 4.12
+},
+{
+"gap_sp": 0.89,
+"len_sp": 4.19
+}
+],
+"unboxed": []
+},
+"R-bra-p1-0-0-0-1.5-Eb5": {
+"prod_head_rest_in_bar": 25,
+"live_head_rest_in_bar": 23,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 25 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 5
+},
+"kept": [
+{
+"subj": "glyph/1/0/0/0/68",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.216,
+"cover": 0.97,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 6.52
+}
+],
+"unboxed": []
+},
+"R-bra-p1-0-1-0-3-Eb5": {
+"prod_head_rest_in_bar": 21,
+"live_head_rest_in_bar": 17,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 21 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 10
+},
+"kept": [
+{
+"subj": "glyph/1/0/1/0/69",
+"reader": "yolo_rescue_stem_head",
+"source": "dyad_head_rescue",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.239,
+"cover": 0.96,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 6.52
+}
+],
+"unboxed": []
+},
+"R-bra-p1-0-4-1-0.5-rest": {
+"prod_head_rest_in_bar": 15,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 15 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [
+{
+"subj": "glyph/1/0/4/1/27",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "rest8th",
+"conf": 0.608,
+"cover": 0.95,
+"refused": null
+}
+],
+"stems_near": [],
+"unboxed": [
+{
+"subj": "glyph/1/0/4/1/350004",
+"h_sp": "1.924",
+"cover": 0.98,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.47,
+"False"
+]
+]
+}
+]
+},
+"R-bra-p1-0-4-1-2.5-rest": {
+"prod_head_rest_in_bar": 15,
+"live_head_rest_in_bar": 4,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 15 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {
+"dyad/at-step": 4
+},
+"kept": [
+{
+"subj": "glyph/1/0/4/1/26",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "rest8th",
+"conf": 0.835,
+"cover": 0.97,
+"refused": null
+}
+],
+"stems_near": [],
+"unboxed": [
+{
+"subj": "glyph/1/0/4/1/350003",
+"h_sp": "2.216",
+"cover": 0.99,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.4,
+"False"
+]
+]
+}
+]
+},
+"R-bra-p1-0-11-5-0.5-Db4": {
+"prod_head_rest_in_bar": 6,
+"live_head_rest_in_bar": 5,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 6 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/1/0/11/5/14",
+"reader": "yolo_rescue_stem_head",
+"source": "stem_end_head",
+"read_as": null,
+"cls": "noteheadBlackInSpace",
+"conf": 0.162,
+"cover": 0.89,
+"refused": null
+}
+],
+"stems_near": [
+{
+"gap_sp": 0.0,
+"len_sp": 3.72
+}
+],
+"unboxed": [
+{
+"subj": "glyph/1/0/11/5/350000",
+"h_sp": "2.696",
+"cover": 0.0,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.464,
+"False"
+]
+]
+}
+]
+},
+"R-bra-p1-0-13-5-1-rest": {
+"prod_head_rest_in_bar": 8,
+"live_head_rest_in_bar": 5,
+"searched": {
+"empty_bar_search+lowconf": "did not look: the bar holds 8 production head/rest boxes"
+},
+"near": {},
+"filed_in_cell": {},
+"kept": [
+{
+"subj": "glyph/1/0/13/5/15",
+"reader": "yolo_detector_view",
+"source": "detector_view",
+"read_as": null,
+"cls": "rest8th",
+"conf": 0.756,
+"cover": 0.98,
+"refused": null
+}
+],
+"stems_near": [],
+"unboxed": [
+{
+"subj": "glyph/1/0/13/5/350001",
+"h_sp": "2.255",
+"cover": 0.98,
+"verdict": [
+[
+"already_read_as_a_glyph",
+0.394,
+"False"
+]
+]
+}
+]
+}
+}
