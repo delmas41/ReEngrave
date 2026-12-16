@@ -385,6 +385,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
     "word_ink.py": "GATHER",
     "word_ink_5c.py": "GATHER",
+    "rest_flag.py": "ADJUDICATE",           # 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default OFF): the pure question "is this rest box's ink the flag hanging from the free end of a stem that carries a notehead?", called by `adjudicators/family_precision._rest_is_the_flag_of_a_stem`
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",
