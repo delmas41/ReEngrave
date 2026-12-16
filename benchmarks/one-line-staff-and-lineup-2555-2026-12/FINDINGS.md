@@ -265,3 +265,23 @@ NOT RUN in round 2:
 - Whether the p3 Tamtam "pp" is written on the violins.
 - Why Surya's batch changes staff 7's read.
 Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/l2555` (the round-2 records and files are in `r2/`). Size at the end of the round: 0.3 GB (304 MB).
+
+ROUND 2, PAGE PROOF (2026-12-15, merged tree 6b100bb68 = origin/lane-2.555 7a73eaf7b + origin/main; STAGED, ADJUDICATE identity)
+
+The merge: one conflict, `identity.py` `adjudicate_slot_index`, resolved as the manager dictated: reasons keep main's `family_block_clefs_disagree` and the lane's `one_line_staff`, `beyond_the_lineup`, `beyond_the_lineup_no_room` with `forced_by_constraints` once; the `_place_in_family_block` call is main's block with its early return, with `n_staves=n_staves`. ROADMAP, data-flow, ink-rules equal main's; version_memory kept both. Tests (single process): the lane's four test files + test_family_block_needs_clefs_2541 + test_staged_unnamed_block: 40 passed, 0 failed.
+
+Arms. OFF = `read3/on/` = origin/main 9138a50c2, no flags, Litolff p1-3 (counted p2,p3) and Brahms p0-1 (counted p1), 600 dpi, exported with symbols. Main has since moved by landings 2.541 and 2.554 round 2; both were proved byte-identical on these pages. ON = this merged tree with only `OMR_LINEUP_FROM_NAMES=1`, same pages and calls (`lane_report.gather_one` then `arm` export), one gather at a time, `OMR_SURYA_KEEP_ALIVE=0`. `OMR_ONE_LINE_STAFF_COUNTED` never set.
+Read noise (`worker silent for|surya failed|crop abandoned`): OFF Litolff 0, OFF Brahms 0, ON Litolff 0, ON Brahms 0. No arm degraded.
+
+Compare:
+- Exported MusicXML (`cmp`): Litolff byte-identical; Brahms byte-identical. So nothing changed by kind (part names, staves held out, notes, rests: all 0 gained/lost).
+- `bar_truth compare`: Litolff p2, p3: every kind right->wrong 0, unwritten->wrong 0, wrong->right 0, right->gone 0. Brahms p1: the same, all 0.
+- `judged score-file` (each arm's symbols.json; files identical so each arm gives the same numbers): Litolff TOTAL right 42, wrong 1, not written 3, marked 8, no place 306; Brahms right 14, wrong 0, not written 13, marked 5, no place 278. right->wrong 0 (the one Litolff wrong is in both arms).
+- Whole-file counts of the gathered pages, OFF -> ON from symbols.json: Litolff red bars 17 -> 17, notes not written 419 -> 419, blue marks 186 -> 186, hosts 1310 -> 1310; Brahms red 12 -> 12, not written 608 -> 608, blue 111 -> 111, hosts 846 -> 846. The symbols files differ only in seconds and fingerprint.
+- `python3 -m tools.omr.staged.check` on the merged tree: TOTAL 246 (main 246); the lane adds no finding on the merged tree.
+
+Landing test, line by line (this proof):
+- Crash fix, 1 (no crash, real pixels): MET (unit test passes on the merged tree; unchanged from round 1). 3 (no right name wrong): MET on Litolff and Brahms files, byte-identical. 4 (tuned plates unchanged): MET for Litolff and now Brahms p0-1. 5 (check not above main): MET, 246.
+- `OMR_LINEUP_FROM_NAMES`, 2 (11 of 11 Mahler): not re-run here (round 2 measure stands). 3 (no right name wrong): MET on Litolff and Brahms, byte-identical, judged right->wrong 0, bar_truth 0. 4 (tuned plates unchanged): MET, Litolff and Brahms both byte-identical. 5 (check): MET, 246.
+NOT RUN: Mozart, Tchaikovsky and Mahler on the merged tree; the OFF arm was not re-gathered on current main (the read3 arm was used, proved identical by the two landings); `OMR_ONE_LINE_STAFF_COUNTED` (stays OFF). The OFF-arm noise was not re-read beyond the 0 counts above.
+Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/l2555/pp`.
