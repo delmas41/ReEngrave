@@ -2909,7 +2909,8 @@ def _wind_column_streams(events: Sequence[Dict[str, Any]],
     holds two heads, or one holds three or more (no design: the caller falls through to what it did before). Never invents.
 
     ROADMAP 2.572 (`players`, flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`): each player keeps their own line -- a note standing alone at its
-    beat goes to the player `Q.VOICES` decided it is (`_recorded_players`: its stem's player), not to line 1; a bar the record found holding
+    beat at the other player's printed rest goes to that note's player (`_recorded_players`), not to line 1; any other lone note takes the
+    line free at its place (`PLAYER_NOT_NAMED`); a bar the record found holding
     one player's note at the other's printed rest is two voices though no column holds two heads."""
     lower = _wind_lower_events(events, players)
     if lower is None:
@@ -2936,17 +2937,37 @@ def _wind_lower_events(events: Sequence[Dict[str, Any]],
             a, b = col
             in_cols += [a, b]
             lower.append(a if _head_y(a["noteheads"][0]) > _head_y(b["noteheads"][0]) else b)
-    if players:
+    if players is not None:
         for e in events:
             if e.get("kind") != "chord" or not e.get("noteheads") or any(e is x for x in in_cols):
                 continue
             sides = {players.get(_glyph_index(h.get("glyph") or "")) for h in e["noteheads"]}
             if sides == {1}:
                 lower.append(e)
-        found = True
+            elif sides != {0}:
+                e[PLAYER_NOT_NAMED] = True
+        found = found or bool(players)
     if not found:
         return None
     return lower
+
+
+def _players_named_apart(rec: Optional[Record], run: "StaffRun", cell_index: int, events: Sequence[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.572 (flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`; False with it off). Does the bar keep two lines where they cannot be placed in
+    time? Only where ADJUDICATE decided it is two players (`_recorded_players` not None) AND every note standing alone at its beat has its
+    player named by the page (the other's rest printed there): laid out on its own, each line then holds only its own player's marks. A bar the
+    record could not part (a direction not read: Q.VOICES abstained), a bar of chords on one stem (one voice), and a bar holding a lone note
+    whose player only time could tell (unison or a divided line) are written as before."""
+    players = _recorded_players(rec, run, cell_index)
+    if players is None:
+        return False
+    in_cols = {id(e) for col in _wind_columns(events) if len(col) >= 2 for e in col}
+    for e in events:
+        if e.get("kind") != "chord" or not e.get("noteheads") or id(e) in in_cols:
+            continue
+        if {players.get(_glyph_index(h.get("glyph") or "")) for h in e["noteheads"]} - {0, 1}:
+            return False
+    return True
 
 
 def _recorded_reason(rec: Optional[Record], run: "StaffRun", cell_index: int) -> Optional[str]:
@@ -2958,10 +2979,12 @@ def _recorded_reason(rec: Optional[Record], run: "StaffRun", cell_index: int) ->
 
 
 def _recorded_players(rec: Optional[Record], run: "StaffRun", cell_index: int) -> Optional[Dict[int, int]]:
-    """ROADMAP 2.572 (flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`): which player `Q.VOICES` decided each note of this bar is -- glyph index ->
-    stream (0 the upper player, 1 the lower) for every glyph the verdict names in exactly ONE of two streams. ADJUDICATE's own answer, read
-    (never re-split here): rule 1 and the rest rule both give a decided stem's note to its stem's player. None where the flag is off, the
-    verdict is not a decided two-voice split, or it is the displaced whole rest's (2.257: one rest alone in its stream)."""
+    """ROADMAP 2.572 (flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`): the notes whose player the PAGE names -- each stands at the other player's
+    printed rest -- as ADJUDICATE recorded them (`Q.VOICES` `players_at_a_rest`, glyph index -> 0 the upper player, 1 the lower; its stem's
+    player). Read, never re-split here. `{}` where the verdict is a decided two-player split naming none (two voices, players at one beat);
+    None where the flag is off, the verdict is not a decided two-voice split, or it is the displaced whole rest's (2.257).
+    Every OTHER lone note is not given a player by its stem: where the two divide it takes the line free at its place, where both are free it
+    is the players' unison (Sean 2026-12-16: back to one line is implied unison unless "a1" / "1." is printed)."""
     if not wind_players_keep_their_lines_enabled() or rec is None:
         return None
     v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
@@ -2970,14 +2993,12 @@ def _recorded_players(rec: Optional[Record], run: "StaffRun", cell_index: int) -
     value = v.get("value") or {}
     if int(value.get("n_voices") or 1) != 2 or value.get("rest_own_voice"):
         return None
-    streams = [set(int(g) for g in vs) for vs in (value.get("voices") or [])]
-    if len(streams) != 2:
-        return None
-    out: Dict[int, int] = {}
-    for k, st in enumerate(streams):
-        for g in st - streams[1 - k]:
-            out[g] = k
-    return out or None
+    return {int(g): int(k) for g, k in (value.get("players_at_a_rest") or {}).items()}
+
+
+#: ROADMAP 2.572: on an event of a bar whose players the record names, a lone note whose player the page does not name (no rest of the
+#: other player printed at its beat): placed in time it takes the line free at its place, a mark alone where both are free speaking for both.
+PLAYER_NOT_NAMED = "player_not_named"
 
 
 def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dict[str, int]) -> None:
@@ -3026,7 +3047,7 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
             elif _sp is not None:
                 _ev, _sp = _size_rest_alone_in_its_voice(rec, run, idx, _ev, _sp, in_force, collections.Counter(), divs)      # as the writer does
             if on is not None and (_sp is None or _place_voices_in_time(_sp, in_force, divs, cell.unplaced, collections.Counter(), family=family) is None):
-                if wind_players_keep_their_lines_enabled() and _sp is not None:
+                if _sp is not None and _players_named_apart(rec, run, idx, _ev):
                     # ROADMAP 2.572: each player's line is laid out on its own and a bar whose two lines do not both add up is written as TWO
                     # lines and marked -- never folded into one (the one-line fallback below still stands where the bar adds up today)
                     stats["wind_voices_bar_kept_two_lines_not_placeable_in_time"] = (
@@ -3113,9 +3134,6 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 if cell is not None and ck not in kept_anyway and any(d.get("wind_split") for d in cell.detections):
                     if _untag(cell, stats, "bar_untagged_a_tie_or_slur_would_join_two_voices"):
                         back.add(ck)
-                        # ROADMAP 2.572: given back for its tie, the bar is written as it was before the rule -- the rest rule's record
-                        # split included (`_recorded_voice_split`), so the tie is kept and nothing of the bar moves
-                        cell.players_given_back_for_a_tie = True
                         changed = True
                         break
                     kept_anyway.add(ck)
@@ -4041,6 +4059,8 @@ def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
             value = v["value"] or {}
             if int(value.get("n_voices") or 1) < 2:
                 continue
+            if v.get("reason") == PLAYERS_APART_AT_A_REST:
+                continue        # ROADMAP 2.572: an untagged bar is written as before the rule (`_recorded_voice_split`), so numbered as before
             # ⚠️ A REST IS IN EVERY STREAM and is deliberately NOT given a
             # voice here: this map exists to refuse an arc crossing streams,
             # and a rest binds no arc. Assigning it one would make it look
@@ -8305,10 +8325,10 @@ def _recorded_voice_split(rec: Record, run: StaffRun, cell_index: int,
     # narrowed duration by argmax, which this module refuses one screen up. A
     # bar it cannot place is written as one voice and COUNTED.
     if v.get("reason") == PLAYERS_APART_AT_A_REST:
-        _c = run.cells.get(cell_index) if getattr(run, "cells", None) else None
-        if _c is not None and getattr(_c, "players_given_back_for_a_tie", False):
-            why.append("players_apart_bar_given_back_for_a_tie")     # ROADMAP 2.572: written as before the rule
-            return None
+        # ROADMAP 2.572: the rest rule's split is written only through the wind bar's own lines (`_wind_column_streams`, placed in time); a
+        # bar EXPORT gave back (a tie into another line, not placeable, adds up today) is written as it was before the rule
+        why.append("players_apart_bar_given_back")
+        return None
     in_both = set(value.get("rests_in_every_voice") or ())
     out: List[List[Dict[str, Any]]] = [[] for _ in streams]
     for ev in events:
@@ -9063,7 +9083,7 @@ def _place_voices_in_time(streams: List[List[Dict[str, Any]]], judged: Optional[
             if any(e is x for x in seen):
                 continue
             seen.append(e)
-            items.append((e, None if e.get("kind") == "rest" else v))
+            items.append((e, None if (e.get("kind") == "rest" or e.get(PLAYER_NOT_NAMED)) else v))
     return _place_items_in_time(items, judged, divisions, unplaced, counters, family=family)
 
 

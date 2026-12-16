@@ -10525,16 +10525,22 @@ def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]]
         detail["why"] = "no_decided_direction" if not decided else "no_rest"
         return None, detail
     side_of: Dict[int, str] = {}
+    at_rest: Dict[Any, int] = {}
     beats = []
     for r in rests:
         here = set()
+        with_it = []
         for n in decided:
             same, _d = _voices_overlap_in_time(ev, [n], [r])
             if same:
                 here.add(n["stem_direction"])
+                with_it.append(n)
         if len(here) == 1:
             side_of[id(r)] = "lower" if here == {"up"} else "upper"
             beats.append({"rest": list(r["_glyphs"]), "note_stem": next(iter(here))})
+            for n in with_it:
+                for g in n["_glyphs"]:
+                    at_rest[g] = 0 if n["stem_direction"] == "up" else 1
     detail["note_and_rest_beats"] = beats
     if not side_of:
         detail["why"] = "no_beat_holds_a_note_and_a_rest"
@@ -10547,7 +10553,7 @@ def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]]
         detail["why"] = "no_note"
         return None, detail
     sides = {g: side_of[id(e)] for e in rests if id(e) in side_of for g in e["_glyphs"]}
-    return ([s0, s1], sides), detail
+    return ([s0, s1], sides, at_rest), detail
 
 
 #: A sum within this many quarter-notes of the meter's own length counts as
@@ -10934,15 +10940,18 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
     # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, OFF): on a woodwind or brass staff, a beat holding one player's note and the other
     # player's rest is two players -- also where the players never share a beat with opposite stems (rule 1 still decides where they do;
     # never a unison bar, 2.175's own).
-    apart, apart_detail = None, None
+    apart, apart_detail, at_rest = None, None, None
     if own is None and wind_players_keep_their_lines_enabled() and not any(e.get("unison") for e in raw):
-        if not (up_events and down_events and _voices_overlap_in_time(ev, up_events, down_events)[0]):
-            apart, apart_detail = _players_apart_at_a_rest(ev, events)
+        found, apart_detail = _players_apart_at_a_rest(ev, events)
+        if found is not None:
+            at_rest = found[2]
+            if not (up_events and down_events and _voices_overlap_in_time(ev, up_events, down_events)[0]):
+                apart = found
     rest_sides: Dict[Any, str] = {}
     if own is not None:
         streams, reason, rule_detail = own
     elif apart is not None:
-        streams, rest_sides = apart
+        streams, rest_sides = apart[0], apart[1]
         reason, rule_detail = PLAYERS_APART_AT_A_REST, {"players_apart": apart_detail}
     elif not up_events or not down_events:
         # ⚠️ NO CANDIDATE TO GATE. `split_events_into_voices` would return
@@ -11045,6 +11054,9 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                # there is no duplication to declare.
                "rests_in_every_voice": covering if n > 1 else [],
                "rests_displaced_by_position": displaced,
+               # ROADMAP 2.572 (flag on only): the notes whose player the PAGE names -- each stands at the other player's printed rest
+               # (glyph -> 0 the upper player, 1 the lower); every other lone note is the players' unison where both are free (Sean 2026-12-16)
+               **({"players_at_a_rest": {str(g): k for g, k in at_rest.items()}} if at_rest and n > 1 else {}),
                **({"rest_own_voice": rule_detail["rest_own_voice"]["glyphs"]}
                   if "rest_own_voice" in rule_detail else {})},
         reason=reason,
