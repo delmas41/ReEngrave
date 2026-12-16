@@ -1,0 +1,43 @@
+E: Sean's Litolff pp 2-3 hollow notes (half or longer), n=264; cells cut 157, production's record boxes all reproduced on 153; marks placed by ink in another cell than pop.json's index: 117
+  PROD           {"black": 21, "hollow": 190, "none": 53}
+  s1-e2          {"black": 23, "hollow": 187, "none": 54}
+  s1-e2          changes vs PROD: {"hollow->black": 1, "hollow->none": 2, "none->black": 1}
+  2515-s0-e1     {"black": 24, "hollow": 187, "none": 53}
+  2515-s0-e1     changes vs PROD: {"hollow->black": 1, "hollow->none": 2, "none->black": 2}
+   (F boxes taken at a 0.10 floor; the score is printed after the class)
+F: the 22 one-step-off heads (2.576 groups B, C, D): box centre against the TRUE step, in steps (+ = above); record box = the night's
+  n   group                where                  truth wrote  record                   PROD                  s1-e2             2515-s0-e1
+  6   B far heads          Clarinets bar 18       A3    Bb3     -0.49  -0.49 BlackInSpa 0.37  -0.63 BlackInSpa 0.37  -0.63 BlackInSpa 0.37
+  10  B far heads          Violin II bar 32       B3    C4      +0.39  +0.39 BlackInSpa 0.54  +0.35 BlackInSpa 0.54  +0.36 BlackInSpa 0.54
+  11  B far heads          Flutes bar 45          C6    Bb5     +0.26  +0.35 BlackInSpa 0.18  +0.33 HalfInSpac 0.17  +0.34 BlackInSpa 0.18
+  12  B far heads          Flutes bar 48          D6    C6      -0.00  +0.98 HalfInSpac 0.21  +0.82 HalfInSpac 0.21  +0.88 HalfInSpac 0.21
+  18  B far heads          Flutes bar 51          F6    Eb6     +0.27  +0.27 BlackInSpa 0.71  +0.34 BlackInSpa 0.71  +0.33 BlackInSpa 0.71
+  19  B far heads          Flutes bar 53          C6    Bb5     -0.07  -0.07 HalfInSpac 0.35  -0.12 HalfInSpac 0.35  -0.12 HalfInSpac 0.35
+  20  B far heads          Flutes bar 54          Eb6   D6      +1.21  +1.21 BlackOnLin 0.49  +1.25 BlackOnLin 0.49  +1.24 BlackOnLin 0.49
+  16  C stacked heads      Viola bar 45           Eb3   D3      -2.80  -2.80 HalfInSpac 0.28  -3.03 HalfInSpac 0.28  -2.99 HalfInSpac 0.28
+  14  C stacked heads      Bassoons bar 48        B2    C3      +0.40  +0.40 HalfInSpac 0.12  -0.53 HalfInSpac 0.16  -0.09 HalfInSpac 0.14
+  13  C stacked heads      Clarinets bar 48       G4    A4      +0.25  +0.25 HalfOnLine 0.28  +0.24 HalfOnLine 0.28  +0.20 BlackOnLin 0.18
+  17  C stacked heads      Viola bar 48           F3    G3      -1.20  -1.20 HalfInSpac 0.34  -1.24 BlackInSpa 0.29  -1.23 BlackInSpa 0.29
+  21  C stacked heads      Oboes bar 49           F5    Eb5     -0.87  -0.87 HalfOnLine 0.12  -1.03 HalfOnLine 0.12  -0.98 HalfOnLine 0.12
+  22  C stacked heads      Clarinets bar 49       E4    F4      +0.73  +0.73 HalfInSpac 0.34  +0.84 HalfInSpac 0.34  +0.85 HalfInSpac 0.34
+  23  C stacked heads      Clarinets bar 49       G4    A4      +0.60  +0.60 HalfInSpac 0.45  +0.65 HalfInSpac 0.45  +0.63 HalfInSpac 0.45
+  25  C stacked heads      Bassoons bar 49        D3    Eb3     +0.78  +0.78 HalfInSpac 0.32  +0.74 HalfInSpac 0.32  +0.72 HalfInSpac 0.32
+  26  C stacked heads      Bassoons bar 52        A3    B#3     +0.52  +0.52 HalfInSpac 0.47  +0.54 HalfInSpac 0.47  +0.52 HalfInSpac 0.47
+  7   D box off the head   Horns bar 23           D5    C5      -1.18  -1.18 HalfInSpac 0.13  -1.17 HalfInSpac 0.13  -1.16 HalfInSpac 0.13
+  15  D box off the head   Violin I bar 36        D5    Eb5     +0.69  +0.69 HalfInSpac 0.47  +0.73 HalfInSpac 0.47  +0.73 HalfInSpac 0.47
+  27  D box off the head   Trumpets bar 51        C5    D5      +0.34  +0.34 BlackInSpa 0.31  -0.17 BlackInSpa 0.17  -0.53 BlackInSpa 0.31
+  8   D box off the head   Violin II bar 19       Eb5   F5      +0.36  +0.36 BlackOnLin 0.27  -0.46 BlackOnLin 0.27  -0.43 BlackOnLin 0.27
+  9   D box off the head   Violin II bar 20       F#4   E#4     -1.15  -1.15 BlackInSpa 0.31  -0.58 BlackInSpa 0.31  -0.88 BlackInSpa 0.31
+  24  D box off the head   Clarinets bar 54       F5    G5      +0.55  +0.55 BlackInSpa 0.38  +0.73 BlackInSpa 0.38  +0.68 BlackInSpa 0.38
+  PROD           B far heads          boxed  7 | median +0.35 steps | |offset| < 0.5 step (box centre on its true step): 5 | mean |offset| 0.54
+  PROD           C stacked heads      boxed  9 | median +0.40 steps | |offset| < 0.5 step (box centre on its true step): 2 | mean |offset| 0.91
+  PROD           D box off the head   boxed  6 | median +0.35 steps | |offset| < 0.5 step (box centre on its true step): 2 | mean |offset| 0.71
+  PROD           all                  boxed 22 | median +0.35 steps | |offset| < 0.5 step (box centre on its true step): 9 | mean |offset| 0.74
+  s1-e2          B far heads          boxed  7 | median +0.34 steps | |offset| < 0.5 step (box centre on its true step): 4 | mean |offset| 0.55
+  s1-e2          C stacked heads      boxed  9 | median +0.24 steps | |offset| < 0.5 step (box centre on its true step): 1 | mean |offset| 0.98
+  s1-e2          D box off the head   boxed  6 | median -0.32 steps | |offset| < 0.5 step (box centre on its true step): 2 | mean |offset| 0.64
+  s1-e2          all                  boxed 22 | median +0.29 steps | |offset| < 0.5 step (box centre on its true step): 7 | mean |offset| 0.75
+  2515-s0-e1     B far heads          boxed  7 | median +0.34 steps | |offset| < 0.5 step (box centre on its true step): 4 | mean |offset| 0.56
+  2515-s0-e1     C stacked heads      boxed  9 | median +0.20 steps | |offset| < 0.5 step (box centre on its true step): 2 | mean |offset| 0.91
+  2515-s0-e1     D box off the head   boxed  6 | median -0.48 steps | |offset| < 0.5 step (box centre on its true step): 1 | mean |offset| 0.73
+  2515-s0-e1     all                  boxed 22 | median +0.27 steps | |offset| < 0.5 step (box centre on its true step): 7 | mean |offset| 0.75

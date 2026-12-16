@@ -1,0 +1,203 @@
+start Wed Dec 16 13:39:35 MST 2026 prod sha 2cb6eb3e00c2e96e
+copy sha 2cb6eb3e00c2e96e
+chords with a cell and a column: 61 of 77
+PROD both(all) heads boxed: 27 of 77
+PROD upper box centre minus head centre (sp): n=51 median -0.21 IQR -0.31..-0.15
+PROD _lo_cen median +0.04 n=33
+PROD _any_up median -0.20 n=53
+PROD _any_lo median +0.04 n=38
+PROD any-head-class both boxed: 34 of 77
+PROD             both 27 of 77 | completes  0 of 50 | loses  0 | upper centre med -0.21 (n 51) | on chords both box (n 27): -0.21 vs PROD -0.21 | off-row hollow boxes 15
+CONTROL A reproduces
+data: train      206 val       25 images      231
+data identical to 2.515's: yes
+[box-only] train kwargs {"data": "/private/tmp/claude-501/s/939606582134/scratchpad/l2579/data/catalog.yaml", "epochs": 5, "imgsz": 640, "batch": 4, "nbs": 4, "device": "mps", "patience": 99, "project": "/private/tmp/claude-501/s/939606582134/scratchpad/l2579/train", "name": "s1", "workers": 2, "fliplr": 0.0, "flipud": 0.0, "hsv_h": 0.0, "hsv_s": 0.0, "scale": 0.0, "optimizer": "AdamW", "lr0": 0.0001, "warmup_epochs": 0.0, "save_period": 1, "seed": 1, "val": false, "plots": false, "amp": false}
+New https://pypi.org/project/ultralytics/8.4.243 available 😃 Update with 'pip install -U ultralytics'
+Ultralytics 8.4.50 🚀 Python-3.9.6 torch-2.8.0 MPS (Apple M1 Max)
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=4, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/private/tmp/claude-501/s/939606582134/scratchpad/l2579/data/catalog.yaml, degrees=0.0, deterministic=True, device=mps, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=5, erasing=0.4, exist_ok=False, fliplr=0.0, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.0, hsv_s=0.0, hsv_v=0.4, imgsz=640, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.0001, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=/private/tmp/claude-501/s/939606582134/scratchpad/l2579/prod_copy.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=s1, nbs=4, nms=False, opset=None, optimize=False, optimizer=AdamW, overlap_mask=True, patience=99, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/private/tmp/claude-501/s/939606582134/scratchpad/l2579/train, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1, save_frames=False, save_json=False, save_period=1, save_txt=False, scale=0.0, seed=1, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.1, val=False, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=0.0, warmup_momentum=0.8, weight_decay=0.0005, workers=2, workspace=None
+
+                   from  n    params  module                                       arguments                     
+Model summary: 210 layers, 43,790,208 parameters, 43,790,192 gradients, 166.3 GFLOPs
+
+Transferred 595/595 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 2680.1±561.2 MB/s, size: 80.8 KB)
+
+[34m[1mtrain: [0mNew cache created: /private/tmp/claude-501/s/939606582134/scratchpad/l2579/data/labels.cache
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 1721.7±898.5 MB/s, size: 81.5 KB)
+
+[34m[1mval: [0mNew cache created: /private/tmp/claude-501/s/939606582134/scratchpad/l2579/data/labels.cache
+[34m[1moptimizer:[0m AdamW(lr=0.0001, momentum=0.937) with parameter groups 97 weight(decay=0.0), 104 weight(decay=0.0005), 103 bias(decay=0.0)
+2026/12/16 13:40:12 INFO mlflow.tracking.fluent: Experiment with name '/private/tmp/claude-501/s/939606582134/scratchpad/l2579/train' does not exist. Creating a new experiment.
+[34m[1mMLflow: [0mlogging run_id(e72515e5809649c39374551575b43967) to runs/mlflow
+[34m[1mMLflow: [0mview at http://127.0.0.1:5000 with 'mlflow server --backend-store-uri runs/mlflow'
+[34m[1mMLflow: [0mdisable with 'yolo settings mlflow=False'
+[box-only] trainable params 861120 (model.22.cv2.*), held 42929088; 97 BatchNorm layers eval, momentum 0
+Image sizes 640 train, 640 val
+Using 0 dataloader workers
+Logging results to [1m/private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1[0m
+Starting training for 5 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+WARNING ⚠️ NMS time limit 2.400s exceeded
+
+
+
+                   all         25        989      0.241        0.1     0.0834     0.0414
+
+5 epochs completed in 0.133 hours.
+Optimizer stripped from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/last.pt, 88.0MB
+Optimizer stripped from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/best.pt, 88.0MB
+
+Validating /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/best.pt...
+Ultralytics 8.4.50 🚀 Python-3.9.6 torch-2.8.0 MPS (Apple M1 Max)
+Model summary (fused): 113 layers, 43,766,976 parameters, 0 gradients, 165.7 GFLOPs
+WARNING ⚠️ NMS time limit 2.400s exceeded
+
+
+
+                   all         25        989      0.242      0.174       0.15     0.0841
+            ledgerLine         17         62      0.125      0.339       0.12     0.0752
+                 clefG          8         10      0.422        0.5      0.381      0.293
+             clefCAlto          1          1          0          0          0          0
+                 clefF          2          2          0          0          0          0
+              timeSig1          1          1          0          0          0          0
+              timeSig4          1          3          0          0          0          0
+              timeSig7          1          1          1          0          0          0
+   noteheadBlackOnLine         22        163      0.779      0.374      0.357      0.218
+  noteheadBlackInSpace         23        114      0.737      0.456      0.466      0.242
+    noteheadHalfOnLine         12         20      0.569        0.5      0.439      0.144
+   noteheadHalfInSpace         12         20      0.532       0.57      0.464      0.151
+   noteheadWholeOnLine          6         11       0.57      0.455      0.469      0.209
+  noteheadWholeInSpace         11         14      0.337      0.218      0.194     0.0644
+       augmentationDot         13         21      0.224      0.238     0.0879      0.048
+              tremolo2          2          3          0          0          0          0
+              tremolo3          1          1          0          0          0          0
+        accidentalFlat          9         21      0.204      0.143       0.11     0.0665
+     accidentalNatural          9         14       0.34      0.429       0.29      0.104
+       accidentalSharp         11         22      0.555      0.636      0.649      0.384
+               keyFlat          4         11      0.289      0.455        0.3      0.175
+            keyNatural          1          2      0.381      0.381      0.373      0.186
+              keySharp          6         10      0.529      0.565      0.538      0.267
+      articAccentAbove          4          5      0.545        0.6      0.495      0.121
+      articAccentBelow          1          3      0.343      0.333      0.445      0.406
+    articStaccatoAbove          3          6       0.41      0.333      0.404      0.325
+    articStaccatoBelow          5         14      0.763      0.429      0.405      0.296
+      articTenutoAbove          1          1          0          0          0          0
+      articTenutoBelow          1          1      0.416          1      0.497      0.398
+articStaccatissimoAbove          1          1          0          0          0          0
+             restWhole          9         14      0.306      0.357      0.253     0.0568
+              restHalf          6          6      0.514      0.333      0.374      0.197
+           restQuarter          7         14      0.452      0.643      0.583      0.243
+               rest8th          8         17      0.666      0.471      0.421      0.204
+              dynamicP         11         28      0.596        0.5      0.401      0.217
+              dynamicM          5          7      0.311      0.286      0.215      0.152
+              dynamicF         15         42      0.651      0.444      0.444      0.264
+              dynamicS          3          4      0.469       0.25      0.345      0.315
+              dynamicZ          1          1          0          0          0          0
+            arpeggiato          3          3     0.0679      0.333     0.0239     0.0191
+       keyboardPedalUp          1          2          1          0      0.247      0.247
+               tuplet3          2          2          0          0          0          0
+            fingering1          3          3          1      0.555      0.665      0.313
+            fingering4          1          1          1          0          0          0
+                  slur         11         17      0.223      0.529      0.364      0.286
+                   tie          7         15     0.0595      0.267      0.161     0.0322
+dynamicCrescendoHairpin          5          5          1          0          0          0
+dynamicDiminuendoHairpin          3          6          1          0      0.055      0.011
+                 brace          5          5          0          0          0          0
+             legerLine          3          4          0          0          0          0
+                 clefG          7         11          0          0          0          0
+                 clefC          3          3          0          0          0          0
+                 clefF          1          1          0          0          0          0
+              numeral8          1          1          0          0          0          0
+              numeral6          1          1          0          0          0          0
+         noteheadWhole          1          1          0          0          0          0
+       augmentationDot          9         10          0          0          0          0
+                  stem          1          1          0          0          0          0
+             flag8thUp          5         10          0          0          0          0
+           flag8thDown          5         10          0          0          0          0
+        accidentalFlat          4          5          0          0          0          0
+     accidentalNatural          7         10          0          0          0          0
+       accidentalSharp          3          3          0          0          0          0
+ accidentalDoubleSharp          2          2          0          0          0          0
+  articulationStaccato          1          1          0          0          0          0
+          fermataAbove          3          3          0          0          0          0
+             restWhole          8         13          0          0          0          0
+           restQuarter          4          4          0          0          0          0
+               rest8th          4          6          0          0          0          0
+              rest16th          1          1          0          0          0          0
+        dynamicLetterP          1          2          0          0          0          0
+        dynamicLetterM          2          2          0          0          0          0
+        dynamicLetterF          2          6          0          0          0          0
+        dynamicLetterS          3          3          0          0          0          0
+        dynamicLetterZ          2          2          0          0          0          0
+         ornamentTrill          1          1          0          0          0          0
+                  slur         10         20          0          0          0          0
+                  beam         18         57          0          0          0          0
+                   tie         15         40          0          0          0          0
+              restHBar          2          3          0          0          0          0
+                 tuple          2          2          0          0          0          0
+Speed: 4.6ms preprocess, 249.3ms inference, 0.0ms loss, 365.6ms postprocess per image
+[34m[1mMLflow: [0mresults logged to runs/mlflow
+[34m[1mMLflow: [0mdisable with 'yolo settings mlflow=False'
+trained rc=0 minutes=8
+benchmarks/box-part-only-trial-2579-2026-12/run_2579.sh: line 47: 69295 Terminated: 15          ( sleep 7200; kill $TP 2> /dev/null && echo "WATCHDOG: training killed at 2 hours" )
+== epoch 0 raw file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.004425
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+assembled /private/tmp/claude-501/s/939606582134/scratchpad/l2579/cand-s1-e0.pt from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/epoch0.pt cv2 tensors replaced 42 ckpt key model
+== epoch 0 assembled file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.004425
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+== epoch 1 raw file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.007324
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+assembled /private/tmp/claude-501/s/939606582134/scratchpad/l2579/cand-s1-e1.pt from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/epoch1.pt cv2 tensors replaced 42 ckpt key model
+== epoch 1 assembled file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.007324
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+== epoch 2 raw file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.009766
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+assembled /private/tmp/claude-501/s/939606582134/scratchpad/l2579/cand-s1-e2.pt from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/epoch2.pt cv2 tensors replaced 42 ckpt key model
+== epoch 2 assembled file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.009766
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+== epoch 3 raw file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.01074
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+assembled /private/tmp/claude-501/s/939606582134/scratchpad/l2579/cand-s1-e3.pt from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/epoch3.pt cv2 tensors replaced 42 ckpt key model
+== epoch 3 assembled file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.01074
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+== epoch 4 raw file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.01123
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+assembled /private/tmp/claude-501/s/939606582134/scratchpad/l2579/cand-s1-e4.pt from /private/tmp/claude-501/s/939606582134/scratchpad/l2579/train/s1/weights/epoch4.pt cv2 tensors replaced 42 ckpt key model
+== epoch 4 assembled file check
+features 0-21 0/510 differ | box part cv2 24/42 differ | class hidden cv3.*.0/1 0/36 differ | class rows cv3.*.2 0/6 differ | dfl 0/1 differ | cv2 max |diff| 0.01123
+non-cv2 tensors differing: 0 []
+CONTROL1 PASS
+end Wed Dec 16 13:54:29 MST 2026 minutes=14 prod sha 2cb6eb3e00c2e96e copy sha 2cb6eb3e00c2e96e
