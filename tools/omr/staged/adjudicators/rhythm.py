@@ -6034,9 +6034,10 @@ def _rest_by_line_and_side(ev: Evidence, row, slot: Optional[str], n_dots: int, 
         total += add
     det = {**detail, "rest": measured, "detector_class": cls}
     used2 = list(used) + [srows[-1].id] + ([main.row_id] if main.row_id else [])
-    return Ruling(value={"beats": total, "written": total, "dots": n_dots, "beam_levels": 0, "is_rest": True},
-                  reason="rest_hangs_from_own_line" if measured == "restWhole" else "rest_sits_on_its_line",
-                  used=tuple(used2), detail=det)
+    val = {"beats": total, "written": total, "dots": n_dots, "beam_levels": 0, "is_rest": True}
+    if measured == "restWhole":     # the rectangle hangs below a line: a whole (Sean 2026-12-15)
+        return Ruling(value=val, reason="rest_hangs_from_own_line", used=tuple(used2), detail=det)
+    return Ruling(value=val, reason="rest_sits_on_its_line", used=tuple(used2), detail=det)
 
 
 #: ROADMAP 2.531 round 3 (same flag). Sean, 2026-12-15, on Litolff p11 `glyph/11/0/2/4/5` (a restWhole box): *"a part of a tie where it coincides
