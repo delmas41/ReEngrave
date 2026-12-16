@@ -1,4 +1,4 @@
-"""ROADMAP 2.556 round 2 -- RULE A (`OMR_KEY_OWN_SIGNS`) and RULE B (`OMR_KEY_TEMPLATE_AT_CLEF`), default OFF.
+"""ROADMAP 2.556 round 2 -- RULE A (`OMR_KEY_OWN_SIGNS`) and RULE B (`OMR_KEY_TEMPLATE_AT_CLEF`), both default ON since 2026-12-16 (deny-list).
 
 THE CONTROLS ARE REAL. `fixtures/keysig_own_signs_2556_real.json` holds the marker rows (x, y_center, step, class) and the first cell's clef boxes of
 twelve staves exactly as the saved records hold them: six staves that print NO signature and were decided one (two per publisher: Mahler, Tchaikovsky,
@@ -66,16 +66,16 @@ def test_beethoven_5_1_0_marker_is_a_bar_flat_and_is_refused_so_the_real_flat_is
     assert kept == [] and [w for _, w in refused] == ["not_next_to_clef"]
 
 
-def test_flag_default_off_and_allow_list(monkeypatch):
+def test_flag_default_on_and_deny_list(monkeypatch):
     monkeypatch.delenv(H.OWN_SIGNS_ENV, raising=False)
-    assert H.own_signs_enabled() is False
-    for v, want in (("1", True), ("true", True), ("0", False), ("", False), ("off", False), ("2", False)):
+    assert H.own_signs_enabled() is True
+    for v, want in (("1", True), ("true", True), ("2", True), ("0", False), ("", False), ("off", False), ("no", False), ("false", False)):
         monkeypatch.setenv(H.OWN_SIGNS_ENV, v)
         assert H.own_signs_enabled() is want, v
 
 
 def test_flag_off_marks_pass_through_unchanged(monkeypatch):
-    monkeypatch.delenv(H.OWN_SIGNS_ENV, raising=False)
+    monkeypatch.setenv(H.OWN_SIGNS_ENV, "0")   # default is ON since 2026-12-16: switch it off explicitly
     marks = tuple(_marks(FX[WRONG[0]]))
     kept, refused = H.own_sign_marks(None, None, marks, 50.0)
     assert kept == marks and refused == []
@@ -92,10 +92,10 @@ def test_no_clef_box_means_cannot_tell_only_the_height_rule_speaks():
     assert [w for _, w in refused] in ([], ["outside_own_height"]) and len(kept) + len(refused) == len(marks)
 
 
-def test_template_flag_default_off_and_allow_list(monkeypatch):
+def test_template_flag_default_on_and_deny_list(monkeypatch):
     from tools.omr import key_signature_template as KT
     monkeypatch.delenv(KT.AT_CLEF_ENV, raising=False)
-    assert KT.at_clef_enabled() is False
+    assert KT.at_clef_enabled() is True
     monkeypatch.setenv(KT.AT_CLEF_ENV, "1")
     assert KT.at_clef_enabled() is True
     monkeypatch.setenv(KT.AT_CLEF_ENV, "no")

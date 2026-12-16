@@ -260,7 +260,7 @@ ORDER_TOL_STEPS = 0.6
 # ROADMAP 2.556 round 2 -- RULE A: a key signature is the signs next to the clef, on the staff's own lines
 # ─────────────────────────────────────────────────────────────────────────────
 #
-# Flag `OMR_KEY_OWN_SIGNS` (default OFF; "1"/"true"/"yes"/"on" enables). STAGED ADJUDICATE; reads rows already on the record.
+# Flag `OMR_KEY_OWN_SIGNS` (default ON since 2026-12-16; "0"/"false"/"no"/"off"/empty disables). STAGED ADJUDICATE; reads rows already on the record.
 #
 # CAUSE (benchmarks/no-key-signature-2556-2026-12/FINDINGS.md): `_marker_run` counted any accidental-shaped box of the first bar, up to 14.5 spaces
 # in, as slot 1 of the signature, so a horn, trumpet or timpani staff that prints NO signature was decided one sharp or one flat from the accidental
@@ -299,7 +299,7 @@ BEFORE_CLEF_TOLERANCE_SPACES = 0.3
 
 
 def own_signs_enabled() -> bool:
-    return os.environ.get(OWN_SIGNS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(OWN_SIGNS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def clef_right_x(boxes, marks, space: float):
