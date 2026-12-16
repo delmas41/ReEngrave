@@ -494,6 +494,26 @@ machine-readable form.
   strings, and staff COUNT alone never names a system (ROADMAP 2.541; the
   case that exposed it, Tchaikovsky 4 scherzo pdf 141, is evidence, not the
   rule).
+- **A score's first page usually names every instrument that plays in the
+  movement -- usually, not always** (Sean, 2026-12-15, asked *"does a score's
+  first page name every instrument that plays in the movement? (Yes, always /
+  Usually, not always)"* -- *"Usually it does have all instruments"*, with two
+  common exceptions in his words: **doubling instruments** -- *"If a player
+  switches instruments later in the movement (e.g., Flute 2 doubling Piccolo),
+  the first page typically lists only the primary instrument (Flute 2) or
+  indicates the doubling (Flute 2 / Piccolo), rather than creating a separate
+  empty staff for the auxiliary instrument from measure one"*; and **massive
+  orchestras (cut-away / condensed scores)** -- *"In very large 20th- and
+  21st-century orchestral works (30+ staves) ... Some modern publishers omit
+  instruments that do not enter until much later, provided there is a clear
+  Instrumentation Page at the very front of the bound score"*).
+  SCOPE: general. OURS, one level up, not put to him: the first page is the
+  first place to take a movement's lineup from, but it is a PRIOR and never
+  proof that the lineup is complete -- an instrument named later that the
+  first page did not name is a doubling or a late entry, not a misreading; a
+  staff whose name changes mid-movement to a doubling instrument is the same
+  player's staff; and an instrumentation page before the music, where one is
+  printed, is a second source for the lineup (ROADMAP 2.555, 2.552).
 - **The condensed count cannot come from the page** (`Viola` = 1 part in one
   edition, 2 in another); it is an encoding property. **Identity loss on the
   staged path is PLACEMENT, never naming**: every part on both shared
