@@ -703,6 +703,7 @@ C_PINHOLE_SPACES = 0.12
 #: the thin twin of the thick bar by ink: a stroke right of it within `C_THIN_GAP_SPACES` whose columns fill this much of the staff
 #: (a real twin's peak column 0.91-1.00) -- both uprights read, or no C clef (abstain)
 C_TWIN_FILL = 0.35
+C_PIN_BAR_MIN_SPACES = 0.3   # the by-ink thick stroke: real ones 0.37-0.53 sp on four scores; the blotchy 139/2/2 prints 0.29 and abstains
 C_TWIN_MAX_SPACES = 1.0   # a thin twin is a LINE: ink wider than this right of the bar is the bowls (measured: twins 0.09-0.28 sp, a twin touching the bowls 0.78; NOT measured on a bowls-only mass, which has no real header example)
 #: ... and the bowls: both halves of the glyph right of the bars hold at least this share of ink (the strict test's cut is 0.3). MEASURED
 #: (the by-ink mode on the page binaries): the real alto and tenor clefs' lower half 0.257-0.65, their upper 0.257-0.68 on Mozart, Jurgenson
@@ -1002,8 +1003,13 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                   and abs((x0 + j) - float(c_box[0])) <= C_BOX_BAR_REACH_SPACES * sp)
         if in_box and w < C_BAR_MIN_WIDTH_SPACES and not pair:
             cand["bar_in_c_box"] = True                    # 2.488: the box witnesses the bar; the bowls below still decide
-        if w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not (thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES
-                                                                          and w >= C_BAR_THICK_RATIO * thin_beside):
+        # 2.554 round 2: by its ink, the convention -- the thick stroke LEFT and a thin line RIGHT of it (the thick one at least as wide as the
+        # thin one and at least `C_PIN_BAR_MIN_SPACES`) -- not the ratio 1.5 (Bärenreiter's ragged thick bar 0.37-0.42 sp beside a twin 0.28-0.33 sp)
+        if pinholed:
+            thick_thin = (thin_beside is not None and thin_beside >= thin_min and w >= C_PIN_BAR_MIN_SPACES and w >= thin_beside)
+        else:
+            thick_thin = (thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES and w >= C_BAR_THICK_RATIO * thin_beside)
+        if w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin:
             why = "bar_too_thin"
         elif w > C_BAR_MAX_WIDTH_SPACES:
             why = "bar_too_wide"
