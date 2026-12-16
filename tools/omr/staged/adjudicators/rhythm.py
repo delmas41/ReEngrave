@@ -10485,7 +10485,7 @@ def wind_players_keep_their_lines_enabled() -> bool:
     return os.environ.get(WIND_PLAYERS_KEEP_THEIR_LINES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
-def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]]
+def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]], fam: Dict[str, Any]
                              ) -> Tuple[Optional[Tuple[List[List[Dict[str, Any]]], Dict[int, str]]], Dict[str, Any]]:
     """ROADMAP 2.572 (`wind_players_keep_their_lines_enabled`). On a staff KNOWN to be woodwind or brass, a beat that holds a note whose stem
     direction was DECIDED and a rest is two players: the note is its stem's player (up the upper, down the lower) and the rest the other's.
@@ -10494,9 +10494,7 @@ def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]]
     player's stream only (`rest_sides`: glyph -> "upper"/"lower"), every other rest in both (the cover `split_events_into_voices` makes) --
     else `(None, detail)` saying how close it came. Reads only decided directions, the bar's decided events and the staff's known family;
     nothing is guessed, no rest is made."""
-    from .stem_value import _staff_family
     from .. import staff_family as SF
-    fam = _staff_family(ev, ev.subject)
     detail: Dict[str, Any] = {"family": fam.get("family")}
     if fam.get("family") not in (SF.WOODWIND, SF.BRASS):
         detail["why"] = "not_a_woodwind_or_brass_staff"
@@ -10937,7 +10935,8 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
     # never a unison bar, 2.175's own).
     apart, apart_detail, at_rest = None, None, None
     if own is None and wind_players_keep_their_lines_enabled() and not any(e.get("unison") for e in raw):
-        found, apart_detail = _players_apart_at_a_rest(ev, events)
+        from . import stem_value as _stem_value
+        found, apart_detail = _players_apart_at_a_rest(ev, events, _stem_value._staff_family(ev, ev.subject))
         if found is not None:
             at_rest = found[2]
             if not (up_events and down_events and _voices_overlap_in_time(ev, up_events, down_events)[0]):
