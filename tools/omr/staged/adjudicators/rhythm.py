@@ -10474,16 +10474,16 @@ WIND_BARS_KEEP_TWO_LINES_ENV = "OMR_WIND_BARS_KEEP_TWO_LINES"
 
 
 def wind_bars_keep_two_lines_enabled() -> bool:
-    """ROADMAP 2.572 r2 form, `OMR_WIND_BARS_KEEP_TWO_LINES`, default OFF (only 1/true/yes/on enables); read in STAGED EXPORT only. A wind
+    """ROADMAP 2.572 r2 form, `OMR_WIND_BARS_KEEP_TWO_LINES`, default ON from 2026-12-17 (0/false/no/off/empty turns it off); read in STAGED EXPORT only. A wind
     or brass bar ADJUDICATE decided is two players (`Q.VOICES` two voices) whose lines cannot be placed in time is written as TWO marked lines,
     never folded -- each note in the stream the record put it in (its stem's player), whether or not a printed rest names it. Built so its
     one known loss (Brahms p1 Flute 9) can be put to Sean; the unison ruling of 2026-12-16 is what it may overrule."""
     import os
-    return os.environ.get(WIND_BARS_KEEP_TWO_LINES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(WIND_BARS_KEEP_TWO_LINES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def wind_players_keep_their_lines_enabled() -> bool:
-    """ROADMAP 2.572, `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, default OFF (only 1/true/yes/on enables). The one reader of the flag (ADJUDICATE
+    """ROADMAP 2.572, `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, default ON from 2026-12-17 (0/false/no/off/empty turns it off). The one reader of the flag (ADJUDICATE
     `adjudicate_voices` and EXPORT both call it).
 
     ON A WOODWIND OR BRASS STAFF THAT CARRIES TWO PLAYERS, EACH PLAYER KEEPS THEIR OWN LINE. A note printed at a beat where the other player's
@@ -10494,7 +10494,7 @@ def wind_players_keep_their_lines_enabled() -> bool:
     both players and nothing changes; here TWO are printed, a note and a rest (OURS: his 64 two-voice wind bars all write it so).
     NEVER: a string, timpani, harp or keyboard staff; a staff whose instrument is not known; a note whose stem direction was not read (it stays
     where today's rules put it and the bar is marked); a rest invented to fill a line."""
-    return os.environ.get(WIND_PLAYERS_KEEP_THEIR_LINES_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(WIND_PLAYERS_KEEP_THEIR_LINES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _staff_family_of_the_bar(ev: Evidence) -> Dict[str, Any]:
