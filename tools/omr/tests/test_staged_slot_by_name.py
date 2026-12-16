@@ -17,6 +17,8 @@ that abstains unconditionally from reading green.
 from __future__ import annotations
 
 import unittest
+import os
+from unittest import mock
 
 from tools.omr.staged import adjudicate
 from tools.omr.staged import adjudicators  # noqa: F401  -- registers them
@@ -198,6 +200,7 @@ class TestTheDecision(unittest.TestCase):
         self.assertEqual(got[1], "unnamed_in_short_system")
         self.assertEqual(got[2], 4)
 
+    @mock.patch.dict(os.environ, {"OMR_LINEUP_FROM_NAMES": "0"})  # 2.555 landed ON: these pin the by-count reference path (flag 0); with it ON a movement naming nothing is `no_reference`
     def test_a_reference_that_names_NOTHING_is_its_own_refusal(self):
         """⚠️ Different from "this staff has no name", and it wants a
         different repair: a reader, not a re-read of one staff."""
