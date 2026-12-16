@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 329 flag predicates; 29 record calls this map cannot resolve.
+Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 330 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -147,7 +147,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **read by EXPORT** (18): `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_not_a_head_owned_elsewhere`, `export.py:_notehead_page_boxes`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_plan_relocation` +10 more
 - **read by tools** (3): `bar_length.py:bar_length`, `head_extent.py:refused_as_head`, `ink_owner.py:ask`
 - **written** (declared): one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented.
-- **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stacked_upper.enabled()=ON`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
 - **old readers beside it** (declared; running derived): `gather.py:cluster_marks` still runs; `page_marks.py:link` still runs
 - **open gaps** (3):
   - STARVED: `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
@@ -1547,6 +1547,7 @@ Which edition and movement this is; scanned or engraved.
 ### `notehead_staff_position` (Q.NOTEHEAD_STAFF_POSITION) -- LIVE
 
 - `notehead_staff_position` filed by: GATHER `gather.py:gather_notehead_positions`
+- `notehead_staff_position` filed OFF by default: `gather.py:gather_notehead_positions` (after `if stacked_on: return` (True by default))
 - `notehead_staff_position` filed outside the pipeline by `review/human_evidence.py` (a human's review)
 - `notehead_staff_position` abstained by (not a producer): `gather.py:gather_notehead_positions`
 - `notehead_staff_position` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_arc_kind`, `adjudicate_articulation_owner`, `adjudicate_clef`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_voices`
@@ -1708,7 +1709,7 @@ Which edition and movement this is; scanned or engraved.
 - `pitch` collapsed by: INFER `carry_clef_past_unread_mark`
 - `pitch` read by EVALUATE: `consequences.py:_carry_pitched`, `consequences.py:_settle_pair_by_sounding`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:move_glyph`, `consequences.py:respell_accidental`, `consequences.py:restate_pitch`
 - `pitch` read by INFER: `infer rule carry_clef_past_unread_mark`, `inferences.py:carry_clef_past_unread_mark`
-- `pitch` read by EXPORT: `export.py:_clef_changes_by_bar`, `export.py:_inferred_clefs`, `export.py:_place_notes`, `export.py:_plan_relocation`, `export.py:_unwritten_end_read`, `export.py:far_unread_guess_of`, `export.py:guess_of`, `export.py:unread_carry_guess_of`
+- `pitch` read by EXPORT: `export.py:_clef_changes_by_bar`, `export.py:_inferred_clefs`, `export.py:_place_notes`, `export.py:_plan_relocation`, `export.py:_unwritten_end_read`, `export.py:far_unread_guess_of`, `export.py:guess_of`, `export.py:stacked_upper_guess_of`, `export.py:unread_carry_guess_of`
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
