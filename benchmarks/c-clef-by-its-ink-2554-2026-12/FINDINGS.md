@@ -81,3 +81,31 @@ In the 12-13 night record the header holds ONE read: `clef_pagewide` READ G treb
 - **Brahms re-adjudicate + re-export OFF against ON, `judged score-file --doc brahms`, `bar_truth compare --plate brahms` (p1):** NOT RUN. The 2.4 GB record's two jobs (inject + export, each) did not fit before the 18:00 heavy-job limit after the machine throttle suspended my jobs for about 2 hours (Tchaikovsky, Mozart, Litolff ran first). What stands in its place, labelled as reader-level and by construction: the reader OFF against ON on all 688 Brahms header clef reads: 0 changed (`data/batch_all4.json`); the injection edits the same single stale staff in both arms (22/1/9 is NOT edited: it reads F bass on both sides and stays G treble in the saved record), so the two Brahms files would be identical. This is an argument, not the measurement the manager asked for.
 - Fast tier; a real gather ON; Sean's tiles; a real fix for the piccolo and for `fill_clef_gap` (other module, stopped); the cause of the 65 neighbouring pitch verdicts; the F-dot-by-piece never (measured, not kept).
 - Scratch: see the report message (round 2 injected records kept in `.../scratchpad/2554/inj2`).
+
+## Round 2, page proof (replaces the whole-movement Brahms injection)
+
+**Why not the injection.** The whole-movement Brahms inject ran 3 hours on its first of four jobs while the machine swapped, and was stopped (pids 36466, 36472; partial outputs left in scratch). A real page read is also the better evidence for a GATHER reader.
+
+**Arms.** MAIN = the `read3/on` run (origin/main 9138a50c2, no flags, 600 dpi, gathered and exported with symbols; read only). LANE = this branch with `origin/main` merged (clean merge, no conflicts; lane head carrying the merge `7f9210ed8` plus this commit), NO flag set (main's defaults: `OMR_C_CLEF_BY_ITS_INK` is ON when unset), the same driver (`read3/run_read3.py`, ON arm only). So the two trees differ only by round 2 (the `thick_thin` convention clause). Pages: Litolff 1,2,3 (counted 2,3), Brahms 0,1 (counted 1).
+
+**Read-noise rule (DECISIONS 12-14).** Count of `worker silent for / surya failed / crop abandoned` in the gather log: main Litolff 0, main Brahms 0, lane Litolff 0, lane Brahms FIRST run 3 (degraded; killed, kept as `brahms.on.gather.DEGRADED.log`, NOT compared), lane Brahms RE-RUN 0. Only clean arms are compared.
+
+**Result (lane against main).**
+- Header clef verdicts, every staff on the pages: Litolff 53 of 53 unchanged; Brahms 41 of 41 unchanged. 0 changed, so no change to be right or wrong.
+- Exported MusicXML: byte-identical (`cmp`) on both plates.
+- `bar_truth compare`: Litolff p2 right->wrong 0, unwritten->wrong 0; Litolff p3 0 and 0; Brahms p1 0 and 0.
+- `judged score-file` (each arm's `.symbols.json`): Litolff and Brahms right->wrong 0, right->marked 0, right->not written 0, wrong->right 0, other changes 0.
+
+**What this proves and does not.** It proves round 2 moves nothing on the two plates Sean has judged (a C clef is never read where there is none, no F or G is touched). It cannot show round 2's gain: neither plate prints a ragged-bar C clef. That gain stays the Mozart (3 staves) and Tchaikovsky injection proofs above (Mozart 3/0/7, 10/0/7, 17/1/7 read alto from ink; 15 Tchaikovsky clef verdicts change, none to bass; spot check 10 of 10 notes match alto geometry, my look not Sean's).
+
+**The 65 neighbouring Tchaikovsky pitch verdicts (sampled 10 of 29 on three staves; not fully traced).** Cause: notes the owner rule moved or re-owned between a viola staff and its neighbour are counted from the clef-changed staff's clef, so they move with that clef (decider `move_glyph`, reasons `position_and_clef_ledger_unread` / `reowned`).
+
+**Landing test, line by line.**
+- 18 of 20 printed alto/tenor clefs decided from ink: MET (reader level; the other 2 abstain as C, the print is degraded).
+- 0 changed on Litolff and Brahms: MET (reader 1551-read control; page proof above, 0 of 94 clef verdicts, files byte-identical).
+- 0 real F changed: MET; real G: 1 change, the correct trombone treble->tenor.
+- Alto vs tenor right on every C clef decided: MET.
+- `check` not above main: see the check line below.
+- Piccolo 142/0/0 F-dot never: NOT BUILT (the piece measure lost a real F, Tchaikovsky 142/1/5); wording and measure kept in this file and `fcomp.py`.
+- `fill_clef_gap` never "a copy never answers where own clef ink was read and refused": NOT MET, in `inferences.py`, outside this lane's fence, noted for its own lane.
+- Whole-movement Brahms injection: NOT RUN to completion (replaced by this page proof).
