@@ -482,3 +482,41 @@ detector gather. Litolff: all 16 pages. Brahms: pages 0, 1, 5, 6, 7, 10, 11, 12 
 the flag-ON default path. The Brahms replay moved rows that changed nothing in the exported file;
 I did not trace why (likely boxes the record does not export as notes).
 Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/r6/`.
+
+### Before landing (round 6, two light checks)
+
+**(1) Byte identity: IDENTICAL.** `cmp` of the main-tree Litolff arm (`r6/out_main/litolff.off.musicxml`,
+16 pages, same OFF slice) and this branch's flag-OFF arm (`r6/out_off/litolff.off.musicxml`): same
+bytes (4,352,240 each). The first main-tree attempt failed on a missing `data/musical-terms` in my
+scratch copy; it was restarted after linking the data and ran to the end.
+
+**(2) The ten changed marks off his checked pages 2 and 3.** Page = the glyph page index in the
+saved record; pitch names are the exported file's (`Ab5` = A flat 5). Nine of the ten are places
+Sean has already named (his seven chords); the verdict on those is HIS, not mine. Only one is a mark
+nobody has judged, and my own look at it is labelled mine.
+
+| # | place (page/system/staff/cell, part, bar) | OFF -> ON | his tile | verdict |
+|---|---|---|---|---|
+| 1 | 5/1/0/8/7, P3, 138 | E5 plain -> D5 blue | tile 1 | RIGHT (his, upper step) |
+| 2 | 6/0/2/1/6, P3, 146 | G5 plain -> F5 blue | tile 2 | RIGHT (his, pair) |
+| 3 | 6/0/2/1/12, P3, 146 | E5 blue -> D5 blue | tile 2 | RIGHT (his, pair lower) |
+| 4 | 9/1/1/9/1, P2, 271 | G5 plain -> F5 blue | tile 4 | RIGHT (his, pair) |
+| 5 | 9/1/1/9/3, P2, 271 | Eb5 blue -> D5 blue | tile 4 | RIGHT (his, pair lower) |
+| 6 | 10/1/1/3/1, P2, 291 | Ab5 blue -> G5 blue | tile 6 | RIGHT (his, pair) |
+| 7 | 10/1/1/3/3, P2, 291 | F5 blue -> Eb5 blue | tile 6 | RIGHT (his, pair lower) |
+| 8 | 11/1/3/2/0, P4, 323 | C4 plain -> Cb4 blue | tile 7 | step RIGHT (his); the written name is wrong because the file writes this bar in bass clef while he reads tenor (the page-wide clef claim at cell 1, another lane's fault) |
+| 9 | 14/0/4/7/2, P5, 405 | G5 plain -> F5 blue | tile 8 | RIGHT (his, upper); his lower there is still a step high, untouched by this lane |
+| 10 | 5/1/0/9/5, P3, 139 | E5 blue -> D5 plain | none | CANNOT TELL (mine) |
+
+Count: 9 right by his answers (one of them, #8, with the written name wrong for the clef reason
+above), 0 wrong, 1 cannot tell. My look at #10 (crop at 600 dpi, one flat in the key, a hollow
+chord under a slur, bar 139): the upper head's ink runs from above the top line to below the second
+line, which is more than one space, so the crop may hold two touching heads and I cannot say which
+space the upper head is in; I do not call it. It is the one change in the ten that no judged answer
+covers, and it also loses its blue mark (blue -> plain), which makes it worth one tile if a
+question is wanted. This is my look, not Sean's.
+
+**The sixth mark on his checked pages.** Bassoons p3 bar 53 (3/0/3/4/4): B3 plain -> Ab3 plain. The
+step moves to the right letter (A) but the flat stays wrong, so it is a step wrong -> right that the
+bar-truth comparator does not count; the five that count are Clarinets p2 45, Oboes p3 53, 54, 55
+and Bassoons p3 50.
