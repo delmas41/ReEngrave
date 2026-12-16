@@ -1,0 +1,17 @@
+1_stem_leaves_the_crop tile 1: brahms 1/0/0/1 page 1 bar Flute bar 9 | value beat 1.5 Ab6: he has 0.5, file writes 1; value beat 2 B5: he has 1, file writes nothing
+1_stem_leaves_the_crop tile 2: brahms 1/0/0/2 page 1 bar (control: written right) | value all: he has as printed, file writes same
+2_beams_left_open tile 1: brahms 1/0/0/4 page 1 bar Flute bar 12 | value beat 1.5 B5: he has 0.5, file writes nothing; value beat 2 C6: he has 0.5, file writes nothing; value beat 2.5 Eb5: he has 0.5, file writes nothing; value beat 1 Ab5: he has 0.5, file writes nothing
+2_beams_left_open tile 2: brahms 1/0/8/0 page 1 bar Timpani bar 8 | value beat 3 C3: he has 0.5, file writes nothing
+2_beams_left_open tile 3: litolff 2/1/4/14 page 2 bar Horns bar 48 | value beat 0 D5: he has 2, file writes nothing
+2_beams_left_open tile 4: litolff 2/1/9/4 page 2 bar Viola bar 38 | value beat 1.5 B3: he has 0.5, file writes nothing
+3_two_flag_boxes tile 1: brahms 1/0/1/1 page 1 bar Oboe bar 9 | value beat 0 B4: he has 0.5, file writes nothing; rest beat 0.5 rest: he has a rest, file writes nothing; rest beat 1 rest: he has a rest, file writes nothing; rest beat 1.5 rest: he has a rest, file writes nothing; rest beat 2.5 rest: he has a rest, file writes nothing
+3_two_flag_boxes tile 2: brahms 1/0/10/4 page 1 bar Violin bar 12 | value beat 1 F4: he has 0.5, file writes nothing
+3_two_flag_boxes tile 3: litolff 3/0/7/3 page 3 bar Violin I bar 52 | value beat 0 C4: he has 0.5, file writes nothing
+4_dot_or_fill tile 1: brahms 1/0/5/0 page 1 bar Horn bar 8 | value beat 0 C4: he has 3, file writes 2; value beat 3 C4: he has 1.5, file writes nothing
+4_dot_or_fill tile 2: brahms 1/1/6/7 page 1 bar Horn bar 22 | value beat 0 E4: he has 3, file writes 2
+4_dot_or_fill tile 3: litolff 3/0/3/1 page 3 bar Bassoons bar 50 | value beat 0 B2: he has 2, file writes 3; value beat 0 D3: he has 2, file writes 3
+4_dot_or_fill tile 4: litolff 2/0/1/4 page 2 bar Oboes bar 21 | value beat 0 B4: he has 1, file writes 2; value beat 0 G5: he has 1, file writes 2; rest beat 1 rest: he has a rest, file writes nothing
+5_rest_at_bar_start tile 1: litolff 2/0/0/1 page 2 bar Flutes bar 18 | value beat 1.5 D6: he has 0.5, file writes nothing; value beat 1.5 F6: he has 0.5, file writes nothing; rest beat 0 rest: he has a rest, file writes D6+G6
+5_rest_at_bar_start tile 2: litolff 2/0/1/1 page 2 bar Oboes bar 18 | value beat 1.5 D5: he has 0.5, file writes nothing; value beat 1.5 F5: he has 0.5, file writes nothing; rest beat 0 rest: he has a rest, file writes D5+G5
+5_rest_at_bar_start tile 3: litolff 2/0/1/5 page 2 bar Oboes bar 22 | value beat 1.5 Ab5: he has 0.5, file writes nothing; rest beat 0 rest: he has a rest, file writes Ab5
+5_rest_at_bar_start tile 4: litolff 2/1/5/12 page 2 bar Trumpets bar 46 | rest beat 0 rest: he has a rest, file writes nothing
