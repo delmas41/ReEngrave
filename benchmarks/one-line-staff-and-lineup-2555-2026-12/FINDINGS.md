@@ -69,7 +69,7 @@ WHAT WAS BUILT (flags default OFF; commits 87dd8dc23, 055381524, 83390ac20, 7664
    - Never a row the rest-of-a-staff test or the width rules refuse.
    - STAGED ADJUDICATE `identity.adjudicate_slot_index`: a one-line staff is held out with reason `one_line_staff`, not `no_ordinal`. It is never read for pitch; every five-line reader already abstains or skips on it (list above).
    - Its notes: it has no bar cells, so the record holds no notes on it to count. Whether its heads land in a neighbour's cell is NOT traced (see NOT RUN).
-3. `OMR_LINEUP_FROM_NAMES` (`identity._slot_from_named_lineup`, `_pick_named_reference`, `_staves_printed`, `_narrow_beyond_the_lineup`; the body of the old short-system path moved unchanged into `_short_system_slot`). The rule as a musician says it:
+3. `OMR_LINEUP_FROM_NAMES` (`identity._slot_from_named_lineup`, `_pick_named_reference`, `_staves_printed`, `_narrow_beyond_the_lineup`). The rule as a musician says it:
    - The lineup is the list of instruments the score names, read off the system that names the most instruments, which is a movement's first page.
    - A system that prints exactly the lineup's staves (five-line count and every staff found) is the lineup, staff for staff.
    - A shorter system pairs by name, crook and block as before.
