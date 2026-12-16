@@ -7004,6 +7004,1406 @@
     "n": 200,
     "said": "200, the first note is on the top line of the staff with stems in both directions. Then there's a bass clef, and the following 3 notes are the first space above the staff. So I don't think there's a natural sign there. I think that should be a bass clef before those."
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 14,
+    "bar": "112",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2470.0,
+     2513.0,
+     2636.0,
+     2714.0
+    ]
+   },
+   "events": "G3/8 Eb3/8*3 || G3/8 Eb3/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 201,
+    "said": "201. Those are all unison notes. Stems going in opposite directions. I don't see a natural sign in front of the E. I believe those are E flats."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 0,
+    "bar": "98",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     349.0,
+     2641.0,
+     626.0,
+     2842.0
+    ]
+   },
+   "events": "G3+G4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 202,
+    "said": "202 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 1,
+    "bar": "99",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     626.0,
+     2641.0,
+     746.0,
+     2842.0
+    ]
+   },
+   "events": "C4+C5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 203,
+    "said": "203 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 2,
+    "bar": "100",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     746.0,
+     2641.0,
+     876.0,
+     2842.0
+    ]
+   },
+   "events": "C5+E5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 204,
+    "said": "204 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 3,
+    "bar": "101",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     876.0,
+     2641.0,
+     1038.0,
+     2842.0
+    ]
+   },
+   "events": "G4+D5/4 G3+G4/4~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 205,
+    "said": "205 is just missing ties going off of the second quarter notes into the next bar. Both the top and bottom have them."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 4,
+    "bar": "102",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1038.0,
+     2641.0,
+     1192.0,
+     2842.0
+    ]
+   },
+   "events": "G3+G4/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 206,
+    "said": "206 just needs arcs or ties going into the half notes from the previous measure."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 5,
+    "bar": "103",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1192.0,
+     2641.0,
+     1339.0,
+     2842.0
+    ]
+   },
+   "events": "G3+G4/2~",
+   "marks": "",
+   "note": "tied in from bar 102 and on into bar 104",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 207,
+    "said": "207 there's no D. There's only 2 notes in that, not 3. It's the G in the staff and an octave G below it in the third space below the staff. And those both have ties going in and going out."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 6,
+    "bar": "104",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1339.0,
+     2641.0,
+     1468.0,
+     2842.0
+    ]
+   },
+   "events": "G3+G4/4 G3+G4/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 208,
+    "said": "208. The first quarter notes note heads need arcs going in from the previous measure, above and below."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 7,
+    "bar": "105",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1468.0,
+     2641.0,
+     1595.0,
+     2842.0
+    ]
+   },
+   "events": "r/4 G3+G4/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 209,
+    "said": "209 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 8,
+    "bar": "106",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1595.0,
+     2641.0,
+     1733.0,
+     2842.0
+    ]
+   },
+   "events": "r/4 C4+C5/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 210,
+    "said": "210 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 9,
+    "bar": "107",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1733.0,
+     2647.0,
+     1852.0,
+     2842.0
+    ]
+   },
+   "events": "r/4 C4+C5/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 211,
+    "said": "211 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 10,
+    "bar": "108",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1852.0,
+     2647.0,
+     1982.0,
+     2842.0
+    ]
+   },
+   "events": "r/4 C4+C5/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 212,
+    "said": "212 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 11,
+    "bar": "109",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1982.0,
+     2641.0,
+     2131.0,
+     2842.0
+    ]
+   },
+   "events": "r/4 G3+G4/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 213,
+    "said": "213 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 12,
+    "bar": "110",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2131.0,
+     2641.0,
+     2299.0,
+     2842.0
+    ]
+   },
+   "events": "C4+C5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 214,
+    "said": "214 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 13,
+    "bar": "111",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2299.0,
+     2641.0,
+     2470.0,
+     2842.0
+    ]
+   },
+   "events": "r/8 G4+G5/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 215,
+    "said": "215 is actually just 3 groupings of, it's just 3 eighth notes, but there's an eighth note rest before those 3. So the measure has an eighth note rest and then 3 eighth note G octaves that are eighth notes."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 14,
+    "bar": "112",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2470.0,
+     2641.0,
+     2636.0,
+     2842.0
+    ]
+   },
+   "events": "E4+E5/8 C4+C5/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 216,
+    "said": "216 the last 3 C's should have octaves above them. So it's octave E's followed, on the first beat, and then next 3 eighth notes are all octave C's."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 0,
+    "bar": "98",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     349.0,
+     2776.0,
+     626.0,
+     2980.0
+    ]
+   },
+   "events": "G3+G4/4 r/4",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 217,
+    "said": "217 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 1,
+    "bar": "99",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     626.0,
+     2776.0,
+     746.0,
+     2980.0
+    ]
+   },
+   "events": "C4+C5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 218,
+    "said": "218 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 4,
+    "bar": "102",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1038.0,
+     2776.0,
+     1192.0,
+     2980.0
+    ]
+   },
+   "events": "F5/2~ || F5/2~",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 219,
+    "said": "219 should have a double F."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 5,
+    "bar": "103",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1192.0,
+     2776.0,
+     1339.0,
+     2980.0
+    ]
+   },
+   "events": "F5/2 || F5/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 220,
+    "said": "220 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 6,
+    "bar": "104",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1339.0,
+     2776.0,
+     1468.0,
+     2980.0
+    ]
+   },
+   "events": "G5/4 G4+G5/4 || G5/4 s/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 221,
+    "said": "221. The first note should be unison, have stems in both directions."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 8,
+    "bar": "106",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1595.0,
+     2776.0,
+     1733.0,
+     2980.0
+    ]
+   },
+   "events": "r/4 G3+G4/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 222,
+    "said": "222 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 9,
+    "bar": "107",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1733.0,
+     2776.0,
+     1852.0,
+     2980.0
+    ]
+   },
+   "events": "r/4 C4+C5/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 223,
+    "said": "223 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 0,
+    "bar": "98",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     349.0,
+     2907.0,
+     626.0,
+     3108.0
+    ]
+   },
+   "events": "G2/4 r/4",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 224,
+    "said": "224 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 1,
+    "bar": "99",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     626.0,
+     2907.0,
+     746.0,
+     3108.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 225,
+    "said": "225 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 6,
+    "bar": "104",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1339.0,
+     2907.0,
+     1468.0,
+     3108.0
+    ]
+   },
+   "events": "r/4 G2/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 226,
+    "said": "226 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 8,
+    "bar": "106",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1595.0,
+     2907.0,
+     1733.0,
+     3102.0
+    ]
+   },
+   "events": "r/4 G2/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 227,
+    "said": "227 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 9,
+    "bar": "107",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1733.0,
+     2907.0,
+     1852.0,
+     3108.0
+    ]
+   },
+   "events": "r/4 C3/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 228,
+    "said": "228 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 0,
+    "bar": "98",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     349.0,
+     3057.0,
+     626.0,
+     3261.0
+    ]
+   },
+   "events": "F5/8 Eb5/8 Bb4/8 G4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 229,
+    "said": "229 has a slur between the first 2 notes and staccato on the following 2 notes."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 1,
+    "bar": "99",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     626.0,
+     3063.0,
+     746.0,
+     3261.0
+    ]
+   },
+   "events": "D5/8 C5/8 Ab4/8 F4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 230,
+    "said": "230 also has a slur in the first 2 and staccato on the next 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 2,
+    "bar": "100",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     746.0,
+     3063.0,
+     876.0,
+     3261.0
+    ]
+   },
+   "events": "C5/8 Bb4/8 G4/8 Eb4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 231,
+    "said": "231 slur on the first 2 notes, staccato on the next 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 3,
+    "bar": "101",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     876.0,
+     3063.0,
+     1038.0,
+     3261.0
+    ]
+   },
+   "events": "Bb3/8 An5/8 Bb5/8 A5/8",
+   "marks": "slur-start@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 232,
+    "said": "232 needs a slur that starts on the second 8th note, that A natural, that goes into the next bar."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 4,
+    "bar": "102",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1038.0,
+     3061.64,
+     1192.0,
+     3261.0
+    ]
+   },
+   "events": "Bb5/8 An5/8 Bb5/8 A5/8",
+   "marks": "ff@0 slur-stop@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 233,
+    "said": "233 the second 8th note should be an A natural, followed by a B flat, followed by another A natural."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 5,
+    "bar": "103",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1192.0,
+     3060.52,
+     1339.0,
+     3261.0
+    ]
+   },
+   "events": "Bb5/8 C6/8 Bb5/8 Ab5!/8",
+   "marks": "staccato@0 staccato@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 234,
+    "said": "234 staccato markings on all 4, and that last A flat has a flat sign in front of it, probably just because the measure before had A natural, so it's just to be helpful to the musicians."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 6,
+    "bar": "104",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1339.0,
+     3063.0,
+     1468.0,
+     3261.0
+    ]
+   },
+   "events": "Ab5/8 G5/8 F5/8 Eb5/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 235,
+    "said": "235 slur over the first 2, staccato over the next, over the last 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 7,
+    "bar": "105",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1468.0,
+     3063.0,
+     1595.0,
+     3261.0
+    ]
+   },
+   "events": "Eb5/8 D5/8 C5/8 D5/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 236,
+    "said": "236 slur on the first 2 notes, staccato on the last 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 8,
+    "bar": "106",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1595.0,
+     3063.0,
+     1733.0,
+     3261.0
+    ]
+   },
+   "events": "F5/8 D5/8 Bb4/8 G4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 237,
+    "said": "237 slur on the first 2 notes, staccato on the last 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 9,
+    "bar": "107",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1733.0,
+     3063.0,
+     1852.0,
+     3261.0
+    ]
+   },
+   "events": "D5/8 C5/8 Ab4/8 F4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 238,
+    "said": "238 slur on the first 2 notes, staccato on the last 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 10,
+    "bar": "108",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1852.0,
+     3063.0,
+     1982.0,
+     3261.0
+    ]
+   },
+   "events": "C5/8 Bb4/8 G4/8 Eb4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 239,
+    "said": "239 slur on the first 2 notes, staccato on the last 2."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 11,
+    "bar": "109",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1982.0,
+     3063.0,
+     2131.0,
+     3261.0
+    ]
+   },
+   "events": "Bb3/8 Bb4/8 Bb5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-06 297c404f9",
+    "n": 240,
+    "said": "240 the first note is a B flat below the staff, so the second space below the staff. The second 8th note is a B flat in the middle of the staff, and the last 2 notes are the B flats above the staff where they're written."
+   }
   }
  ]
 }
