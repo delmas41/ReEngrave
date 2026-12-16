@@ -44,3 +44,28 @@ Tchaikovsky 1. No "a1", "1.", "Solo" or "Soli" read on those staves (elsewhere: 
 
 ## Open (what would make the gated rule pay)
 The Oboe 9 G5 box; the Flute 9 Ab6 value; the Bassoon 13 eighth rests; the clipped boxes in Clarinet bar 11.
+
+## Round 2 restored behind its own switch (2026-12-17; `origin/lane-2.572` 1886856c1): `OMR_WIND_BARS_KEEP_TWO_LINES`, OFF
+A wind or brass bar parted by two heads at one beat (2.519) or by the rest rule, whose lines cannot be placed in time,
+is written as two marked lines instead of folded into one; every note goes to its stem's line. (Departure the lane
+names: this does not wait for a printed rest of the other player, so in such a bar a lone note is one player's, which
+Sean's 2026-12-16 unison ruling gives to both. On his page it costs nothing measured; it is part of the question.)
+Three arms on one tree: both OFF = main byte for byte; rest flag only = OFF byte for byte; both ON:
+| Brahms p1 | OFF | both ON |
+|---|---|---|
+| red / partial bars | 12 / 4 | 11 / 5 |
+| blue marks | 111 | 114 |
+| notes / rests written | 616 / 230 | 616 / 230 |
+Bar truth Brahms p1, OFF against both ON (the shared command): pitch wrong->right 3, unwritten->right 10; value
+wrong->right 2, unwritten->right 9, unwritten->wrong 1, right->gone 1; rest wrong->right 2, unwritten->right 2,
+unwritten->wrong 1 (blue); extra right->wrong 1, wrong->right 13; tie wrong->right 3, unwritten->right 6; slur
+unwritten->wrong 1. Every loss is in a marked bar or blue. Litolff pp 2-3: right->wrong 0, unwritten->wrong 0 (file:
+flags -6, beams +6 only). Judged right->wrong 0 on both plates.
+Losses named: Flute 9 beat 2.5 an extra B5 (right->wrong; bar bracketed in every arm); Flute 9 beat 1.5 Ab6 a quarter
+for an eighth; Bassoon 12 a slur starting at 0.5 for 1; Bassoon 13 beat 0.5 a rest a quarter for an eighth (blue);
+the one right->gone value NOT NAMED (untraced).
+Bars (right / wrong / unwritten), OFF -> both ON: Flute 9 6/8/7 -> 14/3/4; Bassoon 11 8/14/16 -> 17/8/9; Bassoon 12
+15/6/12 -> 20/4/7; Bassoon 13 6/6/11 -> 16/1/3. Oboe 9, Clarinet 10, Oboe 11 unchanged.
+No truth: Mozart 8 bars change, red 17 -> 20, blue 47 -> 57; Tchaikovsky 7 bars change, red 168 -> 168.
+Check 249 (three declared scope rows; main 246), status ok. Tests 217 passed OFF and ON.
+PUT TO SEAN 2026-12-17 with the print of Flute bar 9 (`out/print/questions-1216/two_lines_brahms_p1_flute_bar9.png`).
