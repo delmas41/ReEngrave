@@ -1,0 +1,31 @@
+== litolff far notes by his truth: 185
+WRITTEN heads found at his row: 160
+   51 ('right', 'read', 'boxed<printed')
+   50 ('right', 'read', 'boxed==printed')
+   41 ('right', 'read', 'boxed>printed')
+   6 ('wrong', 'read', 'boxed<printed')
+   5 ('right', 'abstained', 'boxed==printed')
+   3 ('right', 'abstained', 'boxed<printed')
+   2 ('wrong', 'read', 'boxed>printed')
+   2 ('wrong', 'read', 'boxed==printed')
+ written, reader abstained (far_head_ledger_unread): [('Flutes', '18', 'D6', 'D6', 'right', 'printed', 2, 'boxed', 2, 'no_line_at_the_note_box'), ('Flutes', '21', 'G6', 'G6', 'right', 'printed', 4, 'boxed', 3, 'count_does_not_fit (gaps 0.89, 1.55, 1.9'), ('Trumpets', '18', 'G3', 'G3', 'right', 'printed', 2, 'boxed', 1, 'count_does_not_fit (gaps 0.84, 0.97, 0.6'), ('Violin I', '21', 'G3', 'G3', 'right', 'printed', 2, 'boxed', 2, 'count_does_not_fit (gaps 1.94 sp: a gap '), ('Violin II', '21', 'G3', 'G3', 'right', 'printed', 2, 'boxed', 2, 'count_does_not_fit (gaps 1.78 sp: a gap '), ('Violin II', '40', 'C4', 'C4', 'right', 'printed', 1, 'boxed', 1, 'not_a_note:on_text'), ('Viola', '46', 'C3', 'C3', 'right', 'printed', 1, 'boxed', 1, 'line_at_the_box_not_a_ledger_for_this_he'), ('Flutes', '49', 'D6', 'D6', 'right', 'printed', 2, 'boxed', 1, 'no_line_at_the_note_box')]
+ written, reader read, WRONG: 10
+NOT WRITTEN at his row: 25
+   16 no column to look at (head not located: chord mate unwritten too)
+   7 box there: notehead
+   1 box there: notehead,stem_end_ink_only
+   1 box there: notehead,stem_end_ink_unladdered,tremolo_slash_crosses_stem
+== brahms far notes by his truth: 120
+WRITTEN heads found at his row: 106
+   62 ('right', 'read', 'boxed==printed')
+   39 ('right', 'read', 'boxed<printed')
+   3 ('right', 'read', 'boxed>printed')
+   1 ('wrong', 'no_row', 'boxed==printed')
+   1 ('wrong', 'read', 'boxed==printed')
+ written, reader abstained (far_head_ledger_unread): [('Bassoon', '12', 'C4', 'B3', 'wrong', 'printed', 0, 'boxed', 0, '')]
+ written, reader read, WRONG: 1
+NOT WRITTEN at his row: 14
+   9 no column to look at (head not located: chord mate unwritten too)
+   3 box there: notehead
+   1 rest box there
+   1 no detector head box at the place

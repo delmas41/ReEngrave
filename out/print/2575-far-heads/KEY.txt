@@ -1,0 +1,8 @@
+ROADMAP 2.575 -- far heads, print only (saved, not sent). Twelve sheets of two bars, in order of bar_truth's list (sheet_index in the lane's scripts).
+Each tile: ONE staff cut from the page (600 dpi, the pipeline's own deskewed render). Left strip = the staff's start (clef and key signature); right = the bar
+and the ink above/below it. Nothing is drawn on the print except a THIN BLUE BOX where the reader (the staged detector's own head box, the one the record
+holds for that head) stands on a head; a head with no box has none. No pitch, no count, no arrow.
+The title says: piece, page (pdf index), staff name as Sean's bar truth names it, bar number as his bar truth numbers it.
+Which bars: every bar of his three pages (Litolff pp 2-3, Brahms p 1) where a note standing beyond its staff (by his truth pitch and the staff's clef) is
+written at another pitch or not written, 24 tiles.
+Made by benchmarks/far-heads-ledger-2575-2026-12/sheet.py from the 20261216-night tree's page records (read3/on arm). Not for the owner until the manager sends it.

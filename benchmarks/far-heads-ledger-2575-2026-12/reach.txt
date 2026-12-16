@@ -1,0 +1,16 @@
+10 ('not written', 'ink-count right')
+2 ('not written', 'ink-count wrong')
+8 ('written', 'reader abstained/none', 'ink-count right', 'reader wrong/none')
+242 ('written', 'reader read', 'ink-count right', 'reader right')
+2 ('written', 'reader read', 'ink-count right', 'reader wrong/none')
+7 ('written', 'reader read', 'ink-count wrong', 'reader right')
+6 ('written', 'reader read', 'ink-count wrong', 'reader wrong/none')
+WRONG TODAY, ink-count puts right litolff 2 Clarinets 18 A3 pos 12 reader 11 printed 2 d=-0.04
+WRONG TODAY, ink-count puts right litolff 2 Violin II 32 B3 pos 11 reader 10 printed 1 d=0.56
+RIGHT TODAY, ink-count changes it litolff 2 Flutes 45 Eb6 pos -6 pred -7 printed 3 d=0.91
+RIGHT TODAY, ink-count changes it litolff 2 Flutes 47 C6 pos -4 pred -3 printed 1 d=0.99
+RIGHT TODAY, ink-count changes it litolff 2 Flutes 47 Eb6 pos -6 pred -7 printed 3 d=0.86
+RIGHT TODAY, ink-count changes it litolff 2 Trumpets 48 G3 pos 13 pred 14 printed 3 d=-0.03
+RIGHT TODAY, ink-count changes it litolff 3 Flutes 51 Eb6 pos -6 pred -7 printed 3 d=0.41
+RIGHT TODAY, ink-count changes it litolff 3 Flutes 53 Eb6 pos -6 pred -7 printed 3 d=0.89
+RIGHT TODAY, ink-count changes it litolff 3 Flutes 56 Gb6 pos -8 pred -9 printed 4 d=0.33
