@@ -1,0 +1,52 @@
+====================================================================================================
+Bassoon bar 12 p1 | beat 0.5 Bb3 | truth Bb3 got B3 | blue blue | sp 27.25
+  head glyph/1/0/3/4/15 noteheadBlackInSpace conf 0.75 box [3843, 1327, 3880, 1362] pitch B3 acc b/from_key_signature
+  ACC glyph/1/0/3/4/8 accidentalFlat conf 0.79 box [3810, 1302, 3835, 1389] dx_sp 0.29 | owner decided glyph/1/0/3/4/15 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/1/0/3/4/13 accidentalNatural conf 0.76 box [3809, 1301, 3835, 1390] dx_sp 0.3 | owner abstained None one_ink_absorbed margin None | not_acc (False, 'accidental') | fam None
+  ACC glyph/1/0/3/4/26 accidentalNatural conf 0.51 box [4073, 1288, 4099, 1377] dx_sp -9.4 | owner decided glyph/1/0/3/4/16 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/1/0/3/4/28 accidentalFlat conf 0.49 box [4073, 1289, 4100, 1379] dx_sp -9.41 | owner abstained None one_ink_absorbed margin None | not_acc (False, 'accidental') | fam None
+  ACC glyph/1/0/3/3/5 accidentalFlat conf 0.83 box [3133, 1280, 3161, 1351] dx_sp 25.03 | owner decided glyph/1/0/3/3/6 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/1/0/3/3/8 accidentalFlat conf 0.82 box [3362, 1288, 3392, 1388] dx_sp 16.54 | owner decided glyph/1/0/3/3/17 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam flat
+  CLAIM obs:095098 by tremolo/page_tremolo kind None area [3707, 1328, 3779, 1377]
+  BOX glyph/1/0/3/4/7 noteheadBlackOnLine conf 0.79 box [3743, 1342, 3779, 1377] nn=(True, 'claimed_by:page_claim')
+  BOX glyph/1/0/3/4/8 accidentalFlat conf 0.79 box [3810, 1302, 3835, 1389] nn=None
+  BOX glyph/1/0/3/4/13 accidentalNatural conf 0.76 box [3809, 1301, 3835, 1390] nn=None
+  BOX glyph/1/0/3/4/19 noteheadBlackOnLine conf 0.72 box [3842, 1370, 3882, 1402] nn=(False, 'notehead')
+  BOX glyph/1/0/3/4/30 staff conf 0.45 box [3582, 1358, 4284, 1473] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Bassoon_bar_12_p1_beat_0_5_Bb3.png
+====================================================================================================
+Violin bar 9 p1 | beat 0 B3 | truth B3 got Bb3 | hidden plain | sp 27.55
+  head glyph/1/0/10/1/5 noteheadBlackInSpace conf 0.80 box [1988, 3099, 2026, 3128] pitch B3 acc b/from_key_signature
+  ACC glyph/1/0/10/1/4 accidentalNatural conf 0.81 box [2293, 2973, 2317, 3051] dx_sp -11.97 | owner decided glyph/1/0/10/1/1 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/1/0/10/0/16 accidentalFlat conf 0.75 box [839, 2982, 867, 3051] dx_sp 40.69 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/1/0/10/0/18 accidentalFlat conf 0.73 box [780, 2962, 810, 3038] dx_sp 42.76 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/1/0/10/0/20 accidentalNatural conf 0.7 box [1726, 3045, 1745, 3100] dx_sp 8.8 | owner abstained None no_candidate margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/1/0/10/0/3 accidentalSharp conf 0.85 box [1539, 3017, 1568, 3101] dx_sp 15.25 | owner decided glyph/1/0/10/0/9 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam sharp
+  ACC glyph/1/0/10/0/5 accidentalFlat conf 0.83 box [813, 2922, 841, 2992] dx_sp 41.63 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/1/0/10/0/6 accidentalNatural conf 0.82 box [1086, 3028, 1110, 3110] dx_sp 31.87 | owner decided glyph/1/0/10/0/4 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  CLAIM obs:094500 by meter/None kind None area [1874, 2954, 1928, 3082]
+  CLAIM obs:094847 by word/dynamic_letters kind None area [1939, 3123, 2008, 3220]
+  CLAIM obs:094848 by word/dynamic_letters kind None area [1956, 3122, 1975, 3147]
+  BOX glyph/1/0/10/1/3 dynamicF conf 0.81 box [1941, 3149, 2003, 3220] nn=None
+  BOX glyph/1/0/10/1/15 noteheadWholeInSpace conf 0.59 box [1882, 3045, 1920, 3076] nn=(True, 'claimed_by:meter')
+  BOX glyph/1/0/10/1/20 staff conf 0.51 box [1830, 2959, 2488, 3077] nn=None
+  BOX glyph/1/0/10/1/28 augmentationDot conf 0.31 box [1944, 3152, 2006, 3167] nn=None
+  BOX glyph/1/0/10/1/30 ledgerLine conf 0.28 box [1982, 3093, 2030, 3102] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Violin_bar_9_p1_beat_0_B3.png
+====================================================================================================
+Cello bar 9 p1 | beat 2 B3 | truth B3 got Bb3 | blue blue | sp 27.31
+  head glyph/1/0/12/1/5 noteheadBlackInSpace conf 0.67 box [2329, 3513, 2369, 3546] pitch B3 acc b/from_key_signature
+  ACC glyph/1/0/12/1/18 accidentalFlat conf 0.32 box [1994, 3546, 2032, 3632] dx_sp 10.88 | owner abstained None refused_not_an_accidental margin None | not_acc (True, 'claimed_by:page_claim') | fam unclear
+  ACC glyph/1/0/12/1/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/1/0/12/1/5 immediately_right_same_position margin None | not_acc None | fam flat
+  ACC glyph/1/0/12/0/10 accidentalFlat conf 0.78 box [846, 3587, 875, 3659] dx_sp 53.24 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/1/0/12/0/16 accidentalNatural conf 0.75 box [1090, 3540, 1116, 3630] dx_sp 44.4 | owner decided glyph/1/0/12/0/8 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/1/0/12/0/17 accidentalFlat conf 0.73 box [818, 3533, 849, 3604] dx_sp 54.21 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/1/0/12/0/21 accidentalSharp conf 0.62 box [1091, 3540, 1117, 3629] dx_sp 44.38 | owner abstained None one_ink_absorbed margin None | not_acc (False, 'accidental') | fam None
+  ACC glyph/1/0/12/0/22 accidentalNatural conf 0.6 box [1732, 3553, 1751, 3613] dx_sp 21.18 | owner decided glyph/1/0/12/0/18 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/1/0/12/0/31 accidentalDoubleSharp conf 0.47 box [1542, 3531, 1576, 3600] dx_sp 27.58 | owner decided glyph/1/0/12/0/15 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam sharp
+  ACC glyph/1/0/12/0/6 accidentalFlat conf 0.81 box [788, 3573, 818, 3648] dx_sp 55.33 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  CLAIM obs:094776 by word/direction_word kind None area [2327, 3463, 2448, 3515]
+  CLAIM obs:095117 by accidental_ink/page_accidental_ink kind flat area [2300, 3489, 2313, 3556]
+  BOX glyph/1/0/12/1/9 arpeggiato conf 0.59 box [2297, 3487, 2324, 3555] nn=None
+  BOX glyph/1/0/12/1/15 tie conf 0.42 box [1830, 3526, 2487, 3553] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Cello_bar_9_p1_beat_2_B3.png

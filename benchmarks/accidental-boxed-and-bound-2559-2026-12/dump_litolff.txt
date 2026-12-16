@@ -1,0 +1,192 @@
+====================================================================================================
+Oboes bar 21 p2 | beat 0 B4 | truth B4 got Bb4 | marked plain | sp 15.75
+  head glyph/2/0/1/4/6 noteheadBlackOnLine conf 0.25 box [996, 575, 1021, 598] pitch B4 acc b/from_key_signature
+  ACC glyph/2/0/1/3/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/2/0/1/3/0 immediately_right_same_position margin None | not_acc None | fam sharp
+  CLAIM obs:015295 by barline/system_column kind None area [972, 549, 986, 612]
+  CLAIM obs:015296 by barline/system_column kind None area [972, 549, 986, 612]
+  BOX glyph/2/0/1/4/3 noteheadBlackOnLine conf 0.61 box [986, 574, 1021, 598] nn=(True, 'notehead_is_a_duplicate_box')
+  BOX glyph/2/0/1/4/5 noteheadBlackOnLine conf 0.28 box [990, 561, 1021, 618] nn=(True, 'notehead_is_a_duplicate_box')
+  BOX glyph/2/0/1/4/7 noteheadBlackInSpace conf 0.28 box [990, 551, 1021, 574] nn=(False, 'notehead')
+  BOX glyph/2/0/1/4/8 noteheadBlackInSpace conf 0.28 box [990, 598, 1021, 621] nn=(False, 'notehead')
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Oboes_bar_21_p2_beat_0_B4.png
+====================================================================================================
+Clarinets bar 18 p2 | beat 1 C#4 | truth C#4 got C4 | hidden plain | sp 15.75
+  head glyph/2/0/2/1/3 noteheadBlackInSpace conf 0.65 box [705, 742, 731, 763] pitch C4 acc None/None
+  ACC glyph/2/0/2/1/2 accidentalFlat conf 0.78 box [618, 808, 635, 825] dx_sp 4.45 | owner abstained None no_candidate margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/2/0/2/0/3 keyFlat conf 0.62 box [414, 676, 432, 717] dx_sp 17.36 | owner abstained None is_a_key_signature_marker margin None | not_acc None | fam flat
+  CLAIM obs:061817 by word/direction_word kind None area [682, 743, 778, 793]
+  BOX glyph/2/0/2/1/7 noteheadBlackOnLine conf 0.42 box [705, 726, 730, 746] nn=(False, 'notehead')
+  BOX glyph/2/0/2/1/10 noteheadBlackInSpace conf 0.37 box [654, 753, 679, 779] nn=(False, 'notehead')
+  BOX glyph/2/0/2/1/11 noteheadBlackOnLine conf 0.37 box [652, 743, 678, 774] nn=(False, 'notehead')
+  BOX glyph/2/0/2/1/12 noteheadBlackInSpace conf 0.36 box [650, 768, 669, 795] nn=(True, 'on_a_dynamic_letter')
+  BOX glyph/2/0/2/1/13 noteheadBlackInSpace conf 0.32 box [650, 756, 669, 796] nn=(True, 'on_a_dynamic_letter')
+  BOX glyph/2/0/2/1/14 rest8th conf 0.31 box [683, 771, 717, 792] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Clarinets_bar_18_p2_beat_1_C_4.png
+====================================================================================================
+Clarinets bar 21 p2 | beat 0 C#4 | truth C#4 got C4 | blue blue | sp 15.75
+  head glyph/2/0/2/4/1 noteheadBlackOnLine conf 0.83 box [999, 745, 1022, 765] pitch C4 acc natural/printed_glyph
+  ACC glyph/2/0/2/4/5 accidentalNatural conf 0.3 box [979, 730, 996, 772] dx_sp 0.23 | owner decided glyph/2/0/2/4/1 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/2/0/2/3/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/2/0/2/3/2 immediately_right_same_position margin None | not_acc None | fam sharp
+  CLAIM obs:015329 by barline/system_column kind None area [972, 668, 986, 731]
+  CLAIM obs:015330 by barline/system_column kind None area [972, 668, 986, 731]
+  BOX glyph/2/0/2/4/3 noteheadBlackOnLine conf 0.73 box [999, 725, 1022, 745] nn=(False, 'notehead')
+  BOX glyph/2/0/2/4/5 accidentalNatural conf 0.30 box [979, 730, 996, 772] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Clarinets_bar_21_p2_beat_0_C_4.png
+====================================================================================================
+Violin II bar 21 p2 | beat 0 B4 | truth B4 got Bb4 | hidden plain | sp 16.00
+  head glyph/2/0/8/4/2 noteheadBlackOnLine conf 0.75 box [1003, 1610, 1025, 1630] pitch B4 acc b/from_key_signature
+  ACC glyph/2/0/8/3/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/2/0/8/3/3 immediately_right_same_position margin None | not_acc None | fam sharp
+  CLAIM obs:015533 by barline/system_column kind None area [972, 1585, 986, 1649]
+  CLAIM obs:015534 by barline/system_column kind None area [972, 1585, 986, 1649]
+  BOX glyph/2/0/8/4/6 ledgerLine conf 0.43 box [996, 1602, 1050, 1606] nn=None
+  BOX glyph/2/0/8/4/9 ledgerLine conf 0.39 box [997, 1634, 1081, 1638] nn=None
+  BOX glyph/2/0/8/4/10 ledgerLine conf 0.38 box [1000, 1618, 1081, 1622] nn=None
+  BOX glyph/2/0/8/4/12 ledgerLine conf 0.38 box [998, 1602, 1081, 1606] nn=None
+  BOX glyph/2/0/8/4/13 ledgerLine conf 0.34 box [995, 1634, 1035, 1637] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Violin_II_bar_21_p2_beat_0_B4.png
+====================================================================================================
+Cello & Bass bar 18 p2 | beat 0.5 B2 | truth B2 got Bb2 | blue blue | sp 15.75
+  head glyph/2/0/10/1/5 noteheadBlackOnLine conf 0.75 box [673, 1919, 698, 1941] pitch B2 acc b/from_key_signature
+  ACC glyph/2/0/10/1/2 accidentalFlat conf 0.79 box [629, 1846, 642, 1904] dx_sp 1.96 | owner decided glyph/2/0/10/1/0 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/2/0/10/1/11 accidentalNatural conf 0.37 box [623, 1846, 642, 1904] dx_sp 1.97 | owner abstained None one_ink_absorbed margin None | not_acc (False, 'accidental') | fam None
+  ACC glyph/2/0/10/0/8 keyboardPedalPed conf 0.26 box [590, 1966, 616, 1995] dx_sp 3.62 | owner None None None margin None | not_acc None | fam None
+  BOX glyph/2/0/10/1/13 ledgerLine conf 0.31 box [665, 1944, 747, 1947] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Cello_Bass_bar_18_p2_beat_0_5_B2.png
+====================================================================================================
+Clarinets bar 56 p3 | beat 0 Ab4 | truth Ab4 got A4 | hidden plain | sp 15.75
+  head glyph/3/0/2/7/2 noteheadBlackInSpace conf 0.72 box [1716, 756, 1739, 775] pitch A4 acc None/None
+  ACC glyph/3/0/2/7/3 keyFlat conf 0.51 box [1699, 835, 1710, 852] dx_sp 0.37 | owner abstained None owned_by_another_staff margin None | not_acc None | fam unclear
+  CLAIM obs:065278 by barline/system_column kind None area [1684, 726, 1698, 789]
+  CLAIM obs:065279 by barline/system_column kind None area [1684, 726, 1698, 789]
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Clarinets_bar_56_p3_beat_0_Ab4.png
+====================================================================================================
+Bassoons bar 53 p3 | beat 0 A3 | truth A3 got Ab3 | hidden plain | sp 15.75
+  head glyph/3/0/3/4/4 noteheadHalfInSpace conf 0.29 box [1190, 854, 1210, 867] pitch A3 acc b/from_key_signature
+  ACC glyph/3/0/3/3/11 accidentalNatural conf 0.29 box [1005, 853, 1016, 886] dx_sp 11.06 | owner abstained None one_ink_absorbed margin None | not_acc (False, 'accidental') | fam None
+  ACC glyph/3/0/3/3/6 accidentalFlat conf 0.56 box [1005, 849, 1018, 886] dx_sp 10.94 | owner decided glyph/3/0/3/3/8 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam sharp
+  CLAIM obs:065304 by barline/system_column kind None area [1160, 866, 1174, 929]
+  CLAIM obs:065305 by barline/system_column kind None area [1160, 866, 1174, 929]
+  BOX glyph/3/0/3/4/1 staff conf 0.71 box [1167, 863, 1337, 931] nn=None
+  BOX glyph/3/0/3/4/6 noteheadHalfInSpace conf 0.26 box [1190, 877, 1214, 900] nn=(False, 'notehead')
+  BOX glyph/3/0/3/4/8 slur conf 0.87 box [1167, 832, 1188, 855] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Bassoons_bar_53_p3_beat_0_A3.png
+====================================================================================================
+Bassoons bar 54 p3 | beat 0 A3 | truth A3 got Ab3 | hidden plain | sp 15.75
+  head glyph/3/0/3/5/2 noteheadHalfInSpace conf 0.61 box [1364, 852, 1389, 874] pitch A3 acc b/from_key_signature
+  CLAIM obs:065306 by barline/system_column kind None area [1330, 866, 1344, 929]
+  CLAIM obs:065307 by barline/system_column kind None area [1330, 866, 1344, 929]
+  BOX glyph/3/0/3/5/1 staff conf 0.79 box [1337, 863, 1511, 932] nn=None
+  BOX glyph/3/0/3/5/8 tie conf 0.38 box [1360, 886, 1509, 907] nn=None
+  BOX glyph/3/0/3/5/9 ledgerLine conf 0.37 box [1337, 862, 1392, 867] nn=None
+  BOX glyph/3/0/3/5/10 noteheadHalfInSpace conf 0.32 box [1365, 877, 1392, 899] nn=(False, 'notehead')
+  BOX glyph/3/0/3/5/12 slur conf 0.90 box [1337, 830, 1356, 851] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Bassoons_bar_54_p3_beat_0_A3.png
+====================================================================================================
+Bassoons bar 55 p3 | beat 0 A3 | truth A3 got Ab3 | hidden plain | sp 15.75
+  head glyph/3/0/3/6/1 noteheadHalfOnLine conf 0.62 box [1537, 854, 1563, 876] pitch A3 acc b/from_key_signature
+  CLAIM obs:065308 by barline/system_column kind None area [1504, 866, 1518, 929]
+  CLAIM obs:065309 by barline/system_column kind None area [1504, 866, 1518, 929]
+  BOX glyph/3/0/3/6/0 staff conf 0.81 box [1511, 862, 1691, 929] nn=None
+  BOX glyph/3/0/3/6/2 arpeggiato conf 0.58 box [1536, 869, 1545, 943] nn=None
+  BOX glyph/3/0/3/6/3 tie conf 0.53 box [1513, 875, 1688, 884] nn=None
+  BOX glyph/3/0/3/6/4 noteheadHalfInSpace conf 0.45 box [1540, 878, 1563, 898] nn=(False, 'notehead')
+  BOX glyph/3/0/3/6/5 noteheadHalfInSpace conf 0.28 box [1539, 877, 1563, 890] nn=(True, 'stacked_head_duplicate')
+  BOX glyph/3/0/3/6/7 slur conf 0.90 box [1511, 830, 1536, 850] nn=None
+  BOX glyph/3/0/3/6/8 tie conf 0.45 box [1511, 890, 1526, 907] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Bassoons_bar_55_p3_beat_0_A3.png
+====================================================================================================
+Bassoons bar 56 p3 | beat 0 A3 | truth A3 got Ab3 | blue blue | sp 15.75
+  head glyph/3/0/3/7/1 noteheadBlackOnLine conf 0.86 box [1715, 855, 1737, 874] pitch A3 acc b/from_key_signature
+  ACC glyph/3/0/3/7/2 accidentalFlat conf 0.83 box [1698, 835, 1711, 881] dx_sp 0.3 | owner decided glyph/3/0/3/7/1 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/3/0/3/7/4 accidentalNatural conf 0.26 box [1698, 835, 1711, 879] dx_sp 0.31 | owner abstained None one_ink_absorbed margin None | not_acc (False, 'accidental') | fam None
+  CLAIM obs:065310 by barline/system_column kind None area [1684, 866, 1698, 929]
+  CLAIM obs:065311 by barline/system_column kind None area [1684, 866, 1698, 929]
+  CLAIM obs:096403 by key_signature/detector_key_run kind None area [1694, 819, 1715, 868]
+  BOX glyph/3/0/3/7/2 accidentalFlat conf 0.83 box [1698, 835, 1711, 881] nn=None
+  BOX glyph/3/0/3/7/3 noteheadBlackInSpace conf 0.71 box [1716, 881, 1737, 898] nn=(False, 'notehead')
+  BOX glyph/3/0/3/7/4 accidentalNatural conf 0.26 box [1698, 835, 1711, 879] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Bassoons_bar_56_p3_beat_0_A3.png
+====================================================================================================
+Violin I bar 50 p3 | beat 0.5 B4 | truth B4 got Bb4 | hidden plain | sp 16.00
+  head glyph/3/0/7/1/1 noteheadBlackOnLine conf 0.81 box [717, 1512, 740, 1533] pitch B4 acc b/from_key_signature
+  ACC glyph/3/0/7/0/1 accidentalNatural conf 0.88 box [504, 1441, 516, 1497] dx_sp 12.55 | owner decided glyph/3/0/7/0/8 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/3/0/7/0/10 keyFlat conf 0.63 box [448, 1494, 477, 1541] dx_sp 15.03 | owner abstained None no_candidate margin None | not_acc None | fam unclear
+  ACC glyph/3/0/7/0/11 keyFlat conf 0.55 box [447, 1467, 477, 1541] dx_sp 15.04 | owner abstained None no_candidate margin None | not_acc None | fam natural
+  ACC glyph/3/0/7/0/2 keyFlat conf 0.81 box [425, 1490, 443, 1534] dx_sp 17.13 | owner abstained None is_a_key_signature_marker margin None | not_acc None | fam flat
+  ACC glyph/3/0/7/0/5 keyFlat conf 0.8 box [446, 1468, 464, 1528] dx_sp 15.85 | owner abstained None no_candidate margin None | not_acc None | fam natural
+  ACC glyph/3/0/7/0/7 keyFlat conf 0.77 box [459, 1467, 477, 1541] dx_sp 15.02 | owner abstained None no_candidate margin None | not_acc None | fam flat
+  ACC glyph/3/0/7/0/9 keyFlat conf 0.69 box [459, 1492, 477, 1541] dx_sp 15.03 | owner abstained None no_candidate margin None | not_acc None | fam flat
+  BOX glyph/3/0/7/1/2 noteheadBlackOnLine conf 0.81 box [674, 1497, 697, 1518] nn=(False, 'notehead')
+  BOX glyph/3/0/7/1/5 ledgerLine conf 0.46 box [713, 1521, 761, 1525] nn=None
+  BOX glyph/3/0/7/1/7 noteheadBlackInSpace conf 0.44 box [703, 1509, 715, 1538] nn=(True, 'too_narrow')
+  BOX glyph/3/0/7/1/10 staff conf 0.35 box [636, 1490, 808, 1558] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Violin_I_bar_50_p3_beat_0_5_B4.png
+====================================================================================================
+Violin II bar 49 p3 | beat 0 B4 | truth B4 got Bb4 | hidden plain | sp 15.50
+  head glyph/3/0/8/0/3 noteheadBlackOnLine conf 0.79 box [525, 1670, 548, 1691] pitch B4 acc b/from_key_signature
+  ACC glyph/3/0/8/0/2 accidentalFlat conf 0.81 box [446, 1627, 463, 1667] dx_sp 4.01 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/3/0/8/0/7 accidentalFlat conf 0.6 box [426, 1649, 444, 1697] dx_sp 5.23 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/3/0/8/0/9 accidentalFlat conf 0.45 box [425, 1649, 439, 1681] dx_sp 5.53 | owner abstained None is_a_key_signature_marker margin None | not_acc (False, 'accidental') | fam flat
+  ACC glyph/3/0/8/0/13 keyFlat conf 0.31 box [428, 1649, 443, 1698] dx_sp 5.24 | owner abstained None is_a_key_signature_marker margin None | not_acc None | fam flat
+  CLAIM obs:096444 by key_signature/system_key_object kind None area [419, 1612, 486, 1720]
+  BOX glyph/3/0/8/0/6 staff conf 0.67 box [363, 1646, 636, 1714] nn=None
+  BOX glyph/3/0/8/0/11 arpeggiato conf 0.40 box [464, 1655, 480, 1702] nn=None
+  BOX glyph/3/0/8/0/12 arpeggiato conf 0.36 box [507, 1656, 520, 1701] nn=None
+  BOX glyph/3/0/8/0/14 ledgerLine conf 0.30 box [518, 1678, 577, 1682] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Violin_II_bar_49_p3_beat_0_B4.png
+====================================================================================================
+Viola bar 52 p3 | beat 0.5 Gb3 | truth Gb3 got G3 | blue blue | sp 15.75
+  head glyph/3/0/9/3/10 noteheadBlackInSpace conf 0.71 box [1099, 1849, 1121, 1868] pitch G3 acc None/None
+  ACC glyph/3/0/9/2/1 accidentalNatural conf 0.84 box [881, 1737, 894, 1764] dx_sp 13.03 | owner abstained None owned_by_another_staff margin None | not_acc (False, 'accidental') | fam natural
+  BOX glyph/3/0/9/3/1 noteheadBlackInSpace conf 0.85 box [1100, 1867, 1120, 1887] nn=(False, 'notehead')
+  BOX glyph/3/0/9/3/2 staff conf 0.83 box [997, 1800, 1167, 1871] nn=None
+  BOX glyph/3/0/9/3/7 noteheadBlackInSpace conf 0.77 box [1070, 1865, 1091, 1884] nn=(False, 'notehead')
+  BOX glyph/3/0/9/3/11 noteheadBlackInSpace conf 0.66 box [1026, 1866, 1053, 1886] nn=(False, 'notehead')
+  BOX glyph/3/0/9/3/13 ledgerLine conf 0.58 box [1024, 1881, 1056, 1885] nn=None
+  BOX glyph/3/0/9/3/15 ledgerLine conf 0.35 box [1092, 1848, 1162, 1852] nn=None
+  BOX glyph/3/0/9/3/16 ledgerLine conf 0.33 box [1099, 1832, 1160, 1837] nn=None
+  BOX glyph/3/0/9/3/18 noteheadBlackInSpace conf 0.21 box [1071, 1850, 1088, 1866] nn=(None, 'stem_end_ink_only')
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Viola_bar_52_p3_beat_0_5_Gb3.png
+====================================================================================================
+Viola bar 54 p3 | beat 0 Gb3 | truth Gb3 got G3 | hidden plain | sp 15.75
+  head glyph/3/0/9/5/3 noteheadHalfInSpace conf 0.33 box [1369, 1847, 1395, 1866] pitch G3 acc None/None
+  ACC glyph/3/0/9/4/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/3/0/9/4/1 immediately_right_same_position margin None | not_acc None | fam flat
+  CLAIM obs:065498 by barline/system_column kind None area [1330, 1800, 1344, 1863]
+  CLAIM obs:065499 by barline/system_column kind None area [1330, 1800, 1344, 1863]
+  BOX glyph/3/0/9/5/0 staff conf 0.80 box [1337, 1803, 1511, 1866] nn=None
+  BOX glyph/3/0/9/5/1 noteheadHalfInSpace conf 0.62 box [1370, 1864, 1395, 1886] nn=(False, 'notehead')
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Viola_bar_54_p3_beat_0_Gb3.png
+====================================================================================================
+Viola bar 55 p3 | beat 0 Gb3 | truth Gb3 got G3 | blue blue | sp 15.75
+  NO matching head in cell
+====================================================================================================
+Viola bar 56 p3 | beat 0 Gb3 | truth Gb3 got G3 | hidden plain | sp 15.75
+  head glyph/3/0/9/7/4 noteheadBlackInSpace conf 0.45 box [1718, 1847, 1740, 1868] pitch G3 acc None/None
+  ACC glyph/3/0/9/7/2 accidentalNatural conf 0.81 box [1699, 1737, 1712, 1764] dx_sp 0.36 | owner abstained None owned_by_another_staff margin None | not_acc (False, 'accidental') | fam natural
+  ACC glyph/3/0/9/6/2 accidentalNatural conf 0.82 box [1573, 1737, 1585, 1765] dx_sp 8.42 | owner abstained None owned_by_another_staff margin None | not_acc (False, 'accidental') | fam natural
+  CLAIM obs:065502 by barline/system_column kind None area [1684, 1800, 1698, 1863]
+  CLAIM obs:065503 by barline/system_column kind None area [1684, 1800, 1698, 1863]
+  BOX glyph/3/0/9/7/0 noteheadBlackInSpace conf 0.86 box [1718, 1863, 1740, 1882] nn=(False, 'notehead')
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Viola_bar_56_p3_beat_0_Gb3.png
+====================================================================================================
+Bassoons bar 77 p3 | beat 0 E3 | truth E3 got Eb3 | hidden plain | sp 15.50
+  head glyph/3/1/2/12/3 noteheadHalfInSpace conf 0.39 box [1947, 2648, 1975, 2668] pitch E3 acc b/from_key_signature
+  ACC glyph/3/1/2/11/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/3/1/2/11/2 immediately_right_same_position margin None | not_acc None | fam natural
+  CLAIM obs:065648 by barline/system_column kind None area [1919, 2636, 1933, 2698]
+  CLAIM obs:065649 by barline/system_column kind None area [1919, 2636, 1933, 2698]
+  BOX glyph/3/1/2/12/2 noteheadHalfInSpace conf 0.39 box [1947, 2645, 1975, 2684] nn=(True, 'stacked_head_duplicate')
+  BOX glyph/3/1/2/12/4 noteheadHalfInSpace conf 0.39 box [1947, 2664, 1975, 2684] nn=(False, 'notehead')
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Bassoons_bar_77_p3_beat_0_E3.png
+====================================================================================================
+Viola bar 77 p3 | beat 0 E4 | truth E4 got Eb4 | blue blue | sp 15.75
+  head glyph/3/1/6/12/1 noteheadHalfOnLine conf 0.44 box [1948, 3321, 1976, 3345] pitch E4 acc b/from_key_signature
+  ACC glyph/3/1/6/12/2 accidentalFlat conf 0.41 box [1931, 3305, 1948, 3352] dx_sp 0.04 | owner decided glyph/3/1/6/12/1 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/3/1/6/12/4 accidentalFlat conf 0.3 box [1927, 3305, 1947, 3346] dx_sp 0.06 | owner decided glyph/3/1/6/12/1 immediately_right_same_position margin None | not_acc (False, 'accidental') | fam unclear
+  ACC glyph/3/1/6/11/360000 OWN-INK conf None box None dx_sp None | owner decided glyph/3/1/6/11/0 immediately_right_same_position margin None | not_acc None | fam natural
+  CLAIM obs:065792 by barline/system_column kind None area [1919, 3320, 1933, 3383]
+  CLAIM obs:065793 by barline/system_column kind None area [1919, 3320, 1933, 3383]
+  BOX glyph/3/1/6/12/2 accidentalFlat conf 0.41 box [1931, 3305, 1948, 3352] nn=None
+  BOX glyph/3/1/6/12/3 slur conf 0.37 box [1944, 3298, 2055, 3336] nn=None
+  BOX glyph/3/1/6/12/4 accidentalFlat conf 0.30 box [1927, 3305, 1947, 3346] nn=None
+  BOX glyph/3/1/6/12/5 arpeggiato conf 0.26 box [1945, 3315, 1956, 3395] nn=None
+  crop /private/tmp/claude-501/s/939606582134/scratchpad/2559/crops/Viola_bar_77_p3_beat_0_E4.png

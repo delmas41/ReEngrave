@@ -1,0 +1,20 @@
+Print only, nothing of ours drawn. The note in question stands about 2/3 across each crop, vertically centred.
+01.png  Litolff p2 Oboes bar 21 beat 0: natural before B4 -- NEVER BOXED; ink held by a wide notehead box over sign+head
+02.png  Litolff p2 Clarinets bar 18 beat 1: sharp before C4 (C#4) -- NEVER BOXED; ink under the cresc. word claim
+03.png  Litolff p2 Violin II bar 21 beat 0: natural before B4 -- NEVER BOXED; ink held by a notehead box
+04.png  Litolff p3 Clarinets bar 56 beat 0: flat before A4 (Ab4) -- NEVER BOXED; by-ink reader: one_stem_no_bowl
+05.png  Litolff p3 Violin I bar 50 beat 0.5: natural before B4 -- NEVER BOXED (boxed as a too-narrow notehead); ink held by a notehead box
+06.png  Litolff p3 Violin II bar 49 beat 0: natural before B4 -- NEVER BOXED (boxed as an arpeggiato); by-ink reader: stagger_between_cutoffs
+07.png  Litolff p3 Viola bar 52 beat 0.5: flat before G3 (Gb3) -- NEVER BOXED; one_stem_no_bowl (2 more notes carry from it)
+08.png  Litolff p3 Viola bar 54 beat 0: flat before G3 -- NEVER BOXED; one_stem_no_bowl
+09.png  Litolff p3 Viola bar 55 beat 0: flat before G3 -- NEVER BOXED; one_stem_no_bowl
+10.png  Litolff p3 Viola bar 56 beat 0: flat before G3 -- NEVER BOXED; flat_too_small (bowl fused with the head)
+11.png  Litolff p3 Bassoons bar 77 beat 0: natural before E3 -- NEVER BOXED; size:too_tall
+12.png  Brahms p1 Violin bar 9 beat 0: natural before B3 -- NEVER BOXED; ink under the f dynamic-letter claim
+13.png  Litolff p2 Clarinets bar 21 beat 0: sharp before C4 -- BOXED as natural (0.30), bound: WRONG KIND, written blue
+14.png  Litolff p3 Bassoons bar 56 beat 0: natural before A3 -- BOXED as flat (0.83; natural 0.26 absorbed), bound: WRONG KIND, written blue
+15.png  Litolff p3 Viola bar 77 beat 0: natural before E4 -- BOXED as flat (0.41, 0.30), bound: WRONG KIND, written blue
+16.png  Brahms p1 Cello bar 9 beat 2: natural before B3 -- read by the by-ink reader as a FLAT, bound: WRONG KIND, written blue
+17.png  Litolff p3 Bassoons bar 52-53: natural in bar 52 boxed flat/read sharp on a head one step high (B#3); bars 53-55 tied, no sign printed: NOT A SIGN BEFORE ITS NOTE
+18.png  Litolff p2 Cello & Bass bar 18: the natural stands before the cellos B3; truth applies it to the basses B2 an octave lower: NOT A SIGN BEFORE ITS NOTE (2.545 G4 question)
+19.png  Brahms p1 Bassoon bar 12 beat 0.5: a natural is printed before this head; truth says B-flat3: possible slip in the truth, not ours
