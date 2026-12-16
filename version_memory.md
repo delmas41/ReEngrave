@@ -9,6 +9,12 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.531 LANDED: a rest rectangle is read by its line and its side
+
+`OMR_REST_LINE_AND_SIDE` is now ON (deny-list: set it to 0 to turn it off). STAGED ADJUDICATE. In a musician's words (Sean, 2026-12-15): a rest rectangle sitting above a line is a half rest, hanging below a line is a whole rest; and a rest is never the ink of a tie or slur. Cause: the rest was read by its slot or the staff-wide position, not by the line its own ink touches at its own x, and a rest rectangle could be claimed as an arc's ink.
+Measured by the lane (benchmarks/rest-line-and-side-2531-2026-12/FINDINGS.md, "Round 3", "Round 3, page proof", "Round 3, Mozart line"): on Sean's three checked pages one whole rest and one slur gained on Litolff p3, both right by the lane's look; Brahms p1 byte-identical; bar truth and judged right -> wrong 0. Mozart 40 pages 6-7 (fresh read): bars that do not add up 22 -> 17, none gained; 5 whole -> half, 4 whole rests gained, 9 of 9 right by the lane's look.
+NOT run: whole-movement Brahms; Litolff p11 on a fresh read; whole-movement Mozart. Landing measured nothing new: fast tier on the merged flipped tree, check 246 ok.
+
 ## 2026-12-15 -- ROADMAP 2.554 ROUND 2 LANDED: a C clef with ragged thick strokes is still read from its ink
 
 Round 1 asked the two thick uprights of a C clef to be half again as thick as its thin strokes. On worn print (three Mozart viola clefs) they are not, so the clef abstained and a copy from the system above answered. Now the thick stroke need only be at least as thick as the thin one and a real stroke's width (the number stands beside the rule in FINDINGS). STAGED GATHER `clef_pagewide`; no flag flipped, it acts under `OMR_C_CLEF_BY_ITS_INK` (already ON). What the lane measured (FINDINGS "Round 2" and "Round 2, page proof"): the three Mozart viola clefs read alto from their ink; two Tchaikovsky clefs of broken print still abstain; on freshly read Litolff and Brahms pages nothing moves (clef verdicts 0 changed, files byte-identical, bar truth and judged right -> wrong 0). Landed on Sean's "Land" of 2026-12-15. NOT in this landing: the piccolo line (Tchaikovsky 142, still read bass) and the clef copied to fill a gap answering where the clef's own ink was read and turned down (INFER, not built).
