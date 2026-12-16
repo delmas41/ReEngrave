@@ -1,0 +1,10461 @@
+[
+{
+"cell": "cell/2/0/0/0",
+"bar": "17",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/1",
+"bar": "18",
+"staff": "Flutes",
+"state": "sum_open",
+"truth": "r/8 D6+G6/8 D6+G6/8 D6+F6/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/0/2",
+"bar": "19",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/0/3",
+"bar": "20",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/0/4",
+"bar": "21",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "Bn5+G6/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/0/5",
+"bar": "22",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "r/8 Ab5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/0/6",
+"bar": "23",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "F5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/0/7",
+"bar": "24",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "F5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/0/8",
+"bar": "25",
+"staff": "Flutes",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/9",
+"bar": "26",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/10",
+"bar": "27",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/11",
+"bar": "28",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/12",
+"bar": "29",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/13",
+"bar": "30",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/14",
+"bar": "31",
+"staff": "Flutes",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/15",
+"bar": "32",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/0/16",
+"bar": "33",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+null
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/0",
+"bar": "17",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/1",
+"bar": "18",
+"staff": "Oboes",
+"state": "sum_open",
+"truth": "r/8 D5+G5/8 D5+G5/8 D5+F5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/1/2",
+"bar": "19",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "C5+Eb5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/1/3",
+"bar": "20",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "C5+F#5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 3,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/1/4",
+"bar": "21",
+"staff": "Oboes",
+"state": "sum_open",
+"truth": "Bn4+G5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+2.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "value"
+},
+{
+"cell": "cell/2/0/1/5",
+"bar": "22",
+"staff": "Oboes",
+"state": "sum_open",
+"truth": "r/8 Ab5/8*3 || r/8 Ab5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/1/6",
+"bar": "23",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5/2~ || F5/2~",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/1/7",
+"bar": "24",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5/2 || F5/2",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/1/8",
+"bar": "25",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/9",
+"bar": "26",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/10",
+"bar": "27",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/11",
+"bar": "28",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/12",
+"bar": "29",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/13",
+"bar": "30",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/14",
+"bar": "31",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/1/15",
+"bar": "32",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "r/8 G5/8*3 || R",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+4.0,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/0/1/16",
+"bar": "33",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5/4 r/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/0/2/0",
+"bar": "17",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/1",
+"bar": "18",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "r/8 A3+C#4/8 A3+C#4/8 E4+A4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 6,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/2/2",
+"bar": "19",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "F4+A4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/2/3",
+"bar": "20",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "D4+G#4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/2/4",
+"bar": "21",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "C#4+E4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/2/5",
+"bar": "22",
+"staff": "Clarinets",
+"state": "sum_open",
+"truth": "r/8 Bb4/8*3 || r/8 Bb4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/2/6",
+"bar": "23",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "G4/2~ || G4/2~",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/2/7",
+"bar": "24",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "G4/2 || G4/2",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/2/8",
+"bar": "25",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/9",
+"bar": "26",
+"staff": "Clarinets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/10",
+"bar": "27",
+"staff": "Clarinets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/11",
+"bar": "28",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/12",
+"bar": "29",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/13",
+"bar": "30",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/14",
+"bar": "31",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/2/15",
+"bar": "32",
+"staff": "Clarinets",
+"state": "sum_open",
+"truth": "r/8 E5/8*3 || R",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+4.0,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/0/2/16",
+"bar": "33",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "D5/4 r/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/0/3/0",
+"bar": "17",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C4/2 || C4/2",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/1",
+"bar": "18",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Bn3/8*4 || Bn3/8*4",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/2",
+"bar": "19",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C4/4 r/4 || C4/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/3",
+"bar": "20",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Ab2/4 r/4 || Ab2/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/4",
+"bar": "21",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "G2/4 r/4 || G2/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/5",
+"bar": "22",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "r/8 Ab2/8*3 || r/8 Ab2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/6",
+"bar": "23",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "F2/2~ || F2/2~",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/7",
+"bar": "24",
+"staff": "Bassoons",
+"state": "empty_nothing_found",
+"truth": "F2/2 || F2/2",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/3/8",
+"bar": "25",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/9",
+"bar": "26",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/10",
+"bar": "27",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/11",
+"bar": "28",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/12",
+"bar": "29",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/13",
+"bar": "30",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/14",
+"bar": "31",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/15",
+"bar": "32",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/3/16",
+"bar": "33",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/0",
+"bar": "17",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/1",
+"bar": "18",
+"staff": "Horns",
+"state": "sum_open",
+"truth": "r/8 E5/8*3 || r/8 E5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/4/2",
+"bar": "19",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "E5/4 r/4 || E5/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/4/3",
+"bar": "20",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/4/4",
+"bar": "21",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "E4+E5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/4/5",
+"bar": "22",
+"staff": "Horns",
+"state": "sum_open",
+"truth": "r/8 F5/8*3 || r/8 F5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/4/6",
+"bar": "23",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5/2~ || D5/2~",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/4/7",
+"bar": "24",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5/2 || D5/2",
+"truth_q": [
+2.0,
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/4/8",
+"bar": "25",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/9",
+"bar": "26",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/10",
+"bar": "27",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/11",
+"bar": "28",
+"staff": "Horns",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/12",
+"bar": "29",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/13",
+"bar": "30",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/14",
+"bar": "31",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/4/15",
+"bar": "32",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "r/8 E4+E5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/4/16",
+"bar": "33",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "E4+E5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/5/0",
+"bar": "17",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/1",
+"bar": "18",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "r/8 G3+G4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 3,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/5/2",
+"bar": "19",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/5/3",
+"bar": "20",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/5/4",
+"bar": "21",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "G3+G4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/5/5",
+"bar": "22",
+"staff": "Trumpets",
+"state": "whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/6",
+"bar": "23",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/7",
+"bar": "24",
+"staff": "Trumpets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/8",
+"bar": "25",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/9",
+"bar": "26",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/10",
+"bar": "27",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/11",
+"bar": "28",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/12",
+"bar": "29",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/13",
+"bar": "30",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/14",
+"bar": "31",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/15",
+"bar": "32",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/5/16",
+"bar": "33",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/0",
+"bar": "17",
+"staff": "Timpani",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/1",
+"bar": "18",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "r/8 G2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/6/2",
+"bar": "19",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/6/3",
+"bar": "20",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/6/4",
+"bar": "21",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "G2/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/6/5",
+"bar": "22",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/6",
+"bar": "23",
+"staff": "Timpani",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/7",
+"bar": "24",
+"staff": "Timpani",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/8",
+"bar": "25",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/9",
+"bar": "26",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/10",
+"bar": "27",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/11",
+"bar": "28",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/12",
+"bar": "29",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/13",
+"bar": "30",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/14",
+"bar": "31",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/15",
+"bar": "32",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/6/16",
+"bar": "33",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/7/0",
+"bar": "17",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/1",
+"bar": "18",
+"staff": "Violin I",
+"state": "sum_open",
+"truth": "D5/8 G5/8 G5/8 F5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/7/2",
+"bar": "19",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/3",
+"bar": "20",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Ab3+F#4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/4",
+"bar": "21",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "G5/2 || G3+D4+Bn4/4",
+"truth_q": [
+2.0,
+1.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 3,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/7/5",
+"bar": "22",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "r/8 Ab4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/6",
+"bar": "23",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/7",
+"bar": "24",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/8",
+"bar": "25",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "r/8 Ab4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/9",
+"bar": "26",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/10",
+"bar": "27",
+"staff": "Violin I",
+"state": "value_undecided",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+null
+],
+"refused_in_bar": 0,
+"verdict": "value"
+},
+{
+"cell": "cell/2/0/7/11",
+"bar": "28",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/12",
+"bar": "29",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb4/8 Ab4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/13",
+"bar": "30",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/14",
+"bar": "31",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/15",
+"bar": "32",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/7/16",
+"bar": "33",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb4/8 G4/8 C5/8 C5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/0",
+"bar": "17",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/8 Eb4/8 Eb4/8 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/1",
+"bar": "18",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/8 D5/8 D5/8 G4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/2",
+"bar": "19",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C4+G4+Eb5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/3",
+"bar": "20",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab3+F#4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/4",
+"bar": "21",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G3+D4+Bn4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/5",
+"bar": "22",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "r/8 Ab4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/6",
+"bar": "23",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/7",
+"bar": "24",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/8",
+"bar": "25",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/8/9",
+"bar": "26",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "r/8 D4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/10",
+"bar": "27",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bn3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/11",
+"bar": "28",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "B3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/12",
+"bar": "29",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/13",
+"bar": "30",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "r/8 D4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/14",
+"bar": "31",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bn3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/15",
+"bar": "32",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "B3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/8/16",
+"bar": "33",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C4/8 G4/8 G4/8 Eb4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/0",
+"bar": "17",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G4/8 Eb4/8 Eb4/8 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/1",
+"bar": "18",
+"staff": "Viola",
+"state": "value_undecided",
+"truth": "G4/4. D4/8",
+"truth_q": [
+1.5,
+0.5
+],
+"rec_q": [
+1.5,
+null
+],
+"refused_in_bar": 1,
+"verdict": "value"
+},
+{
+"cell": "cell/2/0/9/2",
+"bar": "19",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/3",
+"bar": "20",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Ab3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/4",
+"bar": "21",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/5",
+"bar": "22",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "r/8 Ab3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/6",
+"bar": "23",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/7",
+"bar": "24",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/8",
+"bar": "25",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/9/9",
+"bar": "26",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/9/10",
+"bar": "27",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "r/8 Ab3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/11",
+"bar": "28",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/12",
+"bar": "29",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/13",
+"bar": "30",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/9/14",
+"bar": "31",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "r/8 Ab3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/15",
+"bar": "32",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/9/16",
+"bar": "33",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G3/8 Eb4/8 Eb4/8 C4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/10/0",
+"bar": "17",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C4/2 || R",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0,
+4.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/0/10/1",
+"bar": "18",
+"staff": "Cello & Bass",
+"state": "sum_open",
+"truth": "Bn3/8*4 || r/8 Bn2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/10/2",
+"bar": "19",
+"staff": "Cello & Bass",
+"state": "value_undecided",
+"truth": "C4/4 r/4 || C3/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/10/3",
+"bar": "20",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "Ab2/4 r/4 || Ab2/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/10/4",
+"bar": "21",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "G2/4 r/4 || G2/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/10/5",
+"bar": "22",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 Ab2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/10/6",
+"bar": "23",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "F2/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/10/7",
+"bar": "24",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "F2/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/10/8",
+"bar": "25",
+"staff": "Cello & Bass",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/10/9",
+"bar": "26",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/10/10",
+"bar": "27",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/10/11",
+"bar": "28",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 G2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/10/12",
+"bar": "29",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/0/10/13",
+"bar": "30",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/10/14",
+"bar": "31",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/0/10/15",
+"bar": "32",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 G2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/0/10/16",
+"bar": "33",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/0/0",
+"bar": "34",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/0/1",
+"bar": "35",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/0/2",
+"bar": "36",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/0/3",
+"bar": "37",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/0/4",
+"bar": "38",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/0/5",
+"bar": "39",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6/4 r/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+null,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/1/0/6",
+"bar": "40",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6/4 r/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 3,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/1/0/7",
+"bar": "41",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6/4 r/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/1/0/8",
+"bar": "42",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6/4 r/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/2/1/0/9",
+"bar": "43",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "Bn5+D6/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/0/10",
+"bar": "44",
+"staff": "Flutes",
+"state": "nothing_live",
+"truth": "C6+Eb6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [],
+"refused_in_bar": 2,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/1/0/11",
+"bar": "45",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/0/12",
+"bar": "46",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/0/13",
+"bar": "47",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/0/14",
+"bar": "48",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "D6+F6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/0",
+"bar": "34",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/1/1",
+"bar": "35",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/1/2",
+"bar": "36",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/3",
+"bar": "37",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+G5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/4",
+"bar": "38",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+Ab5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/5",
+"bar": "39",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "En5+G5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/6",
+"bar": "40",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+Ab5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/7",
+"bar": "41",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "G5+Bb5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/8",
+"bar": "42",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+Ab5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/9",
+"bar": "43",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+Ab5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/10",
+"bar": "44",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/11",
+"bar": "45",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/12",
+"bar": "46",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/13",
+"bar": "47",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+G5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/1/14",
+"bar": "48",
+"staff": "Oboes",
+"state": "sum_open",
+"truth": "F5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0,
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "extra"
+},
+{
+"cell": "cell/2/1/2/0",
+"bar": "34",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/2/1",
+"bar": "35",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/2/2",
+"bar": "36",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/2/3",
+"bar": "37",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/2/4",
+"bar": "38",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "G4+Bb4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/5",
+"bar": "39",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "F#4+A4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/6",
+"bar": "40",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "G4+Bb4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/7",
+"bar": "41",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "A4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/8",
+"bar": "42",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "G4+Bb4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/9",
+"bar": "43",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "E4+G4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/10",
+"bar": "44",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "F4+A4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/11",
+"bar": "45",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "F4+A4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/12",
+"bar": "46",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "F4+A4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/13",
+"bar": "47",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "F4+A4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/2/14",
+"bar": "48",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "E4+G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/0",
+"bar": "34",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/3/1",
+"bar": "35",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/3/2",
+"bar": "36",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb4+G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/3",
+"bar": "37",
+"staff": "Bassoons",
+"state": "sum_open",
+"truth": "Eb4+G4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/1/3/4",
+"bar": "38",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Bn3/4 r/4 || Bn3/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/1/3/5",
+"bar": "39",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+Bb3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/6",
+"bar": "40",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+Ab3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/7",
+"bar": "41",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+En3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/8",
+"bar": "42",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+F3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/9",
+"bar": "43",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+C4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/10",
+"bar": "44",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+Eb3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/11",
+"bar": "45",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+Eb3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/12",
+"bar": "46",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+Eb3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/13",
+"bar": "47",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+Eb3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/3/14",
+"bar": "48",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Bn2+D3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/0",
+"bar": "34",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5+F5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/1",
+"bar": "35",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5+F5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/2",
+"bar": "36",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/3",
+"bar": "37",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/4",
+"bar": "38",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/5",
+"bar": "39",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/6",
+"bar": "40",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/7",
+"bar": "41",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/8",
+"bar": "42",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/4/9",
+"bar": "43",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5+F5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/10",
+"bar": "44",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+E5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/11",
+"bar": "45",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+E5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/12",
+"bar": "46",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+E5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/4/13",
+"bar": "47",
+"staff": "Horns",
+"state": "sum_open",
+"truth": "C5+E5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0,
+8.0
+],
+"refused_in_bar": 0,
+"verdict": "extra"
+},
+{
+"cell": "cell/2/1/4/14",
+"bar": "48",
+"staff": "Horns",
+"state": "value_undecided",
+"truth": "D5+E5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+null,
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "extra"
+},
+{
+"cell": "cell/2/1/5/0",
+"bar": "34",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/1",
+"bar": "35",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/2",
+"bar": "36",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/3",
+"bar": "37",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/4",
+"bar": "38",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/5",
+"bar": "39",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/6",
+"bar": "40",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/7",
+"bar": "41",
+"staff": "Trumpets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/8",
+"bar": "42",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/9",
+"bar": "43",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/5/10",
+"bar": "44",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/5/11",
+"bar": "45",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/12",
+"bar": "46",
+"staff": "Trumpets",
+"state": "value_undecided",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+null
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/5/13",
+"bar": "47",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "r/4 C4+C5/8 C4+C5/8",
+"truth_q": [
+1.0,
+0.5,
+0.5
+],
+"rec_q": [
+1.0,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/5/14",
+"bar": "48",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "G3+G4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/6/0",
+"bar": "34",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/1",
+"bar": "35",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/2",
+"bar": "36",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/3",
+"bar": "37",
+"staff": "Timpani",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/4",
+"bar": "38",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/5",
+"bar": "39",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/6",
+"bar": "40",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/7",
+"bar": "41",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/8",
+"bar": "42",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/9",
+"bar": "43",
+"staff": "Timpani",
+"state": "sum_open",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/6/10",
+"bar": "44",
+"staff": "Timpani",
+"state": "voices_abstain_one_line_fills",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/6/11",
+"bar": "45",
+"staff": "Timpani",
+"state": "whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/12",
+"bar": "46",
+"staff": "Timpani",
+"state": "whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/2/1/6/13",
+"bar": "47",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "r/4 C3/8 C3/8",
+"truth_q": [
+1.0,
+0.5,
+0.5
+],
+"rec_q": [
+1.0,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/6/14",
+"bar": "48",
+"staff": "Timpani",
+"state": "voices_abstain_one_line_fills",
+"truth": "G2/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/0",
+"bar": "34",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/1",
+"bar": "35",
+"staff": "Violin I",
+"state": "value_undecided",
+"truth": "Bb4/8*3 D5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+null,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "value"
+},
+{
+"cell": "cell/2/1/7/2",
+"bar": "36",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "D5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/3",
+"bar": "37",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C5/8*3 Eb5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/4",
+"bar": "38",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb5/8 D5/8 D5/8 F5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/5",
+"bar": "39",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F5/8 En5/8 E5/8 G5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/6",
+"bar": "40",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "G5/8 F5/8 F5/8 Ab5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/7",
+"bar": "41",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Ab5/8 G5/8 G5/8 Bb5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/8",
+"bar": "42",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb5/8 Ab5/8 Ab5/8 C6/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/9",
+"bar": "43",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C6/8 Bn5/8 Bn5/8 D6/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/10",
+"bar": "44",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C6/8 Eb6/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/11",
+"bar": "45",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C6/8 G5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/12",
+"bar": "46",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb5/8 C5/8 G4/8 G4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/13",
+"bar": "47",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Eb4/8 C4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/7/14",
+"bar": "48",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bn3/8 F6/8 D6/8 D6/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/0",
+"bar": "34",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "F4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/1",
+"bar": "35",
+"staff": "Violin II",
+"state": "sum_open",
+"truth": "F4/8 Ab4/8 Ab4/8 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "missing"
+},
+{
+"cell": "cell/2/1/8/2",
+"bar": "36",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/3",
+"bar": "37",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/8*3 Eb4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/4",
+"bar": "38",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/8*3 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/5",
+"bar": "39",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bb4/8*3 G4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/6",
+"bar": "40",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C5/8 C4/8 C4/8 Ab3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/7",
+"bar": "41",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "En4/8*3 Bb3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/8",
+"bar": "42",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "F4/8*3 C4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/9",
+"bar": "43",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/8*3 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/10",
+"bar": "44",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/8 Eb4+C5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/11",
+"bar": "45",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Eb4+C5/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/12",
+"bar": "46",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Eb4+C5/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/13",
+"bar": "47",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Eb4+C5/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 3,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/8/14",
+"bar": "48",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "D4+Bn4/8 F5/8 D5/8 D5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/0",
+"bar": "34",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/1",
+"bar": "35",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D4/8 F4/8 F4/8 D4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/2",
+"bar": "36",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/3",
+"bar": "37",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/8*3 C4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/4",
+"bar": "38",
+"staff": "Viola",
+"state": "value_undecided",
+"truth": "F4/8*3 Bn3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+null
+],
+"refused_in_bar": 0,
+"verdict": "value"
+},
+{
+"cell": "cell/2/1/9/5",
+"bar": "39",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G4/8*3 Bb3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/6",
+"bar": "40",
+"staff": "Viola",
+"state": "voices_abstain_one_line_fills",
+"truth": "Ab4/8 Ab3/8 Ab3/8 F3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/7",
+"bar": "41",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Bb3/8*3 G3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/8",
+"bar": "42",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "C4/8*3 Ab3/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/9",
+"bar": "43",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F4/8*3 D4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/10",
+"bar": "44",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/8 C3+Eb3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/11",
+"bar": "45",
+"staff": "Viola",
+"state": "sum_open",
+"truth": "C3+Eb3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+0.5,
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "extra"
+},
+{
+"cell": "cell/2/1/9/12",
+"bar": "46",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "C3+Eb3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/13",
+"bar": "47",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "C3+Eb3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/9/14",
+"bar": "48",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D3+F3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 4,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/0",
+"bar": "34",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 C3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/1",
+"bar": "35",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/2",
+"bar": "36",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 C3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/3",
+"bar": "37",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/4",
+"bar": "38",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/5",
+"bar": "39",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/6",
+"bar": "40",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/7",
+"bar": "41",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/8",
+"bar": "42",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/9",
+"bar": "43",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/10",
+"bar": "44",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/11",
+"bar": "45",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/12",
+"bar": "46",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/13",
+"bar": "47",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/8*4",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/2/1/10/14",
+"bar": "48",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "G2/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/0",
+"bar": "49",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "D6+F6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/1",
+"bar": "50",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "D6+F6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/2",
+"bar": "51",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "D6+F6/4 C6+Eb6/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/3",
+"bar": "52",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/4",
+"bar": "53",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/5",
+"bar": "54",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/6",
+"bar": "55",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6+Eb6/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/7",
+"bar": "56",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "An5+Gb6/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/0/8",
+"bar": "57",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/0/9",
+"bar": "58",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "Bb5/4 r/4 || Bb5/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/3/0/0/10",
+"bar": "59",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/0/11",
+"bar": "60",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/0/12",
+"bar": "61",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/0/13",
+"bar": "62",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/0/14",
+"bar": "63",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/0/15",
+"bar": "64",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/0",
+"bar": "49",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/1",
+"bar": "50",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+G5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/2",
+"bar": "51",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "F5+G5/4 Eb5+G5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/3",
+"bar": "52",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+Gb5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/4",
+"bar": "53",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+Gb5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/5",
+"bar": "54",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+Gb5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/6",
+"bar": "55",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+Gb5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/7",
+"bar": "56",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Eb5+Gb5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/8",
+"bar": "57",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/9",
+"bar": "58",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "Bb4+F5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/1/10",
+"bar": "59",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/11",
+"bar": "60",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/12",
+"bar": "61",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/13",
+"bar": "62",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/14",
+"bar": "63",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/1/15",
+"bar": "64",
+"staff": "Oboes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/0",
+"bar": "49",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "E4+G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/1",
+"bar": "50",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "E4+G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/2",
+"bar": "51",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "E4+G4/4 D4+F4/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/3",
+"bar": "52",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "Ab4+F5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/4",
+"bar": "53",
+"staff": "Clarinets",
+"state": "chord_values_differ",
+"truth": "Ab4+F5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/5",
+"bar": "54",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "Ab4+F5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/6",
+"bar": "55",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "Ab4+F5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/7",
+"bar": "56",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "Ab4+F5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/2/8",
+"bar": "57",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/9",
+"bar": "58",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "C5/4 r/4 || C5/4 r/4",
+"truth_q": [
+1.0,
+1.0,
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "missing"
+},
+{
+"cell": "cell/3/0/2/10",
+"bar": "59",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/11",
+"bar": "60",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/12",
+"bar": "61",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/13",
+"bar": "62",
+"staff": "Clarinets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/14",
+"bar": "63",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/2/15",
+"bar": "64",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/0",
+"bar": "49",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Bn2+D3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/1",
+"bar": "50",
+"staff": "Bassoons",
+"state": "sum_open",
+"truth": "B2+D3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+3.0
+],
+"refused_in_bar": 0,
+"verdict": "value"
+},
+{
+"cell": "cell/3/0/3/2",
+"bar": "51",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "B2+D3/4 C3+Eb3/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/3",
+"bar": "52",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+An3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/4",
+"bar": "53",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+A3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/5",
+"bar": "54",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+A3/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/6",
+"bar": "55",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+A3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/7",
+"bar": "56",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+An3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/8",
+"bar": "57",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/9",
+"bar": "58",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "D3+F3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/3/10",
+"bar": "59",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/11",
+"bar": "60",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/12",
+"bar": "61",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/13",
+"bar": "62",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/14",
+"bar": "63",
+"staff": "Bassoons",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/3/15",
+"bar": "64",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/4/0",
+"bar": "49",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5+E5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/1",
+"bar": "50",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5+E5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/2",
+"bar": "51",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5+E5/4 C5+E5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/3",
+"bar": "52",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+Eb5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/4",
+"bar": "53",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+Eb5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/5",
+"bar": "54",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+Eb5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/6",
+"bar": "55",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+Eb5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/7",
+"bar": "56",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5+Eb5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/8",
+"bar": "57",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/4/9",
+"bar": "58",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4+D5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/10",
+"bar": "59",
+"staff": "Horns",
+"state": "value_undecided",
+"truth": "r/8 G5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+null,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "value"
+},
+{
+"cell": "cell/3/0/4/11",
+"bar": "60",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "C5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/12",
+"bar": "61",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "D5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/13",
+"bar": "62",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/14",
+"bar": "63",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/4/15",
+"bar": "64",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/0",
+"bar": "49",
+"staff": "Trumpets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/1",
+"bar": "50",
+"staff": "Trumpets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/2",
+"bar": "51",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "r/4 C4+C5/8 C4+C5/8",
+"truth_q": [
+1.0,
+0.5,
+0.5
+],
+"rec_q": [
+1.0,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/3",
+"bar": "52",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/4",
+"bar": "53",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/5",
+"bar": "54",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/6",
+"bar": "55",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/7",
+"bar": "56",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "C4+C5/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/5/8",
+"bar": "57",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/9",
+"bar": "58",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/10",
+"bar": "59",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/11",
+"bar": "60",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/12",
+"bar": "61",
+"staff": "Trumpets",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/13",
+"bar": "62",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/14",
+"bar": "63",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/5/15",
+"bar": "64",
+"staff": "Trumpets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/0",
+"bar": "49",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/1",
+"bar": "50",
+"staff": "Timpani",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/2",
+"bar": "51",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "r/4 C3/8 C3/8",
+"truth_q": [
+1.0,
+0.5,
+0.5
+],
+"rec_q": [
+1.0,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/6/3",
+"bar": "52",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/6/4",
+"bar": "53",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/6/5",
+"bar": "54",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/6/6",
+"bar": "55",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/6/7",
+"bar": "56",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/6/8",
+"bar": "57",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/9",
+"bar": "58",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/10",
+"bar": "59",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/11",
+"bar": "60",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/12",
+"bar": "61",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/13",
+"bar": "62",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/14",
+"bar": "63",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/6/15",
+"bar": "64",
+"staff": "Timpani",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/7/0",
+"bar": "49",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bn5/8 G5/8 F5/8 F5/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/1",
+"bar": "50",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "D5/8 Bn4/8 G4/8 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/2",
+"bar": "51",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "D4/8 Bn3/8 C4/8 C4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/3",
+"bar": "52",
+"staff": "Violin I",
+"state": "value_undecided",
+"truth": "C4/8 Eb6/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+null,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "value"
+},
+{
+"cell": "cell/3/0/7/4",
+"bar": "53",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C6/8 An5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/5",
+"bar": "54",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Gb5/8 Eb5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/6",
+"bar": "55",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C5/8 An3+An4/8 A3+A4/8*2",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/7",
+"bar": "56",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "An3+An4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/8",
+"bar": "57",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/7/9",
+"bar": "58",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb3+F4+Bb4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/10",
+"bar": "59",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/7/11",
+"bar": "60",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/7/12",
+"bar": "61",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/7/13",
+"bar": "62",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/7/14",
+"bar": "63",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb4/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/7/15",
+"bar": "64",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "D5/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/0",
+"bar": "49",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bn4/8 G4/8 F4/8 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/1",
+"bar": "50",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "D4/8 Bn3/8 G3/8 F4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/2",
+"bar": "51",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "D4/8 Bn3/8 C4/8 C4/8",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/3",
+"bar": "52",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C5/8 Eb5/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/4",
+"bar": "53",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C5/8 An4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/5",
+"bar": "54",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Gb4/8 Eb4/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/6",
+"bar": "55",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "C4/8 An3+An4/8 A3+A4/8*2",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/7",
+"bar": "56",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "An3+An4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/8",
+"bar": "57",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/8/9",
+"bar": "58",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bb3+F4+Bb4/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/10",
+"bar": "59",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/8/11",
+"bar": "60",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/8/12",
+"bar": "61",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/8/13",
+"bar": "62",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/8/14",
+"bar": "63",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/8/15",
+"bar": "64",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/0",
+"bar": "49",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D3+F3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 3,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/1",
+"bar": "50",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D3+F3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/2",
+"bar": "51",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D3+F3/8*2 C3+Eb3/8*2",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/3",
+"bar": "52",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "C3+Eb3/8 Eb3+Gb3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/4",
+"bar": "53",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb3+Gb3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/5",
+"bar": "54",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb3+Gb3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/6",
+"bar": "55",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb3+Gb3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/7",
+"bar": "56",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb3+Gb3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/8",
+"bar": "57",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/9/9",
+"bar": "58",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/10",
+"bar": "59",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/9/11",
+"bar": "60",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/9/12",
+"bar": "61",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/9/13",
+"bar": "62",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/9/14",
+"bar": "63",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/9/15",
+"bar": "64",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/0",
+"bar": "49",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "G2/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/1",
+"bar": "50",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "G2/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/2",
+"bar": "51",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "G2/8*2 C3/8*2",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/3",
+"bar": "52",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/4",
+"bar": "53",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/5",
+"bar": "54",
+"staff": "Cello & Bass",
+"state": "sum_open",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "extra"
+},
+{
+"cell": "cell/3/0/10/6",
+"bar": "55",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/2*",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/7",
+"bar": "56",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "C3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/8",
+"bar": "57",
+"staff": "Cello & Bass",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/10/9",
+"bar": "58",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "D3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/0/10/10",
+"bar": "59",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/10/11",
+"bar": "60",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/10/12",
+"bar": "61",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/10/13",
+"bar": "62",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/10/14",
+"bar": "63",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/0/10/15",
+"bar": "64",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/0",
+"bar": "65",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/1",
+"bar": "66",
+"staff": "Flutes",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/2",
+"bar": "67",
+"staff": "Flutes",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/3",
+"bar": "68",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/4",
+"bar": "69",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/5",
+"bar": "70",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/6",
+"bar": "71",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "Bb5/4 Eb6/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/0/7",
+"bar": "72",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "D6/4 Eb6/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/0/8",
+"bar": "73",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "F6/4 C6/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/0/9",
+"bar": "74",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "C6/4 Bb5/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/0/10",
+"bar": "75",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/11",
+"bar": "76",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/12",
+"bar": "77",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/13",
+"bar": "78",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/14",
+"bar": "79",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/15",
+"bar": "80",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/16",
+"bar": "81",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/0/17",
+"bar": "82",
+"staff": "Flutes",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/0",
+"bar": "65",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/1",
+"bar": "66",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/2",
+"bar": "67",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "C5/4 F5/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/1/3",
+"bar": "68",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "E5/4 F5/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/1/4",
+"bar": "69",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "G5/4 D5/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+4.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/1/5",
+"bar": "70",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "D5/4 C5/4 || R",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_rest_and_more"
+},
+{
+"cell": "cell/3/1/1/6",
+"bar": "71",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/7",
+"bar": "72",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/8",
+"bar": "73",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/9",
+"bar": "74",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/10",
+"bar": "75",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/11",
+"bar": "76",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/12",
+"bar": "77",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/13",
+"bar": "78",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/14",
+"bar": "79",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/15",
+"bar": "80",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/16",
+"bar": "81",
+"staff": "Clarinets",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/1/17",
+"bar": "82",
+"staff": "Clarinets",
+"state": "whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 2,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/2/0",
+"bar": "65",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/2/1",
+"bar": "66",
+"staff": "Bassoons",
+"state": "empty_whole_rest_by_search",
+"truth": "R",
+"truth_q": [],
+"rec_q": [],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/2/2",
+"bar": "67",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "G3+Bb3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/3",
+"bar": "68",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "F3+Ab3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/4",
+"bar": "69",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Bb2+F3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/5",
+"bar": "70",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+G3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/6",
+"bar": "71",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "G3+Bb3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/7",
+"bar": "72",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "F3+Ab3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/8",
+"bar": "73",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Bb2+F3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/9",
+"bar": "74",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+G3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/10",
+"bar": "75",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "G3+Bb3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/11",
+"bar": "76",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "En3+G3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/12",
+"bar": "77",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "C3+En3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/13",
+"bar": "78",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "F3+Ab3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/14",
+"bar": "79",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Ab3+Db4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/15",
+"bar": "80",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "G3+Bb3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/16",
+"bar": "81",
+"staff": "Bassoons",
+"state": "adds_up",
+"truth": "Eb3+G3/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/2/17",
+"bar": "82",
+"staff": "Bassoons",
+"state": "value_guessed",
+"truth": "Ab3+C4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/0",
+"bar": "65",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/1",
+"bar": "66",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/2",
+"bar": "67",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/3",
+"bar": "68",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/4",
+"bar": "69",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/5",
+"bar": "70",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/6",
+"bar": "71",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/7",
+"bar": "72",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/8",
+"bar": "73",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/9",
+"bar": "74",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/3/10",
+"bar": "75",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/11",
+"bar": "76",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/12",
+"bar": "77",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/13",
+"bar": "78",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/14",
+"bar": "79",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/15",
+"bar": "80",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/16",
+"bar": "81",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/3/17",
+"bar": "82",
+"staff": "Horns",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/4/0",
+"bar": "65",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F5/4 C5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/1",
+"bar": "66",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C5/4 Bb4/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/2",
+"bar": "67",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/4/3",
+"bar": "68",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/4/4",
+"bar": "69",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/4/5",
+"bar": "70",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/4/6",
+"bar": "71",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb4/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/7",
+"bar": "72",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "D5/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/8",
+"bar": "73",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F5/4 C5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/9",
+"bar": "74",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "C5/4 Bb4/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/10",
+"bar": "75",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb4/4 C5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/11",
+"bar": "76",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Db5/4 C5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/12",
+"bar": "77",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb4/4 C5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/13",
+"bar": "78",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Bb4/4 Ab4/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/14",
+"bar": "79",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Db5/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/15",
+"bar": "80",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "F5/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/16",
+"bar": "81",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Db5/4 Eb5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/4/17",
+"bar": "82",
+"staff": "Violin I",
+"state": "adds_up",
+"truth": "Db5/4 C5/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/0",
+"bar": "65",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/1",
+"bar": "66",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/2",
+"bar": "67",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/3",
+"bar": "68",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/4",
+"bar": "69",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/5",
+"bar": "70",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/6",
+"bar": "71",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/7",
+"bar": "72",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/8",
+"bar": "73",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/9",
+"bar": "74",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/10",
+"bar": "75",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2~",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/11",
+"bar": "76",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/12",
+"bar": "77",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/13",
+"bar": "78",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/14",
+"bar": "79",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/15",
+"bar": "80",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/16",
+"bar": "81",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Bb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/5/17",
+"bar": "82",
+"staff": "Violin II",
+"state": "adds_up",
+"truth": "Ab4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/0",
+"bar": "65",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/1",
+"bar": "66",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/2",
+"bar": "67",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/3",
+"bar": "68",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/4",
+"bar": "69",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/5",
+"bar": "70",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/6",
+"bar": "71",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/7",
+"bar": "72",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/8",
+"bar": "73",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "D4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/9",
+"bar": "74",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/10",
+"bar": "75",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/11",
+"bar": "76",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "En4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/12",
+"bar": "77",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "En4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/13",
+"bar": "78",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "C4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/14",
+"bar": "79",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "F4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/15",
+"bar": "80",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/16",
+"bar": "81",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "G4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/6/17",
+"bar": "82",
+"staff": "Viola",
+"state": "adds_up",
+"truth": "Eb4/2",
+"truth_q": [
+2.0
+],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/0",
+"bar": "65",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 Bb2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/1",
+"bar": "66",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "Eb3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 2,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/2",
+"bar": "67",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/3",
+"bar": "68",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/4",
+"bar": "69",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 Bb2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/5",
+"bar": "70",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "Eb3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/6",
+"bar": "71",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/7",
+"bar": "72",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/8",
+"bar": "73",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 Bb2/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/9",
+"bar": "74",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "Eb3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/10",
+"bar": "75",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/11",
+"bar": "76",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/12",
+"bar": "77",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 C3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/13",
+"bar": "78",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "F3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+1.0
+],
+"refused_in_bar": 0,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/14",
+"bar": "79",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/15",
+"bar": "80",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "R",
+"truth_q": [],
+"rec_q": [
+2.0
+],
+"refused_in_bar": 0,
+"verdict": "whole_bar_rest"
+},
+{
+"cell": "cell/3/1/7/16",
+"bar": "81",
+"staff": "Cello & Bass",
+"state": "adds_up",
+"truth": "r/8 Eb3/8*3",
+"truth_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"rec_q": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"refused_in_bar": 1,
+"verdict": "same"
+},
+{
+"cell": "cell/3/1/7/17",
+"bar": "82",
+"staff": "Cello & Bass",
+"state": "sum_open",
+"truth": "Ab3/4 r/4",
+"truth_q": [
+1.0,
+1.0
+],
+"rec_q": [
+1.0,
+2.0
+],
+"refused_in_bar": 2,
+"verdict": "value"
+}
+]

@@ -1,6 +1,6 @@
 """ROADMAP 2.560 control: the census's bar states against Sean's bar truth (Litolff p2, p3), matched by PLACE.
 
-    python3 truth_control.py EXTRACT.pkl CENSUS.json [--edition imslp984073]
+    python3 truth_control.py EXTRACT.pkl CENSUS.json [OUT.json] [--edition imslp984073 | imslp317803]
 
 Per answered bar: the census state; Sean's events (voices, durations); the record's live events with their decided beats.
 Says per bar which of these the truth shows: a printed event the record has no live box for ('missing'), a record event
@@ -94,6 +94,11 @@ def main(pkl, census, edition="imslp984073"):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    res = main(a[0], a[1])
+    ed = "imslp984073"
+    if "--edition" in a:
+        i = a.index("--edition")
+        ed = a[i + 1]
+        del a[i:i + 2]
+    res = main(a[0], a[1], ed)
     if len(a) > 2:
         json.dump(res, open(a[2], "w"), indent=0, default=str)

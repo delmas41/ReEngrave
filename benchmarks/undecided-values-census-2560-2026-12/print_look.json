@@ -1,0 +1,245 @@
+{
+ "who": "OURS: the lane's look at the print crops in out/print/2560 (nothing drawn on them); never Sean's",
+ "reads": {
+  "A01": {
+   "kind": "rest missing",
+   "printed": "eighth rest opening the bar, then three beamed eighths (bar hard to see at this scale; ours, least sure of the 12)"
+  },
+  "A02": {
+   "kind": "rest missing",
+   "printed": "eighth rest, then three eighths beamed below: the opening rest has no box"
+  },
+  "A03": {
+   "kind": "rest missing",
+   "printed": "eighth rest, then three two-note eighths: the rest is boxed and refused rest_stroke_into_a_head"
+  },
+  "A04": {
+   "kind": "rest missing",
+   "printed": "quarter rest, then two beamed eighths: the rest's box is a notehead box given to another staff"
+  },
+  "A05": {
+   "kind": "rest missing",
+   "printed": "two-note quarter, then a quarter rest: the rest is refused claimed_by:articulation"
+  },
+  "A06": {
+   "kind": "rest missing",
+   "printed": "eighth rest, then three eighths above the staff (ff): no box on the rest"
+  },
+  "A07": {
+   "kind": "value read wrong",
+   "printed": "a half note (open head, stem up) boxed as a quarter rest"
+  },
+  "A08": {
+   "kind": "rest missing",
+   "printed": "quarter note, then a quarter rest: no box on the rest"
+  },
+  "A09": {
+   "kind": "rest missing",
+   "printed": "eighth rest, then three beamed eighths: no box on the rest"
+  },
+  "A10": {
+   "kind": "head refused",
+   "printed": "a rest block, a quarter note refused claimed_by:page_claim, a clef change in the bar"
+  },
+  "A11": {
+   "kind": "rest missing",
+   "printed": "quarter rest, then a two-note quarter: no box on the rest"
+  },
+  "A12": {
+   "kind": "head never boxed",
+   "printed": "quarter note on the top line, then a quarter rest: the note has no box"
+  },
+  "B01": {
+   "kind": "one head two boxes",
+   "printed": "eighth rest + three eighths: one head boxed black and half, the half copy read 2.0"
+  },
+  "B02": {
+   "kind": "head missing + other player's whole rest",
+   "printed": "r/8 + three eighths over the second player's whole rest (his truth: 'r/8 E5/8*3 || R'); one eighth has no live box"
+  },
+  "B03": {
+   "kind": "not a note read as one",
+   "printed": "half-note chord; a box at the bar's end read as a double whole note"
+  },
+  "B04": {
+   "kind": "rest class wrong",
+   "printed": "dotted quarter chord, then an eighth rest read as a quarter rest"
+  },
+  "B05": {
+   "kind": "head fill wrong",
+   "printed": "four beamed eighths; one black head read open (half)"
+  },
+  "B06": {
+   "kind": "dot wrong",
+   "printed": "a half note; a speck right of the head read as its dot"
+  },
+  "B07": {
+   "kind": "not a note read as one",
+   "printed": "eighth rest + three high eighth chords; a quarter rest read where 'piu f' stands, the opening rest unread"
+  },
+  "B08": {
+   "kind": "one chord two events",
+   "printed": "a two-note quarter chord (one head on ledger lines) split into two events, then a quarter rest"
+  },
+  "B09": {
+   "kind": "cadenza",
+   "printed": "the oboe's Adagio cadenza: small notes, no bar arithmetic applies"
+  },
+  "B10": {
+   "kind": "one head two boxes",
+   "printed": "a head box at a stem's end (stem_end_ink_only, written blue) read as a half beside the real eighths"
+  },
+  "B11": {
+   "kind": "not a note read as one",
+   "printed": "a tied half note; the 'f' of 'sf' boxed as a black head and read a quarter"
+  },
+  "B12": {
+   "kind": "not a note read as one",
+   "printed": "four beamed eighths; the last flat of the key signature (inside the first bar's crop) read as an eighth rest"
+  },
+  "C01": {
+   "kind": "flag",
+   "printed": "an eighth with one flag; flags_disagree"
+  },
+  "C02": {
+   "kind": "chord mate",
+   "printed": "a two-note eighth on one stem in a beamed group; the lower head 0.5, the upper narrowed beams_ambiguous"
+  },
+  "C03": {
+   "kind": "stem tip",
+   "printed": "the first two-note eighth of a beamed group after an eighth rest; stem not found in the ink / beam doubt"
+  },
+  "C04": {
+   "kind": "stem tip",
+   "printed": "the last two of four beamed eighths; the beam reaches them thinly"
+  },
+  "C05": {
+   "kind": "not a note",
+   "printed": "the 'f' above the staff boxed as a head; the bar's own eighth rest and eighths are read"
+  },
+  "C06": {
+   "kind": "chord mate",
+   "printed": "a two-note eighth in a beamed group; the mate read 0.5, the upper head's beam count cannot reach its tip"
+  },
+  "C07": {
+   "kind": "whole box on a stem",
+   "printed": "a half-note chord above the staff; one head boxed as a whole note on a stem"
+  },
+  "C08": {
+   "kind": "stem tip",
+   "printed": "two-note quarter chords; a slur crosses the second chord's stem tip"
+  },
+  "C09": {
+   "kind": "flag",
+   "printed": "a high eighth with a flag before three beamed eighths; flags_disagree"
+  },
+  "C10": {
+   "kind": "dot",
+   "printed": "a quarter note with a mark beside it, then a quarter rest; EVALUATE could not tell the dot"
+  },
+  "C11": {
+   "kind": "stem tip",
+   "printed": "two quarters (sfp); the second's stem not found in the ink"
+  },
+  "C12": {
+   "kind": "chord mate",
+   "printed": "a four-note quarter chord on one stem (string staff); the top head has no stem joined, its mates read 1.0"
+  },
+  "D01": {
+   "kind": "rest missing",
+   "printed": "eighth rest + three eighths for both players (stems both ways): the rest has no box; both voices 1.5"
+  },
+  "D02": {
+   "kind": "one line split",
+   "printed": "an eighth with a flag + three beamed eighths: one line split in two by stem direction"
+  },
+  "D03": {
+   "kind": "rest missing",
+   "printed": "a quarter for both players, then a quarter rest with no box"
+  },
+  "D04": {
+   "kind": "neighbour head",
+   "printed": "timpani quarter + quarter rest; a head of the staff above makes a second voice"
+  },
+  "D05": {
+   "kind": "neighbour head",
+   "printed": "four beamed eighths; the heads of the staff above make a second voice of 0"
+  },
+  "D06": {
+   "kind": "neighbour head",
+   "printed": "a three-note half chord on one stem; a neighbour's head makes a second voice"
+  },
+  "D07": {
+   "kind": "one line split",
+   "printed": "an eighth with a flag + three beamed eighth chords: split into two voices of 1.5"
+  },
+  "D08": {
+   "kind": "rest missing",
+   "printed": "eighth rest (beside an accidental) + three eighths: the rest has no box"
+  },
+  "D09": {
+   "kind": "not a note read as one",
+   "printed": "quarter rest + two beamed two-note eighths; a third head read where the 'ff' stands"
+  },
+  "D10": {
+   "kind": "neighbour head",
+   "printed": "a two-note half on one stem; a head of the staff below makes a second voice"
+  },
+  "D11": {
+   "kind": "neighbour head",
+   "printed": "viola two-note quarter + quarter rest; the staff above's heads make a second voice"
+  },
+  "D12": {
+   "kind": "neighbour head",
+   "printed": "same as D11, next bar"
+  },
+  "E01": {
+   "kind": "head refused",
+   "printed": "an eighth with a flag + three beamed eighths; the flagged eighth's head boxed half and refused stem_end_ink_disagree"
+  },
+  "E02": {
+   "kind": "head refused",
+   "printed": "an eighth + beamed eighths; the first head refused claimed_by:page_claim"
+  },
+  "E03": {
+   "kind": "value read wrong",
+   "printed": "a flagged eighth read as a quarter (first bar of a system)"
+  },
+  "E04": {
+   "kind": "one head two boxes",
+   "printed": "a half note with a fermata boxed twice 4 px apart: two events of 2.0"
+  },
+  "E05": {
+   "kind": "two players",
+   "printed": "one player holds a half note, the other plays eighth rest + three eighths"
+  },
+  "E06": {
+   "kind": "two players",
+   "printed": "two players' half notes (one high chord, one low with a natural)"
+  },
+  "E07": {
+   "kind": "not a note read as one",
+   "printed": "two two-note quarters; a box at the opening barline read as a quarter"
+  },
+  "E08": {
+   "kind": "not a note read as one",
+   "printed": "two quarters; a box at the opening barline read as a half"
+  },
+  "E09": {
+   "kind": "neighbour head",
+   "printed": "a half note; a head of the staff above, under its slur, kept as this staff's quarter"
+  },
+  "E10": {
+   "kind": "rest missing",
+   "printed": "eighth rest (under the 'f') + three beamed eighths: the rest has no box"
+  },
+  "E11": {
+   "kind": "two players",
+   "printed": "a two-note half, one stem up and one down: two players, written as two events of 2.0"
+  },
+  "E12": {
+   "kind": "two players",
+   "printed": "one player's flagged eighth over the other player's eighth rest, then three two-note eighths"
+  }
+ }
+}
