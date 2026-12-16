@@ -10465,6 +10465,126 @@ def _voices_overlap_in_time(ev: Evidence, up_events, down_events
                      "down_x": [round(x, 1) for x in down_x]}
 
 
+WIND_PLAYERS_KEEP_THEIR_LINES_ENV = "OMR_WIND_PLAYERS_KEEP_THEIR_LINES"
+#: ROADMAP 2.572: `Q.VOICES`' reason where a beat holds one player's note and the other player's rest.
+PLAYERS_APART_AT_A_REST = "players_apart_at_a_rest"
+
+
+WIND_BARS_KEEP_TWO_LINES_ENV = "OMR_WIND_BARS_KEEP_TWO_LINES"
+
+
+def wind_bars_keep_two_lines_enabled() -> bool:
+    """ROADMAP 2.572 r2 form, `OMR_WIND_BARS_KEEP_TWO_LINES`, default ON from 2026-12-17 (0/false/no/off/empty turns it off); read in STAGED EXPORT only. A wind
+    or brass bar ADJUDICATE decided is two players (`Q.VOICES` two voices) whose lines cannot be placed in time is written as TWO marked lines,
+    never folded -- each note in the stream the record put it in (its stem's player), whether or not a printed rest names it. Built so its
+    one known loss (Brahms p1 Flute 9) can be put to Sean; the unison ruling of 2026-12-16 is what it may overrule."""
+    import os
+    return os.environ.get(WIND_BARS_KEEP_TWO_LINES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def wind_players_keep_their_lines_enabled() -> bool:
+    """ROADMAP 2.572, `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, default ON from 2026-12-17 (0/false/no/off/empty turns it off). The one reader of the flag (ADJUDICATE
+    `adjudicate_voices` and EXPORT both call it).
+
+    ON A WOODWIND OR BRASS STAFF THAT CARRIES TWO PLAYERS, EACH PLAYER KEEPS THEIR OWN LINE. A note printed at a beat where the other player's
+    rest is printed belongs to one player alone -- stem up the upper player, stem down the lower -- and the rest is the other's; each player's
+    line is laid out in time on its own and adds up on its own; a bar whose two lines do not both add up is written as two lines and marked,
+    never folded into one. OWNERS (page-facts): Sean 2026-12-14 (wind notes together are voices), 2026-11-14 (upper head the up stem, lower the
+    down stem), 2026-12-15 (each voice adds up on its own). The boundary (Sean 2026-11-19): where ONE mark is printed at the beat it speaks for
+    both players and nothing changes; here TWO are printed, a note and a rest (OURS: his 64 two-voice wind bars all write it so).
+    NEVER: a string, timpani, harp or keyboard staff; a staff whose instrument is not known; a note whose stem direction was not read (it stays
+    where today's rules put it and the bar is marked); a rest invented to fill a line."""
+    return os.environ.get(WIND_PLAYERS_KEEP_THEIR_LINES_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _staff_family_of_the_bar(ev: Evidence) -> Dict[str, Any]:
+    """ROADMAP 2.572: the family of the staff this bar stands on -- the staff's own decided `Q.INSTRUMENT`, else the part it continues (the
+    same decided `Q.SLOT_INDEX` named on another staff of the document, with its `Q.CLEF`). The same reads and the same decision
+    (`staff_family.decide`) as `stem_value._staff_family`, made here so the declaration and its reads stand in the one decision that wants them."""
+    from .. import staff_family as SF
+    staff = ev.subject.at(Kind.STAFF)
+    name = SF._name_of(ev.verdict(Q.INSTRUMENT, subject=staff))
+    if name:
+        return SF.decide(name, None, None, ())
+    slot = SF._int_value(ev.verdict(Q.SLOT_INDEX, subject=staff))
+    clef = SF._str_value(ev.verdict(Q.CLEF, subject=staff))
+    if slot is None:
+        return SF.decide(None, clef, None, ())
+    mates = []
+    for sv in ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=ev.subject.at(Kind.DOCUMENT)):
+        if sv.subject == staff or SF._int_value(sv) != slot:
+            continue
+        n = SF._name_of(ev.verdict(Q.INSTRUMENT, subject=sv.subject))
+        if n:
+            mates.append((sv.subject.to_key(), n, SF._str_value(ev.verdict(Q.CLEF, subject=sv.subject))))
+    return SF.decide(None, clef, slot, mates)
+
+
+def _players_apart_at_a_rest(ev: Evidence, events: List[Dict[str, Any]], fam: Dict[str, Any]
+                             ) -> Tuple[Optional[Tuple[List[List[Dict[str, Any]]], Dict[int, str]]], Dict[str, Any]]:
+    """ROADMAP 2.572 (`wind_players_keep_their_lines_enabled`). On a staff KNOWN to be woodwind or brass, a beat that holds a note whose stem
+    direction was DECIDED and a rest is two players: the note is its stem's player (up the upper, down the lower) and the rest the other's.
+    Returns `((streams, rest_sides), detail)` where such a beat exists -- every decided-up note and every note whose direction was not read in
+    the first stream (where today's rule puts it), every decided-down note in the second, a rest standing at a note's beat in the OTHER
+    player's stream only (`rest_sides`: glyph -> "upper"/"lower"), every other rest in both (the cover `split_events_into_voices` makes) --
+    else `(None, detail)` saying how close it came. Reads only decided directions, the bar's decided events and the staff's known family;
+    nothing is guessed, no rest is made."""
+    from .. import staff_family as SF
+    detail: Dict[str, Any] = {"family": fam.get("family")}
+    if fam.get("family") not in (SF.WOODWIND, SF.BRASS):
+        detail["why"] = "not_a_woodwind_or_brass_staff"
+        return None, detail
+    def real(e) -> bool:
+        # a mark of THIS staff that is what it was boxed as: never a head refused as no notehead (a barline's ink, a beam piece), a rest
+        # refused as no rest (Q.EVENT groups every box it saw). Ownership is NOT read: Q.VOICES never wants Q.GLYPH_OWNER (a displaced
+        # rest stays on its own staff, `test_a_displaced_rest_never_moves_to_the_NEIGHBOUR_STAFF`)
+        refusal = Q.NOTEHEAD_IS_NOT_A_NOTEHEAD if e["kind"] == "chord" else Q.REST_IS_NOT_A_REST
+        for g in e["_glyphs"]:
+            sub = Subject(Kind.GLYPH, page=ev.subject.page, system=ev.subject.system, staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
+            r = ev.verdict(refusal, subject=sub)
+            if r is not None and r.outcome is Outcome.DECIDED and r.value is True:
+                return False
+        return True
+
+    notes = [e for e in events if e["kind"] == "chord" and real(e)]
+    rests = [e for e in events if e["kind"] == "rest" and real(e)]
+    decided = [e for e in notes if e["stem_direction"] in ("up", "down")]
+    detail.update(notes_with_a_decided_direction=len(decided), notes=len(notes), rests=len(rests))
+    if not decided or not rests:
+        detail["why"] = "no_decided_direction" if not decided else "no_rest"
+        return None, detail
+    side_of: Dict[int, str] = {}
+    at_rest: Dict[Any, int] = {}
+    beats = []
+    for r in rests:
+        here = set()
+        with_it = []
+        for n in decided:
+            same, _d = _voices_overlap_in_time(ev, [n], [r])
+            if same:
+                here.add(n["stem_direction"])
+                with_it.append(n)
+        if len(here) == 1:
+            side_of[id(r)] = "lower" if here == {"up"} else "upper"
+            beats.append({"rest": list(r["_glyphs"]), "note_stem": next(iter(here))})
+            for n in with_it:
+                for g in n["_glyphs"]:
+                    at_rest[g] = 0 if n["stem_direction"] == "up" else 1
+    detail["note_and_rest_beats"] = beats
+    if not side_of:
+        detail["why"] = "no_beat_holds_a_note_and_a_rest"
+        return None, detail
+    s0 = [e for e in events if (e["kind"] == "chord" and e["stem_direction"] != "down")
+          or (e["kind"] == "rest" and side_of.get(id(e)) != "lower")]
+    s1 = [e for e in events if (e["kind"] == "chord" and e["stem_direction"] == "down")
+          or (e["kind"] == "rest" and side_of.get(id(e)) != "upper")]
+    if not any(e["kind"] == "chord" for e in s0) and not any(e["kind"] == "chord" for e in s1):
+        detail["why"] = "no_note"
+        return None, detail
+    sides = {g: side_of[id(e)] for e in rests if id(e) in side_of for g in e["_glyphs"]}
+    return ([s0, s1], sides, at_rest), detail
+
+
 #: A sum within this many quarter-notes of the meter's own length counts as
 #: "the bar" -- floating rational arithmetic on dotted/tuplet beats, not a
 #: musical tolerance. Microscopic tests are built with exact values, so this
@@ -10700,10 +10820,12 @@ def _rest_own_voice_split(ev: Evidence, events):
     wants=(Q.STEM_DIRECTION, Q.EVENT, Q.GLYPH_BOX, Q.STAFF_LINES,
            Q.STAFF_SPACING, Q.ONSET_COLUMN, Q.METER, Q.DURATION,
            Q.NOTEHEAD_STAFF_POSITION, Q.REST_IS_NOT_A_REST, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
-           Q.NOTEHEAD_IS_AN_EIGHTH_REST),     # ROADMAP 2.348 (b): `_sum_beats` keeps a reinstated eighth rest in its bar
+           Q.NOTEHEAD_IS_AN_EIGHTH_REST,      # ROADMAP 2.348 (b): `_sum_beats` keeps a reinstated eighth rest in its bar
+           Q.INSTRUMENT, Q.SLOT_INDEX, Q.CLEF),   # ROADMAP 2.572: the staff's family (`_staff_family_of_the_bar`), flag on only
     reasons=("one_voice", "two_voices_same_beat", "one_voice_sums",
              "two_voices_separated_and_full", "no_voice_convention_fits",
-             "nothing_to_split", "one_voice_plus_displaced_whole_rest"),
+             "nothing_to_split", "one_voice_plus_displaced_whole_rest",
+             "players_apart_at_a_rest"),       # ROADMAP 2.572, flag OMR_WIND_PLAYERS_KEEP_THEIR_LINES only
     mode=Mode.ADDITIVE,
 )
 def adjudicate_voices(ev: Evidence) -> Ruling:
@@ -10843,8 +10965,22 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                   and e["stem_direction"] == "down"]
 
     own = _rest_own_voice_split(ev, events) if _whole_rest_own_staff_on() else None
+    # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, OFF): on a woodwind or brass staff, a beat holding one player's note and the other
+    # player's rest is two players -- also where the players never share a beat with opposite stems (rule 1 still decides where they do;
+    # never a unison bar, 2.175's own).
+    apart, apart_detail, at_rest = None, None, None
+    if own is None and wind_players_keep_their_lines_enabled() and not any(e.get("unison") for e in raw):
+        found, apart_detail = _players_apart_at_a_rest(ev, events, _staff_family_of_the_bar(ev))
+        if found is not None:
+            at_rest = found[2]
+            if not (up_events and down_events and _voices_overlap_in_time(ev, up_events, down_events)[0]):
+                apart = found
+    rest_sides: Dict[Any, str] = {}
     if own is not None:
         streams, reason, rule_detail = own
+    elif apart is not None:
+        streams, rest_sides = apart[0], apart[1]
+        reason, rule_detail = PLAYERS_APART_AT_A_REST, {"players_apart": apart_detail}
     elif not up_events or not down_events:
         # ⚠️ NO CANDIDATE TO GATE. `split_events_into_voices` would return
         # `[events]` here too (its own guard, restated nowhere) -- this is
@@ -10867,7 +11003,8 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                 # No meter in force: rules (2)/(3) both need one to sum
                 # against, and rule (1) already did not fire.
                 return Ruling.abstain("no_voice_convention_fits",
-                                      why="no_meter", **rule_detail)
+                                      why="no_meter", **rule_detail,
+                                      **({"players_apart": apart_detail} if apart_detail else {}))
 
             merged_sum = _sum_beats(ev, cell, events)
             rule_detail["merged_quarters"] = merged_sum
@@ -10895,7 +11032,8 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                     reason = "two_voices_separated_and_full"
                 else:
                     return Ruling.abstain("no_voice_convention_fits",
-                                          **rule_detail)
+                                          **rule_detail,
+                                          **({"players_apart": apart_detail} if apart_detail else {}))
 
     # ⚠️ ROADMAP 2.27c: `split_events_into_voices` puts every rest in BOTH
     # streams unconditionally (its own docstring: "so each voice's bar can
@@ -10912,6 +11050,9 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
         # the notes' stream
         for g in rule_detail["rest_own_voice"]["glyphs"]:
             displaced[g] = rule_detail["rest_own_voice"]["side"]
+    elif reason == PLAYERS_APART_AT_A_REST:
+        # 2.572: a rest standing at one player's note is already the other player's (one stream); the rest stay in both, as rule 1 leaves them
+        displaced.update(rest_sides)
     elif len(streams) > 1:
         for e in events:
             if e["kind"] != "rest":
@@ -10941,6 +11082,9 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                # there is no duplication to declare.
                "rests_in_every_voice": covering if n > 1 else [],
                "rests_displaced_by_position": displaced,
+               # ROADMAP 2.572 (flag on only): the notes whose player the PAGE names -- each stands at the other player's printed rest
+               # (glyph -> 0 the upper player, 1 the lower); every other lone note is the players' unison where both are free (Sean 2026-12-16)
+               **({"players_at_a_rest": {str(g): k for g, k in at_rest.items()}} if at_rest and n > 1 else {}),
                **({"rest_own_voice": rule_detail["rest_own_voice"]["glyphs"]}
                   if "rest_own_voice" in rule_detail else {})},
         reason=reason,
